@@ -314,7 +314,7 @@ export class DiagramViewProvider implements vscode.WebviewViewProvider, vscode.D
   /** View title action: choose an export format, then save it through the webview renderer. */
   async exportView(): Promise<void> {
     if (!this.lastArtifact) {
-      await vscode.window.showInformationMessage("Open a Spec42 view before exporting it.");
+      await vscode.window.showInformationMessage("Open a view before exporting it.");
       return;
     }
     type ExportChoice = vscode.QuickPickItem & { action: "svg" | "png" | "json"; transparent?: boolean };
@@ -355,7 +355,7 @@ export class DiagramViewProvider implements vscode.WebviewViewProvider, vscode.D
       action = actions?.find((candidate) => candidate.kind?.value === ADD_DEFAULT_VIEW_KIND && candidate.edit);
     }
     if (!action?.edit) {
-      await vscode.window.showWarningMessage("The view could not be added: the document has errors that stop Spec42 from analysing it.");
+      await vscode.window.showWarningMessage("The view could not be added: the document has errors that stop SysMVP from analysing it.");
       return;
     }
     const inserted = action.edit.get(uri)[0]?.range.start.line;
@@ -411,7 +411,7 @@ export class DiagramViewProvider implements vscode.WebviewViewProvider, vscode.D
 
   async copyJson(): Promise<void> {
     if (!this.lastArtifact) {
-      await vscode.window.showInformationMessage("Open a Spec42 view before copying its JSON.");
+      await vscode.window.showInformationMessage("Open a view before copying its JSON.");
       return;
     }
     // The server sends compact JSON; indent the copy for the person reading it.
@@ -677,7 +677,7 @@ export class DiagramViewProvider implements vscode.WebviewViewProvider, vscode.D
           this.knownProduct = null;
           this.lastArtifact = undefined;
           this.postPlaceholder(result.nonstandardViews.length > 0
-            ? "The model's views are typed by view definitions Spec42 cannot draw; the Views list says why. Create a standard view from an element below, or run Create View... on an element's name."
+            ? "The model's views are typed by view definitions SysMVP cannot draw; the Views list says why. Create a standard view from an element below, or run Create View... on an element's name."
             : "The model declares no views yet. Create one from an element below, or run Create View... on an element's name.");
           void this.loadViewSuggestions(empty, anchorUri);
           return;

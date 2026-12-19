@@ -1,4 +1,6 @@
-# Release: build server binaries and VS Code extension, create GitHub Release
+# Release: build server binaries and one SysMVP VSIX per platform, create the GitHub Release.
+# A manual run with dry_run builds and uploads everything as workflow artifacts from the chosen
+# branch and publishes nothing.
 name: Release
 
 on:
@@ -10,6 +12,10 @@ on:
       tag:
         description: "Tag to release (e.g. v0.1.0). Leave empty to use the tag that triggered the workflow."
         required: false
+      dry_run:
+        description: "Build the packages from the selected branch and publish nothing."
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ${{ github.event.inputs.tag || github.ref }}
+          ref: ${{ inputs.dry_run && github.sha || github.event.inputs.tag || github.ref }}
           fetch-depth: 0
           submodules: recursive
 
@@ -134,6 +140,18 @@ jobs:
             package_dir: linux-x64
             archive_ext: tar.gz
             binary_ext: ""
+          - runner: macos-15
+            os_name: darwin
+            target: aarch64-apple-darwin
+            package_dir: darwin-arm64
+            archive_ext: tar.gz
+            binary_ext: ""
+          - runner: macos-15
+            os_name: darwin
+            target: x86_64-apple-darwin
+            package_dir: darwin-x64
+            archive_ext: tar.gz
+            binary_ext: ""
           - runner: windows-latest
             os_name: win32
             target: x86_64-pc-windows-msvc
@@ -147,12 +165,13 @@ jobs:
         shell: bash
         run: |
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then TAG="v0.0.0-dryrun.${GITHUB_SHA::7}"; fi
           echo "tag=${TAG}" >> $GITHUB_OUTPUT
           echo "version=${TAG#v}" >> $GITHUB_OUTPUT
 
       - uses: actions/checkout@v6
         with:
-          ref: ${{ steps.version.outputs.tag || github.ref }}
+          ref: ${{ inputs.dry_run && github.sha || steps.version.outputs.tag || github.ref }}
           submodules: recursive
 
       - name: Install Rust
@@ -282,12 +301,13 @@ jobs:
         id: version
         run: |
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then TAG="v0.0.0-dryrun.${GITHUB_SHA::7}"; fi
           echo "tag=${TAG}" >> $GITHUB_OUTPUT
           echo "version=${TAG#v}" >> $GITHUB_OUTPUT
 
       - uses: actions/checkout@v6
         with:
-          ref: ${{ steps.version.outputs.tag || github.ref }}
+          ref: ${{ inputs.dry_run && github.sha || steps.version.outputs.tag || github.ref }}
           submodules: recursive
 
       - name: Download server artifacts
@@ -297,13 +317,16 @@ jobs:
           path: artifacts/server
           merge-multiple: false
 
-      - name: Unpack server binaries into vscode/server
+      - name: Unpack server binaries
         run: |
           VERSION="${{ steps.version.outputs.version }}"
           BIN="${{ env.BINARY_NAME }}"
-          mkdir -p vscode/server/linux-x64 vscode/server/win32-x64
-          tar -xzf "artifacts/server/server-linux-x64/${BIN}-${VERSION}-linux-x64.tar.gz" -C vscode/server/linux-x64 "$BIN"
-          unzip -o -j "artifacts/server/server-win32-x64/${BIN}-${VERSION}-win32-x64.zip" "${BIN}.exe" -d vscode/server/win32-x64
+          for target in linux-x64 darwin-arm64 darwin-x64; do
+            mkdir -p "bins/$target"
+            tar -xzf "artifacts/server/server-$target/${BIN}-${VERSION}-$target.tar.gz" -C "bins/$target" "$BIN"
+          done
+          mkdir -p bins/win32-x64
+          unzip -o -j "artifacts/server/server-win32-x64/${BIN}-${VERSION}-win32-x64.zip" "${BIN}.exe" -d bins/win32-x64
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -317,39 +340,44 @@ jobs:
       - name: Install Rust
         run: rustup toolchain install && rustup target add wasm32-unknown-unknown
 
-      - name: Install vscode deps and package
+      - name: Install vscode deps and compile
         run: |
           cd vscode/diagram-renderer && npm ci && cd ..
           (cd view-renderer && npm ci)
-          npm ci && npm run compile && npm run package
+          npm ci && npm run compile
 
-      - name: Verify packaged VSIX layout
+      - name: Package one VSIX per platform
+        run: |
+          VERSION="${{ steps.version.outputs.version }}"
+          mkdir -p dist
+          for target in win32-x64 linux-x64 darwin-arm64 darwin-x64; do
+            rm -rf vscode/server
+            mkdir -p "vscode/server/$target"
+            cp bins/$target/* "vscode/server/$target/"
+            (cd vscode && npx vsce package --target "$target" -o "../dist/sysmvp-${VERSION}-${target}.vsix")
+            node vscode/scripts/verify-package-layout.js --vsix "dist/sysmvp-${VERSION}-${target}.vsix"
+          done
+          ls -la dist
+
+      - name: Smoke test the Linux VSIX activation
         run: |
           cd vscode
-          VSIX_FILE="$(find . -maxdepth 1 -name '*.vsix' | head -n 1)"
-          test -n "$VSIX_FILE"
-          node scripts/verify-package-layout.js --vsix "$VSIX_FILE"
-
-      - name: Smoke test packaged VSIX activation
-        run: |
-          cd vscode
-          VSIX_FILE="$(find . -maxdepth 1 -name '*.vsix' | head -n 1)"
-          test -n "$VSIX_FILE"
           xvfb-run -a node scripts/smoke-vsix-activation.js \
-            --vsix "$VSIX_FILE" \
+            --vsix "../dist/sysmvp-${{ steps.version.outputs.version }}-linux-x64.vsix" \
             --workspace "testFixture/workspaces/single-file" \
             --doc "testFixture/workspaces/single-file/SurveillanceDrone.sysml"
 
-      - name: Upload extension artifact (bundled)
+      - name: Upload extension artifacts
         uses: actions/upload-artifact@v6
         with:
           name: extension
-          path: vscode/*.vsix
+          path: dist/*.vsix
 
   create-release:
     name: Create GitHub Release
     runs-on: ubuntu-24.04
     needs: [preflight, build-server, package-extension-with-server]
+    if: ${{ !inputs.dry_run }}
     permissions:
       contents: write
     outputs:
@@ -359,13 +387,14 @@ jobs:
         id: version
         run: |
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then TAG="v0.0.0-dryrun.${GITHUB_SHA::7}"; fi
           echo "tag=${TAG}" >> $GITHUB_OUTPUT
           echo "version=${TAG#v}" >> $GITHUB_OUTPUT
 
       - name: Checkout (for tag ref on manual run)
         uses: actions/checkout@v6
         with:
-          ref: ${{ steps.version.outputs.tag || github.ref }}
+          ref: ${{ inputs.dry_run && github.sha || steps.version.outputs.tag || github.ref }}
 
       - name: Download server artifacts
         uses: actions/download-artifact@v7
@@ -406,7 +435,7 @@ jobs:
           ' CHANGELOG.md > CHANGELOG_RELEASE_SECTION.md
 
           {
-            echo "## Spec42 ${TAG}"
+            echo "## SysMVP ${TAG}"
             echo
             if [ -s CHANGELOG_RELEASE_SECTION.md ]; then
               cat CHANGELOG_RELEASE_SECTION.md
@@ -417,24 +446,25 @@ jobs:
 
           ## Installation
 
-          - VS Code: install the attached .vsix (Extensions view, **...** menu, **Install from VSIX...**).
-          - CLI: download the platform archive for your OS and put \`spec42\` on your PATH.
+          1. Download the \`sysmvp-${VERSION}-<platform>.vsix\` for your system: \`win32-x64\` (Windows), \`linux-x64\` (Linux), \`darwin-arm64\` (Mac with Apple silicon) or \`darwin-x64\` (Intel Mac).
+          2. In VS Code: **Extensions**, the **···** menu, **Install from VSIX...**, and pick the file.
+          3. Open a folder with \`.sysml\` or \`.kerml\` files.
 
           ## Included Artifacts
 
-          - Platform archives include \`spec42\`; \`spec42 diagram\` renders diagram views natively.
-          - The VS Code .vsix includes the matching language server binary.
+          - One VSIX per platform, each with its language server inside.
+          - The command line on its own (\`spec42\`, archives per platform) for CI and scripts.
           - \`SHA256SUMS.txt\` contains checksums for all attached artifacts.
 
           ## Documentation
 
-          - [README](https://github.com/ChristianCFranca/spec42/blob/${TAG}/README.md)
-          - [What the fork changes](https://github.com/ChristianCFranca/spec42/blob/${TAG}/FORK.md)
+          - [README](https://github.com/ChristianCFranca/sysmvp/blob/${TAG}/README.md)
+          - [How SysMVP differs from upstream Spec42](https://github.com/ChristianCFranca/sysmvp/blob/${TAG}/FORK.md)
           EOF
           } > RELEASE_NOTES.txt
 
           gh release create "$TAG" \
-            --title "Release $TAG" \
+            --title "SysMVP $TAG" \
             --notes-file RELEASE_NOTES.txt \
             artifacts/server/*/* \
             artifacts/extension/*.vsix \

@@ -162,7 +162,7 @@ async function showSpec42StatusActions(): Promise<void> {
       { label: "$(output) Show SysML Output", command: "sysml.showOutput" },
       { label: "$(debug-restart) Restart Server", command: "sysml.restartServer" },
     ],
-    { placeHolder: "Spec42 actions" }
+    { placeHolder: "SysMVP actions" }
   );
   if (selected) {
     await vscode.commands.executeCommand(selected.command);

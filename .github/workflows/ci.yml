@@ -7,6 +7,8 @@ on:
   push:
     branches: [main, master]
   pull_request:
+  # Fork: run the checks on a branch without a pull request (Actions, Run workflow).
+  workflow_dispatch:
 
 # Fork: a new push to a PR cancels that PR's older CI run, so runners only work on the
 # latest commit. Runs on main, schedules and manual runs each get their own group, so they are
@@ -600,7 +602,7 @@ jobs:
         run: |
           cd vscode
           xvfb-run -a node scripts/smoke-vsix-activation.js \
-            --vsix "spec42-*.vsix" \
+            --vsix "sysmvp-*.vsix" \
             --workspace "testFixture/workspaces/single-file" \
             --doc "testFixture/workspaces/single-file/SurveillanceDrone.sysml" \
             --server-path "${SPEC42_SERVER_PATH}"

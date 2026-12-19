@@ -1,11 +1,59 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to SysMVP are documented in this file. SysMVP started from Spec42 0.65.1;
+the sections from 0.65.1 down are upstream Spec42's history, kept as it was.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+The first SysMVP release.
+
+### Validation
+
+- **Checked against the OMG pilot.** A conformance suite runs the pilot implementation (2026-10)
+  as the reference over its corpus and Xpect validation tests, and CI fails a pull request that
+  adds a divergence. Of the 254 errors the pilot reports in the Xpect tests, 249 are now errors
+  on the same line (79 in Spec42 0.65.0); on 255 valid corpus files there is 1 false error (13)
+  and 14 false warnings (252).
+- A name that does not resolve is an error, as in the pilot.
+- New errors with the pilot's rules: usages typed by the wrong kind of definition, interface and
+  connection ends, accessibility of private and protected members, feature references by
+  qualified name, subject and objective position, duplicate `entry`/`do`/`exit` in a state,
+  `frame` of a definition, element filter conditions.
+- Names now resolve through inherited and redefined members, named connector ends, perform and
+  state bodies, send and accept payloads, feature chains through constructors and values, and
+  global qualification of a shadowed library root.
+- The parser is vendored and accepts `X::*[f]` filtered imports and the recovery cases that used
+  to report false syntax errors.
+- Own documented warnings, never errors: two `import X::*` bringing the same name, a package that
+  shadows a library root, flow items of unrelated types, two root packages with the same name,
+  incompatible unit dimensions, and ports connected so that nothing can flow.
+
+### Views
+
+- A new view renderer draws the views declared in the model with the SysML v2 graphical
+  notation, in light and dark themes: General View, Interconnection View (flows with their
+  items, interfaces, bindings, border ports), Action Flow View (pins, control nodes, swimlanes),
+  State Transition View (nested and parallel states), use cases and requirements.
+- A Grid View with two `expose` statements becomes a traceability matrix, with gaps visible and
+  CSV export.
+- The Views panel has a view picker (`/`), pinned and recent views, can follow the cursor,
+  changes layout direction per view, and exports SVG with fonts embedded.
+
+### Editor
+
+- New name and identity: SysMVP, with its own icon, file icons and colours. Settings and command
+  ids keep the `spec42.` prefix.
+- A Get Started walkthrough and a Get Started page in the side bar.
+- One VSIX per platform: Windows, Linux, macOS (Apple silicon and Intel).
+
+### Removed
+
+- Doc42 and ModelApps, the Examples panel, the Zed extension, the GitHub Action and the
+  documentation site. Upstream's own Views, Help and Library panels are still there behind
+  `spec42.views.showOriginal` and `spec42.sidebar.showOriginal`.
 
 ## [0.65.1]
 

@@ -49,7 +49,7 @@ export class LibraryViewProvider
   getChildren(): LibraryTreeItem[] {
     const status = this.getStandardLibraryStatus?.();
     const stdLibDescription = !status
-      ? "Bundled with Spec42 server"
+      ? "Bundled with the language server"
       : !status.enabled
       ? "Disabled in settings"
       : status.isInstalled

@@ -56,7 +56,7 @@ export function formatSpec42StatusBar(
         "Cross-file editor results update when workspace indexing completes.",
         workspaceDiagTooltip,
         activeDiagTooltip,
-        "Click for Spec42 actions.",
+        "Click for SysMVP actions.",
       ]
         .filter(Boolean)
         .join("\n"),
@@ -86,7 +86,7 @@ export function formatSpec42StatusBar(
       : [
           workspaceDiagTooltip,
           activeDiagTooltip,
-          "Click for Spec42 actions.",
+          "Click for SysMVP actions.",
         ]
           .filter(Boolean)
           .join("\n"),

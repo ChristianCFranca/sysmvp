@@ -35,7 +35,7 @@ describe("statusBar", () => {
 
     assert.strictEqual(vm.text, "$(error) SysML: 1E 2W");
     assert.ok(vm.baseTooltip.includes("3 workspace file"));
-    assert.ok(vm.baseTooltip.includes("Click for Spec42 actions."));
+    assert.ok(vm.baseTooltip.includes("Click for SysMVP actions."));
   });
 
   it("shows compound status while validating files with diagnostics", () => {

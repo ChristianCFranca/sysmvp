@@ -88,25 +88,25 @@ export type NonstandardView = {
 };
 
 export function parseDiagramViewCatalog(value: unknown): DiagramViewCatalog {
-  if (!value || typeof value !== "object") throw new Error("Spec42 returned an invalid diagram catalog.");
+  if (!value || typeof value !== "object") throw new Error("The language server returned an invalid diagram catalog.");
   const candidate = value as Record<string, unknown>;
   if (typeof candidate.modelDigest !== "string" || !Array.isArray(candidate.views)) {
-    throw new Error("Spec42 diagram catalog is missing its model identity or views.");
+    throw new Error("The diagram catalog is missing its model identity or views.");
   }
   const views = candidate.views.map((entry) => {
-    if (!entry || typeof entry !== "object") throw new Error("Spec42 returned an invalid diagram view.");
+    if (!entry || typeof entry !== "object") throw new Error("The language server returned an invalid diagram view.");
     const view = entry as Record<string, unknown>;
     const source = view.source as Record<string, unknown> | undefined;
     if (typeof view.handle !== "string" || !DIAGRAM_VIEWS.some((known) => known.id === view.kind) || !isDiagramSemanticReference(view.reference) ||
         typeof view.name !== "string" || !source || typeof source.uri !== "string") {
-      throw new Error("Spec42 returned malformed diagram view identity.");
+      throw new Error("The language server returned malformed diagram view identity.");
     }
     if (view.namespace !== undefined && view.namespace !== null && typeof view.namespace !== "string") {
-      throw new Error("Spec42 returned an invalid view namespace.");
+      throw new Error("The language server returned an invalid view namespace.");
     }
     const range = source.range as DiagramViewCatalog["views"][number]["source"]["range"];
     if (range !== undefined && !parseSourceNavigation({ ...range, uri: source.uri })) {
-      throw new Error("Spec42 returned an invalid view definition range.");
+      throw new Error("The language server returned an invalid view definition range.");
     }
     return { handle: view.handle, kind: view.kind as DiagramViewId, reference: view.reference, name: view.name,
       ...(view.namespace !== undefined ? { namespace: view.namespace as string | null } : {}),
@@ -115,14 +115,14 @@ export function parseDiagramViewCatalog(value: unknown): DiagramViewCatalog {
   });
   // Older servers do not report them.
   const nonstandard = candidate.nonstandardViews === undefined ? [] : candidate.nonstandardViews;
-  if (!Array.isArray(nonstandard)) throw new Error("Spec42 returned invalid nonstandard views.");
+  if (!Array.isArray(nonstandard)) throw new Error("The language server returned invalid nonstandard views.");
   const nonstandardViews = nonstandard.map((entry): NonstandardView => {
     const view = (entry ?? {}) as Record<string, unknown>;
     const source = view.source as Record<string, unknown> | undefined;
     if (typeof view.name !== "string" || !source || typeof source.uri !== "string" ||
         (view.namespace !== null && typeof view.namespace !== "string") ||
         !Array.isArray(view.definitions) || !view.definitions.every((definition) => typeof definition === "string")) {
-      throw new Error("Spec42 returned a malformed nonstandard view.");
+      throw new Error("The language server returned a malformed nonstandard view.");
     }
     return { name: view.name, namespace: view.namespace as string | null, documentUri: source.uri, definitions: view.definitions as string[] };
   });
@@ -298,13 +298,13 @@ export function resolveDiagramSelection(
 }
 
 export function parseStateTransitionViewCatalog(value: unknown): StateTransitionViewCatalog {
-  if (!value || typeof value !== "object") throw new Error("Spec42 returned an invalid state-transition catalog.");
+  if (!value || typeof value !== "object") throw new Error("The language server returned an invalid state-transition catalog.");
   const candidate = value as Record<string, unknown>;
   if (typeof candidate.modelDigest !== "string" || !Array.isArray(candidate.views)) {
-    throw new Error("Spec42 state-transition catalog is missing its model identity or views.");
+    throw new Error("The state-transition catalog is missing its model identity or views.");
   }
   const views = candidate.views.map((entry) => {
-    if (!entry || typeof entry !== "object") throw new Error("Spec42 returned an invalid state-transition view.");
+    if (!entry || typeof entry !== "object") throw new Error("The language server returned an invalid state-transition view.");
     const view = entry as Record<string, unknown>;
     const semanticId = view.semanticId ?? view.semantic_id;
     const machine = (view.exposedMachine ?? view.exposed_machine) as Record<string, unknown> | undefined;
@@ -313,7 +313,7 @@ export function parseStateTransitionViewCatalog(value: unknown): StateTransition
     if (typeof view.handle !== "string" || typeof semanticId !== "string" || typeof view.name !== "string" ||
         !machine || typeof machineSemanticId !== "string" || typeof machine.label !== "string" ||
         !source || typeof source.uri !== "string") {
-      throw new Error("Spec42 returned malformed state-transition view identity.");
+      throw new Error("The language server returned malformed state-transition view identity.");
     }
     return {
       handle: view.handle,
@@ -342,11 +342,11 @@ export function oversizedProductMessage(text: string, bytes: number): string {
 }
 
 export function parseLspDiagramResult(value: unknown): LspDiagramResult {
-  if (!value || typeof value !== "object") throw new Error("Spec42 returned an invalid diagram result.");
+  if (!value || typeof value !== "object") throw new Error("The language server returned an invalid diagram result.");
   const candidate = value as Record<string, unknown>;
   if (typeof candidate.modelDigest !== "string" || typeof candidate.productJson !== "string" ||
       typeof candidate.durationUs !== "number") {
-    throw new Error("Spec42 diagram result is missing its model digest or product.");
+    throw new Error("The diagram result is missing its model digest or product.");
   }
   return {
     modelDigest: candidate.modelDigest,

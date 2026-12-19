@@ -121,7 +121,7 @@ export function activate(context: vscode.ExtensionContext): void {
   registerLanguageClientDebugCommands(context, handles);
   registerServerConfigChangeHandler(context, handles.lspModelProvider);
 
-  // The fork's own space in the Spec42 side bar: empty for now, so its welcome text shows.
+  // Get Started in the SysMVP side bar: an empty tree, so its welcome text and buttons show.
   context.subscriptions.push(
     vscode.window.createTreeView("spec42ForkHome", {
       treeDataProvider: { getChildren: () => [], getTreeItem: (item: vscode.TreeItem) => item },
