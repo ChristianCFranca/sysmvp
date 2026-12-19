@@ -71,6 +71,8 @@ export interface SceneNode {
 
 export interface SceneEdgeLabel {
   line: TextLine;
+  /** Further lines stacked under `line` in the same label (a keyword line above a declaration). */
+  below?: TextLine[];
   placement?: "center" | "head" | "tail";
 }
 

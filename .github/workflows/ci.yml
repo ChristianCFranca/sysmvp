@@ -140,9 +140,6 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
 
-      # Robot-vacuum zero-warning / view smoke stay local-only (`--ignored` tests plus
-      # scripts/fetch-robot-vacuum-cleaner.sh). The showcase repo already gates Spec42
-      # errors/warnings in its own CI, so pinning it here would couple releases to showcase drift.
       - name: Mini CI (generator)
         id: repository-plugins
         run: scripts/minici.sh generator
@@ -349,9 +346,6 @@ jobs:
 
       - name: LM CLI argv unit tests
         run: cd vscode && npm run test:lm-cli-unit
-
-      - name: Doc42 integration unit tests
-        run: cd vscode && npm run test:doc42-unit
 
       - name: Library view model unit tests
         run: cd vscode && npm run test:library-unit

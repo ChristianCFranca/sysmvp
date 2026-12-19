@@ -41,7 +41,12 @@ assumedConstraintText?: string,
  * On a prefix metadata annotation (`#sysReq`): the keyword it adds to its owner's name
  * compartment (`«#sysReq requirement»`).
  */
-prefixKeyword?: string, typing: NodeTyping, owner: number | null, source: number, compartments: Array<Compartment>,
+prefixKeyword?: string,
+/**
+ * The language-defined prefix keywords the declaration was written with (`ref`,
+ * `abstract`, ...), in grammar order: the name compartment repeats them (`«ref part»`).
+ */
+declarationPrefix?: Array<string>, typing: NodeTyping, owner: number | null, source: number, compartments: Array<Compartment>,
 /**
  * The authored multiplicity as written in a label (`"[6]"`, `"[0..*]"`), or `null` when none
  * was authored or a bound is an expression.

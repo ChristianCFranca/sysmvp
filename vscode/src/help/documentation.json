@@ -10,7 +10,6 @@
     "libraries": { "route": "libraries", "title": "Projects and libraries", "source": "docs/user/LIBRARIES.md", "group": "Use Spec42" },
     "validation": { "route": "validation", "title": "Validation and diagnostics", "source": "docs/user/VALIDATION.md", "group": "Use Spec42" },
     "calculations": { "route": "calculations", "title": "Calculation expressions", "source": "docs/user/CALCULATION-EXPRESSIONS.md", "group": "Use Spec42" },
-    "githubAction": { "route": "github-action", "title": "GitHub Actions", "source": "docs/user/GITHUB-ACTION.md", "group": "Automate" },
     "assistants": { "route": "assistants", "title": "AI assistants", "source": "docs/user/AI-ASSISTANTS.md", "group": "Automate" },
     "cliReference": { "route": "cli", "title": "CLI reference", "source": "docs/user/CLI-REFERENCE.md", "group": "Help and reference" },
     "troubleshooting": { "route": "troubleshooting", "title": "Troubleshooting", "source": "docs/user/TROUBLESHOOTING.md", "group": "Help and reference" },

@@ -66,5 +66,4 @@ Use `summary.error_count` to decide if the model is clean.
 - [Features and support](SUPPORTED-WORKFLOWS.md): release-gating editor and CLI workflows
 - [Validation and diagnostics](VALIDATION.md): the `spec42 check` command and its reports
 - [Troubleshooting](TROUBLESHOOTING.md): server, libraries, indexing
-- [GitHub Actions](GITHUB-ACTION.md): CI validation
 - [Model export reference](../reference/MODEL-EXPORT.md): the JSON written by `model-export`

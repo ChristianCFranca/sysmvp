@@ -1889,7 +1889,10 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
     },
     {
      "reference": 5,
@@ -1908,7 +1911,10 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
     },
     {
      "reference": 10,
@@ -2036,7 +2042,10 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
     },
     {
      "reference": 22,
@@ -2774,7 +2783,10 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
     },
     {
      "reference": 22,
@@ -3331,7 +3343,10 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
     },
     {
      "reference": 22,

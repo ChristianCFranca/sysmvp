@@ -159,7 +159,6 @@ async function showSpec42StatusActions(): Promise<void> {
   const selected = await vscode.window.showQuickPick(
     [
       { label: "$(issues) Open Problems", command: "workbench.actions.view.problems" },
-      { label: "$(star-full) Open Recommended Example", command: "spec42.examples.openRecommended" },
       { label: "$(output) Show SysML Output", command: "sysml.showOutput" },
       { label: "$(debug-restart) Restart Server", command: "sysml.restartServer" },
     ],

@@ -3,8 +3,6 @@
 
 #[path = "../common/mod.rs"]
 mod common;
-#[path = "../support/robot_vacuum_fixture.rs"]
-mod robot_vacuum_fixture;
 
 mod cli_ai_tools;
 mod cli_bundle;
@@ -18,5 +16,4 @@ mod kitchen_timer_check;
 mod kpar_domain_libraries_embed_smoke;
 mod kpar_stdlib_embed_smoke;
 mod multi_file_check;
-mod robot_vacuum_check;
 mod stdlib_bundle_ratchet;

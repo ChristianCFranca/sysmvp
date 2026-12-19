@@ -67,7 +67,7 @@ describe("action flow view", () => {
     ]);
     // A parameter is a pin, not also a compartment line; other features stay in compartments.
     const lines = byName(view, "FulfilOrder").compartments.flatMap((compartment) => compartment.lines.map(text));
-    expect(lines).toEqual(["isExpress : Boolean", "customer : Customer"]);
+    expect(lines).toEqual(["isExpress : Boolean", "ref customer : Customer"]);
   });
 
   it("draws successions with guards, flows between pins and bindings", () => {

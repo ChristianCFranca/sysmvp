@@ -11,7 +11,6 @@ export default defineConfig({
     path.join(__dirname, testOut, "test/suite/documentation.test.js"),
     path.join(__dirname, testOut, "test/suite/lspDocumentSelector.test.js"),
     path.join(__dirname, testOut, "test/suite/diagramViewProvider.test.js"),
-    path.join(__dirname, testOut, "test/suite/examplesViewProvider.test.js"),
     path.join(__dirname, testOut, "test/suite/statusBar.test.js"),
     path.join(__dirname, testOut, "test/suite/pendingAnalysis.test.js"),
     path.join(__dirname, testOut, "test/suite/workspaceDiagnostics.test.js"),

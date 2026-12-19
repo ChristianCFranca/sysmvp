@@ -4,11 +4,9 @@ Guidance for building, testing, and contributing to Spec42.
 
 ## User documentation and releases
 
-The [versioned user guide](https://elan8.github.io/spec42/) is built from `docs/user/` and selected
-generated reference pages. See [site authoring, preview and release policy](docs-site/README.md).
-Update affected user guides before every major or minor release; patch releases also publish a
-snapshot. Release preflight checks the site build and links. After publishing, verify that the
-separate **Documentation** workflow succeeds and the new version appears in the selector.
+The user guide lives in `docs/user/`, with generated reference pages in `docs/reference/`. The fork
+does not publish the upstream documentation site; read the Markdown in the repository. Update
+affected user guides before every major or minor release.
 
 ## Architecture
 
@@ -562,27 +560,12 @@ cargo run -p server --no-default-features --bin spec42 -- bundle ../sysml-domain
   --exclude .git --exclude docs --exclude scripts --exclude examples --exclude model/Examples.sysml
 ```
 
-`vscode/.gitignore` ignores `vscode/examples` so duplicate checkouts under `vscode/` are not committed. If you see the same example folders twice in the Spec42 **Examples** view, remove the extra copy under `vscode/examples` and keep the root submodule.
-
-The VS Code **Examples** sidebar lists folders from the canonical root `examples/` only (not both `vscode/examples` and `../examples`). Hidden directories such as `.github` are excluded.
+The root `examples/` submodule holds the models that tests, snapshots and the view renderer's
+fixtures read. The fork's extension does not ship or list it.
 
 ## Testing the Extension Manually
 
-On macOS, prepare a packaged, isolated QA installation with:
-
-```bash
-scripts/setup-macos-vscode-qa.sh
-```
-
-The script builds the repository generator plugins and embedded-stdlib server, installs locked npm
-dependencies, packages and installs the VSIX beneath the repository-local, gitignored
-`.cache/vscode-qa-<ABI token>` directory, creates a compact state-transition QA workspace, and opens
-it with isolated extension and user-data directories. The durable profile retains workspace trust
-and QA-specific settings across rebuilds. Pass `--no-open` to prepare the environment without
-launching VS Code. Set `SPEC42_VSCODE_QA_DIR` to use a different state directory, including a
-throwaway directory when testing profile initialization.
-
-For the lighter Extension Development Host workflow:
+Extension Development Host workflow:
 
 1. Build the Rust server: `cargo build` or `cargo build --release`.
 2. Open the `vscode/` folder in VS Code.

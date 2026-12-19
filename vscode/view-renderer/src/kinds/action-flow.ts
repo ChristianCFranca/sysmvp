@@ -23,7 +23,7 @@
 // Not drawn yet: `perform-actions-swimlanes` (the product carries no allocation lanes), loop and
 // if bodies (`loop-body`, `then-body`) and the payload of a send action (the product carries the
 // payload type and the target only).
-import { edgeElementNodes, edgeId, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, shapeForRole, typeLabels } from "../generic.ts";
+import { drawnEdgeKind, edgeElementNodes, edgeId, keywordLine, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, prefixKeywords, shapeForRole, typeLabels } from "../generic.ts";
 import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, MeasureContext, PaintContext, PortPainter, RendererModule, ShapeMetrics, ShapePainter } from "../registry.ts";
 import { run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneEdgeLabel, type SceneNode, type ScenePort, type Side, type TextLine } from "../scene.ts";
@@ -259,7 +259,7 @@ export function buildActionFlow(context: BuildContext): SceneContent {
     const header: TextLine[] = [];
     let shape = shapeForRole(node);
     if (isAction) {
-      header.push([run(`«${ACTION_KEYWORDS[node.metaclass] ?? keywordOf(node.metaclass)}»`, "keyword")]);
+      header.push(keywordLine(node, prefixKeywords(context.projection, index), ACTION_KEYWORDS[node.metaclass] ?? keywordOf(node.metaclass)));
       const name = actionNameLine(node);
       if (name) header.push(name);
       const payload = acceptPayload(index);
@@ -268,7 +268,7 @@ export function buildActionFlow(context: BuildContext): SceneContent {
       if (node.metaclass === "AcceptActionUsage") shape = "af-accept";
       else if (node.metaclass === "SendActionUsage") shape = "af-send";
     } else {
-      header.push([run(`«${keywordOf(node.metaclass)}»`, "keyword")], actionNameLine(node) ?? [run(`(${keywordOf(node.metaclass)})`, "keyword")]);
+      header.push(keywordLine(node, prefixKeywords(context.projection, index)), actionNameLine(node) ?? [run(`(${keywordOf(node.metaclass)})`, "keyword")]);
     }
     const draft: SceneNode = { id: nodeId(index), shape, header, compartments: [], children: [], ports: [], ref: { node: index } };
     drawn.set(index, draft.id);
@@ -333,7 +333,7 @@ export function buildActionFlow(context: BuildContext): SceneContent {
         lines: compartment.members
           // Documentation and comments are annotations, not members drawn in a compartment.
           .filter((member) => !shown.has(member) && !edgeElements.has(member) && !flowNodes.has(member) && nodes[member].notationRole !== "annotation" && member !== acceptPayload(index))
-          .map((member) => memberLine(nodes[member], compartment.provenance === "inherited")),
+          .map((member) => memberLine(nodes[member], compartment.provenance === "inherited", prefixKeywords(context.projection, member))),
       }))
       .filter((compartment) => compartment.lines.length > 0);
     if (isAction) return draft;
@@ -362,7 +362,7 @@ export function buildActionFlow(context: BuildContext): SceneContent {
     const target = attach(edge.target);
     if (!source || !target || source === target) return;
     const draft: SceneEdge = { id: edgeId(index), source, target, style: "relationship", labels: [], ref: { edge: index, node: edge.origin } };
-    const style = EDGE_STYLES[edge.kind];
+    const style = EDGE_STYLES[drawnEdgeKind(edge, nodes)];
     if (edge.kind === "succession") {
       const end = (box: string, side: "in" | "out") => {
         const branches = branchPorts.get(controlPort(box, side));

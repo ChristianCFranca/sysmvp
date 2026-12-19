@@ -300,8 +300,27 @@ let hovered: Element | undefined;
 
 function clearHover(): void {
   hovered?.classList.remove("fv-hot");
-  stage.querySelector(".fv-outline")?.remove();
+  stage.querySelectorAll(".fv-outline").forEach((outline) => outline.remove());
   hovered = undefined;
+}
+
+function outline(target: Element, svg: SVGSVGElement, end = false): void {
+  const box = (target as SVGGraphicsElement).getBBox();
+  const pad = end ? 2 : 3;
+  const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+  rect.setAttribute("class", end ? "fv-outline fv-end" : "fv-outline");
+  rect.setAttribute("x", String(box.x - pad));
+  rect.setAttribute("y", String(box.y - pad));
+  rect.setAttribute("width", String(box.width + 2 * pad));
+  rect.setAttribute("height", String(box.height + 2 * pad));
+  rect.setAttribute("rx", end ? "4" : "7");
+  svg.appendChild(rect);
+}
+
+/** The port or box an edge end names (`data-source` / `data-target`). */
+function edgeEnd(id: string | null): Element | undefined {
+  if (!id) return undefined;
+  return Array.from(stage.querySelectorAll(".vr-port, .vr-node")).find((element) => element.getAttribute("data-id") === id);
 }
 
 function setHover(target: Element | undefined): void {
@@ -310,19 +329,20 @@ function setHover(target: Element | undefined): void {
   if (!target) return;
   hovered = target;
   target.classList.add("fv-hot");
-  if (target.classList.contains("vr-edge")) return;
   const svg = stage.querySelector("svg");
   if (!svg) return;
-  const box = (target as SVGGraphicsElement).getBBox();
-  const pad = 3;
-  const outline = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-  outline.setAttribute("class", "fv-outline");
-  outline.setAttribute("x", String(box.x - pad));
-  outline.setAttribute("y", String(box.y - pad));
-  outline.setAttribute("width", String(box.width + 2 * pad));
-  outline.setAttribute("height", String(box.height + 2 * pad));
-  outline.setAttribute("rx", "7");
-  svg.appendChild(outline);
+  if (target.classList.contains("vr-edge")) {
+    // An edge lights its line, its labels (the `=` of a binding, flow pills, the interface's
+    // name) and the ports or boxes at its two ends, so a small label is not lost in a large view.
+    // A box end is outlined only when it is a port's: outlining a whole part is too much.
+    for (const end of [edgeEnd(target.getAttribute("data-source")), edgeEnd(target.getAttribute("data-target"))]) {
+      // The ends are lit lighter than the line, so the connection stays what stands out: only the
+      // port's own square (its first shape) is outlined, not its name beside it.
+      if (end?.classList.contains("vr-port")) outline(end.querySelector(":scope > rect") ?? end, svg, true);
+    }
+    return;
+  }
+  outline(target, svg);
 }
 
 stage.addEventListener("pointerover", (event) => {

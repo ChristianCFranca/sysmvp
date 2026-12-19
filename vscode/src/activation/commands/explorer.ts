@@ -1,36 +1,13 @@
-import * as fs from "fs";
 import * as path from "path";
 import * as vscode from "vscode";
-import { ExampleTreeItem, ExamplesViewProvider, metadataForExample } from "../../examples/examplesViewProvider";
 import { log, logError } from "../../logger";
 import type { LspClientHandles } from "../lspClient";
 import { isSysmlDoc, getConfigStringArray } from "../configBridge";
 import { summarizeActiveFileSysmlDiagnostics, summarizeWorkspaceSysmlDiagnostics } from "../../diagnostics/workspaceDiagnostics";
 import { hasWorkspaceFolder } from "../../providers/lspModelProvider";
 
-function roots(extensionPath: string): vscode.Uri[] {
-  for (const candidate of [path.resolve(extensionPath, "..", "examples"), path.resolve(extensionPath, "examples")]) {
-    if (fs.existsSync(candidate)) return [vscode.Uri.file(candidate)];
-  }
-  return [];
-}
-function folderUri(arg: vscode.Uri | ExampleTreeItem | undefined): vscode.Uri | undefined { return arg instanceof vscode.Uri ? arg : arg?.folderUri; }
-async function openExample(arg: vscode.Uri | ExampleTreeItem | undefined): Promise<void> {
-  const folder = folderUri(arg); if (!folder) return;
-  const metadata = arg instanceof ExampleTreeItem ? arg.metadata : metadataForExample(path.basename(folder.fsPath));
-  if (!metadata?.primaryFile) { await vscode.commands.executeCommand("vscode.openFolder", folder, false); return; }
-  try { await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(vscode.Uri.joinPath(folder, metadata.primaryFile)), { preview: false }); }
-  catch (error) { logError("Failed to open example", error); await vscode.commands.executeCommand("vscode.openFolder", folder, false); }
-}
-export function createExamplesViewProvider(extensionPath: string): ExamplesViewProvider { return new ExamplesViewProvider(roots(extensionPath)); }
-
-export function registerExplorerCommands(context: vscode.ExtensionContext, _handles: LspClientHandles, examples: ExamplesViewProvider): void {
+export function registerExplorerCommands(context: vscode.ExtensionContext, _handles: LspClientHandles): void {
   context.subscriptions.push(
-    vscode.commands.registerCommand("spec42.examples.openWorkspace", async (arg: vscode.Uri | ExampleTreeItem) => { const folder = folderUri(arg); if (folder) await vscode.commands.executeCommand("vscode.openFolder", folder, false); }),
-    vscode.commands.registerCommand("spec42.examples.openPrimaryFile", openExample),
-    vscode.commands.registerCommand("spec42.examples.openRecommended", async () => { const base = roots(context.extensionPath)[0]; if (base) await openExample(vscode.Uri.joinPath(base, "timer")); }),
-    vscode.commands.registerCommand("spec42.examples.refresh", () => examples.refresh()),
-    vscode.workspace.onDidChangeWorkspaceFolders(() => examples.refresh()),
     vscode.commands.registerCommand("sysml.formatDocument", async () => { if (isSysmlDoc(vscode.window.activeTextEditor?.document)) await vscode.commands.executeCommand("editor.action.formatDocument"); }),
     vscode.commands.registerCommand("sysml.validateModel", async () => {
       const doc = vscode.window.activeTextEditor?.document;
@@ -54,5 +31,5 @@ export function registerExplorerCommands(context: vscode.ExtensionContext, _hand
       catch (error) { logError("showReferencesCount command failed", error); }
     })
   );
-  log("Editor and example commands registered");
+  log("Editor commands registered");
 }

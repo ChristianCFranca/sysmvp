@@ -77,6 +77,6 @@ Port compatibility checks apply when endpoints are ports:
 
 ## Running in CI
 
-For GitHub Actions, use the [Spec42 GitHub Action](GITHUB-ACTION.md) — it installs the release-matched CLI, forwards the check path, workspace root, report format, warning policy, baseline, and library configuration, and can upload SARIF to GitHub Code Scanning.
+In CI, install the release archive and run `spec42 check` with `--format sarif` to upload SARIF to GitHub Code Scanning.
 
 Keep one validation command authoritative for both local and CI use. A directory-level check is usually the right command for a multi-file model because it catches broken cross-file imports and relationships that an isolated file cannot resolve.

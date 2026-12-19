@@ -1,6 +1,6 @@
 # Examples
 
-Spec42 ships with five built-in example workspaces. Click any example in the **Examples** section of the Spec42 sidebar to open it.
+The five example workspaces live in the `examples/` submodule of the repository ([elan8/sysml-examples](https://github.com/elan8/sysml-examples)). The fork's extension does not bundle them: clone the submodule (`git submodule update --init examples`) and open a folder.
 
 ## timer ⭐ — Start here
 

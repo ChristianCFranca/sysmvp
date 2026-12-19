@@ -10,7 +10,6 @@ updates:
   - package-ecosystem: "cargo"
     directories:
       - "/"
-      - "/zed"
       - "/generator-plugins"
       - "/generator-tests/plugins"
     schedule:

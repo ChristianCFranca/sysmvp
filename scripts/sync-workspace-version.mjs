@@ -38,34 +38,9 @@ function updateVscodeManifest(relativePath, includeLockRoot) {
   return [filePath, generated];
 }
 
-function replaceRequired(relativePath, pattern, replacement) {
-  const filePath = path.join(repoRoot, relativePath);
-  const current = fs.readFileSync(filePath, "utf8");
-  if (!pattern.test(current)) {
-    throw new Error(`Could not locate the version field in ${relativePath}.`);
-  }
-  const generated = current.replace(pattern, replacement);
-  return [filePath, generated];
-}
-
 const outputs = [
   updateVscodeManifest("vscode/package.json", false),
   updateVscodeManifest("vscode/package-lock.json", true),
-  replaceRequired(
-    "zed/Cargo.toml",
-    /(\[package\]\s*\r?\nname\s*=\s*"spec42-zed"\s*\r?\nversion\s*=\s*")[^"]+"/,
-    `$1${workspaceVersion}"`
-  ),
-  replaceRequired(
-    "zed/extension.toml",
-    /(^version\s*=\s*")[^"]+"/m,
-    `$1${workspaceVersion}"`
-  ),
-  replaceRequired(
-    "zed/Cargo.lock",
-    /(\[\[package\]\]\s*\r?\nname\s*=\s*"spec42-zed"\s*\r?\nversion\s*=\s*")[^"]+"/,
-    `$1${workspaceVersion}"`
-  ),
 ];
 
 const stale = outputs.filter(([filePath, generated]) => {

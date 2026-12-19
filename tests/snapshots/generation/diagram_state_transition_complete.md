@@ -959,6 +959,9 @@ package StateExample {
       {
         "compartments": [],
         "conjugated": false,
+        "declarationPrefix": [
+          "ref"
+        ],
         "direction": null,
         "featureDirection": null,
         "metaclass": "StateUsage",

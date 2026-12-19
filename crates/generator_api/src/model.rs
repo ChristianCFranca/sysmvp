@@ -1624,6 +1624,7 @@ impl GeneratorModelView {
                 }.to_owned()),
                 assumed_constraint_text: element.assumed_constraint_text.as_deref().map(str::to_owned),
                 prefix_keyword: element.prefix_keyword.as_deref().map(str::to_owned),
+                declaration_prefix: element.declaration_prefix.iter().map(|keyword| (*keyword).to_owned()).collect(),
                 state_subaction: element.state_subaction.map(|kind| match kind {
                     sysml_query::resolved_slice::StateSubactionKind::Entry => "entry",
                     sysml_query::resolved_slice::StateSubactionKind::Do => "do",

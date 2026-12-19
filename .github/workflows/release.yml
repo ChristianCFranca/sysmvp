@@ -32,15 +32,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-          cache: npm
-          cache-dependency-path: docs-site/package-lock.json
-
-      - name: Validate release documentation
-        working-directory: docs-site
-        run: |
-          npm ci --ignore-scripts
-          npm test
-          npm run build
 
       - name: Install Rust
         run: rustup toolchain install && rustup target add wasm32-unknown-unknown
@@ -355,62 +346,10 @@ jobs:
           name: extension
           path: vscode/*.vsix
 
-  build-zed-extension:
-    name: Build Zed extension
-    runs-on: ubuntu-24.04
-    steps:
-      - name: Resolve tag and version
-        id: version
-        run: |
-          TAG="${{ github.event.inputs.tag || github.ref_name }}"
-          echo "tag=${TAG}" >> $GITHUB_OUTPUT
-          echo "version=${TAG#v}" >> $GITHUB_OUTPUT
-
-      - uses: actions/checkout@v6
-        with:
-          ref: ${{ steps.version.outputs.tag || github.ref }}
-
-      - name: Install Rust
-        run: rustup toolchain install && rustup target add wasm32-wasip2
-
-      - name: Cache cargo
-        uses: Swatinem/rust-cache@v2
-
-      - name: cargo check (zed extension)
-        run: cargo check --manifest-path zed/Cargo.toml --target wasm32-wasip2 --release
-
-      - name: Archive Zed extension sources
-        run: |
-          VERSION="${{ steps.version.outputs.version }}"
-          ARCHIVE="spec42-zed-${VERSION}.tar.gz"
-          tar czf "$ARCHIVE" \
-            zed/Cargo.toml \
-            zed/Cargo.lock \
-            zed/README.md \
-            zed/extension.toml \
-            zed/src \
-            zed/languages
-          echo "ARCHIVE_NAME=$ARCHIVE" >> $GITHUB_ENV
-
-      - name: Verify Zed extension bundle layout
-        run: |
-          tar -tzf "${{ env.ARCHIVE_NAME }}" > zed-bundle-contents.txt
-          grep -Fx "zed/extension.toml" zed-bundle-contents.txt
-          grep -Fx "zed/Cargo.toml" zed-bundle-contents.txt
-          grep -Fx "zed/src/lib.rs" zed-bundle-contents.txt
-          grep -Fx "zed/languages/sysml/config.toml" zed-bundle-contents.txt
-          grep -Fx "zed/languages/sysml/highlights.scm" zed-bundle-contents.txt
-
-      - name: Upload Zed extension artifact
-        uses: actions/upload-artifact@v6
-        with:
-          name: zed-extension
-          path: ${{ env.ARCHIVE_NAME }}
-
   create-release:
     name: Create GitHub Release
     runs-on: ubuntu-24.04
-    needs: [preflight, build-server, package-extension-with-server, build-zed-extension]
+    needs: [preflight, build-server, package-extension-with-server]
     permissions:
       contents: write
     outputs:
@@ -441,20 +380,12 @@ jobs:
           name: extension
           path: artifacts/extension
 
-      - name: Download Zed extension artifact
-        uses: actions/download-artifact@v7
-        with:
-          name: zed-extension
-          path: artifacts/zed-extension
-
       - name: List release assets
         run: |
           echo "Server binaries:"
           find artifacts/server -type f
           echo "Extension:"
           find artifacts/extension -type f
-          echo "Zed extension:"
-          find artifacts/zed-extension -type f
 
       - name: Generate SHA256 checksums
         run: |
@@ -486,24 +417,19 @@ jobs:
 
           ## Installation
 
-          - VS Code: install the attached .vsix, or install **Spec42 – SysML v2 Editor & Diagrams** from the Visual Studio Marketplace.
+          - VS Code: install the attached .vsix (Extensions view, **...** menu, **Install from VSIX...**).
           - CLI: download the platform archive for your OS and put \`spec42\` on your PATH.
-          - GitHub Action: use \`elan8/spec42@${TAG}\` in workflows to install this release and run \`spec42 check\`.
-          - Zed: download and extract the attached spec42-zed bundle, then use **Install Dev Extension** and select the extracted \`zed\` directory.
 
           ## Included Artifacts
 
           - Platform archives include \`spec42\`; \`spec42 diagram\` renders diagram views natively.
           - The VS Code .vsix includes the matching language server binary.
-          - The Zed extension can download the matching server binary automatically when no configured or PATH-installed \`spec42\` binary is found.
           - \`SHA256SUMS.txt\` contains checksums for all attached artifacts.
 
           ## Documentation
 
-          - [User guide for ${TAG}](https://elan8.github.io/spec42/${TAG}/index.html)
-          - [Getting started](https://elan8.github.io/spec42/${TAG}/getting-started.html)
-          - [GitHub Actions](https://elan8.github.io/spec42/${TAG}/github-action.html)
-          - [Troubleshooting](https://elan8.github.io/spec42/${TAG}/troubleshooting.html)
+          - [README](https://github.com/ChristianCFranca/spec42/blob/${TAG}/README.md)
+          - [What the fork changes](https://github.com/ChristianCFranca/spec42/blob/${TAG}/FORK.md)
           EOF
           } > RELEASE_NOTES.txt
 
@@ -512,5 +438,4 @@ jobs:
             --notes-file RELEASE_NOTES.txt \
             artifacts/server/*/* \
             artifacts/extension/*.vsix \
-            artifacts/zed-extension/* \
             SHA256SUMS.txt

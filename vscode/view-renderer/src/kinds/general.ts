@@ -28,7 +28,7 @@
 //
 // Everything here is read from typed product facts: exposed roots, ownership, compartments,
 // notation roles, membership edges and relationship edges. Nothing is inferred from names.
-import { MEMBERSHIP_EDGE_KINDS, draftNode, edgeElementNodes, edgeId, memberLine, nodeId, withoutBoxesDrawnAsEdges } from "../generic.ts";
+import { MEMBERSHIP_EDGE_KINDS, draftNode, edgeElementNodes, edgeId, isPrefixAnnotation, memberLine, nodeId, prefixKeywords, withoutBoxesDrawnAsEdges } from "../generic.ts";
 import type { Point } from "../geometry.ts";
 import type { ProductEdge, ProductNode } from "../input.ts";
 import type { BuildContext, EdgeNotation, EdgePainter, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
@@ -170,7 +170,7 @@ export function generalContent(context: BuildContext): SceneContent {
   // Pass 2: scene nodes.
   const emit = (item: Planned): SceneNode => {
     const node = nodes[item.index];
-    const draft = draftNode(node, item.index);
+    const draft = draftNode(node, item.index, prefixKeywords(context.projection, item.index));
     const hideInherited = generalDrawn(item.index);
     draft.header = draft.header.map((line, position) =>
       position === draft.header.length - 1 ? [...line, ...relationshipRuns(item.index, "type", true)] : line,
@@ -179,11 +179,11 @@ export function generalContent(context: BuildContext): SceneContent {
     draft.compartments = node.compartments
       .filter((compartment) => !(hideInherited && compartment.provenance === "inherited"))
       .map((compartment): SceneCompartment => {
-        const members = compartment.members.filter((member) => listed(member) && !drawn.has(member));
+        const members = compartment.members.filter((member) => listed(member) && !drawn.has(member) && !isPrefixAnnotation(nodes[member]));
         const inherited = compartment.provenance === "inherited";
         return {
           title: compartmentTitle(node, compartment.kind, members),
-          lines: members.map((member) => [...memberLine(nodes[member], inherited), ...relationshipRuns(member, "memberType", false)]),
+          lines: members.map((member) => [...memberLine(nodes[member], inherited, prefixKeywords(context.projection, member)), ...relationshipRuns(member, "memberType", false)]),
         };
       })
       .filter((compartment) => compartment.lines.length > 0);

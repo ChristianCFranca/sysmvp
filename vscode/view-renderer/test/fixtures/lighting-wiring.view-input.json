@@ -1,0 +1,737 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     25,
+     13,
+     25,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     24,
+     25,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     30,
+     28,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     41,
+     28,
+     50
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     71,
+     12,
+     71,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     72,
+     17,
+     72,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     13,
+     73,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     22,
+     73,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     74,
+     13,
+     74,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     74,
+     21,
+     74,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     75,
+     8,
+     75,
+     49
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     75,
+     16,
+     75,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     75,
+     35,
+     75,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     78,
+     9,
+     78,
+     15
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::PowerGrid"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::PowerGrid::powerOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::PowerPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::RunwayLights"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::RunwayLights::powerIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::Wiring"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::Wiring::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::Wiring::Fuse"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::Wiring::lamps"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::Wiring::supply"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::wiring"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 10,
+    "ownerQualifiedName": "Lighting::Wiring",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "connection",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "typing",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "typing",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "typing",
+    "ordinal": 7
+   }
+  ],
+  "selectedView": {
+   "reference": 10,
+   "kind": "interconnection-view",
+   "name": "wiring",
+   "source": 13
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "interconnection-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 5,
+     "presentationKey": "p:989998d7dec34672606ff04b8ebf90754de1f222555879c8a13e70578ba1a598",
+     "metaclass": "Package",
+     "notationRole": "namespace",
+     "name": "Wiring",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 4,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "direct",
+       "members": [
+        2,
+        4
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:9cb23564e7da3f4a9fdb1d5768616d4b090e6f7c8bc601f8cda4e42a0b21436d",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:78aedda35072977ea0e05975b131dd27a6a25f03b09ca1f33d7bfbaf4b42b5b7",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "lamps",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 3,
+        "label": "RunwayLights"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 8,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        3
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:c385401a6fed945b691d269959ad1bddfe7cc2a979acd905319605cc6152967a",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "powerIn",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 2,
+        "label": "PowerPort"
+       }
+      ]
+     },
+     "owner": 2,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": true,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:24f96120c05c370671ccb1f844b3ade15807dc4ded9c42c4a3f023141b486ae1",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "supply",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "PowerGrid"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:d94a241a67f1edfb99d3dbafe226bdb2d1f3688928afc6a85c70628718aa9d8d",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "powerOut",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 2,
+        "label": "PowerPort"
+       }
+      ]
+     },
+     "owner": 4,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:e8d243c37f78ee55c466dffec96569aa42fc3470a2ad1196b92d126f20d840f8",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "Fuse",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 22,
+     "source": 2,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 14,
+     "source": 3,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 2
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 24,
+     "source": 4,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 13,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 2
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 19,
+     "source": 1,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 20,
+     "source": 1,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 12
+    }
+   ],
+   "edges": [
+    {
+     "reference": 16,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 21,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 17,
+     "source": 0,
+     "target": 4,
+     "origin": 4,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 23,
+     "source": 4,
+     "target": 5,
+     "origin": 5,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 18,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 12,
+     "source": 5,
+     "target": 3,
+     "origin": 1,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 15,
+     "source": 0,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
+    }
+   ],
+   "metadata": {
+    "parts": [
+     2,
+     4,
+     6
+    ],
+    "ports": [
+     3,
+     5
+    ],
+    "connectors": [
+     1
+    ],
+    "portFamilies": [
+     {
+      "general": [
+       {
+        "reference": 2,
+        "label": "PowerPort"
+       }
+      ],
+      "types": [
+       {
+        "reference": 2,
+        "label": "PowerPort"
+       }
+      ],
+      "connectors": [
+       1
+      ]
+     }
+    ]
+   },
+   "scene": {
+    "kind": "interconnection"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "wiring",
+   "shortName": null,
+   "qualifiedName": "Lighting::wiring",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+    "range": [
+     78,
+     9,
+     78,
+     15
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "InterconnectionView",
+    "shortName": "iv",
+    "qualifiedName": "StandardViewDefinitions::InterconnectionView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      23,
+      18,
+      23,
+      37
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Wiring",
+      "shortName": null,
+      "qualifiedName": "Lighting::Wiring",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+       "range": [
+        71,
+        12,
+        71,
+        18
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

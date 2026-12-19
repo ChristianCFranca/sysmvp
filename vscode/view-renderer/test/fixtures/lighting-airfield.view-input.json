@@ -1,0 +1,2703 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     16,
+     17,
+     16,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     16,
+     28,
+     16,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     13,
+     17,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     24,
+     17,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     13,
+     18,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     24,
+     18,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     13,
+     19,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     23,
+     19,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     42,
+     23,
+     50
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     53,
+     23,
+     62
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     13,
+     25,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     24,
+     25,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     30,
+     28,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     41,
+     28,
+     50
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     12,
+     31,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     24,
+     31,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     12,
+     32,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     24,
+     32,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     8,
+     33,
+     69
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     16,
+     33,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     35,
+     33,
+     50
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     54,
+     33,
+     68
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     36,
+     13,
+     36,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     13,
+     37,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     26,
+     37,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     13,
+     38,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     21,
+     38,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     39,
+     13,
+     39,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     39,
+     22,
+     39,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     13,
+     40,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     20,
+     40,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     13,
+     41,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     26,
+     41,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     17,
+     42,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     25,
+     42,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     8,
+     44,
+     53
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     16,
+     44,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     34,
+     44,
+     52
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     8,
+     45,
+     79
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     16,
+     45,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     28,
+     45,
+     49
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     53,
+     45,
+     78
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     18,
+     47,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     29,
+     47,
+     46
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     55,
+     47,
+     64
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     69,
+     47,
+     82
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     86,
+     47,
+     94
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     99,
+     47,
+     117
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     48,
+     18,
+     48,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     48,
+     31,
+     48,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     48,
+     57,
+     48,
+     76
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     48,
+     80,
+     48,
+     98
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
+     24,
+     50,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
+     36,
+     50,
+     49
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
+     55,
+     50,
+     79
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
+     83,
+     50,
+     103
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     79,
+     9,
+     79,
+     17
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AircraftRadio"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AircraftRadio::clickOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::backupFeed"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::backupGrid"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::controller"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::grid"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::lampFeed"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::lights"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::mainFeed"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::mainFeed::entryPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::mainFeed::exitPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::pilot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::AirfieldLightingContext::radio"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::ClickPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::ClickPort::clicks"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::Clicks"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::ElectricInterface"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::ElectricInterface::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::ElectricInterface::entryPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::ElectricInterface::exitPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::ElectricPower"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::LightingController"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::LightingController::clickIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::LightingController::lampOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::LightingController::operator"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::LightingController::powerIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::Pilot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::PowerGrid"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::PowerGrid::powerOut"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::PowerPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::PowerPort::power"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::RunwayLights"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::RunwayLights::powerIn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Lighting::airfield"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 35,
+    "ownerQualifiedName": "Lighting::AirfieldLightingContext",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 38,
+    "ownerQualifiedName": "Lighting::AirfieldLightingContext",
+    "metaclass": "FlowUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 18,
+    "ownerQualifiedName": "Lighting::ElectricInterface",
+    "metaclass": "FlowUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "connection",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "flow",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "typing",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 30
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "flowSource",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "flowTarget",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 38
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "memberAccessOperand",
+    "ordinal": 39
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 97
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 98
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 26
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 29
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "typing",
+    "ordinal": 99
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 44
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "typing",
+    "ordinal": 52
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 122
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "flowSource",
+    "ordinal": 123
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "flowTarget",
+    "ordinal": 124
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "typing",
+    "ordinal": 29
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 23
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "typing",
+    "ordinal": 73
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "referenceSubsetting",
+    "ordinal": 94
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "referenceSubsetting",
+    "ordinal": 89
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "typing",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "typing",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 78
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 104
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowSource",
+    "ordinal": 79
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowSource",
+    "ordinal": 105
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowTarget",
+    "ordinal": 80
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowTarget",
+    "ordinal": 106
+   },
+   {
+    "kind": "relationship",
+    "source": 20,
+    "relationshipKind": "typing",
+    "ordinal": 118
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "typing",
+    "ordinal": 113
+   },
+   {
+    "kind": "relationship",
+    "source": 24,
+    "relationshipKind": "typing",
+    "ordinal": 56
+   },
+   {
+    "kind": "relationship",
+    "source": 25,
+    "relationshipKind": "flow",
+    "ordinal": 31
+   },
+   {
+    "kind": "relationship",
+    "source": 25,
+    "relationshipKind": "typing",
+    "ordinal": 61
+   },
+   {
+    "kind": "relationship",
+    "source": 26,
+    "relationshipKind": "typing",
+    "ordinal": 70
+   },
+   {
+    "kind": "relationship",
+    "source": 27,
+    "relationshipKind": "typing",
+    "ordinal": 65
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "connection",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "connection",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "flow",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "flow",
+    "ordinal": 27
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "typing",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "typing",
+    "ordinal": 48
+   },
+   {
+    "kind": "relationship",
+    "source": 34,
+    "relationshipKind": "typing",
+    "ordinal": 33
+   }
+  ],
+  "selectedView": {
+   "reference": 35,
+   "kind": "interconnection-view",
+   "name": "airfield",
+   "source": 56
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "interconnection-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 2,
+     "presentationKey": "p:1d2fc11030c2be1a6349a725633cb53f3a62312910c437e7275bf6e72a03ac41",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "AirfieldLightingContext",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 22,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "direct",
+       "members": [
+        4,
+        6,
+        11,
+        13,
+        14,
+        16
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "direct",
+       "members": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "kind": "interfaces",
+       "provenance": "direct",
+       "members": [
+        18,
+        22
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 36,
+     "presentationKey": "p:1a35ff831eb8eb68174165f907f8d3e6d6d60ec382590f35c9f2a2cf26b5445d",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 35,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:52cc7c2fde38949fa6217bbbe5def8a01f80e6e1c0716986caa78b610e475ec8",
+     "metaclass": "SuccessionFlowUsage",
+     "notationRole": "usage",
+     "name": "lampFeed",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 52,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 37,
+     "presentationKey": "p:7fde966c3c9ee9c9dd113cf285dee9ba52fee64c44721f9c5f99ad051679d360",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 38,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:474fec8e38a957e720bcfb0cc6a6e9794804f803fe828e6567e46918955dc3c7",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "backupGrid",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 29,
+        "label": "PowerGrid"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 31,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 30,
+     "presentationKey": "p:d64721da19ace0fa58a1628466aa5d6d6cd3917b825ace3a08872196a76c3daa",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "powerOut",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 31,
+        "label": "PowerPort"
+       }
+      ]
+     },
+     "owner": 4,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:352184379ed7d7201d92c74be9d1291fcb2e12619719796e03a5901c556eb574",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "controller",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 23,
+        "label": "LightingController"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 23,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "inherited",
+       "members": [
+        7
+       ]
+      },
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        8,
+        9,
+        10
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 26,
+     "presentationKey": "p:5bfe2fd80a299bdb8e7945df33aae311d04d1c35f68c6ebab8ea0334cf299f59",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "operator",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 28,
+        "label": "Pilot"
+       }
+      ]
+     },
+     "owner": 6,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 24,
+     "presentationKey": "p:2ef574e5b79a27d9416d5d40db3e25fe042bca8108f297d06623e7b5e367a1cc",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "clickIn",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 15,
+        "label": "ClickPort"
+       }
+      ]
+     },
+     "owner": 6,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": true,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 25,
+     "presentationKey": "p:1a29c9b1ab81cb2a3eb20135b05ba29610a1c6eee842224742df500d24c4e9f0",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "lampOut",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 31,
+        "label": "PowerPort"
+       }
+      ]
+     },
+     "owner": 6,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 27,
+     "presentationKey": "p:2589ae94a88f211892dc7cfceac6a4de1b0922f68f118162f5a4c02bb748ee11",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "powerIn",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 31,
+        "label": "PowerPort"
+       }
+      ]
+     },
+     "owner": 6,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": true,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:6e384bb7e37f6f69cccc7e811d8480e2bb91e857535d495c56df6c9e578603ee",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "grid",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 29,
+        "label": "PowerGrid"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 29,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        12
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 30,
+     "presentationKey": "p:da267df296598042c8bb6947797b061bd1b276f4066e51d3003313ad47988add",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "powerOut",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 31,
+        "label": "PowerPort"
+       }
+      ]
+     },
+     "owner": 11,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:35eb76f8b385df8294bc60ff9fdefe66de4cb5161a29179984bb28c36de6bc69",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pilot",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 28,
+        "label": "Pilot"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 33,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:740178bd0acff8ba518eada29117a32fab41a7cae804550e4a8ed149320f4c52",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "radio",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "AircraftRadio"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 25,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        15
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:5d88da4be6e251b1c8085a41aeff265334d5f41f08603dae3e66634cb5d8c7fd",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "clickOut",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 15,
+        "label": "ClickPort"
+       }
+      ]
+     },
+     "owner": 14,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:b89c07c28f5c6b63496599c0abf54bb2518af6c3704cfe7f1700f353acb991a3",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "lights",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 33,
+        "label": "RunwayLights"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 27,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        17
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 34,
+     "presentationKey": "p:c0bc774393bd816e81270f11507ca0e3e88d56a5a2602322a23ceb105490c44f",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "powerIn",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 31,
+        "label": "PowerPort"
+       }
+      ]
+     },
+     "owner": 16,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": true,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:e884169183114748372f12a376aa42b8c2e14aef84d69e585e5dd0632489e4ae",
+     "metaclass": "InterfaceUsage",
+     "notationRole": "usage",
+     "name": "backupFeed",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 18,
+        "label": "ElectricInterface"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 48,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        20,
+        21
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "inherited",
+       "members": [
+        19
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 38,
+     "presentationKey": "p:c23b7e227b45a3ec811c1734a9462aec568d1e19533f9190eeca60aad0fd0311",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 18,
+     "source": 18,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 21,
+     "presentationKey": "p:0f98530dea3b44aeeb094111867822fc3bdfd2c9cc6b6fce11e005feeabee6d6",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "exitPort",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 31,
+        "label": "PowerPort"
+       }
+      ]
+     },
+     "owner": 18,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": true,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 20,
+     "presentationKey": "p:9f69e79d23327843f9cb7894c97b2cbebd723e70a52be915f939d7f0be2dd766",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "entryPort",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 31,
+        "label": "PowerPort"
+       }
+      ]
+     },
+     "owner": 18,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:8f100db5284e70c240dd7c0da9564838836c3ad1ff6f131ab6bded0bb575ff8f",
+     "metaclass": "InterfaceUsage",
+     "notationRole": "usage",
+     "name": "mainFeed",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 18,
+        "label": "ElectricInterface"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 42,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "direct",
+       "members": [
+        24,
+        25
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "inherited",
+       "members": [
+        23
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 38,
+     "presentationKey": "p:63380e8dcbfb498121e95dd7c6a2e30916d173d744fd1223e4f13124d79215b4",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 22,
+     "source": 18,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:8983da9127f406c5b6dafd207ea7c7e967d87aa87a73c829e71d67d666b27205",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "exitPort",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 22,
+     "source": 46,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:f9d1762b6d2eb2e35be5fc167e8a1ce6b6e694e587815ce28b1135f44768a970",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "entryPort",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 22,
+     "source": 44,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 53,
+     "source": 3,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 17
+     },
+     "provenance": "authored",
+     "navigation": 39
+    },
+    {
+     "reference": 54,
+     "source": 3,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 16
+     },
+     "provenance": "authored",
+     "navigation": 40
+    },
+    {
+     "reference": 55,
+     "source": 3,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 16
+     },
+     "provenance": "authored",
+     "navigation": 41
+    },
+    {
+     "reference": 72,
+     "source": 11,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 29
+     },
+     "provenance": "authored",
+     "navigation": 30
+    },
+    {
+     "reference": 104,
+     "source": 12,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 84,
+     "source": 13,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 28
+     },
+     "provenance": "authored",
+     "navigation": 34
+    },
+    {
+     "reference": 86,
+     "source": 14,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 41,
+     "source": 15,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 77,
+     "source": 16,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 33
+     },
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 106,
+     "source": 17,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 56,
+     "source": 1,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 15
+     },
+     "provenance": "authored",
+     "navigation": 36
+    },
+    {
+     "reference": 57,
+     "source": 1,
+     "kind": "memberAccessOperand",
+     "target": {
+      "status": "resolved",
+      "node": 8
+     },
+     "provenance": "authored",
+     "navigation": 37
+    },
+    {
+     "reference": 65,
+     "source": 4,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 29
+     },
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 105,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 70,
+     "source": 6,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 23
+     },
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 95,
+     "source": 8,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 97,
+     "source": 9,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 99,
+     "source": 10,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 98,
+     "source": 7,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 28
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 81,
+     "source": 22,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 18
+     },
+     "provenance": "authored",
+     "navigation": 43
+    },
+    {
+     "reference": 87,
+     "source": 23,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 22
+     },
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 89,
+     "source": 23,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 32
+     },
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 91,
+     "source": 23,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 32
+     },
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 83,
+     "source": 24,
+     "kind": "referenceSubsetting",
+     "target": {
+      "status": "resolved",
+      "node": 10
+     },
+     "provenance": "authored",
+     "navigation": 47
+    },
+    {
+     "reference": 82,
+     "source": 25,
+     "kind": "referenceSubsetting",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 45
+    },
+    {
+     "reference": 58,
+     "source": 18,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 50
+    },
+    {
+     "reference": 59,
+     "source": 18,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "node": 10
+     },
+     "provenance": "authored",
+     "navigation": 51
+    },
+    {
+     "reference": 63,
+     "source": 18,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 18
+     },
+     "provenance": "authored",
+     "navigation": 49
+    },
+    {
+     "reference": 88,
+     "source": 19,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 22
+     },
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 90,
+     "source": 19,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 32
+     },
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 92,
+     "source": 19,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 32
+     },
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 94,
+     "source": 20,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 93,
+     "source": 21,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 73,
+     "source": 2,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 22
+     },
+     "provenance": "authored",
+     "navigation": 53
+    },
+    {
+     "reference": 74,
+     "source": 2,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 32
+     },
+     "provenance": "authored",
+     "navigation": 54
+    },
+    {
+     "reference": 75,
+     "source": 2,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 32
+     },
+     "provenance": "authored",
+     "navigation": 55
+    }
+   ],
+   "edges": [
+    {
+     "reference": 42,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 38
+    },
+    {
+     "reference": 40,
+     "source": 15,
+     "target": 8,
+     "origin": 3,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 39
+    },
+    {
+     "reference": 43,
+     "source": 0,
+     "target": 11,
+     "origin": 11,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 71,
+     "source": 11,
+     "target": 12,
+     "origin": 12,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 12
+    },
+    {
+     "reference": 52,
+     "source": 0,
+     "target": 13,
+     "origin": 13,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 33
+    },
+    {
+     "reference": 44,
+     "source": 0,
+     "target": 14,
+     "origin": 14,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 85,
+     "source": 14,
+     "target": 15,
+     "origin": 15,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 8
+    },
+    {
+     "reference": 45,
+     "source": 0,
+     "target": 16,
+     "origin": 16,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 76,
+     "source": 16,
+     "target": 17,
+     "origin": 17,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 10
+    },
+    {
+     "reference": 46,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 35
+    },
+    {
+     "reference": 39,
+     "source": 15,
+     "target": 8,
+     "origin": 1,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 36
+    },
+    {
+     "reference": 47,
+     "source": 0,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 31
+    },
+    {
+     "reference": 64,
+     "source": 4,
+     "target": 5,
+     "origin": 5,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 12
+    },
+    {
+     "reference": 48,
+     "source": 0,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 66,
+     "source": 6,
+     "target": 8,
+     "origin": 8,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 4
+    },
+    {
+     "reference": 67,
+     "source": 6,
+     "target": 9,
+     "origin": 9,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 6
+    },
+    {
+     "reference": 68,
+     "source": 6,
+     "target": 10,
+     "origin": 10,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 69,
+     "source": 6,
+     "target": 7,
+     "origin": 7,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 49,
+     "source": 0,
+     "target": 22,
+     "origin": 22,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 42
+    },
+    {
+     "reference": 100,
+     "source": 12,
+     "target": 10,
+     "origin": 22,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 45
+    },
+    {
+     "reference": 78,
+     "source": 22,
+     "target": 23,
+     "origin": 23,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 18
+    },
+    {
+     "reference": 102,
+     "source": 12,
+     "target": 10,
+     "origin": 23,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 19
+    },
+    {
+     "reference": 79,
+     "source": 22,
+     "target": 24,
+     "origin": 24,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 46
+    },
+    {
+     "reference": 80,
+     "source": 22,
+     "target": 25,
+     "origin": 25,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 44
+    },
+    {
+     "reference": 50,
+     "source": 0,
+     "target": 18,
+     "origin": 18,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 48
+    },
+    {
+     "reference": 101,
+     "source": 5,
+     "target": 10,
+     "origin": 18,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 50
+    },
+    {
+     "reference": 60,
+     "source": 18,
+     "target": 19,
+     "origin": 19,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 18
+    },
+    {
+     "reference": 103,
+     "source": 5,
+     "target": 10,
+     "origin": 19,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 19
+    },
+    {
+     "reference": 61,
+     "source": 18,
+     "target": 20,
+     "origin": 20,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 16
+    },
+    {
+     "reference": 62,
+     "source": 18,
+     "target": 21,
+     "origin": 21,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 14
+    },
+    {
+     "reference": 51,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 52
+    },
+    {
+     "reference": 96,
+     "source": 9,
+     "target": 17,
+     "origin": 2,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 53
+    }
+   ],
+   "metadata": {
+    "parts": [
+     0,
+     4,
+     6,
+     7,
+     11,
+     13,
+     14,
+     16
+    ],
+    "ports": [
+     5,
+     8,
+     9,
+     10,
+     12,
+     15,
+     17,
+     20,
+     21,
+     24,
+     25
+    ],
+    "connectors": [
+     1
+    ],
+    "portFamilies": [
+     {
+      "general": [
+       {
+        "reference": 15,
+        "label": "ClickPort"
+       }
+      ],
+      "types": [
+       {
+        "reference": 15,
+        "label": "ClickPort"
+       }
+      ],
+      "connectors": [
+       1
+      ]
+     },
+     {
+      "general": [
+       {
+        "reference": 31,
+        "label": "PowerPort"
+       }
+      ],
+      "types": [
+       {
+        "reference": 31,
+        "label": "PowerPort"
+       }
+      ],
+      "connectors": [
+       18,
+       22
+      ]
+     }
+    ]
+   },
+   "scene": {
+    "kind": "interconnection"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "airfield",
+   "shortName": null,
+   "qualifiedName": "Lighting::airfield",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+    "range": [
+     79,
+     9,
+     79,
+     17
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "InterconnectionView",
+    "shortName": "iv",
+    "qualifiedName": "StandardViewDefinitions::InterconnectionView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      23,
+      18,
+      23,
+      37
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "AirfieldLightingContext",
+      "shortName": null,
+      "qualifiedName": "Lighting::AirfieldLightingContext",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+       "range": [
+        36,
+        13,
+        36,
+        36
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

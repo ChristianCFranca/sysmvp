@@ -9,8 +9,8 @@ This page is generated from Spec42 product configuration so the docs stay aligne
 | | |
 | --- | --- |
 | Extension version | `0.65.1` |
-| Marketplace | [Spec42 – SysML v2 Editor & Diagrams](https://marketplace.visualstudio.com/items?itemName=Elan8.spec42) |
-| Source | [elan8/spec42](https://github.com/elan8/spec42) |
+| Releases | [ChristianCFranca/spec42](https://github.com/ChristianCFranca/spec42/releases) (no Marketplace build) |
+| Source | [ChristianCFranca/spec42](https://github.com/ChristianCFranca/spec42), a fork of [elan8/spec42](https://github.com/elan8/spec42) |
 
 ## Bundled libraries
 

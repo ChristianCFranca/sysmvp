@@ -47,8 +47,8 @@ Base: `upstream/main` 94f1738 (v0.65.1, 2026-12-14).
    tempo, e cada push de PR dispara 17):
    - `CI` e `Conformance` têm `concurrency`: um push novo num PR cancela a execução anterior do
      mesmo PR. Execuções em `main`, agendadas e manuais nunca são canceladas.
-   - o job `Zed extension build` saiu do `ci.yml` (o fork é só para VS Code). O `release.yml`
-     ainda empacota a extensão Zed; tirar de lá também se o fork passar a publicar releases.
+   - o job `Zed extension build` saiu do `ci.yml` (o fork é só para VS Code); a extensão Zed
+     inteira saiu depois (veja "Removido de propósito").
    No sync com o upstream, manter as duas mudanças.
 6. `vendor/sysml-v2-parser`: o parser vendorizado, com as correções do fork (seção
    "Parser vendorizado" abaixo).
@@ -78,6 +78,30 @@ Arquivos do upstream tocados pela vendorização do parser: `Cargo.toml` (depend
 `crates/source_identity/tests/parser_authority.rs`, `scripts/generate-textual-syntax-inventory.mjs`
 e `scripts/minici.sh` (testes do parser na suíte `tests-workspace`) e `.github/workflows/ci.yml`
 (baixa a BNF da release OMG que esses testes leem).
+
+## Removido de propósito
+
+Partes do upstream que o fork apagou. No sync, um conflito "deleted by us" num destes caminhos se
+resolve sempre com `git rm <caminho>`; se o upstream mexer em algo que os usa (por exemplo
+`release.yml`, `extension.ts` ou `package.json`), mantenha a remoção e leve só o resto da mudança.
+
+| Caminho | Por quê |
+|---|---|
+| `zed/` e o job `build-zed-extension` do `release.yml` | o fork é só para VS Code |
+| `docs-site/` e `.github/workflows/docs.yml` | o site do upstream; no fork o deploy falhava (GitHub Pages desligado) |
+| `action.yml`, `.github/workflows/action-smoke.yml`, `docs/user/GITHUB-ACTION.md` | a Action baixa o binário do upstream, não o do fork |
+| `vscode/src/elan8Tools/`, comandos `spec42.doc42.*` e `spec42.elan8Tools.*`, `pdfjs-dist`, `media/doc42-preview.mjs`, `scripts/stage-pdf-preview.js` | Doc42/ModelApps, produto pago da Elan8 com token da conta deles |
+| `vscode/src/examples/`, comandos `spec42.examples.*`, `scripts/stage-package-content.js` | painel Examples; o VSIX não leva mais `examples/` (o submódulo fica: testes e fixtures leem) |
+| `config/robot-vacuum-cleaner.json`, `scripts/fetch-robot-vacuum-cleaner.sh`, `robot_vacuum_*.rs` | teste local de um repositório vitrine da Elan8 |
+| `scripts/setup-macos-vscode-qa.sh`, `scripts/update-content-submodules.ps1` | Mac e atualização dos exemplos do upstream |
+| `.cursor/`, `vscode/tests/output/`, `vscode/testFixture/graph_general_view_dump.json` | arquivos que nada lia |
+
+Também são do fork, e o sync deve manter: `README.md`, `vscode/README.md` e as imagens em
+`vscode/media/marketplace/`, a identidade `ChristianCFranca.spec42-fork` no `vscode/package.json`
+(e no `smoke-vsix-activation.js`), a linha do fork no `LICENSE` e as seções do fork no
+`THIRD_PARTY_NOTICES.md`. `config/omg-corpus-baseline.json` (verificado pelo Nightly) registra os
+diagnósticos do fork: depois de um sync, regenere com
+`node scripts/omg-corpus-baseline.mjs config/omg-corpus-baseline.json <diagnostics.json> --record`.
 
 ## Parser vendorizado
 

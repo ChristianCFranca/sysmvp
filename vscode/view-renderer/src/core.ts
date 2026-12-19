@@ -1,6 +1,6 @@
 // The core module: the shapes, ports, edge styles and edge notations every view shares, and the
 // generic drawing for view kinds no module claims yet.
-import { genericContent } from "./generic.ts";
+import { drawnEdgeKind, genericContent } from "./generic.ts";
 import type { EdgeNotation, RendererModule, ViewKindModule } from "./registry.ts";
 import { run } from "./scene.ts";
 import { CORE_SHAPES } from "./paint/shapes.ts";
@@ -11,7 +11,7 @@ import type { ViewKind } from "./input.ts";
 const EDGE_STYLES: Record<string, string> = {
   connector: "connection",
   flow: "flow",
-  successionFlow: "flow",
+  successionFlow: "succession-flow",
   succession: "succession",
   transition: "transition",
   "initial-state": "transition",
@@ -33,8 +33,8 @@ const DEPENDENCY_KEYWORDS: Record<string, string> = {
 const coreEdges: EdgeNotation = {
   id: "core.edges",
   appliesTo: () => true,
-  decorate(draft, edge) {
-    const style = EDGE_STYLES[edge.kind];
+  decorate(draft, edge, _index, context) {
+    const style = EDGE_STYLES[drawnEdgeKind(edge, context.projection.nodes)];
     if (style === "binding") return { ...draft, style, labels: [{ line: [run("=", "edgeLabel")] }] };
     if (style) return { ...draft, style };
     if (edge.kind in DEPENDENCY_KEYWORDS) {

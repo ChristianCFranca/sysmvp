@@ -16,7 +16,9 @@
 // Every fact comes from the product: `shortName`, `documentation`, `requirementConstraintKind`,
 // `requiredConstraintText` / `assumedConstraintText`, `prefixKeyword` and the `frames`
 // compartment. Nothing here reads a name to decide what an element is.
-import { edgeElementNodes, keywordOf, memberLine, nameLine, typeLabels } from "../generic.ts";
+import { childrenOf, edgeElementNodes, keywordLine, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels } from "../generic.ts";
+
+export { keywordLine, prefixKeywords };
 import type { ProductNode, Projection } from "../input.ts";
 import type { BuildContext, EdgeNotation, ElementNotation, MeasureContext, RendererModule, ShapePainter } from "../registry.ts";
 import { run, type SceneCompartment, type SceneNode, type TextLine, type TextRun } from "../scene.ts";
@@ -43,35 +45,6 @@ const SHAPES: Record<string, string> = {
 const LEADING = ["doc", "subject", "actors", "stakeholders", "frames", "require constraints", "assume constraints", "constraints"];
 /** Compartments drawn last, in this order. */
 const TRAILING = ["metadata", "members"];
-
-const childrenCache = new WeakMap<Projection, Map<number, number[]>>();
-
-function childrenOf(projection: Projection, index: number): number[] {
-  let children = childrenCache.get(projection);
-  if (!children) {
-    children = new Map();
-    projection.nodes.forEach((node, child) => {
-      if (node.owner === null) return;
-      const list = children!.get(node.owner) ?? [];
-      list.push(child);
-      children!.set(node.owner, list);
-    });
-    childrenCache.set(projection, children);
-  }
-  return children.get(index) ?? [];
-}
-
-/** The prefix metadata keywords (`#sysReq`) an element was declared with, in authored order. */
-export function prefixKeywords(projection: Projection, index: number): string[] {
-  return childrenOf(projection, index)
-    .map((child) => projection.nodes[child].prefixKeyword)
-    .filter((keyword): keyword is string => typeof keyword === "string");
-}
-
-/** `«#sysReq requirement»`: the name compartment's keyword line. */
-export function keywordLine(node: ProductNode, keywords: readonly string[]): TextLine {
-  return [run(`«${[...keywords.map((keyword) => `#${keyword}`), keywordOf(node.metaclass)].join(" ")}»`, "keyword")];
-}
 
 /** `<SYS-01> windSpeedRange : Type`: the name line, with the short name first when declared. */
 export function idNameLine(node: ProductNode): TextLine {
@@ -143,7 +116,7 @@ export function requirementCompartments(draft: SceneNode, node: ProductNode, con
       if (member.metaclass === "Documentation" || member.prefixKeyword !== undefined) continue;
       if (compartment.kind === "constraints") add(constraintTitle(member), constraintLine(member, inherited));
       else if (compartment.kind === "metadata") add("metadata", metadataLine(member, inherited));
-      else add(compartment.kind, memberLine(member, inherited));
+      else add(compartment.kind, memberLine(member, inherited, prefixKeywords(context.projection, index)));
     }
   }
   const middle = [...byTitle.keys()].filter((title) => !LEADING.includes(title) && !TRAILING.includes(title));

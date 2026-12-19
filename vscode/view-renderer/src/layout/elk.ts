@@ -46,11 +46,12 @@ export function defaultLayoutOptions(context: MeasureContext): LayoutOptions {
   };
 }
 
-function labelSize(line: TextLine, context: MeasureContext): { width: number; height: number } {
+function labelSize(line: TextLine, context: MeasureContext, below: readonly TextLine[] = []): { width: number; height: number } {
   const s = context.tokens.space;
+  const lines = [line, ...below];
   return {
-    width: Math.ceil(context.measure.lineWidth(line) + 2 * s.edgeLabelPadX),
-    height: Math.ceil(context.measure.lineHeightOf(line) + 2 * s.edgeLabelPadY),
+    width: Math.ceil(Math.max(...lines.map((each) => context.measure.lineWidth(each))) + 2 * s.edgeLabelPadX),
+    height: Math.ceil(lines.reduce((sum, each) => sum + context.measure.lineHeightOf(each), 0) + 2 * s.edgeLabelPadY),
   };
 }
 
@@ -170,6 +171,10 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
       },
     };
   }
+  // elkjs 0.12 reads the minimum size of a box with children and ports transposed when the scene
+  // is turned to read top to bottom (the box came out narrower than its own name); give it
+  // transposed so the box gets the size asked for.
+  const minimum = node.turned && node.ports.length > 0 ? `(${height},${width})` : `(${width},${height})`;
   return {
     ...base,
     layoutOptions: {
@@ -177,7 +182,7 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
       ...options,
       "elk.padding": `[top=${Math.ceil(metrics.height + inset.top)},left=${inset.left},bottom=${inset.bottom},right=${inset.right}]`,
       "elk.nodeSize.constraints": "MINIMUM_SIZE",
-      "elk.nodeSize.minimum": `(${width},${height})`,
+      "elk.nodeSize.minimum": minimum,
     },
     children: node.children.map((child) => elkNode(child, registry, context, built)),
   };
@@ -210,7 +215,7 @@ export async function layoutScene(scene: Scene, registry: Registry, context: Mea
     labels: edge.labels.map((label, index): ElkLabel => {
       const id = `${edge.id}:label:${index}`;
       built.labels.set(id, label);
-      return { id, text: plain(label.line), ...labelSize(label.line, context) };
+      return { id, text: [label.line, ...(label.below ?? [])].map(plain).join("\n"), ...labelSize(label.line, context, label.below) };
     }),
   }));
   const graph: ElkNode = {

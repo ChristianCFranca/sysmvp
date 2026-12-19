@@ -21,10 +21,6 @@ if (!fs.existsSync(vsixPath)) {
 
 const requiredEntries = new Set([
   "extension/package.json",
-  "extension/media/pdfjs/LICENSE",
-  "extension/media/pdfjs/pdf.min.mjs",
-  "extension/media/pdfjs/pdf.worker.min.mjs",
-  "extension/media/pdfjs/preview.mjs",
   "extension/media/fork-view/fork-view.js",
   "extension/media/fork-view/fork-view.css",
   "extension/media/fork-view/fonts/ibm-plex-sans-latin-400-normal.woff",

@@ -1,100 +1,75 @@
-# Spec42
+# Spec42 Fork
 
-Spec42 is open, local-first tooling for [SysML v2](https://www.omg.org/sysml/sysmlv2/) and KerML: edit textual models with live feedback, understand structure and behavior beyond the source, and keep the same analysis engine in the editor, CI, and assistant workflows.
+A SysML v2 and KerML editor for VS Code, built on [Spec42](https://github.com/elan8/spec42) by
+Elan8. The fork keeps Spec42's language server, validation engine and CLI, and adds its own view
+renderer, a traceability Grid View and a conformance suite that checks the engine against the OMG
+pilot implementation.
 
-![SysML v2](https://img.shields.io/badge/SysML-v2.0-blue)
-![VS Code Extension](https://img.shields.io/badge/VS%20Code-Extension-007ACC?logo=visual-studio-code)
-[![License](https://img.shields.io/github/license/elan8/spec42)](LICENSE)
-[![Install from Marketplace](https://img.shields.io/badge/Install-VS%20Code%20Marketplace-007ACC?logo=visual-studio-code)](https://marketplace.visualstudio.com/items?itemName=Elan8.spec42)
-[![Download Releases](https://img.shields.io/badge/Download-GitHub%20Releases-24292F?logo=github)](https://github.com/elan8/spec42/releases)
+The fork is a personal project. It is not published on the VS Code Marketplace and is not
+affiliated with Elan8.
 
-![Spec42 SysML v2 editor with the diagram view and Feature Inspector](vscode/media/screenshot.png)
+![Interconnection view of a web shop drawn by the fork's renderer](vscode/media/marketplace/interconnection-view.png)
 
-## Why Spec42
+## What the fork adds
 
-**[User documentation](https://elan8.github.io/spec42/)** — getting started, features,
-project setup and troubleshooting, with a version selector for published releases.
+- **Its own view renderer.** Views declared in the model are drawn with ELK and SVG in a light or
+  dark theme, following the SysML v2 graphical notation: General, Interconnection, Action Flow and
+  State Transition views, use cases with actors and subjects, and requirements with their
+  compartments. The Views panel has a view picker, can follow the cursor, and exports SVG.
+- **A traceability Grid View.** A `GridView` with two `expose` statements becomes a matrix: the
+  first expose gives the rows, the second the columns, and `satisfy`, `#derivation` and other
+  relationships fill the cells. Elements without a trace stay visible as gaps. Exports CSV and SVG.
+- **Conformance against the OMG pilot.** `conformance/` runs the pilot implementation as an oracle
+  over the OMG corpus and the Xpect validation tests. CI compares every pull request with a
+  versioned baseline and fails on any new divergence. See
+  [`conformance/README.md`](conformance/README.md).
+- **Stricter validation.** Names that do not resolve are errors, as in the pilot. The parser is
+  vendored in `vendor/sysml-v2-parser` so parser fixes and the checks that use them ship together.
 
-One analysis engine backs the editor, the CLI, GitHub Actions, generators and assistant
-integrations, so what you see while modeling is what CI checks. The language server, standard
-library and Elan8 domain libraries ship with Spec42: it works offline, and your models stay in your
-own repositories.
-
-## What you get
-
-- **An editor for SysML v2 and KerML** — diagnostics, highlighting, navigation, rename and
-  formatting, with completion and quick fixes that add missing imports for you.
-- **Views of the model, not just the text** — diagrams and the Feature Inspector show resolved
-  typing, inheritance, relationships and values. The Views panel has title-bar actions to fit
-  the drawing, open its definition, and export SVG, PNG or view JSON.
-- **Validation for automation** — `spec42 check` uses the same engine, with text, JSON, SARIF and
-  JUnit output.
-- **Generators** — sandboxed WebAssembly plugins read the same analysis as the editor.
-- **Libraries** — the OMG SysML libraries and searchable Elan8 domain libraries are bundled, and
-  you can add your own.
-- **Assistant support** — Copilot Language Model Tools in VS Code, and CLI helpers for other AI
-  hosts.
-
-## Where Spec42 fits
-
-| Surface | Role |
-| --- | --- |
-| **VS Code** | Primary modeling environment: edit, navigate, diagram, inspect. |
-| **CLI** | `check`, `model-export`, `generate`, `diagram`, `doctor` and library management. |
-| **GitHub Action** | Repeatable model validation with optional SARIF upload. |
-| **LM Tools** | Validation and model context for AI-assisted workflows. |
-| **Zed** | Lightweight editor support with the same server family. |
+What the fork leaves out of upstream: Doc42/ModelApps, the Examples panel, the Zed extension, the
+GitHub Action and the documentation site. Upstream's own Views panel is still there behind the
+`spec42.views.showOriginal` setting.
 
 ## Views
 
-| View | What it is for |
+| Interconnection View | State Transition View |
 | --- | --- |
-| General View | Structure and relationships across the exposed model. |
-| Interconnection View | Parts, ports, connectors, and architecture wiring. |
-| Action Flow View | Control and data flow through actions. |
-| State Transition View | States and transitions for lifecycle behavior. |
-| Sequence View | Lifelines and messages for interaction-oriented models. |
-| Browser View | Hierarchical membership browsing. |
-| Grid View | Tabular arrangement of exposed elements and relationships. |
-| Geometry View | Spatial items (partial while authored geometry and 3D catch up). |
+| ![Parts, ports and connections of a web shop](vscode/media/marketplace/interconnection-view.png) | ![Order lifecycle state machine](vscode/media/marketplace/state-transition-view.png) |
+| **Use cases** | **Grid View (traceability)** |
+| ![Drone use cases with pilot and subject](vscode/media/marketplace/use-case-view.png) | ![Requirements-to-design matrix](vscode/media/marketplace/grid-view.png) |
 
-## Examples
+![Checkout action flow](vscode/media/marketplace/action-flow-view.png)
 
-| Example | Best for |
+The images come from the `examples/` web shop and drone models and from the fork's own test model
+in `vscode/view-renderer/test/models/grid`.
+
+## Install
+
+There is no Marketplace build. Install a `.vsix` from the
+[Releases](https://github.com/ChristianCFranca/spec42/releases) page, or build one from source
+(see [DEVELOPMENT.md](DEVELOPMENT.md)). In VS Code: **Extensions**, then **...**, then
+**Install from VSIX...**. Then open a folder with `.sysml` or `.kerml` files and run
+**Spec42: Open Views**.
+
+Settings keep upstream's `spec42.*` names. The fork's own settings are `spec42.views.theme`,
+`spec42.views.showOriginal` and `spec42.sidebar.showOriginal`.
+
+## Repository
+
+| Path | What it is |
 | --- | --- |
-| [`examples/office`](examples/office/README.md) | Smallest first read: parts, ports, connections, simple behavior. |
-| [`examples/timer`](examples/timer/README.md) | Recommended first substantial model. |
-| [`examples/intersection`](examples/intersection/README.md) | Controllers and state machines. |
-| [`examples/webshop`](examples/webshop/README.md) | Software architecture, requirements, and views. |
-| [`examples/drone`](examples/drone/README.md) | Broader system decomposition and mission behavior. |
+| [`FORK.md`](FORK.md) | How the fork differs from upstream, how to sync with it, rules for pull requests. |
+| `crates/` | The Rust language server, CLI and semantic engine (from upstream), plus the `views` crate. |
+| `vscode/` | The VS Code extension. `vscode/view-renderer` is the fork's renderer, `vscode/src/forkView` its panel. |
+| `conformance/` | The differential suite against the OMG pilot and its baselines. |
+| `vendor/sysml-v2-parser` | The vendored parser. |
+| `planning/` | Open work for the fork. |
+| `docs/` | Upstream's user and reference documentation. It describes upstream behavior; differences are in `FORK.md`. |
 
-## Get started
+## Credits and license
 
-1. Install **[Spec42 – SysML v2 Editor & Diagrams](https://marketplace.visualstudio.com/items?itemName=Elan8.spec42)** from the VS Code Marketplace.
-2. Open a `.sysml` / `.kerml` file, or try the bundled **timer** example from the Spec42 sidebar.
-3. Follow the full walkthrough in **[Getting Started](docs/user/GETTING-STARTED.md)**.
+Spec42 is developed by [Elan8](https://github.com/elan8/spec42), and most of this repository is
+their work. The fork follows upstream by merge (see `FORK.md`).
 
-To start a clean multi-file workspace from the CLI, run:
-
-```bash
-spec42 init my-model
-```
-
-The target must be new or empty; `init` never overwrites existing files and validates the generated workspace before reporting success.
-
-CLI and CI users can download platform archives from [GitHub Releases](https://github.com/elan8/spec42/releases). Setup details for Actions, assistants, and troubleshooting live in the docs linked below.
-
-## Documentation
-
-- [User documentation](docs/README.md) — getting started, diagram view, Feature Inspector, libraries
-- [VS Code extension](vscode/README.md)
-- [GitHub Action](docs/user/GITHUB-ACTION.md)
-- [AI assistants](docs/user/AI-ASSISTANTS.md)
-- [Troubleshooting](docs/user/TROUBLESHOOTING.md)
-- [What's included](docs/reference/WHATS-INCLUDED.md)
-- [Conformance matrix](docs/reference/CONFORMANCE-MATRIX.md)
-- [Contributor development guide](DEVELOPMENT.md)
-
-## License
-
-MIT. See [LICENSE](LICENSE). The embedded SysML standard library is subject to separate licensing; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+MIT, see [LICENSE](LICENSE). The embedded SysML standard library and the bundled third-party
+components have their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

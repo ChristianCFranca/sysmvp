@@ -1,11 +1,8 @@
 # Spec42 Documentation
 
-Lean reference docs for Spec42. Open work lives in [GitHub Issues](https://github.com/elan8/spec42/issues) (milestone [1.0](https://github.com/elan8/spec42/milestone/1)) — do not track TODOs in Markdown.
-
-Read the [versioned user guide](https://elan8.github.io/spec42/) for installation, features,
-project setup, automation and troubleshooting. Choose the version matching your installation;
-Development describes unreleased changes. The Markdown in `docs/user/` remains the source.
-See [publishing and previewing the site](../docs-site/README.md) for the release policy.
+Reference docs inherited from upstream [Spec42](https://github.com/elan8/spec42). They describe
+upstream's behavior; what the fork changes (its own Views panel, Grid View, stricter validation,
+removed features) is in [`FORK.md`](../FORK.md) and the [README](../README.md).
 
 ## User docs
 
@@ -19,7 +16,6 @@ See [publishing and previewing the site](../docs-site/README.md) for the release
 | Examples | [user/EXAMPLES.md](user/EXAMPLES.md) |
 | Calculation expressions and evaluation limits | [user/CALCULATION-EXPRESSIONS.md](user/CALCULATION-EXPRESSIONS.md) |
 | Validation and diagnostics | [user/VALIDATION.md](user/VALIDATION.md) |
-| GitHub Action and CI validation | [user/GITHUB-ACTION.md](user/GITHUB-ACTION.md) |
 | Troubleshooting | [user/TROUBLESHOOTING.md](user/TROUBLESHOOTING.md) |
 | AI assistants, MCP, and VS Code LM Tools | [user/AI-ASSISTANTS.md](user/AI-ASSISTANTS.md) |
 

@@ -145,6 +145,12 @@ pub struct DiagramElement {
     /// owner's name compartment (`OccurrenceUsagePrefix`, 8.2.3.21): the annotating metadata
     /// definition's short name, else its name.
     pub prefix_keyword: Option<Box<str>>,
+    /// The language-defined prefix keywords the declaration was written with, in the order the
+    /// grammar fixes (`derived`, `abstract` or `variation`, `constant`, `ref`, `individual`): the
+    /// `BasicUsagePrefix` / `BasicDefinitionPrefix` the name compartment repeats inside its
+    /// `«...»` (8.2.3.6, e.g. `'«' OccurrenceUsagePrefix 'part' '»'`). A direction is published
+    /// apart, as `direction`.
+    pub declaration_prefix: Box<[&'static str]>,
     /// Authored FeatureTyping for compact labels; not the effective-type closure.
     pub typing: DiagramElementTyping,
     pub owner: Option<DiagramOccurrenceIdentity>,
@@ -1782,6 +1788,7 @@ impl PublishedResolution {
                     } else {
                         None
                     },
+                    declaration_prefix: self.declaration_prefix(entry.identity),
                     typing: diagram_element_typing(self.element_details(entry.identity)),
                     owner: owner.clone(),
                     source: entry.location,
@@ -2338,6 +2345,18 @@ impl PublishedResolution {
                             _ => {}
                         }
                     }
+                    // Named ends (`connect e ::> a.b to f ::> c.d`, `connect e references a.b to
+                    // ...`) publish no `connectorEnd` on the connector: each end is its own end
+                    // feature whose ReferenceSubsetting names the related feature (KerML
+                    // `Connector::relatedFeature`). Compose the edge from those end features, in
+                    // the connector's published end order.
+                    [] if dotted_ends => {
+                        if let Some(edge) =
+                            self.named_end_edge(origin as u32, element, &elements, &outgoing_of)
+                        {
+                            edges.push(edge);
+                        }
+                    }
                     [] => {}
                     _ if dotted_ends => {
                         reasons.insert(DiagramIncompleteReason::RelationshipUnresolved {
@@ -2485,6 +2504,9 @@ impl PublishedResolution {
                     });
                 }
             }
+        }
+        if interconnection_presentation {
+            self.ride_connector_owned_flows(&mut edges, &elements);
         }
         edges.sort_by_cached_key(|edge| {
             format!(
@@ -3410,6 +3432,153 @@ impl PublishedResolution {
         }
         ends.retain(|end| !workspace.contains(end));
         ends
+    }
+
+    /// The edge of a connector whose two ends are named end features (`e ::> a.b`): from the
+    /// ReferenceSubsetting target of its first end feature to that of its second. `None` when the
+    /// connector is not binary or an end feature, or its target, is not in the projection.
+    fn named_end_edge(
+        &self,
+        origin: u32,
+        element: &DiagramElement,
+        elements: &[DiagramElement],
+        outgoing_of: &HashMap<&DiagramOccurrenceIdentity, Vec<&DiagramRelationship>>,
+    ) -> Option<DiagramEdge> {
+        let connector = usable_value(self.model.connector(element.semantic_id))??;
+        let [first, second] = connector.ends.as_ref() else {
+            return None;
+        };
+        let parent = &element.occurrence_id.semantic_path;
+        let subsetting = |end: &crate::PublishedConnectorEnd| {
+            let declaration = end.declaration?;
+            let child = elements.iter().find(|candidate| {
+                candidate.semantic_id == declaration
+                    && candidate.occurrence_id.semantic_path.len() == parent.len() + 1
+                    && candidate.occurrence_id.semantic_path.starts_with(parent)
+            })?;
+            outgoing_of
+                .get(&child.occurrence_id)?
+                .iter()
+                .copied()
+                .find(|relationship| {
+                    relationship.kind == DiagramRelationshipKind::ReferenceSubsetting
+                })
+        };
+        let source = subsetting(first)?;
+        let target = subsetting(second)?;
+        let ends = [source, target];
+        Some(edge_from_relationships(
+            origin,
+            resolved_target(&source.target)?,
+            resolved_target(&target.target)?,
+            DiagramEdgeKind::Connector,
+            &ends,
+        ))
+    }
+
+    /// SysML 8.2.3.15 and 8.2.3.16: a flow that an interface (or connection) declares between its
+    /// own ends is drawn on the connection line, between the features the connector connects.
+    /// The flow is projected as an edge between the connector's end features (inherited from the
+    /// definition for `interface i : I connect a to b`, or the usage's own for `connect e ::> a`);
+    /// retarget it to the connector edge's ends so it rides that line. The connector's end order
+    /// maps each end feature: the usage's named end, or the definition's end at the same position
+    /// for a bare positional end.
+    fn ride_connector_owned_flows(&self, edges: &mut [DiagramEdge], elements: &[DiagramElement]) {
+        let connectors = edges
+            .iter()
+            .filter(|edge| matches!(edge.kind, DiagramEdgeKind::Connector))
+            .map(|edge| (edge.origin, edge.source.clone(), edge.target.clone()))
+            .collect::<Vec<_>>();
+        for (origin, connected_source, connected_target) in connectors {
+            let element = &elements[origin as usize];
+            let Some(Some(connector)) = usable_value(self.model.connector(element.semantic_id))
+            else {
+                continue;
+            };
+            if connector.ends.len() != 2 {
+                continue;
+            }
+            let definition_ends = match connector.declared_type {
+                RelationshipTarget::Resolved(definition) => {
+                    usable_value(self.model.connector(definition))
+                        .flatten()
+                        .map(|definition| definition.ends)
+                }
+                _ => None,
+            };
+            let parent = &element.occurrence_id.semantic_path;
+            let is_child = |candidate: &DiagramElement| {
+                candidate.occurrence_id.semantic_path.len() == parent.len() + 1
+                    && candidate.occurrence_id.semantic_path.starts_with(parent)
+            };
+            let end_feature = |position: usize| {
+                let declarations = [
+                    connector.ends[position].declaration,
+                    definition_ends
+                        .as_ref()
+                        .and_then(|ends| ends.get(position))
+                        .and_then(|end| end.declaration),
+                ];
+                elements
+                    .iter()
+                    .find(|candidate| {
+                        is_child(candidate) && declarations.contains(&Some(candidate.semantic_id))
+                    })
+                    .map(|candidate| candidate.occurrence_id.clone())
+            };
+            let (Some(first), Some(second)) = (end_feature(0), end_feature(1)) else {
+                continue;
+            };
+            let connected = |end: &DiagramOccurrenceIdentity| {
+                if *end == first {
+                    Some(&connected_source)
+                } else if *end == second {
+                    Some(&connected_target)
+                } else {
+                    None
+                }
+            };
+            for edge in edges.iter_mut() {
+                if !matches!(edge.kind, DiagramEdgeKind::Flow)
+                    || !is_child(&elements[edge.origin as usize])
+                {
+                    continue;
+                }
+                let (Some(source), Some(target)) =
+                    (connected(&edge.source), connected(&edge.target))
+                else {
+                    continue;
+                };
+                edge.source = source.clone();
+                edge.source_semantic_id = source.semantic_id();
+                edge.target = target.clone();
+                edge.target_semantic_id = target.semantic_id();
+            }
+        }
+    }
+
+    /// The authored language-defined prefix keywords of a declaration, in grammar order (see
+    /// [`DiagramElement::declaration_prefix`]).
+    fn declaration_prefix(&self, symbol: SymbolId) -> Box<[&'static str]> {
+        let Some(facts) = self
+            .model
+            .declaration_of(symbol)
+            .and_then(|declaration| self.model.storage.declaration_facts(declaration))
+        else {
+            return Box::default();
+        };
+        let modifiers = &facts.modifiers;
+        [
+            (modifiers.derived, "derived"),
+            (modifiers.is_abstract, "abstract"),
+            (modifiers.variation, "variation"),
+            (modifiers.constant, "constant"),
+            (modifiers.reference, "ref"),
+            (modifiers.individual, "individual"),
+        ]
+        .into_iter()
+        .filter_map(|(present, keyword)| present.then_some(keyword))
+        .collect()
     }
 
     fn is_objective(&self, symbol: SymbolId) -> bool {

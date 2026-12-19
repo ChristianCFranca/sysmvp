@@ -51,7 +51,9 @@ describe("interconnection view", () => {
   it("labels an interface and points each of its flow nodes its own way (8.2.3.14)", () => {
     const control = edgeBetween(portId("controller", "pumpLink"), portId("pump", "control"));
     expect(control.source).toBe(portId("controller", "pumpLink"));
-    expect(text(control.labels[0].line)).toBe("«interface» control : ControlLink");
+    // «interface» stands on its own line above the declaration (8.2.3.14 `interface-connection`).
+    expect(text(control.labels[0].line)).toBe("«interface»");
+    expect(control.labels[0].below?.map(text)).toEqual(["control : ControlLink"]);
     expect(flowGroup(control)?.flows.map((flow) => [text(flow.line), flow.direction])).toEqual([
       ["Command", "forward"],
       ["Telemetry", "reverse"],

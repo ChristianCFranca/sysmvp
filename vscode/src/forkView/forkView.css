@@ -84,7 +84,10 @@ body { position: relative; }
 /* Hover. Boxes and ports get an outline drawn around them; edges recolour their lines. */
 .fv-stage .fv-hit { stroke: transparent; stroke-width: 12px; fill: none; pointer-events: stroke; }
 .fv-stage .fv-outline { fill: var(--fv-highlight-fill); stroke: var(--fv-highlight); stroke-width: 2px; pointer-events: none; }
+/* The ports at a hovered edge's ends: an outline round the port square only, no fill. */
+.fv-stage .fv-outline.fv-end { fill: none; stroke-width: 1.5px; }
 .fv-stage .vr-edge.fv-hot path:not(.fv-hit), .fv-stage .vr-edge.fv-hot line, .fv-stage .vr-edge.fv-hot polyline, .fv-stage .vr-edge.fv-hot polygon {
   stroke: var(--fv-highlight); stroke-width: 2.25px;
 }
 .fv-stage .vr-edge.fv-hot text { font-weight: 600; }
+.fv-stage .vr-edge.fv-hot rect { stroke: var(--fv-highlight); stroke-width: 1.5px; }

@@ -2626,7 +2626,10 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
     },
     {
      "reference": 21,

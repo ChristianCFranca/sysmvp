@@ -623,6 +623,9 @@ package Membership {
       {
         "compartments": [],
         "conjugated": false,
+        "declarationPrefix": [
+          "ref"
+        ],
         "direction": null,
         "featureDirection": null,
         "metaclass": "PartUsage",
@@ -648,6 +651,9 @@ package Membership {
       {
         "compartments": [],
         "conjugated": false,
+        "declarationPrefix": [
+          "ref"
+        ],
         "direction": null,
         "featureDirection": null,
         "metaclass": "PartUsage",

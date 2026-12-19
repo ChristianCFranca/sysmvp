@@ -32,3 +32,20 @@ this MIT-licensed project provided its license and attribution notices accompany
 binary that incorporates it. This notice is that attribution for the repository/source
 distribution; no automated check yet verifies a packaged VSIX itself carries it -- that is a
 follow-up, not something #119 adds speculatively.
+
+## SysML v2 parser (`vendor/sysml-v2-parser`)
+
+The fork vendors [elan8/sysml-v2-parser](https://github.com/elan8/sysml-v2-parser) (MIT, Copyright
+(c) 2026 elan8) at the revision recorded in `vendor/upstream.toml`, plus the fork's own commits. Its
+license is `vendor/sysml-v2-parser/LICENSE`.
+
+## The fork's view renderer (`vscode/view-renderer`)
+
+The fork's Views panel bundles these packages into `media/fork-view/` of the VS Code extension.
+`vscode/scripts/build-fork-view-webview.js` copies each license into `media/fork-view/licenses/`.
+
+| Component | License | Source |
+| --- | --- | --- |
+| elkjs 0.12.2 (graph layout) | EPL-2.0 OR GPL-3.0-or-later | [kieler/elkjs](https://github.com/kieler/elkjs) |
+| opentype.js 1.3.4 (text measurement) | MIT | [opentypejs/opentype.js](https://github.com/opentypejs/opentype.js) |
+| IBM Plex Sans and IBM Plex Mono fonts, via @fontsource | SIL Open Font License 1.1 | [IBM/plex](https://github.com/IBM/plex) |

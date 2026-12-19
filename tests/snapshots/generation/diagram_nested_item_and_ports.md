@@ -1567,6 +1567,9 @@ package NestedOwners {
           }
         ],
         "conjugated": false,
+        "declarationPrefix": [
+          "ref"
+        ],
         "direction": null,
         "featureDirection": null,
         "metaclass": "ItemUsage",

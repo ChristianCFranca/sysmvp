@@ -1,9 +1,9 @@
 {
-  "name": "spec42",
-  "displayName": "Spec42 – SysML v2 Editor & Diagrams",
-  "publisher": "Elan8",
+  "name": "spec42-fork",
+  "displayName": "Spec42 Fork – SysML v2 Editor & Views",
+  "publisher": "ChristianCFranca",
   "icon": "logo/logo.png",
-  "description": "SysML v2 and KerML editor with live validation, the eight standard diagram views and the same analysis engine in the editor, CLI and CI. Free, open source and local.",
+  "description": "Fork of Spec42: SysML v2 and KerML editor with live validation, its own view renderer, a traceability Grid View and conformance checks against the OMG pilot. Free, open source and local.",
   "version": "0.65.1",
   "license": "MIT",
   "keywords": [
@@ -27,11 +27,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/elan8/spec42.git"
+    "url": "https://github.com/ChristianCFranca/spec42.git"
   },
-  "homepage": "https://github.com/elan8/spec42#readme",
+  "homepage": "https://github.com/ChristianCFranca/spec42#readme",
   "bugs": {
-    "url": "https://github.com/elan8/spec42/issues"
+    "url": "https://github.com/ChristianCFranca/spec42/issues"
   },
   "engines": {
     "vscode": "^1.106.0"
@@ -43,8 +43,7 @@
   ],
   "activationEvents": [
     "workspaceContains:**/*.sysml",
-    "workspaceContains:**/*.kerml",
-    "onView:spec42Elan8Tools"
+    "workspaceContains:**/*.kerml"
   ],
   "main": "./out/extension.js",
   "contributes": {
@@ -167,17 +166,6 @@
     "commands": [
       { "command": "spec42.forkView.open", "title": "Open Views (Fork Renderer)", "category": "Spec42" },
       { "command": "spec42.forkView.openInEditor", "title": "Open View in Editor (Fork Renderer)", "category": "Spec42", "icon": "$(link-external)" },
-      { "command": "spec42.doc42.install", "title": "Install Doc42", "category": "Spec42" },
-      { "command": "spec42.doc42.installationGuide", "title": "Open Doc42 Installation Guide", "category": "Spec42" },
-      { "command": "spec42.elan8Tools.enterApiToken", "title": "Enter Elan8 API Token", "category": "Spec42" },
-      { "command": "spec42.elan8Tools.checkToken", "title": "Check Elan8 API Token", "category": "Spec42" },
-      { "command": "spec42.doc42.generate", "title": "Generate Doc42 PDF", "category": "Spec42" },
-      { "command": "spec42.doc42.generateAll", "title": "Generate All Doc42 PDFs", "category": "Spec42" },
-      { "command": "spec42.doc42.check", "title": "Check Doc42 Document", "category": "Spec42" },
-      { "command": "spec42.doc42.addDocumentGuide", "title": "Add a Doc42 Document", "category": "Spec42" },
-      { "command": "spec42.doc42.openLastPdf", "title": "Open Last Doc42 Build", "category": "Spec42" },
-      { "command": "spec42.elan8Tools.plans", "title": "View Elan8 Plans and Trials", "category": "Spec42" },
-      { "command": "spec42.elan8Tools.refresh", "title": "Refresh ModelApps", "category": "Spec42", "icon": "$(refresh)" },
       {
         "command": "sysml.formatDocument",
         "title": "Format SysML Document",
@@ -281,24 +269,6 @@
         "icon": "$(export)",
         "category": "Spec42",
         "enablement": "spec42.diagram.hasFrame"
-      },
-      {
-        "command": "spec42.examples.refresh",
-        "title": "Refresh Examples View",
-        "icon": "$(refresh)",
-        "category": "Spec42"
-      },
-      {
-        "command": "spec42.examples.openWorkspace",
-        "title": "Examples: Open Workspace",
-        "icon": "$(folder-opened)",
-        "category": "Spec42"
-      },
-      {
-        "command": "spec42.examples.openRecommended",
-        "title": "Examples: Open Recommended Example",
-        "icon": "$(star-full)",
-        "category": "Spec42"
       },
       {
         "command": "spec42.help.openReference",
@@ -415,15 +385,9 @@
         }
       ],
       "view/title": [
-        { "command": "spec42.elan8Tools.refresh", "when": "view == spec42Elan8Tools", "group": "navigation" },
         {
           "command": "sysml.library.refresh",
           "when": "view == spec42Library",
-          "group": "navigation"
-        },
-        {
-          "command": "spec42.examples.refresh",
-          "when": "view == spec42Examples",
           "group": "navigation"
         },
         {
@@ -499,13 +463,6 @@
           "group": "4_view@1"
         }
       ],
-      "view/item/context": [
-        {
-          "command": "spec42.examples.openWorkspace",
-          "when": "view == spec42Examples && (viewItem == spec42ExampleFolder || viewItem == spec42ExampleFolderRecommended)",
-          "group": "navigation@1"
-        }
-      ],
       "commandPalette": [
         {
           "command": "spec42.diagram.resetLayout",
@@ -567,9 +524,6 @@
         },
         {
           "command": "sysml.showOutput"
-        },
-        {
-          "command": "spec42.examples.openRecommended"
         },
         {
           "command": "sysml.library.refresh"
@@ -642,20 +596,10 @@
           "when": "config.spec42.sidebar.showOriginal"
         },
         {
-          "id": "spec42Examples",
-          "name": "Examples",
-          "when": "config.spec42.sidebar.showOriginal"
-        },
-        {
           "id": "spec42Library",
           "name": "Library",
           "type": "webview",
           "contextualTitle": "Spec42 Library",
-          "when": "config.spec42.sidebar.showOriginal"
-        },
-        {
-          "id": "spec42Elan8Tools",
-          "name": "ModelApps",
           "when": "config.spec42.sidebar.showOriginal"
         }
       ],
@@ -783,7 +727,7 @@
     "viewsWelcome": [
       {
         "view": "spec42ForkHome",
-        "contents": "This space is reserved for a future feature of the fork.\n\nExamples, libraries and help are still in the Command Palette, under Spec42. To show the original panels here again, turn on [spec42.sidebar.showOriginal](command:workbench.action.openSettings?%22spec42.sidebar.showOriginal%22)."
+        "contents": "This space is reserved for a future feature of the fork.\n\nLibraries and help are still in the Command Palette, under Spec42. To show the original panels here again, turn on [spec42.sidebar.showOriginal](command:workbench.action.openSettings?%22spec42.sidebar.showOriginal%22)."
       },
       {
         "view": "spec42Library",
@@ -805,13 +749,6 @@
           },
           "default": [],
           "description": "Custom paths to additional SysML library roots. Files under these paths are indexed for hover, go-to-definition, and completion."
-        },
-        "spec42.doc42.libraryPaths": {
-          "type": ["array", "null"],
-          "items": { "type": "string" },
-          "default": null,
-          "scope": "resource",
-          "description": "Extra library roots for Doc42, relative to the workspace folder. Null uses spec42.libraryPaths. An empty list uses Doc42's bundled libraries and the project's spec42.toml settings."
         },
         "spec42.disabledLibraries": {
           "type": "array",
@@ -849,7 +786,7 @@
         "spec42.sidebar.showOriginal": {
           "type": "boolean",
           "default": false,
-          "description": "Show upstream Spec42's Help, Examples, Library and ModelApps panels in the Spec42 side bar. Off: the side bar holds the fork's own space, reserved for a future feature."
+          "description": "Show upstream Spec42's Help and Library panels in the Spec42 side bar. Off: the side bar holds the fork's own space, reserved for a future feature."
         },
         "spec42.statusBar.enabled": {
           "type": "boolean",
@@ -918,16 +855,13 @@
     }
   },
   "scripts": {
-    "vscode:prepublish": "npm run stage:package-content && npm run compile",
-    "stage:package-content": "node scripts/stage-package-content.js",
+    "vscode:prepublish": "npm run compile",
     "build:extension": "node scripts/build-extension.js",
     "build:diagram-webview": "node scripts/build-diagram-webview.js",
     "build:fork-view-webview": "node scripts/build-fork-view-webview.js",
-    "build:pdf-preview": "node scripts/stage-pdf-preview.js",
-    "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:diagram-webview && npm run build:fork-view-webview && npm run build:pdf-preview",
+    "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:diagram-webview && npm run build:fork-view-webview",
     "test:lm-cli-unit": "tsc -p ./ && node --test out/test/suite/spec42Cli.test.js",
     "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/diagramViewerCore.test.js out/test/suite/forkViewPicker.test.js",
-    "test:doc42-unit": "tsc -p ./ && node --test out/test/suite/doc42Cli.test.js out/test/suite/elan8Token.test.js",
     "typecheck": "tsc -p ./ --noEmit",
     "watch": "tsc -watch -p ./",
     "test": "vscode-test",
@@ -946,7 +880,6 @@
     "@vscode/test-electron": "^2.4.1",
     "@vscode/vsce": "^4.1.0",
     "esbuild": "^0.25.12",
-    "pdfjs-dist": "5.7.284",
     "typescript": "~5.6.0",
     "yauzl": "^2.10.0"
   },

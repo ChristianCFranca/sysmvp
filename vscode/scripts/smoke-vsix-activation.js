@@ -131,7 +131,7 @@ async function sleep(ms) {
 }
 
 async function run() {
-  const extensionId = process.env.SPEC42_SMOKE_EXTENSION_ID || "Elan8.spec42";
+  const extensionId = process.env.SPEC42_SMOKE_EXTENSION_ID || "ChristianCFranca.spec42-fork";
   const docPath = process.env.SPEC42_SMOKE_DOC;
   if (!docPath) {
     throw new Error("SPEC42_SMOKE_DOC is required.");
@@ -174,7 +174,7 @@ async function main() {
   const vsixArg = getArg("--vsix");
   const workspaceArg = getArg("--workspace") || "testFixture/workspaces/single-file";
   const docArg = getArg("--doc") || "testFixture/workspaces/single-file/SurveillanceDrone.sysml";
-  const extensionId = getArg("--extension-id") || "Elan8.spec42";
+  const extensionId = getArg("--extension-id") || "ChristianCFranca.spec42-fork";
   const serverPath = getArg("--server-path");
 
   const vsixPath = resolveVsix(vsixArg, cwd);

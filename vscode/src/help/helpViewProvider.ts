@@ -36,11 +36,6 @@ export class HelpViewProvider implements vscode.TreeDataProvider<HelpItem> {
   getChildren(): HelpItem[] {
     return [
       new HelpItem(
-        "Open recommended example",
-        "star-full",
-        { command: "spec42.examples.openRecommended", title: "Open Recommended Example" }
-      ),
-      new HelpItem(
         "Open Views panel",
         "type-hierarchy-sub",
         { command: "spec42.diagram.open", title: "Open Views" }

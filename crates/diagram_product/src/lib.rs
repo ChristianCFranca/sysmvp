@@ -585,6 +585,9 @@ impl NormalizedProduct {
         if let Some(keyword) = &value.prefix_keyword {
             node["prefixKeyword"] = json!(keyword);
         }
+        if !value.declaration_prefix.is_empty() {
+            node["declarationPrefix"] = json!(value.declaration_prefix);
+        }
         Ok(node)
     }
 
@@ -1505,6 +1508,7 @@ mod tests {
             requirement_constraint_kind: None,
             assumed_constraint_text: None,
             prefix_keyword: None,
+            declaration_prefix: Vec::new(),
             state_subaction: None,
             succession_guard: None,
             feature_direction: None,
@@ -1560,6 +1564,7 @@ mod tests {
             requirement_constraint_kind: None,
             assumed_constraint_text: None,
             prefix_keyword: None,
+            declaration_prefix: Vec::new(),
             state_subaction: None,
             succession_guard: None,
             feature_direction: None,
@@ -1654,6 +1659,7 @@ mod tests {
                 requirement_constraint_kind: None,
                 assumed_constraint_text: None,
                 prefix_keyword: None,
+                declaration_prefix: Vec::new(),
                 state_subaction: None,
                 succession_guard: None,
                 feature_direction: None,

@@ -1353,6 +1353,10 @@ pub struct DiagramElement {
     /// compartment, the metadata definition's short name, else its name.
     #[serde(default)]
     pub prefix_keyword: Option<String>,
+    /// The language-defined prefix keywords the declaration was written with (`ref`,
+    /// `abstract`, ...), in grammar order, for its name compartment's `«...»` line.
+    #[serde(default)]
+    pub declaration_prefix: Vec<String>,
     /// Authored FeatureTyping for compact labels; not the effective-type closure.
     pub typing: DiagramElementTyping,
     pub owner: Option<DiagramOccurrenceIdentity>,
@@ -1932,7 +1936,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0x32244faae871f202,
+            SCHEMA_FINGERPRINT, 0xd4c517469e97413f,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -1940,7 +1944,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0x89605fadbc11c4fe,
+            COMPATIBILITY_TOKEN, 0x68aa942d2cbb3af1,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }

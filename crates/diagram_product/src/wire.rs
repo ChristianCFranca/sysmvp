@@ -312,6 +312,11 @@ pub struct DiagramNode {
     #[serde(default)]
     #[ts(optional)]
     pub prefix_keyword: Option<String>,
+    /// The language-defined prefix keywords the declaration was written with (`ref`,
+    /// `abstract`, ...), in grammar order: the name compartment repeats them (`«ref part»`).
+    #[serde(default)]
+    #[ts(optional)]
+    pub declaration_prefix: Option<Vec<String>>,
     pub typing: NodeTyping,
     pub owner: Option<usize>,
     pub source: usize,

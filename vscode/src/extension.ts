@@ -4,10 +4,7 @@ import { LibraryWebviewViewProvider } from "./library/libraryWebviewViewProvider
 import { KPAR_LIBRARIES_DEFAULTS } from "./generated/kparLibrariesDefaults";
 import { STANDARD_LIBRARY_DEFAULTS } from "./generated/standardLibraryDefaults";
 import { log, logPerfEvent, logStartupEvent } from "./logger";
-import {
-  createExamplesViewProvider,
-  registerExplorerCommands,
-} from "./activation/commands/explorer";
+import { registerExplorerCommands } from "./activation/commands/explorer";
 import { registerLibraryCommands } from "./activation/commands/library";
 import { HelpViewProvider } from "./help/helpViewProvider";
 import { SysmlReferencePanel } from "./help/sysmlReferencePanel";
@@ -30,7 +27,6 @@ import {
 } from "./activation/workspaceIndexing";
 import { registerDiagramViewer } from "./diagram/diagramViewer";
 import { registerForkView } from "./forkView/forkViewPanel";
-import { registerElan8Tools } from "./elan8Tools/doc42Controller";
 
 export function activate(context: vscode.ExtensionContext): void {
   const startupTraceId = `startup-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -85,7 +81,6 @@ export function activate(context: vscode.ExtensionContext): void {
     context.extensionUri,
     handles.lspModelProvider
   );
-  const examplesViewProvider = createExamplesViewProvider(context.extensionPath);
   const libraryWebviewProvider = new LibraryWebviewViewProvider(
     context.extensionUri,
     handles.lspModelProvider,
@@ -115,14 +110,9 @@ export function activate(context: vscode.ExtensionContext): void {
     logPerf
   );
 
-  registerExplorerCommands(
-    context,
-    handles,
-    examplesViewProvider,
-  );
+  registerExplorerCommands(context, handles);
   registerLibraryCommands(context, libraryWebviewProvider, handles);
   registerDiagramViewer(context, handles, registerForkView(context, handles));
-  registerElan8Tools(context);
 
   registerRestartServerCommand(context, handles, {
     onBeforeRestart: resetSemanticIndexTracking,
@@ -137,11 +127,6 @@ export function activate(context: vscode.ExtensionContext): void {
       treeDataProvider: { getChildren: () => [], getTreeItem: (item: vscode.TreeItem) => item },
     })
   );
-
-  const examplesTreeView = vscode.window.createTreeView("spec42Examples", {
-    treeDataProvider: examplesViewProvider,
-  });
-  context.subscriptions.push(examplesTreeView);
 
   const helpTreeView = vscode.window.createTreeView("spec42Help", {
     treeDataProvider: new HelpViewProvider(

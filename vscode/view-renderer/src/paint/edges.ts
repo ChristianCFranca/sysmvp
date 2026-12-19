@@ -48,17 +48,21 @@ export const corePort: PortPainter = {
 export function paintLabels(labels: readonly PlacedLabel[], context: PaintContext, palette: Palette, pillFill: string): string {
   return labels
     .map(({ label, box }) => {
-      const line = label.line;
-      return (
-        `<rect ${attrs({ x: box.x, y: box.y, width: box.width, height: box.height, rx: context.tokens.radius.pill, fill: pillFill })}/>` +
-        textLine(line, box.x + box.width / 2, baselineOf(line, box.y + context.tokens.space.edgeLabelPadY, context), context, palette, "middle")
-      );
+      let top = box.y + context.tokens.space.edgeLabelPadY;
+      const lines = [label.line, ...(label.below ?? [])].map((line) => {
+        const text = textLine(line, box.x + box.width / 2, baselineOf(line, top, context), context, palette, "middle");
+        top += context.measure.lineHeightOf(line);
+        return text;
+      });
+      return `<rect ${attrs({ x: box.x, y: box.y, width: box.width, height: box.height, rx: context.tokens.radius.pill, fill: pillFill })}/>` + lines.join("");
     })
     .join("");
 }
 
 export function edgeGroup(placed: PlacedEdge, body: string): string {
-  return `<g ${attrs({ class: `vr-edge vr-edge-${placed.edge.style}`, "data-id": placed.edge.id, "data-node": placed.edge.ref?.node })}>${body}</g>`;
+  // The ends' scene ids let a viewer light the ports or boxes an edge joins together with it.
+  const { id, source, target, style, ref } = placed.edge;
+  return `<g ${attrs({ class: `vr-edge vr-edge-${style}`, "data-id": id, "data-node": ref?.node, "data-source": source, "data-target": target })}>${body}</g>`;
 }
 
 interface LineStyle {
@@ -97,32 +101,42 @@ export function lineStyle(style: LineStyle): EdgePainter {
   };
 }
 
-/** A connection that carries a flow: one line, a filled triangle at its middle along the flow. */
-export const flowStyle: EdgePainter = {
-  id: "flow",
-  paint(placed, context) {
-    if (placed.points.length < 2) return "";
-    const theme = context.theme;
-    const line = `<path ${attrs({ d: roundedPath(placed.points, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-linejoin": "round" })}/>`;
-    const { point, direction } = midpoint(placed.points);
-    const size = context.tokens.arrow.filled;
-    const tip = { x: point.x + (direction.x * size.length) / 2, y: point.y + (direction.y * size.length) / 2 };
-    const base = { x: point.x - (direction.x * size.length) / 2, y: point.y - (direction.y * size.length) / 2 };
-    const nx = -direction.y * (size.width / 2);
-    const ny = direction.x * (size.width / 2);
-    const arrow = `<path ${attrs({ d: `M${n(tip.x)},${n(tip.y)} L${n(base.x + nx)},${n(base.y + ny)} L${n(base.x - nx)},${n(base.y - ny)} Z`, fill: theme.flow.arrow })}/>`;
-    const palette = { edgeLabel: theme.flow.label, edgeKeyword: theme.flow.label } as Palette;
-    return edgeGroup(placed, line + arrow + paintLabels(placed.labels, context, palette, theme.flow.pillFill));
-  },
-};
+/**
+ * A flow: one line, a filled triangle at its middle along the flow. A succession flow is the same
+ * with a dashed line (8.2.3.16 `flow`, `succession-flow`).
+ */
+function flowPainter(id: string, dash?: (context: PaintContext) => string): EdgePainter {
+  return {
+    id,
+    paint(placed, context) {
+      if (placed.points.length < 2) return "";
+      const theme = context.theme;
+      const line = `<path ${attrs({ d: roundedPath(placed.points, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-dasharray": dash?.(context), "stroke-linejoin": "round" })}/>`;
+      const { point, direction } = midpoint(placed.points);
+      const size = context.tokens.arrow.filled;
+      const tip = { x: point.x + (direction.x * size.length) / 2, y: point.y + (direction.y * size.length) / 2 };
+      const base = { x: point.x - (direction.x * size.length) / 2, y: point.y - (direction.y * size.length) / 2 };
+      const nx = -direction.y * (size.width / 2);
+      const ny = direction.x * (size.width / 2);
+      const arrow = `<path ${attrs({ d: `M${n(tip.x)},${n(tip.y)} L${n(base.x + nx)},${n(base.y + ny)} L${n(base.x - nx)},${n(base.y - ny)} Z`, fill: theme.flow.arrow })}/>`;
+      const palette = { edgeLabel: theme.flow.label, edgeKeyword: theme.flow.label } as Palette;
+      return edgeGroup(placed, line + arrow + paintLabels(placed.labels, context, palette, theme.flow.pillFill));
+    },
+  };
+}
+
+export const flowStyle = flowPainter("flow");
+export const successionFlowStyle = flowPainter("succession-flow", (c) => c.tokens.dash.succession);
 
 export const CORE_EDGE_STYLES: EdgePainter[] = [
   lineStyle({ id: "relationship", head: "open" }),
   lineStyle({ id: "connection" }),
   lineStyle({ id: "binding" }),
-  lineStyle({ id: "succession", head: "open" }),
+  // 8.2.3.9 `sq-succession`, 8.2.3.17 `aflow-succession`: a dashed line with an open head.
+  lineStyle({ id: "succession", head: "open", dash: (c) => c.tokens.dash.succession }),
   lineStyle({ id: "transition", head: "open" }),
   lineStyle({ id: "dependency", head: "open", dash: (c) => c.tokens.dash.dependency }),
   lineStyle({ id: "specialization", head: "hollow" }),
   flowStyle,
+  successionFlowStyle,
 ];
