@@ -195,6 +195,16 @@ export async function waitForExtensionServerReady(
   );
 }
 
+/** The extension under test, looked up by the id in its own package.json. */
+export function ownExtension(): vscode.Extension<unknown> | undefined {
+  const manifestPath = path.resolve(__dirname, "..", "..", "..", "package.json");
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as {
+    publisher: string;
+    name: string;
+  };
+  return vscode.extensions.getExtension(`${manifest.publisher}.${manifest.name}`);
+}
+
 export async function configureServerForTests(options?: {
   forceRestart?: boolean;
 }): Promise<void> {
@@ -202,9 +212,7 @@ export async function configureServerForTests(options?: {
   fs.mkdirSync(testExportDir, { recursive: true });
   process.env.SPEC42_TEST_EXPORT_DIR = testExportDir;
 
-  const extension = vscode.extensions.all.find(
-    (e) => e.packageJSON?.name === "sysmvp"
-  );
+  const extension = ownExtension();
   assert.ok(extension, "SysML Language Server extension should be installed");
 
   const serverPath = tryResolveServerBinary(extension.extensionPath);
