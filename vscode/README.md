@@ -20,7 +20,7 @@ model declares. Free, open source, and nothing leaves your machine.
   error.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/conformance-light.png" alt="SysMVP against the OMG pilot: 249 of 254 errors reported as errors, 1 false error in 255 valid files" width="760" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/conformance-light.png" alt="SysMVP against five other free SysML v2 tools, with the OMG pilot as the judge: 249 of 254 pilot errors reported as errors, 94 of 96 new mutants, a false error in 2 of 422 valid files" width="760" />
 </p>
 
 ## Views
