@@ -1,46 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="378" height="403" viewBox="0 0 378 403" data-theme="light" data-view-kind="grid-view">
 
-<rect class="vr-canvas" width="378" height="403" fill="#F6F7F9"/>
-<g class="vr-frame"><rect x="8" y="8" width="362" height="387" rx="6" fill="none" stroke="#C9CFD8" stroke-width="1"/><path d="M14,8 H254.38 V26 L246.38,34 H8 V14 Q8,8 14,8 Z" fill="#E9ECF1" stroke="#C9CFD8" stroke-width="1"/><text x="20" y="24.45" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#465062">«view» </tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1C2330">needsToRequirements</tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#465062"> : GridView</tspan></text><text x="20" y="51.29" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#3B4557">expose Needs::**;</tspan></text><text x="20" y="67.56" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#3B4557">expose SystemRequirements::**;</tspan></text></g>
-<rect x="28" y="108.55" width="321.07" height="265.98" fill="#FFFFFF" stroke="#B8C0CC"/>
-<rect x="28" y="108.55" width="321.07" height="153.98" fill="#EEF1F5"/>
-<g transform="rotate(-90 173.09 254.53)"><text x="173.09" y="254.53" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#0F766E" xml:space="preserve">SYS-01 </text><text x="219.29" y="254.53" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1C2330" xml:space="preserve">heaterPower</text></g>
-<g transform="rotate(-90 213.09 254.53)"><text x="213.09" y="254.53" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#0F766E" xml:space="preserve">SYS-02 </text><text x="259.29" y="254.53" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1C2330" xml:space="preserve">autoShutOff</text></g>
-<g transform="rotate(-90 253.09 254.53)"><text x="253.09" y="254.53" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#0F766E" xml:space="preserve">SYS-03 </text><text x="299.29" y="254.53" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1C2330" xml:space="preserve">wallTemperature</text></g>
+<rect class="vr-canvas" width="378" height="403" fill="#EEEEF1"/>
+<g class="vr-frame"><rect x="8" y="8" width="362" height="387" rx="6" fill="none" stroke="#C9C8D6" stroke-width="1"/><path d="M14,8 H254.38 V26 L246.38,34 H8 V14 Q8,8 14,8 Z" fill="#E3E3EA" stroke="#C9C8D6" stroke-width="1"/><text x="20" y="24.45" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F">«view» </tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#040316">needsToRequirements</tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F"> : GridView</tspan></text><text x="20" y="51.29" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Needs::**;</tspan></text><text x="20" y="67.56" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose SystemRequirements::**;</tspan></text></g>
+<rect x="28" y="108.55" width="321.07" height="265.98" fill="#FFFFFF" stroke="#B5B4C6"/>
+<rect x="28" y="108.55" width="321.07" height="153.98" fill="#E6E6EE"/>
+<g transform="rotate(-90 173.09 254.53)"><text x="173.09" y="254.53" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">SYS-01 </text><text x="219.29" y="254.53" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">heaterPower</text></g>
+<g transform="rotate(-90 213.09 254.53)"><text x="213.09" y="254.53" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">SYS-02 </text><text x="259.29" y="254.53" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">autoShutOff</text></g>
+<g transform="rotate(-90 253.09 254.53)"><text x="253.09" y="254.53" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">SYS-03 </text><text x="299.29" y="254.53" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">wallTemperature</text></g>
 <rect x="269.07" y="108.55" width="40" height="153.98" fill="#FEF3C7"/>
 <g transform="rotate(-90 293.09 254.53)"><text x="293.09" y="254.53" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#92400E" xml:space="preserve">SYS-04 </text><text x="339.29" y="254.53" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#92400E" xml:space="preserve">noiseLimit</text></g>
-<text x="329.07" y="254.53" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A8495" text-anchor="start" transform="rotate(-90 333.07 254.53)" xml:space="preserve">Traces</text>
-<line x1="28" y1="262.53" x2="349.07" y2="262.53" stroke="#DDE2E9"/>
-<text x="38" y="279.83" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#0F766E" xml:space="preserve">N-01</text>
-<text x="72.4" y="279.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#1C2330" xml:space="preserve">boilQuickly</text>
+<text x="329.07" y="254.53" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" text-anchor="start" transform="rotate(-90 333.07 254.53)" xml:space="preserve">Traces</text>
+<line x1="28" y1="262.53" x2="349.07" y2="262.53" stroke="#DCDCE4"/>
+<text x="38" y="279.83" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">N-01</text>
+<text x="72.4" y="279.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">boilQuickly</text>
 <rect x="153.95" y="268.03" width="30.23" height="17" rx="3" fill="#2563EB" fill-opacity="0.14" stroke="#2563EB" stroke-width="1"/>
 <text x="169.07" y="279.53" font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="600" fill="#2563EB" text-anchor="middle" xml:space="preserve">→der</text>
 <rect x="193.95" y="268.03" width="30.23" height="17" rx="3" fill="#2563EB" fill-opacity="0.14" stroke="#2563EB" stroke-width="1"/>
 <text x="209.07" y="279.53" font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="600" fill="#2563EB" text-anchor="middle" xml:space="preserve">→der</text>
-<text x="329.07" y="279.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A8495" text-anchor="middle" xml:space="preserve">2</text>
-<rect x="28" y="290.53" width="321.07" height="28" fill="#F8F9FB"/>
-<line x1="28" y1="290.53" x2="349.07" y2="290.53" stroke="#DDE2E9"/>
-<text x="38" y="307.83" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#0F766E" xml:space="preserve">N-02</text>
-<text x="72.4" y="307.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#1C2330" xml:space="preserve">safeToTouch</text>
+<text x="329.07" y="279.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">2</text>
+<rect x="28" y="290.53" width="321.07" height="28" fill="#F7F7F9"/>
+<line x1="28" y1="290.53" x2="349.07" y2="290.53" stroke="#DCDCE4"/>
+<text x="38" y="307.83" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">N-02</text>
+<text x="72.4" y="307.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">safeToTouch</text>
 <rect x="233.95" y="296.03" width="30.23" height="17" rx="3" fill="#2563EB" fill-opacity="0.14" stroke="#2563EB" stroke-width="1"/>
 <text x="249.07" y="307.53" font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="600" fill="#2563EB" text-anchor="middle" xml:space="preserve">→der</text>
-<text x="329.07" y="307.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A8495" text-anchor="middle" xml:space="preserve">1</text>
+<text x="329.07" y="307.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
 <rect x="28" y="318.53" width="121.07" height="28" fill="#FEF3C7"/>
-<line x1="28" y1="318.53" x2="349.07" y2="318.53" stroke="#DDE2E9"/>
+<line x1="28" y1="318.53" x2="349.07" y2="318.53" stroke="#DCDCE4"/>
 <text x="38" y="335.83" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#92400E" xml:space="preserve">N-03</text>
 <text x="72.4" y="335.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" xml:space="preserve">quiet</text>
 <text x="329.07" y="335.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" text-anchor="middle" xml:space="preserve">0</text>
-<rect x="28" y="346.53" width="321.07" height="28" fill="#EEF1F5"/>
-<line x1="28" y1="346.53" x2="349.07" y2="346.53" stroke="#B8C0CC"/>
-<text x="38" y="363.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A8495" xml:space="preserve">Traces</text>
-<text x="169.07" y="363.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A8495" text-anchor="middle" xml:space="preserve">1</text>
-<text x="209.07" y="363.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A8495" text-anchor="middle" xml:space="preserve">1</text>
-<text x="249.07" y="363.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A8495" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="28" y="346.53" width="321.07" height="28" fill="#E6E6EE"/>
+<line x1="28" y1="346.53" x2="349.07" y2="346.53" stroke="#B5B4C6"/>
+<text x="38" y="363.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" xml:space="preserve">Traces</text>
+<text x="169.07" y="363.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="209.07" y="363.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="249.07" y="363.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
 <text x="289.07" y="363.98" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" text-anchor="middle" xml:space="preserve">0</text>
-<line x1="149.07" y1="108.55" x2="149.07" y2="374.53" stroke="#B8C0CC"/>
-<line x1="189.07" y1="108.55" x2="189.07" y2="374.53" stroke="#DDE2E9"/>
-<line x1="229.07" y1="108.55" x2="229.07" y2="374.53" stroke="#DDE2E9"/>
-<line x1="269.07" y1="108.55" x2="269.07" y2="374.53" stroke="#DDE2E9"/>
-<line x1="309.07" y1="108.55" x2="309.07" y2="374.53" stroke="#B8C0CC"/>
-<line x1="28" y1="262.53" x2="349.07" y2="262.53" stroke="#B8C0CC"/>
+<line x1="149.07" y1="108.55" x2="149.07" y2="374.53" stroke="#B5B4C6"/>
+<line x1="189.07" y1="108.55" x2="189.07" y2="374.53" stroke="#DCDCE4"/>
+<line x1="229.07" y1="108.55" x2="229.07" y2="374.53" stroke="#DCDCE4"/>
+<line x1="269.07" y1="108.55" x2="269.07" y2="374.53" stroke="#DCDCE4"/>
+<line x1="309.07" y1="108.55" x2="309.07" y2="374.53" stroke="#B5B4C6"/>
+<line x1="28" y1="262.53" x2="349.07" y2="262.53" stroke="#B5B4C6"/>
 </svg>

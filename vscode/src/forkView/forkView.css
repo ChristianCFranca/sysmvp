@@ -2,8 +2,8 @@
    the toolbar follows the editor's theme variables, the canvas the drawing's theme. */
 html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
 body { display: flex; flex-direction: column; font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); color: var(--vscode-foreground); background: var(--vscode-sideBar-background, var(--vscode-editor-background)); }
-body[data-drawing-theme="light"] { --fv-dot: rgba(28, 35, 48, 0.16); --fv-highlight: #2563eb; --fv-highlight-fill: rgba(37, 99, 235, 0.06); }
-body[data-drawing-theme="dark"] { --fv-dot: rgba(231, 235, 241, 0.12); --fv-highlight: #58a6ff; --fv-highlight-fill: rgba(88, 166, 255, 0.08); }
+body[data-drawing-theme="light"] { --fv-dot: rgba(4, 3, 22, 0.16); --fv-highlight: #2563eb; --fv-highlight-fill: rgba(37, 99, 235, 0.06); }
+body[data-drawing-theme="dark"] { --fv-dot: rgba(235, 235, 235, 0.12); --fv-highlight: #58a6ff; --fv-highlight-fill: rgba(88, 166, 255, 0.08); }
 
 .fv-toolbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px 8px; }
 .fv-toolbar button { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border: none; border-radius: 2px; padding: 3px 9px; cursor: pointer; line-height: 16px; }

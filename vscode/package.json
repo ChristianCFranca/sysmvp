@@ -3,6 +3,10 @@
   "displayName": "Spec42 Fork – SysML v2 Editor & Views",
   "publisher": "ChristianCFranca",
   "icon": "logo/logo.png",
+  "galleryBanner": {
+    "color": "#0D0C1A",
+    "theme": "dark"
+  },
   "description": "Fork of Spec42: SysML v2 and KerML editor with live validation, its own view renderer, a traceability Grid View and conformance checks against the OMG pilot. Free, open source and local.",
   "version": "0.65.1",
   "license": "MIT",
@@ -59,8 +63,8 @@
         ],
         "configuration": "./language-configuration.json",
         "icon": {
-          "light": "./media/icons/elan8-file.svg",
-          "dark": "./media/icons/elan8-file.svg"
+          "light": "./media/icons/file-sysml-light.svg",
+          "dark": "./media/icons/file-sysml-dark.svg"
         }
       },
       {
@@ -74,8 +78,8 @@
         ],
         "configuration": "./language-configuration.json",
         "icon": {
-          "light": "./media/icons/elan8-file.svg",
-          "dark": "./media/icons/elan8-file.svg"
+          "light": "./media/icons/file-kerml-light.svg",
+          "dark": "./media/icons/file-kerml-dark.svg"
         }
       }
     ],

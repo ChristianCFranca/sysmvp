@@ -1,0 +1,53 @@
+# SysMVP brand assets
+
+SysMVP = **SysML v2 Models, Views and Pilot-checked**. The mark is the systems engineering Vee as a
+straight V with a flat base: the light left arm is definition and decomposition going down, the red
+right arm is integration going up. A rail runs through the centre of the V, along the base, and
+turns into an arrowhead on the right arm. The faint dashed arrows across the top are the
+verification links, pointing from the integrated side back to the level they verify.
+
+The palette comes from the author's portfolio palette, and the view renderer's tokens
+(`vscode/view-renderer/src/tokens.json`) use the same family. Type is IBM Plex Sans (OFL), outlined
+in the SVGs. "SysML v2" appears only as descriptive text in the subtitle; the mark uses no SysML or
+Elan8 logo.
+
+| File | Use |
+| --- | --- |
+| `icon.svg` | Master of the colour icon (128 × 128 viewBox) |
+| `../vscode/logo/logo.png` | Extension icon (256 × 256 PNG) |
+| `../vscode/design/logo.svg` | Activity bar and secondary sidebar icon, one colour |
+| `../vscode/media/icons/file-{sysml,kerml}-{light,dark}.svg` | File icons: a small V, navy for `.sysml`, wine for `.kerml` |
+| `logo-light.svg`, `logo-dark.svg` (+ `@2x.png`) | Wordmark for the README on light and dark backgrounds |
+| `social-preview.png` | GitHub social preview, 1280 × 640 |
+| `favicon.svg`, `favicon.ico` | Favicon for a future docs page (ico holds 16, 32, 48) |
+
+## Colours
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Ink / paper (text) | `#040316` | `#EBEBEB` |
+| Canvas | `#EEEEF1` | `#0D0C1A` |
+| Brand red (mark and "MVP" only) | `#8B0E0E` | `#E0605A` |
+| Navy, structure (usage accent) | `#112655` | `#6C87CF` |
+| Navy, flows | `#3B5BAB` | `#9DB4EE` |
+| Wine (`.kerml` file icon) | `#6B3D3D` | `#C79A9A` |
+
+Red never carries meaning inside a view, so it cannot be mistaken for an error or a warning.
+
+Marketplace banner: `"galleryBanner": { "color": "#0D0C1A", "theme": "dark" }`.
+
+## README header
+
+```html
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+    <img alt="SysMVP: SysML v2 Models, Views and Pilot-checked" src="brand/logo-light.svg" width="440">
+  </picture>
+</p>
+```
+
+## Social preview
+
+GitHub reads it only from the repository settings: Settings → General → Social preview → Edit →
+Upload an image → `brand/social-preview.png`.
