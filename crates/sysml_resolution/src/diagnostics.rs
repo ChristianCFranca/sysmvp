@@ -389,6 +389,10 @@ semantic_diagnostic_codes! {
         "This import target does not resolve.";
     UnresolvedReference => "unresolved_reference",
         "This reference does not resolve.";
+    /// Local patch: KerML 7.4.14 `FilterPackage`. A simple name reached its target only through
+    /// filtered imports whose conditions exclude it, so the name is not visible here.
+    FilteredImportExcludesMember => "filtered_import_excludes_member",
+        "This name is visible here only through a filtered import whose condition excludes it.";
     /// A feature chain stops at a member of a Feature that declares no type of its own and gets
     /// its types only from its value Expression (KerML 8.3.3.3.4
     /// `checkFeatureValuationSpecialization`). Spec42 could not type that value, so it cannot tell
@@ -398,7 +402,7 @@ semantic_diagnostic_codes! {
     }
     UnsupportedSemantics {
     UnsupportedFilteredImport => "unsupported_filtered_import",
-        "Filtered namespace imports are parsed but not semantically supported.";
+        "This filtered import's condition cannot be decided for every member, so those members are imported unfiltered.";
     UnsupportedReference => "unsupported_reference",
         "This reference form is parsed but not semantically supported.";
     }

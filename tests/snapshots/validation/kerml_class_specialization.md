@@ -29,7 +29,7 @@ package Kinds {
   (document "memory://snapshot/kerml_class_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_specializes_kind")
         (source "semantic")
         (range (start 8 28) (end 8 33))
@@ -50,7 +50,7 @@ package Kinds {
   (document "memory://snapshot/kerml_class_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_specializes_kind")
         (source "semantic")
         (range (start 8 28) (end 8 33))

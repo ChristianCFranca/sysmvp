@@ -581,6 +581,7 @@ impl<D> SemanticModel<D> {
         self.collect_end_feature_rules(declared, diagnostics)?;
         self.collect_connector_end_access_rules(document, diagnostics)?;
         self.collect_feature_reference_access_rules(document, diagnostics)?;
+        self.collect_filtered_import_rules(document, diagnostics)?;
         self.collect_connection_end_rules(declared, diagnostics)?;
         self.collect_feature_rules(document, declared, diagnostics)?;
         Ok(())

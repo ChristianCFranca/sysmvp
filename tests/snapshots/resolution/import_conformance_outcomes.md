@@ -39,6 +39,12 @@ package Client {
         (source "semantic")
         (range (start 8 19) (end 8 31))
       )
+      (diagnostic
+        (severity error)
+        (code "invalid_import_filter")
+        (source "semantic")
+        (range (start 8 28) (end 8 29))
+      )
     )
   )
 )
@@ -53,6 +59,7 @@ package Client {
     (declaration (id (node (document "memory://snapshot/import_conformance_outcomes.md") (path (named (kind package) (name "Client")) (anonymous (kind import) (ordinal 1))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Source::Item") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/import_conformance_outcomes.md") (path (named (kind package) (name "Client")) (anonymous (kind import) (ordinal 2))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Missing") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/import_conformance_outcomes.md") (path (named (kind package) (name "Client")) (anonymous (kind import) (ordinal 3))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (filterImport (reference "Source") (import (shape filtered-namespace) (recursive false))))))
+    (declaration (id (node (document "memory://snapshot/import_conformance_outcomes.md") (path (named (kind package) (name "Client")) (anonymous (kind import) (ordinal 3)) (anonymous (kind kerml-literal-integer) (ordinal 0))))) (kind kerml-literal-integer) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/import_conformance_outcomes.md") (qualified-name "Source"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/import_conformance_outcomes.md") (qualified-name "Source::Inner"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/import_conformance_outcomes.md") (qualified-name "Source::Item"))) (kind part-def) (membership (kind owning) (visibility default)))
@@ -69,11 +76,12 @@ package Client {
       (outcome (status unresolved)))
     (reference (id (source (node (document "memory://snapshot/import_conformance_outcomes.md") (path (named (kind package) (name "Client")) (anonymous (kind import) (ordinal 3))))) (kind filterImport) (ordinal 0))
       (authored-target "Source")
-      (outcome (status unsupported)))
+      (outcome (status resolved) (target (node (document "memory://snapshot/import_conformance_outcomes.md") (qualified-name "Source")))))
   )
   (relationships
   )
   (evaluation
+    (filter (owner (node (document "memory://snapshot/import_conformance_outcomes.md") (path (named (kind package) (name "Client")) (anonymous (kind import) (ordinal 3))))) (form import) (state literal) (start 8 28) (end 8 29) (value (kind integer) (integer 1)))
   )
 )
 ~~~
@@ -102,7 +110,7 @@ package Client {
   )
   (query (document "memory://snapshot/import_conformance_outcomes.md") (range (start 8 19) (end 8 31)) (probe (position 8 19))
     (reference (id (source (node (document "memory://snapshot/import_conformance_outcomes.md") (path (named (kind package) (name "Client")) (anonymous (kind import) (ordinal 3))))) (kind filterImport) (ordinal 0) (authored-target "Source")
-      (outcome (status unsupported)))
+      (outcome (status resolved) (target (node (document "memory://snapshot/import_conformance_outcomes.md") (qualified-name "Source")))))
     )
   )
 )

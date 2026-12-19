@@ -354,6 +354,18 @@ impl<D> SemanticModel<D> {
         exposure: DeclarationId,
         candidate: DeclarationId,
     ) -> PredicateTruth {
+        self.bracket_filter_truth(exposure, FilterForm::Expose, candidate)
+    }
+
+    /// Whether the bracketed filter conditions of `form` owned by `owner` (an `expose` or an
+    /// `import X::*[...]`) select `candidate`.
+    pub(crate) fn bracket_filter_truth(
+        &self,
+        owner: DeclarationId,
+        form: FilterForm,
+        candidate: DeclarationId,
+    ) -> PredicateTruth {
+        let exposure = owner;
         let metadata = self.metadata_annotation_targets(candidate);
         let candidate_kind = self
             .storage
@@ -362,7 +374,7 @@ impl<D> SemanticModel<D> {
         self.expressions
             .filters_for(exposure)
             .iter()
-            .filter(|filter| filter.form == FilterForm::Expose)
+            .filter(|filter| filter.form == form)
             .fold(PredicateTruth::True, |truth, filter| {
                 PredicateTruth::and(
                     truth,

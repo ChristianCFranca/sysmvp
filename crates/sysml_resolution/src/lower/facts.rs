@@ -1399,6 +1399,9 @@ pub(crate) enum FilterForm {
     /// Local patch: a bracketed filter on an `expose` (`expose X::**[@Meta]`), owned by the
     /// expose declaration.
     Expose,
+    /// Local patch: a bracketed filter on an import (`import X::*[@Meta]`, KerML 7.4.14
+    /// `FilterPackage`), owned by the import declaration.
+    Import,
 }
 
 /// One authored `filter` condition.

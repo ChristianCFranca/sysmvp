@@ -194,6 +194,18 @@ pub(crate) fn usage_type_rule(kind: ElementKind) -> Option<UsageTypeRule> {
             "one viewpoint definition",
         );
     }
+    // `ConcernUsage::concernDefinition : ConcernDefinition [0..1]` redefines
+    // `requirementDefinition` (8.3.21), so a concern typed by a plain requirement definition has no
+    // valid value for it.
+    if is(K::ConcernUsage) {
+        return rule(
+            K::ConcernUsage,
+            K::ConcernDefinition,
+            One,
+            "A concern",
+            "one concern definition",
+        );
+    }
     if is(K::RequirementUsage) {
         return rule(
             K::RequirementUsage,

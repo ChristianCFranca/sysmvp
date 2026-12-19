@@ -9,7 +9,6 @@
   "FP_WARNING": {
    "attribute_value_type_mismatch": 1,
    "transition_guard_non_boolean": 1,
-   "unsupported_filtered_import": 2,
    "unsupported_view_definition_member": 2
   },
   "OWN": {
@@ -47,20 +46,6 @@
    "kind": "FP_WARNING",
    "line": 67,
    "message": "The value has type ScalarValues::ScalarValue, which is not proven to conform to ScalarValues::Real, as feature 'totalMass' expects."
-  },
-  {
-   "code": "unsupported_filtered_import",
-   "file": "simpletests/ElementFilter.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 79,
-   "message": "Filtered import target 'vehicle1_c1::interior::*[@Security]' is parsed but not semantically supported."
-  },
-  {
-   "code": "unsupported_filtered_import",
-   "file": "simpletests/ElementFilter.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 88,
-   "message": "Filtered import target 'vehicle1_c1::**[@Safetyand(asPartInfo).isMandatory]' is parsed but not semantically supported."
   },
   {
    "code": "unsupported_view_definition_member",
@@ -111,7 +96,7 @@
  "summary": {
   "FN": 3,
   "FP_ERROR": 0,
-  "FP_WARNING": 6,
+  "FP_WARNING": 4,
   "OWN": 1,
   "SEV": 2,
   "caught": 251,

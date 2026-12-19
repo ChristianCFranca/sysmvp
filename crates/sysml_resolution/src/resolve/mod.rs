@@ -2190,10 +2190,18 @@ pub(crate) fn supported_import_domain(
         ReferenceKind::MembershipImport if !reference.flags().wildcard => {
             Some(DeclarationDomain::Any)
         }
+        // Local patch: `import X::*[f]` names the namespace `X::*` would, and `import X[f]` /
+        // `import X::**[f]` the membership `X` would. The filter conditions select among the
+        // imported memberships after resolution (`check::filtered_imports`).
+        ReferenceKind::FilterImport
+            if reference.flags().wildcard || reference.flags().recursive =>
+        {
+            Some(DeclarationDomain::Namespace)
+        }
+        ReferenceKind::FilterImport => Some(DeclarationDomain::Any),
         ReferenceKind::NamespaceImport
         | ReferenceKind::ExplicitRelationshipEndpoint
         | ReferenceKind::MembershipImport
-        | ReferenceKind::FilterImport
         | ReferenceKind::FeatureTyping
         | ReferenceKind::TypeFeaturing
         | ReferenceKind::FeatureChaining

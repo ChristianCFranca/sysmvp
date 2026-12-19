@@ -165,7 +165,7 @@ package Kinds {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_specializes_kind")
         (source "semantic")
         (range (start 36 22) (end 36 29))

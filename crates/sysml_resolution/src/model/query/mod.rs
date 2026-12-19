@@ -4720,7 +4720,7 @@ impl<D> SemanticModel<D> {
     /// `vehicle::*` on a part usage as well as `Catalog::*` on a package. A recursive expose
     /// descends into each such member. Inherited memberships are not expanded: through the
     /// library specialization chain they would expose every standard feature of `Part`.
-    fn collect_exposed_namespace_members(
+    pub(crate) fn collect_exposed_namespace_members(
         &self,
         target: DeclarationId,
         recursive: bool,

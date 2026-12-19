@@ -556,7 +556,9 @@ pub(crate) fn reference_diagnostic(
                 DiagnosticSeverity::Warning,
                 DiagnosticCode::UnresolvedSpecializesReference,
             ),
-            ReferenceKind::NamespaceImport | ReferenceKind::MembershipImport => (
+            ReferenceKind::NamespaceImport
+            | ReferenceKind::MembershipImport
+            | ReferenceKind::FilterImport => (
                 DiagnosticSeverity::Error,
                 DiagnosticCode::UnresolvedImportTarget,
             ),
@@ -593,7 +595,9 @@ pub(crate) fn reference_diagnostic(
             if range.between_imports
                 && !matches!(
                     kind,
-                    ReferenceKind::NamespaceImport | ReferenceKind::MembershipImport
+                    ReferenceKind::NamespaceImport
+                        | ReferenceKind::MembershipImport
+                        | ReferenceKind::FilterImport
                 ) =>
         {
             Some((
@@ -604,9 +608,9 @@ pub(crate) fn reference_diagnostic(
         ResolutionStatus::Ambiguous(_) => Some((
             DiagnosticSeverity::Error,
             match kind {
-                ReferenceKind::NamespaceImport | ReferenceKind::MembershipImport => {
-                    DiagnosticCode::AmbiguousImportTarget
-                }
+                ReferenceKind::NamespaceImport
+                | ReferenceKind::MembershipImport
+                | ReferenceKind::FilterImport => DiagnosticCode::AmbiguousImportTarget,
                 _ => DiagnosticCode::AmbiguousReference,
             },
         )),

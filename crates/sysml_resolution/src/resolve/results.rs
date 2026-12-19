@@ -411,7 +411,9 @@ impl ResolutionResults {
         let keeps_alias = |kind: ReferenceKind| {
             matches!(
                 kind,
-                ReferenceKind::NamespaceImport | ReferenceKind::MembershipImport
+                ReferenceKind::NamespaceImport
+                    | ReferenceKind::MembershipImport
+                    | ReferenceKind::FilterImport
             )
         };
         for (index, reference) in references.iter().enumerate() {
