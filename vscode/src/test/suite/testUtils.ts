@@ -203,7 +203,7 @@ export async function configureServerForTests(options?: {
   process.env.SPEC42_TEST_EXPORT_DIR = testExportDir;
 
   const extension = vscode.extensions.all.find(
-    (e) => e.packageJSON?.name === "spec42"
+    (e) => e.packageJSON?.name === "spec42-fork"
   );
   assert.ok(extension, "SysML Language Server extension should be installed");
 
