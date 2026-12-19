@@ -38,11 +38,12 @@ Base: `upstream/main` 94f1738 (v0.65.1, 2026-12-14).
      (8.2.3.13/8.2.3.17), também na action flow.
 2. `conformance/`: suíte diferencial contra o pilot 0.64.0 e o ratchet no CI.
 3. `.github/workflows/conformance.yml`.
-4. CI e release sem macOS: o job `Generator policy` roda só em `windows-latest` (o Linux já é
-   coberto pelos outros jobs) e o `Release` não gera mais os binários `darwin-x64` e
-   `darwin-arm64` nem os empacota no VSIX. Motivo: ninguém no fork usa Mac, e os runners macOS
-   ficavam presos na fila e eram cancelados, travando PRs em paralelo. No sync com o upstream,
-   manter essas remoções em `ci.yml` e `release.yml` (conflito provável nessas linhas).
+4. CI sem macOS: o job `Generator policy` roda só em `windows-latest` (o Linux já é coberto
+   pelos outros jobs); os runners macOS ficavam presos na fila e travavam PRs em paralelo. O
+   `Release` gera um VSIX por plataforma (`sysmvp-<versão>-<alvo>.vsix`: `win32-x64`,
+   `linux-x64`, `darwin-arm64`, `darwin-x64`; os dois macOS em `macos-15`) e aceita uma execução
+   manual com `dry_run`, que empacota a partir de qualquer branch e não publica nada. No sync,
+   manter o `ci.yml` sem macOS e o empacotamento por plataforma do `release.yml`.
 5. CI mais enxuto para os PRs em paralelo (a conta grátis do GitHub roda até 20 jobs ao mesmo
    tempo, e cada push de PR dispara 17):
    - `CI` e `Conformance` têm `concurrency`: um push novo num PR cancela a execução anterior do
@@ -96,8 +97,11 @@ resolve sempre com `git rm <caminho>`; se o upstream mexer em algo que os usa (p
 | `scripts/setup-macos-vscode-qa.sh`, `scripts/update-content-submodules.ps1` | Mac e atualização dos exemplos do upstream |
 | `.cursor/`, `vscode/tests/output/`, `vscode/testFixture/graph_general_view_dump.json` | arquivos que nada lia |
 
-Também são do fork, e o sync deve manter: `README.md`, `vscode/README.md` e as imagens em
-`vscode/media/marketplace/`, a identidade `ChristianCFranca.spec42-fork` no `vscode/package.json`
+Também são do fork, e o sync deve manter: o nome SysMVP em tudo o que o usuário vê
+(`displayName`, títulos, categoria `SysMVP` dos comandos, walkthrough; os ids `spec42.*` ficam),
+`brand/`, `README.md`, `vscode/README.md`, as imagens em `vscode/media/marketplace/` e
+`vscode/media/walkthrough/`, o topo do `CHANGELOG.md` (seções do SysMVP acima de 0.65.1; o
+histórico do upstream fica abaixo), a identidade `ChristianCFranca.spec42-fork` no `vscode/package.json`
 (e no `smoke-vsix-activation.js`), a linha do fork no `LICENSE` e as seções do fork no
 `THIRD_PARTY_NOTICES.md`. `config/omg-corpus-baseline.json` (verificado pelo Nightly) registra os
 diagnósticos do fork: depois de um sync, regenere com
