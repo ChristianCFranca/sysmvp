@@ -602,7 +602,7 @@ jobs:
         run: |
           cd vscode
           xvfb-run -a node scripts/smoke-vsix-activation.js \
-            --vsix "spec42-*.vsix" \
+            --vsix "sysmvp-*.vsix" \
             --workspace "testFixture/workspaces/single-file" \
             --doc "testFixture/workspaces/single-file/SurveillanceDrone.sysml" \
             --server-path "${SPEC42_SERVER_PATH}"
