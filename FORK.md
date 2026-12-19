@@ -1,4 +1,4 @@
-# Fork do Spec42 (ChristianCFranca/spec42)
+# SysMVP, fork do Spec42 (ChristianCFranca/sysmvp)
 
 Fork de [elan8/spec42](https://github.com/elan8/spec42) (MIT) para uma ferramenta SysML v2 com
 camada de vistas própria e fiel à spec. O pilot da OMG entra só como oráculo de testes.
@@ -15,7 +15,7 @@ Detalhes em [`conformance/README.md`](conformance/README.md).
 
 | Nome | O que é |
 |---|---|
-| `origin` | `https://github.com/ChristianCFranca/spec42` (este fork) |
+| `origin` | `https://github.com/ChristianCFranca/sysmvp` (este fork) |
 | `upstream` | `https://github.com/elan8/spec42` |
 | `main` | branch de integração do fork: upstream + patches do fork + suíte de conformidade |
 

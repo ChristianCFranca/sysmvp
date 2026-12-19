@@ -120,7 +120,7 @@ panel follow the cursor.
 ## Install
 
 1. Download the `.vsix` for your system from the
-   [latest release](https://github.com/ChristianCFranca/spec42/releases/latest): `win32-x64`
+   [latest release](https://github.com/ChristianCFranca/sysmvp/releases/latest): `win32-x64`
    for Windows, `linux-x64` for Linux, `darwin-arm64` for a Mac with Apple silicon, `darwin-x64`
    for an Intel Mac.
 2. In VS Code open **Extensions**, click **···** at the top, choose **Install from VSIX...** and

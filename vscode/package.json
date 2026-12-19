@@ -31,11 +31,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/ChristianCFranca/spec42.git"
+    "url": "https://github.com/ChristianCFranca/sysmvp.git"
   },
-  "homepage": "https://github.com/ChristianCFranca/spec42#readme",
+  "homepage": "https://github.com/ChristianCFranca/sysmvp#readme",
   "bugs": {
-    "url": "https://github.com/ChristianCFranca/spec42/issues"
+    "url": "https://github.com/ChristianCFranca/sysmvp/issues"
   },
   "engines": {
     "vscode": "^1.106.0"

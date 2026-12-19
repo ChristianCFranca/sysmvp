@@ -458,8 +458,8 @@ jobs:
 
           ## Documentation
 
-          - [README](https://github.com/ChristianCFranca/spec42/blob/${TAG}/README.md)
-          - [How SysMVP differs from upstream Spec42](https://github.com/ChristianCFranca/spec42/blob/${TAG}/FORK.md)
+          - [README](https://github.com/ChristianCFranca/sysmvp/blob/${TAG}/README.md)
+          - [How SysMVP differs from upstream Spec42](https://github.com/ChristianCFranca/sysmvp/blob/${TAG}/FORK.md)
           EOF
           } > RELEASE_NOTES.txt
 

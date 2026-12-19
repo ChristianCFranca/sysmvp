@@ -5,7 +5,7 @@ as you type, with the rules and severity of the OMG pilot implementation, and dr
 model declares. Free, open source, and nothing leaves your machine.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/spec42/HEAD/vscode/media/marketplace/validation-light.png" alt="A pump station model with seven errors underlined and listed in the Problems panel" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/validation-light.png" alt="A pump station model with seven errors underlined and listed in the Problems panel" />
 </p>
 
 ## Validation first
@@ -20,7 +20,7 @@ model declares. Free, open source, and nothing leaves your machine.
   error.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/spec42/HEAD/vscode/media/marketplace/conformance-light.png" alt="SysMVP against the OMG pilot: 249 of 254 errors reported as errors, 1 false error in 255 valid files" width="760" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/conformance-light.png" alt="SysMVP against the OMG pilot: 249 of 254 errors reported as errors, 1 false error in 255 valid files" width="760" />
 </p>
 
 ## Views
@@ -29,7 +29,7 @@ Declare a view in the model, for example
 `view structure : GeneralView { expose MyPackage::**; }`, and run **SysMVP: Open Views**.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/spec42/HEAD/vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station" />
 </p>
 
 | View | Shows |
@@ -45,7 +45,7 @@ let the panel follow the cursor. Click an element to open its declaration. Expor
 
 | State Transition View | Grid View |
 | --- | --- |
-| ![Order lifecycle state machine](https://raw.githubusercontent.com/ChristianCFranca/spec42/HEAD/vscode/media/marketplace/state-transition-view-light.png) | ![Requirements-to-design traceability matrix](https://raw.githubusercontent.com/ChristianCFranca/spec42/HEAD/vscode/media/marketplace/grid-view-light.png) |
+| ![Order lifecycle state machine](https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/state-transition-view-light.png) | ![Requirements-to-design traceability matrix](https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png) |
 
 ## Editing
 
@@ -73,6 +73,6 @@ Settings and commands keep the `spec42.` prefix of the project SysMVP is built o
 
 SysMVP is built on [Spec42](https://github.com/elan8/spec42) by Elan8, whose language server and
 semantic engine made it possible; it is not affiliated with Elan8. Source, issues and releases:
-[ChristianCFranca/spec42](https://github.com/ChristianCFranca/spec42). MIT. The bundled SysML
+[ChristianCFranca/sysmvp](https://github.com/ChristianCFranca/sysmvp). MIT. The bundled SysML
 standard library and third-party components keep their own licences (see
 `THIRD_PARTY_NOTICES.md` in the repository).
