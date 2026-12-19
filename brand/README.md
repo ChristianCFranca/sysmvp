@@ -41,14 +41,18 @@ Marketplace banner: `"galleryBanner": { "color": "#0D0C1A", "theme": "dark" }`.
 
 ## README header
 
+The repository README opens with `readme-banner-light.png` / `readme-banner-dark.png` (1280×400 at
+2×, 256 colours): the mark, the wordmark, the two promises and the conformance figure. Update the
+numbers on it when the conformance baseline changes.
+
 ```html
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
-    <img alt="SysMVP: SysML v2 Models, Views and Pilot-checked" src="brand/logo-light.svg" width="440">
-  </picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/readme-banner-dark.png">
+  <img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 Models, Views and Pilot-checked" width="100%">
+</picture>
 ```
+
+For a smaller header, use the wordmark: `logo-light.svg` / `logo-dark.svg` the same way.
 
 ## Social preview
 

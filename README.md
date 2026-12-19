@@ -1,13 +1,10 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
-    <img src="brand/logo-light.svg" alt="SysMVP" width="420">
-  </picture>
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/readme-banner-dark.png">
+  <img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 Models, Views and Pilot-checked. Validation that agrees with the OMG pilot, as you type; views drawn with the SysML v2 graphical notation." width="100%">
+</picture>
 
-<p align="center"><b>SysML v2 Models, Views and Pilot-checked.</b><br>
-A SysML v2 and KerML editor for VS Code that checks your model as you type, agrees with the OMG
-pilot implementation, and draws the views the model declares.</p>
+<p align="center">A SysML v2 and KerML editor for VS Code that checks your model as you type, agrees with the
+OMG pilot implementation, and draws the views the model declares.</p>
 
 <p align="center">
   <a href="#install">Install</a> ·
