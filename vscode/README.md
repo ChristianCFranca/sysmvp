@@ -1,4 +1,4 @@
-# SysMVP – SysML v2 Models, Views and Pilot-checked
+# SysMVP – Models and views, checked against the spec
 
 Write [SysML v2](https://www.omg.org/sysml/sysmlv2/) and KerML models as text. SysMVP checks them
 as you type, with the rules and severity of the OMG pilot implementation, and draws the views the

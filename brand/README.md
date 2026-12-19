@@ -1,7 +1,10 @@
 # SysMVP brand assets
 
-SysMVP = **SysML v2 Models, Views and Pilot-checked**. The mark is the systems engineering Vee as a
-straight V whose outer base is flat while the inner edges meet in a point. Vertical lines from the
+SysMVP is a name, not an acronym: the MVP is the most valuable player of a SysML v2 project. The
+subtitle is **Models and views, checked against the spec**.
+
+The mark is the systems engineering Vee as a straight V whose outer base is flat while the inner
+edges meet in a point. Vertical lines from the
 base corners split it into three regions: the left arm (definition and decomposition going down)
 and the base (realisation) are light, the right arm (integration going up) is red. A rail runs
 through the centre of the V and turns into an arrowhead on the right arm. The faint dashed arrows
@@ -48,7 +51,7 @@ the wordmark, the two promises and the conformance figure. Update the numbers on
 conformance baseline changes.
 
 ```html
-<img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 Models, Views and Pilot-checked" width="100%">
+<img src="brand/readme-banner-light.png" alt="SysMVP: models and views, checked against the spec" width="100%">
 ```
 
 For a smaller header, use the wordmark `logo-light.svg`.

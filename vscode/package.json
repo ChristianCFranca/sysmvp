@@ -1,6 +1,6 @@
 {
   "name": "sysmvp",
-  "displayName": "SysMVP – SysML v2 Models, Views and Pilot-checked",
+  "displayName": "SysMVP – Models and views, checked against the spec",
   "publisher": "ChristianCFranca",
   "icon": "logo/logo.png",
   "galleryBanner": {
