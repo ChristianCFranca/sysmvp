@@ -55,6 +55,32 @@ compares every pull request with the versioned baseline, and a pull request that
 divergence fails. What is left, and the few cases where the pilot itself is wrong, is in
 [`planning/FORK_PHASE_1.md`](planning/FORK_PHASE_1.md).
 
+### Compared with other free SysML v2 tools
+
+The same suite, run on 2026-12-19 against the tools you can install for free in VS Code, with the
+OMG pilot (`jupyter-sysml-kernel` 0.64.0) as the judge. A finding counts when it is on the same line
+as the pilot's error (±1), at the severity shown.
+
+| Tool | Pilot Xpect errors reported as errors (of 254) | New mutants reported as errors (of 96) | Valid files with a false error (of 422) |
+| --- | ---: | ---: | ---: |
+| **SysMVP** (main) | **249** | 94 | **2** |
+| Spec42 0.65.1 | 79 | 39 | 22 |
+| Sysmantic 0.6.0 | 194 | 50 | 4 |
+| Syside Editor 0.11.3 ¹ | 180 | **95** | 35 ² |
+| Aliot SysML v2 0.60.1 | 157 | 92 | 8 |
+| SysML v2.0 Language Support (LSP 0.51.0) | 48 | 39 | 11 |
+
+- SysMVP was fixed against the pilot's Xpect tests and corpus, so it plays at home in the first
+  column. The mutants were made for this comparison: copies of valid models with one injected
+  defect each (a misspelt type name, a missing `;`, a usage typed by the wrong kind of definition,
+  a swapped direction), judged by the pilot. No tool was tuned on them, though SysMVP already knew
+  these kinds of error.
+- Sysmantic and Spec42 see almost every mutant, but report unresolved names and some typing errors
+  as warnings where the pilot reports errors.
+- ¹ Syside's language server ran without a licence key. ² Syside applies some rules more strictly
+  than the pilot (name shadowing, redefinition direction), so not all of these are mistakes.
+- Valid files: the OMG corpus (255), the pilot's Xpect files without errors (83) and 84 private models.
+
 ## Views
 
 Declare a view in the model and SysMVP draws it with the SysML v2 graphical notation, in a
