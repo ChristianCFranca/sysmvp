@@ -153,11 +153,7 @@ export async function run(): Promise<void> {
     assert.equal(path.relative(fs.realpathSync(vscode.workspace.workspaceFolders![0].uri.fsPath), fs.realpathSync(workspace)), "");
     assert.equal(vscode.workspace.getConfiguration("files", vscode.Uri.file(documentPath)).get("autoSave"), "off", "Auto-save must be disabled before opening the source");
     assert.equal(vscode.workspace.getConfiguration("spec42").get("performanceLogging.enabled"), true);
-<<<<<<< HEAD
-    const extension = vscode.extensions.getExtension("ChristianCFranca.sysmvp");
-=======
     const extension = ownExtension();
->>>>>>> origin/claude/project-thread-f6b1rx
     assert.ok(extension, "Development extension must be installed");
     const inputRoots = JSON.parse(required("SPEC42_VIEW_LIBRARY_INPUTS")) as string[];
     assert.ok(Array.isArray(inputRoots) && inputRoots.length > 0 && inputRoots.every(root => typeof root === "string"));
