@@ -220,8 +220,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "unsupported_filtered_import",
         severity: "warning",
-        meaning: "A parser-recognized filtered namespace import has no implemented semantic expansion.",
-        typical_fix: "Use an unfiltered import or remove the filter until filtered imports are supported.",
+        meaning: "A filtered import's condition cannot be decided for every member it would import (only metadata tests and metadata feature comparisons are evaluated), so those members are imported unfiltered.",
+        typical_fix: "Use a metadata test (`[@M]`) or a comparison of metadata features in the filter, or use an unfiltered import.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
@@ -274,9 +274,16 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "filtered_import_excludes_member",
+        severity: "error",
+        meaning: "A simple name reaches its target only through filtered imports (`import X::*[@M]`) whose conditions exclude that member, so the name is not visible in this scope.",
+        typical_fix: "Annotate the member so the filter keeps it, import it without a filter, or qualify the name.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "incompatible_specializes_kind",
-        severity: "warning",
-        meaning: "A definition or KerML classifier specializes one of an incompatible kind: a SysML definition of an unrelated family, or a KerML metaclass the classifier rules forbid (a data type specializing a class or association, a class specializing a data type or, unless it is one, an association, a structure specializing a behavior, or a behavior specializing a structure).",
+        severity: "error",
+        meaning: "A definition or KerML classifier specializes one of an incompatible kind: a SysML definition of an unrelated family, or a KerML metaclass the classifier rules forbid (a data type specializing a class or association, a class specializing a data type or, unless it is one, an association, a structure specializing a behavior, or a behavior specializing a structure; these KerML cases are errors), and a warning for SysML definitions of unrelated families.",
         typical_fix: "Specialize a compatible base definition for this element kind.",
         editor_quick_fixes: None,
     },

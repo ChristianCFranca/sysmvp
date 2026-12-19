@@ -104,7 +104,7 @@ package Typing {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_specializes_kind")
         (source "semantic")
         (range (start 14 26) (end 14 30))
@@ -128,7 +128,7 @@ package Typing {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_specializes_kind")
         (source "semantic")
         (range (start 16 33) (end 16 37))

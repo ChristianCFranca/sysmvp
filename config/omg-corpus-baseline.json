@@ -22,66 +22,6 @@
           }
         },
         {
-          "file": "13-Model Containment/13b-Safety and Security Features Element Group-2.sysml",
-          "severity": 2,
-          "code": "unsupported_filtered_import",
-          "range": {
-            "start": {
-              "line": 34,
-              "character": 16
-            },
-            "end": {
-              "line": 34,
-              "character": 36
-            }
-          }
-        },
-        {
-          "file": "13-Model Containment/13b-Safety and Security Features Element Group-2.sysml",
-          "severity": 2,
-          "code": "unsupported_filtered_import",
-          "range": {
-            "start": {
-              "line": 39,
-              "character": 16
-            },
-            "end": {
-              "line": 39,
-              "character": 38
-            }
-          }
-        },
-        {
-          "file": "13-Model Containment/13b-Safety and Security Features Element Group-2.sysml",
-          "severity": 2,
-          "code": "unsupported_filtered_import",
-          "range": {
-            "start": {
-              "line": 44,
-              "character": 16
-            },
-            "end": {
-              "line": 44,
-              "character": 49
-            }
-          }
-        },
-        {
-          "file": "13-Model Containment/13b-Safety and Security Features Element Group-2.sysml",
-          "severity": 2,
-          "code": "unsupported_filtered_import",
-          "range": {
-            "start": {
-              "line": 49,
-              "character": 16
-            },
-            "end": {
-              "line": 49,
-              "character": 64
-            }
-          }
-        },
-        {
           "file": "15-Properties-Values-Expressions/15_12-Compound Value Type.sysml",
           "severity": 1,
           "code": "attribute_value_type_mismatch",
@@ -345,36 +285,6 @@
             "end": {
               "line": 5,
               "character": 24
-            }
-          }
-        },
-        {
-          "file": "40. Filtering/Filtering Example-2.sysml",
-          "severity": 2,
-          "code": "unsupported_filtered_import",
-          "range": {
-            "start": {
-              "line": 27,
-              "character": 16
-            },
-            "end": {
-              "line": 27,
-              "character": 36
-            }
-          }
-        },
-        {
-          "file": "40. Filtering/Filtering Example-2.sysml",
-          "severity": 2,
-          "code": "unsupported_filtered_import",
-          "range": {
-            "start": {
-              "line": 32,
-              "character": 16
-            },
-            "end": {
-              "line": 32,
-              "character": 64
             }
           }
         }

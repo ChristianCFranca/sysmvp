@@ -8,7 +8,6 @@
    "attribute_value_type_mismatch": 1,
    "connection_endpoint_not_port": 1,
    "subsetting_target_not_accessible": 4,
-   "unsupported_filtered_import": 6,
    "unsupported_view_definition_member": 2
   },
   "OWN": {
@@ -82,48 +81,6 @@
    "kind": "FP_WARNING",
    "line": 1478,
    "message": "Connector end 'road' does not resolve to a port."
-  },
-  {
-   "code": "unsupported_filtered_import",
-   "file": "training/40. Filtering/Filtering Example-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 28,
-   "message": "Filtered import target 'vehicle::**[@Safety]' is parsed but not semantically supported."
-  },
-  {
-   "code": "unsupported_filtered_import",
-   "file": "training/40. Filtering/Filtering Example-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 33,
-   "message": "Filtered import target 'vehicle::**[@Safetyand(asSafety).isMandatory]' is parsed but not semantically supported."
-  },
-  {
-   "code": "unsupported_filtered_import",
-   "file": "validation/13-Model Containment/13b-Safety and Security Features Element Group-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 35,
-   "message": "Filtered import target 'vehicle::**[@Safety]' is parsed but not semantically supported."
-  },
-  {
-   "code": "unsupported_filtered_import",
-   "file": "validation/13-Model Containment/13b-Safety and Security Features Element Group-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 40,
-   "message": "Filtered import target 'vehicle::**[@Security]' is parsed but not semantically supported."
-  },
-  {
-   "code": "unsupported_filtered_import",
-   "file": "validation/13-Model Containment/13b-Safety and Security Features Element Group-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 45,
-   "message": "Filtered import target 'vehicle::**[@Safetyor@Security]' is parsed but not semantically supported."
-  },
-  {
-   "code": "unsupported_filtered_import",
-   "file": "validation/13-Model Containment/13b-Safety and Security Features Element Group-2.sysml",
-   "kind": "FP_WARNING",
-   "line": 50,
-   "message": "Filtered import target 'vehicle::**[@Safetyand(asSafety).isMandatory]' is parsed but not semantically supported."
   }
  ],
  "own_findings": [
@@ -188,7 +145,7 @@
  "summary": {
   "FN": 0,
   "FP_ERROR": 1,
-  "FP_WARNING": 14,
+  "FP_WARNING": 8,
   "OWN": 8,
   "SEV": 0,
   "caught": 0,

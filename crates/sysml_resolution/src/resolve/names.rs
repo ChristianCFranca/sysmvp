@@ -789,7 +789,16 @@ pub(crate) fn build_effective_import_indexes<R: ResolutionReferenceFact>(
         } else {
             (public_sources, &public_children)
         };
-        match reference.kind() {
+        // Local patch: a filtered import brings in what its unfiltered form would; the filter
+        // conditions select among those memberships after resolution (`check::filtered_imports`).
+        let kind = match reference.kind() {
+            ReferenceKind::FilterImport if reference.flags().wildcard => {
+                ReferenceKind::NamespaceImport
+            }
+            ReferenceKind::FilterImport => ReferenceKind::MembershipImport,
+            kind => kind,
+        };
+        match kind {
             ReferenceKind::NamespaceImport => {
                 // `::*` re-exports the target's own members; `::*::**` additionally re-exports the
                 // members of every namespace nested under it.

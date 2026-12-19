@@ -879,7 +879,9 @@ impl<D> SemanticModel<D> {
             // sites, and each keeps its own code because a consumer suppresses them separately.
             let code = match filter.form {
                 FilterForm::View => DiagnosticCode::NonBooleanViewFilter,
-                FilterForm::PackageImport => DiagnosticCode::InvalidImportFilter,
+                FilterForm::PackageImport | FilterForm::Import => {
+                    DiagnosticCode::InvalidImportFilter
+                }
                 FilterForm::Rendering | FilterForm::Expose => continue,
             };
             // validateElementFilterMembershipIsBoolean (KerML 8.3.4.13.2): a condition that folds

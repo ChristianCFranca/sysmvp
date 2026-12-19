@@ -504,10 +504,12 @@ impl<D> SemanticModel<D> {
             return Ok(());
         };
         let diagnostic = match violation {
+            // KerML `validate{DataType,Class,Structure,Behavior}Specialization` are constraints of
+            // the abstract syntax, so a violation makes the model invalid, as the pilot reports.
             KindViolation::KermlSpecialization => self.reference_diagnostic(
                 reference,
                 DiagnosticCode::IncompatibleSpecializationKind,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
                 Some(target),
             )?,
             KindViolation::SpecializesUsage => self.reference_message_diagnostic(

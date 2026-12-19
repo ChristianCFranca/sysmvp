@@ -1913,25 +1913,6 @@ fn recursive_import_does_not_leak_a_private_nested_package() {
     );
 }
 
-/// A genuinely filtered recursive import (`private import P::** [ ... ]`) is still parsed but not
-/// semantically supported -- issue #102 keeps that boundary.
-#[test]
-fn filtered_recursive_import_remains_unsupported() {
-    let output = build_diagnostics_sexpr(
-        "package Lib {\n\
-         \tmetadata def Safety;\n\
-         \tpart def Belt { @Safety; }\n\
-         }\n\
-         package Model {\n\
-         \tprivate import Lib::** [ @Safety ];\n\
-         }\n",
-    );
-    assert!(
-        output.contains("unsupported_filtered_import"),
-        "a bracketed filter on a recursive import is still unsupported, got:\n{output}"
-    );
-}
-
 #[test]
 fn filter_metadata_test_resolves_the_metadata_reference() {
     let output = build_semantic_sexpr(

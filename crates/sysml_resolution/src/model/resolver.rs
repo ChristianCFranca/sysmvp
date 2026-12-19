@@ -3428,18 +3428,25 @@ mod tests {
         );
     }
 
+    /// Local patch: a filtered `import X::*[f]` resolves its namespace and brings in what the
+    /// unfiltered import would; its conditions are judged after resolution
+    /// (`check::filtered_imports`).
     #[test]
-    fn missing_and_filtered_references_remain_explicit() {
+    fn filtered_import_resolves_like_its_unfiltered_form() {
         let mut fixture = cross_file_fixture(false);
         fixture.references[0].kind = ReferenceKind::FilterImport;
-        let (_, _, _, _, resolution) = resolve_fixture(&fixture);
+        let (_, effective_imports, _, _, resolution) = resolve_fixture(&fixture);
         assert_eq!(
             resolution.outcome(AuthoredReferenceId(0)),
-            Some(ResolutionStatus::Unsupported)
+            Some(ResolutionStatus::Resolved(DeclarationId(0)))
         );
         assert_eq!(
             resolution.outcome(AuthoredReferenceId(1)),
-            Some(ResolutionStatus::Unresolved)
+            Some(ResolutionStatus::Resolved(DeclarationId(1)))
+        );
+        assert_eq!(
+            effective_imports.candidates(Some(DeclarationId(2)), NameId(2)),
+            &[DeclarationId(1)]
         );
     }
 
