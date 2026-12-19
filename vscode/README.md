@@ -5,7 +5,7 @@ as you type, with the rules and severity of the OMG pilot implementation, and dr
 model declares. Free, open source, and nothing leaves your machine.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/validation-light.png" alt="A pump station model with seven errors underlined and listed in the Problems panel" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/validation-light.png" alt="A pump station model with seven errors underlined and listed in the Problems panel" width="880" />
 </p>
 
 ## Validation first
@@ -29,7 +29,7 @@ Declare a view in the model, for example
 `view structure : GeneralView { expose MyPackage::**; }`, and run **SysMVP: Open Views**.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station, read top to bottom" width="700" />
 </p>
 
 | View | Shows |
@@ -41,11 +41,16 @@ Declare a view in the model, for example
 | Grid View | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, gaps left visible. Exports CSV. |
 
 Press `/` in the Views panel to search views by name, package or kind; pin the ones you use, or
-let the panel follow the cursor. Click an element to open its declaration. Export any view as SVG.
+let the panel follow the cursor. Turn a view to read top to bottom or left to right, click an element
+to open its declaration, and export any view as SVG.
 
-| State Transition View | Grid View |
-| --- | --- |
-| ![Order lifecycle state machine](https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/state-transition-view-light.png) | ![Requirements-to-design traceability matrix](https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png) |
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/state-transition-view-light.png" alt="Order lifecycle state machine" width="565" />
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png" alt="Requirements-to-design traceability matrix" width="653" />
+</p>
 
 ## Editing
 

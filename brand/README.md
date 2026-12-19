@@ -41,18 +41,22 @@ Marketplace banner: `"galleryBanner": { "color": "#0D0C1A", "theme": "dark" }`.
 
 ## README header
 
-The repository README opens with `readme-banner-light.png` / `readme-banner-dark.png` (1280×400 at
-2×, 256 colours): the mark, the wordmark, the two promises and the conformance figure. Update the
-numbers on it when the conformance baseline changes.
+The repository README opens with `readme-banner-light.png` (1280×400 at 2×, 256 colours). The
+README uses the light theme throughout, so the page reads the same whatever the reader's system
+theme; `readme-banner-dark.png` stays for dark backgrounds elsewhere. The banner shows the mark,
+the wordmark, the two promises and the conformance figure. Update the numbers on it when the
+conformance baseline changes.
 
 ```html
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/readme-banner-dark.png">
-  <img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 Models, Views and Pilot-checked" width="100%">
-</picture>
+<img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 Models, Views and Pilot-checked" width="100%">
 ```
 
-For a smaller header, use the wordmark: `logo-light.svg` / `logo-dark.svg` the same way.
+For a smaller header, use the wordmark `logo-light.svg`.
+
+README images live in `vscode/media/marketplace/`, light theme only, rendered at 2× and shown at
+no more than their drawn width (the `width` attribute), so the text in a view stays at its real
+size. Wide views go in top to bottom: a 2,900 px wide drawing squeezed into GitHub's ~880 px
+column shrinks its 11 px labels to about 3 px.
 
 ## Social preview
 

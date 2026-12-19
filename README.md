@@ -1,7 +1,4 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="brand/readme-banner-dark.png">
-  <img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 Models, Views and Pilot-checked. Validation that agrees with the OMG pilot, as you type; views drawn with the SysML v2 graphical notation." width="100%">
-</picture>
+<img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 Models, Views and Pilot-checked. Validation that agrees with the OMG pilot, as you type; views drawn with the SysML v2 graphical notation." width="100%">
 
 <p align="center">A SysML v2 and KerML editor for VS Code that checks your model as you type, agrees with the
 OMG pilot implementation, and draws the views the model declares.</p>
@@ -21,10 +18,7 @@ be wrong. SysMVP's main job is to tell you, as you type, which lines the OMG pil
 implementation would reject, and to stay quiet where it would not.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="vscode/media/marketplace/validation-dark.png">
-    <img src="vscode/media/marketplace/validation-light.png" alt="A pump station model in the editor with seven errors underlined and listed in the Problems panel">
-  </picture>
+  <img src="vscode/media/marketplace/validation-light.png" alt="A pump station model in the editor with seven errors underlined and listed in the Problems panel" width="880">
 </p>
 
 <p align="center"><sub>Real output on a small pump station model. The OMG pilot reports an error on every one of
@@ -44,10 +38,7 @@ these lines too.</sub></p>
   never raised as errors.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="vscode/media/marketplace/conformance-dark.png">
-    <img src="vscode/media/marketplace/conformance-light.png" alt="Of 254 errors the OMG pilot reports in its validation tests, SysMVP reports 249 as errors on the same line, 2 as warnings and misses 3. On 255 valid corpus files it gives 1 false error and 14 false warnings." width="880">
-  </picture>
+  <img src="vscode/media/marketplace/conformance-light.png" alt="Of 254 errors the OMG pilot reports in its validation tests, SysMVP reports 249 as errors on the same line, 2 as warnings and misses 3. On 255 valid corpus files it gives 1 false error and 14 false warnings." width="880">
 </p>
 
 | Measured against the OMG pilot (2026-10) | SysMVP | Spec42 0.65.0 |
@@ -67,47 +58,55 @@ divergence fails. What is left, and the few cases where the pilot itself is wron
 ## Views
 
 Declare a view in the model and SysMVP draws it with the SysML v2 graphical notation, in a
-light or dark theme. Click an element to jump to its declaration; export any view as SVG.
+light or dark theme. Turn any view to read top to bottom or left to right, click an element to
+jump to its declaration, and export the view as SVG.
+
+### Interconnection View
+
+Parts, ports, flows with the items they carry, and interfaces, nested as in the model.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="vscode/media/marketplace/interconnection-view-dark.png">
-    <img src="vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station: parts, ports, flows with their items, and an interface">
-  </picture>
+  <img src="vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station, read top to bottom: parts, ports, flows with their items, and an interface" width="760">
 </p>
 
-<table>
-<tr>
-<td width="50%"><b>Requirements</b>: doc, subject, constraints, <code>satisfy</code>, <code>verify</code> and derivation.<br><br>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="vscode/media/marketplace/requirements-view-dark.png">
-  <img src="vscode/media/marketplace/requirements-view-light.png" alt="Requirements of an electric kettle with their constraints and satisfy and verify links">
-</picture></td>
-<td width="50%"><b>State Transition View</b>: nested and parallel states, triggers, guards and effects.<br><br>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="vscode/media/marketplace/state-transition-view-dark.png">
-  <img src="vscode/media/marketplace/state-transition-view-light.png" alt="Order lifecycle state machine">
-</picture></td>
-</tr>
-<tr>
-<td><b>Use cases</b>: actors, subjects, objectives and <code>include</code>.<br><br>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="vscode/media/marketplace/use-case-view-dark.png">
-  <img src="vscode/media/marketplace/use-case-view-light.png" alt="Bike rental use cases with riders, docks and a payment provider">
-</picture></td>
-<td><b>Grid View</b>: a traceability matrix from two <code>expose</code> statements, gaps left visible.<br><br>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="vscode/media/marketplace/grid-view-dark.png">
-  <img src="vscode/media/marketplace/grid-view-light.png" alt="Requirements-to-design matrix of the kettle">
-</picture></td>
-</tr>
-</table>
+### Requirements
+
+Doc, subject, constraints, `satisfy`, `verify` and derivation.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="vscode/media/marketplace/action-flow-view-dark.png">
-    <img src="vscode/media/marketplace/action-flow-view-light.png" alt="Action Flow View of a checkout pipeline with its parameters and successions">
-  </picture>
+  <img src="vscode/media/marketplace/requirements-view-light.png" alt="Requirements of an electric kettle with their constraints and satisfy and verify links" width="880">
+</p>
+
+### State Transition View
+
+Nested and parallel states with triggers, guards and effects.
+
+<p align="center">
+  <img src="vscode/media/marketplace/state-transition-view-light.png" alt="Order lifecycle state machine" width="565">
+</p>
+
+### Action Flow View
+
+Actions with their parameters and successions, here read top to bottom.
+
+<p align="center">
+  <img src="vscode/media/marketplace/action-flow-view-light.png" alt="Action Flow View of a checkout pipeline, read top to bottom, with its parameters and successions" width="672">
+</p>
+
+### Use cases
+
+Actors, subjects, objectives and `include`.
+
+<p align="center">
+  <img src="vscode/media/marketplace/use-case-view-light.png" alt="Bike rental use cases with riders, docks and a payment provider" width="880">
+</p>
+
+### Grid View
+
+A traceability matrix from two `expose` statements, with the gaps left visible.
+
+<p align="center">
+  <img src="vscode/media/marketplace/grid-view-light.png" alt="Requirements-to-design matrix of the kettle" width="653">
 </p>
 
 The General View covers definitions, usages, specialization and compartments. Press `/` in the
