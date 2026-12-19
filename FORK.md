@@ -101,7 +101,7 @@ Também são do fork, e o sync deve manter: o nome SysMVP em tudo o que o usuár
 (`displayName`, títulos, categoria `SysMVP` dos comandos, walkthrough; os ids `spec42.*` ficam),
 `brand/`, `README.md`, `vscode/README.md`, as imagens em `vscode/media/marketplace/` e
 `vscode/media/walkthrough/`, o topo do `CHANGELOG.md` (seções do SysMVP acima de 0.65.1; o
-histórico do upstream fica abaixo), a identidade `ChristianCFranca.spec42-fork` no `vscode/package.json`
+histórico do upstream fica abaixo), a identidade `ChristianCFranca.sysmvp` no `vscode/package.json`
 (e no `smoke-vsix-activation.js`), a linha do fork no `LICENSE` e as seções do fork no
 `THIRD_PARTY_NOTICES.md`. `config/omg-corpus-baseline.json` (verificado pelo Nightly) registra os
 diagnósticos do fork: depois de um sync, regenere com

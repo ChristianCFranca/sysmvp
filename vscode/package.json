@@ -1,5 +1,5 @@
 {
-  "name": "spec42-fork",
+  "name": "sysmvp",
   "displayName": "SysMVP – SysML v2 Models, Views and Pilot-checked",
   "publisher": "ChristianCFranca",
   "icon": "logo/logo.png",
@@ -744,7 +744,7 @@
     "viewsWelcome": [
       {
         "view": "spec42ForkHome",
-        "contents": "SysMVP checks SysML v2 and KerML as you type and draws the views your model declares.\n[Open Views](command:spec42.diagram.open)\n[Validate Model](command:sysml.validateModel)\n[Get Started Walkthrough](command:workbench.action.openWalkthrough?%22ChristianCFranca.spec42-fork%23sysmvp.gettingStarted%22)\nLibrary and help commands are in the Command Palette under SysMVP. To show the original Help and Library panels here, turn on [spec42.sidebar.showOriginal](command:workbench.action.openSettings?%22spec42.sidebar.showOriginal%22)."
+        "contents": "SysMVP checks SysML v2 and KerML as you type and draws the views your model declares.\n[Open Views](command:spec42.diagram.open)\n[Validate Model](command:sysml.validateModel)\n[Get Started Walkthrough](command:workbench.action.openWalkthrough?%22ChristianCFranca.sysmvp%23sysmvp.gettingStarted%22)\nLibrary and help commands are in the Command Palette under SysMVP. To show the original Help and Library panels here, turn on [spec42.sidebar.showOriginal](command:workbench.action.openSettings?%22spec42.sidebar.showOriginal%22)."
       },
       {
         "view": "spec42Library",
