@@ -1,13 +1,13 @@
 {
   "name": "spec42-fork",
-  "displayName": "Spec42 Fork – SysML v2 Editor & Views",
+  "displayName": "SysMVP – SysML v2 Models, Views and Pilot-checked",
   "publisher": "ChristianCFranca",
   "icon": "logo/logo.png",
   "galleryBanner": {
     "color": "#0D0C1A",
     "theme": "dark"
   },
-  "description": "Fork of Spec42: SysML v2 and KerML editor with live validation, its own view renderer, a traceability Grid View and conformance checks against the OMG pilot. Free, open source and local.",
+  "description": "SysML v2 and KerML editor that checks your model as you type, agreeing with the OMG pilot implementation, and draws the views it declares. Free, open source and local.",
   "version": "0.65.1",
   "license": "MIT",
   "keywords": [
@@ -168,8 +168,17 @@
       }
     ],
     "commands": [
-      { "command": "spec42.forkView.open", "title": "Open Views (Fork Renderer)", "category": "Spec42" },
-      { "command": "spec42.forkView.openInEditor", "title": "Open View in Editor (Fork Renderer)", "category": "Spec42", "icon": "$(link-external)" },
+      {
+        "command": "spec42.forkView.open",
+        "title": "Open Views (side bar)",
+        "category": "SysMVP"
+      },
+      {
+        "command": "spec42.forkView.openInEditor",
+        "title": "Open View in Editor",
+        "category": "SysMVP",
+        "icon": "$(link-external)"
+      },
       {
         "command": "sysml.formatDocument",
         "title": "Format SysML Document",
@@ -189,162 +198,162 @@
         "command": "spec42.diagram.open",
         "title": "Open Views",
         "icon": "$(type-hierarchy-sub)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.diagram.copyJson",
         "title": "Copy View JSON",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.diagram.home",
         "title": "Fit View",
         "icon": "$(home)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.diagram.goToDefinition",
         "title": "Go to View Definition",
         "icon": "$(go-to-file)",
-        "category": "Spec42",
+        "category": "SysMVP",
         "enablement": "spec42.diagram.canGoToDefinition"
       },
       {
         "command": "spec42.diagram.addViewToModel",
         "title": "Add View to Model",
         "icon": "$(add)",
-        "category": "Spec42",
+        "category": "SysMVP",
         "enablement": "spec42.diagram.canAddView"
       },
       {
         "command": "spec42.diagram.renameElement",
         "title": "Rename...",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.diagram.addPart",
         "title": "Add Part...",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.diagram.addPort",
         "title": "Add Port...",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.diagram.addAttribute",
         "title": "Add Attribute...",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.diagram.connect",
         "title": "Connect to...",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.diagram.deleteConnection",
         "title": "Delete Connection...",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.diagram.deleteElement",
         "title": "Delete...",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.diagram.createView",
         "title": "Create View...",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.createView",
         "title": "Create View...",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.diagram.resetLayout",
         "title": "Reset Layout",
-        "category": "Spec42",
+        "category": "SysMVP",
         "enablement": "spec42.diagram.hasManualLayout"
       },
       {
         "command": "spec42.diagram.export",
         "title": "Export View...",
         "icon": "$(export)",
-        "category": "Spec42",
+        "category": "SysMVP",
         "enablement": "spec42.diagram.hasFrame"
       },
       {
         "command": "spec42.help.openReference",
         "title": "Help: SysML v2 Quick Reference",
         "icon": "$(book)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "spec42.status.showActions",
-        "title": "Status: Show Spec42 Actions",
+        "title": "Status: Show Actions",
         "icon": "$(list-selection)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "sysml.library.refresh",
         "title": "Refresh Library View",
         "icon": "$(refresh)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "sysml.library.managePaths",
         "title": "Library: Manage Custom Libraries",
         "icon": "$(folder-library)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "sysml.library.search",
         "title": "Library: Search Libraries",
         "icon": "$(search)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "sysml.library.showStdLibStatus",
         "title": "Library: Standard Library Information",
         "icon": "$(info)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "sysml.library.showDomainLibrariesStatus",
         "title": "Library: Domain Libraries Information",
         "icon": "$(info)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "sysml.library.toggleLibrary",
         "title": "Library: Enable/Disable Library...",
         "icon": "$(circle-slash)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "sysml.library.setLocalLibraryPath",
         "title": "Library: Use Local Library Path...",
         "icon": "$(folder-opened)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "sysml.library.removeLocalLibraryPath",
         "title": "Library: Remove Local/Custom Library...",
         "icon": "$(trash)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "sysml.sysand.showStatus",
         "title": "Sysand: Show Status",
         "icon": "$(package)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "sysml.sysand.refreshDependencies",
         "title": "Sysand: Refresh Dependencies",
         "icon": "$(sync)",
-        "category": "Spec42"
+        "category": "SysMVP"
       },
       {
         "command": "sysml.showTypeHierarchy",
@@ -469,6 +478,10 @@
       ],
       "commandPalette": [
         {
+          "command": "spec42.forkView.open",
+          "when": "false"
+        },
+        {
           "command": "spec42.diagram.resetLayout",
           "when": "spec42.diagram.hasManualLayout"
         },
@@ -575,14 +588,14 @@
       "activitybar": [
         {
           "id": "spec42",
-          "title": "Spec42",
+          "title": "SysMVP",
           "icon": "design/logo.svg"
         }
       ],
       "secondarySidebar": [
         {
           "id": "sysmlInspectorContainer",
-          "title": "Spec42",
+          "title": "SysMVP",
           "icon": "design/logo.svg"
         }
       ]
@@ -591,7 +604,7 @@
       "spec42": [
         {
           "id": "spec42ForkHome",
-          "name": "Spec42 Fork",
+          "name": "Get Started",
           "when": "!config.spec42.sidebar.showOriginal"
         },
         {
@@ -603,7 +616,7 @@
           "id": "spec42Library",
           "name": "Library",
           "type": "webview",
-          "contextualTitle": "Spec42 Library",
+          "contextualTitle": "SysML Library",
           "when": "config.spec42.sidebar.showOriginal"
         }
       ],
@@ -612,13 +625,13 @@
           "type": "webview",
           "id": "spec42ForkView",
           "name": "Views",
-          "contextualTitle": "Spec42 Views"
+          "contextualTitle": "SysMVP Views"
         },
         {
           "type": "webview",
           "id": "spec42DiagramView",
-          "name": "Views (upstream Spec42)",
-          "contextualTitle": "Upstream Spec42 Views",
+          "name": "Views (original renderer)",
+          "contextualTitle": "Views (original renderer)",
           "when": "config.spec42.views.showOriginal"
         },
         {
@@ -632,9 +645,9 @@
       {
         "name": "spec42_check",
         "toolReferenceName": "spec42Check",
-        "displayName": "Spec42 check",
+        "displayName": "SysMVP check",
         "modelDescription": "Run the same validation pipeline as `spec42 check`. Returns error and warning counts plus diagnostic codes. Use when validating SysML v2 or KerML models before edits or CI.",
-        "userDescription": "Validate SysML/KerML with Spec42 (same as spec42 check).",
+        "userDescription": "Validate SysML/KerML with SysMVP (same as spec42 check).",
         "canBeReferencedInPrompt": true,
         "icon": "$(checklist)",
         "when": "resourceExtname == .sysml || resourceExtname == .kerml || workspaceFolderCount > 0",
@@ -655,9 +668,9 @@
       {
         "name": "spec42_doctor",
         "toolReferenceName": "spec42Doctor",
-        "displayName": "Spec42 doctor",
-        "modelDescription": "Report Spec42 environment: standard library, config/data dirs, library paths, and Sysand detection (same as `spec42 doctor`). Run before blaming unresolved imports on model text.",
-        "userDescription": "Check Spec42 environment and library setup.",
+        "displayName": "SysMVP doctor",
+        "modelDescription": "Report the SysMVP environment: standard library, config/data dirs, library paths, and Sysand detection (same as `spec42 doctor`). Run before blaming unresolved imports on model text.",
+        "userDescription": "Check the SysMVP environment and library setup.",
         "canBeReferencedInPrompt": true,
         "icon": "$(heart)",
         "when": "workspaceFolderCount > 0",
@@ -669,7 +682,7 @@
       {
         "name": "spec42_model_export",
         "toolReferenceName": "spec42ModelExport",
-        "displayName": "Spec42 model export",
+        "displayName": "SysMVP model export",
         "modelDescription": "Validate the path and return error and warning counts plus a read-only, schema-versioned JSON export of the model's resolved structure: workspace elements with their relationship families, resolved expression trees and metadata annotations, connectors, and a publication envelope. Bounded by max-nodes.",
         "userDescription": "Validation summary and structural JSON export for a SysML model.",
         "canBeReferencedInPrompt": true,
@@ -696,9 +709,9 @@
       {
         "name": "spec42_explain_diagnostic",
         "toolReferenceName": "spec42ExplainDiagnostic",
-        "displayName": "Spec42 explain diagnostic",
-        "modelDescription": "Catalog entry for a Spec42 diagnostic code (severity, meaning, typical fix). Optionally pass path and line to list matching instances from a check run.",
-        "userDescription": "Explain a Spec42 diagnostic code and list instances.",
+        "displayName": "SysMVP explain diagnostic",
+        "modelDescription": "Catalog entry for a SysMVP diagnostic code (severity, meaning, typical fix). Optionally pass path and line to list matching instances from a check run.",
+        "userDescription": "Explain a SysMVP diagnostic code and list instances.",
         "canBeReferencedInPrompt": true,
         "icon": "$(question)",
         "when": "resourceExtname == .sysml || resourceExtname == .kerml || workspaceFolderCount > 0",
@@ -731,20 +744,20 @@
     "viewsWelcome": [
       {
         "view": "spec42ForkHome",
-        "contents": "This space is reserved for a future feature of the fork.\n\nLibraries and help are still in the Command Palette, under Spec42. To show the original panels here again, turn on [spec42.sidebar.showOriginal](command:workbench.action.openSettings?%22spec42.sidebar.showOriginal%22)."
+        "contents": "SysMVP checks SysML v2 and KerML as you type and draws the views your model declares.\n[Open Views](command:spec42.diagram.open)\n[Validate Model](command:sysml.validateModel)\n[Get Started Walkthrough](command:workbench.action.openWalkthrough?%22ChristianCFranca.spec42-fork%23sysmvp.gettingStarted%22)\nLibrary and help commands are in the Command Palette under SysMVP. To show the original Help and Library panels here, turn on [spec42.sidebar.showOriginal](command:workbench.action.openSettings?%22spec42.sidebar.showOriginal%22)."
       },
       {
         "view": "spec42Library",
-        "contents": "The SysML standard library and Elan8 domain libraries are bundled with the Spec42 language server.\\n\\n- Run [Manage Custom Libraries](command:sysml.library.managePaths)\\n- Run [Standard Library Information](command:sysml.library.showStdLibStatus)\\n- Run [Domain Libraries Information](command:sysml.library.showDomainLibrariesStatus)"
+        "contents": "The SysML standard library and the Elan8 domain libraries are bundled with the language server.\\n\\n- Run [Manage Custom Libraries](command:sysml.library.managePaths)\\n- Run [Standard Library Information](command:sysml.library.showStdLibStatus)\\n- Run [Domain Libraries Information](command:sysml.library.showDomainLibrariesStatus)"
       }
     ],
     "configuration": {
-      "title": "Spec42",
+      "title": "SysMVP",
       "properties": {
         "spec42.serverPath": {
           "type": "string",
           "default": "spec42",
-          "description": "Path to the Spec42 server binary (or 'spec42' if on PATH)."
+          "description": "Path to the language server binary (or 'spec42' if on PATH)."
         },
         "spec42.libraryPaths": {
           "type": "array",
@@ -777,20 +790,28 @@
         },
         "spec42.views.theme": {
           "type": "string",
-          "enum": ["auto", "light", "dark"],
-          "enumDescriptions": ["Follow the editor's color theme.", "Always draw views in the light theme.", "Always draw views in the dark theme."],
+          "enum": [
+            "auto",
+            "light",
+            "dark"
+          ],
+          "enumDescriptions": [
+            "Follow the editor's color theme.",
+            "Always draw views in the light theme.",
+            "Always draw views in the dark theme."
+          ],
           "default": "auto",
           "description": "Theme of the views drawn by the fork's renderer. The theme button in the Views toolbar switches between light and dark."
         },
         "spec42.views.showOriginal": {
           "type": "boolean",
           "default": false,
-          "description": "Also show upstream Spec42's Views in the side bar and open them from Open Views and Show View. Off: the fork's Views are used."
+          "description": "Also show the original Views panel, drawn by the upstream renderer, and open it from Open Views and Show View. Off: SysMVP's Views are used."
         },
         "spec42.sidebar.showOriginal": {
           "type": "boolean",
           "default": false,
-          "description": "Show upstream Spec42's Help and Library panels in the Spec42 side bar. Off: the side bar holds the fork's own space, reserved for a future feature."
+          "description": "Show the original Help and Library panels in the SysMVP side bar. Off: the side bar shows Get Started."
         },
         "spec42.statusBar.enabled": {
           "type": "boolean",
@@ -856,7 +877,99 @@
         "breadcrumbs.showModules": true,
         "breadcrumbs.showNamespaces": true
       }
-    }
+    },
+    "walkthroughs": [
+      {
+        "id": "sysmvp.gettingStarted",
+        "title": "Get started with SysMVP",
+        "description": "Write SysML v2 as text, see what the OMG pilot would reject, and draw the views your model declares.",
+        "steps": [
+          {
+            "id": "sysmvp.start",
+            "title": "Start a model",
+            "description": "Create a `.sysml` file, or open a folder that has some. The language server and the SysML standard library are already inside SysMVP: nothing to install or configure.\n[Create a SysML File](command:workbench.action.files.newUntitledFile?%7B%22languageId%22%3A%22sysml%22%7D)\n[Open Folder](command:workbench.action.files.openFolder)",
+            "media": {
+              "image": {
+                "light": "media/walkthrough/validation-light.png",
+                "dark": "media/walkthrough/validation-dark.png",
+                "hc": "media/walkthrough/validation-dark.png",
+                "hcLight": "media/walkthrough/validation-light.png"
+              },
+              "altText": "A SysML model in the editor"
+            },
+            "completionEvents": [
+              "onLanguage:sysml",
+              "onLanguage:kerml"
+            ]
+          },
+          {
+            "id": "sysmvp.validate",
+            "title": "Fix what the pilot would reject",
+            "description": "Errors are underlined as you type, for every file in the workspace, with the rules and severity of the OMG pilot implementation. A name that does not resolve, a part typed by an attribute def or an interface end that is not a port is an error. Hover a mark to read why.\n[Open Problems](command:workbench.actions.view.problems)",
+            "media": {
+              "image": {
+                "light": "media/walkthrough/validation-light.png",
+                "dark": "media/walkthrough/validation-dark.png",
+                "hc": "media/walkthrough/validation-dark.png",
+                "hcLight": "media/walkthrough/validation-light.png"
+              },
+              "altText": "Five errors underlined in a pump station model and listed in the Problems panel"
+            },
+            "completionEvents": [
+              "onCommand:workbench.actions.view.problems"
+            ]
+          },
+          {
+            "id": "sysmvp.views",
+            "title": "Declare a view and see it",
+            "description": "A view is part of the model. Add one, for example `view structure : GeneralView { expose MyPackage::**; }`, then open the Views panel. Click an element to jump to its declaration; press `/` to search every view.\n[Open Views](command:spec42.diagram.open)",
+            "media": {
+              "image": {
+                "light": "media/walkthrough/views-light.png",
+                "dark": "media/walkthrough/views-dark.png",
+                "hc": "media/walkthrough/views-dark.png",
+                "hcLight": "media/walkthrough/views-light.png"
+              },
+              "altText": "Use cases of a bike rental with riders, docks and a payment provider"
+            },
+            "completionEvents": [
+              "onCommand:spec42.diagram.open"
+            ]
+          },
+          {
+            "id": "sysmvp.grid",
+            "title": "Trace requirements in a Grid View",
+            "description": "A `GridView` with two `expose` statements becomes a matrix: rows from the first, columns from the second, and `satisfy`, `verify` or `#derivation` in the cells. Requirements without a trace stay visible as gaps. Export it as CSV or SVG.",
+            "media": {
+              "image": {
+                "light": "media/walkthrough/grid-light.png",
+                "dark": "media/walkthrough/grid-dark.png",
+                "hc": "media/walkthrough/grid-dark.png",
+                "hcLight": "media/walkthrough/grid-light.png"
+              },
+              "altText": "Requirements-to-design traceability matrix"
+            }
+          },
+          {
+            "id": "sysmvp.theme",
+            "title": "Pick the view theme",
+            "description": "Views follow the editor theme. Set them to always light or always dark, for example to export for a document.\n[Open View Settings](command:workbench.action.openSettings?%22spec42.views%22)",
+            "media": {
+              "image": {
+                "light": "media/walkthrough/views-light.png",
+                "dark": "media/walkthrough/views-dark.png",
+                "hc": "media/walkthrough/views-dark.png",
+                "hcLight": "media/walkthrough/views-light.png"
+              },
+              "altText": "The same view in the light and dark themes"
+            },
+            "completionEvents": [
+              "onSettingChanged:spec42.views.theme"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",

@@ -50,7 +50,7 @@ export class HelpViewProvider implements vscode.TreeDataProvider<HelpItem> {
         "book",
         { command: "spec42.help.openReference", title: "SysML v2 Quick Reference" }
       ),
-      this.documentationItem("overview", "Spec42 documentation"),
+      this.documentationItem("overview", "Upstream documentation (Spec42)"),
       this.documentationItem("gettingStarted"),
       this.documentationItem("troubleshooting"),
       this.documentationItem("included"),

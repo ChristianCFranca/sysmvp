@@ -199,7 +199,7 @@ class ForkViewHost implements vscode.Disposable {
         await vscode.workspace.getConfiguration(THEME_SECTION).update(THEME_KEY, message.theme, vscode.ConfigurationTarget.Global);
         return;
       case "error":
-        void vscode.window.showErrorMessage(`Spec42 view: ${message.text}`);
+        void vscode.window.showErrorMessage(`SysMVP view: ${message.text}`);
         return;
     }
   }
@@ -277,7 +277,7 @@ class ForkViewHost implements vscode.Disposable {
         case "empty":
           this.views = [];
           this.surface.setViewName(undefined);
-          return this.post({ type: "status", text: "The model declares no views Spec42 can draw.", busy: false });
+          return this.post({ type: "status", text: "The model declares no views SysMVP can draw.", busy: false });
         case "ready": {
           const requested = this.takePendingView(result.views, result.selectedHandle);
           if (requested) {

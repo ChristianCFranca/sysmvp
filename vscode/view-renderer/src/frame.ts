@@ -141,7 +141,7 @@ function obstacleText(obstacle: ExposureObstacle): string {
 
 const INCOMPLETE_TEXT: Record<string, string> = {
   "parse-recovery": "A document the view draws from has syntax errors.",
-  "unsupported-syntax": "A document the view draws from uses syntax Spec42 does not support.",
+  "unsupported-syntax": "A document the view draws from uses syntax SysMVP does not support.",
   "non-converged": "Name resolution did not converge.",
   "relationship-unresolved": "A relationship the view draws is unresolved.",
   "relationship-ambiguous": "A relationship the view draws is ambiguous.",

@@ -69,7 +69,7 @@ export function registerLibraryCommands(
     vscode.commands.registerCommand("sysml.library.showStdLibStatus", async () => {
       const cfg = getStandardLibraryConfig();
       void vscode.window.showInformationMessage(
-        `The SysML standard library is bundled with the Spec42 language server as ${cfg.format.toUpperCase()} (release ${cfg.version}). Add extra library roots with spec42.libraryPaths if needed.`
+        `The SysML standard library is bundled with the language server as ${cfg.format.toUpperCase()} (release ${cfg.version}). Add extra library roots with spec42.libraryPaths if needed.`
       );
     })
   );
@@ -115,12 +115,12 @@ export function registerLibraryCommands(
               ? label.toLowerCase()
               : `source ${library.sourceKind}`;
           void vscode.window.showInformationMessage(
-            `${library.displayName} are bundled with Spec42 as ${library.format.toUpperCase()} (revision ${version}; ${sourceDescription}).`
+            `${library.displayName} are bundled with SysMVP as ${library.format.toUpperCase()} (revision ${version}; ${sourceDescription}).`
           );
         } catch (error) {
           if (defaults) {
             void vscode.window.showInformationMessage(
-              `${defaults.displayName} are bundled with Spec42 as ${defaults.format.toUpperCase()} (revision ${defaults.version}).`
+              `${defaults.displayName} are bundled with SysMVP as ${defaults.format.toUpperCase()} (revision ${defaults.version}).`
             );
             return;
           }

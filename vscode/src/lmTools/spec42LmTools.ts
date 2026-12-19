@@ -39,7 +39,7 @@ function formatCheckResult(data: unknown): string {
   const errors = Number(summary?.error_count ?? 0);
   const warnings = Number(summary?.warning_count ?? 0);
   const lines: string[] = [
-    `Spec42 check: ${errors} error(s), ${warnings} warning(s) across ${documents.length} document(s).`,
+    `SysMVP check: ${errors} error(s), ${warnings} warning(s) across ${documents.length} document(s).`,
   ];
   const codes: string[] = [];
   for (const doc of documents) {
@@ -82,7 +82,7 @@ function formatDoctorResult(data: unknown): string {
     return entry?.exists === false;
   }).length;
   return [
-    `Spec42 doctor (${root?.version ?? "unknown"}): stdlib ${root?.resolved_stdlib_path ? "resolved" : "not resolved"}, ${libs.length} library path(s) (${missing} missing).`,
+    `SysMVP doctor (${root?.version ?? "unknown"}): stdlib ${root?.resolved_stdlib_path ? "resolved" : "not resolved"}, ${libs.length} library path(s) (${missing} missing).`,
     root?.sysand && typeof root.sysand === "object"
       ? `Sysand: ${asRecord(root.sysand)?.installed ? "installed" : "not installed"}.`
       : "",
@@ -174,7 +174,7 @@ class Spec42DoctorLmTool implements vscode.LanguageModelTool<Record<string, neve
   constructor(private readonly ctx: Spec42CliContext) {}
 
   async prepareInvocation() {
-    return { invocationMessage: "Checking Spec42 environment (doctor)…" };
+    return { invocationMessage: "Checking the SysMVP environment (doctor)…" };
   }
 
   async invoke(

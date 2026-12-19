@@ -22,7 +22,7 @@ export interface RenderController {
   getDisclosureState: () => DisclosureState;
 }
 
-const INERT_MESSAGE = "This diagram is drawn by the Spec42 language server. Reconnect to render it.";
+const INERT_MESSAGE = "This diagram is drawn by the language server. Reconnect to render it.";
 
 function installZoom(
   svg: d3.Selection<SVGSVGElement, unknown, null, undefined>,
