@@ -1,8 +1,8 @@
 # SysMVP brand assets
 
 SysMVP = **SysML v2 Models, Views and Pilot-checked**. The mark is the systems engineering Vee as a
-straight V with a flat base: the light left arm is definition and decomposition going down, the red
-right arm is integration going up. A rail runs through the centre of the V, along the base, and
+straight V whose outer base is flat while the inner edges meet in a point: the light left arm is definition and decomposition going down, the red
+right arm is integration going up. A rail runs through the centre of the V and
 turns into an arrowhead on the right arm. The faint dashed arrows across the top are the
 verification links, pointing from the integrated side back to the level they verify.
 
