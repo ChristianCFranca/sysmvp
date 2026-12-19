@@ -38,7 +38,7 @@ these lines too.</sub></p>
   never raised as errors.
 
 <p align="center">
-  <img src="vscode/media/marketplace/conformance-light.png" alt="Of 254 errors the OMG pilot reports in its validation tests, SysMVP reports 249 as errors on the same line, 2 as warnings and misses 3. On 255 valid corpus files it gives 1 false error and 14 false warnings." width="880">
+  <img src="vscode/media/marketplace/conformance-light.png" alt="Comparison of six free SysML v2 tools against the OMG pilot. Of the pilot's 254 Xpect errors, SysMVP reports 249 as errors, Sysmantic 194, Syside 180, Aliot 157, Spec42 0.65.1 79 and SysML v2.0 Language Support 48. Of 96 new mutants: Syside 95, SysMVP 94, Aliot 92, Sysmantic 50, Spec42 39, SysML v2.0 Language Support 39. Valid files with a false error, of 422: SysMVP 2, Sysmantic 4, Aliot 8, SysML v2.0 Language Support 11, Spec42 22, Syside 35." width="880">
 </p>
 
 | Measured against the OMG pilot (2026-10) | SysMVP | Spec42 0.65.0 |
