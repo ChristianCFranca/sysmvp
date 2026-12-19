@@ -501,6 +501,11 @@ pub(crate) struct DeclarationFacts {
     /// that prefix says a feature *is* an end, while this fact says which end of its owner it is.
     /// The two are distinct and both are needed.
     pub(crate) positional_end: Option<u32>,
+    /// Whether this positional end was authored with its own usage keyword (`end part a : A;`,
+    /// `end item b : B;`), so its declaration kind is that keyword's metaclass. A plain
+    /// `end x : T;` instead gets a structural placeholder kind, and the kind-conformance checks
+    /// must not judge it; this end they still judge.
+    pub(crate) positional_end_kind_authored: bool,
     /// One-based position among the owner's authored FeatureMemberships.
     pub(crate) owned_feature_position: Option<u32>,
     /// The two independently named endpoints of KerML `Feature::crossFeature` and

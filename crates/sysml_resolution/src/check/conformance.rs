@@ -126,7 +126,9 @@ impl<D> SemanticModel<D> {
         if self
             .storage
             .declaration_facts(declaration)
-            .is_some_and(|facts| facts.positional_end.is_some())
+            .is_some_and(|facts| {
+                facts.positional_end.is_some() && !facts.positional_end_kind_authored
+            })
         {
             return None;
         }

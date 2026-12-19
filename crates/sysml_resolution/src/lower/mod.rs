@@ -358,6 +358,7 @@ impl SemanticModelBuilder {
                     })
                 {
                     facts.positional_end = Some(self.next_positional_end_ordinal(owner)?);
+                    facts.positional_end_kind_authored = true;
                 }
             }
         }
