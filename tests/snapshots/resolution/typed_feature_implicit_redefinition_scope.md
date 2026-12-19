@@ -43,8 +43,8 @@ package TypedFeatureScope {
   (declarations
     (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Carrier"))) (kind connection-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Carrier::source"))) (kind item) (membership (kind feature) (visibility default)) (facts (modifiers end)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Payload")))))
-    (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Carrier::target"))) (kind item) (membership (kind feature) (visibility default)) (facts (modifiers end)))
+    (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Carrier::source"))) (kind item) (membership (kind feature) (visibility default)) (facts (modifiers end) (positional-end 0)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Payload")))))
+    (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Carrier::target"))) (kind item) (membership (kind feature) (visibility default)) (facts (modifiers end) (positional-end 1)))
     (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Payload"))) (kind item-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Payload::nested"))) (kind item) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::invocation"))) (kind connection) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Carrier")))))
@@ -84,6 +84,7 @@ package TypedFeatureScope {
 ~~~sexpr
 (types
     (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Carrier")))
+      (positional-ends (authored 2) (effective 2))
       (subtype (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::invocation")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Carrier::source")))
@@ -105,6 +106,7 @@ package TypedFeatureScope {
       (subtype (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::invocation::source::selected")) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::invocation")))
+      (positional-ends (authored 0) (effective 2))
       (type (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Carrier")) (provenance authored))
       (effective-type (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Carrier")) (source direct))
       (supertype (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Carrier")) (scopes any))

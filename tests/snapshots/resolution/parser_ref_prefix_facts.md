@@ -61,6 +61,12 @@ package RefPrefixFacts {
 (fixture-diagnostics
   (document "memory://snapshot/parser_ref_prefix_facts.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "constant_feature_not_variable")
+        (source "semantic")
+        (range (start 13 4) (end 13 35))
+      )
     )
   )
 )

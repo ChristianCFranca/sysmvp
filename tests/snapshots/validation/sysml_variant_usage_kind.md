@@ -49,6 +49,18 @@ package Variants {
 (fixture-diagnostics
   (document "memory://snapshot/sysml_variant_usage_kind.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 7 16) (end 7 29))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml_variant_usage_kind.md")
+            (range (start 3 4) (end 8 5))
+          )
+        )
+      )
     )
   )
 )
