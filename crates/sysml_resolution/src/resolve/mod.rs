@@ -2819,10 +2819,16 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
                 | ReferenceKind::QuantityUnit
                 | ReferenceKind::SatisfySource
                 | ReferenceKind::SatisfyTarget
+                | ReferenceKind::IncludeUseCase
         ) {
             // A satisfy usage is a Feature, so `by that` names the inherited featuring instance
             // `things::that` on the usage itself. Starting at the owning Type would skip that
             // Feature-only membership.
+            //
+            // `include <ref>;` is sourced at the including case (see `lower_include_use_case`),
+            // while its target resolves in the scope of the IncludeUseCaseUsage that case owns
+            // (SysML BNF `IncludeUseCaseUsage`, KerML 8.2.3.5.2): the case's own and inherited
+            // members come first, so `use case decolar; include decolar;` names the sibling.
             Some(reference.source())
         } else if matches!(
             source.kind,

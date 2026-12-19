@@ -336,6 +336,31 @@ impl SemanticModelBuilder {
         {
             return Err(ConstructionError::InvalidIdentity);
         }
+        // An `end part`/`end item`/`end port`/... usage owned by a connection, interface, flow
+        // or allocation definition is one of its end features exactly like `end x : T;`
+        // (SysML BNF `DefinitionBodyItem` admits any usage with the `end` prefix; KerML
+        // 8.3.4.4 `Association::associationEnd`), so it takes the owner's next positional end
+        // ordinal too. The dedicated end-declaration sites assign it themselves.
+        let mut facts = facts;
+        if facts.modifiers.end && facts.positional_end.is_none() {
+            if let Some(owner) = owner {
+                if self
+                    .declarations
+                    .get(owner.index())
+                    .is_some_and(|declaration| {
+                        matches!(
+                            declaration.kind,
+                            DeclarationKind::ConnectionDefinition
+                                | DeclarationKind::InterfaceDefinition
+                                | DeclarationKind::FlowDefinition
+                                | DeclarationKind::AllocationDefinition
+                        )
+                    })
+                {
+                    facts.positional_end = Some(self.next_positional_end_ordinal(owner)?);
+                }
+            }
+        }
         let contributes_owned_end = facts.modifiers.end || facts.positional_end.is_some();
         let id = DeclarationId::from_index(self.declarations.len())?;
         let anonymous_ordinal = if !matches!(name, facts::DeclaredName::Resolved(_)) {

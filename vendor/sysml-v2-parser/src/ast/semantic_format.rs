@@ -2444,6 +2444,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
     fn write_action_branch_body(&mut self, branch: &super::ActionBranchBody) -> io::Result<()> {
         match branch {
             super::ActionBranchBody::Braced(body) => self.write_action_body(body),
+            super::ActionBranchBody::Declared(body) => self.write_action_body_parameter(body),
             super::ActionBranchBody::Shorthand(member) => {
                 self.writer.write_str("(body shorthand ")?;
                 self.write_first_merge_member(&member.value, &member.span)?;

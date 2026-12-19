@@ -127,6 +127,7 @@ impl<D> SemanticModel<D> {
         self.collect_boolean_expressions(document, declared, diagnostics)?;
         self.collect_invocation_arity(document, diagnostics)?;
         self.collect_invocation_instantiated_types(document, diagnostics)?;
+        self.collect_metadata_body_invocations(document, diagnostics)?;
         self.collect_feature_reference_referents(document, diagnostics)?;
         self.collect_instantiation_argument_redefinitions(document, diagnostics)?;
         self.collect_trigger_invocation_arguments(document, diagnostics)?;
@@ -1113,6 +1114,67 @@ impl<D> SemanticModel<D> {
                     .describe()
                     .into(),
                 code: DiagnosticCode::InvocationInstantiatedTypeNotBehavior,
+                severity: DiagnosticSeverity::Error,
+                origin: DiagnosticOrigin::Semantic,
+                subject: self.symbol_id(invocation.declaration),
+                location: DiagnosticLocation {
+                    document: writer::document_identity(self, document).into(),
+                    range: document_range(&self.storage, document, &invocation.span)?,
+                },
+                related: Box::from([self.related_declaration(invocation.callee, RELATED_CALLEE)?]),
+            });
+        }
+        Ok(())
+    }
+
+    /// KerML 8.3.4.12.2 `validateMetadataFeatureBody`: every value in the body of a metadata
+    /// feature is model-level evaluable. An invocation of a function declared outside the
+    /// standard library (a user `calc def`) is not (KerML 8.3.4.8, `modelLevelEvaluable`), so it
+    /// is reported at the call wherever it sits under the metadata usage, as the Pilot reports
+    /// "Must be model-level evaluable". A metadata definition's own body is not a metadata
+    /// feature, so the walk stops at the first definition or namespace.
+    pub(crate) fn collect_metadata_body_invocations(
+        &self,
+        document: DocumentIdx,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        for invocation in self.expressions.invocations().iter() {
+            if invocation.document != document {
+                continue;
+            }
+            let callee_is_library = self
+                .storage
+                .declaration(invocation.callee)
+                .and_then(|callee| self.storage.document(callee.document))
+                .is_some_and(|callee| callee.role == source_identity::SourceRole::StandardLibrary);
+            if callee_is_library {
+                continue;
+            }
+            let mut current = Some(invocation.declaration);
+            let mut in_metadata_body = false;
+            while let Some(id) = current {
+                let Some(declaration) = self.storage.declaration(id) else {
+                    return Err(ResolutionError::InvalidStorage);
+                };
+                if declaration.kind == DeclarationKind::MetadataUsage {
+                    in_metadata_body = true;
+                    break;
+                }
+                if !crate::resolve::is_usage_declaration(declaration.kind)
+                    && !crate::resolve::is_feature_declaration(declaration.kind)
+                {
+                    break;
+                }
+                current = declaration.owner;
+            }
+            if !in_metadata_body {
+                continue;
+            }
+            let code = DiagnosticCode::MetadataBodyValueNotModelLevelEvaluable;
+            diagnostics.push(Diagnostic {
+                payload: None,
+                message: code.describe().into(),
+                code,
                 severity: DiagnosticSeverity::Error,
                 origin: DiagnosticOrigin::Semantic,
                 subject: self.symbol_id(invocation.declaration),

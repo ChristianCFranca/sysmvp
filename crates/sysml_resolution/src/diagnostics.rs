@@ -677,6 +677,9 @@ semantic_diagnostic_codes! {
     /// KerML 8.3.3.3.4 `validateFeatureIsVariable`.
     VariableFeatureOwnerNotOccurrence => "variable_feature_owner_not_occurrence",
         "A variable feature must be owned by a type that specializes Occurrences::Occurrence.";
+    /// KerML 8.3.3.3.4 `validateFeatureConstantIsVariable`.
+    ConstantFeatureNotVariable => "constant_feature_not_variable",
+        "Only a feature that can vary in time can be constant; its owner must be an occurrence.";
     /// KerML 8.3.3.3.4 `validateFeaturePortionNotVariable`.
     PortionFeatureIsVariable => "portion_feature_is_variable",
         "A portion feature must not be variable.";
@@ -719,6 +722,9 @@ semantic_diagnostic_codes! {
     /// A view filter's condition evaluates to something other than a Boolean.
     NonBooleanViewFilter => "view_filter_non_boolean",
         "A view filter condition must evaluate to a Boolean.";
+    /// KerML 8.3.4.12.2 `validateMetadataFeatureBody`.
+    MetadataBodyValueNotModelLevelEvaluable => "metadata_body_value_not_model_level_evaluable",
+        "A value in a metadata body must be model-level evaluable; it cannot call a user-defined calculation.";
     /// KerML 8.3.4.13.2 `validateElementFilterMembershipConditionIsModelLevelEvaluable`.
     FilterConditionNotModelLevelEvaluable => "filter_condition_not_model_level_evaluable",
         "A filter condition must be model-level evaluable.";

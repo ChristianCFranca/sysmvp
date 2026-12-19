@@ -24,6 +24,14 @@ package Occurrences {
     attribute def Bad {
         snapshot instant : Event;
     }
+
+    // Conforming: a part snapshot owned by a part definition.
+    part def Battery {
+        snapshot part initial;
+    }
+
+    // Invalid: a part snapshot owned by a package.
+    snapshot part initial : Battery;
 }
 ~~~
 # EXPECTED DIAGNOSTICS
@@ -36,6 +44,18 @@ package Occurrences {
         (code "portion_owner_not_occurrence")
         (source "semantic")
         (range (start 10 8) (end 10 33))
+      )
+      (diagnostic
+        (severity information)
+        (code "untyped_part_usage")
+        (source "semantic")
+        (range (start 15 8) (end 15 30))
+      )
+      (diagnostic
+        (severity error)
+        (code "portion_owner_not_occurrence")
+        (source "semantic")
+        (range (start 19 4) (end 19 36))
       )
     )
   )

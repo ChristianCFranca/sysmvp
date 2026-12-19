@@ -1924,6 +1924,21 @@ impl<D> SemanticModel<D> {
                     DiagnosticSeverity::Error,
                     diagnostics,
                 )?;
+                // The `by` operand is a FeatureReferenceExpression (SysML BNF
+                // `SatisfyRequirementUsage`, `ownedMemberFeature = FeatureReferenceExpression`),
+                // so KerML 8.3.4.8.5 `validateFeatureReferenceExpressionReferentIsFeature` holds:
+                // `satisfy r by Vehicle;` naming a definition is reported.
+                self.collect_target_kind(
+                    id,
+                    &[ReferenceKind::SatisfyTarget],
+                    |kind| {
+                        crate::model::element_kind::element_kind(kind)
+                            .conforms_to(sysml_contract::ElementKind::Feature)
+                    },
+                    DiagnosticCode::FeatureReferenceReferentNotFeature,
+                    DiagnosticSeverity::Error,
+                    diagnostics,
+                )?;
                 let sources = self.settled_targets(id, &[ReferenceKind::SatisfySource]);
                 let requirement = match sources.as_slice() {
                     [requirement] => *requirement,

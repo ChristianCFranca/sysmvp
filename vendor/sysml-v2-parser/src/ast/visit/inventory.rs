@@ -5202,6 +5202,9 @@ macro_rules! ast_traversal {
                 ActionBranchBody::Braced(field_0) => {
                     visitor.visit_action_def_body(field_0);
                 }
+                ActionBranchBody::Declared(field_0) => {
+                    visitor.visit_action_body_parameter(field_0);
+                }
                 ActionBranchBody::Shorthand(field_0) => {
                     visitor.visit_action_def_body_element(&$($mutability)? **field_0);
                 }

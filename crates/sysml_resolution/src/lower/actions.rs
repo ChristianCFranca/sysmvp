@@ -1375,7 +1375,7 @@ impl SemanticModelBuilder {
                 }
                 _ => None,
             },
-            ActionBranchBody::Braced(_) => None,
+            ActionBranchBody::Braced(_) | ActionBranchBody::Declared(_) => None,
         }
     }
 
@@ -1770,7 +1770,7 @@ impl SemanticModelBuilder {
             );
             self.lower_constraint_expression(document, declaration, family, condition)?;
         }
-        self.lower_loop_body(document, declaration, body)?;
+        self.lower_loop_body(document, declaration, body, 2)?;
         if let Some(until) = until {
             // The optional third input is a distinct expression. Do not replace the while
             // condition or evaluate it at construction time as if it were the loop's result.
@@ -1830,14 +1830,36 @@ impl SemanticModelBuilder {
             self.constraint_expression_site(document, &node.condition.value),
         );
         self.lower_constraint_expression(document, declaration, family, &node.condition)?;
-        let then_start = self.declarations.len();
-        self.lower_action_branch_body(document, declaration, &node.then_body)?;
-        self.mark_single_action_input_parameter(declaration, then_start, 2);
+        self.lower_if_branch(document, declaration, &node.then_body, 2)?;
         if let Some(else_body) = &node.else_body {
-            let else_start = self.declarations.len();
-            self.lower_action_branch_body(document, declaration, else_body)?;
-            self.mark_single_action_input_parameter(declaration, else_start, 3);
+            self.lower_if_branch(document, declaration, else_body, 3)?;
         }
+        Ok(())
+    }
+
+    /// Lowers one `if` branch as the node's action parameter at `position` (2 = then, 3 = else).
+    /// A branch written `action <name>? { ... }` declares that parameter itself, exactly like a
+    /// loop's `ActionBodyParameter`. The braced and brace-less spellings own the same members and
+    /// keep no declaration scope of their own (see `lower_if_stmt`); they mark their sole direct
+    /// action as the parameter.
+    fn lower_if_branch(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        body: &ActionBranchBody,
+        position: u32,
+    ) -> Result<(), ConstructionError> {
+        let start = self.declarations.len();
+        match body {
+            ActionBranchBody::Declared(parameter) => {
+                return self.lower_loop_body(document, owner, parameter, position);
+            }
+            ActionBranchBody::Braced(body) => self.lower_action_def_body(document, owner, body)?,
+            ActionBranchBody::Shorthand(element) => {
+                self.lower_action_def_body_element(document, owner, element)?
+            }
+        }
+        self.mark_single_action_input_parameter(owner, start, position);
         Ok(())
     }
 
@@ -1867,25 +1889,6 @@ impl SemanticModelBuilder {
         }
         if let Some(facts) = self.declaration_facts.get_mut(candidate) {
             facts.action_input_parameter_position = Some(position);
-        }
-    }
-
-    /// Lowers one branch of an `if` control node (`ast::ActionBranchBody`). The grammar offers two
-    /// spellings -- a braced action body, or a single member written without braces (`if x then
-    /// y;`) -- which are different authored syntax and so different states upstream. They own the
-    /// same members either way, so both dispatch through the same walker; the branch keeps no
-    /// declaration scope of its own (see `lower_if_stmt`).
-    pub(crate) fn lower_action_branch_body(
-        &mut self,
-        document: DocumentIdx,
-        owner: DeclarationId,
-        body: &ActionBranchBody,
-    ) -> Result<(), ConstructionError> {
-        match body {
-            ActionBranchBody::Braced(body) => self.lower_action_def_body(document, owner, body),
-            ActionBranchBody::Shorthand(element) => {
-                self.lower_action_def_body_element(document, owner, element)
-            }
         }
     }
 
@@ -1952,19 +1955,22 @@ impl SemanticModelBuilder {
             false,
             None,
         )?;
-        self.lower_loop_body(document, declaration, &node.body)
+        self.lower_loop_body(document, declaration, &node.body, 2)
     }
 
+    /// Lowers an `ActionBodyParameter` (a loop body, or an `if` branch written `action <name>?
+    /// { ... }`) as the action usage parameter at `position` of its control node.
     fn lower_loop_body(
         &mut self,
         document: DocumentIdx,
         owner: DeclarationId,
         body: &ActionBodyParameter,
+        position: u32,
     ) -> Result<(), ConstructionError> {
         let Some(action) = &body.action_declaration else {
             let body_start = self.declarations.len();
             self.lower_action_def_body(document, owner, &body.body)?;
-            self.mark_single_action_input_parameter(owner, body_start, 2);
+            self.mark_single_action_input_parameter(owner, body_start, position);
             return Ok(());
         };
         let usage = action.value.declaration.as_ref();
@@ -1995,7 +2001,7 @@ impl SemanticModelBuilder {
                     nonunique: usage.is_some_and(|usage| !usage.multiplicity_modifiers.is_unique()),
                     ..DeclarationModifiers::default()
                 },
-                action_input_parameter_position: Some(2),
+                action_input_parameter_position: Some(position),
                 ..DeclarationFacts::none()
             },
         )?;

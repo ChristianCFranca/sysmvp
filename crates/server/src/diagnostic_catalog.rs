@@ -331,15 +331,15 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "incomplete_connection_like_end_pair",
-        severity: "warning",
-        meaning: "A connection, flow, or allocation definition declares only one direct end.",
+        severity: "error",
+        meaning: "A concrete connection, interface, flow, or allocation definition has only one end, so it relates fewer than two types (KerML validateAssociationRelatedTypes).",
         typical_fix: "Declare a second end, or specialize a definition that supplies the inherited ends.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
         code: "invalid_binary_connection_like_end_count",
         severity: "warning",
-        meaning: "A flow or allocation definition declares more than its required two direct ends.",
+        meaning: "A flow or allocation definition declares more than its required two direct ends, or a connection or interface definition that specializes a binary one declares a third end (SysML validateFlowDefinitionConnectionEnds, KerML validateAssociationBinarySpecialization).",
         typical_fix: "Keep exactly two direct ends, or model an n-ary relationship as a general connection definition.",
         editor_quick_fixes: None,
     },
@@ -729,6 +729,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "constant_feature_not_variable",
+        severity: "error",
+        meaning: "A usage declared `constant` cannot vary in time, because its owner is not an occurrence definition or usage, such as an attribute in an attribute definition (KerML validateFeatureConstantIsVariable).",
+        typical_fix: "Drop the `constant` prefix, or move the feature into a part, item or other occurrence.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "variable_feature_owner_not_occurrence",
         severity: "error",
         meaning: "A KerML feature declared `var` (or `const`, which implies variable) has no owning type, or its owning type does not specialize Occurrences::Occurrence (KerML validateFeatureIsVariable).",
@@ -810,6 +817,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         severity: "error",
         meaning: "A view body filter expression must evaluate to Boolean.",
         typical_fix: "Rewrite the filter to a Boolean expression.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "metadata_body_value_not_model_level_evaluable",
+        severity: "error",
+        meaning: "A value in the body of a metadata usage calls a calculation declared outside the standard library, so it is not model-level evaluable (KerML validateMetadataFeatureBody).",
+        typical_fix: "Write the value with literals, operators and standard library functions, or compute it outside the metadata.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {

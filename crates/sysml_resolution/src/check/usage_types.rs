@@ -322,8 +322,31 @@ impl<D> SemanticModel<D> {
             .storage
             .declaration(declaration)
             .ok_or(ResolutionError::InvalidStorage)?;
-        // An enumeration literal's type is its owning enumeration definition by construction.
+        // An enumeration literal's type is its owning enumeration definition by construction
+        // (SysML 8.3.6: an enumerated value is an EnumerationUsage typed by that definition).
+        // A type it authors besides that one breaks `validateEnumerationUsageType_`, which the
+        // Pilot reports as "An enumeration must be typed by one enumeration definition".
         if record.kind == DeclarationKind::EnumerationLiteral {
+            let Some(rule) = usage_type_rule(ElementKind::EnumerationUsage) else {
+                return Ok(None);
+            };
+            let authored = self.authored_types(declaration)?;
+            let mut wrong = Vec::new();
+            for target in authored.iter().copied() {
+                if !self.metaclass(target)?.conforms_to(rule.required) {
+                    wrong.push(target);
+                }
+            }
+            if !wrong.is_empty() {
+                return Ok(Some(UsageTypeViolation::WrongKind(rule, wrong)));
+            }
+            if let Some(owner) = record.owner {
+                if authored.iter().any(|target| *target != owner) {
+                    let mut types = vec![owner];
+                    types.extend(authored.into_iter().filter(|target| *target != owner));
+                    return Ok(Some(UsageTypeViolation::TooMany(rule, types)));
+                }
+            }
             return Ok(None);
         }
         if self
@@ -337,6 +360,19 @@ impl<D> SemanticModel<D> {
         let Some(rule) = usage_type_rule(kind) else {
             return Ok(None);
         };
+        // SysML 8.3.6: a variant of a variation definition is a kind of that definition, so the
+        // Pilot types it by the owning variation definition. An `attribute` variant of a `part`
+        // variation is therefore typed by a part definition, which breaks its usage-type rule.
+        if self.effective_membership_role(declaration) == Some(crate::MembershipRole::Variant) {
+            if let Some(owner) = record.owner.filter(|owner| self.is_variation(*owner)) {
+                let owner_kind = self.metaclass(owner)?;
+                if owner_kind.conforms_to(ElementKind::Definition)
+                    && !owner_kind.conforms_to(rule.required)
+                {
+                    return Ok(Some(UsageTypeViolation::WrongKind(rule, vec![owner])));
+                }
+            }
+        }
         let mut authored_typing = false;
         for id in self.outgoing_reference_ids(declaration).iter().copied() {
             let reference = self

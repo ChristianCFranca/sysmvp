@@ -706,12 +706,35 @@ impl<D> SemanticModel<D> {
             // One end is an incomplete pair whatever the arity: a connector relates at least two
             // things. Zero ends is a declaration that states no connection structure at all, which
             // is a different thing from an incomplete one.
+            // KerML 8.3.4.4.2 `validateAssociationRelatedTypes`: a concrete association (every
+            // connection-like definition is an AssociationStructure) relates at least two types.
+            // The Pilot reports this as an error.
             if ends == 1 {
                 diagnostics.push(self.declaration_diagnostic(
                     id,
                     DiagnosticCode::IncompleteConnectionLikeEndPair,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
+            }
+            // KerML 8.3.4.4.2 `validateAssociationBinarySpecialization`: a connection or interface
+            // definition that specializes a binary one (and so `Links::BinaryLink`) stays binary.
+            // Owned ends redefine inherited ones positionally, so the owned ones past the second
+            // are the excess; each is reported, as the Pilot does.
+            if !requires_exactly_two_ends(declaration.kind)
+                && ends > 2
+                && !self.specialization_hierarchy_is_unsettled(id)
+                && self.types.specializes_binary_link(id) == Some(true)
+            {
+                let owned = self.storage.owned_end_features(id);
+                if owned.len() > 2 {
+                    for record in &owned[2..] {
+                        diagnostics.push(self.end_diagnostic(
+                            record.end,
+                            DiagnosticCode::InvalidBinaryConnectionLikeEndCount,
+                            DiagnosticSeverity::Error,
+                        )?);
+                    }
+                }
             }
             if requires_exactly_two_ends(declaration.kind) && ends > 2 {
                 // SysML 8.3.?? `validateFlowDefinitionConnectionEnds`: a flow definition has at
