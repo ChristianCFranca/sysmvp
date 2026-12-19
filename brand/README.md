@@ -18,7 +18,7 @@ Elan8 logo.
 | `icon.svg` | Master of the colour icon (128 × 128 viewBox) |
 | `../vscode/logo/logo.png` | Extension icon (256 × 256 PNG) |
 | `../vscode/design/logo.svg` | Activity bar and secondary sidebar icon, one colour |
-| `../vscode/media/icons/file-{sysml,kerml}-{light,dark}.svg` | File icons: a small V, navy for `.sysml`, wine for `.kerml` |
+| `../vscode/media/icons/file-{sysml,kerml}-{light,dark}.svg` | File icons: the mark's V at 16 px, its right arm red for `.sysml` and flow navy for `.kerml` |
 | `logo-light.svg`, `logo-dark.svg` (+ `@2x.png`) | Wordmark for the README on light and dark backgrounds |
 | `social-preview.png` | GitHub social preview, 1280 × 640 |
 | `favicon.svg`, `favicon.ico` | Favicon for a future docs page (ico holds 16, 32, 48) |
@@ -30,11 +30,12 @@ Elan8 logo.
 | Ink / paper (text) | `#040316` | `#EBEBEB` |
 | Canvas | `#EEEEF1` | `#0D0C1A` |
 | Brand red (mark and "MVP" only) | `#8B0E0E` | `#E0605A` |
+| Red arm of the `.sysml` file icon (brighter at 16 px) | `#B3261E` | `#E0605A` |
+| V of the file icons | `#2B2A3F` | `#D9D8E3` |
 | Navy, structure (usage accent) | `#112655` | `#6C87CF` |
 | Navy, flows | `#3B5BAB` | `#9DB4EE` |
-| Wine (`.kerml` file icon) | `#6B3D3D` | `#C79A9A` |
 
-Red never carries meaning inside a view, so it cannot be mistaken for an error or a warning.
+Red is the brand's own colour: the mark, the wordmark and the `.sysml` file icon. Red never carries meaning inside a view, so it cannot be mistaken for an error or a warning.
 
 Marketplace banner: `"galleryBanner": { "color": "#0D0C1A", "theme": "dark" }`.
 
