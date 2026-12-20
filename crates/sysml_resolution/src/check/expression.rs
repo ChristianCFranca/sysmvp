@@ -838,13 +838,25 @@ impl<D> SemanticModel<D> {
                 .storage
                 .declaration(id)
                 .ok_or(ResolutionError::InvalidStorage)?;
-            if !states_a_constraint(declaration.kind) || !self.condition_is_non_boolean(id) {
+            if let Some(operator) = self
+                .storage
+                .declaration_facts(id)
+                .and_then(|facts| facts.collection_body)
+            {
+                self.collect_collection_body(id, operator, diagnostics)?;
+                continue;
+            }
+            if !states_a_constraint(declaration.kind) {
+                continue;
+            }
+            self.collect_predicate_result_type(id, diagnostics)?;
+            if !self.condition_is_non_boolean(id) {
                 continue;
             }
             diagnostics.push(self.declaration_diagnostic(
                 id,
                 DiagnosticCode::NonBooleanConstraintExpression,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             )?);
         }
 
@@ -1615,6 +1627,97 @@ pub(crate) enum BooleanResult {
 impl<D> SemanticModel<D> {
     /// Whether `declaration`'s condition is non-Boolean: its settled value when it folds to one,
     /// otherwise the result type of its resolved expression tree.
+    /// KerML 7.4.9.4: the body of a `collect` "must have exactly one input parameter", and the
+    /// body of a `select` must have one input parameter and a Boolean result. The result is
+    /// judged only when it settles, as every other Boolean rule is.
+    fn collect_collection_body(
+        &self,
+        body: DeclarationId,
+        operator: crate::lower::facts::CollectionBodyOperator,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        use crate::lower::facts::CollectionBodyOperator;
+        let name = match operator {
+            CollectionBodyOperator::Collect => "collect",
+            CollectionBodyOperator::Select => "select",
+        };
+        let parameters = self
+            .child_declarations(body)
+            .iter()
+            .filter(|child| {
+                self.kind_of(**child) == Some(DeclarationKind::ParameterUsage)
+                    && self.effective_membership_role(**child)
+                        != Some(crate::MembershipRole::ReturnParameter)
+            })
+            .count();
+        if parameters != 1 {
+            diagnostics.push(self.declaration_message_diagnostic(
+                body,
+                DiagnosticCode::CollectionBodyParameterCount,
+                DiagnosticSeverity::Error,
+                Some(format!(
+                    "The body of a {name} must have exactly one input parameter, but it has \
+                     {parameters}."
+                )),
+            )?);
+        }
+        if operator == CollectionBodyOperator::Select && self.condition_is_non_boolean(body) {
+            diagnostics.push(self.declaration_diagnostic(
+                body,
+                DiagnosticCode::SelectBodyNotBoolean,
+                DiagnosticSeverity::Error,
+            )?);
+        }
+        Ok(())
+    }
+
+    /// KerML 7.4.8.4 and SysML 8.3.20: the result parameter of a predicate (a constraint
+    /// definition or usage) "must have type Boolean". Reported on a result parameter the
+    /// constraint owns and types itself with something that is not a Boolean; an untyped or
+    /// inherited result is the library's `Boolean` by construction.
+    fn collect_predicate_result_type(
+        &self,
+        constraint: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        let Some(boolean) = self.expressions.anchors.boolean else {
+            return Ok(());
+        };
+        for result in self
+            .child_declarations(constraint)
+            .iter()
+            .copied()
+            .filter(|child| {
+                self.effective_membership_role(*child)
+                    == Some(crate::MembershipRole::ReturnParameter)
+            })
+        {
+            let typed = self
+                .authored_references(result, &[ReferenceKind::FeatureTyping])
+                .into_iter()
+                .filter_map(|(id, _)| self.settled_target(id))
+                .collect::<Vec<_>>();
+            let wrong = typed
+                .iter()
+                .copied()
+                .filter(|target| !conforms(&self.types, *target, boolean))
+                .collect::<Vec<_>>();
+            if wrong.is_empty() {
+                continue;
+            }
+            diagnostics.push(self.declaration_message_diagnostic(
+                result,
+                DiagnosticCode::PredicateResultNotBoolean,
+                DiagnosticSeverity::Error,
+                Some(format!(
+                    "The result of a constraint must be a Boolean, but it is typed by {}.",
+                    self.quoted_names(&wrong)
+                )),
+            )?);
+        }
+        Ok(())
+    }
+
     pub(crate) fn condition_is_non_boolean(&self, declaration: DeclarationId) -> bool {
         match self.evaluated_value(declaration) {
             Some(value) => !matches!(value, EvaluatedScalar::Boolean(_)),

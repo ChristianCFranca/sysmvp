@@ -38,19 +38,19 @@ package Constraints {
   (document "memory://snapshot/constraint_body_boolean_results.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "non_boolean_expression")
         (source "semantic")
         (range (start 17 8) (end 17 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "non_boolean_expression")
         (source "semantic")
         (range (start 18 8) (end 18 43))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "non_boolean_expression")
         (source "semantic")
         (range (start 19 29) (end 19 61))
@@ -65,19 +65,19 @@ package Constraints {
   (document "memory://snapshot/constraint_body_boolean_results.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "non_boolean_expression")
         (source "semantic")
         (range (start 17 8) (end 17 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "non_boolean_expression")
         (source "semantic")
         (range (start 18 8) (end 18 43))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "non_boolean_expression")
         (source "semantic")
         (range (start 19 29) (end 19 61))

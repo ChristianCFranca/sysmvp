@@ -23,13 +23,13 @@ package Constraints {
   (document "memory://snapshot/constraint_boolean_expression.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "non_boolean_expression")
         (source "semantic")
         (range (start 2 1) (end 2 33))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "non_boolean_expression")
         (source "semantic")
         (range (start 3 1) (end 3 36))
@@ -47,7 +47,7 @@ package Constraints {
         (range (start 5 31) (end 5 38))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "non_boolean_expression")
         (source "semantic")
         (range (start 8 2) (end 8 41))

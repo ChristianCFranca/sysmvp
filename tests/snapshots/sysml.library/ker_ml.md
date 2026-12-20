@@ -513,10 +513,34 @@ standard library package KerML {
         (range (start 11 74) (end 11 90))
       )
       (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 13 99) (end 13 109))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 14 3) (end 14 61))
+          )
+        )
+      )
+      (diagnostic
         (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 18 66) (end 18 82))
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 22 109) (end 22 128))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 111 3) (end 111 92))
+          )
+        )
       )
       (diagnostic
         (severity error)
@@ -633,10 +657,34 @@ standard library package KerML {
         (range (start 100 41) (end 100 47))
       )
       (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 102 76) (end 102 95))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 111 3) (end 111 92))
+          )
+        )
+      )
+      (diagnostic
         (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 106 27) (end 106 34))
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 110 60) (end 110 74))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 112 3) (end 112 72))
+          )
+        )
       )
       (diagnostic
         (severity error)
@@ -649,6 +697,18 @@ standard library package KerML {
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 117 22) (end 117 28))
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 134 90) (end 134 109))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 260 3) (end 260 110))
+          )
+        )
       )
       (diagnostic
         (severity error)
@@ -699,6 +759,42 @@ standard library package KerML {
         (range (start 171 28) (end 171 35))
       )
       (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 174 72) (end 174 85))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 181 3) (end 181 58))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 177 76) (end 177 95))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 260 3) (end 260 110))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 184 88) (end 184 105))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 51 3) (end 51 72))
+          )
+        )
+      )
+      (diagnostic
         (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
@@ -717,6 +813,78 @@ standard library package KerML {
         (range (start 258 38) (end 258 45))
       )
       (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 269 77) (end 269 94))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 51 3) (end 51 72))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 271 67) (end 271 78))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 88 3) (end 88 76))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 276 76) (end 276 93))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 51 3) (end 51 72))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 301 55) (end 301 66))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 300 3) (end 300 91))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 302 55) (end 302 66))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 300 3) (end 300 91))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 309 51) (end 309 60))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 262 3) (end 262 74))
+          )
+        )
+      )
+      (diagnostic
         (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
@@ -729,10 +897,58 @@ standard library package KerML {
         (range (start 343 47) (end 343 54))
       )
       (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 346 54) (end 346 60))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 265 3) (end 265 78))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 346 62) (end 346 71))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 472 3) (end 472 83))
+          )
+        )
+      )
+      (diagnostic
         (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 350 26) (end 350 32))
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 352 61) (end 352 69))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 87 3) (end 87 56))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 356 56) (end 356 64))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 87 3) (end 87 56))
+          )
+        )
       )
       (diagnostic
         (severity error)
@@ -747,16 +963,64 @@ standard library package KerML {
         (range (start 361 27) (end 361 34))
       )
       (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 372 69) (end 372 81))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 263 3) (end 263 80))
+          )
+        )
+      )
+      (diagnostic
         (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 379 47) (end 379 54))
       )
       (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 382 54) (end 382 60))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 265 3) (end 265 78))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 382 62) (end 382 71))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 310 3) (end 310 83))
+          )
+        )
+      )
+      (diagnostic
         (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 386 26) (end 386 32))
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 391 61) (end 391 69))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 87 3) (end 87 56))
+          )
+        )
       )
       (diagnostic
         (severity error)
@@ -793,6 +1057,54 @@ standard library package KerML {
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 423 23) (end 423 29))
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 429 65) (end 429 73))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 87 3) (end 87 56))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 433 61) (end 433 67))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 175 3) (end 175 51))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 437 61) (end 437 66))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 439 3) (end 439 76))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 438 61) (end 438 66))
+        (related-information
+          (related
+            (uri "memory://snapshot/ker_ml.md")
+            (range (start 439 3) (end 439 76))
+          )
+        )
       )
       (diagnostic
         (severity error)

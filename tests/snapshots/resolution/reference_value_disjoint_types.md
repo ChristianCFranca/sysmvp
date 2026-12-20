@@ -44,6 +44,54 @@ package DisjointValues {
     (diagnostics
       (diagnostic
         (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 3 22) (end 3 43))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 4 4) (end 4 33))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 4 4) (end 4 27))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 3 4) (end 3 38))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 5 4) (end 5 19))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 5 4) (end 5 14))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 7 29) (end 7 58))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 4 4) (end 4 33))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "reference_value_type_mismatch")
         (source "semantic")
         (range (start 7 48) (end 7 57))
@@ -51,6 +99,18 @@ package DisjointValues {
           (related
             (uri "memory://snapshot/model.sysml")
             (range (start 7 29) (end 7 58))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 8 30) (end 8 56))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 4 4) (end 4 33))
           )
         )
       )
@@ -68,6 +128,18 @@ package DisjointValues {
       )
       (diagnostic
         (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 9 33) (end 9 56))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 4 4) (end 4 33))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "reference_value_type_mismatch")
         (source "semantic")
         (range (start 9 52) (end 9 55))
@@ -75,6 +147,18 @@ package DisjointValues {
           (related
             (uri "memory://snapshot/model.sysml")
             (range (start 9 33) (end 9 56))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 10 30) (end 10 55))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 4 4) (end 4 33))
           )
         )
       )
@@ -105,6 +189,54 @@ package DisjointValues {
     (diagnostics
       (diagnostic
         (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 3 22) (end 3 43))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 4 4) (end 4 33))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 4 4) (end 4 27))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 3 4) (end 3 38))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 5 4) (end 5 19))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 5 4) (end 5 14))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 7 29) (end 7 58))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 4 4) (end 4 33))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "reference_value_type_mismatch")
         (source "semantic")
         (range (start 7 48) (end 7 57))
@@ -112,6 +244,18 @@ package DisjointValues {
           (related
             (uri "memory://snapshot/model.sysml")
             (range (start 7 29) (end 7 58))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 8 30) (end 8 56))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 4 4) (end 4 33))
           )
         )
       )
@@ -129,6 +273,18 @@ package DisjointValues {
       )
       (diagnostic
         (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 9 33) (end 9 56))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 4 4) (end 4 33))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "reference_value_type_mismatch")
         (source "semantic")
         (range (start 9 52) (end 9 55))
@@ -136,6 +292,18 @@ package DisjointValues {
           (related
             (uri "memory://snapshot/model.sysml")
             (range (start 9 33) (end 9 56))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 10 30) (end 10 55))
+        (related-information
+          (related
+            (uri "memory://snapshot/kinds.kerml")
+            (range (start 4 4) (end 4 33))
           )
         )
       )

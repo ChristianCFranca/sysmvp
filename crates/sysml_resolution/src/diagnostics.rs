@@ -512,6 +512,9 @@ semantic_diagnostic_codes! {
     /// `validateUsageVariationOwnedFeatureMembership`.
     VariationOwnsFeatureMembership => "variation_owns_feature_membership",
         "A variation may own only variant members, not ordinary features.";
+    /// SysML 8.3.6.2: all members of a variation are variant usages.
+    VariationOwnsNonVariantMember => "variation_owns_non_variant_member",
+        "A variation may own only variant usages and annotations, not definitions or aliases.";
     /// SysML 8.3.6.2/8.3.6.4 `validateDefinitionVariationSpecialization` and
     /// `validateUsageVariationSpecialization`.
     VariationSpecializesVariation => "variation_specializes_variation",
@@ -725,6 +728,15 @@ semantic_diagnostic_codes! {
     IncompatibleQuantityDimensions => "incompatible_quantity_dimensions",
         "This operator combines incompatible quantity dimensions.";
     /// A constraint's expression evaluates to something other than a Boolean.
+    /// KerML 7.4.9.4: a `collect` or `select` body has exactly one input parameter.
+    CollectionBodyParameterCount => "collection_body_parameter_count",
+        "The body of a collect or select must have exactly one input parameter.";
+    /// KerML 7.4.9.4: a `select` body evaluates to a Boolean.
+    SelectBodyNotBoolean => "select_body_not_boolean",
+        "The body of a select must evaluate to a Boolean.";
+    /// KerML 7.4.8.4, SysML 8.3.20: a predicate's result parameter is a Boolean.
+    PredicateResultNotBoolean => "predicate_result_not_boolean",
+        "The result parameter of a constraint must be typed by Boolean.";
     NonBooleanConstraintExpression => "non_boolean_expression",
         "A constraint expression must evaluate to a Boolean.";
     /// A view filter's condition evaluates to something other than a Boolean.
@@ -782,6 +794,18 @@ semantic_diagnostic_codes! {
     /// A binding connector binds two features with unrelated types.
     BindingConnectorIncompatible => "binding_connector_incompatible",
         "This binding connector binds two features with unrelated types.";
+    /// KerML 7.4.6.1: a feature typed by data types is bound only to one typed by data types.
+    BindingDataTypeToClass => "binding_data_type_to_class",
+        "This binding binds a feature typed by data types to one typed by classes.";
+    /// KerML 7.4.6.2: end names in `connect` follow the order of the definition's ends.
+    ConnectEndNameOutOfOrder => "connect_end_name_out_of_order",
+        "This connector end name does not match the definition's end at the same position.";
+    /// SysML 7.16.1: the usages a flow connects are occurrences.
+    FlowEndNotOccurrence => "flow_end_not_occurrence",
+        "This flow end is not an occurrence.";
+    /// SysML 7.21.4: only a satisfy nested in a definition or usage may omit `by`.
+    SatisfyWithoutSubjectOutsideType => "satisfy_without_subject_outside_type",
+        "A satisfy without `by` must be nested in a definition or usage.";
 
     // --- Behavior conformance -----------------------------------------------------------------
     /// A `perform` names something that is not an action.
@@ -844,6 +868,12 @@ semantic_diagnostic_codes! {
     /// `validateAttributeUsageFeatures`: an attribute's features are not composite.
     AttributeFeatureComposite => "attribute_feature_composite",
         "An attribute cannot own a part, item or occurrence: its features must be referential (declare it `ref`).";
+    /// KerML 7.4.4: if any type of a feature is a structure, all of them are.
+    FeatureTypesMixStructure => "feature_types_mix_structure",
+        "If any type of a feature is a structure (an item, part or port definition), all of its types must be structures.";
+    /// SysML 7.26.3: the subject of a viewpoint is a view.
+    ViewpointSubjectNotView => "viewpoint_subject_not_view",
+        "The subject of a viewpoint should be typed by view definitions.";
     /// KerML 8.3.2.3.4: a comment's locale is a POSIX locale.
     CommentLocaleNotPosix => "comment_locale_not_posix",
         "A comment or documentation locale must be a POSIX locale such as \"en_US\".";
@@ -959,9 +989,34 @@ semantic_diagnostic_codes! {
     /// A declared multiplicity states bounds that admit nothing.
     InvalidMultiplicity => "invalid_multiplicity",
         "This multiplicity states bounds that admit nothing.";
+    /// SysML 7.6.1: the lower bound of a multiplicity is finite.
+    MultiplicityLowerBoundInfinite => "multiplicity_lower_bound_infinite",
+        "The lower bound of a multiplicity must be finite: `*` is allowed only as the upper bound.";
     /// KerML 8.3.4.11.2 `validateMultiplicityRangeBoundResultTypes`.
     MultiplicityBoundInvalid => "multiplicity_bound_invalid",
         "A multiplicity bound must evaluate to a natural number.";
+
+    // --- Bound values -----------------------------------------------------------------------------
+    /// SysML 7.8.1: the values bound to the enumerated values of an enumeration are distinct.
+    EnumeratedValueNotDistinct => "enumerated_value_not_distinct",
+        "Two enumerated values of one enumeration evaluate to the same value.";
+    /// SysML 7.27.1: a metadata usage binds every feature of its definition.
+    MetadataRequiredFeatureUnbound => "metadata_required_feature_unbound",
+        "A metadata usage leaves a required feature of its definition without a value.";
+
+    // --- Subsetting and redefinition --------------------------------------------------------------
+    /// KerML 7.3.4.6: a feature that subsets an ordered feature is ordered.
+    SubsettingNotOrdered => "subsetting_not_ordered",
+        "A feature that subsets an ordered feature must be ordered too.";
+    /// KerML 7.3.4.6: one featuring type redefines a feature at most once.
+    FeatureRedefinedTwice => "feature_redefined_twice",
+        "A feature is redefined by more than one owned feature of the same type.";
+    /// KerML 7.4.7.2: owned parameters redefine the general parameters in order.
+    ParameterRedefinitionOutOfOrder => "parameter_redefinition_out_of_order",
+        "An owned parameter redefines a general parameter at a different position.";
+    /// KerML 7.4.7.2: a behavior with several general behaviors redefines every general parameter.
+    GeneralParameterNotRedefined => "general_parameter_not_redefined",
+        "A parameter of a general behavior has no redefining parameter.";
 
     // --- Analysis ------------------------------------------------------------------------------
     /// An analysis constraint settled to false.

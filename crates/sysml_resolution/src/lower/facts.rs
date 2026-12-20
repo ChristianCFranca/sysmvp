@@ -542,6 +542,17 @@ pub(crate) struct DeclarationFacts {
     /// On the expression a conditional succession owns as its guard. `GuardedSuccession` is a
     /// `TransitionUsage`, so this is the same `GuardExpressionMember` a transition owns.
     pub(crate) is_succession_guard: bool,
+    /// On the body expression of a `collect` or `select` (KerML 7.4.9.4).
+    pub(crate) collection_body: Option<CollectionBodyOperator>,
+}
+
+/// The KerML collection operator whose body an expression is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum CollectionBodyOperator {
+    /// `x.{...}` / `->collect {...}`: one input parameter.
+    Collect,
+    /// `x.?{...}` / `->select {...}`: one input parameter and a Boolean result.
+    Select,
 }
 
 /// When a conditional succession is taken (SysML 7.17.5): `first a if g then b;`, and in the

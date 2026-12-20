@@ -36,6 +36,12 @@ package Mult {
       )
       (diagnostic
         (severity error)
+        (code "multiplicity_lower_bound_infinite")
+        (source "semantic")
+        (range (start 6 19) (end 6 20))
+      )
+      (diagnostic
+        (severity error)
         (code "multiplicity_bound_invalid")
         (source "semantic")
         (range (start 8 29) (end 8 34))

@@ -53,7 +53,7 @@ package Projections {
         (range (start 5 27) (end 5 33))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "view_rendering_invalid_owner")
         (source "semantic")
         (range (start 8 8) (end 8 32))

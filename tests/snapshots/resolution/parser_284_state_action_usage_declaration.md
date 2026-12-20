@@ -74,6 +74,18 @@ package StateDeclarations {
       )
       (diagnostic
         (severity error)
+        (code "feature_redefined_twice")
+        (source "semantic")
+        (range (start 17 8) (end 17 44))
+        (related-information
+          (related
+            (uri "memory://snapshot/parser_284_state_action_usage_declaration.md")
+            (range (start 16 8) (end 16 31))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "ambiguous_reference")
         (source "semantic")
         (range (start 17 35) (end 17 43))
@@ -169,6 +181,18 @@ package StateDeclarations {
       (diagnostic
         (severity error)
         (code "duplicate_namespace_member")
+        (source "semantic")
+        (range (start 17 8) (end 17 44))
+        (related-information
+          (related
+            (uri "memory://snapshot/parser_284_state_action_usage_declaration.md")
+            (range (start 16 8) (end 16 31))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_redefined_twice")
         (source "semantic")
         (range (start 17 8) (end 17 44))
         (related-information

@@ -8,7 +8,6 @@
   "FP_ERROR": {},
   "FP_WARNING": {
    "attribute_value_type_mismatch": 1,
-   "transition_guard_non_boolean": 1,
    "unsupported_view_definition_member": 2
   },
   "OWN": {
@@ -16,7 +15,9 @@
   },
   "SEV": {},
   "SPEC": {
-   "control_node_body_not_annotation": 3
+   "control_node_body_not_annotation": 3,
+   "feature_redefined_twice": 2,
+   "transition_guard_non_boolean": 1
   }
  },
  "divergences": [
@@ -61,13 +62,6 @@
    "kind": "FP_WARNING",
    "line": 98,
    "message": "This member is parsed but not modelled by the semantic publication."
-  },
-  {
-   "code": "transition_guard_non_boolean",
-   "file": "validation/invalid/TransitionUsage_invalid.sysml.xt",
-   "kind": "FP_WARNING",
-   "line": 58,
-   "message": "A transition guard must evaluate to a Boolean."
   }
  ],
  "own_findings": [
@@ -100,20 +94,41 @@
    "kind": "SPEC",
    "line": 57,
    "message": "A control node's body may contain only comments, documentation and metadata."
+  },
+  {
+   "code": "feature_redefined_twice",
+   "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
+   "kind": "SPEC",
+   "line": 99,
+   "message": "'myDefIn' is already redefined by 'myDefIn' in 'p1'; a feature can be redefined only once in one type."
+  },
+  {
+   "code": "transition_guard_non_boolean",
+   "file": "validation/invalid/TransitionUsage_invalid.sysml.xt",
+   "kind": "SPEC",
+   "line": 61,
+   "message": "A transition guard must evaluate to a Boolean."
+  },
+  {
+   "code": "feature_redefined_twice",
+   "file": "validation/valid/BindingConnector_redefined.sysml.xt",
+   "kind": "SPEC",
+   "line": 59,
+   "message": "'fuelTankPort' is already redefined by 'fuelTankPort0' in 'tank'; a feature can be redefined only once in one type."
   }
  ],
  "suite": "xpect",
  "summary": {
   "FN": 3,
   "FP_ERROR": 0,
-  "FP_WARNING": 4,
+  "FP_WARNING": 3,
   "OWN": 1,
   "SEV": 0,
-  "SPEC": 3,
+  "SPEC": 6,
   "caught": 251,
   "caught_as_error": 251,
   "files": 128,
-  "fp_error_files": 2,
+  "fp_error_files": 4,
   "pilot_error_files": 45,
   "pilot_errors": 254,
   "silent_files": 0

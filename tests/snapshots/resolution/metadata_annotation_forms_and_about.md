@@ -36,6 +36,18 @@ package MetadataAnnotationForms {
     (diagnostics
       (diagnostic
         (severity error)
+        (code "metadata_required_feature_unbound")
+        (source "semantic")
+        (range (start 21 4) (end 21 63))
+        (related-information
+          (related
+            (uri "memory://snapshot/metadata_annotation_forms_and_about.md")
+            (range (start 3 8) (end 3 27))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 21 51) (end 21 62))

@@ -53,7 +53,7 @@ package MultipleTyping {
         (severity error)
         (code "invalid_usage_type")
         (source "semantic")
-        (message "An occurrence, item or part must be typed by occurrence definitions, but 'Real' is not one.")
+        (message "An occurrence must be typed by occurrence definitions, but 'Real' is not one.")
         (range (start 28 8) (end 28 48))
         (related-information
           (related
@@ -118,7 +118,7 @@ package MultipleTyping {
         (severity error)
         (code "invalid_usage_type")
         (source "semantic")
-        (message "An occurrence, item or part must be typed by occurrence definitions, but 'Real' is not one.")
+        (message "An occurrence must be typed by occurrence definitions, but 'Real' is not one.")
         (range (start 28 8) (end 28 48))
         (related-information
           (related

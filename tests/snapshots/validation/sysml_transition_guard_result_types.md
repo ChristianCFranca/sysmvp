@@ -46,16 +46,16 @@ package Guards {
   (document "memory://snapshot/sysml_transition_guard_result_types.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "transition_guard_non_boolean")
         (source "semantic")
-        (range (start 20 12) (end 20 61))
+        (range (start 20 45) (end 20 50))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "transition_guard_non_boolean")
         (source "semantic")
-        (range (start 21 12) (end 21 68))
+        (range (start 21 48) (end 21 57))
       )
     )
   )
@@ -67,16 +67,16 @@ package Guards {
   (document "memory://snapshot/sysml_transition_guard_result_types.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "transition_guard_non_boolean")
         (source "semantic")
-        (range (start 20 12) (end 20 61))
+        (range (start 20 45) (end 20 50))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "transition_guard_non_boolean")
         (source "semantic")
-        (range (start 21 12) (end 21 68))
+        (range (start 21 48) (end 21 57))
       )
     )
   )

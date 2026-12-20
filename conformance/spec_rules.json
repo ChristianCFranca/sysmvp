@@ -84,6 +84,42 @@
      "review": "`item :>> elements = (...)` in an `attribute :> intersectionsOf[1]`."
     }
    ]
+  },
+  {
+   "code": "transition_guard_non_boolean",
+   "rule_id": "sysml-2.0:8.3.18.8:validateTransitionFeatureMembershipGuardExpression",
+   "basis": "SysML 8.3.18.8 validateTransitionFeatureMembershipGuardExpression: the guard of a transition must be a Boolean expression. The Xpect test annotates `if \"test\"` with the expected error \"Must be a Boolean expression.\", but the pilot's batch validation does not report it.",
+   "fixture": "tests/snapshots/validation/spec_rules/s5_021.md",
+   "rewrite": "Write the guard as a condition, e.g. `if ready` with `attribute ready : Boolean;`.",
+   "occurrences": [
+    {
+     "suite": "xpect",
+     "file": "validation/invalid/TransitionUsage_invalid.sysml.xt",
+     "line": 61,
+     "review": "`if \"test\"`: the test's own XPECT annotation expects this error at this guard."
+    }
+   ]
+  },
+  {
+   "code": "feature_redefined_twice",
+   "rule_id": "kerml-1.0:7.3.4.5:statement-k2-030",
+   "basis": "KerML 7.3.4.5: \"A feature can only be redefined once for any featuring type.\" Two Xpect models redefine one feature with two owned features of the same type; the Xpect annotations expect no error there.",
+   "fixture": "tests/snapshots/validation/spec_rules/k2_030.md",
+   "rewrite": "Keep one redefinition per feature; a second feature that only narrows it subsets it instead (`port extraPort subsets T::fuelTankPort;`). Clean in SysMVP and in the pilot 0.64.0.",
+   "occurrences": [
+    {
+     "suite": "xpect",
+     "file": "validation/invalid/BindingConnector_redefine.sysml.xt",
+     "line": 99,
+     "review": "`myDefIn` and `myIn` both redefine `B1::p1::myDefIn` in port `p1` of `b5`."
+    },
+    {
+     "suite": "xpect",
+     "file": "validation/valid/BindingConnector_redefined.sysml.xt",
+     "line": 59,
+     "review": "`fuelTankPort0` and an anonymous port both redefine `FuelTankAssembly::fuelTankPort` in `tank`."
+    }
+   ]
   }
  ]
 }

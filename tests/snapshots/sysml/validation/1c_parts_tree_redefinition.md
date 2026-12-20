@@ -127,6 +127,54 @@ package '1c-Parts Tree Redefinition' {
         (source "semantic")
         (range (start 12 28) (end 12 46))
       )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 66 30) (end 66 40))
+        (related-information
+          (related
+            (uri "memory://snapshot/1c_parts_tree_redefinition.md")
+            (range (start 30 4) (end 30 38))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 67 30) (end 67 40))
+        (related-information
+          (related
+            (uri "memory://snapshot/1c_parts_tree_redefinition.md")
+            (range (start 30 4) (end 30 38))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 79 29) (end 79 38))
+        (related-information
+          (related
+            (uri "memory://snapshot/1c_parts_tree_redefinition.md")
+            (range (start 34 4) (end 34 37))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 80 29) (end 80 38))
+        (related-information
+          (related
+            (uri "memory://snapshot/1c_parts_tree_redefinition.md")
+            (range (start 34 4) (end 34 37))
+          )
+        )
+      )
     )
   )
 )

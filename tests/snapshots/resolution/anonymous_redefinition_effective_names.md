@@ -46,9 +46,45 @@ package Names {
       )
       (diagnostic
         (severity error)
+        (code "feature_redefined_twice")
+        (source "semantic")
+        (range (start 5 8) (end 5 29))
+        (related-information
+          (related
+            (uri "memory://snapshot/anonymous_redefinition_effective_names.md")
+            (range (start 4 8) (end 4 29))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 9 8) (end 9 29))
+        (related-information
+          (related
+            (uri "memory://snapshot/anonymous_redefinition_effective_names.md")
+            (range (start 8 8) (end 8 29))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_redefined_twice")
+        (source "semantic")
+        (range (start 9 8) (end 9 29))
+        (related-information
+          (related
+            (uri "memory://snapshot/anonymous_redefinition_effective_names.md")
+            (range (start 8 8) (end 8 29))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_redefined_twice")
+        (source "semantic")
+        (range (start 10 8) (end 10 29))
         (related-information
           (related
             (uri "memory://snapshot/anonymous_redefinition_effective_names.md")
@@ -89,9 +125,45 @@ package Names {
       )
       (diagnostic
         (severity error)
+        (code "feature_redefined_twice")
+        (source "semantic")
+        (range (start 5 8) (end 5 29))
+        (related-information
+          (related
+            (uri "memory://snapshot/anonymous_redefinition_effective_names.md")
+            (range (start 4 8) (end 4 29))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 9 8) (end 9 29))
+        (related-information
+          (related
+            (uri "memory://snapshot/anonymous_redefinition_effective_names.md")
+            (range (start 8 8) (end 8 29))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_redefined_twice")
+        (source "semantic")
+        (range (start 9 8) (end 9 29))
+        (related-information
+          (related
+            (uri "memory://snapshot/anonymous_redefinition_effective_names.md")
+            (range (start 8 8) (end 8 29))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_redefined_twice")
+        (source "semantic")
+        (range (start 10 8) (end 10 29))
         (related-information
           (related
             (uri "memory://snapshot/anonymous_redefinition_effective_names.md")

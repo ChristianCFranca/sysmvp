@@ -36,6 +36,18 @@ package ApolloItemSubsettingRepro {
   (document "memory://snapshot/item_usage_subsetting_after_brace_body.md"
     (diagnostics
       (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 19 8) (end 21 24))
+        (related-information
+          (related
+            (uri "memory://snapshot/item_usage_subsetting_after_brace_body.md")
+            (range (start 2 4) (end 2 25))
+          )
+        )
+      )
+      (diagnostic
         (severity warning)
         (code "incompatible_subset_redefine_kind")
         (source "semantic")
@@ -56,6 +68,18 @@ package ApolloItemSubsettingRepro {
 (fixture-diagnostics
   (document "memory://snapshot/item_usage_subsetting_after_brace_body.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 19 8) (end 21 24))
+        (related-information
+          (related
+            (uri "memory://snapshot/item_usage_subsetting_after_brace_body.md")
+            (range (start 2 4) (end 2 25))
+          )
+        )
+      )
       (diagnostic
         (severity warning)
         (code "incompatible_subset_redefine_kind")

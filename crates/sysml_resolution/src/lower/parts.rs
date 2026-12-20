@@ -1370,11 +1370,15 @@ impl SemanticModelBuilder {
                 ..DeclarationFacts::none()
             },
         )?;
-        // Constructs the canonical value Expression/result and preserves its authored spelling.
-        // This usage family does not yet classify the expression operands.
-        if let Some(feature_value) = &node.value.value {
-            self.record_feature_value(document, declaration, feature_value)?;
-        }
+        // Constructs the canonical value Expression/result, preserves its authored spelling, and
+        // records the expression for evaluation: SysML 7.8.1 requires the values bound to the
+        // enumerated values to be distinct, which needs what each evaluates to.
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::AttributeMember,
+            node.value.value.as_ref(),
+        )?;
         self.push_membership(
             declaration,
             MembershipKind::Feature,
@@ -2183,11 +2187,15 @@ impl SemanticModelBuilder {
             node.value.membership.span,
         )?;
         self.lower_occurrence_prefix_members(document, declaration, &node.value.prefix)?;
-        // Constructs the canonical value Expression/result and preserves its authored spelling.
-        // This usage family does not yet classify the expression operands.
-        if let Some(feature_value) = &node.value.value {
-            self.record_feature_value(document, declaration, feature_value)?;
-        }
+        // Constructs the canonical value Expression/result, preserves its authored spelling, and
+        // records the expression for evaluation: SysML 7.8.1 requires the values bound to the
+        // enumerated values to be distinct, which needs what each evaluates to.
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::AttributeMember,
+            node.value.value.as_ref(),
+        )?;
         if let Some(typing) = &node.value.typing {
             self.lower_typing_relationship(document, declaration, typing)?;
         }

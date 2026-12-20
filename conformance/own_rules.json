@@ -42,6 +42,12 @@
    "basis": "Modeling guidance (SysML 8.3.12 port conjugation and directed features): when the two connected ports, after their own conjugation, both only accept (or both only offer) the same directed item, nothing can flow between them. SysML has no validation constraint for it; the connection is legal but carries nothing.",
    "fixture": "tests/snapshots/conformance/port_direction_mirror.md",
    "evidence": "No instance in omg-corpus or xpect. The local guide suite has one case, checked by hand: a controller output port typed by the same unconjugated port definition as the receiving port, so both ends declare the item as `in`."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "basis": "KerML 1.0 7.3.4.4: \"If a subsetted feature is ordered, then the subsetting feature must also be ordered.\" A warning because the normative model libraries break the sentence and no OCL constraint states it; see docs/spec-interpretations.md (K2-028).",
+   "fixture": "tests/snapshots/validation/spec_rules/k2_028.md",
+   "evidence": "omg-corpus validation 1a/1c Parts Tree and 2a Parts Interconnection: ten `frontWheel_1 subsets frontWheel = frontWheel#(1)`-style parts subset an ordered part without `ordered`; checked by hand, the conforming rewrite adds `ordered`."
   }
  ]
 }

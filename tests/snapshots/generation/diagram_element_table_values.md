@@ -42,6 +42,18 @@ package Values {
 (fixture-diagnostics
   (document "memory://snapshot/diagram_element_table_values.md"
     (diagnostics
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 3 27) (end 3 37))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml.library/views.md")
+            (range (start 153 2) (end 160 3))
+          )
+        )
+      )
     )
   )
 )

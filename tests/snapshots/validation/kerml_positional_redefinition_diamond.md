@@ -48,6 +48,18 @@ package Diamond {
 (fixture-diagnostics
   (document "memory://snapshot/kerml_positional_redefinition_diamond.md"
     (diagnostics
+      (diagnostic
+        (severity warning)
+        (code "general_parameter_not_redefined")
+        (source "semantic")
+        (range (start 6 4) (end 6 32))
+        (related-information
+          (related
+            (uri "memory://snapshot/kerml_positional_redefinition_diamond.md")
+            (range (start 3 31) (end 3 44))
+          )
+        )
+      )
     )
   )
 )

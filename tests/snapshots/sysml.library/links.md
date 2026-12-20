@@ -121,10 +121,34 @@ standard library package Links {
         (range (start 27 28) (end 27 36))
       )
       (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 27 48) (end 27 59))
+        (related-information
+          (related
+            (uri "memory://snapshot/links.md")
+            (range (start 25 8) (end 25 87))
+          )
+        )
+      )
+      (diagnostic
         (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 28 28) (end 28 36))
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 28 48) (end 28 59))
+        (related-information
+          (related
+            (uri "memory://snapshot/links.md")
+            (range (start 25 8) (end 25 87))
+          )
+        )
       )
       (diagnostic
         (severity error)
