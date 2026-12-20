@@ -7,6 +7,8 @@ use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 
+pub mod statements;
+
 /// The compatible schema understood by this crate and emitted by the refresh tool.
 // Schema 17 preserves typed provenance for official corrections to erroneous library-anchor
 // spellings in the pinned normative constraints.

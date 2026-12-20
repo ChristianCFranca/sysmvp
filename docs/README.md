@@ -25,6 +25,8 @@ removed features) is in [`FORK.md`](../FORK.md) and the [README](../README.md).
 | --- | --- |
 | Development workflow and tests | [../DEVELOPMENT.md](../DEVELOPMENT.md) |
 | 1.0 product definition | [ROADMAP.md](ROADMAP.md) |
+| Specification rules the OMG pilot does not check, and how SysMVP decides them | [spec-interpretations.md](spec-interpretations.md) |
+| Normative statements (prose and grammar rules) | [../specifications/README.md](../specifications/README.md#normative-statements) |
 
 ## Architecture and API
 

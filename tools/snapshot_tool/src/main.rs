@@ -27,6 +27,7 @@ use language_service::{
 };
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
+use spec42_constraint_manifest::statements::{NormativeStatementRegistry, STATEMENTS_PATH};
 #[cfg(test)]
 use spec42_constraint_manifest::ConstraintManifestEntry;
 use spec42_constraint_manifest::{
@@ -2118,14 +2119,25 @@ impl ManifestAuditOutcome {
     }
 }
 
+/// Audits fixture evidence against the generated constraint manifest and the authored registry of
+/// normative statements (prose and grammar rules with no OCL identity). A registered statement is
+/// a `validate` rule: it needs one primary fixture, like a manifest rule.
 fn audit_manifest_coverage(
     manifest: &ConstraintManifest,
+    statements: &NormativeStatementRegistry,
     paths: &[PathBuf],
     selected_paths: &[PathBuf],
 ) -> Result<ManifestAuditReport, String> {
     let mut manifest_rule_ids = BTreeSet::new();
     let mut manifest_rule_occurrences = 0;
     let mut manifest_rule_occurrences_by_family = BTreeMap::new();
+    for statement in &statements.statements {
+        manifest_rule_occurrences += 1;
+        *manifest_rule_occurrences_by_family
+            .entry(STATEMENT_FAMILY.to_string())
+            .or_insert(0) += 1;
+        manifest_rule_ids.insert(statement.rule_id.clone());
+    }
     for specification in &manifest.specifications {
         for entry in &specification.constraints {
             manifest_rule_occurrences += 1;
@@ -2174,6 +2186,32 @@ fn audit_manifest_coverage(
                 .or_default()
                 .push((path_text.clone(), expectation.coverage_role));
             let Some(manifest_rule) = manifest.find_rule_with_specification(&rule_id) else {
+                if let Some(identity) = statements.find(&rule_id).and_then(|s| s.identity()) {
+                    if expectation.rule_family != RuleFamily::Validate {
+                        family_mismatches
+                            .entry(rule_id.clone())
+                            .or_insert_with(Vec::new)
+                            .push(format!(
+                                "{} declares {:?}, a normative statement is a validate rule",
+                                path.display(),
+                                expectation.rule_family
+                            ));
+                    }
+                    if let Some(fixture_specification) = expectation.specification_id {
+                        if fixture_specification != identity.specification {
+                            specification_mismatches
+                                .entry(rule_id.clone())
+                                .or_insert_with(Vec::new)
+                                .push(format!(
+                                    "{} declares specification_id {:?}, but rule_id derives {:?}",
+                                    path.display(),
+                                    fixture_specification,
+                                    identity.specification
+                                ));
+                        }
+                    }
+                    continue;
+                }
                 unknown_rule_ids
                     .entry(rule_id.clone())
                     .or_insert_with(Vec::new)
@@ -2326,6 +2364,10 @@ fn audit_manifest_coverage(
             *missing_rule_ids_by_family
                 .entry(manifest_family_name(entry.family).to_string())
                 .or_insert(0) += 1;
+        } else if statements.find(rule_id).is_some() {
+            *missing_rule_ids_by_family
+                .entry(STATEMENT_FAMILY.to_string())
+                .or_insert(0) += 1;
         }
     }
     let mut selected_rule_ids = BTreeSet::new();
@@ -2379,6 +2421,9 @@ fn manifest_family_name(family: ConstraintFamily) -> &'static str {
         ConstraintFamily::Validate => "validate",
     }
 }
+
+/// Report family name for entries of the authored normative statement registry.
+const STATEMENT_FAMILY: &str = "statement";
 
 fn rule_family_matches_manifest(fixture: RuleFamily, manifest: ConstraintFamily) -> bool {
     matches!(
@@ -2625,9 +2670,12 @@ fn validate_blocker_contract(
         ));
     };
     let compatible = match blocker.kind {
+        // The parser rejects accepted source, or accepts source the grammar rejects.
         IssueKind::ParserGap => {
-            expectation.source_expectation == SourceExpectation::Accepted
-                && expectation.expectation != ExpectationKind::ByConstruction
+            matches!(
+                expectation.source_expectation,
+                SourceExpectation::Accepted | SourceExpectation::Malformed
+            ) && expectation.expectation != ExpectationKind::ByConstruction
         }
         IssueKind::LoweringGap | IssueKind::SemanticNotImplemented => {
             matches!(
@@ -2729,6 +2777,11 @@ fn main() -> Result<(), String> {
     // receive the absence explicitly and cannot fall back to a private rule table.
     let manifest = ConstraintManifest::load_toml(&manifest_path);
     let semantic_manifest = manifest.as_ref().ok();
+    let statements = NormativeStatementRegistry::load_toml(
+        &Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../..")
+            .join(STATEMENTS_PATH),
+    );
 
     // Fixture isolation is parallel, but each fixture also builds sequential and parallel
     // semantic publications. Use an explicit worker stack rather than Rayon defaults so deep,
@@ -2786,8 +2839,10 @@ fn main() -> Result<(), String> {
         let manifest_audit = match manifest
             .as_ref()
             .map_err(Clone::clone)
-            .and_then(|manifest| audit_manifest_coverage(manifest, &registry_paths, &paths))
-        {
+            .and_then(|manifest| {
+                let statements = statements.as_ref().map_err(Clone::clone)?;
+                audit_manifest_coverage(manifest, statements, &registry_paths, &paths)
+            }) {
             Ok(audit) => ManifestAuditOutcome::Complete {
                 audit: Box::new(audit),
             },
@@ -3312,8 +3367,8 @@ fn validate_source_intent(
         {
             Some("accepted source produced malformed_syntax or unsupported_syntax without a parser_gap blocker")
         }
-        SourceExpectation::Malformed if !has_category("malformed_syntax") => {
-            Some("malformed source produced no malformed_syntax diagnostic")
+        SourceExpectation::Malformed if !parser_gap && !has_category("malformed_syntax") => {
+            Some("malformed source produced no malformed_syntax diagnostic without a parser_gap blocker")
         }
         SourceExpectation::Unsupported if !has_category("unsupported_syntax") => {
             Some("unsupported source produced no unsupported_syntax diagnostic")
@@ -10009,11 +10064,48 @@ mod tests {
         )
         .unwrap()
         .is_some());
-        let invalid = NormativeExpectation {
+        // A parser that accepts source the grammar rejects is the same owner's gap: the blocker
+        // keeps the case visible, and the missing malformed_syntax is then not a contradiction.
+        let accepted_malformed = NormativeExpectation {
             source_expectation: SourceExpectation::Malformed,
+            ..expectation.clone()
+        };
+        validate_blocker_contract(&accepted_malformed, &registry, "fixture.md", false).unwrap();
+        let meta_for = |expectation: NormativeExpectation| FixtureMeta {
+            libraries: LibrarySelection::None,
+            repository_sources: Vec::new(),
+            generation: None,
+            standard_library_documents: BTreeSet::new(),
+            require_complete_publication: false,
+            require_no_diagnostics: false,
+            diagnostic_messages: false,
+            normative_expectation: Some(expectation),
+            legacy_rule_ids: Vec::new(),
+        };
+        assert!(validate_source_intent(
+            &meta_for(accepted_malformed.clone()),
+            &registry,
+            &[],
+            "fixture.md",
+        )
+        .unwrap()
+        .is_none());
+        assert!(validate_source_intent(
+            &meta_for(NormativeExpectation {
+                blocked_by: None,
+                ..accepted_malformed
+            }),
+            &registry,
+            &[],
+            "fixture.md",
+        )
+        .unwrap()
+        .is_some());
+        let unsupported = NormativeExpectation {
+            source_expectation: SourceExpectation::Unsupported,
             ..expectation
         };
-        assert!(validate_blocker_contract(&invalid, &registry, "fixture.md", false).is_err());
+        assert!(validate_blocker_contract(&unsupported, &registry, "fixture.md", false).is_err());
     }
 
     #[test]
@@ -10233,6 +10325,7 @@ mod tests {
         };
         let audit = audit_manifest_coverage(
             &manifest,
+            &NormativeStatementRegistry::parse_toml("schema_version = 1").unwrap(),
             &[first.clone(), second.clone()],
             std::slice::from_ref(&first),
         )
@@ -10320,6 +10413,7 @@ mod tests {
         };
         let audit = audit_manifest_coverage(
             &manifest,
+            &NormativeStatementRegistry::parse_toml("schema_version = 1").unwrap(),
             &[primary.clone(), secondary.clone()],
             &[primary, secondary],
         )
@@ -10381,6 +10475,7 @@ mod tests {
         };
         let audit = audit_manifest_coverage(
             &manifest,
+            &NormativeStatementRegistry::parse_toml("schema_version = 1").unwrap(),
             std::slice::from_ref(&secondary),
             std::slice::from_ref(&secondary),
         )

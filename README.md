@@ -1,41 +1,76 @@
 <img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 modeling for VS Code. Catch modeling errors as you type, checked against the spec. See your model as diagrams in the standard notation." width="100%">
 
-<p align="center">A SysML v2 and KerML editor for VS Code that checks your model as you type, agrees with the
-OMG pilot implementation, and draws the views the model declares.</p>
+<p align="center">A SysML v2 and KerML editor for VS Code that checks your model against the SysML v2
+specification as you type, and draws the views the model declares.</p>
 
 <p align="center">
   <a href="#install">Install</a> ·
-  <a href="#validation-that-agrees-with-the-omg-pilot">Validation</a> ·
+  <a href="#checked-against-the-spec">Validation</a> ·
   <a href="#views">Views</a> ·
   <a href="#command-line">Command line</a> ·
   <a href="#thanks">Thanks</a>
 </p>
 
-## Validation that agrees with the OMG pilot
+## Checked against the spec
 
 A diagram is only as good as the model behind it, and a SysML v2 model can look right and still
-be wrong. SysMVP's main job is to tell you, as you type, which lines the OMG pilot
-implementation would reject, and to stay quiet where it would not.
+be wrong. SysMVP's main job is to tell you, as you type, which lines the specification rejects,
+and to stay quiet where it does not. The reference is the specification itself: SysML 2.0
+(formal/26-03-02) and KerML 1.0 (formal/26-03-01).
 
 <p align="center">
   <img src="vscode/media/marketplace/validation-light.png" alt="A pump station model in the editor with seven errors underlined and listed in the Problems panel" width="880">
 </p>
 
-<p align="center"><sub>Real output on a small pump station model. The OMG pilot reports an error on every one of
-these lines too.</sub></p>
+<p align="center"><sub>Real output on a small pump station model. Each underlined line breaks a rule of the
+specification, and the OMG pilot reports an error on every one of them too.</sub></p>
 
 - **Every file, every keystroke.** Syntax and semantic errors for the whole workspace, with the
-  standard library (2026-04) loaded.
-- **The pilot's rules, at the pilot's severity.** A name that does not resolve, a part typed by
-  an attribute def, an interface end that is not a port, a subject out of position, a second
-  `entry` in a state: errors, as in the pilot. About 190 diagnostic rules, each with its
-  meaning and a typical fix.
+  standard library (2026-04) loaded. About 190 diagnostic rules, each with its meaning and a
+  typical fix.
+- **Rules traced to the text.** The rules come from the specification: OCL constraints, "must"
+  and "shall" sentences, and grammar productions, each recorded with its clause and page. Every
+  rule a model can break has a test with a model that follows it and a model that breaks it.
+- **The spec decides, not a tool.** Where the OMG pilot implementation is silent on a rule, the
+  decision comes from the specification text and is written down in
+  [`docs/spec-interpretations.md`](docs/spec-interpretations.md): an error when the text says the
+  model is invalid, a warning when the model is valid but very likely a mistake.
 - **Few false alarms.** On the pilot's own corpus of valid models, SysMVP reports one false
   error in 255 files.
-- **Its own advice, labelled as such.** A handful of extra warnings that the pilot does not look
-  for (incompatible unit dimensions, a flow whose ports can only receive, a package that shadows a
-  library root) are documented in [`conformance/own_rules.json`](conformance/own_rules.json) and
-  never raised as errors.
+- **Its own advice, labelled as such.** A handful of extra warnings that the specification does
+  not require (incompatible unit dimensions, a flow whose ports can only receive, a package that
+  shadows a library root) are documented in [`conformance/own_rules.json`](conformance/own_rules.json)
+  and never raised as errors.
+
+### How the specification is mapped
+
+Both specifications were read clause by clause for every rule a model can break. Each rule was
+written down with its clause, page and quotation, and given a minimal pair of models: one that
+breaks it and one that does not. The OMG pilot implementation was run on every pair as a second
+reader.
+
+| SysML 2.0 and KerML 1.0 | Rules |
+| --- | ---: |
+| Normative rules found (OCL constraints, "must"/"shall" sentences, grammar restrictions) | 856 |
+| … with a conforming and a violating test model | 367 |
+| … that SysMVP enforces today | **308** |
+| … that the OMG pilot does not check, so the decision comes from the text | 56 |
+
+The 367 pairs live in the snapshot corpus
+([`tests/snapshots/validation/spec_rules/`](tests/snapshots/validation/spec_rules/)), and CI fails
+a pull request that breaks one. A rule SysMVP does not enforce yet stays visible as `BLOCKED`, with
+an issue that says what is missing. The 623 OCL constraints are inventoried from the official XMI in
+[`specifications/constraint_manifest.toml`](specifications/constraint_manifest.toml); the rules
+stated in prose or in the grammar are in
+[`specifications/normative_statements.toml`](specifications/normative_statements.toml). The other
+489 rules explain or permit rather than forbid, describe relationships the tool adds itself, or
+are left unchecked by a recorded decision.
+
+### Second opinion: the OMG pilot
+
+The OMG pilot implementation is the reference implementation of the specification. SysMVP runs
+it on its own validation tests and example corpus as a second opinion, and a pull request that
+makes SysMVP disagree with it where the specification is clear fails.
 
 <p align="center">
   <img src="vscode/media/marketplace/conformance-light.png" alt="Comparison of six free SysML v2 tools against the OMG pilot. Of the pilot's 254 Xpect errors, SysMVP reports 249 as errors, Sysmantic 194, Syside 180, Aliot 157, Spec42 0.65.1 79 and SysML v2.0 Language Support 48. Of 96 new mutants: Syside 95, SysMVP 94, Aliot 92, Sysmantic 50, Spec42 39, SysML v2.0 Language Support 39. Valid files with a false error, of 422: SysMVP 2, Sysmantic 4, Aliot 8, SysML v2.0 Language Support 11, Spec42 22, Syside 35." width="880">
@@ -50,9 +85,8 @@ these lines too.</sub></p>
 | False warnings in the same files | **14** | 252 |
 
 Spec42 0.65.0 is the release SysMVP started from, measured with the same suite. The numbers
-come from [`conformance/`](conformance/README.md): it runs the pilot as the reference, CI
-compares every pull request with the versioned baseline, and a pull request that adds a
-divergence fails. What is left, and the few cases where the pilot itself is wrong, is in
+come from [`conformance/`](conformance/README.md): CI runs the pilot, compares every pull request
+with the versioned baseline, and a pull request that adds a divergence fails. What is left, and the few cases where the pilot itself is wrong, is in
 [`planning/FORK_PHASE_1.md`](planning/FORK_PHASE_1.md).
 
 ### Compared with other free SysML v2 tools
@@ -196,6 +230,9 @@ Each release also ships the binary on its own for every platform.
 | [`FORK.md`](FORK.md) | How SysMVP differs from upstream Spec42, how it syncs, rules for pull requests. |
 | `crates/` | The Rust language server, CLI and semantic engine, plus the `views` crate. |
 | `vscode/` | The VS Code extension. `vscode/view-renderer` draws the views, `vscode/src/forkView` hosts them. |
+| [`specifications/`](specifications/README.md) | The pinned SysML 2.0 and KerML 1.0 rules: OCL constraints from the XMI and statements from the text. |
+| [`docs/spec-interpretations.md`](docs/spec-interpretations.md) | Rules the OMG pilot does not check, and the decision taken for each from the specification. |
+| `tests/snapshots/` | The snapshot corpus, including one test per mapped rule in `validation/spec_rules/`. |
 | `conformance/` | The differential suite against the OMG pilot and its baselines. |
 | `vendor/sysml-v2-parser` | The parser, vendored so parser fixes ship with the checks that need them. |
 | [`brand/`](brand/README.md) | Logo, icon, colours and how to use them. |
