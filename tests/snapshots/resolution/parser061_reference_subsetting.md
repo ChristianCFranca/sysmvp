@@ -114,6 +114,24 @@ package Parser061References {
     (diagnostics
       (diagnostic
         (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 16 4) (end 16 18))
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 17 4) (end 17 33))
+      )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 18 4) (end 18 41))
+      )
+      (diagnostic
+        (severity error)
         (code "connector_related_features_insufficient")
         (source "semantic")
         (range (start 22 4) (end 22 28))

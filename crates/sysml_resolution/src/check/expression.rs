@@ -1364,9 +1364,21 @@ impl<D> SemanticModel<D> {
 }
 
 impl<D> SemanticModel<D> {
-    /// How many `in`/`inout` parameters each declaration owns, defaulted ones included.
+    /// How many `in`/`inout` parameters each declaration owns, defaulted ones included. An
+    /// invocation with a named argument is recorded with `u32::MAX`, so it is never counted: a
+    /// name that is not a parameter is `invocation_argument_redefines_no_parameter`'s cause.
     fn owned_input_parameter_counts(&self) -> std::collections::BTreeMap<DeclarationId, u32> {
         let mut counts = std::collections::BTreeMap::new();
+        for (index, declaration) in self.storage.declarations.iter().enumerate() {
+            if self.storage.declaration_facts[index]
+                .instantiation_argument
+                .is_some_and(|argument| argument.named)
+            {
+                if let Some(container) = declaration.owner {
+                    counts.insert(container, u32::MAX);
+                }
+            }
+        }
         for (index, declaration) in self.storage.declarations.iter().enumerate() {
             if declaration.kind != DeclarationKind::ParameterUsage {
                 continue;
@@ -1381,7 +1393,8 @@ impl<D> SemanticModel<D> {
                     .and_then(|facts| facts.direction),
                 Some(ParameterDirection::In) | Some(ParameterDirection::InOut)
             ) {
-                *counts.entry(owner).or_insert(0u32) += 1;
+                let count = counts.entry(owner).or_insert(0u32);
+                *count = count.saturating_add(1);
             }
         }
         counts
@@ -1423,6 +1436,9 @@ impl<D> SemanticModel<D> {
             )
             .is_empty()
         {
+            return Ok(None);
+        }
+        if parameters.get(&invocation.declaration) == Some(&u32::MAX) {
             return Ok(None);
         }
         let available = parameters.get(&invocation.callee).copied().unwrap_or(0);

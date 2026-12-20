@@ -106,7 +106,7 @@ package RequirementsAndCases {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "verified_requirement_invalid_target")
         (source "semantic")
         (range (start 42 19) (end 42 26))
