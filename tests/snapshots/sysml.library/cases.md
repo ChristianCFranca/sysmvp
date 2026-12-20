@@ -125,7 +125,7 @@ standard library package Cases {
         (range (start 12 16) (end 12 28))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 14 27) (end 14 38))

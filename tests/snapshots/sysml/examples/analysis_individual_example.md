@@ -143,7 +143,7 @@ package AnalysisIndividualExample {
         (range (start 7 20) (end 7 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 44) (end 9 55))
@@ -209,7 +209,7 @@ package AnalysisIndividualExample {
         (range (start 12 47) (end 12 67))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 45) (end 15 64))

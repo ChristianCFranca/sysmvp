@@ -93,7 +93,7 @@ standard library package VectorValues {
         (range (start 9 19) (end 9 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 18 50) (end 18 55))

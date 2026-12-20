@@ -245,7 +245,7 @@ standard library package Observation {
         (range (start 17 16) (end 17 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 19 59) (end 19 63))
@@ -311,7 +311,7 @@ standard library package Observation {
         (range (start 106 48) (end 106 52))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 109 50) (end 109 73))

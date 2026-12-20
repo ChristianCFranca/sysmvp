@@ -115,7 +115,7 @@ standard library package RationalFunctions {
         (range (start 11 48) (end 11 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 13 26) (end 13 44))
@@ -133,7 +133,7 @@ standard library package RationalFunctions {
         (range (start 13 75) (end 13 83))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 26) (end 15 44))
@@ -157,7 +157,7 @@ standard library package RationalFunctions {
         (range (start 15 97) (end 15 105))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 26) (end 16 44))
@@ -181,7 +181,7 @@ standard library package RationalFunctions {
         (range (start 16 97) (end 16 105))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 26) (end 17 44))
@@ -205,7 +205,7 @@ standard library package RationalFunctions {
         (range (start 17 94) (end 17 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 18 26) (end 18 44))
@@ -229,7 +229,7 @@ standard library package RationalFunctions {
         (range (start 18 94) (end 18 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 19 27) (end 19 46))
@@ -253,7 +253,7 @@ standard library package RationalFunctions {
         (range (start 19 96) (end 19 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 26) (end 20 44))
@@ -277,7 +277,7 @@ standard library package RationalFunctions {
         (range (start 20 94) (end 20 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 22 26) (end 22 44))
@@ -301,7 +301,7 @@ standard library package RationalFunctions {
         (range (start 22 94) (end 22 101))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 23 26) (end 23 44))
@@ -325,7 +325,7 @@ standard library package RationalFunctions {
         (range (start 23 94) (end 23 101))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 24 27) (end 24 46))
@@ -349,7 +349,7 @@ standard library package RationalFunctions {
         (range (start 24 96) (end 24 103))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 25 27) (end 25 46))
@@ -373,7 +373,7 @@ standard library package RationalFunctions {
         (range (start 25 96) (end 25 103))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 27 26) (end 27 44))
@@ -397,7 +397,7 @@ standard library package RationalFunctions {
         (range (start 27 94) (end 27 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 28 26) (end 28 44))
@@ -421,7 +421,7 @@ standard library package RationalFunctions {
         (range (start 28 94) (end 28 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 30 27) (end 30 46))
@@ -463,7 +463,7 @@ standard library package RationalFunctions {
         (range (start 32 62) (end 32 69))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 34 28) (end 34 48))
@@ -481,7 +481,7 @@ standard library package RationalFunctions {
         (range (start 34 79) (end 34 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 35 28) (end 35 48))
@@ -499,7 +499,7 @@ standard library package RationalFunctions {
         (range (start 35 79) (end 35 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 37 31) (end 37 54))
@@ -541,7 +541,7 @@ standard library package RationalFunctions {
         (range (start 39 48) (end 39 56))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 41 26) (end 41 44))
@@ -565,7 +565,7 @@ standard library package RationalFunctions {
         (range (start 42 31) (end 42 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 45 30) (end 45 52))

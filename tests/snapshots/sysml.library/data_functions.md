@@ -79,7 +79,7 @@ standard library package DataFunctions {
         (range (start 9 16) (end 9 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 11 36) (end 11 55))
@@ -103,7 +103,7 @@ standard library package DataFunctions {
         (range (start 12 11) (end 12 18))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 14 28) (end 14 48))

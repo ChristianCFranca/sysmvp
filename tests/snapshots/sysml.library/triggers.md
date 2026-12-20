@@ -236,7 +236,7 @@ standard library package Triggers {
         (range (start 13 15) (end 13 29))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 22) (end 15 34))

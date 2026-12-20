@@ -275,13 +275,13 @@ standard library package SpatialFrames {
         (range (start 16 19) (end 16 46))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 18 56) (end 18 60))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 32 45) (end 32 49))

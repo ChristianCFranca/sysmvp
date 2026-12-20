@@ -153,7 +153,7 @@ standard library package SequenceFunctions {
         (range (start 10 16) (end 10 35))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 26) (end 12 44))

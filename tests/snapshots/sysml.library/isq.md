@@ -150,7 +150,7 @@ standard library package ISQ {
         (range (start 21 18) (end 21 35))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 25 48) (end 25 67))
@@ -180,7 +180,7 @@ standard library package ISQ {
         (range (start 35 81) (end 35 97))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 37 47) (end 37 57))

@@ -1019,7 +1019,7 @@ standard library package ShapeItems {
         (range (start 22 16) (end 22 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 24 25) (end 24 30))
@@ -1061,7 +1061,7 @@ standard library package ShapeItems {
         (range (start 33 55) (end 33 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 36 27) (end 36 34))
@@ -1097,7 +1097,7 @@ standard library package ShapeItems {
         (range (start 55 16) (end 55 35))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 58 27) (end 58 65))
@@ -1673,7 +1673,7 @@ standard library package ShapeItems {
         (range (start 226 39) (end 226 48))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 229 28) (end 229 68))

@@ -47,7 +47,7 @@ package ExtendedExamples {
         (range (start 2 5) (end 2 14))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2 30) (end 2 34))

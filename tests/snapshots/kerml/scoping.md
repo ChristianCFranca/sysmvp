@@ -52,7 +52,7 @@ package Scoping {
   (document "memory://snapshot/scoping.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 34 23) (end 34 41))

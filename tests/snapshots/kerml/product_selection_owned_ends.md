@@ -106,7 +106,7 @@ package ProductSelection_OwnedEnds {
   (document "memory://snapshot/product_selection_owned_ends.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 36 37) (end 36 54))

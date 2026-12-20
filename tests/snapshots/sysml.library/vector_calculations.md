@@ -116,7 +116,7 @@ standard library package VectorCalculations {
         (range (start 11 19) (end 11 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 13 20) (end 13 38))
@@ -146,7 +146,7 @@ standard library package VectorCalculations {
         (range (start 17 27) (end 17 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 37) (end 20 66))
@@ -176,7 +176,7 @@ standard library package VectorCalculations {
         (range (start 26 14) (end 26 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 30 17) (end 30 37))
@@ -200,7 +200,7 @@ standard library package VectorCalculations {
         (range (start 30 107) (end 30 126))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 31 17) (end 31 37))
@@ -224,7 +224,7 @@ standard library package VectorCalculations {
         (range (start 31 107) (end 31 126))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 34 30) (end 34 63))
@@ -248,7 +248,7 @@ standard library package VectorCalculations {
         (range (start 34 120) (end 34 139))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 35 30) (end 35 63))
@@ -308,7 +308,7 @@ standard library package VectorCalculations {
         (range (start 37 107) (end 37 126))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 38 29) (end 38 61))
@@ -350,7 +350,7 @@ standard library package VectorCalculations {
         (range (start 39 106) (end 39 125))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 40 19) (end 40 41))
@@ -392,7 +392,7 @@ standard library package VectorCalculations {
         (range (start 41 88) (end 41 107))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 46 18) (end 46 39))
@@ -410,7 +410,7 @@ standard library package VectorCalculations {
         (range (start 46 80) (end 46 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 47 19) (end 47 41))

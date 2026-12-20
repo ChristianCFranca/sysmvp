@@ -79,13 +79,13 @@ standard library package Calculations {
         (range (start 10 16) (end 10 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 34) (end 12 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 42) (end 12 52))

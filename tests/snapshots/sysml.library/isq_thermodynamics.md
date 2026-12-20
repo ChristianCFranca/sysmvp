@@ -1316,7 +1316,7 @@ standard library package ISQThermodynamics {
         (range (start 27 26) (end 27 50))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 30 45) (end 30 64))
@@ -1346,7 +1346,7 @@ standard library package ISQThermodynamics {
         (range (start 47 74) (end 47 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 49 44) (end 49 55))
@@ -1388,7 +1388,7 @@ standard library package ISQThermodynamics {
         (range (start 51 46) (end 51 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 55 53) (end 55 72))
@@ -1418,7 +1418,7 @@ standard library package ISQThermodynamics {
         (range (start 72 90) (end 72 106))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 74 52) (end 74 63))
@@ -1460,7 +1460,7 @@ standard library package ISQThermodynamics {
         (range (start 76 46) (end 76 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 80 52) (end 80 71))
@@ -1490,7 +1490,7 @@ standard library package ISQThermodynamics {
         (range (start 97 88) (end 97 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 99 51) (end 99 62))
@@ -1532,7 +1532,7 @@ standard library package ISQThermodynamics {
         (range (start 101 46) (end 101 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 105 54) (end 105 73))
@@ -1562,7 +1562,7 @@ standard library package ISQThermodynamics {
         (range (start 122 92) (end 122 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 124 53) (end 124 64))
@@ -1604,7 +1604,7 @@ standard library package ISQThermodynamics {
         (range (start 126 46) (end 126 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 130 46) (end 130 65))
@@ -1634,7 +1634,7 @@ standard library package ISQThermodynamics {
         (range (start 147 76) (end 147 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 149 45) (end 149 56))
@@ -1748,7 +1748,7 @@ standard library package ISQThermodynamics {
         (range (start 154 46) (end 154 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 158 52) (end 158 71))
@@ -1778,7 +1778,7 @@ standard library package ISQThermodynamics {
         (range (start 175 88) (end 175 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 177 51) (end 177 62))
@@ -1868,7 +1868,7 @@ standard library package ISQThermodynamics {
         (range (start 181 46) (end 181 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 185 52) (end 185 71))
@@ -1898,7 +1898,7 @@ standard library package ISQThermodynamics {
         (range (start 202 88) (end 202 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 204 51) (end 204 62))
@@ -2000,7 +2000,7 @@ standard library package ISQThermodynamics {
         (range (start 230 41) (end 230 57))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 246 39) (end 246 58))
@@ -2030,7 +2030,7 @@ standard library package ISQThermodynamics {
         (range (start 263 62) (end 263 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 265 38) (end 265 49))
@@ -2120,7 +2120,7 @@ standard library package ISQThermodynamics {
         (range (start 269 46) (end 269 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 273 48) (end 273 67))
@@ -2150,7 +2150,7 @@ standard library package ISQThermodynamics {
         (range (start 290 80) (end 290 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 292 47) (end 292 58))
@@ -2216,7 +2216,7 @@ standard library package ISQThermodynamics {
         (range (start 295 46) (end 295 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 299 46) (end 299 65))
@@ -2246,7 +2246,7 @@ standard library package ISQThermodynamics {
         (range (start 316 76) (end 316 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 318 45) (end 318 56))
@@ -2360,7 +2360,7 @@ standard library package ISQThermodynamics {
         (range (start 323 46) (end 323 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 327 52) (end 327 71))
@@ -2390,7 +2390,7 @@ standard library package ISQThermodynamics {
         (range (start 344 88) (end 344 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 346 51) (end 346 62))
@@ -2480,7 +2480,7 @@ standard library package ISQThermodynamics {
         (range (start 350 46) (end 350 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 354 59) (end 354 78))
@@ -2510,7 +2510,7 @@ standard library package ISQThermodynamics {
         (range (start 371 102) (end 371 118))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 373 58) (end 373 69))
@@ -2600,7 +2600,7 @@ standard library package ISQThermodynamics {
         (range (start 377 46) (end 377 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 381 43) (end 381 62))
@@ -2630,7 +2630,7 @@ standard library package ISQThermodynamics {
         (range (start 398 70) (end 398 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 400 42) (end 400 53))
@@ -2720,7 +2720,7 @@ standard library package ISQThermodynamics {
         (range (start 404 46) (end 404 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 412 44) (end 412 63))
@@ -2750,7 +2750,7 @@ standard library package ISQThermodynamics {
         (range (start 429 72) (end 429 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 431 43) (end 431 54))
@@ -2864,7 +2864,7 @@ standard library package ISQThermodynamics {
         (range (start 436 46) (end 436 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 440 45) (end 440 64))
@@ -2894,7 +2894,7 @@ standard library package ISQThermodynamics {
         (range (start 457 74) (end 457 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 459 44) (end 459 55))
@@ -3008,7 +3008,7 @@ standard library package ISQThermodynamics {
         (range (start 464 46) (end 464 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 468 45) (end 468 64))
@@ -3038,7 +3038,7 @@ standard library package ISQThermodynamics {
         (range (start 485 74) (end 485 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 487 44) (end 487 55))
@@ -3104,7 +3104,7 @@ standard library package ISQThermodynamics {
         (range (start 490 46) (end 490 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 494 39) (end 494 58))
@@ -3134,7 +3134,7 @@ standard library package ISQThermodynamics {
         (range (start 511 62) (end 511 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 513 38) (end 513 49))
@@ -3248,7 +3248,7 @@ standard library package ISQThermodynamics {
         (range (start 518 46) (end 518 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 522 47) (end 522 66))
@@ -3278,7 +3278,7 @@ standard library package ISQThermodynamics {
         (range (start 539 78) (end 539 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 541 46) (end 541 57))
@@ -3368,7 +3368,7 @@ standard library package ISQThermodynamics {
         (range (start 545 46) (end 545 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 549 65) (end 549 84))
@@ -3398,7 +3398,7 @@ standard library package ISQThermodynamics {
         (range (start 566 114) (end 566 130))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 568 64) (end 568 75))
@@ -3488,7 +3488,7 @@ standard library package ISQThermodynamics {
         (range (start 572 46) (end 572 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 576 63) (end 576 82))
@@ -3518,7 +3518,7 @@ standard library package ISQThermodynamics {
         (range (start 593 110) (end 593 126))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 595 62) (end 595 73))
@@ -3608,7 +3608,7 @@ standard library package ISQThermodynamics {
         (range (start 599 46) (end 599 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 603 72) (end 603 91))
@@ -3638,7 +3638,7 @@ standard library package ISQThermodynamics {
         (range (start 620 128) (end 620 144))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 622 71) (end 622 82))
@@ -3728,7 +3728,7 @@ standard library package ISQThermodynamics {
         (range (start 626 46) (end 626 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 630 56) (end 630 73))
@@ -3740,7 +3740,7 @@ standard library package ISQThermodynamics {
         (range (start 644 83) (end 644 99))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 647 45) (end 647 62))
@@ -3752,7 +3752,7 @@ standard library package ISQThermodynamics {
         (range (start 661 61) (end 661 77))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 666 34) (end 666 53))
@@ -3782,7 +3782,7 @@ standard library package ISQThermodynamics {
         (range (start 683 52) (end 683 68))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 685 33) (end 685 44))
@@ -3896,7 +3896,7 @@ standard library package ISQThermodynamics {
         (range (start 690 46) (end 690 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 694 42) (end 694 61))
@@ -3926,7 +3926,7 @@ standard library package ISQThermodynamics {
         (range (start 711 68) (end 711 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 713 41) (end 713 52))
@@ -4016,7 +4016,7 @@ standard library package ISQThermodynamics {
         (range (start 717 46) (end 717 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 721 33) (end 721 52))
@@ -4046,7 +4046,7 @@ standard library package ISQThermodynamics {
         (range (start 738 50) (end 738 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 740 32) (end 740 43))
@@ -4160,7 +4160,7 @@ standard library package ISQThermodynamics {
         (range (start 800 42) (end 800 58))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 818 41) (end 818 60))
@@ -4190,7 +4190,7 @@ standard library package ISQThermodynamics {
         (range (start 835 66) (end 835 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 837 40) (end 837 51))
@@ -4262,7 +4262,7 @@ standard library package ISQThermodynamics {
         (range (start 844 61) (end 844 77))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 862 43) (end 862 62))
@@ -4292,7 +4292,7 @@ standard library package ISQThermodynamics {
         (range (start 879 70) (end 879 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 881 42) (end 881 53))
@@ -4370,7 +4370,7 @@ standard library package ISQThermodynamics {
         (range (start 906 58) (end 906 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 924 42) (end 924 61))
@@ -4400,7 +4400,7 @@ standard library package ISQThermodynamics {
         (range (start 941 68) (end 941 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 943 41) (end 943 52))
@@ -4514,7 +4514,7 @@ standard library package ISQThermodynamics {
         (range (start 948 46) (end 948 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 952 41) (end 952 60))
@@ -4544,7 +4544,7 @@ standard library package ISQThermodynamics {
         (range (start 969 66) (end 969 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 971 40) (end 971 51))
@@ -4658,7 +4658,7 @@ standard library package ISQThermodynamics {
         (range (start 976 46) (end 976 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 980 50) (end 980 69))
@@ -4688,7 +4688,7 @@ standard library package ISQThermodynamics {
         (range (start 997 84) (end 997 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 999 49) (end 999 60))
@@ -4802,7 +4802,7 @@ standard library package ISQThermodynamics {
         (range (start 1004 46) (end 1004 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1008 44) (end 1008 61))
@@ -4814,7 +4814,7 @@ standard library package ISQThermodynamics {
         (range (start 1022 59) (end 1022 75))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1025 51) (end 1025 68))
@@ -4826,7 +4826,7 @@ standard library package ISQThermodynamics {
         (range (start 1039 73) (end 1039 89))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1042 46) (end 1042 65))
@@ -4856,7 +4856,7 @@ standard library package ISQThermodynamics {
         (range (start 1059 76) (end 1059 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1061 45) (end 1061 56))
@@ -4946,7 +4946,7 @@ standard library package ISQThermodynamics {
         (range (start 1065 46) (end 1065 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1069 51) (end 1069 70))
@@ -4976,7 +4976,7 @@ standard library package ISQThermodynamics {
         (range (start 1086 86) (end 1086 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1088 50) (end 1088 61))
@@ -5042,7 +5042,7 @@ standard library package ISQThermodynamics {
         (range (start 1091 46) (end 1091 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1095 73) (end 1095 92))
@@ -5072,7 +5072,7 @@ standard library package ISQThermodynamics {
         (range (start 1112 130) (end 1112 146))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1114 72) (end 1114 83))
@@ -5138,7 +5138,7 @@ standard library package ISQThermodynamics {
         (range (start 1117 46) (end 1117 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1121 54) (end 1121 71))
@@ -5150,7 +5150,7 @@ standard library package ISQThermodynamics {
         (range (start 1135 79) (end 1135 95))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1138 57) (end 1138 74))
@@ -5162,7 +5162,7 @@ standard library package ISQThermodynamics {
         (range (start 1152 85) (end 1152 101))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1155 46) (end 1155 63))
@@ -5174,7 +5174,7 @@ standard library package ISQThermodynamics {
         (range (start 1169 63) (end 1169 79))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1172 50) (end 1172 67))
@@ -5186,7 +5186,7 @@ standard library package ISQThermodynamics {
         (range (start 1186 71) (end 1186 87))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1189 43) (end 1189 60))
@@ -5198,7 +5198,7 @@ standard library package ISQThermodynamics {
         (range (start 1203 57) (end 1203 73))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1206 60) (end 1206 77))
@@ -5210,7 +5210,7 @@ standard library package ISQThermodynamics {
         (range (start 1220 91) (end 1220 107))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1223 52) (end 1223 69))

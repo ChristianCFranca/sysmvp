@@ -605,7 +605,7 @@ standard library package SysML {
         (range (start 15 63) (end 15 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 18 44) (end 18 52))
@@ -623,7 +623,7 @@ standard library package SysML {
         (range (start 19 85) (end 19 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 22 39) (end 22 43))
@@ -647,7 +647,7 @@ standard library package SysML {
         (range (start 23 111) (end 23 134))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 26 43) (end 26 62))
@@ -725,7 +725,7 @@ standard library package SysML {
         (range (start 44 85) (end 44 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 47 66) (end 47 75))
@@ -779,7 +779,7 @@ standard library package SysML {
         (range (start 54 68) (end 54 91))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 57 47) (end 57 55))
@@ -803,13 +803,13 @@ standard library package SysML {
         (range (start 62 94) (end 62 117))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 65 51) (end 65 67))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 67 49) (end 67 57))
@@ -827,7 +827,7 @@ standard library package SysML {
         (range (start 68 102) (end 68 125))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 71 44) (end 71 54))
@@ -947,7 +947,7 @@ standard library package SysML {
         (range (start 96 98) (end 96 121))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 99 48) (end 99 61))
@@ -971,7 +971,7 @@ standard library package SysML {
         (range (start 101 66) (end 101 89))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 104 48) (end 104 68))
@@ -1019,19 +1019,19 @@ standard library package SysML {
         (range (start 111 131) (end 111 154))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 114 60) (end 114 69))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 116 70) (end 116 79))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 118 43) (end 118 60))
@@ -1055,7 +1055,7 @@ standard library package SysML {
         (range (start 119 87) (end 119 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 126 38) (end 126 48))
@@ -1319,7 +1319,7 @@ standard library package SysML {
         (range (start 179 88) (end 179 111))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 182 43) (end 182 49))
@@ -1349,7 +1349,7 @@ standard library package SysML {
         (range (start 184 51) (end 184 62))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 187 42) (end 187 53))
@@ -1367,7 +1367,7 @@ standard library package SysML {
         (range (start 188 75) (end 188 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 191 55) (end 191 59))
@@ -1463,7 +1463,7 @@ standard library package SysML {
         (range (start 224 107) (end 224 130))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 227 42) (end 227 51))
@@ -1493,19 +1493,19 @@ standard library package SysML {
         (range (start 236 59) (end 236 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 239 44) (end 239 60))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 243 62) (end 243 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 245 52) (end 245 67))
@@ -1529,13 +1529,13 @@ standard library package SysML {
         (range (start 246 101) (end 246 124))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 249 51) (end 249 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 251 47) (end 251 64))
@@ -1553,7 +1553,7 @@ standard library package SysML {
         (range (start 252 104) (end 252 127))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 255 60) (end 255 65))
@@ -1601,7 +1601,7 @@ standard library package SysML {
         (range (start 274 90) (end 274 113))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 277 43) (end 277 54))
@@ -1631,7 +1631,7 @@ standard library package SysML {
         (range (start 279 107) (end 279 130))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 282 64) (end 282 73))
@@ -1673,7 +1673,7 @@ standard library package SysML {
         (range (start 304 101) (end 304 124))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 312 59) (end 312 76))
@@ -1937,7 +1937,7 @@ standard library package SysML {
         (range (start 359 62) (end 359 85))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 362 49) (end 362 68))
@@ -1985,7 +1985,7 @@ standard library package SysML {
         (range (start 372 59) (end 372 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 381 52) (end 381 69))
@@ -2039,7 +2039,7 @@ standard library package SysML {
         (range (start 393 59) (end 393 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 396 45) (end 396 64))
@@ -2057,13 +2057,13 @@ standard library package SysML {
         (range (start 397 91) (end 397 114))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 400 63) (end 400 73))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 402 47) (end 402 61))
@@ -2081,7 +2081,7 @@ standard library package SysML {
         (range (start 405 76) (end 405 99))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 414 55) (end 414 72))
@@ -2177,13 +2177,13 @@ standard library package SysML {
         (range (start 426 80) (end 426 103))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 429 55) (end 429 75))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 439 33) (end 439 40))
@@ -2489,7 +2489,7 @@ standard library package SysML {
         (range (start 486 73) (end 486 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 489 45) (end 489 61))
@@ -2561,7 +2561,7 @@ standard library package SysML {
         (range (start 506 89) (end 506 112))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 509 51) (end 509 68))

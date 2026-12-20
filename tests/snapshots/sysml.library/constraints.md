@@ -86,7 +86,7 @@ standard library package Constraints {
         (range (start 10 16) (end 10 46))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 44) (end 12 61))

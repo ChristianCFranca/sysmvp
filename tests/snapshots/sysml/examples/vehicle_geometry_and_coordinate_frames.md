@@ -238,13 +238,13 @@ package VehicleGeometryAndCoordinateFrames {
         (range (start 18 16) (end 18 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 24) (end 20 35))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 22 24) (end 22 35))
@@ -262,7 +262,7 @@ package VehicleGeometryAndCoordinateFrames {
         (range (start 23 29) (end 23 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 26 22) (end 26 33))
@@ -406,7 +406,7 @@ package VehicleGeometryAndCoordinateFrames {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 66 24) (end 66 35))

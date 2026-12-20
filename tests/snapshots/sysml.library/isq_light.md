@@ -1585,7 +1585,7 @@ standard library package ISQLight {
         (range (start 20 19) (end 20 49))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 23 48) (end 23 67))
@@ -1615,7 +1615,7 @@ standard library package ISQLight {
         (range (start 40 80) (end 40 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 42 47) (end 42 58))
@@ -1681,7 +1681,7 @@ standard library package ISQLight {
         (range (start 45 46) (end 45 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 49 42) (end 49 59))
@@ -1705,7 +1705,7 @@ standard library package ISQLight {
         (range (start 66 44) (end 66 60))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 82 48) (end 82 67))
@@ -1735,7 +1735,7 @@ standard library package ISQLight {
         (range (start 99 80) (end 99 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 101 47) (end 101 58))
@@ -1825,7 +1825,7 @@ standard library package ISQLight {
         (range (start 105 46) (end 105 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 109 47) (end 109 66))
@@ -1855,7 +1855,7 @@ standard library package ISQLight {
         (range (start 126 78) (end 126 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 128 46) (end 128 57))
@@ -1945,7 +1945,7 @@ standard library package ISQLight {
         (range (start 132 46) (end 132 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 136 74) (end 136 93))
@@ -1975,7 +1975,7 @@ standard library package ISQLight {
         (range (start 153 132) (end 153 148))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 155 73) (end 155 84))
@@ -2065,7 +2065,7 @@ standard library package ISQLight {
         (range (start 159 46) (end 159 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 163 74) (end 163 93))
@@ -2095,7 +2095,7 @@ standard library package ISQLight {
         (range (start 180 132) (end 180 148))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 182 73) (end 182 84))
@@ -2161,7 +2161,7 @@ standard library package ISQLight {
         (range (start 185 46) (end 185 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 189 38) (end 189 57))
@@ -2191,7 +2191,7 @@ standard library package ISQLight {
         (range (start 206 60) (end 206 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 208 37) (end 208 48))
@@ -2281,7 +2281,7 @@ standard library package ISQLight {
         (range (start 212 46) (end 212 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 220 46) (end 220 65))
@@ -2311,7 +2311,7 @@ standard library package ISQLight {
         (range (start 237 76) (end 237 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 239 45) (end 239 56))
@@ -2401,7 +2401,7 @@ standard library package ISQLight {
         (range (start 243 46) (end 243 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 251 43) (end 251 62))
@@ -2431,7 +2431,7 @@ standard library package ISQLight {
         (range (start 268 70) (end 268 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 270 42) (end 270 53))
@@ -2521,7 +2521,7 @@ standard library package ISQLight {
         (range (start 274 46) (end 274 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 278 51) (end 278 70))
@@ -2551,7 +2551,7 @@ standard library package ISQLight {
         (range (start 295 86) (end 295 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 297 50) (end 297 61))
@@ -2641,7 +2641,7 @@ standard library package ISQLight {
         (range (start 301 46) (end 301 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 305 35) (end 305 54))
@@ -2671,7 +2671,7 @@ standard library package ISQLight {
         (range (start 322 54) (end 322 70))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 324 34) (end 324 45))
@@ -2737,7 +2737,7 @@ standard library package ISQLight {
         (range (start 327 46) (end 327 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 331 43) (end 331 62))
@@ -2767,7 +2767,7 @@ standard library package ISQLight {
         (range (start 348 70) (end 348 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 350 42) (end 350 53))
@@ -2857,7 +2857,7 @@ standard library package ISQLight {
         (range (start 354 46) (end 354 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 358 37) (end 358 56))
@@ -2887,7 +2887,7 @@ standard library package ISQLight {
         (range (start 375 58) (end 375 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 377 36) (end 377 47))
@@ -2953,7 +2953,7 @@ standard library package ISQLight {
         (range (start 380 46) (end 380 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 384 45) (end 384 64))
@@ -2983,7 +2983,7 @@ standard library package ISQLight {
         (range (start 401 74) (end 401 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 403 44) (end 403 55))
@@ -3073,7 +3073,7 @@ standard library package ISQLight {
         (range (start 407 46) (end 407 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 411 42) (end 411 61))
@@ -3103,7 +3103,7 @@ standard library package ISQLight {
         (range (start 428 68) (end 428 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 430 41) (end 430 52))
@@ -3169,7 +3169,7 @@ standard library package ISQLight {
         (range (start 433 46) (end 433 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 441 50) (end 441 69))
@@ -3199,7 +3199,7 @@ standard library package ISQLight {
         (range (start 458 84) (end 458 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 460 49) (end 460 60))
@@ -3289,7 +3289,7 @@ standard library package ISQLight {
         (range (start 464 46) (end 464 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 468 42) (end 468 61))
@@ -3319,7 +3319,7 @@ standard library package ISQLight {
         (range (start 485 68) (end 485 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 487 41) (end 487 52))
@@ -3385,7 +3385,7 @@ standard library package ISQLight {
         (range (start 490 46) (end 490 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 494 50) (end 494 69))
@@ -3415,7 +3415,7 @@ standard library package ISQLight {
         (range (start 511 84) (end 511 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 513 49) (end 513 60))
@@ -3505,7 +3505,7 @@ standard library package ISQLight {
         (range (start 517 46) (end 517 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 521 45) (end 521 62))
@@ -3517,7 +3517,7 @@ standard library package ISQLight {
         (range (start 535 61) (end 535 77))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 538 53) (end 538 70))
@@ -3529,7 +3529,7 @@ standard library package ISQLight {
         (range (start 552 77) (end 552 93))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 555 54) (end 555 73))
@@ -3559,7 +3559,7 @@ standard library package ISQLight {
         (range (start 572 92) (end 572 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 574 53) (end 574 64))
@@ -3673,7 +3673,7 @@ standard library package ISQLight {
         (range (start 579 46) (end 579 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 583 51) (end 583 70))
@@ -3703,7 +3703,7 @@ standard library package ISQLight {
         (range (start 600 86) (end 600 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 602 50) (end 602 61))
@@ -3817,7 +3817,7 @@ standard library package ISQLight {
         (range (start 607 46) (end 607 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 611 50) (end 611 69))
@@ -3847,7 +3847,7 @@ standard library package ISQLight {
         (range (start 628 84) (end 628 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 630 49) (end 630 60))
@@ -3961,7 +3961,7 @@ standard library package ISQLight {
         (range (start 635 46) (end 635 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 639 52) (end 639 71))
@@ -3991,7 +3991,7 @@ standard library package ISQLight {
         (range (start 656 88) (end 656 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 658 51) (end 658 62))
@@ -4105,7 +4105,7 @@ standard library package ISQLight {
         (range (start 663 46) (end 663 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 667 41) (end 667 60))
@@ -4135,7 +4135,7 @@ standard library package ISQLight {
         (range (start 684 66) (end 684 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 686 40) (end 686 51))
@@ -4201,7 +4201,7 @@ standard library package ISQLight {
         (range (start 689 46) (end 689 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 697 39) (end 697 58))
@@ -4231,7 +4231,7 @@ standard library package ISQLight {
         (range (start 714 62) (end 714 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 716 38) (end 716 49))
@@ -4273,7 +4273,7 @@ standard library package ISQLight {
         (range (start 718 46) (end 718 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 725 36) (end 725 55))
@@ -4303,7 +4303,7 @@ standard library package ISQLight {
         (range (start 742 56) (end 742 72))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 744 35) (end 744 46))
@@ -4369,7 +4369,7 @@ standard library package ISQLight {
         (range (start 747 46) (end 747 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 751 38) (end 751 57))
@@ -4399,7 +4399,7 @@ standard library package ISQLight {
         (range (start 768 60) (end 768 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 770 37) (end 770 48))
@@ -4465,7 +4465,7 @@ standard library package ISQLight {
         (range (start 773 46) (end 773 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 777 43) (end 777 62))
@@ -4495,7 +4495,7 @@ standard library package ISQLight {
         (range (start 794 70) (end 794 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 796 42) (end 796 53))
@@ -4561,7 +4561,7 @@ standard library package ISQLight {
         (range (start 799 46) (end 799 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 803 43) (end 803 62))
@@ -4591,7 +4591,7 @@ standard library package ISQLight {
         (range (start 820 70) (end 820 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 822 42) (end 822 53))
@@ -4681,7 +4681,7 @@ standard library package ISQLight {
         (range (start 826 46) (end 826 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 838 39) (end 838 56))
@@ -4705,7 +4705,7 @@ standard library package ISQLight {
         (range (start 857 43) (end 857 59))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 873 37) (end 873 56))
@@ -4735,7 +4735,7 @@ standard library package ISQLight {
         (range (start 890 58) (end 890 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 892 36) (end 892 47))
@@ -4777,7 +4777,7 @@ standard library package ISQLight {
         (range (start 894 46) (end 894 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 898 42) (end 898 61))
@@ -4807,7 +4807,7 @@ standard library package ISQLight {
         (range (start 915 68) (end 915 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 917 41) (end 917 52))
@@ -4849,7 +4849,7 @@ standard library package ISQLight {
         (range (start 919 46) (end 919 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 923 41) (end 923 60))
@@ -4879,7 +4879,7 @@ standard library package ISQLight {
         (range (start 940 66) (end 940 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 942 40) (end 942 51))
@@ -4945,7 +4945,7 @@ standard library package ISQLight {
         (range (start 945 46) (end 945 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 949 43) (end 949 62))
@@ -4975,7 +4975,7 @@ standard library package ISQLight {
         (range (start 966 70) (end 966 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 968 42) (end 968 53))
@@ -5041,7 +5041,7 @@ standard library package ISQLight {
         (range (start 971 46) (end 971 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 975 41) (end 975 60))
@@ -5071,7 +5071,7 @@ standard library package ISQLight {
         (range (start 992 66) (end 992 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 994 40) (end 994 51))
@@ -5137,7 +5137,7 @@ standard library package ISQLight {
         (range (start 997 46) (end 997 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1001 41) (end 1001 60))
@@ -5167,7 +5167,7 @@ standard library package ISQLight {
         (range (start 1018 66) (end 1018 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1020 40) (end 1020 51))
@@ -5209,7 +5209,7 @@ standard library package ISQLight {
         (range (start 1022 46) (end 1022 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1026 85) (end 1026 104))
@@ -5239,7 +5239,7 @@ standard library package ISQLight {
         (range (start 1043 154) (end 1043 170))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1045 84) (end 1045 95))
@@ -5305,7 +5305,7 @@ standard library package ISQLight {
         (range (start 1048 46) (end 1048 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1052 85) (end 1052 104))
@@ -5335,7 +5335,7 @@ standard library package ISQLight {
         (range (start 1069 154) (end 1069 170))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1071 84) (end 1071 95))
@@ -5401,7 +5401,7 @@ standard library package ISQLight {
         (range (start 1074 46) (end 1074 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1078 94) (end 1078 111))
@@ -5413,7 +5413,7 @@ standard library package ISQLight {
         (range (start 1092 159) (end 1092 175))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1095 94) (end 1095 111))
@@ -5425,7 +5425,7 @@ standard library package ISQLight {
         (range (start 1109 159) (end 1109 175))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1112 88) (end 1112 105))
@@ -5437,7 +5437,7 @@ standard library package ISQLight {
         (range (start 1126 147) (end 1126 163))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1129 88) (end 1129 105))
@@ -5473,7 +5473,7 @@ standard library package ISQLight {
         (range (start 1162 76) (end 1162 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1178 37) (end 1178 54))
@@ -5485,7 +5485,7 @@ standard library package ISQLight {
         (range (start 1192 45) (end 1192 61))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1195 59) (end 1195 76))
@@ -5497,7 +5497,7 @@ standard library package ISQLight {
         (range (start 1209 89) (end 1209 105))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1212 38) (end 1212 55))
@@ -5509,7 +5509,7 @@ standard library package ISQLight {
         (range (start 1226 47) (end 1226 63))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1229 46) (end 1229 63))
@@ -5521,7 +5521,7 @@ standard library package ISQLight {
         (range (start 1243 63) (end 1243 79))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1246 38) (end 1246 55))
@@ -5533,7 +5533,7 @@ standard library package ISQLight {
         (range (start 1260 47) (end 1260 63))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1263 46) (end 1263 63))
@@ -5545,7 +5545,7 @@ standard library package ISQLight {
         (range (start 1277 63) (end 1277 79))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1280 40) (end 1280 57))
@@ -5557,7 +5557,7 @@ standard library package ISQLight {
         (range (start 1294 51) (end 1294 67))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1297 48) (end 1297 65))
@@ -5569,7 +5569,7 @@ standard library package ISQLight {
         (range (start 1311 67) (end 1311 83))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1314 54) (end 1314 71))
@@ -5581,7 +5581,7 @@ standard library package ISQLight {
         (range (start 1328 79) (end 1328 95))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1337 46) (end 1337 63))
@@ -5593,7 +5593,7 @@ standard library package ISQLight {
         (range (start 1351 63) (end 1351 79))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1354 41) (end 1354 58))
@@ -5605,7 +5605,7 @@ standard library package ISQLight {
         (range (start 1368 53) (end 1368 69))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1371 42) (end 1371 59))
@@ -5617,7 +5617,7 @@ standard library package ISQLight {
         (range (start 1385 55) (end 1385 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1388 44) (end 1388 61))
@@ -5629,7 +5629,7 @@ standard library package ISQLight {
         (range (start 1402 59) (end 1402 75))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1405 55) (end 1405 74))
@@ -5659,7 +5659,7 @@ standard library package ISQLight {
         (range (start 1422 94) (end 1422 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1424 54) (end 1424 65))
@@ -5701,7 +5701,7 @@ standard library package ISQLight {
         (range (start 1426 46) (end 1426 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1434 54) (end 1434 73))
@@ -5731,7 +5731,7 @@ standard library package ISQLight {
         (range (start 1451 92) (end 1451 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1453 53) (end 1453 64))
@@ -5773,7 +5773,7 @@ standard library package ISQLight {
         (range (start 1455 46) (end 1455 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1459 53) (end 1459 72))
@@ -5803,7 +5803,7 @@ standard library package ISQLight {
         (range (start 1476 90) (end 1476 106))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1478 52) (end 1478 63))
@@ -5869,7 +5869,7 @@ standard library package ISQLight {
         (range (start 1481 46) (end 1481 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1485 52) (end 1485 71))
@@ -5899,7 +5899,7 @@ standard library package ISQLight {
         (range (start 1502 88) (end 1502 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1504 51) (end 1504 62))
@@ -5965,7 +5965,7 @@ standard library package ISQLight {
         (range (start 1507 46) (end 1507 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1511 53) (end 1511 72))
@@ -5995,7 +5995,7 @@ standard library package ISQLight {
         (range (start 1528 90) (end 1528 106))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1530 52) (end 1530 63))

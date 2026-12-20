@@ -124,7 +124,7 @@ standard library package RiskMetadata {
         (range (start 6 16) (end 6 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 8 24) (end 8 28))

@@ -373,7 +373,7 @@ package EVSample {
         (range (start 8 26) (end 8 35))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 10 38) (end 10 43))
@@ -385,7 +385,7 @@ package EVSample {
         (range (start 11 31) (end 11 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 14 39) (end 14 45))
@@ -409,7 +409,7 @@ package EVSample {
         (range (start 17 34) (end 17 47))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 38) (end 20 48))
@@ -451,7 +451,7 @@ package EVSample {
         (range (start 30 40) (end 30 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 32 38) (end 32 43))
@@ -463,7 +463,7 @@ package EVSample {
         (range (start 33 33) (end 33 53))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 36 39) (end 36 45))
@@ -475,7 +475,7 @@ package EVSample {
         (range (start 37 33) (end 37 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 40 38) (end 40 48))
@@ -517,7 +517,7 @@ package EVSample {
         (range (start 50 26) (end 50 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 52 36) (end 52 41))
@@ -535,7 +535,7 @@ package EVSample {
         (range (start 54 34) (end 54 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 57 37) (end 57 43))
@@ -553,7 +553,7 @@ package EVSample {
         (range (start 59 32) (end 59 43))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 62 36) (end 62 46))
@@ -577,7 +577,7 @@ package EVSample {
         (range (start 69 28) (end 69 48))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 71 35) (end 71 40))
@@ -595,7 +595,7 @@ package EVSample {
         (range (start 73 31) (end 73 48))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 76 36) (end 76 42))

@@ -46,7 +46,7 @@ standard library package ScalarValues {
         (range (start 7 19) (end 7 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 46) (end 9 55))

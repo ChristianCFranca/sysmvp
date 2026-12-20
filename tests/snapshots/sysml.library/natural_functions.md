@@ -51,7 +51,7 @@ standard library package NaturalFunctions {
         (range (start 7 15) (end 7 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 26) (end 9 47))
@@ -75,7 +75,7 @@ standard library package NaturalFunctions {
         (range (start 9 98) (end 9 105))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 10 26) (end 10 47))
@@ -99,7 +99,7 @@ standard library package NaturalFunctions {
         (range (start 10 95) (end 10 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 11 26) (end 11 47))
@@ -123,7 +123,7 @@ standard library package NaturalFunctions {
         (range (start 11 95) (end 11 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 26) (end 12 47))
@@ -147,7 +147,7 @@ standard library package NaturalFunctions {
         (range (start 12 95) (end 12 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 14 26) (end 14 47))
@@ -171,7 +171,7 @@ standard library package NaturalFunctions {
         (range (start 14 95) (end 14 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 26) (end 15 47))
@@ -195,7 +195,7 @@ standard library package NaturalFunctions {
         (range (start 15 95) (end 15 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 27) (end 16 49))
@@ -219,7 +219,7 @@ standard library package NaturalFunctions {
         (range (start 16 97) (end 16 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 27) (end 17 49))
@@ -243,7 +243,7 @@ standard library package NaturalFunctions {
         (range (start 17 97) (end 17 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 19 26) (end 19 47))
@@ -267,7 +267,7 @@ standard library package NaturalFunctions {
         (range (start 19 95) (end 19 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 26) (end 20 47))
@@ -291,7 +291,7 @@ standard library package NaturalFunctions {
         (range (start 20 95) (end 20 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 22 27) (end 22 49))
@@ -315,7 +315,7 @@ standard library package NaturalFunctions {
         (range (start 22 103) (end 22 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 24 31) (end 24 57))

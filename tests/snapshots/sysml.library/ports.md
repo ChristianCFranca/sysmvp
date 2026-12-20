@@ -84,7 +84,7 @@ standard library package Ports {
         (range (start 8 19) (end 8 35))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 10 30) (end 10 36))

@@ -2918,7 +2918,7 @@ standard library package ISQAtomicNuclear {
         (range (start 163 55) (end 163 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 179 39) (end 179 56))
@@ -2942,7 +2942,7 @@ standard library package ISQAtomicNuclear {
         (range (start 198 41) (end 198 57))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 214 42) (end 214 61))
@@ -2972,7 +2972,7 @@ standard library package ISQAtomicNuclear {
         (range (start 231 68) (end 231 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 233 41) (end 233 52))
@@ -3014,7 +3014,7 @@ standard library package ISQAtomicNuclear {
         (range (start 235 46) (end 235 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 239 40) (end 239 59))
@@ -3044,7 +3044,7 @@ standard library package ISQAtomicNuclear {
         (range (start 256 64) (end 256 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 258 39) (end 258 50))
@@ -3134,7 +3134,7 @@ standard library package ISQAtomicNuclear {
         (range (start 262 46) (end 262 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 266 47) (end 266 66))
@@ -3164,7 +3164,7 @@ standard library package ISQAtomicNuclear {
         (range (start 283 78) (end 283 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 285 46) (end 285 57))
@@ -3230,7 +3230,7 @@ standard library package ISQAtomicNuclear {
         (range (start 288 46) (end 288 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 291 59) (end 291 82))
@@ -3254,7 +3254,7 @@ standard library package ISQAtomicNuclear {
         (range (start 308 94) (end 308 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 310 68) (end 310 87))
@@ -3290,7 +3290,7 @@ standard library package ISQAtomicNuclear {
         (range (start 333 60) (end 333 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 349 31) (end 349 50))
@@ -3320,7 +3320,7 @@ standard library package ISQAtomicNuclear {
         (range (start 366 46) (end 366 62))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 368 30) (end 368 41))
@@ -3410,7 +3410,7 @@ standard library package ISQAtomicNuclear {
         (range (start 372 46) (end 372 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 375 43) (end 375 66))
@@ -3434,7 +3434,7 @@ standard library package ISQAtomicNuclear {
         (range (start 392 62) (end 392 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 394 52) (end 394 71))
@@ -3458,7 +3458,7 @@ standard library package ISQAtomicNuclear {
         (range (start 397 22) (end 397 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 401 47) (end 401 66))
@@ -3488,7 +3488,7 @@ standard library package ISQAtomicNuclear {
         (range (start 418 78) (end 418 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 420 46) (end 420 57))
@@ -3578,7 +3578,7 @@ standard library package ISQAtomicNuclear {
         (range (start 424 46) (end 424 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 427 59) (end 427 82))
@@ -3602,7 +3602,7 @@ standard library package ISQAtomicNuclear {
         (range (start 444 94) (end 444 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 446 68) (end 446 87))
@@ -3626,7 +3626,7 @@ standard library package ISQAtomicNuclear {
         (range (start 449 22) (end 449 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 453 44) (end 453 63))
@@ -3656,7 +3656,7 @@ standard library package ISQAtomicNuclear {
         (range (start 470 72) (end 470 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 472 43) (end 472 54))
@@ -3746,7 +3746,7 @@ standard library package ISQAtomicNuclear {
         (range (start 476 46) (end 476 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 488 57) (end 488 76))
@@ -3776,7 +3776,7 @@ standard library package ISQAtomicNuclear {
         (range (start 505 98) (end 505 114))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 507 56) (end 507 67))
@@ -3866,7 +3866,7 @@ standard library package ISQAtomicNuclear {
         (range (start 511 46) (end 511 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 523 40) (end 523 57))
@@ -3962,7 +3962,7 @@ standard library package ISQAtomicNuclear {
         (range (start 636 61) (end 636 77))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 652 38) (end 652 55))
@@ -3974,7 +3974,7 @@ standard library package ISQAtomicNuclear {
         (range (start 666 47) (end 666 63))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 671 60) (end 671 77))
@@ -3998,7 +3998,7 @@ standard library package ISQAtomicNuclear {
         (range (start 688 63) (end 688 79))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 704 42) (end 704 61))
@@ -4028,7 +4028,7 @@ standard library package ISQAtomicNuclear {
         (range (start 721 68) (end 721 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 723 41) (end 723 52))
@@ -4106,7 +4106,7 @@ standard library package ISQAtomicNuclear {
         (range (start 761 41) (end 761 57))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 779 50) (end 779 69))
@@ -4136,7 +4136,7 @@ standard library package ISQAtomicNuclear {
         (range (start 796 84) (end 796 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 798 49) (end 798 60))
@@ -4238,7 +4238,7 @@ standard library package ISQAtomicNuclear {
         (range (start 868 39) (end 868 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 884 45) (end 884 62))
@@ -4250,7 +4250,7 @@ standard library package ISQAtomicNuclear {
         (range (start 898 61) (end 898 77))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 901 45) (end 901 62))
@@ -4262,7 +4262,7 @@ standard library package ISQAtomicNuclear {
         (range (start 915 61) (end 915 77))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 918 42) (end 918 59))
@@ -4274,7 +4274,7 @@ standard library package ISQAtomicNuclear {
         (range (start 932 55) (end 932 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 935 42) (end 935 59))
@@ -4286,7 +4286,7 @@ standard library package ISQAtomicNuclear {
         (range (start 949 55) (end 949 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 952 40) (end 952 59))
@@ -4316,7 +4316,7 @@ standard library package ISQAtomicNuclear {
         (range (start 969 64) (end 969 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 971 39) (end 971 50))
@@ -4382,7 +4382,7 @@ standard library package ISQAtomicNuclear {
         (range (start 999 41) (end 999 57))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1015 42) (end 1015 61))
@@ -4412,7 +4412,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1032 68) (end 1032 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1034 41) (end 1034 52))
@@ -4454,7 +4454,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1036 46) (end 1036 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1040 43) (end 1040 62))
@@ -4484,7 +4484,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1057 70) (end 1057 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1059 42) (end 1059 53))
@@ -4550,7 +4550,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1062 46) (end 1062 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1070 42) (end 1070 61))
@@ -4580,7 +4580,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1087 68) (end 1087 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1089 41) (end 1089 52))
@@ -4646,7 +4646,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1092 46) (end 1092 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1104 49) (end 1104 68))
@@ -4676,7 +4676,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1121 82) (end 1121 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1123 48) (end 1123 59))
@@ -4790,7 +4790,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1178 55) (end 1178 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1194 51) (end 1194 68))
@@ -4802,7 +4802,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1208 73) (end 1208 89))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1211 47) (end 1211 66))
@@ -4832,7 +4832,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1228 78) (end 1228 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1230 46) (end 1230 57))
@@ -4922,7 +4922,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1284 46) (end 1284 62))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1300 62) (end 1300 81))
@@ -4952,7 +4952,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1317 108) (end 1317 124))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1319 61) (end 1319 72))
@@ -4994,7 +4994,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1321 46) (end 1321 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1325 59) (end 1325 78))
@@ -5024,7 +5024,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1342 102) (end 1342 118))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1344 58) (end 1344 69))
@@ -5090,7 +5090,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1347 46) (end 1347 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1351 71) (end 1351 90))
@@ -5120,7 +5120,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1368 126) (end 1368 142))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1370 70) (end 1370 81))
@@ -5186,7 +5186,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1373 46) (end 1373 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1377 46) (end 1377 65))
@@ -5216,7 +5216,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1394 76) (end 1394 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1396 45) (end 1396 56))
@@ -5258,7 +5258,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1398 46) (end 1398 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1406 51) (end 1406 70))
@@ -5288,7 +5288,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1423 86) (end 1423 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1425 50) (end 1425 61))
@@ -5330,7 +5330,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1427 46) (end 1427 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1435 42) (end 1435 61))
@@ -5360,7 +5360,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1452 68) (end 1452 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1454 41) (end 1454 52))
@@ -5402,7 +5402,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1456 46) (end 1456 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1460 46) (end 1460 65))
@@ -5432,7 +5432,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1477 76) (end 1477 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1479 45) (end 1479 56))
@@ -5510,7 +5510,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1486 64) (end 1486 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1502 40) (end 1502 59))
@@ -5540,7 +5540,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1519 64) (end 1519 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1521 39) (end 1521 50))
@@ -5606,7 +5606,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1524 46) (end 1524 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1528 44) (end 1528 63))
@@ -5636,7 +5636,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1545 72) (end 1545 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1547 43) (end 1547 54))
@@ -5702,7 +5702,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1550 46) (end 1550 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1554 49) (end 1554 68))
@@ -5732,7 +5732,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1571 82) (end 1571 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1573 48) (end 1573 59))
@@ -5798,7 +5798,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1576 46) (end 1576 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1579 61) (end 1579 84))
@@ -5822,7 +5822,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1596 98) (end 1596 114))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1598 70) (end 1598 89))
@@ -5846,7 +5846,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1601 22) (end 1601 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1605 75) (end 1605 94))
@@ -5876,7 +5876,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1622 134) (end 1622 150))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1624 74) (end 1624 85))
@@ -5918,7 +5918,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1626 46) (end 1626 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1630 73) (end 1630 92))
@@ -5948,7 +5948,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1647 130) (end 1647 146))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1649 72) (end 1649 83))
@@ -6014,7 +6014,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1652 46) (end 1652 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1656 54) (end 1656 73))
@@ -6044,7 +6044,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1673 92) (end 1673 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1675 53) (end 1675 64))
@@ -6110,7 +6110,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1678 46) (end 1678 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1682 55) (end 1682 74))
@@ -6140,7 +6140,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1699 94) (end 1699 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1701 54) (end 1701 65))
@@ -6194,7 +6194,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1707 49) (end 1707 65))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1723 51) (end 1723 70))
@@ -6224,7 +6224,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1740 86) (end 1740 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1742 50) (end 1742 61))
@@ -6314,7 +6314,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1746 46) (end 1746 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1754 49) (end 1754 68))
@@ -6344,7 +6344,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1771 82) (end 1771 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1773 48) (end 1773 59))
@@ -6422,7 +6422,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1784 46) (end 1784 62))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1800 40) (end 1800 59))
@@ -6452,7 +6452,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1817 64) (end 1817 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1819 39) (end 1819 50))
@@ -6518,7 +6518,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1822 46) (end 1822 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1826 43) (end 1826 62))
@@ -6548,7 +6548,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1843 70) (end 1843 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1845 42) (end 1845 53))
@@ -6590,7 +6590,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1847 46) (end 1847 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1851 42) (end 1851 59))
@@ -6602,7 +6602,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1865 55) (end 1865 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1868 71) (end 1868 90))
@@ -6632,7 +6632,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1885 126) (end 1885 142))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1887 70) (end 1887 81))
@@ -6722,7 +6722,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1891 46) (end 1891 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1895 35) (end 1895 54))
@@ -6752,7 +6752,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1912 54) (end 1912 70))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1914 34) (end 1914 45))
@@ -6842,7 +6842,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1918 46) (end 1918 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1922 48) (end 1922 67))
@@ -6872,7 +6872,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1939 80) (end 1939 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1941 47) (end 1941 58))
@@ -6914,7 +6914,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1943 46) (end 1943 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1947 43) (end 1947 62))
@@ -6944,7 +6944,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1964 70) (end 1964 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1966 42) (end 1966 53))
@@ -6986,7 +6986,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1968 46) (end 1968 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1976 51) (end 1976 70))
@@ -7016,7 +7016,7 @@ standard library package ISQAtomicNuclear {
         (range (start 1993 86) (end 1993 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1995 50) (end 1995 61))
@@ -7112,7 +7112,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2009 65) (end 2009 81))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2025 48) (end 2025 67))
@@ -7142,7 +7142,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2042 80) (end 2042 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2044 47) (end 2044 58))
@@ -7208,7 +7208,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2047 46) (end 2047 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2051 45) (end 2051 64))
@@ -7238,7 +7238,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2068 74) (end 2068 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2070 44) (end 2070 55))
@@ -7304,7 +7304,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2073 46) (end 2073 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2077 53) (end 2077 70))
@@ -7316,7 +7316,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2091 77) (end 2091 93))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2094 35) (end 2094 52))
@@ -7328,7 +7328,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2108 41) (end 2108 57))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2111 60) (end 2111 77))
@@ -7448,7 +7448,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2256 55) (end 2256 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2272 44) (end 2272 63))
@@ -7478,13 +7478,13 @@ standard library package ISQAtomicNuclear {
         (range (start 2289 72) (end 2289 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2291 43) (end 2291 59))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2295 51) (end 2295 70))
@@ -7514,13 +7514,13 @@ standard library package ISQAtomicNuclear {
         (range (start 2312 86) (end 2312 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2314 50) (end 2314 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2318 48) (end 2318 67))
@@ -7550,13 +7550,13 @@ standard library package ISQAtomicNuclear {
         (range (start 2335 80) (end 2335 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2337 47) (end 2337 63))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2341 47) (end 2341 66))
@@ -7586,13 +7586,13 @@ standard library package ISQAtomicNuclear {
         (range (start 2358 78) (end 2358 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2360 46) (end 2360 62))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2364 55) (end 2364 74))
@@ -7622,7 +7622,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2381 94) (end 2381 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2383 54) (end 2383 70))
@@ -7664,7 +7664,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2419 49) (end 2419 65))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2435 39) (end 2435 58))
@@ -7694,7 +7694,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2452 62) (end 2452 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2454 38) (end 2454 49))
@@ -7766,7 +7766,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2461 59) (end 2461 75))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2477 60) (end 2477 79))
@@ -7796,13 +7796,13 @@ standard library package ISQAtomicNuclear {
         (range (start 2494 104) (end 2494 120))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2496 59) (end 2496 75))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2500 41) (end 2500 60))
@@ -7832,7 +7832,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2517 66) (end 2517 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2519 40) (end 2519 51))
@@ -7904,7 +7904,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2526 57) (end 2526 73))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2542 43) (end 2542 62))
@@ -7934,7 +7934,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2559 70) (end 2559 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2561 42) (end 2561 53))
@@ -8000,7 +8000,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2564 46) (end 2564 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2568 47) (end 2568 66))
@@ -8030,7 +8030,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2585 78) (end 2585 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2587 46) (end 2587 57))
@@ -8120,7 +8120,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2591 46) (end 2591 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2595 32) (end 2595 51))
@@ -8150,7 +8150,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2612 48) (end 2612 64))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2614 31) (end 2614 42))
@@ -8216,7 +8216,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2617 46) (end 2617 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2621 36) (end 2621 55))
@@ -8246,7 +8246,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2638 56) (end 2638 72))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2640 35) (end 2640 46))
@@ -8312,7 +8312,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2643 46) (end 2643 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2647 56) (end 2647 75))
@@ -8342,7 +8342,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2664 96) (end 2664 112))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2666 55) (end 2666 66))
@@ -8408,7 +8408,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2669 46) (end 2669 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2673 35) (end 2673 54))
@@ -8438,7 +8438,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2690 54) (end 2690 70))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2692 34) (end 2692 45))
@@ -8528,7 +8528,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2696 46) (end 2696 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2700 39) (end 2700 58))
@@ -8558,7 +8558,7 @@ standard library package ISQAtomicNuclear {
         (range (start 2717 62) (end 2717 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2719 38) (end 2719 49))

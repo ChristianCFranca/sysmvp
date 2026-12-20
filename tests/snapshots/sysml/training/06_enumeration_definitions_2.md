@@ -92,7 +92,7 @@ package 'Enumeration Definitions-2' {
         (range (start 20 15) (end 20 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 24 25) (end 24 29))

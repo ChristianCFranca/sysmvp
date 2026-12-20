@@ -399,25 +399,25 @@ package TimingForStructuresExecution3 {
         (range (start 65 16) (end 65 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 67 29) (end 67 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 68 29) (end 68 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 69 35) (end 69 75))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 70 35) (end 70 75))
@@ -429,7 +429,7 @@ package TimingForStructuresExecution3 {
         (range (start 72 2) (end 72 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 73 45) (end 73 58))
@@ -453,7 +453,7 @@ package TimingForStructuresExecution3 {
         (range (start 77 2) (end 77 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 78 45) (end 78 58))
@@ -477,7 +477,7 @@ package TimingForStructuresExecution3 {
         (range (start 82 2) (end 82 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 83 44) (end 83 57))
@@ -501,7 +501,7 @@ package TimingForStructuresExecution3 {
         (range (start 87 2) (end 87 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 88 44) (end 88 57))
@@ -519,7 +519,7 @@ package TimingForStructuresExecution3 {
         (range (start 90 24) (end 90 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 93 44) (end 93 57))
@@ -669,7 +669,7 @@ package TimingForStructuresExecution3 {
         (range (start 143 2) (end 143 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 144 32) (end 144 37))
@@ -681,7 +681,7 @@ package TimingForStructuresExecution3 {
         (range (start 145 2) (end 145 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 146 29) (end 146 34))
@@ -699,7 +699,7 @@ package TimingForStructuresExecution3 {
         (range (start 149 2) (end 149 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 150 32) (end 150 37))
@@ -711,7 +711,7 @@ package TimingForStructuresExecution3 {
         (range (start 151 2) (end 151 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 152 29) (end 152 34))
@@ -723,7 +723,7 @@ package TimingForStructuresExecution3 {
         (range (start 153 20) (end 153 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 155 35) (end 155 43))
@@ -735,7 +735,7 @@ package TimingForStructuresExecution3 {
         (range (start 156 2) (end 156 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 157 32) (end 157 40))
@@ -747,7 +747,7 @@ package TimingForStructuresExecution3 {
         (range (start 158 20) (end 158 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 160 35) (end 160 43))
@@ -759,7 +759,7 @@ package TimingForStructuresExecution3 {
         (range (start 161 2) (end 161 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 162 32) (end 162 40))
@@ -783,7 +783,7 @@ package TimingForStructuresExecution3 {
         (range (start 169 2) (end 169 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 170 50) (end 170 62))
@@ -807,7 +807,7 @@ package TimingForStructuresExecution3 {
         (range (start 174 2) (end 174 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 175 50) (end 175 62))
@@ -831,7 +831,7 @@ package TimingForStructuresExecution3 {
         (range (start 179 2) (end 179 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 180 49) (end 180 61))
@@ -855,7 +855,7 @@ package TimingForStructuresExecution3 {
         (range (start 184 2) (end 184 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 185 49) (end 185 61))
@@ -873,7 +873,7 @@ package TimingForStructuresExecution3 {
         (range (start 187 24) (end 187 38))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 190 49) (end 190 61))

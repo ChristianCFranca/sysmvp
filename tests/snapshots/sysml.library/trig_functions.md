@@ -94,7 +94,7 @@ standard library package TrigFunctions {
         (range (start 14 11) (end 14 15))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 32) (end 17 36))

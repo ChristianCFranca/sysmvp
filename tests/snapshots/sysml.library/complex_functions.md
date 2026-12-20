@@ -137,7 +137,7 @@ standard library package ComplexFunctions {
         (range (start 15 42) (end 15 46))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 29) (end 17 55))
@@ -155,7 +155,7 @@ standard library package ComplexFunctions {
         (range (start 18 11) (end 18 18))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 29) (end 20 55))
@@ -173,7 +173,7 @@ standard library package ComplexFunctions {
         (range (start 21 11) (end 21 18))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 24 26) (end 24 49))
@@ -203,7 +203,7 @@ standard library package ComplexFunctions {
         (range (start 25 43) (end 25 47))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 27 26) (end 27 49))
@@ -227,7 +227,7 @@ standard library package ComplexFunctions {
         (range (start 27 100) (end 27 107))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 28 26) (end 28 49))
@@ -251,7 +251,7 @@ standard library package ComplexFunctions {
         (range (start 28 100) (end 28 107))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 29 26) (end 29 49))
@@ -275,7 +275,7 @@ standard library package ComplexFunctions {
         (range (start 29 97) (end 29 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 30 26) (end 30 49))
@@ -299,7 +299,7 @@ standard library package ComplexFunctions {
         (range (start 30 97) (end 30 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 31 27) (end 31 51))
@@ -323,7 +323,7 @@ standard library package ComplexFunctions {
         (range (start 31 99) (end 31 106))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 32 26) (end 32 49))
@@ -347,7 +347,7 @@ standard library package ComplexFunctions {
         (range (start 32 97) (end 32 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 34 27) (end 34 46))
@@ -371,7 +371,7 @@ standard library package ComplexFunctions {
         (range (start 34 100) (end 34 107))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 36 31) (end 36 54))
@@ -401,7 +401,7 @@ standard library package ComplexFunctions {
         (range (start 37 48) (end 37 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 39 26) (end 39 49))
@@ -425,7 +425,7 @@ standard library package ComplexFunctions {
         (range (start 40 30) (end 40 54))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 43 30) (end 43 57))

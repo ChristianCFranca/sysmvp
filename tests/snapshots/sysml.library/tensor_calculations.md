@@ -110,7 +110,7 @@ standard library package TensorCalculations {
         (range (start 12 19) (end 12 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 14 29) (end 14 47))
@@ -164,7 +164,7 @@ standard library package TensorCalculations {
         (range (start 27 14) (end 27 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 31 20) (end 31 38))
@@ -188,7 +188,7 @@ standard library package TensorCalculations {
         (range (start 31 108) (end 31 127))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 32 20) (end 32 38))

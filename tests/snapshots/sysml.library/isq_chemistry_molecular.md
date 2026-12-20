@@ -1437,7 +1437,7 @@ standard library package ISQChemistryMolecular {
         (range (start 44 28) (end 44 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 47 45) (end 47 62))
@@ -1449,7 +1449,7 @@ standard library package ISQChemistryMolecular {
         (range (start 61 61) (end 61 77))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 64 36) (end 64 55))
@@ -1479,7 +1479,7 @@ standard library package ISQChemistryMolecular {
         (range (start 81 56) (end 81 72))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 83 35) (end 83 46))
@@ -1545,7 +1545,7 @@ standard library package ISQChemistryMolecular {
         (range (start 86 46) (end 86 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 90 38) (end 90 57))
@@ -1575,7 +1575,7 @@ standard library package ISQChemistryMolecular {
         (range (start 107 60) (end 107 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 109 37) (end 109 48))
@@ -1641,7 +1641,7 @@ standard library package ISQChemistryMolecular {
         (range (start 112 46) (end 112 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 116 46) (end 116 65))
@@ -1671,7 +1671,7 @@ standard library package ISQChemistryMolecular {
         (range (start 133 76) (end 133 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 135 45) (end 135 56))
@@ -1785,7 +1785,7 @@ standard library package ISQChemistryMolecular {
         (range (start 140 46) (end 140 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 144 40) (end 144 59))
@@ -1815,7 +1815,7 @@ standard library package ISQChemistryMolecular {
         (range (start 161 64) (end 161 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 163 39) (end 163 50))
@@ -1929,7 +1929,7 @@ standard library package ISQChemistryMolecular {
         (range (start 168 46) (end 168 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 172 47) (end 172 66))
@@ -1959,7 +1959,7 @@ standard library package ISQChemistryMolecular {
         (range (start 189 78) (end 189 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 191 46) (end 191 57))
@@ -2073,7 +2073,7 @@ standard library package ISQChemistryMolecular {
         (range (start 196 46) (end 196 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 200 43) (end 200 62))
@@ -2103,7 +2103,7 @@ standard library package ISQChemistryMolecular {
         (range (start 217 70) (end 217 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 219 42) (end 219 53))
@@ -2217,7 +2217,7 @@ standard library package ISQChemistryMolecular {
         (range (start 224 46) (end 224 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 228 44) (end 228 63))
@@ -2247,7 +2247,7 @@ standard library package ISQChemistryMolecular {
         (range (start 245 72) (end 245 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 247 43) (end 247 54))
@@ -2385,7 +2385,7 @@ standard library package ISQChemistryMolecular {
         (range (start 253 46) (end 253 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 257 39) (end 257 58))
@@ -2415,7 +2415,7 @@ standard library package ISQChemistryMolecular {
         (range (start 274 62) (end 274 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 276 38) (end 276 49))
@@ -2553,7 +2553,7 @@ standard library package ISQChemistryMolecular {
         (range (start 282 46) (end 282 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 286 48) (end 286 67))
@@ -2583,7 +2583,7 @@ standard library package ISQChemistryMolecular {
         (range (start 303 80) (end 303 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 305 47) (end 305 58))
@@ -2631,7 +2631,7 @@ standard library package ISQChemistryMolecular {
         (range (start 311 68) (end 311 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 327 44) (end 327 63))
@@ -2661,7 +2661,7 @@ standard library package ISQChemistryMolecular {
         (range (start 344 72) (end 344 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 346 43) (end 346 54))
@@ -2727,7 +2727,7 @@ standard library package ISQChemistryMolecular {
         (range (start 349 46) (end 349 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 353 39) (end 353 56))
@@ -2739,7 +2739,7 @@ standard library package ISQChemistryMolecular {
         (range (start 367 49) (end 367 65))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 370 57) (end 370 76))
@@ -2769,7 +2769,7 @@ standard library package ISQChemistryMolecular {
         (range (start 387 98) (end 387 114))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 389 56) (end 389 67))
@@ -2841,7 +2841,7 @@ standard library package ISQChemistryMolecular {
         (range (start 396 93) (end 396 109))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 412 64) (end 412 81))
@@ -2853,7 +2853,7 @@ standard library package ISQChemistryMolecular {
         (range (start 426 99) (end 426 115))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 429 41) (end 429 60))
@@ -2883,13 +2883,13 @@ standard library package ISQChemistryMolecular {
         (range (start 446 66) (end 446 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 448 40) (end 448 56))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 452 35) (end 452 54))
@@ -2919,7 +2919,7 @@ standard library package ISQChemistryMolecular {
         (range (start 469 54) (end 469 70))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 471 34) (end 471 45))
@@ -2997,7 +2997,7 @@ standard library package ISQChemistryMolecular {
         (range (start 478 58) (end 478 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 496 44) (end 496 63))
@@ -3027,7 +3027,7 @@ standard library package ISQChemistryMolecular {
         (range (start 513 72) (end 513 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 515 43) (end 515 54))
@@ -3141,7 +3141,7 @@ standard library package ISQChemistryMolecular {
         (range (start 520 46) (end 520 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 524 43) (end 524 60))
@@ -3153,7 +3153,7 @@ standard library package ISQChemistryMolecular {
         (range (start 538 57) (end 538 73))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 541 42) (end 541 61))
@@ -3183,7 +3183,7 @@ standard library package ISQChemistryMolecular {
         (range (start 558 68) (end 558 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 560 41) (end 560 52))
@@ -3273,7 +3273,7 @@ standard library package ISQChemistryMolecular {
         (range (start 564 46) (end 564 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 568 35) (end 568 54))
@@ -3303,7 +3303,7 @@ standard library package ISQChemistryMolecular {
         (range (start 585 54) (end 585 70))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 587 34) (end 587 45))
@@ -3393,7 +3393,7 @@ standard library package ISQChemistryMolecular {
         (range (start 591 46) (end 591 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 595 52) (end 595 71))
@@ -3423,7 +3423,7 @@ standard library package ISQChemistryMolecular {
         (range (start 612 88) (end 612 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 614 51) (end 614 62))
@@ -3537,7 +3537,7 @@ standard library package ISQChemistryMolecular {
         (range (start 619 46) (end 619 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 623 41) (end 623 58))
@@ -3549,7 +3549,7 @@ standard library package ISQChemistryMolecular {
         (range (start 637 53) (end 637 69))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 640 60) (end 640 77))
@@ -3561,7 +3561,7 @@ standard library package ISQChemistryMolecular {
         (range (start 654 91) (end 654 107))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 657 43) (end 657 60))
@@ -3573,7 +3573,7 @@ standard library package ISQChemistryMolecular {
         (range (start 671 57) (end 671 73))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 676 46) (end 676 63))
@@ -3585,7 +3585,7 @@ standard library package ISQChemistryMolecular {
         (range (start 690 63) (end 690 79))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 693 61) (end 693 78))
@@ -3597,7 +3597,7 @@ standard library package ISQChemistryMolecular {
         (range (start 707 93) (end 707 109))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 710 44) (end 710 61))
@@ -3609,7 +3609,7 @@ standard library package ISQChemistryMolecular {
         (range (start 724 59) (end 724 75))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 729 49) (end 729 66))
@@ -3621,7 +3621,7 @@ standard library package ISQChemistryMolecular {
         (range (start 743 69) (end 743 85))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 748 60) (end 748 77))
@@ -3633,7 +3633,7 @@ standard library package ISQChemistryMolecular {
         (range (start 762 91) (end 762 107))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 765 42) (end 765 61))
@@ -3663,7 +3663,7 @@ standard library package ISQChemistryMolecular {
         (range (start 782 68) (end 782 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 784 41) (end 784 52))
@@ -3753,7 +3753,7 @@ standard library package ISQChemistryMolecular {
         (range (start 788 46) (end 788 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 792 58) (end 792 75))
@@ -3765,7 +3765,7 @@ standard library package ISQChemistryMolecular {
         (range (start 806 87) (end 806 103))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 809 54) (end 809 73))
@@ -3795,7 +3795,7 @@ standard library package ISQChemistryMolecular {
         (range (start 826 92) (end 826 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 828 53) (end 828 64))
@@ -3921,7 +3921,7 @@ standard library package ISQChemistryMolecular {
         (range (start 837 58) (end 837 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 853 54) (end 853 71))
@@ -3933,7 +3933,7 @@ standard library package ISQChemistryMolecular {
         (range (start 867 79) (end 867 95))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 872 61) (end 872 80))
@@ -3963,7 +3963,7 @@ standard library package ISQChemistryMolecular {
         (range (start 889 106) (end 889 122))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 891 60) (end 891 71))
@@ -4053,7 +4053,7 @@ standard library package ISQChemistryMolecular {
         (range (start 895 46) (end 895 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 899 66) (end 899 85))
@@ -4083,7 +4083,7 @@ standard library package ISQChemistryMolecular {
         (range (start 916 116) (end 916 132))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 918 65) (end 918 76))
@@ -4161,7 +4161,7 @@ standard library package ISQChemistryMolecular {
         (range (start 925 61) (end 925 77))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 941 53) (end 941 70))
@@ -4173,7 +4173,7 @@ standard library package ISQChemistryMolecular {
         (range (start 955 77) (end 955 93))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 958 58) (end 958 75))
@@ -4185,7 +4185,7 @@ standard library package ISQChemistryMolecular {
         (range (start 972 87) (end 972 103))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 977 53) (end 977 70))
@@ -4209,7 +4209,7 @@ standard library package ISQChemistryMolecular {
         (range (start 996 58) (end 996 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1012 37) (end 1012 54))
@@ -4221,7 +4221,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1026 45) (end 1026 61))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1031 43) (end 1031 62))
@@ -4251,7 +4251,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1048 70) (end 1048 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1050 42) (end 1050 53))
@@ -4401,7 +4401,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1063 43) (end 1063 59))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1079 47) (end 1079 66))
@@ -4431,7 +4431,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1096 78) (end 1096 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1098 46) (end 1098 57))
@@ -4497,7 +4497,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1101 46) (end 1101 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1105 48) (end 1105 65))
@@ -4509,7 +4509,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1119 67) (end 1119 83))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1122 49) (end 1122 66))
@@ -4521,7 +4521,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1136 69) (end 1136 85))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1139 54) (end 1139 73))
@@ -4551,7 +4551,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1156 92) (end 1156 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1158 53) (end 1158 64))
@@ -4617,7 +4617,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1161 46) (end 1161 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1165 40) (end 1165 59))
@@ -4647,7 +4647,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1182 64) (end 1182 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1184 39) (end 1184 50))
@@ -4713,7 +4713,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1187 46) (end 1187 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1191 47) (end 1191 64))
@@ -4725,7 +4725,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1205 65) (end 1205 81))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1210 51) (end 1210 70))
@@ -4755,7 +4755,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1227 86) (end 1227 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1229 50) (end 1229 61))
@@ -4869,7 +4869,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1234 46) (end 1234 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1238 44) (end 1238 63))
@@ -4899,7 +4899,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1255 72) (end 1255 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1257 43) (end 1257 54))
@@ -5013,7 +5013,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1262 46) (end 1262 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1266 51) (end 1266 68))
@@ -5037,7 +5037,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1285 61) (end 1285 77))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1301 52) (end 1301 71))
@@ -5067,7 +5067,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1318 88) (end 1318 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1320 51) (end 1320 62))
@@ -5133,7 +5133,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1323 46) (end 1323 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1327 55) (end 1327 74))
@@ -5163,7 +5163,7 @@ standard library package ISQChemistryMolecular {
         (range (start 1344 94) (end 1344 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1346 54) (end 1346 65))

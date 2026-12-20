@@ -326,7 +326,7 @@ standard library package Objects {
         (range (start 21 16) (end 21 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 23 36) (end 23 46))
@@ -428,7 +428,7 @@ standard library package Objects {
         (range (start 69 72) (end 69 85))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 77 46) (end 77 50))
@@ -440,7 +440,7 @@ standard library package Objects {
         (range (start 77 70) (end 77 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 84 43) (end 84 53))

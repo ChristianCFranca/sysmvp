@@ -611,6 +611,10 @@ semantic_diagnostic_codes! {
     /// KerML 8.3.3.3.10 `validateSubsettingFeaturingTypes`.
     SubsettingTargetNotAccessible => "subsetting_target_not_accessible",
         "A subsetted feature must be accessible from the featuring types of the subsetting feature.";
+    /// KerML 8.2.4.3.2 `OwnedFeatureChain`: every segment of a dotted feature chain is a
+    /// chaining Feature.
+    FeatureChainSegmentNotFeature => "feature_chain_segment_not_feature",
+        "Every segment of a dotted feature chain must name a feature, not a definition or package.";
     /// KerML 8.3.3.3.10 `validateSubsettingFeaturingTypes` over a connector end's
     /// ReferenceSubsetting: the connected feature is not accessible from the connector.
     ConnectorEndNotAccessible => "connector_end_not_accessible",

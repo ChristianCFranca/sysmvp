@@ -256,7 +256,7 @@ package '14c-Language-Extensions' {
         (range (start 28 18) (end 28 22))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 37 30) (end 37 56))
@@ -268,7 +268,7 @@ package '14c-Language-Extensions' {
         (range (start 77 17) (end 77 46))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 89 48) (end 89 64))
@@ -358,7 +358,7 @@ package '14c-Language-Extensions' {
         (range (start 108 33) (end 108 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 111 48) (end 111 64))
@@ -388,7 +388,7 @@ package '14c-Language-Extensions' {
         (range (start 113 34) (end 113 46))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 116 53) (end 116 69))
@@ -418,7 +418,7 @@ package '14c-Language-Extensions' {
         (range (start 118 40) (end 118 52))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 121 48) (end 121 64))
@@ -448,7 +448,7 @@ package '14c-Language-Extensions' {
         (range (start 123 34) (end 123 46))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 126 54) (end 126 70))

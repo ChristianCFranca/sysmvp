@@ -450,7 +450,7 @@ package ChangingFeatureValuesExecution {
         (range (start 93 51) (end 93 61))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 96 44) (end 96 67))
@@ -480,7 +480,7 @@ package ChangingFeatureValuesExecution {
         (range (start 104 2) (end 104 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 105 52) (end 105 65))
@@ -516,7 +516,7 @@ package ChangingFeatureValuesExecution {
         (range (start 128 2) (end 128 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 129 43) (end 129 56))
@@ -546,7 +546,7 @@ package ChangingFeatureValuesExecution {
         (range (start 140 2) (end 140 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 141 42) (end 141 55))

@@ -97,7 +97,7 @@ standard library package Links {
         (range (start 7 19) (end 7 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 36) (end 9 44))

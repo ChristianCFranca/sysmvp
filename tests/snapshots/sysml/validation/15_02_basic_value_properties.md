@@ -49,7 +49,7 @@ package '15_02-Basic Value Properties' {
         (range (start 1 16) (end 1 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 3 33) (end 3 37))

@@ -49,7 +49,7 @@ standard library package StringFunctions {
         (range (start 7 15) (end 7 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 26) (end 9 46))
@@ -109,7 +109,7 @@ standard library package StringFunctions {
         (range (start 12 91) (end 12 97))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 14 26) (end 14 46))
@@ -133,7 +133,7 @@ standard library package StringFunctions {
         (range (start 14 92) (end 14 99))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 26) (end 15 46))
@@ -157,7 +157,7 @@ standard library package StringFunctions {
         (range (start 15 92) (end 15 99))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 27) (end 16 48))
@@ -181,7 +181,7 @@ standard library package StringFunctions {
         (range (start 16 94) (end 16 101))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 27) (end 17 48))
@@ -205,7 +205,7 @@ standard library package StringFunctions {
         (range (start 17 94) (end 17 101))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 19 27) (end 19 46))
@@ -229,7 +229,7 @@ standard library package StringFunctions {
         (range (start 19 98) (end 19 105))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 21 31) (end 21 54))

@@ -264,7 +264,7 @@ package DecisionsAndMergesExecution {
         (range (start 65 2) (end 65 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 66 32) (end 66 51))
@@ -276,7 +276,7 @@ package DecisionsAndMergesExecution {
         (range (start 67 2) (end 67 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 68 47) (end 68 60))
@@ -306,7 +306,7 @@ package DecisionsAndMergesExecution {
         (range (start 76 2) (end 76 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 77 49) (end 77 62))
@@ -330,7 +330,7 @@ package DecisionsAndMergesExecution {
         (range (start 83 2) (end 83 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 84 36) (end 84 52))
@@ -342,7 +342,7 @@ package DecisionsAndMergesExecution {
         (range (start 85 2) (end 85 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 86 47) (end 86 60))
@@ -372,7 +372,7 @@ package DecisionsAndMergesExecution {
         (range (start 94 2) (end 94 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 95 44) (end 95 57))

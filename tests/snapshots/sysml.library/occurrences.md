@@ -1094,7 +1094,7 @@ standard library package Occurrences {
         (range (start 20 16) (end 20 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 22 39) (end 22 47))
@@ -1580,7 +1580,7 @@ standard library package Occurrences {
         (range (start 696 66) (end 696 72))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 698 44) (end 698 75))
@@ -1622,7 +1622,7 @@ standard library package Occurrences {
         (range (start 705 51) (end 705 61))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 708 40) (end 708 50))
@@ -1670,7 +1670,7 @@ standard library package Occurrences {
         (range (start 728 15) (end 728 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 730 31) (end 730 41))
@@ -1688,7 +1688,7 @@ standard library package Occurrences {
         (range (start 741 53) (end 741 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 769 29) (end 769 39))
@@ -1718,7 +1718,7 @@ standard library package Occurrences {
         (range (start 793 64) (end 793 70))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 877 31) (end 877 41))

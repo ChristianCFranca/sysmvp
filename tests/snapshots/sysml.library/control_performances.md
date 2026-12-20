@@ -201,7 +201,7 @@ standard library package ControlPerformances {
         (range (start 14 16) (end 14 47))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 42) (end 16 53))
@@ -225,7 +225,7 @@ standard library package ControlPerformances {
         (range (start 33 52) (end 33 56))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 37 39) (end 37 50))
@@ -249,7 +249,7 @@ standard library package ControlPerformances {
         (range (start 54 50) (end 54 54))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 58 45) (end 58 56))
@@ -279,7 +279,7 @@ standard library package ControlPerformances {
         (range (start 103 24) (end 103 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 108 38) (end 108 49))

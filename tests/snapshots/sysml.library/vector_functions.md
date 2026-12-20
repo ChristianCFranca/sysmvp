@@ -363,7 +363,7 @@ standard library package VectorFunctions {
         (range (start 29 11) (end 29 18))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 32 35) (end 32 53))
@@ -387,7 +387,7 @@ standard library package VectorFunctions {
         (range (start 40 12) (end 40 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 45 35) (end 45 53))
@@ -441,7 +441,7 @@ standard library package VectorFunctions {
         (range (start 82 11) (end 82 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 88 48) (end 88 66))
@@ -471,7 +471,7 @@ standard library package VectorFunctions {
         (range (start 98 43) (end 98 49))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 102 48) (end 102 66))
@@ -495,7 +495,7 @@ standard library package VectorFunctions {
         (range (start 111 12) (end 111 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 114 47) (end 114 65))
@@ -519,7 +519,7 @@ standard library package VectorFunctions {
         (range (start 123 12) (end 123 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 126 37) (end 126 55))

@@ -67,7 +67,7 @@ standard library package IntegerFunctions {
         (range (start 7 15) (end 7 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 26) (end 9 48))
@@ -85,7 +85,7 @@ standard library package IntegerFunctions {
         (range (start 9 78) (end 9 85))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 11 26) (end 11 48))
@@ -109,7 +109,7 @@ standard library package IntegerFunctions {
         (range (start 11 99) (end 11 106))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 26) (end 12 48))
@@ -133,7 +133,7 @@ standard library package IntegerFunctions {
         (range (start 12 99) (end 12 106))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 13 26) (end 13 48))
@@ -157,7 +157,7 @@ standard library package IntegerFunctions {
         (range (start 13 96) (end 13 103))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 14 26) (end 14 48))
@@ -181,7 +181,7 @@ standard library package IntegerFunctions {
         (range (start 14 96) (end 14 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 27) (end 15 50))
@@ -205,7 +205,7 @@ standard library package IntegerFunctions {
         (range (start 15 98) (end 15 105))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 26) (end 16 48))
@@ -229,7 +229,7 @@ standard library package IntegerFunctions {
         (range (start 16 96) (end 16 103))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 26) (end 17 49))
@@ -253,7 +253,7 @@ standard library package IntegerFunctions {
         (range (start 17 97) (end 17 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 19 26) (end 19 48))
@@ -277,7 +277,7 @@ standard library package IntegerFunctions {
         (range (start 19 96) (end 19 103))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 26) (end 20 48))
@@ -301,7 +301,7 @@ standard library package IntegerFunctions {
         (range (start 20 96) (end 20 103))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 21 27) (end 21 50))
@@ -325,7 +325,7 @@ standard library package IntegerFunctions {
         (range (start 21 98) (end 21 105))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 22 27) (end 22 50))
@@ -349,7 +349,7 @@ standard library package IntegerFunctions {
         (range (start 22 98) (end 22 105))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 24 26) (end 24 48))
@@ -373,7 +373,7 @@ standard library package IntegerFunctions {
         (range (start 24 96) (end 24 103))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 25 26) (end 25 48))
@@ -397,7 +397,7 @@ standard library package IntegerFunctions {
         (range (start 25 96) (end 25 103))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 27 27) (end 27 46))
@@ -421,7 +421,7 @@ standard library package IntegerFunctions {
         (range (start 27 100) (end 27 107))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 29 27) (end 29 48))
@@ -445,7 +445,7 @@ standard library package IntegerFunctions {
         (range (start 29 104) (end 29 111))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 31 31) (end 31 58))
@@ -487,7 +487,7 @@ standard library package IntegerFunctions {
         (range (start 33 48) (end 33 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 35 26) (end 35 48))
@@ -511,7 +511,7 @@ standard library package IntegerFunctions {
         (range (start 36 30) (end 36 54))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 39 30) (end 39 56))

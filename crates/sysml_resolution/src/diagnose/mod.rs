@@ -545,15 +545,15 @@ pub(crate) fn reference_diagnostic(
         // A name that resolves to nothing identifies no element, so the relationship it authors
         // cannot exist: KerML 8.2.3.5 name resolution is a well-formedness requirement of the
         // textual notation, and the pilot reports it as an error. A type, an import target and an
-        // ordinary reference are errors; a specialization target and a view expose keep their
-        // warnings (separate rules, not promoted here).
+        // ordinary reference are errors, and so is a specialization target; a view expose keeps
+        // its warning.
         ResolutionStatus::Unresolved => Some(match kind {
             ReferenceKind::FeatureTyping => (
                 DiagnosticSeverity::Error,
                 DiagnosticCode::UnresolvedTypeReference,
             ),
             ReferenceKind::Subclassification => (
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
                 DiagnosticCode::UnresolvedSpecializesReference,
             ),
             ReferenceKind::NamespaceImport

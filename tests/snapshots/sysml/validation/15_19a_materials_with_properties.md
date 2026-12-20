@@ -111,13 +111,13 @@ package '15_19a-Materials with Properties' {
         (range (start 4 16) (end 4 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 6 37) (end 6 46))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 10 38) (end 10 49))
@@ -207,7 +207,7 @@ package '15_19a-Materials with Properties' {
         (range (start 14 46) (end 14 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 42) (end 17 61))
@@ -243,7 +243,7 @@ package '15_19a-Materials with Properties' {
         (range (start 22 83) (end 22 85))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 47 39) (end 47 56))

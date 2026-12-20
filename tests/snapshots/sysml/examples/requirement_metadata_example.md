@@ -76,7 +76,7 @@ package RequirementMetadataExample {
         (range (start 4 16) (end 4 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 8 22) (end 8 38))

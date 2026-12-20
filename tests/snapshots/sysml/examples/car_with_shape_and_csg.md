@@ -160,7 +160,7 @@ package CarWithShapeAndCSG {
         (range (start 9 16) (end 9 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 11 17) (end 11 28))
@@ -238,7 +238,7 @@ package CarWithShapeAndCSG {
         (range (start 26 25) (end 26 52))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 34 20) (end 34 31))

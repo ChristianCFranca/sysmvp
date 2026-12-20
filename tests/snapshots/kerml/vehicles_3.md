@@ -77,7 +77,7 @@ package Vehicles_3 {
         (range (start 2 16) (end 2 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 4 27) (end 4 38))

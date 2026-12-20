@@ -189,7 +189,7 @@ library package AHFProfileMetadata{
         (range (start 69 16) (end 69 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 73 38) (end 73 54))
@@ -207,7 +207,7 @@ library package AHFProfileMetadata{
         (range (start 76 38) (end 76 54))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 79 46) (end 79 62))
@@ -225,7 +225,7 @@ library package AHFProfileMetadata{
         (range (start 80 40) (end 80 56))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 83 45) (end 83 61))
@@ -243,7 +243,7 @@ library package AHFProfileMetadata{
         (range (start 84 57) (end 84 73))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 87 39) (end 87 55))

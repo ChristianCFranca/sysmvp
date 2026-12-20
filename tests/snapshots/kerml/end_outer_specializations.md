@@ -29,7 +29,7 @@ assoc JustOutsideOf specializes OutsideOf {
   (document "memory://snapshot/end_outer_specializations.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 0 32) (end 0 43))
@@ -71,7 +71,7 @@ assoc JustOutsideOf specializes OutsideOf {
         (range (start 2 105) (end 2 121))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 5 28) (end 5 34))
@@ -95,7 +95,7 @@ assoc JustOutsideOf specializes OutsideOf {
         (range (start 6 87) (end 6 103))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 29) (end 9 35))
@@ -113,7 +113,7 @@ assoc JustOutsideOf specializes OutsideOf {
         (range (start 10 88) (end 10 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 13 32) (end 13 41))

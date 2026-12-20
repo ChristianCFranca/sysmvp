@@ -334,7 +334,7 @@ package 'Vehicle Analysis Demo' {
         (range (start 13 20) (end 13 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 44) (end 15 55))
@@ -400,7 +400,7 @@ package 'Vehicle Analysis Demo' {
         (range (start 18 47) (end 18 67))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 21 45) (end 21 64))
@@ -700,13 +700,13 @@ package 'Vehicle Analysis Demo' {
         (range (start 160 14) (end 160 24))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 163 35) (end 163 50))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 164 36) (end 164 46))

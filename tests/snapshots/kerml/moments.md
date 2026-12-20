@@ -69,7 +69,7 @@ package Moments {
         (range (start 2 19) (end 2 42))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 4 31) (end 4 35))
@@ -111,7 +111,7 @@ package Moments {
         (range (start 21 16) (end 21 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 24 44) (end 24 54))

@@ -94,7 +94,7 @@ standard library package Metaobjects {
         (range (start 8 19) (end 8 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 10 46) (end 10 52))

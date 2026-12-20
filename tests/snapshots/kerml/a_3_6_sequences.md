@@ -116,7 +116,7 @@ package SequencesExecution {
         (range (start 33 2) (end 33 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 34 43) (end 34 56))
@@ -146,7 +146,7 @@ package SequencesExecution {
         (range (start 44 2) (end 44 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 45 42) (end 45 55))
