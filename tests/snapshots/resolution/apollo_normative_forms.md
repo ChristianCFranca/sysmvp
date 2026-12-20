@@ -96,7 +96,7 @@ package ApolloNormativeForms {
   (document "memory://snapshot/apollo_normative_forms.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subsetting_target_not_accessible")
         (source "semantic")
         (range (start 38 30) (end 38 49))
@@ -108,7 +108,7 @@ package ApolloNormativeForms {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subsetting_target_not_accessible")
         (source "semantic")
         (range (start 53 18) (end 53 37))
@@ -129,7 +129,7 @@ package ApolloNormativeForms {
   (document "memory://snapshot/apollo_normative_forms.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subsetting_target_not_accessible")
         (source "semantic")
         (range (start 38 30) (end 38 49))
@@ -141,7 +141,7 @@ package ApolloNormativeForms {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subsetting_target_not_accessible")
         (source "semantic")
         (range (start 53 18) (end 53 37))

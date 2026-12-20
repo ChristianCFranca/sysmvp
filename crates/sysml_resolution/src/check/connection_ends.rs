@@ -98,6 +98,9 @@ impl<D> SemanticModel<D> {
                     DiagnosticSeverity::Error,
                 )?);
             }
+            if declaration.kind == DeclarationKind::Flow {
+                self.collect_endless_flow_typed_by_ended_definition(id, diagnostics)?;
+            }
             // An owned end of an interface definition or usage must be a port.
             let owner_kind = declaration.owner.and_then(|owner| self.kind_of(owner));
             let code = match owner_kind {
@@ -171,6 +174,105 @@ impl<D> SemanticModel<D> {
                     code.clone(),
                     DiagnosticSeverity::Error,
                 )?);
+            }
+        }
+        Ok(())
+    }
+
+    /// KerML 8.3.4.5.3 `validateConnectorBinarySpecialization` for a flow that owns no flow
+    /// ends: a message (`message m : Fd from a.e to b.e;`, whose `from`/`to` name event
+    /// occurrences, not flow ends, SysML 8.4.12.2) or a flow with neither `from` nor `to`. Such a
+    /// flow inherits every end of its flow definition unredefined, on top of the two ends of the
+    /// binary `Flows::Message` it specializes, so a definition with ends of its own gives it more
+    /// than two ("a FlowUsage [considered a message] should only be defined by FlowDefinitions
+    /// that are abstract and have no flowEnds", SysML 7.16.2).
+    ///
+    /// Only the ends the definition authors, or inherits along subclassifications it authors, are
+    /// counted; the library flow definitions' own ends are the binary pair itself.
+    fn collect_endless_flow_typed_by_ended_definition(
+        &self,
+        flow: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        let facts = self
+            .storage
+            .declaration_facts(flow)
+            .ok_or(ResolutionError::InvalidStorage)?;
+        let owns_flow_ends = !facts.is_message
+            && !self
+                .authored_references(
+                    flow,
+                    &[ReferenceKind::FlowSource, ReferenceKind::FlowTarget],
+                )
+                .is_empty();
+        // A flow that declares its own ends (`message m : F { end a; end b; }`, the library's
+        // `flows`) is checked through those ends, not through its definition's.
+        let declares_ends = self.types.end_features(flow).any(|end| {
+            matches!(end, OwnedEndFeature::Declared(end)
+                if self.storage.declaration(end).and_then(|record| record.owner) == Some(flow))
+        });
+        if owns_flow_ends
+            || declares_ends
+            || self.contains_recovery(flow)?
+            || self.specialization_hierarchy_is_unsettled(flow)
+        {
+            return Ok(());
+        }
+        for (reference, _) in self.authored_references(flow, &[ReferenceKind::FeatureTyping]) {
+            let Some(definition) = self.settled_target(reference) else {
+                return Ok(());
+            };
+            if self.kind_of(definition) != Some(DeclarationKind::FlowDefinition)
+                || self.specialization_hierarchy_is_unsettled(definition)
+            {
+                continue;
+            }
+            // The definition and every general it reaches through authored subclassifications.
+            let mut authored_generals = vec![definition];
+            let mut pending = vec![definition];
+            while let Some(current) = pending.pop() {
+                for (general, _) in
+                    self.authored_references(current, &[ReferenceKind::Subclassification])
+                {
+                    let Some(general) = self.settled_target(general) else {
+                        return Ok(());
+                    };
+                    if !authored_generals.contains(&general) {
+                        authored_generals.push(general);
+                        pending.push(general);
+                    }
+                }
+            }
+            // Only an original end a flow definition adds counts: the library's `Message` ends
+            // are `Transfer`'s own `source`/`target`, which the usage's ends redefine, and an end
+            // that redefines another (`end occurrence source :>> Flow::source`) adds none.
+            let authored_end = self.types.end_features(definition).any(|end| {
+                let OwnedEndFeature::Declared(end) = end else {
+                    return false;
+                };
+                self.storage
+                    .declaration(end)
+                    .and_then(|record| record.owner)
+                    .is_some_and(|owner| {
+                        authored_generals.contains(&owner)
+                            && self.kind_of(owner) == Some(DeclarationKind::FlowDefinition)
+                    })
+                    && self
+                        .authored_references(end, &[ReferenceKind::Redefinition])
+                        .is_empty()
+            });
+            if authored_end {
+                let mut diagnostic = self.declaration_diagnostic(
+                    flow,
+                    DiagnosticCode::InvalidBinaryConnectionLikeEndCount,
+                    DiagnosticSeverity::Error,
+                )?;
+                diagnostic.related = Box::from([self.related_declaration(
+                    definition,
+                    crate::check::conformance::RELATED_DECLARED,
+                )?]);
+                diagnostics.push(diagnostic);
+                return Ok(());
             }
         }
         Ok(())

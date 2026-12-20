@@ -5150,10 +5150,12 @@ fn type_featuring_derives_through_authored_feature_chaining() {
 
 #[test]
 fn exact_feature_relationship_collections_project_canonical_authored_and_implied_facts() {
+    // `chains Base::base` is qualified: `'derived'` redefines `base`, so `Vehicle` no longer
+    // inherits it by name (KerML 8.3.3.1.10 removeRedefinedFeatures).
     let published = detail_publication(
         &[ (
             "memory://model.sysml",
-            "package Model { classifier Base { feature base; } classifier Vehicle specializes Base { feature 'derived' : Vehicle redefines base chains base; } }",
+            "package Model { classifier Base { feature base; } classifier Vehicle specializes Base { feature 'derived' : Vehicle redefines base chains Base::base; } }",
         ) ],
         ConstructionSchedule::Sequential,
     );

@@ -5,7 +5,6 @@ use crate::evaluate::classify::is_arithmetic_operator;
 use crate::evaluate::classify::is_comparison_operator;
 use crate::evaluate::classify::is_logical_operator;
 use crate::evaluate::classify::is_range_or_coalesce_operator;
-use crate::evaluate::classify::is_unary_operator;
 use crate::evaluate::fold::quantity_unit_text;
 use crate::lower::facts::direction_node_fact;
 use crate::lower::facts::multiplicity_facts;
@@ -173,7 +172,9 @@ impl SemanticModelBuilder {
                 }
                 Ok(())
             }
-            Expression::UnaryOp { op, operand } if is_unary_operator(op) => {
+            // `+x` and `~x` (bitwise not) reference what their operand references, like `-x`
+            // and `not x`; only folding is limited to the two `is_unary_operator` admits.
+            Expression::UnaryOp { operand, .. } => {
                 self.lower_constraint_expression(document, declaration, family, operand)
             }
             Expression::Conditional {
@@ -334,7 +335,9 @@ impl SemanticModelBuilder {
                 }
                 Ok(())
             }
-            Expression::UnaryOp { op, operand } if is_unary_operator(op) => {
+            // `+x` and `~x` (bitwise not) reference what their operand references, like `-x`
+            // and `not x`; only folding is limited to the two `is_unary_operator` admits.
+            Expression::UnaryOp { operand, .. } => {
                 self.lower_calc_expression(document, declaration, family, operand)
             }
             Expression::Conditional {

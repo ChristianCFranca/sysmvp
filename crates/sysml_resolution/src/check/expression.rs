@@ -128,6 +128,7 @@ impl<D> SemanticModel<D> {
         self.collect_invocation_arity(document, diagnostics)?;
         self.collect_invocation_instantiated_types(document, diagnostics)?;
         self.collect_metadata_body_invocations(document, diagnostics)?;
+        self.collect_metadata_body_bit_not_values(document, diagnostics)?;
         self.collect_feature_reference_referents(document, diagnostics)?;
         self.collect_instantiation_argument_redefinitions(document, diagnostics)?;
         self.collect_trigger_invocation_arguments(document, diagnostics)?;
@@ -1184,6 +1185,38 @@ impl<D> SemanticModel<D> {
                 },
                 related: Box::from([self.related_declaration(invocation.callee, RELATED_CALLEE)?]),
             });
+        }
+        Ok(())
+    }
+
+    /// KerML 8.3.4.12.2 `validateMetadataFeatureBody`: a metadata body value that applies `~`
+    /// is not model-level evaluable, because `DataFunctions::'~'` is not a model-level evaluable
+    /// function. The Pilot reports it as "Must be model-level evaluable".
+    pub(crate) fn collect_metadata_body_bit_not_values(
+        &self,
+        document: DocumentIdx,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        for (index, declaration) in self.storage.declarations.iter().enumerate() {
+            if declaration.document != document
+                || !self.storage.declaration_facts[index].metadata_value_applies_bit_not
+            {
+                continue;
+            }
+            let id = DeclarationId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
+            let code = DiagnosticCode::MetadataBodyValueNotModelLevelEvaluable;
+            diagnostics.push(
+                self.declaration_message_diagnostic(
+                    id,
+                    code,
+                    DiagnosticSeverity::Error,
+                    Some(
+                        "A value in a metadata body must be model-level evaluable; `~` is not a \
+                     model-level evaluable function."
+                            .to_owned(),
+                    ),
+                )?,
+            );
         }
         Ok(())
     }

@@ -47,6 +47,7 @@ use crate::resolve::names::LookupTarget;
 use crate::resolve::names::MembershipIndex;
 use crate::resolve::names::NameIndex;
 use crate::resolve::names::NameTier;
+use crate::resolve::names::RedefinedMembers;
 use crate::resolve::names::ResultParameterScope;
 use crate::resolve::results::EffectiveNameFacts;
 use crate::resolve::results::EffectiveNameOutcome;
@@ -828,6 +829,11 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             &direct_names,
             &inheritance_closures,
             result_scope.as_ref(),
+            Some(&RedefinedMembers::build(
+                declarations,
+                references,
+                &outcomes,
+            )),
         )?;
 
         for index in typing_slots.iter().copied() {
@@ -1183,6 +1189,11 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 &specialization_closures,
                 Some(&relationship_scopes),
                 result_scope.as_ref(),
+                Some(&RedefinedMembers::build(
+                    declarations,
+                    references,
+                    &outcomes,
+                )),
             )?;
             settled_specialization_closures = Some(specialization_closures);
             aliases_require_full_resolution = false;
@@ -1372,6 +1383,11 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
                 &direct_names,
                 specialization_closures,
                 result_scope.as_ref(),
+                Some(&RedefinedMembers::build(
+                    declarations,
+                    references,
+                    &outcomes,
+                )),
             )?;
             // Non-ancestry type relationships use ordinary KerML local resolution. A Feature is a
             // Type, so operands of `unions`, `intersects`, `differences`, `disjoint from`, and

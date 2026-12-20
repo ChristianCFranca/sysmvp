@@ -458,6 +458,10 @@ pub(crate) struct DeclarationFacts {
     /// relationship body (KerML `RelationshipBody`, `ownedRelationship += OwnedAnnotation`),
     /// not an owned member of a namespace.
     pub(crate) is_owned_annotation: bool,
+    /// The value of this metadata body feature applies `~` (`DataFunctions::'~'`), which is not
+    /// a model-level evaluable function, so the value is not model-level evaluable (KerML
+    /// 8.3.4.12.2 `validateMetadataFeatureBody`).
+    pub(crate) metadata_value_applies_bit_not: bool,
     /// The authored multiplicities of a Succession's two connector ends (`first [m] a then [n]
     /// b`), present only on a `DeclarationKind::Succession` that authors at least one of them.
     ///

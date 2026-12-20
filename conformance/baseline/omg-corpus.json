@@ -7,7 +7,6 @@
   "FP_WARNING": {
    "attribute_value_type_mismatch": 1,
    "connection_endpoint_not_port": 1,
-   "subsetting_target_not_accessible": 4,
    "unsupported_view_definition_member": 2
   },
   "OWN": {
@@ -46,34 +45,6 @@
    "kind": "FP_WARNING",
    "line": 41,
    "message": "The value has type ScalarValues::Real, which is not proven to conform to ScalarValues::Integer, as feature 'pwrLevel' expects."
-  },
-  {
-   "code": "subsetting_target_not_accessible",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 635,
-   "message": "A subsetted feature must be accessible from the featuring types of the subsetting feature."
-  },
-  {
-   "code": "subsetting_target_not_accessible",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "FP_WARNING",
-   "line": 647,
-   "message": "A subsetted feature must be accessible from the featuring types of the subsetting feature."
-  },
-  {
-   "code": "subsetting_target_not_accessible",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1069,
-   "message": "A subsetted feature must be accessible from the featuring types of the subsetting feature."
-  },
-  {
-   "code": "subsetting_target_not_accessible",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "FP_WARNING",
-   "line": 1082,
-   "message": "A subsetted feature must be accessible from the featuring types of the subsetting feature."
   },
   {
    "code": "connection_endpoint_not_port",
@@ -145,7 +116,7 @@
  "summary": {
   "FN": 0,
   "FP_ERROR": 1,
-  "FP_WARNING": 8,
+  "FP_WARNING": 4,
   "OWN": 8,
   "SEV": 0,
   "caught": 0,

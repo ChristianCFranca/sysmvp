@@ -63,15 +63,14 @@ fn constraint_comparison_expression_leaves_undeclared_operand_unresolved() {
 
 #[test]
 fn constraint_unsupported_expression_shape_still_falls_through_to_diagnostic() {
-    // `Expression::Invocation` (e.g. `compute(x, y)`) is a supported shape as of this slice
-    // (see `lower_invocation_callee`/`ReferenceKind::InvocationCallee`); `-`/`not` unary ops
-    // are now supported too (`is_unary_operator`), so `~x` (`UnaryOperator::BitNot`, out of
-    // scope, see `is_unary_operator`'s doc comment) exercises the still-unsupported path.
+    // `Expression::Invocation` (e.g. `compute(x, y)`) and every unary operator, `~x` included,
+    // are supported shapes now; a bare `*` (`Expression::LiteralInfinity`) is not lowered in a
+    // constraint body and exercises the still-unsupported path.
     let request = sysml_resolution::BuildRequest::new(
         vec![sysml_resolution::SourceInput::new(
             "memory://test/enum.sysml",
             "package Demo {\n\
-             \tconstraint def C { ~x }\n\
+             \tconstraint def C { * }\n\
              }\n"
             .to_string(),
             sysml_resolution::SourceKind::Workspace,
@@ -88,7 +87,7 @@ fn constraint_unsupported_expression_shape_still_falls_through_to_diagnostic() {
         .unwrap();
     assert!(
         output.contains("unsupported_constraint_definition_member"),
-        "expected a still-unsupported unary-op expression to surface as an unsupported \
+        "expected a still-unsupported expression to surface as an unsupported \
          constraint-definition-member diagnostic, got:\n{output}"
     );
 }
@@ -1619,7 +1618,7 @@ fn every_publication_obstacle_flows_through_value_and_non_value_query_answers() 
     let published = detail_publication(
         &[(
             "memory://mixed.sysml",
-            "package P { part def Wheel; constraint def C { ~x } part broken : ; }",
+            "package P { part def Wheel; constraint def C { * } part broken : ; }",
         )],
         ConstructionSchedule::Sequential,
     );
