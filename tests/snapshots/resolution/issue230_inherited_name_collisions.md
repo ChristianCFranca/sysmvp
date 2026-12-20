@@ -221,7 +221,7 @@ package InheritedNameCollisions {
   (document "memory://snapshot/issue230_inherited_name_collisions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 9 8) (end 9 37))
@@ -245,7 +245,7 @@ package InheritedNameCollisions {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 10 8) (end 10 47))
@@ -269,7 +269,7 @@ package InheritedNameCollisions {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 11 8) (end 11 48))
@@ -293,7 +293,7 @@ package InheritedNameCollisions {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 19 34) (end 19 65))
@@ -317,7 +317,7 @@ package InheritedNameCollisions {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 24 36) (end 24 67))
@@ -341,7 +341,7 @@ package InheritedNameCollisions {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 28 29) (end 28 60))
@@ -365,7 +365,7 @@ package InheritedNameCollisions {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 29 33) (end 29 72))

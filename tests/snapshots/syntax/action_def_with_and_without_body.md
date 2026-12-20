@@ -27,7 +27,7 @@ package Actions {
   (document "memory://snapshot/action_def_with_and_without_body.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 12 8) (end 12 22))

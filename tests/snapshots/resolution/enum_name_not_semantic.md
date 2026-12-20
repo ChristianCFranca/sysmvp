@@ -37,7 +37,7 @@ package Demo {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 10 8) (end 10 37))

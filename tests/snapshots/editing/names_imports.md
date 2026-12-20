@@ -71,7 +71,7 @@ package Model {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 12 4) (end 12 17))

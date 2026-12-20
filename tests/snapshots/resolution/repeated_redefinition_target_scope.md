@@ -200,7 +200,7 @@ package P {
         (range (start 8 4) (end 11 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 10 8) (end 10 24))
@@ -218,7 +218,7 @@ package P {
         (range (start 12 4) (end 16 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 14 8) (end 14 24))
@@ -236,7 +236,7 @@ package P {
         (range (start 17 4) (end 21 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 19 8) (end 19 30))
@@ -248,7 +248,7 @@ package P {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 24 8) (end 24 20))
@@ -266,7 +266,7 @@ package P {
         (range (start 26 4) (end 28 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 27 8) (end 27 24))

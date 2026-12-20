@@ -20,7 +20,7 @@ package ion {
   (document "memory://snapshot/fuzz_unclosed_short_name_metadata.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 5 2) (end 6 3))

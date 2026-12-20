@@ -32,7 +32,7 @@ package ion {
         (range (start 2 4) (end 3 2))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 5 2) (end 6 3))

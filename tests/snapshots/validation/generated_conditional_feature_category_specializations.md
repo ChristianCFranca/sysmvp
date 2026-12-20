@@ -43,7 +43,7 @@ package FeatureCategorySpecializations {
         (range (start 7 4) (end 9 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 8 8) (end 8 40))

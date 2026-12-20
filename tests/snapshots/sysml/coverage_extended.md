@@ -29,7 +29,7 @@ package ExtendedExamples {
         (range (start 1 5) (end 1 14))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 2 4) (end 2 35))
@@ -101,7 +101,7 @@ package ExtendedExamples {
         (range (start 7 19) (end 7 20))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 8 4) (end 8 24))

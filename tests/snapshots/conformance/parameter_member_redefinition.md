@@ -64,7 +64,7 @@ package ParameterMembers {
   (document "memory://snapshot/parameter_member_redefinition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 16 8) (end 16 28))

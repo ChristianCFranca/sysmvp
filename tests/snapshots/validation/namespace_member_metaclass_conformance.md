@@ -95,7 +95,7 @@ package ShortNames {
   (document "memory://snapshot/namespace_member_metaclass_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 6 4) (end 6 16))
@@ -113,7 +113,7 @@ package ShortNames {
         (range (start 6 4) (end 6 16))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 10 4) (end 10 13))
@@ -131,7 +131,7 @@ package ShortNames {
         (range (start 10 4) (end 10 13))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 14 4) (end 14 21))
