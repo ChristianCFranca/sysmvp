@@ -135,10 +135,11 @@ Nested and parallel states with triggers, guards and effects.
 
 ### Action Flow View
 
-Actions with their parameters and successions, here read top to bottom.
+Actions with their parameters, successions, control nodes, flows between parameters and bindings to
+the owner's parameters, here read top to bottom.
 
 <p align="center">
-  <img src="vscode/media/marketplace/action-flow-view-light.png" alt="Action Flow View of a checkout pipeline, read top to bottom, with its parameters and successions" width="672">
+  <img src="vscode/media/marketplace/action-flow-view-light.png" alt="Action Flow View of an order fulfilment, read top to bottom: an accept action, fork and join, a guarded decision, flows between parameters, bindings to the owner's parameters and a send action" width="886">
 </p>
 
 ### Use cases
