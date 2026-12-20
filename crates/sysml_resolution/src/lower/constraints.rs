@@ -150,6 +150,7 @@ impl SemanticModelBuilder {
                 Ok(())
             }
             Expression::CollectionOp {
+                op,
                 base,
                 args,
                 brace_body,
@@ -157,7 +158,7 @@ impl SemanticModelBuilder {
             } => {
                 self.lower_constraint_expression(document, declaration, family, base)?;
                 if let Some(body) = brace_body {
-                    self.lower_expression_body(document, declaration, body)?;
+                    self.lower_collection_body(document, declaration, body, op)?;
                 }
                 if let Some(function) = function_reference_argument(node) {
                     return self.push_expression_operand_reference(
@@ -313,6 +314,7 @@ impl SemanticModelBuilder {
                 Ok(())
             }
             Expression::CollectionOp {
+                op,
                 base,
                 args,
                 brace_body,
@@ -320,7 +322,7 @@ impl SemanticModelBuilder {
             } => {
                 self.lower_calc_expression(document, declaration, family, base)?;
                 if let Some(body) = brace_body {
-                    self.lower_expression_body(document, declaration, body)?;
+                    self.lower_collection_body(document, declaration, body, op)?;
                 }
                 if let Some(function) = function_reference_argument(node) {
                     return self.push_expression_operand_reference(
@@ -590,6 +592,7 @@ impl SemanticModelBuilder {
                 Ok(())
             }
             Expression::CollectionOp {
+                op,
                 base,
                 args,
                 brace_body,
@@ -597,7 +600,7 @@ impl SemanticModelBuilder {
             } => {
                 self.lower_filter_expression(document, declaration, base)?;
                 if let Some(body) = brace_body {
-                    self.lower_expression_body(document, declaration, body)?;
+                    self.lower_collection_body(document, declaration, body, op)?;
                 }
                 if let Some(function) = function_reference_argument(node) {
                     return self.push_expression_operand_reference(
@@ -1166,6 +1169,7 @@ impl SemanticModelBuilder {
             }
             if let Some(body) = brace_body {
                 let argument = arguments.last().ok_or(ConstructionError::InvalidIdentity)?;
+                self.mark_collection_body(argument.argument, &CollectionOperator::Select);
                 self.lower_expression_body_contents(document, argument.argument, body)?;
             }
             Ok(())
@@ -1176,6 +1180,38 @@ impl SemanticModelBuilder {
                 UnsupportedFamily::CalcDefinitionMember,
                 node,
             )
+        }
+    }
+
+    /// The body of a `collect` or `select` (`x.{...}`, `x.?{...}`, `->collect {...}`): lowered as
+    /// any expression body, and marked with its operator so the KerML rules on the number of its
+    /// parameters can be judged (KerML 7.4.9.4).
+    fn lower_collection_body(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        body: &Node<CollectionOperatorBody>,
+        operator: &CollectionOperator,
+    ) -> Result<(), ConstructionError> {
+        let (expression, _) = self.push_owned_expression(
+            document,
+            owner,
+            DeclarationKind::KermlExpression,
+            None,
+            body.span,
+        )?;
+        self.mark_collection_body(expression, operator);
+        self.lower_expression_body_contents(document, expression, body)
+    }
+
+    fn mark_collection_body(&mut self, expression: DeclarationId, operator: &CollectionOperator) {
+        let marked = match operator {
+            CollectionOperator::Collect => Some(crate::lower::facts::CollectionBodyOperator::Collect),
+            CollectionOperator::Select => Some(crate::lower::facts::CollectionBodyOperator::Select),
+            _ => None,
+        };
+        if let Some(facts) = self.declaration_facts.get_mut(expression.index()) {
+            facts.collection_body = marked;
         }
     }
 

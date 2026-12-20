@@ -725,6 +725,15 @@ semantic_diagnostic_codes! {
     IncompatibleQuantityDimensions => "incompatible_quantity_dimensions",
         "This operator combines incompatible quantity dimensions.";
     /// A constraint's expression evaluates to something other than a Boolean.
+    /// KerML 7.4.9.4: a `collect` or `select` body has exactly one input parameter.
+    CollectionBodyParameterCount => "collection_body_parameter_count",
+        "The body of a collect or select must have exactly one input parameter.";
+    /// KerML 7.4.9.4: a `select` body evaluates to a Boolean.
+    SelectBodyNotBoolean => "select_body_not_boolean",
+        "The body of a select must evaluate to a Boolean.";
+    /// KerML 7.4.8.4, SysML 8.3.20: a predicate's result parameter is a Boolean.
+    PredicateResultNotBoolean => "predicate_result_not_boolean",
+        "The result parameter of a constraint must be typed by Boolean.";
     NonBooleanConstraintExpression => "non_boolean_expression",
         "A constraint expression must evaluate to a Boolean.";
     /// A view filter's condition evaluates to something other than a Boolean.

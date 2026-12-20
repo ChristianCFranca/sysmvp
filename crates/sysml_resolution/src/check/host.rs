@@ -1580,7 +1580,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.declaration_diagnostic(
                     guard,
                     DiagnosticCode::TransitionGuardNonBoolean,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
         }
@@ -1613,9 +1613,9 @@ impl<D> SemanticModel<D> {
         }) {
             if self.condition_is_non_boolean(guard) {
                 diagnostics.push(self.declaration_diagnostic(
-                    id,
+                    guard,
                     DiagnosticCode::TransitionGuardNonBoolean,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
         }

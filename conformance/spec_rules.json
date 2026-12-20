@@ -84,6 +84,21 @@
      "review": "`item :>> elements = (...)` in an `attribute :> intersectionsOf[1]`."
     }
    ]
+  },
+  {
+   "code": "transition_guard_non_boolean",
+   "rule_id": "sysml-2.0:8.3.18.8:validateTransitionFeatureMembershipGuardExpression",
+   "basis": "SysML 8.3.18.8 validateTransitionFeatureMembershipGuardExpression: the guard of a transition must be a Boolean expression. The Xpect test annotates `if \"test\"` with the expected error \"Must be a Boolean expression.\", but the pilot's batch validation does not report it.",
+   "fixture": "tests/snapshots/validation/spec_rules/s5_021.md",
+   "rewrite": "Write the guard as a condition, e.g. `if ready` with `attribute ready : Boolean;`.",
+   "occurrences": [
+    {
+     "suite": "xpect",
+     "file": "validation/invalid/TransitionUsage_invalid.sysml.xt",
+     "line": 61,
+     "review": "`if \"test\"`: the test's own XPECT annotation expects this error at this guard."
+    }
+   ]
   }
  ]
 }

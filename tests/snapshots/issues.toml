@@ -163,12 +163,6 @@ owner = "spec42-diagnostics"
 summary = "Mapping K2-030 (kerml-1.0:7.3.4.5:statement-k2-030): the violation is not reported. Rule: A feature can be redefined only once for a given featuring type."
 
 [[issue]]
-id = "spec-rule-k3-003"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K3-003 (kerml-1.0:7.4.4:statement-k3-003): the violation is not reported. Rule: If any type of a feature is a structure, all its types must be structures."
-
-[[issue]]
 id = "spec-rule-k3-005"
 kind = "diagnostic_not_implemented"
 owner = "spec42-diagnostics"
@@ -179,30 +173,6 @@ id = "spec-rule-k3-007"
 kind = "diagnostic_not_implemented"
 owner = "spec42-diagnostics"
 summary = "Mapping K3-007 (kerml-1.0:7.4.7.2:statement-k3-007): the violation is not reported. Rule: With several general behaviors, every parameter of each must be redefined."
-
-[[issue]]
-id = "spec-rule-k3-009"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K3-009 (kerml-1.0:7.4.8.4:statement-k3-009): the violation is not reported. Rule: A declared result parameter of a predicate must be Boolean with multiplicity 1..1."
-
-[[issue]]
-id = "spec-rule-k3-010"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K3-010 (kerml-1.0:7.4.8.4:statement-k3-010): the violation is not reported. Rule: The result expression of a predicate must be Boolean."
-
-[[issue]]
-id = "spec-rule-k3-011"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K3-011 (kerml-1.0:7.4.9.3:statement-k3-011): the violation is not reported. Rule: The body of a `collect` expression must have exactly one input parameter."
-
-[[issue]]
-id = "spec-rule-k3-012"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K3-012 (kerml-1.0:7.4.9.3:statement-k3-012): the violation is not reported. Rule: The body of a `select` expression must have one input parameter and a Boolean result."
 
 [[issue]]
 id = "spec-rule-k3-026"
@@ -229,46 +199,10 @@ owner = "spec42-diagnostics"
 summary = "Mapping S3-030 (sysml-2.0:7.8.1:statement-s3-030): the violation is not reported. Rule: Enumerated values bound to expressions must have distinct results: an error when two results can be evaluated statically and are equal."
 
 [[issue]]
-id = "spec-rule-s3-062"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S3-062 (sysml-2.0:7.10.2:statement-s3-062): the violation is not reported. Rule: An item usage may only be defined by item definitions (or KerML structures), not by a plain occurrence def."
-
-[[issue]]
-id = "spec-rule-s3-066"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S3-066 (sysml-2.0:7.11.2:statement-s3-066): the violation is not reported. Rule: A part usage may only be defined by item/part definitions (or structures), not by a plain occurrence def."
-
-[[issue]]
 id = "spec-rule-s4-071"
 kind = "diagnostic_not_implemented"
 owner = "spec42-diagnostics"
 summary = "Mapping S4-071 (sysml-2.0:7.17.2:statement-s4-071): the violation is not reported. Rule: Owned parameters of a specialized action definition must redefine, in order, the general parameters."
-
-[[issue]]
-id = "spec-rule-s5-021"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S5-021 (sysml-2.0:8.3.18.8:validateTransitionFeatureMembershipGuardExpression): the violation is reported, but not as error. Rule: A transition guard must be a Boolean expression with multiplicity 1..1."
-
-[[issue]]
-id = "spec-rule-s6-017"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S6-017 (sysml-2.0:7.20.2:statement-s6-017): the violation is not reported. Rule: The result expression of a constraint definition or usage must be Boolean."
-
-[[issue]]
-id = "spec-rule-s6-018"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S6-018 (sysml-2.0:8.4.16.1:statement-s6-018): the violation is not reported. Rule: The result parameter of a constraint definition must be Boolean (or a specialization)."
-
-[[issue]]
-id = "spec-rule-s7-004"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S7-004 (sysml-2.0:7.26.3:statement-s7-004): the violation is not reported. Rule: The subject of a viewpoint definition or usage must be a view."
 
 [[issue]]
 id = "spec-rule-s7-012"

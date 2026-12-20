@@ -511,13 +511,21 @@ impl<D> SemanticModel<D> {
         if !self.metaclass(declaration)?.conforms_to(ElementKind::Feature) {
             return Ok(None);
         }
+        // `Feature::type` drops a type another of its types specializes: a part that subsets a
+        // library `Occurrence` feature is typed by `Part`, not by `Part` and `Occurrence`.
         let authored = self.authored_types(declaration)?;
-        if authored.len() < 2 {
+        let types = self
+            .types
+            .feature_types(declaration)
+            .into_iter()
+            .filter(|target| authored.contains(target))
+            .collect::<Vec<_>>();
+        if types.len() < 2 {
             return Ok(None);
         }
         let mut structures = Vec::new();
         let mut others = Vec::new();
-        for target in authored {
+        for target in types {
             let kind = self.metaclass(target)?;
             if !kind.conforms_to(ElementKind::Classifier) {
                 return Ok(None);
@@ -775,7 +783,7 @@ impl<D> SemanticModel<D> {
             .ok_or(ResolutionError::InvalidStorage)
     }
 
-    fn quoted_names(&self, declarations: &[DeclarationId]) -> String {
+    pub(crate) fn quoted_names(&self, declarations: &[DeclarationId]) -> String {
         declarations
             .iter()
             .map(|declaration| format!("'{}'", self.display_name(*declaration)))
