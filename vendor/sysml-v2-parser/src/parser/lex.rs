@@ -1109,12 +1109,36 @@ pub(crate) fn recover_body_element<'a>(
 /// start one of the escape sequences KerML 8.2.2.3 (Table 4) allows: `\'`, `\"`, `\b`, `\f`,
 /// `\t`, `\n` and `\\`. A basic name has no escapes.
 pub(crate) fn has_invalid_name_escape(token: &[u8]) -> bool {
-    let Some(inner) = token
+    unrestricted_name_defect(token).is_some()
+}
+
+/// What makes an authored `UNRESTRICTED_NAME` token malformed, if anything (KerML 8.2.2.3, SysML
+/// 7.3.1): a backslash outside the allowed escapes, a literal non-printable character (tab,
+/// newline, backspace, ...), or no characters at all (`''`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum UnrestrictedNameDefect {
+    InvalidEscape,
+    NonPrintable,
+    Empty,
+}
+
+pub(crate) fn unrestricted_name_defect(token: &[u8]) -> Option<UnrestrictedNameDefect> {
+    let inner = token
         .strip_prefix(b"'")
-        .and_then(|rest| rest.strip_suffix(b"'"))
-    else {
-        return false;
-    };
+        .and_then(|rest| rest.strip_suffix(b"'"))?;
+    if inner.is_empty() {
+        return Some(UnrestrictedNameDefect::Empty);
+    }
+    if inner.iter().any(|byte| *byte < 0x20 || *byte == 0x7f) {
+        return Some(UnrestrictedNameDefect::NonPrintable);
+    }
+    if has_invalid_escape_sequence(inner) {
+        return Some(UnrestrictedNameDefect::InvalidEscape);
+    }
+    None
+}
+
+fn has_invalid_escape_sequence(inner: &[u8]) -> bool {
     let mut index = 0;
     while index < inner.len() {
         if inner[index] == b'\\' {

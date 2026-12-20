@@ -584,6 +584,44 @@ impl<D> SemanticModel<D> {
         self.collect_filtered_import_rules(document, diagnostics)?;
         self.collect_connection_end_rules(declared, diagnostics)?;
         self.collect_feature_rules(document, declared, diagnostics)?;
+        self.collect_comment_locales(document, diagnostics)?;
+        Ok(())
+    }
+
+    /// KerML 8.3.2.3.4 Comment::locale: "The format shall be a POSIX locale conformant to
+    /// ISO/IEC 15897, with the format [language[_territory][.codeset][@modifier]]."
+    fn collect_comment_locales(
+        &self,
+        document: DocumentIdx,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        for record in self.storage.documentation.iter() {
+            let Some(locale) = record.locale else {
+                continue;
+            };
+            let declaration = self
+                .storage
+                .declaration(record.element)
+                .ok_or(ResolutionError::InvalidStorage)?;
+            if declaration.document != document {
+                continue;
+            }
+            let text = self
+                .storage
+                .symbol(locale)
+                .ok_or(ResolutionError::InvalidStorage)?;
+            if is_posix_locale(text) {
+                continue;
+            }
+            diagnostics.push(self.declaration_message_diagnostic(
+                record.element,
+                DiagnosticCode::CommentLocaleNotPosix,
+                DiagnosticSeverity::Error,
+                Some(format!(
+                    "Locale \"{text}\" is not a POSIX locale of the form language[_territory][.codeset][@modifier], such as \"en_US\"."
+                )),
+            )?);
+        }
         Ok(())
     }
 
@@ -1394,4 +1432,37 @@ impl<D> SemanticModel<D> {
 fn is_metadata_feature(kind: DeclarationKind) -> bool {
     crate::model::element_kind::element_kind(kind)
         .conforms_to(sysml_contract::ElementKind::MetadataFeature)
+}
+
+/// Whether `text` has the POSIX locale form `language[_territory][.codeset][@modifier]`
+/// (ISO/IEC 15897), or is one of the portable names `C` and `POSIX`.
+fn is_posix_locale(text: &str) -> bool {
+    if matches!(text, "C" | "POSIX") {
+        return true;
+    }
+    let (rest, modifier) = match text.split_once('@') {
+        Some((rest, modifier)) => (rest, Some(modifier)),
+        None => (text, None),
+    };
+    let (rest, codeset) = match rest.split_once('.') {
+        Some((rest, codeset)) => (rest, Some(codeset)),
+        None => (rest, None),
+    };
+    let (language, territory) = match rest.split_once('_') {
+        Some((language, territory)) => (language, Some(territory)),
+        None => (rest, None),
+    };
+    let word = |part: &str| {
+        !part.is_empty()
+            && part
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'_'))
+    };
+    (2..=3).contains(&language.len())
+        && language.bytes().all(|byte| byte.is_ascii_alphabetic())
+        && territory.is_none_or(|territory| {
+            !territory.is_empty() && territory.bytes().all(|byte| byte.is_ascii_alphanumeric())
+        })
+        && codeset.is_none_or(word)
+        && modifier.is_none_or(word)
 }

@@ -67,16 +67,34 @@ pub(crate) fn collect_recovery_errors(source: &str, root: &RootNamespace) -> Vec
         }
         RecoveryContent::InvalidEscapeDeclarationName(name) => {
             let span = name.span();
-            let diagnostic = ParseError::new(
-                "an unrestricted name may only use the escapes \\', \\\", \\b, \\f, \\t, \\n and \\\\",
-            )
-            .with_location(span.offset, span.line, span.column)
-            .with_length(span.len)
-            .with_code("invalid_name_escape")
-            .with_severity(DiagnosticSeverity::Error)
-            .with_category(DiagnosticCategory::ParseError)
-            .with_suggestion("Remove the backslash or write a valid escape sequence.");
-            errors.push(match source.get(span.offset..span.offset + span.len) {
+            let authored = source.get(span.offset..span.offset + span.len);
+            let defect = authored
+                .and_then(|authored| super::lex::unrestricted_name_defect(authored.as_bytes()));
+            let (message, code, suggestion) = match defect {
+                Some(super::lex::UnrestrictedNameDefect::Empty) => (
+                    "an unrestricted name must contain at least one character",
+                    "empty_unrestricted_name",
+                    "Write a name between the quotes, or remove the quotes.",
+                ),
+                Some(super::lex::UnrestrictedNameDefect::NonPrintable) => (
+                    "an unrestricted name may not contain a tab, newline or other non-printable character",
+                    "non_printable_name_character",
+                    "Write the character as an escape (\\t, \\n, \\b, \\f) or remove it.",
+                ),
+                _ => (
+                    "an unrestricted name may only use the escapes \\', \\\", \\b, \\f, \\t, \\n and \\\\",
+                    "invalid_name_escape",
+                    "Remove the backslash or write a valid escape sequence.",
+                ),
+            };
+            let diagnostic = ParseError::new(message)
+                .with_location(span.offset, span.line, span.column)
+                .with_length(span.len)
+                .with_code(code)
+                .with_severity(DiagnosticSeverity::Error)
+                .with_category(DiagnosticCategory::ParseError)
+                .with_suggestion(suggestion);
+            errors.push(match authored {
                 Some(authored) => diagnostic.with_found(authored),
                 None => diagnostic,
             });

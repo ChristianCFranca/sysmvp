@@ -1254,6 +1254,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "comment_locale_not_posix",
+        severity: "error",
+        meaning: "A comment, documentation or textual representation declares a `locale` that is not a POSIX locale `language[_territory][.codeset][@modifier]` (KerML 8.3.2.3.4).",
+        typical_fix: "Write the locale as `en`, `en_US` or `en_US.UTF-8`.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "fork_node_outgoing_multiplicity",
         severity: "error",
         meaning: "An outgoing succession from a fork node authors a target end multiplicity other than 1..1 (SysML validateForkNodeOutgoingSuccessions).",

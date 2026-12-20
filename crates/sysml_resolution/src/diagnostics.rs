@@ -840,6 +840,9 @@ semantic_diagnostic_codes! {
     /// SysML 8.3.17 `validateForkNodeIncomingSuccessions`.
     ForkNodeMultipleIncoming => "fork_node_multiple_incoming",
         "A fork node may have at most one incoming succession.";
+    /// KerML 8.3.2.3.4: a comment's locale is a POSIX locale.
+    CommentLocaleNotPosix => "comment_locale_not_posix",
+        "A comment or documentation locale must be a POSIX locale such as \"en_US\".";
     /// SysML 8.3.17 `validateForkNodeOutgoingSuccessions`.
     ForkNodeOutgoingMultiplicity => "fork_node_outgoing_multiplicity",
         "An outgoing succession from a fork node must have a target multiplicity of 1..1.";
