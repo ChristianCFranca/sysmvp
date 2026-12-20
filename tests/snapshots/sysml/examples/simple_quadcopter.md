@@ -464,6 +464,12 @@ package SimpleQuadcopter {
       )
       (diagnostic
         (severity error)
+        (code "attribute_feature_composite")
+        (source "semantic")
+        (range (start 50 12) (end 50 56))
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 50 21) (end 50 29))
@@ -815,6 +821,12 @@ package SimpleQuadcopter {
         (code "unresolved_reference")
         (source "semantic")
         (range (start 155 25) (end 155 40))
+      )
+      (diagnostic
+        (severity error)
+        (code "attribute_feature_composite")
+        (source "semantic")
+        (range (start 156 16) (end 156 65))
       )
       (diagnostic
         (severity error)

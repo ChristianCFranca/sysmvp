@@ -52,6 +52,12 @@ package 'Messaging Example' {
   (document "memory://snapshot/21_messaging_with_ports.md"
     (diagnostics
       (diagnostic
+        (severity error)
+        (code "attribute_feature_composite")
+        (source "semantic")
+        (range (start 6 2) (end 6 25))
+      )
+      (diagnostic
         (severity information)
         (code "untyped_part_usage")
         (source "semantic")

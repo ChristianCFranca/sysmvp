@@ -413,6 +413,12 @@ package CarWithShapeAndCSG {
       )
       (diagnostic
         (severity error)
+        (code "attribute_feature_composite")
+        (source "semantic")
+        (range (start 84 3) (end 84 62))
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 84 12) (end 84 20))

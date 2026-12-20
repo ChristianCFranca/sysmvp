@@ -70,6 +70,42 @@ impl<D> SemanticModel<D> {
                 DiagnosticSeverity::Error,
             )?);
         }
+        // SysML 8.3.7.2 `validateAttributeDefinitionFeatures`, 8.3.7.3
+        // `validateAttributeUsageFeatures` (also enumerations), SysML 7.6.3 and 7.7: the features
+        // of an attribute are not composite. Part, item and occurrence usages are judged.
+        // Behavioral members (assert constraints, calculations) are not: the standard library's
+        // attribute definitions own them, pending the OMG's KERML-4 resolution.
+        let in_attribute = owner.is_some_and(|owner| {
+            self.metaclass_conforms(owner, ElementKind::AttributeDefinition)
+                || self.metaclass_conforms(owner, ElementKind::AttributeUsage)
+        });
+        let referential = self.storage.declaration_facts(id).is_some_and(|facts| {
+            facts.modifiers.reference
+                || facts.modifiers.end
+                || facts.direction.is_some()
+                || facts.positional_end.is_some()
+                // A portion owned by an attribute has its own error (validateOccurrenceUsage
+                // PortionKind); reporting it twice names one mistake twice.
+                || facts.portion_kind.is_some()
+        });
+        if in_attribute
+            && !referential
+            && matches!(
+                self.declaration_family(id),
+                Some((
+                    crate::model::metaclass::Family::Part
+                        | crate::model::metaclass::Family::Item
+                        | crate::model::metaclass::Family::Occurrence,
+                    crate::model::metaclass::Role::Usage
+                ))
+            )
+        {
+            diagnostics.push(self.declaration_diagnostic(
+                id,
+                DiagnosticCode::AttributeFeatureComposite,
+                DiagnosticSeverity::Error,
+            )?);
+        }
         match self.effective_membership_role(id) {
             // SysML 8.3.24.2 `validateRequirementVerificationMembershipOwningType`: the owning
             // type is a RequirementUsage owned through an ObjectiveMembership by a verification

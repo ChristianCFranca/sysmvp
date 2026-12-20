@@ -44,6 +44,12 @@ package 'Messaging Example' {
 (fixture-diagnostics
   (document "memory://snapshot/21_messaging_example.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "attribute_feature_composite")
+        (source "semantic")
+        (range (start 6 2) (end 6 25))
+      )
     )
   )
 )
