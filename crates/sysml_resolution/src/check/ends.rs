@@ -103,7 +103,11 @@ impl<D> SemanticModel<D> {
                 | DeclarationKind::AllocationDefinition
                     if !self.contains_recovery(id)? =>
                 {
-                    self.collect_connection_definition_end_types(id, declaration.kind, diagnostics)?;
+                    self.collect_connection_definition_end_types(
+                        id,
+                        declaration.kind,
+                        diagnostics,
+                    )?;
                 }
                 DeclarationKind::KermlConnector | DeclarationKind::KermlBinding
                     if !self.contains_recovery(id)? =>
