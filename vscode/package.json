@@ -7,7 +7,7 @@
     "color": "#0D0C1A",
     "theme": "dark"
   },
-  "description": "SysML v2 and KerML editor that checks your model as you type, agreeing with the OMG pilot implementation, and draws the views it declares. Free, open source and local.",
+  "description": "SysML v2 and KerML editor that checks your model against the specification as you type, and draws the views it declares. Free, open source and local.",
   "version": "0.65.1",
   "license": "MIT",
   "keywords": [

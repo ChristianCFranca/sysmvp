@@ -63,3 +63,21 @@ pinned Systems Library and the Pilot implementation agree on the concrete elemen
 
 Refresh derives only these exact rule-scoped corrections; runtime consumers use the corrected
 typed contract and never try alternate spellings.
+
+## Normative statements
+
+`normative_statements.toml` is the authored companion of the manifest. The specifications also
+state validation rules outside OCL: "must"/"shall" sentences in the clause text and restrictions in
+the textual grammar. They have no XMI identity, so refresh cannot extract them. Each one was read in
+the same pinned PDFs and is recorded with its printed page and verbatim quotation.
+
+A statement's identity is `<spec>-<version>:<clause>:statement-<mapping id>`, for example
+`sysml-2.0:7.21.4:statement-b1-034`. The clause is the numbered heading that holds the quotation and
+is declared only in the rule ID. Entries are sorted by `rule_id`; the loader rejects a malformed or
+duplicate ID, an unpinned specification, or an entry without heading, page or quotation.
+
+Snapshot reporting audits statements like manifest rules: each needs one primary validation fixture
+(`tests/snapshots/validation/spec_rules/`) with a conforming and a violating source and an authored
+`EXPECTED DIAGNOSTICS`, and its `rule_family` is `validate`. Where the OMG pilot implementation
+does not check a rule, the decision taken from the specification text is recorded in
+[`docs/spec-interpretations.md`](../docs/spec-interpretations.md).

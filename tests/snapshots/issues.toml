@@ -125,3 +125,357 @@ id = "semantic-multiplicity-bound-feature-reference-value"
 kind = "semantic_not_implemented"
 owner = "spec42-semantic"
 summary = "validateMultiplicityRangeBoundResultTypes (KerML 8.3.4.11.2) needs a bound's model-level value, and a bound is only a literal or a feature reference (MultiplicityExpressionMember), so a negative bound can only arrive through a feature whose value is negative (`feature n : Integer = -1; classifier C[n];`); the Pilot reports that bound, but bound evaluation does not yet follow a feature reference to its value, so multiplicity_bound_invalid is not reported for it"
+
+[[issue]]
+id = "spec-rule-a1-014"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping A1-014 (kerml-1.0:7.4.6.1:statement-a1-014): the violation is not reported. Rule: A binding may not connect a feature typed by data types with one typed by classes."
+
+[[issue]]
+id = "spec-rule-a1-018"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping A1-018 (kerml-1.0:7.4.6.2:statement-a1-018): the violation is reported, but not as error. Rule: When `connect` names the association ends, each end name must appear exactly once."
+
+[[issue]]
+id = "spec-rule-a1-019"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping A1-019 (kerml-1.0:7.4.6.2:statement-a1-019): the violation is not reported. Rule: Named ends in `connect` must follow the order the association declares them."
+
+[[issue]]
+id = "spec-rule-a3-008"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping A3-008 (sysml-2.0:7.16.1:statement-a3-008): the violation is not reported. Rule: The usages a flow connects (its ends, what precedes the last dot) must be occurrences."
+
+[[issue]]
+id = "spec-rule-b1-034"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping B1-034 (sysml-2.0:7.21.4:statement-b1-034): the violation is not reported. Rule: `satisfy r;` without `by` is allowed only inside a definition or usage; at package level it is an error."
+
+[[issue]]
+id = "spec-rule-b1-041"
+kind = "parser_gap"
+owner = "sysml-v2-parser"
+summary = "Mapping B1-041 (sysml-2.0:8.2.2.21.1:statement-b1-041): the parser accepts the violating source; a semantic check (requirement_constraint_invalid_owner) rejects it on the same line, so editors still show the error."
+
+[[issue]]
+id = "spec-rule-k1-004"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K1-004 (kerml-1.0:7.2.2.2:statement-k1-004): the violation is not reported. Rule: A name may not contain a literal non-printable character (tab, newline, backspace)."
+
+[[issue]]
+id = "spec-rule-k1-021"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K1-021 (kerml-1.0:8.3.2.3.4:statement-k1-021): the violation is not reported. Rule: A comment `locale` must follow the POSIX format `language[_territory][.codeset][@modifier]`."
+
+[[issue]]
+id = "spec-rule-k1-031"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K1-031 (kerml-1.0:8.3.2.4.5:validateNamespaceDistinguishibility): the violation is reported, but not as error. Rule: Two members of a namespace may not share a name or short name when their metaclasses conform."
+
+[[issue]]
+id = "spec-rule-k1-032"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K1-032 (kerml-1.0:7.2.5.2:statement-k1-032): the violation is not reported. Rule: An alias may not reuse the name of another member."
+
+[[issue]]
+id = "spec-rule-k1-033"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K1-033 (kerml-1.0:7.2.5.2:statement-k1-033): the violation is reported, but not as error. Rule: A short name may not reuse another member's name or short name."
+
+[[issue]]
+id = "spec-rule-k2-002"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K2-002 (kerml-1.0:7.3.2.1:statement-k2-002): the violation is not reported. Rule: Members inherited from different supertypes must have distinct names, also from owned members."
+
+[[issue]]
+id = "spec-rule-k2-028"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K2-028 (kerml-1.0:7.3.4.4:statement-k2-028): the violation is not reported. Rule: If the subsetted feature is ordered, the subsetting feature must be ordered too."
+
+[[issue]]
+id = "spec-rule-k2-030"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K2-030 (kerml-1.0:7.3.4.5:statement-k2-030): the violation is not reported. Rule: A feature can be redefined only once for a given featuring type."
+
+[[issue]]
+id = "spec-rule-k3-003"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K3-003 (kerml-1.0:7.4.4:statement-k3-003): the violation is not reported. Rule: If any type of a feature is a structure, all its types must be structures."
+
+[[issue]]
+id = "spec-rule-k3-005"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K3-005 (kerml-1.0:7.4.7.2:statement-k3-005): the violation is not reported. Rule: Each owned parameter of a specialized behavior must redefine, in order, the parameter at the same position of the general one."
+
+[[issue]]
+id = "spec-rule-k3-007"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K3-007 (kerml-1.0:7.4.7.2:statement-k3-007): the violation is not reported. Rule: With several general behaviors, every parameter of each must be redefined."
+
+[[issue]]
+id = "spec-rule-k3-009"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K3-009 (kerml-1.0:7.4.8.4:statement-k3-009): the violation is not reported. Rule: A declared result parameter of a predicate must be Boolean with multiplicity 1..1."
+
+[[issue]]
+id = "spec-rule-k3-010"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K3-010 (kerml-1.0:7.4.8.4:statement-k3-010): the violation is not reported. Rule: The result expression of a predicate must be Boolean."
+
+[[issue]]
+id = "spec-rule-k3-011"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K3-011 (kerml-1.0:7.4.9.3:statement-k3-011): the violation is not reported. Rule: The body of a `collect` expression must have exactly one input parameter."
+
+[[issue]]
+id = "spec-rule-k3-012"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping K3-012 (kerml-1.0:7.4.9.3:statement-k3-012): the violation is not reported. Rule: The body of a `select` expression must have one input parameter and a Boolean result."
+
+[[issue]]
+id = "spec-rule-k3-026"
+kind = "parser_gap"
+owner = "sysml-v2-parser"
+summary = "Mapping K3-026 (kerml-1.0:8.2.5.12:statement-k3-026): the parser accepts the violating source; a semantic check (metadata_body_feature_invalid) rejects it on the same line, so editors still show the error."
+
+[[issue]]
+id = "spec-rule-s1-004"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S1-004 (sysml-2.0:7.3.1:statement-s1-004): the violation is not reported. Rule: Same lexical rule, quoted SysML name with a literal tab."
+
+[[issue]]
+id = "spec-rule-s1-005"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S1-005 (sysml-2.0:7.3.1:statement-s1-005): the violation is not reported. Rule: A quoted name may not be empty (`''`)."
+
+[[issue]]
+id = "spec-rule-s2-005"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S2-005 (sysml-2.0:7.6.1:statement-s2-005): the violation is not reported. Rule: The lower bound of a multiplicity must be finite (`*` is not allowed)."
+
+[[issue]]
+id = "spec-rule-s2-006"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S2-006 (sysml-2.0:7.6.1:statement-s2-006): the violation is not reported. Rule: A definition inheriting same-named features from two definitions, without redefining them, is invalid."
+
+[[issue]]
+id = "spec-rule-s2-011"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S2-011 (sysml-2.0:7.6.3:statement-s2-011): the violation is not reported. Rule: A composite usage must be featured by an occurrence; a composite `part` in an `attribute def` is invalid."
+
+[[issue]]
+id = "spec-rule-s2-018"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S2-018 (sysml-2.0:8.3.6.2:statement-s2-018): the violation is not reported. Rule: A variation definition or usage may own only variant usages: a nested definition or an alias inside it is an error. Annotations (doc, comment, metadata) remain allowed."
+
+[[issue]]
+id = "spec-rule-s3-001"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S3-001 (sysml-2.0:8.3.7.2:validateAttributeDefinitionFeatures): the violation is not reported. Rule: All features of an attribute definition must be non-composite."
+
+[[issue]]
+id = "spec-rule-s3-002"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S3-002 (sysml-2.0:8.3.7.3:validateAttributeUsageFeatures): the violation is not reported. Rule: All features of an attribute usage must be non-composite."
+
+[[issue]]
+id = "spec-rule-s3-004"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S3-004 (sysml-2.0:7.7.1:statement-s3-004): the violation is not reported. Rule: Nested features of an attribute usage must be referential."
+
+[[issue]]
+id = "spec-rule-s3-005"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S3-005 (sysml-2.0:7.7.2:statement-s3-005): the violation is not reported. Rule: Every usage in the body of an attribute definition shall be referential."
+
+[[issue]]
+id = "spec-rule-s3-028"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S3-028 (sysml-2.0:7.8.2:statement-s3-028): the violation is not reported. Rule: Nested usages of an enumeration usage must be referential."
+
+[[issue]]
+id = "spec-rule-s3-030"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S3-030 (sysml-2.0:7.8.1:statement-s3-030): the violation is not reported. Rule: Enumerated values bound to expressions must have distinct results: an error when two results can be evaluated statically and are equal."
+
+[[issue]]
+id = "spec-rule-s3-062"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S3-062 (sysml-2.0:7.10.2:statement-s3-062): the violation is not reported. Rule: An item usage may only be defined by item definitions (or KerML structures), not by a plain occurrence def."
+
+[[issue]]
+id = "spec-rule-s3-066"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S3-066 (sysml-2.0:7.11.2:statement-s3-066): the violation is not reported. Rule: A part usage may only be defined by item/part definitions (or structures), not by a plain occurrence def."
+
+[[issue]]
+id = "spec-rule-s3-067"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S3-067 (sysml-2.0:8.3.11.3:statement-s3-067): the violation is not reported. Rule: At least one definition of a part usage must be a part definition."
+
+[[issue]]
+id = "spec-rule-s4-020"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-020 (sysml-2.0:8.3.17.6:validateControlNodeIncomingSuccessions): the violation is reported, but not as error. Rule: Every succession into a control node must have target multiplicity 1..1."
+
+[[issue]]
+id = "spec-rule-s4-022"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-022 (sysml-2.0:8.3.17.6:validateControlNodeOutgoingSuccessions): the violation is reported, but not as error. Rule: Every succession out of a control node must have source multiplicity 1..1."
+
+[[issue]]
+id = "spec-rule-s4-026"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-026 (sysml-2.0:8.3.17.7:validateDecisionNodeIncomingSuccessions): the violation is reported, but not as error. Rule: A decision node has at most one incoming succession."
+
+[[issue]]
+id = "spec-rule-s4-027"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-027 (sysml-2.0:8.3.17.7:validateDecisionNodeOutgoingSuccessions): the violation is reported, but not as error. Rule: Every succession out of a decision node must have target multiplicity 0..1."
+
+[[issue]]
+id = "spec-rule-s4-029"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-029 (sysml-2.0:8.3.17.8:validateForkNodeIncomingSuccessions): the violation is reported, but not as error. Rule: A fork node has at most one incoming succession."
+
+[[issue]]
+id = "spec-rule-s4-039"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-039 (sysml-2.0:8.3.17.11:validateJoinNodeOutgoingSuccessions): the violation is reported, but not as error. Rule: A join node has at most one outgoing succession."
+
+[[issue]]
+id = "spec-rule-s4-042"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-042 (sysml-2.0:8.3.17.13:validateMergeNodeIncomingSuccessions): the violation is reported, but not as error. Rule: Every succession into a merge node must have source multiplicity 0..1."
+
+[[issue]]
+id = "spec-rule-s4-043"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-043 (sysml-2.0:8.3.17.13:validateMergeNodeOutgoingSuccessions): the violation is reported, but not as error. Rule: A merge node has at most one outgoing succession."
+
+[[issue]]
+id = "spec-rule-s4-057"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-057 (sysml-2.0:8.4.13.4:statement-s4-057): the violation is not reported. Rule: Every succession into a join node must have source multiplicity 1..1."
+
+[[issue]]
+id = "spec-rule-s4-058"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-058 (sysml-2.0:8.4.13.4:statement-s4-058): the violation is not reported. Rule: Every succession out of a fork node must have target multiplicity 1..1."
+
+[[issue]]
+id = "spec-rule-s4-071"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-071 (sysml-2.0:7.17.2:statement-s4-071): the violation is not reported. Rule: Owned parameters of a specialized action definition must redefine, in order, the general parameters."
+
+[[issue]]
+id = "spec-rule-s4-074"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-074 (sysml-2.0:7.17.5:statement-s4-074): the violation is reported, but not as error. Rule: The source of a succession must be an occurrence usage (not, e.g., an attribute)."
+
+[[issue]]
+id = "spec-rule-s4-095"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S4-095 (sysml-2.0:7.17.3:statement-s4-095): the violation is not reported. Rule: A control node body may contain only annotating elements."
+
+[[issue]]
+id = "spec-rule-s5-021"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S5-021 (sysml-2.0:8.3.18.8:validateTransitionFeatureMembershipGuardExpression): the violation is reported, but not as error. Rule: A transition guard must be a Boolean expression with multiplicity 1..1."
+
+[[issue]]
+id = "spec-rule-s6-017"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S6-017 (sysml-2.0:7.20.2:statement-s6-017): the violation is not reported. Rule: The result expression of a constraint definition or usage must be Boolean."
+
+[[issue]]
+id = "spec-rule-s6-018"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S6-018 (sysml-2.0:8.4.16.1:statement-s6-018): the violation is not reported. Rule: The result parameter of a constraint definition must be Boolean (or a specialization)."
+
+[[issue]]
+id = "spec-rule-s7-004"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S7-004 (sysml-2.0:7.26.3:statement-s7-004): the violation is not reported. Rule: The subject of a viewpoint definition or usage must be a view."
+
+[[issue]]
+id = "spec-rule-s7-012"
+kind = "parser_gap"
+owner = "sysml-v2-parser"
+summary = "Mapping S7-012 (sysml-2.0:8.3.26.10:validateViewRenderingMembershipOwningType): the parser accepts the violating source; a semantic check (redefinition_featuring_type_incompatible) rejects it on the same line, so editors still show the error."
+
+[[issue]]
+id = "spec-rule-s7-013"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S7-013 (sysml-2.0:8.3.26.10:statement-s7-013): the violation is reported, but not as error. Rule: `render x;` must reference a rendering usage; referencing anything else is an error."
+
+[[issue]]
+id = "spec-rule-s7-031"
+kind = "diagnostic_not_implemented"
+owner = "spec42-diagnostics"
+summary = "Mapping S7-031 (sysml-2.0:7.27.1:statement-s7-031): the violation is not reported. Rule: A metadata usage must bind every required feature of its definition (lower multiplicity >= 1 and no default value); leaving one unbound is an error."
+
+[[issue]]
+id = "spec-rule-s7-033"
+kind = "parser_gap"
+owner = "sysml-v2-parser"
+summary = "Mapping S7-033 (sysml-2.0:8.2.2.27:statement-s7-033): the parser accepts the violating source; a semantic check (metadata_body_feature_invalid) rejects it on the same line, so editors still show the error."
+
+[[issue]]
+id = "spec-rule-s7-042"
+kind = "parser_gap"
+owner = "sysml-v2-parser"
+summary = "Mapping S7-042 (sysml-2.0:8.2.2.27:statement-s7-042): the parser accepts a body after prefix metadata (`#MD { ... }`), which the grammar does not allow; it is reported only as an unsupported package member warning. Rule: A `#Name` prefix keyword carries only the typing; a body is a syntax error."

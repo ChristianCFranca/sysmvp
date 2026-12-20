@@ -1,8 +1,8 @@
 # SysMVP – SysML v2 modeling for VS Code
 
 Write [SysML v2](https://www.omg.org/sysml/sysmlv2/) and KerML models as text. SysMVP checks them
-as you type, with the rules and severity of the OMG pilot implementation, and draws the views the
-model declares. Free, open source, and nothing leaves your machine.
+as you type against the SysML 2.0 and KerML 1.0 specifications, and draws the views the model
+declares. Free, open source, and nothing leaves your machine.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/validation-light.png" alt="A pump station model with seven errors underlined and listed in the Problems panel" width="880" />
@@ -12,12 +12,14 @@ model declares. Free, open source, and nothing leaves your machine.
 
 - **Every file, every keystroke.** Syntax and semantic errors for the whole workspace, with the
   SysML standard library (2026-04) loaded.
-- **The pilot's rules, at the pilot's severity.** A name that does not resolve, a part typed by an
-  attribute def, an interface end that is not a port, a subject out of position: errors, as in
-  the pilot. About 190 diagnostic rules, each with its meaning and a typical fix.
-- **Few false alarms.** Of 254 errors the pilot reports in its validation tests, SysMVP reports
-  249 as errors on the same line; on 255 valid models of the pilot's corpus it gives one false
-  error.
+- **Rules traced to the specification.** A name that does not resolve, a part typed by an
+  attribute def, an interface end that is not a port, a subject out of position. 856 rules were
+  mapped from the two specifications, each with its clause and page, and 367 have a test with a
+  model that follows the rule and one that breaks it. About 190 diagnostic rules, each with its
+  meaning and a typical fix.
+- **Few false alarms.** The OMG pilot implementation is the second opinion. Of 254 errors the
+  pilot reports in its validation tests, SysMVP reports 249 as errors on the same line; on 255
+  valid models of the pilot's corpus it gives one false error.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/conformance-light.png" alt="SysMVP against five other free SysML v2 tools, with the OMG pilot as the judge: 249 of 254 pilot errors reported as errors, 94 of 96 new mutants, a false error in 2 of 422 valid files" width="760" />

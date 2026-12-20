@@ -480,6 +480,14 @@ rule_id=kerml-1.0:8.3.3.3.8:validateRedefinitionEndConformance
 ```
 
 For SysML rules, use the corresponding OMG SysML 2.0 Language specification identifier and URL.
+A rule stated in prose or in the textual grammar has no manifest entry; register it in
+`specifications/normative_statements.toml` and use its `statement-` rule ID (see
+`specifications/README.md`). The fixtures under `validation/spec_rules/` follow that pattern, one
+per mapped rule.
+
+When the parser accepts source that the grammar rejects, declare `source_expectation=malformed` and
+block the fixture with a `parser_gap` issue: the blocker makes the missing `malformed_syntax`
+diagnostic an expected gap rather than a source-intent contradiction.
 Keep `description` as a concise statement of the rule; it is not a substitute for the normative
 reference. When a rule is not yet satisfied, use `blocked_by` with a typed registry issue naming
 the missing capability or parser gap rather than merely saying that the test fails.

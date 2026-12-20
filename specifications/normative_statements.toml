@@ -1,0 +1,1925 @@
+# Normative statements that are not OCL constraints: "must"/"shall" sentences and textual-
+# grammar rules from the pinned SysML 2.0 (formal/26-03-02) and KerML 1.0 (formal/26-03-01)
+# PDFs. Authored, not generated: each entry was read in the PDF, and each has one primary
+# validation fixture under tests/snapshots/validation/spec_rules/. Decisions on rules the OMG
+# pilot does not check are recorded in docs/spec-interpretations.md. Sorted by rule_id.
+
+schema_version = 1
+
+[[statement]]
+rule_id = "kerml-1.0:7.2.2.2:statement-k1-001"
+kind = "grammar"
+heading = "Elements"
+page = 16
+quote = "The initial character of a basic name must be a lowercase letter, an uppercase letter or an underscore."
+
+[[statement]]
+rule_id = "kerml-1.0:7.2.2.2:statement-k1-002"
+kind = "grammar"
+heading = "Elements"
+page = 16
+quote = "However, a reserved keyword may not be used as a name, even though it has the form of a basic name (see 8.2.2.6 for the list of reserved words)."
+
+[[statement]]
+rule_id = "kerml-1.0:7.2.2.2:statement-k1-004"
+kind = "prose"
+heading = "Elements"
+page = 16
+quote = "The characters within the single quotes may not include non-printable characters (including backspace, tab and newline)."
+
+[[statement]]
+rule_id = "kerml-1.0:7.2.2.2:statement-k1-005"
+kind = "prose"
+heading = "Elements"
+page = 17
+quote = "In addition, the single quote character or the backslash character may only be included within the name by using an escape sequence."
+
+[[statement]]
+rule_id = "kerml-1.0:7.2.4.3:statement-k1-023"
+kind = "grammar"
+heading = "Textual Representations"
+page = 20
+quote = "A textual representation declaration must also specify the language used for the textual body as a literal string (see 8.2.2.5 ) following the keyword language."
+
+[[statement]]
+rule_id = "kerml-1.0:7.2.5.2:statement-k1-032"
+kind = "prose"
+heading = "Namespace Declaration"
+page = 23
+quote = "the set of names provided for any one member of a namespace must be disjoint from the set of names provided for any other member of the namespace."
+
+[[statement]]
+rule_id = "kerml-1.0:7.2.5.2:statement-k1-033"
+kind = "prose"
+heading = "Namespace Declaration"
+page = 23
+quote = "(short names) the set of names provided for any one member of a namespace must be disjoint from the set of names provided for any other member of the namespace."
+
+[[statement]]
+rule_id = "kerml-1.0:7.2.5.2:statement-k1-035"
+kind = "prose"
+heading = "Namespace Declaration"
+page = 22
+quote = "If the membership is private, then it is not visible. For namespaces other than types, protected visibility is equivalent to private."
+
+[[statement]]
+rule_id = "kerml-1.0:7.2.5.4:statement-k1-039"
+kind = "prose"
+heading = "Imports"
+page = 24
+quote = "The visibility of an import is always shown explicitly by placing the keyword private, protected, or public before the import declaration."
+
+[[statement]]
+rule_id = "kerml-1.0:7.2.5.4:statement-k2-001"
+kind = "prose"
+heading = "Imports"
+page = 25
+quote = "However, an import owned by a root namespace is required to be private, so none of the imported memberships become globally visible outside of the root namespace. (This rule disallows the \"re-export\" of the same element from multiple different root namespaces, which would cause ambiguity that could complicate the resolution of unqualified, globally-visible names.)"
+
+[[statement]]
+rule_id = "kerml-1.0:7.3.2.1:statement-k2-002"
+kind = "prose"
+heading = "Types Overview"
+page = 26
+quote = "The member names of all inherited memberships must be distinct from each other and from the member names of all owned memberships."
+
+[[statement]]
+rule_id = "kerml-1.0:7.3.3.2:statement-k2-015"
+kind = "prose"
+heading = "Classifier Declaration"
+page = 31
+quote = "However, any general types referenced in a specializes list must be Classifiers, and the specializations defined are specifically subclassifications (see 7.3.3.3 )."
+
+[[statement]]
+rule_id = "kerml-1.0:7.3.4.2:statement-k2-021"
+kind = "grammar"
+heading = "Feature Declaration"
+page = 34
+quote = "var or const – Specifies that the feature is variable or constant (specifying both is not allowed)."
+
+[[statement]]
+rule_id = "kerml-1.0:7.3.4.2:statement-k2-022"
+kind = "grammar"
+heading = "Feature Declaration"
+page = 34
+quote = "If present, these are always specified in the following order, before the keyword feature: 1. in, out, inout ... 2. derived 3. abstract 4. composite or portion 5. var or const"
+
+[[statement]]
+rule_id = "kerml-1.0:7.3.4.4:statement-k2-028"
+kind = "prose"
+heading = "Subsetting"
+page = 36
+quote = "If a subsetted feature is ordered, then the subsetting feature must also be ordered."
+
+[[statement]]
+rule_id = "kerml-1.0:7.3.4.5:statement-k2-030"
+kind = "prose"
+heading = "Redefinition"
+page = 36
+quote = "A feature can only be redefined once for any featuring type."
+
+[[statement]]
+rule_id = "kerml-1.0:7.3.4.5:statement-k2-031"
+kind = "prose"
+heading = "Redefinition"
+page = 36
+quote = "In addition, the multiplicity of a redefining feature must only allow cardinalities that are consistent with the multiplicity of the redefined feature (e.g., it cannot have a multiplicity lower bound that is less than that of the redefined feature)."
+
+[[statement]]
+rule_id = "kerml-1.0:7.3.4.5:statement-k2-032"
+kind = "prose"
+heading = "Redefinition"
+page = 37
+quote = "If a redefining feature is declared as an owned feature of a type (see 7.3.2.6 ), then each of the redefined features of its owned redefinitions must be features that would otherwise be inherited from supertypes of its owning type."
+
+[[statement]]
+rule_id = "kerml-1.0:7.3.4.6:statement-k2-033"
+kind = "prose"
+heading = "Feature Chaining"
+page = 38
+quote = "Each qualified name in a feature chain must resolve to a feature."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.11:statement-k3-017"
+kind = "prose"
+heading = "Feature Values"
+page = 66
+quote = "A feature can have at most one feature value relationship."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.12:statement-k3-018"
+kind = "prose"
+heading = "Multiplicities"
+page = 68
+quote = "A type can have at most one multiplicity, whether this is given in the declaration or the body of the type."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.3:statement-k3-002"
+kind = "prose"
+heading = "Classes"
+page = 41
+quote = "A constant feature may subset any constant, variable or non-variable feature, but any subsetting feature of a constant feature must also be constant."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.4:statement-k3-003"
+kind = "prose"
+heading = "Structures"
+page = 42
+quote = "If any of the types of a feature are structures, then all of them must be."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.6.1:statement-a1-014"
+kind = "prose"
+heading = "Connectors Overview"
+page = 47
+quote = "Since the interpretations of data types are disjoint from those of classes, this means that a feature typed by data types can only be bound to another feature typed by data types."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.6.2:statement-a1-018"
+kind = "prose"
+heading = "Connector Declaration"
+page = 48
+quote = "In this case, the name of each association end must appear exactly once in the list of connector end declarations."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.6.2:statement-a1-019"
+kind = "prose"
+heading = "Connector Declaration"
+page = 49
+quote = "However, since the connector ends are always declared in order from source to target in this notation, the association end names given must match those from the type in the order they are declared for that type."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.7.2:statement-k3-005"
+kind = "prose"
+heading = "Behavior Declaration"
+page = 52
+quote = "If a behavior has owned subclassifications whose superclassifiers are behaviors, then each of the owned parameters of the subclassifier behavior must, in order, redefine the parameter at the same position of each of the superclassifier behaviors."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.7.2:statement-k3-006"
+kind = "prose"
+heading = "Behavior Declaration"
+page = 52
+quote = "The redefining parameters shall have the same direction as the redefined parameters."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.7.2:statement-k3-007"
+kind = "prose"
+heading = "Behavior Declaration"
+page = 52
+quote = "If there is more than one superclassifier behavior, then every parameter from every superclassifier must be redefined by an owned parameter of the subclassifier."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.8.4:statement-k3-009"
+kind = "prose"
+heading = "Predicate Declaration"
+page = 56
+quote = "However, if a result parameter is declared, then it must have type Boolean from the ScalarValues library model (see 9.3.2 ) and multiplicity 1..1 (see 7.4.12 )."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.8.4:statement-k3-010"
+kind = "prose"
+heading = "Predicate Declaration"
+page = 56
+quote = "If a result expression is included, then it must have a Boolean result."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.9.3:statement-k3-011"
+kind = "prose"
+heading = "Primary Expressions"
+page = 60
+quote = "The expression body must have a single input parameter."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.9.3:statement-k3-012"
+kind = "prose"
+heading = "Primary Expressions"
+page = 61
+quote = "The expression body must have a single input parameter and a Boolean result."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.9.3:statement-k3-014"
+kind = "grammar"
+heading = "Primary Expressions"
+page = 60
+quote = "Note that parentheses are required around the second operand."
+
+[[statement]]
+rule_id = "kerml-1.0:7.4.9.4:statement-k3-013"
+kind = "grammar"
+heading = "Base Expressions"
+page = 62
+quote = "Note that, if the named argument notation is used, it must be used for all arguments."
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.2.3:statement-k1-006"
+kind = "grammar"
+heading = "Names"
+page = 76
+quote = "Table 4 shows the meaning of the allowed escape sequences (\\' \\\" \\b \\f \\t \\n \\\\)."
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.2.4:statement-k1-007"
+kind = "grammar"
+heading = "Numeric Values"
+page = 77
+quote = "EXPONENTIAL_VALUE = DECIMAL_VALUE ('e' | 'E') ('+' | '-')? DECIMAL_VALUE"
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.2.5:statement-k1-008"
+kind = "grammar"
+heading = "String Value"
+page = 77
+quote = "STRING_VALUE = '\"' ( STRING_CHARACTER | ESCAPE_SEQUENCE )* '\"'; STRING_CHARACTER = any printable character other than backslash or '\"'"
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.2.6:statement-k1-003"
+kind = "grammar"
+heading = "Reserved Words"
+page = 77
+quote = "A reserved keyword is a token that has the lexical structure of a basic name but cannot actually be used as a basic name."
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.3.2:statement-k1-013"
+kind = "grammar"
+heading = "Dependencies Concrete Syntax"
+page = 79
+quote = "Dependency = 'dependency' ( Identification? 'from' )? client += [QualifiedName] ( ',' client += [QualifiedName] )* 'to' supplier += [QualifiedName] ..."
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.3.3.2:statement-k1-020"
+kind = "grammar"
+heading = "Comments and Documentation"
+page = 79
+quote = "Comment = ( 'comment' Identification ( 'about' ... )? )? ( 'locale' locale = STRING_VALUE )? body = REGULAR_COMMENT"
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.3.4.1:statement-k1-030"
+kind = "grammar"
+heading = "Namespaces"
+page = 81
+quote = "AliasMember : Membership = MemberPrefix 'alias' ( '<' memberShortName = NAME '>' )? ( memberName = NAME )? 'for' memberElement = [QualifiedName] RelationshipBody"
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.3.4.2:statement-k1-038"
+kind = "grammar"
+heading = "Imports"
+page = 81
+quote = "Import = visibility = VisibilityIndicator 'import' ( isImportAll ?= 'all' )? ImportDeclaration RelationshipBody"
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.3.4.2:statement-k1-041"
+kind = "grammar"
+heading = "Imports"
+page = 81
+quote = "MembershipImport = importedMembership = [QualifiedName] ( '::' isRecursive ?= '**' )?; NamespaceImport = importedNamespace = [QualifiedName] '::' '*' ( '::' isRecursive ?= '**' )?"
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.3.5.1:statement-k1-043"
+kind = "prose"
+heading = "Name Resolution Overview"
+page = 83
+quote = "If the above steps fail, or if the resulting Element does not have the proper type for its context, then the qualified name has no resolution, and the parsing of the text containing it fails with a name resolution error."
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.3.5.1:statement-k1-044"
+kind = "prose"
+heading = "Name Resolution Overview"
+page = 83
+quote = "the metaclass of the memberElement must conform to the expected metaclass in the context of the name resolution."
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.3.5.1:statement-k1-045"
+kind = "prose"
+heading = "Name Resolution Overview"
+page = 83
+quote = "This must resolve to a Namespace, and the resolution of the original qualified name is then the visible resolution of its last segment name relative to this Namespace."
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.3.5.3:statement-k1-036"
+kind = "prose"
+heading = "Local and Visible Resolution"
+page = 85
+quote = "The visible Memberships of a Namespace shall comprise the following: All ownedMemberships of the Namespace with visibility = public."
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.3.5.3:statement-k1-037"
+kind = "prose"
+heading = "Local and Visible Resolution"
+page = 85
+quote = "The visible Memberships of a Namespace shall comprise the following: ... All importedMemberships of the Namespace that are derived from Import Relationships with visibility = public."
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.5.11:statement-k3-019"
+kind = "grammar"
+heading = "Multiplicities Concrete Syntax"
+page = 104
+quote = "MultiplicityExpressionMember : OwningMembership = ownedRelatedElement += ( LiteralExpression | FeatureReferenceExpression )"
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.5.12:statement-k3-026"
+kind = "grammar"
+heading = "Metadata Concrete Syntax"
+page = 105
+quote = "MetadataBodyFeature : Feature = 'feature'? ( ':>>' | 'redefines')? ownedRelationship += OwnedRedefinition FeatureSpecializationPart? ValuePart? MetadataBody"
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.5.13:statement-k3-025"
+kind = "grammar"
+heading = "Packages Concrete Syntax"
+page = 105
+quote = "PackageBody : Package = ';' | '{' ( NamespaceBodyElement | ownedRelationship += ElementFilterMember )* '}'"
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.5.5.2:statement-a1-078"
+kind = "grammar"
+heading = "Binding Connectors"
+page = 93
+quote = "ownedRelationship += ConnectorEndMember '=' ownedRelationship += ConnectorEndMember"
+
+[[statement]]
+rule_id = "kerml-1.0:8.2.5.7.1:statement-k3-024"
+kind = "grammar"
+heading = "Functions"
+page = 94
+quote = "FunctionBodyPart : Type = ( TypeBodyElement | ownedRelationship += ReturnFeatureMember )* ( ownedRelationship += ResultExpressionMember )?"
+
+[[statement]]
+rule_id = "kerml-1.0:8.3.2.3.4:statement-k1-021"
+kind = "prose"
+heading = "Comment"
+page = 120
+quote = "The format shall be a POSIX locale conformant to ISO/IEC 15897, with the format [language[_territory][.codeset][@modifier]]."
+
+[[statement]]
+rule_id = "sysml-2.0:7.10.2:statement-s3-062"
+kind = "prose"
+heading = "Item Definitions and Usages"
+page = 57
+quote = "An item usage must only be defined by item definitions (of any kind) or KerML structures"
+
+[[statement]]
+rule_id = "sysml-2.0:7.11.2:statement-s3-066"
+kind = "prose"
+heading = "Part Definitions and Usages"
+page = 60
+quote = "a part usage must only be defined by item definitions (including part definitions) or KerML structures"
+
+[[statement]]
+rule_id = "sysml-2.0:7.12.2:statement-a2-001"
+kind = "prose"
+heading = "Port Definitions and Usages"
+page = 63
+quote = "A port usage must only be defined by port definitions."
+
+[[statement]]
+rule_id = "sysml-2.0:7.13.1:statement-a2-050"
+kind = "prose"
+heading = "Connections Overview"
+page = 64
+quote = "Such a binding cannot be overridden in a redefinition of the usage because, once asserted, a binding must be true for all instances of the usage."
+
+[[statement]]
+rule_id = "sysml-2.0:7.13.2:statement-a2-023"
+kind = "prose"
+heading = "Connection Definitions and Usages"
+page = 68
+quote = "A connection usage must only be defined by connection definitions (of any kind) or KerML association structures (see [KerML, 7.4.5])."
+
+[[statement]]
+rule_id = "sysml-2.0:7.13.2:statement-a2-025"
+kind = "prose"
+heading = "Connection Definitions and Usages"
+page = 68
+quote = "Unless it is abstract, a connection definition or usage must have at least two end features (which may be owned or inherited)."
+
+[[statement]]
+rule_id = "sysml-2.0:7.13.2:statement-a2-032"
+kind = "prose"
+heading = "Connection Definitions and Usages"
+page = 69
+quote = "Such owned cross features are declared between the end and kind keywords of the association end declarations (and, in this case, the kind keyword is required)."
+
+[[statement]]
+rule_id = "sysml-2.0:7.13.3:statement-a2-057"
+kind = "prose"
+heading = "Bindings as Usages"
+page = 72
+quote = "Note that a binding is not a kind of occurrence usage (unlike a regular connection usage), so the notations for time slices, snapshots and individuals (described in 7.9 ) do not apply to it."
+
+[[statement]]
+rule_id = "sysml-2.0:7.13.4:statement-a2-049"
+kind = "prose"
+heading = "Feature Values"
+page = 72
+quote = "A usage can have at most one feature value relationship."
+
+[[statement]]
+rule_id = "sysml-2.0:7.13.4:statement-a2-051"
+kind = "prose"
+heading = "Feature Values"
+page = 73
+quote = "In this case, the usage also has an implicit nested binding, but the binding only applies to the starting snapshot of the owning definition or usage of the bound usage (which means that that the owner must be a kind of occurrence definition or usage, see 7.9 )."
+
+[[statement]]
+rule_id = "sysml-2.0:7.13.5:statement-a2-059"
+kind = "prose"
+heading = "Successions as Usages"
+page = 73
+quote = "Note that a succession is not a kind of occurrence usage (unlike a regular connection usage), so the notations for time slices, snapshots and individuals (described in 7.9 ) do not apply to it."
+
+[[statement]]
+rule_id = "sysml-2.0:7.14.2:statement-a2-066"
+kind = "prose"
+heading = "Interface Definitions and Usages"
+page = 77
+quote = "An interface usage must only be defined by interface definitions."
+
+[[statement]]
+rule_id = "sysml-2.0:7.14.2:statement-a2-067"
+kind = "prose"
+heading = "Interface Definitions and Usages"
+page = 77
+quote = "All the end features of an interface definition or usage must be port usages, so the use of the port keyword is optional on such end features if no owned cross feature is declared on the end."
+
+[[statement]]
+rule_id = "sysml-2.0:7.15.2:statement-a3-001"
+kind = "prose"
+heading = "Allocation Definitions and Usages"
+page = 80
+quote = "An allocation usage must only be defined by allocation definitions."
+
+[[statement]]
+rule_id = "sysml-2.0:7.15.2:statement-a3-002"
+kind = "prose"
+heading = "Allocation Definitions and Usages"
+page = 80
+quote = "Allocation definitions and usages are always binary, having exactly two end features, even if abstract."
+
+[[statement]]
+rule_id = "sysml-2.0:7.16.1:statement-a3-008"
+kind = "prose"
+heading = "Flows and Messages Overview"
+page = 80
+quote = "It represents the performance of a transfer, as classified by its flow definition, between the values of the interacting usages, which must be occurrences."
+
+[[statement]]
+rule_id = "sysml-2.0:7.16.2:statement-a3-007"
+kind = "prose"
+heading = "Flow Definitions and Usages"
+page = 83
+quote = "A flow usage must only be defined by flow definitions or KerML interactions (see [KerML, 7.4.10])."
+
+[[statement]]
+rule_id = "sysml-2.0:7.16.2:statement-a3-018"
+kind = "prose"
+heading = "Flow Definitions and Usages"
+page = 419
+quote = "For a FlowUsage to be considered a message, it must not have any owned flowEnds. Therefore, such a FlowUsage should only be defined by FlowDefinitions that are abstract and have no flowEnds."
+
+[[statement]]
+rule_id = "sysml-2.0:7.16.2:statement-a3-022"
+kind = "grammar"
+heading = "Flow Definitions and Usages"
+page = 84
+quote = "If no declaration part or payload specification is included in the flow declaration, then the from keyword may also be omitted."
+
+[[statement]]
+rule_id = "sysml-2.0:7.16.2:statement-a3-023"
+kind = "prose"
+heading = "Flow Definitions and Usages"
+page = 84
+quote = "This is done by giving a feature chain with at least two features, the last of which identifies the output or input feature, with the preceding part of the chain identifying the source or target of the flow."
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.10:statement-s4-079"
+kind = "prose"
+heading = "Terminate Action Usages"
+page = 110
+quote = "Every assignment action usage must be one of the following:"
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.12:statement-s4-081"
+kind = "grammar"
+heading = "Loop Action Usages"
+page = 111
+quote = "Each of the then-clause and the else-clause is itself notated as an action usage, but with the body required to be given using curly braces { … }, with a semicolon not allowed for an empty body."
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.12:statement-s4-082"
+kind = "grammar"
+heading = "Loop Action Usages"
+page = 112
+quote = "Similarly to the then and else clauses of an if action usage (see 7.17.11 ), the body clause is itself notated as an action usage, but with its body required to be given using curly braces { … }, with a semicolon not allowed for an empty body."
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.12:statement-s4-083"
+kind = "grammar"
+heading = "Loop Action Usages"
+page = 112
+quote = "As for a while loop action usage, the body clause is itself notated as an action usage, but with its body required to be given using curly braces { … }, with a semicolon not allowed for an empty body."
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.1:statement-s4-068"
+kind = "prose"
+heading = "Actions Overview"
+page = 87
+quote = "Such an assignment cannot be overridden in a redefinition of the usage because, once asserted, it would be indeterminate which initialization is to be used. • A default feature value also includes an initial-value expression, but it does not immediately assign an initial value to the usage."
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.2:statement-s4-070"
+kind = "prose"
+heading = "Action Definitions and Usages"
+page = 99
+quote = "An action usage must only be defined by action definitions (of any kind) or KerML behaviors (see [KerML, 7.4.7])."
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.2:statement-s4-071"
+kind = "prose"
+heading = "Action Definitions and Usages"
+page = 100
+quote = "If an action definition has superclassification relationships (implicit or explicit) with other action definitions (or KerML behaviors), then each of the owned parameters of the specialized action definition must redefine, in order, the parameter at the position of each of the general action definitions."
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.2:statement-s4-072"
+kind = "prose"
+heading = "Action Definitions and Usages"
+page = 100
+quote = "The redefining parameters must have the same direction as the redefined parameters."
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.3:statement-s4-095"
+kind = "prose"
+heading = "Control Nodes"
+page = 101
+quote = "A control node declaration can have a body, but only containing annotating elements related to it via annotation relationships"
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.5:statement-s4-074"
+kind = "prose"
+heading = "Conditional Successions"
+page = 103
+quote = "The source of a succession must be an occurrence usage."
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.6:statement-s4-075"
+kind = "grammar"
+heading = "Perform Action Usages"
+page = 104
+quote = "However, the target of a conditional succession must be specified as a qualified name or feature chain and cannot be a full action usage declaration, even when the shorthand notation is used."
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.8:statement-s4-077"
+kind = "prose"
+heading = "Accept Action Usages"
+page = 106
+quote = "A send action usage must be one of the following:"
+
+[[statement]]
+rule_id = "sysml-2.0:7.17.9:statement-s4-078"
+kind = "prose"
+heading = "Assignment Action Usages"
+page = 109
+quote = "An accept action usage must be one of the following:"
+
+[[statement]]
+rule_id = "sysml-2.0:7.18.3:statement-s5-042"
+kind = "prose"
+heading = "Transition Usages"
+page = 120
+quote = "A transition usage with a source that is not a state usage is not allowed to have an accepter."
+
+[[statement]]
+rule_id = "sysml-2.0:7.18.3:statement-s5-047"
+kind = "prose"
+heading = "Transition Usages"
+page = 121
+quote = "In the textual notation, there is also a shorthand for a transition usage without a declaration part, in which both the transition keyword and the source part can be omitted. In this case, the source is taken to be the closest lexically previous state usage"
+
+[[statement]]
+rule_id = "sysml-2.0:7.19.2:statement-s6-001"
+kind = "grammar"
+heading = "Calculation Definitions and Usages"
+page = 125
+quote = "Note. A result expression is written without a final semicolon."
+
+[[statement]]
+rule_id = "sysml-2.0:7.2.2:statement-s1-002"
+kind = "prose"
+heading = "Elements"
+page = 17
+quote = "The initial character of a basic name must be a lowercase letter, an uppercase letter or an underscore."
+
+[[statement]]
+rule_id = "sysml-2.0:7.20.2:statement-s6-015"
+kind = "prose"
+heading = "Constraint Definitions and Usages"
+page = 127
+quote = "A constraint usage must be defined by a single constraint definition or a KerML predicate (see [KerML, 7.4.8])."
+
+[[statement]]
+rule_id = "sysml-2.0:7.20.2:statement-s6-016"
+kind = "prose"
+heading = "Constraint Definitions and Usages"
+page = 127
+quote = "A constraint usage must be defined by a single constraint definition or a KerML predicate (see [KerML, 7.4.8])."
+
+[[statement]]
+rule_id = "sysml-2.0:7.20.2:statement-s6-017"
+kind = "prose"
+heading = "Constraint Definitions and Usages"
+page = 128
+quote = "For a constraint definition or usage, the result expression must be Boolean valued."
+
+[[statement]]
+rule_id = "sysml-2.0:7.21.1:statement-b1-027"
+kind = "prose"
+heading = "Requirements Overview"
+page = 129
+quote = "A requirement usage can only be satisfied by an entity that conforms to the definition of its subject."
+
+[[statement]]
+rule_id = "sysml-2.0:7.21.2:statement-b1-029"
+kind = "prose"
+heading = "Requirement Definition and Usage"
+page = 133
+quote = "A requirement usage must be defined by a single requirement definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.21.2:statement-b1-031"
+kind = "prose"
+heading = "Requirement Definition and Usage"
+page = 134
+quote = "the keyword subject is used to identify the declaration of a subject parameter, which must come before the declaration of any other parameters in a requirement definition or usage."
+
+[[statement]]
+rule_id = "sysml-2.0:7.21.2:statement-b1-032"
+kind = "prose"
+heading = "Requirement Definition and Usage"
+page = 134
+quote = "Actor and stakeholder parameters are part usages, so they must be (explicitly or implicitly) defined by part definitions"
+
+[[statement]]
+rule_id = "sysml-2.0:7.21.2:statement-b1-033"
+kind = "prose"
+heading = "Requirement Definition and Usage"
+page = 134
+quote = "Actor and stakeholder parameters are part usages, so they must be (explicitly or implicitly) defined by part definitions"
+
+[[statement]]
+rule_id = "sysml-2.0:7.21.2:statement-b1-044"
+kind = "grammar"
+heading = "Requirement Definition and Usage"
+page = 133
+quote = "In this case, the declaration does not include either a name or short name for the constraint usage. Instead, the constraint to be assumed or required is identified by giving a qualified name or feature chain immediately after the assume or require keyword"
+
+[[statement]]
+rule_id = "sysml-2.0:7.21.4:statement-b1-034"
+kind = "prose"
+heading = "Satisfy Requirement Usages"
+page = 136
+quote = "A satisfy requirement usage can be declared without an explicit satisfying feature if it is nested in definition or usage."
+
+[[statement]]
+rule_id = "sysml-2.0:7.21.4:statement-b1-047"
+kind = "grammar"
+heading = "Satisfy Requirement Usages"
+page = 136
+quote = "A satisfy requirement usage can be negated by placing the keyword not before satisfy."
+
+[[statement]]
+rule_id = "sysml-2.0:7.22.2:statement-b2-001"
+kind = "prose"
+heading = "Case Definitions and Usages"
+page = 137
+quote = "A case usage must be defined by a single case definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.22.2:statement-b2-004"
+kind = "prose"
+heading = "Case Definitions and Usages"
+page = 137
+quote = "Actor parameters are part usages, so they must be (explicitly or implicitly) defined by part definitions (see 7.11.2 )."
+
+[[statement]]
+rule_id = "sysml-2.0:7.23.2:statement-b2-019"
+kind = "prose"
+heading = "Analysis Case Definitions and Usages"
+page = 140
+quote = "An analysis case usage must be defined by a single analysis case definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.24.2:statement-b2-025"
+kind = "prose"
+heading = "Verification Case Definitions and Usages"
+page = 144
+quote = "A verification case usage must be defined by a single verification case definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.25.2:statement-b2-037"
+kind = "prose"
+heading = "Use Case Definitions and Usages"
+page = 147
+quote = "A use case usage must be defined by a single use case definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.25.3:statement-b2-039"
+kind = "grammar"
+heading = "Include Use Case Usages"
+page = 148
+quote = "In this case, the declaration does not include either a name or short name. Instead, the included use case of the include use case usage is identified by giving a qualified name or feature chain immediately after the include keyword."
+
+[[statement]]
+rule_id = "sysml-2.0:7.26.2:statement-s7-001"
+kind = "prose"
+heading = "View Definitions and Usages"
+page = 152
+quote = "A view usage must be defined by a single view definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.26.2:statement-s7-005"
+kind = "prose"
+heading = "View Definitions and Usages"
+page = 152
+quote = "The filter conditions are specified in the same way as for packages (see 7.5.4 ), by using the keyword filter followed by a Boolean-valued, model-level evaluable expression"
+
+[[statement]]
+rule_id = "sysml-2.0:7.26.2:statement-s7-006"
+kind = "grammar"
+heading = "View Definitions and Usages"
+page = 152
+quote = "Expose relationships are declared like import relationships (see 7.5.3 ), but using the keyword expose instead of import and with no specification of visibility."
+
+[[statement]]
+rule_id = "sysml-2.0:7.26.3:statement-s7-002"
+kind = "prose"
+heading = "Viewpoint Definitions and Usages"
+page = 153
+quote = "A viewpoint usage must be defined by a single viewpoint definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.26.3:statement-s7-004"
+kind = "prose"
+heading = "Viewpoint Definitions and Usages"
+page = 153
+quote = "The subject of a viewpoint definition or usage must be a view."
+
+[[statement]]
+rule_id = "sysml-2.0:7.26.4:statement-s7-003"
+kind = "prose"
+heading = "Rendering Definitions and Usages"
+page = 154
+quote = "A rendering usage must be defined by a single rendering definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.27.1:statement-s7-031"
+kind = "prose"
+heading = "Metadata Overview"
+page = 157
+quote = "If the definition does have features, then the metadata usage must provide value bindings for all of them, specifying metadata for the annotated element."
+
+[[statement]]
+rule_id = "sysml-2.0:7.27.2:statement-s7-028"
+kind = "prose"
+heading = "Metadata Definitions and Usages"
+page = 159
+quote = "followed by the keyword defined by (or the symbol :) and the qualified name of exactly one metadata definition or KerML Metaclass"
+
+[[statement]]
+rule_id = "sysml-2.0:7.27.2:statement-s7-030"
+kind = "prose"
+heading = "Metadata Definitions and Usages"
+page = 159
+quote = "the qualified name of exactly one metadata definition or KerML Metaclass"
+
+[[statement]]
+rule_id = "sysml-2.0:7.27.2:statement-s7-032"
+kind = "prose"
+heading = "Metadata Definitions and Usages"
+page = 159
+quote = "These nested reference usages of a metadata usage must always have the same names as the names of the features of its metadata definition, so the shorthand prefix redefines notation (see 7.6 ) is always used"
+
+[[statement]]
+rule_id = "sysml-2.0:7.27.2:statement-s7-034"
+kind = "prose"
+heading = "Metadata Definitions and Usages"
+page = 160
+quote = "If a metadata usage then inherits one or more concrete features that directly or indirectly subset annotatedElement, any annotated element of the metadata usage must conform to the type of at least one of these features."
+
+[[statement]]
+rule_id = "sysml-2.0:7.27.3:statement-s7-037"
+kind = "prose"
+heading = "Semantic Metadata"
+page = 160
+quote = "then the annotated elements of the metadata usage must all be types (e.g., definitions or usages)"
+
+[[statement]]
+rule_id = "sysml-2.0:7.27.3:statement-s7-038"
+kind = "prose"
+heading = "Semantic Metadata"
+page = 160
+quote = "the inherited feature SemanticMetadata::baseType must be bound to a value of type KerML::Type"
+
+[[statement]]
+rule_id = "sysml-2.0:7.27.4:statement-s7-040"
+kind = "prose"
+heading = "User-Defined Keywords"
+page = 161
+quote = "The user-defined keyword is placed immediately before the language-defined (reserved) keyword for the declaration and specifies a metadata annotation of the declared element."
+
+[[statement]]
+rule_id = "sysml-2.0:7.27.4:statement-s7-041"
+kind = "prose"
+heading = "User-Defined Keywords"
+page = 161
+quote = "A user-defined keyword is the (possibly qualified) name (or short name) of a metadata definition (or KerML metaclass) preceded by the symbol #."
+
+[[statement]]
+rule_id = "sysml-2.0:7.3.1:statement-s1-003"
+kind = "prose"
+heading = "Dependencies Overview"
+page = 18
+quote = "However, a reserved word may not be used as a name, even though it has the form of a basic name (see 8.2.2.1.2 for the list of the reserved words in SysML)."
+
+[[statement]]
+rule_id = "sysml-2.0:7.3.1:statement-s1-004"
+kind = "prose"
+heading = "Dependencies Overview"
+page = 18
+quote = "The characters within the single quotes may not include non-printable characters (including backspace, tab and newline)."
+
+[[statement]]
+rule_id = "sysml-2.0:7.3.1:statement-s1-005"
+kind = "prose"
+heading = "Dependencies Overview"
+page = 18
+quote = "An unrestricted name provides a way to represent a name that contains any character. It is represented as a non-empty sequence of characters surrounded by single quotes."
+
+[[statement]]
+rule_id = "sysml-2.0:7.3.1:statement-s1-006"
+kind = "prose"
+heading = "Dependencies Overview"
+page = 18
+quote = "In addition, the single quote character or the backslash character may only be included within the name by using an escape sequence."
+
+[[statement]]
+rule_id = "sysml-2.0:7.3.2:statement-s1-008"
+kind = "prose"
+heading = "Dependency Declaration"
+page = 19
+quote = "If no short name or name is given for the dependency, then the keyword from may be omitted."
+
+[[statement]]
+rule_id = "sysml-2.0:7.4.2:statement-s1-012"
+kind = "grammar"
+heading = "Comments and Documentation"
+page = 21
+quote = "The body of the comment is written lexically as text between /* and */ delimiters."
+
+[[statement]]
+rule_id = "sysml-2.0:7.4.2:statement-s1-013"
+kind = "grammar"
+heading = "Comments and Documentation"
+page = 22
+quote = "A locale can also be specified for a comment, using the keyword locale followed by the locale string, placed immediately before the comment body"
+
+[[statement]]
+rule_id = "sysml-2.0:7.4.2:statement-s1-014"
+kind = "prose"
+heading = "Comments and Documentation"
+page = 22
+quote = "A documentation comment is notated similarly to a regular comment, but using the keyword doc rather than comment. The documenting element of documentation is always the owning element of the documentation."
+
+[[statement]]
+rule_id = "sysml-2.0:7.4.3:statement-s1-015"
+kind = "prose"
+heading = "Textual Representation"
+page = 22
+quote = "A textual representation declaration must also specify the language as a literal string following the keyword language."
+
+[[statement]]
+rule_id = "sysml-2.0:7.4.3:statement-s1-016"
+kind = "prose"
+heading = "Textual Representation"
+page = 22
+quote = "If the textual representation has no short name or name, then the rep keyword can also be omitted."
+
+[[statement]]
+rule_id = "sysml-2.0:7.5.1:statement-s1-020"
+kind = "prose"
+heading = "Namespaces Overview"
+page = 24
+quote = "a qualified name is most generally a sequence of segment names separated by :: punctuation, of which all but the last must identify namespaces."
+
+[[statement]]
+rule_id = "sysml-2.0:7.5.2:statement-s1-021"
+kind = "prose"
+heading = "Owned Members and Aliases"
+page = 27
+quote = "An alias is declared using the keyword alias followed by the alias short name and/or name, with a qualified name identifying the element given after the keyword for."
+
+[[statement]]
+rule_id = "sysml-2.0:7.5.2:statement-s1-024"
+kind = "prose"
+heading = "Owned Members and Aliases"
+page = 27
+quote = "If the membership is public (the default), then it is visible outside of the namespace. If it is private, then it is not visible."
+
+[[statement]]
+rule_id = "sysml-2.0:7.5.3:statement-s1-026"
+kind = "prose"
+heading = "Imports"
+page = 29
+quote = "If the import is private (which is the default in the abstract syntax), then the imported memberships become private relative to the importing namespace."
+
+[[statement]]
+rule_id = "sysml-2.0:7.5.3:statement-s1-027"
+kind = "prose"
+heading = "Imports"
+page = 28
+quote = "In this case, all visible memberships of the imported namespace of the import become imported memberships of the importing namespace."
+
+[[statement]]
+rule_id = "sysml-2.0:7.5.4:statement-s1-031"
+kind = "prose"
+heading = "Import Filtering"
+page = 29
+quote = "A filter condition is a Boolean-valued, model-level evaluable expression (see [KerML. 7.4.9]) declared using the keyword filter followed by a Boolean-valued, model-level evaluable expression"
+
+[[statement]]
+rule_id = "sysml-2.0:7.5.4:statement-s1-033"
+kind = "prose"
+heading = "Import Filtering"
+page = 30
+quote = "Note. Namespaces other than packages cannot have filter conditions (except for their special use in view definitions and usages – see 7.26 ). However, any kind of namespaces may have filtered imports."
+
+[[statement]]
+rule_id = "sysml-2.0:7.5:statement-s2-001"
+kind = "prose"
+heading = "Namespaces and Packages"
+page = 31
+quote = "an import owned by a root namespace is required to be private, so none of the imported memberships become globally visible outside of the root namespace."
+
+[[statement]]
+rule_id = "sysml-2.0:7.6.1:statement-s2-004"
+kind = "prose"
+heading = "Definition and Usage Overview"
+page = 32
+quote = "The bounds must be natural numbers."
+
+[[statement]]
+rule_id = "sysml-2.0:7.6.1:statement-s2-005"
+kind = "prose"
+heading = "Definition and Usage Overview"
+page = 32
+quote = "The lower bound must be finite, but the upper bound may also have the infinite value *."
+
+[[statement]]
+rule_id = "sysml-2.0:7.6.1:statement-s2-006"
+kind = "prose"
+heading = "Definition and Usage Overview"
+page = 32
+quote = "All inherited features must have names that are distinct from each other and any owned features of the specializing definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.6.1:statement-s2-031"
+kind = "grammar"
+heading = "Definition and Usage Overview"
+page = 33
+quote = "Variation can apply to any kind of definition or usage in the model (except for enumeration, see 7.8 )."
+
+[[statement]]
+rule_id = "sysml-2.0:7.6.3:statement-s2-003"
+kind = "prose"
+heading = "Usages"
+page = 40
+quote = "The definitions given must be consistent with the kind of usage being defined."
+
+[[statement]]
+rule_id = "sysml-2.0:7.6.3:statement-s2-009"
+kind = "grammar"
+heading = "Usages"
+page = 41
+quote = "(but, in all cases, only one multiplicity may be specified)"
+
+[[statement]]
+rule_id = "sysml-2.0:7.6.3:statement-s2-010"
+kind = "grammar"
+heading = "Usages"
+page = 41
+quote = "If present these are always specified in the following order, before the kind keyword in the usage declaration."
+
+[[statement]]
+rule_id = "sysml-2.0:7.6.3:statement-s2-011"
+kind = "prose"
+heading = "Usages"
+page = 42
+quote = "A composite usage must be featured by an occurrence (such as an item, part or action; see 7.9 and following)."
+
+[[statement]]
+rule_id = "sysml-2.0:7.6.6:statement-s2-014"
+kind = "prose"
+heading = "Feature Chains"
+page = 43
+quote = "Each qualified name in a feature chain must resolve to a Usage (or, more generally, a KerML Feature)."
+
+[[statement]]
+rule_id = "sysml-2.0:7.6.7:statement-s2-016"
+kind = "prose"
+heading = "Variations and Variants"
+page = 43
+quote = "The kind of a variant usage must be consistent with the kind of its owning variation."
+
+[[statement]]
+rule_id = "sysml-2.0:7.7.1:statement-s3-004"
+kind = "prose"
+heading = "Attributes Overview"
+page = 45
+quote = "An attribute usage is always referential and any nested features of an attribute definition or usage must also be referential"
+
+[[statement]]
+rule_id = "sysml-2.0:7.7.2:statement-s3-005"
+kind = "prose"
+heading = "Attribute Definitions and Usages"
+page = 46
+quote = "In general, any kind of usage may be declared in the body of an attribute definition or attribute usage, but all such usages shall be referential."
+
+[[statement]]
+rule_id = "sysml-2.0:7.7.2:statement-s3-006"
+kind = "prose"
+heading = "Attribute Definitions and Usages"
+page = 46
+quote = "An attribute definition may only specialize other attribute definitions (including enumeration definitions) or KerML data types"
+
+[[statement]]
+rule_id = "sysml-2.0:7.7.2:statement-s3-008"
+kind = "prose"
+heading = "Attribute Definitions and Usages"
+page = 46
+quote = "An attribute usage may only be defined by attribute definitions or KerML data types."
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.1:statement-s3-011"
+kind = "prose"
+heading = "Enumerations Overview"
+page = 47
+quote = "An enumeration usage is an attribute usage that is required to have a single definition that is an enumeration definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.1:statement-s3-014"
+kind = "prose"
+heading = "Enumerations Overview"
+page = 47
+quote = "An enumeration definition may not contain anything other than the declaration of its enumerated values."
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.1:statement-s3-017"
+kind = "prose"
+heading = "Enumerations Overview"
+page = 47
+quote = "An enumeration definition may not specialize another enumeration definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.1:statement-s3-030"
+kind = "prose"
+heading = "Enumerations Overview"
+page = 47
+quote = "In this case, the results of all the expressions must be distinct (typically they will just be literals)."
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.2:statement-s3-012"
+kind = "prose"
+heading = "Enumeration Definitions and Usages"
+page = 49
+quote = "except that such an enumeration usage must be explicitly defined by a single enumeration definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.2:statement-s3-015"
+kind = "prose"
+heading = "Enumeration Definitions and Usages"
+page = 48
+quote = "Any owned members declared in the body of an enumeration definition must be enumeration usages, which are the enumerated values of the enumeration definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.2:statement-s3-018"
+kind = "prose"
+heading = "Enumeration Definitions and Usages"
+page = 48
+quote = "However, an enumeration definition must not subclassify another enumeration definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.2:statement-s3-021"
+kind = "prose"
+heading = "Enumeration Definitions and Usages"
+page = 48
+quote = "The keywords abstract and variation may not be used with an enumeration definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.2:statement-s3-022"
+kind = "prose"
+heading = "Enumeration Definitions and Usages"
+page = 48
+quote = "The keywords abstract and variation may not be used with an enumeration definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.2:statement-s3-024"
+kind = "prose"
+heading = "Enumeration Definitions and Usages"
+page = 48
+quote = "The declaration of an enumeration usage as an enumerated value of an enumeration definition may not include the keyword variant"
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.2:statement-s3-025"
+kind = "prose"
+heading = "Enumeration Definitions and Usages"
+page = 48
+quote = "nor any of the other property keywords given in 7.6.3 (i.e, any direction keywords, abstract, derived, etc.)."
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.2:statement-s3-027"
+kind = "prose"
+heading = "Enumeration Definitions and Usages"
+page = 49
+quote = "may not have any explicitly declared definition other than that enumeration definition (and need not have any explicitly declared definition at all)."
+
+[[statement]]
+rule_id = "sysml-2.0:7.8.2:statement-s3-028"
+kind = "prose"
+heading = "Enumeration Definitions and Usages"
+page = 49
+quote = "all the nested usages of an enumeration usage must also be referential."
+
+[[statement]]
+rule_id = "sysml-2.0:7.9.1:statement-s3-034"
+kind = "prose"
+heading = "Occurrences Overview"
+page = 50
+quote = "In this case, exactly one of the definitions of the occurrence usage must be an occurrence definition for that individual."
+
+[[statement]]
+rule_id = "sysml-2.0:7.9.2:statement-s3-040"
+kind = "prose"
+heading = "Occurrence Definitions and Usages"
+page = 54
+quote = "An occurrence usage may only be defined by occurrence definitions (of any kind) or KerML classes"
+
+[[statement]]
+rule_id = "sysml-2.0:7.9.3:statement-s3-042"
+kind = "prose"
+heading = "Time Slices and Snapshots"
+page = 54
+quote = "A time slice or snapshot usage must be declared in the body of an occurrence definition or usage (of any kind)."
+
+[[statement]]
+rule_id = "sysml-2.0:7.9.3:statement-s3-047"
+kind = "prose"
+heading = "Time Slices and Snapshots"
+page = 54
+quote = "placed immediately before the kind keyword of the declaration (after any of the other usage property keywords described in 7.6.3 )"
+
+[[statement]]
+rule_id = "sysml-2.0:7.9.4:statement-s3-035"
+kind = "prose"
+heading = "Individual Definitions and Usages"
+page = 55
+quote = "In this case, the occurrence usage must have exactly one definition that is an individual definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.9.4:statement-s3-039"
+kind = "prose"
+heading = "Individual Definitions and Usages"
+page = 55
+quote = "An occurrence usage must not have more than one definition that is an individual definition."
+
+[[statement]]
+rule_id = "sysml-2.0:7.9.4:statement-s3-048"
+kind = "prose"
+heading = "Individual Definitions and Usages"
+page = 55
+quote = "An occurrence definition (of any kind) can be declared as an individual definition using the keyword individual, placed immediately before the kind keyword of the declaration."
+
+[[statement]]
+rule_id = "sysml-2.0:7.9.5:statement-s3-050"
+kind = "prose"
+heading = "Event Occurrence Usages"
+page = 56
+quote = "In this case, the declaration does not include either a name or a short name."
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.12:statement-a2-017"
+kind = "grammar"
+heading = "Ports Textual Notation"
+page = 175
+quote = "ConjugatedPortTyping : ConjugatedPortTyping = '~' originalPortDefinition = ~[QualifiedName]"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.12:statement-a2-018"
+kind = "grammar"
+heading = "Ports Textual Notation"
+page = 176
+quote = "For example, if the ConjugatedPortTyping is ~A::B::C, then the given QualifiedName is A::B::C, and ~[QualifiedName] is resolved as A::B::C::'~C'."
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.13.1:statement-a2-063"
+kind = "grammar"
+heading = "Connection Definition and Usage"
+page = 176
+quote = "BinaryConnectorPart : ConnectionUsage = ownedRelationship += ConnectorEndMember 'to' ownedRelationship += ConnectorEndMember"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.13.1:statement-a2-064"
+kind = "grammar"
+heading = "Connection Definition and Usage"
+page = 176
+quote = "NaryConnectorPart : ConnectionUsage = '(' ownedRelationship += ConnectorEndMember ',' ownedRelationship += ConnectorEndMember ( ',' ownedRelationship += ConnectorEndMember )* ')'"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.13.1:statement-a2-065"
+kind = "grammar"
+heading = "Connection Definition and Usage"
+page = 176
+quote = "ConnectionUsage = OccurrenceUsagePrefix ( 'connection' UsageDeclaration ValuePart? ( 'connect' ConnectorPart )? | 'connect' ConnectorPart ) UsageBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.13.2:statement-a2-054"
+kind = "grammar"
+heading = "Binding Connectors"
+page = 176
+quote = "BindingConnectorAsUsage = UsagePrefix ( 'binding' UsageDeclaration )? 'bind' ownedRelationship += ConnectorEndMember '=' ownedRelationship += ConnectorEndMember UsageBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.13.2:statement-a2-055"
+kind = "grammar"
+heading = "Binding Connectors"
+page = 176
+quote = "ConnectorEnd : ReferenceUsage = ( ownedRelationship += OwnedCrossMultiplicityMember )? ( declaredName = NAME REFERENCES )? ownedRelationship += OwnedReferenceSubsetting"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.13.3:statement-a2-060"
+kind = "grammar"
+heading = "Successions"
+page = 176
+quote = "SuccessionAsUsage = UsagePrefix ( 'succession' UsageDeclaration )? 'first' s.ownedRelationship += ConnectorEndMember 'then' s.ownedRelationship += ConnectorEndMember UsageBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.14.2:statement-a2-077"
+kind = "grammar"
+heading = "Interface Usages"
+page = 177
+quote = "BinaryInterfacePart : InterfaceUsage = ownedRelationship += InterfaceEndMember 'to' ownedRelationship += InterfaceEndMember"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.14.2:statement-a2-078"
+kind = "grammar"
+heading = "Interface Usages"
+page = 177
+quote = "InterfaceUsage = OccurrenceUsagePrefix 'interface' InterfaceUsageDeclaration InterfaceBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.15:statement-a3-003"
+kind = "grammar"
+heading = "Allocations Textual Notation"
+page = 178
+quote = "AllocationUsageDeclaration : AllocationUsage = 'allocation' UsageDeclaration ( 'allocate' ConnectorPart )? | 'allocate' ConnectorPart"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.16:statement-a3-019"
+kind = "grammar"
+heading = "Flows Textual Notation"
+page = 178
+quote = "MessageDeclaration : FlowUsage = UsageDeclaration ValuePart? ( 'of' FlowPayloadFeatureMember )? ( 'from' MessageEventMember 'to' MessageEventMember )? | MessageEventMember 'to' MessageEventMember"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.16:statement-a3-020"
+kind = "grammar"
+heading = "Flows Textual Notation"
+page = 179
+quote = "PayloadFeature : Feature = Identification? PayloadFeatureSpecializationPart ValuePart? | ownedRelationship += OwnedFeatureTyping ( OwnedMultiplicity )? | OwnedMultiplicity OwnedFeatureTyping"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.16:statement-a3-021"
+kind = "grammar"
+heading = "Flows Textual Notation"
+page = 178
+quote = "FlowDeclaration : FlowUsage = UsageDeclaration ValuePart? ( 'of' FlowPayloadFeatureMember )? ( 'from' FlowEndMember 'to' FlowEndMember )? | FlowEndMember 'to' FlowEndMember"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.17.2:statement-s4-096"
+kind = "grammar"
+heading = "Action Usages"
+page = 180
+quote = "PerformActionUsageDeclaration : PerformActionUsage = ( ownedRelationship += OwnedReferenceSubsetting FeatureSpecializationPart? | 'action' UsageDeclaration ) ValuePart?"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.17.4:statement-s4-097"
+kind = "grammar"
+heading = "Send and Accept Action Usages"
+page = 181
+quote = "AcceptNodeDeclaration : AcceptActionUsage = ActionNodeUsageDeclaration? 'accept' AcceptParameterPart; AcceptParameterPart : AcceptActionUsage = ownedRelationship += PayloadParameterMember ( 'via' ownedRelationship += NodeParameterMember )?"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.17.4:statement-s4-098"
+kind = "grammar"
+heading = "Send and Accept Action Usages"
+page = 182
+quote = "SenderReceiverPart : SendActionUsage = 'via' ownedRelationship += NodeParameterMember ( 'to' ownedRelationship += NodeParameterMember )? | ownedRelationship += EmptyParameterMember 'to' ownedRelationship += NodeParameterMember"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.17.5:statement-s4-099"
+kind = "grammar"
+heading = "Assignment Action Usages"
+page = 183
+quote = "AssignmentNodeDeclaration: ActionUsage = ( ActionNodeUsageDeclaration )? 'assign' ownedRelationship += AssignmentTargetMember ownedRelationship += FeatureChainMember ':=' ownedRelationship += NodeParameterMember"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.17.5:statement-s4-100"
+kind = "grammar"
+heading = "Assignment Action Usages"
+page = 183
+quote = "ownedRelationship += FeatureChainMember ':=' (referent obrigatório na AssignmentNodeDeclaration)"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.17.7:statement-s4-101"
+kind = "grammar"
+heading = "Structured Control Action Usages"
+page = 184
+quote = "WhileLoopNode ... ( 'until' ownedRelationship += ExpressionParameterMember ';' )?"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.17.7:statement-s4-102"
+kind = "grammar"
+heading = "Structured Control Action Usages"
+page = 184
+quote = "ForLoopNode : ForLoopActionUsage = ActionNodePrefix 'for' ownedRelationship += ForVariableDeclarationMember 'in' ownedRelationship += NodeParameterMember ownedRelationship += ActionBodyParameterMember"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.17.8:statement-s4-104"
+kind = "grammar"
+heading = "Action Successions"
+page = 184
+quote = "GuardedSuccession : TransitionUsage = ( 'succession' UsageDeclaration )? 'first' ownedRelationship += FeatureChainMember ownedRelationship += GuardExpressionMember 'then' ownedRelationship += TransitionSuccessionMember UsageBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.18.1:statement-s5-007"
+kind = "grammar"
+heading = "State Definitions"
+page = 184
+quote = "StateBodyItem : Type = NonBehaviorBodyItem | ( ownedRelationsup += SourceSuccessionMember )? ownedRelationship += BehaviorUsageMember ( ownedRelationship += TargetTransitionUsageMember )* | ownedRelationship += TransitionUsageMember | ownedRelationship += EntryActionMember"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.18.1:statement-s5-053"
+kind = "grammar"
+heading = "State Definitions"
+page = 184
+quote = "StateDefBody : StateDefinition = ';' | ( isParallel ?= 'parallel' )? '{' StateBodyItem* '}'"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.18.1:statement-s5-054"
+kind = "grammar"
+heading = "State Definitions"
+page = 185
+quote = "EntryActionMember : StateSubactionMembership = MemberPrefix kind = 'entry' ownedRelatedElement += StateActionUsage StateActionUsage : ActionUsage = EmptyActionUsage ';' | StatePerformActionUsage | StateAcceptActionUsage | StateSendActionUsage | StateAssignmentActionUsage"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.18.1:statement-s5-055"
+kind = "grammar"
+heading = "State Definitions"
+page = 185
+quote = "EntryTransitionMember : FeatureMembership : MemberPrefix ( ownedRelatedElement += GuardedTargetSuccession | 'then' ownedRelatedElement += TargetSuccession ) ';'"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.18.2:statement-s5-056"
+kind = "grammar"
+heading = "State Usages"
+page = 186
+quote = "ExhibitStateUsage = OccurrenceUsagePrefix 'exhibit' ( ownedRelationship += OwnedReferenceSubsetting FeatureSpecializationPart? | 'state' UsageDeclaration ) ValuePart? StateUsageBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.18.3:statement-s5-057"
+kind = "grammar"
+heading = "Transition Usages"
+page = 186
+quote = "TransitionUsage = 'transition' ( UsageDeclaration 'first' )? ownedRelationship += FeatureChainMember ownedRelationship += EmptyParameterMember ( ownedRelationship += EmptyParameterMember ownedRelationship += TriggerActionMember )? ( ownedRelationship += GuardExpressionMember )? ( ownedRelationship += EffectBehaviorMember )? 'then' ownedRelationship += TransitionSuccessionMember ActionBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.18.3:statement-s5-058"
+kind = "grammar"
+heading = "Transition Usages"
+page = 186
+quote = "'transition' ( UsageDeclaration 'first' )? ownedRelationship += FeatureChainMember"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.18.3:statement-s5-059"
+kind = "grammar"
+heading = "Transition Usages"
+page = 186
+quote = "( ownedRelationship += EmptyParameterMember ownedRelationship += TriggerActionMember )? ( ownedRelationship += GuardExpressionMember )? ( ownedRelationship += EffectBehaviorMember )?"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.19:statement-s6-002"
+kind = "grammar"
+heading = "Calculations Textual Notation"
+page = 187
+quote = "CalculationBodyPart : Type = CalculationBodyItem* ( ownedRelationship += ResultExpressionMember )?"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.19:statement-s6-003"
+kind = "grammar"
+heading = "Calculations Textual Notation"
+page = 187
+quote = "CalculationBodyPart : Type = CalculationBodyItem* ( ownedRelationship += ResultExpressionMember )?"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.20:statement-s6-026"
+kind = "grammar"
+heading = "Constraints Textual Notation"
+page = 187
+quote = "AssertConstraintUsage = OccurrenceUsagePrefix 'assert' ( isNegated ?= 'not' )? ( ownedRelationship += OwnedReferenceSubsetting FeatureSpecializationPart? | 'constraint' ConstraintUsageDeclaration ) CalculationBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.20:statement-s6-027"
+kind = "grammar"
+heading = "Constraints Textual Notation"
+page = 187
+quote = "AssertConstraintUsage = OccurrenceUsagePrefix 'assert' ( isNegated ?= 'not' )? ( ... | 'constraint' ConstraintUsageDeclaration ) CalculationBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.20:statement-s6-028"
+kind = "grammar"
+heading = "Constraints Textual Notation"
+page = 187
+quote = "ConstraintUsage = OccurrenceUsagePrefix 'constraint' ConstraintUsageDeclaration CalculationBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.21.1:statement-b1-038"
+kind = "grammar"
+heading = "Requirement Definitions"
+page = 188
+quote = "SubjectMember : SubjectMembership = MemberPrefix ownedRelatedElement += SubjectUsage (RequirementBodyItem / CaseBodyItem)"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.21.1:statement-b1-039"
+kind = "grammar"
+heading = "Requirement Definitions"
+page = 188
+quote = "ActorMember : ActorMembership = MemberPrefix ownedRelatedElement += ActorUsage (RequirementBodyItem / CaseBodyItem)"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.21.1:statement-b1-040"
+kind = "grammar"
+heading = "Requirement Definitions"
+page = 188
+quote = "StakeholderMember : StakeholderMembership = MemberPrefix ownedRelatedElement += StakeholderUsage (RequirementBodyItem)"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.21.1:statement-b1-041"
+kind = "grammar"
+heading = "Requirement Definitions"
+page = 188
+quote = "RequirementConstraintMember : RequirementConstraintMembership = MemberPrefix? RequirementKind ownedRelatedElement += RequirementConstraintUsage (RequirementBodyItem)"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.21.1:statement-b1-042"
+kind = "grammar"
+heading = "Requirement Definitions"
+page = 188
+quote = "FramedConcernMember : FramedConcernMembership = MemberPrefix? 'frame' ownedRelatedElement += FramedConcernUsage (RequirementBodyItem)"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.21.1:statement-b1-043"
+kind = "grammar"
+heading = "Requirement Definitions"
+page = 188
+quote = "RequirementConstraintUsage : ConstraintUsage = ownedRelationship += OwnedReferenceSubsetting FeatureSpecializationPart? RequirementBody | ( UsageExtensionKeyword* 'constraint' | UsageExtensionKeyword+ ) ConstraintUsageDeclaration CalculationBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.21.2:statement-b1-045"
+kind = "grammar"
+heading = "Requirement Usages"
+page = 189
+quote = "FramedConcernUsage : ConcernUsage = ownedRelationship += OwnedReferenceSubsetting FeatureSpecializationPart? CalculationBody | ( UsageExtensionKeyword* 'concern' | UsageExtensionKeyword+ ) CalculationUsageDeclaration CalculationBody (cf. 7.21.3: 'frame concern' ou só 'frame')"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.21.2:statement-b1-046"
+kind = "grammar"
+heading = "Requirement Usages"
+page = 189
+quote = "SatisfyRequirementUsage = OccurrenceUsagePrefix 'assert' ( isNegated ?= 'not' ) 'satisfy' ( ownedRelationship += OwnedReferenceSubsetting FeatureSpecializationPart? | 'requirement' UsageDeclaration ) ValuePart? ( 'by' ownedRelationship += SatisfactionSubjectMember )? RequirementBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.21.2:statement-b1-048"
+kind = "grammar"
+heading = "Requirement Usages"
+page = 189
+quote = "SatisfactionReferenceExpression : FeatureReferenceExpression = ownedRelationship += FeatureChainMember (após 'by')"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.22:statement-b2-005"
+kind = "grammar"
+heading = "Cases Textual Notation"
+page = 189
+quote = "ObjectiveMember : ObjectiveMembership = MemberPrefix 'objective' ownedRelatedElement += ObjectiveRequirementUsage ... CaseBodyItem : Type = ActionBodyItem | ownedRelationship += SubjectMember | ownedRelationship += ActorMember | ownedRelationship += ObjectiveMember"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.22:statement-b2-006"
+kind = "grammar"
+heading = "Cases Textual Notation"
+page = 190
+quote = "ObjectiveRequirementUsage : RequirementUsage = UsageExtensionKeyword* ConstraintUsageDeclaration RequirementBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.22:statement-b2-007"
+kind = "grammar"
+heading = "Cases Textual Notation"
+page = 189
+quote = "CaseBody : Type = ';' | '{' CaseBodyItem* ( ownedRelationship += ResultExpressionMember )? '}'"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.23:statement-b2-020"
+kind = "grammar"
+heading = "Analysis Cases Textual Notation"
+page = 190
+quote = "AnalysisCaseDefinition = OccurrenceDefinitionPrefix 'analysis' 'def' DefinitionDeclaration CaseBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.24:statement-b2-026"
+kind = "grammar"
+heading = "Verification Cases Textual Notation"
+page = 190
+quote = "VerificationCaseDefinition = OccurrenceDefinitionPrefix 'verification' 'def' DefinitionDeclaration CaseBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.24:statement-b2-027"
+kind = "grammar"
+heading = "Verification Cases Textual Notation"
+page = 190
+quote = "RequirementVerificationUsage : RequirementUsage = ownedRelationship += OwnedReferenceSubsetting FeatureSpecialization* RequirementBody | ( UsageExtensionKeyword* 'requirement' | UsageExtensionKeyword+ ) ConstraintUsageDeclaration RequirementBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.25:statement-b2-038"
+kind = "grammar"
+heading = "Use Cases Textual Notation"
+page = 190
+quote = "IncludeUseCaseUsage : OccurrenceUsagePrefix 'include' ( ownedRelationship += OwnedReferenceSubsetting FeatureSpecializationPart? | 'use' 'case' UsageDeclaration ) ValuePart? CaseBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.26.1:statement-s7-014"
+kind = "grammar"
+heading = "View Definitions"
+page = 191
+quote = "ViewRenderingUsage : RenderingUsage = ownedRelationship += OwnedReferenceSubsetting FeatureSpecializationPart? UsageBody | ( UsageExtensionKeyword* 'rendering' | UsageExtensionKeyword+ ) Usage"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.27:statement-s7-029"
+kind = "grammar"
+heading = "Metadata Textual Notation"
+page = 192
+quote = "MetadataUsageDeclaration : MetadataUsage = ( Identification ( ':' | 'typed' 'by' ) )? ownedRelationship += OwnedFeatureTyping"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.27:statement-s7-033"
+kind = "grammar"
+heading = "Metadata Textual Notation"
+page = 192
+quote = "MetadataBody : Type = ';' | '{' ( ownedRelationship += DefinitionMember | ownedRelationship += MetadataBodyUsageMember | ownedRelationship += AliasMember | ownedRelationship += Import )* '}'"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.27:statement-s7-042"
+kind = "grammar"
+heading = "Metadata Textual Notation"
+page = 192
+quote = "PrefixMetadataUsage : MetadataUsage = ownedRelationship += OwnedFeatureTyping"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.2:statement-s1-007"
+kind = "grammar"
+heading = "Elements and Relationships Textual Notation"
+page = 166
+quote = "Identification : Element = ( '<' declaredShortName = NAME '>' )? ( declaredName = NAME )?"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.2:statement-s1-011"
+kind = "grammar"
+heading = "Elements and Relationships Textual Notation"
+page = 166
+quote = "RelationshipBody : Relationship = ';' | '{' ( ownedRelationship += OwnedAnnotation )* '}'"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.3:statement-s1-009"
+kind = "grammar"
+heading = "Dependencies Textual Notation"
+page = 166
+quote = "DependencyDeclaration = ( Identification 'from' )? client += [QualifiedName] ( ',' client += [QualifiedName] )* 'to' supplier += [QualifiedName] ( ',' supplier += [QualifiedName] )*"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.5.1:statement-s1-023"
+kind = "grammar"
+heading = "Packages"
+page = 167
+quote = "VisibilityIndicator : VisibilityKind = 'public' | 'private' | 'protected'"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.5.1:statement-s1-025"
+kind = "grammar"
+heading = "Packages"
+page = 167
+quote = "Import = visibility = VisibilityIndicator 'import' ( isImportAll ?= 'all' )? ImportDeclaration RelationshipBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.5.1:statement-s1-028"
+kind = "grammar"
+heading = "Packages"
+page = 167
+quote = "NamespaceImport = importedNamespace = [QualifiedName] '::' '*' ( '::' isRecursive ?= '**' )?"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.5.1:statement-s1-034"
+kind = "grammar"
+heading = "Packages"
+page = 168
+quote = "FilterPackageMember : ElementFilterMembership = '[' ownedRelatedElement += OwnedExpression ']'"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.5.1:statement-s1-036"
+kind = "grammar"
+heading = "Packages"
+page = 167
+quote = "LibraryPackage = ( isStandard ?= 'standard' ) 'library' ( ownedRelationship += PrefixMetadataMember )* PackageDeclaration PackageBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.5.1:statement-s1-038"
+kind = "grammar"
+heading = "Packages"
+page = 167
+quote = "AliasMember : Membership = MemberPrefix 'alias' ( '<' memberShortName = NAME '>' )? ( memberName = NAME )? 'for' memberElement = [QualifiedName] RelationshipBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.6.1:statement-s2-029"
+kind = "grammar"
+heading = "Definitions"
+page = 169
+quote = "BasicDefinitionPrefix = isAbstract ?= 'abstract' | isVariation ?= 'variation'"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.6.2:statement-s2-030"
+kind = "grammar"
+heading = "Usages"
+page = 169
+quote = "( isAbstract ?= 'abstract' | isVariation ?= 'variation' )?"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.6.5:statement-s2-032"
+kind = "grammar"
+heading = "Specialization"
+page = 172
+quote = "OwnedSubclassification : Subclassification = superClassifier = [QualifiedName]"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.6.5:statement-s2-033"
+kind = "grammar"
+heading = "Specialization"
+page = 172
+quote = "SubclassificationPart : Classifier = SPECIALIZES ownedRelationship += OwnedSubclassification ..."
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.6.6:statement-s2-034"
+kind = "grammar"
+heading = "Multiplicity"
+page = 173
+quote = "MultiplicityExpressionMember : OwningMembership = ownedRelatedElement += ( LiteralExpression | FeatureReferenceExpression )"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.6.6:statement-s2-035"
+kind = "grammar"
+heading = "Multiplicity"
+page = 173
+quote = "( isOrdered ?= 'ordered' ( { isUnique = false } 'nonunique' )? | { isUnique = false } 'nonunique' ( isOrdered ?= 'ordered' )? )"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.8:statement-s3-016"
+kind = "grammar"
+heading = "Enumerations Textual Notation"
+page = 173
+quote = "EnumerationBody : EnumerationDefinition = ';' | '{' ( ownedRelationship += AnnotatingMember | ownedRelationship += EnumerationUsageMember )* '}'"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.8:statement-s3-023"
+kind = "grammar"
+heading = "Enumerations Textual Notation"
+page = 173
+quote = "EnumerationDefinition = DefinitionExtensionKeyword* 'enum' 'def' DefinitionDeclaration EnumerationBody"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.8:statement-s3-026"
+kind = "grammar"
+heading = "Enumerations Textual Notation"
+page = 173
+quote = "EnumeratedValue : EnumerationUsage = 'enum'? Usage"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.9.2:statement-s3-046"
+kind = "grammar"
+heading = "Occurrence Usages"
+page = 174
+quote = "OccurrenceUsagePrefix : OccurrenceUsage = BasicUsagePrefix ( isIndividual ?= 'individual' )? ( portionKind = PortionKind { isPortion = true } )? UsageExtensionKeyword*"
+
+[[statement]]
+rule_id = "sysml-2.0:8.2.2.9.2:statement-s3-049"
+kind = "grammar"
+heading = "Occurrence Usages"
+page = 174
+quote = "EventOccurrenceUsage = OccurrenceUsagePrefix 'event' ( ownedRelationship += OwnedReferenceSubsetting FeatureSpecializationPart? | 'occurrence' UsageDeclaration? ) UsageCompletion"
+
+[[statement]]
+rule_id = "sysml-2.0:8.3.11.3:statement-s3-067"
+kind = "prose"
+heading = "PartUsage"
+page = 290
+quote = "At least one of the itemDefinitions of the PartUsage must be a PartDefinition."
+
+[[statement]]
+rule_id = "sysml-2.0:8.3.12.4:statement-a2-016"
+kind = "prose"
+heading = "PortConjugation"
+page = 293
+quote = "The type of this ConjugatedPortTyping considered as a FeatureTyping, which must be a ConjugatedPortDefinition."
+
+[[statement]]
+rule_id = "sysml-2.0:8.3.19.3:statement-s6-008"
+kind = "prose"
+heading = "CalculationUsage"
+page = 346
+quote = "A CalculationUsage is an ActionUsage that is also an Expression, and, so, is typed by a Function. Nominally, if the type is a CalculationDefinition, a CalculationUsage is a Usage of that CalculationDefinition within a system. However, other kinds of kernel Functions are also allowed"
+
+[[statement]]
+rule_id = "sysml-2.0:8.3.21.5:statement-b1-008"
+kind = "prose"
+heading = "FramedConcernMembership"
+page = 355
+quote = "It is the referencedConstraint of the FramedConcernMembership considered as a RequirementConstraintMembership, which must be a ConcernUsage."
+
+[[statement]]
+rule_id = "sysml-2.0:8.3.24.2:statement-b2-032"
+kind = "prose"
+heading = "RequirementVerificationMembership"
+page = 375
+quote = "It is the referencedConstraint of the RequirementVerificationMembership considered as a RequirementConstraintMembership, which must be a RequirementUsage."
+
+[[statement]]
+rule_id = "sysml-2.0:8.3.26.10:statement-s7-013"
+kind = "prose"
+heading = "ViewRenderingMembership"
+page = 390
+quote = "The referencedRendering of a ViewRenderingMembership is the the featureTarget of the referencedFeature of the ownedReferenceSubsetting (which must be a RenderingUsage) of the ownedRendering, if there is one, and, otherwise, the ownedRendering itself."
+
+[[statement]]
+rule_id = "sysml-2.0:8.3.3:statement-s1-010"
+kind = "prose"
+heading = "Dependencies Abstract Syntax"
+page = 258
+quote = "+client Element 1..* ; +supplier Element 1..* (Dependency)"
+
+[[statement]]
+rule_id = "sysml-2.0:8.3.5:statement-s1-022"
+kind = "prose"
+heading = "Namespaces and Packages Abstract Syntax"
+page = 259
+quote = "+memberElement : Element 1 (Membership)"
+
+[[statement]]
+rule_id = "sysml-2.0:8.3.5:statement-s1-029"
+kind = "prose"
+heading = "Namespaces and Packages Abstract Syntax"
+page = 260
+quote = "+importedMembership : Membership 1 / +importedNamespace (Import)"
+
+[[statement]]
+rule_id = "sysml-2.0:8.3.6.2:statement-s2-018"
+kind = "prose"
+heading = "Definition"
+page = 262
+quote = "In this case, all of its members must be variant Usages, related to the Definition by VariantMembership Relationships."
+
+[[statement]]
+rule_id = "sysml-2.0:8.3.9.4:statement-s3-044"
+kind = "prose"
+heading = "OccurrenceUsage"
+page = 284
+quote = "If portionKind is not null, then the owningType of the OccurrenceUsage must be non-null, and the OccurrenceUsage represents portions of the featuring instance of the owningType."
+
+[[statement]]
+rule_id = "sysml-2.0:8.4.10.2:statement-a2-068"
+kind = "prose"
+heading = "Interface Usages"
+page = 416
+quote = "Since InterfaceDefinitions have ends that are PortUsages, the ends of an InterfaceUsage must also be ports."
+
+[[statement]]
+rule_id = "sysml-2.0:8.4.12.1:statement-a3-009"
+kind = "prose"
+heading = "Flow Definitions"
+page = 417
+quote = "Note that the source and target ends must be kinds of Occurrences, but that the payload can be anything"
+
+[[statement]]
+rule_id = "sysml-2.0:8.4.13.4:statement-s4-057"
+kind = "prose"
+heading = "Control Nodes"
+page = 424
+quote = "validateJoinNodeIncomingSuccessions constraint requires that all incoming Successions to a JoinNode have source multiplicity 1..1."
+
+[[statement]]
+rule_id = "sysml-2.0:8.4.13.4:statement-s4-058"
+kind = "prose"
+heading = "Control Nodes"
+page = 425
+quote = "validateForkNodeOutgoingSuccessions requires that all outgoing Successions from a ForkNode have target multiplicity 1..1."
+
+[[statement]]
+rule_id = "sysml-2.0:8.4.14.3:statement-s5-051"
+kind = "prose"
+heading = "Transition Usages"
+page = 441
+quote = "Zero to three TransitionFeatureMemberships for up to one each of a triggerAction, guardExpression, and effectAction."
+
+[[statement]]
+rule_id = "sysml-2.0:8.4.16.1:statement-s6-018"
+kind = "prose"
+heading = "Constraint Definitions"
+page = 445
+quote = "However, the result parameter of BooleanEvaluation has type ScalarValues::Boolean, so the result of a ConstraintDefinition must also have type Boolean (or a specialization of it)"
+
+[[statement]]
+rule_id = "sysml-2.0:8.4.3.1:statement-s3-007"
+kind = "prose"
+heading = "Attribute Definitions"
+page = 404
+quote = "This means that an AttributeDefinition cannot specialize an OccurrenceDefinition (or any of its more specialized kinds, such as ItemDefinition, ActionDefinition and ConstraintDefinition)."
+
+[[statement]]
+rule_id = "sysml-2.0:8.4.5.1:statement-s3-013"
+kind = "prose"
+heading = "Occurrence Definitions"
+page = 405
+quote = "an EnumerationUsage is semantically just an AttributeUsage that is required to be typed by exactly one EnumerationDefinition (syntactically enforced by the 1..1 multiplicity of EnumerationUsage::enumerationDefinition, see 8.3.8 )."
+
+[[statement]]
+rule_id = "sysml-2.0:8.4.5.1:statement-s3-041"
+kind = "prose"
+heading = "Occurrence Definitions"
+page = 405
+quote = "so an OccurrenceDefinition cannot specialize an AttributeDefinition."
+
+[[statement]]
+rule_id = "sysml-2.0:8.4.9.1:statement-a2-031"
+kind = "prose"
+heading = "Connection Definitions"
+page = 412
+quote = "Such a cross feature must be a feature of the type of the other connectionEnd than the one for the cross feature."
+
+[[statement]]
+rule_id = "sysml-2.0:8.4.9.2:statement-a2-047"
+kind = "prose"
+heading = "Connection Usages"
+page = 413
+quote = "Therefore, unless the ConnectionUsage is abstract, every end must have an ownedReferenceSubsetting."
