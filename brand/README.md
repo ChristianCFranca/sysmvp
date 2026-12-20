@@ -7,9 +7,9 @@ The mark is the systems engineering Vee as a straight V whose outer base is flat
 edges meet in a point. Vertical lines from the
 base corners split it into three regions: the left arm (definition and decomposition going down)
 and the base (realisation) are light, the right arm (integration going up) is red. A rail runs
-through the centre of the V and turns into an arrowhead on the right arm. The faint dashed arrows
-across the top are the verification links, pointing from the integrated side back to the level
-they verify.
+through the centre of the V and turns into an arrowhead on the right arm. The dashed arrow across
+the top, in `#9DB4EE` with thick round-capped dashes, is the verification link: it points from the
+integrated side back to the level it verifies. One arrow, opaque, so it still reads at 32 px.
 
 The palette comes from the author's portfolio palette, and the view renderer's tokens
 (`vscode/view-renderer/src/tokens.json`) use the same family. Type is IBM Plex Sans (OFL), outlined
