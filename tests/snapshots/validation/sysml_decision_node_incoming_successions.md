@@ -34,7 +34,7 @@ package Actions {
   (document "memory://snapshot/sysml_decision_node_incoming_successions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "decision_node_multiple_incoming")
         (source "semantic")
         (range (start 12 8) (end 12 37))
@@ -55,7 +55,7 @@ package Actions {
   (document "memory://snapshot/sysml_decision_node_incoming_successions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "decision_node_multiple_incoming")
         (source "semantic")
         (range (start 12 8) (end 12 37))

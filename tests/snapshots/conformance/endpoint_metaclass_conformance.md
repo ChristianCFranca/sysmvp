@@ -50,18 +50,6 @@ package EndpointKinds {
         (source "semantic")
         (range (start 8 4) (end 8 49))
       )
-      (diagnostic
-        (severity warning)
-        (code "succession_endpoint_invalid")
-        (source "semantic")
-        (range (start 17 14) (end 17 21))
-        (related-information
-          (related
-            (uri "memory://snapshot/endpoint_metaclass_conformance.md")
-            (range (start 15 8) (end 15 30))
-          )
-        )
-      )
     )
   )
 )
@@ -76,18 +64,6 @@ package EndpointKinds {
         (code "connection_context_invalid")
         (source "semantic")
         (range (start 8 4) (end 8 49))
-      )
-      (diagnostic
-        (severity warning)
-        (code "succession_endpoint_invalid")
-        (source "semantic")
-        (range (start 17 14) (end 17 21))
-        (related-information
-          (related
-            (uri "memory://snapshot/endpoint_metaclass_conformance.md")
-            (range (start 15 8) (end 15 30))
-          )
-        )
       )
     )
   )

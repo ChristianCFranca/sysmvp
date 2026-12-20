@@ -112,7 +112,7 @@ impl<D> SemanticModel<D> {
         code: DiagnosticCode,
     ) -> Result<Diagnostic, ResolutionError> {
         let mut diagnostic =
-            self.declaration_diagnostic(incidence.succession, code, DiagnosticSeverity::Warning)?;
+            self.declaration_diagnostic(incidence.succession, code, DiagnosticSeverity::Error)?;
         diagnostic.related =
             Box::new([self.related_declaration(incidence.node, RELATED_CONTROL_NODE)?]);
         Ok(diagnostic)
@@ -142,6 +142,14 @@ fn multiplicity_rules(
                     (0, Some(1)),
                 ));
             }
+            // 8.3.17.11 validateJoinNodeIncomingSuccessions: source multiplicity 1..1.
+            if node_kind == DeclarationKind::Join {
+                rules.push((
+                    DiagnosticCode::JoinNodeIncomingMultiplicity,
+                    SuccessionEnd::Source,
+                    (1, Some(1)),
+                ));
+            }
         }
         ControlNodeSuccessionEnd::Outgoing => {
             // 8.3.17.6 validateControlNodeOutgoingSuccessions: source multiplicity 1..1.
@@ -156,6 +164,14 @@ fn multiplicity_rules(
                     DiagnosticCode::DecisionNodeOutgoingMultiplicity,
                     SuccessionEnd::Target,
                     (0, Some(1)),
+                ));
+            }
+            // 8.3.17.8 validateForkNodeOutgoingSuccessions: target multiplicity 1..1.
+            if node_kind == DeclarationKind::Fork {
+                rules.push((
+                    DiagnosticCode::ForkNodeOutgoingMultiplicity,
+                    SuccessionEnd::Target,
+                    (1, Some(1)),
                 ));
             }
         }

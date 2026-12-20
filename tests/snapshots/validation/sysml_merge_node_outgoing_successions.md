@@ -34,7 +34,7 @@ package Actions {
   (document "memory://snapshot/sysml_merge_node_outgoing_successions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "merge_node_multiple_outgoing")
         (source "semantic")
         (range (start 12 8) (end 12 37))
@@ -55,7 +55,7 @@ package Actions {
   (document "memory://snapshot/sysml_merge_node_outgoing_successions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "merge_node_multiple_outgoing")
         (source "semantic")
         (range (start 12 8) (end 12 37))
