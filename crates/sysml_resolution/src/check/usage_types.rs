@@ -507,7 +507,7 @@ impl<D> SemanticModel<D> {
     fn mixed_structure_types(
         &self,
         declaration: DeclarationId,
-    ) -> Result<Option<(Vec<DeclarationId>, Vec<DeclarationId>)>, ResolutionError> {
+    ) -> Result<Option<MixedStructureTypes>, ResolutionError> {
         if !self
             .metaclass(declaration)?
             .conforms_to(ElementKind::Feature)
@@ -819,3 +819,6 @@ impl<D> SemanticModel<D> {
             .join(", ")
     }
 }
+
+/// The structures and the other types of a feature that authors both (KerML 7.4.4).
+type MixedStructureTypes = (Vec<DeclarationId>, Vec<DeclarationId>);
