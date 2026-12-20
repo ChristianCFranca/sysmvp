@@ -142,6 +142,13 @@ pub(crate) fn is_view_kind(kind: DeclarationKind) -> bool {
     )
 }
 
+pub(crate) fn is_concern_kind(kind: DeclarationKind) -> bool {
+    matches!(
+        kind,
+        DeclarationKind::ConcernDefinition | DeclarationKind::ConcernUsage | DeclarationKind::Frame
+    )
+}
+
 pub(crate) fn is_use_case_kind(kind: DeclarationKind) -> bool {
     matches!(
         kind,
@@ -1610,7 +1617,37 @@ impl<D> SemanticModel<D> {
                         &[ReferenceKind::VerifyRequirementTarget],
                         is_requirement_kind,
                         DiagnosticCode::VerifiedRequirementInvalidTarget,
-                        DiagnosticSeverity::Warning,
+                        DiagnosticSeverity::Error,
+                        diagnostics,
+                    )?;
+                }
+                // `frame c;` is a `FramedConcernUsage` whose `OwnedReferenceSubsetting` names the
+                // framed concern (SysML 8.3.21.6), so its `referencedConcern` must be a concern.
+                DeclarationKind::Frame => {
+                    self.collect_target_kind(
+                        id,
+                        &[ReferenceKind::References],
+                        is_concern_kind,
+                        DiagnosticCode::FramedConcernInvalidTarget,
+                        DiagnosticSeverity::Error,
+                        diagnostics,
+                    )?;
+                }
+                // `include use case i references p;` declares the included use case inline; SysML
+                // 8.3.25.4 `validateIncludeUseCaseUsageReference` asks its reference subsetting to
+                // name a use case, as the keyword-less `include p;` form below does.
+                DeclarationKind::UseCaseUsage
+                    if self
+                        .storage
+                        .declaration_facts(id)
+                        .is_some_and(|facts| facts.is_included_use_case) =>
+                {
+                    self.collect_target_kind(
+                        id,
+                        &[ReferenceKind::References],
+                        is_use_case_kind,
+                        DiagnosticCode::UseCaseIncludeInvalidTarget,
+                        DiagnosticSeverity::Error,
                         diagnostics,
                     )?;
                 }

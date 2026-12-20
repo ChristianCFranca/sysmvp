@@ -1281,6 +1281,16 @@ impl<D> SemanticModel<D> {
                         _ => None,
                     }
                 }
+                // A `when` argument that is an operator or another compound expression is judged
+                // by the same result-type derivation as a transition guard: a comparison is a
+                // Boolean, arithmetic over non-Boolean operands is not.
+                TriggerArgument::Other if trigger_kind == TriggerInvocationKind::When => {
+                    match self.boolean_result(trigger.expression) {
+                        BooleanResult::Boolean => Some(true),
+                        BooleanResult::NonBoolean => Some(false),
+                        BooleanResult::Undecided => None,
+                    }
+                }
                 TriggerArgument::Other => None,
             };
             if conforms == Some(false) {
@@ -1300,8 +1310,24 @@ impl<D> SemanticModel<D> {
         document: DocumentIdx,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
+        let mut input_parameters: Option<std::collections::BTreeMap<DeclarationId, u32>> = None;
         for invocation in self.expressions.invocations().iter() {
-            if invocation.document != document || invocation.supplied >= invocation.required {
+            if invocation.document != document {
+                continue;
+            }
+            if invocation.supplied > invocation.required {
+                let parameters = match &input_parameters {
+                    Some(parameters) => parameters,
+                    None => input_parameters.insert(self.owned_input_parameter_counts()),
+                };
+                if let Some(diagnostic) =
+                    self.invocation_excess_arguments(document, invocation, parameters)?
+                {
+                    diagnostics.push(diagnostic);
+                }
+                continue;
+            }
+            if invocation.supplied == invocation.required {
                 continue;
             }
             let callee = self
@@ -1334,6 +1360,96 @@ impl<D> SemanticModel<D> {
             });
         }
         Ok(())
+    }
+}
+
+impl<D> SemanticModel<D> {
+    /// How many `in`/`inout` parameters each declaration owns, defaulted ones included.
+    fn owned_input_parameter_counts(&self) -> std::collections::BTreeMap<DeclarationId, u32> {
+        let mut counts = std::collections::BTreeMap::new();
+        for (index, declaration) in self.storage.declarations.iter().enumerate() {
+            if declaration.kind != DeclarationKind::ParameterUsage {
+                continue;
+            }
+            let (Some(owner), Ok(id)) = (declaration.owner, DeclarationId::from_index(index))
+            else {
+                continue;
+            };
+            if matches!(
+                self.storage
+                    .declaration_facts(id)
+                    .and_then(|facts| facts.direction),
+                Some(ParameterDirection::In) | Some(ParameterDirection::InOut)
+            ) {
+                *counts.entry(owner).or_insert(0u32) += 1;
+            }
+        }
+        counts
+    }
+
+    /// KerML 8.3.4.8.8 `validateInvocationExpressionParameterRedefinition`: every argument of an
+    /// invocation redefines one input parameter of the invoked type, so a calculation invoked
+    /// with more arguments than it has input parameters has an argument that redefines none.
+    ///
+    /// Only a calculation whose input parameters are all its own is judged: one that specializes
+    /// another calculation, or a calculation usage that is typed, subsets or redefines, can
+    /// inherit parameters this count does not see.
+    fn invocation_excess_arguments(
+        &self,
+        document: DocumentIdx,
+        invocation: &crate::index::expressions::SettledInvocation,
+        parameters: &std::collections::BTreeMap<DeclarationId, u32>,
+    ) -> Result<Option<Diagnostic>, ResolutionError> {
+        let callee = self
+            .storage
+            .declaration(invocation.callee)
+            .ok_or(ResolutionError::InvalidStorage)?;
+        if !matches!(
+            callee.kind,
+            DeclarationKind::CalcDefinition | DeclarationKind::CalcUsage
+        ) {
+            return Ok(None);
+        }
+        if !self
+            .authored_references(
+                invocation.callee,
+                &[
+                    ReferenceKind::Subclassification,
+                    ReferenceKind::FeatureTyping,
+                    ReferenceKind::Subsetting,
+                    ReferenceKind::Redefinition,
+                    ReferenceKind::References,
+                ],
+            )
+            .is_empty()
+        {
+            return Ok(None);
+        }
+        let available = parameters.get(&invocation.callee).copied().unwrap_or(0);
+        if invocation.supplied <= available {
+            return Ok(None);
+        }
+        let code = DiagnosticCode::InvocationTooManyArguments;
+        Ok(Some(Diagnostic {
+            payload: None,
+            message: format!(
+                "'{}' has {} input parameter{}, but this invocation supplies {} arguments.",
+                self.display_name(invocation.callee),
+                available,
+                if available == 1 { "" } else { "s" },
+                invocation.supplied,
+            )
+            .into(),
+            code,
+            severity: DiagnosticSeverity::Error,
+            origin: DiagnosticOrigin::Semantic,
+            subject: self.symbol_id(invocation.declaration),
+            location: DiagnosticLocation {
+                document: writer::document_identity(self, document).into(),
+                range: document_range(&self.storage, document, &invocation.span)?,
+            },
+            related: Box::from([self.related_declaration(invocation.callee, RELATED_CALLEE)?]),
+        }))
     }
 }
 

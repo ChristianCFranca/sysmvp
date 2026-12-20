@@ -8264,7 +8264,7 @@ macro_rules! ast_traversal {
         pub fn walk_rendering_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<RenderingUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let RenderingUsage { is_abstract, name, short_name, type_name, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, body, membership } = &$($mutability)? node.value;
+            let RenderingUsage { is_abstract, name, short_name, type_name, typing, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
             }
@@ -8272,8 +8272,10 @@ macro_rules! ast_traversal {
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
-            if let Some(inner) = type_name {
-                visitor.visit_qualified_reference(inner);
+            // `type_name` is the first target of `typing`, visited there.
+            let _ = type_name;
+            if let Some(inner) = typing {
+                visitor.visit_typing_relationship(inner);
             }
             if let Some(inner) = multiplicity {
                 visitor.visit_multiplicity(inner);

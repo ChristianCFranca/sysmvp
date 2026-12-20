@@ -75,6 +75,12 @@ package ExtendedOwners {
         (source "semantic")
         (range (start 18 4) (end 21 5))
       )
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 34 4) (end 37 5))
+      )
     )
   )
 )

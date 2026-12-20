@@ -904,6 +904,12 @@ impl SemanticModelBuilder {
                     if let Some(relationship) = &usage.value.redefines {
                         self.lower_subsetting_relationship(document, included, relationship)?;
                     }
+                    self.lower_single_target_subsettings(
+                        document,
+                        included,
+                        ReferenceKind::References,
+                        &usage.value.references,
+                    )?;
                 }
                 self.lower_case_family_def_body(
                     document,
