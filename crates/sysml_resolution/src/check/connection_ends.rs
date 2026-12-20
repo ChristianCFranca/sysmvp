@@ -205,7 +205,14 @@ impl<D> SemanticModel<D> {
                     &[ReferenceKind::FlowSource, ReferenceKind::FlowTarget],
                 )
                 .is_empty();
+        // A flow that declares its own ends (`message m : F { end a; end b; }`, the library's
+        // `flows`) is checked through those ends, not through its definition's.
+        let declares_ends = self.types.end_features(flow).any(|end| {
+            matches!(end, OwnedEndFeature::Declared(end)
+                if self.storage.declaration(end).and_then(|record| record.owner) == Some(flow))
+        });
         if owns_flow_ends
+            || declares_ends
             || self.contains_recovery(flow)?
             || self.specialization_hierarchy_is_unsettled(flow)
         {
@@ -236,6 +243,9 @@ impl<D> SemanticModel<D> {
                     }
                 }
             }
+            // Only an original end a flow definition adds counts: the library's `Message` ends
+            // are `Transfer`'s own `source`/`target`, which the usage's ends redefine, and an end
+            // that redefines another (`end occurrence source :>> Flow::source`) adds none.
             let authored_end = self.types.end_features(definition).any(|end| {
                 let OwnedEndFeature::Declared(end) = end else {
                     return false;
@@ -243,7 +253,13 @@ impl<D> SemanticModel<D> {
                 self.storage
                     .declaration(end)
                     .and_then(|record| record.owner)
-                    .is_some_and(|owner| authored_generals.contains(&owner))
+                    .is_some_and(|owner| {
+                        authored_generals.contains(&owner)
+                            && self.kind_of(owner) == Some(DeclarationKind::FlowDefinition)
+                    })
+                    && self
+                        .authored_references(end, &[ReferenceKind::Redefinition])
+                        .is_empty()
             });
             if authored_end {
                 let mut diagnostic = self.declaration_diagnostic(

@@ -760,7 +760,7 @@ mod tests {
     #[test]
     fn inspector_reports_publication_obstacles_with_partial_values() {
         let response = inspect(
-            "package P { part def Wheel; constraint def C { ~x } part broken : ; }",
+            "package P { part def Wheel; constraint def C { * } part broken : ; }",
             0,
             21,
         );
