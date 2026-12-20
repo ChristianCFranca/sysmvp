@@ -1,7 +1,7 @@
 # SysMVP brand assets
 
 SysMVP is a name, not an acronym: the MVP is the most valuable player of a SysML v2 project. The
-subtitle is **Models and views, checked against the spec**.
+subtitle is **SysML v2 modeling for VS Code**.
 
 The mark is the systems engineering Vee as a straight V whose outer base is flat while the inner
 edges meet in a point. Vertical lines from the
@@ -46,13 +46,12 @@ Marketplace banner: `"galleryBanner": { "color": "#0D0C1A", "theme": "dark" }`.
 
 The repository README opens with `readme-banner-light.png` (1280×400 at 2×, 256 colours). The
 README uses the light theme throughout, so the page reads the same whatever the reader's system
-theme; `readme-banner-dark.png` stays for dark backgrounds elsewhere. The banner shows "SysML v2 · VS Code extension" above the
-wordmark, the subtitle, two lines on validation and views, and two cards (beyond the OMG pilot;
+theme; `readme-banner-dark.png` stays for dark backgrounds elsewhere. The banner shows the mark, the wordmark, the subtitle, two lines on validation and views, and two cards (beyond the OMG pilot;
 views declared in the model). It carries no measured numbers, so it does not go stale when the
 conformance results change.
 
 ```html
-<img src="brand/readme-banner-light.png" alt="SysMVP: models and views, checked against the spec" width="100%">
+<img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 modeling for VS Code" width="100%">
 ```
 
 For a smaller header, use the wordmark `logo-light.svg`.

@@ -1,6 +1,6 @@
 {
   "name": "sysmvp",
-  "displayName": "SysMVP – Models and views, checked against the spec",
+  "displayName": "SysMVP – SysML v2 modeling for VS Code",
   "publisher": "ChristianCFranca",
   "icon": "logo/logo.png",
   "galleryBanner": {
