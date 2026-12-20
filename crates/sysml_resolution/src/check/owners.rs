@@ -60,20 +60,28 @@ impl<D> SemanticModel<D> {
         // SysML 7.17.3: "A control node declaration can have a body, but only containing
         // annotating elements related to it via annotation relationships." The OMG's own
         // `ControlNodeTest` (examples and Xpect) declares `in`/`out` parameters in a fork body so
-        // flows can pass through it, so directed features are tolerated; anything else (a nested
-        // action, part or attribute) is reported.
+        // flows can pass through it. Prose and normative example disagree there, so a parameter
+        // is a warning that names the conflict; any other member is an error.
         if owner.is_some_and(|owner| self.metaclass_conforms(owner, ElementKind::ControlNode))
             && !self.metaclass_conforms(id, ElementKind::AnnotatingElement)
-            && !self
+        {
+            let parameter = self
                 .storage
                 .declaration_facts(id)
-                .is_some_and(|facts| facts.direction.is_some())
-        {
-            diagnostics.push(self.declaration_diagnostic(
-                id,
-                DiagnosticCode::ControlNodeBodyNotAnnotation,
-                DiagnosticSeverity::Error,
-            )?);
+                .is_some_and(|facts| facts.direction.is_some());
+            diagnostics.push(if parameter {
+                self.declaration_diagnostic(
+                    id,
+                    DiagnosticCode::ControlNodeBodyParameter,
+                    DiagnosticSeverity::Warning,
+                )?
+            } else {
+                self.declaration_diagnostic(
+                    id,
+                    DiagnosticCode::ControlNodeBodyNotAnnotation,
+                    DiagnosticSeverity::Error,
+                )?
+            });
         }
         match self.effective_membership_role(id) {
             // SysML 8.3.24.2 `validateRequirementVerificationMembershipOwningType`: the owning

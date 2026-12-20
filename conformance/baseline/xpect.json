@@ -12,6 +12,7 @@
    "unsupported_view_definition_member": 2
   },
   "OWN": {
+   "control_node_body_parameter": 3,
    "package_shadows_library": 1
   },
   "SEV": {}
@@ -74,6 +75,27 @@
    "kind": "OWN",
    "line": 40,
    "message": "This package has the name of a standard library package and hides it."
+  },
+  {
+   "code": "control_node_body_parameter",
+   "file": "simpletests/ControlNodeTest.sysml.xt",
+   "kind": "OWN",
+   "line": 55,
+   "message": "SysML 7.17.3 allows only annotations in a control node body; the OMG ControlNodeTest example declares parameters here, so this is reported as a warning."
+  },
+  {
+   "code": "control_node_body_parameter",
+   "file": "simpletests/ControlNodeTest.sysml.xt",
+   "kind": "OWN",
+   "line": 56,
+   "message": "SysML 7.17.3 allows only annotations in a control node body; the OMG ControlNodeTest example declares parameters here, so this is reported as a warning."
+  },
+  {
+   "code": "control_node_body_parameter",
+   "file": "simpletests/ControlNodeTest.sysml.xt",
+   "kind": "OWN",
+   "line": 57,
+   "message": "SysML 7.17.3 allows only annotations in a control node body; the OMG ControlNodeTest example declares parameters here, so this is reported as a warning."
   }
  ],
  "suite": "xpect",
@@ -81,7 +103,7 @@
   "FN": 3,
   "FP_ERROR": 0,
   "FP_WARNING": 4,
-  "OWN": 1,
+  "OWN": 4,
   "SEV": 0,
   "caught": 251,
   "caught_as_error": 251,

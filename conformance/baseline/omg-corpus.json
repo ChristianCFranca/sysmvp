@@ -11,6 +11,7 @@
   },
   "OWN": {
    "ambiguous_imported_name": 1,
+   "control_node_body_parameter": 3,
    "duplicate_root_package": 3,
    "incompatible_quantity_dimensions": 1,
    "incompatible_unit_dimension": 3
@@ -70,6 +71,27 @@
    "message": "This value's unit has a dimension the feature's type does not admit."
   },
   {
+   "code": "control_node_body_parameter",
+   "file": "examples/Simple Tests/ControlNodeTest.sysml",
+   "kind": "OWN",
+   "line": 14,
+   "message": "SysML 7.17.3 allows only annotations in a control node body; the OMG ControlNodeTest example declares parameters here, so this is reported as a warning."
+  },
+  {
+   "code": "control_node_body_parameter",
+   "file": "examples/Simple Tests/ControlNodeTest.sysml",
+   "kind": "OWN",
+   "line": 15,
+   "message": "SysML 7.17.3 allows only annotations in a control node body; the OMG ControlNodeTest example declares parameters here, so this is reported as a warning."
+  },
+  {
+   "code": "control_node_body_parameter",
+   "file": "examples/Simple Tests/ControlNodeTest.sysml",
+   "kind": "OWN",
+   "line": 16,
+   "message": "SysML 7.17.3 allows only annotations in a control node body; the OMG ControlNodeTest example declares parameters here, so this is reported as a warning."
+  },
+  {
    "code": "incompatible_unit_dimension",
    "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
    "kind": "OWN",
@@ -117,7 +139,7 @@
   "FN": 0,
   "FP_ERROR": 1,
   "FP_WARNING": 4,
-  "OWN": 8,
+  "OWN": 11,
   "SEV": 0,
   "caught": 0,
   "caught_as_error": 0,

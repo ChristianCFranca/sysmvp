@@ -42,6 +42,12 @@
    "basis": "Modeling guidance (SysML 8.3.12 port conjugation and directed features): when the two connected ports, after their own conjugation, both only accept (or both only offer) the same directed item, nothing can flow between them. SysML has no validation constraint for it; the connection is legal but carries nothing.",
    "fixture": "tests/snapshots/conformance/port_direction_mirror.md",
    "evidence": "No instance in omg-corpus or xpect. The local guide suite has one case, checked by hand: a controller output port typed by the same unconjugated port definition as the receiving port, so both ends declare the item as `in`."
+  },
+  {
+   "code": "control_node_body_parameter",
+   "basis": "SysML 7.17.3: a control node body may contain only annotating elements, but the OMG's own ControlNodeTest (examples and Xpect) declares in/out parameters in a fork body. The prose and the normative example disagree, so a parameter there is a warning that names the conflict (maintainer decision, docs/spec-interpretations.md S4-095); any other member is the error control_node_body_not_annotation.",
+   "fixture": "tests/snapshots/conformance/control_node_body_parameter.md",
+   "evidence": "omg-corpus examples/Simple Tests/ControlNodeTest.sysml:14-16 and xpect simpletests/ControlNodeTest.sysml.xt:55-57 (`in a; out b1; out b2;` in `fork F`). No other control node body in either suite declares a member."
   }
  ]
 }
