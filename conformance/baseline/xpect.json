@@ -14,7 +14,10 @@
   "OWN": {
    "package_shadows_library": 1
   },
-  "SEV": {}
+  "SEV": {},
+  "SPEC": {
+   "control_node_body_not_annotation": 3
+  }
  },
  "divergences": [
   {
@@ -76,6 +79,29 @@
    "message": "This package has the name of a standard library package and hides it."
   }
  ],
+ "spec_findings": [
+  {
+   "code": "control_node_body_not_annotation",
+   "file": "simpletests/ControlNodeTest.sysml.xt",
+   "kind": "SPEC",
+   "line": 55,
+   "message": "A control node's body may contain only comments, documentation and metadata."
+  },
+  {
+   "code": "control_node_body_not_annotation",
+   "file": "simpletests/ControlNodeTest.sysml.xt",
+   "kind": "SPEC",
+   "line": 56,
+   "message": "A control node's body may contain only comments, documentation and metadata."
+  },
+  {
+   "code": "control_node_body_not_annotation",
+   "file": "simpletests/ControlNodeTest.sysml.xt",
+   "kind": "SPEC",
+   "line": 57,
+   "message": "A control node's body may contain only comments, documentation and metadata."
+  }
+ ],
  "suite": "xpect",
  "summary": {
   "FN": 3,
@@ -83,10 +109,11 @@
   "FP_WARNING": 4,
   "OWN": 1,
   "SEV": 0,
+  "SPEC": 3,
   "caught": 251,
   "caught_as_error": 251,
   "files": 128,
-  "fp_error_files": 1,
+  "fp_error_files": 2,
   "pilot_error_files": 45,
   "pilot_errors": 254,
   "silent_files": 0

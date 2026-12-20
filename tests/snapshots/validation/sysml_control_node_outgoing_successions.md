@@ -31,7 +31,7 @@ package Actions {
   (document "memory://snapshot/sysml_control_node_outgoing_successions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "control_node_outgoing_multiplicity")
         (source "semantic")
         (range (start 9 8) (end 9 42))
@@ -52,7 +52,7 @@ package Actions {
   (document "memory://snapshot/sysml_control_node_outgoing_successions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "control_node_outgoing_multiplicity")
         (source "semantic")
         (range (start 9 8) (end 9 42))

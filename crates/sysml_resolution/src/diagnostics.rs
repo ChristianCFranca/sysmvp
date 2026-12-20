@@ -840,6 +840,18 @@ semantic_diagnostic_codes! {
     /// SysML 8.3.17 `validateForkNodeIncomingSuccessions`.
     ForkNodeMultipleIncoming => "fork_node_multiple_incoming",
         "A fork node may have at most one incoming succession.";
+    /// SysML 8.3.17 `validateForkNodeOutgoingSuccessions`.
+    ForkNodeOutgoingMultiplicity => "fork_node_outgoing_multiplicity",
+        "An outgoing succession from a fork node must have a target multiplicity of 1..1.";
+    /// SysML 8.3.17 `validateJoinNodeIncomingSuccessions`.
+    JoinNodeIncomingMultiplicity => "join_node_incoming_multiplicity",
+        "An incoming succession to a join node must have a source multiplicity of 1..1.";
+    /// SysML 7.17.3: a control node's body may contain only annotating elements.
+    ControlNodeBodyNotAnnotation => "control_node_body_not_annotation",
+        "A control node's body may contain only comments, documentation and metadata.";
+    /// SysML 7.17.5: a succession end is an occurrence, so it cannot be an attribute.
+    SuccessionEndpointNotOccurrence => "succession_endpoint_not_occurrence",
+        "A succession can only order occurrences; an attribute is not an occurrence.";
     /// SysML 8.3.17 `validateJoinNodeOutgoingSuccessions`.
     JoinNodeMultipleOutgoing => "join_node_multiple_outgoing",
         "A join node may have at most one outgoing succession.";

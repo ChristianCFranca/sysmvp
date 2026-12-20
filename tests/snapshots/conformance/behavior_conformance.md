@@ -104,18 +104,6 @@ package Behavior {
       )
       (diagnostic
         (severity warning)
-        (code "succession_endpoint_invalid")
-        (source "semantic")
-        (range (start 33 14) (end 33 23))
-        (related-information
-          (related
-            (uri "memory://snapshot/behavior_conformance.md")
-            (range (start 31 8) (end 31 35))
-          )
-        )
-      )
-      (diagnostic
-        (severity warning)
         (code "accept_payload_incompatible")
         (source "semantic")
         (range (start 37 26) (end 37 30))
@@ -172,18 +160,6 @@ package Behavior {
           (related
             (uri "memory://snapshot/behavior_conformance.md")
             (range (start 2 4) (end 2 23))
-          )
-        )
-      )
-      (diagnostic
-        (severity warning)
-        (code "succession_endpoint_invalid")
-        (source "semantic")
-        (range (start 33 14) (end 33 23))
-        (related-information
-          (related
-            (uri "memory://snapshot/behavior_conformance.md")
-            (range (start 31 8) (end 31 35))
           )
         )
       )

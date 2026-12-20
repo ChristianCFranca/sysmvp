@@ -33,17 +33,21 @@ accepted.
   so a mismatch between non-disjoint types is a warning, not an error.
 - Parity with the pilot is not a reason on its own: an explicit `validate` constraint is an error
   even where the pilot only warns.
+- **The specification is the reference.** An OMG example, training model or Xpect test that
+  contradicts it does not create an exception: the occurrence is recorded as a reviewed violation in
+  `conformance/spec_rules.json`, with a conforming rewrite of the same intent validated in SysMVP
+  and in the pilot.
 - **Not checked** when the sentence is an explanation or a permission rather than a prohibition,
   needs another language's parser, or describes an implicit relationship the tool completes itself.
 
 ### Conformance harness
 
-`conformance/own_rules.json` exempts only warnings ("errors are never exempt"). The errors below
-would count as `FP_ERROR` wherever the OMG corpus or the Xpect tests contain the construct, because
-the pilot is silent there. The implementation lots add `conformance/spec_rules.json` for them:
-each entry names the diagnostic code, the rule ID and this document, and every corpus occurrence is
-reviewed in the pull request that adds it. Either the corpus model really violates the
-specification, or the decision here is revisited.
+`conformance/own_rules.json` exempts only warnings ("errors are never exempt"). An error the pilot
+does not report counts as `FP_ERROR` unless `conformance/spec_rules.json` lists that exact
+occurrence (suite, file, line, code): then it is reported as `SPEC`, a corpus model that violates
+the specification. Each entry names the diagnostic code, the rule ID, a fixture and a conforming
+rewrite, and each occurrence carries its review note. A listed occurrence that is no longer reported
+fails the comparison, so the list cannot go stale.
 
 ## Summary
 
@@ -109,7 +113,7 @@ specification, or the decision here is revisited.
 | [S4-057](../tests/snapshots/validation/spec_rules/s4_057.md) | Every succession into a join node must have source multiplicity 1..1. | `join j; succession s1 first [0..1] a1 then j;` | SysML 2.0 8.4.13.4, p. 424, `validateJoinNodeIncomingSuccessions`: "validateJoinNodeIncomingSuccessions constraint requires that all incoming Successions to a JoinNode have source multiplicity 1..1." | **error** | nothing | `validateJoinNodeIncomingSuccessions` (8.4.13.4); error only when the multiplicity is declared. |
 | [S4-058](../tests/snapshots/validation/spec_rules/s4_058.md) | Every succession out of a fork node must have target multiplicity 1..1. | `fork f; succession s1 first f then [2] a1;` | SysML 2.0 8.4.13.4, p. 425, `validateForkNodeOutgoingSuccessions`: "validateForkNodeOutgoingSuccessions requires that all outgoing Successions from a ForkNode have target multiplicity 1..1." | **error** | nothing | `validateForkNodeOutgoingSuccessions` (8.4.13.4); error only when the multiplicity is declared. |
 | [S4-074](../tests/snapshots/validation/spec_rules/s4_074.md) | The source of a succession must be an occurrence usage (not, e.g., an attribute). | `attribute x : Integer; first x then a1;` | SysML 2.0 7.17.5, p. 103: "The source of a succession must be an occurrence usage." | **error** | warning (`succession_endpoint_invalid`) | Explicit; a succession between attributes has no meaning. Today's warning also fires on the valid twin and must be fixed with the upgrade. |
-| [S4-095](../tests/snapshots/validation/spec_rules/s4_095.md) | A control node body may contain only annotating elements. | `fork f { action x; }` | SysML 2.0 7.17.3, p. 101: "A control node declaration can have a body, but only containing annotating elements related to it via annotation relationships" | **error** | nothing | Normative prose with a single reading. The grammar (`ActionBody`) is looser, but the neighboring sentence of the same paragraph ("the ref keyword is never used in a control node declaration") also restricts what the grammar (`RefPrefix`) allows, and the pilot already rejects that one. A control node has no behavior of its own, so a nested action has no meaning. |
+| [S4-095](../tests/snapshots/validation/spec_rules/s4_095.md) | A control node body may contain only annotating elements. | `fork f { action x; }` | SysML 2.0 7.17.3, p. 101: "A control node declaration can have a body, but only containing annotating elements related to it via annotation relationships" | **error** | nothing | Normative prose with a single reading. The grammar (`ActionBody`) is looser, but the neighboring sentence of the same paragraph ("the ref keyword is never used in a control node declaration") also restricts what the grammar (`RefPrefix`) allows, and the pilot already rejects that one. A control node has no behavior of its own, so a nested action has no meaning. Parameters (`in a; out b;`) are members too, so they are an error. The OMG's own ControlNodeTest (examples and Xpect) declares them in a fork body; it is recorded as a reviewed violation in `conformance/spec_rules.json`. Conforming rewrite: flow the item straight from producer to consumers and keep the fork for control only. |
 
 ## Boolean results
 

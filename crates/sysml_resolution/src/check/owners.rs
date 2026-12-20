@@ -57,6 +57,19 @@ impl<D> SemanticModel<D> {
                 DiagnosticSeverity::Error,
             )?);
         }
+        // SysML 7.17.3: "A control node declaration can have a body, but only containing
+        // annotating elements related to it via annotation relationships." The OMG's own
+        // `ControlNodeTest` declares `in`/`out` parameters in a fork body; it is listed as a
+        // reviewed violation in `conformance/spec_rules.json`, not an exception.
+        if owner.is_some_and(|owner| self.metaclass_conforms(owner, ElementKind::ControlNode))
+            && !self.metaclass_conforms(id, ElementKind::AnnotatingElement)
+        {
+            diagnostics.push(self.declaration_diagnostic(
+                id,
+                DiagnosticCode::ControlNodeBodyNotAnnotation,
+                DiagnosticSeverity::Error,
+            )?);
+        }
         match self.effective_membership_role(id) {
             // SysML 8.3.24.2 `validateRequirementVerificationMembershipOwningType`: the owning
             // type is a RequirementUsage owned through an ObjectiveMembership by a verification

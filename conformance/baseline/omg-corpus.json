@@ -15,7 +15,10 @@
    "incompatible_quantity_dimensions": 1,
    "incompatible_unit_dimension": 3
   },
-  "SEV": {}
+  "SEV": {},
+  "SPEC": {
+   "control_node_body_not_annotation": 3
+  }
  },
  "divergences": [
   {
@@ -112,6 +115,29 @@
    "message": "Name 'vehicle1_c1' is imported from several namespaces; qualify it or import only one."
   }
  ],
+ "spec_findings": [
+  {
+   "code": "control_node_body_not_annotation",
+   "file": "examples/Simple Tests/ControlNodeTest.sysml",
+   "kind": "SPEC",
+   "line": 14,
+   "message": "A control node's body may contain only comments, documentation and metadata."
+  },
+  {
+   "code": "control_node_body_not_annotation",
+   "file": "examples/Simple Tests/ControlNodeTest.sysml",
+   "kind": "SPEC",
+   "line": 15,
+   "message": "A control node's body may contain only comments, documentation and metadata."
+  },
+  {
+   "code": "control_node_body_not_annotation",
+   "file": "examples/Simple Tests/ControlNodeTest.sysml",
+   "kind": "SPEC",
+   "line": 16,
+   "message": "A control node's body may contain only comments, documentation and metadata."
+  }
+ ],
  "suite": "omg-corpus",
  "summary": {
   "FN": 0,
@@ -119,10 +145,11 @@
   "FP_WARNING": 4,
   "OWN": 8,
   "SEV": 0,
+  "SPEC": 3,
   "caught": 0,
   "caught_as_error": 0,
   "files": 255,
-  "fp_error_files": 1,
+  "fp_error_files": 2,
   "pilot_error_files": 0,
   "pilot_errors": 0,
   "silent_files": 0

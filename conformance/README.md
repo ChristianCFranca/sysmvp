@@ -28,6 +28,7 @@ Mesma linha ±1 conta como "pegou" (`line_tolerance` em `sources.json`).
 | `FP_ERROR` | o Spec42 dá erro onde o pilot não diz nada (falso positivo) |
 | `FP_WARNING` | o Spec42 dá warning/info onde o pilot não diz nada |
 | `OWN` | um `FP_WARNING` cujo código é uma regra própria documentada (abaixo); não conta como divergência |
+| `SPEC` | um `FP_ERROR` listado ocorrência por ocorrência em `spec_rules.json`: o modelo do corpus viola a spec e o pilot não checa; não conta como divergência |
 
 Identidade de uma divergência: `(tipo, arquivo, linha, código)`. A mensagem é só informativa.
 Os relatórios trazem também contagens por categoria (código do pilot para FN/SEV, código do
@@ -53,6 +54,17 @@ cada ocorrência no corpus antes.
 | `duplicate_root_package` | dois packages raiz com o mesmo nome no workspace (KerML 8.2.3.5.4) |
 | `incompatible_unit_dimension`, `incompatible_quantity_dimensions` | dimensão de unidade e de grandeza (ISO 80000 pela biblioteca de Quantities and Units) |
 | `flow_direction_incompatible` | duas portas conectadas que, depois da conjugação de cada uma, só recebem (ou só enviam) o mesmo item; a conexão é válida, mas nada passa por ela |
+
+## Violações da spec no corpus (`spec_rules.json`)
+
+A spec é a referência; o pilot é a segunda opinião. Quando um exemplo, treinamento ou teste Xpect
+da OMG viola uma regra da spec que o pilot não checa, o erro do SysMVP ali é correto. Cada
+ocorrência entra em `spec_rules.json` com suíte, arquivo, linha e código exatos, e uma nota de
+revisão; a entrada traz o código, o rule ID, a base na spec, um caso no corpus de snapshots e uma
+reescrita conforme da mesma intenção, validada no SysMVP e no pilot. Essas ocorrências viram
+`SPEC` no relatório e na linha de base (`spec_findings`). Uma ocorrência listada que deixa de
+aparecer faz o `compare` falhar, então a lista não envelhece. As decisões ficam em
+`docs/spec-interpretations.md`.
 
 ## Linha de base
 

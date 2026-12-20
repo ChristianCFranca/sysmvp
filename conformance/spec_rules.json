@@ -1,0 +1,20 @@
+{
+ "about": "Corpus models that violate a specification rule the OMG pilot does not check. The specification is the reference: each listed FP_ERROR is reported as SPEC, not as a divergence. Every occurrence is reviewed by hand against docs/spec-interpretations.md, with a conforming rewrite validated in SysMVP and in the pilot. An occurrence that stops being reported fails `compare`, so the list cannot go stale.",
+ "rules": [
+  {
+   "code": "control_node_body_not_annotation",
+   "rule_id": "sysml-2.0:7.17.3:statement-s4-095",
+   "basis": "SysML 7.17.3: \"A control node declaration can have a body, but only containing annotating elements related to it via annotation relationships.\" The OMG ControlNodeTest declares in/out parameters in a fork body so a flow can pass through the fork.",
+   "fixture": "tests/snapshots/conformance/control_node_body_members.md",
+   "rewrite": "Flow the item straight from the producer to each consumer (`flow A2.a to B1.b; flow A2.a to B2.b;`) and keep `fork F;` for control only. Clean in SysMVP and in the pilot 0.64.0.",
+   "occurrences": [
+    {"suite": "omg-corpus", "file": "examples/Simple Tests/ControlNodeTest.sysml", "line": 14, "review": "`in a;` in `fork F { ... }`."},
+    {"suite": "omg-corpus", "file": "examples/Simple Tests/ControlNodeTest.sysml", "line": 15, "review": "`out b1;` in `fork F { ... }`."},
+    {"suite": "omg-corpus", "file": "examples/Simple Tests/ControlNodeTest.sysml", "line": 16, "review": "`out b2;` in `fork F { ... }`."},
+    {"suite": "xpect", "file": "simpletests/ControlNodeTest.sysml.xt", "line": 55, "review": "Same model as the corpus example: `in a;` in the fork body."},
+    {"suite": "xpect", "file": "simpletests/ControlNodeTest.sysml.xt", "line": 56, "review": "Same model: `out b1;` in the fork body."},
+    {"suite": "xpect", "file": "simpletests/ControlNodeTest.sysml.xt", "line": 57, "review": "Same model: `out b2;` in the fork body."}
+   ]
+  }
+ ]
+}

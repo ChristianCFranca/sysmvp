@@ -349,82 +349,10 @@ owner = "spec42-diagnostics"
 summary = "Mapping S3-067 (sysml-2.0:8.3.11.3:statement-s3-067): the violation is not reported. Rule: At least one definition of a part usage must be a part definition."
 
 [[issue]]
-id = "spec-rule-s4-020"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-020 (sysml-2.0:8.3.17.6:validateControlNodeIncomingSuccessions): the violation is reported, but not as error. Rule: Every succession into a control node must have target multiplicity 1..1."
-
-[[issue]]
-id = "spec-rule-s4-022"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-022 (sysml-2.0:8.3.17.6:validateControlNodeOutgoingSuccessions): the violation is reported, but not as error. Rule: Every succession out of a control node must have source multiplicity 1..1."
-
-[[issue]]
-id = "spec-rule-s4-026"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-026 (sysml-2.0:8.3.17.7:validateDecisionNodeIncomingSuccessions): the violation is reported, but not as error. Rule: A decision node has at most one incoming succession."
-
-[[issue]]
-id = "spec-rule-s4-027"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-027 (sysml-2.0:8.3.17.7:validateDecisionNodeOutgoingSuccessions): the violation is reported, but not as error. Rule: Every succession out of a decision node must have target multiplicity 0..1."
-
-[[issue]]
-id = "spec-rule-s4-029"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-029 (sysml-2.0:8.3.17.8:validateForkNodeIncomingSuccessions): the violation is reported, but not as error. Rule: A fork node has at most one incoming succession."
-
-[[issue]]
-id = "spec-rule-s4-039"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-039 (sysml-2.0:8.3.17.11:validateJoinNodeOutgoingSuccessions): the violation is reported, but not as error. Rule: A join node has at most one outgoing succession."
-
-[[issue]]
-id = "spec-rule-s4-042"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-042 (sysml-2.0:8.3.17.13:validateMergeNodeIncomingSuccessions): the violation is reported, but not as error. Rule: Every succession into a merge node must have source multiplicity 0..1."
-
-[[issue]]
-id = "spec-rule-s4-043"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-043 (sysml-2.0:8.3.17.13:validateMergeNodeOutgoingSuccessions): the violation is reported, but not as error. Rule: A merge node has at most one outgoing succession."
-
-[[issue]]
-id = "spec-rule-s4-057"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-057 (sysml-2.0:8.4.13.4:statement-s4-057): the violation is not reported. Rule: Every succession into a join node must have source multiplicity 1..1."
-
-[[issue]]
-id = "spec-rule-s4-058"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-058 (sysml-2.0:8.4.13.4:statement-s4-058): the violation is not reported. Rule: Every succession out of a fork node must have target multiplicity 1..1."
-
-[[issue]]
 id = "spec-rule-s4-071"
 kind = "diagnostic_not_implemented"
 owner = "spec42-diagnostics"
 summary = "Mapping S4-071 (sysml-2.0:7.17.2:statement-s4-071): the violation is not reported. Rule: Owned parameters of a specialized action definition must redefine, in order, the general parameters."
-
-[[issue]]
-id = "spec-rule-s4-074"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-074 (sysml-2.0:7.17.5:statement-s4-074): the violation is reported, but not as error. Rule: The source of a succession must be an occurrence usage (not, e.g., an attribute)."
-
-[[issue]]
-id = "spec-rule-s4-095"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-095 (sysml-2.0:7.17.3:statement-s4-095): the violation is not reported. Rule: A control node body may contain only annotating elements."
 
 [[issue]]
 id = "spec-rule-s5-021"

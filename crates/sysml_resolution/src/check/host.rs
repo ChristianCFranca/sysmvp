@@ -1381,6 +1381,26 @@ impl<D> SemanticModel<D> {
                         {
                             continue;
                         }
+                        let metaclass = crate::model::element_kind::element_kind(target_kind);
+                        // SysML 7.17.5: a succession orders occurrences, so an item, part or
+                        // other occurrence is a legal end even when it is not an action.
+                        if metaclass.conforms_to(crate::ElementKind::OccurrenceUsage) {
+                            continue;
+                        }
+                        // An attribute is not an occurrence: the succession is invalid.
+                        if metaclass.conforms_to(crate::ElementKind::AttributeUsage) {
+                            diagnostics.push(self.reference_message_diagnostic(
+                                reference,
+                                DiagnosticCode::SuccessionEndpointNotOccurrence,
+                                DiagnosticSeverity::Error,
+                                format!(
+                                    "Succession endpoint '{}' is an attribute, not an occurrence; a succession can only order occurrences.",
+                                    self.display_name(target)
+                                ),
+                                Some((target, RELATED_TARGET)),
+                            )?);
+                            continue;
+                        }
                         diagnostics.push(self.reference_message_diagnostic(
                             reference,
                             DiagnosticCode::SuccessionEndpointInvalid,
