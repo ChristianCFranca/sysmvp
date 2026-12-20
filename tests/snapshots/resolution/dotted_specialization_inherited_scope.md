@@ -39,7 +39,7 @@ package P {
   (document "memory://snapshot/dotted_specialization_inherited_scope.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 15 16) (end 15 61))
@@ -72,7 +72,7 @@ package P {
   (document "memory://snapshot/dotted_specialization_inherited_scope.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 15 16) (end 15 61))

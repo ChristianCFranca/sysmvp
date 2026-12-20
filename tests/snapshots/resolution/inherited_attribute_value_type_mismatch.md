@@ -25,7 +25,7 @@ package Demo {
   (document "memory://snapshot/inherited_attribute_value_type_mismatch.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 10 8) (end 10 38))

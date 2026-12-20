@@ -33,7 +33,7 @@ package Names {
   (document "memory://snapshot/anonymous_redefinition_effective_names.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 5 8) (end 5 29))
@@ -45,7 +45,7 @@ package Names {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 9 8) (end 9 29))
@@ -76,7 +76,7 @@ package Names {
   (document "memory://snapshot/anonymous_redefinition_effective_names.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 5 8) (end 5 29))
@@ -88,7 +88,7 @@ package Names {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 9 8) (end 9 29))

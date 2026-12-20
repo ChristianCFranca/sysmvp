@@ -45,6 +45,22 @@ package IndexedErrors {
       )
       (diagnostic
         (severity error)
+        (code "duplicate_namespace_member")
+        (source "semantic")
+        (range (start 15 8) (end 15 59))
+        (related-information
+          (related
+            (uri "memory://snapshot/indexed_member_access_errors.md")
+            (range (start 2 27) (end 2 55))
+          )
+          (related
+            (uri "memory://snapshot/indexed_member_access_errors.md")
+            (range (start 3 32) (end 3 60))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "ambiguous_reference")
         (source "semantic")
         (range (start 16 48) (end 16 58))
@@ -79,6 +95,22 @@ package IndexedErrors {
         (code "unresolved_reference")
         (source "semantic")
         (range (start 12 41) (end 12 48))
+      )
+      (diagnostic
+        (severity error)
+        (code "duplicate_namespace_member")
+        (source "semantic")
+        (range (start 15 8) (end 15 59))
+        (related-information
+          (related
+            (uri "memory://snapshot/indexed_member_access_errors.md")
+            (range (start 2 27) (end 2 55))
+          )
+          (related
+            (uri "memory://snapshot/indexed_member_access_errors.md")
+            (range (start 3 32) (end 3 60))
+          )
+        )
       )
       (diagnostic
         (severity error)

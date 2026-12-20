@@ -47,7 +47,7 @@ package StateActions {
   (document "memory://snapshot/sysml_action_usage_state_action_redefinition.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 12 8) (end 12 22))

@@ -60,6 +60,8 @@ pub(crate) const RELATED_FIRST_DECLARATION: &str = "First declared here.";
 pub(crate) const RELATED_TARGET: &str = "Target resolved here.";
 /// The note attached to the member a feature implicitly redefines.
 pub(crate) const RELATED_INHERITED: &str = "Inherited member this feature overrides.";
+/// The note on each of two inherited features a type cannot tell apart.
+pub(crate) const RELATED_INHERITED_DECLARATION: &str = "Inherited feature with the same name.";
 /// The note attached to the other end of a connection-like relationship.
 pub(crate) const RELATED_OTHER_END: &str = "Other end declared here.";
 /// The note attached to a flow end whose item type a payload does not match.
@@ -421,10 +423,9 @@ impl<D> SemanticModel<D> {
                     .storage
                     .declaration(*child)
                     .ok_or(ResolutionError::InvalidStorage)?;
-                if matches!(
-                    declaration.kind,
-                    DeclarationKind::Import | DeclarationKind::Alias
-                ) {
+                // An alias is a membership too (KerML 7.2.5.2: its alias name must be
+                // distinguishable from the other members); it is compared through its target.
+                if declaration.kind == DeclarationKind::Import {
                     continue;
                 }
                 let Some(identification) = model.resolution.effective_names.get(child.index())
@@ -472,13 +473,21 @@ impl<D> SemanticModel<D> {
                 });
                 let Some((first, duplicate)) = model.first_owned_collision(&members, &owned_set)
                 else {
+                    model.collect_inherited_collision(
+                        queries,
+                        owner,
+                        name,
+                        &members,
+                        &owned_set,
+                        diagnostics,
+                    )?;
                     continue;
                 };
                 if reported.insert((first, duplicate)) {
                     let mut diagnostic = model.declaration_message_diagnostic(
                         duplicate,
                         DiagnosticCode::DuplicateNamespaceMember,
-                        DiagnosticSeverity::Warning,
+                        DiagnosticSeverity::Error,
                         Some(format!(
                             "'{}' has indistinguishable memberships named '{name}'.",
                             model.display_name(owner)
@@ -512,6 +521,100 @@ impl<D> SemanticModel<D> {
                 }
             }
         }
+        Ok(())
+    }
+
+    /// Reports two inherited memberships of `owner` that share `name` and cannot be told apart
+    /// (KerML 7.3.2.1, SysML 7.6.1: features inherited from different generals must have distinct
+    /// names unless one redefines the other, which inheritance has already removed).
+    ///
+    /// The pair is reported once, on the type that brings it together: when one direct general
+    /// already inherits or owns both, that general is the one reported, not every type below it.
+    /// Library documents are not judged, and neither are library features.
+    fn collect_inherited_collision(
+        &self,
+        queries: &mut crate::model::query::InheritedFeatureQueries<'_, D>,
+        owner: DeclarationId,
+        name: &str,
+        members: &[DeclarationId],
+        owned: &BTreeSet<DeclarationId>,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        let declaration = self
+            .storage
+            .declaration(owner)
+            .ok_or(ResolutionError::InvalidStorage)?;
+        // An invocation such as `at(x)` is lowered as an anonymous feature typed by the invoked
+        // function. It declares no members of its own: what it inherits comes from the function
+        // and the library, and the modeler cannot rename it, so a collision there is not the
+        // modeler's to fix.
+        if declaration.anonymous_ordinal.is_some()
+            && matches!(declaration.kind, DeclarationKind::KermlFeature)
+        {
+            return Ok(());
+        }
+        let document = declaration.document;
+        if self
+            .storage
+            .documents
+            .get(document.index())
+            .ok_or(ResolutionError::InvalidStorage)?
+            .role
+            != source_identity::SourceRole::Workspace
+        {
+            return Ok(());
+        }
+        // Only features the workspace authors are compared. Library types meet through implicit
+        // specializations (a succession's ends, `self`, `that`) whose redefinitions this
+        // publication does not all derive, so two library features with one name are not
+        // evidence of a modeling error.
+        let in_workspace = |member: &DeclarationId| {
+            self.storage
+                .declaration(*member)
+                .and_then(|declaration| self.storage.documents.get(declaration.document.index()))
+                .is_some_and(|document| document.role == source_identity::SourceRole::Workspace)
+        };
+        let inherited = members
+            .iter()
+            .copied()
+            .filter(|member| !owned.contains(member) && in_workspace(member))
+            // Connector ends are matched by position: the ends of `connect a to b` redefine the
+            // same-position end of every type of the connector, so same-named ends of two
+            // interface definitions are one end, not two (OMG Xpect InterfaceUsage_Invalid).
+            .filter(|member| {
+                !self
+                    .storage
+                    .declaration_facts(*member)
+                    .is_some_and(|facts| facts.positional_end.is_some() || facts.modifiers.end)
+            })
+            .collect::<Vec<_>>();
+        let Some((first, second)) = self.first_collision(&inherited) else {
+            return Ok(());
+        };
+        for general in self.types.ordered_generals(owner) {
+            let mut reachable = self
+                .owned_feature_members(*general)
+                .into_iter()
+                .collect::<BTreeSet<_>>();
+            reachable.extend(queries.members(*general));
+            if reachable.contains(&first) && reachable.contains(&second) {
+                return Ok(());
+            }
+        }
+        let mut diagnostic = self.declaration_message_diagnostic(
+            owner,
+            DiagnosticCode::DuplicateNamespaceMember,
+            DiagnosticSeverity::Error,
+            Some(format!(
+                "'{}' inherits two features named '{name}' that it cannot tell apart; redefine one or both.",
+                self.display_name(owner)
+            )),
+        )?;
+        diagnostic.related = Box::from([
+            self.related_declaration(first, RELATED_INHERITED_DECLARATION)?,
+            self.related_declaration(second, RELATED_INHERITED_DECLARATION)?,
+        ]);
+        diagnostics.push(diagnostic);
         Ok(())
     }
 
@@ -732,15 +835,28 @@ impl<D> SemanticModel<D> {
     }
 
     /// The first pair of same-named members whose kinds must be distinguishable.
+    /// KerML `Membership::memberElement`: an alias's target, any other declaration itself. An
+    /// alias whose target is unsettled is compared as itself, which conforms to nothing.
+    fn member_element(&self, member: DeclarationId) -> DeclarationId {
+        if self.kind_of(member) != Some(DeclarationKind::Alias) {
+            return member;
+        }
+        self.authored_references(member, &[ReferenceKind::AliasBinding])
+            .into_iter()
+            .find_map(|(reference_id, _)| self.settled_target(reference_id))
+            .unwrap_or(member)
+    }
+
     pub(crate) fn first_collision(
         &self,
         members: &[DeclarationId],
     ) -> Option<(DeclarationId, DeclarationId)> {
         for (index, member) in members.iter().enumerate().skip(1) {
             for earlier_id in &members[..index] {
-                let (Some(earlier), Some(later)) =
-                    (self.kind_of(*earlier_id), self.kind_of(*member))
-                else {
+                let (Some(earlier), Some(later)) = (
+                    self.kind_of(self.member_element(*earlier_id)),
+                    self.kind_of(self.member_element(*member)),
+                ) else {
                     continue;
                 };
                 let (earlier, later) = (

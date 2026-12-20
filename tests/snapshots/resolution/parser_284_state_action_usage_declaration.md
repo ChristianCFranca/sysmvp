@@ -61,7 +61,7 @@ package StateDeclarations {
         (range (start 7 36) (end 7 43))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 17 8) (end 17 44))
@@ -121,7 +121,7 @@ package StateDeclarations {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 26 8) (end 26 39))
@@ -167,7 +167,7 @@ package StateDeclarations {
         (range (start 7 36) (end 7 43))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 17 8) (end 17 44))
@@ -227,7 +227,7 @@ package StateDeclarations {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 26 8) (end 26 39))

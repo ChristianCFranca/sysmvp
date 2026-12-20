@@ -45,7 +45,7 @@ package MetaclassGeneralization {
   (document "memory://snapshot/generated_library_specialization_metaclass_generalization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 11 8) (end 11 21))

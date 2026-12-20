@@ -45,7 +45,7 @@ package P {
   (document "memory://snapshot/requirement_derivation_repeated_ends.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 9 8) (end 9 42))
@@ -57,7 +57,7 @@ package P {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 15 8) (end 15 54))
@@ -86,7 +86,7 @@ package P {
   (document "memory://snapshot/requirement_derivation_repeated_ends.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 9 8) (end 9 42))
@@ -98,7 +98,7 @@ package P {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 15 8) (end 15 54))

@@ -33,6 +33,22 @@ package Diamond {
           )
         )
       )
+      (diagnostic
+        (severity error)
+        (code "duplicate_namespace_member")
+        (source "semantic")
+        (range (start 5 4) (end 5 23))
+        (related-information
+          (related
+            (uri "memory://snapshot/contextual_constraint_diamond.md")
+            (range (start 3 25) (end 3 45))
+          )
+          (related
+            (uri "memory://snapshot/contextual_constraint_diamond.md")
+            (range (start 4 25) (end 4 46))
+          )
+        )
+      )
     )
   )
 )
@@ -51,6 +67,22 @@ package Diamond {
           (related
             (uri "memory://snapshot/contextual_constraint_diamond.md")
             (range (start 2 43) (end 2 65))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "duplicate_namespace_member")
+        (source "semantic")
+        (range (start 5 4) (end 5 23))
+        (related-information
+          (related
+            (uri "memory://snapshot/contextual_constraint_diamond.md")
+            (range (start 3 25) (end 3 45))
+          )
+          (related
+            (uri "memory://snapshot/contextual_constraint_diamond.md")
+            (range (start 4 25) (end 4 46))
           )
         )
       )

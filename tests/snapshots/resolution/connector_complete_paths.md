@@ -45,7 +45,7 @@ package Paths {
         (range (start 10 16) (end 10 35))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 14 8) (end 14 25))
