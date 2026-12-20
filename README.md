@@ -1,4 +1,4 @@
-<img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 modeling for VS Code. Validation as you type, against the OMG pilot and the spec; views drawn with the spec's graphical notation." width="100%">
+<img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 modeling for VS Code. Catch modeling errors as you type, checked against the spec. See your model as diagrams in the standard notation." width="100%">
 
 <p align="center">A SysML v2 and KerML editor for VS Code that checks your model as you type, agrees with the
 OMG pilot implementation, and draws the views the model declares.</p>
