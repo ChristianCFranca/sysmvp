@@ -63,8 +63,8 @@ package ConjugationTest {
   (declarations
     (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::A"))) (kind connection-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::A::p1"))) (kind port) (membership (kind feature) (visibility default)) (facts (modifiers end)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "P")))))
-    (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::A::p2"))) (kind port) (membership (kind feature) (visibility default)) (facts (modifiers end)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "P") (conjugated true)))))
+    (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::A::p1"))) (kind port) (membership (kind feature) (visibility default)) (facts (modifiers end) (positional-end 0)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "P")))))
+    (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::A::p2"))) (kind port) (membership (kind feature) (visibility default)) (facts (modifiers end) (positional-end 1)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "P") (conjugated true)))))
     (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::B"))) (kind part-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::B1"))) (kind part-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::B1::a"))) (kind connection) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "A")))))
@@ -194,6 +194,7 @@ package ConjugationTest {
 ~~~sexpr
 (types
     (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::A")))
+      (positional-ends (authored 2) (effective 2))
       (subtype (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::B1::a")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::A::p1")))
@@ -214,6 +215,7 @@ package ConjugationTest {
       (subtype (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::B1::a::p4")) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::B1::a")))
+      (positional-ends (authored 0) (effective 2))
       (featured-by (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::B1")))
       (type (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::A")) (provenance authored))
       (effective-type (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::A")) (source direct))

@@ -43,8 +43,8 @@ package CableExportRepro {
   (declarations
     (declaration (id (node (document "memory://snapshot/connection_end_ports.md") (qualified-name "CableExportRepro"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connection_end_ports.md") (qualified-name "CableExportRepro::Cable"))) (kind connection-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/connection_end_ports.md") (qualified-name "CableExportRepro::Cable::endA"))) (kind port) (membership (kind feature) (visibility default)) (facts (modifiers end)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Connector")))))
-    (declaration (id (node (document "memory://snapshot/connection_end_ports.md") (qualified-name "CableExportRepro::Cable::endB"))) (kind port) (membership (kind feature) (visibility default)) (facts (modifiers end)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Connector")))))
+    (declaration (id (node (document "memory://snapshot/connection_end_ports.md") (qualified-name "CableExportRepro::Cable::endA"))) (kind port) (membership (kind feature) (visibility default)) (facts (modifiers end) (positional-end 0)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Connector")))))
+    (declaration (id (node (document "memory://snapshot/connection_end_ports.md") (qualified-name "CableExportRepro::Cable::endB"))) (kind port) (membership (kind feature) (visibility default)) (facts (modifiers end) (positional-end 1)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Connector")))))
     (declaration (id (node (document "memory://snapshot/connection_end_ports.md") (qualified-name "CableExportRepro::Connector"))) (kind port-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connection_end_ports.md") (path (named (kind package) (name "CableExportRepro")) (named (kind port-def) (name "Connector")) (anonymous (kind conjugated-port-def) (ordinal 0))))) (kind conjugated-port-def) (membership (kind owning) (visibility default)) (effective-identification (name "~Connector") (short-name absent) (provenance original-port-definition)))
     (declaration (id (node (document "memory://snapshot/connection_end_ports.md") (qualified-name "CableExportRepro::Device"))) (kind part-def) (membership (kind owning) (visibility default)))
@@ -156,7 +156,7 @@ package CableExportRepro {
 ~~~sexpr
 (types
     (declaration (id (node (document "memory://snapshot/connection_end_ports.md") (qualified-name "CableExportRepro::Cable")))
-      (positional-ends (authored 0) (effective 2))
+      (positional-ends (authored 2) (effective 2))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any subclassification))
       (supertype (node (document "memory://snapshot/sysml.library/connections.md") (qualified-name "Connections::BinaryConnection")) (scopes any subclassification))
       (supertype (node (document "memory://snapshot/sysml.library/connections.md") (qualified-name "Connections::Connection")) (scopes any subclassification))

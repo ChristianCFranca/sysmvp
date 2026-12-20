@@ -1951,6 +1951,18 @@ fn if_stmt_branch(node: Node<IfStmt>) -> crate::ast::ActionBranchBody {
     )))
 }
 
+/// An `if` branch spelled `action <UsageDeclaration>? { ... }` (BNF `ActionBodyParameter` with
+/// its `action` keyword). Only the keyword form lands here; a bare `{ ... }` stays `Braced`.
+fn declared_action_branch(input: Input<'_>) -> IResult<Input<'_>, ActionBodyParameter> {
+    if !starts_with_keyword(input.fragment(), b"action") {
+        return Err(nom::Err::Error(nom::error::Error::new(
+            input,
+            nom::error::ErrorKind::Tag,
+        )));
+    }
+    action_body_parameter(input)
+}
+
 /// If control node: `if` condition (`{` thenBody `}` | `then` target `;`) (`else` (`{` elseBody
 /// `}` | `if` ... | target `;`))?
 ///
@@ -1970,6 +1982,10 @@ fn if_stmt(input: Input<'_>) -> IResult<Input<'_>, Node<IfStmt>> {
         ws_and_notes,
         alt((
             map(action_def_body_brace, crate::ast::ActionBranchBody::Braced),
+            map(
+                declared_action_branch,
+                crate::ast::ActionBranchBody::Declared,
+            ),
             map(then_action, then_action_branch),
         )),
     )
@@ -1980,6 +1996,10 @@ fn if_stmt(input: Input<'_>) -> IResult<Input<'_>, Node<IfStmt>> {
             ws_and_notes,
             alt((
                 map(action_def_body_brace, crate::ast::ActionBranchBody::Braced),
+                map(
+                    declared_action_branch,
+                    crate::ast::ActionBranchBody::Declared,
+                ),
                 map(if_stmt, if_stmt_branch),
                 map(else_target_shorthand, then_action_branch),
             )),

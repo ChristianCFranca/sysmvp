@@ -95,7 +95,7 @@ package Structural {
   (document "memory://snapshot/structural_feature_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incomplete_connection_like_end_pair")
         (source "semantic")
         (range (start 21 4) (end 23 5))
@@ -158,7 +158,7 @@ package Structural {
   (document "memory://snapshot/structural_feature_conformance.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incomplete_connection_like_end_pair")
         (source "semantic")
         (range (start 21 4) (end 23 5))

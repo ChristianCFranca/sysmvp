@@ -387,6 +387,7 @@ pub(crate) fn emit_action_branch_body(
 ) -> Result<(), EmitError> {
     match branch {
         crate::ast::ActionBranchBody::Braced(body) => emit_action_def_body(w, path, body),
+        crate::ast::ActionBranchBody::Declared(body) => emit_action_body_parameter(w, path, body),
         crate::ast::ActionBranchBody::Shorthand(member) => {
             w.push_char(' ');
             emit_action_def_body_element(w, path, &member.value)

@@ -84,6 +84,25 @@ impl<D> SemanticModel<D> {
                 }
             }
 
+            // KerML 8.3.3.3.4 `validateFeatureConstantIsVariable`: `isConstant implies
+            // isVariable`. A KerML Feature's `const` sets `isVariable` itself (see
+            // `feature_is_variable`), so only a Usage, whose `isVariable` is the derived
+            // `mayTimeVary`, can violate it: a `constant attribute` owned by an attribute
+            // definition or a package cannot vary in time, so it cannot be constant either.
+            if facts.modifiers.constant
+                && crate::resolve::is_usage_declaration(declaration.kind)
+                && matches!(
+                    is_variable,
+                    Some(UsageTimeVariationOutcome::Resolved(false))
+                )
+            {
+                diagnostics.push(self.declaration_diagnostic(
+                    id,
+                    DiagnosticCode::ConstantFeatureNotVariable,
+                    DiagnosticSeverity::Error,
+                )?);
+            }
+
             // KerML 8.3.3.3.4 `validateFeaturePortionNotVariable`: `isPortion implies not
             // isVariable`. Only KerML spells `portion` together with `var`/`const`; a SysML
             // snapshot or timeslice is never time-varying by the `mayTimeVary` derivation.

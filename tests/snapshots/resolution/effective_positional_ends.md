@@ -39,7 +39,7 @@ package Ends {
   (document "memory://snapshot/effective_positional_ends.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incomplete_connection_like_end_pair")
         (source "semantic")
         (range (start 23 4) (end 25 5))

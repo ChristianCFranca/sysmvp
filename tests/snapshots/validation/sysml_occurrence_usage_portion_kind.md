@@ -24,6 +24,14 @@ package Occurrences {
     attribute def Bad {
         snapshot instant : Event;
     }
+
+    // Conforming: a part snapshot owned by a part definition.
+    part def Battery {
+        snapshot part initial;
+    }
+
+    // Invalid: a part snapshot owned by a package.
+    snapshot part initial : Battery;
 }
 ~~~
 # EXPECTED DIAGNOSTICS
@@ -36,6 +44,18 @@ package Occurrences {
         (code "portion_owner_not_occurrence")
         (source "semantic")
         (range (start 10 8) (end 10 33))
+      )
+      (diagnostic
+        (severity information)
+        (code "untyped_part_usage")
+        (source "semantic")
+        (range (start 15 8) (end 15 30))
+      )
+      (diagnostic
+        (severity error)
+        (code "portion_owner_not_occurrence")
+        (source "semantic")
+        (range (start 19 4) (end 19 36))
       )
     )
   )
@@ -52,6 +72,18 @@ package Occurrences {
         (source "semantic")
         (range (start 10 8) (end 10 33))
       )
+      (diagnostic
+        (severity information)
+        (code "untyped_part_usage")
+        (source "semantic")
+        (range (start 15 8) (end 15 30))
+      )
+      (diagnostic
+        (severity error)
+        (code "portion_owner_not_occurrence")
+        (source "semantic")
+        (range (start 19 4) (end 19 36))
+      )
     )
   )
 )
@@ -59,14 +91,17 @@ package Occurrences {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8eba289d462bb4edd143ceb4e9e8f4282e648536c12a72278297192b1b7c8129"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:29b7376a894e11d900950132200f385c56046ad47c0ac5703dc60cebbe38dd3c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Bad"))) (kind attribute-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Bad::instant"))) (kind occurrence) (membership (kind feature) (visibility default)) (facts (portion snapshot)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Event")))))
+    (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery"))) (kind part-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery::initial"))) (kind part) (membership (kind feature) (visibility default)) (facts (portion snapshot)))
     (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Event"))) (kind occurrence-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Good"))) (kind occurrence-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Good::instant"))) (kind occurrence) (membership (kind feature) (visibility default)) (facts (portion snapshot)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Event")))))
+    (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::initial"))) (kind part) (membership (kind feature) (visibility default)) (facts (portion snapshot)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Battery")))))
   )
   (references
     (reference (id (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Bad::instant"))) (kind featureTyping) (ordinal 0))
@@ -75,11 +110,16 @@ package Occurrences {
     (reference (id (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Good::instant"))) (kind featureTyping) (ordinal 0))
       (authored-target "Event")
       (outcome (status resolved) (target (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Event")))))
+    (reference (id (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::initial"))) (kind featureTyping) (ordinal 0))
+      (authored-target "Battery")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery")))))
   )
   (relationships
     (relationship (kind typing) (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Bad::instant"))) (target (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Event"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Bad::instant"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Good::instant"))) (target (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Event"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Good::instant"))) (kind featureTyping) (ordinal 0)))
+    (relationship (kind typing) (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::initial"))) (target (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::initial"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Bad::instant"))) (target (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Bad"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery::initial"))) (target (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Good::instant"))) (target (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Good"))) (provenance implied))
   )
   (evaluation
@@ -95,6 +135,12 @@ package Occurrences {
       (effective-type (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Event")) (source direct))
       (supertype (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Event")) (scopes any))
     )
+    (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery")))
+      (subtype (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::initial")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery::initial")))
+      (featured-by (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery")))
+    )
     (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Event")))
       (subtype (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Bad::instant")) (scopes any))
       (subtype (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Good::instant")) (scopes any))
@@ -104,6 +150,11 @@ package Occurrences {
       (type (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Event")) (provenance authored))
       (effective-type (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Event")) (source direct))
       (supertype (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Event")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::initial")))
+      (type (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery")) (provenance authored))
+      (effective-type (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery")) (source direct))
+      (supertype (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery")) (scopes any))
     )
 )
 ~~~
@@ -118,6 +169,11 @@ package Occurrences {
   (query (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (range (start 5 27) (end 5 32)) (probe (position 5 27))
     (reference (id (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Good::instant"))) (kind featureTyping) (ordinal 0) (authored-target "Event")
       (outcome (status resolved) (target (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Event")))))
+    )
+  )
+  (query (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (range (start 19 28) (end 19 35)) (probe (position 19 28))
+    (reference (id (source (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::initial"))) (kind featureTyping) (ordinal 0) (authored-target "Battery")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Battery")))))
     )
   )
 )

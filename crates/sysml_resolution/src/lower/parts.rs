@@ -406,6 +406,7 @@ impl SemanticModelBuilder {
                 nonunique: !node.value.multiplicity_modifiers.is_unique(),
                 ..occurrence_prefix_modifiers(&node.value.prefix)
             },
+            portion_kind: portion_kind_node_fact(node.value.prefix.portion()),
             direction: occurrence_prefix_direction(&node.value.prefix),
             multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
             ..DeclarationFacts::none()
@@ -1380,6 +1381,12 @@ impl SemanticModelBuilder {
             Visibility::Default,
             node.span,
         )?;
+        // An authored `: T` (`Usage`'s `FeatureSpecializationPart`) is kept beside the implied
+        // typing by the owning enumeration definition, so `validateEnumerationUsageType_` can
+        // judge it.
+        if let Some(relationship) = &node.value.typing {
+            self.lower_typing_relationship(document, declaration, relationship)?;
+        }
         if let PartUsageBody::Brace { elements, .. } = &node.value.body {
             for element in elements {
                 self.lower_part_usage_body_element(
@@ -1581,6 +1588,7 @@ impl SemanticModelBuilder {
                     nonunique: !node.value.multiplicity_modifiers.is_unique(),
                     ..occurrence_prefix_modifiers(&node.value.prefix)
                 },
+                portion_kind: portion_kind_node_fact(node.value.prefix.portion()),
                 direction: occurrence_prefix_direction(&node.value.prefix),
                 multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
                 ..DeclarationFacts::none()

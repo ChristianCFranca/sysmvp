@@ -15,7 +15,7 @@
    "package_shadows_library": 1
   },
   "SEV": {
-   "invalidateMetadataFeatureBody": 2
+   "invalidateMetadataFeatureBody": 1
   }
  },
  "divergences": [
@@ -74,13 +74,6 @@
    "kind": "SEV",
    "line": 83,
    "message": "Must be model-level evaluable"
-  },
-  {
-   "code": "invalidateMetadataFeatureBody",
-   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 86,
-   "message": "Must be model-level evaluable"
   }
  ],
  "own_findings": [
@@ -98,9 +91,9 @@
   "FP_ERROR": 0,
   "FP_WARNING": 4,
   "OWN": 1,
-  "SEV": 2,
+  "SEV": 1,
   "caught": 251,
-  "caught_as_error": 249,
+  "caught_as_error": 250,
   "files": 128,
   "fp_error_files": 1,
   "pilot_error_files": 45,
