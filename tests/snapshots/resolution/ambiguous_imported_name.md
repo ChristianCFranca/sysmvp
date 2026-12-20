@@ -61,6 +61,22 @@ package Ambiguity {
       )
       (diagnostic
         (severity error)
+        (code "duplicate_namespace_member")
+        (source "semantic")
+        (range (start 16 4) (end 18 5))
+        (related-information
+          (related
+            (uri "memory://snapshot/ambiguous_imported_name.md")
+            (range (start 14 20) (end 14 31))
+          )
+          (related
+            (uri "memory://snapshot/ambiguous_imported_name.md")
+            (range (start 15 21) (end 15 32))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "ambiguous_reference")
         (source "semantic")
         (range (start 17 18) (end 17 23))

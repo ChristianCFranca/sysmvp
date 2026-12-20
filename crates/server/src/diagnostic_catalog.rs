@@ -856,8 +856,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "duplicate_namespace_member",
-        severity: "warning",
-        meaning: "The same member name is declared more than once in one namespace.",
+        severity: "error",
+        meaning: "Two members of one namespace share a name or short name and their kinds conform, so a reference cannot tell them apart (KerML validateNamespaceDistinguishibility). Also reported for an alias that reuses a member's name, and for two same-named features a type inherits from different generals.",
         typical_fix: "Rename or remove the duplicate member.",
         editor_quick_fixes: None,
     },

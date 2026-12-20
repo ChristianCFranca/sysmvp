@@ -30,7 +30,7 @@ package Colliding {
   (document "memory://snapshot/kerml_namespace_distinguishability.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 9 4) (end 9 19))

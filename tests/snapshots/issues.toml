@@ -133,12 +133,6 @@ owner = "spec42-diagnostics"
 summary = "Mapping A1-014 (kerml-1.0:7.4.6.1:statement-a1-014): the violation is not reported. Rule: A binding may not connect a feature typed by data types with one typed by classes."
 
 [[issue]]
-id = "spec-rule-a1-018"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping A1-018 (kerml-1.0:7.4.6.2:statement-a1-018): the violation is reported, but not as error. Rule: When `connect` names the association ends, each end name must appear exactly once."
-
-[[issue]]
 id = "spec-rule-a1-019"
 kind = "diagnostic_not_implemented"
 owner = "spec42-diagnostics"
@@ -173,30 +167,6 @@ id = "spec-rule-k1-021"
 kind = "diagnostic_not_implemented"
 owner = "spec42-diagnostics"
 summary = "Mapping K1-021 (kerml-1.0:8.3.2.3.4:statement-k1-021): the violation is not reported. Rule: A comment `locale` must follow the POSIX format `language[_territory][.codeset][@modifier]`."
-
-[[issue]]
-id = "spec-rule-k1-031"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K1-031 (kerml-1.0:8.3.2.4.5:validateNamespaceDistinguishibility): the violation is reported, but not as error. Rule: Two members of a namespace may not share a name or short name when their metaclasses conform."
-
-[[issue]]
-id = "spec-rule-k1-032"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K1-032 (kerml-1.0:7.2.5.2:statement-k1-032): the violation is not reported. Rule: An alias may not reuse the name of another member."
-
-[[issue]]
-id = "spec-rule-k1-033"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K1-033 (kerml-1.0:7.2.5.2:statement-k1-033): the violation is reported, but not as error. Rule: A short name may not reuse another member's name or short name."
-
-[[issue]]
-id = "spec-rule-k2-002"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K2-002 (kerml-1.0:7.3.2.1:statement-k2-002): the violation is not reported. Rule: Members inherited from different supertypes must have distinct names, also from owned members."
 
 [[issue]]
 id = "spec-rule-k2-028"
@@ -275,12 +245,6 @@ id = "spec-rule-s2-005"
 kind = "diagnostic_not_implemented"
 owner = "spec42-diagnostics"
 summary = "Mapping S2-005 (sysml-2.0:7.6.1:statement-s2-005): the violation is not reported. Rule: The lower bound of a multiplicity must be finite (`*` is not allowed)."
-
-[[issue]]
-id = "spec-rule-s2-006"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S2-006 (sysml-2.0:7.6.1:statement-s2-006): the violation is not reported. Rule: A definition inheriting same-named features from two definitions, without redefining them, is invalid."
 
 [[issue]]
 id = "spec-rule-s2-011"

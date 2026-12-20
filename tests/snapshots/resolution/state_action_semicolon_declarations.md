@@ -29,7 +29,7 @@ package E {
   (document "memory://snapshot/state_action_semicolon_declarations.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 11 12) (end 11 27))

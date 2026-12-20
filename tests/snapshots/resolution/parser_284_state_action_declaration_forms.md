@@ -33,7 +33,7 @@ package P {
   (document "memory://snapshot/parser_284_state_action_declaration_forms.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 6 8) (end 6 24))
@@ -61,7 +61,7 @@ package P {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 10 12) (end 10 26))
