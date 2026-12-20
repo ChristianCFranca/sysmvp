@@ -17,12 +17,12 @@ declares. Free, open source, and nothing leaves your machine.
   mapped from the two specifications, each with its clause and page, and 365 have a test with a
   model that follows the rule and one that breaks it. About 190 diagnostic rules, each with its
   meaning and a typical fix.
-- **Few false alarms.** The OMG pilot implementation is the second opinion. Of 254 errors the
-  pilot reports in its validation tests, SysMVP reports 249 as errors on the same line; on 255
-  valid models of the pilot's corpus it gives one false error.
+- **Judged by the specification.** On 134 invalid/valid pairs written from the specification by
+  a session that never saw any tool, SysMVP gets 126 right, against 113 for the OMG pilot and 102
+  for the next free tool. It reports one false error on 334 valid models.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/conformance-light.png" alt="SysMVP against five other free SysML v2 tools, with the OMG pilot as the judge: 249 of 254 pilot errors reported as errors, 94 of 96 new mutants, a false error in 2 of 422 valid files" width="760" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/conformance-light.png" alt="Seven free SysML v2 validators, the OMG pilot among them, judged by the specification. New battery of 134 pairs: SysMVP 126, OMG pilot 113, Sysmantic 102, Syside 101. Valid files with a false error, of 334: SysMVP 1." width="760" />
 </p>
 
 ## Views
