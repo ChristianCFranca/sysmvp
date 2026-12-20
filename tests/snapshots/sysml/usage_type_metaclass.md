@@ -75,11 +75,11 @@ package UsageTypes {
   (document "memory://snapshot/usage_type_metaclass.md"
     (diagnostics
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (message "This usage is typed by a definition of an incompatible kind.")
-        (range (start 33 23) (end 33 30))
+        (message "A part must be typed by item or part definitions, but 'Braking' is not one.")
+        (range (start 33 8) (end 33 31))
         (related-information
           (related
             (uri "memory://snapshot/usage_type_metaclass.md")
@@ -104,7 +104,7 @@ package UsageTypes {
         (severity error)
         (code "invalid_usage_type")
         (source "semantic")
-        (message "An occurrence, item or part must be typed by occurrence definitions, but 'Real' is not one.")
+        (message "An occurrence must be typed by occurrence definitions, but 'Real' is not one.")
         (range (start 45 8) (end 45 35))
         (related-information
           (related
@@ -117,7 +117,7 @@ package UsageTypes {
         (severity error)
         (code "invalid_usage_type")
         (source "semantic")
-        (message "An occurrence, item or part must be typed by occurrence definitions, but 'Mass' is not one.")
+        (message "An occurrence must be typed by occurrence definitions, but 'Mass' is not one.")
         (range (start 46 8) (end 46 41))
         (related-information
           (related
@@ -269,11 +269,11 @@ package UsageTypes {
   (document "memory://snapshot/usage_type_metaclass.md"
     (diagnostics
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (message "This usage is typed by a definition of an incompatible kind.")
-        (range (start 33 23) (end 33 30))
+        (message "A part must be typed by item or part definitions, but 'Braking' is not one.")
+        (range (start 33 8) (end 33 31))
         (related-information
           (related
             (uri "memory://snapshot/usage_type_metaclass.md")
@@ -298,7 +298,7 @@ package UsageTypes {
         (severity error)
         (code "invalid_usage_type")
         (source "semantic")
-        (message "An occurrence, item or part must be typed by occurrence definitions, but 'Real' is not one.")
+        (message "An occurrence must be typed by occurrence definitions, but 'Real' is not one.")
         (range (start 45 8) (end 45 35))
         (related-information
           (related
@@ -311,7 +311,7 @@ package UsageTypes {
         (severity error)
         (code "invalid_usage_type")
         (source "semantic")
-        (message "An occurrence, item or part must be typed by occurrence definitions, but 'Mass' is not one.")
+        (message "An occurrence must be typed by occurrence definitions, but 'Mass' is not one.")
         (range (start 46 8) (end 46 41))
         (related-information
           (related

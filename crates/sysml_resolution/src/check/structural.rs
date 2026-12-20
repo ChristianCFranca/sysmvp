@@ -1425,9 +1425,7 @@ impl<D> SemanticModel<D> {
             )?);
         }
         // SysML 8.3.6.2: "all of its members must be variant Usages". A member owned through any
-        // other membership -- a nested definition, an alias -- is not a variant. Annotating
-        // elements (doc, comment, metadata) annotate the variation rather than vary it, and an
-        // import owns no member of its own.
+        // other membership -- a nested definition, an alias -- is not a variant.
         for member in self.child_declarations(id).iter().copied() {
             if member == id
                 || features.contains(&member)
@@ -1438,9 +1436,11 @@ impl<D> SemanticModel<D> {
             let Some(kind) = self.kind_of(member) else {
                 continue;
             };
+            // Only what the author declared as a member: a definition or an alias. A
+            // multiplicity, a value expression or an annotation is not a member that varies.
             let metaclass = crate::model::element_kind::element_kind(kind);
-            if kind == DeclarationKind::Import
-                || metaclass.conforms_to(sysml_contract::ElementKind::AnnotatingElement)
+            if kind != DeclarationKind::Alias
+                && !metaclass.conforms_to(sysml_contract::ElementKind::Classifier)
             {
                 continue;
             }

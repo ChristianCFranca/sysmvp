@@ -14,7 +14,7 @@ declares. Free, open source, and nothing leaves your machine.
   SysML standard library (2026-04) loaded.
 - **Rules traced to the specification.** A name that does not resolve, a part typed by an
   attribute def, an interface end that is not a port, a subject out of position. 856 rules were
-  mapped from the two specifications, each with its clause and page, and 367 have a test with a
+  mapped from the two specifications, each with its clause and page, and 365 have a test with a
   model that follows the rule and one that breaks it. About 190 diagnostic rules, each with its
   meaning and a typical fix.
 - **Few false alarms.** The OMG pilot implementation is the second opinion. Of 254 errors the

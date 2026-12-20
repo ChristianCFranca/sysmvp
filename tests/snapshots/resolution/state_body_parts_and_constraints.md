@@ -31,7 +31,7 @@ package StateMembers {
         (range (start 7 33) (end 7 47))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "non_boolean_expression")
         (source "semantic")
         (range (start 8 8) (end 8 36))
@@ -62,7 +62,7 @@ package StateMembers {
         (range (start 7 33) (end 7 47))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "non_boolean_expression")
         (source "semantic")
         (range (start 8 8) (end 8 36))

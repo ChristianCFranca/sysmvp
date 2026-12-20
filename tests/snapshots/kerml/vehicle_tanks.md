@@ -81,7 +81,7 @@ package VehicleTanks {
         (range (start 13 31) (end 13 34))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 18 28) (end 18 33))
@@ -93,7 +93,7 @@ package VehicleTanks {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 19 28) (end 19 33))
@@ -105,7 +105,7 @@ package VehicleTanks {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 20 27) (end 20 32))
@@ -117,7 +117,7 @@ package VehicleTanks {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 21 27) (end 21 32))

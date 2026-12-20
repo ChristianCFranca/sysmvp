@@ -581,7 +581,7 @@ standard library package SysML {
         (range (start 13 64) (end 13 87))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 14 68) (end 14 83))
@@ -875,7 +875,7 @@ standard library package SysML {
         (range (start 77 59) (end 77 68))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 77 70) (end 77 75))
@@ -923,7 +923,7 @@ standard library package SysML {
         (range (start 84 59) (end 84 68))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 84 70) (end 84 75))
@@ -1211,7 +1211,7 @@ standard library package SysML {
         (range (start 141 96) (end 141 119))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 142 56) (end 142 71))
@@ -1253,7 +1253,7 @@ standard library package SysML {
         (range (start 146 86) (end 146 109))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 147 68) (end 147 78))
@@ -1289,7 +1289,7 @@ standard library package SysML {
         (range (start 150 102) (end 150 125))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 151 62) (end 151 78))
@@ -1655,7 +1655,7 @@ standard library package SysML {
         (range (start 263 92) (end 263 115))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 264 78) (end 264 98))
@@ -1805,7 +1805,7 @@ standard library package SysML {
         (range (start 323 59) (end 323 68))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 323 70) (end 323 75))
@@ -1931,7 +1931,7 @@ standard library package SysML {
         (range (start 338 59) (end 338 68))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 338 70) (end 338 75))
@@ -2471,7 +2471,7 @@ standard library package SysML {
         (range (start 459 98) (end 459 121))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 460 57) (end 460 73))
@@ -2513,7 +2513,7 @@ standard library package SysML {
         (range (start 464 88) (end 464 111))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 465 69) (end 465 80))
@@ -2549,7 +2549,7 @@ standard library package SysML {
         (range (start 468 104) (end 468 127))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 469 63) (end 469 80))

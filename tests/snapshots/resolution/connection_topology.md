@@ -68,6 +68,30 @@ package ConnectionTopology {
       )
       (diagnostic
         (severity error)
+        (code "connect_end_name_out_of_order")
+        (source "semantic")
+        (range (start 39 20) (end 39 53))
+        (related-information
+          (related
+            (uri "memory://snapshot/connection_topology.md")
+            (range (start 17 8) (end 17 31))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "connect_end_name_out_of_order")
+        (source "semantic")
+        (range (start 40 20) (end 40 50))
+        (related-information
+          (related
+            (uri "memory://snapshot/connection_topology.md")
+            (range (start 18 8) (end 18 29))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 46 32) (end 46 46))

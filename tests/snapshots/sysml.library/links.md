@@ -121,7 +121,7 @@ standard library package Links {
         (range (start 27 28) (end 27 36))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 27 48) (end 27 59))
@@ -139,7 +139,7 @@ standard library package Links {
         (range (start 28 28) (end 28 36))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 28 48) (end 28 59))

@@ -573,8 +573,24 @@ impl<D> SemanticModel<D> {
         else {
             return Ok(());
         };
+        // Only the subject's own typings: a type reached through the redefined
+        // `RequirementCheck::subj` (`Anything`) is the library's, not the modeler's choice.
+        let mut own_types = Vec::new();
+        for id in self.outgoing_reference_ids(subject).iter().copied() {
+            let reference = self
+                .storage
+                .references
+                .get(id.index())
+                .ok_or(ResolutionError::InvalidStorage)?;
+            if reference.flags.implied || reference.kind != ReferenceKind::FeatureTyping {
+                continue;
+            }
+            if let Some(ResolutionStatus::Resolved(target)) = self.resolution.outcome(id) {
+                own_types.push(target);
+            }
+        }
         let mut wrong = Vec::new();
-        for target in self.authored_types(subject)? {
+        for target in own_types {
             let target_kind = self.metaclass(target)?;
             if target_kind.conforms_to(ElementKind::Classifier)
                 && !target_kind.conforms_to(ElementKind::ViewDefinition)

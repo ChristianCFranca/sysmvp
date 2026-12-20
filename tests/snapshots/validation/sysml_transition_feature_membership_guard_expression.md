@@ -33,10 +33,10 @@ package Transitions {
   (document "memory://snapshot/sysml_transition_feature_membership_guard_expression.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "transition_guard_non_boolean")
         (source "semantic")
-        (range (start 11 8) (end 11 52))
+        (range (start 11 37) (end 11 38))
       )
     )
   )
@@ -48,10 +48,10 @@ package Transitions {
   (document "memory://snapshot/sysml_transition_feature_membership_guard_expression.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "transition_guard_non_boolean")
         (source "semantic")
-        (range (start 11 8) (end 11 52))
+        (range (start 11 37) (end 11 38))
       )
     )
   )

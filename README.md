@@ -52,18 +52,18 @@ reader.
 | SysML 2.0 and KerML 1.0 | Rules |
 | --- | ---: |
 | Normative rules found (OCL constraints, "must"/"shall" sentences, grammar restrictions) | 856 |
-| … with a conforming and a violating test model | 367 |
-| … that SysMVP enforces today | **336** |
-| … that the OMG pilot does not check, so the decision comes from the text | 56 |
+| … with a conforming and a violating test model | 365 |
+| … that SysMVP enforces today | **361** |
+| … that the OMG pilot does not check, so the decision comes from the text | 54 |
 
-The 367 pairs live in the snapshot corpus
+The 365 pairs live in the snapshot corpus
 ([`tests/snapshots/validation/spec_rules/`](tests/snapshots/validation/spec_rules/)), and CI fails
 a pull request that breaks one. A rule SysMVP does not enforce yet stays visible as `BLOCKED`, with
 an issue that says what is missing. The 623 OCL constraints are inventoried from the official XMI in
 [`specifications/constraint_manifest.toml`](specifications/constraint_manifest.toml); the rules
 stated in prose or in the grammar are in
 [`specifications/normative_statements.toml`](specifications/normative_statements.toml). The other
-489 rules explain or permit rather than forbid, describe relationships the tool adds itself, or
+491 rules explain or permit rather than forbid, describe relationships the tool adds itself, or
 are left unchecked by a recorded decision.
 
 ### Second opinion: the OMG pilot

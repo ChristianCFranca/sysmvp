@@ -32,7 +32,7 @@ package Views {
   (document "memory://snapshot/sysml_view_rendering_membership_owning_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "view_rendering_invalid_owner")
         (source "semantic")
         (range (start 10 8) (end 10 39))
@@ -47,7 +47,7 @@ package Views {
   (document "memory://snapshot/sysml_view_rendering_membership_owning_type.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "view_rendering_invalid_owner")
         (source "semantic")
         (range (start 10 8) (end 10 39))

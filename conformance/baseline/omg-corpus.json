@@ -13,13 +13,13 @@
    "ambiguous_imported_name": 1,
    "duplicate_root_package": 3,
    "incompatible_quantity_dimensions": 1,
-   "incompatible_unit_dimension": 3
+   "incompatible_unit_dimension": 3,
+   "subsetting_not_ordered": 10
   },
   "SEV": {},
   "SPEC": {
    "attribute_feature_composite": 5,
-   "control_node_body_not_annotation": 3,
-   "subsetting_not_ordered": 10
+   "control_node_body_not_annotation": 3
   }
  },
  "divergences": [
@@ -110,6 +110,76 @@
    "message": "Another root package in the workspace has this name, so a reference to it is ambiguous."
   },
   {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1a-Parts Tree.sysml",
+   "kind": "OWN",
+   "line": 104,
+   "message": "'frontWheel_1' subsets the ordered feature 'frontWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1a-Parts Tree.sysml",
+   "kind": "OWN",
+   "line": 105,
+   "message": "'frontWheel_2' subsets the ordered feature 'frontWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1a-Parts Tree.sysml",
+   "kind": "OWN",
+   "line": 117,
+   "message": "'rearWheel_1' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1a-Parts Tree.sysml",
+   "kind": "OWN",
+   "line": 118,
+   "message": "'rearWheel_2' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1c-Parts Tree Redefinition.sysml",
+   "kind": "OWN",
+   "line": 67,
+   "message": "'frontWheel_1' subsets the ordered feature 'frontWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1c-Parts Tree Redefinition.sysml",
+   "kind": "OWN",
+   "line": 68,
+   "message": "'frontWheel_2' subsets the ordered feature 'frontWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1c-Parts Tree Redefinition.sysml",
+   "kind": "OWN",
+   "line": 80,
+   "message": "'rearWheel_1' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1c-Parts Tree Redefinition.sysml",
+   "kind": "OWN",
+   "line": 81,
+   "message": "'rearWheel_2' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/02-Parts Interconnection/2a-Parts Interconnection.sysml",
+   "kind": "OWN",
+   "line": 179,
+   "message": "'leftWheel' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/02-Parts Interconnection/2a-Parts Interconnection.sysml",
+   "kind": "OWN",
+   "line": 184,
+   "message": "'rightWheel' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
+  },
+  {
    "code": "ambiguous_imported_name",
    "file": "validation/13-Model Containment/13a-Model Containment.sysml",
    "kind": "OWN",
@@ -173,76 +243,6 @@
    "kind": "SPEC",
    "line": 7,
    "message": "An attribute cannot own a part, item or occurrence: its features must be referential (declare it `ref`)."
-  },
-  {
-   "code": "subsetting_not_ordered",
-   "file": "validation/01-Parts Tree/1a-Parts Tree.sysml",
-   "kind": "SPEC",
-   "line": 104,
-   "message": "'frontWheel_1' subsets the ordered feature 'frontWheel', so it must be declared `ordered` too."
-  },
-  {
-   "code": "subsetting_not_ordered",
-   "file": "validation/01-Parts Tree/1a-Parts Tree.sysml",
-   "kind": "SPEC",
-   "line": 105,
-   "message": "'frontWheel_2' subsets the ordered feature 'frontWheel', so it must be declared `ordered` too."
-  },
-  {
-   "code": "subsetting_not_ordered",
-   "file": "validation/01-Parts Tree/1a-Parts Tree.sysml",
-   "kind": "SPEC",
-   "line": 117,
-   "message": "'rearWheel_1' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
-  },
-  {
-   "code": "subsetting_not_ordered",
-   "file": "validation/01-Parts Tree/1a-Parts Tree.sysml",
-   "kind": "SPEC",
-   "line": 118,
-   "message": "'rearWheel_2' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
-  },
-  {
-   "code": "subsetting_not_ordered",
-   "file": "validation/01-Parts Tree/1c-Parts Tree Redefinition.sysml",
-   "kind": "SPEC",
-   "line": 67,
-   "message": "'frontWheel_1' subsets the ordered feature 'frontWheel', so it must be declared `ordered` too."
-  },
-  {
-   "code": "subsetting_not_ordered",
-   "file": "validation/01-Parts Tree/1c-Parts Tree Redefinition.sysml",
-   "kind": "SPEC",
-   "line": 68,
-   "message": "'frontWheel_2' subsets the ordered feature 'frontWheel', so it must be declared `ordered` too."
-  },
-  {
-   "code": "subsetting_not_ordered",
-   "file": "validation/01-Parts Tree/1c-Parts Tree Redefinition.sysml",
-   "kind": "SPEC",
-   "line": 80,
-   "message": "'rearWheel_1' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
-  },
-  {
-   "code": "subsetting_not_ordered",
-   "file": "validation/01-Parts Tree/1c-Parts Tree Redefinition.sysml",
-   "kind": "SPEC",
-   "line": 81,
-   "message": "'rearWheel_2' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
-  },
-  {
-   "code": "subsetting_not_ordered",
-   "file": "validation/02-Parts Interconnection/2a-Parts Interconnection.sysml",
-   "kind": "SPEC",
-   "line": 179,
-   "message": "'leftWheel' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
-  },
-  {
-   "code": "subsetting_not_ordered",
-   "file": "validation/02-Parts Interconnection/2a-Parts Interconnection.sysml",
-   "kind": "SPEC",
-   "line": 184,
-   "message": "'rightWheel' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
   }
  ],
  "suite": "omg-corpus",
@@ -250,13 +250,13 @@
   "FN": 0,
   "FP_ERROR": 1,
   "FP_WARNING": 4,
-  "OWN": 8,
+  "OWN": 18,
   "SEV": 0,
-  "SPEC": 18,
+  "SPEC": 8,
   "caught": 0,
   "caught_as_error": 0,
   "files": 255,
-  "fp_error_files": 9,
+  "fp_error_files": 6,
   "pilot_error_files": 0,
   "pilot_errors": 0,
   "silent_files": 0

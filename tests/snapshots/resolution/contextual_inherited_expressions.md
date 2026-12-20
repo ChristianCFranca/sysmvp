@@ -1,9 +1,8 @@
 # META
 ~~~ini
-description=Inherited bodies retain their authored provenance while feature targets follow canonical redefinition in derived definitions and typed usages; authored overrides win and competing effective redefinitions stay ambiguous
+description=Inherited bodies retain their authored provenance while feature targets follow canonical redefinition in derived definitions and typed usages; authored overrides win and competing effective redefinitions stay ambiguous; redefining one feature twice in a type is also reported (KerML 1.0 7.3.4.5)
 type=file
 require_complete_publication=true
-require_no_diagnostics=true
 ~~~
 # SOURCE
 ~~~sysml
@@ -49,6 +48,30 @@ package Contexts {
 (fixture-diagnostics
   (document "memory://snapshot/contextual_inherited_expressions.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "feature_redefined_twice")
+        (source "semantic")
+        (range (start 26 8) (end 26 58))
+        (related-information
+          (related
+            (uri "memory://snapshot/contextual_inherited_expressions.md")
+            (range (start 25 8) (end 25 57))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_redefined_twice")
+        (source "semantic")
+        (range (start 33 8) (end 33 41))
+        (related-information
+          (related
+            (uri "memory://snapshot/contextual_inherited_expressions.md")
+            (range (start 32 8) (end 32 41))
+          )
+        )
+      )
     )
   )
 )

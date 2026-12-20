@@ -513,7 +513,7 @@ standard library package KerML {
         (range (start 11 74) (end 11 90))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 13 99) (end 13 109))
@@ -531,7 +531,7 @@ standard library package KerML {
         (range (start 18 66) (end 18 82))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 22 109) (end 22 128))
@@ -657,7 +657,7 @@ standard library package KerML {
         (range (start 100 41) (end 100 47))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 102 76) (end 102 95))
@@ -675,7 +675,7 @@ standard library package KerML {
         (range (start 106 27) (end 106 34))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 110 60) (end 110 74))
@@ -699,7 +699,7 @@ standard library package KerML {
         (range (start 117 22) (end 117 28))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 134 90) (end 134 109))
@@ -759,7 +759,7 @@ standard library package KerML {
         (range (start 171 28) (end 171 35))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 174 72) (end 174 85))
@@ -771,7 +771,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 177 76) (end 177 95))
@@ -783,7 +783,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 184 88) (end 184 105))
@@ -813,7 +813,7 @@ standard library package KerML {
         (range (start 258 38) (end 258 45))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 269 77) (end 269 94))
@@ -825,7 +825,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 271 67) (end 271 78))
@@ -837,7 +837,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 276 76) (end 276 93))
@@ -849,7 +849,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 301 55) (end 301 66))
@@ -861,7 +861,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 302 55) (end 302 66))
@@ -873,7 +873,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 309 51) (end 309 60))
@@ -897,7 +897,7 @@ standard library package KerML {
         (range (start 343 47) (end 343 54))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 346 54) (end 346 60))
@@ -909,7 +909,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 346 62) (end 346 71))
@@ -927,7 +927,7 @@ standard library package KerML {
         (range (start 350 26) (end 350 32))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 352 61) (end 352 69))
@@ -939,7 +939,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 356 56) (end 356 64))
@@ -963,7 +963,7 @@ standard library package KerML {
         (range (start 361 27) (end 361 34))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 372 69) (end 372 81))
@@ -981,7 +981,7 @@ standard library package KerML {
         (range (start 379 47) (end 379 54))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 382 54) (end 382 60))
@@ -993,7 +993,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 382 62) (end 382 71))
@@ -1011,7 +1011,7 @@ standard library package KerML {
         (range (start 386 26) (end 386 32))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 391 61) (end 391 69))
@@ -1059,7 +1059,7 @@ standard library package KerML {
         (range (start 423 23) (end 423 29))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 429 65) (end 429 73))
@@ -1071,7 +1071,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 433 61) (end 433 67))
@@ -1083,7 +1083,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 437 61) (end 437 66))
@@ -1095,7 +1095,7 @@ standard library package KerML {
         )
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 438 61) (end 438 66))

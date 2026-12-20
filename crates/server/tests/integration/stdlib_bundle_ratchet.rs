@@ -49,6 +49,14 @@ const EXPECTED_DIAGNOSTICS: &[(&str, usize)] = &[
     ("attribute_feature_composite", 1),
     ("attribute_value_type_mismatch", 8),
     ("flow_definition_end_not_usage", 1),
+    // KerML 1.0 7.4.7.2 (K3-007), a warning because the normative Systems Library
+    // breaks it: SendAction, AcceptMessageAction, DecisionTransitionAction and Flow
+    // specialize several behaviors without redefining every parameter.
+    ("general_parameter_not_redefined", 4),
+    // KerML 1.0 7.3.4.4 (K2-028), a warning because the normative libraries (KerML.kerml,
+    // SysML.sysml, Links, Objects, the connection libraries) subset ordered features
+    // without `ordered`. See docs/spec-interpretations.md.
+    ("subsetting_not_ordered", 65),
 ];
 
 fn base_cli() -> Cli {
@@ -220,7 +228,7 @@ fn bundled_standard_library_diagnostic_inventory_is_ratcheted() {
         );
         assert_eq!(
             report.summary.warning_count,
-            10,
+            79,
             "bundled standard-library warnings changed:\n  {}",
             offenders.join("\n  ")
         );

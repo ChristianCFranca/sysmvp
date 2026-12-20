@@ -33,10 +33,10 @@ package Demo {
   (document "memory://snapshot/model_diagnostic_categories.md"
     (diagnostics
       (diagnostic
-        (severity warning)
-        (code "incompatible_type_kind")
+        (severity error)
+        (code "invalid_usage_type")
         (source "semantic")
-        (range (start 8 19) (end 8 26))
+        (range (start 8 4) (end 8 27))
         (related-information
           (related
             (uri "memory://snapshot/model_diagnostic_categories.md")
@@ -61,6 +61,12 @@ package Demo {
         (code "untyped_part_usage")
         (source "semantic")
         (range (start 12 4) (end 12 16))
+      )
+      (diagnostic
+        (severity error)
+        (code "satisfy_without_subject_outside_type")
+        (source "semantic")
+        (range (start 13 4) (end 13 19))
       )
       (diagnostic
         (severity error)

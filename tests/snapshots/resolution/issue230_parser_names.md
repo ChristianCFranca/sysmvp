@@ -57,6 +57,18 @@ package ReservedNames {
         (source "parser")
         (range (start 12 18) (end 12 22))
       )
+      (diagnostic
+        (severity error)
+        (code "feature_redefined_twice")
+        (source "semantic")
+        (range (start 13 8) (end 13 32))
+        (related-information
+          (related
+            (uri "memory://snapshot/issue230_parser_names.md")
+            (range (start 12 8) (end 12 37))
+          )
+        )
+      )
     )
   )
 )
@@ -95,6 +107,18 @@ package ReservedNames {
         (code "reserved_declaration_name")
         (source "parser")
         (range (start 12 18) (end 12 22))
+      )
+      (diagnostic
+        (severity error)
+        (code "feature_redefined_twice")
+        (source "semantic")
+        (range (start 13 8) (end 13 32))
+        (related-information
+          (related
+            (uri "memory://snapshot/issue230_parser_names.md")
+            (range (start 12 8) (end 12 37))
+          )
+        )
       )
     )
   )

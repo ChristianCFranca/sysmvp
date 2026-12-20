@@ -166,6 +166,54 @@ package '1a-Parts Tree' {
         (source "semantic")
         (range (start 20 28) (end 20 46))
       )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 103 30) (end 103 40))
+        (related-information
+          (related
+            (uri "memory://snapshot/1a_parts_tree.md")
+            (range (start 95 4) (end 102 5))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 104 30) (end 104 40))
+        (related-information
+          (related
+            (uri "memory://snapshot/1a_parts_tree.md")
+            (range (start 95 4) (end 102 5))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 116 29) (end 116 38))
+        (related-information
+          (related
+            (uri "memory://snapshot/1a_parts_tree.md")
+            (range (start 115 4) (end 115 37))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 117 29) (end 117 38))
+        (related-information
+          (related
+            (uri "memory://snapshot/1a_parts_tree.md")
+            (range (start 115 4) (end 115 37))
+          )
+        )
+      )
     )
   )
 )

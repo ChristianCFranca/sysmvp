@@ -167,7 +167,7 @@ standard library package Interfaces {
         (range (start 17 19) (end 17 46))
       )
       (diagnostic
-        (severity error)
+        (severity warning)
         (code "subsetting_not_ordered")
         (source "semantic")
         (range (start 26 23) (end 26 26))

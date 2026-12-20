@@ -281,6 +281,30 @@ package '2a-Parts Interconnection' {
           )
         )
       )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 178 22) (end 178 31))
+        (related-information
+          (related
+            (uri "memory://snapshot/2a_parts_interconnection.md")
+            (range (start 171 4) (end 171 37))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 183 23) (end 183 32))
+        (related-information
+          (related
+            (uri "memory://snapshot/2a_parts_interconnection.md")
+            (range (start 171 4) (end 171 37))
+          )
+        )
+      )
     )
   )
 )

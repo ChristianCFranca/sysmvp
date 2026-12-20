@@ -37,6 +37,10 @@ accepted.
   contradicts it does not create an exception: the occurrence is recorded as a reviewed violation in
   `conformance/spec_rules.json`, with a conforming rewrite of the same intent validated in SysMVP
   and in the pilot.
+- **Warning when the specification contradicts itself.** Where a prose "must" is broken by the
+  normative model libraries (KerML.kerml, SysML.sysml, the Kernel and Systems Libraries) and no OCL
+  constraint states it, the specification says two things. SysMVP flags the model but does not
+  reject what the OMG does in its own normative model (K2-028, K3-007).
 - **Not checked** when the sentence is an explanation or a permission rather than a prohibition,
   needs another language's parser, or describes an implicit relationship the tool completes itself.
 
@@ -53,8 +57,8 @@ fails the comparison, so the list cannot go stale.
 
 | Decision | Rules | SysMVP before: nothing | SysMVP before: warning |
 |---|---:|---:|---:|
-| Error | 52 | 38 | 14 |
-| Warning | 2 | 1 | 1 |
+| Error | 50 | 36 | 14 |
+| Warning | 4 | 3 | 1 |
 | Not checked | 7 | 6 | 1 |
 
 ## Names and lexical rules
@@ -132,10 +136,10 @@ fails the comparison, so the list cannot go stale.
 | Id | Rule | Example of a violation | Source | Decision | SysMVP before | Reason |
 |---|---|---|---|---|---|---|
 | [S2-005](../tests/snapshots/validation/spec_rules/s2_005.md) | The lower bound of a multiplicity must be finite (`*` is not allowed). | `part wheels : Wheel[*..3];` | SysML 2.0 7.6.1, p. 32: "The lower bound must be finite, but the upper bound may also have the infinite value *." | **error** | nothing | "The lower bound must be finite". |
-| [K2-028](../tests/snapshots/validation/spec_rules/k2_028.md) | If the subsetted feature is ordered, the subsetting feature must be ordered too. | `attribute a [*] ordered : Integer; attribute b [*] :> a;` | KerML 1.0 7.3.4.4, p. 36: "If a subsetted feature is ordered, then the subsetting feature must also be ordered." | **error** | nothing | Explicit and checkable from the declaration. |
+| [K2-028](../tests/snapshots/validation/spec_rules/k2_028.md) | If the subsetted feature is ordered, the subsetting feature must be ordered too. | `attribute a [*] ordered : Integer; attribute b [*] :> a;` | KerML 1.0 7.3.4.4, p. 36: "If a subsetted feature is ordered, then the subsetting feature must also be ordered." | **warning** | nothing | The specification contradicts itself: the normative libraries break this sentence 65 times (KerML.kerml, SysML.sysml, Links, Objects, the connection libraries; e.g. `ownedFlow [0..*] subsets ownedConnection` in SysML.sysml), and the OCL states `validateSubsettingUniquenessConformance` but no ordered counterpart. Ten OMG validation models (`frontWheel_1 subsets frontWheel`) break it too. Flagged, not rejected. |
 | [K2-030](../tests/snapshots/validation/spec_rules/k2_030.md) | A feature can be redefined only once for a given featuring type. | `part def B :> A { part y :>> x; part z :>> x; }` | KerML 1.0 7.3.4.5, p. 36: "A feature can only be redefined once for any featuring type." | **error** | nothing | Two redefinitions of the same feature in one owner have no valid reading. |
 | [K3-005](../tests/snapshots/validation/spec_rules/k3_005.md) | Each owned parameter of a specialized behavior must redefine, in order, the parameter at the same position of the general one. | `action def A { in a1; in a2; } action def B :> A { in b2 :>> a2; in b1 :>> a1; }` | KerML 1.0 7.4.7.2, p. 52: "If a behavior has owned subclassifications whose superclassifiers are behaviors, then each of the owned parameters of the subclassifier behavior must, in order, redefine the parameter at the same position of each of t..." | **error** | nothing | Only an explicit redefinition out of position violates it: without one, KerML 7.4.7.2 adds the implicit positional redefinition (`in y;` after `in x` is fine; the pilot accepts it). The explicit case has a single reading. The mapping's original pair (`in y : Integer;`) was not a violation; the example is the corrected one. |
-| [K3-007](../tests/snapshots/validation/spec_rules/k3_007.md) | With several general behaviors, every parameter of each must be redefined. | `action def A { in a1; in a2; } action def B { in b1; } action def C :> A, B { in c1; }` (a2 is never redefined) | KerML 1.0 7.4.7.2, p. 52: "If there is more than one superclassifier behavior, then every parameter from every superclassifier must be redefined by an owned parameter of the subclassifier." | **error** | nothing | A parameter left over has no implicit redefinition to fix it, so the rule has a single reading. With one general behavior, fewer parameters are allowed (the rest is inherited); the mapping's original pair used that case and was not a violation. |
+| [K3-007](../tests/snapshots/validation/spec_rules/k3_007.md) | With several general behaviors, every parameter of each must be redefined. | `action def A { in a1; in a2; } action def B { in b1; } action def C :> A, B { in c1; }` (a2 is never redefined) | KerML 1.0 7.4.7.2, p. 52: "If there is more than one superclassifier behavior, then every parameter from every superclassifier must be redefined by an owned parameter of the subclassifier." | **warning** | nothing | The specification contradicts itself: the normative Systems Library breaks this sentence four times (`SendAction :> Action, SendPerformance` leaves `sender` and `receiver` unredefined; also `AcceptMessageAction`, `DecisionTransitionAction`, `Flow`), and `checkFeatureParameterRedefinition` only constrains owned parameters. With one general behavior, fewer parameters are allowed (the rest is inherited). Flagged, not rejected. |
 | K3-008 | A function specializing functions must redefine their result parameters. | `calc def F1 { return r : Integer; } calc def F2 :> F1 { return s : Integer; }` (valid: s implicitly redefines r) | KerML 1.0 7.4.8.2, p. 54: "If some of the superclassifier behaviors are functions, then the result parameter of the subclassifier function must redefine the result parameters of the superclassifier functions." | not checked | nothing | The implicit redefinition of the result always satisfies it; redefining another parameter instead is already the direction-mismatch error both tools report. |
 | [S4-071](../tests/snapshots/validation/spec_rules/s4_071.md) | Owned parameters of a specialized action definition must redefine, in order, the general parameters. | `action def A { in a1; in a2; } action def B :> A { in b1 :>> a2; }` | SysML 2.0 7.17.2, p. 100: "If an action definition has superclassification relationships (implicit or explicit) with other action definitions (or KerML behaviors), then each of the owned parameters of the specialized action definition must rede..." | **error** | nothing | Same rule as K3-005 in SysML; only an explicit out-of-position redefinition violates it. |
 

@@ -68,7 +68,7 @@ impl<D> SemanticModel<D> {
             diagnostics.push(self.reference_message_diagnostic(
                 reference,
                 DiagnosticCode::SubsettingNotOrdered,
-                DiagnosticSeverity::Error,
+                DiagnosticSeverity::Warning,
                 format!(
                     "'{}' subsets the ordered feature '{}', so it must be declared `ordered` too.",
                     self.display_name(id),
@@ -232,7 +232,7 @@ impl<D> SemanticModel<D> {
                 let mut diagnostic = self.declaration_message_diagnostic(
                     behavior,
                     DiagnosticCode::GeneralParameterNotRedefined,
-                    DiagnosticSeverity::Error,
+                    DiagnosticSeverity::Warning,
                     Some(format!(
                         "'{}' specializes several behaviors, so it must redefine every parameter of \
                          each; {} of '{}' {} no redefining parameter.",

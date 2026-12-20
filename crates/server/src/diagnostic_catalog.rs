@@ -1479,8 +1479,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "subsetting_not_ordered",
-        severity: "error",
-        meaning: "A feature subsets an ordered feature but is not declared `ordered` (KerML 7.3.4.6: \"If a subsetted feature is ordered, then the subsetting feature must also be ordered\").",
+        severity: "warning",
+        meaning: "A feature subsets an ordered feature but is not declared `ordered` (KerML 7.3.4.6: \"If a subsetted feature is ordered, then the subsetting feature must also be ordered\"). A warning, not an error: the normative KerML and SysML model libraries break this sentence dozens of times and no OCL constraint states it (see docs/spec-interpretations.md, K2-028).",
         typical_fix: "Add `ordered` to the subsetting feature, e.g. `attribute b [*] ordered :> a;`.",
         editor_quick_fixes: None,
     },
@@ -1500,8 +1500,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "general_parameter_not_redefined",
-        severity: "error",
-        meaning: "A behavior that specializes several behaviors leaves a parameter of one of them without a redefining parameter (KerML 7.4.7.2).",
+        severity: "warning",
+        meaning: "A behavior that specializes several behaviors leaves a parameter of one of them without a redefining parameter (KerML 7.4.7.2). A warning, not an error: the normative Systems Library breaks this sentence (`SendAction`, `AcceptMessageAction`, `DecisionTransitionAction`, `Flow`) and no OCL constraint states it (see docs/spec-interpretations.md, K3-007).",
         typical_fix: "Declare one owned parameter for every parameter of each general behavior, in order.",
         editor_quick_fixes: None,
     },

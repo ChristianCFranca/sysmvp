@@ -72,10 +72,10 @@ package Machines {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "transition_guard_non_boolean")
         (source "semantic")
-        (range (start 11 8) (end 11 46))
+        (range (start 11 34) (end 11 35))
       )
       (diagnostic
         (severity warning)

@@ -48,6 +48,18 @@ package MetadataAnnotationBody {
     (diagnostics
       (diagnostic
         (severity error)
+        (code "metadata_required_feature_unbound")
+        (source "semantic")
+        (range (start 18 8) (end 18 52))
+        (related-information
+          (related
+            (uri "memory://snapshot/metadata_annotation_body_references.md")
+            (range (start 12 8) (end 12 32))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 32 30) (end 32 37))
@@ -67,6 +79,18 @@ package MetadataAnnotationBody {
 (fixture-diagnostics
   (document "memory://snapshot/metadata_annotation_body_references.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "metadata_required_feature_unbound")
+        (source "semantic")
+        (range (start 18 8) (end 18 52))
+        (related-information
+          (related
+            (uri "memory://snapshot/metadata_annotation_body_references.md")
+            (range (start 12 8) (end 12 32))
+          )
+        )
+      )
       (diagnostic
         (severity error)
         (code "unresolved_reference")
