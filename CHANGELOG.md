@@ -44,8 +44,8 @@ The first SysMVP release.
 
 ### Editor
 
-- New name and identity: SysMVP (the most valuable player of SysML v2), subtitled "Models and
-  views, checked against the spec", with its own icon, file icons and colours. Settings and command
+- New name and identity: SysMVP (the most valuable player of SysML v2), subtitled "SysML v2
+  modeling for VS Code", with its own icon, file icons and colours. Settings and command
   ids keep the `spec42.` prefix.
 - A Get Started walkthrough and a Get Started page in the side bar.
 - One VSIX per platform: Windows, Linux, macOS (Apple silicon and Intel).
