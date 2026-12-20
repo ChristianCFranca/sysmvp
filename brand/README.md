@@ -46,9 +46,10 @@ Marketplace banner: `"galleryBanner": { "color": "#0D0C1A", "theme": "dark" }`.
 
 The repository README opens with `readme-banner-light.png` (1280×400 at 2×, 256 colours). The
 README uses the light theme throughout, so the page reads the same whatever the reader's system
-theme; `readme-banner-dark.png` stays for dark backgrounds elsewhere. The banner shows the mark,
-the wordmark, the two promises and the conformance figure. Update the numbers on it when the
-conformance baseline changes.
+theme; `readme-banner-dark.png` stays for dark backgrounds elsewhere. The banner shows "SysML v2 · VS Code extension" above the
+wordmark, the subtitle, two lines on validation and views, and two cards (beyond the OMG pilot;
+views declared in the model). It carries no measured numbers, so it does not go stale when the
+conformance results change.
 
 ```html
 <img src="brand/readme-banner-light.png" alt="SysMVP: models and views, checked against the spec" width="100%">
