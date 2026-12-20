@@ -153,6 +153,18 @@ package Nested {
         (source "semantic")
         (range (start 35 8) (end 35 26))
       )
+      (diagnostic
+        (severity error)
+        (code "interface_usage_end_not_port")
+        (source "semantic")
+        (range (start 41 26) (end 41 30))
+      )
+      (diagnostic
+        (severity error)
+        (code "interface_usage_end_not_port")
+        (source "semantic")
+        (range (start 41 34) (end 41 39))
+      )
     )
   )
 )

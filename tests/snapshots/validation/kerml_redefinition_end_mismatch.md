@@ -43,7 +43,7 @@ package Ends {
   (document "memory://snapshot/kerml_redefinition_end_mismatch.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_end_mismatch")
         (source "semantic")
         (range (start 13 8) (end 13 33))
@@ -58,7 +58,7 @@ package Ends {
   (document "memory://snapshot/kerml_redefinition_end_mismatch.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_end_mismatch")
         (source "semantic")
         (range (start 13 8) (end 13 33))

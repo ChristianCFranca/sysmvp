@@ -176,9 +176,10 @@ impl<D> SemanticModel<D> {
         Ok(())
     }
 
-    /// `validateConnectorRelatedFeatures` for a SysML connection or interface usage whose ends are
-    /// authored members (`connection { end ::> a; end ::> b; }`). A usage that authors no end
-    /// states its ends through its definition, whose ends relate nothing yet, and is left alone.
+    /// `validateConnectorRelatedFeatures` for a SysML connection or interface usage: a concrete
+    /// one relates at least two features, through `connect` or through ends that name a feature
+    /// (`connection { end ::> a; end ::> b; }`). A usage that names none -- `connection c;`,
+    /// `connection c : Link;`, or ends bound with `=` -- relates none, and the Pilot reports it.
     fn collect_connection_usage_related_features(
         &self,
         usage: DeclarationId,
@@ -218,9 +219,41 @@ impl<D> SemanticModel<D> {
         if ends.contains(&Some(false)) {
             return Ok(());
         }
-        let authored_ends = ends.len();
+        // SysML 8.3.25 `validateInterfaceUsageEnd`: the ends of an interface usage are ports, so
+        // `interface i connect a to b;` connects ports. A connected feature that is not a port
+        // makes the end a port usage typed by a non-port (the Pilot's validatePortUsageType).
+        if kind == DeclarationKind::InterfaceUsage {
+            for (reference, authored) in
+                self.authored_references(usage, CONNECTION_USAGE_END_REFERENCE_KINDS)
+            {
+                if self
+                    .settled_target(reference)
+                    .and_then(|target| self.kind_of(target))
+                    .is_some_and(|target| target != DeclarationKind::PortUsage)
+                {
+                    diagnostics.push(self.reference_diagnostic(
+                        authored,
+                        DiagnosticCode::InterfaceUsageEndNotPort,
+                        DiagnosticSeverity::Error,
+                        None,
+                    )?);
+                }
+            }
+        }
+        // KerML 8.3.4.5.3 `validateConnectorBinarySpecialization`: a connector typed by a binary
+        // association (`Links::BinaryLink` or a definition specializing it) has two ends.
+        if ends.len() > 2
+            && !self.specialization_hierarchy_is_unsettled(usage)
+            && self.types.specializes_binary_link(usage) == Some(true)
+        {
+            diagnostics.push(self.declaration_diagnostic(
+                usage,
+                DiagnosticCode::InvalidBinaryConnectionLikeEndCount,
+                DiagnosticSeverity::Error,
+            )?);
+        }
         let related = ends.iter().filter(|end| **end == Some(true)).count();
-        if authored_ends > 0 && related < 2 {
+        if related < 2 {
             diagnostics.push(self.declaration_diagnostic(
                 usage,
                 DiagnosticCode::ConnectorRelatedFeaturesInsufficient,

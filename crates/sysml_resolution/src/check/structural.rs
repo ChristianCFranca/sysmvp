@@ -738,11 +738,12 @@ impl<D> SemanticModel<D> {
             }
             if requires_exactly_two_ends(declaration.kind) && ends > 2 {
                 // SysML 8.3.?? `validateFlowDefinitionConnectionEnds`: a flow definition has at
-                // most two ends. As the Pilot does, the error is placed on each owned end past
-                // the second, or on the definition when the excess ends are inherited. An
-                // allocation definition's limit is this tool's own rule and stays a warning.
+                // most two ends, and an allocation definition specializes `Allocation`, a
+                // `BinaryLink`, so KerML `validateAssociationBinarySpecialization` holds it to
+                // two as well. As the Pilot does, the error is placed on each owned end past the
+                // second, or on the definition when the excess ends are inherited.
                 let owned = self.storage.owned_end_features(id);
-                if declaration.kind == DeclarationKind::FlowDefinition && owned.len() > 2 {
+                if owned.len() > 2 {
                     for record in &owned[2..] {
                         diagnostics.push(self.end_diagnostic(
                             record.end,
@@ -754,11 +755,7 @@ impl<D> SemanticModel<D> {
                     diagnostics.push(self.declaration_diagnostic(
                         id,
                         DiagnosticCode::InvalidBinaryConnectionLikeEndCount,
-                        if declaration.kind == DeclarationKind::FlowDefinition {
-                            DiagnosticSeverity::Error
-                        } else {
-                            DiagnosticSeverity::Warning
-                        },
+                        DiagnosticSeverity::Error,
                     )?);
                 }
             }
@@ -1236,19 +1233,29 @@ impl<D> SemanticModel<D> {
         // KerML 8.3.3.3.8: when the redefining feature is owned by an Association or Connector,
         // redefining an end requires it to remain an end. Other Type owners are deliberately
         // exempt; StatePerformances in the normative library relies on the Behavior case.
+        // SysML connection-like definitions and usages are Associations and Connectors too.
         let source_owner_is_association_or_connector = self
             .storage
             .declaration(source)
             .and_then(|declaration| declaration.owner)
             .and_then(|owner| self.storage.declaration(owner))
-            .is_some_and(|owner| is_association_or_connector(owner.kind));
+            .is_some_and(|owner| {
+                is_association_or_connector(owner.kind)
+                    || matches!(
+                        owner.kind,
+                        DeclarationKind::ConnectionDefinition
+                            | DeclarationKind::InterfaceDefinition
+                            | DeclarationKind::FlowDefinition
+                            | DeclarationKind::AllocationDefinition
+                    )
+            });
         if source_owner_is_association_or_connector
             && self.is_end_feature(target)
             && !self.is_end_feature(source)
         {
             codes.push((
                 DiagnosticCode::RedefinitionEndMismatch,
-                DiagnosticSeverity::Warning,
+                DiagnosticSeverity::Error,
             ));
         }
         // Only authored directions are compared, so a feature that inherits its direction rather

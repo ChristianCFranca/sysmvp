@@ -338,7 +338,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "invalid_binary_connection_like_end_count",
-        severity: "warning",
+        severity: "error",
         meaning: "A flow or allocation definition declares more than its required two direct ends, or a connection or interface definition that specializes a binary one declares a third end (SysML validateFlowDefinitionConnectionEnds, KerML validateAssociationBinarySpecialization).",
         typical_fix: "Keep exactly two direct ends, or model an n-ary relationship as a general connection definition.",
         editor_quick_fixes: None,
@@ -555,7 +555,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "redefinition_end_mismatch",
-        severity: "warning",
+        severity: "error",
         meaning: "A feature redefines an end feature but is not itself declared as an end.",
         typical_fix: "Declare the redefining feature as an end, or redefine a non-end feature.",
         editor_quick_fixes: None,
