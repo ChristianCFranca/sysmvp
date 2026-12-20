@@ -75,7 +75,9 @@ macro_rules! ast_traversal {
             /// Visits the explicit lexical validity of a declaration name.
             fn visit_declaration_name_state(&mut self, state: &$($mutability)? DeclarationNameState) {
                 match state {
-                    DeclarationNameState::Parsed | DeclarationNameState::ReservedKeyword => {},
+                    DeclarationNameState::Parsed
+                    | DeclarationNameState::ReservedKeyword
+                    | DeclarationNameState::InvalidEscape => {},
                 }
             }
 
@@ -5203,7 +5205,7 @@ macro_rules! ast_traversal {
                     visitor.visit_action_def_body(field_0);
                 }
                 ActionBranchBody::Declared(field_0) => {
-                    visitor.visit_action_body_parameter(field_0);
+                    visitor.visit_action_body_parameter(&$($mutability)? **field_0);
                 }
                 ActionBranchBody::Shorthand(field_0) => {
                     visitor.visit_action_def_body_element(&$($mutability)? **field_0);

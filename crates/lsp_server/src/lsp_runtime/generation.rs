@@ -950,7 +950,7 @@ mod tests {
                 "file:///lsp-generator-tests/views.sysml",
                 "package P {\n\
              \tprivate import StandardViewDefinitions::*;\n\
-             \tstate def Machine { then ready; state ready; final done; transition finish first ready then done; }\n\
+             \tstate def Machine { entry; then ready; state ready; final done; transition finish first ready then done; }\n\
              \tview lifecycle : StateTransitionView { expose Machine; }\n\
              }\n",
                 SourceKind::Workspace,

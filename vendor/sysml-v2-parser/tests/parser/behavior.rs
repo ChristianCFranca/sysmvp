@@ -6,7 +6,7 @@ use sysml_v2_parser::{parse, parse_with_diagnostics};
 #[test]
 fn test_state_def_body_parses_members() {
     let input =
-        "package P { state def S { then Ready; state Running : Mode; transition t then Ready; } }";
+        "package P { state def S { entry; then Ready; state Running : Mode; transition t then Ready; } }";
     let result = parse(input).expect("parse should succeed");
     let pkg = match &result.elements[0].value {
         RootElement::Package(p) => &p.value,

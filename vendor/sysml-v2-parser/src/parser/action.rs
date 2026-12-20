@@ -1982,26 +1982,39 @@ fn if_stmt(input: Input<'_>) -> IResult<Input<'_>, Node<IfStmt>> {
         ws_and_notes,
         alt((
             map(action_def_body_brace, crate::ast::ActionBranchBody::Braced),
-            map(
-                declared_action_branch,
-                crate::ast::ActionBranchBody::Declared,
-            ),
+            map(declared_action_branch, |parameter| {
+                crate::ast::ActionBranchBody::Declared(Box::new(parameter))
+            }),
             map(then_action, then_action_branch),
         )),
     )
     .parse(input)?;
+    // An `IfNode` (braced or declared then-branch) takes `else` followed by an action body
+    // parameter or a nested `IfNode` only (SysML BNF `IfNode`). The brace-less `else target;`
+    // belongs to the guarded-succession shorthand `if g then a; else b;`, so it follows only a
+    // `then` shorthand branch: `if x > 0 { } else action e;` is not an `IfNode`.
+    let shorthand_then = matches!(then_body, crate::ast::ActionBranchBody::Shorthand(_));
+    let else_shorthand = |input| {
+        if shorthand_then {
+            else_target_shorthand(input)
+        } else {
+            Err(nom::Err::Error(nom::error::Error::new(
+                input,
+                nom::error::ErrorKind::Verify,
+            )))
+        }
+    };
     let (input, else_body) = opt(preceded(
         preceded(ws_and_notes, tag(&b"else"[..])),
         preceded(
             ws_and_notes,
             alt((
                 map(action_def_body_brace, crate::ast::ActionBranchBody::Braced),
-                map(
-                    declared_action_branch,
-                    crate::ast::ActionBranchBody::Declared,
-                ),
+                map(declared_action_branch, |parameter| {
+                    crate::ast::ActionBranchBody::Declared(Box::new(parameter))
+                }),
                 map(if_stmt, if_stmt_branch),
-                map(else_target_shorthand, then_action_branch),
+                map(else_shorthand, then_action_branch),
             )),
         ),
     ))

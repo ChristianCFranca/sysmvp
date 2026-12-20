@@ -718,7 +718,7 @@ fn first_then_succession_unresolvable_target_stays_unresolved() {
 /// must stay an explicit unresolved reference fact, not a fabricated or guessed target.
 #[test]
 fn then_initial_state_unresolvable_target_stays_unresolved() {
-    let sexpr = semantic_sexpr_for("package P { state def S { then missingState; } }");
+    let sexpr = semantic_sexpr_for("package P { state def S { entry; then missingState; } }");
     assert!(
         sexpr.contains("(kind initialState)"),
         "expected an initialState reference to be authored, got: {sexpr}"

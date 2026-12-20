@@ -6,6 +6,7 @@
 ~~~sysml
 package TransitionEffectRecovery {
     state def S {
+        state Idle;
         transition accept signal do action {
             nonsense ???;
             action retained;
@@ -19,7 +20,7 @@ package TransitionEffectRecovery {
 (fixture-diagnostics
   (document "transition_effect_body_recovery.md"
     (diagnostics
-      (diagnostic (code "unrecognized_declaration_in_scope") (severity error) (category parseerror) (span (offset 110) (line 4) (column 13) (len 26)) (message "unrecognized declaration `nonsense` in action body"))
+      (diagnostic (code "unrecognized_declaration_in_scope") (severity error) (category parseerror) (span (offset 130) (line 5) (column 13) (len 26)) (message "unrecognized declaration `nonsense` in action body"))
     )
   )
 )
@@ -33,9 +34,9 @@ package TransitionEffectRecovery {
 (parsed-document
   (name-language sysml)
   (references
-    (reference r0 (scope relative) (span (offset 79) (line 3) (column 27) (len 6)) (segments (segment 0 (token "signal") (name "signal") (separator none) (span (offset 79) (line 3) (column 27) (len 6)))))
-    (reference r1 (scope relative) (span (offset 168) (line 6) (column 16) (len 4)) (segments (segment 0 (token "Done") (name "Done") (separator none) (span (offset 168) (line 6) (column 16) (len 4)))))
+    (reference r0 (scope relative) (span (offset 99) (line 4) (column 27) (len 6)) (segments (segment 0 (token "signal") (name "signal") (separator none) (span (offset 99) (line 4) (column 27) (len 6)))))
+    (reference r1 (scope relative) (span (offset 188) (line 7) (column 16) (len 4)) (segments (segment 0 (token "Done") (name "Done") (separator none) (span (offset 188) (line 7) (column 16) (len 4)))))
   )
-  (root (package (visibility none) (name "TransitionEffectRecovery") (body brace (state-def (name "S") (modifiers) (body brace (transition (name none) (short-name none) (source none) (initial false) (accept (shorthand (expression (span (offset 79) (line 3) (column 27) (len 6)) (ref r0)) (via none))) (guard none) (effect (perform (name none) (type none) (body (body brace (malformed (code "unrecognized_declaration_in_scope") (found "nonsense ???;") (span (offset 110) (line 4) (column 13) (len 26))) (action-usage (keyword action) (name "retained") (short-name none) (prefix (abstract false) (variation false) (reference false) (individual false)) (typing none) (multiplicity none) (multiplicity-modifiers (ordering none) (uniqueness none)) (subsets none) (redefines none) (body semicolon)))))) (target (expression (span (offset 168) (line 6) (column 16) (len 4)) (ref r1))) (body semicolon)) (state-usage (name "Done") (short-name none) (prefix (direction none) (derived false) (abstract false) (reference false) (individual false)) (typing none) (multiplicity none) (multiplicity-modifiers (ordering none) (uniqueness none)) (subsets none) (redefines none) (body semicolon)))))))
+  (root (package (visibility none) (name "TransitionEffectRecovery") (body brace (state-def (name "S") (modifiers) (body brace (state-usage (name "Idle") (short-name none) (prefix (direction none) (derived false) (abstract false) (reference false) (individual false)) (typing none) (multiplicity none) (multiplicity-modifiers (ordering none) (uniqueness none)) (subsets none) (redefines none) (body semicolon)) (transition (name none) (short-name none) (source none) (initial false) (accept (shorthand (expression (span (offset 99) (line 4) (column 27) (len 6)) (ref r0)) (via none))) (guard none) (effect (perform (name none) (type none) (body (body brace (malformed (code "unrecognized_declaration_in_scope") (found "nonsense ???;") (span (offset 130) (line 5) (column 13) (len 26))) (action-usage (keyword action) (name "retained") (short-name none) (prefix (abstract false) (variation false) (reference false) (individual false)) (typing none) (multiplicity none) (multiplicity-modifiers (ordering none) (uniqueness none)) (subsets none) (redefines none) (body semicolon)))))) (target (expression (span (offset 188) (line 7) (column 16) (len 4)) (ref r1))) (body semicolon)) (state-usage (name "Done") (short-name none) (prefix (direction none) (derived false) (abstract false) (reference false) (individual false)) (typing none) (multiplicity none) (multiplicity-modifiers (ordering none) (uniqueness none)) (subsets none) (redefines none) (body semicolon)))))))
 )
 ~~~

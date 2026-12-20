@@ -1088,7 +1088,7 @@ pub enum ActionBranchBody {
     /// `action <UsageDeclaration>? { ... }`: the branch's `ActionBodyParameter` written with its
     /// optional `action` keyword and declaration (BNF `ActionBodyParameter`), which names the
     /// branch's action usage, as in `if x < 10.0 action abrir { }`.
-    Declared(ActionBodyParameter),
+    Declared(Box<ActionBodyParameter>),
 }
 
 // ---------------------------------------------------------------------------

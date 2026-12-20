@@ -119,3 +119,9 @@ id = "lowering-gap-instantiation-argument-values"
 kind = "lowering_gap"
 owner = "spec42-semantic"
 summary = "An invocation or constructor mints one argument Feature per authored argument, redefining the instantiated type's parameter, but the argument's value Expression is not lowered as that feature's FeatureValue, so deriveInvocationExpressionArgument and deriveConstructorExpressionArgument (the values of the features redefining the instantiated type's inputs or features) have no value to read."
+
+[[issue]]
+id = "semantic-multiplicity-bound-feature-reference-value"
+kind = "semantic_not_implemented"
+owner = "spec42-semantic"
+summary = "validateMultiplicityRangeBoundResultTypes (KerML 8.3.4.11.2) needs a bound's model-level value, and a bound is only a literal or a feature reference (MultiplicityExpressionMember), so a negative bound can only arrive through a feature whose value is negative (`feature n : Integer = -1; classifier C[n];`); the Pilot reports that bound, but bound evaluation does not yet follow a feature reference to its value, so multiplicity_bound_invalid is not reported for it"

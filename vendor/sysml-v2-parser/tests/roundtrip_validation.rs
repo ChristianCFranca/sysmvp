@@ -822,8 +822,8 @@ package StateDoOut {
     }
     state 'health' {
         do 'sense temperature' { out temp; }
-        accept 'Return to Normal' then normal;
         state normal;
+        accept 'Return to Normal' then normal;
     }
 }
 "#;

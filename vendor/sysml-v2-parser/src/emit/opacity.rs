@@ -39,7 +39,8 @@ pub fn opacity_report(root: &RootNamespace) -> OpacityReport {
     scan_recovery_content(root, |content| {
         let (span, kind) = match content {
             // Retained malformed syntax: emitting it would present the keyword as a valid name.
-            RecoveryContent::ReservedDeclarationName(name) => {
+            RecoveryContent::ReservedDeclarationName(name)
+            | RecoveryContent::InvalidEscapeDeclarationName(name) => {
                 (*name.span(), OpacityKind::ParseError)
             }
             // Reprinting it would present an import the grammar rejects as valid source.

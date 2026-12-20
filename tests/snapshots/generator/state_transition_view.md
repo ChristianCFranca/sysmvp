@@ -12,7 +12,7 @@ package DoorController {
     item def OpenRequested;
 
     state def DoorLifecycle {
-        then closed;
+        entry; then closed;
         state closed;
         state open;
         transition open_door first closed accept OpenRequested then open;
@@ -36,11 +36,12 @@ package DoorController {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c178e0d25446ebd6c5e7a1e5f356a2f5feac7a65448ac3d07b65f7a8ab53a280") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d6180e68ab666307f9f03bd171795458c2a959367ee0995dc456a7c49181e2ea") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle"))) (kind state-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind state-def) (name "DoorLifecycle")) (anonymous (kind entry-action-binding) (ordinal 0))))) (kind entry-action-binding) (membership (kind feature) (visibility default) (role entry)))
     (declaration (id (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind state-def) (name "DoorLifecycle")) (anonymous (kind initial-state) (ordinal 0))))) (kind initial-state) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (initialState (reference "closed")))))
     (declaration (id (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle::closed"))) (kind state) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle::open"))) (kind state) (membership (kind feature) (visibility default)))
@@ -114,8 +115,12 @@ package DoorController {
     (relationship (kind typing) (source (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::lifecycle"))) (target (node (document "memory://snapshot/sysml.library/standard_view_definitions.md") (qualified-name "StandardViewDefinitions::StateTransitionView"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::lifecycle"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind viewExpose) (source (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind view) (name "lifecycle")) (anonymous (kind expose) (ordinal 0))))) (target (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind view) (name "lifecycle")) (anonymous (kind expose) (ordinal 0))))) (kind viewExpose) (ordinal 0)))
     (relationship (kind specialization) (source (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle"))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind state-def) (name "DoorLifecycle")) (anonymous (kind entry-action-binding) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::actions"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind state-def) (name "DoorLifecycle")) (anonymous (kind entry-action-binding) (ordinal 0))))) (target (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind state-def) (name "DoorLifecycle")) (anonymous (kind initial-state) (ordinal 0))))) (target (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind state-def) (name "DoorLifecycle")) (anonymous (kind entry-action-binding) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind state-def) (name "DoorLifecycle")) (anonymous (kind initial-state) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::happensBeforeLinks"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind state-def) (name "DoorLifecycle")) (anonymous (kind entry-action-binding) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction::entryAction"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle::closed"))) (target (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle::closed"))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle::closed"))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction::exclusiveStates"))) (provenance implied))
@@ -169,6 +174,29 @@ package DoorController {
       (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (scopes any subclassification))
       (supertype (node (document "memory://snapshot/sysml.library/state_performances.md") (qualified-name "StatePerformances::StatePerformance")) (scopes any subclassification))
       (supertype (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction")) (scopes any subclassification))
+    )
+    (declaration (id (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind state-def) (name "DoorLifecycle")) (anonymous (kind entry-action-binding) (ordinal 0)))))
+      (featured-by (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle")))
+      (effective-type (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (source inherited) (from (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::actions"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::timeEnclosedOccurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::enclosedPerformances"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances"))))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::actions")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::timeEnclosedOccurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::enclosedPerformances")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/state_performances.md") (qualified-name "StatePerformances::StatePerformance::entry")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction::entryAction")) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind state-def) (name "DoorLifecycle")) (anonymous (kind initial-state) (ordinal 0)))))
       (featured-by (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle")))
@@ -506,7 +534,7 @@ package DoorController {
       (outcome (status resolved) (target (node (document "memory://snapshot/sysml.library/standard_view_definitions.md") (qualified-name "StandardViewDefinitions")))))
     )
   )
-  (query (document "memory://snapshot/state_transition_view.md") (range (start 6 13) (end 6 19)) (probe (position 6 13))
+  (query (document "memory://snapshot/state_transition_view.md") (range (start 6 20) (end 6 26)) (probe (position 6 20))
     (reference (id (source (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (named (kind state-def) (name "DoorLifecycle")) (anonymous (kind initial-state) (ordinal 0))))) (kind initialState) (ordinal 0) (authored-target "closed")
       (outcome (status resolved) (target (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController::DoorLifecycle::closed")))))
     )

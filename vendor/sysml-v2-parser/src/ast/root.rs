@@ -127,7 +127,8 @@ impl ParsedDocument {
             super::DeclarationNameState::Parsed => {
                 decode_authored_name(self.declaration_name(name)?)
             }
-            super::DeclarationNameState::ReservedKeyword => None,
+            super::DeclarationNameState::ReservedKeyword
+            | super::DeclarationNameState::InvalidEscape => None,
         }
     }
 

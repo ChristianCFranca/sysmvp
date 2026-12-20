@@ -226,7 +226,26 @@ fn parse_multiplicity_bound_text(
     slice: Input<'_>,
 ) -> Result<Box<Node<Expression>>, nom::Err<nom::error::Error<Input<'_>>>> {
     let (rest, _) = ws_and_notes(slice)?;
-    let (_, expr) = expression(rest)?;
+    let (after, expr) = expression(rest)?;
+    // `MultiplicityExpressionMember = LiteralExpression | FeatureReferenceExpression` (KerML
+    // 8.2.5.7): a bound is one literal or one feature reference, never a computed expression
+    // such as `[1 + 1]`. The whole bound text must be that one expression.
+    let (after, _) = ws_and_notes(after)?;
+    let admissible = matches!(
+        expr.value,
+        Expression::LiteralInteger(_)
+            | Expression::LiteralReal(_)
+            | Expression::LiteralString(_)
+            | Expression::LiteralBoolean(_)
+            | Expression::LiteralInfinity
+            | Expression::FeatureRef(_)
+    );
+    if !admissible || !after.fragment().is_empty() {
+        return Err(nom::Err::Error(nom::error::Error::new(
+            rest,
+            nom::error::ErrorKind::Verify,
+        )));
+    }
     Ok(Box::new(expr))
 }
 
@@ -1050,7 +1069,19 @@ pub(crate) fn feature_usage_header(input: Input<'_>) -> IResult<Input<'_>, Usage
     let (input, leading_multiplicity) = opt(multiplicity_node).parse(input)?;
     let (input, leading) = specialization_clauses(input)?;
     let (input, type_result) = optional_typings(input)?;
+    let before_trailing_multiplicity = input;
     let (input, trailing_multiplicity) = opt(multiplicity_node).parse(input)?;
+    // `FeatureSpecializationPart` admits one `MultiplicityPart` (KerML 7.3.4.1: "only one
+    // multiplicity may be specified"), so `part x [1] : A [2];` is not a usage header. Failing
+    // here leaves the member to body recovery, which reports it, rather than keeping one of the
+    // two multiplicities and dropping the other.
+    if leading_multiplicity.is_some() && trailing_multiplicity.is_some() {
+        let (at, _) = ws_and_notes(before_trailing_multiplicity)?;
+        return Err(nom::Err::Error(nom::error::Error::new(
+            at,
+            nom::error::ErrorKind::Verify,
+        )));
+    }
     let (input, modifiers) = multiplicity_modifier_slots(input)?;
     let (input, trailing_type_result) = optional_typings(input)?;
     let (input, trailing) = specialization_clauses(input)?;

@@ -471,7 +471,8 @@ impl SemanticModelBuilder {
             return Ok(facts::DeclaredName::Absent);
         };
         match name.state() {
-            sysml_v2_parser::ast::DeclarationNameState::ReservedKeyword => {
+            sysml_v2_parser::ast::DeclarationNameState::ReservedKeyword
+            | sysml_v2_parser::ast::DeclarationNameState::InvalidEscape => {
                 return Ok(facts::DeclaredName::Malformed);
             }
             sysml_v2_parser::ast::DeclarationNameState::Parsed => {}
