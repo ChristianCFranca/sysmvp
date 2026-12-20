@@ -8,7 +8,7 @@ find(None): 44 element(s)
   Coverage::Component:: [Documentation] name=<none> library=false
   Coverage::Component::mass [AttributeUsage] name=mass library=false
   Coverage::Engine [PartDefinition] name=Engine library=false
-  Coverage::Engine::mass [AttributeUsage] name=mass library=false
+  Coverage::Engine:: [AttributeUsage] name=<none> library=false
   Coverage::Engine::speed [AttributeUsage] name=speed library=false
   Coverage::Engine::speed:: [MultiplicityRange] name=<none> library=false
   Coverage::Engine::speed:::: [LiteralInfinity] name=<none> library=false
@@ -105,27 +105,28 @@ effective_features(Coverage::Component::mass): 0 element(s)
 expression(Coverage::Component::mass): not-applicable root=<none> nodes=0
 connector_ends(Coverage::Component::mass): 0 end(s)
 children(Coverage::Engine): 2 element(s)
-  Coverage::Engine::mass [AttributeUsage] name=mass library=false
+  Coverage::Engine:: [AttributeUsage] name=<none> library=false
   Coverage::Engine::speed [AttributeUsage] name=speed library=false
 element(Coverage::Engine): definition=true abstract=false derived=false end=false multiplicity=<none>
 typed_by(Coverage::Engine): <untyped>
 relationships(Coverage::Engine): 1 edge(s)
   specializes Coverage::Engine -> Coverage::Powered implied=false
 effective_features(Coverage::Engine): 3 element(s)
-  Coverage::Engine::mass [AttributeUsage] name=mass library=false
+  Coverage::Engine:: [AttributeUsage] name=<none> library=false
   Coverage::Engine::speed [AttributeUsage] name=speed library=false
   Coverage::Powered::power [AttributeUsage] name=power library=false
 expression(Coverage::Engine): not-applicable root=<none> nodes=0
 connector_ends(Coverage::Engine): 0 end(s)
-children(Coverage::Engine::mass): 0 element(s)
-element(Coverage::Engine::mass): definition=false abstract=false derived=false end=false multiplicity=<none>
-typed_by(Coverage::Engine::mass): Coverage::Mass
-relationships(Coverage::Engine::mass): 2 edge(s)
-  typeFeaturing Coverage::Engine::mass -> Coverage::Engine implied=true
-  typing Coverage::Engine::mass -> Coverage::Mass implied=false
-effective_features(Coverage::Engine::mass): 0 element(s)
-expression(Coverage::Engine::mass): not-applicable root=<none> nodes=0
-connector_ends(Coverage::Engine::mass): 0 end(s)
+children(Coverage::Engine::): 0 element(s)
+element(Coverage::Engine::): definition=false abstract=false derived=false end=false multiplicity=<none>
+typed_by(Coverage::Engine::): Coverage::Mass
+relationships(Coverage::Engine::): 3 edge(s)
+  redefinition Coverage::Engine:: -> Coverage::Component::mass implied=false
+  typeFeaturing Coverage::Engine:: -> Coverage::Engine implied=true
+  typing Coverage::Engine:: -> Coverage::Mass implied=false
+effective_features(Coverage::Engine::): 0 element(s)
+expression(Coverage::Engine::): not-applicable root=<none> nodes=0
+connector_ends(Coverage::Engine::): 0 end(s)
 children(Coverage::Engine::speed): 1 element(s)
   Coverage::Engine::speed:: [MultiplicityRange] name=<none> library=false
 element(Coverage::Engine::speed): definition=false abstract=false derived=false end=false multiplicity=0..?
@@ -237,7 +238,7 @@ relationships(Coverage::Vehicle::engine): 2 edge(s)
   typeFeaturing Coverage::Vehicle::engine -> Coverage::Vehicle implied=true
   typing Coverage::Vehicle::engine -> Coverage::Engine implied=false
 effective_features(Coverage::Vehicle::engine): 3 element(s)
-  Coverage::Engine::mass [AttributeUsage] name=mass library=false
+  Coverage::Engine:: [AttributeUsage] name=<none> library=false
   Coverage::Engine::speed [AttributeUsage] name=speed library=false
   Coverage::Powered::power [AttributeUsage] name=power library=false
 expression(Coverage::Vehicle::engine): not-applicable root=<none> nodes=0
@@ -278,7 +279,7 @@ relationships(Coverage::Vehicle::spare): 2 edge(s)
   typeFeaturing Coverage::Vehicle::spare -> Coverage::Vehicle implied=true
   typing Coverage::Vehicle::spare -> Coverage::Engine implied=false
 effective_features(Coverage::Vehicle::spare): 3 element(s)
-  Coverage::Engine::mass [AttributeUsage] name=mass library=false
+  Coverage::Engine:: [AttributeUsage] name=<none> library=false
   Coverage::Engine::speed [AttributeUsage] name=speed library=false
   Coverage::Powered::power [AttributeUsage] name=power library=false
 expression(Coverage::Vehicle::spare): not-applicable root=<none> nodes=0

@@ -23,7 +23,7 @@ package Coverage {
     }
 
     part def Engine :> Powered {
-        attribute mass : Mass;
+        attribute :>> mass : Mass;
         attribute speed : Speed[0..*] ordered;
     }
 
