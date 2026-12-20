@@ -21,6 +21,12 @@ package P { attribute def Show { part 'frame' : Frame; attribute def Frame; } }
     (diagnostics
       (diagnostic
         (severity error)
+        (code "attribute_feature_composite")
+        (source "semantic")
+        (range (start 0 33) (end 0 54))
+      )
+      (diagnostic
+        (severity error)
         (code "invalid_usage_type")
         (source "semantic")
         (range (start 0 33) (end 0 54))

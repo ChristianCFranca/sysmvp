@@ -451,6 +451,12 @@ standard library package SpatialItems {
       )
       (diagnostic
         (severity error)
+        (code "attribute_feature_composite")
+        (source "semantic")
+        (range (start 93 3) (end 93 59))
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 93 12) (end 93 20))

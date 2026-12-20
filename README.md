@@ -53,7 +53,7 @@ reader.
 | --- | ---: |
 | Normative rules found (OCL constraints, "must"/"shall" sentences, grammar restrictions) | 856 |
 | … with a conforming and a violating test model | 367 |
-| … that SysMVP enforces today | **330** |
+| … that SysMVP enforces today | **336** |
 | … that the OMG pilot does not check, so the decision comes from the text | 56 |
 
 The 367 pairs live in the snapshot corpus

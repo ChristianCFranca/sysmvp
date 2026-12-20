@@ -43,6 +43,10 @@ const EXPECTED_DOCUMENT_COUNT: usize = 94;
 // so the ambiguity is guidance (ambiguous_imported_name), not an error.
 const EXPECTED_DIAGNOSTICS: &[(&str, usize)] = &[
     ("ambiguous_imported_name", 2),
+    // SysML 2.0 7.7.1 and 8.3.7 (S3-001/S3-004): SpatialItems.sysml
+    // binds `item :>> elements` inside an attribute. The specification wins
+    // over the OMG library here; see docs/spec-interpretations.md (S3-001).
+    ("attribute_feature_composite", 1),
     ("attribute_value_type_mismatch", 8),
     ("flow_definition_end_not_usage", 1),
 ];
@@ -210,7 +214,7 @@ fn bundled_standard_library_diagnostic_inventory_is_ratcheted() {
 
         assert_eq!(
             report.summary.error_count,
-            1,
+            2,
             "bundled standard-library errors changed:\n  {}",
             offenders.join("\n  ")
         );

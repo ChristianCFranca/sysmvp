@@ -8,12 +8,81 @@
    "fixture": "tests/snapshots/conformance/control_node_body_members.md",
    "rewrite": "Flow the item straight from the producer to each consumer (`flow A2.a to B1.b; flow A2.a to B2.b;`) and keep `fork F;` for control only. Clean in SysMVP and in the pilot 0.64.0.",
    "occurrences": [
-    {"suite": "omg-corpus", "file": "examples/Simple Tests/ControlNodeTest.sysml", "line": 14, "review": "`in a;` in `fork F { ... }`."},
-    {"suite": "omg-corpus", "file": "examples/Simple Tests/ControlNodeTest.sysml", "line": 15, "review": "`out b1;` in `fork F { ... }`."},
-    {"suite": "omg-corpus", "file": "examples/Simple Tests/ControlNodeTest.sysml", "line": 16, "review": "`out b2;` in `fork F { ... }`."},
-    {"suite": "xpect", "file": "simpletests/ControlNodeTest.sysml.xt", "line": 55, "review": "Same model as the corpus example: `in a;` in the fork body."},
-    {"suite": "xpect", "file": "simpletests/ControlNodeTest.sysml.xt", "line": 56, "review": "Same model: `out b1;` in the fork body."},
-    {"suite": "xpect", "file": "simpletests/ControlNodeTest.sysml.xt", "line": 57, "review": "Same model: `out b2;` in the fork body."}
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Simple Tests/ControlNodeTest.sysml",
+     "line": 14,
+     "review": "`in a;` in `fork F { ... }`."
+    },
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Simple Tests/ControlNodeTest.sysml",
+     "line": 15,
+     "review": "`out b1;` in `fork F { ... }`."
+    },
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Simple Tests/ControlNodeTest.sysml",
+     "line": 16,
+     "review": "`out b2;` in `fork F { ... }`."
+    },
+    {
+     "suite": "xpect",
+     "file": "simpletests/ControlNodeTest.sysml.xt",
+     "line": 55,
+     "review": "Same model as the corpus example: `in a;` in the fork body."
+    },
+    {
+     "suite": "xpect",
+     "file": "simpletests/ControlNodeTest.sysml.xt",
+     "line": 56,
+     "review": "Same model: `out b1;` in the fork body."
+    },
+    {
+     "suite": "xpect",
+     "file": "simpletests/ControlNodeTest.sysml.xt",
+     "line": 57,
+     "review": "Same model: `out b2;` in the fork body."
+    }
+   ]
+  },
+  {
+   "code": "attribute_feature_composite",
+   "rule_id": "sysml-2.0:8.3.7.2:validateAttributeDefinitionFeatures",
+   "basis": "SysML 8.3.7.2 validateAttributeDefinitionFeatures and 8.3.7.3 validateAttributeUsageFeatures: every feature of an attribute definition or usage must be non-composite. The OMG training 21 messages and the geometry CSG examples declare a composite `item` inside an attribute.",
+   "fixture": "tests/snapshots/conformance/attribute_feature_composite.md",
+   "rewrite": "Mark the item referential: `ref item picture : Picture;` in the message attribute def, and `ref item :>> elements = (...)` in the CSG attribute, so the attribute refers to the parts instead of owning them. Clean in SysMVP and in the pilot 0.64.0.",
+   "occurrences": [
+    {
+     "suite": "omg-corpus",
+     "file": "training/21. Asynchronous Messaging/Messaging Example.sysml",
+     "line": 7,
+     "review": "`item picture : Picture;` in `attribute def Show`."
+    },
+    {
+     "suite": "omg-corpus",
+     "file": "training/21. Asynchronous Messaging/Messaging with Ports.sysml",
+     "line": 7,
+     "review": "Same `attribute def Show` with a composite `item picture`."
+    },
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Geometry Examples/CarWithShapeAndCSG.sysml",
+     "line": 85,
+     "review": "`item :>> elements = (...)` in an `attribute :> differencesOf[1]`."
+    },
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Geometry Examples/SimpleQuadcopter.sysml",
+     "line": 51,
+     "review": "`item :>> elements = (...)` in an `attribute :> differencesOf[1]`."
+    },
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Geometry Examples/SimpleQuadcopter.sysml",
+     "line": 157,
+     "review": "`item :>> elements = (...)` in an `attribute :> intersectionsOf[1]`."
+    }
    ]
   }
  ]

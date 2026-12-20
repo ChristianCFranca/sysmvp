@@ -840,6 +840,10 @@ semantic_diagnostic_codes! {
     /// SysML 8.3.17 `validateForkNodeIncomingSuccessions`.
     ForkNodeMultipleIncoming => "fork_node_multiple_incoming",
         "A fork node may have at most one incoming succession.";
+    /// SysML 8.3.7.2 `validateAttributeDefinitionFeatures`, 8.3.7.3
+    /// `validateAttributeUsageFeatures`: an attribute's features are not composite.
+    AttributeFeatureComposite => "attribute_feature_composite",
+        "An attribute cannot own a part, item or occurrence: its features must be referential (declare it `ref`).";
     /// KerML 8.3.2.3.4: a comment's locale is a POSIX locale.
     CommentLocaleNotPosix => "comment_locale_not_posix",
         "A comment or documentation locale must be a POSIX locale such as \"en_US\".";

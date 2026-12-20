@@ -1254,6 +1254,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "attribute_feature_composite",
+        severity: "error",
+        meaning: "An attribute definition, attribute usage or enumeration owns a composite part, item or occurrence usage; an attribute's features must be non-composite (SysML validateAttributeDefinitionFeatures, validateAttributeUsageFeatures). Composite constraints and calculations are not judged: the standard library owns them in attribute definitions.",
+        typical_fix: "Declare the member `ref`, or move it to a part or item definition.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "comment_locale_not_posix",
         severity: "error",
         meaning: "A comment, documentation or textual representation declares a `locale` that is not a POSIX locale `language[_territory][.codeset][@modifier]` (KerML 8.3.2.3.4).",

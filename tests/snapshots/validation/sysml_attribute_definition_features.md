@@ -8,7 +8,6 @@ source_expectation=accepted
 rule_family=validate
 expectation=diagnostics
 rule_id=sysml-2.0:8.3.7.2:validateAttributeDefinitionFeatures
-blocked_by=semantic-attribute-feature-composite
 type=file
 ~~~
 # SOURCE
@@ -33,7 +32,7 @@ package Attributes {
   (document "memory://snapshot/sysml_attribute_definition_features.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "attribute_feature_composite")
         (source "semantic")
         (range (start 10 8) (end 10 31))
@@ -47,6 +46,12 @@ package Attributes {
 (fixture-diagnostics
   (document "memory://snapshot/sysml_attribute_definition_features.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "attribute_feature_composite")
+        (source "semantic")
+        (range (start 10 8) (end 10 31))
+      )
     )
   )
 )

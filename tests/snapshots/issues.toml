@@ -31,12 +31,6 @@ owner = "omg-specification"
 summary = "Pinned KerML XMI body for checkStepOwnedPerformanceSpecialization is unbalanced (SHA-256 899aa2a17a9527d1b448a84bc4a336a933bc6b067fb99ff9095bd5a866854bd8); OMG must publish an evaluable predicate before a specialization contract can be derived."
 
 [[issue]]
-id = "semantic-attribute-feature-composite"
-kind = "semantic_not_implemented"
-owner = "spec42-semantic"
-summary = "validateAttributeDefinitionFeatures/validateAttributeUsageFeatures (feature->forAll(not isComposite)) conflicts with the standard library, whose attribute definitions own composite assert-constraint and calc usages (MeasurementReferences, Time, Quantities); the Pilot disables both checks pending KERML-4 composite semantics, so attribute_feature_composite is not reported until that OMG resolution settles which composite features the rule admits"
-
-[[issue]]
 id = "abstract-syntax-nonrepresentable-second-conjugation"
 kind = "abstract_syntax_coverage_gap"
 owner = "spec42-snapshot"
@@ -223,46 +217,10 @@ owner = "spec42-diagnostics"
 summary = "Mapping S2-005 (sysml-2.0:7.6.1:statement-s2-005): the violation is not reported. Rule: The lower bound of a multiplicity must be finite (`*` is not allowed)."
 
 [[issue]]
-id = "spec-rule-s2-011"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S2-011 (sysml-2.0:7.6.3:statement-s2-011): the violation is not reported. Rule: A composite usage must be featured by an occurrence; a composite `part` in an `attribute def` is invalid."
-
-[[issue]]
 id = "spec-rule-s2-018"
 kind = "diagnostic_not_implemented"
 owner = "spec42-diagnostics"
 summary = "Mapping S2-018 (sysml-2.0:8.3.6.2:statement-s2-018): the violation is not reported. Rule: A variation definition or usage may own only variant usages: a nested definition or an alias inside it is an error. Annotations (doc, comment, metadata) remain allowed."
-
-[[issue]]
-id = "spec-rule-s3-001"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S3-001 (sysml-2.0:8.3.7.2:validateAttributeDefinitionFeatures): the violation is not reported. Rule: All features of an attribute definition must be non-composite."
-
-[[issue]]
-id = "spec-rule-s3-002"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S3-002 (sysml-2.0:8.3.7.3:validateAttributeUsageFeatures): the violation is not reported. Rule: All features of an attribute usage must be non-composite."
-
-[[issue]]
-id = "spec-rule-s3-004"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S3-004 (sysml-2.0:7.7.1:statement-s3-004): the violation is not reported. Rule: Nested features of an attribute usage must be referential."
-
-[[issue]]
-id = "spec-rule-s3-005"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S3-005 (sysml-2.0:7.7.2:statement-s3-005): the violation is not reported. Rule: Every usage in the body of an attribute definition shall be referential."
-
-[[issue]]
-id = "spec-rule-s3-028"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S3-028 (sysml-2.0:7.8.2:statement-s3-028): the violation is not reported. Rule: Nested usages of an enumeration usage must be referential."
 
 [[issue]]
 id = "spec-rule-s3-030"
