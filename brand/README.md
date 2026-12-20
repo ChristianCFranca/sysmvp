@@ -46,9 +46,9 @@ Marketplace banner: `"galleryBanner": { "color": "#0D0C1A", "theme": "dark" }`.
 
 The repository README opens with `readme-banner-light.png` (1280×400 at 2×, 256 colours). The
 README uses the light theme throughout, so the page reads the same whatever the reader's system
-theme; `readme-banner-dark.png` stays for dark backgrounds elsewhere. The banner shows the mark, the wordmark, the subtitle, two lines on validation and views, and two cards (856 spec rules mapped,
-367 of them with valid and invalid test models; views declared in the model). It leaves out the
-number of rules enforced, which grows with every batch; redraw the banner if the mapping changes.
+theme; `readme-banner-dark.png` stays for dark backgrounds elsewhere. The banner shows the mark, the wordmark, the subtitle, two lines on validation and views, and two cards for the two main
+features: live validation as you write, and views declared in the model. It carries no measured
+numbers; those live in the README, where they can be kept current.
 
 ```html
 <img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 modeling for VS Code" width="100%">
