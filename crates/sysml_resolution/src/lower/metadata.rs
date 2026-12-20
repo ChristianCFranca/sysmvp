@@ -286,6 +286,10 @@ impl SemanticModelBuilder {
             span,
             import: None,
         })?;
+        if let Some(value) = &node.value.value {
+            self.declaration_facts[declaration.index()].metadata_value_applies_bit_not =
+                applies_bit_not(&value.value.expression);
+        }
         self.lower_attribute_default_value(document, declaration, node.value.value.as_ref())?;
         self.lower_metadata_body(document, declaration, &node.value.body)
     }
@@ -380,4 +384,28 @@ impl SemanticModelBuilder {
         self.lower_metadata_body(document, annotation, &node.value.body)?;
         Ok(())
     }
+}
+
+/// Whether `expression` applies the bitwise-not operator `~` anywhere in its tree.
+fn applies_bit_not(expression: &sysml_v2_parser::Node<sysml_v2_parser::ast::Expression>) -> bool {
+    use sysml_v2_parser::ast::visit::{self, Visitor};
+    use sysml_v2_parser::ast::{Expression, UnaryOperator};
+    struct Walk(bool);
+    impl Visitor for Walk {
+        fn visit_expression(&mut self, node: &sysml_v2_parser::Node<Expression>) {
+            if matches!(
+                node.value,
+                Expression::UnaryOp {
+                    op: UnaryOperator::BitNot,
+                    ..
+                }
+            ) {
+                self.0 = true;
+            }
+            visit::walk_expression(self, node);
+        }
+    }
+    let mut walk = Walk(false);
+    walk.visit_expression(expression);
+    walk.0
 }

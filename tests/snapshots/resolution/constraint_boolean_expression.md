@@ -41,10 +41,10 @@ package Constraints {
         (range (start 4 29) (end 4 36))
       )
       (diagnostic
-        (severity warning)
-        (code "unsupported_constraint_definition_member")
+        (severity error)
+        (code "unresolved_reference")
         (source "semantic")
-        (range (start 5 30) (end 5 38))
+        (range (start 5 31) (end 5 38))
       )
       (diagnostic
         (severity warning)
@@ -59,7 +59,7 @@ package Constraints {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness unsupported-syntax) (has-evaluation true) (source-digest "blake3:97267c783a347269ad8312265c7a3764fd06aa17af7f2d4ff4c0d5da30c22331"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:97267c783a347269ad8312265c7a3764fd06aa17af7f2d4ff4c0d5da30c22331"))
   (declarations
     (declaration (id (node (document "memory://snapshot/constraint_boolean_expression.md") (qualified-name "Constraints"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/constraint_boolean_expression.md") (qualified-name "Constraints::Counted"))) (kind constraint-def) (membership (kind owning) (visibility default)))
@@ -80,7 +80,7 @@ package Constraints {
     (declaration (id (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind constraint-def) (name "Unresolved")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (kind kerml-feature) (membership (kind feature) (visibility default)) (facts (direction out)))
     (declaration (id (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind constraint-def) (name "Unresolved")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-literal-integer) (ordinal 0))))) (kind kerml-literal-integer) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/constraint_boolean_expression.md") (qualified-name "Constraints::Unsupported"))) (kind constraint-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind constraint-def) (name "Unsupported")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind kerml-expression) (membership (kind feature) (visibility default) (role result-expression)) (facts (expression-result (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind constraint-def) (name "Unsupported")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))))
+    (declaration (id (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind constraint-def) (name "Unsupported")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind kerml-expression) (membership (kind feature) (visibility default) (role result-expression)) (facts (expression-result (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind constraint-def) (name "Unsupported")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))) (authored (membership (kind feature) (visibility default) (role result-expression)) (relationships (expressionOperand (reference "missing")))))
     (declaration (id (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind constraint-def) (name "Unsupported")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (kind kerml-feature) (membership (kind feature) (visibility default)) (facts (direction out)))
     (declaration (id (node (document "memory://snapshot/constraint_boolean_expression.md") (qualified-name "Constraints::Vehicle"))) (kind part-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/constraint_boolean_expression.md") (qualified-name "Constraints::Vehicle::limit"))) (kind attribute) (membership (kind feature) (visibility default)) (feature-value (kind bind) (value (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind part-def) (name "Vehicle")) (named (kind attribute) (name "limit")) (anonymous (kind kerml-literal-integer) (ordinal 0))))) (result (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind part-def) (name "Vehicle")) (named (kind attribute) (name "limit")) (anonymous (kind kerml-literal-integer) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))))
@@ -92,6 +92,9 @@ package Constraints {
   )
   (references
     (reference (id (source (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind constraint-def) (name "Unresolved")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind expressionOperand) (ordinal 0))
+      (authored-target "missing")
+      (outcome (status unresolved)))
+    (reference (id (source (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind constraint-def) (name "Unsupported")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind expressionOperand) (ordinal 0))
       (authored-target "missing")
       (outcome (status unresolved)))
     (reference (id (source (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind part-def) (name "Vehicle")) (named (kind assert-constraint) (name "withinLimit")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind expressionOperand) (ordinal 0))
@@ -205,6 +208,11 @@ package Constraints {
 (navigation
   (query (document "memory://snapshot/constraint_boolean_expression.md") (range (start 4 29) (end 4 36)) (probe (position 4 29))
     (reference (id (source (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind constraint-def) (name "Unresolved")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind expressionOperand) (ordinal 0) (authored-target "missing")
+      (outcome (status unresolved)))
+    )
+  )
+  (query (document "memory://snapshot/constraint_boolean_expression.md") (range (start 5 31) (end 5 38)) (probe (position 5 31))
+    (reference (id (source (node (document "memory://snapshot/constraint_boolean_expression.md") (path (named (kind package) (name "Constraints")) (named (kind constraint-def) (name "Unsupported")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind expressionOperand) (ordinal 0) (authored-target "missing")
       (outcome (status unresolved)))
     )
   )

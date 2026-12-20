@@ -618,7 +618,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "subsetting_target_not_accessible",
-        severity: "warning",
+        severity: "error",
         meaning: "A feature subsets (or references) a feature whose featuring types none of the subsetting feature's featuring types specialize, so the subsetted feature has no values in the subsetting feature's context (KerML validateSubsettingFeaturingTypes).",
         typical_fix: "Subset a feature of the owning type or one of its supertypes, or specialize the type that features the subsetted feature.",
         editor_quick_fixes: None,

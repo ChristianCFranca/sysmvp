@@ -14,9 +14,7 @@
   "OWN": {
    "package_shadows_library": 1
   },
-  "SEV": {
-   "invalidateMetadataFeatureBody": 1
-  }
+  "SEV": {}
  },
  "divergences": [
   {
@@ -67,13 +65,6 @@
    "kind": "FP_WARNING",
    "line": 58,
    "message": "A transition guard must evaluate to a Boolean."
-  },
-  {
-   "code": "invalidateMetadataFeatureBody",
-   "file": "validation/invalid/MetadataUsage_Invalid.sysml.xt",
-   "kind": "SEV",
-   "line": 83,
-   "message": "Must be model-level evaluable"
   }
  ],
  "own_findings": [
@@ -91,9 +82,9 @@
   "FP_ERROR": 0,
   "FP_WARNING": 4,
   "OWN": 1,
-  "SEV": 1,
+  "SEV": 0,
   "caught": 251,
-  "caught_as_error": 250,
+  "caught_as_error": 251,
   "files": 128,
   "fp_error_files": 1,
   "pilot_error_files": 45,

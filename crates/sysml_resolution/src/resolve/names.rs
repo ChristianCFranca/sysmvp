@@ -401,6 +401,62 @@ impl InheritedNameIndex {
     }
 }
 
+/// The features each type's own features redefine, by the owning type.
+///
+/// KerML 8.3.3.1.10 `Type::inheritedMemberships` removes from what a type inherits every feature
+/// that one of its owned features redefines (`removeRedefinedFeatures`), and a type inherits its
+/// general types' memberships already filtered that way. So `item :> shapes : Box { length1 :>>
+/// length; }` does not inherit `Box`'s `length` by name, and a `**` import of the item does not
+/// bring it in to shadow `ISQ::length`.
+///
+/// Built from the authored Redefinition references settled so far. Implied redefinitions are not
+/// included: they rename nothing the author wrote, and their settlement is a later pass.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(crate) struct RedefinedMembers {
+    by_owner: std::collections::BTreeMap<DeclarationId, Vec<DeclarationId>>,
+}
+
+impl RedefinedMembers {
+    pub(crate) fn build<R: ResolutionReferenceFact>(
+        declarations: &[Declaration],
+        references: &[R],
+        outcomes: &[ResolutionStatus],
+    ) -> Self {
+        let mut by_owner: std::collections::BTreeMap<DeclarationId, Vec<DeclarationId>> =
+            std::collections::BTreeMap::new();
+        for (reference, outcome) in references.iter().zip(outcomes) {
+            // A dotted or narrowed redefinition (`x :>> a.b`) redefines the chain, not the
+            // inherited feature its last segment resolves to.
+            if reference.kind() != ReferenceKind::Redefinition
+                || reference.flags().implied
+                || reference.flags().dotted
+                || crate::resolve::root_narrowing(reference).is_some()
+            {
+                continue;
+            }
+            let ResolutionStatus::Resolved(redefined) = outcome else {
+                continue;
+            };
+            let Some(owner) = declarations
+                .get(reference.source().index())
+                .and_then(|declaration| declaration.owner)
+            else {
+                continue;
+            };
+            by_owner.entry(owner).or_default().push(*redefined);
+        }
+        for redefined in by_owner.values_mut() {
+            redefined.sort_unstable();
+            redefined.dedup();
+        }
+        Self { by_owner }
+    }
+
+    fn owned_by(&self, owner: DeclarationId) -> &[DeclarationId] {
+        self.by_owner.get(&owner).map_or(&[], Vec::as_slice)
+    }
+}
+
 /// Builds the ancestor-scoped inherited-member lookup index: for each non-cyclic declaration with
 /// a non-empty ancestor closure, every name directly owned by any ancestor becomes a candidate for
 /// that declaration. `NameIndex::build` sorts and dedups `(owner, name, candidate)` triples, so a
@@ -413,6 +469,7 @@ pub(crate) fn build_inherited_name_index(
     direct_names: &NameIndex,
     ancestor_closures: &[Box<[DeclarationId]>],
     results: Option<&ResultParameterScope>,
+    redefined: Option<&RedefinedMembers>,
 ) -> Result<InheritedNameIndex, ResolutionError> {
     build_inherited_name_index_for_scopes(
         declarations,
@@ -420,6 +477,7 @@ pub(crate) fn build_inherited_name_index(
         ancestor_closures,
         None,
         results,
+        redefined,
     )
 }
 
@@ -498,6 +556,7 @@ pub(crate) fn build_inherited_name_index_for_scopes(
     ancestor_closures: &[Box<[DeclarationId]>],
     scope_filter: Option<&std::collections::BTreeSet<DeclarationId>>,
     results: Option<&ResultParameterScope>,
+    redefined: Option<&RedefinedMembers>,
 ) -> Result<InheritedNameIndex, ResolutionError> {
     // The visible inherited members of a child are a function of its ancestor closure alone: the
     // candidates come from `direct_names` of the closure's members, and shadowing compares only
@@ -508,9 +567,14 @@ pub(crate) fn build_inherited_name_index_for_scopes(
     let mut representative = vec![None; ancestor_closures.len()];
     // A child that owns a result parameter sees a different entry set than one with the same
     // closure that does not, so that fact is part of the sharing key.
-    let mut representatives: HashMap<(&[DeclarationId], bool), DeclarationId> = HashMap::new();
+    // The features a child's own features redefine are removed from its inherited scope, so a
+    // child that owns such a redefinition shares its entry set only with children redefining the
+    let mut representatives: HashMap<(&[DeclarationId], bool, &[DeclarationId]), DeclarationId> =
+        HashMap::new();
     let mut entries = Vec::new();
     let mut redefined_results = Vec::new();
+    // The redefined features each representative child does not inherit by name, sorted.
+    let mut excluded: HashMap<DeclarationId, Vec<DeclarationId>> = HashMap::new();
     for (index, ancestors) in ancestor_closures.iter().enumerate() {
         if ancestors.is_empty() {
             continue;
@@ -520,7 +584,8 @@ pub(crate) fn build_inherited_name_index_for_scopes(
             continue;
         }
         let owns_result = results.is_some_and(|results| results.owns_result(child));
-        match representatives.entry((&ancestors[..], owns_result)) {
+        let own_redefined = redefined.map_or(&[][..], |redefined| redefined.owned_by(child));
+        match representatives.entry((&ancestors[..], owns_result, own_redefined)) {
             std::collections::hash_map::Entry::Occupied(shared) => {
                 representative[index] = Some(*shared.get());
                 continue;
@@ -529,6 +594,13 @@ pub(crate) fn build_inherited_name_index_for_scopes(
                 slot.insert(child);
                 representative[index] = Some(child);
             }
+        }
+        // Only the child's own redefinitions are removed. A general type's redefinition hides the
+        // feature on that path only: with `C :> A, B` where `A :> B` redefines `B::g`, KerML still
+        // inherits `g` through `B`, and the flattened closure cannot tell the paths apart. Leaving
+        // ancestors' redefinitions visible keeps the earlier behaviour there (it under-hides).
+        if !own_redefined.is_empty() {
+            excluded.insert(child, own_redefined.to_vec());
         }
         for &ancestor in ancestors.iter() {
             for (name, candidates) in direct_names.entries_for_owner(Some(ancestor)) {
@@ -579,8 +651,14 @@ pub(crate) fn build_inherited_name_index_for_scopes(
             if shadowed_by_more_specific_owner {
                 continue;
             }
+            // A redefined result parameter, or a feature an owned feature of the child
+            // redefines: not inherited by name, but still the target the
+            // Redefinition that names it resolves to (see `redefined_result_candidates`).
             let redefined = entry_key.owner.is_some_and(|child| {
                 results.is_some_and(|results| results.excludes(child, candidate))
+                    || excluded
+                        .get(&child)
+                        .is_some_and(|removed| removed.binary_search(&candidate).is_ok())
             });
             if redefined {
                 redefined_results.push((entry_key, candidate));
@@ -1179,6 +1257,7 @@ pub(crate) fn lookup_lexical_into(
         true
     };
     let mut filtered = Vec::new();
+    let mut merged: Vec<DeclarationId> = Vec::new();
     let mut is_first_scope = true;
     loop {
         record_lookup(work)?;
@@ -1195,11 +1274,20 @@ pub(crate) fn lookup_lexical_into(
         if let Some(inherited_index) = indexes.inherited_names {
             record_lookup(work)?;
             let mut inherited = inherited_index.candidates(owner, name);
-            if inherited.is_empty()
-                && is_first_scope
-                && first_scope == FirstScopePolicy::InheritedOnly
-            {
-                inherited = inherited_index.redefined_result_candidates(owner, name);
+            // A Redefinition is scoped from the general types' memberships, where the features
+            // the owner redefines are still visible. Merging (rather than falling back when the
+            // visible set is empty) keeps this lookup independent of which redefinitions have
+            // settled, so `l2 :>> A::length; l1 :>> length;` cannot oscillate between passes.
+            if is_first_scope && first_scope == FirstScopePolicy::InheritedOnly {
+                let redefined = inherited_index.redefined_result_candidates(owner, name);
+                if !redefined.is_empty() {
+                    merged.clear();
+                    merged.extend_from_slice(inherited);
+                    merged.extend_from_slice(redefined);
+                    merged.sort_unstable();
+                    merged.dedup();
+                    inherited = &merged;
+                }
             }
             if excludes_anonymous_performs && visible(inherited, &mut filtered) {
                 inherited = &filtered;

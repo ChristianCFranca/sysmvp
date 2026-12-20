@@ -953,7 +953,7 @@ impl<D> SemanticModel<D> {
                 diagnostics.push(self.reference_diagnostic(
                     reference,
                     DiagnosticCode::SubsettingTargetNotAccessible,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                     Some(target),
                 )?);
             }

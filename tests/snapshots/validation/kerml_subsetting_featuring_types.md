@@ -33,7 +33,7 @@ package Subsettings {
   (document "memory://snapshot/kerml_subsetting_featuring_types.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subsetting_target_not_accessible")
         (source "semantic")
         (range (start 11 40) (end 11 55))
@@ -54,7 +54,7 @@ package Subsettings {
   (document "memory://snapshot/kerml_subsetting_featuring_types.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "subsetting_target_not_accessible")
         (source "semantic")
         (range (start 11 40) (end 11 55))
