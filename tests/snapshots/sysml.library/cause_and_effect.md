@@ -117,7 +117,7 @@ standard library package CauseAndEffect {
         (range (start 5 16) (end 5 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 7 39) (end 7 55))
@@ -153,7 +153,7 @@ standard library package CauseAndEffect {
         (range (start 15 31) (end 15 43))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 18 41) (end 18 57))
@@ -231,7 +231,7 @@ standard library package CauseAndEffect {
         (range (start 58 26) (end 58 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 63 84) (end 63 100))
@@ -255,7 +255,7 @@ standard library package CauseAndEffect {
         (range (start 69 42) (end 69 54))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 72 76) (end 72 92))

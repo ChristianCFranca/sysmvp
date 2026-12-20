@@ -77,7 +77,7 @@ library package 'Model Library Example' {
         (range (start 15 23) (end 15 28))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 38) (end 20 64))

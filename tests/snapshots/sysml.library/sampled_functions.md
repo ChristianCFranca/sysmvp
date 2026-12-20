@@ -185,7 +185,7 @@ standard library package SampledFunctions {
         (range (start 13 16) (end 13 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 32) (end 15 44))
@@ -203,7 +203,7 @@ standard library package SampledFunctions {
         (range (start 22 33) (end 22 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 25 34) (end 25 44))

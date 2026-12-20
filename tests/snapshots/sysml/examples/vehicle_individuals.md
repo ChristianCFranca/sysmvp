@@ -151,7 +151,7 @@ package VehicleIndividuals {
         (range (start 3 16) (end 3 22))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 7 34) (end 7 41))
@@ -163,7 +163,7 @@ package VehicleIndividuals {
         (range (start 13 23) (end 13 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 34) (end 16 41))
@@ -175,19 +175,19 @@ package VehicleIndividuals {
         (range (start 22 23) (end 22 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 25 39) (end 25 51))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 27 32) (end 27 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 28 32) (end 28 37))

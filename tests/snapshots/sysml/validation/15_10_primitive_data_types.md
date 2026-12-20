@@ -119,7 +119,7 @@ package '15.10-Primitive Data Types' {
         (range (start 14 16) (end 14 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 34) (end 15 41))
@@ -131,7 +131,7 @@ package '15.10-Primitive Data Types' {
         (range (start 19 16) (end 19 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 26 31) (end 26 35))
@@ -167,7 +167,7 @@ package '15.10-Primitive Data Types' {
         (range (start 49 16) (end 49 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 80 27) (end 80 43))

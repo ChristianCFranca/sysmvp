@@ -2393,7 +2393,7 @@ standard library package ISQElectromagnetism {
         (range (start 22 19) (end 22 49))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 28 41) (end 28 60))
@@ -2423,7 +2423,7 @@ standard library package ISQElectromagnetism {
         (range (start 45 66) (end 45 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 47 40) (end 47 51))
@@ -2489,7 +2489,7 @@ standard library package ISQElectromagnetism {
         (range (start 50 46) (end 50 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 54 48) (end 54 67))
@@ -2519,7 +2519,7 @@ standard library package ISQElectromagnetism {
         (range (start 71 80) (end 71 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 73 47) (end 73 58))
@@ -2609,7 +2609,7 @@ standard library package ISQElectromagnetism {
         (range (start 77 46) (end 77 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 85 57) (end 85 76))
@@ -2639,7 +2639,7 @@ standard library package ISQElectromagnetism {
         (range (start 102 98) (end 102 114))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 104 56) (end 104 67))
@@ -2729,7 +2729,7 @@ standard library package ISQElectromagnetism {
         (range (start 108 46) (end 108 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 116 56) (end 116 75))
@@ -2759,7 +2759,7 @@ standard library package ISQElectromagnetism {
         (range (start 133 96) (end 133 112))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 135 55) (end 135 66))
@@ -2849,7 +2849,7 @@ standard library package ISQElectromagnetism {
         (range (start 139 46) (end 139 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 147 47) (end 147 66))
@@ -2879,7 +2879,7 @@ standard library package ISQElectromagnetism {
         (range (start 164 78) (end 164 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 166 46) (end 166 57))
@@ -2969,7 +2969,7 @@ standard library package ISQElectromagnetism {
         (range (start 170 46) (end 170 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 173 59) (end 173 82))
@@ -2993,7 +2993,7 @@ standard library package ISQElectromagnetism {
         (range (start 190 94) (end 190 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 192 68) (end 192 87))
@@ -3017,7 +3017,7 @@ standard library package ISQElectromagnetism {
         (range (start 195 22) (end 195 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 199 47) (end 199 66))
@@ -3047,7 +3047,7 @@ standard library package ISQElectromagnetism {
         (range (start 216 78) (end 216 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 218 46) (end 218 57))
@@ -3137,7 +3137,7 @@ standard library package ISQElectromagnetism {
         (range (start 222 46) (end 222 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 225 59) (end 225 82))
@@ -3161,7 +3161,7 @@ standard library package ISQElectromagnetism {
         (range (start 242 94) (end 242 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 244 68) (end 244 87))
@@ -3185,7 +3185,7 @@ standard library package ISQElectromagnetism {
         (range (start 247 22) (end 247 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 251 49) (end 251 68))
@@ -3215,7 +3215,7 @@ standard library package ISQElectromagnetism {
         (range (start 268 82) (end 268 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 270 48) (end 270 59))
@@ -3281,7 +3281,7 @@ standard library package ISQElectromagnetism {
         (range (start 273 46) (end 273 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 276 61) (end 276 84))
@@ -3305,7 +3305,7 @@ standard library package ISQElectromagnetism {
         (range (start 293 98) (end 293 114))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 295 70) (end 295 89))
@@ -3329,7 +3329,7 @@ standard library package ISQElectromagnetism {
         (range (start 298 22) (end 298 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 305 55) (end 305 74))
@@ -3359,7 +3359,7 @@ standard library package ISQElectromagnetism {
         (range (start 322 94) (end 322 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 324 54) (end 324 65))
@@ -3425,7 +3425,7 @@ standard library package ISQElectromagnetism {
         (range (start 327 46) (end 327 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 330 67) (end 330 90))
@@ -3449,7 +3449,7 @@ standard library package ISQElectromagnetism {
         (range (start 347 110) (end 347 126))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 349 76) (end 349 95))
@@ -3473,7 +3473,7 @@ standard library package ISQElectromagnetism {
         (range (start 352 22) (end 352 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 359 48) (end 359 67))
@@ -3503,7 +3503,7 @@ standard library package ISQElectromagnetism {
         (range (start 376 80) (end 376 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 378 47) (end 378 58))
@@ -3617,7 +3617,7 @@ standard library package ISQElectromagnetism {
         (range (start 383 46) (end 383 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 386 60) (end 386 83))
@@ -3641,7 +3641,7 @@ standard library package ISQElectromagnetism {
         (range (start 403 96) (end 403 112))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 405 69) (end 405 88))
@@ -3665,7 +3665,7 @@ standard library package ISQElectromagnetism {
         (range (start 408 22) (end 408 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 412 44) (end 412 63))
@@ -3695,7 +3695,7 @@ standard library package ISQElectromagnetism {
         (range (start 429 72) (end 429 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 431 43) (end 431 54))
@@ -3809,7 +3809,7 @@ standard library package ISQElectromagnetism {
         (range (start 436 46) (end 436 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 440 54) (end 440 73))
@@ -3839,7 +3839,7 @@ standard library package ISQElectromagnetism {
         (range (start 457 92) (end 457 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 459 53) (end 459 64))
@@ -3959,7 +3959,7 @@ standard library package ISQElectromagnetism {
         (range (start 468 59) (end 468 75))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 486 46) (end 486 65))
@@ -3989,7 +3989,7 @@ standard library package ISQElectromagnetism {
         (range (start 503 76) (end 503 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 505 45) (end 505 56))
@@ -4079,7 +4079,7 @@ standard library package ISQElectromagnetism {
         (range (start 509 46) (end 509 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 512 58) (end 512 81))
@@ -4103,7 +4103,7 @@ standard library package ISQElectromagnetism {
         (range (start 529 92) (end 529 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 531 67) (end 531 86))
@@ -4127,7 +4127,7 @@ standard library package ISQElectromagnetism {
         (range (start 534 22) (end 534 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 541 38) (end 541 57))
@@ -4157,7 +4157,7 @@ standard library package ISQElectromagnetism {
         (range (start 558 60) (end 558 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 560 37) (end 560 48))
@@ -4271,7 +4271,7 @@ standard library package ISQElectromagnetism {
         (range (start 565 46) (end 565 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 569 43) (end 569 62))
@@ -4301,7 +4301,7 @@ standard library package ISQElectromagnetism {
         (range (start 586 70) (end 586 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 588 42) (end 588 53))
@@ -4415,7 +4415,7 @@ standard library package ISQElectromagnetism {
         (range (start 593 46) (end 593 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 601 39) (end 601 58))
@@ -4445,7 +4445,7 @@ standard library package ISQElectromagnetism {
         (range (start 618 62) (end 618 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 620 38) (end 620 49))
@@ -4559,7 +4559,7 @@ standard library package ISQElectromagnetism {
         (range (start 625 46) (end 625 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 629 47) (end 629 64))
@@ -4571,7 +4571,7 @@ standard library package ISQElectromagnetism {
         (range (start 643 65) (end 643 81))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 646 49) (end 646 66))
@@ -4583,7 +4583,7 @@ standard library package ISQElectromagnetism {
         (range (start 660 69) (end 660 85))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 663 39) (end 663 58))
@@ -4613,7 +4613,7 @@ standard library package ISQElectromagnetism {
         (range (start 680 62) (end 680 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 682 38) (end 682 49))
@@ -4679,7 +4679,7 @@ standard library package ISQElectromagnetism {
         (range (start 685 46) (end 685 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 689 53) (end 689 72))
@@ -4709,7 +4709,7 @@ standard library package ISQElectromagnetism {
         (range (start 706 90) (end 706 106))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 708 52) (end 708 63))
@@ -4775,7 +4775,7 @@ standard library package ISQElectromagnetism {
         (range (start 711 46) (end 711 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 714 65) (end 714 88))
@@ -4799,7 +4799,7 @@ standard library package ISQElectromagnetism {
         (range (start 731 106) (end 731 122))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 733 74) (end 733 93))
@@ -4847,7 +4847,7 @@ standard library package ISQElectromagnetism {
         (range (start 756 52) (end 756 68))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 772 46) (end 772 65))
@@ -4877,7 +4877,7 @@ standard library package ISQElectromagnetism {
         (range (start 789 76) (end 789 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 791 45) (end 791 56))
@@ -4943,7 +4943,7 @@ standard library package ISQElectromagnetism {
         (range (start 794 46) (end 794 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 797 58) (end 797 81))
@@ -4967,7 +4967,7 @@ standard library package ISQElectromagnetism {
         (range (start 814 92) (end 814 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 816 67) (end 816 86))
@@ -4991,7 +4991,7 @@ standard library package ISQElectromagnetism {
         (range (start 819 22) (end 819 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 823 46) (end 823 65))
@@ -5021,7 +5021,7 @@ standard library package ISQElectromagnetism {
         (range (start 840 76) (end 840 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 842 45) (end 842 56))
@@ -5111,7 +5111,7 @@ standard library package ISQElectromagnetism {
         (range (start 846 46) (end 846 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 849 58) (end 849 81))
@@ -5135,7 +5135,7 @@ standard library package ISQElectromagnetism {
         (range (start 866 92) (end 866 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 868 67) (end 868 86))
@@ -5159,7 +5159,7 @@ standard library package ISQElectromagnetism {
         (range (start 871 22) (end 871 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 875 39) (end 875 58))
@@ -5189,7 +5189,7 @@ standard library package ISQElectromagnetism {
         (range (start 892 62) (end 892 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 894 38) (end 894 49))
@@ -5303,7 +5303,7 @@ standard library package ISQElectromagnetism {
         (range (start 899 46) (end 899 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 903 37) (end 903 56))
@@ -5333,7 +5333,7 @@ standard library package ISQElectromagnetism {
         (range (start 920 58) (end 920 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 922 36) (end 922 47))
@@ -5447,7 +5447,7 @@ standard library package ISQElectromagnetism {
         (range (start 927 46) (end 927 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 931 41) (end 931 60))
@@ -5477,7 +5477,7 @@ standard library package ISQElectromagnetism {
         (range (start 948 66) (end 948 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 950 40) (end 950 51))
@@ -5543,7 +5543,7 @@ standard library package ISQElectromagnetism {
         (range (start 953 46) (end 953 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 956 53) (end 956 76))
@@ -5567,7 +5567,7 @@ standard library package ISQElectromagnetism {
         (range (start 973 82) (end 973 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 975 62) (end 975 81))
@@ -5591,7 +5591,7 @@ standard library package ISQElectromagnetism {
         (range (start 978 22) (end 978 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 985 40) (end 985 59))
@@ -5621,7 +5621,7 @@ standard library package ISQElectromagnetism {
         (range (start 1002 64) (end 1002 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1004 39) (end 1004 50))
@@ -5687,7 +5687,7 @@ standard library package ISQElectromagnetism {
         (range (start 1007 46) (end 1007 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1010 52) (end 1010 75))
@@ -5711,7 +5711,7 @@ standard library package ISQElectromagnetism {
         (range (start 1027 80) (end 1027 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1029 61) (end 1029 80))
@@ -5735,7 +5735,7 @@ standard library package ISQElectromagnetism {
         (range (start 1032 22) (end 1032 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1036 48) (end 1036 67))
@@ -5765,7 +5765,7 @@ standard library package ISQElectromagnetism {
         (range (start 1053 80) (end 1053 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1055 47) (end 1055 58))
@@ -5831,7 +5831,7 @@ standard library package ISQElectromagnetism {
         (range (start 1058 46) (end 1058 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1061 60) (end 1061 83))
@@ -5855,7 +5855,7 @@ standard library package ISQElectromagnetism {
         (range (start 1078 96) (end 1078 112))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1080 69) (end 1080 88))
@@ -5879,7 +5879,7 @@ standard library package ISQElectromagnetism {
         (range (start 1083 22) (end 1083 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1090 43) (end 1090 62))
@@ -5909,7 +5909,7 @@ standard library package ISQElectromagnetism {
         (range (start 1107 70) (end 1107 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1109 42) (end 1109 53))
@@ -6023,7 +6023,7 @@ standard library package ISQElectromagnetism {
         (range (start 1114 46) (end 1114 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1122 39) (end 1122 58))
@@ -6053,7 +6053,7 @@ standard library package ISQElectromagnetism {
         (range (start 1139 62) (end 1139 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1141 38) (end 1141 49))
@@ -6167,7 +6167,7 @@ standard library package ISQElectromagnetism {
         (range (start 1146 46) (end 1146 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1150 47) (end 1150 64))
@@ -6179,7 +6179,7 @@ standard library package ISQElectromagnetism {
         (range (start 1164 65) (end 1164 81))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1167 49) (end 1167 66))
@@ -6191,7 +6191,7 @@ standard library package ISQElectromagnetism {
         (range (start 1181 69) (end 1181 85))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1184 47) (end 1184 66))
@@ -6221,7 +6221,7 @@ standard library package ISQElectromagnetism {
         (range (start 1201 78) (end 1201 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1203 46) (end 1203 57))
@@ -6311,7 +6311,7 @@ standard library package ISQElectromagnetism {
         (range (start 1207 46) (end 1207 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1210 59) (end 1210 82))
@@ -6335,7 +6335,7 @@ standard library package ISQElectromagnetism {
         (range (start 1227 94) (end 1227 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1229 68) (end 1229 87))
@@ -6359,7 +6359,7 @@ standard library package ISQElectromagnetism {
         (range (start 1232 22) (end 1232 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1236 47) (end 1236 66))
@@ -6389,7 +6389,7 @@ standard library package ISQElectromagnetism {
         (range (start 1253 78) (end 1253 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1255 46) (end 1255 57))
@@ -6503,7 +6503,7 @@ standard library package ISQElectromagnetism {
         (range (start 1260 46) (end 1260 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1263 59) (end 1263 82))
@@ -6527,7 +6527,7 @@ standard library package ISQElectromagnetism {
         (range (start 1280 94) (end 1280 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1282 68) (end 1282 87))
@@ -6551,7 +6551,7 @@ standard library package ISQElectromagnetism {
         (range (start 1285 22) (end 1285 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1289 37) (end 1289 56))
@@ -6581,7 +6581,7 @@ standard library package ISQElectromagnetism {
         (range (start 1306 58) (end 1306 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1308 36) (end 1308 47))
@@ -6647,7 +6647,7 @@ standard library package ISQElectromagnetism {
         (range (start 1311 46) (end 1311 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1315 50) (end 1315 69))
@@ -6677,7 +6677,7 @@ standard library package ISQElectromagnetism {
         (range (start 1332 84) (end 1332 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1334 49) (end 1334 60))
@@ -6791,7 +6791,7 @@ standard library package ISQElectromagnetism {
         (range (start 1339 46) (end 1339 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1342 62) (end 1342 85))
@@ -6815,7 +6815,7 @@ standard library package ISQElectromagnetism {
         (range (start 1359 100) (end 1359 116))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1361 71) (end 1361 90))
@@ -6839,7 +6839,7 @@ standard library package ISQElectromagnetism {
         (range (start 1364 22) (end 1364 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1368 55) (end 1368 74))
@@ -6869,7 +6869,7 @@ standard library package ISQElectromagnetism {
         (range (start 1385 94) (end 1385 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1387 54) (end 1387 65))
@@ -6959,7 +6959,7 @@ standard library package ISQElectromagnetism {
         (range (start 1391 46) (end 1391 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1399 50) (end 1399 69))
@@ -6989,7 +6989,7 @@ standard library package ISQElectromagnetism {
         (range (start 1416 84) (end 1416 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1418 49) (end 1418 60))
@@ -7055,7 +7055,7 @@ standard library package ISQElectromagnetism {
         (range (start 1421 46) (end 1421 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1424 47) (end 1424 70))
@@ -7079,7 +7079,7 @@ standard library package ISQElectromagnetism {
         (range (start 1441 70) (end 1441 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1443 56) (end 1443 75))
@@ -7103,7 +7103,7 @@ standard library package ISQElectromagnetism {
         (range (start 1446 22) (end 1446 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1450 59) (end 1450 78))
@@ -7133,7 +7133,7 @@ standard library package ISQElectromagnetism {
         (range (start 1467 102) (end 1467 118))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1469 58) (end 1469 69))
@@ -7199,7 +7199,7 @@ standard library package ISQElectromagnetism {
         (range (start 1472 46) (end 1472 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1476 39) (end 1476 58))
@@ -7229,7 +7229,7 @@ standard library package ISQElectromagnetism {
         (range (start 1493 62) (end 1493 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1495 38) (end 1495 49))
@@ -7295,7 +7295,7 @@ standard library package ISQElectromagnetism {
         (range (start 1498 46) (end 1498 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1506 40) (end 1506 59))
@@ -7325,7 +7325,7 @@ standard library package ISQElectromagnetism {
         (range (start 1523 64) (end 1523 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1525 39) (end 1525 50))
@@ -7463,7 +7463,7 @@ standard library package ISQElectromagnetism {
         (range (start 1554 55) (end 1554 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1570 45) (end 1570 64))
@@ -7493,7 +7493,7 @@ standard library package ISQElectromagnetism {
         (range (start 1587 74) (end 1587 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1589 44) (end 1589 55))
@@ -7559,7 +7559,7 @@ standard library package ISQElectromagnetism {
         (range (start 1611 53) (end 1611 69))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1627 37) (end 1627 56))
@@ -7589,7 +7589,7 @@ standard library package ISQElectromagnetism {
         (range (start 1644 58) (end 1644 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1646 36) (end 1646 47))
@@ -7703,7 +7703,7 @@ standard library package ISQElectromagnetism {
         (range (start 1651 46) (end 1651 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1655 36) (end 1655 55))
@@ -7733,7 +7733,7 @@ standard library package ISQElectromagnetism {
         (range (start 1672 56) (end 1672 72))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1674 35) (end 1674 46))
@@ -7847,7 +7847,7 @@ standard library package ISQElectromagnetism {
         (range (start 1679 46) (end 1679 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1683 37) (end 1683 56))
@@ -7877,7 +7877,7 @@ standard library package ISQElectromagnetism {
         (range (start 1700 58) (end 1700 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1702 36) (end 1702 47))
@@ -7997,7 +7997,7 @@ standard library package ISQElectromagnetism {
         (range (start 1715 51) (end 1715 67))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1731 41) (end 1731 58))
@@ -8009,7 +8009,7 @@ standard library package ISQElectromagnetism {
         (range (start 1745 53) (end 1745 69))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1748 40) (end 1748 57))
@@ -8021,7 +8021,7 @@ standard library package ISQElectromagnetism {
         (range (start 1762 51) (end 1762 67))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1765 39) (end 1765 58))
@@ -8051,7 +8051,7 @@ standard library package ISQElectromagnetism {
         (range (start 1782 62) (end 1782 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1784 38) (end 1784 49))
@@ -8165,7 +8165,7 @@ standard library package ISQElectromagnetism {
         (range (start 1789 46) (end 1789 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1793 38) (end 1793 57))
@@ -8195,7 +8195,7 @@ standard library package ISQElectromagnetism {
         (range (start 1810 60) (end 1810 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1812 37) (end 1812 48))
@@ -8321,7 +8321,7 @@ standard library package ISQElectromagnetism {
         (range (start 1821 43) (end 1821 59))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1839 37) (end 1839 56))
@@ -8351,7 +8351,7 @@ standard library package ISQElectromagnetism {
         (range (start 1856 58) (end 1856 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1858 36) (end 1858 47))
@@ -8465,7 +8465,7 @@ standard library package ISQElectromagnetism {
         (range (start 1863 46) (end 1863 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1867 38) (end 1867 57))
@@ -8495,7 +8495,7 @@ standard library package ISQElectromagnetism {
         (range (start 1884 60) (end 1884 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1886 37) (end 1886 48))
@@ -8609,7 +8609,7 @@ standard library package ISQElectromagnetism {
         (range (start 1891 46) (end 1891 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1895 42) (end 1895 61))
@@ -8639,7 +8639,7 @@ standard library package ISQElectromagnetism {
         (range (start 1912 68) (end 1912 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1914 41) (end 1914 57))
@@ -8663,7 +8663,7 @@ standard library package ISQElectromagnetism {
         (range (start 1934 65) (end 1934 81))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1950 36) (end 1950 55))
@@ -8693,7 +8693,7 @@ standard library package ISQElectromagnetism {
         (range (start 1967 56) (end 1967 72))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1969 35) (end 1969 46))
@@ -8807,7 +8807,7 @@ standard library package ISQElectromagnetism {
         (range (start 1974 46) (end 1974 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1982 57) (end 1982 76))
@@ -8837,7 +8837,7 @@ standard library package ISQElectromagnetism {
         (range (start 1999 98) (end 1999 114))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2001 56) (end 2001 67))
@@ -8951,7 +8951,7 @@ standard library package ISQElectromagnetism {
         (range (start 2006 46) (end 2006 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2010 36) (end 2010 55))
@@ -8981,7 +8981,7 @@ standard library package ISQElectromagnetism {
         (range (start 2027 56) (end 2027 72))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2029 35) (end 2029 46))
@@ -9095,7 +9095,7 @@ standard library package ISQElectromagnetism {
         (range (start 2034 46) (end 2034 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2038 45) (end 2038 64))
@@ -9125,7 +9125,7 @@ standard library package ISQElectromagnetism {
         (range (start 2055 74) (end 2055 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2057 44) (end 2057 55))
@@ -9239,7 +9239,7 @@ standard library package ISQElectromagnetism {
         (range (start 2062 46) (end 2062 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2066 37) (end 2066 56))
@@ -9269,7 +9269,7 @@ standard library package ISQElectromagnetism {
         (range (start 2083 58) (end 2083 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2085 36) (end 2085 47))
@@ -9389,7 +9389,7 @@ standard library package ISQElectromagnetism {
         (range (start 2098 68) (end 2098 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2114 38) (end 2114 57))
@@ -9419,7 +9419,7 @@ standard library package ISQElectromagnetism {
         (range (start 2131 60) (end 2131 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2133 37) (end 2133 48))
@@ -9533,7 +9533,7 @@ standard library package ISQElectromagnetism {
         (range (start 2138 46) (end 2138 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2142 46) (end 2142 65))
@@ -9563,7 +9563,7 @@ standard library package ISQElectromagnetism {
         (range (start 2159 76) (end 2159 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2161 45) (end 2161 56))
@@ -9677,7 +9677,7 @@ standard library package ISQElectromagnetism {
         (range (start 2166 46) (end 2166 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2170 40) (end 2170 57))
@@ -9689,7 +9689,7 @@ standard library package ISQElectromagnetism {
         (range (start 2184 51) (end 2184 67))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2187 37) (end 2187 54))
@@ -9737,7 +9737,7 @@ standard library package ISQElectromagnetism {
         (range (start 2236 43) (end 2236 59))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 2252 38) (end 2252 55))

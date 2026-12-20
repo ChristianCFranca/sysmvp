@@ -63,7 +63,7 @@ standard library package ParametersOfInterestMetadata {
         (range (start 7 17) (end 7 46))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 47) (end 17 63))
@@ -93,7 +93,7 @@ standard library package ParametersOfInterestMetadata {
         (range (start 25 47) (end 25 59))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 28 45) (end 28 61))

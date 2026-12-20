@@ -66,7 +66,7 @@ package '15_11-Variable Length Collection Types' {
         (range (start 2 16) (end 2 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 35) (end 9 38))
@@ -78,7 +78,7 @@ package '15_11-Variable Length Collection Types' {
         (range (start 10 15) (end 10 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 13 34) (end 13 38))
@@ -96,7 +96,7 @@ package '15_11-Variable Length Collection Types' {
         (range (start 14 22) (end 14 29))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 32) (end 17 35))
@@ -114,7 +114,7 @@ package '15_11-Variable Length Collection Types' {
         (range (start 18 26) (end 18 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 21 39) (end 21 49))
@@ -126,7 +126,7 @@ package '15_11-Variable Length Collection Types' {
         (range (start 22 15) (end 22 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 25 38) (end 25 42))
@@ -150,7 +150,7 @@ package '15_11-Variable Length Collection Types' {
         (range (start 27 16) (end 27 24))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 31 35) (end 31 40))

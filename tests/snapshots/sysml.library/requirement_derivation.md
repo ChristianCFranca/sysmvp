@@ -69,7 +69,7 @@ standard library package RequirementDerivation {
         (range (start 4 16) (end 4 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 6 56) (end 6 72))
@@ -105,7 +105,7 @@ standard library package RequirementDerivation {
         (range (start 14 43) (end 14 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 53) (end 17 69))
@@ -141,7 +141,7 @@ standard library package RequirementDerivation {
         (range (start 25 42) (end 25 54))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 28 49) (end 28 65))

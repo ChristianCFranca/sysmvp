@@ -48,7 +48,7 @@ package 'Individuals and Snapshots Example' {
         (range (start 1 15) (end 1 43))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 3 34) (end 3 41))

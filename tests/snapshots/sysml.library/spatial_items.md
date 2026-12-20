@@ -270,7 +270,7 @@ standard library package SpatialItems {
         (range (start 20 16) (end 20 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 22 25) (end 22 37))
@@ -480,7 +480,7 @@ standard library package SpatialItems {
         (range (start 97 101) (end 97 121))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 101 24) (end 101 49))
@@ -522,7 +522,7 @@ standard library package SpatialItems {
         (range (start 113 26) (end 113 42))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 118 31) (end 118 63))
@@ -558,7 +558,7 @@ standard library package SpatialItems {
         (range (start 128 26) (end 128 42))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 133 28) (end 133 57))
@@ -606,7 +606,7 @@ standard library package SpatialItems {
         (range (start 146 30) (end 146 50))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 151 35) (end 151 71))

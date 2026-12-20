@@ -261,7 +261,7 @@ standard library package Items {
         (range (start 21 16) (end 21 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 23 27) (end 23 33))
@@ -507,13 +507,13 @@ standard library package Items {
         (range (start 127 85) (end 127 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 135 27) (end 135 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 135 42) (end 135 54))

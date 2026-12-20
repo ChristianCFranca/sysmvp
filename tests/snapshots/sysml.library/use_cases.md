@@ -87,7 +87,7 @@ standard library package UseCases {
         (range (start 7 16) (end 7 28))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 25) (end 9 29))

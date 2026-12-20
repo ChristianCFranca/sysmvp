@@ -206,7 +206,7 @@ standard library package Views {
         (range (start 10 16) (end 10 47))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 27) (end 12 31))
@@ -248,7 +248,7 @@ standard library package Views {
         (range (start 47 79) (end 47 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 52 42) (end 52 58))
@@ -266,7 +266,7 @@ standard library package Views {
         (range (start 60 29) (end 60 51))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 63 37) (end 63 41))

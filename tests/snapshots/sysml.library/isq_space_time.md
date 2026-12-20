@@ -1307,7 +1307,7 @@ standard library package ISQSpaceTime {
         (range (start 143 45) (end 143 61))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 160 46) (end 160 65))
@@ -1463,7 +1463,7 @@ standard library package ISQSpaceTime {
         (range (start 299 22) (end 299 34))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 303 38) (end 303 61))
@@ -1625,7 +1625,7 @@ standard library package ISQSpaceTime {
         (range (start 350 22) (end 350 26))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 355 42) (end 355 65))
@@ -1769,7 +1769,7 @@ standard library package ISQSpaceTime {
         (range (start 399 48) (end 399 64))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 415 36) (end 415 55))
@@ -1799,7 +1799,7 @@ standard library package ISQSpaceTime {
         (range (start 432 56) (end 432 72))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 434 35) (end 434 46))
@@ -1841,7 +1841,7 @@ standard library package ISQSpaceTime {
         (range (start 436 46) (end 436 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 440 31) (end 440 50))
@@ -1871,7 +1871,7 @@ standard library package ISQSpaceTime {
         (range (start 457 46) (end 457 62))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 459 30) (end 459 41))
@@ -1913,7 +1913,7 @@ standard library package ISQSpaceTime {
         (range (start 461 46) (end 461 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 465 33) (end 465 52))
@@ -1943,7 +1943,7 @@ standard library package ISQSpaceTime {
         (range (start 482 50) (end 482 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 484 32) (end 484 43))
@@ -1985,7 +1985,7 @@ standard library package ISQSpaceTime {
         (range (start 486 46) (end 486 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 490 41) (end 490 60))
@@ -2015,7 +2015,7 @@ standard library package ISQSpaceTime {
         (range (start 507 66) (end 507 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 509 40) (end 509 56))
@@ -2033,7 +2033,7 @@ standard library package ISQSpaceTime {
         (range (start 535 49) (end 535 65))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 551 46) (end 551 65))
@@ -2063,7 +2063,7 @@ standard library package ISQSpaceTime {
         (range (start 568 76) (end 568 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 570 45) (end 570 61))
@@ -2087,7 +2087,7 @@ standard library package ISQSpaceTime {
         (range (start 578 19) (end 578 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 581 47) (end 581 70))
@@ -2111,7 +2111,7 @@ standard library package ISQSpaceTime {
         (range (start 598 70) (end 598 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 600 56) (end 600 75))
@@ -2135,7 +2135,7 @@ standard library package ISQSpaceTime {
         (range (start 603 22) (end 603 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 607 32) (end 607 51))
@@ -2165,7 +2165,7 @@ standard library package ISQSpaceTime {
         (range (start 624 48) (end 624 64))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 626 31) (end 626 42))
@@ -2231,7 +2231,7 @@ standard library package ISQSpaceTime {
         (range (start 629 46) (end 629 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 633 39) (end 633 58))
@@ -2261,7 +2261,7 @@ standard library package ISQSpaceTime {
         (range (start 650 62) (end 650 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 652 38) (end 652 49))
@@ -2327,7 +2327,7 @@ standard library package ISQSpaceTime {
         (range (start 655 46) (end 655 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 658 51) (end 658 74))
@@ -2351,7 +2351,7 @@ standard library package ISQSpaceTime {
         (range (start 675 78) (end 675 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 677 60) (end 677 79))
@@ -2375,7 +2375,7 @@ standard library package ISQSpaceTime {
         (range (start 680 22) (end 680 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 684 42) (end 684 61))
@@ -2405,7 +2405,7 @@ standard library package ISQSpaceTime {
         (range (start 701 68) (end 701 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 703 41) (end 703 52))
@@ -2447,7 +2447,7 @@ standard library package ISQSpaceTime {
         (range (start 705 46) (end 705 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 708 54) (end 708 77))
@@ -2471,7 +2471,7 @@ standard library package ISQSpaceTime {
         (range (start 725 84) (end 725 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 727 63) (end 727 82))
@@ -2495,7 +2495,7 @@ standard library package ISQSpaceTime {
         (range (start 730 22) (end 730 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 734 46) (end 734 65))
@@ -2525,7 +2525,7 @@ standard library package ISQSpaceTime {
         (range (start 751 76) (end 751 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 753 45) (end 753 56))
@@ -2567,7 +2567,7 @@ standard library package ISQSpaceTime {
         (range (start 755 46) (end 755 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 758 58) (end 758 81))
@@ -2591,7 +2591,7 @@ standard library package ISQSpaceTime {
         (range (start 775 92) (end 775 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 777 67) (end 777 86))
@@ -2651,7 +2651,7 @@ standard library package ISQSpaceTime {
         (range (start 818 38) (end 818 54))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 834 36) (end 834 55))
@@ -2681,7 +2681,7 @@ standard library package ISQSpaceTime {
         (range (start 851 56) (end 851 72))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 853 35) (end 853 46))
@@ -2729,7 +2729,7 @@ standard library package ISQSpaceTime {
         (range (start 859 53) (end 859 69))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 875 43) (end 875 62))
@@ -2759,7 +2759,7 @@ standard library package ISQSpaceTime {
         (range (start 892 70) (end 892 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 894 42) (end 894 53))
@@ -2813,7 +2813,7 @@ standard library package ISQSpaceTime {
         (range (start 900 41) (end 900 57))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 916 36) (end 916 55))
@@ -2843,7 +2843,7 @@ standard library package ISQSpaceTime {
         (range (start 933 56) (end 933 72))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 935 35) (end 935 46))
@@ -2885,7 +2885,7 @@ standard library package ISQSpaceTime {
         (range (start 937 46) (end 937 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 945 43) (end 945 66))
@@ -2909,7 +2909,7 @@ standard library package ISQSpaceTime {
         (range (start 962 62) (end 962 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 964 58) (end 964 77))
@@ -2933,7 +2933,7 @@ standard library package ISQSpaceTime {
         (range (start 967 22) (end 967 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 971 43) (end 971 62))
@@ -2963,7 +2963,7 @@ standard library package ISQSpaceTime {
         (range (start 988 70) (end 988 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 990 42) (end 990 53))
@@ -3005,7 +3005,7 @@ standard library package ISQSpaceTime {
         (range (start 992 46) (end 992 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1000 40) (end 1000 59))
@@ -3035,7 +3035,7 @@ standard library package ISQSpaceTime {
         (range (start 1017 64) (end 1017 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1019 39) (end 1019 50))
@@ -3107,7 +3107,7 @@ standard library package ISQSpaceTime {
         (range (start 1030 43) (end 1030 59))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1048 45) (end 1048 64))
@@ -3137,7 +3137,7 @@ standard library package ISQSpaceTime {
         (range (start 1065 74) (end 1065 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1067 44) (end 1067 55))
@@ -3179,7 +3179,7 @@ standard library package ISQSpaceTime {
         (range (start 1069 46) (end 1069 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1073 47) (end 1073 64))
@@ -3191,7 +3191,7 @@ standard library package ISQSpaceTime {
         (range (start 1087 65) (end 1087 81))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1090 38) (end 1090 57))
@@ -3221,7 +3221,7 @@ standard library package ISQSpaceTime {
         (range (start 1107 60) (end 1107 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1109 37) (end 1109 48))
@@ -3263,7 +3263,7 @@ standard library package ISQSpaceTime {
         (range (start 1111 46) (end 1111 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1119 43) (end 1119 62))
@@ -3293,7 +3293,7 @@ standard library package ISQSpaceTime {
         (range (start 1136 70) (end 1136 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1138 42) (end 1138 53))
@@ -3335,7 +3335,7 @@ standard library package ISQSpaceTime {
         (range (start 1140 46) (end 1140 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1144 49) (end 1144 68))
@@ -3365,7 +3365,7 @@ standard library package ISQSpaceTime {
         (range (start 1161 82) (end 1161 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1163 48) (end 1163 59))

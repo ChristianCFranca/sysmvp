@@ -79,7 +79,7 @@ package '15_12-Compound Value Type' {
         (range (start 13 21) (end 13 25))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 33) (end 16 37))

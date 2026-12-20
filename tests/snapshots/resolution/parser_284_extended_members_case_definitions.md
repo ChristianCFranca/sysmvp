@@ -40,7 +40,7 @@ package ExtendedOwners {
   (document "memory://snapshot/parser_284_extended_members_case_definitions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1 26) (end 1 55))
@@ -65,7 +65,7 @@ package ExtendedOwners {
   (document "memory://snapshot/parser_284_extended_members_case_definitions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1 26) (end 1 55))

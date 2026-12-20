@@ -46,7 +46,7 @@ package 'Individuals and Roles' {
         (range (start 1 16) (end 1 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 5 34) (end 5 41))

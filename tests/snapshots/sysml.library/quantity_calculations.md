@@ -112,7 +112,7 @@ standard library package QuantityCalculations {
         (range (start 9 19) (end 9 59))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 11 29) (end 11 47))
@@ -136,7 +136,7 @@ standard library package QuantityCalculations {
         (range (start 14 23) (end 14 42))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 32) (end 17 58))
@@ -166,7 +166,7 @@ standard library package QuantityCalculations {
         (range (start 19 57) (end 19 62))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 21 32) (end 21 58))
@@ -196,7 +196,7 @@ standard library package QuantityCalculations {
         (range (start 23 57) (end 23 62))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 26 26) (end 26 49))
@@ -214,7 +214,7 @@ standard library package QuantityCalculations {
         (range (start 26 91) (end 26 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 28 26) (end 28 49))
@@ -238,7 +238,7 @@ standard library package QuantityCalculations {
         (range (start 28 124) (end 28 143))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 29 26) (end 29 49))
@@ -262,7 +262,7 @@ standard library package QuantityCalculations {
         (range (start 29 121) (end 29 140))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 30 26) (end 30 49))
@@ -286,7 +286,7 @@ standard library package QuantityCalculations {
         (range (start 30 121) (end 30 140))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 31 26) (end 31 49))
@@ -310,7 +310,7 @@ standard library package QuantityCalculations {
         (range (start 31 121) (end 31 140))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 32 27) (end 32 51))
@@ -334,7 +334,7 @@ standard library package QuantityCalculations {
         (range (start 32 108) (end 32 127))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 33 26) (end 33 49))
@@ -358,7 +358,7 @@ standard library package QuantityCalculations {
         (range (start 33 106) (end 33 125))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 35 26) (end 35 49))
@@ -382,7 +382,7 @@ standard library package QuantityCalculations {
         (range (start 35 121) (end 35 128))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 36 26) (end 36 49))
@@ -406,7 +406,7 @@ standard library package QuantityCalculations {
         (range (start 36 121) (end 36 128))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 37 27) (end 37 51))
@@ -430,7 +430,7 @@ standard library package QuantityCalculations {
         (range (start 37 123) (end 37 130))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 38 27) (end 38 51))
@@ -454,7 +454,7 @@ standard library package QuantityCalculations {
         (range (start 38 123) (end 38 130))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 40 26) (end 40 49))
@@ -478,7 +478,7 @@ standard library package QuantityCalculations {
         (range (start 40 121) (end 40 140))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 41 26) (end 41 49))
@@ -502,7 +502,7 @@ standard library package QuantityCalculations {
         (range (start 41 121) (end 41 140))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 43 27) (end 43 46))
@@ -562,7 +562,7 @@ standard library package QuantityCalculations {
         (range (start 48 57) (end 48 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 50 31) (end 50 54))
@@ -628,7 +628,7 @@ standard library package QuantityCalculations {
         (range (start 54 56) (end 54 73))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 56 26) (end 56 49))
@@ -658,7 +658,7 @@ standard library package QuantityCalculations {
         (range (start 59 33) (end 59 57))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 62 30) (end 62 57))

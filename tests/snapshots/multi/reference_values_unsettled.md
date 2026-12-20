@@ -63,7 +63,7 @@ package Bindings {
         (range (start 6 49) (end 6 56))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 7 31) (end 7 42))

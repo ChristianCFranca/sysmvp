@@ -139,7 +139,7 @@ package ProductSelection_N_ary {
   (document "memory://snapshot/product_selection_n_ary.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 35 37) (end 35 48))

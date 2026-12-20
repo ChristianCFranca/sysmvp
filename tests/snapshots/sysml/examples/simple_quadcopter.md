@@ -361,7 +361,7 @@ package SimpleQuadcopter {
         (range (start 16 16) (end 16 22))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 22) (end 20 33))
@@ -469,7 +469,7 @@ package SimpleQuadcopter {
         (range (start 50 21) (end 50 29))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 54 35) (end 54 46))
@@ -559,7 +559,7 @@ package SimpleQuadcopter {
         (range (start 74 37) (end 74 64))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 83 23) (end 83 34))

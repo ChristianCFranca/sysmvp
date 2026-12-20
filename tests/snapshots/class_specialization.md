@@ -13,7 +13,7 @@ class B :> A { }
   (document "memory://snapshot/class_specialization.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 0 11) (end 0 12))

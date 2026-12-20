@@ -179,7 +179,7 @@ standard library package Quantities {
         (range (start 14 16) (end 14 46))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 47) (end 16 52))
@@ -257,7 +257,7 @@ standard library package Quantities {
         (range (start 36 85) (end 36 97))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 39 68) (end 39 88))
@@ -269,7 +269,7 @@ standard library package Quantities {
         (range (start 40 22) (end 40 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 43 68) (end 43 82))
@@ -281,7 +281,7 @@ standard library package Quantities {
         (range (start 44 22) (end 44 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 58 72) (end 58 88))

@@ -59,7 +59,7 @@ standard library package Allocations {
         (range (start 8 16) (end 8 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 10 30) (end 10 46))

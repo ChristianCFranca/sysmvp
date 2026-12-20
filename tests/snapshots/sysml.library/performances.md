@@ -395,7 +395,7 @@ standard library package Performances {
         (range (start 19 16) (end 19 43))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 21 43) (end 21 53))
@@ -533,7 +533,7 @@ standard library package Performances {
         (range (start 165 11) (end 165 19))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 168 34) (end 168 44))

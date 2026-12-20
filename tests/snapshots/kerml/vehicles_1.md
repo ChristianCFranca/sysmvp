@@ -71,7 +71,7 @@ package Vehicles_1 {
         (range (start 2 16) (end 2 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 4 27) (end 4 38))
@@ -101,7 +101,7 @@ package Vehicles_1 {
         (range (start 9 47) (end 9 60))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 26) (end 12 37))
@@ -119,7 +119,7 @@ package Vehicles_1 {
         (range (start 14 22) (end 14 26))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 19 32) (end 19 43))

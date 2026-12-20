@@ -50,13 +50,13 @@ package 'Individuals and Time Slices' {
         (range (start 1 16) (end 1 54))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 3 30) (end 3 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 4 28) (end 4 34))

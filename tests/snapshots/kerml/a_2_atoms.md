@@ -38,7 +38,7 @@ package Atoms {
         (range (start 7 16) (end 7 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 10 43) (end 10 53))

@@ -142,7 +142,7 @@ package OneToOneConnectorsExecution {
         (range (start 31 2) (end 31 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 32 36) (end 32 44))
@@ -154,7 +154,7 @@ package OneToOneConnectorsExecution {
         (range (start 33 2) (end 33 6))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 34 36) (end 34 44))

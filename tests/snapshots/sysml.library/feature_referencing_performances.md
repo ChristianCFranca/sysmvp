@@ -280,7 +280,7 @@ standard library package FeatureReferencingPerformances {
         (range (start 18 16) (end 18 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 61) (end 20 72))
@@ -346,7 +346,7 @@ standard library package FeatureReferencingPerformances {
         (range (start 66 16) (end 66 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 69 79) (end 69 89))

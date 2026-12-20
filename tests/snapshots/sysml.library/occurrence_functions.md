@@ -238,7 +238,7 @@ standard library package OccurrenceFunctions {
         (range (start 17 16) (end 17 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 19 29) (end 19 49))

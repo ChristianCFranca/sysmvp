@@ -159,7 +159,7 @@ doc
         (range (start 16 16) (end 16 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 18 27) (end 18 31))

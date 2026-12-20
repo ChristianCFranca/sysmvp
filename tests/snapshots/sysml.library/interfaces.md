@@ -179,7 +179,7 @@ standard library package Interfaces {
         (range (start 28 54) (end 28 58))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 32 40) (end 32 50))
@@ -221,7 +221,7 @@ standard library package Interfaces {
         (range (start 53 24) (end 53 35))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 57 57) (end 57 73))

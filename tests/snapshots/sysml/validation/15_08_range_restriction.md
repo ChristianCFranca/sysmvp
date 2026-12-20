@@ -55,7 +55,7 @@ package '15_08-Range Restriction' {
         (range (start 3 16) (end 3 63))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 42) (end 9 57))

@@ -353,13 +353,13 @@ standard library package Transfers {
         (range (start 14 19) (end 14 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 37) (end 16 48))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 50) (end 16 60))
@@ -557,7 +557,7 @@ standard library package Transfers {
         (range (start 145 114) (end 145 121))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 153 53) (end 153 66))
@@ -719,7 +719,7 @@ standard library package Transfers {
         (range (start 232 28) (end 232 38))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 235 41) (end 235 52))
@@ -761,7 +761,7 @@ standard library package Transfers {
         (range (start 250 19) (end 250 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 253 43) (end 253 54))

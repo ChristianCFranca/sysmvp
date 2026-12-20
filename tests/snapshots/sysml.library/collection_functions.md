@@ -122,7 +122,7 @@ standard library package CollectionFunctions {
         (range (start 12 15) (end 12 29))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 14 27) (end 14 46))
@@ -350,7 +350,7 @@ standard library package CollectionFunctions {
         (range (start 47 52) (end 47 64))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 50 26) (end 50 44))
@@ -386,7 +386,7 @@ standard library package CollectionFunctions {
         (range (start 52 45) (end 52 53))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 55 31) (end 55 49))

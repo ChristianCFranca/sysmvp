@@ -1018,7 +1018,7 @@ standard library package ISQInformation {
         (range (start 22 19) (end 22 49))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 25 43) (end 25 62))
@@ -1048,13 +1048,13 @@ standard library package ISQInformation {
         (range (start 42 70) (end 42 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 44 42) (end 44 58))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 48 50) (end 48 69))
@@ -1084,13 +1084,13 @@ standard library package ISQInformation {
         (range (start 65 84) (end 65 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 67 49) (end 67 65))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 71 50) (end 71 69))
@@ -1120,13 +1120,13 @@ standard library package ISQInformation {
         (range (start 88 84) (end 88 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 90 49) (end 90 65))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 98 42) (end 98 59))
@@ -1138,7 +1138,7 @@ standard library package ISQInformation {
         (range (start 112 55) (end 112 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 115 42) (end 115 59))
@@ -1150,7 +1150,7 @@ standard library package ISQInformation {
         (range (start 129 55) (end 129 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 132 45) (end 132 62))
@@ -1162,7 +1162,7 @@ standard library package ISQInformation {
         (range (start 146 61) (end 146 77))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 149 40) (end 149 59))
@@ -1192,7 +1192,7 @@ standard library package ISQInformation {
         (range (start 166 64) (end 166 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 168 39) (end 168 50))
@@ -1234,7 +1234,7 @@ standard library package ISQInformation {
         (range (start 170 46) (end 170 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 178 49) (end 178 68))
@@ -1264,7 +1264,7 @@ standard library package ISQInformation {
         (range (start 195 82) (end 195 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 197 48) (end 197 59))
@@ -1306,7 +1306,7 @@ standard library package ISQInformation {
         (range (start 199 46) (end 199 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 203 42) (end 203 61))
@@ -1336,13 +1336,13 @@ standard library package ISQInformation {
         (range (start 220 68) (end 220 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 222 41) (end 222 57))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 230 58) (end 230 77))
@@ -1372,13 +1372,13 @@ standard library package ISQInformation {
         (range (start 247 100) (end 247 116))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 249 57) (end 249 73))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 253 39) (end 253 58))
@@ -1408,7 +1408,7 @@ standard library package ISQInformation {
         (range (start 270 62) (end 270 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 272 38) (end 272 49))
@@ -1462,7 +1462,7 @@ standard library package ISQInformation {
         (range (start 278 53) (end 278 69))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 294 42) (end 294 61))
@@ -1492,7 +1492,7 @@ standard library package ISQInformation {
         (range (start 311 68) (end 311 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 313 41) (end 313 52))
@@ -1546,7 +1546,7 @@ standard library package ISQInformation {
         (range (start 323 53) (end 323 69))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 341 52) (end 341 71))
@@ -1576,7 +1576,7 @@ standard library package ISQInformation {
         (range (start 358 88) (end 358 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 360 51) (end 360 62))
@@ -1618,7 +1618,7 @@ standard library package ISQInformation {
         (range (start 362 46) (end 362 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 370 41) (end 370 60))
@@ -1648,7 +1648,7 @@ standard library package ISQInformation {
         (range (start 387 66) (end 387 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 389 40) (end 389 51))
@@ -1726,7 +1726,7 @@ standard library package ISQInformation {
         (range (start 431 57) (end 431 73))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 447 43) (end 447 60))
@@ -1762,7 +1762,7 @@ standard library package ISQInformation {
         (range (start 480 48) (end 480 64))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 498 42) (end 498 59))
@@ -1774,7 +1774,7 @@ standard library package ISQInformation {
         (range (start 512 55) (end 512 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 515 45) (end 515 64))
@@ -1804,13 +1804,13 @@ standard library package ISQInformation {
         (range (start 532 74) (end 532 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 534 44) (end 534 60))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 538 55) (end 538 74))
@@ -1840,13 +1840,13 @@ standard library package ISQInformation {
         (range (start 555 94) (end 555 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 557 54) (end 557 70))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 561 41) (end 561 60))
@@ -1876,13 +1876,13 @@ standard library package ISQInformation {
         (range (start 578 66) (end 578 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 580 40) (end 580 56))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 584 42) (end 584 59))
@@ -1894,7 +1894,7 @@ standard library package ISQInformation {
         (range (start 598 55) (end 598 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 601 37) (end 601 56))
@@ -1924,13 +1924,13 @@ standard library package ISQInformation {
         (range (start 618 58) (end 618 74))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 620 36) (end 620 52))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 624 45) (end 624 62))
@@ -1942,7 +1942,7 @@ standard library package ISQInformation {
         (range (start 638 61) (end 638 77))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 641 50) (end 641 69))
@@ -1972,13 +1972,13 @@ standard library package ISQInformation {
         (range (start 658 84) (end 658 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 660 49) (end 660 65))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 664 56) (end 664 75))
@@ -2008,13 +2008,13 @@ standard library package ISQInformation {
         (range (start 681 96) (end 681 112))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 683 55) (end 683 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 687 45) (end 687 64))
@@ -2044,13 +2044,13 @@ standard library package ISQInformation {
         (range (start 704 74) (end 704 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 706 44) (end 706 60))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 718 39) (end 718 58))
@@ -2080,13 +2080,13 @@ standard library package ISQInformation {
         (range (start 735 62) (end 735 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 737 38) (end 737 54))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 741 38) (end 741 57))
@@ -2116,13 +2116,13 @@ standard library package ISQInformation {
         (range (start 758 60) (end 758 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 760 37) (end 760 53))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 764 50) (end 764 69))
@@ -2152,13 +2152,13 @@ standard library package ISQInformation {
         (range (start 781 84) (end 781 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 783 49) (end 783 65))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 787 54) (end 787 73))
@@ -2188,13 +2188,13 @@ standard library package ISQInformation {
         (range (start 804 92) (end 804 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 806 53) (end 806 69))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 810 47) (end 810 66))
@@ -2224,13 +2224,13 @@ standard library package ISQInformation {
         (range (start 827 78) (end 827 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 829 46) (end 829 62))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 833 49) (end 833 68))
@@ -2260,7 +2260,7 @@ standard library package ISQInformation {
         (range (start 850 82) (end 850 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 852 48) (end 852 59))
@@ -2302,7 +2302,7 @@ standard library package ISQInformation {
         (range (start 854 46) (end 854 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 858 63) (end 858 82))
@@ -2332,13 +2332,13 @@ standard library package ISQInformation {
         (range (start 875 110) (end 875 126))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 877 62) (end 877 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 881 54) (end 881 73))
@@ -2368,7 +2368,7 @@ standard library package ISQInformation {
         (range (start 898 92) (end 898 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 900 53) (end 900 64))
@@ -2410,7 +2410,7 @@ standard library package ISQInformation {
         (range (start 902 46) (end 902 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 906 54) (end 906 73))
@@ -2440,13 +2440,13 @@ standard library package ISQInformation {
         (range (start 923 92) (end 923 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 925 53) (end 925 69))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 933 46) (end 933 65))
@@ -2476,7 +2476,7 @@ standard library package ISQInformation {
         (range (start 950 76) (end 950 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 952 45) (end 952 56))

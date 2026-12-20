@@ -529,7 +529,7 @@ standard library package ISQAcoustics {
         (range (start 27 19) (end 27 49))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 30 52) (end 30 71))
@@ -559,7 +559,7 @@ standard library package ISQAcoustics {
         (range (start 47 88) (end 47 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 49 51) (end 49 67))
@@ -589,7 +589,7 @@ standard library package ISQAcoustics {
         (range (start 69 46) (end 69 62))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 85 64) (end 85 87))
@@ -619,7 +619,7 @@ standard library package ISQAcoustics {
         (range (start 102 104) (end 102 120))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 105 60) (end 105 83))
@@ -649,7 +649,7 @@ standard library package ISQAcoustics {
         (range (start 122 96) (end 122 112))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 125 64) (end 125 87))
@@ -691,7 +691,7 @@ standard library package ISQAcoustics {
         (range (start 145 44) (end 145 60))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 163 45) (end 163 64))
@@ -721,7 +721,7 @@ standard library package ISQAcoustics {
         (range (start 180 74) (end 180 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 182 44) (end 182 55))
@@ -835,7 +835,7 @@ standard library package ISQAcoustics {
         (range (start 206 40) (end 206 56))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 222 41) (end 222 60))
@@ -865,7 +865,7 @@ standard library package ISQAcoustics {
         (range (start 239 66) (end 239 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 241 40) (end 241 51))
@@ -931,7 +931,7 @@ standard library package ISQAcoustics {
         (range (start 244 46) (end 244 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 247 53) (end 247 76))
@@ -955,7 +955,7 @@ standard library package ISQAcoustics {
         (range (start 264 82) (end 264 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 266 62) (end 266 81))
@@ -979,7 +979,7 @@ standard library package ISQAcoustics {
         (range (start 269 22) (end 269 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 273 40) (end 273 59))
@@ -1009,7 +1009,7 @@ standard library package ISQAcoustics {
         (range (start 290 64) (end 290 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 292 39) (end 292 50))
@@ -1099,7 +1099,7 @@ standard library package ISQAcoustics {
         (range (start 296 46) (end 296 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 300 79) (end 300 98))
@@ -1129,7 +1129,7 @@ standard library package ISQAcoustics {
         (range (start 317 142) (end 317 158))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 319 78) (end 319 89))
@@ -1219,7 +1219,7 @@ standard library package ISQAcoustics {
         (range (start 323 46) (end 323 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 327 44) (end 327 63))
@@ -1249,7 +1249,7 @@ standard library package ISQAcoustics {
         (range (start 344 72) (end 344 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 346 43) (end 346 54))
@@ -1339,7 +1339,7 @@ standard library package ISQAcoustics {
         (range (start 350 46) (end 350 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 354 45) (end 354 64))
@@ -1369,13 +1369,13 @@ standard library package ISQAcoustics {
         (range (start 371 74) (end 371 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 373 44) (end 373 60))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 377 42) (end 377 61))
@@ -1405,13 +1405,13 @@ standard library package ISQAcoustics {
         (range (start 394 68) (end 394 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 396 41) (end 396 57))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 400 45) (end 400 64))
@@ -1441,7 +1441,7 @@ standard library package ISQAcoustics {
         (range (start 417 74) (end 417 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 419 44) (end 419 60))

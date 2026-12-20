@@ -1760,7 +1760,7 @@ package SimpleVehicleModel{
         (range (start 290 33) (end 290 43))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 309 36) (end 309 40))
@@ -1844,7 +1844,7 @@ package SimpleVehicleModel{
         (range (start 411 29) (end 411 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 414 38) (end 414 54))
@@ -1988,7 +1988,7 @@ package SimpleVehicleModel{
         (range (start 452 26) (end 452 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 458 45) (end 458 61))
@@ -2006,7 +2006,7 @@ package SimpleVehicleModel{
         (range (start 459 49) (end 459 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 464 40) (end 464 56))
@@ -2024,7 +2024,7 @@ package SimpleVehicleModel{
         (range (start 465 55) (end 465 67))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 470 41) (end 470 57))
@@ -2502,7 +2502,7 @@ package SimpleVehicleModel{
         (range (start 1021 26) (end 1021 59))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1047 38) (end 1047 53))

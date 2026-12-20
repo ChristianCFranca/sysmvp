@@ -152,7 +152,7 @@ package 'Analysis Case Definition Example' {
         (range (start 8 16) (end 8 38))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 10 41) (end 10 60))

@@ -112,13 +112,13 @@ package 'Verification Case Usage Example' {
         (range (start 24 12) (end 24 24))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 31 32) (end 31 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 32 32) (end 32 39))

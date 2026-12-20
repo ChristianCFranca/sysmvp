@@ -94,7 +94,7 @@ package CartSample {
         (range (start 5 26) (end 5 35))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 7 35) (end 7 40))
@@ -106,7 +106,7 @@ package CartSample {
         (range (start 8 31) (end 8 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 11 36) (end 11 42))
@@ -118,7 +118,7 @@ package CartSample {
         (range (start 12 34) (end 12 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 35) (end 15 45))
@@ -130,7 +130,7 @@ package CartSample {
         (range (start 16 34) (end 16 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 19 45) (end 19 60))
@@ -148,7 +148,7 @@ package CartSample {
         (range (start 21 31) (end 21 48))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 26 38) (end 26 44))

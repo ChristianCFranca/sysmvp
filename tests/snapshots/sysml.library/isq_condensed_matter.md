@@ -1313,7 +1313,7 @@ standard library package ISQCondensedMatter {
         (range (start 27 19) (end 27 49))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 30 46) (end 30 69))
@@ -1343,7 +1343,7 @@ standard library package ISQCondensedMatter {
         (range (start 47 68) (end 47 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 50 57) (end 50 80))
@@ -1373,7 +1373,7 @@ standard library package ISQCondensedMatter {
         (range (start 67 90) (end 67 106))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 70 66) (end 70 85))
@@ -1403,7 +1403,7 @@ standard library package ISQCondensedMatter {
         (range (start 87 116) (end 87 132))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 89 65) (end 89 76))
@@ -1445,7 +1445,7 @@ standard library package ISQCondensedMatter {
         (range (start 91 46) (end 91 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 94 63) (end 94 86))
@@ -1469,7 +1469,7 @@ standard library package ISQCondensedMatter {
         (range (start 111 102) (end 111 118))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 113 72) (end 113 91))
@@ -1493,7 +1493,7 @@ standard library package ISQCondensedMatter {
         (range (start 116 22) (end 116 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 120 70) (end 120 89))
@@ -1523,7 +1523,7 @@ standard library package ISQCondensedMatter {
         (range (start 137 124) (end 137 140))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 139 69) (end 139 80))
@@ -1565,7 +1565,7 @@ standard library package ISQCondensedMatter {
         (range (start 141 46) (end 141 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 144 67) (end 144 90))
@@ -1589,7 +1589,7 @@ standard library package ISQCondensedMatter {
         (range (start 161 110) (end 161 126))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 163 76) (end 163 95))
@@ -1637,7 +1637,7 @@ standard library package ISQCondensedMatter {
         (range (start 186 49) (end 186 65))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 202 51) (end 202 68))
@@ -1649,7 +1649,7 @@ standard library package ISQCondensedMatter {
         (range (start 216 73) (end 216 89))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 219 50) (end 219 67))
@@ -1661,7 +1661,7 @@ standard library package ISQCondensedMatter {
         (range (start 233 71) (end 233 87))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 236 49) (end 236 66))
@@ -1673,7 +1673,7 @@ standard library package ISQCondensedMatter {
         (range (start 250 69) (end 250 85))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 253 42) (end 253 59))
@@ -1685,7 +1685,7 @@ standard library package ISQCondensedMatter {
         (range (start 267 55) (end 267 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 270 46) (end 270 69))
@@ -1715,7 +1715,7 @@ standard library package ISQCondensedMatter {
         (range (start 287 68) (end 287 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 290 55) (end 290 78))
@@ -1745,7 +1745,7 @@ standard library package ISQCondensedMatter {
         (range (start 307 86) (end 307 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 310 58) (end 310 81))
@@ -1775,7 +1775,7 @@ standard library package ISQCondensedMatter {
         (range (start 327 92) (end 327 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 330 51) (end 330 74))
@@ -1805,7 +1805,7 @@ standard library package ISQCondensedMatter {
         (range (start 347 78) (end 347 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 350 44) (end 350 61))
@@ -1877,7 +1877,7 @@ standard library package ISQCondensedMatter {
         (range (start 437 65) (end 437 81))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 453 53) (end 453 72))
@@ -1907,7 +1907,7 @@ standard library package ISQCondensedMatter {
         (range (start 470 90) (end 470 106))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 472 52) (end 472 63))
@@ -1973,7 +1973,7 @@ standard library package ISQCondensedMatter {
         (range (start 475 46) (end 475 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 479 60) (end 479 77))
@@ -1985,7 +1985,7 @@ standard library package ISQCondensedMatter {
         (range (start 493 91) (end 493 107))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 496 47) (end 496 64))
@@ -2021,7 +2021,7 @@ standard library package ISQCondensedMatter {
         (range (start 529 54) (end 529 70))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 545 48) (end 545 67))
@@ -2051,7 +2051,7 @@ standard library package ISQCondensedMatter {
         (range (start 562 80) (end 562 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 564 47) (end 564 58))
@@ -2153,7 +2153,7 @@ standard library package ISQCondensedMatter {
         (range (start 572 55) (end 572 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 588 44) (end 588 63))
@@ -2183,7 +2183,7 @@ standard library package ISQCondensedMatter {
         (range (start 605 72) (end 605 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 607 43) (end 607 54))
@@ -2321,7 +2321,7 @@ standard library package ISQCondensedMatter {
         (range (start 613 46) (end 613 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 617 42) (end 617 61))
@@ -2351,7 +2351,7 @@ standard library package ISQCondensedMatter {
         (range (start 634 68) (end 634 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 636 41) (end 636 52))
@@ -2453,7 +2453,7 @@ standard library package ISQCondensedMatter {
         (range (start 644 95) (end 644 111))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 660 63) (end 660 82))
@@ -2483,7 +2483,7 @@ standard library package ISQCondensedMatter {
         (range (start 677 110) (end 677 126))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 679 62) (end 679 73))
@@ -2633,7 +2633,7 @@ standard library package ISQCondensedMatter {
         (range (start 689 88) (end 689 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 705 45) (end 705 64))
@@ -2663,7 +2663,7 @@ standard library package ISQCondensedMatter {
         (range (start 722 74) (end 722 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 724 44) (end 724 55))
@@ -2837,7 +2837,7 @@ standard library package ISQCondensedMatter {
         (range (start 766 47) (end 766 63))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 782 45) (end 782 64))
@@ -2867,7 +2867,7 @@ standard library package ISQCondensedMatter {
         (range (start 799 74) (end 799 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 801 44) (end 801 55))
@@ -2993,7 +2993,7 @@ standard library package ISQCondensedMatter {
         (range (start 841 65) (end 841 81))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 857 42) (end 857 61))
@@ -3023,7 +3023,7 @@ standard library package ISQCondensedMatter {
         (range (start 874 68) (end 874 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 876 41) (end 876 52))
@@ -3065,7 +3065,7 @@ standard library package ISQCondensedMatter {
         (range (start 878 46) (end 878 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 882 38) (end 882 57))
@@ -3095,7 +3095,7 @@ standard library package ISQCondensedMatter {
         (range (start 899 60) (end 899 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 901 37) (end 901 48))
@@ -3137,7 +3137,7 @@ standard library package ISQCondensedMatter {
         (range (start 903 46) (end 903 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 907 50) (end 907 69))
@@ -3167,7 +3167,7 @@ standard library package ISQCondensedMatter {
         (range (start 924 84) (end 924 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 926 49) (end 926 60))
@@ -3209,7 +3209,7 @@ standard library package ISQCondensedMatter {
         (range (start 928 46) (end 928 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 932 39) (end 932 58))
@@ -3239,7 +3239,7 @@ standard library package ISQCondensedMatter {
         (range (start 949 62) (end 949 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 951 38) (end 951 49))
@@ -3281,7 +3281,7 @@ standard library package ISQCondensedMatter {
         (range (start 953 46) (end 953 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 957 42) (end 957 61))
@@ -3311,7 +3311,7 @@ standard library package ISQCondensedMatter {
         (range (start 974 68) (end 974 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 976 41) (end 976 52))
@@ -3365,7 +3365,7 @@ standard library package ISQCondensedMatter {
         (range (start 982 42) (end 982 58))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 998 40) (end 998 57))

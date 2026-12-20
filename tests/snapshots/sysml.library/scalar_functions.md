@@ -57,7 +57,7 @@ standard library package ScalarFunctions {
         (range (start 6 15) (end 6 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 8 35) (end 8 53))
@@ -81,7 +81,7 @@ standard library package ScalarFunctions {
         (range (start 8 112) (end 8 123))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 35) (end 9 53))
@@ -105,7 +105,7 @@ standard library package ScalarFunctions {
         (range (start 9 112) (end 9 123))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 10 35) (end 10 53))
@@ -129,7 +129,7 @@ standard library package ScalarFunctions {
         (range (start 10 109) (end 10 120))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 11 35) (end 11 53))
@@ -153,7 +153,7 @@ standard library package ScalarFunctions {
         (range (start 11 109) (end 11 120))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 36) (end 12 55))
@@ -177,7 +177,7 @@ standard library package ScalarFunctions {
         (range (start 12 111) (end 12 122))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 13 35) (end 13 53))
@@ -201,7 +201,7 @@ standard library package ScalarFunctions {
         (range (start 13 109) (end 13 120))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 14 35) (end 14 53))
@@ -225,7 +225,7 @@ standard library package ScalarFunctions {
         (range (start 14 109) (end 14 120))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 37) (end 16 57))
@@ -243,7 +243,7 @@ standard library package ScalarFunctions {
         (range (start 16 91) (end 16 102))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 37) (end 17 57))
@@ -267,7 +267,7 @@ standard library package ScalarFunctions {
         (range (start 17 113) (end 17 124))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 19 35) (end 19 53))
@@ -285,7 +285,7 @@ standard library package ScalarFunctions {
         (range (start 19 87) (end 19 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 35) (end 20 53))
@@ -309,7 +309,7 @@ standard library package ScalarFunctions {
         (range (start 20 109) (end 20 120))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 21 35) (end 21 53))
@@ -333,7 +333,7 @@ standard library package ScalarFunctions {
         (range (start 21 109) (end 21 120))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 23 35) (end 23 53))
@@ -357,7 +357,7 @@ standard library package ScalarFunctions {
         (range (start 23 109) (end 23 116))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 24 35) (end 24 53))
@@ -381,7 +381,7 @@ standard library package ScalarFunctions {
         (range (start 24 109) (end 24 116))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 25 36) (end 25 55))
@@ -405,7 +405,7 @@ standard library package ScalarFunctions {
         (range (start 25 111) (end 25 118))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 26 36) (end 26 55))
@@ -429,7 +429,7 @@ standard library package ScalarFunctions {
         (range (start 26 111) (end 26 118))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 28 35) (end 28 53))
@@ -453,7 +453,7 @@ standard library package ScalarFunctions {
         (range (start 28 109) (end 28 120))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 29 35) (end 29 53))
@@ -477,7 +477,7 @@ standard library package ScalarFunctions {
         (range (start 29 109) (end 29 120))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 31 36) (end 31 55))

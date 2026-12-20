@@ -241,7 +241,7 @@ standard library package StatePerformances {
         (range (start 19 16) (end 19 36))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 21 39) (end 21 58))
@@ -511,7 +511,7 @@ standard library package StatePerformances {
         (range (start 110 51) (end 110 72))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 115 49) (end 115 70))

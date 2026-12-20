@@ -73,7 +73,7 @@ package MetadataTest {
         (range (start 1 16) (end 1 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 5 34) (end 5 55))
@@ -91,7 +91,7 @@ package MetadataTest {
         (range (start 11 34) (end 11 48))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 45 19) (end 45 48))

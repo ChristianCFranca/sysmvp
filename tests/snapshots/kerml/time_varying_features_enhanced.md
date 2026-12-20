@@ -169,7 +169,7 @@ package TimeVaryingFeaturesEnhanced {
         (range (start 1 19) (end 1 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 3 17) (end 3 35))
@@ -217,7 +217,7 @@ package TimeVaryingFeaturesEnhanced {
         (range (start 48 19) (end 48 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 50 17) (end 50 35))
@@ -241,7 +241,7 @@ package TimeVaryingFeaturesEnhanced {
         (range (start 101 37) (end 101 47))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 107 20) (end 107 38))
@@ -259,7 +259,7 @@ package TimeVaryingFeaturesEnhanced {
         (range (start 112 28) (end 112 32))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 118 19) (end 118 33))

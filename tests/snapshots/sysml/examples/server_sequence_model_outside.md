@@ -44,7 +44,7 @@ package ServerSequenceModelOutside {
         (range (start 1 15) (end 1 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 3 35) (end 3 49))

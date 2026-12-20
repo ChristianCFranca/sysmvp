@@ -109,7 +109,7 @@ standard library package NumericalFunctions {
         (range (start 12 58) (end 12 72))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 14 35) (end 14 55))
@@ -133,7 +133,7 @@ standard library package NumericalFunctions {
         (range (start 14 120) (end 14 134))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 35) (end 15 55))
@@ -157,7 +157,7 @@ standard library package NumericalFunctions {
         (range (start 15 120) (end 15 134))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 35) (end 16 55))
@@ -181,7 +181,7 @@ standard library package NumericalFunctions {
         (range (start 16 117) (end 16 131))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 35) (end 17 55))
@@ -205,7 +205,7 @@ standard library package NumericalFunctions {
         (range (start 17 117) (end 17 131))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 18 36) (end 18 57))
@@ -229,7 +229,7 @@ standard library package NumericalFunctions {
         (range (start 18 119) (end 18 133))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 19 35) (end 19 55))
@@ -253,7 +253,7 @@ standard library package NumericalFunctions {
         (range (start 19 117) (end 19 131))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 35) (end 20 55))
@@ -277,7 +277,7 @@ standard library package NumericalFunctions {
         (range (start 20 117) (end 20 131))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 22 35) (end 22 55))
@@ -301,7 +301,7 @@ standard library package NumericalFunctions {
         (range (start 22 117) (end 22 124))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 23 35) (end 23 55))
@@ -325,7 +325,7 @@ standard library package NumericalFunctions {
         (range (start 23 117) (end 23 124))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 24 36) (end 24 57))
@@ -349,7 +349,7 @@ standard library package NumericalFunctions {
         (range (start 24 119) (end 24 126))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 25 36) (end 25 57))
@@ -373,7 +373,7 @@ standard library package NumericalFunctions {
         (range (start 25 119) (end 25 126))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 27 35) (end 27 55))
@@ -397,7 +397,7 @@ standard library package NumericalFunctions {
         (range (start 27 117) (end 27 131))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 28 35) (end 28 55))

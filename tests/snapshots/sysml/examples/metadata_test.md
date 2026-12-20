@@ -60,7 +60,7 @@ package MetadataTest {
         (range (start 1 16) (end 1 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 5 44) (end 5 65))

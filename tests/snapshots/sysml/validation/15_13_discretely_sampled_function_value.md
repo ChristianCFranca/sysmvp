@@ -136,7 +136,7 @@ package '15_13-Discretely Sampled Function Value' {
         (range (start 7 16) (end 7 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 42) (end 9 51))
@@ -214,7 +214,7 @@ package '15_13-Discretely Sampled Function Value' {
         (range (start 22 7) (end 22 22))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 34 42) (end 34 58))
@@ -280,13 +280,13 @@ package '15_13-Discretely Sampled Function Value' {
         (range (start 54 23) (end 54 48))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 57 32) (end 57 47))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 58 32) (end 58 42))

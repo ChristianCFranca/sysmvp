@@ -80,7 +80,7 @@ standard library package RealFunctions {
         (range (start 7 15) (end 7 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 16) (end 9 36))
@@ -98,7 +98,7 @@ standard library package RealFunctions {
         (range (start 10 17) (end 10 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 16) (end 12 36))
@@ -116,7 +116,7 @@ standard library package RealFunctions {
         (range (start 13 17) (end 13 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 26) (end 16 47))
@@ -134,7 +134,7 @@ standard library package RealFunctions {
         (range (start 16 74) (end 16 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 26) (end 17 47))
@@ -152,7 +152,7 @@ standard library package RealFunctions {
         (range (start 18 17) (end 18 21))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 21 26) (end 21 47))
@@ -176,7 +176,7 @@ standard library package RealFunctions {
         (range (start 21 92) (end 21 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 22 26) (end 22 47))
@@ -200,7 +200,7 @@ standard library package RealFunctions {
         (range (start 22 92) (end 22 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 23 26) (end 23 47))
@@ -224,7 +224,7 @@ standard library package RealFunctions {
         (range (start 23 89) (end 23 93))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 24 26) (end 24 47))
@@ -248,7 +248,7 @@ standard library package RealFunctions {
         (range (start 24 89) (end 24 93))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 25 27) (end 25 49))
@@ -272,7 +272,7 @@ standard library package RealFunctions {
         (range (start 25 91) (end 25 95))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 26 26) (end 26 47))
@@ -296,7 +296,7 @@ standard library package RealFunctions {
         (range (start 26 89) (end 26 93))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 28 26) (end 28 49))
@@ -320,7 +320,7 @@ standard library package RealFunctions {
         (range (start 28 91) (end 28 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 29 26) (end 29 49))
@@ -344,7 +344,7 @@ standard library package RealFunctions {
         (range (start 29 91) (end 29 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 30 27) (end 30 51))
@@ -368,7 +368,7 @@ standard library package RealFunctions {
         (range (start 30 93) (end 30 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 31 27) (end 31 51))
@@ -392,7 +392,7 @@ standard library package RealFunctions {
         (range (start 31 93) (end 31 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 33 26) (end 33 49))
@@ -416,7 +416,7 @@ standard library package RealFunctions {
         (range (start 33 91) (end 33 95))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 34 26) (end 34 49))
@@ -440,7 +440,7 @@ standard library package RealFunctions {
         (range (start 34 91) (end 34 95))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 36 27) (end 36 49))
@@ -500,7 +500,7 @@ standard library package RealFunctions {
         (range (start 41 41) (end 41 48))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 43 31) (end 43 57))
@@ -554,7 +554,7 @@ standard library package RealFunctions {
         (range (start 46 44) (end 46 48))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 48 26) (end 48 47))
@@ -578,7 +578,7 @@ standard library package RealFunctions {
         (range (start 49 30) (end 49 54))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 52 30) (end 52 55))

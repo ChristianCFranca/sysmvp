@@ -179,19 +179,19 @@ standard library package StateSpaceRepresentation {
         (range (start 9 19) (end 9 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 11 41) (end 11 60))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 36) (end 12 55))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 13 37) (end 13 56))
@@ -203,7 +203,7 @@ standard library package StateSpaceRepresentation {
         (range (start 18 18) (end 18 31))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 58 46) (end 58 65))

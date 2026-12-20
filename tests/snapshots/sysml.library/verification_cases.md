@@ -145,7 +145,7 @@ standard library package VerificationCases {
         (range (start 10 16) (end 10 37))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 47) (end 12 51))

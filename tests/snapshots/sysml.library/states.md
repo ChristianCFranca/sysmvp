@@ -181,13 +181,13 @@ standard library package States {
         (range (start 16 16) (end 16 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 18 35) (end 18 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 18 43) (end 18 59))
@@ -313,13 +313,13 @@ standard library package States {
         (range (start 76 80) (end 76 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 79 37) (end 79 53))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 79 55) (end 79 81))

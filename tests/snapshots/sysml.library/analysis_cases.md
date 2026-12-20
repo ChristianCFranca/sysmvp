@@ -86,7 +86,7 @@ standard library package AnalysisCases {
         (range (start 11 16) (end 11 28))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 13 39) (end 13 43))

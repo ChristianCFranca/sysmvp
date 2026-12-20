@@ -1612,7 +1612,7 @@ standard library package ISQMechanics {
         (range (start 20 19) (end 20 49))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 26 38) (end 26 57))
@@ -1642,7 +1642,7 @@ standard library package ISQMechanics {
         (range (start 43 60) (end 43 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 45 37) (end 45 48))
@@ -1708,7 +1708,7 @@ standard library package ISQMechanics {
         (range (start 48 46) (end 48 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 56 41) (end 56 60))
@@ -1738,7 +1738,7 @@ standard library package ISQMechanics {
         (range (start 73 66) (end 73 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 75 40) (end 75 51))
@@ -1804,7 +1804,7 @@ standard library package ISQMechanics {
         (range (start 78 46) (end 78 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 82 46) (end 82 63))
@@ -1816,7 +1816,7 @@ standard library package ISQMechanics {
         (range (start 96 63) (end 96 79))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 101 45) (end 101 64))
@@ -1846,7 +1846,7 @@ standard library package ISQMechanics {
         (range (start 118 74) (end 118 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 120 44) (end 120 55))
@@ -1912,7 +1912,7 @@ standard library package ISQMechanics {
         (range (start 123 46) (end 123 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 131 44) (end 131 63))
@@ -1942,7 +1942,7 @@ standard library package ISQMechanics {
         (range (start 148 72) (end 148 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 150 43) (end 150 54))
@@ -2008,7 +2008,7 @@ standard library package ISQMechanics {
         (range (start 153 46) (end 153 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 161 42) (end 161 61))
@@ -2038,7 +2038,7 @@ standard library package ISQMechanics {
         (range (start 178 68) (end 178 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 180 41) (end 180 52))
@@ -2104,7 +2104,7 @@ standard library package ISQMechanics {
         (range (start 183 46) (end 183 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 186 54) (end 186 73))
@@ -2140,7 +2140,7 @@ standard library package ISQMechanics {
         (range (start 204 73) (end 204 89))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 206 68) (end 206 94))
@@ -2164,7 +2164,7 @@ standard library package ISQMechanics {
         (range (start 209 22) (end 209 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 213 35) (end 213 54))
@@ -2194,7 +2194,7 @@ standard library package ISQMechanics {
         (range (start 230 54) (end 230 70))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 232 34) (end 232 45))
@@ -2284,7 +2284,7 @@ standard library package ISQMechanics {
         (range (start 236 46) (end 236 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 239 47) (end 239 70))
@@ -2308,7 +2308,7 @@ standard library package ISQMechanics {
         (range (start 256 70) (end 256 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 258 56) (end 258 75))
@@ -2332,7 +2332,7 @@ standard library package ISQMechanics {
         (range (start 261 22) (end 261 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 265 32) (end 265 51))
@@ -2362,7 +2362,7 @@ standard library package ISQMechanics {
         (range (start 282 48) (end 282 64))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 284 31) (end 284 42))
@@ -2452,7 +2452,7 @@ standard library package ISQMechanics {
         (range (start 288 46) (end 288 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 291 44) (end 291 67))
@@ -2476,7 +2476,7 @@ standard library package ISQMechanics {
         (range (start 308 64) (end 308 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 310 53) (end 310 72))
@@ -2500,7 +2500,7 @@ standard library package ISQMechanics {
         (range (start 313 22) (end 313 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 317 45) (end 317 68))
@@ -2524,7 +2524,7 @@ standard library package ISQMechanics {
         (range (start 334 66) (end 334 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 337 58) (end 337 81))
@@ -2548,7 +2548,7 @@ standard library package ISQMechanics {
         (range (start 354 92) (end 354 108))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 359 59) (end 359 82))
@@ -2572,7 +2572,7 @@ standard library package ISQMechanics {
         (range (start 376 94) (end 376 110))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 381 56) (end 381 79))
@@ -2596,7 +2596,7 @@ standard library package ISQMechanics {
         (range (start 398 88) (end 398 104))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 405 48) (end 405 71))
@@ -2620,7 +2620,7 @@ standard library package ISQMechanics {
         (range (start 422 72) (end 422 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 425 34) (end 425 53))
@@ -2650,7 +2650,7 @@ standard library package ISQMechanics {
         (range (start 442 52) (end 442 68))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 444 33) (end 444 44))
@@ -2740,7 +2740,7 @@ standard library package ISQMechanics {
         (range (start 448 46) (end 448 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 451 46) (end 451 69))
@@ -2764,7 +2764,7 @@ standard library package ISQMechanics {
         (range (start 468 68) (end 468 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 470 55) (end 470 74))
@@ -2788,7 +2788,7 @@ standard library package ISQMechanics {
         (range (start 473 22) (end 473 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 477 42) (end 477 61))
@@ -2818,7 +2818,7 @@ standard library package ISQMechanics {
         (range (start 494 68) (end 494 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 496 41) (end 496 52))
@@ -2908,7 +2908,7 @@ standard library package ISQMechanics {
         (range (start 500 46) (end 500 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 503 54) (end 503 77))
@@ -2932,7 +2932,7 @@ standard library package ISQMechanics {
         (range (start 520 84) (end 520 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 522 63) (end 522 82))
@@ -2956,7 +2956,7 @@ standard library package ISQMechanics {
         (range (start 525 22) (end 525 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 529 40) (end 529 59))
@@ -2986,7 +2986,7 @@ standard library package ISQMechanics {
         (range (start 546 64) (end 546 80))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 548 39) (end 548 50))
@@ -3076,7 +3076,7 @@ standard library package ISQMechanics {
         (range (start 552 46) (end 552 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 555 52) (end 555 75))
@@ -3100,7 +3100,7 @@ standard library package ISQMechanics {
         (range (start 572 80) (end 572 96))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 574 61) (end 574 80))
@@ -3124,7 +3124,7 @@ standard library package ISQMechanics {
         (range (start 577 22) (end 577 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 581 33) (end 581 52))
@@ -3154,7 +3154,7 @@ standard library package ISQMechanics {
         (range (start 598 50) (end 598 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 600 32) (end 600 43))
@@ -3244,7 +3244,7 @@ standard library package ISQMechanics {
         (range (start 604 46) (end 604 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 608 41) (end 608 60))
@@ -3274,7 +3274,7 @@ standard library package ISQMechanics {
         (range (start 625 66) (end 625 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 627 40) (end 627 51))
@@ -3364,7 +3364,7 @@ standard library package ISQMechanics {
         (range (start 631 46) (end 631 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 634 53) (end 634 76))
@@ -3388,7 +3388,7 @@ standard library package ISQMechanics {
         (range (start 651 82) (end 651 98))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 653 62) (end 653 81))
@@ -3412,7 +3412,7 @@ standard library package ISQMechanics {
         (range (start 656 22) (end 656 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 660 35) (end 660 54))
@@ -3442,7 +3442,7 @@ standard library package ISQMechanics {
         (range (start 677 54) (end 677 70))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 679 34) (end 679 45))
@@ -3538,7 +3538,7 @@ standard library package ISQMechanics {
         (range (start 687 46) (end 687 62))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 703 33) (end 703 52))
@@ -3568,7 +3568,7 @@ standard library package ISQMechanics {
         (range (start 720 50) (end 720 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 722 32) (end 722 43))
@@ -3658,7 +3658,7 @@ standard library package ISQMechanics {
         (range (start 726 46) (end 726 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 729 45) (end 729 64))
@@ -3694,7 +3694,7 @@ standard library package ISQMechanics {
         (range (start 747 55) (end 747 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 749 59) (end 749 85))
@@ -3718,7 +3718,7 @@ standard library package ISQMechanics {
         (range (start 752 22) (end 752 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 756 39) (end 756 58))
@@ -3748,7 +3748,7 @@ standard library package ISQMechanics {
         (range (start 773 62) (end 773 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 775 38) (end 775 49))
@@ -3838,7 +3838,7 @@ standard library package ISQMechanics {
         (range (start 779 46) (end 779 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 783 38) (end 783 57))
@@ -3868,7 +3868,7 @@ standard library package ISQMechanics {
         (range (start 800 60) (end 800 76))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 802 37) (end 802 48))
@@ -3958,7 +3958,7 @@ standard library package ISQMechanics {
         (range (start 806 46) (end 806 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 810 33) (end 810 52))
@@ -3988,13 +3988,13 @@ standard library package ISQMechanics {
         (range (start 827 50) (end 827 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 829 32) (end 829 48))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 832 45) (end 832 64))
@@ -4030,7 +4030,7 @@ standard library package ISQMechanics {
         (range (start 850 55) (end 850 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 852 59) (end 852 85))
@@ -4054,7 +4054,7 @@ standard library package ISQMechanics {
         (range (start 855 22) (end 855 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 859 47) (end 859 64))
@@ -4066,7 +4066,7 @@ standard library package ISQMechanics {
         (range (start 873 65) (end 873 81))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 876 38) (end 876 55))
@@ -4078,7 +4078,7 @@ standard library package ISQMechanics {
         (range (start 890 47) (end 890 63))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 893 47) (end 893 64))
@@ -4090,7 +4090,7 @@ standard library package ISQMechanics {
         (range (start 907 65) (end 907 81))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 910 40) (end 910 57))
@@ -4102,7 +4102,7 @@ standard library package ISQMechanics {
         (range (start 924 51) (end 924 67))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 927 46) (end 927 65))
@@ -4132,7 +4132,7 @@ standard library package ISQMechanics {
         (range (start 944 76) (end 944 92))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 946 45) (end 946 56))
@@ -4222,7 +4222,7 @@ standard library package ISQMechanics {
         (range (start 950 46) (end 950 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 958 44) (end 958 63))
@@ -4252,7 +4252,7 @@ standard library package ISQMechanics {
         (range (start 975 72) (end 975 88))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 977 43) (end 977 54))
@@ -4342,7 +4342,7 @@ standard library package ISQMechanics {
         (range (start 981 46) (end 981 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 989 47) (end 989 66))
@@ -4372,7 +4372,7 @@ standard library package ISQMechanics {
         (range (start 1006 78) (end 1006 94))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1008 46) (end 1008 57))
@@ -4462,7 +4462,7 @@ standard library package ISQMechanics {
         (range (start 1012 46) (end 1012 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1020 42) (end 1020 61))
@@ -4492,7 +4492,7 @@ standard library package ISQMechanics {
         (range (start 1037 68) (end 1037 84))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1039 41) (end 1039 52))
@@ -4582,7 +4582,7 @@ standard library package ISQMechanics {
         (range (start 1043 46) (end 1043 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1047 50) (end 1047 69))
@@ -4612,7 +4612,7 @@ standard library package ISQMechanics {
         (range (start 1064 84) (end 1064 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1066 49) (end 1066 60))
@@ -4654,7 +4654,7 @@ standard library package ISQMechanics {
         (range (start 1068 46) (end 1068 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1072 50) (end 1072 69))
@@ -4684,7 +4684,7 @@ standard library package ISQMechanics {
         (range (start 1089 84) (end 1089 100))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1091 49) (end 1091 60))
@@ -4726,7 +4726,7 @@ standard library package ISQMechanics {
         (range (start 1093 46) (end 1093 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1097 41) (end 1097 60))
@@ -4756,7 +4756,7 @@ standard library package ISQMechanics {
         (range (start 1114 66) (end 1114 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1116 40) (end 1116 51))
@@ -4798,7 +4798,7 @@ standard library package ISQMechanics {
         (range (start 1118 46) (end 1118 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1122 52) (end 1122 69))
@@ -4810,7 +4810,7 @@ standard library package ISQMechanics {
         (range (start 1136 75) (end 1136 91))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1143 48) (end 1143 65))
@@ -4822,7 +4822,7 @@ standard library package ISQMechanics {
         (range (start 1157 67) (end 1157 83))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1162 50) (end 1162 67))
@@ -4834,7 +4834,7 @@ standard library package ISQMechanics {
         (range (start 1176 71) (end 1176 87))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1179 42) (end 1179 59))
@@ -4846,7 +4846,7 @@ standard library package ISQMechanics {
         (range (start 1193 55) (end 1193 71))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1198 43) (end 1198 62))
@@ -4876,7 +4876,7 @@ standard library package ISQMechanics {
         (range (start 1215 70) (end 1215 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1217 42) (end 1217 53))
@@ -4966,7 +4966,7 @@ standard library package ISQMechanics {
         (range (start 1221 46) (end 1221 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1229 45) (end 1229 64))
@@ -4996,7 +4996,7 @@ standard library package ISQMechanics {
         (range (start 1246 74) (end 1246 90))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1248 44) (end 1248 55))
@@ -5062,7 +5062,7 @@ standard library package ISQMechanics {
         (range (start 1251 46) (end 1251 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1255 41) (end 1255 60))
@@ -5092,7 +5092,7 @@ standard library package ISQMechanics {
         (range (start 1272 66) (end 1272 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1274 40) (end 1274 51))
@@ -5158,7 +5158,7 @@ standard library package ISQMechanics {
         (range (start 1277 46) (end 1277 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1281 32) (end 1281 51))
@@ -5188,7 +5188,7 @@ standard library package ISQMechanics {
         (range (start 1298 48) (end 1298 64))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1300 31) (end 1300 42))
@@ -5332,7 +5332,7 @@ standard library package ISQMechanics {
         (range (start 1372 45) (end 1372 61))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1390 47) (end 1390 64))
@@ -5344,7 +5344,7 @@ standard library package ISQMechanics {
         (range (start 1404 65) (end 1404 81))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1407 35) (end 1407 54))
@@ -5374,7 +5374,7 @@ standard library package ISQMechanics {
         (range (start 1424 54) (end 1424 70))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1426 34) (end 1426 45))
@@ -5464,7 +5464,7 @@ standard library package ISQMechanics {
         (range (start 1430 46) (end 1430 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1433 47) (end 1433 70))
@@ -5488,7 +5488,7 @@ standard library package ISQMechanics {
         (range (start 1450 70) (end 1450 86))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1452 56) (end 1452 75))
@@ -5512,7 +5512,7 @@ standard library package ISQMechanics {
         (range (start 1455 22) (end 1455 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1459 39) (end 1459 58))
@@ -5542,7 +5542,7 @@ standard library package ISQMechanics {
         (range (start 1476 62) (end 1476 78))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1478 38) (end 1478 49))
@@ -5608,7 +5608,7 @@ standard library package ISQMechanics {
         (range (start 1481 46) (end 1481 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1485 41) (end 1485 60))
@@ -5638,7 +5638,7 @@ standard library package ISQMechanics {
         (range (start 1502 66) (end 1502 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1504 40) (end 1504 51))
@@ -5704,7 +5704,7 @@ standard library package ISQMechanics {
         (range (start 1507 46) (end 1507 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1511 41) (end 1511 60))
@@ -5734,7 +5734,7 @@ standard library package ISQMechanics {
         (range (start 1528 66) (end 1528 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1530 40) (end 1530 51))
@@ -5800,7 +5800,7 @@ standard library package ISQMechanics {
         (range (start 1533 46) (end 1533 66))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1537 41) (end 1537 60))
@@ -5830,7 +5830,7 @@ standard library package ISQMechanics {
         (range (start 1554 66) (end 1554 82))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 1556 40) (end 1556 51))

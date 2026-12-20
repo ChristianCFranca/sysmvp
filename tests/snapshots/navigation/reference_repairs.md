@@ -78,7 +78,7 @@ probe reference_repairs.md 25 40 repairs
         (range (start 12 18) (end 12 23))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 13 24) (end 13 29))

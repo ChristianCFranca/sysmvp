@@ -46,7 +46,7 @@ standard library package BooleanFunctions {
         (range (start 7 15) (end 7 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 9 28) (end 9 50))
@@ -64,7 +64,7 @@ standard library package BooleanFunctions {
         (range (start 9 80) (end 9 87))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 10 28) (end 10 50))
@@ -88,7 +88,7 @@ standard library package BooleanFunctions {
         (range (start 10 98) (end 10 105))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 26) (end 12 46))
@@ -112,7 +112,7 @@ standard library package BooleanFunctions {
         (range (start 12 94) (end 12 101))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 13 26) (end 13 46))
@@ -136,7 +136,7 @@ standard library package BooleanFunctions {
         (range (start 13 94) (end 13 101))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 27) (end 15 46))
@@ -160,7 +160,7 @@ standard library package BooleanFunctions {
         (range (start 15 100) (end 15 107))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 17 31) (end 17 54))

@@ -191,7 +191,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "unresolved_specializes_reference",
-        severity: "warning",
+        severity: "error",
         meaning: "A specializes target does not resolve to a known definition.",
         typical_fix: "Correct the specializes clause or add the base definition.",
         editor_quick_fixes: None,
@@ -607,6 +607,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         severity: "error",
         meaning: "A variable feature that is not constant subsets or redefines a constant feature, so it could change values the subsetted feature fixes (KerML validateSubsettingConstantConformance).",
         typical_fix: "Declare the subsetting feature constant as well, or subset a feature that is not constant.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "feature_chain_segment_not_feature",
+        severity: "error",
+        meaning: "A dotted feature chain such as `A.x` starts from (or passes through) a definition or package, but every segment of a feature chain is a chaining feature (KerML OwnedFeatureChain), so the chain does not resolve.",
+        typical_fix: "Chain from a feature (declare `part a : A;` and write `a.x`), or use a qualified name `A::x` when the definition's member itself is meant.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {

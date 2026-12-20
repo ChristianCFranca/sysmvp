@@ -382,7 +382,7 @@ standard library package Time {
         (range (start 23 38) (end 23 60))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 30 19) (end 30 32))
@@ -394,7 +394,7 @@ standard library package Time {
         (range (start 36 16) (end 36 27))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 39 20) (end 39 34))
@@ -412,7 +412,7 @@ standard library package Time {
         (range (start 48 30) (end 48 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 52 24) (end 52 42))
@@ -436,7 +436,7 @@ standard library package Time {
         (range (start 61 20) (end 61 33))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 64 31) (end 64 44))
@@ -466,7 +466,7 @@ standard library package Time {
         (range (start 74 16) (end 74 42))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 77 38) (end 77 57))
@@ -532,7 +532,7 @@ standard library package Time {
         (range (start 136 6) (end 136 10))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 169 42) (end 169 48))

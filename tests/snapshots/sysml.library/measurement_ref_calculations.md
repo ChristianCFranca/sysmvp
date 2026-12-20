@@ -78,7 +78,7 @@ standard library package MeasurementRefCalculations {
         (range (start 10 19) (end 10 57))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 13 29) (end 13 47))
@@ -102,7 +102,7 @@ standard library package MeasurementRefCalculations {
         (range (start 13 111) (end 13 126))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 14 29) (end 14 47))
@@ -126,7 +126,7 @@ standard library package MeasurementRefCalculations {
         (range (start 14 111) (end 14 126))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 15 30) (end 15 49))
@@ -150,7 +150,7 @@ standard library package MeasurementRefCalculations {
         (range (start 15 102) (end 15 117))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 29) (end 16 47))
@@ -174,7 +174,7 @@ standard library package MeasurementRefCalculations {
         (range (start 16 100) (end 16 115))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 19 44) (end 19 62))
@@ -198,7 +198,7 @@ standard library package MeasurementRefCalculations {
         (range (start 19 126) (end 19 141))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 44) (end 20 62))
@@ -222,7 +222,7 @@ standard library package MeasurementRefCalculations {
         (range (start 20 126) (end 20 141))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 22 34) (end 22 57))

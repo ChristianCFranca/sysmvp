@@ -222,19 +222,19 @@ standard library package Flows {
         (range (start 19 19) (end 19 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 21 39) (end 21 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 21 47) (end 21 51))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 37 48) (end 37 56))
@@ -324,7 +324,7 @@ standard library package Flows {
         (range (start 70 45) (end 70 49))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 73 39) (end 73 51))
@@ -366,7 +366,7 @@ standard library package Flows {
         (range (start 82 63) (end 82 83))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 85 46) (end 85 64))

@@ -714,7 +714,7 @@ standard library package Actions {
         (range (start 30 16) (end 30 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 32 31) (end 32 42))
@@ -774,7 +774,7 @@ standard library package Actions {
         (range (start 179 52) (end 179 64))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 186 34) (end 186 49))
@@ -822,7 +822,7 @@ standard library package Actions {
         (range (start 199 69) (end 199 85))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 206 43) (end 206 60))
@@ -922,19 +922,19 @@ standard library package Actions {
         (range (start 254 31) (end 254 38))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 288 42) (end 288 58))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 298 45) (end 298 64))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 330 49) (end 330 70))
@@ -1000,13 +1000,13 @@ standard library package Actions {
         (range (start 349 28) (end 349 57))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 352 58) (end 352 87))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 371 32) (end 371 55))
@@ -1042,19 +1042,19 @@ standard library package Actions {
         (range (start 389 50) (end 389 60))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 398 36) (end 398 53))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 409 46) (end 409 67))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 451 43) (end 451 58))

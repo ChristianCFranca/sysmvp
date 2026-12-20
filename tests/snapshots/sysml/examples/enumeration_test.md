@@ -72,7 +72,7 @@ package EnumerationTest {
         (range (start 3 18) (end 3 39))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 39 23) (end 39 41))

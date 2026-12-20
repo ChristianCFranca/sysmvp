@@ -622,7 +622,7 @@ standard library package MeasurementReferences {
         (range (start 19 16) (end 19 44))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 21 45) (end 21 50))
@@ -808,7 +808,7 @@ standard library package MeasurementReferences {
         (range (start 190 26) (end 190 33))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 193 72) (end 193 76))
@@ -820,7 +820,7 @@ standard library package MeasurementReferences {
         (range (start 205 16) (end 205 24))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 208 73) (end 208 78))
@@ -1048,7 +1048,7 @@ standard library package MeasurementReferences {
         (range (start 468 24) (end 468 30))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 479 36) (end 479 55))

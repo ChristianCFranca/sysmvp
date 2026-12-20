@@ -204,7 +204,7 @@ standard library package Clocks {
         (range (start 11 16) (end 11 40))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 13 48) (end 13 52))

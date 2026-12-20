@@ -903,6 +903,44 @@ impl<D> SemanticModel<D> {
                     Some(target),
                 )?);
             }
+            // KerML 8.2.4.3.2 `OwnedFeatureChain`: every segment of a dotted chain is a
+            // chainingFeature, which is a Feature. `subsets A.x` with `A` a definition names
+            // no Feature to chain from, so the chain does not resolve (the Pilot reports
+            // "Couldn't resolve reference to Feature 'A'"), even though name lookup reaches `x`
+            // through `A`'s namespace. Expression operands (`A.x` inside a value) are judged by
+            // the expression rules instead.
+            if reference.flags.dotted
+                && reference.kind != ReferenceKind::MemberAccessOperand
+                && reference.chaining_feature_ends.len() > 1
+            {
+                if let Some(path) = self.resolution.member_access_paths.get(&index) {
+                    let non_feature = reference.chaining_feature_ends.iter().find_map(|end| {
+                        match path.get(*end as usize) {
+                            Some(ResolutionStatus::Resolved(segment))
+                                if !self.is_feature(*segment) =>
+                            {
+                                Some(*segment)
+                            }
+                            Some(
+                                ResolutionStatus::Resolved(_)
+                                | ResolutionStatus::Unresolved
+                                | ResolutionStatus::Ambiguous(_)
+                                | ResolutionStatus::Unsupported
+                                | ResolutionStatus::NonConverged,
+                            )
+                            | None => None,
+                        }
+                    });
+                    if let Some(segment) = non_feature {
+                        diagnostics.push(self.reference_diagnostic(
+                            reference,
+                            DiagnosticCode::FeatureChainSegmentNotFeature,
+                            DiagnosticSeverity::Error,
+                            Some(segment),
+                        )?);
+                    }
+                }
+            }
             // A dotted target (`subsets a.b`) subsets the implicit feature chain, whose featuring
             // types are its first chaining feature's; the settled target is only the chain's last
             // feature, so it is not the subsetted feature this rule compares.

@@ -55,7 +55,7 @@ library package 'Semantic Metadata Example' {
         (range (start 2 16) (end 2 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 4 27) (end 4 43))
@@ -79,7 +79,7 @@ library package 'Semantic Metadata Example' {
         (range (start 5 33) (end 5 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 8 23) (end 8 39))
@@ -103,7 +103,7 @@ library package 'Semantic Metadata Example' {
         (range (start 9 29) (end 9 41))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 12 25) (end 12 41))
@@ -127,7 +127,7 @@ library package 'Semantic Metadata Example' {
         (range (start 13 31) (end 13 43))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 16 27) (end 16 43))
@@ -151,7 +151,7 @@ library package 'Semantic Metadata Example' {
         (range (start 17 33) (end 17 45))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "unresolved_specializes_reference")
         (source "semantic")
         (range (start 20 26) (end 20 42))
