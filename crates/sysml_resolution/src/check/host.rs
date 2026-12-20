@@ -250,6 +250,7 @@ impl<D> SemanticModel<D> {
         self.collect_view_structure(document, declared, diagnostics)?;
         self.collect_declaration_rules(document, declared, diagnostics)?;
         self.collect_redefinition_rules(declared, diagnostics)?;
+        self.collect_connector_prose_rules(declared, diagnostics)?;
         self.collect_inherited_value_rules(document, diagnostics)?;
         self.collect_analysis_status(declared, diagnostics)?;
         Ok(())

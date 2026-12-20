@@ -785,7 +785,10 @@ impl<D> SemanticModel<D> {
         Ok(types)
     }
 
-    fn metaclass(&self, declaration: DeclarationId) -> Result<ElementKind, ResolutionError> {
+    pub(crate) fn metaclass(
+        &self,
+        declaration: DeclarationId,
+    ) -> Result<ElementKind, ResolutionError> {
         self.storage
             .declaration(declaration)
             .map(|record| element_kind(record.kind))

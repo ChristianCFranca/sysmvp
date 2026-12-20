@@ -3,6 +3,7 @@
 pub(crate) mod access;
 pub(crate) mod conformance;
 pub(crate) mod connection_ends;
+pub(crate) mod connector_rules;
 pub(crate) mod control_nodes;
 pub(crate) mod ends;
 pub(crate) mod expression;

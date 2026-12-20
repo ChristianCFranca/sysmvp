@@ -121,30 +121,6 @@ owner = "spec42-semantic"
 summary = "validateMultiplicityRangeBoundResultTypes (KerML 8.3.4.11.2) needs a bound's model-level value, and a bound is only a literal or a feature reference (MultiplicityExpressionMember), so a negative bound can only arrive through a feature whose value is negative (`feature n : Integer = -1; classifier C[n];`); the Pilot reports that bound, but bound evaluation does not yet follow a feature reference to its value, so multiplicity_bound_invalid is not reported for it"
 
 [[issue]]
-id = "spec-rule-a1-014"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping A1-014 (kerml-1.0:7.4.6.1:statement-a1-014): the violation is not reported. Rule: A binding may not connect a feature typed by data types with one typed by classes."
-
-[[issue]]
-id = "spec-rule-a1-019"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping A1-019 (kerml-1.0:7.4.6.2:statement-a1-019): the violation is not reported. Rule: Named ends in `connect` must follow the order the association declares them."
-
-[[issue]]
-id = "spec-rule-a3-008"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping A3-008 (sysml-2.0:7.16.1:statement-a3-008): the violation is not reported. Rule: The usages a flow connects (its ends, what precedes the last dot) must be occurrences."
-
-[[issue]]
-id = "spec-rule-b1-034"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping B1-034 (sysml-2.0:7.21.4:statement-b1-034): the violation is not reported. Rule: `satisfy r;` without `by` is allowed only inside a definition or usage; at package level it is an error."
-
-[[issue]]
 id = "spec-rule-b1-041"
 kind = "parser_gap"
 owner = "sysml-v2-parser"

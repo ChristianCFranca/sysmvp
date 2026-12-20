@@ -791,6 +791,18 @@ semantic_diagnostic_codes! {
     /// A binding connector binds two features with unrelated types.
     BindingConnectorIncompatible => "binding_connector_incompatible",
         "This binding connector binds two features with unrelated types.";
+    /// KerML 7.4.6.1: a feature typed by data types is bound only to one typed by data types.
+    BindingDataTypeToClass => "binding_data_type_to_class",
+        "This binding binds a feature typed by data types to one typed by classes.";
+    /// KerML 7.4.6.2: end names in `connect` follow the order of the definition's ends.
+    ConnectEndNameOutOfOrder => "connect_end_name_out_of_order",
+        "This connector end name does not match the definition's end at the same position.";
+    /// SysML 7.16.1: the usages a flow connects are occurrences.
+    FlowEndNotOccurrence => "flow_end_not_occurrence",
+        "This flow end is not an occurrence.";
+    /// SysML 7.21.4: only a satisfy nested in a definition or usage may omit `by`.
+    SatisfyWithoutSubjectOutsideType => "satisfy_without_subject_outside_type",
+        "A satisfy without `by` must be nested in a definition or usage.";
 
     // --- Behavior conformance -----------------------------------------------------------------
     /// A `perform` names something that is not an action.
