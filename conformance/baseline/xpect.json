@@ -12,10 +12,12 @@
    "unsupported_view_definition_member": 2
   },
   "OWN": {
-   "control_node_body_parameter": 3,
    "package_shadows_library": 1
   },
-  "SEV": {}
+  "SEV": {},
+  "SPEC": {
+   "control_node_body_not_annotation": 3
+  }
  },
  "divergences": [
   {
@@ -75,27 +77,29 @@
    "kind": "OWN",
    "line": 40,
    "message": "This package has the name of a standard library package and hides it."
-  },
+  }
+ ],
+ "spec_findings": [
   {
-   "code": "control_node_body_parameter",
+   "code": "control_node_body_not_annotation",
    "file": "simpletests/ControlNodeTest.sysml.xt",
-   "kind": "OWN",
+   "kind": "SPEC",
    "line": 55,
-   "message": "SysML 7.17.3 allows only annotations in a control node body; the OMG ControlNodeTest example declares parameters here, so this is reported as a warning."
+   "message": "A control node's body may contain only comments, documentation and metadata."
   },
   {
-   "code": "control_node_body_parameter",
+   "code": "control_node_body_not_annotation",
    "file": "simpletests/ControlNodeTest.sysml.xt",
-   "kind": "OWN",
+   "kind": "SPEC",
    "line": 56,
-   "message": "SysML 7.17.3 allows only annotations in a control node body; the OMG ControlNodeTest example declares parameters here, so this is reported as a warning."
+   "message": "A control node's body may contain only comments, documentation and metadata."
   },
   {
-   "code": "control_node_body_parameter",
+   "code": "control_node_body_not_annotation",
    "file": "simpletests/ControlNodeTest.sysml.xt",
-   "kind": "OWN",
+   "kind": "SPEC",
    "line": 57,
-   "message": "SysML 7.17.3 allows only annotations in a control node body; the OMG ControlNodeTest example declares parameters here, so this is reported as a warning."
+   "message": "A control node's body may contain only comments, documentation and metadata."
   }
  ],
  "suite": "xpect",
@@ -103,12 +107,13 @@
   "FN": 3,
   "FP_ERROR": 0,
   "FP_WARNING": 4,
-  "OWN": 4,
+  "OWN": 1,
   "SEV": 0,
+  "SPEC": 3,
   "caught": 251,
   "caught_as_error": 251,
   "files": 128,
-  "fp_error_files": 1,
+  "fp_error_files": 2,
   "pilot_error_files": 45,
   "pilot_errors": 254,
   "silent_files": 0

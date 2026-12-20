@@ -849,10 +849,6 @@ semantic_diagnostic_codes! {
     /// SysML 7.17.3: a control node's body may contain only annotating elements.
     ControlNodeBodyNotAnnotation => "control_node_body_not_annotation",
         "A control node's body may contain only comments, documentation and metadata.";
-    /// SysML 7.17.3 permits only annotations in a control node body, but the OMG's own
-    /// `ControlNodeTest` declares parameters there; reported as a warning naming that conflict.
-    ControlNodeBodyParameter => "control_node_body_parameter",
-        "SysML 7.17.3 allows only annotations in a control node body; the OMG ControlNodeTest example declares parameters here, so this is reported as a warning.";
     /// SysML 7.17.5: a succession end is an occurrence, so it cannot be an attribute.
     SuccessionEndpointNotOccurrence => "succession_endpoint_not_occurrence",
         "A succession can only order occurrences; an attribute is not an occurrence.";

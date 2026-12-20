@@ -47,20 +47,20 @@ action def ControlNodeTest {
   (document "memory://snapshot/control_node_test.md"
     (diagnostics
       (diagnostic
-        (severity warning)
-        (code "control_node_body_parameter")
+        (severity error)
+        (code "control_node_body_not_annotation")
         (source "semantic")
         (range (start 13 5) (end 13 10))
       )
       (diagnostic
-        (severity warning)
-        (code "control_node_body_parameter")
+        (severity error)
+        (code "control_node_body_not_annotation")
         (source "semantic")
         (range (start 14 5) (end 14 12))
       )
       (diagnostic
-        (severity warning)
-        (code "control_node_body_parameter")
+        (severity error)
+        (code "control_node_body_not_annotation")
         (source "semantic")
         (range (start 15 5) (end 15 12))
       )

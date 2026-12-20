@@ -1268,16 +1268,9 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
-        code: "control_node_body_parameter",
-        severity: "warning",
-        meaning: "A control node body declares an `in`/`out` parameter. SysML 7.17.3 allows only annotations there, but the OMG's own ControlNodeTest example declares parameters in a fork body, so the spec contradicts itself and this is a warning.",
-        typical_fix: "Pass the item through the actions around the control node instead, or keep the parameter knowing other tools may reject it.",
-        editor_quick_fixes: None,
-    },
-    DiagnosticCatalogEntry {
         code: "control_node_body_not_annotation",
         severity: "error",
-        meaning: "A decision, merge, fork or join node's body declares something other than a comment, documentation, metadata or a parameter (SysML 7.17.3).",
+        meaning: "A decision, merge, fork or join node's body declares something other than a comment, documentation or metadata, including a parameter (SysML 7.17.3).",
         typical_fix: "Move the declaration out of the control node's body; a control node has no behavior of its own.",
         editor_quick_fixes: None,
     },

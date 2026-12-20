@@ -28,6 +28,12 @@ A FP_WARNING whose code is a documented Spec42 rule in ``own_rules.json`` is rep
 instead: a finding the pilot does not look for, kept on purpose. OWN findings are listed and
 counted, and kept in the baseline, but they are not divergences. An error is never OWN.
 
+A FP_ERROR listed occurrence by occurrence in ``spec_rules.json`` is reported as SPEC instead: a
+corpus model that violates a specification rule the pilot does not check, reviewed by hand against
+``docs/spec-interpretations.md``. The specification is the reference; the pilot is the second
+opinion. SPEC findings are kept in the baseline like OWN, and a listed occurrence that no longer
+appears fails ``compare`` so the list cannot go stale.
+
 Only the Python standard library is used.
 """
 from __future__ import annotations
@@ -52,6 +58,7 @@ SOURCES = json.loads((HERE / "sources.json").read_text(encoding="utf-8"))
 DEFAULT_CACHE = REPO / ".cache" / "conformance"
 KINDS = ("FN", "SEV", "FP_ERROR", "FP_WARNING")
 OWN = "OWN"
+SPEC = "SPEC"
 
 
 def load_own_rules() -> dict[str, dict]:
@@ -68,6 +75,29 @@ def load_own_rules() -> dict[str, dict]:
             raise SystemExit(f"own_rules.json: duplicate code {rule['code']}")
         rules[rule["code"]] = rule
     return rules
+
+
+def load_spec_rules() -> dict[tuple, dict]:
+    """Reviewed corpus violations of specification rules, by (suite, file, line, code)."""
+    data = json.loads((HERE / "spec_rules.json").read_text(encoding="utf-8"))
+    occurrences = {}
+    for rule in data["rules"]:
+        missing = [f for f in ("code", "rule_id", "basis", "fixture", "occurrences") if not rule.get(f)]
+        if missing:
+            raise SystemExit(f"spec_rules.json: entry {rule.get('code')!r} lacks {missing}")
+        if not (REPO / rule["fixture"]).is_file():
+            raise SystemExit(f"spec_rules.json: fixture {rule['fixture']} for {rule['code']} does not exist")
+        for occurrence in rule["occurrences"]:
+            gaps = [f for f in ("suite", "file", "line", "review") if not occurrence.get(f)]
+            if gaps:
+                raise SystemExit(f"spec_rules.json: an occurrence of {rule['code']} lacks {gaps}")
+            k = (occurrence["suite"], occurrence["file"], occurrence["line"], rule["code"])
+            if k in occurrences:
+                raise SystemExit(f"spec_rules.json: duplicate occurrence {k}")
+            occurrences[k] = rule
+    return occurrences
+
+
 SEVERITY = {1: "error", 2: "warning", 3: "info", 4: "hint"}
 
 
@@ -412,8 +442,10 @@ def compare_suite(suite: dict, oracle: dict, s42: dict, tol: int) -> dict:
         by_file_s[d["file"]].append(d)
 
     own_rules = load_own_rules()
+    spec_rules = load_spec_rules()
     div = []
     own = []
+    spec = []
     m = collections.Counter()
     exercises = []
     for f in oracle["files"]:
@@ -442,6 +474,9 @@ def compare_suite(suite: dict, oracle: dict, s42: dict, tol: int) -> dict:
                 div.append(dict(kind="SEV", file=f, line=x["line"], code=x["code"], message=x["message"]))
         for y in s:
             if not any(abs(y["line"] - ln) <= tol for ln in plines):
+                if y["severity"] == "error" and (suite["name"], f, y["line"], y["code"]) in spec_rules:
+                    spec.append(dict(kind=SPEC, file=f, line=y["line"], code=y["code"], message=y["message"]))
+                    continue
                 if y["severity"] == "error":
                     kind = "FP_ERROR"
                 elif y["code"] in own_rules:
@@ -456,18 +491,27 @@ def compare_suite(suite: dict, oracle: dict, s42: dict, tol: int) -> dict:
     for d in div:
         m[d["kind"]] += 1
     m[OWN] = len(own)
+    m[SPEC] = len(spec)
+    seen = {(suite["name"], d["file"], d["line"], d["code"]) for d in spec}
+    stale = sorted(k for k in spec_rules if k[0] == suite["name"] and k not in seen)
+    if stale:
+        raise SystemExit("spec_rules.json lists occurrences that are no longer reported as errors "
+                         "the pilot does not report; review and remove them: "
+                         + "; ".join(f"{k[1]}:{k[2]} {k[3]}" for k in stale))
     order = lambda d: (d["kind"], d["file"], d["line"], d["code"], d["message"])  # noqa: E731
     div.sort(key=order)
     own.sort(key=order)
+    spec.sort(key=order)
     summary = {k: m.get(k, 0) for k in ("files", "pilot_errors", "pilot_error_files", "caught", "caught_as_error",
-                                       "silent_files", "fp_error_files", *KINDS, OWN)}
+                                       "silent_files", "fp_error_files", *KINDS, OWN, SPEC)}
     if suite.get("exercise_marker"):
         summary["exercises"] = len(exercises)
         summary["exercises_caught"] = sum(e["caught"] for e in exercises)
     by_cat = {k: dict(collections.Counter(d["code"] for d in div if d["kind"] == k).most_common()) for k in KINDS}
     by_cat[OWN] = dict(collections.Counter(d["code"] for d in own).most_common())
+    by_cat[SPEC] = dict(collections.Counter(d["code"] for d in spec).most_common())
     return {"suite": suite["name"], "title": suite["title"], "summary": summary, "by_category": by_cat,
-            "divergences": div, "own_findings": own}
+            "divergences": div, "own_findings": own, "spec_findings": spec}
 
 
 def cmd_compare(args) -> None:
@@ -490,17 +534,17 @@ def cmd_compare(args) -> None:
 
 def render_markdown(report: dict, regressions: dict | None = None) -> str:
     lines = ["# Conformance report (Spec42 vs pilot)", "",
-             "| Suite | Files | Pilot errors | Caught (as error) | FN | SEV | FP error | FP warning | Own rules | Silent files | Exercises |",
-             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+             "| Suite | Files | Pilot errors | Caught (as error) | FN | SEV | FP error | FP warning | Own rules | Spec rules | Silent files | Exercises |",
+             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for name, r in report["suites"].items():
         s = r["summary"]
         ex = f"{s['exercises_caught']}/{s['exercises']}" if "exercises" in s else ""
         lines.append(f"| {name} | {s['files']} | {s['pilot_errors']} | {s['caught']} ({s['caught_as_error']}) | "
-                     f"{s['FN']} | {s['SEV']} | {s['FP_ERROR']} | {s['FP_WARNING']} | {s.get(OWN, 0)} | "
+                     f"{s['FN']} | {s['SEV']} | {s['FP_ERROR']} | {s['FP_WARNING']} | {s.get(OWN, 0)} | {s.get(SPEC, 0)} | "
                      f"{s['silent_files']} | {ex} |")
     for name, r in report["suites"].items():
         lines += ["", f"## {name}: {r['title']}"]
-        for kind in (*KINDS, OWN):
+        for kind in (*KINDS, OWN, SPEC):
             cats = r["by_category"].get(kind, {})
             if cats:
                 lines.append(f"- **{kind}**: " + ", ".join(f"{c or '(no code)'} {n}" for c, n in cats.items()))
@@ -557,7 +601,8 @@ def cmd_baseline(args) -> None:
             continue
         write_json(baseline_path(suite), {"suite": name, "summary": r["summary"], "by_category": r["by_category"],
                                           "divergences": r["divergences"],
-                                          "own_findings": r.get("own_findings", [])})
+                                          "own_findings": r.get("own_findings", []),
+                                          "spec_findings": r.get("spec_findings", [])})
         log(f"baseline {name}: {len(r['divergences'])} divergences -> {baseline_path(suite)}")
 
 
@@ -579,6 +624,11 @@ def cmd_check(args) -> None:
             print(f"{name}: own-rule findings +{len(own_added)} -{len(own_removed)} (not divergences; "
                   "review them and run `baseline`)")
             print("\n".join(fmt(d) for d in own_added))
+        spec_added, spec_removed = multiset_delta(base_data.get("spec_findings", []), r.get("spec_findings", []))
+        if spec_added or spec_removed:
+            print(f"{name}: spec-rule findings +{len(spec_added)} -{len(spec_removed)} (reviewed in "
+                  "spec_rules.json, not divergences; run `baseline`)")
+            print("\n".join(fmt(d) for d in spec_added))
         if added:
             failed = True
             print(f"::error::{name}: {len(added)} new divergence(s) not in the baseline")
