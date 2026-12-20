@@ -81,6 +81,28 @@ as the pilot's error (±1), at the severity shown.
   than the pilot (name shadowing, redefinition direction), so not all of these are mistakes.
 - Valid files: the OMG corpus (255), the pilot's Xpect files without errors (83) and 84 private models.
 
+### Blind battery
+
+A separate task wrote 126 pairs of SysML v2 files (one rule violation and a valid twin each)
+straight from the specification and the OMG introduction slides, without reading SysMVP's code or
+running any tool. The pilot confirms 113 of them. A pair counts when the tool reports an error on
+the violation and no error on the twin.
+
+| Tool | Pairs right (of 113) |
+| --- | ---: |
+| **SysMVP** (main 81b49c2) | **96** |
+| Sysmantic 0.6.0 | **96** |
+| Syside Editor 0.11.3 | 90 |
+| Aliot SysML v2 0.60.1 | 74 |
+| SysML v2.0 Language Support (LSP 0.51.0) | 20 |
+| Spec42 0.65.1 | 19 |
+
+SysMVP was measured before the fixes this battery prompted. With them (#32, #34) it gets 113 of
+113, a number that is no longer blind. In the blind measurement, SysMVP leads on rules from the
+normative text (26 of 27) and trails Sysmantic and Syside on the specification's OCL constraints
+(51 of 66, against 61 and 62). Method, the rules SysMVP still misses
+and a third, spec-written battery: [docs/testing/TOOL-COMPARISON.md](docs/testing/TOOL-COMPARISON.md).
+
 ## Views
 
 Declare a view in the model and SysMVP draws it with the SysML v2 graphical notation, in a
