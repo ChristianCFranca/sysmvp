@@ -844,6 +844,12 @@ semantic_diagnostic_codes! {
     /// `validateAttributeUsageFeatures`: an attribute's features are not composite.
     AttributeFeatureComposite => "attribute_feature_composite",
         "An attribute cannot own a part, item or occurrence: its features must be referential (declare it `ref`).";
+    /// KerML 7.4.4: if any type of a feature is a structure, all of them are.
+    FeatureTypesMixStructure => "feature_types_mix_structure",
+        "If any type of a feature is a structure (an item, part or port definition), all of its types must be structures.";
+    /// SysML 7.26.3: the subject of a viewpoint is a view.
+    ViewpointSubjectNotView => "viewpoint_subject_not_view",
+        "The subject of a viewpoint should be typed by view definitions.";
     /// KerML 8.3.2.3.4: a comment's locale is a POSIX locale.
     CommentLocaleNotPosix => "comment_locale_not_posix",
         "A comment or documentation locale must be a POSIX locale such as \"en_US\".";

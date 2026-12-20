@@ -298,12 +298,35 @@ pub(crate) fn usage_type_rule(kind: ElementKind) -> Option<UsageTypeRule> {
             "one metadata definition",
         );
     }
+    // SysML 7.11.2: "a part usage must only be defined by item definitions (including part
+    // definitions) or KerML structures", and 7.10.2 says the same of an item usage. The abstract
+    // syntax only filters (`itemDefinition = occurrenceDefinition->selectByKind(Structure)`),
+    // so the prose is the rule. A part needs no explicit part definition: its implied `Part`
+    // supplies one (7.11.2 note), so `part p : Itm;` is valid.
+    if is(K::PartUsage) {
+        return rule(
+            K::PartUsage,
+            K::Structure,
+            All,
+            "A part",
+            "item or part definitions",
+        );
+    }
+    if is(K::ItemUsage) {
+        return rule(
+            K::ItemUsage,
+            K::Structure,
+            All,
+            "An item",
+            "item definitions",
+        );
+    }
     if is(K::OccurrenceUsage) {
         return rule(
             K::OccurrenceUsage,
             K::Class,
             All,
-            "An occurrence, item or part",
+            "An occurrence",
             "occurrence definitions",
         );
     }
@@ -477,6 +500,96 @@ impl<D> SemanticModel<D> {
         Ok(None)
     }
 
+    /// KerML 7.4.4: "If any of the types of a feature are structures, then all of them must
+    /// be." The structures and the other types the feature authors, when it authors both. Only
+    /// authored types are judged, as in [`Self::usage_type_violation`]; a feature typed by
+    /// another feature is the typing reference's error.
+    fn mixed_structure_types(
+        &self,
+        declaration: DeclarationId,
+    ) -> Result<Option<(Vec<DeclarationId>, Vec<DeclarationId>)>, ResolutionError> {
+        if !self.metaclass(declaration)?.conforms_to(ElementKind::Feature) {
+            return Ok(None);
+        }
+        let authored = self.authored_types(declaration)?;
+        if authored.len() < 2 {
+            return Ok(None);
+        }
+        let mut structures = Vec::new();
+        let mut others = Vec::new();
+        for target in authored {
+            let kind = self.metaclass(target)?;
+            if !kind.conforms_to(ElementKind::Classifier) {
+                return Ok(None);
+            }
+            let bucket = if kind.conforms_to(ElementKind::Structure) {
+                &mut structures
+            } else {
+                &mut others
+            };
+            if !bucket.contains(&target) {
+                bucket.push(target);
+            }
+        }
+        if structures.is_empty() || others.is_empty() {
+            return Ok(None);
+        }
+        Ok(Some((structures, others)))
+    }
+
+    /// SysML 7.26.3: "The subject of a viewpoint definition or usage must be a view." The subject
+    /// redefines `ViewpointCheck::subj : View`, so it is a view by construction; a type of its own
+    /// that is not a view definition makes it a view of that type as well, which is valid but
+    /// almost always a modeling mistake. Reported as a warning on the subject.
+    fn collect_viewpoint_subject_types(
+        &self,
+        declaration: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        let kind = self.metaclass(declaration)?;
+        if !(kind.conforms_to(ElementKind::ViewpointDefinition)
+            || kind.conforms_to(ElementKind::ViewpointUsage))
+        {
+            return Ok(());
+        }
+        let Some(subject) = self.child_declarations(declaration).iter().copied().find(|member| {
+            self.effective_membership_role(*member) == Some(crate::MembershipRole::Subject)
+        }) else {
+            return Ok(());
+        };
+        let mut wrong = Vec::new();
+        for target in self.authored_types(subject)? {
+            let target_kind = self.metaclass(target)?;
+            if target_kind.conforms_to(ElementKind::Classifier)
+                && !target_kind.conforms_to(ElementKind::ViewDefinition)
+                && !wrong.contains(&target)
+            {
+                wrong.push(target);
+            }
+        }
+        if wrong.is_empty() {
+            return Ok(());
+        }
+        let mut diagnostic = self.declaration_message_diagnostic(
+            subject,
+            DiagnosticCode::ViewpointSubjectNotView,
+            DiagnosticSeverity::Warning,
+            Some(format!(
+                "The subject of a viewpoint must be a view, but {} {} not a view definition; the \
+                 subject is still a view through the viewpoint's base `ViewpointCheck`.",
+                self.quoted_names(&wrong),
+                if wrong.len() == 1 { "is" } else { "are" },
+            )),
+        )?;
+        diagnostic.related = wrong
+            .iter()
+            .map(|target| self.related_declaration(*target, RELATED_DECLARED))
+            .collect::<Result<Vec<_>, _>>()?
+            .into_boxed_slice();
+        diagnostics.push(diagnostic);
+        Ok(())
+    }
+
     /// Reports every usage in `declared` whose types break its metaclass rule.
     pub(crate) fn collect_usage_types(
         &self,
@@ -484,7 +597,30 @@ impl<D> SemanticModel<D> {
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
         for declaration in declared.iter().copied() {
+            self.collect_viewpoint_subject_types(declaration, diagnostics)?;
             let Some(violation) = self.usage_type_violation(declaration)? else {
+                if let Some((structures, others)) = self.mixed_structure_types(declaration)? {
+                    let mut diagnostic = self.declaration_message_diagnostic(
+                        declaration,
+                        DiagnosticCode::FeatureTypesMixStructure,
+                        DiagnosticSeverity::Error,
+                        Some(format!(
+                            "If any type of a feature is a structure, all must be: {} {} but {} \
+                             {} not.",
+                            self.quoted_names(&structures),
+                            if structures.len() == 1 { "is a structure" } else { "are structures" },
+                            self.quoted_names(&others),
+                            if others.len() == 1 { "is" } else { "are" },
+                        )),
+                    )?;
+                    diagnostic.related = structures
+                        .iter()
+                        .chain(others.iter())
+                        .map(|target| self.related_declaration(*target, RELATED_DECLARED))
+                        .collect::<Result<Vec<_>, _>>()?
+                        .into_boxed_slice();
+                    diagnostics.push(diagnostic);
+                }
                 continue;
             };
             let (message, related) = match violation {

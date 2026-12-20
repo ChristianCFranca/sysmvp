@@ -241,12 +241,6 @@ owner = "spec42-diagnostics"
 summary = "Mapping S3-066 (sysml-2.0:7.11.2:statement-s3-066): the violation is not reported. Rule: A part usage may only be defined by item/part definitions (or structures), not by a plain occurrence def."
 
 [[issue]]
-id = "spec-rule-s3-067"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S3-067 (sysml-2.0:8.3.11.3:statement-s3-067): the violation is not reported. Rule: At least one definition of a part usage must be a part definition."
-
-[[issue]]
 id = "spec-rule-s4-071"
 kind = "diagnostic_not_implemented"
 owner = "spec42-diagnostics"

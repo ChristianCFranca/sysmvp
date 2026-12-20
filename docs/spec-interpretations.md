@@ -9,7 +9,7 @@ implements a rule, its fixture is `BLOCKED` by a typed issue in
 SysMVP is checked against the specification: SysML 2.0 (formal/26-03-02) and KerML 1.0
 (formal/26-03-01), the versions pinned in [`specifications/`](../specifications/README.md). A
 reading of both documents found 856 normative rules: OCL constraints, "must"/"shall" sentences and
-grammar restrictions. 367 of them have a conforming and a violating model in the snapshot corpus;
+grammar restrictions. 366 of them have a conforming and a violating model in the snapshot corpus;
 the rest explain, permit, or are implicit relationships the tool completes. Rules stated outside
 OCL are registered in
 [`specifications/normative_statements.toml`](../specifications/normative_statements.toml) with
@@ -53,9 +53,9 @@ fails the comparison, so the list cannot go stale.
 
 | Decision | Rules | SysMVP before: nothing | SysMVP before: warning |
 |---|---:|---:|---:|
-| Error | 55 | 40 | 15 |
-| Warning | 1 | 0 | 1 |
-| Not checked | 5 | 5 | 0 |
+| Error | 53 | 38 | 15 |
+| Warning | 2 | 1 | 1 |
+| Not checked | 6 | 6 | 0 |
 
 ## Names and lexical rules
 
@@ -94,9 +94,9 @@ fails the comparison, so the list cannot go stale.
 |---|---|---|---|---|---|---|
 | [S3-062](../tests/snapshots/validation/spec_rules/s3_062.md) | An item usage may only be defined by item definitions (or KerML structures), not by a plain occurrence def. | `occurrence def Occ; item i : Occ;` | SysML 2.0 7.10.2, p. 57: "An item usage must only be defined by item definitions (of any kind) or KerML structures" | **error** | nothing | "must only be defined by item definitions" is explicit. |
 | [S3-066](../tests/snapshots/validation/spec_rules/s3_066.md) | A part usage may only be defined by item/part definitions (or structures), not by a plain occurrence def. | `occurrence def Occ; part p : Occ;` | SysML 2.0 7.11.2, p. 60: "a part usage must only be defined by item definitions (including part definitions) or KerML structures" | **error** | nothing | Same rule for part usages. |
-| [S3-067](../tests/snapshots/validation/spec_rules/s3_067.md) | At least one definition of a part usage must be a part definition. | `item def Itm; part p : Itm;` | SysML 2.0 8.3.11.3, p. 290: "At least one of the itemDefinitions of the PartUsage must be a PartDefinition." | **error** | nothing | The OCL requires at least one part def among the types. 7.11.2 lets item defs type a part as additional types (`part bateria : Bateria, MaterialPerigoso;`, accepted by the pilot), so the two clauses agree. A part typed only by item defs has no modeling use; the OMG corpus has one case, in a syntax test (`examples/Simple Tests/IndividualTest.sysml:12`). |
+| S3-067 | At least one definition of a part usage must be a part definition. | `item def Itm; part p : Itm;` | SysML 2.0 8.3.11.3, p. 290: "At least one of the itemDefinitions of the PartUsage must be a PartDefinition." | not checked | nothing | The OCL (`partDefinition->notEmpty()`) is always satisfied: every part usage subsets `Parts::parts`, so `Part` is one of its definitions implicitly. The 7.11.2 note says so: "every part usage is always directly or indirectly defined by at least one part definition, implicitly if not explicitly, in addition to any other item definitions" (p. 61). `part p : Itm;` is valid; the pilot accepts it for the same reason. |
 | [K3-003](../tests/snapshots/validation/spec_rules/k3_003.md) | If any type of a feature is a structure, all its types must be structures. | `part def S; attribute def D; ref x : S, D;` | KerML 1.0 7.4.4, p. 42: "If any of the types of a feature are structures, then all of them must be." | **error** | nothing | "all of them must be" is explicit; mixing a part def and an attribute def is contradictory (structures and data types are disjoint). |
-| [S7-004](../tests/snapshots/validation/spec_rules/s7_004.md) | The subject of a viewpoint definition or usage must be a view. | `viewpoint def VP { subject s : Pd; }` (Pd is a part def) | SysML 2.0 7.26.3, p. 153: "The subject of a viewpoint definition or usage must be a view." | **error** | nothing | "must be a view" is explicit. |
+| [S7-004](../tests/snapshots/validation/spec_rules/s7_004.md) | The subject of a viewpoint definition or usage must be a view. | `viewpoint def VP { subject s : Pd; }` (Pd is a part def) | SysML 2.0 7.26.3, p. 153: "The subject of a viewpoint definition or usage must be a view." | **warning** | nothing | Valid by construction, likely a mistake. The subject of a viewpoint redefines `ViewpointCheck::subj : View` (Views library; "the subject parameter ... will redefine the subject parameter of any requirement definitions or usages that it specializes", 7.21.2, p. 134), so `subject s : Pd` is a view that is also a `Pd`. The rule holds, but a non-view type on the subject is almost always an error of intent: `viewpoint_subject_not_view`. |
 
 ## Control nodes and successions
 

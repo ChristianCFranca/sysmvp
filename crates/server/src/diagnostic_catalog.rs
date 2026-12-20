@@ -1261,6 +1261,20 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "feature_types_mix_structure",
+        severity: "error",
+        meaning: "A feature is typed both by a structure (an item, part, port or connection definition, or a KerML struct) and by a type that is not one, such as an attribute definition or an occurrence definition (KerML 7.4.4: if any type of a feature is a structure, all of them must be).",
+        typical_fix: "Type the feature by structures only, or by data types only.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "viewpoint_subject_not_view",
+        severity: "warning",
+        meaning: "The subject of a viewpoint definition or usage is typed by a definition that is not a view definition. SysML 7.26.3 requires the subject to be a view; it still is one, because it redefines `ViewpointCheck::subj : View`, so the model is valid, but the extra type is almost always a mistake.",
+        typical_fix: "Type the subject by a view definition, or leave it untyped.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "comment_locale_not_posix",
         severity: "error",
         meaning: "A comment, documentation or textual representation declares a `locale` that is not a POSIX locale `language[_territory][.codeset][@modifier]` (KerML 8.3.2.3.4).",
