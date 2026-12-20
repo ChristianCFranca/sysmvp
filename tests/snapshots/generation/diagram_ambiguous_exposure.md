@@ -23,7 +23,7 @@ package AmbiguousExample {
   (document "memory://snapshot/diagram_ambiguous_exposure.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "duplicate_namespace_member")
         (source "semantic")
         (range (start 3 4) (end 3 23))
