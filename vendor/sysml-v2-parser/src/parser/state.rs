@@ -90,7 +90,7 @@ fn state_def_body_brace(input: Input<'_>) -> IResult<Input<'_>, StateDefBody> {
         STATE_BODY_STARTERS,
         "state body",
         "recovered_state_body_element",
-        state_def_body_element,
+        ordered_state_body_element(),
         |start, end| {
             let recovery = build_recovery_error_node_from_span(
                 start,
@@ -107,6 +107,144 @@ fn state_def_body_brace(input: Input<'_>) -> IResult<Input<'_>, StateDefBody> {
         },
     )?;
     Ok((input, members.into_body()))
+}
+
+/// What a state body member allows to follow it, for the two members whose place the grammar
+/// fixes (SysML BNF `StateBodyItem`): `EntryTransitionMember` only right after an
+/// `EntryActionMember` or another one, and `TargetTransitionUsageMember` (`accept a then s;`, a
+/// transition without a source) only after a `BehaviorUsageMember` or another target transition.
+/// A bare `then s;` is either of the two, so it may follow an entry or a behavior usage.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum StateBodyPosition {
+    /// No member yet.
+    Start,
+    /// An `entry` action or an entry transition: `then s;` may follow.
+    AfterEntry,
+    /// A behavior usage or a target transition: a target transition may follow.
+    AfterBehavior,
+    /// Any other member: neither may follow.
+    AfterOther,
+    /// A recovered or unmodelled member: nothing is checked after it.
+    Unknown,
+}
+
+impl StateBodyPosition {
+    fn after(self, element: &StateDefBodyElement) -> Self {
+        match element {
+            StateDefBodyElement::Entry(_) => Self::AfterEntry,
+            // `then s;` continues whichever chain it stands in: the entry's transitions, or the
+            // target transitions of a behavior usage (`state on; then off;`).
+            StateDefBodyElement::Then(_) => match self {
+                Self::AfterBehavior => Self::AfterBehavior,
+                Self::Start | Self::AfterEntry | Self::AfterOther | Self::Unknown => {
+                    Self::AfterEntry
+                }
+            },
+            // A target transition continues its behavior usage's chain; a transition with its
+            // own source is a `TransitionUsageMember` and ends it.
+            StateDefBodyElement::Transition(transition) if transition.value.source.is_none() => {
+                Self::AfterBehavior
+            }
+            StateDefBodyElement::Transition(_) => Self::AfterOther,
+            StateDefBodyElement::StateUsage(_)
+            | StateDefBodyElement::ActionUsage(_)
+            | StateDefBodyElement::RequirementUsage(_)
+            | StateDefBodyElement::ConstraintUsage(_)
+            | StateDefBodyElement::AssertConstraint(_) => Self::AfterBehavior,
+            StateDefBodyElement::Do(_)
+            | StateDefBodyElement::Exit(_)
+            | StateDefBodyElement::Package(_)
+            | StateDefBodyElement::LibraryPackage(_)
+            | StateDefBodyElement::ExtendedDefinition(_)
+            | StateDefBodyElement::MetadataKeywordUsage(_)
+            | StateDefBodyElement::InOutDecl(_)
+            | StateDefBodyElement::AttributeUsage(_)
+            | StateDefBodyElement::PartUsage(_)
+            | StateDefBodyElement::PortUsage(_)
+            | StateDefBodyElement::ItemUsage(_)
+            | StateDefBodyElement::ConnectionUsage(_)
+            | StateDefBodyElement::InterfaceUsage(_)
+            | StateDefBodyElement::AllocationUsage(_)
+            | StateDefBodyElement::FlowUsage(_)
+            | StateDefBodyElement::ViewUsage(_)
+            | StateDefBodyElement::RenderingUsage(_) => Self::AfterOther,
+            // A comment or doc between two members does not move the position: the grammar
+            // would refuse it there too, but that is not what this check is about.
+            StateDefBodyElement::Annotating(_) => self,
+            StateDefBodyElement::Error(_)
+            | StateDefBodyElement::ExtendedUsage(_)
+            | StateDefBodyElement::VariantUsage(_)
+            | StateDefBodyElement::Ref(_)
+            | StateDefBodyElement::OccurrenceUsage(_)
+            | StateDefBodyElement::SuccessionUsage(_) => Self::Unknown,
+        }
+    }
+
+    /// Whether `element` may stand at this position.
+    fn admits(self, element: &StateDefBodyElement) -> bool {
+        match element {
+            // An entry transition, or a target transition without a trigger.
+            StateDefBodyElement::Then(_) => {
+                matches!(self, Self::AfterEntry | Self::AfterBehavior | Self::Unknown)
+            }
+            StateDefBodyElement::Transition(transition) if transition.value.source.is_none() => {
+                matches!(self, Self::AfterBehavior | Self::Unknown)
+            }
+            StateDefBodyElement::Transition(_)
+            | StateDefBodyElement::Package(_)
+            | StateDefBodyElement::LibraryPackage(_)
+            | StateDefBodyElement::ExtendedDefinition(_)
+            | StateDefBodyElement::ExtendedUsage(_)
+            | StateDefBodyElement::VariantUsage(_)
+            | StateDefBodyElement::Error(_)
+            | StateDefBodyElement::Annotating(_)
+            | StateDefBodyElement::MetadataKeywordUsage(_)
+            | StateDefBodyElement::InOutDecl(_)
+            | StateDefBodyElement::Entry(_)
+            | StateDefBodyElement::Do(_)
+            | StateDefBodyElement::Exit(_)
+            | StateDefBodyElement::Ref(_)
+            | StateDefBodyElement::RequirementUsage(_)
+            | StateDefBodyElement::StateUsage(_)
+            | StateDefBodyElement::AttributeUsage(_)
+            | StateDefBodyElement::ActionUsage(_)
+            | StateDefBodyElement::SuccessionUsage(_)
+            | StateDefBodyElement::AssertConstraint(_)
+            | StateDefBodyElement::PartUsage(_)
+            | StateDefBodyElement::PortUsage(_)
+            | StateDefBodyElement::ItemUsage(_)
+            | StateDefBodyElement::OccurrenceUsage(_)
+            | StateDefBodyElement::ConnectionUsage(_)
+            | StateDefBodyElement::InterfaceUsage(_)
+            | StateDefBodyElement::AllocationUsage(_)
+            | StateDefBodyElement::FlowUsage(_)
+            | StateDefBodyElement::ViewUsage(_)
+            | StateDefBodyElement::RenderingUsage(_)
+            | StateDefBodyElement::ConstraintUsage(_) => true,
+        }
+    }
+}
+
+/// `state_def_body_element`, refusing an entry transition or a target transition that does not
+/// follow the member the grammar ties it to. The refused member is recovered like any other
+/// member the body cannot read, so it is reported where it stands.
+fn ordered_state_body_element<'a>(
+) -> impl FnMut(Input<'a>) -> IResult<Input<'a>, Node<StateDefBodyElement>> {
+    let mut position = StateBodyPosition::Start;
+    move |input| {
+        let (next, element) = state_def_body_element(input).inspect_err(|_| {
+            position = StateBodyPosition::Unknown;
+        })?;
+        if !position.admits(&element.value) {
+            position = StateBodyPosition::Unknown;
+            return Err(nom::Err::Error(nom::error::Error::new(
+                input,
+                nom::error::ErrorKind::Verify,
+            )));
+        }
+        position = position.after(&element.value);
+        Ok((next, element))
+    }
 }
 
 /// The node keywords of `StateAcceptActionUsage`, `StateSendActionUsage` and

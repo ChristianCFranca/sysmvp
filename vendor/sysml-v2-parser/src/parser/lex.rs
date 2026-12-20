@@ -1105,6 +1105,30 @@ pub(crate) fn recover_body_element<'a>(
     skip_to_next_body_element_or_end(input, starters)
 }
 
+/// Whether an authored name token is an UNRESTRICTED_NAME (`'...'`) with a `\` that does not
+/// start one of the escape sequences KerML 8.2.2.3 (Table 4) allows: `\'`, `\"`, `\b`, `\f`,
+/// `\t`, `\n` and `\\`. A basic name has no escapes.
+pub(crate) fn has_invalid_name_escape(token: &[u8]) -> bool {
+    let Some(inner) = token
+        .strip_prefix(b"'")
+        .and_then(|rest| rest.strip_suffix(b"'"))
+    else {
+        return false;
+    };
+    let mut index = 0;
+    while index < inner.len() {
+        if inner[index] == b'\\' {
+            match inner.get(index + 1) {
+                Some(b'\'' | b'"' | b'b' | b'f' | b't' | b'n' | b'\\') => index += 2,
+                _ => return true,
+            }
+        } else {
+            index += 1;
+        }
+    }
+    false
+}
+
 /// NAME: BASIC_NAME (identifier) or UNRESTRICTED_NAME (single-quoted string).
 ///
 /// Returns the authored token as a source-backed [`DeclarationName`]; nothing is copied or
@@ -1116,6 +1140,8 @@ pub(crate) fn name(input: Input<'_>) -> IResult<Input<'_>, DeclarationName> {
     // keyword lookup.
     let state = if !word.starts_with(b"'") && is_reserved_keyword_in(input, word) {
         crate::ast::DeclarationNameState::ReservedKeyword
+    } else if has_invalid_name_escape(word) {
+        crate::ast::DeclarationNameState::InvalidEscape
     } else {
         crate::ast::DeclarationNameState::Parsed
     };

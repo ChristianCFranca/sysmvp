@@ -140,9 +140,11 @@ impl Visitor for ProvenanceValidator<'_> {
         self.check(self.owned(span, "declaration name"));
         if let Some(authored) = self.document.source.slice(span) {
             let reserved = self.document.name_language.is_reserved(authored);
+            let invalid_escape = crate::parser::lex::has_invalid_name_escape(authored.as_bytes());
             let agrees = match name.state() {
-                DeclarationNameState::Parsed => !reserved,
+                DeclarationNameState::Parsed => !reserved && !invalid_escape,
                 DeclarationNameState::ReservedKeyword => reserved,
+                DeclarationNameState::InvalidEscape => invalid_escape,
             };
             if !agrees {
                 self.check(Err(

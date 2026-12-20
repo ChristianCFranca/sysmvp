@@ -65,6 +65,22 @@ pub(crate) fn collect_recovery_errors(source: &str, root: &RootNamespace) -> Vec
                 None => diagnostic,
             });
         }
+        RecoveryContent::InvalidEscapeDeclarationName(name) => {
+            let span = name.span();
+            let diagnostic = ParseError::new(
+                "an unrestricted name may only use the escapes \\', \\\", \\b, \\f, \\t, \\n and \\\\",
+            )
+            .with_location(span.offset, span.line, span.column)
+            .with_length(span.len)
+            .with_code("invalid_name_escape")
+            .with_severity(DiagnosticSeverity::Error)
+            .with_category(DiagnosticCategory::ParseError)
+            .with_suggestion("Remove the backslash or write a valid escape sequence.");
+            errors.push(match source.get(span.offset..span.offset + span.len) {
+                Some(authored) => diagnostic.with_found(authored),
+                None => diagnostic,
+            });
+        }
         RecoveryContent::MissingImportVisibility(span) => {
             errors.push(parse_error_from_recovery_node(
                 &span,

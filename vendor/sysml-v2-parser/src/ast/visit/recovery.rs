@@ -21,6 +21,9 @@ use crate::ast::{
 pub(crate) enum RecoveryContent<'a> {
     /// An unquoted declaration name spelled as a reserved keyword, retained as malformed syntax.
     ReservedDeclarationName(DeclarationName),
+    /// An unrestricted declaration name with an escape sequence KerML does not allow, retained
+    /// as malformed syntax.
+    InvalidEscapeDeclarationName(DeclarationName),
     /// An import written without its required visibility prefix; the span is its `import`
     /// keyword. The import itself is typed and retained.
     MissingImportVisibility(Span),
@@ -50,6 +53,9 @@ impl<F: FnMut(RecoveryContent<'_>)> Visitor for Scan<F> {
             DeclarationNameState::Parsed => {}
             DeclarationNameState::ReservedKeyword => {
                 (self.0)(RecoveryContent::ReservedDeclarationName(*name))
+            }
+            DeclarationNameState::InvalidEscape => {
+                (self.0)(RecoveryContent::InvalidEscapeDeclarationName(*name))
             }
         }
     }

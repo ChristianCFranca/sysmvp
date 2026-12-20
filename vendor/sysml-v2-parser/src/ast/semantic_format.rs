@@ -186,19 +186,27 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 }
             }
             super::DeclarationNameState::ReservedKeyword => {
-                self.writer
-                    .write_str("(invalid-name (reason reserved-keyword) (token ")?;
-                let authored = self
-                    .document
-                    .source
-                    .slice(name.span())
-                    .ok_or_else(|| invalid_span("declaration name", name.span()))?;
-                write_quoted(self.writer, authored)?;
-                self.writer.write_str(") ")?;
-                write_span(self.writer, name.span())?;
-                self.writer.write_str(")")
+                self.write_invalid_name(name, "reserved-keyword")
+            }
+            super::DeclarationNameState::InvalidEscape => {
+                self.write_invalid_name(name, "invalid-escape")
             }
         }
+    }
+
+    fn write_invalid_name(&mut self, name: DeclarationName, reason: &str) -> io::Result<()> {
+        self.writer.write_str("(invalid-name (reason ")?;
+        self.writer.write_str(reason)?;
+        self.writer.write_str(") (token ")?;
+        let authored = self
+            .document
+            .source
+            .slice(name.span())
+            .ok_or_else(|| invalid_span("declaration name", name.span()))?;
+        write_quoted(self.writer, authored)?;
+        self.writer.write_str(") ")?;
+        write_span(self.writer, name.span())?;
+        self.writer.write_str(")")
     }
 
     fn write_optional_name(&mut self, name: Option<DeclarationName>) -> io::Result<()> {

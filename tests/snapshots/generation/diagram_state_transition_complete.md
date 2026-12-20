@@ -14,7 +14,7 @@ package StateExample {
     private import StandardViewDefinitions::*;
     item def Start;
     state def Machine {
-        then idle;
+        entry; then idle;
         state idle;
         transition finish first idle accept Start then done;
     }
@@ -33,11 +33,12 @@ package StateExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5f12a1cb741c26e06b3f7ae1acbf0dcb81fe94c14201856942d1048f7e354bf3") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:855ff5b80c1d999659c2b1e4e615521f3ee463f30a95d9ff788531edfcfc9fb0") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine"))) (kind state-def) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind state-def) (name "Machine")) (anonymous (kind entry-action-binding) (ordinal 0))))) (kind entry-action-binding) (membership (kind feature) (visibility default) (role entry)))
     (declaration (id (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind state-def) (name "Machine")) (anonymous (kind initial-state) (ordinal 0))))) (kind initial-state) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (initialState (reference "idle")))))
     (declaration (id (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine::finish"))) (kind transition) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (transitionSource (reference "idle")) (transitionTarget (reference "done")) (transitionTrigger (reference "Start")))))
     (declaration (id (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind state-def) (name "Machine")) (named (kind transition) (name "finish")) (anonymous (kind succession) (ordinal 0))))) (kind succession) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (succession (reference "idle")) (succession (reference "done")))))
@@ -90,8 +91,12 @@ package StateExample {
     (relationship (kind typing) (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::selected"))) (target (node (document "memory://snapshot/sysml.library/standard_view_definitions.md") (qualified-name "StandardViewDefinitions::StateTransitionView"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::selected"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind viewExpose) (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind view) (name "selected")) (anonymous (kind expose) (ordinal 0))))) (target (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind view) (name "selected")) (anonymous (kind expose) (ordinal 0))))) (kind viewExpose) (ordinal 0)))
     (relationship (kind specialization) (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine"))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind state-def) (name "Machine")) (anonymous (kind entry-action-binding) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::actions"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind state-def) (name "Machine")) (anonymous (kind entry-action-binding) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind state-def) (name "Machine")) (anonymous (kind initial-state) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::happensBeforeLinks"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind state-def) (name "Machine")) (anonymous (kind entry-action-binding) (ordinal 0))))) (target (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind state-def) (name "Machine")) (anonymous (kind initial-state) (ordinal 0))))) (target (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine"))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind state-def) (name "Machine")) (anonymous (kind entry-action-binding) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction::entryAction"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine::finish"))) (target (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::transitionActions"))) (provenance implied))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine::finish"))) (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))) (provenance implied))
     (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine::finish"))) (target (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine"))) (provenance implied))
@@ -132,6 +137,29 @@ package StateExample {
       (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (scopes any subclassification))
       (supertype (node (document "memory://snapshot/sysml.library/state_performances.md") (qualified-name "StatePerformances::StatePerformance")) (scopes any subclassification))
       (supertype (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction")) (scopes any subclassification))
+    )
+    (declaration (id (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind state-def) (name "Machine")) (anonymous (kind entry-action-binding) (ordinal 0)))))
+      (featured-by (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine")))
+      (effective-type (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (source inherited) (from (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::actions"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::timeEnclosedOccurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::enclosedPerformances"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances"))))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::actions")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::suboccurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::timeEnclosedOccurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::enclosedPerformances")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/state_performances.md") (qualified-name "StatePerformances::StatePerformance::entry")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/states.md") (qualified-name "States::StateAction::entryAction")) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind state-def) (name "Machine")) (anonymous (kind initial-state) (ordinal 0)))))
       (featured-by (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine")))
@@ -357,7 +385,7 @@ package StateExample {
       (outcome (status resolved) (target (node (document "memory://snapshot/sysml.library/standard_view_definitions.md") (qualified-name "StandardViewDefinitions")))))
     )
   )
-  (query (document "memory://snapshot/diagram_state_transition_complete.md") (range (start 4 13) (end 4 17)) (probe (position 4 13))
+  (query (document "memory://snapshot/diagram_state_transition_complete.md") (range (start 4 20) (end 4 24)) (probe (position 4 20))
     (reference (id (source (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (named (kind state-def) (name "Machine")) (anonymous (kind initial-state) (ordinal 0))))) (kind initialState) (ordinal 0) (authored-target "idle")
       (outcome (status resolved) (target (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample::Machine::idle")))))
     )
@@ -404,7 +432,7 @@ package StateExample {
 ~~~json
 {
   "schemaVersion": 15,
-  "modelDigest": "blake3:f883a8a025a825d1ea4ab4501269758c63379fd4175769a2d91bc7295cced820",
+  "modelDigest": "blake3:40cc2caa718ac848271edf479180c9d0e7f974b91598b967f142b463aadcf11d",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_state_transition_complete.md",
@@ -439,16 +467,25 @@ package StateExample {
         4,
         8,
         4,
-        18
+        14
       ]
     },
     {
       "document": 0,
       "range": [
         4,
-        13,
+        15,
         4,
-        17
+        25
+      ]
+    },
+    {
+      "document": 0,
+      "range": [
+        4,
+        20,
+        4,
+        24
       ]
     },
     {
@@ -609,37 +646,44 @@ package StateExample {
     },
     {
       "kind": "source-anchor",
-      "metaclass": "SuccessionAsUsage",
+      "metaclass": "ActionUsage",
       "ownerQualifiedName": "StateExample::Machine",
       "source": 1,
       "sourceDomain": "workspace"
     },
     {
       "kind": "source-anchor",
+      "metaclass": "SuccessionAsUsage",
+      "ownerQualifiedName": "StateExample::Machine",
+      "source": 2,
+      "sourceDomain": "workspace"
+    },
+    {
+      "kind": "source-anchor",
       "metaclass": "AcceptActionUsage",
       "ownerQualifiedName": "StateExample::Machine::finish",
-      "source": 4,
+      "source": 5,
       "sourceDomain": "workspace"
     },
     {
       "kind": "source-anchor",
       "metaclass": "ReferenceUsage",
       "ownerQualifiedName": "StateExample::Machine::finish",
-      "source": 4,
+      "source": 5,
       "sourceDomain": "workspace"
     },
     {
       "kind": "source-anchor",
       "metaclass": "SuccessionAsUsage",
       "ownerQualifiedName": "StateExample::Machine::finish",
-      "source": 4,
+      "source": 5,
       "sourceDomain": "workspace"
     },
     {
       "kind": "source-anchor",
       "metaclass": "ReferenceUsage",
       "ownerQualifiedName": "StateExample::Machine::finish::",
-      "source": 4,
+      "source": 5,
       "sourceDomain": "workspace"
     },
     {
@@ -663,6 +707,12 @@ package StateExample {
     {
       "kind": "relationship",
       "ordinal": 4,
+      "relationshipKind": "containment",
+      "source": 0
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 13,
       "relationshipKind": "containment",
       "source": 0
     },
@@ -779,7 +829,7 @@ package StateExample {
     "reference": 6,
     "kind": "state-transition-view",
     "name": "selected",
-    "source": 9
+    "source": 10
   },
   "completeness": {
     "status": "complete",
@@ -789,79 +839,61 @@ package StateExample {
     "edges": [
       {
         "kind": "containment",
-        "navigation": 10,
+        "navigation": 11,
         "origin": 1,
         "provenance": "implied",
-        "reference": 16,
+        "reference": 17,
         "source": 0,
         "target": 1
       },
       {
         "kind": "containment",
-        "navigation": 3,
-        "origin": 10,
+        "navigation": 4,
+        "origin": 11,
         "provenance": "authored",
-        "reference": 17,
+        "reference": 18,
         "source": 0,
-        "target": 10
+        "target": 11
       },
       {
         "kind": "containment",
-        "navigation": 1,
+        "navigation": 2,
         "origin": 9,
         "provenance": "authored",
-        "reference": 18,
+        "reference": 19,
         "source": 0,
         "target": 9
       },
       {
         "kind": "initial-state",
-        "navigation": 2,
+        "navigation": 3,
         "origin": 9,
         "provenance": "authored",
-        "reference": 20,
+        "reference": 22,
         "source": 9,
-        "target": 10
+        "target": 11
       },
       {
         "kind": "containment",
-        "navigation": 5,
+        "navigation": 6,
         "origin": 2,
         "provenance": "authored",
-        "reference": 19,
+        "reference": 20,
         "source": 0,
         "target": 2
       },
       {
         "kind": "transition",
-        "navigation": 6,
+        "navigation": 7,
         "origin": 2,
         "provenance": "implied",
-        "reference": 34,
-        "source": 10,
+        "reference": 36,
+        "source": 11,
         "target": 1
       },
       {
         "kind": "containment",
-        "navigation": 4,
-        "origin": 8,
-        "provenance": "authored",
-        "reference": 22,
-        "source": 2,
-        "target": 8
-      },
-      {
-        "kind": "containment",
-        "navigation": 4,
-        "origin": 8,
-        "provenance": "authored",
-        "reference": 23,
-        "source": 2,
-        "target": 8
-      },
-      {
-        "kind": "containment",
-        "navigation": 4,
+        "navigation": 5,
         "origin": 8,
         "provenance": "authored",
         "reference": 24,
@@ -870,39 +902,66 @@ package StateExample {
       },
       {
         "kind": "containment",
-        "navigation": 4,
-        "origin": 3,
+        "navigation": 5,
+        "origin": 8,
         "provenance": "authored",
         "reference": 25,
+        "source": 2,
+        "target": 8
+      },
+      {
+        "kind": "containment",
+        "navigation": 5,
+        "origin": 8,
+        "provenance": "authored",
+        "reference": 26,
+        "source": 2,
+        "target": 8
+      },
+      {
+        "kind": "containment",
+        "navigation": 5,
+        "origin": 3,
+        "provenance": "authored",
+        "reference": 27,
         "source": 2,
         "target": 3
       },
       {
         "kind": "succession",
-        "navigation": 6,
+        "navigation": 7,
         "origin": 3,
         "provenance": "implied",
-        "reference": 33,
-        "source": 10,
+        "reference": 35,
+        "source": 11,
         "target": 1
       },
       {
         "kind": "containment",
-        "navigation": 4,
+        "navigation": 5,
         "origin": 4,
         "provenance": "authored",
-        "reference": 26,
+        "reference": 28,
         "source": 2,
         "target": 4
       },
       {
         "kind": "containment",
-        "navigation": 4,
+        "navigation": 5,
         "origin": 5,
         "provenance": "authored",
-        "reference": 30,
+        "reference": 32,
         "source": 4,
         "target": 5
+      },
+      {
+        "kind": "containment",
+        "navigation": 1,
+        "origin": 10,
+        "provenance": "authored",
+        "reference": 21,
+        "source": 0,
+        "target": 10
       }
     ],
     "exposedRoots": [
@@ -918,16 +977,23 @@ package StateExample {
       ],
       "states": [
         0,
-        10
+        11
       ]
     },
     "nodes": [
       {
         "compartments": [
           {
-            "kind": "states",
+            "kind": "actions",
             "members": [
               10
+            ],
+            "provenance": "direct"
+          },
+          {
+            "kind": "states",
+            "members": [
+              11
             ],
             "provenance": "direct"
           },
@@ -971,7 +1037,7 @@ package StateExample {
         "owner": 0,
         "presentationKey": "p:726625c7ba5ce945a049494710faa11e8fb65cd850c3b64e7af1bbe0006584f0",
         "reference": 10,
-        "source": 10,
+        "source": 11,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -1013,7 +1079,7 @@ package StateExample {
         "owner": 0,
         "presentationKey": "p:b70a2e8f4cc56eff46e9cafb905634e17f78e1e88803dc3023dabc753d58d285",
         "reference": 2,
-        "source": 5,
+        "source": 6,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -1031,8 +1097,8 @@ package StateExample {
         "notationRole": "unsupported",
         "owner": 2,
         "presentationKey": "p:e40a78cb467aa18e06602ccadcac6c45a4f5d8a7e4afbe0fabc7c82db2442aac",
-        "reference": 14,
-        "source": 4,
+        "reference": 15,
+        "source": 5,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -1058,8 +1124,8 @@ package StateExample {
         "notationRole": "usage",
         "owner": 2,
         "presentationKey": "p:00c9667ee160fe3993cc9924ecfa72ff3a1c194694ad6a60180cd812df71a436",
-        "reference": 12,
-        "source": 4,
+        "reference": 13,
+        "source": 5,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -1077,8 +1143,8 @@ package StateExample {
         "notationRole": "reference-usage",
         "owner": 4,
         "presentationKey": "p:ae9fa08e4379f64d998a541b9d9a1d94744b82bbb51da3ef9270a6c2cceeba54",
-        "reference": 15,
-        "source": 4,
+        "reference": 16,
+        "source": 5,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -1096,8 +1162,8 @@ package StateExample {
         "notationRole": "reference-usage",
         "owner": 2,
         "presentationKey": "p:afd0d0bad44119c8b6f011823be45b21019cc81a6769d14ffff75473a5c25c3e",
-        "reference": 13,
-        "source": 4,
+        "reference": 14,
+        "source": 5,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -1115,8 +1181,8 @@ package StateExample {
         "notationRole": "reference-usage",
         "owner": 2,
         "presentationKey": "p:96b82f2000726e01c26f01c4cc91e55062914a0e1c00f6d7bddfa46ec4d9afe3",
-        "reference": 13,
-        "source": 4,
+        "reference": 14,
+        "source": 5,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -1134,8 +1200,8 @@ package StateExample {
         "notationRole": "reference-usage",
         "owner": 2,
         "presentationKey": "p:229d3cde721c795cd1515a42e85a453b745ab178bb42500c2407f2a6495a7ff4",
-        "reference": 13,
-        "source": 4,
+        "reference": 14,
+        "source": 5,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -1153,9 +1219,28 @@ package StateExample {
         "notationRole": "unsupported",
         "owner": 0,
         "presentationKey": "p:6df3a93f3cb39dd569e18f1fc9d15ec126aba166712cfcfa75a93868f4c5da66",
+        "reference": 12,
+        "source": 2,
+        "stateSubaction": null,
+        "successionGuard": null,
+        "typing": {
+          "status": "absent"
+        }
+      },
+      {
+        "compartments": [],
+        "conjugated": false,
+        "direction": null,
+        "featureDirection": null,
+        "metaclass": "ActionUsage",
+        "multiplicity": null,
+        "name": null,
+        "notationRole": "usage",
+        "owner": 0,
+        "presentationKey": "p:e386944a622c83b2435cc9b9813ebe82096bb68f5c79b3d6cc697ef047fd46d0",
         "reference": 11,
         "source": 1,
-        "stateSubaction": null,
+        "stateSubaction": "entry",
         "successionGuard": null,
         "typing": {
           "status": "absent"
@@ -1173,7 +1258,7 @@ package StateExample {
         "owner": 0,
         "presentationKey": "p:ae04bebfc5e16b3a664eb809aab8b4f6ea81280a4c1853f2f7a9f36e4eeca440",
         "reference": 4,
-        "source": 3,
+        "source": 4,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -1184,9 +1269,9 @@ package StateExample {
     "relationships": [
       {
         "kind": "typing",
-        "navigation": 11,
+        "navigation": 12,
         "provenance": "authored",
-        "reference": 37,
+        "reference": 39,
         "source": 1,
         "target": {
           "reference": 9,
@@ -1195,9 +1280,9 @@ package StateExample {
       },
       {
         "kind": "redefinition",
-        "navigation": 12,
+        "navigation": 13,
         "provenance": "authored",
-        "reference": 35,
+        "reference": 37,
         "source": 1,
         "target": {
           "reference": 7,
@@ -1206,9 +1291,9 @@ package StateExample {
       },
       {
         "kind": "redefinition",
-        "navigation": 13,
+        "navigation": 14,
         "provenance": "authored",
-        "reference": 36,
+        "reference": 38,
         "source": 1,
         "target": {
           "reference": 8,
@@ -1217,31 +1302,31 @@ package StateExample {
       },
       {
         "kind": "initialState",
-        "navigation": 2,
+        "navigation": 3,
         "provenance": "authored",
-        "reference": 21,
+        "reference": 23,
         "source": 9,
         "target": {
-          "node": 10,
+          "node": 11,
           "status": "resolved"
         }
       },
       {
         "kind": "transitionSource",
-        "navigation": 6,
+        "navigation": 7,
         "provenance": "authored",
-        "reference": 27,
+        "reference": 29,
         "source": 2,
         "target": {
-          "node": 10,
+          "node": 11,
           "status": "resolved"
         }
       },
       {
         "kind": "transitionTarget",
-        "navigation": 8,
+        "navigation": 9,
         "provenance": "authored",
-        "reference": 28,
+        "reference": 30,
         "source": 2,
         "target": {
           "node": 1,
@@ -1250,9 +1335,9 @@ package StateExample {
       },
       {
         "kind": "transitionTrigger",
-        "navigation": 7,
+        "navigation": 8,
         "provenance": "authored",
-        "reference": 29,
+        "reference": 31,
         "source": 2,
         "target": {
           "reference": 5,
@@ -1261,20 +1346,20 @@ package StateExample {
       },
       {
         "kind": "succession",
-        "navigation": 6,
+        "navigation": 7,
         "provenance": "authored",
-        "reference": 31,
+        "reference": 33,
         "source": 3,
         "target": {
-          "node": 10,
+          "node": 11,
           "status": "resolved"
         }
       },
       {
         "kind": "succession",
-        "navigation": 8,
+        "navigation": 9,
         "provenance": "authored",
-        "reference": 32,
+        "reference": 34,
         "source": 3,
         "target": {
           "node": 1,
@@ -1299,7 +1384,7 @@ package StateExample {
           },
           "id": "transition-0",
           "label": null,
-          "navigation": 2,
+          "navigation": 3,
           "origin": 9,
           "provenance": "authored",
           "source": 1,
@@ -1317,14 +1402,14 @@ package StateExample {
           },
           "id": "transition-1",
           "label": "finish",
-          "navigation": 6,
+          "navigation": 7,
           "origin": 2,
           "provenance": "implied",
           "source": 2,
           "target": 0,
           "trigger": {
             "label": "Start",
-            "navigation": 7,
+            "navigation": 8,
             "status": "accept",
             "target": {
               "id": "element/v154:memory://snapshot/diagram_state_transition_complete.md7:packagen12:StateExample1:08:item-defn5:Start1:0",
@@ -1338,22 +1423,22 @@ package StateExample {
           "id": "state-0",
           "kind": "final",
           "label": "done",
-          "navigation": 10,
+          "navigation": 11,
           "node": 1
         },
         {
           "id": "state-1",
           "kind": "initial",
           "label": "",
-          "navigation": 1,
+          "navigation": 2,
           "node": 9
         },
         {
           "id": "state-2",
           "kind": "state",
           "label": "idle",
-          "navigation": 3,
-          "node": 10
+          "navigation": 4,
+          "node": 11
         }
       ]
     }

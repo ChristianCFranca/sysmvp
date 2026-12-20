@@ -60,6 +60,10 @@ pub enum DeclarationNameState {
     Parsed,
     /// An unquoted keyword retained as explicit malformed NAME syntax.
     ReservedKeyword,
+    /// An unrestricted (quoted) name whose `\` starts a sequence outside the escapes KerML
+    /// 8.2.2.3 allows (`\'`, `\"`, `\b`, `\f`, `\t`, `\n`, `\\`), retained as malformed NAME
+    /// syntax: `'a\qb'`.
+    InvalidEscape,
 }
 
 /// An authored declaration name or short name (`NAME`: `BASIC_NAME` or `UNRESTRICTED_NAME`).

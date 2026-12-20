@@ -265,6 +265,14 @@ fn occurrence_usage_tail(
     // the declaration name is optional. The keyword-less event form instead references an
     // existing occurrence and may use a dotted/qualified path.
     let (input, name, occurrence_reference) = if head.is_event_reference {
+        // `EventOccurrenceUsage`'s first alternative, `'event' OwnedReferenceSubsetting
+        // FeatureSpecializationPart?`, has no identification: `event <e1> occ1;` is not one.
+        if short_name.is_some() {
+            return Err(nom::Err::Error(nom::error::Error::new(
+                start,
+                nom::error::ErrorKind::Verify,
+            )));
+        }
         let (input, reference) = reference_path(input)?;
         (input, None, Some(reference))
     } else if starts_specialization_or_body(input) {

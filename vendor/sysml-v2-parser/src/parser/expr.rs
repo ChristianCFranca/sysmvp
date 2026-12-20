@@ -1487,6 +1487,25 @@ fn expression_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Expression>> {
                     nom::error::ErrorKind::Fail,
                 )));
             };
+            // KerML 8.2.5.8.3 `ArgumentList = PositionalArgumentList | NamedArgumentList`: an
+            // invocation or constructor names every argument or none, so `F(1, y = 2)` is not an
+            // argument list.
+            if matches!(
+                frame.kind,
+                FrameKind::Invocation { .. } | FrameKind::Constructor { .. }
+            ) {
+                let named = frame
+                    .items
+                    .iter()
+                    .filter(|argument| argument.parameter.is_some())
+                    .count();
+                if named != 0 && named != frame.items.len() {
+                    return Err(nom::Err::Error(nom::error::Error::new(
+                        frame.open_at,
+                        nom::error::ErrorKind::Verify,
+                    )));
+                }
+            }
             let open_at = frame.open_at;
             let built = build_frame_node(frame, close_start, next);
             state = outer_state;
