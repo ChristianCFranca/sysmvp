@@ -249,6 +249,7 @@ impl<D> SemanticModel<D> {
         self.collect_requirement_case_structure(declared, diagnostics)?;
         self.collect_view_structure(document, declared, diagnostics)?;
         self.collect_declaration_rules(document, declared, diagnostics)?;
+        self.collect_redefinition_rules(declared, diagnostics)?;
         self.collect_inherited_value_rules(document, diagnostics)?;
         self.collect_analysis_status(declared, diagnostics)?;
         Ok(())
@@ -2397,6 +2398,32 @@ impl<D> SemanticModel<D> {
             {
                 // Pilot `checkMultiplicityRange`: a model-level evaluable bound is valid only when
                 // `valueOf` yields a natural, so a negative or non-integer literal is rejected.
+                // SysML 7.6.1: "The lower bound must be finite". `[*]` alone is `0..*`; only an
+                // authored `*` before `..` is an infinite lower bound.
+                if multiplicity.bound_spans.lower.is_some()
+                    && multiplicity.lower == MultiplicityBound::Unbounded
+                {
+                    let span = multiplicity
+                        .bound_spans
+                        .lower
+                        .as_ref()
+                        .map_or(&multiplicity.span, |lower| &lower.span);
+                    let code = DiagnosticCode::MultiplicityLowerBoundInfinite;
+                    diagnostics.push(Diagnostic {
+                        payload: None,
+                        message: code.describe().into(),
+                        code,
+                        severity: DiagnosticSeverity::Error,
+                        origin: DiagnosticOrigin::Semantic,
+                        subject: self.symbol_id(id),
+                        location: DiagnosticLocation {
+                            document: writer::document_identity(self, document).into(),
+                            range: document_range(&self.storage, document, span)?,
+                        },
+                        related: Box::default(),
+                    });
+                    continue;
+                }
                 let not_natural = |bound: MultiplicityBound| {
                     matches!(bound, MultiplicityBound::Literal(value) if value < 0)
                         || bound == MultiplicityBound::NonIntegerLiteral

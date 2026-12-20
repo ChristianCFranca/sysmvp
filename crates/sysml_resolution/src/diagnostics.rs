@@ -974,9 +974,26 @@ semantic_diagnostic_codes! {
     /// A declared multiplicity states bounds that admit nothing.
     InvalidMultiplicity => "invalid_multiplicity",
         "This multiplicity states bounds that admit nothing.";
+    /// SysML 7.6.1: the lower bound of a multiplicity is finite.
+    MultiplicityLowerBoundInfinite => "multiplicity_lower_bound_infinite",
+        "The lower bound of a multiplicity must be finite: `*` is allowed only as the upper bound.";
     /// KerML 8.3.4.11.2 `validateMultiplicityRangeBoundResultTypes`.
     MultiplicityBoundInvalid => "multiplicity_bound_invalid",
         "A multiplicity bound must evaluate to a natural number.";
+
+    // --- Subsetting and redefinition --------------------------------------------------------------
+    /// KerML 7.3.4.6: a feature that subsets an ordered feature is ordered.
+    SubsettingNotOrdered => "subsetting_not_ordered",
+        "A feature that subsets an ordered feature must be ordered too.";
+    /// KerML 7.3.4.6: one featuring type redefines a feature at most once.
+    FeatureRedefinedTwice => "feature_redefined_twice",
+        "A feature is redefined by more than one owned feature of the same type.";
+    /// KerML 7.4.7.2: owned parameters redefine the general parameters in order.
+    ParameterRedefinitionOutOfOrder => "parameter_redefinition_out_of_order",
+        "An owned parameter redefines a general parameter at a different position.";
+    /// KerML 7.4.7.2: a behavior with several general behaviors redefines every general parameter.
+    GeneralParameterNotRedefined => "general_parameter_not_redefined",
+        "A parameter of a general behavior has no redefining parameter.";
 
     // --- Analysis ------------------------------------------------------------------------------
     /// An analysis constraint settled to false.

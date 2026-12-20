@@ -1683,9 +1683,15 @@ impl<D> SemanticModel<D> {
         let Some(boolean) = self.expressions.anchors.boolean else {
             return Ok(());
         };
-        for result in self.child_declarations(constraint).iter().copied().filter(|child| {
-            self.effective_membership_role(*child) == Some(crate::MembershipRole::ReturnParameter)
-        }) {
+        for result in self
+            .child_declarations(constraint)
+            .iter()
+            .copied()
+            .filter(|child| {
+                self.effective_membership_role(*child)
+                    == Some(crate::MembershipRole::ReturnParameter)
+            })
+        {
             let typed = self
                 .authored_references(result, &[ReferenceKind::FeatureTyping])
                 .into_iter()

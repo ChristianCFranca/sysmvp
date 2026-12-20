@@ -151,40 +151,10 @@ owner = "sysml-v2-parser"
 summary = "Mapping B1-041 (sysml-2.0:8.2.2.21.1:statement-b1-041): the parser accepts the violating source; a semantic check (requirement_constraint_invalid_owner) rejects it on the same line, so editors still show the error."
 
 [[issue]]
-id = "spec-rule-k2-028"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K2-028 (kerml-1.0:7.3.4.4:statement-k2-028): the violation is not reported. Rule: If the subsetted feature is ordered, the subsetting feature must be ordered too."
-
-[[issue]]
-id = "spec-rule-k2-030"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K2-030 (kerml-1.0:7.3.4.5:statement-k2-030): the violation is not reported. Rule: A feature can be redefined only once for a given featuring type."
-
-[[issue]]
-id = "spec-rule-k3-005"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K3-005 (kerml-1.0:7.4.7.2:statement-k3-005): the violation is not reported. Rule: Each owned parameter of a specialized behavior must redefine, in order, the parameter at the same position of the general one."
-
-[[issue]]
-id = "spec-rule-k3-007"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K3-007 (kerml-1.0:7.4.7.2:statement-k3-007): the violation is not reported. Rule: With several general behaviors, every parameter of each must be redefined."
-
-[[issue]]
 id = "spec-rule-k3-026"
 kind = "parser_gap"
 owner = "sysml-v2-parser"
 summary = "Mapping K3-026 (kerml-1.0:8.2.5.12:statement-k3-026): the parser accepts the violating source; a semantic check (metadata_body_feature_invalid) rejects it on the same line, so editors still show the error."
-
-[[issue]]
-id = "spec-rule-s2-005"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S2-005 (sysml-2.0:7.6.1:statement-s2-005): the violation is not reported. Rule: The lower bound of a multiplicity must be finite (`*` is not allowed)."
 
 [[issue]]
 id = "spec-rule-s2-018"
@@ -197,12 +167,6 @@ id = "spec-rule-s3-030"
 kind = "diagnostic_not_implemented"
 owner = "spec42-diagnostics"
 summary = "Mapping S3-030 (sysml-2.0:7.8.1:statement-s3-030): the violation is not reported. Rule: Enumerated values bound to expressions must have distinct results: an error when two results can be evaluated statically and are equal."
-
-[[issue]]
-id = "spec-rule-s4-071"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S4-071 (sysml-2.0:7.17.2:statement-s4-071): the violation is not reported. Rule: Owned parameters of a specialized action definition must redefine, in order, the general parameters."
 
 [[issue]]
 id = "spec-rule-s7-012"

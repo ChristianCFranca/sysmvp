@@ -508,7 +508,10 @@ impl<D> SemanticModel<D> {
         &self,
         declaration: DeclarationId,
     ) -> Result<Option<(Vec<DeclarationId>, Vec<DeclarationId>)>, ResolutionError> {
-        if !self.metaclass(declaration)?.conforms_to(ElementKind::Feature) {
+        if !self
+            .metaclass(declaration)?
+            .conforms_to(ElementKind::Feature)
+        {
             return Ok(None);
         }
         // `Feature::type` drops a type another of its types specializes: a part that subsets a
@@ -560,9 +563,14 @@ impl<D> SemanticModel<D> {
         {
             return Ok(());
         }
-        let Some(subject) = self.child_declarations(declaration).iter().copied().find(|member| {
-            self.effective_membership_role(*member) == Some(crate::MembershipRole::Subject)
-        }) else {
+        let Some(subject) = self
+            .child_declarations(declaration)
+            .iter()
+            .copied()
+            .find(|member| {
+                self.effective_membership_role(*member) == Some(crate::MembershipRole::Subject)
+            })
+        else {
             return Ok(());
         };
         let mut wrong = Vec::new();
@@ -608,11 +616,12 @@ impl<D> SemanticModel<D> {
             self.collect_viewpoint_subject_types(declaration, diagnostics)?;
             let Some(violation) = self.usage_type_violation(declaration)? else {
                 if let Some((structures, others)) = self.mixed_structure_types(declaration)? {
-                    let mut diagnostic = self.declaration_message_diagnostic(
-                        declaration,
-                        DiagnosticCode::FeatureTypesMixStructure,
-                        DiagnosticSeverity::Error,
-                        Some(format!(
+                    let mut diagnostic =
+                        self.declaration_message_diagnostic(
+                            declaration,
+                            DiagnosticCode::FeatureTypesMixStructure,
+                            DiagnosticSeverity::Error,
+                            Some(format!(
                             "If any type of a feature is a structure, all must be: {} {} but {} \
                              {} not.",
                             self.quoted_names(&structures),
@@ -620,7 +629,7 @@ impl<D> SemanticModel<D> {
                             self.quoted_names(&others),
                             if others.len() == 1 { "is" } else { "are" },
                         )),
-                    )?;
+                        )?;
                     diagnostic.related = structures
                         .iter()
                         .chain(others.iter())

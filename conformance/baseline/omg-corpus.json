@@ -17,7 +17,9 @@
   },
   "SEV": {},
   "SPEC": {
-   "control_node_body_not_annotation": 3
+   "attribute_feature_composite": 5,
+   "control_node_body_not_annotation": 3,
+   "subsetting_not_ordered": 10
   }
  },
  "divergences": [
@@ -117,6 +119,27 @@
  ],
  "spec_findings": [
   {
+   "code": "attribute_feature_composite",
+   "file": "examples/Geometry Examples/CarWithShapeAndCSG.sysml",
+   "kind": "SPEC",
+   "line": 85,
+   "message": "An attribute cannot own a part, item or occurrence: its features must be referential (declare it `ref`)."
+  },
+  {
+   "code": "attribute_feature_composite",
+   "file": "examples/Geometry Examples/SimpleQuadcopter.sysml",
+   "kind": "SPEC",
+   "line": 51,
+   "message": "An attribute cannot own a part, item or occurrence: its features must be referential (declare it `ref`)."
+  },
+  {
+   "code": "attribute_feature_composite",
+   "file": "examples/Geometry Examples/SimpleQuadcopter.sysml",
+   "kind": "SPEC",
+   "line": 157,
+   "message": "An attribute cannot own a part, item or occurrence: its features must be referential (declare it `ref`)."
+  },
+  {
    "code": "control_node_body_not_annotation",
    "file": "examples/Simple Tests/ControlNodeTest.sysml",
    "kind": "SPEC",
@@ -136,6 +159,90 @@
    "kind": "SPEC",
    "line": 16,
    "message": "A control node's body may contain only comments, documentation and metadata."
+  },
+  {
+   "code": "attribute_feature_composite",
+   "file": "training/21. Asynchronous Messaging/Messaging Example.sysml",
+   "kind": "SPEC",
+   "line": 7,
+   "message": "An attribute cannot own a part, item or occurrence: its features must be referential (declare it `ref`)."
+  },
+  {
+   "code": "attribute_feature_composite",
+   "file": "training/21. Asynchronous Messaging/Messaging with Ports.sysml",
+   "kind": "SPEC",
+   "line": 7,
+   "message": "An attribute cannot own a part, item or occurrence: its features must be referential (declare it `ref`)."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1a-Parts Tree.sysml",
+   "kind": "SPEC",
+   "line": 104,
+   "message": "'frontWheel_1' subsets the ordered feature 'frontWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1a-Parts Tree.sysml",
+   "kind": "SPEC",
+   "line": 105,
+   "message": "'frontWheel_2' subsets the ordered feature 'frontWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1a-Parts Tree.sysml",
+   "kind": "SPEC",
+   "line": 117,
+   "message": "'rearWheel_1' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1a-Parts Tree.sysml",
+   "kind": "SPEC",
+   "line": 118,
+   "message": "'rearWheel_2' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1c-Parts Tree Redefinition.sysml",
+   "kind": "SPEC",
+   "line": 67,
+   "message": "'frontWheel_1' subsets the ordered feature 'frontWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1c-Parts Tree Redefinition.sysml",
+   "kind": "SPEC",
+   "line": 68,
+   "message": "'frontWheel_2' subsets the ordered feature 'frontWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1c-Parts Tree Redefinition.sysml",
+   "kind": "SPEC",
+   "line": 80,
+   "message": "'rearWheel_1' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/01-Parts Tree/1c-Parts Tree Redefinition.sysml",
+   "kind": "SPEC",
+   "line": 81,
+   "message": "'rearWheel_2' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/02-Parts Interconnection/2a-Parts Interconnection.sysml",
+   "kind": "SPEC",
+   "line": 179,
+   "message": "'leftWheel' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
+  },
+  {
+   "code": "subsetting_not_ordered",
+   "file": "validation/02-Parts Interconnection/2a-Parts Interconnection.sysml",
+   "kind": "SPEC",
+   "line": 184,
+   "message": "'rightWheel' subsets the ordered feature 'rearWheel', so it must be declared `ordered` too."
   }
  ],
  "suite": "omg-corpus",
@@ -145,11 +252,11 @@
   "FP_WARNING": 4,
   "OWN": 8,
   "SEV": 0,
-  "SPEC": 3,
+  "SPEC": 18,
   "caught": 0,
   "caught_as_error": 0,
   "files": 255,
-  "fp_error_files": 2,
+  "fp_error_files": 9,
   "pilot_error_files": 0,
   "pilot_errors": 0,
   "silent_files": 0

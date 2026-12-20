@@ -1206,7 +1206,9 @@ impl SemanticModelBuilder {
 
     fn mark_collection_body(&mut self, expression: DeclarationId, operator: &CollectionOperator) {
         let marked = match operator {
-            CollectionOperator::Collect => Some(crate::lower::facts::CollectionBodyOperator::Collect),
+            CollectionOperator::Collect => {
+                Some(crate::lower::facts::CollectionBodyOperator::Collect)
+            }
             CollectionOperator::Select => Some(crate::lower::facts::CollectionBodyOperator::Select),
             _ => None,
         };
