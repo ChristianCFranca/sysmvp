@@ -60,9 +60,9 @@ pub enum DeclarationNameState {
     Parsed,
     /// An unquoted keyword retained as explicit malformed NAME syntax.
     ReservedKeyword,
-    /// An unrestricted (quoted) name whose `\` starts a sequence outside the escapes KerML
-    /// 8.2.2.3 allows (`\'`, `\"`, `\b`, `\f`, `\t`, `\n`, `\\`), retained as malformed NAME
-    /// syntax: `'a\qb'`.
+    /// A malformed unrestricted (quoted) name, retained as malformed NAME syntax: a `\` that starts
+    /// a sequence outside the escapes KerML 8.2.2.3 allows (`'a\qb'`), a literal non-printable
+    /// character such as a tab (KerML 7.2.2.2, SysML 7.3.1), or no characters at all (`''`).
     InvalidEscape,
 }
 

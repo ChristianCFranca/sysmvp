@@ -157,18 +157,6 @@ owner = "sysml-v2-parser"
 summary = "Mapping B1-041 (sysml-2.0:8.2.2.21.1:statement-b1-041): the parser accepts the violating source; a semantic check (requirement_constraint_invalid_owner) rejects it on the same line, so editors still show the error."
 
 [[issue]]
-id = "spec-rule-k1-004"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K1-004 (kerml-1.0:7.2.2.2:statement-k1-004): the violation is not reported. Rule: A name may not contain a literal non-printable character (tab, newline, backspace)."
-
-[[issue]]
-id = "spec-rule-k1-021"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping K1-021 (kerml-1.0:8.3.2.3.4:statement-k1-021): the violation is not reported. Rule: A comment `locale` must follow the POSIX format `language[_territory][.codeset][@modifier]`."
-
-[[issue]]
 id = "spec-rule-k2-028"
 kind = "diagnostic_not_implemented"
 owner = "spec42-diagnostics"
@@ -227,18 +215,6 @@ id = "spec-rule-k3-026"
 kind = "parser_gap"
 owner = "sysml-v2-parser"
 summary = "Mapping K3-026 (kerml-1.0:8.2.5.12:statement-k3-026): the parser accepts the violating source; a semantic check (metadata_body_feature_invalid) rejects it on the same line, so editors still show the error."
-
-[[issue]]
-id = "spec-rule-s1-004"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S1-004 (sysml-2.0:7.3.1:statement-s1-004): the violation is not reported. Rule: Same lexical rule, quoted SysML name with a literal tab."
-
-[[issue]]
-id = "spec-rule-s1-005"
-kind = "diagnostic_not_implemented"
-owner = "spec42-diagnostics"
-summary = "Mapping S1-005 (sysml-2.0:7.3.1:statement-s1-005): the violation is not reported. Rule: A quoted name may not be empty (`''`)."
 
 [[issue]]
 id = "spec-rule-s2-005"
