@@ -85,6 +85,18 @@ package GeneratedUsages {
 (fixture-diagnostics
   (document "memory://snapshot/generated_library_specialization_usages.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 5 4) (end 5 31))
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 6 4) (end 6 29))
+      )
     )
   )
 )

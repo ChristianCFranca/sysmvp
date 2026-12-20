@@ -62,7 +62,7 @@ package Ends {
         (range (start 16 4) (end 18 5))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "redefinition_end_mismatch")
         (source "semantic")
         (range (start 17 8) (end 17 30))

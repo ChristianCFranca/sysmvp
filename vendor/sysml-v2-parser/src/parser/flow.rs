@@ -198,7 +198,19 @@ fn flow_usage_with_declaration(input: Input<'_>) -> IResult<Input<'_>, FlowUsage
     // validation layer an authorable violating side instead of collapsing it into generic body
     // recovery (spec42 Gap 62).
     let (input, payloads) = many0(payload_clause).parse(input)?;
+    // `FlowDeclaration = UsageDeclaration ValuePart? ( 'of' PayloadFeatureMember )?
+    // ( 'from' FlowEndMember 'to' FlowEndMember )? | FlowEndMember 'to' FlowEndMember`: the
+    // `end to end` shorthand is only the declaration-free alternative. After a declaration or a
+    // payload the endpoints need `from`, so `flow f a.x to b.x;` is refused.
+    let (peek, _) = ws_and_notes(input)?;
+    let has_from = starts_with_keyword(peek.fragment(), b"from");
     let (input, (from, to)) = flow_endpoints(input)?;
+    if from.is_some() && !has_from {
+        return Err(nom::Err::Error(nom::error::Error::new(
+            peek,
+            nom::error::ErrorKind::Verify,
+        )));
+    }
     let endpoints = match (from, to) {
         (None, None) => None,
         (Some(from), Some(to)) => Some(FlowEndpoints { from, to }),

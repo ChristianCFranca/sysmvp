@@ -3,7 +3,6 @@
 description=Parser v0.61.0 reference subsettings reach the canonical model for all nine migrated usage families, both spellings, and an interface with connect ends
 type=file
 require_complete_publication=true
-require_no_diagnostics=true
 ~~~
 # SOURCE
 ~~~sysml
@@ -40,6 +39,33 @@ package Parser061References {
     interface connected ::> interfaceBase connect left to right;
 }
 ~~~
+# EXPECTED DIAGNOSTICS
+~~~sexpr
+(fixture-diagnostics
+  (document "memory://snapshot/parser061_reference_subsetting.md"
+    (diagnostics
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 22 4) (end 22 28))
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 23 4) (end 23 48))
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 24 4) (end 24 56))
+      )
+    )
+  )
+)
+~~~
 # EXPECTED SEMANTICS
 ~~~sexpr
 (fixture-semantics
@@ -68,6 +94,24 @@ package Parser061References {
 (fixture-diagnostics
   (document "memory://snapshot/parser061_reference_subsetting.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 22 4) (end 22 28))
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 23 4) (end 23 48))
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 24 4) (end 24 56))
+      )
     )
   )
 )

@@ -72,6 +72,12 @@ package Predicates {
     (diagnostics
       (diagnostic
         (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 7 8) (end 7 30))
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 11 51) (end 11 58))

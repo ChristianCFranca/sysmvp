@@ -32,6 +32,18 @@ package GeneratedSpecializationNamespaceUsages {
 (fixture-diagnostics
   (document "memory://snapshot/generated_library_specialization_namespace_usage_forms.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 1 4) (end 1 31))
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 2 4) (end 2 29))
+      )
     )
   )
 )

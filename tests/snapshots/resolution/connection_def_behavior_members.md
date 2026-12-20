@@ -3,7 +3,6 @@
 description=A connection definition body is a DefinitionBody (SysML BNF 664, 234), so action, state, exhibit state, constraint, calc and perform members lower as members of the connection definition, as they do in a part definition body; a connection usage keeps a multiplicity written after its redefinition (`connection mainLines :>> lines[3]`)
 type=file
 libraries=standard
-require_no_diagnostics=true
 require_complete_publication=true
 ~~~
 # SOURCE
@@ -45,6 +44,27 @@ package Grid {
     }
 }
 ~~~
+# EXPECTED DIAGNOSTICS
+~~~sexpr
+(fixture-diagnostics
+  (document "memory://snapshot/connection_def_behavior_members.md"
+    (diagnostics
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 29 8) (end 29 38))
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 33 8) (end 33 42))
+      )
+    )
+  )
+)
+~~~
 # EXPECTED SEMANTICS
 ~~~sexpr
 (fixture-semantics
@@ -84,6 +104,18 @@ package Grid {
 (fixture-diagnostics
   (document "memory://snapshot/connection_def_behavior_members.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 29 8) (end 29 38))
+      )
+      (diagnostic
+        (severity error)
+        (code "connector_related_features_insufficient")
+        (source "semantic")
+        (range (start 33 8) (end 33 42))
+      )
     )
   )
 )

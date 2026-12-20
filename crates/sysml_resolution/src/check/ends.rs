@@ -26,6 +26,7 @@
 use std::collections::BTreeSet;
 
 use crate::index::expressions::conforms;
+use crate::index::types::FactProvenance;
 use crate::lower::facts::OwnedEndFeature;
 use crate::model::query::ends::EndRelatedFeature;
 use crate::model::resolver::SemanticModel;
@@ -92,6 +93,17 @@ impl<D> SemanticModel<D> {
                     if !self.contains_recovery(id)? =>
                 {
                     self.collect_association_rules(id, is_abstract, diagnostics)?;
+                }
+                // Every SysML connection-like definition is an AssociationStructure, so the
+                // end-type rule holds for it too. Its related-type and binary rules are the
+                // connection-like ones in `crate::check::structural`.
+                DeclarationKind::ConnectionDefinition
+                | DeclarationKind::InterfaceDefinition
+                | DeclarationKind::FlowDefinition
+                | DeclarationKind::AllocationDefinition
+                    if !self.contains_recovery(id)? =>
+                {
+                    self.collect_connection_definition_end_types(id, declaration.kind, diagnostics)?;
                 }
                 DeclarationKind::KermlConnector | DeclarationKind::KermlBinding
                     if !self.contains_recovery(id)? =>
@@ -247,25 +259,87 @@ impl<D> SemanticModel<D> {
             )?);
         }
 
+        // A feature's own types are what its declaration states. An end's effective types also carry
+        // whatever the end inherits by redefining the library's `BinaryConnection` ends, whose
+        // untyped declarations are lowered with a placeholder connection kind and so bring in
+        // `Connections::Connection`; comparing those would report every typed SysML end (the
+        // spec's own Figure 69 example, `end part device : Device => hub.connectedDevices`).
+        let stated_types = |feature: DeclarationId| -> BTreeSet<DeclarationId> {
+            let authored = self
+                .types
+                .direct_types(feature)
+                .iter()
+                .filter(|(_, provenance)| *provenance == FactProvenance::Authored)
+                .map(|(target, _)| *target)
+                .collect::<BTreeSet<_>>();
+            if authored.is_empty() {
+                self.types.feature_types(feature).into_iter().collect()
+            } else {
+                authored
+            }
+        };
+        // Only an authored crossing (`=> hub.connectedDevices`) is compared on stated types. An
+        // implied cross feature (`end [1] part bead : TireBead`) is derived from the end itself,
+        // so its effective types and the end's carry the same inheritance and compare as they are.
+        let mismatch = if crossing.is_some() {
+            stated_types(cross) != stated_types(id)
+        } else {
+            self.types.feature_types(cross) != self.types.feature_types(id)
+        };
         if !self.specialization_hierarchy_is_unsettled(id)
             && !self.specialization_hierarchy_is_unsettled(cross)
-            && self.types.feature_types(cross) != self.types.feature_types(id)
+            && mismatch
         {
             diagnostics.push(report(DiagnosticCode::CrossFeatureTypeMismatch)?);
         }
         Ok(())
     }
 
-    fn collect_association_rules(
+    /// `validateAssociationEndTypes` for a SysML connection-like definition, judged on what the
+    /// author wrote: a SysML end's effective types also hold the implied usage typing
+    /// (`Parts::Part` for an `end part`), so only its authored types are counted. A flow
+    /// definition's ends are occurrences (its implied end typing), so an end typed by an
+    /// attribute definition gives it a second, incompatible type, which the Pilot reports under
+    /// the same rule.
+    fn collect_connection_definition_end_types(
         &self,
-        association: DeclarationId,
-        is_abstract: bool,
+        definition: DeclarationId,
+        kind: DeclarationKind,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
-        let owned = self.storage.owned_end_features(association);
+        for record in self.storage.owned_end_features(definition) {
+            let OwnedEndFeature::Declared(end) = record.end else {
+                continue;
+            };
+            let types: Vec<Option<DeclarationId>> = self
+                .authored_references(end, &[ReferenceKind::FeatureTyping])
+                .into_iter()
+                .map(|(reference, _)| self.settled_target(reference))
+                .collect();
+            let attribute_typed_flow_end = kind == DeclarationKind::FlowDefinition
+                && types.iter().any(|target| {
+                    target.and_then(|target| self.kind_of(target))
+                        == Some(DeclarationKind::AttributeDefinition)
+                });
+            if types.len() > 1 || attribute_typed_flow_end {
+                diagnostics.push(self.declaration_diagnostic(
+                    end,
+                    DiagnosticCode::AssociationEndTypeNotOne,
+                    DiagnosticSeverity::Error,
+                )?);
+            }
+        }
+        Ok(())
+    }
 
-        // 8.3.4.4.2 `validateAssociationEndTypes`: every owned end feature has exactly one type.
-        for record in owned {
+    /// KerML 8.3.4.4.2 `validateAssociationEndTypes`: every owned end feature has exactly one
+    /// type.
+    fn collect_association_end_types(
+        &self,
+        association: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        for record in self.storage.owned_end_features(association) {
             let OwnedEndFeature::Declared(end) = record.end else {
                 continue;
             };
@@ -280,6 +354,17 @@ impl<D> SemanticModel<D> {
                 )?);
             }
         }
+        Ok(())
+    }
+
+    fn collect_association_rules(
+        &self,
+        association: DeclarationId,
+        is_abstract: bool,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        self.collect_association_end_types(association, diagnostics)?;
+        let owned = self.storage.owned_end_features(association);
 
         // 8.3.4.4.2 `validateAssociationRelatedTypes`: `relatedType = associationEnd.type`, over
         // every end feature the association has, owned or inherited.
