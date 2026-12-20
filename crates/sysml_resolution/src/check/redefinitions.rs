@@ -81,9 +81,20 @@ impl<D> SemanticModel<D> {
     }
 
     /// The owned features of `owner` that explicitly redefine each feature, in declaration order.
+    ///
+    /// Connector ends are left out: they are matched to the ends they redefine by position, and
+    /// several ends of one connection may each narrow the same multi-valued end
+    /// (`end :>> derivedRequirements ::> b; end :>> derivedRequirements ::> c;`).
     fn explicit_redefinitions(&self, owner: DeclarationId) -> Vec<(DeclarationId, DeclarationId)> {
         let mut pairs = Vec::new();
         for child in self.child_declarations(owner).iter().copied() {
+            if self
+                .storage
+                .declaration_facts(child)
+                .is_some_and(|facts| facts.modifiers.end || facts.positional_end.is_some())
+            {
+                continue;
+            }
             for (reference_id, _) in self.authored_references(child, &[ReferenceKind::Redefinition])
             {
                 if let Some(target) = self.settled_target(reference_id) {
@@ -99,7 +110,9 @@ impl<D> SemanticModel<D> {
         owner: DeclarationId,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
-        if !self.metaclass_of_kind(owner, ElementKind::Type) {
+        // An invocation or instantiation binds its arguments by redefining the callee's
+        // parameters; a repeated argument is reported by its own rule.
+        if !self.metaclass_of_kind(owner, ElementKind::Type) || self.is_within_invocation(owner) {
             return Ok(());
         }
         let pairs = self.explicit_redefinitions(owner);
@@ -131,6 +144,26 @@ impl<D> SemanticModel<D> {
             diagnostics.push(diagnostic);
         }
         Ok(())
+    }
+
+    /// Whether `owner` is an Expression, or an anonymous feature an Expression owns (the
+    /// instantiated feature of `new T(...)`), whose members are arguments.
+    fn is_within_invocation(&self, owner: DeclarationId) -> bool {
+        let is_expression = |id: DeclarationId| self.metaclass_of_kind(id, ElementKind::Expression);
+        if is_expression(owner) {
+            return true;
+        }
+        let anonymous = self
+            .storage
+            .declaration(owner)
+            .is_some_and(|declaration| declaration.name.resolved().is_none());
+        anonymous
+            && self
+                .enclosing(owner, |kind| {
+                    crate::model::element_kind::element_kind(kind)
+                        .conforms_to(ElementKind::Expression)
+                })
+                .is_some()
     }
 
     fn metaclass_of_kind(&self, id: DeclarationId, general: ElementKind) -> bool {

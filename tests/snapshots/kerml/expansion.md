@@ -27,6 +27,12 @@ package Expansion {
         (source "semantic")
         (range (start 1 16) (end 1 40))
       )
+      (diagnostic
+        (severity error)
+        (code "collection_body_parameter_count")
+        (source "semantic")
+        (range (start 2 23) (end 2 46))
+      )
     )
   )
 )

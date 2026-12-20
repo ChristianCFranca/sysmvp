@@ -512,6 +512,9 @@ semantic_diagnostic_codes! {
     /// `validateUsageVariationOwnedFeatureMembership`.
     VariationOwnsFeatureMembership => "variation_owns_feature_membership",
         "A variation may own only variant members, not ordinary features.";
+    /// SysML 8.3.6.2: all members of a variation are variant usages.
+    VariationOwnsNonVariantMember => "variation_owns_non_variant_member",
+        "A variation may own only variant usages and annotations, not definitions or aliases.";
     /// SysML 8.3.6.2/8.3.6.4 `validateDefinitionVariationSpecialization` and
     /// `validateUsageVariationSpecialization`.
     VariationSpecializesVariation => "variation_specializes_variation",
@@ -992,6 +995,14 @@ semantic_diagnostic_codes! {
     /// KerML 8.3.4.11.2 `validateMultiplicityRangeBoundResultTypes`.
     MultiplicityBoundInvalid => "multiplicity_bound_invalid",
         "A multiplicity bound must evaluate to a natural number.";
+
+    // --- Bound values -----------------------------------------------------------------------------
+    /// SysML 7.8.1: the values bound to the enumerated values of an enumeration are distinct.
+    EnumeratedValueNotDistinct => "enumerated_value_not_distinct",
+        "Two enumerated values of one enumeration evaluate to the same value.";
+    /// SysML 7.27.1: a metadata usage binds every feature of its definition.
+    MetadataRequiredFeatureUnbound => "metadata_required_feature_unbound",
+        "A metadata usage leaves a required feature of its definition without a value.";
 
     // --- Subsetting and redefinition --------------------------------------------------------------
     /// KerML 7.3.4.6: a feature that subsets an ordered feature is ordered.

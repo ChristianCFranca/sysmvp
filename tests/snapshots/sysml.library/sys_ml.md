@@ -582,6 +582,18 @@ standard library package SysML {
       )
       (diagnostic
         (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 14 68) (end 14 83))
+        (related-information
+          (related
+            (uri "memory://snapshot/sys_ml.md")
+            (range (start 452 3) (end 452 119))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 14 85) (end 14 94))
@@ -864,6 +876,18 @@ standard library package SysML {
       )
       (diagnostic
         (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 77 70) (end 77 75))
+        (related-information
+          (related
+            (uri "memory://snapshot/sys_ml.md")
+            (range (start 131 3) (end 131 96))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 77 84) (end 77 107))
@@ -897,6 +921,18 @@ standard library package SysML {
         (code "unresolved_reference")
         (source "semantic")
         (range (start 84 59) (end 84 68))
+      )
+      (diagnostic
+        (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 84 70) (end 84 75))
+        (related-information
+          (related
+            (uri "memory://snapshot/sys_ml.md")
+            (range (start 449 3) (end 449 96))
+          )
+        )
       )
       (diagnostic
         (severity error)
@@ -1176,6 +1212,18 @@ standard library package SysML {
       )
       (diagnostic
         (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 142 56) (end 142 71))
+        (related-information
+          (related
+            (uri "memory://snapshot/sys_ml.md")
+            (range (start 141 3) (end 141 120))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 142 80) (end 142 103))
@@ -1206,6 +1254,18 @@ standard library package SysML {
       )
       (diagnostic
         (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 147 68) (end 147 78))
+        (related-information
+          (related
+            (uri "memory://snapshot/sys_ml.md")
+            (range (start 133 3) (end 133 113))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 147 87) (end 147 110))
@@ -1227,6 +1287,18 @@ standard library package SysML {
         (code "unresolved_reference")
         (source "semantic")
         (range (start 150 102) (end 150 125))
+      )
+      (diagnostic
+        (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 151 62) (end 151 78))
+        (related-information
+          (related
+            (uri "memory://snapshot/sys_ml.md")
+            (range (start 150 3) (end 150 126))
+          )
+        )
       )
       (diagnostic
         (severity error)
@@ -1584,6 +1656,18 @@ standard library package SysML {
       )
       (diagnostic
         (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 264 78) (end 264 98))
+        (related-information
+          (related
+            (uri "memory://snapshot/sys_ml.md")
+            (range (start 263 3) (end 263 116))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 264 107) (end 264 130))
@@ -1722,6 +1806,18 @@ standard library package SysML {
       )
       (diagnostic
         (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 323 70) (end 323 75))
+        (related-information
+          (related
+            (uri "memory://snapshot/sys_ml.md")
+            (range (start 131 3) (end 131 96))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 323 84) (end 323 107))
@@ -1833,6 +1929,18 @@ standard library package SysML {
         (code "unresolved_reference")
         (source "semantic")
         (range (start 338 59) (end 338 68))
+      )
+      (diagnostic
+        (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 338 70) (end 338 75))
+        (related-information
+          (related
+            (uri "memory://snapshot/sys_ml.md")
+            (range (start 449 3) (end 449 96))
+          )
+        )
       )
       (diagnostic
         (severity error)
@@ -2364,6 +2472,18 @@ standard library package SysML {
       )
       (diagnostic
         (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 460 57) (end 460 73))
+        (related-information
+          (related
+            (uri "memory://snapshot/sys_ml.md")
+            (range (start 459 3) (end 459 122))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 460 82) (end 460 105))
@@ -2394,6 +2514,18 @@ standard library package SysML {
       )
       (diagnostic
         (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 465 69) (end 465 80))
+        (related-information
+          (related
+            (uri "memory://snapshot/sys_ml.md")
+            (range (start 451 3) (end 451 114))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 465 89) (end 465 112))
@@ -2415,6 +2547,18 @@ standard library package SysML {
         (code "unresolved_reference")
         (source "semantic")
         (range (start 468 104) (end 468 127))
+      )
+      (diagnostic
+        (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 469 63) (end 469 80))
+        (related-information
+          (related
+            (uri "memory://snapshot/sys_ml.md")
+            (range (start 468 3) (end 468 128))
+          )
+        )
       )
       (diagnostic
         (severity error)

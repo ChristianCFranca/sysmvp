@@ -80,6 +80,54 @@ package VehicleTanks {
         (source "semantic")
         (range (start 13 31) (end 13 34))
       )
+      (diagnostic
+        (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 18 28) (end 18 33))
+        (related-information
+          (related
+            (uri "memory://snapshot/vehicle_tanks.md")
+            (range (start 17 2) (end 22 3))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 19 28) (end 19 33))
+        (related-information
+          (related
+            (uri "memory://snapshot/vehicle_tanks.md")
+            (range (start 17 2) (end 22 3))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 20 27) (end 20 32))
+        (related-information
+          (related
+            (uri "memory://snapshot/vehicle_tanks.md")
+            (range (start 17 2) (end 22 3))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 21 27) (end 21 32))
+        (related-information
+          (related
+            (uri "memory://snapshot/vehicle_tanks.md")
+            (range (start 17 2) (end 22 3))
+          )
+        )
+      )
     )
   )
 )

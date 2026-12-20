@@ -9,7 +9,7 @@ implements a rule, its fixture is `BLOCKED` by a typed issue in
 SysMVP is checked against the specification: SysML 2.0 (formal/26-03-02) and KerML 1.0
 (formal/26-03-01), the versions pinned in [`specifications/`](../specifications/README.md). A
 reading of both documents found 856 normative rules: OCL constraints, "must"/"shall" sentences and
-grammar restrictions. 366 of them have a conforming and a violating model in the snapshot corpus;
+grammar restrictions. 365 of them have a conforming and a violating model in the snapshot corpus;
 the rest explain, permit, or are implicit relationships the tool completes. Rules stated outside
 OCL are registered in
 [`specifications/normative_statements.toml`](../specifications/normative_statements.toml) with
@@ -53,9 +53,9 @@ fails the comparison, so the list cannot go stale.
 
 | Decision | Rules | SysMVP before: nothing | SysMVP before: warning |
 |---|---:|---:|---:|
-| Error | 53 | 38 | 15 |
+| Error | 52 | 38 | 14 |
 | Warning | 2 | 1 | 1 |
-| Not checked | 6 | 6 | 0 |
+| Not checked | 7 | 6 | 1 |
 
 ## Names and lexical rules
 
@@ -158,7 +158,7 @@ fails the comparison, so the list cannot go stale.
 | [S3-030](../tests/snapshots/validation/spec_rules/s3_030.md) | Enumerated values bound to expressions must have distinct results: an error when two results can be evaluated statically and are equal. | `enum def Level :> Integer { enum low = 1; enum high = 1; }` | SysML 2.0 7.8.1, p. 47: "In this case, the results of all the expressions must be distinct (typically they will just be literals)." | **error** | nothing | "Must" with a single reading, repeated in 8.3.x (enumeratedValue: "EnumerationUsages ... that have distinct, fixed values"). The check fires only when both expressions evaluate statically (literals, constant arithmetic, quantities with comparable units); when they cannot be evaluated, nothing is reported, so there are no false errors. |
 | [S7-013](../tests/snapshots/validation/spec_rules/s7_013.md) | `render x;` must reference a rendering usage; referencing anything else is an error. | `part p; view def VD { render p; }   // error. Fine: view def VD { render Views::asTreeDiagram; }` | SysML 2.0 8.3.26.10, p. 390: "The referencedRendering of a ViewRenderingMembership is the the featureTarget of the referencedFeature of the ownedReferenceSubsetting (which must be a RenderingUsage) of the ownedRendering, if there is one, and, othe..." | **error** | warning (`view_rendering_invalid_target`) | "Must" with a single reading, repeated in 7.26.3 p. 152 ("the keyword render may be followed by just a qualified name or feature chain identifying a rendering usage"). The OCL derivation returning null does not make it optional: /referencedRendering : RenderingUsage has the default multiplicity [1], so a null result also violates the metamodel. SysMVP already reports `view_rendering_invalid_target` as a warning; only the severity changes. |
 | [S7-031](../tests/snapshots/validation/spec_rules/s7_031.md) | A metadata usage must bind every required feature of its definition (lower multiplicity >= 1 and no default value); leaving one unbound is an error. | `metadata def MD { attribute approved : Boolean; } metadata m : MD about X;   // error. Fine: @Risk { technicalRisk = medium; } (other features are [0..1])` | SysML 2.0 7.27.1, p. 157: "If the definition does have features, then the metadata usage must provide value bindings for all of them, specifying metadata for the annotated element." | **error** | nothing | "Must provide value bindings for all of them" (7.27.1; KerML 7.4.13 says the same). Taken literally it would reject the spec's own Annex A, which binds only some optional features of @Risk and @StatusInfo (all [0..1]). The reading that fits both texts and the examples: optional features ([0..1], [0..*]) and features with a default value in the definition may be omitted; a required feature without default leaves the metadata with no value where multiplicity demands one, so it is an error. |
-| [S7-042](../tests/snapshots/validation/spec_rules/s7_042.md) | A `#Name` prefix keyword carries only the typing; a body is a syntax error. | `#MD { a = true; } part def Y;` | SysML 2.0 8.2.2.27, p. 192: "PrefixMetadataUsage : MetadataUsage = ownedRelationship += OwnedFeatureTyping" | **error** | warning (`unsupported_package_member`) | The `PrefixMetadataUsage` production (8.2.2.27) has no body. |
+| S7-042 | A `#Name` prefix keyword carries only the typing; a body is a syntax error. | `#MD { a = true; } part def Y;` | SysML 2.0 8.2.2.27, p. 192: "PrefixMetadataUsage : MetadataUsage = ownedRelationship += OwnedFeatureTyping" | not checked | warning (`unsupported_package_member`) | The example is valid text. `PrefixMetadataUsage` has no body, but `#MD { a = true; }` also matches `ExtendedUsage` (8.2.2.6 and 8.2.2.27: `UnextendedUsagePrefix UsageExtensionKeyword+ Usage`, every part of the prefix and the name optional), a member of `NonOccurrenceUsageElement`: an anonymous usage tagged `#MD` with a body of its own, followed by a separate `part def Y`. The pilot accepts it. The note restricting `UsageExtensionKeyword` to `SemanticMetadata` belongs to the graphical notation (8.2.3), not to the text. SysMVP does not model this usage yet, hence its warning. |
 
 ## Textual representations
 

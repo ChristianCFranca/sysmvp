@@ -159,6 +159,14 @@ impl<D> SemanticModel<D> {
             else {
                 continue;
             };
+            // An end that names the end it redefines (`end :>> targets;`) says which end it is;
+            // only a `connect` end relies on its position.
+            if !self
+                .authored_references(end, &[ReferenceKind::Redefinition])
+                .is_empty()
+            {
+                continue;
+            }
             let Some(name) = self
                 .storage
                 .declaration(end)

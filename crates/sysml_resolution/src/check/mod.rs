@@ -14,3 +14,4 @@ pub(crate) mod owners;
 pub(crate) mod redefinitions;
 pub(crate) mod structural;
 pub(crate) mod usage_types;
+pub(crate) mod value_rules;

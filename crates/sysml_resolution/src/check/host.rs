@@ -251,6 +251,7 @@ impl<D> SemanticModel<D> {
         self.collect_declaration_rules(document, declared, diagnostics)?;
         self.collect_redefinition_rules(declared, diagnostics)?;
         self.collect_connector_prose_rules(declared, diagnostics)?;
+        self.collect_value_rules(declared, diagnostics)?;
         self.collect_inherited_value_rules(document, diagnostics)?;
         self.collect_analysis_status(declared, diagnostics)?;
         Ok(())
@@ -2232,7 +2233,7 @@ impl<D> SemanticModel<D> {
                             diagnostics.push(self.declaration_diagnostic(
                                 id,
                                 DiagnosticCode::ViewRenderingInvalidOwner,
-                                DiagnosticSeverity::Warning,
+                                DiagnosticSeverity::Error,
                             )?);
                         }
                         if let Some(reference_id) = self
@@ -2246,7 +2247,7 @@ impl<D> SemanticModel<D> {
                                     diagnostics.push(self.reference_diagnostic(
                                         reference,
                                         DiagnosticCode::ViewRenderingInvalidTarget,
-                                        DiagnosticSeverity::Warning,
+                                        DiagnosticSeverity::Error,
                                         Some(target),
                                     )?);
                                 }

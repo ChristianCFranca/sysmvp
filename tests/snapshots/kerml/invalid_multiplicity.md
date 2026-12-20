@@ -22,6 +22,12 @@ package InvalidMult {
         (source "semantic")
         (range (start 1 19) (end 1 25))
       )
+      (diagnostic
+        (severity error)
+        (code "multiplicity_lower_bound_infinite")
+        (source "semantic")
+        (range (start 2 24) (end 2 25))
+      )
     )
   )
 )

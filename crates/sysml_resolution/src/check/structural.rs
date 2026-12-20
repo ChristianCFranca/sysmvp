@@ -1413,7 +1413,8 @@ impl<D> SemanticModel<D> {
         if !self.is_variation(id) {
             return Ok(());
         }
-        for member in self.owned_feature_members(id) {
+        let features = self.owned_feature_members(id);
+        for member in features.iter().copied() {
             if self.effective_membership_role(member) == Some(crate::MembershipRole::Variant) {
                 continue;
             }
@@ -1421,6 +1422,38 @@ impl<D> SemanticModel<D> {
                 member,
                 DiagnosticCode::VariationOwnsFeatureMembership,
                 DiagnosticSeverity::Error,
+            )?);
+        }
+        // SysML 8.3.6.2: "all of its members must be variant Usages". A member owned through any
+        // other membership -- a nested definition, an alias -- is not a variant. Annotating
+        // elements (doc, comment, metadata) annotate the variation rather than vary it, and an
+        // import owns no member of its own.
+        for member in self.child_declarations(id).iter().copied() {
+            if member == id
+                || features.contains(&member)
+                || self.effective_membership_role(member) == Some(crate::MembershipRole::Variant)
+            {
+                continue;
+            }
+            let Some(kind) = self.kind_of(member) else {
+                continue;
+            };
+            let metaclass = crate::model::element_kind::element_kind(kind);
+            if kind == DeclarationKind::Import
+                || metaclass.conforms_to(sysml_contract::ElementKind::AnnotatingElement)
+            {
+                continue;
+            }
+            diagnostics.push(self.declaration_message_diagnostic(
+                member,
+                DiagnosticCode::VariationOwnsNonVariantMember,
+                DiagnosticSeverity::Error,
+                Some(format!(
+                    "'{}' is a member of the variation '{}' but not a variant; a variation may \
+                     own only variant usages and annotations.",
+                    self.display_name(member),
+                    self.display_name(id),
+                )),
             )?);
         }
         Ok(())

@@ -168,6 +168,18 @@ standard library package Interfaces {
       )
       (diagnostic
         (severity error)
+        (code "subsetting_not_ordered")
+        (source "semantic")
+        (range (start 26 23) (end 26 26))
+        (related-information
+          (related
+            (uri "memory://snapshot/interfaces.md")
+            (range (start 25 8) (end 25 39))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_type_reference")
         (source "semantic")
         (range (start 28 37) (end 28 44))
