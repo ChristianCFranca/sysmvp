@@ -1,0 +1,193 @@
+# META
+~~~ini
+description=An enum usage must be typed by exactly one enumeration definition, and no library default supplies one, so an enum usage with no type and no value is an error (SysML 8.3.6 validateEnumerationUsageType)
+specification=OMG SysML 2.0 Language (formal/26-03-02)
+specification_url=https://www.omg.org/spec/SysML/2.0/Language/PDF
+validation_rule=validateEnumerationUsageType_
+source_expectation=accepted
+rule_family=validate
+expectation=diagnostics
+rule_id=sysml-2.0:8.3.6:validateEnumerationUsageType
+libraries=standard
+type=file
+~~~
+# SOURCE
+~~~sysml
+package EnumerationTypes {
+    enum def Color { red; green; }
+    enum good : Color;
+    enum valued = Color::red;
+    enum bad;
+}
+~~~
+# EXPECTED DIAGNOSTICS
+~~~sexpr
+(fixture-diagnostics
+  (document "memory://snapshot/sysml_enumeration_usage_needs_type.md"
+    (diagnostics
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 4 4) (end 4 13))
+      )
+    )
+  )
+)
+~~~
+# DIAGNOSTICS
+~~~sexpr
+(fixture-diagnostics
+  (document "memory://snapshot/sysml_enumeration_usage_needs_type.md"
+    (diagnostics
+      (diagnostic
+        (severity error)
+        (code "invalid_usage_type")
+        (source "semantic")
+        (range (start 4 4) (end 4 13))
+      )
+    )
+  )
+)
+~~~
+# SMG
+~~~sexpr
+(semantic-model
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c896c4f4f29ec467b40d2b10c0f247ff775907f83f434ea613ed511a8b2338f8") (admitted (standard-library 94)))
+  (declarations
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes"))) (kind package) (membership (kind owning) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color"))) (kind enum-def) (membership (kind owning) (visibility default)) (facts (implied-modifiers abstract variation)))
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color::green"))) (kind enum-literal) (membership (kind feature) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color::red"))) (kind enum-literal) (membership (kind feature) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::bad"))) (kind enum) (membership (kind feature) (visibility default)))
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::good"))) (kind enum) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Color")))))
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::valued"))) (kind enum) (membership (kind feature) (visibility default)) (feature-value (kind bind) (value (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0))))) (result (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))))
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind kerml-expression) (membership (kind owning) (visibility default)) (facts (expression-result (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))))
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (kind kerml-feature) (membership (kind feature) (visibility default)) (facts (direction out)))
+  )
+  (references
+    (reference (id (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::good"))) (kind featureTyping) (ordinal 0))
+      (authored-target "Color")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")))))
+  )
+  (relationships
+    (relationship (kind typing) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::good"))) (target (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::good"))) (kind featureTyping) (ordinal 0)))
+    (relationship (kind specialization) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color"))) (target (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color::green"))) (target (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues"))) (provenance implied))
+    (relationship (kind typing) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color::green"))) (target (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color::green"))) (target (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color::red"))) (target (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues"))) (provenance implied))
+    (relationship (kind typing) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color::red"))) (target (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color::red"))) (target (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::bad"))) (target (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::good"))) (target (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::valued"))) (target (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::valued"))) (target (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::evaluations"))) (provenance implied))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))) (provenance implied))
+    (relationship (kind typeFeaturing) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (target (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0))))) (provenance implied))
+    (relationship (kind redefinition) (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (target (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation::result"))) (provenance implied))
+  )
+  (evaluation
+  )
+)
+~~~
+# TYPES
+~~~sexpr
+(types
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any subclassification))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (scopes any subclassification))
+      (subtype (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color::green")) (scopes any))
+      (subtype (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color::red")) (scopes any))
+      (subtype (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::good")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color::green")))
+      (featured-by (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")))
+      (type (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")) (provenance implied))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues"))))
+      (effective-type (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")) (source direct))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color::red")))
+      (featured-by (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")))
+      (type (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")) (provenance implied))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues"))))
+      (effective-type (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")) (source direct))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::bad")))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues"))))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::good")))
+      (type (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")) (provenance authored))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues"))))
+      (effective-type (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")) (source direct))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")) (scopes any))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::valued")))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation::result"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues"))))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::dataValues")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation::result")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))) (scopes any feature))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0)))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::evaluations"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances"))))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::evaluations")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::performances")) (scopes any feature))
+    )
+    (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))
+      (featured-by (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (path (named (kind package) (name "EnumerationTypes")) (named (kind enum) (name "valued")) (anonymous (kind kerml-expression) (ordinal 0)))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation::result"))))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Evaluation::result")) (scopes any feature))
+      (subtype (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::valued")) (scopes any feature))
+    )
+)
+~~~
+# NAVIGATION
+~~~sexpr
+(navigation
+  (query (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (range (start 2 16) (end 2 21)) (probe (position 2 16))
+    (reference (id (source (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::good"))) (kind featureTyping) (ordinal 0) (authored-target "Color")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color")))))
+    )
+  )
+)
+~~~

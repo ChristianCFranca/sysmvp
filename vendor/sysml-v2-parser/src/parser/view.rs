@@ -890,7 +890,8 @@ pub(crate) fn rendering_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Rende
     ))
     .parse(input)?;
     let (input, type_result) = crate::parser::usage::optional_typings(input)?;
-    let type_name = type_result.and_then(|(_, _, targets, _)| targets.first().copied());
+    let (_, type_name, typing) =
+        crate::parser::usage::typing_reference_fields_from_result(type_result);
     let (input, trailing_multiplicity) = if leading_multiplicity.is_none() {
         opt(preceded(
             ws_and_notes,
@@ -928,6 +929,7 @@ pub(crate) fn rendering_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Rende
                 name: name_str,
                 short_name,
                 type_name,
+                typing,
                 multiplicity: leading_multiplicity.or(trailing_multiplicity),
                 multiplicity_modifiers: modifiers,
                 subsets,

@@ -891,7 +891,11 @@ pub struct RenderingUsage {
     pub name: Option<DeclarationName>,
     /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
     pub short_name: Option<DeclarationName>,
+    /// The first typing target; [`RenderingUsage::typing`] carries every one.
     pub type_name: Option<QualifiedReferenceId>,
+    /// The complete `Typings` clause: its spelling, conjugation, and every comma-separated target
+    /// (`rendering r : RD1, RD2;` keeps both).
+    pub typing: Option<Node<TypingRelationship>>,
     /// Multiplicity clause (BNF `MultiplicityPart`), e.g. `asTreeDiagram :
     /// GraphicalRendering[1]` (Systems Library `Views.sysml`). Previously parsed and discarded
     /// inside the shared usage header.

@@ -1045,9 +1045,23 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "verified_requirement_invalid_target",
-        severity: "warning",
-        meaning: "A verification case references a requirement that does not resolve.",
+        severity: "error",
+        meaning: "A verification case verifies something that is not a requirement.",
         typical_fix: "Reference an in-scope requirement definition or usage.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "invocation_too_many_arguments",
+        severity: "error",
+        meaning: "A calculation is invoked with more arguments than it has input parameters.",
+        typical_fix: "Remove the extra arguments, or add the missing `in` parameters to the calculation.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "framed_concern_invalid_target",
+        severity: "error",
+        meaning: "A frame member references something that is not a concern.",
+        typical_fix: "Frame an in-scope concern usage, or declare the concern with `frame concern`.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {

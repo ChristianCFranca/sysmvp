@@ -568,6 +568,10 @@ semantic_diagnostic_codes! {
     /// KerML 8.3.4.8.8 `validateInvocationExpressionParameterRedefinition`.
     InvocationArgumentRedefinesNoParameter => "invocation_argument_redefines_no_parameter",
         "An invocation argument must redefine one input parameter of the invoked type.";
+    /// KerML 8.3.4.8.8 `validateInvocationExpressionParameterRedefinition` by count: a
+    /// calculation invoked with more arguments than it has input parameters.
+    InvocationTooManyArguments => "invocation_too_many_arguments",
+        "This invocation supplies more arguments than the calculation has input parameters.";
     /// KerML 8.3.4.8.8 `validateInvocationExpressionNoDuplicateParameterRedefinition`.
     InvocationDuplicateParameterRedefinition => "invocation_duplicate_parameter_redefinition",
         "Two arguments of an invocation must not bind the same parameter.";
@@ -880,6 +884,9 @@ semantic_diagnostic_codes! {
     /// A `verify` target does not resolve to a requirement.
     VerifiedRequirementInvalidTarget => "verified_requirement_invalid_target",
         "A verify target must resolve to a requirement definition or usage.";
+    /// A `frame` target does not resolve to a concern (SysML 8.3.21.6 `FramedConcernUsage`).
+    FramedConcernInvalidTarget => "framed_concern_invalid_target",
+        "A frame target must resolve to a concern definition or usage.";
     /// An `include` target does not resolve to a use case.
     UseCaseIncludeInvalidTarget => "use_case_include_invalid_target",
         "An include target must resolve to a use case definition or usage.";

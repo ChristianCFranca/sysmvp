@@ -83,6 +83,8 @@ pub(crate) enum UsageTypeViolation {
     TooMany(UsageTypeRule, Vec<DeclarationId>),
     /// An attribute that is not an enumeration has an enumeration definition among several types.
     EnumerationAmongSeveral(Vec<DeclarationId>),
+    /// A rule whose property no library default supplies found no type at all.
+    Untyped(UsageTypeRule),
 }
 
 /// The rule for a usage of metaclass `kind`, or `None` when `kind` is not a SysML usage.
@@ -414,6 +416,22 @@ impl<D> SemanticModel<D> {
                 _ => return Ok(None),
             }
         }
+        // `EnumerationUsage::enumerationDefinition` is `[1..1]` and, unlike every other `One`
+        // rule, no library default supplies it: an `enum e;` that authors and inherits no type
+        // has no value for it (SysML 8.3.6 `validateEnumerationUsageType_`). Only the `enum`
+        // keyword form is an EnumerationUsage here; the members of an enumeration definition are
+        // literals, judged above. A usage with a value (`enum color1 = ColorKind::blue;`, OMG
+        // `EnumerationTest`) takes its type from that value, which this rule does not derive.
+        if record.kind == DeclarationKind::EnumerationUsage
+            && self.authored_types(declaration)?.is_empty()
+            && !self
+                .storage
+                .feature_values
+                .iter()
+                .any(|value| value.declaration == declaration)
+        {
+            return Ok(Some(UsageTypeViolation::Untyped(rule)));
+        }
         // The parser represents `attribute :>> mass = 2;` and the keyword-less `:>> mass = 2;` --
         // and every member of a metadata body -- as the same attribute usage, but the keyword-less
         // forms are ReferenceUsages, whose rule only asks for classifiers. Until that distinction
@@ -440,6 +458,7 @@ impl<D> SemanticModel<D> {
         if rule.count == TypeCount::One && types.len() > 1 {
             return Ok(Some(UsageTypeViolation::TooMany(rule, types)));
         }
+
         // SysML 8.3.6: an attribute usage with an enumeration definition among its types is an
         // enumeration of that definition, which `EnumerationUsage::enumerationDefinition [1..1]`
         // limits to that one type. The Pilot reports it as
@@ -492,6 +511,13 @@ impl<D> SemanticModel<D> {
                         self.quoted_names(&types),
                     ),
                     types,
+                ),
+                UsageTypeViolation::Untyped(rule) => (
+                    format!(
+                        "{} must be typed by {}, but it has no type.",
+                        rule.subject, rule.definitions,
+                    ),
+                    Vec::new(),
                 ),
                 UsageTypeViolation::EnumerationAmongSeveral(types) => (
                     format!(
