@@ -765,24 +765,19 @@ impl<D> SemanticModel<D> {
             SettledFilterOperand::Value(value) => return Ok(value),
             SettledFilterOperand::MetadataFeature { metadata, feature } => (metadata, feature),
         };
-        let Some(annotation) = self
-            .storage
-            .metadata_annotations
-            .iter()
-            .filter(|record| record.annotated_element == candidate)
-            .find(|record| {
-                self.outgoing_reference_ids(record.annotation).iter().any(|id| {
-                    self.storage
-                        .references
-                        .get(id.index())
-                        .is_some_and(|reference| reference.kind == ReferenceKind::MetadataAnnotation)
-                        && matches!(
-                            self.resolution.outcome(*id),
-                            Some(ResolutionStatus::Resolved(found)) if found == metadata
-                                || self.types.supertypes(found).iter().any(|(general, _)| *general == metadata)
-                        )
+        let Some((annotation, _)) =
+            self.bound_metadata_annotations(candidate)
+                .into_iter()
+                .find(|(_, definition)| {
+                    definition.is_some_and(|found| {
+                        found == metadata
+                            || self
+                                .types
+                                .supertypes(found)
+                                .iter()
+                                .any(|(general, _)| *general == metadata)
+                    })
                 })
-            })
         else {
             return Ok(FilterValue::Absent);
         };
@@ -1299,23 +1294,54 @@ impl<D> SemanticModel<D> {
         &self,
         annotated_element: DeclarationId,
     ) -> std::collections::BTreeSet<DeclarationId> {
+        self.bound_metadata_annotations(annotated_element)
+            .into_iter()
+            .filter_map(|(_, definition)| definition)
+            .collect()
+    }
+
+    /// The metadata annotations that annotate `element`, each with its settled definition.
+    ///
+    /// KerML 8.3.2.3 Annotation: an `about` clause names the annotated elements, so
+    /// `@Open about Tracked;` annotates `Tracked`, not the namespace that owns the usage; the
+    /// binding is the canonical `metadata_annotation_binds_to`. The definition is the
+    /// annotation's `MetadataAnnotation` reference, or the FeatureTyping of a
+    /// `metadata m : Tag;` usage (`metadata_annotation_definition_kind`).
+    fn bound_metadata_annotations(
+        &self,
+        element: DeclarationId,
+    ) -> Vec<(
+        &crate::lower::facts::MetadataAnnotationRecord,
+        Option<DeclarationId>,
+    )> {
         self.storage
             .metadata_annotations
             .iter()
-            .filter(|record| record.annotated_element == annotated_element)
-            .filter_map(|record| {
-                self.outgoing_reference_ids(record.annotation)
+            .filter(|record| {
+                self.metadata_annotation_binds_to(
+                    record,
+                    &self.metadata_annotation_about_references(record.annotation),
+                    element,
+                )
+            })
+            .map(|record| {
+                let definition_kind = Self::metadata_annotation_definition_kind(record.form);
+                let definition = self
+                    .outgoing_reference_ids(record.annotation)
                     .iter()
-                    .find_map(|reference_id| {
-                        let reference = self.storage.references.get(reference_id.index())?;
-                        if reference.kind != ReferenceKind::MetadataAnnotation {
-                            return None;
-                        }
-                        match self.resolution.outcome(*reference_id) {
+                    .find(|reference_id| {
+                        self.storage
+                            .references
+                            .get(reference_id.index())
+                            .is_some_and(|reference| reference.kind == definition_kind)
+                    })
+                    .and_then(
+                        |reference_id| match self.resolution.outcome(*reference_id) {
                             Some(ResolutionStatus::Resolved(target)) => Some(target),
                             _ => None,
-                        }
-                    })
+                        },
+                    );
+                (record, definition)
             })
             .collect()
     }
