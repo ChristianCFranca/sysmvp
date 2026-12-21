@@ -75,6 +75,7 @@ jobs:
   rust-tests-lsp:
     name: Rust tests (language server)
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
         with:
@@ -87,17 +88,7 @@ jobs:
       - name: Mini CI (language-server tests)
         run: scripts/minici.sh tests-lsp
 
-  rust-tests-sysml-release:
-    name: Rust tests (pinned SysML release)
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          submodules: recursive
-
-      - uses: ./.github/actions/prepare-rust-ci
-
+      # Same test binary as the suite above, with the pinned OMG release on disk.
       - name: Read the authoritative SysML release pin
         id: sysml-release
         run: |
@@ -116,22 +107,8 @@ jobs:
           RUST_MIN_STACK: "16777216"
         run: cargo test -p lsp_server --test lsp_integration lsp_workspace_scan_sysml_release -- --nocapture
 
-
   rust-tests-server:
-    name: Rust tests (server)
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          submodules: recursive
-
-      - uses: ./.github/actions/prepare-rust-ci
-
-      - name: Mini CI (server tests)
-        run: scripts/minici.sh tests-server
-
-  rust-tests-generator:
-    name: Rust tests (generator)
+    name: Rust tests (server and generator)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -142,16 +119,35 @@ jobs:
         with:
           targets: wasm32-unknown-unknown
 
-      - name: Mini CI (generator)
-        id: repository-plugins
-        run: scripts/minici.sh generator
+      - name: Mini CI (server and generator tests)
+        id: server-tests
+        run: scripts/minici.sh tests-server
 
-      # The report deliberately exits non-zero while the manifest has uncovered normative rules.
-      # Keep that known debt visible as an artifact without turning the existing baseline into a
-      # permanent red build; Mini CI's snapshot check remains the hard freshness/expectation gate.
-      - name: Semantic evidence coverage report
-        continue-on-error: true
-        run: cargo snapshot report --format json > target/snapshot-report.json
+      - name: Upload repository generator plugins
+        if: always() && steps.server-tests.outcome == 'success'
+        uses: actions/upload-artifact@v6
+        with:
+          name: repository-generator-plugins
+          path: generator-plugins/target/wasm32-unknown-unknown/release/*.wasm
+          if-no-files-found: error
+          retention-days: 14
+
+  rust-snapshots:
+    name: Rust semantic snapshots
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - uses: ./.github/actions/prepare-rust-ci
+        with:
+          targets: wasm32-unknown-unknown
+
+      # The check is the hard freshness/expectation gate. The coverage report of the same run lists
+      # the normative rules still without evidence; that known debt stays visible as an artifact.
+      - name: Mini CI (semantic snapshot corpus)
+        run: scripts/minici.sh snapshots
 
       - name: Upload semantic evidence coverage report
         if: always()
@@ -159,15 +155,6 @@ jobs:
         with:
           name: semantic-evidence-coverage
           path: target/snapshot-report.json
-
-      - name: Upload repository generator plugins
-        if: always() && steps.repository-plugins.outcome == 'success'
-        uses: actions/upload-artifact@v6
-        with:
-          name: repository-generator-plugins
-          path: generator-plugins/target/wasm32-unknown-unknown/release/*.wasm
-          if-no-files-found: error
-          retention-days: 14
 
   rust-core:
     name: Rust core checks
@@ -177,9 +164,8 @@ jobs:
       - rust-docs
       - rust-tests-workspace
       - rust-tests-lsp
-      - rust-tests-sysml-release
       - rust-tests-server
-      - rust-tests-generator
+      - rust-snapshots
     runs-on: ubuntu-24.04
     steps:
       - name: Confirm all Rust suites passed
@@ -188,9 +174,8 @@ jobs:
           test "${{ needs.rust-docs.result }}" = success
           test "${{ needs.rust-tests-workspace.result }}" = success
           test "${{ needs.rust-tests-lsp.result }}" = success
-          test "${{ needs.rust-tests-sysml-release.result }}" = success
           test "${{ needs.rust-tests-server.result }}" = success
-          test "${{ needs.rust-tests-generator.result }}" = success
+          test "${{ needs.rust-snapshots.result }}" = success
 
   audit:
     name: Dependency audit
@@ -272,23 +257,6 @@ jobs:
       - name: npm audit (production dependencies)
         if: steps.lock.outputs.changed == 'true'
         run: bash scripts/npm-audit.sh
-
-  rust-surfaces:
-    name: Rust agent CLI surfaces
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          submodules: recursive
-
-      - uses: ./.github/actions/prepare-rust-ci
-
-      - name: Agent CLI surface integration tests
-        run: |
-          # One integration binary per crate; each module is selected by name.
-          for module in cli_ai_tools kitchen_timer_check kpar_stdlib_embed_smoke multi_file_check; do
-            cargo test -p server --test integration "$module" -- --include-ignored
-          done
 
   frontend-unit:
     name: Frontend unit checks
@@ -635,9 +603,8 @@ jobs:
       # (correct for the shipped CLI, irrelevant to path/transaction-policy behaviour), and this
       # job never fetches those bundles -- `--no-default-features` keeps it building the
       # lightweight path this job actually needs, matching what its own tests exercise.
+      # One command for both crates, so their shared dependencies are compiled once.
       - name: Artifact path and transaction policy
-        run: |
-          cargo test -p generator_api --lib path
-          cargo test -p generator_api --lib artifacts
-          cargo test -p server --lib generation::plan --no-default-features
-          cargo test -p server --lib generation::apply --no-default-features
+        run: >-
+          cargo test -p generator_api -p server --lib --no-default-features --
+          path:: artifacts:: generation::plan:: generation::apply::

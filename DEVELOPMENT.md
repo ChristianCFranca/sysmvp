@@ -241,12 +241,16 @@ Large repositories may truncate file discovery per folder pattern. The VS Code s
 
 ## Running Tests
 
-Spec42 uses two Rust integration layers in CI:
+CI runs each suite of `scripts/minici.sh` as its own job:
 
-| Layer | Scope | Typical runtime |
-| --- | --- | --- |
-| **Core (fast path)** | Workspace crates except slow `spec42` integration binaries; `spec42` unit tests; `multi_file_check` | Minutes |
-| **Agent CLI surfaces** | CLI agent-tool integration tests on real fixtures | Several minutes (stdlib materialization) |
+| Suite | Scope |
+| --- | --- |
+| `lint` | Formatting, Clippy, dependency policy, generated bindings and contracts |
+| `tests-workspace` | Every workspace crate except `server` and `lsp_server`, plus the vendored parser |
+| `tests-lsp` | The language server; CI adds the workspace scan of the pinned OMG release |
+| `tests-server` | The `spec42` binary: unit tests, the whole integration binary (generator CLI, agent CLI surfaces, diagrams, stdlib ratchet), generator conformance, fuzz seed corpus |
+| `snapshots` | The semantic snapshot corpus and its coverage report |
+| `docs` | Rustdoc with warnings denied |
 
 ### Rust (core, fast path)
 
@@ -283,11 +287,11 @@ cargo test --workspace --no-default-features
 
 ### Rust (agent CLI surfaces)
 
-CLI agent-tool tests share the same `perform_*` engine and KitchenTimer fixtures. They are **`#[ignore]` by default** so plain `cargo test` stays fast; run them with `--include-ignored` when changing `crates/server` agent CLI code:
+CLI agent-tool tests share the same `perform_*` engine and KitchenTimer fixtures. Run them alone when changing `crates/server` agent CLI code:
 
 ```bash
-cargo test -p server --test integration cli_ai_tools -- --include-ignored
-cargo test -p server --test integration kitchen_timer_check -- --include-ignored
+cargo test -p server --test integration cli_ai_tools
+cargo test -p server --test integration kitchen_timer_check
 ```
 
 | Integration test | Surface |
@@ -297,7 +301,7 @@ cargo test -p server --test integration kitchen_timer_check -- --include-ignored
 | `kpar_stdlib_embed_smoke` | Embedded OMG KPAR stdlib resolves `ScalarValues::Real` |
 | `multi_file_check` | Multi-file workspace import smoke |
 
-CI runs core and agent CLI layers as separate jobs (see `.github/workflows/ci.yml`).
+CI runs them, with the rest of that binary, in the `tests-server` suite.
 
 Focused LSP integration tests:
 
@@ -476,8 +480,8 @@ metadata. The divan set remains the admission benchmark; none of these host timi
 Tests (see [Running Tests](#running-tests) → agent CLI surfaces):
 
 ```bash
-cargo test -p server --test integration cli_ai_tools -- --include-ignored
-cargo test -p server --test integration kitchen_timer_check -- --include-ignored
+cargo test -p server --test integration cli_ai_tools
+cargo test -p server --test integration kitchen_timer_check
 cd vscode && npm run compile && npm run test:lm-cli-unit
 ```
 

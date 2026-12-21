@@ -3,7 +3,7 @@
 #
 # With no argument this runs the core suites sequentially (the local pre-push path). CI splits the
 # same suites across parallel jobs by passing one of: lint, tests-workspace, tests-lsp,
-# tests-server, generator, docs. Rustdoc runs only with the explicit docs suite; CI requires it
+# tests-server, snapshots, docs. Rustdoc runs only with the explicit docs suite; CI requires it
 # in a separate job. Keep the cargo invocations here so local and hosted checks cannot
 # silently drift apart.
 #
@@ -17,9 +17,9 @@ cd "$root"
 
 SUITE="${1:-all}"
 case "$SUITE" in
-  all|lint|tests-workspace|tests-lsp|tests-server|generator|docs) ;;
+  all|lint|tests-workspace|tests-lsp|tests-server|snapshots|docs) ;;
   *)
-    echo "usage: scripts/minici.sh [all|lint|tests-workspace|tests-lsp|tests-server|generator|docs]" >&2
+    echo "usage: scripts/minici.sh [all|lint|tests-workspace|tests-lsp|tests-server|snapshots|docs]" >&2
     exit 2
     ;;
 esac
@@ -46,13 +46,18 @@ require_path() {
   fi
 }
 
+# Build the binaries a suite runs in one cargo command. Cargo picks dependency features from the
+# packages named together, so one `cargo run -p` per package compiles the resolver again for each
+# feature set.
+bin_dir="${CARGO_TARGET_DIR:-$root/target}/debug"
+
 wants() {
   local name="$1"
   [[ "$SUITE" == "all" || "$SUITE" == "$name" ]]
 }
 
 needs_wasm() {
-  wants lint || wants tests-workspace || wants tests-lsp || wants generator
+  wants lint || wants tests-workspace || wants tests-lsp || wants tests-server || wants snapshots
 }
 
 for command in cargo git node python3 rustc rustup; do
@@ -99,6 +104,18 @@ if wants lint; then
   require_command cargo-deny
   cargo deny check bans
 
+  # The library_catalog build script and the product share one build of the resolver, the slowest
+  # crate, only while the crates below it have the same features in both.
+  shared="$(cargo tree -p kpar -e normal --prefix none -f '{p}' | awk 'NF {print $1" "$2}' | sort -u)"
+  twice="$(cargo tree -p server -e normal,build -d --depth 0 --prefix none -f '{p}' \
+    | awk 'NF {print $1" "$2}' | sort | uniq -d)"
+  if split="$(comm -12 <(echo "$shared") <(echo "$twice"))" && [[ -n "$split" ]]; then
+    echo "error: these crates are built twice, with different features, and the resolver with them:" >&2
+    echo "$split" >&2
+    echo "align the feature list in crates/library_catalog/Cargo.toml [build-dependencies]" >&2
+    exit 1
+  fi
+
   step "Generated configuration and contract checks"
   node scripts/sync-standard-library-config.mjs --check
   node scripts/sync-kpar-libraries-config.mjs --check
@@ -107,14 +124,15 @@ if wants lint; then
   node scripts/generate-textual-syntax-inventory.mjs --check
   node scripts/sync-generator-abi.mjs --check
   node scripts/sync-docs-meta.mjs --check
-  cargo run -p diagram_product --bin diagram_bindings -- --check
-  cargo run -p views --bin view_bindings -- --check
-  cargo run -p lsp_server --example editor_status_bindings -- --check
-  cargo run -p lsp_server --example diagram_presentation_bindings -- --check
+  cargo build -p diagram_product -p views -p lsp_server -p spec42-generator-protocol --bins --examples
+  "$bin_dir/diagram_bindings" --check
+  "$bin_dir/view_bindings" --check
+  "$bin_dir/examples/editor_status_bindings" --check
+  "$bin_dir/examples/diagram_presentation_bindings" --check
 
   abi_manifest="$(mktemp "${TMPDIR:-/tmp}/spec42-generator-abi.XXXXXX")"
   trap 'rm -f "$abi_manifest"' EXIT
-  cargo run -p spec42-generator-protocol --example abi-manifest >"$abi_manifest"
+  "$bin_dir/examples/abi-manifest" >"$abi_manifest"
   if ! cmp -s "$abi_manifest" docs/generation/generator-abi.json; then
     echo "error: docs/generation/generator-abi.json is stale" >&2
     diff -u docs/generation/generator-abi.json "$abi_manifest" || true
@@ -125,7 +143,7 @@ if wants lint; then
   python3 -m unittest tools/sysml_reference/test_tools.py scripts/test_stress_publication.py scripts/test_benchmark_editor.py
 fi
 
-if wants tests-workspace || wants tests-lsp || wants generator; then
+if wants tests-workspace || wants tests-lsp || wants tests-server; then
   build_repository_plugins
 fi
 
@@ -152,7 +170,7 @@ if wants tests-lsp; then
 fi
 
 if wants tests-server; then
-  step "Server library, fuzz corpus, and stdlib ratchet"
+  step "Server library and fuzz corpus"
   export RUST_MIN_STACK=16777216
   cargo test -p server --lib
   # Cargo also builds the libfuzzer no_main binaries for this integration test. Those fail
@@ -163,38 +181,48 @@ if wants tests-server; then
   else
     cargo test --manifest-path fuzz/Cargo.toml --test sysml_seed_corpus
   fi
-  # Curated-corpus admission (a small workspace resolves against tests/snapshots/sysml.library/).
-  cargo snapshot check --fixture standard_library_admission.md
-  # Shipped-artifact ratchet (issue #135): the pinned KPAR bundle unpacks completely and
-  # publishes with its reviewed diagnostic inventory. SPEC42_STDLIB_KPAR_DIR is already required above.
-  cargo test -p server --test integration stdlib_bundle_ratchet
-fi
 
-if wants generator; then
-  step "Generator conformance and smoke tests"
+  step "Generator conformance"
   scripts/build-generator-plugins.sh
-  cargo run -p generator_conformance --bin generator-conformance
+  cargo build -p server -p generator_conformance -p spec42-snapshot --bins
+  "$bin_dir/generator-conformance"
   if [[ "${CI:-false}" == "true" ]]; then
     git diff --exit-code generator-tests/golden
   fi
-  cargo test -p server --test integration generator_cli
 
-  cargo run -p server --bin spec42 -- --no-stdlib generate \
+  # The whole integration binary, not a list of modules: it covers the generator CLI, the agent
+  # CLI surfaces, the diagram smoke tests and the shipped-artifact ratchet (issue #135: the pinned
+  # KPAR bundle unpacks completely and publishes with its reviewed diagnostic inventory).
+  # SPEC42_STDLIB_KPAR_DIR is already required above.
+  # Most of these tests set SPEC42_DATA_DIR and load a cold standard library behind one process-wide
+  # lock; one process per test lets them run side by side.
+  step "Server integration tests"
+  cargo test --config "target.'cfg(all())'.runner=['python3', '$root/scripts/test-isolated.py']" \
+    -p server --test integration
+
+  step "Generator smoke test"
+  "$bin_dir/spec42" --no-stdlib generate \
     generator-plugins/target/wasm32-unknown-unknown/release/spec42_example_generator.wasm \
     vscode/testFixture/workspaces/multi-file/def.sysml --output target/generator-smoke -- target=rust
-  cargo run -p server --bin spec42 -- --no-stdlib generate \
+  "$bin_dir/spec42" --no-stdlib generate \
     generator-plugins/target/wasm32-unknown-unknown/release/spec42_example_generator.wasm \
     vscode/testFixture/workspaces/multi-file/def.sysml --output target/generator-smoke --check -- target=rust
-  cargo test -p server --test integration diagram_smoke
-
-  step "Semantic snapshot corpus"
-  cargo snapshot check
 
   # Release snapshots retain an explicit unsupported result for argument execution. Exercise
   # the same authored fixtures in debug too, where operand-scope drift is an assertion failure.
   step "Debug expression operand scopes"
-  cargo run -p spec42-snapshot -- check --fixture resolution/indexed_member_access.md
-  cargo run -p spec42-snapshot -- check --fixture resolution/indexed_geometry_expressions.md
+  "$bin_dir/spec42-snapshot" check --fixture resolution/indexed_member_access.md
+  "$bin_dir/spec42-snapshot" check --fixture resolution/indexed_geometry_expressions.md
+fi
+
+if wants snapshots; then
+  # Every fixture, the curated-corpus admission (standard_library_admission.md) included. The
+  # coverage report comes from the same evaluation, so the corpus runs once. The generation
+  # fixtures run the conformance plugins.
+  step "Semantic snapshot corpus"
+  scripts/build-generator-plugins.sh
+  mkdir -p target
+  cargo snapshot check --report target/snapshot-report.json
 fi
 
 if [[ "$SUITE" == "docs" ]]; then

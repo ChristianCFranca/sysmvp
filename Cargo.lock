@@ -1318,14 +1318,21 @@ name = "library_catalog"
 version = "0.9.2"
 dependencies = [
  "directories",
+ "either",
+ "hashbrown 0.17.2",
+ "indexmap",
  "kpar",
+ "log",
+ "regex-automata",
  "semver",
  "serde",
  "serde_json",
  "sha2 0.11.3",
+ "smallvec",
  "sysml_query",
  "tempfile",
  "toml 0.9.11+spec-1.1.0",
+ "url",
  "walkdir",
  "zip",
 ]

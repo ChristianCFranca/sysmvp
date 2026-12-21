@@ -78,7 +78,12 @@ struct Cli {
 #[derive(Debug, Subcommand)]
 enum Command {
     /// Compute derived sections and fail if any snapshot would change.
-    Check,
+    Check {
+        /// Also write the JSON coverage report (`report --format json`) of this same evaluation
+        /// to PATH. The report never changes the outcome of the check.
+        #[arg(long, value_name = "PATH")]
+        report: Option<PathBuf>,
+    },
     /// Rewrite all owned derived sections in place. Review with `git diff`.
     Update,
     /// Evaluate fixtures and emit their authored-expectation status without writing snapshots.
@@ -2825,7 +2830,7 @@ fn main() -> Result<(), String> {
                 }
                 if let Some(updated) = updated {
                     match &cli.command {
-                        Command::Check => stale.push(result.path),
+                        Command::Check { .. } => stale.push(result.path),
                         Command::Update => writes.push((result.path, updated.into_bytes())),
                         Command::Report { .. } => stale.push(result.path),
                     }
@@ -2835,19 +2840,21 @@ fn main() -> Result<(), String> {
         }
     }
 
+    let audit_manifest = || match manifest
+        .as_ref()
+        .map_err(Clone::clone)
+        .and_then(|manifest| {
+            let statements = statements.as_ref().map_err(Clone::clone)?;
+            audit_manifest_coverage(manifest, statements, &registry_paths, &paths)
+        }) {
+        Ok(audit) => ManifestAuditOutcome::Complete {
+            audit: Box::new(audit),
+        },
+        Err(error) => ManifestAuditOutcome::Failed { error },
+    };
+
     if let Command::Report { format } = cli.command {
-        let manifest_audit = match manifest
-            .as_ref()
-            .map_err(Clone::clone)
-            .and_then(|manifest| {
-                let statements = statements.as_ref().map_err(Clone::clone)?;
-                audit_manifest_coverage(manifest, statements, &registry_paths, &paths)
-            }) {
-            Ok(audit) => ManifestAuditOutcome::Complete {
-                audit: Box::new(audit),
-            },
-            Err(error) => ManifestAuditOutcome::Failed { error },
-        };
+        let manifest_audit = audit_manifest();
         let manifest_health = manifest_audit.health();
         let report =
             SnapshotReport::new(reports, &processing_failures, &stale, Some(manifest_audit));
@@ -2862,8 +2869,21 @@ fn main() -> Result<(), String> {
         return Ok(());
     }
 
-    let check_report = SnapshotReport::new(reports, &processing_failures, &stale, None);
+    let report_path = match &cli.command {
+        Command::Check { report } => report.as_deref(),
+        _ => None,
+    };
+    let check_report = SnapshotReport::new(
+        reports,
+        &processing_failures,
+        &stale,
+        report_path.map(|_| audit_manifest()),
+    );
     emit_check_summary(&check_report);
+    if let Some(path) = report_path {
+        fs::write(path, render_report_json(&check_report)?)
+            .map_err(|error| format!("{}: write report failed: {error}", path.display()))?;
+    }
     if !processing_failures.is_empty() || !expectation_failures.is_empty() {
         emit_failures(&processing_failures, &expectation_failures);
         return Err("snapshot processing failed".to_string());
@@ -7264,14 +7284,16 @@ fn emit_report(report: &SnapshotReport, format: ReportFormat) -> Result<(), Stri
             Ok(())
         }
         ReportFormat::Json => {
-            println!(
-                "{}",
-                serde_json::to_string_pretty(report)
-                    .map_err(|error| format!("report JSON serialization failed: {error}"))?
-            );
+            print!("{}", render_report_json(report)?);
             Ok(())
         }
     }
+}
+
+fn render_report_json(report: &SnapshotReport) -> Result<String, String> {
+    serde_json::to_string_pretty(report)
+        .map(|json| json + "\n")
+        .map_err(|error| format!("report JSON serialization failed: {error}"))
 }
 
 fn render_report_text(report: &SnapshotReport) -> String {
