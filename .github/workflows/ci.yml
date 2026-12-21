@@ -10,11 +10,11 @@ on:
   # Fork: run the checks on a branch without a pull request (Actions, Run workflow).
   workflow_dispatch:
 
-# Fork: a new push to a PR cancels that PR's older CI run, so runners only work on the
-# latest commit. Runs on main, schedules and manual runs each get their own group, so they are
-# never cancelled or queued behind each other.
+# Fork: a new push to a PR or to main cancels the older CI run of that PR or of main, so runners
+# only work on the latest commit. The `scope` job measures a push from the last commit that passed,
+# so the changes of a cancelled run are checked by the next one. Manual runs get their own group.
 concurrency:
-  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  group: ci-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -24,8 +24,66 @@ env:
   VSCODE_TEST_VERSION: "1.106.0"
 
 jobs:
+  # Every other job waits for this one. When a change touches only prose and images, `docs-checks`
+  # replaces the jobs that build and test the code. scripts/ci-scope.sh holds the list of paths.
+  scope:
+    name: Scope
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      docs-only: ${{ steps.scope.outputs.docs-only }}
+      base: ${{ steps.scope.outputs.base }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - id: scope
+        uses: ./.github/actions/ci-scope
+        with:
+          workflow: ci.yml
+
+  # What a documentation change can break: the README and changelog are packaged in the extension,
+  # and vsce rejects some links and images.
+  docs-checks:
+    name: Documentation checks
+    needs: scope
+    if: needs.scope.outputs.docs-only == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: |
+            vscode/view-renderer/package-lock.json
+            vscode/package-lock.json
+
+      - name: npm ci (vscode)
+        run: cd vscode && npm ci
+
+      - name: npm ci (view renderer)
+        run: cd vscode/view-renderer && npm ci
+
+      - name: Package VSIX
+        run: cd vscode && npm run package
+
+      - name: Verify packaged VSIX layout
+        run: |
+          cd vscode
+          VSIX_FILE="$(find . -maxdepth 1 -name '*.vsix' | head -n 1)"
+          test -n "$VSIX_FILE"
+          node scripts/verify-package-layout.js --vsix "$VSIX_FILE"
+
   rust-lint:
     name: Rust lint
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -42,6 +100,8 @@ jobs:
 
   rust-docs:
     name: Rust documentation
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -55,6 +115,8 @@ jobs:
 
   rust-tests-workspace:
     name: Rust tests (workspace)
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -74,6 +136,8 @@ jobs:
 
   rust-tests-lsp:
     name: Rust tests (language server)
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -109,6 +173,8 @@ jobs:
 
   rust-tests-server:
     name: Rust tests (server and generator)
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -134,6 +200,8 @@ jobs:
 
   rust-snapshots:
     name: Rust semantic snapshots
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -158,8 +226,11 @@ jobs:
 
   rust-core:
     name: Rust core checks
-    if: ${{ always() }}
+    # Not `always()`: that keeps a cancelled run waiting for a runner, and its replacement with it.
+    if: ${{ !cancelled() }}
     needs:
+      - scope
+      - docs-checks
       - rust-lint
       - rust-docs
       - rust-tests-workspace
@@ -168,8 +239,13 @@ jobs:
       - rust-snapshots
     runs-on: ubuntu-24.04
     steps:
-      - name: Confirm all Rust suites passed
+      - name: Confirm all Rust suites passed, or that the change needs none
         run: |
+          test "${{ needs.scope.result }}" = success
+          if [ "${{ needs.scope.outputs.docs-only }}" = true ]; then
+            test "${{ needs.docs-checks.result }}" = success
+            exit 0
+          fi
           test "${{ needs.rust-lint.result }}" = success
           test "${{ needs.rust-docs.result }}" = success
           test "${{ needs.rust-tests-workspace.result }}" = success
@@ -179,6 +255,8 @@ jobs:
 
   audit:
     name: Dependency audit
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     # A RustSec advisory is a property of time, not of a diff: the unconditional full-tree audit
     # runs nightly (`.github/workflows/nightly.yml`). Here it runs only when the push or PR
@@ -195,7 +273,7 @@ jobs:
             base='${{ github.event.pull_request.base.sha }}'
             head='${{ github.event.pull_request.head.sha }}'
           else
-            base='${{ github.event.before }}'
+            base='${{ needs.scope.outputs.base }}'
             head='${{ github.sha }}'
           fi
           if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] \
@@ -219,6 +297,8 @@ jobs:
 
   npm-audit:
     name: npm dependency audit
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     # Same rationale as `audit` above: an npm advisory is a property of time, not of a diff. The
     # unconditional run over the shipped packages is nightly
@@ -236,7 +316,7 @@ jobs:
             base='${{ github.event.pull_request.base.sha }}'
             head='${{ github.event.pull_request.head.sha }}'
           else
-            base='${{ github.event.before }}'
+            base='${{ needs.scope.outputs.base }}'
             head='${{ github.sha }}'
           fi
           if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] \
@@ -260,6 +340,8 @@ jobs:
 
   frontend-unit:
     name: Frontend unit checks
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -333,6 +415,8 @@ jobs:
 
   vscode-smoke:
     name: VS Code smoke tests
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     env:
       SPEC42_TEST_DEBUG: "1"
@@ -456,6 +540,8 @@ jobs:
 
   package-smoke:
     name: VSIX package smoke
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
@@ -580,6 +666,8 @@ jobs:
 
   generator-policy-platforms:
     name: Generator policy (${{ matrix.os }})
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     strategy:
       fail-fast: false
       matrix:
