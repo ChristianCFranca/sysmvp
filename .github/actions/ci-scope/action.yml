@@ -1,0 +1,52 @@
+name: CI scope
+description: >-
+  Find the files a pull request or a push to main changes, and whether they are all documentation.
+  Needs a checkout with the full history and, for pushes, the `actions: read` permission.
+
+inputs:
+  workflow:
+    description: File name of the calling workflow, to find its last successful run on main.
+    required: true
+
+outputs:
+  docs-only:
+    description: "`true` when no build, test or generator reads any of the changed files."
+    value: ${{ steps.scope.outputs.docs-only }}
+  base:
+    description: Commit the changes are measured from. Empty when unknown, which means run everything.
+    value: ${{ steps.scope.outputs.base }}
+
+runs:
+  using: composite
+  steps:
+    - id: scope
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        WORKFLOW: ${{ inputs.workflow }}
+      run: |
+        base=""
+        case "$GITHUB_EVENT_NAME" in
+          pull_request)
+            # HEAD is the merge of the pull request into its base branch.
+            base="$(git rev-parse HEAD^1)"
+            ;;
+          push)
+            # A newer push cancels this workflow's older run on main, so the previous commit may
+            # never have been checked. Measure from the last commit that was.
+            base="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW/runs?branch=$GITHUB_REF_NAME&event=push&status=success&per_page=1" \
+              --jq '.workflow_runs[0].head_sha // empty')" || base=""
+            if [ -n "$base" ] && ! git merge-base --is-ancestor "$base" HEAD; then base=""; fi
+            ;;
+        esac
+        scope=full
+        if [ -n "$base" ]; then
+          # --no-renames lists both sides of a move.
+          changed="$(git diff --name-only --no-renames "$base" HEAD)"
+          scope="$(scripts/ci-scope.sh <<< "$changed")"
+        fi
+        docs_only=false
+        if [ "$scope" = docs-only ]; then docs_only=true; fi
+        echo "base=$base" >> "$GITHUB_OUTPUT"
+        echo "docs-only=$docs_only" >> "$GITHUB_OUTPUT"
+        echo "CI scope: $scope (changes since ${base:-unknown})" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -11,19 +11,43 @@ on:
     # Weekly: proves the committed oracle is still reproducible from the pinned pilot.
     - cron: "17 4 * * 1"
 
-# Fork: a new push to a PR cancels that PR's older Conformance run, so runners only work on the
-# latest commit. Runs on main, schedules and manual runs each get their own group, so they are
-# never cancelled or queued behind each other.
+# Fork: a new push to a PR or to main cancels the older Conformance run of that PR or of main, so
+# runners only work on the latest commit. The `scope` job measures a push from the last commit that
+# passed, so the changes of a cancelled run are checked by the next one. Schedules and manual runs
+# each get their own group.
 concurrency:
-  group: conformance-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  group: >-
+    conformance-${{ (github.event_name == 'pull_request' || github.event_name == 'push')
+    && github.ref || github.run_id }}
   cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
+  # Prose and images cannot change a conformance result; scripts/ci-scope.sh holds the list of paths.
+  scope:
+    name: Scope
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      docs-only: ${{ steps.scope.outputs.docs-only }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - id: scope
+        uses: ./.github/actions/ci-scope
+        with:
+          workflow: conformance.yml
+
   spec42-vs-oracle:
     name: Conformance ratchet
+    needs: scope
+    if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -84,7 +108,8 @@ jobs:
 
   oracle-reproducible:
     name: Pilot oracle is reproducible
-    if: github.event_name != 'push'
+    needs: scope
+    if: github.event_name != 'push' && needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

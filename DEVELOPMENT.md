@@ -252,6 +252,11 @@ CI runs each suite of `scripts/minici.sh` as its own job:
 | `snapshots` | The semantic snapshot corpus and its coverage report |
 | `docs` | Rustdoc with warnings denied |
 
+When a pull request or a push to `main` touches only prose and images that no check reads, CI
+replaces these suites with a packaging check of the extension. `scripts/ci-scope.sh` holds the list
+of paths; any other path runs everything. A new push to `main` cancels the older run there, and is
+measured from the last commit whose run passed, so no change goes unchecked.
+
 ### Rust (core, fast path)
 
 Run the local pre-push checks with `bash scripts/minici.sh`, or select a suite such as
