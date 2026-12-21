@@ -34,6 +34,7 @@ use crate::index::documents::leaf_ranges_containing;
 use crate::index::documents::record_visited_index_entries;
 use crate::index::types;
 use crate::lower::facts::Declaration;
+use crate::lower::facts::FilterForm;
 use crate::lower::facts::MetadataAnnotationForm as LoweredMetadataAnnotationForm;
 use crate::lower::facts::MetadataAnnotationRecord;
 use crate::lower::facts::ParameterDirection;
@@ -4733,8 +4734,28 @@ impl<D> SemanticModel<D> {
             if !visited.insert(namespace) {
                 continue;
             }
+            // KerML 8.3.4.13 `Package::importedMemberships`: a package's `filter` conditions
+            // select among its imported memberships (never its owned ones), so `Open::*` over
+            // `package Open { public import P::**; filter @Status; }` names only what passes. A
+            // member a condition rejects is left out; one it cannot decide stays, as an unfiltered
+            // import would keep it.
+            let package_filtered = self
+                .expressions
+                .filters_for(namespace)
+                .iter()
+                .any(|filter| filter.form == FilterForm::PackageImport);
             for (_, imported) in self.exported_imports.entries_for_owner(Some(namespace)) {
-                into.extend(imported.iter().copied());
+                into.extend(imported.iter().copied().filter(|member| {
+                    !package_filtered
+                        || !matches!(
+                            self.bracket_filter_truth(
+                                namespace,
+                                FilterForm::PackageImport,
+                                *member
+                            ),
+                            PredicateTruth::False
+                        )
+                }));
             }
             for (_, named) in self.direct_names.entries_for_owner(Some(namespace)) {
                 for member in named.iter().copied().filter(|member| exposable(*member)) {
