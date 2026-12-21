@@ -487,9 +487,19 @@ fn resolve_closure(
             // generated library rules still resolve, and any other standard package so the
             // `package_shadows_library` guidance can name what the workspace hides. Either way the
             // admitted root stays out of the bare-name index (`shadowed_library_roots`), so it
-            // changes no resolution outcome. Anchor packages are standard packages.
+            // changes no resolution outcome. Anchor packages are standard packages. A non-anchor
+            // package that a configured library also provides (a copy of the standard file on a
+            // library path) is not admitted: only a workspace root keeps the standard one out of
+            // the name index, so admitting it there would make the two library roots ambiguous.
             enqueue_workspace_package(facts, &package, options, &mut queue);
-            if !index.standard_packages.contains(&package) {
+            let provided_by_other_library = index.packages.get(&package).is_some_and(|entries| {
+                entries
+                    .iter()
+                    .any(|entry| entry.document.kind() != SourceKind::StandardLibrary)
+            });
+            if !anchor_packages.contains(&package)
+                && (!index.standard_packages.contains(&package) || provided_by_other_library)
+            {
                 continue;
             }
         }
