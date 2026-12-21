@@ -8,7 +8,7 @@
     "theme": "dark"
   },
   "description": "SysML v2 editor that checks your model against the specification as you type, and draws the views it declares. Free, open source and local.",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "license": "MIT",
   "keywords": [
     "sysml",
@@ -673,7 +673,7 @@
       {
         "id": "sysmvp.gettingStarted",
         "title": "Get started with SysMVP",
-        "description": "Write SysML v2 as text, see what the OMG pilot would reject, and draw the views your model declares.",
+        "description": "Write SysML v2 as text, see what the specification rejects as you type, and draw the views your model declares.",
         "steps": [
           {
             "id": "sysmvp.start",
@@ -695,8 +695,8 @@
           },
           {
             "id": "sysmvp.validate",
-            "title": "Fix what the pilot would reject",
-            "description": "Errors are underlined as you type, for every file in the workspace, with the rules and severity of the OMG pilot implementation. A name that does not resolve, a part typed by an attribute def or an interface end that is not a port is an error. Hover a mark to read why.\n[Open Problems](command:workbench.actions.view.problems)",
+            "title": "Fix what the specification rejects",
+            "description": "Errors are underlined as you type, for every file in the workspace, checked against the SysML 2.0 and KerML 1.0 specifications. A name that does not resolve, a part typed by an attribute def or an interface end that is not a port is an error. Hover a mark to read why.\n[Open Problems](command:workbench.actions.view.problems)",
             "media": {
               "image": {
                 "light": "media/walkthrough/validation-light.png",

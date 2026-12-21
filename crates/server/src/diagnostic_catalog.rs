@@ -255,7 +255,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "ambiguous_imported_name",
         severity: "warning",
-        meaning: "Modeling guidance: a simple name is supplied by the imports of one scope from several namespaces (`import A::*; import B::*;`), so it identifies none of them. The OMG pilot silently takes the first import; Spec42 keeps the reference ambiguous and says why.",
+        meaning: "Modeling guidance: a simple name is supplied by the imports of one scope from several namespaces (`import A::*; import B::*;`), so it identifies none of them. SysMVP keeps the reference ambiguous and says why.",
         typical_fix: "Qualify the name (`A::M`), import the member instead of the whole namespace, or remove one of the imports.",
         editor_quick_fixes: None,
     },
