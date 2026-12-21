@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-21
+
+### Extension
+
+- The Get Started walkthrough and the diagnostic explanations take the SysML 2.0 and KerML 1.0
+  specifications as the reference, no longer the OMG pilot.
+- The Marketplace page opens with the SysMVP banner.
+
 ## [0.9.1] - 2026-12-21
 
 ### Views
@@ -100,6 +108,7 @@ The first SysMVP release. The version starts again below 1.0: SysMVP is a new ex
   documentation site. Upstream's own Views, Help and Library panels are still there behind
   `spec42.views.showOriginal` and `spec42.sidebar.showOriginal`.
 
-[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.2...HEAD
+[0.9.2]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/ChristianCFranca/sysmvp/releases/tag/v0.9.0
