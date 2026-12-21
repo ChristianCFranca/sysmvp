@@ -59,7 +59,7 @@ package Guards {
         (severity error)
         (code "non_boolean_expression")
         (source "semantic")
-        (range (start 21 8) (end 21 37))
+        (range (start 21 26) (end 21 35))
       )
       (diagnostic
         (severity error)

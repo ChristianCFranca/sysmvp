@@ -853,11 +853,23 @@ impl<D> SemanticModel<D> {
             if !self.condition_is_non_boolean(id) {
                 continue;
             }
-            diagnostics.push(self.declaration_diagnostic(
+            let mut diagnostic = self.declaration_diagnostic(
                 id,
                 DiagnosticCode::NonBooleanConstraintExpression,
                 DiagnosticSeverity::Error,
-            )?);
+            )?;
+            // Report at the expression that is not Boolean, not at the declaration header.
+            if let Some(row) = self.resolved_expressions.body(id) {
+                if let Some(node) = row.root.and_then(|root| row.nodes.get(root as usize)) {
+                    // A synthetic node (a folded literal) carries the dummy span; keep the
+                    // declaration range then.
+                    if row.document == declaration.document && node.span.len > 0 {
+                        diagnostic.location.range =
+                            document_range(&self.storage, row.document, &node.span)?;
+                    }
+                }
+            }
+            diagnostics.push(diagnostic);
         }
 
         for filter in self.expressions.filters().iter() {

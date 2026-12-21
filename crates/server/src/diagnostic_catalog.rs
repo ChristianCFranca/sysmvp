@@ -953,6 +953,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "binding_end_not_feature",
+        severity: "error",
+        meaning: "A binding connector end names a definition; its end reference-subsets a feature (SysML 7.13.3, KerML 8.3.3.3.9).",
+        typical_fix: "Bind a usage (feature) of that definition instead of the definition itself.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "binding_data_type_to_class",
         severity: "error",
         meaning: "A binding connects a feature typed only by data types (attributes) with one typed only by classes (parts, items). KerML 7.4.6.1: data types and classes are disjoint, so the binding can never hold.",
@@ -1171,7 +1178,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     },
     DiagnosticCatalogEntry {
         code: "end_feature_multiplicity_not_one",
-        severity: "warning",
+        severity: "error",
         meaning: "An end feature authors a literal multiplicity other than 1..1 (KerML validateFeatureEndMultiplicity).",
         typical_fix: "Change the end feature's multiplicity to `[1]`, or remove it.",
         editor_quick_fixes: None,
