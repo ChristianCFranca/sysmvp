@@ -37,7 +37,8 @@ describe("interconnection view", () => {
     expect(scene.edges.filter((edge) => edge.style === "flow")).toHaveLength(0);
     const pipe = edgeBetween(portId("well", "outlet"), portId("pump", "suction"));
     expect(pipe.style).toBe(CONNECTION_STYLE);
-    expect(pipe.labels.map((label) => text(label.line))).toEqual(["supplyPipe : Pipe", "Water"]);
+    // The flow's label sits first, next to its triangle on the line; the connection's follows.
+    expect(pipe.labels.map((label) => text(label.line))).toEqual(["Water", "supplyPipe : Pipe"]);
     expect(flowGroup(pipe)?.flows.map((flow) => flow.direction)).toEqual(["forward"]);
   });
 
@@ -51,12 +52,13 @@ describe("interconnection view", () => {
   it("labels an interface and points each of its flow nodes its own way (8.2.3.14)", () => {
     const control = edgeBetween(portId("controller", "pumpLink"), portId("pump", "control"));
     expect(control.source).toBe(portId("controller", "pumpLink"));
-    // «interface» stands on its own line above the declaration (8.2.3.14 `interface-connection`).
-    expect(text(control.labels[0].line)).toBe("«interface»");
-    expect(control.labels[0].below?.map(text)).toEqual(["control : ControlLink"]);
+    // `«interface» name : Type` on one line, after the flow labels (8.2.3.14 `interface-connection`).
+    expect(text(control.labels[1].line)).toBe("«interface» control : ControlLink");
+    expect(control.labels[1].below).toBeUndefined();
+    // Flows against the line come first, so the two triangles point away from each other.
     expect(flowGroup(control)?.flows.map((flow) => [text(flow.line), flow.direction])).toEqual([
-      ["Command", "forward"],
       ["Telemetry", "reverse"],
+      ["Command", "forward"],
     ]);
   });
 
@@ -121,6 +123,9 @@ describe("interfaces between the same two ports", () => {
     expect(flowGroup(regen)?.flows).toHaveLength(1);
     expect(nameOf(productNodes[flowGroup(drive)!.flows[0].node!]?.owner ?? -1)).toBe("drive");
     expect(nameOf(productNodes[flowGroup(regen)!.flows[0].node!]?.owner ?? -1)).toBe("regen");
+    // A flow that writes no `of` is labelled by the type of the item it carries (8.2.3.16
+    // `flow-label`): the product publishes the source item's type as the implied payload type.
+    expect(text(flowGroup(drive)!.flows[0].line)).toBe("Torque");
     // Each line runs the way its own flow goes.
     expect([drive.source, drive.target, flowGroup(drive)!.flows[0].direction]).toEqual([port("shaft"), port("hub"), "forward"]);
     expect([regen.source, regen.target, flowGroup(regen)!.flows[0].direction]).toEqual([port("hub"), port("shaft"), "forward"]);

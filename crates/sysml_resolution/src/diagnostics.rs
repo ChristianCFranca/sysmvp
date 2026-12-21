@@ -780,6 +780,10 @@ semantic_diagnostic_codes! {
     /// guidance of this fork: SysML has no validation constraint for it.
     FlowDirectionIncompatible => "flow_direction_incompatible",
         "These connected ports mirror the same direction, so nothing can flow between them (modeling guidance: SysML allows the connection).";
+    /// An end of a typed interface usage references a port whose directed items go the other way
+    /// from its definition's end. Modeling guidance of this fork: SysML allows it.
+    InterfaceEndDirectionReversed => "interface_end_direction_reversed",
+        "This interface end references a port whose items go the other way from the definition's end (modeling guidance: SysML allows it).";
     /// A flow's payload type is unrelated to the type of the item feature at one of its ends.
     FlowItemTypeIncompatible => "flow_item_type_incompatible",
         "The flow's payload type is unrelated to the type of the item at this end.";

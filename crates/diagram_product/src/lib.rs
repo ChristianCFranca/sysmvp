@@ -206,10 +206,11 @@ fn product_json(
 fn published_relationships(
     typed: &model::DiagramViewProjection,
 ) -> impl Iterator<Item = &model::DiagramRelationship> {
-    typed
-        .relationships
-        .iter()
-        .filter(|relationship| relationship.provenance == model::RelationshipProvenance::Authored)
+    typed.relationships.iter().filter(|relationship| {
+        relationship.provenance == model::RelationshipProvenance::Authored
+                // The payload type a flow carries without writing `of` labels the flow (8.2.3.16).
+                || relationship.kind == model::RelationshipKind::FlowPayloadType
+    })
 }
 
 impl NormalizedProduct {

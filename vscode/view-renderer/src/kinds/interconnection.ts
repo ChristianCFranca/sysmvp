@@ -102,9 +102,8 @@ export function flowLabel(context: BuildContext, flow: number): TextLine {
 
 /**
  * The label of a connection or interface (8.2.3.13 `connection-label`, 8.2.3.14
- * `interface-connection`): the `«interface»` keyword on its own line above the declaration, as the
- * notation draws it, and `name : Type` with the type set back like a node's type. Null when there
- * is nothing to say.
+ * `interface-connection`): `«interface» name : Type` on one line, the type set back like a node's
+ * type. Null when there is nothing to say.
  */
 function connectionLabel(node: ProductNode | undefined): SceneEdgeLabel | null {
   if (!node) return null;
@@ -114,7 +113,7 @@ function connectionLabel(node: ProductNode | undefined): SceneEdgeLabel | null {
   if (types.length > 0) declaration.push(run(`${node.name ? " " : ""}: ${types.join(", ")}`, "edgeKeyword"));
   const keyword: TextLine = node.metaclass === "InterfaceUsage" ? [run("«interface»", "edgeKeyword")] : [];
   if (keyword.length === 0) return declaration.length > 0 ? { line: declaration, placement: "center" } : null;
-  return { line: keyword, below: declaration.length > 0 ? [declaration] : undefined, placement: "center" };
+  return { line: declaration.length > 0 ? [...keyword, run(" ", "edgeLabel"), ...declaration] : keyword, placement: "center" };
 }
 
 function groupLabel(flows: FlowNode[]): FlowGroupLabel {
@@ -191,8 +190,13 @@ function rideFlowsOnConnections(content: SceneContent, context: BuildContext): S
       flows = flows.map((flow) => ({ ...flow, direction: flow.direction === "forward" ? "reverse" : "forward" }));
     }
     const labels: SceneEdgeLabel[] = [];
-    if (name) labels.push(name);
+    // The flow nodes come first, so each label sits right beside its triangle on the line; the
+    // connection's own label follows them.
+    // Flows against the line come first and flows along it last, so on the line the two sets of
+    // triangles point away from each other rather than tip to tip.
+    flows = [...flows.filter((flow) => flow.direction === "reverse"), ...flows.filter((flow) => flow.direction === "forward")];
     if (flows.length > 0) labels.push(groupLabel(flows));
+    if (name) labels.push(name);
     // A bare connection keeps the core style; this module's style adds only its labels.
     return labels.length > 0 ? { ...oriented, style: CONNECTION_STYLE, labels } : oriented;
   });
@@ -286,6 +290,13 @@ interface Anchor {
   length: number;
 }
 
+/** Whether `point` lies on the axis-parallel or straight segment from `a` to `b`. */
+function onSegment(point: Point, a: Point, b: Point): boolean {
+  const cross = (b.x - a.x) * (point.y - a.y) - (b.y - a.y) * (point.x - a.x);
+  const within = (v: number, p: number, q: number) => v >= Math.min(p, q) - 0.5 && v <= Math.max(p, q) + 0.5;
+  return Math.abs(cross) <= 0.5 * Math.hypot(b.x - a.x, b.y - a.y) && within(point.x, a.x, b.x) && within(point.y, a.y, b.y);
+}
+
 /** The point of the route nearest to `target`, kept off the segment's corners. */
 function nearestOnRoute(points: readonly Point[], target: Point, margin: number): Anchor {
   let best: (Anchor & { distance: number }) | undefined;
@@ -316,21 +327,30 @@ function flowNodes(placed: PlacedLabel, flows: FlowNode[], route: readonly Point
   const spacing = context.measure.width(FLOW_GAP, "edgeLabel") - 2 * padX;
   const box = placed.box;
   const parts: string[] = [];
-  // The pills fill the box ELK reserved for the group, side by side; each flow's triangle sits
-  // on the line where its pill projects onto the route.
+  // The labels fill the box ELK reserved for the group, side by side, as plain text in the flow
+  // colour. Every triangle of the group sits on the one route segment nearest the group, so the
+  // triangles never land on another stretch of the line: under each label when the segment runs
+  // along the labels, or spread along the segment beside them when it runs across.
+  const margin = arrow.length + tokens.radius.edgeCorner;
+  const groupAnchor = nearestOnRoute(route, { x: box.x + box.width / 2, y: box.y + box.height / 2 }, margin);
+  const segment = route.slice(0, -1).map((a, i) => [a, route[i + 1]] as const).find(([a, b]) => onSegment(groupAnchor.point, a, b));
   let x = box.x;
   const anchors = flows.map((flow) => {
     const width = context.measure.lineWidth(flow.line) + 2 * padX;
     const pill = { x, y: box.y, width, height: box.height };
     x += width + spacing;
     const centre = { x: pill.x + pill.width / 2, y: pill.y + pill.height / 2 };
-    return { flow, pill, anchor: nearestOnRoute(route, centre, arrow.length + tokens.radius.edgeCorner) };
+    return { flow, pill, anchor: segment ? nearestOnRoute(segment, centre, margin) : groupAnchor };
   });
-  // Beside a vertical segment the pills project to one point: spread the triangles along it.
-  const vertical = anchors.length > 1 && anchors.every(({ anchor }) => Math.abs(anchor.along.y) > Math.abs(anchor.along.x));
+  // Beside a vertical segment the labels project to one point: stack the triangles along it, a
+  // line of text apart, and set each label level with its own triangle.
+  const vertical = anchors.length > 1 && Math.abs(groupAnchor.along.y) > Math.abs(groupAnchor.along.x);
+  const step = Math.max(arrow.length * 1.8, Math.max(...flows.map((flow) => context.measure.lineHeightOf(flow.line))) + tokens.space.edgeLabelPadY * 2);
   anchors.forEach(({ flow, pill, anchor }, index) => {
-    const shift = vertical ? (index - (anchors.length - 1) / 2) * arrow.length * 1.8 : 0;
-    const at = { x: anchor.point.x + anchor.along.x * shift, y: anchor.point.y + anchor.along.y * shift };
+    // The stack grows up from the group's own row, away from the connection's label below it.
+    const shift = vertical ? (index - (anchors.length - 1)) * step * Math.sign(groupAnchor.along.y) : 0;
+    const from = vertical ? groupAnchor : anchor;
+    const at = { x: from.point.x + from.along.x * shift, y: from.point.y + from.along.y * shift };
     const sign = flow.direction === "forward" ? 1 : -1;
     const dir = { x: anchor.along.x * sign, y: anchor.along.y * sign };
     const tip = { x: at.x + (dir.x * arrow.length) / 2, y: at.y + (dir.y * arrow.length) / 2 };
@@ -339,12 +359,19 @@ function flowNodes(placed: PlacedLabel, flows: FlowNode[], route: readonly Point
     parts.push(
       `<g ${attrs({ class: "vr-flow-node", "data-node": flow.node })}>` +
         `<path ${attrs({ d: `M${n(tip.x)},${n(tip.y)} L${n(base.x + normal.x)},${n(base.y + normal.y)} L${n(base.x - normal.x)},${n(base.y - normal.y)} Z`, fill: theme.flow.arrow })}/>` +
-        `<rect ${attrs({ x: pill.x, y: pill.y, width: pill.width, height: pill.height, rx: tokens.radius.pill, fill: theme.flow.pillFill })}/>` +
-        textLine(flow.line, pill.x + pill.width / 2, baselineOf(flow.line, pill.y + tokens.space.edgeLabelPadY, context), context, palette, "middle") +
+        (vertical ? besideLine(flow.line, at, box.x + box.width / 2 < at.x, arrow.width / 2 + padX, context, palette) :
+        textLine(flow.line, pill.x + pill.width / 2, baselineOf(flow.line, pill.y + tokens.space.edgeLabelPadY, context), context, palette, "middle")) +
         `</g>`,
     );
   });
   return parts.join("");
+}
+
+/** A flow label level with its triangle on a vertical line, on the side ELK reserved for it. */
+function besideLine(line: TextLine, at: Point, left: boolean, gap: number, context: PaintContext, palette: Palette): string {
+  const top = at.y - context.measure.lineHeightOf(line) / 2;
+  const x = left ? at.x - gap - context.measure.lineWidth(line) : at.x + gap;
+  return textLine(line, x, baselineOf(line, top, context), context, palette, "start");
 }
 
 /** A connection, interface or bare flow: one line, its declaration label and its flow nodes. */

@@ -323,6 +323,11 @@
    {
     "kind": "qualified-name",
     "document": 0,
+    "qualifiedName": "HybridDrive::Torque"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
     "qualifiedName": "HybridDrive::Wheel"
    },
    {
@@ -375,13 +380,13 @@
     "kind": "relationship",
     "source": 2,
     "relationshipKind": "referenceSubsetting",
-    "ordinal": 33
+    "ordinal": 34
    },
    {
     "kind": "relationship",
     "source": 3,
     "relationshipKind": "referenceSubsetting",
-    "ordinal": 38
+    "ordinal": 39
    },
    {
     "kind": "relationship",
@@ -417,19 +422,19 @@
     "kind": "relationship",
     "source": 5,
     "relationshipKind": "typing",
-    "ordinal": 41
+    "ordinal": 42
    },
    {
     "kind": "relationship",
     "source": 6,
     "relationshipKind": "referenceSubsetting",
-    "ordinal": 56
+    "ordinal": 58
    },
    {
     "kind": "relationship",
     "source": 7,
     "relationshipKind": "referenceSubsetting",
-    "ordinal": 61
+    "ordinal": 63
    },
    {
     "kind": "relationship",
@@ -464,78 +469,90 @@
    {
     "kind": "relationship",
     "source": 12,
-    "relationshipKind": "flowSource",
+    "relationshipKind": "flowPayloadType",
     "ordinal": 23
    },
    {
     "kind": "relationship",
     "source": 12,
-    "relationshipKind": "flowSource",
-    "ordinal": 46
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 47
    },
    {
     "kind": "relationship",
     "source": 12,
-    "relationshipKind": "flowTarget",
+    "relationshipKind": "flowSource",
     "ordinal": 24
    },
    {
     "kind": "relationship",
     "source": 12,
-    "relationshipKind": "flowTarget",
-    "ordinal": 47
+    "relationshipKind": "flowSource",
+    "ordinal": 48
    },
    {
     "kind": "relationship",
-    "source": 16,
+    "source": 12,
+    "relationshipKind": "flowTarget",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "flowTarget",
+    "ordinal": 49
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
     "relationshipKind": "connection",
     "ordinal": 11
    },
    {
     "kind": "relationship",
-    "source": 16,
+    "source": 17,
     "relationshipKind": "flow",
     "ordinal": 13
    },
    {
     "kind": "relationship",
-    "source": 16,
+    "source": 17,
     "relationshipKind": "typing",
     "ordinal": 14
    },
    {
     "kind": "relationship",
-    "source": 17,
+    "source": 18,
     "relationshipKind": "containment",
     "ordinal": 0
    },
    {
     "kind": "relationship",
-    "source": 17,
+    "source": 18,
     "relationshipKind": "containment",
     "ordinal": 2
    },
    {
     "kind": "relationship",
-    "source": 17,
+    "source": 18,
     "relationshipKind": "containment",
     "ordinal": 4
    },
    {
     "kind": "relationship",
-    "source": 17,
+    "source": 18,
     "relationshipKind": "containment",
     "ordinal": 10
    },
    {
     "kind": "relationship",
-    "source": 17,
+    "source": 18,
     "relationshipKind": "typing",
     "ordinal": 0
    }
   ],
   "selectedView": {
-   "reference": 18,
+   "reference": 19,
    "kind": "interconnection-view",
    "name": "links",
    "source": 25
@@ -551,7 +568,7 @@
    ],
    "nodes": [
     {
-     "reference": 17,
+     "reference": 18,
      "presentationKey": "p:d5851622a2d2c03547de906d580e38e36e741bbeecd6da382b88d6e3ff7dfe5e",
      "metaclass": "PartUsage",
      "notationRole": "usage",
@@ -660,7 +677,7 @@
       "status": "resolved",
       "types": [
        {
-        "reference": 15,
+        "reference": 16,
         "label": "Wheel"
        }
       ]
@@ -684,7 +701,7 @@
      "featureDirection": null
     },
     {
-     "reference": 16,
+     "reference": 17,
      "presentationKey": "p:71cfa0ae348d4cac6a3716842c561d1c8e45e5f0ebaa389085fd79be36b702cc",
      "metaclass": "PortUsage",
      "notationRole": "usage",
@@ -750,7 +767,7 @@
      "featureDirection": null
     },
     {
-     "reference": 19,
+     "reference": 20,
      "presentationKey": "p:40db1c4cfc6135640553c71f3c02720fd097cec2b229696156469a3ebf60ece2",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
@@ -848,7 +865,7 @@
      "featureDirection": null
     },
     {
-     "reference": 19,
+     "reference": 20,
      "presentationKey": "p:c91c031bde50197326525aea88cbae4d822b8fd329d8b530d3328bfeb1396364",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
@@ -907,7 +924,7 @@
    ],
    "relationships": [
     {
-     "reference": 50,
+     "reference": 53,
      "source": 0,
      "kind": "typing",
      "target": {
@@ -918,7 +935,7 @@
      "navigation": 24
     },
     {
-     "reference": 27,
+     "reference": 28,
      "source": 1,
      "kind": "typing",
      "target": {
@@ -929,7 +946,7 @@
      "navigation": 8
     },
     {
-     "reference": 38,
+     "reference": 39,
      "source": 2,
      "kind": "typing",
      "target": {
@@ -940,18 +957,18 @@
      "navigation": 4
     },
     {
-     "reference": 35,
+     "reference": 36,
      "source": 3,
      "kind": "typing",
      "target": {
       "status": "resolved",
-      "reference": 15
+      "reference": 16
      },
      "provenance": "authored",
      "navigation": 10
     },
     {
-     "reference": 45,
+     "reference": 48,
      "source": 4,
      "kind": "typing",
      "target": {
@@ -962,7 +979,7 @@
      "navigation": 6
     },
     {
-     "reference": 23,
+     "reference": 24,
      "source": 5,
      "kind": "typing",
      "target": {
@@ -973,7 +990,18 @@
      "navigation": 12
     },
     {
-     "reference": 39,
+     "reference": 40,
+     "source": 6,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "implied",
+     "navigation": null
+    },
+    {
+     "reference": 42,
      "source": 6,
      "kind": "flowSource",
      "target": {
@@ -984,7 +1012,7 @@
      "navigation": 1
     },
     {
-     "reference": 41,
+     "reference": 44,
      "source": 6,
      "kind": "flowTarget",
      "target": {
@@ -995,7 +1023,7 @@
      "navigation": 2
     },
     {
-     "reference": 24,
+     "reference": 25,
      "source": 7,
      "kind": "referenceSubsetting",
      "target": {
@@ -1006,7 +1034,7 @@
      "navigation": 16
     },
     {
-     "reference": 25,
+     "reference": 26,
      "source": 8,
      "kind": "referenceSubsetting",
      "target": {
@@ -1017,7 +1045,7 @@
      "navigation": 14
     },
     {
-     "reference": 31,
+     "reference": 32,
      "source": 9,
      "kind": "typing",
      "target": {
@@ -1028,7 +1056,18 @@
      "navigation": 18
     },
     {
-     "reference": 40,
+     "reference": 41,
+     "source": 10,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "implied",
+     "navigation": null
+    },
+    {
+     "reference": 43,
      "source": 10,
      "kind": "flowSource",
      "target": {
@@ -1039,7 +1078,7 @@
      "navigation": 1
     },
     {
-     "reference": 42,
+     "reference": 45,
      "source": 10,
      "kind": "flowTarget",
      "target": {
@@ -1050,7 +1089,7 @@
      "navigation": 2
     },
     {
-     "reference": 32,
+     "reference": 33,
      "source": 11,
      "kind": "referenceSubsetting",
      "target": {
@@ -1061,7 +1100,7 @@
      "navigation": 22
     },
     {
-     "reference": 33,
+     "reference": 34,
      "source": 12,
      "kind": "referenceSubsetting",
      "target": {
@@ -1074,7 +1113,7 @@
    ],
    "edges": [
     {
-     "reference": 46,
+     "reference": 49,
      "source": 0,
      "target": 1,
      "origin": 1,
@@ -1083,7 +1122,7 @@
      "navigation": 7
     },
     {
-     "reference": 26,
+     "reference": 27,
      "source": 1,
      "target": 2,
      "origin": 2,
@@ -1092,7 +1131,7 @@
      "navigation": 3
     },
     {
-     "reference": 47,
+     "reference": 50,
      "source": 0,
      "target": 3,
      "origin": 3,
@@ -1101,7 +1140,7 @@
      "navigation": 9
     },
     {
-     "reference": 34,
+     "reference": 35,
      "source": 3,
      "target": 4,
      "origin": 4,
@@ -1110,7 +1149,7 @@
      "navigation": 5
     },
     {
-     "reference": 48,
+     "reference": 51,
      "source": 0,
      "target": 5,
      "origin": 5,
@@ -1119,7 +1158,7 @@
      "navigation": 11
     },
     {
-     "reference": 36,
+     "reference": 37,
      "source": 2,
      "target": 4,
      "origin": 5,
@@ -1128,7 +1167,7 @@
      "navigation": 14
     },
     {
-     "reference": 20,
+     "reference": 21,
      "source": 5,
      "target": 6,
      "origin": 6,
@@ -1137,7 +1176,7 @@
      "navigation": 0
     },
     {
-     "reference": 37,
+     "reference": 38,
      "source": 2,
      "target": 4,
      "origin": 6,
@@ -1146,7 +1185,7 @@
      "navigation": 1
     },
     {
-     "reference": 21,
+     "reference": 22,
      "source": 5,
      "target": 7,
      "origin": 7,
@@ -1155,7 +1194,7 @@
      "navigation": 15
     },
     {
-     "reference": 22,
+     "reference": 23,
      "source": 5,
      "target": 8,
      "origin": 8,
@@ -1164,7 +1203,7 @@
      "navigation": 13
     },
     {
-     "reference": 49,
+     "reference": 52,
      "source": 0,
      "target": 9,
      "origin": 9,
@@ -1173,7 +1212,7 @@
      "navigation": 17
     },
     {
-     "reference": 43,
+     "reference": 46,
      "source": 4,
      "target": 2,
      "origin": 9,
@@ -1182,7 +1221,7 @@
      "navigation": 20
     },
     {
-     "reference": 28,
+     "reference": 29,
      "source": 9,
      "target": 10,
      "origin": 10,
@@ -1191,7 +1230,7 @@
      "navigation": 0
     },
     {
-     "reference": 44,
+     "reference": 47,
      "source": 4,
      "target": 2,
      "origin": 10,
@@ -1200,7 +1239,7 @@
      "navigation": 1
     },
     {
-     "reference": 29,
+     "reference": 30,
      "source": 9,
      "target": 11,
      "origin": 11,
@@ -1209,7 +1248,7 @@
      "navigation": 21
     },
     {
-     "reference": 30,
+     "reference": 31,
      "source": 9,
      "target": 12,
      "origin": 12,
