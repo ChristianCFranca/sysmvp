@@ -964,13 +964,13 @@ package Feed {
     },
     {
       "kind": "relationship",
-      "ordinal": 38,
+      "ordinal": 39,
       "relationshipKind": "typing",
       "source": 1
     },
     {
       "kind": "relationship",
-      "ordinal": 42,
+      "ordinal": 43,
       "relationshipKind": "typing",
       "source": 2
     },
@@ -994,7 +994,7 @@ package Feed {
     },
     {
       "kind": "relationship",
-      "ordinal": 30,
+      "ordinal": 31,
       "relationshipKind": "typing",
       "source": 9
     },
@@ -1060,7 +1060,7 @@ package Feed {
     },
     {
       "kind": "relationship",
-      "ordinal": 34,
+      "ordinal": 35,
       "relationshipKind": "typing",
       "source": 13
     },
@@ -1072,7 +1072,7 @@ package Feed {
     },
     {
       "kind": "relationship",
-      "ordinal": 26,
+      "ordinal": 27,
       "relationshipKind": "typing",
       "source": 14
     },
@@ -1091,12 +1091,18 @@ package Feed {
     {
       "kind": "relationship",
       "ordinal": 18,
-      "relationshipKind": "flowSource",
+      "relationshipKind": "flowPayloadType",
       "source": 16
     },
     {
       "kind": "relationship",
       "ordinal": 19,
+      "relationshipKind": "flowSource",
+      "source": 16
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 20,
       "relationshipKind": "flowTarget",
       "source": 16
     }
@@ -1567,10 +1573,21 @@ package Feed {
         }
       },
       {
+        "kind": "flowPayloadType",
+        "navigation": null,
+        "provenance": "implied",
+        "reference": 39,
+        "source": 2,
+        "target": {
+          "reference": 6,
+          "status": "resolved"
+        }
+      },
+      {
         "kind": "flowSource",
         "navigation": 18,
         "provenance": "authored",
-        "reference": 39,
+        "reference": 40,
         "source": 2,
         "target": {
           "node": 6,
@@ -1581,7 +1598,7 @@ package Feed {
         "kind": "flowTarget",
         "navigation": 19,
         "provenance": "authored",
-        "reference": 40,
+        "reference": 41,
         "source": 2,
         "target": {
           "node": 9,

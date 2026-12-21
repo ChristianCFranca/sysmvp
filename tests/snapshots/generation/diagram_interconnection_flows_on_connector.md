@@ -826,6 +826,11 @@ package Dispatch {
     {
       "document": 0,
       "kind": "qualified-name",
+      "qualifiedName": "Dispatch::Assignment"
+    },
+    {
+      "document": 0,
+      "kind": "qualified-name",
       "qualifiedName": "Dispatch::Car"
     },
     {
@@ -857,6 +862,11 @@ package Dispatch {
       "document": 0,
       "kind": "qualified-name",
       "qualifiedName": "Dispatch::Group::car"
+    },
+    {
+      "document": 0,
+      "kind": "qualified-name",
+      "qualifiedName": "Dispatch::Status"
     },
     {
       "document": 0,
@@ -908,125 +918,137 @@ package Dispatch {
       "kind": "relationship",
       "ordinal": 7,
       "relationshipKind": "flow",
-      "source": 1
+      "source": 2
     },
     {
       "kind": "relationship",
-      "ordinal": 35,
+      "ordinal": 37,
       "relationshipKind": "typing",
-      "source": 1
+      "source": 2
     },
     {
       "kind": "relationship",
       "ordinal": 3,
       "relationshipKind": "connection",
-      "source": 6
+      "source": 7
     },
     {
       "kind": "relationship",
       "ordinal": 5,
       "relationshipKind": "flow",
-      "source": 6
+      "source": 7
     },
     {
       "kind": "relationship",
       "ordinal": 5,
       "relationshipKind": "typing",
-      "source": 6
+      "source": 7
     },
     {
       "kind": "relationship",
       "ordinal": 0,
       "relationshipKind": "containment",
-      "source": 8
+      "source": 10
     },
     {
       "kind": "relationship",
       "ordinal": 2,
       "relationshipKind": "containment",
-      "source": 8
+      "source": 10
     },
     {
       "kind": "relationship",
       "ordinal": 4,
       "relationshipKind": "containment",
-      "source": 8
+      "source": 10
     },
     {
       "kind": "relationship",
       "ordinal": 6,
       "relationshipKind": "containment",
-      "source": 8
+      "source": 10
     },
     {
       "kind": "relationship",
       "ordinal": 8,
       "relationshipKind": "containment",
-      "source": 8
+      "source": 10
     },
     {
       "kind": "relationship",
       "ordinal": 15,
-      "relationshipKind": "flowSource",
-      "source": 9
-    },
-    {
-      "kind": "relationship",
-      "ordinal": 23,
-      "relationshipKind": "flowSource",
-      "source": 9
-    },
-    {
-      "kind": "relationship",
-      "ordinal": 16,
-      "relationshipKind": "flowTarget",
-      "source": 9
+      "relationshipKind": "flowPayloadType",
+      "source": 11
     },
     {
       "kind": "relationship",
       "ordinal": 24,
+      "relationshipKind": "flowPayloadType",
+      "source": 11
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 16,
+      "relationshipKind": "flowSource",
+      "source": 11
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 25,
+      "relationshipKind": "flowSource",
+      "source": 11
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 17,
       "relationshipKind": "flowTarget",
-      "source": 9
+      "source": 11
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 26,
+      "relationshipKind": "flowTarget",
+      "source": 11
     },
     {
       "kind": "relationship",
       "ordinal": 9,
       "relationshipKind": "memberAccessOperand",
-      "source": 9
+      "source": 11
     },
     {
       "kind": "relationship",
       "ordinal": 10,
       "relationshipKind": "memberAccessOperand",
-      "source": 9
+      "source": 11
     },
     {
       "kind": "relationship",
       "ordinal": 9,
       "relationshipKind": "noncomposite-membership",
-      "source": 10
+      "source": 12
     },
     {
       "kind": "relationship",
-      "ordinal": 31,
+      "ordinal": 33,
       "relationshipKind": "typing",
-      "source": 10
+      "source": 12
     },
     {
       "kind": "relationship",
       "ordinal": 1,
       "relationshipKind": "noncomposite-membership",
-      "source": 11
+      "source": 13
     },
     {
       "kind": "relationship",
       "ordinal": 1,
       "relationshipKind": "typing",
-      "source": 11
+      "source": 13
     }
   ],
   "selectedView": {
-    "reference": 7,
+    "reference": 9,
     "kind": "interconnection-view",
     "name": "links",
     "source": 18
@@ -1042,7 +1064,7 @@ package Dispatch {
         "navigation": 5,
         "origin": 6,
         "provenance": "authored",
-        "reference": 20,
+        "reference": 22,
         "source": 0,
         "target": 6
       },
@@ -1051,7 +1073,7 @@ package Dispatch {
         "navigation": 0,
         "origin": 7,
         "provenance": "implied",
-        "reference": 33,
+        "reference": 37,
         "source": 6,
         "target": 7
       },
@@ -1060,7 +1082,7 @@ package Dispatch {
         "navigation": 9,
         "origin": 1,
         "provenance": "authored",
-        "reference": 21,
+        "reference": 23,
         "source": 0,
         "target": 1
       },
@@ -1069,7 +1091,7 @@ package Dispatch {
         "navigation": 10,
         "origin": 1,
         "provenance": "authored",
-        "reference": 17,
+        "reference": 19,
         "source": 7,
         "target": 5
       },
@@ -1078,7 +1100,7 @@ package Dispatch {
         "navigation": 12,
         "origin": 2,
         "provenance": "authored",
-        "reference": 22,
+        "reference": 24,
         "source": 0,
         "target": 2
       },
@@ -1087,7 +1109,7 @@ package Dispatch {
         "navigation": 13,
         "origin": 2,
         "provenance": "implied",
-        "reference": 18,
+        "reference": 20,
         "source": 7,
         "target": 5
       },
@@ -1096,7 +1118,7 @@ package Dispatch {
         "navigation": 15,
         "origin": 3,
         "provenance": "authored",
-        "reference": 23,
+        "reference": 25,
         "source": 0,
         "target": 3
       },
@@ -1105,7 +1127,7 @@ package Dispatch {
         "navigation": 16,
         "origin": 3,
         "provenance": "implied",
-        "reference": 15,
+        "reference": 17,
         "source": 5,
         "target": 7
       },
@@ -1114,7 +1136,7 @@ package Dispatch {
         "navigation": 7,
         "origin": 4,
         "provenance": "authored",
-        "reference": 24,
+        "reference": 26,
         "source": 0,
         "target": 4
       },
@@ -1123,7 +1145,7 @@ package Dispatch {
         "navigation": 2,
         "origin": 5,
         "provenance": "implied",
-        "reference": 31,
+        "reference": 35,
         "source": 4,
         "target": 5
       }
@@ -1149,13 +1171,13 @@ package Dispatch {
           "general": [
             {
               "label": "DispatchPort",
-              "reference": 2
+              "reference": 3
             }
           ],
           "types": [
             {
               "label": "DispatchPort",
-              "reference": 2
+              "reference": 3
             }
           ]
         }
@@ -1195,7 +1217,7 @@ package Dispatch {
         "notationRole": "usage",
         "owner": null,
         "presentationKey": "p:7564fd3c6de36d869def92320659dd00344ca8337d88bb7ffd821cc11ab5d814",
-        "reference": 8,
+        "reference": 10,
         "source": 4,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1214,7 +1236,7 @@ package Dispatch {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:4d9fc51b8291b104d60cb05fb51f28d0840e2e8f1ff1e75fa29df5acae1d4ba1",
-        "reference": 12,
+        "reference": 14,
         "source": 9,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1233,7 +1255,7 @@ package Dispatch {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:7d549a16d484212dd6ee3b3206f80b016776cd4a720edf7ad91ff5d687cea909",
-        "reference": 13,
+        "reference": 15,
         "source": 12,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1252,7 +1274,7 @@ package Dispatch {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:57e4732855fde790acd4d76c1bddac17b3afd21ab5a0cb86abd5b46ab0dcd1e5",
-        "reference": 14,
+        "reference": 16,
         "source": 15,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1279,7 +1301,7 @@ package Dispatch {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:a6c770f8e6029ca4bec0cff108366052b6e6125067eb8907ae1bc0af5b849437",
-        "reference": 10,
+        "reference": 12,
         "source": 7,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1288,7 +1310,7 @@ package Dispatch {
           "types": [
             {
               "label": "Car",
-              "reference": 0
+              "reference": 1
             }
           ]
         }
@@ -1304,7 +1326,7 @@ package Dispatch {
         "notationRole": "usage",
         "owner": 4,
         "presentationKey": "p:b41d0318c7574b4845d4875cc2456a5349b985581ff3900f2d53a704bb205969",
-        "reference": 1,
+        "reference": 2,
         "source": 2,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1313,7 +1335,7 @@ package Dispatch {
           "types": [
             {
               "label": "DispatchPort",
-              "reference": 2
+              "reference": 3
             }
           ]
         }
@@ -1337,7 +1359,7 @@ package Dispatch {
         "notationRole": "usage",
         "owner": 0,
         "presentationKey": "p:fa8caca1f7cbb6d713c5a5bdc7f5b5efe33cb67f358502ad3932e5a5c73da222",
-        "reference": 11,
+        "reference": 13,
         "source": 5,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1346,7 +1368,7 @@ package Dispatch {
           "types": [
             {
               "label": "Group",
-              "reference": 5
+              "reference": 6
             }
           ]
         }
@@ -1362,7 +1384,7 @@ package Dispatch {
         "notationRole": "usage",
         "owner": 6,
         "presentationKey": "p:ed38446bbd1101a4614d7f4aab1401d2ff0a98e37fb3b2cc884447a4e129ddc1",
-        "reference": 6,
+        "reference": 7,
         "source": 0,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1371,7 +1393,7 @@ package Dispatch {
           "types": [
             {
               "label": "DispatchPort",
-              "reference": 2
+              "reference": 3
             }
           ]
         }
@@ -1382,10 +1404,10 @@ package Dispatch {
         "kind": "typing",
         "navigation": 6,
         "provenance": "authored",
-        "reference": 34,
+        "reference": 38,
         "source": 6,
         "target": {
-          "reference": 5,
+          "reference": 6,
           "status": "resolved"
         }
       },
@@ -1393,10 +1415,10 @@ package Dispatch {
         "kind": "typing",
         "navigation": 1,
         "provenance": "authored",
-        "reference": 19,
+        "reference": 21,
         "source": 7,
         "target": {
-          "reference": 2,
+          "reference": 3,
           "status": "resolved"
         }
       },
@@ -1404,7 +1426,7 @@ package Dispatch {
         "kind": "memberAccessOperand",
         "navigation": 10,
         "provenance": "authored",
-        "reference": 29,
+        "reference": 33,
         "source": 1,
         "target": {
           "node": 7,
@@ -1415,7 +1437,7 @@ package Dispatch {
         "kind": "memberAccessOperand",
         "navigation": 11,
         "provenance": "authored",
-        "reference": 30,
+        "reference": 34,
         "source": 1,
         "target": {
           "node": 5,
@@ -1423,13 +1445,24 @@ package Dispatch {
         }
       },
       {
+        "kind": "flowPayloadType",
+        "navigation": null,
+        "provenance": "implied",
+        "reference": 27,
+        "source": 2,
+        "target": {
+          "reference": 0,
+          "status": "resolved"
+        }
+      },
+      {
         "kind": "flowSource",
         "navigation": 13,
         "provenance": "authored",
-        "reference": 25,
+        "reference": 29,
         "source": 2,
         "target": {
-          "reference": 3,
+          "reference": 4,
           "status": "resolved"
         }
       },
@@ -1437,10 +1470,21 @@ package Dispatch {
         "kind": "flowTarget",
         "navigation": 14,
         "provenance": "authored",
-        "reference": 27,
+        "reference": 31,
         "source": 2,
         "target": {
-          "reference": 3,
+          "reference": 4,
+          "status": "resolved"
+        }
+      },
+      {
+        "kind": "flowPayloadType",
+        "navigation": null,
+        "provenance": "implied",
+        "reference": 28,
+        "source": 3,
+        "target": {
+          "reference": 8,
           "status": "resolved"
         }
       },
@@ -1448,10 +1492,10 @@ package Dispatch {
         "kind": "flowSource",
         "navigation": 16,
         "provenance": "authored",
-        "reference": 26,
+        "reference": 30,
         "source": 3,
         "target": {
-          "reference": 4,
+          "reference": 5,
           "status": "resolved"
         }
       },
@@ -1459,10 +1503,10 @@ package Dispatch {
         "kind": "flowTarget",
         "navigation": 17,
         "provenance": "authored",
-        "reference": 28,
+        "reference": 32,
         "source": 3,
         "target": {
-          "reference": 4,
+          "reference": 5,
           "status": "resolved"
         }
       },
@@ -1470,10 +1514,10 @@ package Dispatch {
         "kind": "typing",
         "navigation": 8,
         "provenance": "authored",
-        "reference": 32,
+        "reference": 36,
         "source": 4,
         "target": {
-          "reference": 0,
+          "reference": 1,
           "status": "resolved"
         }
       },
@@ -1481,10 +1525,10 @@ package Dispatch {
         "kind": "typing",
         "navigation": 3,
         "provenance": "authored",
-        "reference": 16,
+        "reference": 18,
         "source": 5,
         "target": {
-          "reference": 2,
+          "reference": 3,
           "status": "resolved"
         }
       }
