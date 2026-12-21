@@ -925,6 +925,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "interface_end_direction_reversed",
+        severity: "warning",
+        meaning: "Modeling guidance: an end of a typed interface usage references a port whose directed items go the other way from the definition's end at the same position (an end typed `~P` referencing a port typed `P`). The flows the interface definition declares at that end then run from an `in` item to an `out` one. SysML has no validation constraint for it: the end only reference-subsets the port.",
+        typical_fix: "Swap the ends (`connect in1 ::> a.in to out1 ::> b.out`), or swap the port's conjugation.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "flow_item_type_incompatible",
         severity: "warning",
         meaning: "Modeling guidance: a flow's payload type (`flow of T ...`) neither specializes nor generalizes the type of the item feature at one of its ends. SysML has no validation constraint for it, because item definitions are not disjoint by default, but the flow then carries something the port does not declare.",
@@ -1572,6 +1579,7 @@ const MODELING_GUIDANCE_CODES: &[&str] = &[
     "duplicate_root_package",
     "flow_direction_incompatible",
     "flow_item_type_incompatible",
+    "interface_end_direction_reversed",
     "missing_final_state",
     "missing_initial_state",
     "missing_library_context",

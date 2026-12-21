@@ -64,6 +64,8 @@ pub(crate) const RELATED_INHERITED: &str = "Inherited member this feature overri
 pub(crate) const RELATED_INHERITED_DECLARATION: &str = "Inherited feature with the same name.";
 /// The note attached to the other end of a connection-like relationship.
 pub(crate) const RELATED_OTHER_END: &str = "Other end declared here.";
+/// Related-information note: the interface definition's end that a usage end redefines.
+pub(crate) const RELATED_INTERFACE_END: &str = "Interface definition end declared here.";
 /// The note attached to a flow end whose item type a payload does not match.
 pub(crate) const RELATED_FLOW_END: &str = "Item at this flow end declared here.";
 /// The note attached to the standard library package a workspace package hides.
@@ -1019,6 +1021,7 @@ impl<D> SemanticModel<D> {
             }
         }
 
+        self.collect_reversed_interface_ends(declared, diagnostics)?;
         self.collect_interface_ends(declared, diagnostics)?;
         self.collect_binding_connectors(declared, diagnostics)?;
         self.collect_flow_payloads(declared, diagnostics)?;
@@ -1155,6 +1158,105 @@ impl<D> SemanticModel<D> {
                     self.display_name(id)
                 )),
             )?);
+        }
+        Ok(())
+    }
+
+    /// Reports an end of a typed interface usage that references a port whose directed items go
+    /// the other way from the definition's end at the same position (`end in1 : ~P` referencing
+    /// a port typed `P`).
+    ///
+    /// Modeling guidance, not a SysML constraint: the end only reference-subsets the port
+    /// (SysML 8.4.10.2) and port definitions are not disjoint from their conjugates, so the model
+    /// is legal. But SysML 7.12.1 says a transfer goes from the `out` features of one port to the
+    /// matching `in` features of the other, and the flows the definition declares at this end
+    /// then run against the port's own directions. An end that names a port of the connector's
+    /// own context (one segment, a delegation from the boundary inward) is not compared: seen
+    /// from inside, a boundary port's directions are reversed.
+    pub(crate) fn collect_reversed_interface_ends(
+        &self,
+        declared: &[DeclarationId],
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        for id in declared.iter().copied() {
+            if self.kind_of(id) != Some(DeclarationKind::InterfaceUsage) {
+                continue;
+            }
+            let [definition] = self.settled_targets(id, &[ReferenceKind::FeatureTyping])[..] else {
+                continue;
+            };
+            // `connect in1 ::> a.p to out1 ::> b.q` owns one end feature per position, each
+            // referencing its port; the end redefines the definition's end at that position.
+            for usage_end in self.child_declarations(id).iter().copied() {
+                let Some(position) = self
+                    .storage
+                    .declaration_facts(usage_end)
+                    .and_then(|facts| facts.positional_end)
+                else {
+                    continue;
+                };
+                let Some((reference_id, reference)) = self
+                    .authored_references(usage_end, &[ReferenceKind::References])
+                    .into_iter()
+                    .next()
+                else {
+                    continue;
+                };
+                let Some(port) = self.settled_target(reference_id) else {
+                    continue;
+                };
+                let segments = self
+                    .storage
+                    .paths
+                    .get(reference.path)
+                    .map_or(0, |(segments, _)| segments.len());
+                if segments < 2 || !matches!(self.declaration_family(port), Some((Family::Port, _)))
+                {
+                    continue;
+                }
+                let Some(end) = self
+                    .child_declarations(definition)
+                    .iter()
+                    .copied()
+                    .find(|child| {
+                        self.storage
+                            .declaration_facts(*child)
+                            .is_some_and(|facts| facts.positional_end == Some(position))
+                    })
+                else {
+                    continue;
+                };
+                let port_features = self.port_directed_features(port);
+                let reversed = self.port_directed_features(end).into_iter().find_map(
+                    |(name, direction)| match (direction, port_features.get(&name)?) {
+                        (ParameterDirection::In, ParameterDirection::Out)
+                        | (ParameterDirection::Out, ParameterDirection::In) => Some(name),
+                        _ => None,
+                    },
+                );
+                let Some(item) = reversed else {
+                    continue;
+                };
+                let item = self.storage.symbol(item).unwrap_or("<anonymous>");
+                let mut diagnostic = self.reference_message_diagnostic(
+                    reference,
+                    DiagnosticCode::InterfaceEndDirectionReversed,
+                    DiagnosticSeverity::Warning,
+                    format!(
+                        "Interface end '{}' references '{}', whose '{}' goes the other way: the flows '{}' declares at this end run against the port's direction (modeling guidance: SysML allows it).",
+                        self.display_name(end),
+                        self.display_name(port),
+                        item,
+                        self.display_name(definition)
+                    ),
+                    Some((end, RELATED_INTERFACE_END)),
+                )?;
+                diagnostic.related = Box::from([
+                    self.related_declaration(end, RELATED_INTERFACE_END)?,
+                    self.related_declaration(port, RELATED_TARGET)?,
+                ]);
+                diagnostics.push(diagnostic);
+            }
         }
         Ok(())
     }

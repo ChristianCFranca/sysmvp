@@ -134,3 +134,34 @@ fn inlay_hints_render_resolved_units_and_omit_unresolved_units() {
         model.lines().nth(9).unwrap().find(';').unwrap()
     );
 }
+
+#[test]
+fn an_inherited_conjugated_port_type_is_hinted_with_its_tilde() {
+    let mut session =
+        TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
+    let uri = "file:///c:/spec42-lsp-tests/inlay-hints-conjugated.sysml";
+    session.initialize_with_options(
+        "inlay_hints_conjugated",
+        Some(json!({ "performanceLogging": { "enabled": true } })),
+    );
+    let model = "package Hints {
+    port def P { out item power; }
+    interface def I { end a : ~P; end b : P; }
+    part def Wheel { port hub : ~P; }
+    part def Engine { port shaft : P; }
+    part def Car {
+        part wheel : Wheel;
+        part engine : Engine;
+        interface link : I connect a ::> wheel.hub to b ::> engine.shaft;
+    }
+}";
+    session.did_open(uri, model, 1);
+    session.wait_for_publication_version(uri, 1);
+    let labels = hints(&mut session, uri, 0, 11)
+        .into_iter()
+        .map(|hint| hint["label"].clone())
+        .collect::<Vec<_>>();
+    // `hub : ~P` writes its type, so it has no hint; each interface end shows the type it
+    // inherits from the definition's end, a conjugated one with its `~`.
+    assert_eq!(labels, [json!(": ~P"), json!(": P")]);
+}

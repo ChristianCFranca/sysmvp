@@ -2012,6 +2012,30 @@ impl PublishedResolution {
                         source_location: relationship.location,
                     });
                 }
+                // SysML 8.2.3.16 `flow-label`: a flow on a connection is labelled by its payload
+                // type. A flow that writes no `of` still carries values of its source end
+                // (Transfers::sourceOutput), so the interconnection view publishes the source
+                // item's own type as the implied payload type.
+                if interconnection_presentation {
+                    if let Some(payload) = self.implied_flow_payload_type(&inspection.relationships)
+                    {
+                        relationships.push(DiagramRelationship {
+                            ordinal: inspection.relationships.len() as u32,
+                            source: element.occurrence_id.clone(),
+                            source_semantic_id: element.semantic_id,
+                            kind: DiagramRelationshipKind::FlowPayloadType,
+                            target: DiagramRelationshipTarget::Resolved(contextual_endpoint(
+                                &element.occurrence_id,
+                                payload,
+                                drawn_occurrences(payload),
+                                None,
+                                |identity| self.symbol_name(identity),
+                            )),
+                            provenance: RelationshipProvenance::Implied,
+                            source_location: None,
+                        });
+                    }
+                }
             }
         }
         relationships.sort_by_cached_key(|relationship| {
@@ -3474,6 +3498,50 @@ impl PublishedResolution {
             DiagramEdgeKind::Connector,
             &ends,
         ))
+    }
+
+    /// The type a flow without an authored payload type carries: the one authored type of the item
+    /// at its source end, when there is exactly one. `None` for a flow that writes `of`, a
+    /// non-flow, or a source with no type or several.
+    fn implied_flow_payload_type(
+        &self,
+        relationships: &[crate::inspection::ElementRelationship],
+    ) -> Option<SymbolId> {
+        let kinds = |wanted: DiagramRelationshipKind| {
+            relationships.iter().filter(move |relationship| {
+                relationship_kind_from_name(relationship.kind) == Some(wanted)
+            })
+        };
+        if kinds(DiagramRelationshipKind::FlowPayloadType)
+            .next()
+            .is_some()
+        {
+            return None;
+        }
+        let RelationshipTarget::Resolved(item) =
+            kinds(DiagramRelationshipKind::FlowSource).next()?.target
+        else {
+            return None;
+        };
+        let QueryAnswer::Resolved(details) = self.element_details(item).answer else {
+            return None;
+        };
+        // Only an end that is itself what flows names the payload. A flow written between two
+        // ports (`flow from a.p to b.q`) carries the port's items, and the port's own definition
+        // is no payload.
+        if !matches!(
+            details.inspection.kind,
+            ElementKind::ItemUsage | ElementKind::PartUsage | ElementKind::AttributeUsage
+        ) {
+            return None;
+        }
+        let mut types = details
+            .effective_typing
+            .types
+            .iter()
+            .filter(|entry| entry.provenance == RelationshipProvenance::Authored);
+        let only = types.next()?;
+        types.next().is_none().then_some(only.element.identity)
     }
 
     /// SysML 8.2.3.15 and 8.2.3.16: a flow that an interface (or connection) declares between its

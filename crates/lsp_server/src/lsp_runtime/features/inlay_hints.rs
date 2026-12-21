@@ -69,7 +69,7 @@ fn implicit_type_label(model: &PublishedModel, symbol: &SymbolEntry) -> Option<S
     {
         return None;
     }
-    let names = details
+    let inherited = details
         .effective_typing
         .types
         .iter()
@@ -77,7 +77,28 @@ fn implicit_type_label(model: &PublishedModel, symbol: &SymbolEntry) -> Option<S
             ty.provenance == RelationshipProvenance::Authored
                 && matches!(ty.origin, EffectiveTypeOrigin::Inherited(_))
         })
-        .map(|ty| ty.element.name.as_deref())
+        .collect::<Vec<_>>();
+    // A conjugated port definition brings its original along (`~P` has the features of `P`);
+    // the hint shows `~P` alone, as a port usage writes it.
+    let conjugated_originals = inherited
+        .iter()
+        .filter(|ty| ty.element.kind == ElementKind::ConjugatedPortDefinition)
+        .filter_map(|ty| ty.element.owner)
+        .collect::<Vec<_>>();
+    let names = inherited
+        .into_iter()
+        .filter(|ty| !conjugated_originals.contains(&ty.element.identity))
+        .map(
+            |ty| match (&ty.element.name, ty.element.kind, ty.element.owner) {
+                (Some(name), _, _) => Some(name.to_string()),
+                // SysML 7.12.3: the conjugated port definition of `P` is the implicit `P::'~P'`,
+                // which a port usage writes as `~P`; it is shown the way it is written.
+                (None, ElementKind::ConjugatedPortDefinition, Some(original)) => {
+                    model.symbol_name(original).map(|name| format!("~{name}"))
+                }
+                _ => None,
+            },
+        )
         .collect::<Option<Vec<_>>>()?;
     (!names.is_empty()).then(|| format!(": {}", names.join(", ")))
 }

@@ -44,6 +44,12 @@
    "evidence": "No instance in omg-corpus or xpect. The local guide suite has one case, checked by hand: a controller output port typed by the same unconjugated port definition as the receiving port, so both ends declare the item as `in`."
   },
   {
+   "code": "interface_end_direction_reversed",
+   "basis": "Modeling guidance (SysML 7.12.1: a transfer goes from the out features of one port to the matching in features of the other; 8.4.10.2: an interface usage end redefines the definition's end and only reference-subsets the port it names). An end typed `~P` that names a port typed `P` makes the definition's flows at that end run from an `in` item to an `out` one. SysML has no validation constraint for it; the interface is legal.",
+   "fixture": "tests/snapshots/conformance/interface_end_direction.md",
+   "evidence": "Reported by the user (interface caboRoda2 with swapped ends between engine.saidaPower and wheels.entradaPower). inout items, delegation through a boundary port and correctly oriented ends are not reported."
+  },
+  {
    "code": "subsetting_not_ordered",
    "basis": "KerML 1.0 7.3.4.4: \"If a subsetted feature is ordered, then the subsetting feature must also be ordered.\" A warning because the normative model libraries break the sentence and no OCL constraint states it; see docs/spec-interpretations.md (K2-028).",
    "fixture": "tests/snapshots/validation/spec_rules/k2_028.md",
