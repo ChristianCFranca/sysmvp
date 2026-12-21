@@ -11,8 +11,8 @@ export interface DisclosureActions {
   toggleSection: (nodeId: string, sectionKey: string, currentlyExpanded: boolean) => void;
 }
 
-import type { DisclosureState } from "../../../src/diagram/diagramProductState";
-export type { DisclosureState } from "../../../src/diagram/diagramProductState";
+import type { DisclosureState } from "../diagramProductState";
+export type { DisclosureState } from "../diagramProductState";
 
 /** Identifies which diagram product and which of its views a draw request is for. The server
  * has no independent notion of this; it only echoes the value back, so the caller can tell a

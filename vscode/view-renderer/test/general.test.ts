@@ -102,3 +102,14 @@ describe("the general view", () => {
     expect(group("reference-subsetting").match(/<circle/g)).toHaveLength(4);
   });
 });
+
+describe("a transparent export", () => {
+  it("leaves the canvas unpainted and keeps every element", async () => {
+    const input = fixture("general-structure");
+    const painted = (await renderView(input, { registry, measure: measurer, theme: "light" })).svg;
+    const transparent = (await renderView(input, { registry, measure: measurer, theme: "light", transparent: true })).svg;
+    expect(painted).toContain('class="vr-canvas"');
+    expect(transparent).not.toContain('class="vr-canvas"');
+    expect(transparent.replace(/\n+/g, "\n")).toBe(painted.replace(/<rect class="vr-canvas"[^>]*\/>/, "").replace(/\n+/g, "\n"));
+  });
+});

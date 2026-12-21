@@ -48,16 +48,19 @@ export type ForkViewHostMessage =
   | { type: "catalog"; catalog: ForkViewCatalog }
   | { type: "follow"; follow: ForkViewFollow }
   | { type: "status"; text: string; busy: boolean }
-  | { type: "theme"; theme: ForkViewThemePreference };
+  | { type: "theme"; theme: ForkViewThemePreference }
+  /** The reader chose a PNG export; `transparent` leaves the canvas unpainted. */
+  | { type: "exportPng"; transparent: boolean };
 
 /** What the webview asks of the panel. `node` is an index into the product's nodes. */
 export type ForkViewWebviewMessage =
   | { type: "ready" }
   | { type: "select"; handle: string }
   | { type: "navigate"; node: number }
-  | { type: "export"; svg: string; name: string }
-  /** A Grid View's table as CSV or SVG, the rows and columns the reader sees. */
-  | { type: "exportFile"; content: string; name: string; format: "csv" | "svg" }
+  /** An exported file: CSV (a Grid View's table) and SVG as text, PNG as base64. */
+  | { type: "exportFile"; content: string; name: string; format: "csv" | "svg" | "png" }
+  /** The PNG button: the panel asks about the background, then sends `exportPng`. */
+  | { type: "choosePng" }
   | { type: "setTheme"; theme: "light" | "dark" }
   | { type: "setOrientation"; handle: string; orientation: ForkViewOrientation }
   | { type: "pin"; key: string; pinned: boolean }

@@ -16,5 +16,5 @@
     "skipLibCheck": true
   },
   "include": ["src/**/*"],
-  "exclude": ["node_modules", "out", "view-renderer", "src/diagram/diagramWebview.ts", "src/forkView/forkViewWebview.ts", "src/forkView/gridTable.ts", "src/forkView/viewPickerUi.ts"]
+  "exclude": ["node_modules", "out", "view-renderer", "src/forkView/forkViewWebview.ts", "src/forkView/gridTable.ts", "src/forkView/viewPickerUi.ts"]
 }

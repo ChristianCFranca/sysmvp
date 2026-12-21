@@ -79,6 +79,8 @@ export interface GridSvgOptions {
   tokens?: Tokens;
   /** `@font-face` rules to embed, for a self-contained file. */
   fontFaceCss?: string;
+  /** Leave the canvas unpainted, for an image placed on a slide or page of another colour. */
+  transparent?: boolean;
 }
 
 /** `text` cut to `width` with an ellipsis. */
@@ -257,7 +259,7 @@ export function gridToSvg(model: GridModel, options: GridSvgOptions, selection: 
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" ${attrs({ width, height, viewBox: `0 0 ${width} ${height}`, "data-theme": options.theme, "data-view-kind": "grid-view" })}>`,
     style,
-    `<rect class="vr-canvas" ${attrs({ width, height, fill: theme.canvas })}/>`,
+    options.transparent ? "" : `<rect class="vr-canvas" ${attrs({ width, height, fill: theme.canvas })}/>`,
     paintFrame(frame, placed, context),
     ...parts.filter(Boolean),
     "</svg>",

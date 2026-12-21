@@ -9,6 +9,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-21
+
+### Views
+
+- The Views panel exports PNG at twice the drawn size, with the editor's background or a
+  transparent one.
+- View and package filters also see metadata declared in an element's own body with
+  `metadata m : M;`. An annotation written outside the element (`@M about X;`) still does not
+  count, as the specification requires: filters read the metadata the element owns.
+- The original Spec42 views panel and its `spec42.views.showOriginal` setting are removed. The
+  SysMVP Views panel covers opening, creating and exporting views.
+
+### Extension
+
+- The Marketplace page has a Changelog tab, shows the kettle model to start with, and its images
+  follow each release instead of the main branch.
+- Each platform is published to the Marketplace on its own and checked before the next. In 0.9.0
+  only the Apple silicon package reached the Marketplace, so Windows, Linux and Intel Mac could
+  not install it from there.
+
 ## [0.9.0] - 2026-12-21
 
 The first SysMVP release. The version starts again below 1.0: SysMVP is a new extension
@@ -80,5 +100,6 @@ The first SysMVP release. The version starts again below 1.0: SysMVP is a new ex
   documentation site. Upstream's own Views, Help and Library panels are still there behind
   `spec42.views.showOriginal` and `spec42.sidebar.showOriginal`.
 
-[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/ChristianCFranca/sysmvp/releases/tag/v0.9.0

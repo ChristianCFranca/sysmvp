@@ -7,7 +7,7 @@
  *
  *   harness.html?case=<id>&theme=light|dark[&w=<px>&h=<px>][&chrome=0]
  */
-import { isEmptyIncompleteDiagramProduct } from "../../src/diagram/diagramProductState";
+import { isEmptyIncompleteDiagramProduct } from "../src/diagramProductState";
 import { prepareViewData } from "../src/prepare";
 import type { PreparedView } from "../src/prepare/types";
 import { isNativeDiagramView, renderVisualization } from "../src/renderer";

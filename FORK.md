@@ -96,12 +96,13 @@ resolve sempre com `git rm <caminho>`; se o upstream mexer em algo que os usa (p
 | `config/robot-vacuum-cleaner.json`, `scripts/fetch-robot-vacuum-cleaner.sh`, `robot_vacuum_*.rs` | teste local de um repositório vitrine da Elan8 |
 | `scripts/setup-macos-vscode-qa.sh`, `scripts/update-content-submodules.ps1` | Mac e atualização dos exemplos do upstream |
 | `.cursor/`, `vscode/tests/output/`, `vscode/testFixture/graph_general_view_dump.json` | arquivos que nada lia |
+| `vscode/src/diagram/` (menos `createView.ts`, que foi para `src/forkView/`), a view `spec42DiagramView`, os comandos `spec42.diagram.*` (menos `open` e `showView`, que abrem o painel do SysMVP), a opção `spec42.views.showOriginal`, `scripts/build-diagram-webview.js` e os testes `diagramViewerCore`/`diagramViewProvider`/`viewRefresh` | o painel de vistas do upstream; o do SysMVP cobre Create View e exporta SVG, PNG e CSV (0.9.1). `vscode/diagram-renderer/` fica: os testes de paridade do `diagram_draw` (o SVG do `spec42 diagram`) leem os gabaritos dele |
 
 Também são do fork, e o sync deve manter: o nome SysMVP em tudo o que o usuário vê
 (`displayName`, títulos, categoria `SysMVP` dos comandos, walkthrough; os ids `spec42.*` ficam),
 `brand/`, `README.md`, `vscode/README.md`, as imagens em `vscode/media/marketplace/` e
-`vscode/media/walkthrough/`, o topo do `CHANGELOG.md` (seções do SysMVP acima de 0.65.1; o
-histórico do upstream fica abaixo), a identidade `ChristianCFranca.sysmvp` no `vscode/package.json`
+`vscode/media/walkthrough/`, o `CHANGELOG.md` (só o SysMVP; o histórico do upstream até 0.65.1 está em
+`docs/history/SPEC42-CHANGELOG.md`), a identidade `ChristianCFranca.sysmvp` no `vscode/package.json`
 (e no `smoke-vsix-activation.js`), a linha do fork no `LICENSE` e as seções do fork no
 `THIRD_PARTY_NOTICES.md`. `config/omg-corpus-baseline.json` (verificado pelo Nightly) registra os
 diagnósticos do fork: depois de um sync, regenere com

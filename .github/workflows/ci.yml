@@ -337,13 +337,10 @@ jobs:
       - name: Typecheck extension
         run: cd vscode && npm run typecheck
 
-      - name: Build diagram webview
-        run: cd vscode && npm run build:diagram-webview
-
       - name: Build fork view webview
         run: cd vscode && npm run build:fork-view-webview
 
-      - name: Diagram viewer unit tests
+      - name: View picker unit tests
         run: cd vscode && npm run test:diagram-unit
 
       - name: LM CLI argv unit tests
@@ -463,9 +460,6 @@ jobs:
       - name: npm ci (vscode)
         run: cd vscode && npm ci
 
-      - name: npm ci (diagram renderer)
-        run: cd vscode/diagram-renderer && npm ci
-
       - name: npm ci (view renderer)
         run: cd vscode/view-renderer && npm ci
 
@@ -578,9 +572,6 @@ jobs:
 
       - name: npm ci (vscode)
         run: cd vscode && npm ci
-
-      - name: npm ci (diagram renderer)
-        run: cd vscode/diagram-renderer && npm ci
 
       - name: npm ci (view renderer)
         run: cd vscode/view-renderer && npm ci

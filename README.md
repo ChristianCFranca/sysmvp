@@ -62,7 +62,7 @@ whether that is really the system you mean. Repeat. That loop is where the learn
 
 A view is part of the model. Declare one and SysMVP draws it in the SysML v2 graphical notation,
 in a light or dark theme. Turn any view to read top to bottom or left to right, click an element
-to jump to its declaration, and export the view as SVG for your slides and reports.
+to jump to its declaration, and export the view as SVG or PNG for your slides and reports.
 
 ### Interconnection View
 

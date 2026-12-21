@@ -1,5 +1,3 @@
-# SysMVP – SysML v2 modeling for VS Code
-
 A big part of systems engineering is understanding a system ever more deeply: the needs it
 serves, what it has to do, what it is made of and how its parts interact.
 [SysML v2](https://www.omg.org/sysml/sysmlv2/) lets you write that understanding down as text, as
@@ -14,11 +12,11 @@ Write a few lines, fix what is red, look at the view, ask yourself whether that 
 system you mean. Each underlined line comes with why it is wrong and the usual fix.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/validation-light.png" alt="A pump station model with seven errors underlined and listed in the Problems panel" width="880" />
+  <img src="media/marketplace/validation-light.png" alt="A pump station model with seven errors underlined and listed in the Problems panel" width="880" />
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station, read top to bottom" width="700" />
+  <img src="media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station, read top to bottom" width="700" />
 </p>
 
 ## Views
@@ -37,21 +35,53 @@ A view is part of the model. Declare one, for example
 
 Press `/` in the Views panel to search views by name, package or kind; pin the ones you use, or
 let the panel follow the cursor. Turn a view to read top to bottom or left to right, click an element
-to open its declaration, and export any view as SVG for your slides and reports.
+to open its declaration, and export any view as SVG or PNG for your slides and reports.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/state-transition-view-light.png" alt="Order lifecycle state machine" width="565" />
+  <img src="media/marketplace/state-transition-view-light.png" alt="Order lifecycle state machine" width="565" />
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png" alt="Requirements-to-design traceability matrix" width="653" />
+  <img src="media/marketplace/grid-view-light.png" alt="Requirements-to-design traceability matrix" width="653" />
 </p>
 
 ## Start in two minutes
 
-Open a folder, create a `.sysml` file and paste a small model, such as the electric kettle in the
-[repository README](https://github.com/ChristianCFranca/sysmvp#start-in-two-minutes). Click the
-**V** in the activity bar to open its view. Then break a line on purpose and watch it turn red.
+1. Open an empty folder, create `kettle.sysml` and paste this small electric kettle:
+
+   ```sysml
+   package ElectricKettle {
+       private import StandardViewDefinitions::*;
+
+       item def Power;
+       port def PowerPort { out item power : Power; }
+
+       part def Thermostat {
+           port supply : ~PowerPort;
+           port switched : PowerPort;
+       }
+       part def Heater { port supply : ~PowerPort; }
+
+       part def Kettle {
+           port mains : ~PowerPort;
+           part thermostat : Thermostat;
+           part heater : Heater;
+
+           bind mains = thermostat.supply;
+           connect thermostat.switched to heater.supply;
+           flow of Power from thermostat.switched.power to heater.supply.power;
+       }
+
+       view wiring : InterconnectionView { expose Kettle; }
+   }
+   ```
+
+2. Click the **V** in the activity bar, or run **SysMVP: Open Views**, and open `wiring`. That is
+   your first view.
+3. Now break it on purpose: change `item def Power;` to `attribute def Power;`. The port line
+   turns red, because an item must be typed by an item definition. Hover the mark to see why,
+   then put it back.
+
 **Get Started** in the SysMVP side bar walks you through the rest. The language server and the
 SysML standard library are inside the extension: nothing to install or configure.
 
@@ -85,7 +115,7 @@ full table in the
 [repository README](https://github.com/ChristianCFranca/sysmvp#the-numbers).
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/conformance-light.png" alt="Seven free SysML v2 validators, the OMG pilot among them, judged by the specification. New battery of 134 pairs: SysMVP 126, OMG pilot 113, Sysmantic 102, Syside 101. Valid files with a false error, of 334: SysMVP 1." width="760" />
+  <img src="media/marketplace/conformance-light.png" alt="Seven free SysML v2 validators, the OMG pilot among them, judged by the specification. New battery of 134 pairs: SysMVP 126, OMG pilot 113, Sysmantic 102, Syside 101. Valid files with a false error, of 334: SysMVP 1." width="760" />
 </p>
 
 ## Settings
@@ -93,7 +123,6 @@ full table in the
 | Setting | What it does |
 | --- | --- |
 | `spec42.views.theme` | `auto` (follow the editor), `light` or `dark`. |
-| `spec42.views.showOriginal` | Also show the original Views panel of upstream Spec42. |
 | `spec42.sidebar.showOriginal` | Show the original Help and Library panels in the side bar. |
 
 Settings and commands keep the `spec42.` prefix of the project SysMVP is built on.

@@ -23,6 +23,8 @@ export interface RenderOptions {
   idPrefix?: string;
   /** Read left to right or top to bottom; the view kind's own direction when absent. */
   orientation?: Orientation;
+  /** Leave the canvas unpainted, for an image placed on a slide or page of another colour. */
+  transparent?: boolean;
 }
 
 export interface RenderResult {
@@ -67,7 +69,7 @@ export function paintScene(scene: Scene, layout: PlacedScene, options: RenderOpt
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" ${attrs({ width: layout.width, height: layout.height, viewBox: `0 0 ${layout.width} ${layout.height}`, "data-theme": options.theme, "data-view-kind": scene.kind })}>`,
     defs,
-    `<rect class="vr-canvas" ${attrs({ width: layout.width, height: layout.height, fill: context.theme.canvas })}/>`,
+    options.transparent ? "" : `<rect class="vr-canvas" ${attrs({ width: layout.width, height: layout.height, fill: context.theme.canvas })}/>`,
     paintFrame(scene.frame, layout, context),
     ...nodes,
     ...edges,
