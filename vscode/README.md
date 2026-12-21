@@ -1,10 +1,12 @@
 # SysMVP – SysML v2 modeling for VS Code
 
-Systems engineering is thinking a system through before it exists, and
-[SysML v2](https://www.omg.org/sysml/sysmlv2/) lets you write that thinking down as text. SysMVP
-is here so you can practise it with a tool you can trust: it tells you as you type which lines the
-SysML 2.0 and KerML 1.0 specifications reject, stays quiet when the model is valid, and draws the
-views your model declares as clean diagrams. Free, open source, and nothing leaves your machine.
+A big part of systems engineering is understanding a system ever more deeply: the needs it
+serves, what it has to do, what it is made of and how its parts interact.
+[SysML v2](https://www.omg.org/sysml/sysmlv2/) lets you write that understanding down as text, as
+one model from which every diagram is generated. SysMVP is here so you can practise it with a
+tool you can trust: it tells you as you type which lines the SysML 2.0 and KerML 1.0
+specifications reject, stays quiet when the model is valid, and draws the views your model
+declares as clean diagrams. Free, open source, and nothing leaves your machine.
 
 ## What it feels like
 
