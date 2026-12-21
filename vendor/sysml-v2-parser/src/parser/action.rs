@@ -1994,31 +1994,40 @@ fn if_stmt(input: Input<'_>) -> IResult<Input<'_>, Node<IfStmt>> {
     // belongs to the guarded-succession shorthand `if g then a; else b;`, so it follows only a
     // `then` shorthand branch: `if x > 0 { } else action e;` is not an `IfNode`.
     let shorthand_then = matches!(then_body, crate::ast::ActionBranchBody::Shorthand(_));
-    let else_shorthand = |input| {
-        if shorthand_then {
-            else_target_shorthand(input)
-        } else {
-            Err(nom::Err::Error(nom::error::Error::new(
-                input,
-                nom::error::ErrorKind::Verify,
-            )))
-        }
+    // After a `then` shorthand the `else` is SysML `DefaultTargetSuccession`
+    // (`'else' TransitionSuccessionMember`, 8.2.2.17.8): its target is a connector end, a
+    // reference only. `else action e;` declares an action there and is a syntax error, as in the
+    // Pilot.
+    let (input, else_body) = if shorthand_then {
+        opt(preceded(
+            preceded(ws_and_notes, tag(&b"else"[..])),
+            preceded(
+                ws_and_notes,
+                map(
+                    nom::combinator::verify(else_target_shorthand, |node: &Node<ThenAction>| {
+                        matches!(node.value.target, ThenTarget::Feature(_))
+                    }),
+                    then_action_branch,
+                ),
+            ),
+        ))
+        .parse(input)?
+    } else {
+        opt(preceded(
+            preceded(ws_and_notes, tag(&b"else"[..])),
+            preceded(
+                ws_and_notes,
+                alt((
+                    map(action_def_body_brace, crate::ast::ActionBranchBody::Braced),
+                    map(declared_action_branch, |parameter| {
+                        crate::ast::ActionBranchBody::Declared(Box::new(parameter))
+                    }),
+                    map(if_stmt, if_stmt_branch),
+                )),
+            ),
+        ))
+        .parse(input)?
     };
-    let (input, else_body) = opt(preceded(
-        preceded(ws_and_notes, tag(&b"else"[..])),
-        preceded(
-            ws_and_notes,
-            alt((
-                map(action_def_body_brace, crate::ast::ActionBranchBody::Braced),
-                map(declared_action_branch, |parameter| {
-                    crate::ast::ActionBranchBody::Declared(Box::new(parameter))
-                }),
-                map(if_stmt, if_stmt_branch),
-                map(else_shorthand, then_action_branch),
-            )),
-        ),
-    ))
-    .parse(input)?;
     Ok((
         input,
         node_from_to(
