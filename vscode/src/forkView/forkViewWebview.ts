@@ -276,22 +276,67 @@ async function embeddedFontCss(): Promise<string> {
 
 const exportName = () => viewName.replace(/[^\w.-]+/g, "_");
 
-async function exportSvg(): Promise<void> {
+/** The view as a self-contained SVG, fonts inlined: the Grid View's table as the reader sees it
+ * (its rows, columns and relationship kinds, in its order), any other view as drawn. */
+async function viewSvg(transparent: boolean): Promise<string | undefined> {
   if (grid) {
-    // The table as the reader sees it: its rows, columns and relationship kinds, in its order.
-    const svg = gridToSvg(grid, { measure: await loadMeasurer(), theme: drawingTheme(), fontFaceCss: await embeddedFontCss() }, gridTable.selection());
-    vscode.postMessage({ type: "exportFile", content: svg, name: exportName(), format: "svg" });
-    return;
+    return gridToSvg(grid, { measure: await loadMeasurer(), theme: drawingTheme(), fontFaceCss: await embeddedFontCss(), transparent }, gridTable.selection());
   }
-  if (!rendered) return;
+  if (!rendered) return undefined;
   const { result, measure } = rendered;
-  const svg = paintScene(result.scene, result.layout, {
+  return paintScene(result.scene, result.layout, {
     registry,
     measure,
     theme: drawingTheme(),
     fontFaceCss: await embeddedFontCss(),
+    transparent,
   });
-  vscode.postMessage({ type: "export", svg, name: exportName() });
+}
+
+async function exportSvg(): Promise<void> {
+  const svg = await viewSvg(false);
+  if (svg) vscode.postMessage({ type: "exportFile", content: svg, name: exportName(), format: "svg" });
+}
+
+function reportError(text: string): void {
+  vscode.postMessage({ type: "error", text });
+}
+
+/** The largest side a canvas reliably holds; a bigger view is exported at a smaller scale. */
+const MAX_CANVAS_SIDE = 16384;
+/** Twice the drawn size, sharp on high-density screens and in printed documents. */
+const PNG_SCALE = 2;
+
+function base64(bytes: Uint8Array): string {
+  let binary = "";
+  for (let index = 0; index < bytes.length; index += 0x8000) binary += String.fromCharCode(...bytes.subarray(index, index + 0x8000));
+  return btoa(binary);
+}
+
+/** The view rasterized at twice its size, as base64 PNG. */
+async function exportPng(transparent: boolean): Promise<void> {
+  const svg = await viewSvg(transparent);
+  if (!svg) return;
+  const size = /<svg[^>]*\swidth="([\d.]+)"[^>]*\sheight="([\d.]+)"/.exec(svg);
+  if (!size) return reportError("The view has no size to export.");
+  const [width, height] = [Number(size[1]), Number(size[2])];
+  const scale = Math.min(PNG_SCALE, MAX_CANVAS_SIDE / Math.max(width, height));
+  const image = new Image();
+  image.src = `data:image/svg+xml;base64,${base64(new TextEncoder().encode(svg))}`;
+  try {
+    await image.decode();
+  } catch {
+    return reportError("The view could not be turned into an image.");
+  }
+  const raster = document.createElement("canvas");
+  raster.width = Math.ceil(width * scale);
+  raster.height = Math.ceil(height * scale);
+  const context = raster.getContext("2d");
+  if (!context) return reportError("The view could not be turned into an image.");
+  context.scale(scale, scale);
+  context.drawImage(image, 0, 0, width, height);
+  const png = raster.toDataURL("image/png").slice("data:image/png;base64,".length);
+  vscode.postMessage({ type: "exportFile", content: png, name: exportName(), format: "png" });
 }
 
 // Hover: the element under the pointer gets an outline (boxes, ports) or a coloured line (edges).
@@ -446,6 +491,8 @@ themeButton.addEventListener("click", () => {
   vscode.postMessage({ type: "setTheme", theme: themePreference });
 });
 document.getElementById("fv-export")?.addEventListener("click", () => void exportSvg());
+// The panel asks whether the background stays, then answers with `exportPng`.
+document.getElementById("fv-png")?.addEventListener("click", () => vscode.postMessage({ type: "choosePng" }));
 csvButton.addEventListener("click", () => {
   if (grid) vscode.postMessage({ type: "exportFile", content: gridToCsv(grid, gridTable.selection()), name: exportName(), format: "csv" });
 });
@@ -467,6 +514,7 @@ window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) =>
   if (message.type === "render") void render(message);
   else if (message.type === "catalog") picker.setCatalog(message.catalog);
   else if (message.type === "follow") picker.setFollow(message.follow);
+  else if (message.type === "exportPng") void exportPng(message.transparent);
   else if (message.type === "theme") {
     if (message.theme === themePreference) return;
     themePreference = message.theme;

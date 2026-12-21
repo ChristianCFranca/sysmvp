@@ -7,7 +7,7 @@
     "color": "#0D0C1A",
     "theme": "dark"
   },
-  "description": "SysML v2 and KerML editor that checks your model against the specification as you type, and draws the views it declares. Free, open source and local.",
+  "description": "SysML v2 editor that checks your model against the specification as you type, and draws the views it declares. Free, open source and local.",
   "version": "0.9.0",
   "license": "MIT",
   "keywords": [
@@ -201,87 +201,9 @@
         "category": "SysMVP"
       },
       {
-        "command": "spec42.diagram.copyJson",
-        "title": "Copy View JSON",
-        "category": "SysMVP"
-      },
-      {
-        "command": "spec42.diagram.home",
-        "title": "Fit View",
-        "icon": "$(home)",
-        "category": "SysMVP"
-      },
-      {
-        "command": "spec42.diagram.goToDefinition",
-        "title": "Go to View Definition",
-        "icon": "$(go-to-file)",
-        "category": "SysMVP",
-        "enablement": "spec42.diagram.canGoToDefinition"
-      },
-      {
-        "command": "spec42.diagram.addViewToModel",
-        "title": "Add View to Model",
-        "icon": "$(add)",
-        "category": "SysMVP",
-        "enablement": "spec42.diagram.canAddView"
-      },
-      {
-        "command": "spec42.diagram.renameElement",
-        "title": "Rename...",
-        "category": "SysMVP"
-      },
-      {
-        "command": "spec42.diagram.addPart",
-        "title": "Add Part...",
-        "category": "SysMVP"
-      },
-      {
-        "command": "spec42.diagram.addPort",
-        "title": "Add Port...",
-        "category": "SysMVP"
-      },
-      {
-        "command": "spec42.diagram.addAttribute",
-        "title": "Add Attribute...",
-        "category": "SysMVP"
-      },
-      {
-        "command": "spec42.diagram.connect",
-        "title": "Connect to...",
-        "category": "SysMVP"
-      },
-      {
-        "command": "spec42.diagram.deleteConnection",
-        "title": "Delete Connection...",
-        "category": "SysMVP"
-      },
-      {
-        "command": "spec42.diagram.deleteElement",
-        "title": "Delete...",
-        "category": "SysMVP"
-      },
-      {
-        "command": "spec42.diagram.createView",
-        "title": "Create View...",
-        "category": "SysMVP"
-      },
-      {
         "command": "spec42.createView",
         "title": "Create View...",
         "category": "SysMVP"
-      },
-      {
-        "command": "spec42.diagram.resetLayout",
-        "title": "Reset Layout",
-        "category": "SysMVP",
-        "enablement": "spec42.diagram.hasManualLayout"
-      },
-      {
-        "command": "spec42.diagram.export",
-        "title": "Export View...",
-        "icon": "$(export)",
-        "category": "SysMVP",
-        "enablement": "spec42.diagram.hasFrame"
       },
       {
         "command": "spec42.help.openReference",
@@ -407,73 +329,6 @@
           "command": "spec42.forkView.openInEditor",
           "when": "view == spec42ForkView",
           "group": "navigation@0"
-        },
-        {
-          "command": "spec42.diagram.addViewToModel",
-          "when": "view == spec42DiagramView && spec42.diagram.canAddView",
-          "group": "navigation@0"
-        },
-        {
-          "command": "spec42.diagram.home",
-          "when": "view == spec42DiagramView",
-          "group": "navigation@1"
-        },
-        {
-          "command": "spec42.diagram.goToDefinition",
-          "when": "view == spec42DiagramView",
-          "group": "navigation@2"
-        },
-        {
-          "command": "spec42.diagram.export",
-          "when": "view == spec42DiagramView",
-          "group": "navigation@3"
-        },
-        {
-          "command": "spec42.diagram.resetLayout",
-          "when": "view == spec42DiagramView && spec42.diagram.hasManualLayout",
-          "group": "layout@1"
-        }
-      ],
-      "webview/context": [
-        {
-          "command": "spec42.diagram.renameElement",
-          "when": "webviewId == 'spec42DiagramView' && webviewSection == 'diagramNode' && spec42Rename",
-          "group": "1_modify@1"
-        },
-        {
-          "command": "spec42.diagram.addPart",
-          "when": "webviewId == 'spec42DiagramView' && webviewSection == 'diagramNode' && spec42AddPart",
-          "group": "2_add@1"
-        },
-        {
-          "command": "spec42.diagram.addPort",
-          "when": "webviewId == 'spec42DiagramView' && webviewSection == 'diagramNode' && spec42AddPort",
-          "group": "2_add@2"
-        },
-        {
-          "command": "spec42.diagram.addAttribute",
-          "when": "webviewId == 'spec42DiagramView' && webviewSection == 'diagramNode' && spec42AddAttribute",
-          "group": "2_add@3"
-        },
-        {
-          "command": "spec42.diagram.connect",
-          "when": "webviewId == 'spec42DiagramView' && webviewSection == 'diagramNode' && spec42Connect",
-          "group": "2_add@4"
-        },
-        {
-          "command": "spec42.diagram.deleteConnection",
-          "when": "webviewId == 'spec42DiagramView' && webviewSection == 'diagramEdge' && spec42Delete",
-          "group": "3_delete@1"
-        },
-        {
-          "command": "spec42.diagram.deleteElement",
-          "when": "webviewId == 'spec42DiagramView' && webviewSection == 'diagramNode' && spec42Delete",
-          "group": "3_delete@1"
-        },
-        {
-          "command": "spec42.diagram.createView",
-          "when": "webviewId == 'spec42DiagramView' && webviewSection == 'diagramNode' && spec42CreateView",
-          "group": "4_view@1"
         }
       ],
       "commandPalette": [
@@ -482,44 +337,8 @@
           "when": "false"
         },
         {
-          "command": "spec42.diagram.resetLayout",
-          "when": "spec42.diagram.hasManualLayout"
-        },
-        {
-          "command": "spec42.diagram.renameElement",
-          "when": "false"
-        },
-        {
-          "command": "spec42.diagram.createView",
-          "when": "false"
-        },
-        {
           "command": "spec42.createView",
           "when": "editorLangId == sysml"
-        },
-        {
-          "command": "spec42.diagram.addPart",
-          "when": "false"
-        },
-        {
-          "command": "spec42.diagram.addPort",
-          "when": "false"
-        },
-        {
-          "command": "spec42.diagram.addAttribute",
-          "when": "false"
-        },
-        {
-          "command": "spec42.diagram.deleteElement",
-          "when": "false"
-        },
-        {
-          "command": "spec42.diagram.deleteConnection",
-          "when": "false"
-        },
-        {
-          "command": "spec42.diagram.connect",
-          "when": "false"
         },
         {
           "command": "sysml.formatDocument",
@@ -565,22 +384,6 @@
         },
         {
           "command": "sysml.library.removeLocalLibraryPath"
-        },
-        {
-          "command": "spec42.diagram.home",
-          "when": "spec42.diagram.hasFrame"
-        },
-        {
-          "command": "spec42.diagram.goToDefinition",
-          "when": "spec42.diagram.canGoToDefinition"
-        },
-        {
-          "command": "spec42.diagram.export",
-          "when": "spec42.diagram.hasFrame"
-        },
-        {
-          "command": "spec42.diagram.addViewToModel",
-          "when": "spec42.diagram.canAddView"
         }
       ]
     },
@@ -626,13 +429,6 @@
           "id": "spec42ForkView",
           "name": "Views",
           "contextualTitle": "SysMVP Views"
-        },
-        {
-          "type": "webview",
-          "id": "spec42DiagramView",
-          "name": "Views (original renderer)",
-          "contextualTitle": "Views (original renderer)",
-          "when": "config.spec42.views.showOriginal"
         },
         {
           "type": "webview",
@@ -803,11 +599,6 @@
           "default": "auto",
           "description": "Theme of the views drawn by the fork's renderer. The theme button in the Views toolbar switches between light and dark."
         },
-        "spec42.views.showOriginal": {
-          "type": "boolean",
-          "default": false,
-          "description": "Also show the original Views panel, drawn by the upstream renderer, and open it from Open Views and Show View. Off: SysMVP's Views are used."
-        },
         "spec42.sidebar.showOriginal": {
           "type": "boolean",
           "default": false,
@@ -972,13 +763,12 @@
     ]
   },
   "scripts": {
-    "vscode:prepublish": "npm run compile",
+    "vscode:prepublish": "node scripts/copy-changelog.js && npm run compile",
     "build:extension": "node scripts/build-extension.js",
-    "build:diagram-webview": "node scripts/build-diagram-webview.js",
     "build:fork-view-webview": "node scripts/build-fork-view-webview.js",
-    "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:diagram-webview && npm run build:fork-view-webview",
+    "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:fork-view-webview",
     "test:lm-cli-unit": "tsc -p ./ && node --test out/test/suite/spec42Cli.test.js",
-    "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/diagramViewerCore.test.js out/test/suite/forkViewPicker.test.js",
+    "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/forkViewPicker.test.js",
     "typecheck": "tsc -p ./ --noEmit",
     "watch": "tsc -watch -p ./",
     "test": "vscode-test",
@@ -986,7 +776,7 @@
     "test:library-unit": "node ./node_modules/mocha/bin/mocha out/test/suite/libraryStatusViewModel.test.js",
     "test:multi-file": "vscode-test --config .vscode-test.multi-file.mjs",
     "test:server-restart": "vscode-test --config .vscode-test.server-restart.mjs",
-    "package": "vsce package"
+    "package": "vsce package --baseImagesUrl https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.0",

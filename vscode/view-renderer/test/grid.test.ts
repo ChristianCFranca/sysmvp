@@ -121,3 +121,13 @@ describe("Grid View exports", () => {
     }
   });
 });
+
+describe("a transparent export", () => {
+  it("leaves the canvas of a Grid View unpainted and keeps the rest", () => {
+    const painted = gridToSvg(grid("kettle-needs"), { measure: measurer, theme: "light" });
+    const transparent = gridToSvg(grid("kettle-needs"), { measure: measurer, theme: "light", transparent: true });
+    expect(painted).toContain('class="vr-canvas"');
+    expect(transparent).not.toContain('class="vr-canvas"');
+    expect(transparent.replace(/\n+/g, "\n")).toBe(painted.replace(/<rect class="vr-canvas"[^>]*\/>/, "").replace(/\n+/g, "\n"));
+  });
+});

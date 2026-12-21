@@ -18,6 +18,7 @@ import type { DiagramProduct } from "../generated/diagram-product/DiagramProduct
 import type { ViewSpecificationParams } from "../generated/view-specification/ViewSpecificationParams";
 import type { ViewSpecificationResult } from "../generated/view-specification/ViewSpecificationResult";
 import { VIEW_SPECIFICATION_METHOD } from "../generated/view-specification/schemaVersion";
+import { createViewInEditor } from "./createView";
 import { ViewFollower } from "./forkViewFollow";
 import type {
   ForkViewCatalog,
@@ -34,8 +35,6 @@ export const FORK_VIEW_ID = "spec42ForkView";
 /** `spec42.views.theme`: the drawing's theme, `auto` following the editor. */
 const THEME_SECTION = "spec42.views";
 const THEME_KEY = "theme";
-/** `spec42.views.showOriginal`: also list upstream Spec42's views; the fork's are the default. */
-const SHOW_ORIGINAL_KEY = "showOriginal";
 /** Workspace state: the reading direction chosen for each view, by `viewKey`. */
 const ORIENTATION_STATE = "spec42.forkView.orientation";
 /** Workspace state: the views the reader pinned and those opened last, by `viewKey`. */
@@ -74,11 +73,6 @@ function viewKey(view: DiagramViewChoice): string {
 function themePreference(): ForkViewThemePreference {
   const value = vscode.workspace.getConfiguration(THEME_SECTION).get<string>(THEME_KEY);
   return value === "light" || value === "dark" ? value : "auto";
-}
-
-/** Whether upstream Spec42's own views stay in use instead of the fork's. */
-export function showsOriginalViews(): boolean {
-  return vscode.workspace.getConfiguration(THEME_SECTION).get<boolean>(SHOW_ORIGINAL_KEY) === true;
 }
 
 /** Where the fork's view is shown: a side bar view or an editor panel. */
@@ -175,10 +169,10 @@ class ForkViewHost implements vscode.Disposable {
       }
       case "navigate":
         return this.navigate(message.node);
-      case "export":
-        return this.exportSvg(message.svg, message.name);
       case "exportFile":
         return this.saveFile(message.content, message.name, message.format);
+      case "choosePng":
+        return this.choosePng();
       case "setOrientation": {
         const view = this.views.find((candidate) => candidate.handle === message.handle);
         if (!view) return;
@@ -324,18 +318,28 @@ class ForkViewHost implements vscode.Disposable {
     await vscode.window.showTextDocument(document, { viewColumn: vscode.ViewColumn.One, selection: range, preserveFocus: false });
   }
 
-  private exportSvg(svg: string, name: string): Promise<void> {
-    return this.saveFile(svg, name, "svg");
+  /** PNG: keep the view's background, or leave it transparent for a slide or page of another colour. */
+  private async choosePng(): Promise<void> {
+    const choice = await vscode.window.showQuickPick(
+      [
+        { label: "PNG", description: "Twice the drawn size, with the view's background", transparent: false },
+        { label: "PNG, transparent background", description: "Twice the drawn size; element fills are kept", transparent: true },
+      ],
+      { title: "Export view as PNG" },
+    );
+    if (choice) this.post({ type: "exportPng", transparent: choice.transparent });
   }
 
-  private async saveFile(content: string, name: string, format: "csv" | "svg"): Promise<void> {
+  private async saveFile(content: string, name: string, format: "csv" | "svg" | "png"): Promise<void> {
     const folder = vscode.workspace.workspaceFolders?.[0]?.uri;
+    const filters: Record<string, string[]> = { [format.toUpperCase()]: [format] };
     const file = await vscode.window.showSaveDialog({
       defaultUri: folder ? vscode.Uri.joinPath(folder, `${name}.${format}`) : undefined,
-      filters: format === "csv" ? { CSV: ["csv"] } : { SVG: ["svg"] },
+      filters,
     });
     if (!file) return;
-    await vscode.workspace.fs.writeFile(file, new TextEncoder().encode(content));
+    const bytes = format === "png" ? Buffer.from(content, "base64") : new TextEncoder().encode(content);
+    await vscode.workspace.fs.writeFile(file, bytes);
     void vscode.window.showInformationMessage(`Saved ${vscode.workspace.asRelativePath(file)}.`);
   }
 
@@ -370,6 +374,7 @@ class ForkViewHost implements vscode.Disposable {
   <button id="fv-theme" class="fv-icon" title="Switch theme" aria-label="Switch theme"></button>
   <button id="fv-csv" title="Export the table as CSV" hidden>CSV</button>
   <button id="fv-export" title="Export SVG with embedded fonts">SVG</button>
+  <button id="fv-png" title="Export PNG at twice the size">PNG</button>
 </header>
 <div id="fv-status" class="fv-status" role="status"></div>
 <main id="fv-canvas" class="fv-canvas" tabindex="0"><div id="fv-stage" class="fv-stage"></div></main>
@@ -423,16 +428,21 @@ class ForkSideBarView implements vscode.WebviewViewProvider, vscode.Disposable {
   }
 }
 
-/** Registers the fork's side bar view and `spec42.forkView.open` (side bar) and
- * `spec42.forkView.openInEditor` (one editor panel, revealed again when it is open). Returns
- * the side bar, which upstream's view commands open while `spec42.views.showOriginal` is off. */
-export function registerForkView(context: vscode.ExtensionContext, handles: LspClientHandles): { open(qualifiedName?: string): Promise<void> } {
+/** Registers the Views side bar and its commands: `spec42.forkView.open` and `spec42.diagram.open`
+ * (the side bar), `spec42.diagram.showView` (the side bar on one view, the command the server's
+ * Create View refactoring runs), `spec42.createView` (Create View at the editor's cursor) and
+ * `spec42.forkView.openInEditor` (one editor panel, revealed again when it is open). */
+export function registerForkView(context: vscode.ExtensionContext, handles: LspClientHandles): void {
   const sideBar = new ForkSideBarView(context.extensionUri, context.workspaceState, handles);
   let panel: { reveal(): void; host: ForkViewHost } | undefined;
   context.subscriptions.push(
     sideBar,
     vscode.window.registerWebviewViewProvider(FORK_VIEW_ID, sideBar, { webviewOptions: { retainContextWhenHidden: true } }),
     vscode.commands.registerCommand("spec42.forkView.open", () => sideBar.open()),
+    vscode.commands.registerCommand("spec42.diagram.open", () => sideBar.open()),
+    vscode.commands.registerCommand("spec42.diagram.showView", (qualifiedName: unknown) =>
+      sideBar.open(typeof qualifiedName === "string" ? qualifiedName : undefined)),
+    vscode.commands.registerCommand("spec42.createView", () => createViewInEditor()),
     vscode.commands.registerCommand("spec42.forkView.openInEditor", () => {
       if (panel) return panel.reveal();
       const webviewPanel = vscode.window.createWebviewPanel(PANEL_TYPE, "View", vscode.ViewColumn.Beside, {
@@ -456,5 +466,4 @@ export function registerForkView(context: vscode.ExtensionContext, handles: LspC
     }),
     { dispose: () => panel?.host.dispose() },
   );
-  return sideBar;
 }

@@ -25,7 +25,6 @@ import {
   registerWorkspaceIndexing,
   resetSemanticIndexTracking,
 } from "./activation/workspaceIndexing";
-import { registerDiagramViewer } from "./diagram/diagramViewer";
 import { registerForkView } from "./forkView/forkViewPanel";
 
 export function activate(context: vscode.ExtensionContext): void {
@@ -112,7 +111,7 @@ export function activate(context: vscode.ExtensionContext): void {
 
   registerExplorerCommands(context, handles);
   registerLibraryCommands(context, libraryWebviewProvider, handles);
-  registerDiagramViewer(context, handles, registerForkView(context, handles));
+  registerForkView(context, handles);
 
   registerRestartServerCommand(context, handles, {
     onBeforeRestart: resetSemanticIndexTracking,
