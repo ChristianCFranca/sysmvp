@@ -26,7 +26,7 @@ package Constraints {
         (severity error)
         (code "non_boolean_expression")
         (source "semantic")
-        (range (start 2 1) (end 2 33))
+        (range (start 2 26) (end 2 31))
       )
       (diagnostic
         (severity error)
@@ -50,7 +50,7 @@ package Constraints {
         (severity error)
         (code "non_boolean_expression")
         (source "semantic")
-        (range (start 8 2) (end 8 41))
+        (range (start 8 34) (end 8 39))
       )
     )
   )

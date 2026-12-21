@@ -77,13 +77,13 @@ package Guards {
         (severity error)
         (code "non_boolean_expression")
         (source "semantic")
-        (range (start 20 8) (end 20 31))
+        (range (start 20 24) (end 20 29))
       )
       (diagnostic
         (severity error)
         (code "non_boolean_expression")
         (source "semantic")
-        (range (start 21 8) (end 21 42))
+        (range (start 21 31) (end 21 40))
       )
       (diagnostic
         (severity error)
@@ -95,7 +95,7 @@ package Guards {
         (severity error)
         (code "non_boolean_expression")
         (source "semantic")
-        (range (start 23 25) (end 23 57))
+        (range (start 23 46) (end 23 55))
       )
       (diagnostic
         (severity error)

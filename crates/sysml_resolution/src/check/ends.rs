@@ -66,10 +66,13 @@ impl<D> SemanticModel<D> {
                     .and_then(Self::literal_bounds)
                     .is_some_and(|bounds| bounds != (1, Some(1)))
             {
+                // SysML 7.13.2 (p. 68): end features "must have multiplicity 1..1"; an
+                // explicit `validate` OCL constraint, so an error. `end [n] part x` (cross
+                // multiplicity) is the conforming way to state how many.
                 diagnostics.push(self.declaration_diagnostic(
                     id,
                     DiagnosticCode::EndFeatureMultiplicityNotOne,
-                    DiagnosticSeverity::Warning,
+                    DiagnosticSeverity::Error,
                 )?);
             }
 

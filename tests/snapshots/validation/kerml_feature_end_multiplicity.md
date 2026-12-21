@@ -29,7 +29,7 @@ package Ends {
   (document "memory://snapshot/kerml_feature_end_multiplicity.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "end_feature_multiplicity_not_one")
         (source "semantic")
         (range (start 7 8) (end 7 39))
@@ -44,7 +44,7 @@ package Ends {
   (document "memory://snapshot/kerml_feature_end_multiplicity.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "end_feature_multiplicity_not_one")
         (source "semantic")
         (range (start 7 8) (end 7 39))

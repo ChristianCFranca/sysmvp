@@ -1159,6 +1159,20 @@ impl<D> SemanticModel<D> {
             ) {
                 continue;
             }
+            // SysML 7.13.3 (p. 72): each end of a binding reference-subsets the related feature,
+            // and KerML 8.3.3.3.9 ReferenceSubsetting references a Feature, so naming a
+            // definition (`bind powerUnit = Engine;`) is invalid.
+            self.collect_target_kind(
+                id,
+                &[ReferenceKind::BindSource, ReferenceKind::BindTarget],
+                |kind| {
+                    crate::model::element_kind::element_kind(kind)
+                        .conforms_to(sysml_contract::ElementKind::Feature)
+                },
+                DiagnosticCode::BindingEndNotFeature,
+                DiagnosticSeverity::Error,
+                diagnostics,
+            )?;
             let source = self.settled_targets(id, &[ReferenceKind::BindSource]);
             let target = self.settled_targets(id, &[ReferenceKind::BindTarget]);
             let (Some(source), Some(target)) = (source.first(), target.first()) else {
@@ -1475,15 +1489,15 @@ impl<D> SemanticModel<D> {
                     }
                 }
                 DeclarationKind::Succession => {
-                    if !self
+                    // SysML 7.13.5 (p. 73): "The related features of a succession must be
+                    // occurrence usages", wherever the succession is owned. Outside an action
+                    // body only that rule is judged; the not-an-action warning is action-only.
+                    let in_action_body = self
                         .storage
                         .declaration(id)
                         .and_then(|declaration| declaration.owner)
                         .and_then(|owner| self.kind_of(owner))
-                        .is_some_and(is_action_body_kind)
-                    {
-                        continue;
-                    }
+                        .is_some_and(is_action_body_kind);
                     for (reference_id, reference) in
                         self.authored_references(id, &[ReferenceKind::Succession])
                     {
@@ -1518,6 +1532,9 @@ impl<D> SemanticModel<D> {
                                 ),
                                 Some((target, RELATED_TARGET)),
                             )?);
+                            continue;
+                        }
+                        if !in_action_body {
                             continue;
                         }
                         diagnostics.push(self.reference_message_diagnostic(

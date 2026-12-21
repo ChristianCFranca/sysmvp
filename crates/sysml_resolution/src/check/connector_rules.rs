@@ -218,7 +218,7 @@ impl<D> SemanticModel<D> {
             .declaration_facts(flow)
             .is_some_and(|facts| facts.is_message)
         {
-            return Ok(());
+            return self.collect_message_events_are_occurrences(flow, diagnostics);
         }
         for (reference_id, reference) in self.authored_references(
             flow,
@@ -251,6 +251,44 @@ impl<D> SemanticModel<D> {
                     self.display_name(*prefix),
                 ),
                 Some((*prefix, RELATED_DATA_SIDE)),
+            )?);
+        }
+        Ok(())
+    }
+
+    /// SysML 8.3.9 `validateEventOccurrenceUsageReference` (7.16.1, p. 80): each `from`/`to` end
+    /// of a message is an event occurrence whose referenced feature must be an occurrence
+    /// usage, so an attribute cannot send or receive a message.
+    fn collect_message_events_are_occurrences(
+        &self,
+        message: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        for (reference_id, reference) in self.authored_references(
+            message,
+            &[ReferenceKind::FlowSource, ReferenceKind::FlowTarget],
+        ) {
+            let Some(target) = self.settled_target(reference_id) else {
+                continue;
+            };
+            let Some(kind) = self.kind_of(target) else {
+                continue;
+            };
+            if !crate::model::element_kind::element_kind(kind)
+                .conforms_to(crate::ElementKind::AttributeUsage)
+            {
+                continue;
+            }
+            diagnostics.push(self.reference_message_diagnostic(
+                reference,
+                DiagnosticCode::FlowEndNotOccurrence,
+                DiagnosticSeverity::Error,
+                format!(
+                    "This message end is '{}', an attribute; a message's events must reference \
+                     occurrences, such as items, parts or ports.",
+                    self.display_name(target),
+                ),
+                Some((target, crate::check::host::RELATED_TARGET)),
             )?);
         }
         Ok(())
