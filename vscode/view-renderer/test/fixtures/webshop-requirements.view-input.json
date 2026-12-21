@@ -676,7 +676,7 @@
    "nodes": [
     {
      "reference": 8,
-     "presentationKey": "p:7c1b41c8963460883cf6fc32cede6cbccaa8c292e00ab7ea131459c6c5ddb1bb",
+     "presentationKey": "p:471a45876fcb0e966528499668cf4ac43551780fb3f0d702534cef3f8e0e6a67",
      "metaclass": "RequirementDefinition",
      "notationRole": "definition",
      "name": "CheckoutLatencyReq",
@@ -720,7 +720,7 @@
     },
     {
      "reference": 24,
-     "presentationKey": "p:7da6541af91eb46f2ddca7b9c1122f675981070584363eaf3947804b247d87a1",
+     "presentationKey": "p:95ec7433bed52e670e9288eca0ac4000bcb3bb7cfd8807f0a02fda5097532f71",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -739,7 +739,7 @@
     },
     {
      "reference": 23,
-     "presentationKey": "p:7b9128267868d800de371b3369c291d3dfb0ce96d55d86064b9c2edbccbfbdd1",
+     "presentationKey": "p:c263d3e74f6e1a11d35d1847c29ab60254ad89adad05b52f3557149200abc9b4",
      "metaclass": "ConstraintUsage",
      "notationRole": "usage",
      "name": null,
@@ -767,7 +767,7 @@
     },
     {
      "reference": 25,
-     "presentationKey": "p:57f1bb736f450a8615ca56e1304394cf732bcd29befd8d235a5b15a2ee5cb22f",
+     "presentationKey": "p:c9a75d53d51271070dfda8d669bf0d52e7f4563a7ae64dc71b445868e4c0539a",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -786,7 +786,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:db28467f271addeb43da2a7e4f04bf2bd9ec0c617e34af102c06f5122fcbf135",
+     "presentationKey": "p:44eacc7fa6005fb7887a7ba51f6ca650b955178a9af4615d09a2fa4f97b4d925",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "checkoutService",
@@ -811,7 +811,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:9a17c3fd220ba5a182df19e0ed7a287671219a791cd5afa0a53d64ea9cf5b8af",
+     "presentationKey": "p:efb2a35bc737dff4baa16d492556cd8adc4682f94e4f4d1dc5304c386ab83d50",
      "metaclass": "RequirementDefinition",
      "notationRole": "definition",
      "name": "EventDurabilityReq",
@@ -855,7 +855,7 @@
     },
     {
      "reference": 27,
-     "presentationKey": "p:c89b50f9f7a163bbe81204c6787f7949b1d8578788ae2cd9332a2afcddab21f3",
+     "presentationKey": "p:6b24b3cccc8f44922c1fd6b5855ec6a382bbca51ae3a7623cb40fed1905c11a6",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -874,7 +874,7 @@
     },
     {
      "reference": 26,
-     "presentationKey": "p:4a0a83761f3dfb63e6e7ccba33e95e515fd0ffeaf1f2c322280748b2c36505d1",
+     "presentationKey": "p:c5b025abc23c6cfe85c87723ae1dd1fadf44f5f1316028c6deee70b0cdd8ac14",
      "metaclass": "ConstraintUsage",
      "notationRole": "usage",
      "name": null,
@@ -902,7 +902,7 @@
     },
     {
      "reference": 28,
-     "presentationKey": "p:be5b2c080ea4386915a5fe35a84933fb838d2c72848c8d99a4f72f11bae45e12",
+     "presentationKey": "p:eba9541ce9100179ed1048cc6358dde2ef2a54762532e26139de54a8aedbd569",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -921,7 +921,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:6df06f328127b1f161c01e427e7afb38ec3315f91c125a885fdcd0e232690857",
+     "presentationKey": "p:62b89f6a6187f1ef5d4965969b91f0e7bd22c676fe2315f417c1c7007d413a3c",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "ordersEventsTopic",
@@ -946,7 +946,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:c207718fc8b081ca0496290b3478f0757fc57c2a87083b75335584fbf42ec347",
+     "presentationKey": "p:565cb8531aade41d595fcfe97a5a279e6a5d1ff5a1ebb622a32f73ae7551007d",
      "metaclass": "RequirementDefinition",
      "notationRole": "definition",
      "name": "SecurityBoundaryReq",
@@ -990,7 +990,7 @@
     },
     {
      "reference": 33,
-     "presentationKey": "p:4b616be3df39ec0ecadde0159dda48bc003fab31adb905d0f3383f4915579760",
+     "presentationKey": "p:150ce982e59d595e3ffbb82a0f8cfb0baed8241e5e38a8795aa27fdda9291995",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -1009,7 +1009,7 @@
     },
     {
      "reference": 32,
-     "presentationKey": "p:979619b060873be5f2b8eaf3f838e0f064d174316e1c71c2c969bd4bbc9eb453",
+     "presentationKey": "p:c8622be5bd2e5e6a77ea5e322a233e018da0498aa00f7eebefa64e7f7fb95bd8",
      "metaclass": "ConstraintUsage",
      "notationRole": "usage",
      "name": null,
@@ -1037,7 +1037,7 @@
     },
     {
      "reference": 34,
-     "presentationKey": "p:50c239d701d7121ce232dfdb69e08e725fa0ffdcab66b670598f9ee881a077f4",
+     "presentationKey": "p:ea757e63c6f7fcb9fb68b2dc499aafa48a03c1766006a9e6aec3f0c02d776d9e",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -1056,7 +1056,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:c89ad14d91fff2359b7679eb6ad84b15a3faa0b0a9018d44e38482b1b498110d",
+     "presentationKey": "p:47c21c441ec9bc52d35a159a1e1d73961804e0034dc0360c41b359243dc10b56",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "apiGateway",
@@ -1081,7 +1081,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:ee56eab8fe29141ce1be1b74b2e176258e1351fa738d9ae148cd09bd4acae106",
+     "presentationKey": "p:eb4222057feff1212dd43fc0ee89d997cc591eeee009e285fea617eccc51e308",
      "metaclass": "RequirementDefinition",
      "notationRole": "definition",
      "name": "PaymentReliabilityReq",
@@ -1125,7 +1125,7 @@
     },
     {
      "reference": 30,
-     "presentationKey": "p:ffeb44478d441dbac6181250afa907d356118d42d499360a893e1101d9b2d823",
+     "presentationKey": "p:0a7027fa513892ffb2efa0ea767bfe2bda47d3184d36eedf1231ebe4ab79aafb",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -1144,7 +1144,7 @@
     },
     {
      "reference": 29,
-     "presentationKey": "p:a8f39e329e6f485816ed802c1110cebc6c44c8f35308c017b0c9e02579507393",
+     "presentationKey": "p:5baf5ffe0409476f59042514ae627c8e594cccff4ce8dfaa0800e723db024eb5",
      "metaclass": "ConstraintUsage",
      "notationRole": "usage",
      "name": null,
@@ -1172,7 +1172,7 @@
     },
     {
      "reference": 31,
-     "presentationKey": "p:3d68406d3c2dab6c09d45e7620667f3eaa4211a3121f5b05a76c2e605737a42e",
+     "presentationKey": "p:38bb8434996c1fab97db5cf5f08d307068de19b554bfbbe6d49d804aa0a0be26",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -1191,7 +1191,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:def896cdf5141295e9204ace7f11000e0cfe4471353695a5649d21326b60650f",
+     "presentationKey": "p:e58c5619c35abd5e4534b9229a1809c4c7fec36ed52dec3936fedadb0f9a2bfd",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "paymentsService",
@@ -1216,7 +1216,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:31a2e37286c98b5137b1e005eefd524eb2ab3c570558b46be08cd486d222f021",
+     "presentationKey": "p:5f878c17492bda0e5fb2a21669b9dd276a3d548a8f4c9704b8c00eadbc6da947",
      "metaclass": "RequirementDefinition",
      "notationRole": "definition",
      "name": "CheckoutAvailabilityReq",
@@ -1260,7 +1260,7 @@
     },
     {
      "reference": 21,
-     "presentationKey": "p:0d22753e4e4113bb43595e2477c6ecde4f1550e91e603aad897360db495a8924",
+     "presentationKey": "p:32d4eecda2320a4e760b09c3031736db9ab85f658125c9db692353b410c82f52",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -1279,7 +1279,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:887f4baa9b599a84e53f48441142bae4ab503c8f51ab6a13c7894e3b8a4c8051",
+     "presentationKey": "p:38924e536f9a226341edd477b9f339dca492b7680cecd6d318e5fb4c966d1bec",
      "metaclass": "ConstraintUsage",
      "notationRole": "usage",
      "name": null,
@@ -1307,7 +1307,7 @@
     },
     {
      "reference": 22,
-     "presentationKey": "p:e2f5c8602e8dce84719d254f13f02ce95ed94ad308158db861bcefa0082e81af",
+     "presentationKey": "p:b7974d0932a88b6c5af07c09b4dd01416cf3dce76839d836b7c16726797a2b2d",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -1326,7 +1326,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:2806687317bd360a8f991193125894de1fe16390bdb1ed0f3d8c81f0f44360ac",
+     "presentationKey": "p:5231f666b39c7c797f9f4229300681c91ef2f3e0c0975410de116510e92f9a29",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "apiGateway",

@@ -2179,7 +2179,7 @@
    "nodes": [
     {
      "reference": 61,
-     "presentationKey": "p:4a1667a152167c03b17e4ec675a20592f89da593b1185dffa9fdc73b81fecd21",
+     "presentationKey": "p:0c2724aecab61c55482d210ac102214622c9dc33283388af69b66f7407e0c839",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "webshopSystem",
@@ -2247,7 +2247,7 @@
     },
     {
      "reference": 62,
-     "presentationKey": "p:8649d9f7d35449f072758f5f5129013e5bd1371ac2aa8216adfaa7f2aafe9c6f",
+     "presentationKey": "p:e695aea7ddcbb262d54565cd08c9d5359fe8c51210f4f7fa03c161d18a9308a3",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2266,7 +2266,7 @@
     },
     {
      "reference": 63,
-     "presentationKey": "p:ba2d5f99267e5c0c0fda26c9c75702941d5885324b8afd56ce34b80813e6dfbc",
+     "presentationKey": "p:76ca8cfec77e41d33662365c44a1073c71ec71ac33eebc508739317214fb42de",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2285,7 +2285,7 @@
     },
     {
      "reference": 64,
-     "presentationKey": "p:9819f6bf1f7b43007c99ac5b1af9ba79120a44c2f352640492ecea39628bb394",
+     "presentationKey": "p:88f9086191a7e3247d63d9bc705aaf8fd275013490bee377ccfb10ae0d7c581c",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2304,7 +2304,7 @@
     },
     {
      "reference": 65,
-     "presentationKey": "p:e445cea1712b4cd7e24b498408f2eaf9cb28109ed87b9bfc59f2564b9f3e906e",
+     "presentationKey": "p:7f0416cdcb80e33a35b314b949ba28bb57cef10ba05097563e802b70ef420c3a",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2323,7 +2323,7 @@
     },
     {
      "reference": 66,
-     "presentationKey": "p:e222b6900234801239dcc78e4d5b71e9ad509e868a31279c03cf7b2207d098dd",
+     "presentationKey": "p:ec794f5a85dae7a9099186da79f608e546e49cba84932a1c69a6f16df6feaaac",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2342,7 +2342,7 @@
     },
     {
      "reference": 67,
-     "presentationKey": "p:76cf8ad35478e6cb81a9de7df70fc1c7976a7966c4324dd7021e9389cb7f4f34",
+     "presentationKey": "p:55b5fd40828090cee9a3f675b7595935ac0d6bbf3ec672fdec27156a24335a28",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2361,7 +2361,7 @@
     },
     {
      "reference": 68,
-     "presentationKey": "p:1474f1ee41144dcf014b7f9777912db72a6615bb5c393719b373eb9d908eace9",
+     "presentationKey": "p:7f08d635a7c8b074b2e59780472513a301c6be6988e9fb416b928f3f2994a969",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2380,7 +2380,7 @@
     },
     {
      "reference": 69,
-     "presentationKey": "p:edee6b09d23e55bc774de3a3cfa3581b06ca71b915c9fb64ed78eab93be7d2c6",
+     "presentationKey": "p:66cb03a1e391cdacbeaeb8ee5a71accfd5eb840712d8c3989537429d56998f81",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2399,7 +2399,7 @@
     },
     {
      "reference": 70,
-     "presentationKey": "p:1038e3fd681051af9fee6c74ee924bf2ad8e2f696c95a097b8e9ceb6310c0107",
+     "presentationKey": "p:cd3451141a2e4d7c23b5e26c28bf5ad827b86d28008e062858f664513598280d",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2418,7 +2418,7 @@
     },
     {
      "reference": 71,
-     "presentationKey": "p:78edfdec4e6d2f482aaff2fb1998a31fe602726df2e3d7f66e182f40610fa8fa",
+     "presentationKey": "p:5b249e32f03fca6c6ca82a9873608ac4616029275433d1bbc04ddd5472715ab9",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2437,7 +2437,7 @@
     },
     {
      "reference": 72,
-     "presentationKey": "p:aa468e845b8efc2234b57a3206d642d459f8fe4dd8239f7774ab6ac804d5c6ff",
+     "presentationKey": "p:e4820f5124f50d673dec7421610395383e7b632e1c3440117587752aa2b3ba18",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2456,7 +2456,7 @@
     },
     {
      "reference": 73,
-     "presentationKey": "p:f8fafb42ca24c296b933fbe1d509185d06da8a91b6e3dcf657944c2c60aa6fe6",
+     "presentationKey": "p:7e3365ca0bcc6324236ace7a558d3f7fdc1114e1f6bd062a78a951977da6ab54",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2475,7 +2475,7 @@
     },
     {
      "reference": 74,
-     "presentationKey": "p:aedee3118c00130eda602597339f0ce15e0733c6da9a69d010ce404afce90983",
+     "presentationKey": "p:47c1f0ab5bd9b9b11a5bdaf5ba571a1a82078d5bb338b1cc1f8a30dd3d902403",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2494,7 +2494,7 @@
     },
     {
      "reference": 75,
-     "presentationKey": "p:adc1e5373dd634064dd223cb9c9d01476d2fd6e2c9d38d094eb50a933c80ab55",
+     "presentationKey": "p:326869a720b5c3e950e5b530dfca048060f7540077ad1a38d0d7fcb4a4beab04",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2513,7 +2513,7 @@
     },
     {
      "reference": 76,
-     "presentationKey": "p:aab2c4d32d46103aed47a86730d17177e10089ad66cbd757a0fc6bf7fe7bd8ab",
+     "presentationKey": "p:ad122aa0acd636fdc60384d12a9b1e21228958d9d62cbe795e4b50415d2dbdc4",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2532,7 +2532,7 @@
     },
     {
      "reference": 77,
-     "presentationKey": "p:18ecad5472990706164c71efecae8bdcf82cea02bd7e41ae6cfafc41867e801c",
+     "presentationKey": "p:315fafbeac1f9e5651468157a6c7e557702d44af63ae9421e8f95054a04c9163",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2551,7 +2551,7 @@
     },
     {
      "reference": 47,
-     "presentationKey": "p:4074cd774a9d3bd9a97cec0609e1ec28462dfe4aec447a7198e388778f7e7e0a",
+     "presentationKey": "p:953103ec12e31c42b010270d42b7d71bc9a335f5935103701c587472013b0236",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "apiGateway",
@@ -2587,7 +2587,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:e4b2ed3b0eb2c80e61f889b6e1c6e76c392625455bee848e8ca1a1f8804766ea",
+     "presentationKey": "p:47354c4d10d0dfd6574b3ff5189342f1c2ed0a726d1164f864ebb2a08a6f08dc",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "catalogApiOut",
@@ -2606,7 +2606,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:6e559c6a535c87d187b4a8aed7675f6146bab18fbfa25eb9257403fe57b773cd",
+     "presentationKey": "p:6c334d4be8ef69271f4732447bd82442c1cb167cbafaf468f3ae41bb82ade21b",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "checkoutApiOut",
@@ -2625,7 +2625,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:33fd548a635d4b826d3c7fcf11c21548c9dd8ff31230ff93349a537d1895815f",
+     "presentationKey": "p:89b45aef6b53a2e4ecf0409d2a760921502f0a6e4ab54b0f9e13a410dfdea8dc",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "publicCatalogIn",
@@ -2644,7 +2644,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:5eb71f8d90044516b3b3a9e1ad28ac222a022319ae518ba79eb3aaf7ab485f8b",
+     "presentationKey": "p:fdb38327fb3cb0e17d88a971f4e25de7ebebaaa9fde2c0eaf92f87d5b781e27c",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "publicCheckoutIn",
@@ -2663,7 +2663,7 @@
     },
     {
      "reference": 58,
-     "presentationKey": "p:a2d639484b6f60c08ee0e048b5e5f62ee6472f40728a35d5c7428e8d4783a8c8",
+     "presentationKey": "p:6cea880641c1b84bd99c65df9272ee3ee6e593ea164bdf8de315e84ad1fd8ef9",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "paymentsDb",
@@ -2696,7 +2696,7 @@
     },
     {
      "reference": 37,
-     "presentationKey": "p:0ecdeec4e62a908e3197a75bc74a3003369f50a8aa0e0a603e2505fcefbc9509",
+     "presentationKey": "p:8edee7f47d2119bf5c86ec34f542ea6a5451f07ef0c23adaf069f563183266d4",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "dbIngress",
@@ -2715,7 +2715,7 @@
     },
     {
      "reference": 60,
-     "presentationKey": "p:0ef421882abe81a419dc27da8c25b06aa62a4fa0c4a957ed913da573065ae9e6",
+     "presentationKey": "p:9f00c088451118e8c5b101dfd85be9f33a4b887d63537d020ddb12c96f8e2ad7",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "storefront",
@@ -2749,7 +2749,7 @@
     },
     {
      "reference": 43,
-     "presentationKey": "p:bbc03b9d161dc9086e94c4f13e044156c3be6852d17bd2124e307651408c35d2",
+     "presentationKey": "p:e5983a2769a2060b03219733fa30021c5413d462e88009b6916e45bce6114fa9",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "catalogApiOut",
@@ -2768,7 +2768,7 @@
     },
     {
      "reference": 44,
-     "presentationKey": "p:27430f8001fcf16bea0f569e75b3d6851e2edae94fee6493b97f1906e178fde0",
+     "presentationKey": "p:a38f54901a149916cd41272c270dd0011f1ce9e453b1e4d1f7b5e48e222d0266",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "checkoutApiOut",
@@ -2787,7 +2787,7 @@
     },
     {
      "reference": 52,
-     "presentationKey": "p:b20515aa396aa9460bb8a06a79c0d8588131da9d716828d96ca2468e011d09e8",
+     "presentationKey": "p:6c299d083cb56dcf75d6b6dbc8dca8c099cfd2da57adb5c8a580db7c069f1263",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "inventoryDb",
@@ -2820,7 +2820,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:481fc9a1165bd7ff53074e799fc054c303b265d841ee5532a4e3a132dc663f96",
+     "presentationKey": "p:ddc2dcae89b974fe79904ced53c194437cf27af4a298039efd32e2b92ac3f01f",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "dbIngress",
@@ -2839,7 +2839,7 @@
     },
     {
      "reference": 51,
-     "presentationKey": "p:f6e24fde9830b9da37f1bb96becce2af6841295283b8b69a8d6f9245cd9054f9",
+     "presentationKey": "p:b94058029e5a7e68297cb95c686fb4f7bc38635ddd20061d6f914f0d666fe235",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "emailProvider",
@@ -2872,7 +2872,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:c9bb5946345eead765215e757b12e467285291aaa921e873c6f6bd2ee0f5bd8f",
+     "presentationKey": "p:1891ec9d6870f312c9bb2a1da887fb98e7b294289f5d15ec3f8f1c0e3201f107",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "emailIngress",
@@ -2891,7 +2891,7 @@
     },
     {
      "reference": 49,
-     "presentationKey": "p:92ea2b4eb35f9173324950d92138f0f11ca64d4294fde690c3729c1570a6d09e",
+     "presentationKey": "p:a8791db6aa4432f6a569d3e1458da570aca5de6df87f8ec3beff2dcea64e7268",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "catalogService",
@@ -2925,7 +2925,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:5a201397f536dc14dfe69987241b60eb50b7abda94464c3571242269d2a8c220",
+     "presentationKey": "p:9b2fc7ec2bb188259ab5ceaa504b18dcea3aac46ff27f0c77d42bc5216a2d28e",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "catalogDbOut",
@@ -2944,7 +2944,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:270d86a922859dc700699db0a83ee4fb170fe16eab57a342c1cd1f684b1e54a5",
+     "presentationKey": "p:679bbb7fa4d3488f24f8a37ff69387c605e876fbc285f67b1838cfd053d6dcf9",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "apiIn",
@@ -2963,7 +2963,7 @@
     },
     {
      "reference": 50,
-     "presentationKey": "p:ede64eba4c539943c384651e57d3ff9d617e6f1b8ee3b3f995af3b79ca62f077",
+     "presentationKey": "p:79eaead32ab1a70f2a124b1812b1c7688614256d7c9fae2b55e916173a2f1605",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "checkoutService",
@@ -3000,7 +3000,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:3cb189a34dadff775f641a5aea6b1f74aa228117c6c37e4130f8701b47e0e066",
+     "presentationKey": "p:a55bfd41cb12565d6af49c209dd9781c06c97d950292389a91318632b7312005",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "ordersDbOut",
@@ -3019,7 +3019,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:02a4e78f1128f48aa9bb4f84c2336581d484d70d631d9590350f1766eab3ec7e",
+     "presentationKey": "p:022c1e7078e39427ad88763d34e56d491f0600af5794d80314fc73278504937c",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "orderEventsOut",
@@ -3038,7 +3038,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:1d3d039278da07b1b9080ed4cbddcc84ad0be422340ea9261c69a11fc7ac387b",
+     "presentationKey": "p:80a9b00eca597358dd10e70880d19135c4dcd12fe87ea4afcafbea81239208c1",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "paymentsApiOut",
@@ -3057,7 +3057,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:ea76616c3efefdc65cf6e90c39e37fc30a53a1c2d8d7c95fcad153bb07482a96",
+     "presentationKey": "p:1195a1d00be3fde9767ee399d706d3c33cf3b1f1d40b031cf3e171a0081cd63e",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "inventoryApiOut",
@@ -3076,7 +3076,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:a3d8e56afc4e5eb896df63a3535cddfde78a6d13a4569533fce275a806a2b427",
+     "presentationKey": "p:d746ed94adacbc91cafc88ee7fab2e22c496776e60128386fa642b27667931d5",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "apiIn",
@@ -3095,7 +3095,7 @@
     },
     {
      "reference": 57,
-     "presentationKey": "p:19c96f7905527046bd95c0938a4a7a47e87018b80bc860e3ba9ef798df52557e",
+     "presentationKey": "p:b8c8fcbeb08be1b8cf60e2e40a059cdb96cf3f17e42be1c833d74d1a2ebf6a64",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "paymentProvider",
@@ -3128,7 +3128,7 @@
     },
     {
      "reference": 35,
-     "presentationKey": "p:09e628ebbb05033dd631818553e25d5abd5a4036cbce9fb1d9dd541fd0a34bf4",
+     "presentationKey": "p:6006901bfde9380fbdd72e09c86140c3fa4bdda664df2150b8eab9e4fa78ad91",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "providerIngress",
@@ -3147,7 +3147,7 @@
     },
     {
      "reference": 59,
-     "presentationKey": "p:ebe560cf96ca3d0eff58a5870ad1ee34211e34c1a9b22cd75b30ee67ceb2525d",
+     "presentationKey": "p:fd013bfc01bb0816acf4ec57526491982fbe8307d9c191aeb3b9d2605b230308",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "paymentsService",
@@ -3182,7 +3182,7 @@
     },
     {
      "reference": 41,
-     "presentationKey": "p:945948aaab32d9e8f61f32a2465d5d16fcfa62b4d5266f8a674e2060fecae54b",
+     "presentationKey": "p:4b8cb0d547dea55a860d866c2b4ccbe3e8952f1fb3c980ab2c623df5a239f14c",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "providerOut",
@@ -3201,7 +3201,7 @@
     },
     {
      "reference": 40,
-     "presentationKey": "p:3fc4f4b3f02507cd2659b221d9ec4864f70bfa55d83d50014f736c4e40d33f63",
+     "presentationKey": "p:ef3dec555a60b68a1f33ee41ddb2455b4486b2231f926656642d6ecc984b381f",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "paymentsDbOut",
@@ -3220,7 +3220,7 @@
     },
     {
      "reference": 39,
-     "presentationKey": "p:35d640d57b064c357b6feacd6c8df0476ac2eaab942bc67f9d7ea9ed1003ee05",
+     "presentationKey": "p:79052a91e57110bcefba78ca186bb4d08c7c9e881fe5b44085e96b0ff0c9bea2",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "apiIn",
@@ -3239,7 +3239,7 @@
     },
     {
      "reference": 53,
-     "presentationKey": "p:8976c74852598962239abb74720df24e32370d5c7e9a55aa7f627f71da6b0152",
+     "presentationKey": "p:9f4cc72a5cb8b8140a4ef1b9b7c4c0bf182fce11306a6ad1ee145dc55a436236",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "inventoryService",
@@ -3275,7 +3275,7 @@
     },
     {
      "reference": 24,
-     "presentationKey": "p:400d6918773fcb3067dc286248f43d9a4471302eee2871ca21fc97cb2fef7865",
+     "presentationKey": "p:175a9f9103b41ce43bc3b56f73e530b168404288f42d9d47a4131dce4b9b86bc",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "orderEventsIn",
@@ -3294,7 +3294,7 @@
     },
     {
      "reference": 23,
-     "presentationKey": "p:c8315ce7c95844c48abaabf4e08d572c82e928c25e131b9211b8cfbcc95c35bd",
+     "presentationKey": "p:72c827802a4bcea46cd108d07e116eef875fdfdf82854a9aa96d5da428ac8206",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "inventoryDbOut",
@@ -3313,7 +3313,7 @@
     },
     {
      "reference": 25,
-     "presentationKey": "p:1ce0fc71789de60f95c31b489ee4306c624ce6dbaf7c3f5109b73231eec5d113",
+     "presentationKey": "p:f4da54693fd5dcdf730b1d917fa4cacf96cd931b68415454ebfde718cb9be8bf",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "reservationEventsOut",
@@ -3332,7 +3332,7 @@
     },
     {
      "reference": 22,
-     "presentationKey": "p:d475bb2b56cbc9f001b276715d89c86d0d8cfa1388f9ad10dc6a6b98e5148684",
+     "presentationKey": "p:06c2456241d9fe1f44426f9b71a5896e3b7f462336e2d569fed645dd6694e0f8",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "apiIn",
@@ -3351,7 +3351,7 @@
     },
     {
      "reference": 56,
-     "presentationKey": "p:2d24761675d5ec3b927453d198a0f85ccb89e8209c342bc5f9e2bb4d4be02c5e",
+     "presentationKey": "p:56b6b84abae9af1f1bdf962bf47814f7c261f84c3253919cdb9f2e31fceb55f7",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "ordersEventsTopic",
@@ -3385,7 +3385,7 @@
     },
     {
      "reference": 32,
-     "presentationKey": "p:8dd37867237c15a3cdad97fa178fd8afe0d590e41b1adf09353a55b187982668",
+     "presentationKey": "p:013f38943ee64b0f2bead66609482a12c4a9a02da9cab68ff544377f710be850",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "topicEgress",
@@ -3404,7 +3404,7 @@
     },
     {
      "reference": 33,
-     "presentationKey": "p:828d689cd60c51d32531e60b79d555e99f2a9f5734ec4110311816a39eb724ca",
+     "presentationKey": "p:f292d5703e341572599476571f921646043b0473629a93edf399ac20d29250b9",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "topicIngress",
@@ -3423,7 +3423,7 @@
     },
     {
      "reference": 54,
-     "presentationKey": "p:6c5572950a01f44e8594606a45e227b5c0d6cb2046090d70db185110ae57d6bf",
+     "presentationKey": "p:de02b7b13e54d25dc7af94ef126888a5c7d63c9c9341b4e09e15816772139a55",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "notificationService",
@@ -3457,7 +3457,7 @@
     },
     {
      "reference": 28,
-     "presentationKey": "p:da5976d4da08257753ecbb9000e78ae5c8fa16c267e2720114357a59bfb07ff8",
+     "presentationKey": "p:572ff0ffb41d74b761553cbb4f48cdd93771e5aa82b1a5bb649179f3f419ad1b",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "orderEventsIn",
@@ -3476,7 +3476,7 @@
     },
     {
      "reference": 27,
-     "presentationKey": "p:7ddef5d8d2293246ecbff488859e2d440349b1715eeda55cd1cf04ddccaa1400",
+     "presentationKey": "p:c4d4d96a2453173305ff93f6967d8352ceb8fdfb20f6eeecb581194d06b6c5dd",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "emailOut",
@@ -3495,7 +3495,7 @@
     },
     {
      "reference": 55,
-     "presentationKey": "p:9ca30337ce2201fa1695c04d18de2fb7ca32a143ef538d73e5bf5b23414c46d8",
+     "presentationKey": "p:0cbe3f16b1b287f59ad056dbdb3d26bd622e2de17b5d646148e9b36e0021d139",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "ordersDb",
@@ -3528,7 +3528,7 @@
     },
     {
      "reference": 30,
-     "presentationKey": "p:d6e6368028b08332efa76ab8468c0b33465aa99de941d537117d7e1c3c83a90e",
+     "presentationKey": "p:2b84d60bd8d9d973bc1e718dd718d06cf757e22b9d7931e2ceb8f5bbd2811509",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "dbIngress",
@@ -3547,7 +3547,7 @@
     },
     {
      "reference": 48,
-     "presentationKey": "p:8af66735c9e3ee4065f95bed413622fc98d773b42b37427dc226b38b7ca04a16",
+     "presentationKey": "p:280f0e0b1d769af949faf8a59cf1bfe6af2516c9c43940d2a0780346904679da",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "catalogDb",
@@ -3580,7 +3580,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:a2e8445a4d4d4001a25c8eef9e1116951eac9fe605fa55845ca999e00c0d14c8",
+     "presentationKey": "p:25a6c20dac14d8a0ef51fe7a4f2a50f48b78e1ce28943643e9bc9e91b3c8aefe",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "dbIngress",

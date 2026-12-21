@@ -922,7 +922,7 @@
           {
             "id": "sysmvp.views",
             "title": "Declare a view and see it",
-            "description": "A view is part of the model. Add one, for example `view structure : GeneralView { expose MyPackage::**; }`, then open the Views panel. Click an element to jump to its declaration; press `/` to search every view.\n[Open Views](command:spec42.diagram.open)",
+            "description": "A view is part of the model. Add one, for example `view structure : StandardViewDefinitions::GeneralView { expose MyPackage::**; }`, then open the Views panel. Click an element to jump to its declaration; press `/` to search every view.\n[Open Views](command:spec42.diagram.open)",
             "media": {
               "image": {
                 "light": "media/walkthrough/views-light.png",

@@ -693,7 +693,7 @@
    "nodes": [
     {
      "reference": 18,
-     "presentationKey": "p:33e7baca6da32cdfdde30cde436602eb4a74eeb7e45f21f426e0eac2eebbcb43",
+     "presentationKey": "p:d821066f87bdcccb4b5a1ad2e948f14226f0839b85c0e157dc60848535b72f1c",
      "metaclass": "PartDefinition",
      "notationRole": "definition",
      "name": "RunwayLights",
@@ -727,7 +727,7 @@
     },
     {
      "reference": 21,
-     "presentationKey": "p:4557f5e0f3d4d148c78e2032065dcbba59e1e361d9cc4031733a6e82556b99f9",
+     "presentationKey": "p:029609107ede38a6133d102a9a9f167cf26fe2ac214fb3431b80a0ec88fdf653",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "powerIn",
@@ -760,7 +760,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:677dd87f0db42f0f8dc241d650098ac5fc0ae222288067860bd7e987854cb0d2",
+     "presentationKey": "p:80262b2e40abf97fc7ee56de81348bd4ecf1b20c402bd8b9ceea03007d1b2860",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "power",
@@ -785,7 +785,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:b0ed967d6395778bea16c7df6366a816b55f6b4430b20cd5e4f01ee27f87dc3d",
+     "presentationKey": "p:c65af739802aa397ca5f6ba217b63515a8062c0f5fc1011eb26a775a24d59070",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "luminance",
@@ -818,7 +818,7 @@
     },
     {
      "reference": 30,
-     "presentationKey": "p:60ca5e1462a0a48dcce0f5b95f6c5cf7c6a3d7aa0caa380d68ebb4196acbf429",
+     "presentationKey": "p:70b5221653c6f55914cab48a0e8489d26f00d81b4b56e5634b1b90598d26359e",
      "metaclass": "MetadataUsage",
      "notationRole": "annotation",
      "name": null,
@@ -838,7 +838,7 @@
     },
     {
      "reference": 0,
-     "presentationKey": "p:8001a8b4c24db3d2001e6b630609f1f96fa258f94bb49b13790fde45d2a8f446",
+     "presentationKey": "p:b23a558c7b6d8323ab6849eb96dea733e0444aa428885ee2fad343d7c33f1eed",
      "metaclass": "PartDefinition",
      "notationRole": "definition",
      "name": "AircraftRadio",
@@ -872,7 +872,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:86d3e6644f11f508c393079f20ad9e0f6174de65ec0ba67c0498ffa27276897d",
+     "presentationKey": "p:db39c9eea8e100ee5745dedc515513d8d2d7a428889f3eb2500b1cb979e5a7a0",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "clickOut",
@@ -905,7 +905,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:0eb2c3bc9b7256e8c3415e2f73969ebf584fe7bf0ff6cb2b1593fb5b4b9369f4",
+     "presentationKey": "p:d210d000546380ce890eaeb4c543f391ddfee2fe971a68e5699995fbbecd1bbe",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "clicks",
@@ -930,7 +930,7 @@
     },
     {
      "reference": 28,
-     "presentationKey": "p:5137d2a9fb913656f983bf981a397f36ebedf20c74ff0b2a575b40e1edb48904",
+     "presentationKey": "p:d37c762df2783bf5ede930ea96d347a682e89ce5f8c706017c7d001de3dccb81",
      "metaclass": "MetadataUsage",
      "notationRole": "annotation",
      "name": null,
@@ -950,7 +950,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:c6f6df83d8d04b47faa058126643ed1e54302e618634bbadf0959e8b71a48691",
+     "presentationKey": "p:7a2cd7bb11114abd8f25eab20094cda93a9dac9c08ddc11d552a25f32eff0cb5",
      "metaclass": "PartDefinition",
      "notationRole": "definition",
      "name": "LightingController",
@@ -994,7 +994,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:f84ba37d702ce48a420de315f99c4d7a0dbc6159e2e1c01eeccd9a3b62a5db64",
+     "presentationKey": "p:b920a82f3fc6ed98f601a1cb42024acb13b7b32d44d9380a6472db33a5ce2f0f",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "operator",
@@ -1022,7 +1022,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:4e4403bb58201e999b30f6f2d0787f94f6040a1164ad5970f1bde7bea091d5ec",
+     "presentationKey": "p:c761d2f8da78fc88e5bc0ffacb3fa0ca2526ec6e96ac6f350449fcc48ef51b5c",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "clickIn",
@@ -1055,7 +1055,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:eb9db74e21dffb5635132e163edc11bd7a385f8e3235cea5f02fa86d5b68b0a4",
+     "presentationKey": "p:3855d9f784bbf19c020cf426b1885b0580a74c84c5e0e32c40f71b302ee73e85",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "clicks",
@@ -1080,7 +1080,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:aafe47fd0afff782a5f3474b98811ae77ead00bce7310222076e53f5d095e724",
+     "presentationKey": "p:a26082dc9e65858f8d941cc717e5ed33a03c5f264f43343ac6260404628d6272",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "lampOut",
@@ -1113,7 +1113,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:2eab88925cc20ffcf2eca05ec7d3c9d9943102670d85f0a1f8d2a908ac3ecb68",
+     "presentationKey": "p:dc53aab451e020c9379d83d3ee6829f219356c15084ac42586e0b55076a247ec",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "power",
@@ -1138,7 +1138,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:3dac8e0981deddac76493f3fce9fdbcac5e53947e319e32825d034cccb1e5f2b",
+     "presentationKey": "p:465abc434868cf9d9fa1e914187a854cdec6f6fccf6fdf6acb69d3c9e062131e",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "powerIn",
@@ -1171,7 +1171,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:b9e6935c032964fd6168da315dcb495c8fdf52897ccef1a6fcd2699e5da55491",
+     "presentationKey": "p:5ec1e643348f266f1d083144ce83405fcedbc34a211eb6cff71a751f8c380389",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "power",
@@ -1196,7 +1196,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:b3a791e39df6e892048851a88746543476b4f89c29795b1325568469851c028c",
+     "presentationKey": "p:0d880cda387a3278076a2a7bd6db76dfc8c5984d411919285da35dca9d2cdc12",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "switchTime",
@@ -1229,7 +1229,7 @@
     },
     {
      "reference": 29,
-     "presentationKey": "p:45a00f20b853a031799f0a86c62563eda088e6ea85205cb9f4da778b8477f524",
+     "presentationKey": "p:6646aeb3f637396009652f445ba31837c87296f0a8af6839858dc6242cdd294c",
      "metaclass": "MetadataUsage",
      "notationRole": "annotation",
      "name": null,
@@ -1249,7 +1249,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:0d05f60905804de112e23706f0fde2d127dd365d435b9f8f818218da49b800c8",
+     "presentationKey": "p:a666d9e7118917a6421bf238dd1c5ec81ad174e90fbdb357fcf54f3fd1b0f7d9",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "lampCount",

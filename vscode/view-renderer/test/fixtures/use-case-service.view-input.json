@@ -138,7 +138,7 @@
    "nodes": [
     {
      "reference": 1,
-     "presentationKey": "p:ee8d42994c53a0c9584f35d2988d3940538178715428b1f80a5a5fef1fb17720",
+     "presentationKey": "p:6866712dd31ff24172cd2a40ecbe79169dd41f6350003e64e146e58b70b0ed69",
      "metaclass": "UseCaseDefinition",
      "notationRole": "definition",
      "name": "ServiceDock",
@@ -173,7 +173,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:57b8445a5038cf37d0e0a8eebe3864cd446bdd36d9139bda68efe3f8713c53f6",
+     "presentationKey": "p:9bb8e6a4dc91f65421624f479dbd683093d78b1098c79d1319fa7f67a03b79bd",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "technician",
@@ -198,7 +198,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:a329552080847d00511b7945f2c16c278f08db8637e649c8dd670f367bea589d",
+     "presentationKey": "p:b1f6176b5a6ad2b0491b2a79c2cec5cf452d806a2988059e56e75218bdb762e7",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "dock",

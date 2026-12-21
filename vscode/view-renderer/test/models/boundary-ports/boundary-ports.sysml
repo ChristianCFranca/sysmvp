@@ -22,10 +22,13 @@ package BoundaryPorts {
         port dispatch { out item p : Parcel; }
         part shelf : Shelf;
     }
-    flow SortingHall.dispatch to Depot.arrival;
+    // A flow joins features, not definitions: the hand-over runs between two parts typed by them.
+    part hall : SortingHall;
+    part depot : Depot;
+    flow hall.dispatch to depot.arrival;
 
     view handover : StandardViewDefinitions::InterconnectionView {
-        expose SortingHall;
-        expose Depot;
+        expose hall;
+        expose depot;
     }
 }
