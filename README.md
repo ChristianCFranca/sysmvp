@@ -1,7 +1,7 @@
 <img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 modeling for VS Code. Catch modeling errors as you type, checked against the spec. See your model as diagrams in the standard notation." width="100%">
 
-<p align="center">A SysML v2 and KerML editor for VS Code that keeps your model honest and shows it back
-to you as clean diagrams, so you can spend your time on the system, not on the tool.</p>
+<p align="center">A SysML v2 editor for VS Code that keeps your model honest and shows it back to you as
+clean diagrams, so you can spend your time modeling the system.</p>
 
 <p align="center">
   <a href="#why">Why</a> ·
@@ -14,15 +14,25 @@ to you as clean diagrams, so you can spend your time on the system, not on the t
 
 ## Why
 
-Systems engineering is the work of thinking a system through before it exists: what it has to
-do, what it is made of, how the parts talk to each other, and how you will know it works. SysML v2
-lets you write that thinking down as a model, in plain text, next to your code and under version
-control. That is a big deal, and the best way to learn it is to model real things, a lot.
+Systems engineering starts from what people need and follows the system through its whole life:
+the mission it serves, what it has to do, what it is made of, how its parts interact with each
+other and with the environment around them, and how you will know it works. INCOSE puts it this
+way: your requirements and models are only as good as your understanding of the system, and that
+understanding gets deeper step by step, as you work
+([Systems Engineering Principles](https://www.incose.org/systems-engineering-principles/),
+Principle 6).
+
+SysML v2 lets you write that understanding down as a model, in plain text, next to your code and
+under version control. A model is never the real system, and nobody pretends it is. But a good
+one lets you check your own thinking, and catch the gaps, long before hardware or a test campaign
+does it for you. The best way to learn that is to model real things, a lot.
 
 To practise like that you need two things from a tool. You need to trust it: when it says a line
 is wrong, the specification agrees, and when it stays quiet, the model is really valid. And you
-need to see what you wrote, as diagrams good enough to put in a review or a report without
-redrawing them by hand.
+need to see what you wrote. In model-based systems engineering the model is the single source of
+truth and every diagram is a view generated from it, never a drawing kept in sync by hand (INCOSE
+Systems Engineering Handbook, 5th ed., §3.2.1). Those views should be good enough to put in a
+review or a report as they are.
 
 SysMVP is built for exactly that. It is free, it runs inside VS Code, and nothing leaves your
 machine.
