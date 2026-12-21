@@ -52,9 +52,12 @@ fn main() {
     let bnf_root = Path::new("sysml-v2-release/bnf");
     let sysml = bnf_root.join("SysML-textual-bnf.kebnf");
     let kerml = bnf_root.join("KerML-textual-bnf.kebnf");
-    println!("cargo:rerun-if-changed={}", sysml.display());
-    println!("cargo:rerun-if-changed={}", kerml.display());
+    // Watch the BNF only when it is present: Cargo treats a missing watched path as always changed,
+    // which rebuilt the parser and every crate above it on each command. The fetch script touches
+    // `docs/conformance-target` (watched above), so a later download still reruns this check.
     if sysml.exists() && kerml.exists() {
+        println!("cargo:rerun-if-changed={}", sysml.display());
+        println!("cargo:rerun-if-changed={}", kerml.display());
         let actual = grammar_content_hash(&[
             (
                 "SysML-textual-bnf.kebnf",
