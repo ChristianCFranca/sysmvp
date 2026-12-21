@@ -102,3 +102,27 @@ describe("interconnection view", () => {
     expect(tipX).toBeGreaterThan(baseX);
   });
 });
+
+describe("interfaces between the same two ports", () => {
+  const parallel = fixture("parallel-interfaces-links");
+  const parallelScene = buildScene(parallel, registry);
+  const productNodes = parallel.product.projection.nodes;
+  const nameOf = (node: number) => productNodes[node]?.name;
+  const port = (name: string) => `n${productNodes.findIndex((node) => node.name === name && node.metaclass === "PortUsage")}`;
+
+  it("puts each interface's flow on that interface's own line, the way it goes (8.2.3.16)", () => {
+    const lines = parallelScene.edges.filter((edge) => edge.style === CONNECTION_STYLE);
+    expect(lines).toHaveLength(2);
+    const byName = new Map(lines.map((edge) => [nameOf(parallel.product.projection.edges[edge.ref!.edge!].origin), edge]));
+    const drive = byName.get("drive")!;
+    const regen = byName.get("regen")!;
+    // `drive` runs motor to wheel and `regen` wheel to motor: one flow each, never both on one line.
+    expect(flowGroup(drive)?.flows).toHaveLength(1);
+    expect(flowGroup(regen)?.flows).toHaveLength(1);
+    expect(nameOf(productNodes[flowGroup(drive)!.flows[0].node!]?.owner ?? -1)).toBe("drive");
+    expect(nameOf(productNodes[flowGroup(regen)!.flows[0].node!]?.owner ?? -1)).toBe("regen");
+    // Each line runs the way its own flow goes.
+    expect([drive.source, drive.target, flowGroup(drive)!.flows[0].direction]).toEqual([port("shaft"), port("hub"), "forward"]);
+    expect([regen.source, regen.target, flowGroup(regen)!.flows[0].direction]).toEqual([port("hub"), port("shaft"), "forward"]);
+  });
+});

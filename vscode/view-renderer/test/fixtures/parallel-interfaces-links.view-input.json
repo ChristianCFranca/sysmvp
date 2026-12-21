@@ -1,0 +1,1334 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     15,
+     8,
+     15,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     13,
+     15,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     30,
+     15,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     13,
+     19,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     21,
+     19,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     13,
+     23,
+     16
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     19,
+     23,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     13,
+     27,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     21,
+     27,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     13,
+     28,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     21,
+     28,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     18,
+     30,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     26,
+     30,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     44,
+     30,
+     50
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     55,
+     30,
+     66
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     70,
+     30,
+     76
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     81,
+     30,
+     90
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     18,
+     31,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     26,
+     31,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     44,
+     31,
+     50
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     55,
+     31,
+     64
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     68,
+     31,
+     74
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     79,
+     31,
+     90
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     9,
+     34,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     22,
+     34,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     36,
+     9,
+     36,
+     14
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Drivetrain"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Drivetrain::drive"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Drivetrain::drive::driven"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Drivetrain::drive::driver"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Drivetrain::motor"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Drivetrain::regen"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Drivetrain::regen::driven"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Drivetrain::regen::driver"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Drivetrain::wheel"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Motor"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Motor::shaft"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::ShaftLink"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::ShaftLink::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::ShaftPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::ShaftPort::torque"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Wheel"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::Wheel::hub"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::drivetrain"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "HybridDrive::links"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 0,
+    "ownerQualifiedName": "HybridDrive::ShaftLink",
+    "metaclass": "FlowUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "typing",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "referenceSubsetting",
+    "ordinal": 33
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "referenceSubsetting",
+    "ordinal": 38
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "typing",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 41
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "referenceSubsetting",
+    "ordinal": 56
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "referenceSubsetting",
+    "ordinal": 61
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "connection",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "flow",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "typing",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "flowSource",
+    "ordinal": 23
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "flowSource",
+    "ordinal": 46
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "flowTarget",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "flowTarget",
+    "ordinal": 47
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "connection",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "flow",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "typing",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "containment",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "typing",
+    "ordinal": 0
+   }
+  ],
+  "selectedView": {
+   "reference": 18,
+   "kind": "interconnection-view",
+   "name": "links",
+   "source": 25
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "interconnection-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 17,
+     "presentationKey": "p:d5851622a2d2c03547de906d580e38e36e741bbeecd6da382b88d6e3ff7dfe5e",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "drivetrain",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Drivetrain"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 23,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "inherited",
+       "members": [
+        1,
+        3
+       ]
+      },
+      {
+       "kind": "interfaces",
+       "provenance": "inherited",
+       "members": [
+        5,
+        9
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:fea78f010090f6417a38fbe25a6ccadaaaf36b4949eb3cc186fab32280e29420",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "motor",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 9,
+        "label": "Motor"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 7,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        2
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:c6404ae69318e134cbaa95fd2f48b13231d7afd8cb5ed79070ff216fbfb549d7",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "shaft",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 13,
+        "label": "ShaftPort"
+       }
+      ]
+     },
+     "owner": 1,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "inout"
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:f7c03d109a0e26d58347e537f9a2b4c7da2510e62479627c557988a4d59e6b29",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "wheel",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 15,
+        "label": "Wheel"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 9,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:71cfa0ae348d4cac6a3716842c561d1c8e45e5f0ebaa389085fd79be36b702cc",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "hub",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 13,
+        "label": "ShaftPort"
+       }
+      ]
+     },
+     "owner": 3,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "inout"
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:d9e285248e3e6c515411637e8c71e3f79141545791f5906f7800499a2e7d8cc1",
+     "metaclass": "InterfaceUsage",
+     "notationRole": "usage",
+     "name": "drive",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 11,
+        "label": "ShaftLink"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 11,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "direct",
+       "members": [
+        7,
+        8
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "inherited",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:40db1c4cfc6135640553c71f3c02720fd097cec2b229696156469a3ebf60ece2",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:04609f24183b78ac34a9b2cb85c3792d169b5b074d27080ba523732b872e1b10",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "driven",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 15,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "inout"
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:36231df95c4c135aa7baaa86161f7962faf96a9e5bd2668cbcfe46a5372e1143",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "driver",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 13,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "inout"
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:e2708b62dc57ed58931f342c7b611bbc59c516c24cd260f61808d4f3c21f609c",
+     "metaclass": "InterfaceUsage",
+     "notationRole": "usage",
+     "name": "regen",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 11,
+        "label": "ShaftLink"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 17,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "direct",
+       "members": [
+        11,
+        12
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "inherited",
+       "members": [
+        10
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:c91c031bde50197326525aea88cbae4d822b8fd329d8b530d3328bfeb1396364",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 9,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:ee8204ae71fff2837312f0d7df928b638237cdfcd3aebac006e62775a9a8f292",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "driven",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 9,
+     "source": 21,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "inout"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:aa8740458a7fb3e4ce0b6fe53bfaa6425953a89591a0a4aa424c7a9ccc9c37e7",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "driver",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 9,
+     "source": 19,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "inout"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 50,
+     "source": 0,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 27,
+     "source": 1,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 9
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 38,
+     "source": 2,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 13
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 35,
+     "source": 3,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 45,
+     "source": 4,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 13
+     },
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 23,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 11
+     },
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 39,
+     "source": 6,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 14
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 41,
+     "source": 6,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 14
+     },
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 24,
+     "source": 7,
+     "kind": "referenceSubsetting",
+     "target": {
+      "status": "resolved",
+      "node": 4
+     },
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 25,
+     "source": 8,
+     "kind": "referenceSubsetting",
+     "target": {
+      "status": "resolved",
+      "node": 2
+     },
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 31,
+     "source": 9,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 11
+     },
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 40,
+     "source": 10,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 14
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 42,
+     "source": 10,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 14
+     },
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 32,
+     "source": 11,
+     "kind": "referenceSubsetting",
+     "target": {
+      "status": "resolved",
+      "node": 2
+     },
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 33,
+     "source": 12,
+     "kind": "referenceSubsetting",
+     "target": {
+      "status": "resolved",
+      "node": 4
+     },
+     "provenance": "authored",
+     "navigation": 20
+    }
+   ],
+   "edges": [
+    {
+     "reference": 46,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 7
+    },
+    {
+     "reference": 26,
+     "source": 1,
+     "target": 2,
+     "origin": 2,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 3
+    },
+    {
+     "reference": 47,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 9
+    },
+    {
+     "reference": 34,
+     "source": 3,
+     "target": 4,
+     "origin": 4,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 5
+    },
+    {
+     "reference": 48,
+     "source": 0,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 11
+    },
+    {
+     "reference": 36,
+     "source": 2,
+     "target": 4,
+     "origin": 5,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 20,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 37,
+     "source": 2,
+     "target": 4,
+     "origin": 6,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 1
+    },
+    {
+     "reference": 21,
+     "source": 5,
+     "target": 7,
+     "origin": 7,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 22,
+     "source": 5,
+     "target": 8,
+     "origin": 8,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 49,
+     "source": 0,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 17
+    },
+    {
+     "reference": 43,
+     "source": 4,
+     "target": 2,
+     "origin": 9,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 28,
+     "source": 9,
+     "target": 10,
+     "origin": 10,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 44,
+     "source": 4,
+     "target": 2,
+     "origin": 10,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 1
+    },
+    {
+     "reference": 29,
+     "source": 9,
+     "target": 11,
+     "origin": 11,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 30,
+     "source": 9,
+     "target": 12,
+     "origin": 12,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 19
+    }
+   ],
+   "metadata": {
+    "parts": [
+     0,
+     1,
+     3
+    ],
+    "ports": [
+     2,
+     4,
+     7,
+     8,
+     11,
+     12
+    ],
+    "connectors": [],
+    "portFamilies": [
+     {
+      "general": [
+       {
+        "reference": 13,
+        "label": "ShaftPort"
+       }
+      ],
+      "types": [
+       {
+        "reference": 13,
+        "label": "ShaftPort"
+       }
+      ],
+      "connectors": [
+       5,
+       9
+      ]
+     }
+    ]
+   },
+   "scene": {
+    "kind": "interconnection"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "links",
+   "shortName": null,
+   "qualifiedName": "HybridDrive::links",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
+    "range": [
+     36,
+     9,
+     36,
+     14
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "InterconnectionView",
+    "shortName": "iv",
+    "qualifiedName": "StandardViewDefinitions::InterconnectionView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      23,
+      18,
+      23,
+      37
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "drivetrain",
+      "shortName": null,
+      "qualifiedName": "HybridDrive::drivetrain",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
+       "range": [
+        34,
+        9,
+        34,
+        19
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}
