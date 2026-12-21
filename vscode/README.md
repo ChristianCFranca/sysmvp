@@ -1,4 +1,4 @@
-<img src="media/marketplace/banner-light.png" alt="SysMVP: SysML v2 modeling for VS Code. Catch modeling errors as you type, checked against the spec. See your model as diagrams in the standard notation." width="100%">
+<img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/banner-light.png" alt="SysMVP: SysML v2 modeling for VS Code. Catch modeling errors as you type, checked against the spec. See your model as diagrams in the standard notation." width="100%">
 
 A big part of systems engineering is understanding a system ever more deeply: the needs it
 serves, what it has to do, what it is made of and how its parts interact.
@@ -14,11 +14,11 @@ Write a few lines, fix what is red, look at the view, ask yourself whether that 
 system you mean. Each underlined line comes with why it is wrong and the usual fix.
 
 <p align="center">
-  <img src="media/marketplace/validation-light.png" alt="A pump station model with seven errors underlined and listed in the Problems panel" width="880" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/validation-light.png" alt="A pump station model with seven errors underlined and listed in the Problems panel" width="880" />
 </p>
 
 <p align="center">
-  <img src="media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station, read top to bottom" width="700" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station, read top to bottom" width="700" />
 </p>
 
 ## Views
@@ -40,11 +40,11 @@ let the panel follow the cursor. Turn a view to read top to bottom or left to ri
 to open its declaration, and export any view as SVG or PNG for your slides and reports.
 
 <p align="center">
-  <img src="media/marketplace/state-transition-view-light.png" alt="Order lifecycle state machine" width="565" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/state-transition-view-light.png" alt="Order lifecycle state machine" width="565" />
 </p>
 
 <p align="center">
-  <img src="media/marketplace/grid-view-light.png" alt="Requirements-to-design traceability matrix" width="653" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png" alt="Requirements-to-design traceability matrix" width="653" />
 </p>
 
 ## Start in two minutes
@@ -117,7 +117,7 @@ full table in the
 [repository README](https://github.com/ChristianCFranca/sysmvp#the-numbers).
 
 <p align="center">
-  <img src="media/marketplace/conformance-light.png" alt="Seven free SysML v2 validators, the OMG pilot among them, judged by the specification. New battery of 134 pairs: SysMVP 126, OMG pilot 113, Sysmantic 102, Syside 101. Valid files with a false error, of 334: SysMVP 1." width="760" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/conformance-light.png" alt="Seven free SysML v2 validators, the OMG pilot among them, judged by the specification. New battery of 134 pairs: SysMVP 126, OMG pilot 113, Sysmantic 102, Syside 101. Valid files with a false error, of 334: SysMVP 1." width="760" />
 </p>
 
 ## Settings

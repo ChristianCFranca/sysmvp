@@ -377,14 +377,15 @@ jobs:
         run: |
           VERSION="${{ steps.version.outputs.version }}"
           mkdir -p dist
+          # README images are absolute HEAD URLs, so any build shows them; a release pins them to
+          # its tag, so the page of a version keeps the pictures it was published with.
+          sed -i "s#/${GITHUB_REPOSITORY}/HEAD/vscode/#/${GITHUB_REPOSITORY}/${{ steps.version.outputs.tag }}/vscode/#g" vscode/README.md
+          grep -q "/${{ steps.version.outputs.tag }}/vscode/media/marketplace/" vscode/README.md
           for target in win32-x64 linux-x64 darwin-arm64 darwin-x64; do
             rm -rf vscode/server
             mkdir -p "vscode/server/$target"
             cp bins/$target/* "vscode/server/$target/"
-            # README images point at this release's tag, so the Marketplace page of a version keeps
-            # the pictures it was published with.
             (cd vscode && npx vsce package --target "$target" \
-              --baseImagesUrl "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${{ steps.version.outputs.tag }}/vscode" \
               -o "../dist/sysmvp-${VERSION}-${target}.vsix")
             node vscode/scripts/verify-package-layout.js --vsix "dist/sysmvp-${VERSION}-${target}.vsix"
           done

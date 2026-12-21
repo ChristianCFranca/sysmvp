@@ -776,7 +776,7 @@
     "test:library-unit": "node ./node_modules/mocha/bin/mocha out/test/suite/libraryStatusViewModel.test.js",
     "test:multi-file": "vscode-test --config .vscode-test.multi-file.mjs",
     "test:server-restart": "vscode-test --config .vscode-test.server-restart.mjs",
-    "package": "vsce package --baseImagesUrl https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode"
+    "package": "vsce package"
   },
   "devDependencies": {
     "@types/mocha": "^10.0.0",
