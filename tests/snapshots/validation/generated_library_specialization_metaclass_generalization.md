@@ -56,6 +56,18 @@ package MetaclassGeneralization {
           )
         )
       )
+      (diagnostic
+        (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 11 8) (end 11 21))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml.library/actions.md")
+            (range (start 42 2) (end 47 3))
+          )
+        )
+      )
     )
   )
 )

@@ -37,6 +37,18 @@ probe effective_type_authored_vs_implied.md 16 13 hover
 (fixture-diagnostics
   (document "memory://snapshot/effective_type_authored_vs_implied.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 10 8) (end 10 26))
+        (related-information
+          (related
+            (uri "memory://snapshot/effective_type_authored_vs_implied.md")
+            (range (start 4 8) (end 4 34))
+          )
+        )
+      )
     )
   )
 )

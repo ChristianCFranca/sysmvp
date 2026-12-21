@@ -50,6 +50,18 @@ probe element_facts.md 24 32
     (diagnostics
       (diagnostic
         (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 13 8) (end 13 28))
+        (related-information
+          (related
+            (uri "memory://snapshot/element_facts.md")
+            (range (start 9 8) (end 9 32))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "initial_value_feature_not_variable")
         (source "semantic")
         (range (start 24 4) (end 24 44))

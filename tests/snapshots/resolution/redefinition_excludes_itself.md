@@ -30,6 +30,18 @@ package Redefines {
     (diagnostics
       (diagnostic
         (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 8 8) (end 8 25))
+        (related-information
+          (related
+            (uri "memory://snapshot/redefinition_excludes_itself.md")
+            (range (start 2 8) (end 2 25))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "unresolved_reference")
         (source "semantic")
         (range (start 14 30) (end 14 37))
