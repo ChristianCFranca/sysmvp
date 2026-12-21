@@ -12,8 +12,8 @@ type=file
 ~~~
 # SOURCE
 ~~~kerml
-// Conforming: Special::part carries an implied redefinition of General::part, and the
-// publication records that implied relationship on the redefining feature itself.
+// Special::part carries an implied redefinition of General::part (recorded on the feature itself);
+// reusing the inherited name without `redefines` is also an error (KerML 7.3.2.1, K2-002).
 //
 // The violating side of this constraint has no textual counterpart: isImplied and
 // isImpliedIncluded are abstract-syntax bookkeeping attributes with no concrete syntax, so a
@@ -35,6 +35,18 @@ package Implied {
 (fixture-diagnostics
   (document "memory://snapshot/kerml_element_implied_included.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 14 8) (end 14 29))
+        (related-information
+          (related
+            (uri "memory://snapshot/kerml_element_implied_included.md")
+            (range (start 11 8) (end 11 29))
+          )
+        )
+      )
     )
   )
 )
@@ -44,6 +56,18 @@ package Implied {
 (fixture-diagnostics
   (document "memory://snapshot/kerml_element_implied_included.md"
     (diagnostics
+      (diagnostic
+        (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 14 8) (end 14 29))
+        (related-information
+          (related
+            (uri "memory://snapshot/kerml_element_implied_included.md")
+            (range (start 11 8) (end 11 29))
+          )
+        )
+      )
     )
   )
 )
@@ -51,7 +75,7 @@ package Implied {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9cba8c6a0347d945d2a2694a13cbf5db7cf2cba77bb299877daad2db067c2b71"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5ccb99b0bc614b85c2dcd02230db1ec91e887e0f9ac871906b538166ff3cb722"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_element_implied_included.md") (qualified-name "Implied"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_element_implied_included.md") (qualified-name "Implied::General"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))
