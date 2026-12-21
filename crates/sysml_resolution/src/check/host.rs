@@ -2602,22 +2602,36 @@ impl<D> SemanticModel<D> {
         if declaration.document != document {
             return Ok(());
         }
-        let Some(value) = self.implicit_value_override(source, target)? else {
+        if !self.silent_name_override(source, target)? {
             return Ok(());
+        }
+        let value = self.implicit_value_override(source, target)?;
+        let message = if value.is_some() {
+            format!(
+                "'{}' overrides inherited member '{}' but is missing the explicit ':>>' \
+                 operator.",
+                self.display_name(source),
+                self.display_name(target)
+            )
+        } else {
+            format!(
+                "'{}' has the name of inherited member '{}' but does not redefine it; inherited \
+                 and owned member names must be distinct, so write ':>>' (redefines).",
+                self.display_name(source),
+                self.display_name(target)
+            )
         };
         let mut diagnostic = self.declaration_message_diagnostic(
             source,
             DiagnosticCode::ImplicitRedefinitionWithoutOperator,
             DiagnosticSeverity::Error,
-            Some(format!(
-                "'{}' overrides inherited member '{}' but is missing the explicit ':>>' \
-                 operator.",
-                self.display_name(source),
-                self.display_name(target)
-            )),
+            Some(message),
         )?;
         diagnostic.related = Box::from([self.related_declaration(target, RELATED_INHERITED)?]);
         diagnostics.push(diagnostic);
+        let Some(value) = value else {
+            return Ok(());
+        };
         self.collect_inherited_enumeration_value(source, target, value, document, diagnostics)
     }
 
@@ -2631,13 +2645,31 @@ impl<D> SemanticModel<D> {
         source: DeclarationId,
         target: DeclarationId,
     ) -> Result<Option<&crate::lower::facts::FeatureValueRecord>, ResolutionError> {
+        if !self.silent_name_override(source, target)? {
+            return Ok(None);
+        }
+        // Only a value that overrides. `default = e` states a value the specialization may
+        // replace, which is exactly what redeclaring an inherited parameter to give it a
+        // default means, so it is not a silent override.
+        Ok(self
+            .storage
+            .feature_values
+            .iter()
+            .find(|value| value.declaration == source && !value.is_default))
+    }
+
+    /// Whether `source` reuses the name of `target`, a feature it inherits, without redefining
+    /// it: KerML 1.0 7.3.2.1 (decision K2-002) requires inherited member names to be distinct
+    /// from owned member names, so the owned feature must say `redefines`/`:>>`.
+    pub(crate) fn silent_name_override(
+        &self,
+        source: DeclarationId,
+        target: DeclarationId,
+    ) -> Result<bool, ResolutionError> {
         let declaration = self
             .storage
             .declaration(source)
             .ok_or(ResolutionError::InvalidStorage)?;
-        // Only a value that overrides. `default = e` states a value the specialization may
-        // replace, which is exactly what redeclaring an inherited parameter to give it a
-        // default means, so it is not a silent override.
         // KerML 8.4.4.5 specifies implicit redefinition for the parameters of a specializing
         // behavior, so a specializing function restating `in v : T` or `return u : T = ...` is
         // the authored way to give a body, not a silent override. Subject, actor and stakeholder
@@ -2645,11 +2677,16 @@ impl<D> SemanticModel<D> {
         // StakeholderMembership all specialize ParameterMembership (SysML 8.3.21.2, 8.3.21.11,
         // 8.3.21.12), so `actor driver = ...;` inside a specializing case binds the inherited
         // actor parameter the way `in v = ...;` binds an inherited input.
-        let is_parameter = self
-            .storage
-            .declaration_facts(source)
-            .is_some_and(|facts| facts.direction.is_some());
-        if is_parameter
+        // Ends are redefined by position (SysML 7.13.2, KerML 8.4.4.6) whatever their names.
+        let is_parameter = |id: DeclarationId| {
+            self.storage
+                .declaration_facts(id)
+                .is_some_and(|facts| facts.direction.is_some())
+        };
+        if is_parameter(source)
+            || is_parameter(target)
+            || self.is_end_feature(source)
+            || self.is_end_feature(target)
             || matches!(
                 declaration.kind,
                 DeclarationKind::ParameterUsage
@@ -2657,23 +2694,21 @@ impl<D> SemanticModel<D> {
                     | DeclarationKind::CaseActor
                     | DeclarationKind::RequirementActor
                     | DeclarationKind::StakeholderUsage
+                    | DeclarationKind::ObjectiveRequirement
             )
         {
-            return Ok(None);
+            return Ok(false);
         }
-        let Some(value) = self
-            .storage
-            .feature_values
-            .iter()
-            .find(|value| value.declaration == source && !value.is_default)
-        else {
-            return Ok(None);
-        };
+        // A member with no authored name (a transition's accepter, guard or effect) is named by
+        // the library feature it redefines; the name is the redefinition, not a collision.
+        if declaration.name.resolved().is_none() {
+            return Ok(false);
+        }
         if !self
             .authored_references(source, &[ReferenceKind::Redefinition])
             .is_empty()
         {
-            return Ok(None);
+            return Ok(false);
         }
         // Only a redefinition the *name* implies. The resolver also derives positional
         // redefinitions -- a specializing function's `return u : T = ...` redefines the return
@@ -2690,7 +2725,7 @@ impl<D> SemanticModel<D> {
                     crate::resolve::results::EffectiveNameOutcome::Resolved(_)
                 ) && source.name == target.name
             });
-        Ok(named_collision.then_some(value))
+        Ok(named_collision)
     }
 
     fn collect_inherited_enumeration_value(

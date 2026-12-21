@@ -211,6 +211,18 @@ package InheritedNameCollisions {
           )
         )
       )
+      (diagnostic
+        (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 29 33) (end 29 72))
+        (related-information
+          (related
+            (uri "memory://snapshot/issue230_inherited_name_collisions.md")
+            (range (start 18 22) (end 18 42))
+          )
+        )
+      )
     )
   )
 )
@@ -367,6 +379,18 @@ package InheritedNameCollisions {
       (diagnostic
         (severity error)
         (code "duplicate_namespace_member")
+        (source "semantic")
+        (range (start 29 33) (end 29 72))
+        (related-information
+          (related
+            (uri "memory://snapshot/issue230_inherited_name_collisions.md")
+            (range (start 18 22) (end 18 42))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "implicit_redefinition_without_operator")
         (source "semantic")
         (range (start 29 33) (end 29 72))
         (related-information

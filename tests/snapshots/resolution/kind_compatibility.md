@@ -178,9 +178,45 @@ package Kinds {
       )
       (diagnostic
         (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 45 8) (end 45 38))
+        (related-information
+          (related
+            (uri "memory://snapshot/kind_compatibility.md")
+            (range (start 39 8) (end 39 38))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 48 8) (end 48 38))
+        (related-information
+          (related
+            (uri "memory://snapshot/kind_compatibility.md")
+            (range (start 39 8) (end 39 38))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "redefinition_multiplicity_widened")
         (source "semantic")
         (range (start 48 8) (end 48 38))
+        (related-information
+          (related
+            (uri "memory://snapshot/kind_compatibility.md")
+            (range (start 39 8) (end 39 38))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 51 8) (end 51 38))
         (related-information
           (related
             (uri "memory://snapshot/kind_compatibility.md")
@@ -202,9 +238,45 @@ package Kinds {
       )
       (diagnostic
         (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 54 8) (end 54 38))
+        (related-information
+          (related
+            (uri "memory://snapshot/kind_compatibility.md")
+            (range (start 39 8) (end 39 38))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
         (code "redefinition_multiplicity_widened")
         (source "semantic")
         (range (start 54 8) (end 54 38))
+        (related-information
+          (related
+            (uri "memory://snapshot/kind_compatibility.md")
+            (range (start 39 8) (end 39 38))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 62 8) (end 62 38))
+        (related-information
+          (related
+            (uri "memory://snapshot/kind_compatibility.md")
+            (range (start 39 8) (end 39 38))
+          )
+        )
+      )
+      (diagnostic
+        (severity error)
+        (code "implicit_redefinition_without_operator")
+        (source "semantic")
+        (range (start 65 8) (end 65 36))
         (related-information
           (related
             (uri "memory://snapshot/kind_compatibility.md")

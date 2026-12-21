@@ -518,9 +518,7 @@ impl ResolvedSemanticModel {
         for relationship in self.resolution.implied_relationships.iter() {
             if relationship.kind != ReferenceKind::Redefinition
                 || relationship.source != declaration
-                || self
-                    .implicit_value_override(declaration, relationship.target)?
-                    .is_none()
+                || !self.silent_name_override(declaration, relationship.target)?
             {
                 continue;
             }
