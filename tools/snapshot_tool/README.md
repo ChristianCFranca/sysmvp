@@ -63,6 +63,7 @@ git diff -- tests/snapshots
 cargo snapshot check
 cargo snapshot report
 cargo snapshot report --format json
+cargo snapshot check --report target/snapshot-report.json   # both, from one evaluation
 ```
 
 To inspect one fixture:
@@ -453,7 +454,8 @@ rendered diagnostic text. It also audits every fixture rule ID against
 `specifications/constraint_manifest.toml`, reporting manifest and fixture occurrence counts,
 unique fixture IDs, missing evidence, duplicate fixture evidence, unknown IDs, and family/clause
 mismatches. Report exits unsuccessfully while any of that coverage debt remains; ordinary
-`check` and `update` continue to operate on their selected fixtures.
+`check` and `update` continue to operate on their selected fixtures. `check --report PATH` writes the
+same JSON from the evaluation the check already did; the coverage debt never changes its outcome.
 
 For a focused fixture that supplies its own library documents, keep the role explicit and
 independent of parser behavior. Use `libraries=none` with a comma-separated list of SOURCE
