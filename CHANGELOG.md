@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The Get Started walkthrough and the diagnostic explanations take the SysML 2.0 and KerML 1.0
   specifications as the reference, no longer the OMG pilot.
+- The Marketplace page opens with the SysMVP banner.
 
 ## [0.9.1] - 2026-12-21
 

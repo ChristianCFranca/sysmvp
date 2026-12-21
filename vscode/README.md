@@ -1,3 +1,5 @@
+<img src="media/marketplace/banner-light.png" alt="SysMVP: SysML v2 modeling for VS Code. Catch modeling errors as you type, checked against the spec. See your model as diagrams in the standard notation." width="100%">
+
 A big part of systems engineering is understanding a system ever more deeply: the needs it
 serves, what it has to do, what it is made of and how its parts interact.
 [SysML v2](https://www.omg.org/sysml/sysmlv2/) lets you write that understanding down as text, as
