@@ -8,7 +8,7 @@
     "theme": "dark"
   },
   "description": "SysML v2 editor that checks your model against the specification as you type, and draws the views it declares. Free, open source and local.",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "license": "MIT",
   "keywords": [
     "sysml",
