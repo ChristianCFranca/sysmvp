@@ -658,7 +658,7 @@
    "nodes": [
     {
      "reference": 1,
-     "presentationKey": "p:6ef78c24d5b9b1c0e46ea23cf4d68ec6b814da5c20b11016b6ed9d505896635f",
+     "presentationKey": "p:9e07b7c26727d059cce0a50dca724d1c61d94d956fb25da11dd1c3b3a0f7db00",
      "metaclass": "ActionDefinition",
      "notationRole": "definition",
      "name": "CheckoutPipeline",
@@ -697,7 +697,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:47ef3fc0a020a5bf4e44e80ff7b26afb1e55a6bf4cccbed32d17f4ef3b06d6eb",
+     "presentationKey": "p:62fba421a700f5bfc489ce053eecb5e30ccb0cb83a4631d5e0d1b6257f99b1a8",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -716,7 +716,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:5dc1d817783ef95c902aee8fa502e0dd398a848d2b13630220837335c03365e4",
+     "presentationKey": "p:1af58c21eb5c088adf4f2b7010ac735ce44856d03c35b6d6d0f24de134179dde",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -735,7 +735,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:d11f2aa1fe7e42a4c88f66a20536ea28e39b7e3b021ba758ca4890bc9dc2fae9",
+     "presentationKey": "p:855eb607c6a038f0426418d1b9b0bd6ce64ba44b5470b555108eb93fbde73d05",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -754,7 +754,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:c5d20105eab31212f215a710c9e5decc73ccb86b87f13c94fbd3faeab680ccee",
+     "presentationKey": "p:fcdb379e3d706e6d54cd14f2390deff1af7a365c39dfc323ae86822b0c66e617",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -773,7 +773,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:747e24fe09b2bfe9efca5a3cf7a9f326348f13e797ca6974a728832f692e0a6b",
+     "presentationKey": "p:c83d22fa84761e1802c5118c6beda6d379c964288fcac5552be82a0bdac9dc4a",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "validateCart",
@@ -800,7 +800,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:91568640de4393eb1396d388f175566e6679b0a54d271380d727e8eaf27dc5ab",
+     "presentationKey": "p:cc89ccee1f6b20da6c14f76fba39b4658697931f04ac97981249313b931b8642",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "cartValid",
@@ -825,7 +825,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:29ff1d9ea40ede85104d0afd2f82995072cae860eefb716c025e1cb7efd565be",
+     "presentationKey": "p:840f09759853936d0debf37c7bda2be04cbbfb7cfb1be63a08e6fd5a261c801c",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "authorizePayment",
@@ -852,7 +852,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:12a9dcf458b894a84f4ab2dbc714258b15d638f2f1d10b169b0be1b8a2657b49",
+     "presentationKey": "p:486a08d5422260d309c5c77201e1f20e53f567ab544fd34766092b2be76bf5bf",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "paymentOk",
@@ -877,7 +877,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:9dbf60f84dcac3031b47999efcbcfa76d07159e18da904de42c0cc3b6d925d12",
+     "presentationKey": "p:261e1f18dfccaae3e126dc5e2c9d2afcb33eaa181f83290cc201050625a9ce9f",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "completeCheckout",
@@ -904,7 +904,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:b8ca2e520591d6cc78ef71e8e441490e12cea49319d79e0f562cd2027fa074ab",
+     "presentationKey": "p:bf1a3f6324c03d68620eb4fc298644bee627cbabef0dc82c20d7f1240c350618",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "checkoutComplete",
@@ -929,7 +929,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:78fc154258bfc34b1928c9f0d8f5f76fe8763820efcfd427f63af81342583a4a",
+     "presentationKey": "p:2a261c343512e3fe5dc9f2f73fd9e8191e4b98933894160240bbe5c26d4ab3ef",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "reserveInventory",
@@ -956,7 +956,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:6ec027c74eab68500406dd629b235dd100a6f6662a753848a9c8f5033ea64be2",
+     "presentationKey": "p:d8c0f921e10461ebab1bd545dfc3bed025e4f877c8ac139c763d67b33304d4bf",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "stockReserved",
@@ -981,7 +981,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:eb124232411a1fb24cfdff15d8508cc59c74dc8a96c2b40e3a126f84518daf99",
+     "presentationKey": "p:34f613e800842a22d7228262356623228a5845be0f4d519777aa02f7c26d4f89",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "publishOrderCreated",
@@ -1008,7 +1008,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:d8a5e0e5d3f0da9cb09009ca648e33d52dbde0547fddc72782e2397a91536a61",
+     "presentationKey": "p:715d666036bafaa82fc19024fd72909c97c25a64e85b9774c9f07a6828f101b0",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "orderEventPublished",
@@ -1033,7 +1033,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:3ee976e89ff9e79943fec292ca4276ad66bb84df48b8b5826a9c37169efc4439",
+     "presentationKey": "p:b5cdfc24d1e51542597643f6aa287edf09f1795736389eede9c2203a731533ea",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "checkoutStatus",
@@ -1058,7 +1058,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:d2278c24105b4853590b0a59aa2520d938b941d896451a3139e03eacba776f26",
+     "presentationKey": "p:beec9b5f5d5dfe5fc5c7214cf6e630d215e3b3c3bdbf3536553621bec7f28304",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "cartId",

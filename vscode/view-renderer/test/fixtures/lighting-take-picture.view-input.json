@@ -533,7 +533,7 @@
    "nodes": [
     {
      "reference": 2,
-     "presentationKey": "p:7ecd7426ca7f31e7d8ef393fda472b3c572e8a74c0b6140de10656f81e921ed7",
+     "presentationKey": "p:8d28e38fb6e9fa090f02d5df7a363bb357b4ea61f97bbe5f52146d4af8130156",
      "metaclass": "ActionDefinition",
      "notationRole": "definition",
      "name": "TakePicture",
@@ -578,7 +578,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:99315e551b803570b92e84849367d9935228c5f00cb184d9effda182e1e9409a",
+     "presentationKey": "p:e3c332874a414d8e29c035d31a8d671fde7ba3e9f904322c043c3d0fedf0ffe2",
      "metaclass": "SuccessionFlowUsage",
      "notationRole": "usage",
      "name": null,
@@ -606,7 +606,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:50f3842d3968403bd6a5d879bcb7c8b077402f6740cff681040f0f4aec3cdc0e",
+     "presentationKey": "p:f363798269ac06e35476f23cea3683b466e8f966a3555cd2609a57878d523d6e",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -633,7 +633,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:0ca31f8b282b0d5284957fba0243967f4489a89e667d116036fa2d5d2e3d2119",
+     "presentationKey": "p:9209e6174730da76de3bbcff83db7f888a00e69b27a6d9c62a150175458dce5d",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -652,7 +652,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:d586cca391de27f1a7953200ae4f4ac9681ef2a296b6b8266093482ec95b896f",
+     "presentationKey": "p:7756071bf8b902737c9e721139d90783b8e75a08168b4d92fcf8373a347e30f5",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -679,7 +679,7 @@
     },
     {
      "reference": 21,
-     "presentationKey": "p:343f832c9bed8ee9de56bf8bb2974a96a2680874348e7dd4f6692808f7bdb219",
+     "presentationKey": "p:3e8e8ad63174c9104436899c73f1170aa3069c510002cccd02b03fca8f7494aa",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -698,7 +698,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:ac1b2df99040ebbc65f05504d144beea716a199444b6e37367239ee2a6d41e36",
+     "presentationKey": "p:7692708e9d5f3317c5343caeed36e4777868c52fb2ce8e71fc4829df4a394e9b",
      "metaclass": "BindingConnectorAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -717,7 +717,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:81ab78575503bee48840c6117001cc8629dd48cf41df4035d34f3c89eee91a86",
+     "presentationKey": "p:8150d1502ec584755405203e9ffcaafe80f8c291aaf2a7abb7851b3d10e2ccbe",
      "metaclass": "BindingConnectorAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -736,7 +736,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:8f82821941f6c73e106f34d0a8edc381d11ab28a948c2b369a5161bc46002a9f",
+     "presentationKey": "p:ff093bfbabee3617b3eae4913442fe8c350a6b21586bc30057ca92156be99ef1",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "focus",
@@ -770,7 +770,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:e092562b208cac9abe51b1601fca46b7eaec80c7929309ca868225376e78bafe",
+     "presentationKey": "p:3b9d44b56ecaf8e63cda0a5d9277330baa0cd39fa8905fa2e9ca43456dd4e1fa",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "image",
@@ -789,7 +789,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:362b00404e048106b0a3d2030a06b0105e925e21013ef77f9671a2286ea352dd",
+     "presentationKey": "p:cad946213504d111263715e9d5c6efe2f6f3b15abe05ba0788701a9712f99ef5",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "scene",
@@ -808,7 +808,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:6efbe7d8f42386e1256144f72b5d208d1d48958864a4b8c39e4eefa75b1af18a",
+     "presentationKey": "p:32d03014cf05f48e1399f9e0e036657fec0dc214337233fdd7d7bba386c0f073",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "shoot",
@@ -842,7 +842,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:e5e6e7c657da79a62f0da18363a51badabff32c68967e19cd2cc6515cfa7e286",
+     "presentationKey": "p:065a73ef7e70d9939b55634a8e35cfb38d681b39f7b174061d0a3d5e096c874c",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "image",
@@ -861,7 +861,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:36d0f51116862c056e4787ec14f67fc1a59a37bfdb0835c05d027d954c6909a5",
+     "presentationKey": "p:5de664a24a0c28167b762791adf555e646f1648fbcb1e1d309624f9874d86cb3",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "picture",
@@ -880,7 +880,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:5f97773e29ceb670b0dd7432255a5e85789896158f11cea3a309b3635cdeb02d",
+     "presentationKey": "p:45de9e92c514b65709f91f6fecd75f1103cfd801a3aaa21e9b0836043c2d7ee1",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "scene",
@@ -905,7 +905,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:091af323aa31d06853c5671cde0ee9ab710c3c96e2932b47d3c586854c410e36",
+     "presentationKey": "p:8d1eacb208aea303b802f8e7eed407ebc57bd962653c81a6e8713d88ffc7962f",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "picture",
