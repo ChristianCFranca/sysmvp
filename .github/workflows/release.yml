@@ -486,10 +486,20 @@ jobs:
             SHA256SUMS.txt
 
   publish-extension:
-    name: Publish to the VS Code Marketplace and Open VSX
+    name: Start publishing to the VS Code Marketplace and Open VSX
+    runs-on: ubuntu-24.04
     needs: [create-release]
     if: ${{ !inputs.dry_run }}
-    uses: ./.github/workflows/publish-extension.yml
-    with:
-      tag: ${{ needs.create-release.outputs.tag }}
-    secrets: inherit
+    permissions:
+      actions: write
+    steps:
+      # A separate workflow run, not a reusable call, so the Marketplace's Trusted Publishing
+      # policy names one workflow file (publish-extension.yml) whichever way publishing starts.
+      - name: Run the publish workflow for this tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.create-release.outputs.tag }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/publish-extension.yml/dispatches" \
+            -f ref="$TAG" -f "inputs[tag]=$TAG" -f "inputs[registries]=both"
+          echo "Publishing $TAG: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/workflows/publish-extension.yml"
