@@ -482,10 +482,24 @@ fn resolve_closure(
         }
         let shadowed = workspace_packages.contains(&package);
         if shadowed {
-            // Satisfied by a workspace package: follow its imports; the library's same-named
-            // package is admitted only when it is a standard-library anchor package.
+            // Satisfied by a workspace package: follow its imports. The library's same-named
+            // package is admitted only from the standard library: an anchor package so the
+            // generated library rules still resolve, and any other standard package so the
+            // `package_shadows_library` guidance can name what the workspace hides. Either way the
+            // admitted root stays out of the bare-name index (`shadowed_library_roots`), so it
+            // changes no resolution outcome. Anchor packages are standard packages. A non-anchor
+            // package that a configured library also provides (a copy of the standard file on a
+            // library path) is not admitted: only a workspace root keeps the standard one out of
+            // the name index, so admitting it there would make the two library roots ambiguous.
             enqueue_workspace_package(facts, &package, options, &mut queue);
-            if !anchor_packages.contains(&package) {
+            let provided_by_other_library = index.packages.get(&package).is_some_and(|entries| {
+                entries
+                    .iter()
+                    .any(|entry| entry.document.kind() != SourceKind::StandardLibrary)
+            });
+            if !anchor_packages.contains(&package)
+                && (!index.standard_packages.contains(&package) || provided_by_other_library)
+            {
                 continue;
             }
         }
@@ -1071,7 +1085,7 @@ mod tests {
     }
 
     #[test]
-    fn closure_admits_standard_library_anchor_packages_even_when_shadowed() {
+    fn closure_admits_shadowed_standard_library_packages() {
         let temp = tempfile::tempdir().unwrap();
         let lib = temp.path().join("lib");
         fs::create_dir_all(&lib).unwrap();
@@ -1108,6 +1122,27 @@ mod tests {
         );
         assert!(
             !admitted.iter().any(|p| p.ends_with("Unrelated.sysml")),
+            "{admitted:?}"
+        );
+
+        // A shadowed standard package that is no anchor is admitted too, once something asks for
+        // it, so the shadowing guidance can name it.
+        let ws_unrelated = workspace(&[(
+            "Unrelated.sysml",
+            "package Unrelated { part def Local; } package User { private import Unrelated::*; }",
+        )]);
+        let closure = authority()
+            .resolve(
+                &ws_unrelated,
+                &standard(&lib),
+                &LibraryClosureOptions::default(),
+            )
+            .unwrap();
+        let admitted = paths(&closure);
+        assert!(
+            admitted
+                .iter()
+                .any(|p| p.ends_with("Unrelated.sysml") && p.contains("lib")),
             "{admitted:?}"
         );
 

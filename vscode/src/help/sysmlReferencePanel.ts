@@ -115,7 +115,7 @@ export class SysmlReferencePanel {
   <tr><td><code>view def</code></td><td>Defines a kind of view with filter conditions and a rendering rule.</td></tr>
   <tr><td><code>view</code></td><td>A usage of a <code>view def</code> that selects concrete elements to expose.</td></tr>
   <tr><td><code>expose</code></td><td>Selects elements into a view (supports <code>::*</code> wildcard and <code>::**</code> recursive).</td></tr>
-  <tr><td><code>filter</code></td><td>Boolean condition limiting which elements are included: <code>filter not @SysML::ConnectionUsage;</code></td></tr>
+  <tr><td><code>filter</code></td><td>Boolean condition limiting which elements are included: <code>filter not (@SysML::ConnectionUsage);</code></td></tr>
   <tr><td><code>render</code></td><td>Specifies the rendering tool/format for the view: <code>render asTreeDiagram;</code></td></tr>
 </table>
 

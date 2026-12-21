@@ -314,9 +314,16 @@ fn filter_expressions_use_classification_ast() {
     }
 
     match &filters[1].value {
+        // KerML 8.2.5.8.1: `not` takes a primary expression, so the test is parenthesized.
         Expression::UnaryOp { op, operand } => {
             assert_eq!(op.as_str(), "not");
-            assert!(matches!(operand.value, Expression::Classification { .. }));
+            let Expression::Sequence { operands, .. } = &operand.value else {
+                panic!("expected a parenthesized operand, got {:?}", operand.value);
+            };
+            assert!(matches!(
+                operands.value.elements.as_slice(),
+                [element] if matches!(element.expression.value, Expression::Classification { .. })
+            ));
         }
         other => panic!("expected not classification, got {other:?}"),
     }

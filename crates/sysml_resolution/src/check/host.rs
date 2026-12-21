@@ -976,11 +976,24 @@ impl<D> SemanticModel<D> {
             {
                 let left = settled[0].0;
                 let right = settled[1].0;
+                // A delegation connects a port of the connector's own context (`fuelIn`, one
+                // segment) to a port of a nested part (`engine.fuelIn`): the outer port hands on
+                // what it receives, so the two ends rightly share a direction.
+                let segment_count = |reference: &AuthoredReference| {
+                    self.storage
+                        .paths
+                        .get(reference.path)
+                        .map_or(0, |(segments, _)| segments.len())
+                };
+                let delegates = matches!(
+                    (segment_count(settled[0].1), segment_count(settled[1].1)),
+                    (1, 2..) | (2.., 1)
+                );
                 let code = if self.types_are_unrelated(left, right)
                     && !self.ports_are_feature_compatible(left, right)
                 {
                     Some(DiagnosticCode::PortTypeMismatch)
-                } else if self.ports_mirror_direction(left, right) {
+                } else if !delegates && self.ports_mirror_direction(left, right) {
                     Some(DiagnosticCode::FlowDirectionIncompatible)
                 } else {
                     None
@@ -1292,13 +1305,36 @@ impl<D> SemanticModel<D> {
     /// other, conjugated, offers it as `out x`. Two ends of comparable types with the *same*
     /// conjugation therefore mirror each other, and nothing flows.
     ///
-    /// Decided from [`Self::port_feature_direction`]: the directions each end and its definitions
-    /// declare, reversed where the end sees a definition through a conjugated typing, whether
-    /// authored or inherited. A port that declares no directed feature carries no direction to
+    /// The directed features the two ends share by name are compared pairwise, each seen through
+    /// its own end's conjugation ([`Self::port_directed_features`]): the ends mirror when at least
+    /// one such pair exists and every pair is `in`/`in` or `out`/`out`. A port definition with
+    /// one feature in each direction (`out fuelSupply; in fuelReturn;`) connected to itself
+    /// without `~` mirrors on both features. A shared `inout` feature, or one pair that does
+    /// complement, lets something flow. Ends that share no directed feature name are compared as
+    /// wholes ([`Self::port_feature_direction`]): only two ends that both flow purely in, or
+    /// purely out, mirror. A port that declares no directed feature carries no direction to
     /// mirror, so the question does not arise.
     pub(crate) fn ports_mirror_direction(&self, left: DeclarationId, right: DeclarationId) -> bool {
         if self.types_are_unrelated(left, right) {
             return false;
+        }
+        let right_features = self.port_directed_features(right);
+        let mut mirrored = false;
+        for (name, left_direction) in self.port_directed_features(left) {
+            let Some(right_direction) = right_features.get(&name) else {
+                continue;
+            };
+            match (left_direction, *right_direction) {
+                (ParameterDirection::In, ParameterDirection::In)
+                | (ParameterDirection::Out, ParameterDirection::Out) => mirrored = true,
+                (ParameterDirection::In, ParameterDirection::Out)
+                | (ParameterDirection::Out, ParameterDirection::In)
+                | (ParameterDirection::InOut, _)
+                | (_, ParameterDirection::InOut) => return false,
+            }
+        }
+        if mirrored {
+            return true;
         }
         // Compare what each end actually lets flow, after its own conjugation: two related port
         // definitions may still declare opposite directions (`HandPort :> DriverCmdPort` with
@@ -1312,6 +1348,47 @@ impl<D> SemanticModel<D> {
             (Some(ParameterDirection::In), Some(ParameterDirection::In))
                 | (Some(ParameterDirection::Out), Some(ParameterDirection::Out))
         )
+    }
+
+    /// The named directed features of a port, each with the direction it has as seen from the
+    /// port: those the port usage declares itself first, then those its definitions declare, a
+    /// conjugated typing reversing a definition's directions. The first declaration of a name
+    /// wins, so a usage's own feature overrides its definition's. Features a definition inherits
+    /// are not followed, as in [`Self::port_feature_direction`].
+    pub(crate) fn port_directed_features(
+        &self,
+        port: DeclarationId,
+    ) -> BTreeMap<crate::model::NameId, ParameterDirection> {
+        let mut features = BTreeMap::new();
+        let mut collect = |owner: DeclarationId, conjugated: bool| {
+            for child in self.child_declarations(owner).iter().copied() {
+                let (Some(declaration), Some(direction)) = (
+                    self.storage.declaration(child),
+                    self.storage
+                        .declaration_facts(child)
+                        .and_then(|facts| facts.direction),
+                ) else {
+                    continue;
+                };
+                let Some(name) = declaration.name.resolved() else {
+                    continue;
+                };
+                let direction = match (conjugated, direction) {
+                    (true, ParameterDirection::In) => ParameterDirection::Out,
+                    (true, ParameterDirection::Out) => ParameterDirection::In,
+                    (_, direction) => direction,
+                };
+                features.entry(name).or_insert(direction);
+            }
+        };
+        collect(port, false);
+        for (definition, _) in self.types.effective_types(port) {
+            collect(
+                *definition,
+                self.typed_through_conjugation(port, *definition),
+            );
+        }
+        features
     }
 
     /// Whether a port's authored typing conjugates the definition it names (`port p : ~PD;`).

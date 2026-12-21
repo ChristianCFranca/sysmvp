@@ -319,6 +319,161 @@ fn type_check_primary(input: Input<'_>) -> IResult<Input<'_>, Node<Expression>> 
     ))
 }
 
+/// Whether `expression` is a classification test written without an operand (`@M`,
+/// `istype T`, `hastype T`, `as T`): KerML's ClassificationExpression with a SelfReference
+/// operand, which is not a PrimaryExpression and so cannot follow a unary operator.
+fn is_self_classification(expression: &Expression) -> bool {
+    matches!(
+        expression,
+        Expression::Classification { .. } | Expression::TypeCheck { operand: None, .. }
+    )
+}
+
+/// Recovery classification for a statement the expression grammar refused because a unary
+/// operator was applied to something that is not a PrimaryExpression: a classification test with
+/// no operand (`not @Priority`) or another unary expression (`not not x`). The
+/// statement between `input` and `end` is walked token by token -- quoted names, strings and
+/// comments are skipped whole, so an operator spelled inside them is never read -- and the first
+/// unary operator with such an operand is reported, spanning the operator and the operand, with
+/// the parenthesized form as the fix.
+pub(crate) fn unary_operand_error(
+    input: Input<'_>,
+    end: Input<'_>,
+) -> Option<crate::ast::ParseErrorNode> {
+    let limit = end.location_offset();
+    let mut cursor = input;
+    let mut previous_is_word = false;
+    while cursor.location_offset() < limit {
+        let fragment = cursor.fragment();
+        let first = *fragment.first()?;
+        let skip = match first {
+            b'\'' | b'"' => closing_quote(fragment, first),
+            b'/' if fragment.get(1) == Some(&b'/') => fragment
+                .iter()
+                .position(|b| *b == b'\n')
+                .unwrap_or(fragment.len()),
+            b'/' if fragment.get(1) == Some(&b'*') => fragment
+                .windows(2)
+                .skip(2)
+                .position(|pair| pair == b"*/")
+                .map_or(fragment.len(), |at| at + 4),
+            _ => 0,
+        };
+        if skip > 0 {
+            cursor = nom::bytes::complete::take::<_, _, nom::error::Error<_>>(skip)
+                .parse(cursor)
+                .ok()?
+                .0;
+            previous_is_word = false;
+            continue;
+        }
+        if !previous_is_word {
+            if let Some(error) = unary_operand_probe(cursor, limit) {
+                return Some(error);
+            }
+        }
+        previous_is_word = first.is_ascii_alphanumeric() || first == b'_';
+        cursor = nom::bytes::complete::take::<_, _, nom::error::Error<_>>(1usize)
+            .parse(cursor)
+            .ok()?
+            .0;
+    }
+    None
+}
+
+/// The diagnostic for a unary operator at `cursor` whose operand is not a PrimaryExpression: a
+/// classification test with an implicit `self` (`not @M`) or another unary expression
+/// (`not not x`). `None` when no unary operator starts at `cursor`, or its operand is fine.
+fn unary_operand_probe(cursor: Input<'_>, limit: usize) -> Option<crate::ast::ParseErrorNode> {
+    let (after_operator, operator) = unary_op_token(cursor).ok()?;
+    let (operand_start, _) = ws_and_notes(after_operator).ok()?;
+    let operand_end = if let Ok((after_inner, _)) = unary_op_token(operand_start) {
+        let (inner_operand, _) = ws_and_notes(after_inner).ok()?;
+        if inner_operand.fragment().starts_with(b"(") {
+            let length = balanced_group_length(inner_operand.fragment())?;
+            nom::bytes::complete::take::<_, _, nom::error::Error<_>>(length)
+                .parse(inner_operand)
+                .ok()?
+                .0
+        } else {
+            primary_atom(inner_operand).ok()?.0
+        }
+    } else {
+        let (after_test, test) = primary_atom(operand_start).ok()?;
+        if !is_self_classification(&test.value) {
+            return None;
+        }
+        after_test
+    };
+    if operand_end.location_offset() > limit {
+        return None;
+    }
+    let slice = |from: Input<'_>, to: Input<'_>| {
+        from.fragment()
+            .get(..to.location_offset().checked_sub(from.location_offset())?)
+            .map(|bytes| String::from_utf8_lossy(bytes).trim_end().to_owned())
+    };
+    let operand = slice(operand_start, operand_end)?;
+    let operator_text = operator.as_str();
+    let separator = if operator == UnaryOperator::Not {
+        " "
+    } else {
+        ""
+    };
+    let fixed = format!("{operator_text}{separator}({operand})");
+    Some(crate::ast::ParseErrorNode {
+        diagnostic_span: Some(crate::parser::span_from_to(cursor, operand_end)),
+        message: format!(
+            "the operand of '{operator_text}' must be a primary expression; '{operand}' must be \
+             parenthesized"
+        ),
+        code: "unary_operand_not_primary".to_owned(),
+        expected: Some(format!("'{fixed}'")),
+        found: slice(cursor, operand_end),
+        suggestion: Some(format!("Write '{fixed}'.")),
+        category: Some(crate::error::DiagnosticCategory::ParseError),
+    })
+}
+
+/// The length of the parenthesized group starting at `fragment[0]` (a `(`), through its matching
+/// `)`, skipping quoted names and strings; `None` when it never closes.
+fn balanced_group_length(fragment: &[u8]) -> Option<usize> {
+    let mut depth = 0usize;
+    let mut index = 0;
+    while index < fragment.len() {
+        match fragment[index] {
+            quote @ (b'\'' | b'"') => {
+                index += closing_quote(fragment.get(index..)?, quote);
+                continue;
+            }
+            b'(' => depth += 1,
+            b')' => {
+                depth = depth.checked_sub(1)?;
+                if depth == 0 {
+                    return Some(index + 1);
+                }
+            }
+            _ => {}
+        }
+        index += 1;
+    }
+    None
+}
+
+/// The length of a quoted name or string literal starting at `fragment[0]`, through its closing
+/// `quote` (a backslash escapes the next byte), or the rest of the fragment when it never closes.
+fn closing_quote(fragment: &[u8], quote: u8) -> usize {
+    let mut index = 1;
+    while index < fragment.len() {
+        match fragment[index] {
+            b'\\' => index += 2,
+            byte if byte == quote => return index + 1,
+            _ => index += 1,
+        }
+    }
+    fragment.len()
+}
+
 /// Primary alternatives that never recurse into [`expression`]. `(`-led groups/tuples/empty-parens
 /// and `new`-led constructors are handled directly by the iterative engine below instead, because
 /// (unlike every alternative here) they can nest arbitrarily deep.
@@ -1029,6 +1184,15 @@ fn expression_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Expression>> {
             None => {
                 state.prefix_start = input;
                 while let Ok((next, tok)) = unary_op_token(input) {
+                    // KerML 8.2.5.8.1: the operand of a unary operator is an ExtentExpression,
+                    // never another UnaryExpression, so `not not x` and `- -x` need parentheses:
+                    // `not (not x)`. Recovery names the fix.
+                    if !state.pending_unary.is_empty() {
+                        return Err(nom::Err::Error(nom::error::Error::new(
+                            input,
+                            nom::error::ErrorKind::Verify,
+                        )));
+                    }
                     state.pending_unary.push(tok);
                     input = next;
                 }
@@ -1111,6 +1275,17 @@ fn expression_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Expression>> {
                     }
                 } else {
                     let (next, node) = primary_atom(after_ws)?;
+                    // KerML 8.2.5.8.1: `UnaryExpression = UnaryOperator ExtentExpression`, and an
+                    // ExtentExpression is a PrimaryExpression. A classification test with an
+                    // implicit `self` operand (`@M`, `istype T`, `hastype T`, `as T`) is a
+                    // ClassificationExpression, so `not @M` is not a sentence of the grammar:
+                    // the test must be parenthesized, `not (@M)`. Recovery names the fix.
+                    if !state.pending_unary.is_empty() && is_self_classification(&node.value) {
+                        return Err(nom::Err::Error(nom::error::Error::new(
+                            after_ws,
+                            nom::error::ErrorKind::Verify,
+                        )));
+                    }
                     input = next;
                     (node, after_ws)
                 }
