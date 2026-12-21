@@ -2694,8 +2694,14 @@ impl<D> SemanticModel<D> {
                     | DeclarationKind::CaseActor
                     | DeclarationKind::RequirementActor
                     | DeclarationKind::StakeholderUsage
+                    | DeclarationKind::ObjectiveRequirement
             )
         {
+            return Ok(false);
+        }
+        // A member with no authored name (a transition's accepter, guard or effect) is named by
+        // the library feature it redefines; the name is the redefinition, not a collision.
+        if declaration.name.resolved().is_none() {
             return Ok(false);
         }
         if !self
