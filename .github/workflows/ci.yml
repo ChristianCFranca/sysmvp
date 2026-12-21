@@ -141,6 +141,8 @@ jobs:
           submodules: recursive
 
       - uses: ./.github/actions/prepare-rust-ci
+        with:
+          targets: wasm32-unknown-unknown
 
       # The check is the hard freshness/expectation gate. The coverage report of the same run lists
       # the normative rules still without evidence; that known debt stays visible as an artifact.

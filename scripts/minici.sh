@@ -57,7 +57,7 @@ wants() {
 }
 
 needs_wasm() {
-  wants lint || wants tests-workspace || wants tests-lsp || wants tests-server
+  wants lint || wants tests-workspace || wants tests-lsp || wants tests-server || wants snapshots
 }
 
 for command in cargo git node python3 rustc rustup; do
@@ -217,8 +217,10 @@ fi
 
 if wants snapshots; then
   # Every fixture, the curated-corpus admission (standard_library_admission.md) included. The
-  # coverage report comes from the same evaluation, so the corpus runs once.
+  # coverage report comes from the same evaluation, so the corpus runs once. The generation
+  # fixtures run the conformance plugins.
   step "Semantic snapshot corpus"
+  scripts/build-generator-plugins.sh
   mkdir -p target
   cargo snapshot check --report target/snapshot-report.json
 fi
