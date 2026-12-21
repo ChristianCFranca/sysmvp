@@ -257,7 +257,7 @@ impl<D> SemanticModel<D> {
             Err(outcome) => return outcome,
         };
 
-        let metadata = self.metadata_annotation_targets(candidate_id);
+        let metadata = self.filter_metadata_targets(candidate_id);
         let candidate_kind = self
             .storage
             .declaration(candidate_id)
@@ -366,7 +366,7 @@ impl<D> SemanticModel<D> {
         candidate: DeclarationId,
     ) -> PredicateTruth {
         let exposure = owner;
-        let metadata = self.metadata_annotation_targets(candidate);
+        let metadata = self.filter_metadata_targets(candidate);
         let candidate_kind = self
             .storage
             .declaration(candidate)
@@ -765,22 +765,17 @@ impl<D> SemanticModel<D> {
             SettledFilterOperand::Value(value) => return Ok(value),
             SettledFilterOperand::MetadataFeature { metadata, feature } => (metadata, feature),
         };
-        let Some(annotation) = self
-            .storage
-            .metadata_annotations
-            .iter()
-            .filter(|record| record.annotated_element == candidate)
-            .find(|record| {
-                self.outgoing_reference_ids(record.annotation).iter().any(|id| {
-                    self.storage
-                        .references
-                        .get(id.index())
-                        .is_some_and(|reference| reference.kind == ReferenceKind::MetadataAnnotation)
-                        && matches!(
-                            self.resolution.outcome(*id),
-                            Some(ResolutionStatus::Resolved(found)) if found == metadata
-                                || self.types.supertypes(found).iter().any(|(general, _)| *general == metadata)
-                        )
+        let Some((annotation, _)) = self
+            .bound_metadata_annotations(candidate, AnnotationScope::Owned)
+            .into_iter()
+            .find(|(_, definition)| {
+                definition.is_some_and(|found| {
+                    found == metadata
+                        || self
+                            .types
+                            .supertypes(found)
+                            .iter()
+                            .any(|(general, _)| *general == metadata)
                 })
             })
         else {
@@ -1299,23 +1294,79 @@ impl<D> SemanticModel<D> {
         &self,
         annotated_element: DeclarationId,
     ) -> std::collections::BTreeSet<DeclarationId> {
+        self.bound_metadata_annotations(annotated_element, AnnotationScope::Annotated)
+            .into_iter()
+            .filter_map(|(_, definition)| definition)
+            .collect()
+    }
+
+    /// The metadata definitions a filter condition can test on `candidate`.
+    ///
+    /// Package::includeAsMember (KerML 8.3.4.13) and ViewUsage::includeAsExposed
+    /// (SysML 2.0 8.3.26.11) read `element.ownedAnnotation.annotatingElement`: only metadata
+    /// the element owns counts, so `@M about X;` written outside `X` is not seen by a filter.
+    fn filter_metadata_targets(
+        &self,
+        candidate: DeclarationId,
+    ) -> std::collections::BTreeSet<DeclarationId> {
+        self.bound_metadata_annotations(candidate, AnnotationScope::Owned)
+            .into_iter()
+            .filter_map(|(_, definition)| definition)
+            .collect()
+    }
+
+    /// The metadata annotations that annotate `element`, each with its settled definition.
+    ///
+    /// KerML 8.3.2.3 Annotation: an `about` clause names the annotated elements, so
+    /// `@Open about Tracked;` annotates `Tracked`, not the namespace that owns the usage; the
+    /// binding is the canonical `metadata_annotation_binds_to`. The definition is the
+    /// annotation's `MetadataAnnotation` reference, or the FeatureTyping of a
+    /// `metadata m : Tag;` usage (`metadata_annotation_definition_kind`).
+    fn bound_metadata_annotations(
+        &self,
+        element: DeclarationId,
+        scope: AnnotationScope,
+    ) -> Vec<(
+        &crate::lower::facts::MetadataAnnotationRecord,
+        Option<DeclarationId>,
+    )> {
         self.storage
             .metadata_annotations
             .iter()
-            .filter(|record| record.annotated_element == annotated_element)
-            .filter_map(|record| {
-                self.outgoing_reference_ids(record.annotation)
+            .filter(|record| {
+                let about = self.metadata_annotation_about_references(record.annotation);
+                match scope {
+                    AnnotationScope::Annotated => {
+                        self.metadata_annotation_binds_to(record, &about, element)
+                    }
+                    // An owned annotation: a `#M` prefix or an annotating member of the
+                    // element's body without an `about` clause. The KerML annotations overview
+                    // treats the owning namespace of such a member as its annotated element, and
+                    // the KerML packages clause filters on body metadata
+                    // (`struct System { @ApprovalAnnotation {...} }`).
+                    AnnotationScope::Owned => {
+                        about.is_empty() && record.annotated_element == element
+                    }
+                }
+            })
+            .map(|record| {
+                let definition_kind = Self::metadata_annotation_definition_kind(record.form);
+                let definition = self
+                    .outgoing_reference_ids(record.annotation)
                     .iter()
-                    .find_map(|reference_id| {
-                        let reference = self.storage.references.get(reference_id.index())?;
-                        if reference.kind != ReferenceKind::MetadataAnnotation {
-                            return None;
-                        }
-                        match self.resolution.outcome(*reference_id) {
+                    .find(|reference_id| {
+                        self.storage
+                            .references
+                            .get(reference_id.index())
+                            .is_some_and(|reference| reference.kind == definition_kind)
+                    })
+                    .and_then(
+                        |reference_id| match self.resolution.outcome(*reference_id) {
                             Some(ResolutionStatus::Resolved(target)) => Some(target),
                             _ => None,
-                        }
-                    })
+                        },
+                    );
+                (record, definition)
             })
             .collect()
     }
@@ -1611,4 +1662,13 @@ fn filter_compare(op: FilterCompareOp, left: &FilterValue, right: &FilterValue) 
         FilterCompareOp::Gt => ordering == Some(Ordering::Greater),
         FilterCompareOp::Ge => matches!(ordering, Some(Ordering::Greater | Ordering::Equal)),
     }
+}
+
+/// Which metadata annotations of an element a query reads.
+#[derive(Clone, Copy)]
+enum AnnotationScope {
+    /// Every annotation whose annotated element is the element, `about` clauses included.
+    Annotated,
+    /// Only annotations the element owns, as filter conditions read them.
+    Owned,
 }

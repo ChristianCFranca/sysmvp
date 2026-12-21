@@ -164,6 +164,22 @@ fails the comparison, so the list cannot go stale.
 | [S7-031](../tests/snapshots/validation/spec_rules/s7_031.md) | A metadata usage must bind every required feature of its definition (lower multiplicity >= 1 and no default value); leaving one unbound is an error. | `metadata def MD { attribute approved : Boolean; } metadata m : MD about X;   // error. Fine: @Risk { technicalRisk = medium; } (other features are [0..1])` | SysML 2.0 7.27.1, p. 157: "If the definition does have features, then the metadata usage must provide value bindings for all of them, specifying metadata for the annotated element." | **error** | nothing | "Must provide value bindings for all of them" (7.27.1; KerML 7.4.13 says the same). Taken literally it would reject the spec's own Annex A, which binds only some optional features of @Risk and @StatusInfo (all [0..1]). The reading that fits both texts and the examples: optional features ([0..1], [0..*]) and features with a default value in the definition may be omitted; a required feature without default leaves the metadata with no value where multiplicity demands one, so it is an error. |
 | S7-042 | A `#Name` prefix keyword carries only the typing; a body is a syntax error. | `#MD { a = true; } part def Y;` | SysML 2.0 8.2.2.27, p. 192: "PrefixMetadataUsage : MetadataUsage = ownedRelationship += OwnedFeatureTyping" | not checked | warning (`unsupported_package_member`) | The example is valid text. `PrefixMetadataUsage` has no body, but `#MD { a = true; }` also matches `ExtendedUsage` (8.2.2.6 and 8.2.2.27: `UnextendedUsagePrefix UsageExtensionKeyword+ Usage`, every part of the prefix and the name optional), a member of `NonOccurrenceUsageElement`: an anonymous usage tagged `#MD` with a body of its own, followed by a separate `part def Y`. The pilot accepts it. The note restricting `UsageExtensionKeyword` to `SemanticMetadata` belongs to the graphical notation (8.2.3), not to the text. SysMVP does not model this usage yet, hence its warning. |
 
+### Which metadata a filter condition sees
+
+A filter condition (in a package, a filtered import or a view) reads only the metadata the element
+owns. `Package::includeAsMember` (KerML 8.3.4.13) and `ViewUsage::includeAsExposed` (SysML 2.0
+8.3.26.11) both start from `element.ownedAnnotation.annotatingElement`, and `ownedAnnotation` holds
+the annotations among the element's own relationships. So `#Open part def X;`, `part def X { @Open; }`
+and `part def X { metadata m : Open; }` pass `filter @Open;`, while `@Open about X;` or
+`metadata m : Open about X;` written outside `X` annotate `X` but are not seen by the filter. The
+OMG training material says the same ("Currently, a metadata annotation must be owned by the
+annotated element to be accessed in a filter condition", Textual Notation, Element Import
+Filtering). An annotating member without `about` has no Annotation relationship of its own, so a
+literal reading of the OCL would also miss the body forms; SysMVP counts them because the KerML annotations overview (7.2.4.1)
+makes the owning namespace their annotated element and the KerML packages clause (7.4.14) filters on exactly that form
+(`struct System { @ApprovalAnnotation { approved = true; ... } }`). Fixture:
+[sysml_view_filter_annotation_forms](../tests/snapshots/validation/sysml_view_filter_annotation_forms.md).
+
 ## Textual representations
 
 | Id | Rule | Example of a violation | Source | Decision | SysMVP before | Reason |
