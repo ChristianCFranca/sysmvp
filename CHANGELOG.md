@@ -9,19 +9,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-21
+
+### Editor
+
+- Highlighting by SysML category: `doc` text is no longer greyed out as a comment, and
+  definitions, usages, requirements, metadata, relationships and enum values each get a token
+  type you can recolour by name (`sysmlDoc`, `sysmlDefinition`, ...).
+- New warning when an interface end points to a port whose items go the other way. It is modeling
+  guidance: SysML allows it.
+- The type hint of an interface end typed by a conjugated port shows `~Port`.
+
 ### Views
 
+- The Interconnection View labels each flow with the type of the item it carries, next to its
+  arrow, and shows `«interface» name : Type` on one line.
 - The Interconnection View draws each interface's flows on that interface's own line. Two
   interfaces between the same two ports used to put all their flows on the first one and leave
   the other line without any.
-
-## [0.9.2] - 2026-12-21
 
 ### Extension
 
 - The Get Started walkthrough and the diagnostic explanations take the SysML 2.0 and KerML 1.0
   specifications as the reference, no longer the OMG pilot.
 - The Marketplace page opens with the SysMVP banner.
+- The extension's Details tab shows its images in every VSIX, including test builds.
 
 ## [0.9.1] - 2026-12-21
 
