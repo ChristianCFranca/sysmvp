@@ -36,7 +36,7 @@ The first SysMVP release. The version starts again below 1.0: SysMVP is a new ex
   features of attributes; subject and objective position; `frame`, `verify` and `include`
   targets; invocation arity; control nodes; constraints whose result is not Boolean; untyped enums;
   duplicate `entry`/`do`/`exit` in a state; element filter conditions; seven syntax forms the
-  grammar does not admit.
+  grammar does not admit, and `not @M` without parentheses, with the fix named.
 - Names now resolve through inherited and redefined members, named connector ends, perform and
   state bodies, send and accept payloads, feature chains through constructors and values, and
   global qualification of a shadowed library root.
@@ -45,8 +45,9 @@ The first SysMVP release. The version starts again below 1.0: SysMVP is a new ex
 - The parser is vendored and accepts `X::*[f]` filtered imports and the recovery cases that used
   to report false syntax errors.
 - Own documented warnings, never errors: two `import X::*` bringing the same name, a package that
-  shadows a library root, flow items of unrelated types, two root packages with the same name,
-  incompatible unit dimensions, and ports connected so that nothing can flow.
+  shadows a library root (top-level packages included), flow items of unrelated types, two root
+  packages with the same name, incompatible unit dimensions, and ports connected so that nothing
+  can flow (ports with features in both directions included; port delegation is not flagged).
 
 ### Views
 
@@ -54,6 +55,7 @@ The first SysMVP release. The version starts again below 1.0: SysMVP is a new ex
   notation, in light and dark themes: General View, Interconnection View (flows with their
   items, interfaces, bindings, border ports), Action Flow View (pins, control nodes, swimlanes),
   State Transition View (nested and parallel states), use cases and requirements.
+- A view that exposes a package applies the package's `filter` to what it shows.
 - A Grid View with two `expose` statements becomes a traceability matrix, with gaps visible and
   CSV export.
 - The Views panel has a view picker (`/`), pinned and recent views, can follow the cursor,
