@@ -1,0 +1,118 @@
+# Publish the VSIX files of a GitHub Release to the VS Code Marketplace and Open VSX.
+#
+# Runs at the end of release.yml for every new tag, and by hand (Actions > Publish extension >
+# Run workflow) to publish a release that already exists, for example after adding a token.
+#
+# Secrets (Settings > Secrets and variables > Actions):
+#   VSCE_PAT  Azure DevOps personal access token, organization "All accessible organizations",
+#             scope Marketplace > Manage. Without it the Marketplace step is skipped.
+#   OVSX_PAT  Open VSX access token (open-vsx.org > Settings > Access Tokens).
+#             Without it the Open VSX step is skipped.
+# Each registry is published on its own: one failing does not stop the other. A version that is
+# already on a registry is skipped, so a re-run is safe.
+name: Publish extension
+
+on:
+  workflow_call:
+    inputs:
+      tag:
+        description: "Release tag whose VSIX files are published (e.g. v0.9.0)."
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag whose VSIX files are published (e.g. v0.9.0)."
+        type: string
+        required: true
+      registries:
+        description: "Where to publish."
+        type: choice
+        options: [both, marketplace, open-vsx]
+        default: both
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+  # Same vsce as vscode/package-lock.json, so publishing reads the VSIX the way packaging wrote it.
+  VSCE_VERSION: "4.1.0"
+  OVSX_VERSION: "1.5.0"
+
+jobs:
+  publish:
+    name: Publish ${{ inputs.tag }} (${{ matrix.registry }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        registry: [marketplace, open-vsx]
+    steps:
+      - name: Choose registries
+        id: choose
+        env:
+          WANTED: ${{ inputs.registries || 'both' }}
+          HAS_VSCE_PAT: ${{ secrets.VSCE_PAT != '' }}
+          HAS_OVSX_PAT: ${{ secrets.OVSX_PAT != '' }}
+        run: |
+          run=true
+          if [ "$WANTED" != both ] && [ "$WANTED" != "${{ matrix.registry }}" ]; then run=false; fi
+          if [ "${{ matrix.registry }}" = marketplace ] && [ "$HAS_VSCE_PAT" != true ]; then
+            echo "::notice::VSCE_PAT is not set: skipping the VS Code Marketplace."
+            run=false
+          fi
+          if [ "${{ matrix.registry }}" = open-vsx ] && [ "$HAS_OVSX_PAT" != true ]; then
+            echo "::notice::OVSX_PAT is not set: skipping Open VSX."
+            run=false
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
+      - name: Download the release VSIX files
+        if: steps.choose.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          mkdir -p dist
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.vsix' --dir dist
+          ls -la dist
+          count=$(ls dist/*.vsix | wc -l)
+          if [ "$count" -ne 4 ]; then
+            echo "::error::Expected 4 VSIX files (win32-x64, linux-x64, darwin-arm64, darwin-x64) in $TAG, found $count."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v6
+        if: steps.choose.outputs.run == 'true'
+        with:
+          node-version: "24"
+
+      - name: Check the VSIX version matches the tag
+        if: steps.choose.outputs.run == 'true'
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          for vsix in dist/*.vsix; do
+            version=$(unzip -p "$vsix" extension/package.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).version))')
+            if [ "v$version" != "$TAG" ]; then
+              echo "::error::$vsix has version $version, but the tag is $TAG."
+              exit 1
+            fi
+          done
+
+      - name: Publish to the VS Code Marketplace
+        if: steps.choose.outputs.run == 'true' && matrix.registry == 'marketplace'
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx --yes "@vscode/vsce@${VSCE_VERSION}" publish --skip-duplicate --packagePath dist/*.vsix
+
+      - name: Publish to Open VSX
+        if: steps.choose.outputs.run == 'true' && matrix.registry == 'open-vsx'
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          publisher=$(unzip -p "$(ls dist/*.vsix | head -1)" extension/package.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).publisher))')
+          # The first publish needs the namespace; later runs find it there already.
+          npx --yes "ovsx@${OVSX_VERSION}" create-namespace "$publisher" || echo "Namespace $publisher already exists or cannot be created; publishing anyway."
+          npx --yes "ovsx@${OVSX_VERSION}" publish --skip-duplicate --packagePath dist/*.vsix

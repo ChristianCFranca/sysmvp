@@ -54,6 +54,21 @@ jobs:
       - name: Extension versions match Cargo workspace
         run: node scripts/sync-workspace-version.mjs --check
 
+      - name: Tag matches the version and has a CHANGELOG section
+        if: ${{ !inputs.dry_run }}
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          VERSION=$(node -p "require('./vscode/package.json').version")
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Tag $TAG does not match the version $VERSION in Cargo.toml and vscode/package.json."
+            exit 1
+          fi
+          if ! grep -qF "## [$VERSION]" CHANGELOG.md; then
+            echo "::error::CHANGELOG.md has no '## [$VERSION]' section for the release notes."
+            exit 1
+          fi
+
       - name: Prepare SysML stdlib bundle
         run: |
           VERSION=$(node -p "require('./config/standard-library.json').version")
@@ -469,3 +484,12 @@ jobs:
             artifacts/server/*/* \
             artifacts/extension/*.vsix \
             SHA256SUMS.txt
+
+  publish-extension:
+    name: Publish to the VS Code Marketplace and Open VSX
+    needs: [create-release]
+    if: ${{ !inputs.dry_run }}
+    uses: ./.github/workflows/publish-extension.yml
+    with:
+      tag: ${{ needs.create-release.outputs.tag }}
+    secrets: inherit
