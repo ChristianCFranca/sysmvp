@@ -133,6 +133,9 @@ function rideFlowsOnConnections(content: SceneContent, context: BuildContext): S
   const key = (a: string, b: string) => (a < b ? `${a}\u0000${b}` : `${b}\u0000${a}`);
 
   const connections = new Map<string, SceneEdge>();
+  // A flow that a connection or interface owns (declared in its body or inherited from its
+  // definition) rides that connection, even when another one joins the same two ends.
+  const connectionOf = new Map<number, SceneEdge>();
   const flowsOn = new Map<SceneEdge, FlowNode[]>();
   for (const edge of content.edges) {
     if (product(edge)?.kind !== "connector" || edge.style !== "connection") continue;
@@ -140,7 +143,13 @@ function rideFlowsOnConnections(content: SceneContent, context: BuildContext): S
     if (origin && BINDING_METACLASSES.has(origin.metaclass)) continue;
     const pair = key(edge.source, edge.target);
     if (!connections.has(pair)) connections.set(pair, edge);
+    if (!connectionOf.has(product(edge)!.origin)) connectionOf.set(product(edge)!.origin, edge);
   }
+  const ownerConnection = (flow: number, pair: string) => {
+    const owner = context.projection.nodes[flow]?.owner;
+    const edge = owner === null || owner === undefined ? undefined : connectionOf.get(owner);
+    return edge && key(edge.source, edge.target) === pair ? edge : undefined;
+  };
 
   const drawn: SceneEdge[] = [];
   for (const edge of content.edges) {
@@ -151,7 +160,8 @@ function rideFlowsOnConnections(content: SceneContent, context: BuildContext): S
     }
     const flow: FlowNode = { line: flowLabel(context, productEdge.origin), direction: "forward", node: productEdge.origin };
     const succession = drawnEdgeKind(productEdge, context.projection.nodes) === "successionFlow";
-    const carrier = connections.get(key(edge.source, edge.target));
+    const pair = key(edge.source, edge.target);
+    const carrier = ownerConnection(productEdge.origin, pair) ?? connections.get(pair);
     if (carrier) {
       // On a connection a succession flow has the flow's glyph (8.2.3.16 `sflow-node`): only its
       // keyword tells the two apart, so it is always shown there.
