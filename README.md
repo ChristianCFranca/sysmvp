@@ -1,22 +1,36 @@
 <img src="brand/readme-banner-light.png" alt="SysMVP: SysML v2 modeling for VS Code. Catch modeling errors as you type, checked against the spec. See your model as diagrams in the standard notation." width="100%">
 
-<p align="center">A SysML v2 and KerML editor for VS Code that checks your model against the SysML v2
-specification as you type, and draws the views the model declares.</p>
+<p align="center">A SysML v2 and KerML editor for VS Code that keeps your model honest and shows it back
+to you as clean diagrams, so you can spend your time on the system, not on the tool.</p>
 
 <p align="center">
-  <a href="#install">Install</a> ·
-  <a href="#checked-against-the-spec">Validation</a> ·
+  <a href="#why">Why</a> ·
+  <a href="#what-it-feels-like">What it feels like</a> ·
   <a href="#views">Views</a> ·
-  <a href="#command-line">Command line</a> ·
-  <a href="#thanks">Thanks</a>
+  <a href="#start-in-two-minutes">Start in two minutes</a> ·
+  <a href="#the-spec-is-the-law">The spec is the law</a> ·
+  <a href="#the-numbers">The numbers</a>
 </p>
 
-## Checked against the spec
+## Why
 
-A diagram is only as good as the model behind it, and a SysML v2 model can look right and still
-be wrong. SysMVP's main job is to tell you, as you type, which lines the specification rejects,
-and to stay quiet where it does not. The reference is the specification itself: SysML 2.0
-(formal/26-03-02) and KerML 1.0 (formal/26-03-01).
+Systems engineering is the work of thinking a system through before it exists: what it has to
+do, what it is made of, how the parts talk to each other, and how you will know it works. SysML v2
+lets you write that thinking down as a model, in plain text, next to your code and under version
+control. That is a big deal, and the best way to learn it is to model real things, a lot.
+
+To practise like that you need two things from a tool. You need to trust it: when it says a line
+is wrong, the specification agrees, and when it stays quiet, the model is really valid. And you
+need to see what you wrote, as diagrams good enough to put in a review or a report without
+redrawing them by hand.
+
+SysMVP is built for exactly that. It is free, it runs inside VS Code, and nothing leaves your
+machine.
+
+## What it feels like
+
+You write. SysMVP tells you, as you type, which lines the specification rejects, why, and what
+the usual fix is. You declare a view, and the diagram is there.
 
 <p align="center">
   <img src="vscode/media/marketplace/validation-light.png" alt="A pump station model in the editor with seven errors underlined and listed in the Problems panel" width="880">
@@ -25,22 +39,163 @@ and to stay quiet where it does not. The reference is the specification itself: 
 <p align="center"><sub>Real output on a small pump station model. Each underlined line breaks a rule of the
 specification, and the OMG pilot reports an error on every one of them too.</sub></p>
 
+<p align="center">
+  <img src="vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station, read top to bottom: parts, ports, flows with their items, and an interface" width="760">
+</p>
+
+<p align="center"><sub>The same kind of model, once it is valid, as an Interconnection View.</sub></p>
+
+The loop is short on purpose: write a few lines, fix what is red, look at the view, ask yourself
+whether that is really the system you mean. Repeat. That loop is where the learning happens.
+
+## Views
+
+A view is part of the model. Declare one and SysMVP draws it in the SysML v2 graphical notation,
+in a light or dark theme. Turn any view to read top to bottom or left to right, click an element
+to jump to its declaration, and export the view as SVG for your slides and reports.
+
+### Interconnection View
+
+Parts, ports, flows with the items they carry, and interfaces, nested as in the model. See the
+picture above.
+
+### Requirements
+
+Doc, subject, constraints, `satisfy`, `verify` and derivation.
+
+<p align="center">
+  <img src="vscode/media/marketplace/requirements-view-light.png" alt="Requirements of an electric kettle with their constraints and satisfy and verify links" width="880">
+</p>
+
+### State Transition View
+
+Nested and parallel states with triggers, guards and effects.
+
+<p align="center">
+  <img src="vscode/media/marketplace/state-transition-view-light.png" alt="Order lifecycle state machine" width="565">
+</p>
+
+### Action Flow View
+
+Actions with their parameters, successions, control nodes, flows between parameters and bindings to
+the owner's parameters, here read top to bottom.
+
+<p align="center">
+  <img src="vscode/media/marketplace/action-flow-view-light.png" alt="Action Flow View of an order fulfilment, read top to bottom: an accept action, fork and join, a guarded decision, flows between parameters, bindings to the owner's parameters and a send action" width="886">
+</p>
+
+### Use cases
+
+Actors, subjects, objectives and `include`.
+
+<p align="center">
+  <img src="vscode/media/marketplace/use-case-view-light.png" alt="Bike rental use cases with riders, docks and a payment provider" width="880">
+</p>
+
+### Grid View
+
+A traceability matrix from two `expose` statements, with the gaps left visible. The gaps are the
+point: an empty row is a requirement nobody satisfies yet.
+
+<p align="center">
+  <img src="vscode/media/marketplace/grid-view-light.png" alt="Requirements-to-design matrix of the kettle" width="653">
+</p>
+
+The General View covers definitions, usages, specialization and compartments. Press `/` in the
+Views panel to search every view by name, package or kind, pin the ones you use, or let the
+panel follow the cursor.
+
+## Start in two minutes
+
+1. Download the `.vsix` for your system from the
+   [latest release](https://github.com/ChristianCFranca/sysmvp/releases/latest): `win32-x64`
+   for Windows, `linux-x64` for Linux, `darwin-arm64` for a Mac with Apple silicon, `darwin-x64`
+   for an Intel Mac.
+2. In VS Code open **Extensions**, click **···** at the top, choose **Install from VSIX...** and
+   pick the file. Or in a terminal: `code --install-extension sysmvp-<version>-<platform>.vsix`.
+3. Open an empty folder, create `kettle.sysml` and paste this small electric kettle:
+
+   ```sysml
+   package ElectricKettle {
+       private import StandardViewDefinitions::*;
+
+       item def Power;
+       port def PowerPort { out item power : Power; }
+
+       part def Thermostat {
+           port supply : ~PowerPort;
+           port switched : PowerPort;
+       }
+       part def Heater { port supply : ~PowerPort; }
+
+       part def Kettle {
+           port mains : ~PowerPort;
+           part thermostat : Thermostat;
+           part heater : Heater;
+
+           bind mains = thermostat.supply;
+           connect thermostat.switched to heater.supply;
+           flow of Power from thermostat.switched.power to heater.supply.power;
+       }
+
+       view wiring : InterconnectionView { expose Kettle; }
+   }
+   ```
+
+4. Click the **V** in the activity bar, or run **SysMVP: Open Views**, and open `wiring`. That is
+   your first view.
+5. Now break it on purpose: change `item def Power;` to `attribute def Power;`. The port line
+   turns red, because an item must be typed by an item definition. It reads fine and is still
+   wrong, which is exactly the kind of mistake you want a tool to catch. Hover the mark to see
+   why, then put it back.
+
+From there, model something you know well: your bike, a coffee machine, the project you are
+working on. **Get Started** in the SysMVP side bar walks you through the rest.
+
+Nothing to configure: the language server and the SysML standard library come inside the
+package, and nothing leaves your machine.
+
+## The spec is the law
+
+A diagram is only as good as the model behind it, and a SysML v2 model can look right and still
+be wrong. So SysMVP takes one side in every argument: the specification's. The reference is the
+text itself, SysML 2.0 (formal/26-03-02) and KerML 1.0 (formal/26-03-01), not any tool, the
+reference implementation included.
+
 - **Every file, every keystroke.** Syntax and semantic errors for the whole workspace, with the
   standard library (2026-04) loaded. About 190 diagnostic rules, each with its meaning and a
   typical fix.
 - **Rules traced to the text.** The rules come from the specification: OCL constraints, "must"
   and "shall" sentences, and grammar productions, each recorded with its clause and page. Every
   rule a model can break has a test with a model that follows it and a model that breaks it.
-- **The spec decides, not a tool.** Where the OMG pilot implementation is silent on a rule, the
-  decision comes from the specification text and is written down in
-  [`docs/spec-interpretations.md`](docs/spec-interpretations.md): an error when the text says the
-  model is invalid, a warning when the model is valid but very likely a mistake.
+- **When the pilot is silent, the text decides.** Where the OMG pilot implementation does not
+  check a rule, the decision comes from the specification text and is recorded in [`docs/spec-interpretations.md`](docs/spec-interpretations.md): an error when the
+  text says the model is invalid, a warning when the model is valid but very likely a mistake.
 - **Few false alarms.** On the pilot's own corpus of valid models, SysMVP reports one false
-  error in 255 files.
+  error in 255 files. A tool that cries wolf teaches you to ignore it.
 - **Its own advice, labelled as such.** A handful of extra warnings that the specification does
   not require (incompatible unit dimensions, a flow whose ports can only receive, a package that
   shadows a library root) are documented in [`conformance/own_rules.json`](conformance/own_rules.json)
   and never raised as errors.
+
+How well that works is measured, not claimed: see [the numbers](#the-numbers) at the end.
+
+## Command line
+
+The same engine runs outside the editor, for CI or scripts. The binary keeps upstream's name,
+`spec42`:
+
+```sh
+spec42 check path/to/model        # diagnostics for a folder, exit code 1 on errors
+spec42 diagram path/to/model --view Package::structureView -o structure.svg
+```
+
+Each release also ships the binary on its own for every platform.
+
+## The numbers
+
+For when you want to check before you trust. Everything below is reproducible from this
+repository.
 
 ### How the specification is mapped
 
@@ -127,92 +282,6 @@ specification. Method, the 8 pairs of the new battery that SysMVP still misses, 
 rounds judged by the pilot (blind battery, mutants):
 [docs/testing/TOOL-COMPARISON.md](docs/testing/TOOL-COMPARISON.md).
 
-## Views
-
-Declare a view in the model and SysMVP draws it with the SysML v2 graphical notation, in a
-light or dark theme. Turn any view to read top to bottom or left to right, click an element to
-jump to its declaration, and export the view as SVG.
-
-### Interconnection View
-
-Parts, ports, flows with the items they carry, and interfaces, nested as in the model.
-
-<p align="center">
-  <img src="vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station, read top to bottom: parts, ports, flows with their items, and an interface" width="760">
-</p>
-
-### Requirements
-
-Doc, subject, constraints, `satisfy`, `verify` and derivation.
-
-<p align="center">
-  <img src="vscode/media/marketplace/requirements-view-light.png" alt="Requirements of an electric kettle with their constraints and satisfy and verify links" width="880">
-</p>
-
-### State Transition View
-
-Nested and parallel states with triggers, guards and effects.
-
-<p align="center">
-  <img src="vscode/media/marketplace/state-transition-view-light.png" alt="Order lifecycle state machine" width="565">
-</p>
-
-### Action Flow View
-
-Actions with their parameters, successions, control nodes, flows between parameters and bindings to
-the owner's parameters, here read top to bottom.
-
-<p align="center">
-  <img src="vscode/media/marketplace/action-flow-view-light.png" alt="Action Flow View of an order fulfilment, read top to bottom: an accept action, fork and join, a guarded decision, flows between parameters, bindings to the owner's parameters and a send action" width="886">
-</p>
-
-### Use cases
-
-Actors, subjects, objectives and `include`.
-
-<p align="center">
-  <img src="vscode/media/marketplace/use-case-view-light.png" alt="Bike rental use cases with riders, docks and a payment provider" width="880">
-</p>
-
-### Grid View
-
-A traceability matrix from two `expose` statements, with the gaps left visible.
-
-<p align="center">
-  <img src="vscode/media/marketplace/grid-view-light.png" alt="Requirements-to-design matrix of the kettle" width="653">
-</p>
-
-The General View covers definitions, usages, specialization and compartments. Press `/` in the
-Views panel to search every view by name, package or kind, pin the ones you use, or let the
-panel follow the cursor.
-
-## Install
-
-1. Download the `.vsix` for your system from the
-   [latest release](https://github.com/ChristianCFranca/sysmvp/releases/latest): `win32-x64`
-   for Windows, `linux-x64` for Linux, `darwin-arm64` for a Mac with Apple silicon, `darwin-x64`
-   for an Intel Mac.
-2. In VS Code open **Extensions**, click **···** at the top, choose **Install from VSIX...** and
-   pick the file. Or in a terminal: `code --install-extension sysmvp-<version>-<platform>.vsix`.
-3. Open a folder with `.sysml` or `.kerml` files. Errors show as you type. Click the **V** in the
-   activity bar, or run **SysMVP: Open Views**, to see the views; **Get Started** in the same
-   side bar walks you through the rest.
-
-Nothing to configure: the language server and the SysML standard library come inside the
-package, and nothing leaves your machine.
-
-## Command line
-
-The same engine runs outside the editor, for CI or scripts. The binary keeps upstream's name,
-`spec42`:
-
-```sh
-spec42 check path/to/model        # diagnostics for a folder, exit code 1 on errors
-spec42 diagram path/to/model --view Package::structureView -o structure.svg
-```
-
-Each release also ships the binary on its own for every platform.
-
 ## Repository
 
 | Path | What it is |
@@ -240,7 +309,7 @@ that made this project possible. SysMVP follows upstream by merge (see `FORK.md`
 project, and is not affiliated with Elan8.
 
 The OMG [SysML v2 pilot implementation](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation)
-is the reference every check here is measured against. It is downloaded and run only as a test
+is the second reader every check here is compared with. It is downloaded and run only as a test
 oracle; none of its code is in this repository.
 
 ## Licence

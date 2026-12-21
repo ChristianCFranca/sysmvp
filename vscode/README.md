@@ -1,38 +1,29 @@
 # SysMVP – SysML v2 modeling for VS Code
 
-Write [SysML v2](https://www.omg.org/sysml/sysmlv2/) and KerML models as text. SysMVP checks them
-as you type against the SysML 2.0 and KerML 1.0 specifications, and draws the views the model
-declares. Free, open source, and nothing leaves your machine.
+Systems engineering is thinking a system through before it exists, and
+[SysML v2](https://www.omg.org/sysml/sysmlv2/) lets you write that thinking down as text. SysMVP
+is here so you can practise it with a tool you can trust: it tells you as you type which lines the
+SysML 2.0 and KerML 1.0 specifications reject, stays quiet when the model is valid, and draws the
+views your model declares as clean diagrams. Free, open source, and nothing leaves your machine.
+
+## What it feels like
+
+Write a few lines, fix what is red, look at the view, ask yourself whether that is really the
+system you mean. Each underlined line comes with why it is wrong and the usual fix.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/validation-light.png" alt="A pump station model with seven errors underlined and listed in the Problems panel" width="880" />
 </p>
 
-## Validation first
-
-- **Every file, every keystroke.** Syntax and semantic errors for the whole workspace, with the
-  SysML standard library (2026-04) loaded.
-- **Rules traced to the specification.** A name that does not resolve, a part typed by an
-  attribute def, an interface end that is not a port, a subject out of position. 856 rules were
-  mapped from the two specifications, each with its clause and page, and 365 have a test with a
-  model that follows the rule and one that breaks it. About 190 diagnostic rules, each with its
-  meaning and a typical fix.
-- **Judged by the specification.** On 134 invalid/valid pairs written from the specification by
-  a session that never saw any tool, SysMVP gets 126 right, against 113 for the OMG pilot and 102
-  for the next free tool. It reports one false error on 334 valid models.
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/conformance-light.png" alt="Seven free SysML v2 validators, the OMG pilot among them, judged by the specification. New battery of 134 pairs: SysMVP 126, OMG pilot 113, Sysmantic 102, Syside 101. Valid files with a false error, of 334: SysMVP 1." width="760" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station, read top to bottom" width="700" />
 </p>
 
 ## Views
 
-Declare a view in the model, for example
-`view structure : GeneralView { expose MyPackage::**; }`, and run **SysMVP: Open Views**.
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station, read top to bottom" width="700" />
-</p>
+A view is part of the model. Declare one, for example
+`view structure : StandardViewDefinitions::GeneralView { expose MyPackage::**; }`, and run
+**SysMVP: Open Views**.
 
 | View | Shows |
 | --- | --- |
@@ -44,7 +35,7 @@ Declare a view in the model, for example
 
 Press `/` in the Views panel to search views by name, package or kind; pin the ones you use, or
 let the panel follow the cursor. Turn a view to read top to bottom or left to right, click an element
-to open its declaration, and export any view as SVG.
+to open its declaration, and export any view as SVG for your slides and reports.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/state-transition-view-light.png" alt="Order lifecycle state machine" width="565" />
@@ -53,6 +44,14 @@ to open its declaration, and export any view as SVG.
 <p align="center">
   <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png" alt="Requirements-to-design traceability matrix" width="653" />
 </p>
+
+## Start in two minutes
+
+Open a folder, create a `.sysml` file and paste a small model, such as the electric kettle in the
+[repository README](https://github.com/ChristianCFranca/sysmvp#start-in-two-minutes). Click the
+**V** in the activity bar to open its view. Then break a line on purpose and watch it turn red.
+**Get Started** in the SysMVP side bar walks you through the rest. The language server and the
+SysML standard library are inside the extension: nothing to install or configure.
 
 ## Editing
 
@@ -64,7 +63,28 @@ to open its declaration, and export any view as SVG.
 | Formatting and highlighting | A formatter for SysML v2 and KerML, and semantic highlighting. |
 | Libraries | The OMG standard library is bundled. Add your own with **SysMVP: Library: Manage Custom Libraries**. |
 
-**Get Started** in the SysMVP side bar walks through the basics.
+## The spec is the law
+
+- **Every file, every keystroke.** Syntax and semantic errors for the whole workspace, with the
+  SysML standard library (2026-04) loaded. About 190 diagnostic rules, each with its meaning and a
+  typical fix.
+- **Rules traced to the specification.** A name that does not resolve, a part typed by an
+  attribute def, an interface end that is not a port, a subject out of position. 856 rules were
+  mapped from the two specifications, each with its clause and page, and 365 have a test with a
+  model that follows the rule and one that breaks it.
+- **Few false alarms.** One false error on 334 valid models. A tool that cries wolf teaches you
+  to ignore it.
+
+## The numbers
+
+On 134 invalid/valid pairs written from the specification by a session that never saw any tool,
+SysMVP gets 126 right, against 113 for the OMG pilot and 102 for the next free tool. Method and
+full table in the
+[repository README](https://github.com/ChristianCFranca/sysmvp#the-numbers).
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/conformance-light.png" alt="Seven free SysML v2 validators, the OMG pilot among them, judged by the specification. New battery of 134 pairs: SysMVP 126, OMG pilot 113, Sysmantic 102, Syside 101. Valid files with a false error, of 334: SysMVP 1." width="760" />
+</p>
 
 ## Settings
 
