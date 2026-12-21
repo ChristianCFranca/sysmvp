@@ -96,7 +96,34 @@ jobs:
 
       - name: Publish to the VS Code Marketplace
         if: steps.choose.outputs.run == 'true' && matrix.registry == 'marketplace'
-        run: npx --yes "@vscode/vsce@${VSCE_VERSION}" publish --oidc --skip-duplicate --packagePath dist/*.vsix
+        env:
+          TAG: ${{ inputs.tag }}
+        # One platform at a time, and each must show up in the Marketplace before the next.
+        # In v0.9.0 the four went in one command: vsce reported all four as published, but only
+        # the first (which created the extension) stayed; the other three were dropped silently.
+        run: |
+          version="${TAG#v}"
+          id=$(unzip -p "$(ls dist/*.vsix | head -1)" extension/package.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const p=JSON.parse(s);console.log(p.publisher+"."+p.name)})')
+          listed() {
+            curl -fsS -X POST https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery \
+              -H 'Content-Type: application/json' -H 'Accept: application/json;api-version=7.2-preview.1' \
+              -d "{\"filters\":[{\"criteria\":[{\"filterType\":7,\"value\":\"$id\"}]}],\"flags\":1}" |
+              node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const e=JSON.parse(s).results[0].extensions[0];for(const v of (e?e.versions:[]))console.log(v.version+" "+(v.targetPlatform||"universal"))})'
+          }
+          for vsix in dist/*.vsix; do
+            target=$(unzip -p "$vsix" extension.vsixmanifest | grep -o 'TargetPlatform="[^"]*"' | cut -d'"' -f2)
+            for attempt in 1 2 3; do
+              npx --yes "@vscode/vsce@${VSCE_VERSION}" publish --oidc --skip-duplicate --packagePath "$vsix"
+              for wait in $(seq 1 20); do
+                if listed | grep -qx "$version $target"; then echo "$id $version ($target) is listed."; continue 3; fi
+                sleep 15
+              done
+              echo "::warning::$id $version ($target) is not listed after 5 minutes (attempt $attempt)."
+            done
+            echo "::error::$id $version ($target) never appeared in the Marketplace."
+            exit 1
+          done
+          listed
 
       - name: Publish to Open VSX
         if: steps.choose.outputs.run == 'true' && matrix.registry == 'open-vsx'
