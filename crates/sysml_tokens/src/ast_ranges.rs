@@ -38,6 +38,12 @@ fn token_index(role: SyntaxRole) -> u32 {
         SyntaxRole::Property => TYPE_PROPERTY,
         SyntaxRole::Interface => TYPE_INTERFACE,
         SyntaxRole::Function => TYPE_FUNCTION,
+        SyntaxRole::Definition => TYPE_DEFINITION,
+        SyntaxRole::Usage => TYPE_USAGE,
+        SyntaxRole::Requirement => TYPE_REQUIREMENT,
+        SyntaxRole::Metadata => TYPE_METADATA,
+        SyntaxRole::EnumeratedValue => TYPE_ENUM_VALUE,
+        SyntaxRole::Documentation => TYPE_DOC,
     }
 }
 

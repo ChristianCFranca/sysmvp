@@ -83,6 +83,43 @@
         }
       }
     ],
+    "semanticTokenTypes": [
+      {
+        "id": "sysmlDoc",
+        "superType": "string",
+        "description": "Text of a SysML `doc` element (documentation is part of the model, not a comment)."
+      },
+      {
+        "id": "sysmlDefinition",
+        "superType": "class",
+        "description": "Declared name of a SysML definition (`part def`, `attribute def`, `action def`, ...)."
+      },
+      {
+        "id": "sysmlUsage",
+        "superType": "property",
+        "description": "Declared name of a SysML usage (`part`, `attribute`, `port`, `action`, parameters, ...)."
+      },
+      {
+        "id": "sysmlMetadata",
+        "superType": "decorator",
+        "description": "SysML metadata: `metadata def`, `@M`, `#M`, and metadata usages."
+      },
+      {
+        "id": "sysmlRequirement",
+        "superType": "interface",
+        "description": "Declared name of a SysML requirement or concern, definition or usage."
+      },
+      {
+        "id": "sysmlRelationship",
+        "superType": "keyword",
+        "description": "SysML relationship keyword or operator: `:`, `:>`, `:>>`, `specializes`, `satisfy`, `verify`, ..."
+      },
+      {
+        "id": "sysmlEnumValue",
+        "superType": "enumMember",
+        "description": "Declared name of a SysML enumerated value."
+      }
+    ],
     "semanticTokenScopes": [
       {
         "language": "sysml",
@@ -122,6 +159,28 @@
           ],
           "function": [
             "function"
+          ],
+          "sysmlDoc": [
+            "string.quoted.other.documentation.sysml"
+          ],
+          "sysmlDefinition": [
+            "entity.name.type.class.definition.sysml"
+          ],
+          "sysmlUsage": [
+            "variable.other.property.usage.sysml"
+          ],
+          "sysmlMetadata": [
+            "constant.other.symbol.metadata.sysml",
+            "constant.character.escape.metadata.sysml"
+          ],
+          "sysmlRequirement": [
+            "entity.name.function.requirement.sysml"
+          ],
+          "sysmlRelationship": [
+            "keyword.control.relationship.sysml"
+          ],
+          "sysmlEnumValue": [
+            "variable.other.enummember.sysml"
           ]
         }
       },
@@ -163,6 +222,28 @@
           ],
           "function": [
             "function"
+          ],
+          "sysmlDoc": [
+            "string.quoted.other.documentation.sysml"
+          ],
+          "sysmlDefinition": [
+            "entity.name.type.class.definition.sysml"
+          ],
+          "sysmlUsage": [
+            "variable.other.property.usage.sysml"
+          ],
+          "sysmlMetadata": [
+            "constant.other.symbol.metadata.sysml",
+            "constant.character.escape.metadata.sysml"
+          ],
+          "sysmlRequirement": [
+            "entity.name.function.requirement.sysml"
+          ],
+          "sysmlRelationship": [
+            "keyword.control.relationship.sysml"
+          ],
+          "sysmlEnumValue": [
+            "variable.other.enummember.sysml"
           ]
         }
       }

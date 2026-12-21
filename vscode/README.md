@@ -94,8 +94,42 @@ SysML standard library are inside the extension: nothing to install or configure
 | Completion and import fixes | Names from your model and the libraries. Accepting one adds the missing import. |
 | Navigation | Go to definition, find references, rename, document symbols and type hierarchy. |
 | Hover and Feature Inspector | Documentation, resolved types, inherited features, relationships and values. |
-| Formatting and highlighting | A formatter for SysML v2 and KerML, and semantic highlighting. |
+| Formatting and highlighting | A formatter for SysML v2 and KerML, and highlighting by SysML category (below). |
 | Libraries | The OMG standard library is bundled. Add your own with **SysMVP: Library: Manage Custom Libraries**. |
+
+## Colours by SysML category
+
+The language server tells VS Code what each piece of text *is* in the model, not just how it is
+spelled. `doc` text is documentation, not a comment, so it is no longer greyed out. Each
+category has its own token type with a fallback colour, so any theme paints it without setup:
+
+| Token type | What it marks |
+| --- | --- |
+| `sysmlDoc` | The text of a `doc` element. `//` notes and `comment` elements stay comments. |
+| `sysmlDefinition` | The name of a definition: `part def Engine`, `action def Drive`. |
+| `sysmlUsage` | The name of a usage: `part engine`, `attribute mass`, `in speed`. |
+| `sysmlRequirement` | The name of a requirement or concern, definition or usage, short name included. |
+| `sysmlMetadata` | `metadata def`, `@Safety`, `#refinement` and metadata usages. |
+| `sysmlRelationship` | `:`, `:>`, `:>>`, `specializes`, `subsets`, `redefines`, `satisfy`, `verify`... |
+| `sysmlEnumValue` | The name of an enumerated value. |
+
+Type references keep the standard `type` token, and keywords the standard `keyword` token.
+To choose your own colours, add rules by name to your `settings.json`. Leave out the
+`[Theme Name]` level to apply them to every theme:
+
+```json
+"editor.semanticTokenColorCustomizations": {
+  "[Monokai Pro]": {
+    "rules": {
+      "sysmlDoc": { "foreground": "#A9DC76", "italic": false },
+      "sysmlRequirement": { "foreground": "#FFD866", "bold": true },
+      "sysmlRelationship": "#AB9DF2"
+    }
+  }
+}
+```
+
+Run **Developer: Inspect Editor Tokens and Scopes** on any word to see its token type.
 
 ## The spec is the law
 

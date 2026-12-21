@@ -9,8 +9,7 @@ fn parse_for_editor(text: &str) -> ParsedSource {
     sysml_query::syntax::SyntaxService::new().parse_text(text)
 }
 use sysml_tokens::{
-    ast_semantic_ranges, semantic_tokens_full, TYPE_CLASS, TYPE_FUNCTION, TYPE_KEYWORD,
-    TYPE_PROPERTY, TYPE_TYPE,
+    ast_semantic_ranges, semantic_tokens_full, TYPE_DEFINITION, TYPE_KEYWORD, TYPE_TYPE, TYPE_USAGE,
 };
 
 fn fixture_path(relative: &str) -> PathBuf {
@@ -87,7 +86,7 @@ fn state_machine_demo_fixture_tokens() {
     );
     assert_eq!(
         token_type_on_line(&content, &decoded, 6, "Idle"),
-        Some(TYPE_CLASS)
+        Some(TYPE_DEFINITION)
     );
 
     // Nested state usage: `state idle : Idle;`
@@ -97,7 +96,7 @@ fn state_machine_demo_fixture_tokens() {
     );
     assert_eq!(
         token_type_on_line(&content, &decoded, 12, "idle"),
-        Some(TYPE_PROPERTY)
+        Some(TYPE_USAGE)
     );
     assert_eq!(
         token_type_on_line(&content, &decoded, 12, "Idle"),
@@ -118,9 +117,9 @@ fn constraint_def_package_member_tokens() {
     let decoded = decode_semantic_tokens(&tokens.data);
 
     for (line, name, expected) in [
-        (1, "MassLimit", TYPE_CLASS),
-        (2, "TotalMass", TYPE_FUNCTION),
-        (3, "Status", TYPE_CLASS),
+        (1, "MassLimit", TYPE_DEFINITION),
+        (2, "TotalMass", TYPE_DEFINITION),
+        (3, "Status", TYPE_DEFINITION),
     ] {
         assert_eq!(
             token_type_on_line(content, &decoded, line, "def"),

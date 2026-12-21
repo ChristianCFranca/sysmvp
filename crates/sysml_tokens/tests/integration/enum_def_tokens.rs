@@ -3,7 +3,9 @@ use sysml_query::syntax::ParsedSource;
 fn parse_for_editor(text: &str) -> ParsedSource {
     sysml_query::syntax::SyntaxService::new().parse_text(text)
 }
-use sysml_tokens::{ast_semantic_ranges, semantic_tokens_full, TYPE_CLASS, TYPE_PROPERTY};
+use sysml_tokens::{
+    ast_semantic_ranges, semantic_tokens_full, TYPE_DEFINITION, TYPE_ENUM_VALUE, TYPE_USAGE,
+};
 
 fn decode_semantic_tokens(data: &[u32]) -> Vec<(u32, u32, u32, u32)> {
     let mut line: u32 = 0;
@@ -61,7 +63,7 @@ fn multiline_enum_def_narrows_class_token_to_name_only() {
 
     assert_eq!(
         token_type_for(content, &decoded, "VariantConcernKind"),
-        Some(TYPE_CLASS),
+        Some(TYPE_DEFINITION),
         "the enum's own name should still be classified as a class/type"
     );
     for member in [
@@ -72,7 +74,7 @@ fn multiline_enum_def_narrows_class_token_to_name_only() {
     ] {
         assert_ne!(
             token_type_for(content, &decoded, member),
-            Some(TYPE_CLASS),
+            Some(TYPE_DEFINITION),
             "enum member `{member}` must not inherit the enum's class token"
         );
     }
@@ -93,21 +95,21 @@ fn multiline_enum_def_members_get_their_own_token() {
 
     assert_eq!(
         token_type_for(content, &decoded, "entryLevel"),
-        Some(TYPE_PROPERTY),
+        Some(TYPE_ENUM_VALUE),
         "enum members should be classified like named constants, not left uncolored"
     );
     assert_eq!(
         token_type_for(content, &decoded, "flagship"),
-        Some(TYPE_PROPERTY)
+        Some(TYPE_ENUM_VALUE)
     );
 }
 
 /// Regression test: `entry`, `standard`, and `concern` are reserved keywords in other SysML
 /// contexts (`entry`/`exit` actions, `concern def`), so the lexer tags them TYPE_KEYWORD purely
 /// by spelling. When used as enum members or an attribute name, the AST pass correctly computes
-/// TYPE_PROPERTY for them, but the merge guard in `apply_ast_semantic_ranges` used to discard any
+/// a declared-name type for them, but the merge guard in `apply_ast_semantic_ranges` used to discard any
 /// AST override on a lexer-tagged keyword token, so these identifiers rendered as keywords
-/// instead of properties.
+/// instead of names.
 #[test]
 fn keyword_lookalike_identifiers_are_classified_as_properties() {
     let content = r#"package P {
@@ -125,11 +127,15 @@ fn keyword_lookalike_identifiers_are_classified_as_properties() {
     let (tokens, _) = semantic_tokens_full(content, Some(&ranges));
     let decoded = decode_semantic_tokens(&tokens.data);
 
-    for ident in ["entry", "standard", "concern"] {
+    for (ident, expected) in [
+        ("entry", TYPE_ENUM_VALUE),
+        ("standard", TYPE_ENUM_VALUE),
+        ("concern", TYPE_USAGE),
+    ] {
         assert_eq!(
             token_type_for(content, &decoded, ident),
-            Some(TYPE_PROPERTY),
-            "`{ident}` is used here as an identifier, not a keyword, and must be colored as a property"
+            Some(expected),
+            "`{ident}` is used here as an identifier, not a keyword, and must be colored as one"
         );
     }
 }
@@ -144,10 +150,10 @@ fn single_line_enum_def_still_narrows_correctly() {
 
     assert_eq!(
         token_type_for(content, &decoded, "Status"),
-        Some(TYPE_CLASS)
+        Some(TYPE_DEFINITION)
     );
     assert_eq!(
         token_type_for(content, &decoded, "pending"),
-        Some(TYPE_PROPERTY)
+        Some(TYPE_ENUM_VALUE)
     );
 }

@@ -3,6 +3,34 @@
 use crate::types::*;
 use sysml_query::syntax::is_reserved_keyword;
 
+/// Reserved keywords that name a relationship between elements rather than declare one.
+///
+/// Every entry is a SysML reserved keyword (the test at the end of this file pins that), so classifying by
+/// spelling is exact: a reserved word can only ever be that keyword.
+pub(crate) const RELATIONSHIP_KEYWORDS: &[&str] = &[
+    "allocate",
+    "bind",
+    "connect",
+    "crosses",
+    "defined",
+    "dependency",
+    "exhibit",
+    "expose",
+    "frame",
+    "include",
+    "perform",
+    "redefines",
+    "references",
+    "satisfy",
+    "specializes",
+    "subsets",
+    "verify",
+];
+
+fn is_relationship_keyword(word: &str) -> bool {
+    RELATIONSHIP_KEYWORDS.binary_search(&word).is_ok()
+}
+
 /// Token: (line, start_char, length, type_index).
 /// Returns (tokens, still_inside_block_comment).
 pub fn tokenize_line(
@@ -73,6 +101,8 @@ pub fn tokenize_line(
                     i += 1;
                 }
                 if !found_closing {
+                    // The comment runs to the end of the line, last character included.
+                    i = n;
                     still_in_block_comment = true;
                 }
                 last_was_colon = false;
@@ -92,6 +122,8 @@ pub fn tokenize_line(
                     i += 1;
                 }
                 if !found_closing {
+                    // The comment runs to the end of the line, last character included.
+                    i = n;
                     still_in_block_comment = true;
                 }
                 last_was_colon = false;
@@ -134,7 +166,7 @@ pub fn tokenize_line(
             continue;
         }
 
-        if chars[i] == '@' {
+        if chars[i] == '@' || chars[i] == '#' {
             let start = i;
             i += 1;
             while i < n
@@ -149,10 +181,23 @@ pub fn tokenize_line(
                 }
             }
             last_was_colon = false;
-            tokens.push((line_index, start as u32, (i - start) as u32, TYPE_VARIABLE));
+            // `@` and `#` introduce nothing but metadata in SysML: `@M` annotates, `#M` is
+            // prefix metadata. A lone `#` (no name after it) stays an operator.
+            let token_type = if i - start > 1 {
+                TYPE_METADATA
+            } else {
+                TYPE_OPERATOR
+            };
+            tokens.push((line_index, start as u32, (i - start) as u32, token_type));
             continue;
         }
 
+        if chars[i] == ':' && i + 2 < n && chars[i + 1] == ':' && chars[i + 2] == '>' {
+            last_was_colon = false;
+            tokens.push((line_index, i as u32, 3, TYPE_RELATIONSHIP));
+            i += 3;
+            continue;
+        }
         if chars[i] == ':' && i + 1 < n && chars[i + 1] == '>' {
             let start = i;
             i += 2;
@@ -160,7 +205,12 @@ pub fn tokenize_line(
                 i += 1;
             }
             last_was_colon = false;
-            tokens.push((line_index, start as u32, (i - start) as u32, TYPE_OPERATOR));
+            tokens.push((
+                line_index,
+                start as u32,
+                (i - start) as u32,
+                TYPE_RELATIONSHIP,
+            ));
             continue;
         }
         if chars[i] == ':' && i + 1 < n && chars[i + 1] == ':' {
@@ -219,7 +269,12 @@ pub fn tokenize_line(
             }
             let word: String = chars[start..i].iter().collect();
             let len = (i - start) as u32;
-            let token_type = if is_reserved_keyword(&word) {
+            let token_type = if is_relationship_keyword(&word) {
+                last_was_colon = false;
+                expect_import_name = false;
+                expect_package_name = false;
+                TYPE_RELATIONSHIP
+            } else if is_reserved_keyword(&word) {
                 last_was_colon = false;
                 if word == "package" {
                     expect_package_name = true;
@@ -265,8 +320,14 @@ pub fn tokenize_line(
         {
             let start = i;
             last_was_colon = chars[i] == ':';
+            // A lone `:` is feature typing (`defined by` / `typed by`); `:=` is assignment.
+            let token_type = if chars[i] == ':' && (i + 1 >= n || chars[i + 1] != '=') {
+                TYPE_RELATIONSHIP
+            } else {
+                TYPE_OPERATOR
+            };
             i += 1;
-            tokens.push((line_index, start as u32, (i - start) as u32, TYPE_OPERATOR));
+            tokens.push((line_index, start as u32, (i - start) as u32, token_type));
             continue;
         }
 
@@ -274,4 +335,19 @@ pub fn tokenize_line(
     }
 
     (tokens, still_in_block_comment)
+}
+
+#[cfg(test)]
+mod relationship_keyword_tests {
+    use super::*;
+
+    #[test]
+    fn relationship_keywords_are_sorted_reserved_keywords() {
+        assert!(RELATIONSHIP_KEYWORDS
+            .windows(2)
+            .all(|pair| pair[0] < pair[1]));
+        for keyword in RELATIONSHIP_KEYWORDS {
+            assert!(is_reserved_keyword(keyword), "{keyword} is not reserved");
+        }
+    }
 }

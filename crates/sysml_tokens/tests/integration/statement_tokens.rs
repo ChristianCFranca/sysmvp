@@ -2,8 +2,8 @@
 //! directed parameters, `perform`, state actions, assignments and `for` loops.
 
 use sysml_tokens::{
-    ast_semantic_ranges, semantic_tokens_full, TYPE_FUNCTION, TYPE_KEYWORD, TYPE_NAMES,
-    TYPE_PROPERTY, TYPE_TYPE,
+    ast_semantic_ranges, semantic_tokens_full, TYPE_DEFINITION, TYPE_ENUM_VALUE, TYPE_KEYWORD,
+    TYPE_NAMES, TYPE_PROPERTY, TYPE_RELATIONSHIP, TYPE_TYPE, TYPE_USAGE,
 };
 
 /// Token types for `content`, as `(line, word, type)` in document order.
@@ -94,7 +94,7 @@ fn direction_keywords_stay_keywords_and_parameters_keep_name_and_type() {
             statement,
             &[
                 (direction, TYPE_KEYWORD),
-                (name, TYPE_PROPERTY),
+                (name, TYPE_USAGE),
                 ("Real", TYPE_TYPE),
             ],
         );
@@ -114,7 +114,7 @@ fn redefined_parameter_and_default_value_keep_their_roles() {
         ACTIONS,
         "in limit",
         &[
-            ("limit", TYPE_PROPERTY),
+            ("limit", TYPE_USAGE),
             ("default", TYPE_KEYWORD),
             ("speed", TYPE_PROPERTY),
             ("as", TYPE_KEYWORD),
@@ -133,9 +133,9 @@ fn performed_action_has_a_usage_name_and_a_type_reference() {
             ACTIONS,
             statement,
             &[
-                ("perform", TYPE_KEYWORD),
+                ("perform", TYPE_RELATIONSHIP),
                 ("action", TYPE_KEYWORD),
-                (name, TYPE_PROPERTY),
+                (name, TYPE_USAGE),
                 ("Initialize", TYPE_TYPE),
             ],
         );
@@ -144,7 +144,7 @@ fn performed_action_has_a_usage_name_and_a_type_reference() {
     assert_line(
         ACTIONS,
         "action step",
-        &[("step", TYPE_PROPERTY), ("Initialize", TYPE_TYPE)],
+        &[("step", TYPE_USAGE), ("Initialize", TYPE_TYPE)],
     );
 }
 
@@ -153,7 +153,7 @@ fn performed_reference_is_a_usage() {
     assert_line(
         ACTIONS,
         "perform warmUp;",
-        &[("perform", TYPE_KEYWORD), ("warmUp", TYPE_PROPERTY)],
+        &[("perform", TYPE_RELATIONSHIP), ("warmUp", TYPE_PROPERTY)],
     );
 }
 
@@ -164,7 +164,7 @@ fn state_entry_action_has_a_usage_name_and_a_type_reference() {
         "entry action init",
         &[
             ("entry", TYPE_KEYWORD),
-            ("init", TYPE_PROPERTY),
+            ("init", TYPE_USAGE),
             ("Initialize", TYPE_TYPE),
         ],
     );
@@ -186,7 +186,7 @@ fn assignment_and_for_loop_keywords_stay_keywords() {
         "for i in",
         &[
             ("for", TYPE_KEYWORD),
-            ("i", TYPE_PROPERTY),
+            ("i", TYPE_USAGE),
             ("in", TYPE_KEYWORD),
         ],
     );
@@ -217,7 +217,7 @@ fn keywords_inside_member_ranges_stay_keywords() {
         "stakeholder driver",
         &[("stakeholder", TYPE_KEYWORD)],
     );
-    assert_line(content, "entry;", &[("entry", TYPE_PROPERTY)]);
+    assert_line(content, "entry;", &[("entry", TYPE_ENUM_VALUE)]);
 }
 
 #[test]
@@ -244,8 +244,8 @@ fn named_assign_and_terminate_headers_keep_precise_roles_in_definitions_and_usag
             statement,
             &[
                 ("action", TYPE_KEYWORD),
-                (short, TYPE_PROPERTY),
-                (name, TYPE_PROPERTY),
+                (short, TYPE_USAGE),
+                (name, TYPE_USAGE),
                 ("Work", TYPE_TYPE),
                 (keyword, TYPE_KEYWORD),
             ],
@@ -255,6 +255,6 @@ fn named_assign_and_terminate_headers_keep_precise_roles_in_definitions_and_usag
     assert_line(
         source,
         "action def <work>",
-        &[("work", TYPE_FUNCTION), ("Work", TYPE_FUNCTION)],
+        &[("work", TYPE_DEFINITION), ("Work", TYPE_DEFINITION)],
     );
 }
