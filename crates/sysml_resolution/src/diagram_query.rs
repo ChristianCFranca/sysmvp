@@ -3526,6 +3526,15 @@ impl PublishedResolution {
         let QueryAnswer::Resolved(details) = self.element_details(item).answer else {
             return None;
         };
+        // Only an end that is itself what flows names the payload. A flow written between two
+        // ports (`flow from a.p to b.q`) carries the port's items, and the port's own definition
+        // is no payload.
+        if !matches!(
+            details.inspection.kind,
+            ElementKind::ItemUsage | ElementKind::PartUsage | ElementKind::AttributeUsage
+        ) {
+            return None;
+        }
         let mut types = details
             .effective_typing
             .types
