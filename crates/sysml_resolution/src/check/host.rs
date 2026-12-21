@@ -986,7 +986,7 @@ impl<D> SemanticModel<D> {
                         .map_or(0, |(segments, _)| segments.len())
                 };
                 let delegates = matches!(
-                    (segment_count(&settled[0].1), segment_count(&settled[1].1)),
+                    (segment_count(settled[0].1), segment_count(settled[1].1)),
                     (1, 2..) | (2.., 1)
                 );
                 let code = if self.types_are_unrelated(left, right)
