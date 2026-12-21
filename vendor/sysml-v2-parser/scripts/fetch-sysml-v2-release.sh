@@ -90,4 +90,7 @@ if [[ -e "$DESTINATION_PATH" ]]; then
 fi
 
 mv "$STAGING_PATH" "$DESTINATION_PATH"
+# build.rs watches the BNF only when it exists, and always watches this file: touching it makes the
+# next build check the downloaded grammar against the pinned hash.
+touch "${TARGET_FILE}"
 echo "SysML v2 release ${VERSION} is ready at ${DESTINATION_PATH}"
