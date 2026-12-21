@@ -110,10 +110,10 @@ mod tests {
                 *candidate == role && range.start_line == line && range.start_character == start
             })
         };
-        assert!(has_role(2, "overview", SyntaxRole::Property));
+        assert!(has_role(2, "overview", SyntaxRole::Usage));
         assert!(has_role(2, "Domain::Overview", SyntaxRole::Type));
         assert!(has_role(2, "Other::Overview", SyntaxRole::Type));
-        assert!(has_role(3, "detail", SyntaxRole::Property));
+        assert!(has_role(3, "detail", SyntaxRole::Usage));
         assert!(has_role(3, "Domain::Detail", SyntaxRole::Type));
     }
 
@@ -141,12 +141,10 @@ mod tests {
         }
         // A state action names a usage, like a plain `action named : A;` (spec42 #356).
         let named = source.lines().nth(5).unwrap().find("named").unwrap() as u32;
-        assert!(roles
-            .iter()
-            .any(|(range, role)| *role == SyntaxRole::Property
-                && range.start_line == 5
-                && range.start_character == named
-                && range.end_character == named + 5));
+        assert!(roles.iter().any(|(range, role)| *role == SyntaxRole::Usage
+            && range.start_line == 5
+            && range.start_character == named
+            && range.end_character == named + 5));
     }
 
     #[test]
@@ -284,11 +282,52 @@ impl ParsedSource {
     }
 
     /// Every span the grammar gives a role, in source order.
+    ///
+    /// The coarse roles of the token-range collector come first. The SysML categories of
+    /// [`token_categories`] then refine them: a category on exactly the span of an earlier role
+    /// replaces that role, and any other category span is added. Category spans keep their true
+    /// multi-line extent, which a `doc` body needs.
     pub fn token_roles(&self) -> Vec<(SyntaxRange, SyntaxRole)> {
-        token_ranges::semantic_token_roles(self.inner(), self.source())
-            .into_iter()
-            .filter_map(|(range, role)| Some((self.positions().syntax_range(range)?, role)))
-            .collect()
+        let mut roles: Vec<(SyntaxRange, SyntaxRole)> =
+            token_ranges::semantic_token_roles(self.inner(), self.source())
+                .into_iter()
+                .filter_map(|(range, role)| Some((self.positions().syntax_range(range)?, role)))
+                .collect();
+        let key = |range: &SyntaxRange| {
+            (
+                range.start_line,
+                range.start_character,
+                range.end_line,
+                range.end_character,
+            )
+        };
+        let mut by_range: std::collections::HashMap<_, usize> = roles
+            .iter()
+            .enumerate()
+            .map(|(index, (range, _))| (key(range), index))
+            .collect();
+        for span in token_categories::semantic_token_categories(self.inner()) {
+            let (Some(start), Some(end)) = (
+                self.positions().position(span.start),
+                self.positions().position(span.end),
+            ) else {
+                continue;
+            };
+            let range = SyntaxRange {
+                start_line: start.line,
+                start_character: start.character,
+                end_line: end.line,
+                end_character: end.character,
+            };
+            match by_range.get(&key(&range)) {
+                Some(&index) => roles[index].1 = span.role,
+                None => {
+                    by_range.insert(key(&range), roles.len());
+                    roles.push((range, span.role));
+                }
+            }
+        }
+        roles
     }
 
     /// The declared names of every top-level package.
@@ -623,12 +662,25 @@ pub enum SyntaxRole {
     Interface,
     /// A calculation or expression definition.
     Function,
+    /// The declared name of a definition (`part def`, `attribute def`, `action def`, ...).
+    Definition,
+    /// The declared name of a usage (`part`, `attribute`, `port`, `action`, parameters, ...).
+    Usage,
+    /// The declared name of a requirement or concern, definition or usage.
+    Requirement,
+    /// A metadata definition or usage name, or the metadata type an annotation applies.
+    Metadata,
+    /// The declared name of an enumerated value.
+    EnumeratedValue,
+    /// A `doc` element, keyword through comment body. Only its comment text is repainted.
+    Documentation,
 }
 
 mod closure_targets;
 mod cursor;
 mod imports;
 mod outline;
+mod token_categories;
 mod type_slot;
 
 pub use closure_targets::PackageTargets;

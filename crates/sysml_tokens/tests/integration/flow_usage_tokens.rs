@@ -43,7 +43,7 @@ fn assert_message_line(content: &str, line: u32) {
     assert_eq!(kind(&tokens, "of"), "keyword", "{tokens:?}");
     assert_eq!(
         kind(&tokens, "transmitDeliveryCode"),
-        "property",
+        "sysmlUsage",
         "{tokens:?}"
     );
     assert_eq!(kind(&tokens, "DeliveryCode"), "type", "{tokens:?}");
@@ -86,7 +86,7 @@ fn flow_in_action_body_paints_name_and_payload_type() {
 ";
     let tokens = line_tokens(content, 5);
     assert_eq!(kind(&tokens, "flow"), "keyword", "{tokens:?}");
-    assert_eq!(kind(&tokens, "fuelFlow"), "property", "{tokens:?}");
+    assert_eq!(kind(&tokens, "fuelFlow"), "sysmlUsage", "{tokens:?}");
     assert_eq!(kind(&tokens, "Fuel"), "type", "{tokens:?}");
 }
 

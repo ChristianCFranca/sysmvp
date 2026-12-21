@@ -4,7 +4,7 @@ fn parse_for_editor(text: &str) -> ParsedSource {
     sysml_query::syntax::SyntaxService::new().parse_text(text)
 }
 use sysml_tokens::{
-    ast_semantic_ranges, semantic_tokens_full, TYPE_CLASS, TYPE_KEYWORD, TYPE_PROPERTY, TYPE_TYPE,
+    ast_semantic_ranges, semantic_tokens_full, TYPE_DEFINITION, TYPE_KEYWORD, TYPE_TYPE, TYPE_USAGE,
 };
 
 fn decode_semantic_tokens(data: &[u32]) -> Vec<(u32, u32, u32, u32)> {
@@ -92,7 +92,7 @@ fn definition_keywords_stay_keyword_after_ast_merge() {
             .iter()
             .find(|(text, _)| text == "Idle")
             .map(|(_, ty)| *ty),
-        Some(TYPE_CLASS),
+        Some(TYPE_DEFINITION),
         "definition name on state def line: {:?}",
         state_line
     );
@@ -121,7 +121,7 @@ fn definition_keywords_stay_keyword_after_ast_merge() {
             .iter()
             .find(|(text, _)| text == "StartMissionEvent")
             .map(|(_, ty)| *ty),
-        Some(TYPE_CLASS),
+        Some(TYPE_DEFINITION),
         "definition name on item def line: {:?}",
         item_line
     );
@@ -159,8 +159,8 @@ fn state_def_body_tokenizes_transition_to_done() {
             .iter()
             .find(|(text, _)| text == "off_to_done")
             .map(|(_, ty)| *ty),
-        Some(TYPE_PROPERTY),
-        "transition name should be a property: {:?}",
+        Some(TYPE_USAGE),
+        "transition name should be a usage: {:?}",
         transition_line
     );
 }
@@ -184,7 +184,7 @@ fn nested_state_usage_tokenizes_name_and_type() {
             .iter()
             .find(|(t, _)| t == "idle")
             .map(|(_, ty)| *ty),
-        Some(TYPE_PROPERTY),
+        Some(TYPE_USAGE),
         "usage line: {:?}",
         usage_line
     );

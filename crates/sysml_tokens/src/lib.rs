@@ -21,7 +21,11 @@ pub struct SemanticTokensDto {
     pub data: Vec<u32>,
 }
 
-/// Legend token type names (indices 0..=11). Order must match the TYPE_* constants.
+/// Legend token type names (indices 0..=18). Order must match the TYPE_* constants.
+///
+/// The first twelve are LSP standard types. The `sysml*` types are the SysML categories; the
+/// VS Code extension declares each one (`contributes.semanticTokenTypes`) with a standard super
+/// type and fallback TextMate scopes, so every theme paints them without configuration.
 pub fn legend_token_types() -> &'static [&'static str] {
     &[
         "keyword",
@@ -36,7 +40,28 @@ pub fn legend_token_types() -> &'static [&'static str] {
         "interface",
         "property",
         "function",
+        "sysmlDoc",
+        "sysmlDefinition",
+        "sysmlUsage",
+        "sysmlMetadata",
+        "sysmlRequirement",
+        "sysmlRelationship",
+        "sysmlEnumValue",
     ]
+}
+
+/// The token types that name a declared element, which may repaint a token spelled like a
+/// keyword or a quoted-name string when the AST spans exactly that token.
+fn is_declared_name(token_type: u32) -> bool {
+    matches!(
+        token_type,
+        TYPE_PROPERTY
+            | TYPE_DEFINITION
+            | TYPE_USAGE
+            | TYPE_REQUIREMENT
+            | TYPE_METADATA
+            | TYPE_ENUM_VALUE
+    )
 }
 
 fn token_ast_type(
@@ -44,10 +69,14 @@ fn token_ast_type(
     start_char: u32,
     length: u32,
     ast_ranges: &[(SourceRange, u32)],
+    admit: impl Fn(u32) -> bool,
 ) -> Option<(u32, usize)> {
     let end_char = start_char + length;
     let mut best: Option<(u32, usize, u32)> = None;
     for (i, (r, token_type)) in ast_ranges.iter().enumerate() {
+        if !admit(*token_type) {
+            continue;
+        }
         if line >= r.start_line && line <= r.end_line {
             let range_start = if line == r.start_line {
                 r.start_character
@@ -145,13 +174,22 @@ fn apply_ast_semantic_ranges(
         }
     }
     for (line, start, len, type_idx) in tokens.iter_mut() {
-        let can_override = *type_idx == TYPE_VARIABLE
-            || *type_idx == TYPE_NAMESPACE
-            || *type_idx == TYPE_KEYWORD
-            || *type_idx == TYPE_TYPE;
-        if can_override {
-            if let Some((ast_type, range_idx)) = token_ast_type(*line, *start, *len, ast_ranges) {
-                if *type_idx == TYPE_TYPE && ast_type == TYPE_PROPERTY {
+        // Comment text is repainted only by the `doc` element it belongs to; a quoted name only
+        // by the declaration that spans exactly it. Neither lets any other AST role through.
+        let matched = match *type_idx {
+            TYPE_COMMENT => token_ast_type(*line, *start, *len, ast_ranges, |ty| ty == TYPE_DOC),
+            TYPE_STRING => token_ast_type(*line, *start, *len, ast_ranges, is_declared_name)
+                .filter(|(_, range_idx)| {
+                    range_is_token(&ast_ranges[*range_idx].0, *line, *start, *len)
+                }),
+            TYPE_VARIABLE | TYPE_NAMESPACE | TYPE_KEYWORD | TYPE_TYPE | TYPE_RELATIONSHIP => {
+                token_ast_type(*line, *start, *len, ast_ranges, |ty| ty != TYPE_DOC)
+            }
+            _ => None,
+        };
+        {
+            if let Some((ast_type, range_idx)) = matched {
+                if *type_idx == TYPE_TYPE && matches!(ast_type, TYPE_PROPERTY | TYPE_USAGE) {
                     continue;
                 }
                 // Reserved-keyword text (e.g. `entry`, `standard`, `concern`) can also be a
@@ -160,9 +198,9 @@ fn apply_ast_semantic_ranges(
                 // spanned identifier classification override it -- not looser AST guesses,
                 // and not a range that merely contains the keyword (`in` before a parameter
                 // name, `as` inside a value expression).
-                if *type_idx == TYPE_KEYWORD
+                if matches!(*type_idx, TYPE_KEYWORD | TYPE_RELATIONSHIP)
                     && ast_type != TYPE_KEYWORD
-                    && (ast_type != TYPE_PROPERTY
+                    && (!is_declared_name(ast_type)
                         || !range_is_token(&ast_ranges[range_idx].0, *line, *start, *len))
                 {
                     continue;
@@ -395,13 +433,13 @@ mod tests {
         for token in full.data.as_chunks::<5>().0 {
             column += token[1];
             if column == start {
-                assert_eq!((token[2], token[3]), (5, TYPE_CLASS));
+                assert_eq!((token[2], token[3]), (5, TYPE_DEFINITION));
                 found = true;
             }
         }
         assert!(found);
         let (range, _) = semantic_tokens_range(text, 0, start, 0, start + 5, Some(&ranges));
-        assert_eq!(range.data, vec![0, start, 5, TYPE_CLASS, 0]);
+        assert_eq!(range.data, vec![0, start, 5, TYPE_DEFINITION, 0]);
     }
 
     #[test]

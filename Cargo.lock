@@ -2302,6 +2302,7 @@ name = "sysml_tokens"
 version = "0.9.1"
 dependencies = [
  "serde",
+ "serde_json",
  "sysml_query",
 ]
 

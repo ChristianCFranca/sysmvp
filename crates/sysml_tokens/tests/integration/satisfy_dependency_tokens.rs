@@ -6,8 +6,8 @@ fn parse_for_editor(text: &str) -> ParsedSource {
     sysml_query::syntax::SyntaxService::new().parse_text(text)
 }
 use sysml_tokens::{
-    ast_semantic_ranges, semantic_tokens_full, TYPE_CLASS, TYPE_INTERFACE, TYPE_KEYWORD,
-    TYPE_PROPERTY, TYPE_TYPE,
+    ast_semantic_ranges, semantic_tokens_full, TYPE_DEFINITION, TYPE_PROPERTY, TYPE_RELATIONSHIP,
+    TYPE_TYPE, TYPE_USAGE,
 };
 
 fn decode_semantic_tokens(data: &[u32]) -> Vec<(u32, u32, u32, u32)> {
@@ -71,7 +71,7 @@ fn satisfy_member_tokenizes_source_and_target() {
 
     assert_eq!(
         token_type_on_line(content, &decoded, 5, "satisfy"),
-        Some(TYPE_KEYWORD)
+        Some(TYPE_RELATIONSHIP)
     );
     assert_eq!(
         token_type_on_line(content, &decoded, 5, "endurance"),
@@ -101,7 +101,7 @@ fn dependency_member_tokenizes_clients_and_suppliers() {
 
     assert_eq!(
         token_type_on_line(content, &decoded, 5, "dependency"),
-        Some(TYPE_KEYWORD)
+        Some(TYPE_RELATIONSHIP)
     );
     assert_eq!(
         token_type_on_line(content, &decoded, 5, "client"),
@@ -128,14 +128,14 @@ fn kerml_classifier_and_feature_decls_tokenized() {
 
     assert_eq!(
         token_type_on_line(content, &decoded, 1, "Magnitude"),
-        Some(TYPE_CLASS),
-        "KerML classifier decl name should be class, got {:?}",
+        Some(TYPE_DEFINITION),
+        "KerML classifier decl name should be a definition, got {:?}",
         token_type_on_line(content, &decoded, 1, "Magnitude")
     );
     assert_eq!(
         token_type_on_line(content, &decoded, 2, "baseType"),
-        Some(TYPE_PROPERTY),
-        "KerML feature decl name should be property, got {:?}",
+        Some(TYPE_USAGE),
+        "KerML feature decl name should be a usage, got {:?}",
         token_type_on_line(content, &decoded, 2, "baseType")
     );
 }
@@ -170,14 +170,14 @@ fn vehicle_definitions_fixture_tokenizes_part_port_and_interface_names() {
     let decoded = decode_semantic_tokens(&tokens.data);
 
     for (line, name, expected) in [
-        (1, "Vehicle", TYPE_CLASS),
-        (4, "Transmission", TYPE_CLASS),
-        (5, "AxleAssembly", TYPE_CLASS),
-        (6, "Axle", TYPE_CLASS),
-        (10, "Wheel", TYPE_CLASS),
-        (13, "AxleMountIF", TYPE_TYPE),
-        (14, "WheelHubIF", TYPE_TYPE),
-        (15, "Mounting", TYPE_INTERFACE),
+        (1, "Vehicle", TYPE_DEFINITION),
+        (4, "Transmission", TYPE_DEFINITION),
+        (5, "AxleAssembly", TYPE_DEFINITION),
+        (6, "Axle", TYPE_DEFINITION),
+        (10, "Wheel", TYPE_DEFINITION),
+        (13, "AxleMountIF", TYPE_DEFINITION),
+        (14, "WheelHubIF", TYPE_DEFINITION),
+        (15, "Mounting", TYPE_DEFINITION),
     ] {
         assert_eq!(
             token_type_on_line(content, &decoded, line, name),
@@ -188,11 +188,11 @@ fn vehicle_definitions_fixture_tokenizes_part_port_and_interface_names() {
 
     assert_eq!(
         token_type_on_line(content, &decoded, 2, "mass"),
-        Some(TYPE_PROPERTY)
+        Some(TYPE_USAGE)
     );
     assert_eq!(
         token_type_on_line(content, &decoded, 7, "leftMountingPoint"),
-        Some(TYPE_PROPERTY)
+        Some(TYPE_USAGE)
     );
     assert_eq!(
         token_type_on_line(content, &decoded, 7, "AxleMountIF"),
@@ -200,7 +200,7 @@ fn vehicle_definitions_fixture_tokenizes_part_port_and_interface_names() {
     );
     assert_eq!(
         token_type_on_line(content, &decoded, 16, "axleMount"),
-        Some(TYPE_PROPERTY)
+        Some(TYPE_USAGE)
     );
 }
 
@@ -222,7 +222,7 @@ fn requirement_def_body_satisfy_tokenizes_source_and_target() {
 
     assert_eq!(
         token_type_on_line(content, &decoded, 6, "satisfy"),
-        Some(TYPE_KEYWORD)
+        Some(TYPE_RELATIONSHIP)
     );
     assert_eq!(
         token_type_on_line(content, &decoded, 6, "endurance"),
@@ -254,7 +254,7 @@ fn action_def_body_dependency_tokenizes_clients_and_suppliers() {
 
     assert_eq!(
         token_type_on_line(content, &decoded, 6, "dependency"),
-        Some(TYPE_KEYWORD)
+        Some(TYPE_RELATIONSHIP)
     );
     assert_eq!(
         token_type_on_line(content, &decoded, 6, "client"),

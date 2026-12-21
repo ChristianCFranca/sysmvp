@@ -3,7 +3,7 @@ use sysml_query::syntax::ParsedSource;
 fn parse_for_editor(text: &str) -> ParsedSource {
     sysml_query::syntax::SyntaxService::new().parse_text(text)
 }
-use sysml_tokens::{ast_semantic_ranges, semantic_tokens_full, TYPE_CLASS, TYPE_PROPERTY};
+use sysml_tokens::{ast_semantic_ranges, semantic_tokens_full, TYPE_DEFINITION, TYPE_USAGE};
 
 fn decode_semantic_tokens(data: &[u32]) -> Vec<(u32, u32, u32, u32)> {
     let mut line: u32 = 0;
@@ -80,10 +80,13 @@ fn part_definition_name_has_same_highlight_with_or_without_body() {
     let ranges = ast_semantic_ranges(&parsed, content);
     let (tokens, _) = semantic_tokens_full(content, Some(&ranges));
     let decoded = decode_semantic_tokens(&tokens.data);
-    assert_eq!(token_type_for(content, &decoded, "Bare"), Some(TYPE_CLASS));
+    assert_eq!(
+        token_type_for(content, &decoded, "Bare"),
+        Some(TYPE_DEFINITION)
+    );
     assert_eq!(
         token_type_for(content, &decoded, "Braced"),
-        Some(TYPE_CLASS)
+        Some(TYPE_DEFINITION)
     );
 }
 
@@ -117,13 +120,10 @@ fn item_def_body_tokenizes_short_and_long_attribute_names_as_properties() {
     let (tokens, _) = semantic_tokens_full(content, Some(&ranges));
     let decoded = decode_semantic_tokens(&tokens.data);
 
-    assert_eq!(
-        token_type_for(content, &decoded, "xMm"),
-        Some(TYPE_PROPERTY)
-    );
+    assert_eq!(token_type_for(content, &decoded, "xMm"), Some(TYPE_USAGE));
     assert_eq!(
         token_type_for(content, &decoded, "cleanedCellPercent"),
-        Some(TYPE_PROPERTY)
+        Some(TYPE_USAGE)
     );
 }
 
@@ -154,7 +154,10 @@ fn part_def_names_tokenize_the_same_with_and_without_a_body() {
     let ranges = ast_semantic_ranges(&parsed, content);
     let (tokens, _) = semantic_tokens_full(content, Some(&ranges));
     let decoded = decode_semantic_tokens(&tokens.data);
-    assert_eq!(token_type_for(content, &decoded, "Bare"), Some(TYPE_CLASS));
+    assert_eq!(
+        token_type_for(content, &decoded, "Bare"),
+        Some(TYPE_DEFINITION)
+    );
     assert_eq!(
         token_type_for(content, &decoded, "Braced"),
         token_type_for(content, &decoded, "Bare"),
