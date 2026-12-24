@@ -202,6 +202,12 @@ package Satisfaction {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/sysml_satisfy_requirement_satisfying_feature_normative_gap.md") (qualified-name "Satisfaction::carMass"))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

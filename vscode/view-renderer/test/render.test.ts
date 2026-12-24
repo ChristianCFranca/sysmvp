@@ -6,7 +6,7 @@ import { fixture, fixtureNames, GOLDEN_DIR, measurer } from "./support.ts";
 
 const registry = createDefaultRegistry();
 /** Fixtures whose dark rendering is also pinned. */
-const DARK_GOLDENS = new Set(["webshop-connections", "kettle-requirements"]);
+const DARK_GOLDENS = new Set(["webshop-connections", "kettle-requirements", "satisfy-verdicts"]);
 const render = (name: string, theme: "light" | "dark") => renderView(fixture(name), { registry, measure: measurer, theme });
 
 const inside = (inner: { x: number; y: number; width: number; height: number }, outer: typeof inner, slack = 0.5) =>

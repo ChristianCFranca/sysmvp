@@ -9,6 +9,8 @@ import {
   markKindOf,
   markText,
   TOKENS,
+  isContradicted,
+  verdictSign,
   visibleMarks,
   type GridEntry,
   type GridModel,
@@ -76,6 +78,9 @@ table.fg-table { border-collapse: separate; border-spacing: 0; font-size: 11.5px
 .fg-cell { text-align: center; height: 28px; min-width: 38px; }
 .fg-mark { display: inline-block; margin: 1px; padding: 0 4px; border-radius: 3px; font-size: 10px; font-weight: 600; line-height: 16px; color: var(--fg-chip); border: 1px solid var(--fg-chip); background: color-mix(in srgb, var(--fg-chip) 14%, transparent); cursor: pointer; white-space: nowrap; }
 .fg-mark:hover { background: color-mix(in srgb, var(--fg-chip) 28%, transparent); }
+.fg-mark.fg-unmet { color: var(--fg-unmet-text); background: var(--fg-unmet-fill); border-color: var(--fg-unmet-fill); }
+.fg-mark.fg-unmet:hover { background: var(--fg-unmet-fill); filter: brightness(1.12); }
+.fg-summary .fg-unmet-count { color: var(--fg-unmet-text); background: var(--fg-unmet-fill); border-radius: 3px; padding: 0 5px; }
 .fg-table .fg-gap, .fg-table tbody tr:nth-child(even) th.fg-gap { background: var(--fg-gap-fill); }
 .fg-gap .fg-label, .fg-gap .fg-id, td.fg-count.fg-gap, tfoot td.fg-gap { color: var(--fg-gap-text); }
 .fg-table .fg-hot-row td, .fg-table .fg-hot-row th, .fg-table .fg-hot-col { background: var(--fg-cross); }
@@ -105,6 +110,8 @@ const VARIABLES: Record<string, keyof (typeof TOKENS)["themes"]["light"]["grid"]
   "--fg-hover-text": "hoverText",
   "--fg-gap-fill": "gapFill",
   "--fg-gap-text": "gapText",
+  "--fg-unmet-fill": "unmetFill",
+  "--fg-unmet-text": "unmetText",
 };
 
 const ARROWS: Record<Order, string> = { model: "", asc: " ▲", desc: " ▼" };
@@ -311,6 +318,10 @@ export class GridTable {
     if (matrix.complete && (gapRows > 0 || gapColumns > 0)) {
       summary.append(" · ", element("span", "fg-gap-count", `untraced: ${gapRows} ${gapRows === 1 ? "row" : "rows"}, ${gapColumns} ${gapColumns === 1 ? "column" : "columns"}`));
     } else if (matrix.complete) summary.append(" · every row and column traced");
+    const contradicted = rows.reduce((sum, row) => sum + columns.reduce((inRow, column) => inRow + visibleMarks(matrix, row, column, kinds).filter(isContradicted).length, 0), 0);
+    if (contradicted > 0) {
+      summary.append(" · ", element("span", "fg-unmet-count", `${contradicted} ${contradicted === 1 ? "claim does" : "claims do"} not hold`));
+    }
     this.tools.replaceChildren(...chips, gaps, summary);
 
     if (matrix.rows.length === 0 && matrix.columns.length === 0) {
@@ -373,11 +384,12 @@ export class GridTable {
         td.dataset.c = String(column);
         for (const mark of visibleMarks(matrix, row, column, kinds)) {
           const kind = markKindOf(mark.kind);
-          const span = element("span", "fg-mark", `${mark.forward ? "→" : "←"}${kind.short}`);
+          const span = element("span", isContradicted(mark) ? "fg-mark fg-unmet" : "fg-mark", `${mark.forward ? "→" : "←"}${kind.short}${verdictSign(mark)}`);
           span.style.setProperty("--fg-chip", this.chipColor(kind.token));
           span.dataset.node = String(mark.origin);
           const [from, to] = mark.forward ? [entry, matrix.columns[column]] : [matrix.columns[column], entry];
-          span.title = `${from.text}  «${kind.label}»  ${to.text}\n${markText(mark)} · click to open its declaration`;
+          const reasons = (mark.satisfaction?.reasons ?? []).map((reason) => `\n  ${reason}`).join("");
+          span.title = `${from.text}  «${kind.label}»  ${to.text}${reasons}\n${markText(mark)} · click to open its declaration`;
           td.appendChild(span);
         }
         cellsOf(column).push(td);

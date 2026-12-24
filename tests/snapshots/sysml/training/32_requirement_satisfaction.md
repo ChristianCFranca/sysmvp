@@ -221,6 +221,13 @@ package 'Requirement Satisfaction' {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/32_requirement_satisfaction.md") (path (named (kind package) (name "Requirement Satisfaction")) (named (kind part) (name "Vehicle c1 Design Context")) (anonymous (kind satisfy) (ordinal 0))))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/32_requirement_satisfaction.md") (path (named (kind package) (name "Requirement Satisfaction")) (named (kind part) (name "Vehicle c1 Design Context")) (anonymous (kind satisfy) (ordinal 1))))) (verdict not-run) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

@@ -95,7 +95,7 @@ export function lineStyle(style: LineStyle): EdgePainter {
         route = shorten(route, false, tail.inset);
       }
       const line = `<path ${attrs({ d: roundedPath(route, context.tokens.radius.edgeCorner), fill: "none", stroke, "stroke-width": context.tokens.stroke.edge, "stroke-dasharray": style.dash?.(context), "stroke-linejoin": "round" })}/>`;
-      const palette = { edgeLabel: theme.edge.label, edgeKeyword: theme.edge.keyword } as Palette;
+      const palette = { edgeLabel: theme.edge.label, edgeKeyword: theme.edge.keyword, verdictMet: theme.edge.met, verdictUnmet: theme.edge.unmet } as Palette;
       return edgeGroup(placed, line + glyphs.join("") + paintLabels(placed.labels, context, palette, theme.edge.labelFill));
     },
   };

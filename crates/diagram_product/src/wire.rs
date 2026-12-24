@@ -303,6 +303,11 @@ pub struct DiagramNode {
     #[serde(default)]
     #[ts(optional)]
     pub requirement_constraint_kind: Option<RequirementConstraintKind>,
+    /// On a satisfy usage: whether its requirement is true for its satisfying element, from the
+    /// model's own values.
+    #[serde(default)]
+    #[ts(optional)]
+    pub satisfaction: Option<Satisfaction>,
     /// The authored result expression of an anonymous assumed constraint.
     #[serde(default)]
     #[ts(optional)]
@@ -343,6 +348,29 @@ pub enum NotationRole {
     Namespace,
     Annotation,
     Unsupported,
+}
+
+/// The verdict of a satisfy usage.
+#[derive(Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct Satisfaction {
+    pub verdict: SatisfactionVerdict,
+    /// Whether the claim holds under the usage's polarity (`not satisfy` claims the requirement
+    /// is false), or `null` when undecided.
+    pub claim_holds: Option<bool>,
+    /// The constraints with their values, or what is missing, one sentence each.
+    pub reasons: Vec<String>,
+}
+
+#[derive(Deserialize, TS)]
+#[serde(rename_all = "kebab-case")]
+pub enum SatisfactionVerdict {
+    Met,
+    AssumptionNotMet,
+    NotMet,
+    Undetermined,
+    NoConstraint,
+    NotRun,
 }
 
 /// The OMG `RequirementConstraintKind` of a constraint a requirement owns.

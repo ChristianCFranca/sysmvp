@@ -13,6 +13,14 @@ const byName = (nodes: SceneNode[], name: string) => {
 };
 const compartments = (node: SceneNode) => Object.fromEntries(node.compartments.map((compartment) => [compartment.title, compartment.lines.map(text)]));
 
+describe("the verdict of a satisfy (7.21.4)", () => {
+  it("is said under the keyword when the values decide it, and left out otherwise", () => {
+    const { edges } = buildScene(fixture("satisfy-verdicts"), createDefaultRegistry());
+    const labels = edges.flatMap((edge) => edge.labels.map((label) => [label.line, ...(label.below ?? [])].map(text)));
+    expect(labels.sort()).toEqual([["«satisfy»"], ["«satisfy»"], ["«satisfy»", "does not hold"], ["«satisfy»", "holds"]]);
+  });
+});
+
 describe("requirement notation (8.2.3.21)", () => {
   it("names a requirement with its prefix keywords, short name and type", () => {
     const node = byName(scene().nodes, "boilTimeLimit");

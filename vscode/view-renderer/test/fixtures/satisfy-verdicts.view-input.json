@@ -1,0 +1,1684 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ISQBase.sysml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     9,
+     22,
+     9,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     9,
+     30,
+     9,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     13,
+     11,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     21,
+     11,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     12,
+     12,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     32,
+     12,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     14,
+     13,
+     14,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     14,
+     21,
+     14,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     12,
+     15,
+     47
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     32,
+     15,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     13,
+     17,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     22,
+     17,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     31,
+     23,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     12,
+     24,
+     58
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     20,
+     25,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     28,
+     25,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     26,
+     22,
+     26,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     26,
+     31,
+     26,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     12,
+     27,
+     54
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     29,
+     31,
+     29,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     12,
+     30,
+     47
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     20,
+     31,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     28,
+     31,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     36,
+     8,
+     36,
+     55
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     36,
+     16,
+     36,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     36,
+     41,
+     36,
+     54
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     8,
+     37,
+     55
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     16,
+     37,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     41,
+     37,
+     54
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     8,
+     38,
+     56
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     16,
+     38,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     41,
+     38,
+     55
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     39,
+     8,
+     39,
+     53
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     39,
+     16,
+     39,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     39,
+     39,
+     39,
+     52
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     9,
+     42,
+     21
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Claims::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Design::Drone"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Design::Drone::mass"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Design::heavy"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Design::heavy::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Design::light"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Design::light::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Design::sketch"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Requirements::maxMass"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Requirements::maxMass::drone"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Requirements::maxMass::limit"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Requirements::quiet"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::Requirements::quiet::drone"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DroneVerdicts::requirements"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ISQBase::mass"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 23,
+    "ownerQualifiedName": "DroneVerdicts::Claims",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 26,
+    "ownerQualifiedName": "DroneVerdicts::Claims",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 29,
+    "ownerQualifiedName": "DroneVerdicts::Claims",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 32,
+    "ownerQualifiedName": "DroneVerdicts::Claims",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 8,
+    "ownerQualifiedName": "DroneVerdicts::Design::heavy",
+    "metaclass": "AttributeUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 4,
+    "ownerQualifiedName": "DroneVerdicts::Design::light",
+    "metaclass": "AttributeUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 18,
+    "ownerQualifiedName": "DroneVerdicts::Requirements::maxMass",
+    "metaclass": "ConstraintUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 13,
+    "ownerQualifiedName": "DroneVerdicts::Requirements::maxMass",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 20,
+    "ownerQualifiedName": "DroneVerdicts::Requirements::quiet",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "satisfySource",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "satisfySource",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "satisfySource",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "satisfySource",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "subsetting",
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "satisfy",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "typing",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "redefinition",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "redefinition",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "satisfy",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "satisfy",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "redefinition",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "redefinition",
+    "ordinal": 23
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "satisfy",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 26
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "containment",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "typing",
+    "ordinal": 36
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "subsetting",
+    "ordinal": 39
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "containment",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "typing",
+    "ordinal": 32
+   }
+  ],
+  "selectedView": {
+   "reference": 13,
+   "kind": "general-view",
+   "name": "requirements",
+   "source": 35
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    3,
+    12,
+    14,
+    16
+   ],
+   "nodes": [
+    {
+     "reference": 11,
+     "presentationKey": "p:27d80d47e748a41d01d7a0ba849a0b26e74f70080f1e8ca746d4801698126729",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "quiet",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 19,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        2
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-02",
+     "documentation": [
+      "The drone shall be quiet."
+     ]
+    },
+    {
+     "reference": 23,
+     "presentationKey": "p:6be3155cc05f80673b36de0ba7ca336de5394a0aa258618f072821b770b51c51",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 20,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:eb60de33b3cdce159101bb4bc74f8326068f9a15518ea4f145d13262a0d27bd2",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "drone",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "Drone"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 21,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:4bdd55fdb04dea92067068658fbab1481884abb473a59e18f3e9ed9dc81d6208",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "maxMass",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 12,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      },
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        7
+       ]
+      },
+      {
+       "kind": "constraints",
+       "provenance": "direct",
+       "members": [
+        5
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-01",
+     "documentation": [
+      "The drone shall weigh at most 10 kg."
+     ]
+    },
+    {
+     "reference": 22,
+     "presentationKey": "p:2ff466a167fd966e1ff2b8cf6e01e86304278e49075b0522e72b5e6670adb866",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 3,
+     "source": 13,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 21,
+     "presentationKey": "p:1a0c590dbdd1ca8a4f7e0105fb42474e9aced13daaf84cf9af94b7877fc8485f",
+     "metaclass": "ConstraintUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 3,
+     "source": 18,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "requiredConstraintText": "drone.mass <= limit",
+     "requirementConstraintKind": "requirement"
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:e11cf5e16a8a1cd43fa0d95cbbf6252f6a2ecbef9e36c46b4a26d72f0d875ff6",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "drone",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "Drone"
+       }
+      ]
+     },
+     "owner": 3,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:152ac7205a8031c835dfc04f827f0108f5a8b9d0410157822f3ca6cf45032936",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "limit",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 3,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 15,
+     "presentationKey": "p:0188ff6e30d24d4423e32f3baa9ee243ca69277d1ea1f281613c52959534d14c",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 23,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "met",
+      "claimHolds": true,
+      "reasons": [
+       "`drone.mass <= limit` is true (drone.mass = 9500 [g], limit = 10 [kg])"
+      ]
+     }
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:73837c1e887e6cd2c946a2699814931e309408463ea0b24907f821cb7ec3961b",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 26,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "not-met",
+      "claimHolds": false,
+      "reasons": [
+       "`drone.mass <= limit` is false (drone.mass = 12 [kg], limit = 10 [kg])"
+      ]
+     }
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:4399910159025f8b10488f5899a1ae5360a3895f35b9d5e183d430d5971bfeeb",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 29,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "undetermined",
+      "claimHolds": null,
+      "reasons": [
+       "'drone.mass' has no value"
+      ]
+     }
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:a1d7c6b36e1375db0052843ba045a5f338705c73ce68843e14ad216b32e7b44a",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 32,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "no-constraint",
+      "claimHolds": null,
+      "reasons": [
+       "the requirement has no constraint expression to evaluate"
+      ]
+     }
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:66550f238f2d2ac23157c143bb62e6308eb5cc37efb67743faf6a27c6281eeaf",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "heavy",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "Drone"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        13
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:eb5028dbc8f6ba635736779a6c2f8740d7a959ffe9af60db61e56d2634a5ebe3",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "mass",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 12,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:9dbc08e25fa02367d222a2d317f3dfad25d2550f69192b75a35c0532081929b3",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "light",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "Drone"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        15
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 20,
+     "presentationKey": "p:05e7c8c12b6610fab6e432bf593b9bff7aa5181ed493d10237f5ad04cbcbeffb",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "mass",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 14,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:6a4610ba95598e9b1f75a30f4c14188308843afcf4b211e4f5e068512a58f42d",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "sketch",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "Drone"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 10,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        17
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:52c601aff1a896a7231d1a7fb2e43df748c7962946c5267c9e4c7e554c02b8c3",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "mass",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 16,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 24,
+     "source": 8,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 28,
+     "source": 8,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 14
+     },
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 25,
+     "source": 9,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 29,
+     "source": 9,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 26,
+     "source": 10,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 30
+    },
+    {
+     "reference": 30,
+     "source": 10,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 16
+     },
+     "provenance": "authored",
+     "navigation": 31
+    },
+    {
+     "reference": 27,
+     "source": 11,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 0
+     },
+     "provenance": "authored",
+     "navigation": 33
+    },
+    {
+     "reference": 31,
+     "source": 11,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 14
+     },
+     "provenance": "authored",
+     "navigation": 34
+    },
+    {
+     "reference": 35,
+     "source": 12,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 37,
+     "source": 13,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "node": 17
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 41,
+     "source": 14,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 43,
+     "source": 15,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "node": 17
+     },
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 46,
+     "source": 16,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 32,
+     "source": 17,
+     "kind": "subsetting",
+     "target": {
+      "status": "resolved",
+      "reference": 14
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 55,
+     "source": 2,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 51,
+     "source": 6,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 52,
+     "source": 7,
+     "kind": "subsetting",
+     "target": {
+      "status": "resolved",
+      "reference": 14
+     },
+     "provenance": "authored",
+     "navigation": 17
+    }
+   ],
+   "edges": [
+    {
+     "reference": 39,
+     "source": 14,
+     "target": 3,
+     "origin": 8,
+     "kind": "satisfy",
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 34,
+     "source": 12,
+     "target": 3,
+     "origin": 9,
+     "kind": "satisfy",
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 45,
+     "source": 16,
+     "target": 3,
+     "origin": 10,
+     "kind": "satisfy",
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 40,
+     "source": 14,
+     "target": 0,
+     "origin": 11,
+     "kind": "satisfy",
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 33,
+     "source": 12,
+     "target": 13,
+     "origin": 13,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 36,
+     "source": 13,
+     "target": 17,
+     "origin": 13,
+     "kind": "redefinition",
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 38,
+     "source": 14,
+     "target": 15,
+     "origin": 15,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 42,
+     "source": 15,
+     "target": 17,
+     "origin": 15,
+     "kind": "redefinition",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 44,
+     "source": 16,
+     "target": 17,
+     "origin": 17,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 53,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 54,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 47,
+     "source": 3,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 49,
+     "source": 3,
+     "target": 6,
+     "origin": 6,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 50,
+     "source": 3,
+     "target": 7,
+     "origin": 7,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 48,
+     "source": 3,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 18
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     3,
+     12,
+     14,
+     16
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "requirements",
+   "shortName": null,
+   "qualifiedName": "DroneVerdicts::requirements",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+    "range": [
+     42,
+     9,
+     42,
+     21
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "maxMass",
+      "shortName": "SYS-01",
+      "qualifiedName": "DroneVerdicts::Requirements::maxMass",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "range": [
+        23,
+        31,
+        23,
+        38
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "quiet",
+      "shortName": "SYS-02",
+      "qualifiedName": "DroneVerdicts::Requirements::quiet",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "range": [
+        29,
+        31,
+        29,
+        36
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "light",
+      "shortName": null,
+      "qualifiedName": "DroneVerdicts::Design::light",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "range": [
+        11,
+        13,
+        11,
+        18
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "heavy",
+      "shortName": null,
+      "qualifiedName": "DroneVerdicts::Design::heavy",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "range": [
+        14,
+        13,
+        14,
+        18
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "sketch",
+      "shortName": null,
+      "qualifiedName": "DroneVerdicts::Design::sketch",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "range": [
+        17,
+        13,
+        17,
+        19
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 5,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 5
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

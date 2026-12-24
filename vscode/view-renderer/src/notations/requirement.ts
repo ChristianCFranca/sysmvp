@@ -145,10 +145,24 @@ const TRACE_KEYWORDS: Record<string, string> = {
   verify: "verify",
 };
 
+/**
+ * Whether a satisfy's claim holds, under its keyword. SysML has no notation for it (8.2.3.21 draws
+ * only the keyword), so it is said in words, and an undecided claim adds nothing.
+ */
+export function verdictLines(node: ProductNode | undefined): TextLine[] {
+  const holds = node?.satisfaction?.claimHolds ?? null;
+  if (holds === null) return [];
+  return [[holds ? run("holds", "verdictMet") : run("does not hold", "verdictUnmet")]];
+}
+
 const traceEdges: EdgeNotation = {
   id: "requirement.trace",
   appliesTo: (edge) => edge.kind in TRACE_KEYWORDS,
-  decorate: (draft, edge) => ({ ...draft, style: "dependency", labels: [{ line: [run(`«${TRACE_KEYWORDS[edge.kind]}»`, "edgeKeyword")] }] }),
+  decorate(draft, edge, _index, context) {
+    const below = verdictLines(context.projection.nodes[edge.origin]);
+    const line = [run(`«${TRACE_KEYWORDS[edge.kind]}»`, "edgeKeyword")];
+    return { ...draft, style: "dependency", labels: [below.length > 0 ? { line, below } : { line }] };
+  },
 };
 
 /**

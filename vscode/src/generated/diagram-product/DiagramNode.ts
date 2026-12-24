@@ -3,6 +3,7 @@ import type { Compartment } from "./Compartment";
 import type { NodeTyping } from "./NodeTyping";
 import type { NotationRole } from "./NotationRole";
 import type { RequirementConstraintKind } from "./RequirementConstraintKind";
+import type { Satisfaction } from "./Satisfaction";
 
 export type DiagramNode = {
 /**
@@ -33,6 +34,11 @@ documentation?: Array<string>,
  * belongs to (`require constraints` or `assume constraints`, 8.2.3.21).
  */
 requirementConstraintKind?: RequirementConstraintKind,
+/**
+ * On a satisfy usage: whether its requirement is true for its satisfying element, from the
+ * model's own values.
+ */
+satisfaction?: Satisfaction,
 /**
  * The authored result expression of an anonymous assumed constraint.
  */

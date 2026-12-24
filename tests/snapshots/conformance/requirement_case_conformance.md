@@ -297,6 +297,13 @@ package RequirementsAndCases {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/requirement_case_conformance.md") (path (named (kind package) (name "RequirementsAndCases")) (named (kind part-def) (name "ConformingSatisfy")) (anonymous (kind satisfy) (ordinal 0))))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/requirement_case_conformance.md") (path (named (kind package) (name "RequirementsAndCases")) (named (kind part-def) (name "SatisfiesSomethingThatIsNotARequirement")) (anonymous (kind satisfy) (ordinal 0))))) (verdict not-run) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

@@ -82,6 +82,14 @@ const FORWARD_EDGES: &[ForwardEdge] = &[
                  expression index that consumes it; the type moves, not the writer",
     },
     ForwardEdge {
+        from: "evaluate",
+        to: "index",
+        item: "types",
+        reason: "unit scales and satisfaction verdicts are settled from inside phase 6, once the \
+                 specialization closure exists: they read which feature redefines which from it. \
+                 They stay here because evaluation has one writer (rule 3)",
+    },
+    ForwardEdge {
         from: "library",
         to: "resolve",
         item: "implied",

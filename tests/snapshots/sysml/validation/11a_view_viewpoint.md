@@ -564,6 +564,12 @@ package '11a-View-Viewpoint' {
   (declaration (id (node (document "memory://snapshot/11a_view_viewpoint.md") (path (named (kind package) (name "11a-View-Viewpoint")) (named (kind package) (name "ViewModel")) (named (kind view) (name "system structure generation")) (anonymous (kind rendering) (ordinal 0)) (anonymous (kind view) (ordinal 0)) (anonymous (kind kerml-multiplicity-range) (ordinal 0)) (anonymous (kind kerml-literal-integer) (ordinal 0))))) (outcome resolved) (result-typing (status unsupported)) (literal (value (kind integer) (integer 1))))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/11a_view_viewpoint.md") (path (named (kind package) (name "11a-View-Viewpoint")) (named (kind package) (name "ViewModel")) (named (kind view) (name "system structure generation")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

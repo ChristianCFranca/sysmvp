@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="373" height="297" viewBox="0 0 373 297" data-theme="light" data-view-kind="grid-view">
+
+<rect class="vr-canvas" width="373" height="297" fill="#EEEEF1"/>
+<g class="vr-frame"><rect x="8" y="8" width="357" height="281" rx="6" fill="none" stroke="#C9C8D6" stroke-width="1"/><path d="M14,8 H168.64 V26 L160.64,34 H8 V14 Q8,8 14,8 Z" fill="#E3E3EA" stroke="#C9C8D6" stroke-width="1"/><text x="20" y="24.45" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F">«view» </tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#040316">matrix</tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F"> : GridView</tspan></text><text x="20" y="51.29" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Requirements::*;</tspan></text><text x="20" y="67.56" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Design::*;</tspan></text></g>
+<rect x="28" y="108.55" width="316.29" height="160" fill="#FFFFFF" stroke="#B5B4C6"/>
+<rect x="28" y="108.55" width="316.29" height="76" fill="#E6E6EE"/>
+<rect x="144.29" y="108.55" width="40" height="76" fill="#FEF3C7"/>
+<g transform="rotate(-90 168.32 176.55)"><text x="168.32" y="176.55" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#92400E" xml:space="preserve">Drone</text></g>
+<g transform="rotate(-90 208.32 176.55)"><text x="208.32" y="176.55" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">light</text></g>
+<g transform="rotate(-90 248.32 176.55)"><text x="248.32" y="176.55" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">heavy</text></g>
+<g transform="rotate(-90 288.32 176.55)"><text x="288.32" y="176.55" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">sketch</text></g>
+<text x="324.29" y="176.55" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" text-anchor="start" transform="rotate(-90 328.29 176.55)" xml:space="preserve">Traces</text>
+<line x1="28" y1="184.55" x2="344.29" y2="184.55" stroke="#DCDCE4"/>
+<text x="38" y="201.85" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">SYS-01</text>
+<text x="85.6" y="202" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">maxMass</text>
+<rect x="187.41" y="190.05" width="33.76" height="17" rx="3" fill="#0F766E" fill-opacity="0.14" stroke="#0F766E" stroke-width="1"/>
+<text x="204.29" y="201.55" font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="600" fill="#0F766E" text-anchor="middle" xml:space="preserve">←sat✓</text>
+<rect x="227.41" y="190.05" width="33.76" height="17" rx="3" fill="#B91C1C" fill-opacity="1" stroke="#B91C1C" stroke-width="1"/>
+<text x="244.29" y="201.55" font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="600" fill="#FFFFFF" text-anchor="middle" xml:space="preserve">←sat✗</text>
+<rect x="267.31" y="190.05" width="33.97" height="17" rx="3" fill="#0F766E" fill-opacity="0.14" stroke="#0F766E" stroke-width="1"/>
+<text x="284.29" y="201.55" font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="600" fill="#0F766E" text-anchor="middle" xml:space="preserve">←sat?</text>
+<text x="324.29" y="202" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">3</text>
+<rect x="28" y="212.55" width="316.29" height="28" fill="#F7F7F9"/>
+<line x1="28" y1="212.55" x2="344.29" y2="212.55" stroke="#DCDCE4"/>
+<text x="38" y="229.85" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">SYS-02</text>
+<text x="85.6" y="230" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">quiet</text>
+<rect x="189.77" y="218.05" width="29.04" height="17" rx="3" fill="#0F766E" fill-opacity="0.14" stroke="#0F766E" stroke-width="1"/>
+<text x="204.29" y="229.55" font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="600" fill="#0F766E" text-anchor="middle" xml:space="preserve">←sat</text>
+<text x="324.29" y="230" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<rect x="28" y="240.55" width="316.29" height="28" fill="#E6E6EE"/>
+<line x1="28" y1="240.55" x2="344.29" y2="240.55" stroke="#B5B4C6"/>
+<text x="38" y="258" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" xml:space="preserve">Traces</text>
+<text x="164.29" y="258" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" text-anchor="middle" xml:space="preserve">0</text>
+<text x="204.29" y="258" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">2</text>
+<text x="244.29" y="258" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="284.29" y="258" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<line x1="144.29" y1="108.55" x2="144.29" y2="268.55" stroke="#B5B4C6"/>
+<line x1="184.29" y1="108.55" x2="184.29" y2="268.55" stroke="#DCDCE4"/>
+<line x1="224.29" y1="108.55" x2="224.29" y2="268.55" stroke="#DCDCE4"/>
+<line x1="264.29" y1="108.55" x2="264.29" y2="268.55" stroke="#DCDCE4"/>
+<line x1="304.29" y1="108.55" x2="304.29" y2="268.55" stroke="#B5B4C6"/>
+<line x1="28" y1="184.55" x2="344.29" y2="184.55" stroke="#B5B4C6"/>
+</svg>

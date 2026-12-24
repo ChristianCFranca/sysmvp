@@ -49,9 +49,21 @@ contains the authored operand spelling (for example, `supply.mass`) and the effe
 token. The field is omitted when evaluation identifies no unbound inputs.
 A false contextual constraint reports at that usage
 and links to its authored declaration. Derived values use the same evaluator with contextual
-bindings; cycles and nonconstant inputs remain explicit. Quantity comparisons currently fold
-matching unit spellings only; unit conversion and arbitrary user calculation execution remain
+bindings; cycles and nonconstant inputs remain explicit. Quantities are converted
+between units that declare a conversion factor; arbitrary user calculation execution remains
 unsupported. Generator ABI v7 does not expose these additional static/contextual fields.
+
+`satisfactions` has one entry per workspace `satisfy`:
+
+| Field | Meaning |
+| --- | --- |
+| `token`, `location` | The satisfy usage. |
+| `requirement`, `satisfying_element` | The two ends, as resolved. |
+| `negated` | `true` for `not satisfy`. |
+| `verdict` | About the requirement: `met`, `assumption-not-met` (an assumed constraint is false, so the requirement is true), `not-met`, `undetermined`, `no-constraint` (only text) or `not-run`. |
+| `claim_holds` | About the claim, polarity included: `true`, `false`, or `null` when undecided. |
+| `constraints` | Each assumed or required constraint, nested requirements included, with its `kind`, authored `expression`, `outcome`, whether it `fails_requirement`, and the `operands` it read with their values. |
+| `obstacles` | What keeps the verdict undetermined, in words. |
 
 ## `spec42 diagram`
 

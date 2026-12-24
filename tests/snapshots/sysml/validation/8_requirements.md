@@ -1321,6 +1321,24 @@ package '8-Requirements' {
   (connector (id (node (document "memory://snapshot/8_requirements.md") (qualified-name "8-Requirements::Vehicle Usages::vehicle1_c1::engineToTransmission"))) (kind interface) (type (resolved (node (document "memory://snapshot/8_requirements.md") (qualified-name "8-Requirements::Vehicle Definitions::EngineToTransmissionInterface")))) (end bare (feature-chain (root (node (document "memory://snapshot/8_requirements.md") (qualified-name "8-Requirements::Vehicle Usages::vehicle1_c1::engine_v1"))) (terminal (resolved (node (document "memory://snapshot/8_requirements.md") (path (named (kind package) (name "8-Requirements")) (named (kind package) (name "Vehicle Usages")) (named (kind part) (name "vehicle1_c1")) (named (kind part) (name "engine_v1")) (anonymous (kind port) (ordinal 0)))))) (path (node (document "memory://snapshot/8_requirements.md") (qualified-name "8-Requirements::Vehicle Usages::vehicle1_c1::engine_v1")) (node (document "memory://snapshot/8_requirements.md") (path (named (kind package) (name "8-Requirements")) (named (kind package) (name "Vehicle Usages")) (named (kind part) (name "vehicle1_c1")) (named (kind part) (name "engine_v1")) (anonymous (kind port) (ordinal 0))))) "engine_v1::drivePwrPort")) (end bare (feature-chain (root (node (document "memory://snapshot/8_requirements.md") (qualified-name "8-Requirements::Vehicle Usages::vehicle1_c1::transmission"))) (terminal (resolved (node (document "memory://snapshot/8_requirements.md") (path (named (kind package) (name "8-Requirements")) (named (kind package) (name "Vehicle Usages")) (named (kind part) (name "vehicle1_c1")) (named (kind part) (name "transmission")) (anonymous (kind port) (ordinal 0)))))) (path (node (document "memory://snapshot/8_requirements.md") (qualified-name "8-Requirements::Vehicle Usages::vehicle1_c1::transmission")) (node (document "memory://snapshot/8_requirements.md") (path (named (kind package) (name "8-Requirements")) (named (kind package) (name "Vehicle Usages")) (named (kind part) (name "vehicle1_c1")) (named (kind part) (name "transmission")) (anonymous (kind port) (ordinal 0))))) "transmission::clutchPort")))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/8_requirements.md") (path (named (kind package) (name "8-Requirements")) (named (kind part) (name "vehicle1_c1 Specification Context")) (anonymous (kind satisfy) (ordinal 0))))) (verdict undetermined) (claim undecided)
+    (constraint (kind requirement) (outcome undetermined) (expression "massActual <= massReqd") (operand "massActual" "2000 [kg]") (operand "massReqd" "2000 [kg]"))
+    (constraint (kind assumption) (outcome undetermined) (expression "vehicle.fuelLevel >= vehicle.fuelTankCapacity") (operand "vehicle.fuelLevel") (operand "vehicle.fuelTankCapacity"))
+    (obstacle "'vehicle.fuelLevel' has no value")
+    (obstacle "'vehicle.fuelTankCapacity' has no value")
+    (obstacle "the units in `massActual <= massReqd` cannot be combined"))
+  (satisfy (id (node (document "memory://snapshot/8_requirements.md") (path (named (kind package) (name "8-Requirements")) (named (kind part) (name "vehicle1_c1 Specification Context")) (anonymous (kind satisfy) (ordinal 1))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/8_requirements.md") (path (named (kind package) (name "8-Requirements")) (named (kind part) (name "vehicle1_c2 Specification Context")) (anonymous (kind satisfy) (ordinal 0))))) (verdict undetermined) (claim undecided)
+    (constraint (kind requirement) (outcome undetermined) (expression "massActual <= massReqd") (operand "massActual" "2500 [kg]") (operand "massReqd" "2500 [kg]"))
+    (constraint (kind assumption) (outcome undetermined) (expression "vehicle.fuelLevel == 0.0") (operand "vehicle.fuelLevel"))
+    (obstacle "'vehicle.fuelLevel' has no value")
+    (obstacle "'<anonymous>' has no constraint expression")
+    (obstacle "the units in `massActual <= massReqd` cannot be combined"))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

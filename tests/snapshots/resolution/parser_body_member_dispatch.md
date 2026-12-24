@@ -364,6 +364,12 @@ package BodyMemberDispatch {
   (connector (id (node (document "memory://snapshot/parser_body_member_dispatch.md") (qualified-name "BodyMemberDispatch::OD::occConn"))) (kind connection) (type (resolved (node (document "memory://snapshot/parser_body_member_dispatch.md") (qualified-name "BodyMemberDispatch::CD")))) (end bare (feature (resolved (node (document "memory://snapshot/parser_body_member_dispatch.md") (qualified-name "BodyMemberDispatch::OD::refInOccurrence"))))) (end bare (feature (resolved (node (document "memory://snapshot/parser_body_member_dispatch.md") (qualified-name "BodyMemberDispatch::OD::refInOccurrence"))))))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/parser_body_member_dispatch.md") (path (named (kind package) (name "BodyMemberDispatch")) (named (kind view-def) (name "VD")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

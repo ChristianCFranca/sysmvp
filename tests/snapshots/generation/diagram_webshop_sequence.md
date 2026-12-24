@@ -12711,6 +12711,21 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
   (connector (id (node (document "memory://snapshot/examples/webshop/WebShopArchitecture.sysml") (path (named (kind package) (name "WebShopArchitecture")) (named (kind part-def) (name "WebShopSystem")) (anonymous (kind bare-connect) (ordinal 15))))) (kind connection) (end bare (feature-chain (root (node (document "memory://snapshot/examples/webshop/WebShopArchitecture.sysml") (qualified-name "WebShopArchitecture::WebShopSystem::notificationService"))) (terminal (resolved (node (document "memory://snapshot/examples/webshop/WebShopArchitecture.sysml") (qualified-name "WebShopArchitecture::NotificationService::emailOut")))) (path (node (document "memory://snapshot/examples/webshop/WebShopArchitecture.sysml") (qualified-name "WebShopArchitecture::WebShopSystem::notificationService")) (node (document "memory://snapshot/examples/webshop/WebShopArchitecture.sysml") (qualified-name "WebShopArchitecture::NotificationService::emailOut"))) "notificationService::emailOut")) (end bare (feature-chain (root (node (document "memory://snapshot/examples/webshop/WebShopArchitecture.sysml") (qualified-name "WebShopArchitecture::WebShopSystem::emailProvider"))) (terminal (resolved (node (document "memory://snapshot/examples/webshop/WebShopArchitecture.sysml") (qualified-name "WebShopArchitecture::EmailProvider::emailIngress")))) (path (node (document "memory://snapshot/examples/webshop/WebShopArchitecture.sysml") (qualified-name "WebShopArchitecture::WebShopSystem::emailProvider")) (node (document "memory://snapshot/examples/webshop/WebShopArchitecture.sysml") (qualified-name "WebShopArchitecture::EmailProvider::emailIngress"))) "emailProvider::emailIngress")))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/examples/webshop/webshop.sysml") (path (named (kind package) (name "WebShopExample")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided)
+    (constraint (kind requirement) (outcome undetermined)))
+  (satisfy (id (node (document "memory://snapshot/examples/webshop/webshop.sysml") (path (named (kind package) (name "WebShopExample")) (anonymous (kind satisfy) (ordinal 1))))) (verdict no-constraint) (claim undecided)
+    (constraint (kind requirement) (outcome undetermined)))
+  (satisfy (id (node (document "memory://snapshot/examples/webshop/webshop.sysml") (path (named (kind package) (name "WebShopExample")) (anonymous (kind satisfy) (ordinal 2))))) (verdict no-constraint) (claim undecided)
+    (constraint (kind requirement) (outcome undetermined)))
+  (satisfy (id (node (document "memory://snapshot/examples/webshop/webshop.sysml") (path (named (kind package) (name "WebShopExample")) (anonymous (kind satisfy) (ordinal 3))))) (verdict no-constraint) (claim undecided)
+    (constraint (kind requirement) (outcome undetermined)))
+  (satisfy (id (node (document "memory://snapshot/examples/webshop/webshop.sysml") (path (named (kind package) (name "WebShopExample")) (anonymous (kind satisfy) (ordinal 4))))) (verdict no-constraint) (claim undecided)
+    (constraint (kind requirement) (outcome undetermined)))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

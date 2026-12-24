@@ -144,3 +144,10 @@ or `targetRows` in a library of your own. See [custom library paths](LIBRARIES.m
 A satisfaction matrix lists every exposed requirement as a row and every other exposed element as
 a column. A filled cell is a `satisfy` of that requirement by that element; empty cells show what
 is not yet claimed. To add or remove one, write or delete the `satisfy` in the text.
+
+A mark also says whether the claim holds with the values in the model: `✓` when it does, `✗` on a
+red mark when it does not, and `?` when the values do not decide it. A requirement written only in
+words has nothing to evaluate, so its mark has no sign. Point at a mark to read the values behind
+it. The General View writes the same verdict, `holds` or `does not hold`, under `«satisfy»`; it is
+an addition of this panel, not part of the SysML notation. See
+[Requirement satisfaction](VALIDATION.md#requirement-satisfaction).

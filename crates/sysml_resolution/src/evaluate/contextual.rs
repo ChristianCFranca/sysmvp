@@ -4,9 +4,11 @@
 //! algebra as authored evaluation. It never changes an authored declaration's value.
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
+use std::sync::Arc;
 
 use super::classify::{classify_authored, ExpressionEvalShape};
 use super::fold::{fold_eval_node_pending, CallTarget, EvalOperand};
+use super::units::UnitScale;
 use super::UnitBindings;
 use crate::expression::{ContextualExpressionResult, RawExpressionNodeKind, UnboundInput};
 use crate::lower::storage::ParsedSources;
@@ -18,29 +20,34 @@ use crate::model::{
 use crate::resolve::results::ResolutionError;
 use crate::{EvaluatedScalar, EvaluationFailure, EvaluationState};
 
-fn scalar(value: &EvaluatedScalar, identity: Option<DeclarationId>) -> EvaluatedValue {
+fn scalar(
+    value: &EvaluatedScalar,
+    identity: Option<DeclarationId>,
+    scale: Option<&Arc<UnitScale>>,
+) -> EvaluatedValue {
     match value {
         EvaluatedScalar::Boolean(value) => EvaluatedValue::Boolean(*value),
         EvaluatedScalar::Integer(value) => EvaluatedValue::Integer(*value),
         EvaluatedScalar::Real(value) => EvaluatedValue::Real(*value),
         EvaluatedScalar::String(value) => EvaluatedValue::String(value.to_string()),
         EvaluatedScalar::Quantity { magnitude, unit } => EvaluatedValue::Quantity(
-            Box::new(scalar(magnitude, None)),
+            Box::new(scalar(magnitude, None, None)),
             QuantityUnit {
                 text: unit.to_string(),
                 binding: identity.map_or(
                     QuantityUnitBinding::Unsupported,
                     QuantityUnitBinding::Resolved,
                 ),
+                scale: scale.cloned(),
             },
         ),
     }
 }
 
-fn value(state: &EvaluationState, identity: Option<DeclarationId>) -> EvaluatedValue {
-    match state {
+fn value(fact: &super::EvaluationFact) -> EvaluatedValue {
+    match &fact.state {
         EvaluationState::Literal(value) | EvaluationState::Evaluated(value) => {
-            scalar(value, identity)
+            scalar(value, fact.unit, fact.scale.as_ref())
         }
         EvaluationState::NotRun => EvaluatedValue::NotEvaluated,
         EvaluationState::Cyclic => EvaluatedValue::NonConverged,
@@ -83,7 +90,7 @@ pub(crate) fn settle<D>(
     let global = model
         .evaluation
         .iter()
-        .map(|fact| (fact.declaration, value(&fact.state, fact.unit)))
+        .map(|fact| (fact.declaration, value(fact)))
         .collect::<BTreeMap<_, _>>();
     let contexts = model
         .resolved_expressions

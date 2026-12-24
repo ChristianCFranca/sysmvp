@@ -169,8 +169,10 @@ pub use state_query::{
 pub use sysml_contract::EffectiveNameProvenance;
 pub use traceability::{
     BindingConnector, BindingConnectorCheckKind, BindingConnectorValidationOutcome,
-    BindingConnectorValidationPrerequisite, BindingEndpoint, DerivationEndpoint,
-    DerivationRelationship, SatisfyEndpoint, SatisfyPolarity, SatisfyRelationship,
+    BindingConnectorValidationPrerequisite, BindingEndpoint, ConstraintCheck, ConstraintOperand,
+    ConstraintOutcome, DerivationEndpoint, DerivationRelationship, RequirementSatisfaction,
+    SatisfactionObstacle, SatisfactionVerdict, SatisfyEndpoint, SatisfyPolarity,
+    SatisfyRelationship,
 };
 pub use type_query::{
     Conformance, ConformanceObstacle, EffectiveType, EffectiveTypeOrigin, RequirementUsageTyping,
@@ -1303,6 +1305,12 @@ impl PublishedResolution {
         self.model.satisfy_relationships()
     }
 
+    /// Whether the requirement of one satisfy usage is true for its satisfying element, or `None`
+    /// when `symbol` is not a workspace satisfy usage.
+    pub fn satisfaction_of(&self, symbol: SymbolId) -> Option<&RequirementSatisfaction> {
+        self.model.satisfaction_of(symbol)
+    }
+
     /// Workspace requirement derivation connections in canonical declaration order.
     pub fn derivation_relationships(&self) -> QueryOutcome<Box<[DerivationRelationship]>> {
         self.model.derivation_relationships()
@@ -1705,6 +1713,11 @@ impl DebugQueries<'_> {
     }
     pub fn write_connections_sexpr(&self, output: &mut dyn fmt::Write) -> fmt::Result {
         self.model.write_connections_sexpr(output)
+    }
+
+    /// Stream the settled verdict of every workspace satisfy usage for snapshot inspection.
+    pub fn write_satisfactions_sexpr(&self, output: &mut dyn fmt::Write) -> fmt::Result {
+        self.model.write_satisfactions_sexpr(output)
     }
 
     pub fn write_projection_sexpr(&self, output: &mut dyn fmt::Write) -> fmt::Result {

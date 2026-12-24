@@ -432,6 +432,13 @@ package Trace {
   (annotation (element (node (document "memory://snapshot/diagram_grid_trace_by_expose.md") (path (named (kind package) (name "Trace")) (named (kind package) (name "Links")) (anonymous (kind dependency) (ordinal 0))))) (form prefix-keyword) (definition (resolved (node (document "memory://snapshot/sysml.library/modeling_metadata.md") (qualified-name "ModelingMetadata::Refinement")))))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/diagram_grid_trace_by_expose.md") (path (named (kind package) (name "Trace")) (named (kind package) (name "Links")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/diagram_grid_trace_by_expose.md") (path (named (kind package) (name "Trace")) (named (kind package) (name "Links")) (anonymous (kind satisfy) (ordinal 1))))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation
@@ -1193,6 +1200,13 @@ package Trace {
         "owner": null,
         "presentationKey": "p:7aec41b8496d8f73dc67a998a0b8eeca19c1be9a0dd41aa695ab842f6310dc56",
         "reference": 16,
+        "satisfaction": {
+          "claimHolds": null,
+          "reasons": [
+            "the requirement has no constraint expression to evaluate"
+          ],
+          "verdict": "no-constraint"
+        },
         "source": 12,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1212,6 +1226,13 @@ package Trace {
         "owner": null,
         "presentationKey": "p:a780194e1051e2ac9fed3986b5ef65b8f0cd162c498e3ec606fedfe5d77709e5",
         "reference": 17,
+        "satisfaction": {
+          "claimHolds": null,
+          "reasons": [
+            "the requirement has no constraint expression to evaluate"
+          ],
+          "verdict": "no-constraint"
+        },
         "source": 15,
         "stateSubaction": null,
         "successionGuard": null,

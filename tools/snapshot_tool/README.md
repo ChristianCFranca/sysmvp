@@ -25,7 +25,7 @@ observed through those sections. This keeps formatting-only movement from obscur
 
 The canonical top-level section order is `META`, `SOURCE`, authored `EXPECTED DIAGNOSTICS` and
 `EXPECTED SEMANTICS`, `DIAGNOSTICS`, `SMG`, `TYPES`, `EXPRESSIONS`, `METADATA ANNOTATIONS`,
-`CONNECTIONS`, `NAVIGATION`, with optional editor-query sections, `HOVER MARKDOWN`, and
+`CONNECTIONS`, `SATISFACTIONS`, `NAVIGATION`, with optional editor-query sections, `HOVER MARKDOWN`, and
 `GENERATED` last.
 `EXPRESSIONS` is the resolved constraint / calc / value expression trees. It
 also includes contextual expression rows with the effective element, authored body provenance,
@@ -33,7 +33,9 @@ and references rebound through canonical redefinition in each inheriting type or
 The authored declaration rows remain separate. Ambiguous effective bindings do not publish a tree.
 `METADATA ANNOTATIONS` is every authored metadata annotation with its form, resolved definition, `about` targets, and
 body values; `CONNECTIONS` is every workspace `connect` / `interface` connector with its type
-and resolved ends, including one canonical outcome per segment of a dotted path. These sections
+and resolved ends, including one canonical outcome per segment of a dotted path.
+`SATISFACTIONS` is every workspace `satisfy` with its verdict, each constraint evaluated for the
+satisfying element with the values it read, and what keeps an undecided one open. These sections
 are omitted when their published rows are empty.
 `SOURCE` is authored; generated sections are rewritten to this order with one final newline.
 Semantic and reporting-result sections use canonical `sexpr` fences. `HOVER MARKDOWN` is the

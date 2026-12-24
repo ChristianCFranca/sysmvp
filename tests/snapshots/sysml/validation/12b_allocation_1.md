@@ -399,6 +399,14 @@ package '12b-Allocation-1' {
   (declaration (id (node (document "memory://snapshot/12b_allocation_1.md") (path (named (kind package) (name "12b-Allocation-1")) (named (kind package) (name "RequirementModel")) (named (kind requirement) (name "torqueGeneration")) (anonymous (kind require-constraint) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (outcome resolved) (result-typing (status unresolved)) (operator ">" (feature-reference "generator::generateTorque::torque" (target (node (document "memory://snapshot/12b_allocation_1.md") (qualified-name "12b-Allocation-1::LogicalModel::GenerateTorque::torque")))) (literal (value (kind quantity) (magnitude (value (kind real) (real 0))) (unit "N*m")))))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/12b_allocation_1.md") (path (named (kind package) (name "12b-Allocation-1")) (named (kind package) (name "LogicalModel")) (anonymous (kind satisfy) (ordinal 0))))) (verdict undetermined) (claim undecided)
+    (constraint (kind requirement) (outcome undetermined) (expression "generator.generateTorque.torque > 0.0 [N*m]") (operand "generator.generateTorque.torque"))
+    (obstacle "'generator.generateTorque' may have no value or more than one"))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

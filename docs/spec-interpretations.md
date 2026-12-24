@@ -180,6 +180,21 @@ makes the owning namespace their annotated element and the KerML packages clause
 (`struct System { @ApprovalAnnotation { approved = true; ... } }`). Fixture:
 [sysml_view_filter_annotation_forms](../tests/snapshots/validation/sysml_view_filter_annotation_forms.md).
 
+### A satisfy the model's values contradict
+
+`satisfy R by x` is a kind of assert constraint usage that asserts `R` is satisfied with `x` as its
+subject (SysML 2.0 7.21.1, p. 130). When the values in the model make `R` false for `x`, 7.20 calls
+it "a logical inconsistency in the model" that "can be flagged by tooling as needing resolution",
+without a level. No `validate*` constraint covers it. The FuelTank example of Annex A says model
+validation "should generate an error" for a false assertion, but Annex A is informative.
+
+Decision (2026-12-24): a **warning**, `requirement_not_satisfied`. While a design is being refined,
+a requirement it does not meet yet is an ordinary state, and it must not fail `spec42 check` or
+anything built on it; the warning says the model is inconsistent. A false `assert constraint` keeps
+its warning, `analysis_constraint_failed`, for the same reason. A claim the values do not decide
+is not reported. Fixture:
+[requirement_satisfaction_claim](../tests/snapshots/conformance/requirement_satisfaction_claim.md).
+
 ## Textual representations
 
 | Id | Rule | Example of a violation | Source | Decision | SysMVP before | Reason |

@@ -139,6 +139,7 @@ mod tests {
             crate::model::QuantityUnit {
                 text: "kg".into(),
                 binding: crate::model::QuantityUnitBinding::Unsupported,
+                scale: None,
             },
         );
         assert_eq!(

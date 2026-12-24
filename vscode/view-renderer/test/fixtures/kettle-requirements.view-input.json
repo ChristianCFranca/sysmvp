@@ -2879,7 +2879,16 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "undetermined",
+      "claimHolds": null,
+      "reasons": [
+       "'kettle.boilTime' has no value",
+       "'kettle.mode' has no value",
+       "comparing the enumerated value 'Mode::normal' is not supported"
+      ]
+     }
     }
    ],
    "relationships": [

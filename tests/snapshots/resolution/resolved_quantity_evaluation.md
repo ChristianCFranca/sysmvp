@@ -43,7 +43,7 @@ package QuantityEvaluation {
     (diagnostics
       (diagnostic
         (severity warning)
-        (code "analysis_evaluation_unresolved")
+        (code "analysis_constraint_failed")
         (source "semantic")
         (range (start 9 4) (end 9 48))
       )
@@ -82,12 +82,6 @@ package QuantityEvaluation {
         (code "analysis_evaluation_unresolved")
         (source "semantic")
         (range (start 26 4) (end 26 60))
-      )
-      (diagnostic
-        (severity warning)
-        (code "analysis_evaluation_unresolved")
-        (source "semantic")
-        (range (start 27 4) (end 27 65))
       )
     )
   )
@@ -100,7 +94,7 @@ package QuantityEvaluation {
     (diagnostics
       (diagnostic
         (severity warning)
-        (code "analysis_evaluation_unresolved")
+        (code "analysis_constraint_failed")
         (source "semantic")
         (range (start 9 4) (end 9 48))
       )
@@ -139,12 +133,6 @@ package QuantityEvaluation {
         (code "analysis_evaluation_unresolved")
         (source "semantic")
         (range (start 26 4) (end 26 60))
-      )
-      (diagnostic
-        (severity warning)
-        (code "analysis_evaluation_unresolved")
-        (source "semantic")
-        (range (start 27 4) (end 27 65))
       )
     )
   )
@@ -465,8 +453,8 @@ package QuantityEvaluation {
     (evaluated (declaration (node (document "memory://snapshot/resolved_quantity_evaluation.md") (path (named (kind package) (name "QuantityEvaluation")) (named (kind constraint) (name "addition")) (anonymous (kind kerml-expression) (ordinal 0))))) (state evaluated) (value (kind boolean) (boolean true)))
     (evaluated (declaration (node (document "memory://snapshot/resolved_quantity_evaluation.md") (path (named (kind package) (name "QuantityEvaluation")) (named (kind constraint) (name "aliasSpelling")) (anonymous (kind kerml-expression) (ordinal 0))))) (state evaluated) (value (kind boolean) (boolean true)))
     (evaluated (declaration (node (document "memory://snapshot/resolved_quantity_evaluation.md") (path (named (kind package) (name "QuantityEvaluation")) (named (kind attribute) (name "base")) (anonymous (kind kerml-expression) (ordinal 0))))) (state literal) (value (kind quantity) (magnitude (value (kind integer) (integer 2))) (unit "kg")))
-    (evaluated (declaration (node (document "memory://snapshot/resolved_quantity_evaluation.md") (path (named (kind package) (name "QuantityEvaluation")) (named (kind constraint) (name "compoundComparison")) (anonymous (kind kerml-expression) (ordinal 0))))) (state unsupported-unit-operation))
-    (evaluated (declaration (node (document "memory://snapshot/resolved_quantity_evaluation.md") (path (named (kind package) (name "QuantityEvaluation")) (named (kind constraint) (name "distinctUnits")) (anonymous (kind kerml-expression) (ordinal 0))))) (state unsupported-unit-operation))
+    (evaluated (declaration (node (document "memory://snapshot/resolved_quantity_evaluation.md") (path (named (kind package) (name "QuantityEvaluation")) (named (kind constraint) (name "compoundComparison")) (anonymous (kind kerml-expression) (ordinal 0))))) (state evaluated) (value (kind boolean) (boolean true)))
+    (evaluated (declaration (node (document "memory://snapshot/resolved_quantity_evaluation.md") (path (named (kind package) (name "QuantityEvaluation")) (named (kind constraint) (name "distinctUnits")) (anonymous (kind kerml-expression) (ordinal 0))))) (state evaluated) (value (kind boolean) (boolean false)))
     (evaluated (declaration (node (document "memory://snapshot/resolved_quantity_evaluation.md") (path (named (kind package) (name "QuantityEvaluation")) (named (kind attribute) (name "failing")) (anonymous (kind default-reference) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (state literal) (value (kind quantity) (magnitude (value (kind integer) (integer 3))) (unit "kilogram")))
     (evaluated (declaration (node (document "memory://snapshot/resolved_quantity_evaluation.md") (path (named (kind package) (name "QuantityEvaluation")) (named (kind attribute) (name "interval")) (anonymous (kind kerml-expression) (ordinal 0))))) (state literal) (value (kind quantity) (magnitude (value (kind integer) (integer 20))) (unit "°C_abs")))
     (evaluated (declaration (node (document "memory://snapshot/resolved_quantity_evaluation.md") (path (named (kind package) (name "QuantityEvaluation")) (named (kind attribute) (name "passing")) (anonymous (kind default-reference) (ordinal 0)) (anonymous (kind kerml-expression) (ordinal 0))))) (state literal) (value (kind quantity) (magnitude (value (kind integer) (integer 1))) (unit "kilogram")))

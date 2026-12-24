@@ -10,4 +10,4 @@ export { buildScene, paintScene, renderView, type RenderOptions, type RenderResu
 export { createMeasurer, fontFaceRules, FONT_FILES, FONT_KEYS, type FontKey, type TextMeasurer } from "./text.ts";
 export { TOKENS, THEMES, type ThemeName, type Tokens } from "./tokens.ts";
 export { buildGrid, cellKey, markKindOf, type GridEntry, type GridMark, type GridModel, type MarkKind, type RelationshipMatrix, type ElementTable } from "./grid/model.ts";
-export { defaultSelection, gridToCsv, gridToSvg, markText, visibleMarks, type GridSelection } from "./grid/export.ts";
+export { defaultSelection, gridToCsv, gridToSvg, isContradicted, markText, verdictSign, visibleMarks, type GridSelection } from "./grid/export.ts";

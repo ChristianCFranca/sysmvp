@@ -165,6 +165,12 @@ package Exposing {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/view_expose.md") (path (named (kind package) (name "Exposing")) (named (kind view) (name "declaresABodyButExposesNothing")) (anonymous (kind satisfy) (ordinal 0))))) (verdict not-run) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

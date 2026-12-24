@@ -33,9 +33,37 @@ export function visibleMarks(matrix: RelationshipMatrix, row: number, column: nu
   return (matrix.cells.get(cellKey(row, column)) ?? []).filter((mark) => kinds.has(mark.kind));
 }
 
-/** `→ satisfy`: a mark as words, the arrow pointing from the relationship's source. */
+interface VerdictLabel {
+  sign: string;
+  text: string;
+}
+
+/**
+ * What a mark says about its satisfy's claim. A requirement written only in words has nothing to
+ * evaluate, so its mark stays plain, like one of another relationship.
+ */
+function verdictLabel(mark: GridMark): VerdictLabel | undefined {
+  const satisfaction = mark.satisfaction;
+  if (!satisfaction || satisfaction.verdict === "not-run" || satisfaction.verdict === "no-constraint") return undefined;
+  if (satisfaction.claimHolds === true) return { sign: "✓", text: "holds" };
+  if (satisfaction.claimHolds === false) return { sign: "✗", text: "does not hold" };
+  return { sign: "?", text: "not decided" };
+}
+
+/** The sign a mark shows for its verdict, or nothing. */
+export function verdictSign(mark: GridMark): string {
+  return verdictLabel(mark)?.sign ?? "";
+}
+
+/** Whether a mark is a satisfy whose claim the model's values contradict. */
+export function isContradicted(mark: GridMark): boolean {
+  return mark.satisfaction?.claimHolds === false;
+}
+
+/** `→ satisfy (holds)`: a mark as words, the arrow pointing from the relationship's source. */
 export function markText(mark: GridMark): string {
-  return `${mark.forward ? "→" : "←"} ${markKindOf(mark.kind).label}`;
+  const verdict = verdictLabel(mark);
+  return `${mark.forward ? "→" : "←"} ${markKindOf(mark.kind).label}${verdict ? ` (${verdict.text})` : ""}`;
 }
 
 function csvField(value: string): string {
@@ -215,14 +243,16 @@ export function gridToSvg(model: GridModel, options: GridSvgOptions, selection: 
         const shown = visibleMarks(content, row, column, kinds);
         count += shown.length;
         if (shown.length === 0) return;
-        const first = shown[0];
+        // A contradicted claim must not hide behind another mark of its cell.
+        const first = shown.find(isContradicted) ?? shown[0];
         const kind = markKindOf(first.kind);
-        const text = `${first.forward ? "→" : "←"}${kind.short}${shown.length > 1 ? `+${shown.length - 1}` : ""}`;
-        const color = grid[kind.token];
+        const contradicted = isContradicted(first);
+        const text = `${first.forward ? "→" : "←"}${kind.short}${verdictSign(first)}${shown.length > 1 ? `+${shown.length - 1}` : ""}`;
+        const color = contradicted ? grid.unmetFill : grid[kind.token];
         const width = Math.min(cellW - 4, measure.width(text, "gridMark") + 2 * s.gridMarkPadX);
         const x = left + labelW + position * cellW + (cellW - width) / 2;
-        marks.push(`<rect ${attrs({ x, y: y + (cellH - s.gridMarkH) / 2, width, height: s.gridMarkH, rx: 3, fill: color, "fill-opacity": 0.14, stroke: color, "stroke-width": 1 })}/>`);
-        marks.push(textAt(text, x + width / 2, baseline(y, cellH, "gridMark"), "gridMark", color, tokens, { "text-anchor": "middle" }));
+        marks.push(`<rect ${attrs({ x, y: y + (cellH - s.gridMarkH) / 2, width, height: s.gridMarkH, rx: 3, fill: color, "fill-opacity": contradicted ? 1 : 0.14, stroke: color, "stroke-width": 1 })}/>`);
+        marks.push(textAt(text, x + width / 2, baseline(y, cellH, "gridMark"), "gridMark", contradicted ? grid.unmetText : color, tokens, { "text-anchor": "middle" }));
       });
       const gap = content.complete && count === 0;
       if (gap) parts.push(`<rect ${attrs({ x: left, y, width: labelW, height: cellH, fill: grid.gapFill })}/>`);

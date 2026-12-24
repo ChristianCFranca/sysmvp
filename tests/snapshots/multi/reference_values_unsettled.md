@@ -1138,6 +1138,16 @@ package Bindings {
   (contextual (context (node (document "memory://snapshot/values.sysml") (qualified-name "Values::source"))) (element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::this"))) (effective-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::this"))) (authored-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::this"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/values.sysml") (qualified-name "Values::source")))) (evaluation non-constant) (feature-reference "self" (target (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::self")))))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/bindings.sysml") (path (named (kind package) (name "Bindings")) (anonymous (kind satisfy) (ordinal 0))))) (verdict undetermined) (claim undecided)
+    (obstacle "'unknown' is not resolved"))
+  (satisfy (id (node (document "memory://snapshot/bindings.sysml") (path (named (kind package) (name "Bindings")) (anonymous (kind satisfy) (ordinal 1))))) (verdict undetermined) (claim undecided)
+    (obstacle "'collision' is not resolved"))
+  (satisfy (id (node (document "memory://snapshot/bindings.sysml") (path (named (kind package) (name "Bindings")) (anonymous (kind satisfy) (ordinal 2))))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

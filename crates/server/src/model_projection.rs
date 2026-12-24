@@ -14,7 +14,8 @@ use sysml_query::resolved_slice::{
     ExpressionNode, ExpressionNodeKind, LibraryElementInclusion, MetadataAnnotationValue,
     MultiplicityBound, MultiplicityFacts, ProjectedElement, ProjectionEnvelope, PublishedConnector,
     PublishedExpression, PublishedMetadataAnnotation, PublishedModel, RelationshipFamily,
-    RelationshipTarget, SourceLocation, SymbolId, SymbolToken,
+    RelationshipTarget, RequirementConstraintKind, SatisfactionObstacle, SatisfyEndpoint,
+    SatisfyPolarity, SatisfyRelationship, SourceLocation, SymbolId, SymbolToken,
 };
 
 /// The JSON form of one publication's whole-model projection.
@@ -24,6 +25,8 @@ pub struct ModelProjectionJson {
     pub envelope: EnvelopeJson,
     pub elements: Vec<Value>,
     pub connectors: Vec<Value>,
+    /// One row per workspace `satisfy`, with the verdict of its requirement.
+    pub satisfactions: Vec<Value>,
     pub truncation: TruncationJson,
 }
 
@@ -88,6 +91,13 @@ pub fn model_projection_json(
             .iter()
             .map(|connector| connector_json(model, connector))
             .collect(),
+        satisfactions: match model.inspection().satisfy_relationships().answer {
+            sysml_query::resolved_slice::QueryAnswer::Resolved(satisfactions) => satisfactions
+                .iter()
+                .map(|satisfy| satisfaction_json(model, satisfy))
+                .collect(),
+            _ => Vec::new(),
+        },
         truncation: TruncationJson {
             elements_total: projection.truncation.elements_total,
             elements_returned: projection.truncation.elements_returned,
@@ -354,6 +364,64 @@ fn connector_json(model: &PublishedModel, connector: &PublishedConnector) -> Val
                     "endpoint": endpoint,
                 })
             })
+            .collect::<Vec<_>>(),
+    })
+}
+
+fn satisfy_endpoint_json(model: &PublishedModel, endpoint: &SatisfyEndpoint) -> Value {
+    match endpoint {
+        SatisfyEndpoint::Resolved(symbol) => json!({
+            "status": "resolved",
+            "token": token(model, *symbol),
+        }),
+        SatisfyEndpoint::FeatureChain { path, authored } => json!({
+            "status": "resolved",
+            "token": path.last().and_then(|symbol| token(model, *symbol)),
+            "path": symbol_tokens(model, path.iter().copied()),
+            "authored": authored,
+        }),
+        SatisfyEndpoint::Ambiguous(candidates) => json!({
+            "status": "ambiguous",
+            "candidates": symbol_tokens(model, candidates.iter().copied()),
+        }),
+        SatisfyEndpoint::Unresolved => json!({ "status": "unresolved" }),
+        SatisfyEndpoint::Unsupported => json!({ "status": "unsupported" }),
+    }
+}
+
+fn satisfaction_json(model: &PublishedModel, satisfy: &SatisfyRelationship) -> Value {
+    let obstacles = |values: &[SatisfactionObstacle]| {
+        values.iter().map(ToString::to_string).collect::<Vec<_>>()
+    };
+    json!({
+        "token": token(model, satisfy.identity),
+        "location": location_json(model, &satisfy.location),
+        "requirement": satisfy_endpoint_json(model, &satisfy.requirement),
+        "satisfying_element": satisfy_endpoint_json(model, &satisfy.satisfying_element),
+        "negated": satisfy.polarity == SatisfyPolarity::NotSatisfied,
+        "verdict": satisfy.satisfaction.verdict.as_str(),
+        "claim_holds": satisfy.claim_holds(),
+        "obstacles": obstacles(&satisfy.satisfaction.obstacles),
+        "constraints": satisfy
+            .satisfaction
+            .constraints
+            .iter()
+            .map(|check| json!({
+                "token": check.constraint.and_then(|constraint| token(model, constraint)),
+                "kind": match check.kind {
+                    RequirementConstraintKind::Assumption => "assumption",
+                    RequirementConstraintKind::Requirement => "requirement",
+                },
+                "expression": check.expression,
+                "outcome": check.outcome.as_str(),
+                "fails_requirement": check.fails_requirement,
+                "operands": check
+                    .operands
+                    .iter()
+                    .map(|operand| json!({ "text": operand.text.as_ref(), "value": operand.value }))
+                    .collect::<Vec<_>>(),
+                "obstacles": obstacles(&check.obstacles),
+            }))
             .collect::<Vec<_>>(),
     })
 }

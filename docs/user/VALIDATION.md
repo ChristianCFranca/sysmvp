@@ -54,7 +54,22 @@ A global qualification `$::A::b` starts in the global namespace, which holds eve
 
 `incompatible_quantity_dimensions` highlights an addition, subtraction, or comparison of quantities whose resolved operands have different physical dimensions. The message includes both dimensions. Spec42 uses the declared types and resolved units to derive dimensions through multiplication, division, unary minus, and integer powers. An unresolved operand can leave its expression's dimension unknown.
 
-With the pinned OMG library, use `20 [SI::'°C']` for a temperature difference or a `CelsiusTemperatureValue`, which measures the difference from the ice point. Use `293.15 [SI::K]` for a `ThermodynamicTemperatureValue`. The library also defines `SI::'°C_abs'` as an absolute interval scale. Spec42 resolves that scale and leaves scale expressions unevaluated. The dimension check does not convert units or apply temperature offsets.
+With the pinned OMG library, use `20 [SI::'°C']` for a temperature difference or a `CelsiusTemperatureValue`, which measures the difference from the ice point. Use `293.15 [SI::K]` for a `ThermodynamicTemperatureValue`. The library also defines `SI::'°C_abs'` as an absolute interval scale. Spec42 resolves that scale and leaves scale expressions unevaluated. The dimension check does not apply temperature offsets.
+
+## Requirement satisfaction
+
+`satisfy maxMass by heavy;` asserts that `maxMass` is true with `heavy` as its subject (SysML 7.21.1). Spec42 evaluates the requirement for that element and reports `requirement_not_satisfied` when the model's own values contradict the claim:
+
+```text
+'heavy' does not satisfy 'maxMass': `drone.mass <= limit` is false (drone.mass = 12 [kg], limit = 10 [kg]).
+```
+
+- The values are the ones the element has: its redefinitions, its inherited values and defaults, and the values bound in the body of the `satisfy`.
+- Nested and referenced requirements count. If an assumed constraint is false, the requirement asks nothing of that element and the claim holds.
+- `not satisfy` claims the opposite, and is reported when the element does meet the requirement.
+- Without an explicit `by`, a `satisfy` inside a part is about that part.
+
+A claim the values do not decide is not reported. Hover over the `satisfy` to see its verdict and what is missing: a feature without a value, a feature that may have several values, an expression Spec42 does not evaluate (a comparison of enumerated values, for example), or a requirement written only in words. A [Grid View](DIAGRAM-VIEW.md#reading-a-satisfaction-matrix) shows the verdict of every `satisfy` in its cell.
 
 ## How follow-on diagnostics are reported
 

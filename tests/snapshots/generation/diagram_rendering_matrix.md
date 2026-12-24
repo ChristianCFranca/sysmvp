@@ -428,6 +428,13 @@ package Trace {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/diagram_rendering_matrix.md") (path (named (kind package) (name "Trace")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/diagram_rendering_matrix.md") (path (named (kind package) (name "Trace")) (anonymous (kind satisfy) (ordinal 1))))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation
@@ -931,6 +938,13 @@ package Trace {
         "owner": null,
         "presentationKey": "p:28642b1085f2152d4055b3cf6bb76f377261c36d245084e223ef14c117574c97",
         "reference": 8,
+        "satisfaction": {
+          "claimHolds": null,
+          "reasons": [
+            "the requirement has no constraint expression to evaluate"
+          ],
+          "verdict": "no-constraint"
+        },
         "source": 6,
         "stateSubaction": null,
         "successionGuard": null,
@@ -950,6 +964,13 @@ package Trace {
         "owner": null,
         "presentationKey": "p:2318851e71a16e090ca85cccbd10f25f7a1652eace3ba0dd7c90c0f69eb4cbd9",
         "reference": 9,
+        "satisfaction": {
+          "claimHolds": null,
+          "reasons": [
+            "the requirement has no constraint expression to evaluate"
+          ],
+          "verdict": "no-constraint"
+        },
         "source": 9,
         "stateSubaction": null,
         "successionGuard": null,

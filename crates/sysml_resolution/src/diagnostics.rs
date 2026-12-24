@@ -1030,6 +1030,9 @@ semantic_diagnostic_codes! {
     /// An analysis constraint settled to false.
     AnalysisConstraintFailed => "analysis_constraint_failed",
         "This analysis constraint evaluated to false.";
+    /// A satisfy usage claims a requirement that the model's own values contradict.
+    RequirementNotSatisfied => "requirement_not_satisfied",
+        "The satisfying element does not meet this requirement.";
     }
     Unresolved {
     /// An analysis constraint could not be evaluated.

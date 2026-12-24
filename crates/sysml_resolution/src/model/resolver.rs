@@ -190,6 +190,8 @@ pub(crate) struct SemanticModel<D> {
     pub(crate) physical_dimensions: crate::index::physical_dimensions::PhysicalDimensions,
     /// The resolved structure of every authored constraint / calc / value expression.
     pub(crate) resolved_expressions: crate::index::resolved_expressions::ResolvedExpressionIndex,
+    /// Whether each workspace satisfy usage's requirement is true for its satisfying element.
+    pub(crate) satisfaction: crate::evaluate::satisfaction::SatisfactionIndex,
     /// Settled at the publication barrier alongside the indexes, so reading them is a lookup and
     /// a broken storage invariant fails the build instead of a later query.
     pub(crate) diagnostics: D,
@@ -1270,6 +1272,7 @@ mod tests {
             &resolution_with_status(SolverStatus::Converged),
             EvaluationPolicy::Evaluate,
             &crate::evaluate::UnitBindings::default(),
+            &Default::default(),
         );
         let SettledEvaluation::Settled { filters, .. } = settled else {
             panic!("a converged publication settles its filter conditions");
@@ -1297,6 +1300,7 @@ mod tests {
             &resolution_with_status(SolverStatus::NonConverged),
             EvaluationPolicy::Evaluate,
             &crate::evaluate::UnitBindings::default(),
+            &Default::default(),
         );
         assert!(
             matches!(settled, SettledEvaluation::Vacuous),

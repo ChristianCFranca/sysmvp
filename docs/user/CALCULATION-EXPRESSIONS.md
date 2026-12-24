@@ -46,8 +46,16 @@ any other name, and calculates with the unit it resolves to, not with its text:
 - A measured value bound to a scalar feature, such as `attribute mixed : Real = 2 [SI::kg];`,
   reports `attribute_value_type_mismatch`.
 
-Spec42 does not convert between units or apply temperature offsets. See
-[Quantity diagnostics](VALIDATION.md#quantity-diagnostics) for Celsius temperatures.
+Values in different units of one dimension are converted before they are added or compared, with
+the conversion factors the unit declarations give. `12000 [g] <= 10 [kg]` is false, and
+`1 [kg] + 500 [g]` is `1.5 [kg]`: a sum keeps the unit of its first operand. Products, quotients
+and integer powers combine units, so `2 [kg] * 3 [m/s^2] <= 6 [N]` is true.
+
+Some conversions have no usable factor and stay unevaluated: temperatures in different scales (no
+offset is applied), logarithmic units such as the decibel, `[bit]` with `[byte]`, and `[tonne]` or
+`['astronomical unit']` with other units, because the pinned library declares those two without a
+correct factor. See [Quantity diagnostics](VALIDATION.md#quantity-diagnostics) for Celsius
+temperatures.
 
 ## Collection callbacks
 
@@ -82,13 +90,12 @@ These forms are rejected when a calculation is analysed:
 - Infinity literals (`*`) in formula positions.
 - Metadata classification (`@Metaclass`).
 - Selector-based collect (`base.**selector`, distinct from braced `->collect`).
-- Extent expressions (`all Type`).
 - Unary plus and complement operators.
 
 Some supported forms have restricted operands or only partial semantic representation. Indexed
 member access (such as `edges#(i).vertices`) resolves members through the index result, including
 nested indices, casts and conditional index operands, but Spec42 does not evaluate an indexed
-occurrence. Do not infer that an invocation, constructor or higher-order call executes from the
+occurrence. The type in an extent expression (`all Type`) resolves too, but its instances are not listed. Do not infer that an invocation, constructor or higher-order call executes from the
 fact that its references resolve. The [conformance matrix](../reference/CONFORMANCE-MATRIX.md)
 marks expressions and units as partial.
 

@@ -467,6 +467,12 @@ package P {
   (contextual (context (node (document "memory://snapshot/satisfy_requirement_inherited_scope.md") (qualified-name "P::vehicle"))) (element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::this"))) (effective-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::this"))) (authored-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::this"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/satisfy_requirement_inherited_scope.md") (qualified-name "P::vehicle")))) (evaluation non-constant) (feature-reference "self" (target (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::self")))))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/satisfy_requirement_inherited_scope.md") (path (named (kind package) (name "P")) (named (kind part) (name "context")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

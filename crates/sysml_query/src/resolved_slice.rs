@@ -15,19 +15,19 @@ pub use sysml_resolution::{
     AuthoredValue, BindingConnector, BindingConnectorCheckKind, BindingConnectorValidationOutcome,
     BindingConnectorValidationPrerequisite, BindingEndpoint, BuildMeasurements, CompletionImports,
     Conformance, ConformanceObstacle, ConnectedElement, ConnectorEndpoint, ConnectorKind,
-    ContextualEvaluationOutcome, DefinitionUsageDerivedKind, DefinitionUsageDerivedOutcome,
-    DefinitionUsageDerivedPrerequisite, DerivationEndpoint, DerivationRelationship,
-    DerivedElementOwner, Diagnostic, DiagnosticCategory, DiagnosticCode, DiagnosticLocation,
-    DiagnosticOrigin, DiagnosticSeverity, DiagramBrowserMembers, DiagramBrowserRow,
-    DiagramCompartment, DiagramCompartmentKind, DiagramCompartmentProvenance, DiagramDefaultView,
-    DiagramEdge, DiagramEdgeKind, DiagramElement, DiagramElementTable, DiagramElementTyping,
-    DiagramEndpointOccurrence, DiagramIncompleteReason, DiagramMatrixLabels,
-    DiagramMatrixRelationship, DiagramMatrixRows, DiagramMatrixSelection, DiagramMembership,
-    DiagramNonstandardView, DiagramOccurrenceIdentity, DiagramProjectedView, DiagramRelationship,
-    DiagramRelationshipEndpoint, DiagramRelationshipKind, DiagramRelationshipTarget,
-    DiagramRendering, DiagramRenderingKind, DiagramScene, DiagramSemanticReference,
-    DiagramSequenceCycleStep, DiagramSequenceEndpoint, DiagramSequenceMessage,
-    DiagramSequenceOrder, DiagramSequenceScene, DiagramStateTransition,
+    ConstraintCheck, ConstraintOperand, ConstraintOutcome, ContextualEvaluationOutcome,
+    DefinitionUsageDerivedKind, DefinitionUsageDerivedOutcome, DefinitionUsageDerivedPrerequisite,
+    DerivationEndpoint, DerivationRelationship, DerivedElementOwner, Diagnostic,
+    DiagnosticCategory, DiagnosticCode, DiagnosticLocation, DiagnosticOrigin, DiagnosticSeverity,
+    DiagramBrowserMembers, DiagramBrowserRow, DiagramCompartment, DiagramCompartmentKind,
+    DiagramCompartmentProvenance, DiagramDefaultView, DiagramEdge, DiagramEdgeKind, DiagramElement,
+    DiagramElementTable, DiagramElementTyping, DiagramEndpointOccurrence, DiagramIncompleteReason,
+    DiagramMatrixLabels, DiagramMatrixRelationship, DiagramMatrixRows, DiagramMatrixSelection,
+    DiagramMembership, DiagramNonstandardView, DiagramOccurrenceIdentity, DiagramProjectedView,
+    DiagramRelationship, DiagramRelationshipEndpoint, DiagramRelationshipKind,
+    DiagramRelationshipTarget, DiagramRendering, DiagramRenderingKind, DiagramScene,
+    DiagramSemanticReference, DiagramSequenceCycleStep, DiagramSequenceEndpoint,
+    DiagramSequenceMessage, DiagramSequenceOrder, DiagramSequenceScene, DiagramStateTransition,
     DiagramStateTransitionScene, DiagramStateVertex, DiagramStateVertexKind,
     DiagramSuccessionGuard, DiagramTableColumn, DiagramTableRow, DiagramTextualFragment,
     DiagramTraceabilityKind, DiagramTransitionFeature, DiagramViewCatalogEntry,
@@ -58,21 +58,21 @@ pub use sysml_resolution::{
     RelationshipFamily, RelationshipOutcome, RelationshipProvenance, RelationshipTarget,
     RenameOutcome, RepairNamespace, RepairSlot, RequirementConstraintKind,
     RequirementDerivedFactCollection, RequirementDerivedFactKind, RequirementDerivedFactOutcome,
-    RequirementDerivedFactPrerequisite, RequirementUsageTyping, RequirementVerification,
-    ResolvedUnit, SatisfyEndpoint, SatisfyPolarity, SatisfyRelationship, SourceLocation,
-    SpecializationCheckKind, SpecializationCheckOutcome, SpecializationCheckPrerequisite,
-    SpecializationScope, StateSubactionKind, SubsettingConformance, SuggestedView, SymbolEntry,
-    SymbolId, SymbolToken, TextId, TextPosition, TextRange, TriggerKind,
-    TypeDerivedElementCollection, TypeDerivedFactCollection, TypeDerivedFactKind,
-    TypeDerivedFactOutcome, TypeDerivedFactPrerequisite, TypeDerivedFactValue,
-    TypeDerivedRelationshipCollection, TypeFeaturingCheckKind, TypeFeaturingCheckOutcome,
-    TypeFeaturingCheckPrerequisite, TypeReference, UnitResolution, UnsupportedConstruct,
-    UnsupportedConstructId, UsageKind, ValueKind, VerificationOutcome, VerificationRequirement,
-    ViewExposedElements, ViewExposure, ViewExposureObstacle, ViewExposureTarget,
-    ViewFilterComparison, ViewFilterCondition, ViewFilterOperand, ViewFilterPredicate,
-    ViewFilterSource, ViewFilterTarget, ViewRendering, ViewSelection, ViewSelectionObstacle,
-    ViewSelectionOutcome, ViewSpecification, ViewSuggestion, Visibility, VisibilityProvenance,
-    VisibleMemberRef, VisibleMembers,
+    RequirementDerivedFactPrerequisite, RequirementSatisfaction, RequirementUsageTyping,
+    RequirementVerification, ResolvedUnit, SatisfactionObstacle, SatisfactionVerdict,
+    SatisfyEndpoint, SatisfyPolarity, SatisfyRelationship, SourceLocation, SpecializationCheckKind,
+    SpecializationCheckOutcome, SpecializationCheckPrerequisite, SpecializationScope,
+    StateSubactionKind, SubsettingConformance, SuggestedView, SymbolEntry, SymbolId, SymbolToken,
+    TextId, TextPosition, TextRange, TriggerKind, TypeDerivedElementCollection,
+    TypeDerivedFactCollection, TypeDerivedFactKind, TypeDerivedFactOutcome,
+    TypeDerivedFactPrerequisite, TypeDerivedFactValue, TypeDerivedRelationshipCollection,
+    TypeFeaturingCheckKind, TypeFeaturingCheckOutcome, TypeFeaturingCheckPrerequisite,
+    TypeReference, UnitResolution, UnsupportedConstruct, UnsupportedConstructId, UsageKind,
+    ValueKind, VerificationOutcome, VerificationRequirement, ViewExposedElements, ViewExposure,
+    ViewExposureObstacle, ViewExposureTarget, ViewFilterComparison, ViewFilterCondition,
+    ViewFilterOperand, ViewFilterPredicate, ViewFilterSource, ViewFilterTarget, ViewRendering,
+    ViewSelection, ViewSelectionObstacle, ViewSelectionOutcome, ViewSpecification, ViewSuggestion,
+    Visibility, VisibilityProvenance, VisibleMemberRef, VisibleMembers,
 };
 
 pub use sysml_resolution::source::RootDigest;
@@ -1002,6 +1002,11 @@ impl InspectionQueries<'_> {
         self.model.all_elements()
     }
 
+    /// The settled verdict of one satisfy usage, or `None` for any other element.
+    pub fn satisfaction_of(&self, symbol: SymbolId) -> Option<&RequirementSatisfaction> {
+        self.model.satisfaction_of(symbol)
+    }
+
     /// Workspace-authored satisfy statements, with directional ends and explicit outcomes.
     pub fn satisfy_relationships(&self) -> QueryOutcome<Box<[SatisfyRelationship]>> {
         self.model.satisfy_relationships()
@@ -1234,6 +1239,11 @@ impl DebugQueries<'_> {
     }
     pub fn write_connections_sexpr(&self, output: &mut dyn fmt::Write) -> fmt::Result {
         self.model.debug().write_connections_sexpr(output)
+    }
+
+    /// Stream the settled verdict of every workspace satisfy usage for snapshot inspection.
+    pub fn write_satisfactions_sexpr(&self, output: &mut dyn fmt::Write) -> fmt::Result {
+        self.model.debug().write_satisfactions_sexpr(output)
     }
 
     pub fn write_projection_sexpr(&self, output: &mut dyn fmt::Write) -> fmt::Result {
