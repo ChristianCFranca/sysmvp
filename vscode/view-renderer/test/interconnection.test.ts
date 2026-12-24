@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildScene, createDefaultRegistry, renderView, type SceneEdge, type SceneNode, type ScenePort } from "../src/index.ts";
-import { CONNECTION_STYLE, FLOW_STYLE, SUCCESSION_FLOW_STYLE, type FlowGroupLabel, type FlowLanesLabel } from "../src/kinds/interconnection.ts";
+import { buildScene, createDefaultRegistry, renderView, TOKENS, type SceneEdge, type SceneNode, type ScenePort } from "../src/index.ts";
+import { CONNECTION_STYLE, connectionStyle, FLOW_STYLE, SUCCESSION_FLOW_STYLE, type FlowGroupLabel, type FlowLanesLabel } from "../src/kinds/interconnection.ts";
 import { fixture, measurer } from "./support.ts";
 
 const registry = createDefaultRegistry();
@@ -130,6 +130,36 @@ describe("interfaces between the same two ports", () => {
     // Each line runs the way its own flow goes.
     expect([drive.source, drive.target, flowGroup(drive)!.flows[0].direction]).toEqual([port("shaft"), port("hub"), "forward"]);
     expect([regen.source, regen.target, flowGroup(regen)!.flows[0].direction]).toEqual([port("hub"), port("shaft"), "forward"]);
+  });
+
+  it("keeps the item type between the line and the interface label, above the line and below it", async () => {
+    const { svg, layout } = await renderView(parallel, { registry, measure: measurer, theme: "light", orientation: "horizontal" });
+    const sides = layout.edges.filter((placed) => flowGroup(placed.edge)).map((placed) => {
+      const group = svg.slice(svg.indexOf(`data-id="${placed.edge.id}"`));
+      const y = (pattern: RegExp) => Number(pattern.exec(group)![1]);
+      const line = y(/class="vr-flow-node"[^>]*><path d="M[\d.]+,([\d.]+)/);
+      const item = y(/class="vr-flow-node".*?<text[^>]* y="([\d.]+)"/);
+      const name = y(/<text[^>]* y="([\d.]+)"[^>]*>(?:<tspan[^>]*>)?«interface»/);
+      expect(Math.abs(item - line)).toBeLessThan(Math.abs(name - line));
+      expect(Math.sign(item - line)).toBe(Math.sign(name - line));
+      return name < line ? "above" : "below";
+    });
+    // The layout puts one interface on each side, so both orders are covered.
+    expect(sides.sort()).toEqual(["above", "below"]);
+  });
+
+  it("keeps the triangles of one line beside their labels when a bend passes nearer to them", () => {
+    const control = scene.edges.find((edge) => flowGroup(edge)?.flows.length === 2)!;
+    const [group, name] = control.labels;
+    // Down the page: the bend at y = 80 is nearer to the wide group of labels than the line at x = 300.
+    const placed = {
+      edge: { ...control, turned: true },
+      points: [{ x: 0, y: 0 }, { x: 0, y: 80 }, { x: 300, y: 80 }, { x: 300, y: 300 }],
+      labels: [{ label: group, box: { x: 80, y: 120, width: 200, height: 20 } }, { label: name, box: { x: 80, y: 145, width: 200, height: 20 } }],
+    };
+    const svg = connectionStyle.paint(placed, { measure: measurer, tokens: TOKENS, theme: TOKENS.themes.light, idPrefix: "t" });
+    const tips = [...svg.matchAll(/class="vr-flow-node"[^>]*><path d="M([\d.]+),/g)].map((match) => Number(match[1]));
+    expect(tips).toEqual([300, 300]);
   });
 });
 
