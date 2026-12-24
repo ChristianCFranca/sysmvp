@@ -1041,6 +1041,13 @@ standard library package Views {
   (declaration (id (node (document "memory://snapshot/views.md") (path (named (kind library-package) (name "Views")) (named (kind view) (name "views")) (anonymous (kind kerml-multiplicity-range) (ordinal 0)) (anonymous (kind kerml-literal-integer) (ordinal 0))))) (outcome resolved) (result-typing (status unsupported)) (literal (value (kind integer) (integer 0))))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/views.md") (qualified-name "Views::View::viewpointConformance"))) (verdict undetermined) (claim undecided)
+    (obstacle "'that' is not resolved"))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

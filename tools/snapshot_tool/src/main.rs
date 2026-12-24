@@ -3262,6 +3262,13 @@ fn regenerate_snapshot(
     } else {
         replace_section(&fixture, "CONNECTIONS", &canonical.connections).unwrap_or(fixture)
     };
+    // Same policy for the verdicts of authored satisfy usages.
+    let fixture = if canonical.has_satisfactions() {
+        replace_or_insert_section(&fixture, "SATISFACTIONS", &canonical.satisfactions)
+            .ok_or_else(|| format!("{}: missing SOURCE section", path.display()))?
+    } else {
+        replace_section(&fixture, "SATISFACTIONS", &canonical.satisfactions).unwrap_or(fixture)
+    };
     // Binding occurrence paths are opt-in, like the full projection section.
     let fixture = replace_section(&fixture, "BINDINGS", &canonical.bindings).unwrap_or(fixture);
     // The whole-model projection section is opt-in: a fixture carries it only if it already
@@ -7890,6 +7897,7 @@ struct OwnedSections {
     expressions: String,
     metadata_annotations: String,
     connections: String,
+    satisfactions: String,
     bindings: String,
     projection: String,
     diagnostics: String,
@@ -7918,6 +7926,12 @@ impl OwnedSections {
     /// [`Self::has_expressions`].
     fn has_connections(&self) -> bool {
         self.connections.contains("(connector ")
+    }
+
+    /// Whether the satisfy-verdict projection has any content. Same omission policy as
+    /// [`Self::has_expressions`].
+    fn has_satisfactions(&self) -> bool {
+        self.satisfactions.contains("(satisfy ")
     }
 }
 
@@ -7965,6 +7979,11 @@ fn render_owned_sections(
         .debug()
         .write_connections_sexpr(&mut connections)
         .map_err(|error| format!("connection rendering failed: {error}"))?;
+    let mut satisfactions = String::new();
+    model
+        .debug()
+        .write_satisfactions_sexpr(&mut satisfactions)
+        .map_err(|error| format!("satisfaction rendering failed: {error}"))?;
     let mut projection = String::new();
     if render_projection {
         model
@@ -7997,6 +8016,7 @@ fn render_owned_sections(
         expressions,
         metadata_annotations,
         connections,
+        satisfactions,
         bindings,
         projection,
         diagnostics,
@@ -8103,6 +8123,7 @@ fn ensure_sections_balanced(sections: &OwnedSections) -> Result<(), String> {
     ensure_balanced("EXPRESSIONS", &sections.expressions)?;
     ensure_balanced("METADATA ANNOTATIONS", &sections.metadata_annotations)?;
     ensure_balanced("CONNECTIONS", &sections.connections)?;
+    ensure_balanced("SATISFACTIONS", &sections.satisfactions)?;
     ensure_balanced("BINDINGS", &sections.bindings)?;
     ensure_balanced("PROJECTION", &sections.projection)?;
     ensure_balanced("DIAGNOSTICS", &sections.diagnostics)?;
@@ -8854,6 +8875,7 @@ const SECTION_ORDER: &[&str] = &[
     "EXPRESSIONS",
     "METADATA ANNOTATIONS",
     "CONNECTIONS",
+    "SATISFACTIONS",
     "BINDINGS",
     "PROJECTION",
     "NAVIGATION",

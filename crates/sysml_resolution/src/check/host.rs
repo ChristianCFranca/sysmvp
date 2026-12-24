@@ -256,6 +256,7 @@ impl<D> SemanticModel<D> {
         self.collect_value_rules(declared, diagnostics)?;
         self.collect_inherited_value_rules(document, diagnostics)?;
         self.collect_analysis_status(declared, diagnostics)?;
+        self.collect_unsatisfied_requirements(declared, diagnostics)?;
         Ok(())
     }
 
@@ -273,6 +274,21 @@ impl<D> SemanticModel<D> {
             .and_then(|declaration| declaration.name.resolved())
             .and_then(|name| self.storage.symbol(name))
             .unwrap_or("<anonymous>")
+    }
+
+    /// The name a reader knows an element by: its own, or the one it takes from what it redefines
+    /// or references (KerML `effectiveName`), as in `:>> engine { ... }`.
+    pub(crate) fn known_name(&self, id: DeclarationId) -> &str {
+        self.resolution
+            .effective_names
+            .get(id.index())
+            .and_then(|names| match names.name {
+                crate::resolve::results::EffectiveNameOutcome::Resolved(name) => {
+                    self.storage.symbol(name)
+                }
+                _ => None,
+            })
+            .unwrap_or_else(|| self.display_name(id))
     }
 
     /// The source range of one declaration, for ordering members by where they were written.
@@ -3016,7 +3032,8 @@ impl<D> SemanticModel<D> {
     ///
     /// Authored failures are reported at their declaration. A concrete false verdict after
     /// contextual binding is reported at that context with the authored constraint related.
-    /// Unsettled inherited templates remain quiet.
+    /// Unsettled inherited templates remain quiet. A requirement's constraint that a satisfy usage
+    /// settled is reported there, for the element it was checked against, and not at the template.
     ///
     /// The unresolved rule fires only on a genuine evaluation failure. An expression that is
     /// correctly not constant, one whose shape this evaluator does not fold, one that depends on
@@ -3027,8 +3044,19 @@ impl<D> SemanticModel<D> {
         declared: &[DeclarationId],
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
+        let settled_by_satisfy = self
+            .satisfaction
+            .values()
+            .flat_map(|satisfaction| satisfaction.constraints.iter())
+            .filter(|check| check.outcome != crate::ConstraintOutcome::Undetermined)
+            .filter_map(|check| check.constraint)
+            .collect::<std::collections::BTreeSet<_>>();
         for id in declared.iter().copied() {
-            if !self.authors_an_analysis(id) {
+            if !self.authors_an_analysis(id)
+                || self
+                    .symbol_id(id)
+                    .is_some_and(|symbol| settled_by_satisfy.contains(&symbol))
+            {
                 continue;
             }
             match self.evaluation_for(id) {
@@ -3061,6 +3089,7 @@ impl<D> SemanticModel<D> {
         }
         let mut reported = std::collections::BTreeSet::new();
         for context in declared.iter().copied() {
+            let satisfy = self.kind_of(context) == Some(DeclarationKind::Satisfy);
             for (_, contextual) in self
                 .resolved_expressions
                 .contextual
@@ -3071,6 +3100,10 @@ impl<D> SemanticModel<D> {
                     EvaluationState::Literal(EvaluatedScalar::Boolean(false))
                         | EvaluationState::Evaluated(EvaluatedScalar::Boolean(false))
                 ) || !self.authors_an_analysis(contextual.authored)
+                    || (satisfy
+                        && self
+                            .required_constraint_label(contextual.authored)
+                            .is_some())
                     || matches!(
                         self.evaluation_for(contextual.authored),
                         EvaluationState::Literal(EvaluatedScalar::Boolean(false))
@@ -3100,6 +3133,94 @@ impl<D> SemanticModel<D> {
                 )?]);
                 diagnostics.push(diagnostic);
             }
+        }
+        Ok(())
+    }
+
+    /// Reports each satisfy usage whose claim the model's values contradict (SysML 7.21.4: it
+    /// asserts that the requirement is true for its subject, or false when negated).
+    ///
+    /// An undecided requirement stays quiet: early models have few values, and the verdict with
+    /// what it is missing is published for the views to show.
+    fn collect_unsatisfied_requirements(
+        &self,
+        declared: &[DeclarationId],
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        const NAMED_FAILURES: usize = 3;
+        for id in declared.iter().copied() {
+            let Some(satisfaction) = self.satisfaction.get(&id) else {
+                continue;
+            };
+            let negated = self
+                .storage
+                .declaration_facts(id)
+                .is_some_and(|facts| facts.negated == Some(true));
+            if satisfaction.claim_holds(negated) != Some(false) {
+                continue;
+            }
+            let operand = |kind| {
+                self.outgoing_reference_ids(id).iter().find_map(|id| {
+                    let reference = self.storage.references.get(id.index())?;
+                    (reference.kind == kind).then(|| {
+                        let path = self.authored_path(reference.path);
+                        if reference.flags.dotted {
+                            path.replace("::", ".")
+                        } else {
+                            path.rsplit("::").next().unwrap_or_default().to_owned()
+                        }
+                    })
+                })
+            };
+            let named = self
+                .storage
+                .declaration(id)
+                .is_some_and(|declaration| declaration.name.resolved().is_some());
+            let requirement = operand(ReferenceKind::SatisfySource)
+                .or_else(|| operand(ReferenceKind::FeatureTyping).filter(|_| !named))
+                .unwrap_or_else(|| self.known_name(id).to_owned());
+            let element = operand(ReferenceKind::SatisfyTarget).unwrap_or_else(|| {
+                self.storage
+                    .declaration(id)
+                    .and_then(|declaration| declaration.owner)
+                    .map(|owner| self.known_name(owner))
+                    .unwrap_or_default()
+                    .to_owned()
+            });
+            if negated {
+                diagnostics.push(self.declaration_message_diagnostic(
+                    id,
+                    DiagnosticCode::RequirementNotSatisfied,
+                    DiagnosticSeverity::Warning,
+                    Some(format!(
+                        "'{element}' does satisfy '{requirement}', which this 'not satisfy' denies."
+                    )),
+                )?);
+                continue;
+            }
+            let mut failed = satisfaction.reasons();
+            let more = failed.len().saturating_sub(NAMED_FAILURES);
+            failed.truncate(NAMED_FAILURES);
+            let mut reasons = failed.join("; ");
+            if more > 0 {
+                reasons.push_str(&format!("; and {more} more"));
+            }
+            let mut diagnostic = self.declaration_message_diagnostic(
+                id,
+                DiagnosticCode::RequirementNotSatisfied,
+                DiagnosticSeverity::Warning,
+                Some(format!(
+                    "'{element}' does not satisfy '{requirement}': {reasons}."
+                )),
+            )?;
+            diagnostic.related = satisfaction
+                .constraints
+                .iter()
+                .filter(|check| check.fails_requirement)
+                .filter_map(|check| self.declaration_of(check.constraint?))
+                .map(|constraint| self.related_declaration(constraint, "Constraint not met."))
+                .collect::<Result<_, _>>()?;
+            diagnostics.push(diagnostic);
         }
         Ok(())
     }

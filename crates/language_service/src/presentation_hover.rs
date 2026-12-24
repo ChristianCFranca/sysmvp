@@ -74,6 +74,11 @@ pub enum HoverBlock {
     },
     TypeResolution(String),
     Documentation(String),
+    /// The verdict of a satisfy usage, with its reasons.
+    Satisfaction {
+        verdict: String,
+        reasons: Vec<String>,
+    },
     Source {
         identity: String,
         line: u32,
@@ -166,6 +171,10 @@ fn markdown_block(
             )
         }
         HoverBlock::QualifiedName(value) => linked_code(value, links, used_destinations),
+        HoverBlock::Satisfaction { verdict, reasons } => std::iter::once(format!("**{verdict}**"))
+            .chain(reasons.iter().map(|reason| format!("- {reason}")))
+            .collect::<Vec<_>>()
+            .join("\n"),
         HoverBlock::Owner(value) => format!("In {}", linked_code(value, links, used_destinations)),
         HoverBlock::InheritedType {
             type_name,
@@ -327,6 +336,15 @@ fn sexpr_block(block: &HoverBlock) -> String {
             atoms(direct_types)
         ),
         HoverBlock::QualifiedName(value) => format!("(qualified-name {})", atom(value)),
+        HoverBlock::Satisfaction { verdict, reasons } => format!(
+            "(satisfaction {} {})",
+            atom(verdict),
+            reasons
+                .iter()
+                .map(|reason| atom(reason))
+                .collect::<Vec<_>>()
+                .join(" ")
+        ),
         HoverBlock::Owner(value) => format!("(owner {})", atom(value)),
         HoverBlock::InheritedType {
             type_name,

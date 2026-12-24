@@ -1317,6 +1317,18 @@ pub struct SequenceCycleStep {
     pub provenance: RelationshipProvenance,
 }
 
+/// The verdict of a satisfy usage: whether its requirement is true for its satisfying element.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
+pub struct DiagramSatisfaction {
+    /// `"met"`, `"assumption-not-met"`, `"not-met"`, `"undetermined"`, `"no-constraint"` or
+    /// `"not-run"`.
+    pub verdict: String,
+    /// Whether the claim holds under the usage's polarity; `None` when undecided.
+    pub claim_holds: Option<bool>,
+    /// The constraints with their values, or what is missing, one sentence each.
+    pub reasons: Vec<String>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
 pub struct DiagramElement {
     /// Opaque contextual presentation identity, stable while the canonical structural
@@ -1346,6 +1358,9 @@ pub struct DiagramElement {
     /// `"requirement"` (the OMG `RequirementConstraintKind`).
     #[serde(default)]
     pub requirement_constraint_kind: Option<String>,
+    /// On a satisfy usage: its verdict.
+    #[serde(default)]
+    pub satisfaction: Option<DiagramSatisfaction>,
     /// The authored result expression of an anonymous assumed constraint.
     #[serde(default)]
     pub assumed_constraint_text: Option<String>,
@@ -1936,7 +1951,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0xd4c517469e97413f,
+            SCHEMA_FINGERPRINT, 0x1ae3998716434457,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -1944,7 +1959,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0x68aa942d2cbb3af1,
+            COMPATIBILITY_TOKEN, 0xac5300ebc62ab6e9,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }

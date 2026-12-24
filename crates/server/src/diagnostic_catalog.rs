@@ -1534,6 +1534,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "requirement_not_satisfied",
+        severity: "warning",
+        meaning: "A `satisfy` claims a requirement that the model's own values contradict. `satisfy R by x` asserts that `R` is true with `x` as its subject (SysML 7.21.4), and a required constraint of `R` is false for `x`; or a `not satisfy` names an element that does meet the requirement.",
+        typical_fix: "Compare the values in the message. Change the design value or the limit that is wrong, or remove the claim until the design meets the requirement.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "analysis_evaluation_unresolved",
         severity: "warning",
         meaning: "An analysis expression could not be evaluated.",

@@ -185,6 +185,13 @@ package Views {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/view_conformance.md") (path (named (kind package) (name "Views")) (named (kind view) (name "conforming")) (anonymous (kind satisfy) (ordinal 0))))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/view_conformance.md") (path (named (kind package) (name "Views")) (named (kind view) (name "satisfiesSomethingThatIsNotAViewpoint")) (anonymous (kind satisfy) (ordinal 0))))) (verdict not-run) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

@@ -82,7 +82,11 @@ export interface GridMark {
   forward: boolean;
   /** The node that declares the relationship (the satisfy, the connection), for navigation. */
   origin: number;
+  /** On a satisfy: whether its requirement is true for its satisfying element. */
+  satisfaction?: Satisfaction;
 }
+
+export type Satisfaction = NonNullable<ProductNode["satisfaction"]>;
 
 export interface RelationshipMatrix {
   layout: "matrix";
@@ -172,7 +176,8 @@ function matrix(input: ViewInput, projection: Extract<Projection, { kind: "grid-
     const kind = markKind(projection, edge);
     const key = cellKey(row, column);
     const marks = cells.get(key) ?? [];
-    marks.push({ edge: cell.edge, kind, forward: edge.source === cell.row, origin: edge.origin });
+    const satisfaction = projection.nodes[edge.origin]?.satisfaction;
+    marks.push({ edge: cell.edge, kind, forward: edge.source === cell.row, origin: edge.origin, ...(satisfaction ? { satisfaction } : {}) });
     cells.set(key, marks);
     counts.set(kind, (counts.get(kind) ?? 0) + 1);
   }

@@ -1622,6 +1622,13 @@ impl GeneratorModelView {
                     sysml_query::resolved_slice::RequirementConstraintKind::Assumption => "assumption",
                     sysml_query::resolved_slice::RequirementConstraintKind::Requirement => "requirement",
                 }.to_owned()),
+                satisfaction: element.satisfaction.as_ref().map(|satisfaction| {
+                    spec42_generator_protocol::DiagramSatisfaction {
+                        verdict: satisfaction.verdict.as_str().to_owned(),
+                        claim_holds: satisfaction.claim_holds,
+                        reasons: satisfaction.reasons.to_vec(),
+                    }
+                }),
                 assumed_constraint_text: element.assumed_constraint_text.as_deref().map(str::to_owned),
                 prefix_keyword: element.prefix_keyword.as_deref().map(str::to_owned),
                 declaration_prefix: element.declaration_prefix.iter().map(|keyword| (*keyword).to_owned()).collect(),

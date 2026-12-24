@@ -222,6 +222,15 @@ package RequirementTest {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/requirement_test.md") (path (named (kind package) (name "RequirementTest")) (anonymous (kind satisfy) (ordinal 0))))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/requirement_test.md") (path (named (kind package) (name "RequirementTest")) (anonymous (kind satisfy) (ordinal 1))))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/requirement_test.md") (path (named (kind package) (name "RequirementTest")) (named (kind part) (name "q")) (anonymous (kind satisfy) (ordinal 0))))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/requirement_test.md") (path (named (kind package) (name "RequirementTest")) (named (kind part) (name "q")) (anonymous (kind satisfy) (ordinal 1))))) (verdict not-run) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

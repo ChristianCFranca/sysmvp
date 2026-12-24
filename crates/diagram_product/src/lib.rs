@@ -580,6 +580,13 @@ impl NormalizedProduct {
         if let Some(kind) = &value.requirement_constraint_kind {
             node["requirementConstraintKind"] = json!(kind);
         }
+        if let Some(satisfaction) = &value.satisfaction {
+            node["satisfaction"] = json!({
+                "verdict": satisfaction.verdict,
+                "claimHolds": satisfaction.claim_holds,
+                "reasons": satisfaction.reasons,
+            });
+        }
         if let Some(text) = &value.assumed_constraint_text {
             node["assumedConstraintText"] = json!(text);
         }
@@ -1507,6 +1514,7 @@ mod tests {
             short_name: None,
             documentation: Vec::new(),
             requirement_constraint_kind: None,
+            satisfaction: None,
             assumed_constraint_text: None,
             prefix_keyword: None,
             declaration_prefix: Vec::new(),
@@ -1563,6 +1571,7 @@ mod tests {
             short_name: None,
             documentation: Vec::new(),
             requirement_constraint_kind: None,
+            satisfaction: None,
             assumed_constraint_text: None,
             prefix_keyword: None,
             declaration_prefix: Vec::new(),
@@ -1658,6 +1667,7 @@ mod tests {
                 short_name: None,
                 documentation: Vec::new(),
                 requirement_constraint_kind: None,
+                satisfaction: None,
                 assumed_constraint_text: None,
                 prefix_keyword: None,
                 declaration_prefix: Vec::new(),

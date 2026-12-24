@@ -186,6 +186,15 @@ package Requirements {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/sysml_satisfy_requirement_usage_reference.md") (path (named (kind package) (name "Requirements")) (named (kind part-def) (name "Holder")) (anonymous (kind satisfy) (ordinal 0))))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/sysml_satisfy_requirement_usage_reference.md") (path (named (kind package) (name "Requirements")) (named (kind part-def) (name "Holder")) (anonymous (kind satisfy) (ordinal 1))))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/sysml_satisfy_requirement_usage_reference.md") (path (named (kind package) (name "Requirements")) (named (kind part-def) (name "Holder")) (anonymous (kind satisfy) (ordinal 2))))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/sysml_satisfy_requirement_usage_reference.md") (path (named (kind package) (name "Requirements")) (named (kind part-def) (name "Holder")) (anonymous (kind satisfy) (ordinal 3))))) (verdict not-run) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

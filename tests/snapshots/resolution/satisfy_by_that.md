@@ -106,6 +106,12 @@ package Remaining {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/satisfy_by_that.md") (qualified-name "Remaining::Box::conformance"))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

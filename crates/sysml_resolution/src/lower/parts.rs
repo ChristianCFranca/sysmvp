@@ -1562,7 +1562,7 @@ impl SemanticModelBuilder {
             );
             self.lower_calc_expression(document, endpoints.expression, family, &expression)?;
         }
-        Ok(())
+        self.lower_attribute_body(document, declaration, &node.value.body)
     }
 
     /// Lowers a package/definition/usage-level `item` feature member (BNF ItemUsage), e.g.

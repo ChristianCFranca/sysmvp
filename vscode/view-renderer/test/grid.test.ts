@@ -2,10 +2,10 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildGrid, cellKey, gridToCsv, gridToSvg, THEMES, type RelationshipMatrix } from "../src/index.ts";
-import { defaultSelection, visibleMarks } from "../src/grid/export.ts";
+import { defaultSelection, isContradicted, markText, verdictSign, visibleMarks } from "../src/grid/export.ts";
 import { fixture, GOLDEN_DIR, measurer } from "./support.ts";
 
-const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table"];
+const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table", "drone-verdicts"];
 const grid = (name: string) => buildGrid(fixture(`grid/${name}`));
 const matrix = (name: string) => {
   const content = grid(name).content;
@@ -59,6 +59,33 @@ describe("Grid View as a traceability matrix (9.2.20.2.5)", () => {
     for (const kind of content.kinds) expect(shown.has(kind.key), kind.key).toBe(kind.traceability);
     const row = content.rows.findIndex((entry) => entry.text === "SYS-04 noiseLimit");
     expect(content.columns.every((_, column) => visibleMarks(content, row, column, shown).length === 0)).toBe(true);
+  });
+});
+
+describe("the verdict of a satisfy in a Grid View (7.21.4)", () => {
+  const markOf = (row: string, column: string) => {
+    const content = matrix("drone-verdicts");
+    const r = content.rows.findIndex((entry) => entry.text === row);
+    const c = content.columns.findIndex((entry) => entry.text === column);
+    const marks = content.cells.get(cellKey(r, c)) ?? [];
+    expect(marks, `${row} × ${column}`).toHaveLength(1);
+    return marks[0];
+  };
+
+  it("says whether each claim holds, and stays plain when there is nothing to evaluate", () => {
+    const read = (row: string, column: string) => [verdictSign(markOf(row, column)), markText(markOf(row, column))];
+    expect(read("SYS-01 maxMass", "light")).toEqual(["✓", "← satisfy (holds)"]);
+    expect(read("SYS-01 maxMass", "heavy")).toEqual(["✗", "← satisfy (does not hold)"]);
+    expect(read("SYS-01 maxMass", "sketch")).toEqual(["?", "← satisfy (not decided)"]);
+    expect(read("SYS-02 quiet", "light")).toEqual(["", "← satisfy"]);
+  });
+
+  it("marks only the claim the values contradict, with the values as its reason", () => {
+    expect(isContradicted(markOf("SYS-01 maxMass", "light"))).toBe(false);
+    expect(isContradicted(markOf("SYS-01 maxMass", "sketch"))).toBe(false);
+    const heavy = markOf("SYS-01 maxMass", "heavy");
+    expect(isContradicted(heavy)).toBe(true);
+    expect(heavy.satisfaction?.reasons).toEqual(["`drone.mass <= limit` is false (drone.mass = 12 [kg], limit = 10 [kg])"]);
   });
 });
 

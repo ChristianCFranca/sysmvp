@@ -16,7 +16,7 @@
 use crate::evaluate::compute_evaluation;
 use crate::evaluate::EvaluationFact;
 use crate::evaluate::SettledEvaluation;
-use crate::evaluate::UnitBindings;
+use crate::evaluate::{operand_targets, UnitBindings, UnitInputs};
 use crate::evaluation::EvaluationPolicy;
 use crate::index::bindings::BindingConnectorIndex;
 use crate::index::connector_context::context_featuring_candidates;
@@ -886,13 +886,24 @@ impl Resolved {
             resolution: &self.resolution,
             types: &types,
         })?;
-        let unit_bindings = UnitBindings::new(units.all_units());
+        let operand_targets = operand_targets(&self.storage, &self.resolution);
+        let unit_bindings = UnitBindings::new(
+            units.all_units(),
+            &UnitInputs {
+                storage: &self.storage,
+                sources: &self.sources,
+                resolution: &self.resolution,
+                types: &types,
+                operand_targets: &operand_targets,
+            },
+        );
         let (evaluation, filter_conditions) = match compute_evaluation(
             &self.storage,
             &self.sources,
             &self.resolution,
             policy,
             &unit_bindings,
+            &operand_targets,
         ) {
             SettledEvaluation::Settled { facts, filters } => (facts, Some(filters)),
             SettledEvaluation::Vacuous => (Box::default(), None),
@@ -974,6 +985,7 @@ impl Evaluated {
             expressions,
             physical_dimensions: Default::default(),
             resolved_expressions,
+            satisfaction: Default::default(),
             diagnostics: NotYetDiagnosed,
             metadata: PublicationMetadata {
                 phase: PublicationPhase::Resolved,
@@ -983,6 +995,8 @@ impl Evaluated {
         };
         crate::index::expression_typing::settle(&mut indexed);
         crate::evaluate::contextual::settle(&mut indexed, &self.sources, &self.unit_bindings)?;
+        indexed.satisfaction =
+            crate::evaluate::satisfaction::settle(&indexed, &self.sources, &self.unit_bindings);
         indexed.physical_dimensions = crate::index::physical_dimensions::settle(&indexed);
         Ok((indexed, self.sources))
     }
@@ -1028,6 +1042,7 @@ impl Indexed {
                 expressions: self.expressions,
                 physical_dimensions: self.physical_dimensions,
                 resolved_expressions: self.resolved_expressions,
+                satisfaction: self.satisfaction,
                 diagnostics: SettledDiagnostics {
                     diagnostics,
                     by_document,

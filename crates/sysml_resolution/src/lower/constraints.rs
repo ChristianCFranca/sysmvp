@@ -195,6 +195,11 @@ impl SemanticModelBuilder {
                 }
                 self.push_type_check_target_reference(document, declaration, *type_name)
             }
+            // `all T` names a type (KerML 8.2.5.8.1 `TypeReferenceMember`), as `istype T` does. Its
+            // instances are not enumerated, so it is resolved and not evaluated.
+            Expression::Extent { target } => {
+                self.push_type_check_target_reference(document, declaration, *target)
+            }
             Expression::MetaCast { base, metaclass } => {
                 if let Some(element) = bare_reference(base) {
                     self.push_expression_operand_reference(
@@ -358,6 +363,11 @@ impl SemanticModelBuilder {
                     self.lower_calc_expression(document, declaration, family, operand)?;
                 }
                 self.push_type_check_target_reference(document, declaration, *type_name)
+            }
+            // `all T` names a type (KerML 8.2.5.8.1 `TypeReferenceMember`), as `istype T` does. Its
+            // instances are not enumerated, so it is resolved and not evaluated.
+            Expression::Extent { target } => {
+                self.push_type_check_target_reference(document, declaration, *target)
             }
             Expression::MetaCast { base, metaclass } => {
                 if let Some(element) = bare_reference(base) {

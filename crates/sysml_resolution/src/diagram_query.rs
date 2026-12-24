@@ -111,6 +111,16 @@ pub struct DiagramSequenceCycleStep {
     pub authored: bool,
 }
 
+/// The verdict of a satisfy usage, as a diagram shows it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DiagramSatisfaction {
+    pub verdict: crate::SatisfactionVerdict,
+    /// Whether the claim holds under the usage's polarity; `None` when undecided.
+    pub claim_holds: Option<bool>,
+    /// [`crate::RequirementSatisfaction::reasons`].
+    pub reasons: Box<[String]>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DiagramElement {
     /// Identity of this element occurrence in the projected containment context.
@@ -139,6 +149,9 @@ pub struct DiagramElement {
     /// On a constraint owned through a `RequirementConstraintMembership`: whether it is an
     /// `assume` or a `require` constraint, which picks its compartment (8.2.3.21).
     pub requirement_constraint_kind: Option<RequirementConstraintKind>,
+    /// On a satisfy usage: whether its requirement is true for its satisfying element, from the
+    /// model's own values.
+    pub satisfaction: Option<DiagramSatisfaction>,
     /// The authored result expression of an anonymous assumed constraint in a General View.
     pub assumed_constraint_text: Option<Box<str>>,
     /// On a prefix metadata annotation (`#sysReq requirement r;`): the keyword it adds to its
@@ -1780,6 +1793,7 @@ impl PublishedResolution {
                         Box::default()
                     },
                     requirement_constraint_kind,
+                    satisfaction: self.diagram_satisfaction(entry.identity),
                     prefix_keyword: if entry.kind == ElementKind::MetadataUsage {
                         self.prefix_keyword(entry.identity, entry.owner)
                     } else {
@@ -2862,6 +2876,20 @@ impl PublishedResolution {
                 .or_insert_with(|| (edge.origin.semantic_id(), None));
         }
         edges
+    }
+
+    fn diagram_satisfaction(&self, satisfy: SymbolId) -> Option<DiagramSatisfaction> {
+        let satisfaction = self.model.satisfaction_of(satisfy)?;
+        let negated = self
+            .model
+            .declaration_of(satisfy)
+            .and_then(|declaration| self.model.storage.declaration_facts(declaration))
+            .is_some_and(|facts| facts.negated == Some(true));
+        Some(DiagramSatisfaction {
+            verdict: satisfaction.verdict,
+            claim_holds: satisfaction.claim_holds(negated),
+            reasons: satisfaction.reasons().into_boxed_slice(),
+        })
     }
 
     fn diagram_rendering(

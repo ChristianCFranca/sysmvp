@@ -392,6 +392,14 @@ package RequirementDerivationExample {
   (connector (id (node (document "memory://snapshot/requirement_derivation_example.md") (path (named (kind package) (name "RequirementDerivationExample")) (named (kind part) (name "satisfactionContext")) (anonymous (kind connection) (ordinal 0))))) (kind connection) (type (resolved (node (document "memory://snapshot/requirement_derivation_example.md") (qualified-name "RequirementDerivationExample::Req1_Derivation")))) (end (name (node (document "memory://snapshot/requirement_derivation_example.md") (path (named (kind package) (name "RequirementDerivationExample")) (named (kind part) (name "satisfactionContext")) (anonymous (kind connection) (ordinal 0)) (named (kind connection) (name "r1"))))) (feature (resolved (node (document "memory://snapshot/requirement_derivation_example.md") (qualified-name "RequirementDerivationExample::satisfactionContext::req1"))))) (end (name (node (document "memory://snapshot/requirement_derivation_example.md") (path (named (kind package) (name "RequirementDerivationExample")) (named (kind part) (name "satisfactionContext")) (anonymous (kind connection) (ordinal 0)) (named (kind connection) (name "r1_1"))))) (feature (resolved (node (document "memory://snapshot/requirement_derivation_example.md") (qualified-name "RequirementDerivationExample::satisfactionContext::req1_1"))))) (end (name (node (document "memory://snapshot/requirement_derivation_example.md") (path (named (kind package) (name "RequirementDerivationExample")) (named (kind part) (name "satisfactionContext")) (anonymous (kind connection) (ordinal 0)) (named (kind connection) (name "r1_2"))))) (feature (resolved (node (document "memory://snapshot/requirement_derivation_example.md") (qualified-name "RequirementDerivationExample::satisfactionContext::req1_1"))))))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/requirement_derivation_example.md") (qualified-name "RequirementDerivationExample::satisfactionContext::req1"))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/requirement_derivation_example.md") (qualified-name "RequirementDerivationExample::satisfactionContext::req1_1"))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/requirement_derivation_example.md") (qualified-name "RequirementDerivationExample::satisfactionContext::req1_2"))) (verdict not-run) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

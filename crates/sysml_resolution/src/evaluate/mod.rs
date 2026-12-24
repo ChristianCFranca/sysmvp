@@ -4,6 +4,8 @@
 pub(crate) mod classify;
 pub(crate) mod contextual;
 pub(crate) mod fold;
+pub(crate) mod satisfaction;
+pub(crate) mod units;
 
 use crate::evaluate::classify::classify_authored;
 use crate::evaluate::classify::ExpressionEvalShape;
@@ -11,6 +13,7 @@ use crate::evaluate::fold::fold_eval_node;
 use crate::evaluate::fold::fold_eval_node_pending;
 use crate::evaluate::fold::EvalOperand;
 use crate::evaluate::fold::{CallTarget, EvalNode, NumericalFunction};
+pub(crate) use crate::evaluate::units::{UnitBindings, UnitInputs};
 use crate::index::expressions as expression;
 use crate::lower::facts::AuthoredFilterCondition;
 use crate::lower::storage::ParsedSources;
@@ -19,15 +22,15 @@ use crate::model::evaluation;
 use crate::model::AuthoredReferenceId;
 use crate::model::DeclarationId;
 use crate::model::DocumentIdx;
+use crate::model::EvaluatedValue;
 use crate::model::ReferenceKind;
-use crate::model::{EvaluatedValue, QuantityUnitBinding};
 use crate::resolve::results::ResolutionResults;
 use crate::resolve::results::ResolutionStatus;
 use crate::resolve::results::SolverStatus;
 use crate::EvaluationPolicy;
 use crate::EvaluationState;
 
-type OperandTargets = std::collections::BTreeMap<
+pub(crate) type OperandTargets = std::collections::BTreeMap<
     DeclarationId,
     std::collections::BTreeMap<EvalOperand, Option<DeclarationId>>,
 >;
@@ -118,68 +121,6 @@ fn bind_callees(shape: &mut ExpressionEvalShape, document: DocumentIdx, callees:
     }
 }
 
-/// Lookup by source occurrence, shared by authored and contextual evaluation.
-#[derive(Default)]
-pub(crate) struct UnitBindings {
-    by_site: std::collections::BTreeMap<(DocumentIdx, usize, usize), UnitBinding>,
-}
-
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum UnitBinding {
-    Resolved(DeclarationId),
-    Invalid,
-    Unsupported,
-}
-
-impl UnitBindings {
-    pub(crate) fn new(units: &[expression::SettledUnit]) -> Self {
-        let mut bindings = Self::default();
-        for unit in units {
-            let binding = match unit.outcome {
-                expression::UnitOutcome::Resolved { unit, .. } => UnitBinding::Resolved(unit),
-                expression::UnitOutcome::UnknownSymbol
-                | expression::UnitOutcome::Unresolved
-                | expression::UnitOutcome::Ambiguous(_) => UnitBinding::Invalid,
-                expression::UnitOutcome::UnsupportedExpression
-                | expression::UnitOutcome::CatalogUnavailable => UnitBinding::Unsupported,
-            };
-            bindings
-                .by_site
-                .entry((unit.document, unit.span.offset, unit.span.len))
-                .and_modify(|previous| {
-                    if *previous != binding {
-                        *previous = UnitBinding::Invalid;
-                    }
-                })
-                .or_insert(binding);
-        }
-        bindings
-    }
-
-    fn bind(&self, tree: &mut EvalNode, document: DocumentIdx) {
-        tree.visit_mut(&mut |node| {
-            let EvalNode::Literal(value) = node else {
-                return;
-            };
-            let EvaluatedValue::Quantity(_, unit) = value else {
-                return;
-            };
-            let QuantityUnitBinding::Authored { offset, len } = unit.binding else {
-                return;
-            };
-            match self.by_site.get(&(document, offset, len)) {
-                Some(UnitBinding::Resolved(id)) => {
-                    unit.binding = QuantityUnitBinding::Resolved(*id)
-                }
-                Some(UnitBinding::Invalid) => *value = EvaluatedValue::UnresolvedOperand,
-                Some(UnitBinding::Unsupported) | None => {
-                    unit.binding = QuantityUnitBinding::Unsupported
-                }
-            }
-        });
-    }
-}
-
 /// The published outcome of evaluating one `PendingEvaluationFact`: the declaration whose
 /// constraint/calc expression it belongs to, and what evaluation settled for it.
 ///
@@ -193,6 +134,8 @@ pub(crate) struct EvaluationFact {
     pub(crate) state: EvaluationState,
     /// Identity of the unit carried by a quantity result, including computed values.
     pub(crate) unit: Option<DeclarationId>,
+    /// What that unit is worth, which a compound or computed unit has without an identity.
+    pub(crate) scale: Option<std::sync::Arc<units::UnitScale>>,
 }
 
 /// Slice 2 of the constraint/calc expression fact family (see `4ca42166` for slice 1). Runs
@@ -222,6 +165,7 @@ pub(crate) fn compute_evaluation(
     resolution: &ResolutionResults,
     policy: EvaluationPolicy,
     units: &UnitBindings,
+    operand_targets: &OperandTargets,
 ) -> SettledEvaluation {
     if policy == EvaluationPolicy::Skip {
         // A declared outcome, not an absent one: every element that has an expression reports
@@ -241,25 +185,22 @@ pub(crate) fn compute_evaluation(
                     declaration: pending.declaration,
                     state: skipped(&classify_authored(sources, &pending.expression, units)),
                     unit: None,
+                    scale: None,
                 })
                 .collect(),
-            filters: {
-                let operand_targets = operand_targets(storage, resolution);
-                settled_filters(storage, resolution, |condition| {
-                    let shape = classify_authored(sources, &condition.expression, units);
-                    (
-                        skipped(&shape),
-                        evaluability_inputs(&shape, condition.owner, &operand_targets),
-                    )
-                })
-            },
+            filters: settled_filters(storage, resolution, |condition| {
+                let shape = classify_authored(sources, &condition.expression, units);
+                (
+                    skipped(&shape),
+                    evaluability_inputs(&shape, condition.owner, operand_targets),
+                )
+            }),
         };
     }
     if resolution.solver_status != SolverStatus::Converged {
         return SettledEvaluation::Vacuous;
     }
 
-    let operand_targets = operand_targets(storage, resolution);
     let callees = numerical_callees(storage, resolution);
 
     // Every authored expression, classified exactly once. Classification walks the expression
@@ -364,6 +305,7 @@ pub(crate) fn compute_evaluation(
                 declaration: pending.declaration,
                 state: EvaluationState::Unsupported,
                 unit: None,
+                scale: None,
             });
             continue;
         }
@@ -375,6 +317,10 @@ pub(crate) fn compute_evaluation(
             state: evaluation::evaluation_state(outcome, shape),
             unit: match outcome {
                 EvaluatedValue::Quantity(_, unit) => unit.identity(),
+                _ => None,
+            },
+            scale: match outcome {
+                EvaluatedValue::Quantity(_, unit) => unit.scale.clone(),
                 _ => None,
             },
         });
@@ -390,11 +336,11 @@ pub(crate) fn compute_evaluation(
             fold_settled_expression(
                 &shape,
                 condition.owner,
-                &operand_targets,
+                operand_targets,
                 &outcomes,
                 &value_expressions,
             ),
-            evaluability_inputs(&shape, condition.owner, &operand_targets),
+            evaluability_inputs(&shape, condition.owner, operand_targets),
         )
     });
 
@@ -581,7 +527,7 @@ impl FilterStructure {
 /// Each evaluation operand occurrence's canonical resolved target. Plain references use their
 /// authored ordinal; member accesses use the terminal token end in the owning expression's
 /// document. An unresolved or conflicting occurrence remains `None`.
-fn operand_targets(
+pub(crate) fn operand_targets(
     storage: &SemanticModelStorage,
     resolution: &ResolutionResults,
 ) -> OperandTargets {

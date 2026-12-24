@@ -470,6 +470,16 @@ package Traceability {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/requirement_traceability_csv.md") (path (named (kind package) (name "Traceability")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/requirement_traceability_csv.md") (path (named (kind package) (name "Traceability")) (anonymous (kind satisfy) (ordinal 1))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/requirement_traceability_csv.md") (path (named (kind package) (name "Traceability")) (anonymous (kind satisfy) (ordinal 2))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/requirement_traceability_csv.md") (path (named (kind package) (name "Traceability")) (anonymous (kind satisfy) (ordinal 3))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/requirement_traceability_csv.md") (path (named (kind package) (name "Traceability")) (anonymous (kind satisfy) (ordinal 4))))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

@@ -853,7 +853,14 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "no-constraint",
+      "claimHolds": null,
+      "reasons": [
+       "the requirement has no constraint expression to evaluate"
+      ]
+     }
     },
     {
      "reference": 23,
@@ -872,7 +879,14 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "no-constraint",
+      "claimHolds": null,
+      "reasons": [
+       "the requirement has no constraint expression to evaluate"
+      ]
+     }
     },
     {
      "reference": 24,
@@ -891,7 +905,14 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "no-constraint",
+      "claimHolds": null,
+      "reasons": [
+       "the requirement has no constraint expression to evaluate"
+      ]
+     }
     },
     {
      "reference": 20,

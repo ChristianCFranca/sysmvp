@@ -821,6 +821,20 @@ package SubjectTypes {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/satisfy_subject_types.md") (path (named (kind package) (name "SubjectTypes")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/satisfy_subject_types.md") (path (named (kind package) (name "SubjectTypes")) (anonymous (kind satisfy) (ordinal 1))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/satisfy_subject_types.md") (path (named (kind package) (name "SubjectTypes")) (anonymous (kind satisfy) (ordinal 2))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/satisfy_subject_types.md") (path (named (kind package) (name "SubjectTypes")) (anonymous (kind satisfy) (ordinal 3))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/satisfy_subject_types.md") (path (named (kind package) (name "SubjectTypes")) (anonymous (kind satisfy) (ordinal 4))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/satisfy_subject_types.md") (path (named (kind package) (name "SubjectTypes")) (named (kind part-def) (name "ConformingContext")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/satisfy_subject_types.md") (path (named (kind package) (name "SubjectTypes")) (named (kind part-def) (name "IncompatibleContext")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/satisfy_subject_types.md") (qualified-name "SubjectTypes::inlineInvalid"))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/satisfy_subject_types.md") (qualified-name "SubjectTypes::inlineValid"))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

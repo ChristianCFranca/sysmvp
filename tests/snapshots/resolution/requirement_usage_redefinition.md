@@ -804,6 +804,13 @@ package P {
   (contextual (context (node (document "memory://snapshot/requirement_usage_redefinition.md") (qualified-name "P::vehicleSpecification::vehicleMassRequirement"))) (element (node (document "memory://snapshot/sysml.library/requirements.md") (qualified-name "Requirements::RequirementConstraintCheck::result"))) (effective-element (node (document "memory://snapshot/sysml.library/requirements.md") (qualified-name "Requirements::RequirementConstraintCheck::result"))) (authored-element (node (document "memory://snapshot/sysml.library/requirements.md") (qualified-name "Requirements::RequirementConstraintCheck::result"))) (outcome resolved) (result-typing (status unsupported)) (evaluation non-constant) (operator "implies" (invocation (callee (feature-reference "allTrue" (target (node (document "memory://snapshot/sysml.library/control_functions.md") (qualified-name "ControlFunctions::allTrue"))))) (arguments (invocation (callee (feature-reference "assumptions" (target (node (document "memory://snapshot/sysml.library/requirements.md") (qualified-name "Requirements::RequirementCheck::assumptions"))))) (arguments)))) (invocation (callee (feature-reference "allTrue" (target (node (document "memory://snapshot/sysml.library/control_functions.md") (qualified-name "ControlFunctions::allTrue"))))) (arguments (invocation (callee (feature-reference "constraints" (target (node (document "memory://snapshot/sysml.library/requirements.md") (qualified-name "Requirements::RequirementCheck::constraints"))))) (arguments))))))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/requirement_usage_redefinition.md") (path (named (kind package) (name "P")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/requirement_usage_redefinition.md") (path (named (kind package) (name "P")) (anonymous (kind satisfy) (ordinal 1))))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

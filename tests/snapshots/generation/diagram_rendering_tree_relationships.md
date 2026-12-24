@@ -341,6 +341,12 @@ package Tree {
   (connector (id (node (document "memory://snapshot/diagram_rendering_tree_relationships.md") (qualified-name "Tree::Assembly::link"))) (kind connection) (end bare (feature (resolved (node (document "memory://snapshot/diagram_rendering_tree_relationships.md") (qualified-name "Tree::Assembly::chassis"))))) (end bare (feature (resolved (node (document "memory://snapshot/diagram_rendering_tree_relationships.md") (qualified-name "Tree::Assembly::controller"))))))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/diagram_rendering_tree_relationships.md") (path (named (kind package) (name "Tree")) (named (kind part-def) (name "Assembly")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation
@@ -871,6 +877,13 @@ package Tree {
         "owner": 0,
         "presentationKey": "p:e9c43b648a1e906eb39903744614f617f6cb164b1878104bfc373c4d8495d2d7",
         "reference": 9,
+        "satisfaction": {
+          "claimHolds": null,
+          "reasons": [
+            "the requirement has no constraint expression to evaluate"
+          ],
+          "verdict": "no-constraint"
+        },
         "source": 8,
         "stateSubaction": null,
         "successionGuard": null,

@@ -200,6 +200,15 @@ package Resolution {
   (declaration (id (node (document "memory://snapshot/owned_expression_and_satisfy_paths.md") (path (named (kind package) (name "Resolution")) (named (kind constraint-def) (name "WithinLimit")) (anonymous (kind kerml-expression) (ordinal 0))))) (outcome resolved) (result-typing (status unresolved)) (operator "<=" (feature-reference "value" (target (node (document "memory://snapshot/owned_expression_and_satisfy_paths.md") (qualified-name "Resolution::WithinLimit::value")))) (feature-reference "limit" (target (node (document "memory://snapshot/owned_expression_and_satisfy_paths.md") (qualified-name "Resolution::WithinLimit::limit"))))))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/owned_expression_and_satisfy_paths.md") (path (named (kind package) (name "Resolution")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/owned_expression_and_satisfy_paths.md") (path (named (kind package) (name "Resolution")) (anonymous (kind satisfy) (ordinal 1))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/owned_expression_and_satisfy_paths.md") (path (named (kind package) (name "Resolution")) (anonymous (kind satisfy) (ordinal 2))))) (verdict undetermined) (claim undecided)
+    (obstacle "'missingRequirement' is not resolved"))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

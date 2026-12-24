@@ -1448,9 +1448,17 @@ fn feature_valuation_specialization_applies_given(
     let facts = storage
         .declaration_facts(value.declaration)
         .ok_or(ResolutionError::InvalidStorage)?;
-    Ok(!value.is_default
-        && facts.direction.is_none()
-        && !authors_owned_specialization(value.declaration))
+    let declaration = storage
+        .declaration(value.declaration)
+        .ok_or(ResolutionError::InvalidStorage)?;
+    // A subject, an actor or a stakeholder is directed by its membership (`parameterDirection`).
+    let role = crate::model::element_kind::membership_role(declaration.kind);
+    let direction = crate::model::element_kind::effective_direction(role, facts.direction);
+    Ok(
+        !value.is_default
+            && direction.is_none()
+            && !authors_owned_specialization(value.declaration),
+    )
 }
 
 /// The authored relationship kinds that are an owned specialization of their source.

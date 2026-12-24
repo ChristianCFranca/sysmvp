@@ -54,6 +54,12 @@
    "basis": "KerML 1.0 7.3.4.4: \"If a subsetted feature is ordered, then the subsetting feature must also be ordered.\" A warning because the normative model libraries break the sentence and no OCL constraint states it; see docs/spec-interpretations.md (K2-028).",
    "fixture": "tests/snapshots/validation/spec_rules/k2_028.md",
    "evidence": "omg-corpus validation 1a/1c Parts Tree and 2a Parts Interconnection: ten `frontWheel_1 subsets frontWheel = frontWheel#(1)`-style parts subset an ordered part without `ordered`; checked by hand, the conforming rewrite adds `ordered`."
+  },
+  {
+   "code": "requirement_not_satisfied",
+   "basis": "SysML 7.21.1: a satisfy requirement usage is a kind of assert constraint usage that asserts its requirement is satisfied by the named feature. SysML 7.20: an asserted constraint that evaluates to other than its asserted value is \"a logical inconsistency in the model\" that \"can be flagged by tooling as needing resolution\". No validation constraint states it, and only the informative Annex A calls it an error.",
+   "fixture": "tests/snapshots/conformance/requirement_satisfaction_claim.md",
+   "evidence": "No instance in omg-corpus or xpect: of the 23 satisfy usages in omg-corpus one is met and the others have no constraint expression or lack a value that would decide them."
   }
  ]
 }

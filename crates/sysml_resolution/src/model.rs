@@ -1542,11 +1542,18 @@ impl ReferenceKind {
 pub(crate) struct QuantityUnit {
     pub(crate) text: String,
     pub(crate) binding: QuantityUnitBinding,
+    /// What the unit is worth over base units, when its definition says. A compound unit
+    /// (`[km/h]`) and a computed one (`kg*m/s^2`) have a scale and no single declaration.
+    pub(crate) scale: Option<std::sync::Arc<crate::evaluate::units::UnitScale>>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum QuantityUnitBinding {
-    Authored { offset: usize, len: usize },
+    Authored {
+        offset: usize,
+        len: usize,
+        shape: crate::evaluate::units::UnitShape,
+    },
     Resolved(DeclarationId),
     Unsupported,
 }
@@ -1559,9 +1566,63 @@ impl QuantityUnit {
         }
     }
 
-    pub(crate) fn same_unit(&self, other: &Self) -> bool {
-        self.identity()
+    /// How many of `self` one of `other` is: exactly 1 for the same unit, `None` when the units
+    /// measure different things or a unit's worth is not known.
+    pub(crate) fn conversion_from(&self, other: &Self) -> Option<f64> {
+        if self
+            .identity()
             .is_some_and(|id| other.identity() == Some(id))
+        {
+            return Some(1.0);
+        }
+        other
+            .scale
+            .as_ref()?
+            .ratio_to(self.scale.as_ref()?.as_ref())
+    }
+
+    /// Whether arithmetic can carry this unit: it is a known declaration or a known scale.
+    pub(crate) fn is_settled(&self) -> bool {
+        self.identity().is_some() || self.scale.is_some()
+    }
+
+    /// `self * other^power` for `power` 1 or -1, spelled as SysML would write it.
+    pub(crate) fn combined(&self, other: &Self, power: i64) -> Option<Self> {
+        let scale = self
+            .scale
+            .as_ref()?
+            .product(other.scale.as_ref()?.as_ref(), power)?;
+        let text = if power < 0 {
+            format!("{}/{}", self.text, unit_factor_text(&other.text))
+        } else {
+            format!("{}*{}", self.text, other.text)
+        };
+        Some(Self::computed(text, scale))
+    }
+
+    pub(crate) fn raised(&self, power: i64) -> Option<Self> {
+        let scale = self.scale.as_ref()?.power(power)?;
+        let text = match power {
+            1 => self.text.clone(),
+            _ => format!("{}^{power}", unit_factor_text(&self.text)),
+        };
+        Some(Self::computed(text, scale))
+    }
+
+    fn computed(text: String, scale: crate::evaluate::units::UnitScale) -> Self {
+        Self {
+            text,
+            binding: QuantityUnitBinding::Unsupported,
+            scale: Some(std::sync::Arc::new(scale)),
+        }
+    }
+}
+
+fn unit_factor_text(text: &str) -> String {
+    if text.contains(['*', '/', '^']) {
+        format!("({text})")
+    } else {
+        text.to_owned()
     }
 }
 

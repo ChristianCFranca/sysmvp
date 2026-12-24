@@ -102,6 +102,13 @@ package ViewCoverage {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/view_body_satisfy.md") (path (named (kind package) (name "ViewCoverage")) (named (kind view) (name "architecture")) (anonymous (kind satisfy) (ordinal 0))))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/view_body_satisfy.md") (path (named (kind package) (name "ViewCoverage")) (named (kind view) (name "unresolvable")) (anonymous (kind satisfy) (ordinal 0))))) (verdict not-run) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

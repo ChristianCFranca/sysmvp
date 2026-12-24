@@ -228,6 +228,27 @@ fn element_hover_report(
             .collect(),
     });
     push_hover_link(model, &mut links, name, element.location);
+    // On a satisfy usage, or on the requirement or the element it names.
+    let satisfy = context
+        .and_then(|(_, containing)| containing)
+        .map_or(element.identity, |containing| {
+            containing.inspection.identity
+        });
+    if let Some(satisfaction) = model.inspection().satisfaction_of(satisfy) {
+        use sysml_query::resolved_slice::SatisfactionVerdict as Verdict;
+        blocks.push(HoverBlock::Satisfaction {
+            verdict: match satisfaction.verdict {
+                Verdict::Met => "Requirement met",
+                Verdict::AssumptionNotMet => "Requirement met: an assumption does not hold",
+                Verdict::NotMet => "Requirement not met",
+                Verdict::Undetermined => "Requirement not decided",
+                Verdict::NoConstraint => "Requirement not decided",
+                Verdict::NotRun => "Requirement not evaluated",
+            }
+            .to_owned(),
+            reasons: satisfaction.reasons(),
+        });
+    }
     for entry in details
         .effective_typing
         .types

@@ -424,6 +424,60 @@ pub(crate) fn write_connections_only(
     write_connections(model, output)
 }
 
+/// Renders the settled verdict of every workspace satisfy usage in canonical declaration order.
+/// A fixture that authors none contributes nothing.
+pub(crate) fn write_satisfactions(
+    model: &ResolvedSemanticModel,
+    output: &mut dyn fmt::Write,
+) -> fmt::Result {
+    writeln!(output, "(satisfactions")?;
+    for index in canonical_declaration_indices(model) {
+        let satisfy = DeclarationId(index as u32);
+        let Some(satisfaction) = model.satisfaction.get(&satisfy) else {
+            continue;
+        };
+        let negated = model
+            .storage
+            .declaration_facts(satisfy)
+            .and_then(|facts| facts.negated)
+            .unwrap_or(false);
+        output.write_str("  (satisfy (id ")?;
+        write_node_identity(model, satisfy, output)?;
+        write!(output, ") (verdict {})", satisfaction.verdict.as_str())?;
+        let claim = match satisfaction.claim_holds(negated) {
+            Some(true) => "holds",
+            Some(false) => "does-not-hold",
+            None => "undecided",
+        };
+        write!(output, " (claim {claim})")?;
+        for check in &satisfaction.constraints {
+            let role = crate::MembershipRole::RequirementConstraint(check.kind);
+            write!(
+                output,
+                "\n    (constraint (kind {}) (outcome {})",
+                role.as_str(),
+                check.outcome.as_str()
+            )?;
+            if let Some(expression) = &check.expression {
+                write!(output, " (expression {expression:?})")?;
+            }
+            for operand in &check.operands {
+                write!(output, " (operand {:?}", operand.text)?;
+                if let Some(value) = &operand.value {
+                    write!(output, " {value:?}")?;
+                }
+                output.write_char(')')?;
+            }
+            output.write_char(')')?;
+        }
+        for obstacle in &satisfaction.obstacles {
+            write!(output, "\n    (obstacle {:?})", obstacle.to_string())?;
+        }
+        writeln!(output, ")")?;
+    }
+    writeln!(output, ")")
+}
+
 pub(crate) fn write_projection_only(
     model: &ResolvedSemanticModel,
     source_digest: &RootDigest,

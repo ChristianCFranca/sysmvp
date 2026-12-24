@@ -143,8 +143,8 @@ impl SemanticModelBuilder {
     /// family def or usage body, e.g. `subject vehicle : Vehicle;`, mirroring
     /// `lower_parameter_declaration`'s shape: ownership, membership, and (when a type is present)
     /// a `FeatureTyping` reference to the declared type. No direction fact applies here.
-    /// Multiplicity, the bound `= expr` value, and the bare `subject = expr;`/`subject;`
-    /// shorthand forms (`ast::SubjectRef`, handled separately) are out of scope.
+    /// The bare `subject = expr;`/`subject;` shorthand forms (`ast::SubjectRef`) are handled
+    /// separately.
     pub(crate) fn lower_subject_decl(
         &mut self,
         document: DocumentIdx,
@@ -174,11 +174,12 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.typing {
             self.lower_typing_relationship(document, declaration, relationship)?;
         }
-        // Constructs the canonical value Expression/result and preserves its authored spelling.
-        // This usage family does not yet classify the expression operands.
-        if let Some(feature_value) = &node.value.value {
-            self.record_feature_value(document, declaration, feature_value)?;
-        }
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::RequirementDefinitionMember,
+            node.value.value.as_ref(),
+        )?;
         // Every `FeatureSpecializationPart` clause the parser keeps for a subject is a
         // specialization of the subject parameter (SysML 8.2.2.21 `SubjectUsage` is a
         // `ReferenceUsage` with the ordinary `UsageDeclaration`). Dropping `:>`, `::>`, `crosses`

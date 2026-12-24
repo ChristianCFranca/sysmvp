@@ -5,6 +5,7 @@ use sysml_v2_parser::{
     ParsedDocument,
 };
 
+use super::units::UnitShape;
 use crate::model::{EvaluatedValue, QuantityUnit, QuantityUnitBinding};
 
 /// Authored occurrence keys join the classifier to canonical resolved reference facts.
@@ -142,10 +143,10 @@ pub(crate) fn fold_literal_comparison(
             EvaluatedValue::Quantity(left, left_unit),
             EvaluatedValue::Quantity(right, right_unit),
         ) => {
-            if !left_unit.same_unit(&right_unit) {
+            let Some(right) = in_unit(*right, &right_unit, &left_unit) else {
                 return EvaluatedValue::UnsupportedUnitOperation;
-            }
-            return fold_literal_comparison(op, *left, *right);
+            };
+            return fold_literal_comparison(op, *left, right);
         }
         (EvaluatedValue::Quantity(..), _) | (_, EvaluatedValue::Quantity(..)) => {
             return EvaluatedValue::UnsupportedUnitOperation
@@ -175,25 +176,81 @@ pub(crate) fn fold_literal_comparison(
             _ => None,
         },
         (left, right) => match (as_f64(left), as_f64(right)) {
-            (Some(left), Some(right)) => Some(match op {
-                BinaryOperator::Eq | BinaryOperator::StrictEq => left == right,
-                BinaryOperator::Ne | BinaryOperator::StrictNe => left != right,
-                BinaryOperator::Lt => left < right,
-                BinaryOperator::Le => left <= right,
-                BinaryOperator::Gt => left > right,
-                BinaryOperator::Ge => left >= right,
-                _ => return EvaluatedValue::NonConstant,
-            }),
+            (Some(left), Some(right)) => {
+                let equal = same_real(left, right);
+                Some(match op {
+                    BinaryOperator::Eq | BinaryOperator::StrictEq => equal,
+                    BinaryOperator::Ne | BinaryOperator::StrictNe => !equal,
+                    BinaryOperator::Lt => left < right && !equal,
+                    BinaryOperator::Le => left <= right || equal,
+                    BinaryOperator::Gt => left > right && !equal,
+                    BinaryOperator::Ge => left >= right || equal,
+                    _ => return EvaluatedValue::NonConstant,
+                })
+            }
             _ => None,
         },
     };
     result.map_or(EvaluatedValue::NonConstant, EvaluatedValue::Boolean)
 }
 
+/// Whether two computed reals are the same number. SysML's `Real` is exact and `f64` is not:
+/// `0.1 + 0.2` or a converted unit differs from the decimal it stands for in the last bits, and a
+/// limit met exactly must not be reported as exceeded. The tolerance is the precision at which
+/// values are displayed, so two values that read the same compare the same.
+fn same_real(left: f64, right: f64) -> bool {
+    left == right || (left - right).abs() <= 1e-12 * left.abs().max(right.abs())
+}
+
+/// `magnitude`, measured in `from`, restated in `to`. `None` when the units do not convert.
+fn in_unit(
+    magnitude: EvaluatedValue,
+    from: &QuantityUnit,
+    to: &QuantityUnit,
+) -> Option<EvaluatedValue> {
+    let factor = to.conversion_from(from)?;
+    Some(if factor == 1.0 {
+        magnitude
+    } else {
+        fold_arithmetic(BinaryOperator::Mul, magnitude, EvaluatedValue::Real(factor))
+    })
+}
+
+/// The product or quotient of two quantities: a quantity in the combined unit, or a plain number
+/// when the units cancel (`6 [kg] / 2000 [g]` is 3).
+fn fold_quantity_product(
+    op: BinaryOperator,
+    left: (EvaluatedValue, QuantityUnit),
+    right: (EvaluatedValue, QuantityUnit),
+) -> EvaluatedValue {
+    let power = if matches!(op, BinaryOperator::Div) {
+        -1
+    } else {
+        1
+    };
+    let Some(unit) = left.1.combined(&right.1, power) else {
+        return EvaluatedValue::UnsupportedUnitOperation;
+    };
+    let magnitude = fold_arithmetic(op, left.0, right.0);
+    match unit
+        .scale
+        .as_ref()
+        .and_then(|scale| scale.dimensionless_factor())
+    {
+        Some(1.0) => magnitude,
+        Some(factor) => {
+            fold_arithmetic(BinaryOperator::Mul, magnitude, EvaluatedValue::Real(factor))
+        }
+        None => quantity_result(magnitude, unit),
+    }
+}
+
 /// Folds an arithmetic operation of two already-constant operands (slice 4). Numeric promotion
 /// rule: `Integer op Integer` stays `Integer` via checked arithmetic (overflow is reported as
 /// `NonConstant` rather than panicking or silently wrapping -- the same conservative "cannot fold
-/// this" posture the house convention already uses for a mistyped comparison pairing); any pairing
+/// this" posture the house convention already uses for a mistyped comparison pairing), except that
+/// an inexact `Integer / Integer` is a `Real`, because `IntegerFunctions::'/'` returns a
+/// `Rational` (`1/2` is 0.5, not 0); any pairing
 /// involving a `Real` operand (`Real op Real` or mixed `Integer op Real`/`Real op Integer`)
 /// promotes the `Integer` side to `f64` and produces a `Real`, matching Rust's/IEEE754's usual
 /// widen-to-float promotion and the same `as f64` widening `fold_literal_comparison` already uses
@@ -221,12 +278,27 @@ pub(crate) fn fold_arithmetic(
             EvaluatedValue::Quantity(left, left_unit),
             EvaluatedValue::Quantity(right, right_unit),
         ) => {
-            if !left_unit.same_unit(&right_unit)
-                || !matches!(op, BinaryOperator::Add | BinaryOperator::Sub)
-            {
+            if matches!(op, BinaryOperator::Mul | BinaryOperator::Div) {
+                return fold_quantity_product(op, (*left, left_unit), (*right, right_unit));
+            }
+            if !matches!(op, BinaryOperator::Add | BinaryOperator::Sub) {
                 return EvaluatedValue::UnsupportedUnitOperation;
             }
-            quantity_result(fold_arithmetic(op, *left, *right), left_unit)
+            let Some(right) = in_unit(*right, &right_unit, &left_unit) else {
+                return EvaluatedValue::UnsupportedUnitOperation;
+            };
+            quantity_result(fold_arithmetic(op, *left, right), left_unit)
+        }
+        (EvaluatedValue::Quantity(magnitude, unit), EvaluatedValue::Integer(exponent))
+            if matches!(op, BinaryOperator::Pow | BinaryOperator::Exp) =>
+        {
+            let Some(unit) = unit.raised(exponent).filter(|_| exponent != 0) else {
+                return EvaluatedValue::UnsupportedUnitOperation;
+            };
+            quantity_result(
+                fold_arithmetic(op, *magnitude, EvaluatedValue::Integer(exponent)),
+                unit,
+            )
         }
         (
             EvaluatedValue::Quantity(magnitude, unit),
@@ -241,9 +313,14 @@ pub(crate) fn fold_arithmetic(
             scalar @ (EvaluatedValue::Integer(_) | EvaluatedValue::Real(_)),
             EvaluatedValue::Quantity(magnitude, unit),
         ) => {
-            if !matches!(op, BinaryOperator::Mul) {
+            let unit = match op {
+                BinaryOperator::Mul => Some(unit),
+                BinaryOperator::Div => unit.raised(-1),
+                _ => None,
+            };
+            let Some(unit) = unit else {
                 return EvaluatedValue::UnsupportedUnitOperation;
-            }
+            };
             quantity_result(fold_arithmetic(op, scalar, *magnitude), unit)
         }
         (EvaluatedValue::Integer(left), EvaluatedValue::Integer(right))
@@ -273,6 +350,9 @@ pub(crate) fn fold_arithmetic(
                 BinaryOperator::Div => {
                     if right == 0 {
                         return EvaluatedValue::DivisionByZero;
+                    }
+                    if left.checked_rem(right).is_some_and(|rest| rest != 0) {
+                        return EvaluatedValue::Real(left as f64 / right as f64);
                     }
                     left.checked_div(right)
                 }
@@ -398,7 +478,7 @@ pub(crate) fn fold_unary(op: &UnaryOperator, value: EvaluatedValue) -> Evaluated
 /// Keep failures outside a quantity value; only a numeric magnitude can carry a unit.
 fn quantity_result(magnitude: EvaluatedValue, unit: QuantityUnit) -> EvaluatedValue {
     match magnitude {
-        EvaluatedValue::Integer(_) | EvaluatedValue::Real(_) if unit.identity().is_some() => {
+        EvaluatedValue::Integer(_) | EvaluatedValue::Real(_) if unit.is_settled() => {
             EvaluatedValue::Quantity(Box::new(magnitude), unit)
         }
         EvaluatedValue::Integer(_) | EvaluatedValue::Real(_) => {
@@ -433,7 +513,9 @@ pub(crate) fn literal_expression_value(
                     binding: QuantityUnitBinding::Authored {
                         offset: operands.span.offset,
                         len: operands.span.len,
+                        shape: unit_shape(parsed, &operands.value)?,
                     },
+                    scale: None,
                 },
             ))
         }
@@ -459,31 +541,7 @@ pub(crate) fn quantity_unit_text(
     let (Expression::FeatureRef(target) | Expression::FeatureChainRef(target)) =
         &element.expression.value
     else {
-        fn unit_expression(expression: &Expression) -> bool {
-            match expression {
-                Expression::FeatureRef(_) | Expression::FeatureChainRef(_) => true,
-                Expression::BinaryOp {
-                    op: BinaryOperator::Mul | BinaryOperator::Div,
-                    left,
-                    right,
-                } => unit_expression(&left.value) && unit_expression(&right.value),
-                Expression::BinaryOp {
-                    op: BinaryOperator::Pow | BinaryOperator::Exp,
-                    left,
-                    right,
-                } => {
-                    unit_expression(&left.value)
-                        && matches!(right.value, Expression::LiteralInteger(_))
-                }
-                Expression::Sequence { operands, .. } => {
-                    matches!(operands.value.elements.as_slice(), [only] if unit_expression(&only.expression.value))
-                }
-                _ => false,
-            }
-        }
-        if !unit_expression(&element.expression.value) {
-            return None;
-        }
+        unit_shape(parsed, operands)?;
         // This is authored unit syntax, not a resolved unit identity. The unit catalog keeps
         // compound expressions explicitly unsupported while the literal retains its magnitude.
         return parsed
@@ -500,6 +558,56 @@ pub(crate) fn quantity_unit_text(
         text.push_str(reference.segment_decoded_text(index)?.as_ref());
     }
     Some(text)
+}
+
+/// The operators of the unit authored inside `[...]`: names combined with `*`, `/` and integer
+/// powers. Any other expression is not a unit expression and returns `None`.
+fn unit_shape(parsed: &ParsedDocument, operands: &SequenceExpressionList) -> Option<UnitShape> {
+    fn exponent(expression: &Expression) -> Option<i64> {
+        match expression {
+            Expression::LiteralInteger(value) => Some(*value),
+            Expression::UnaryOp {
+                op: UnaryOperator::Minus,
+                operand,
+            } => exponent(&operand.value)?.checked_neg(),
+            _ => None,
+        }
+    }
+    fn shape(parsed: &ParsedDocument, expression: &Expression) -> Option<UnitShape> {
+        Some(match expression {
+            Expression::FeatureRef(target) | Expression::FeatureChainRef(target) => {
+                let span = parsed.qualified_reference(*target)?.metadata.span;
+                UnitShape::Unit {
+                    offset: span.offset,
+                    len: span.len,
+                }
+            }
+            Expression::BinaryOp { op, left, right } => {
+                let base = Box::new(shape(parsed, &left.value)?);
+                match op {
+                    BinaryOperator::Mul => {
+                        UnitShape::Product(base, Box::new(shape(parsed, &right.value)?))
+                    }
+                    BinaryOperator::Div => {
+                        UnitShape::Quotient(base, Box::new(shape(parsed, &right.value)?))
+                    }
+                    BinaryOperator::Pow | BinaryOperator::Exp => {
+                        UnitShape::Power(base, exponent(&right.value)?)
+                    }
+                    _ => return None,
+                }
+            }
+            Expression::Sequence { operands, .. } => match operands.value.elements.as_slice() {
+                [only] => shape(parsed, &only.expression.value)?,
+                _ => return None,
+            },
+            _ => return None,
+        })
+    }
+    match operands.elements.as_slice() {
+        [only] => shape(parsed, &only.expression.value),
+        _ => None,
+    }
 }
 
 /// Whether an `EvalNode` tree contains no `Operand` leaf at all (i.e. is a pure literal, needing
@@ -653,24 +761,8 @@ fn fold_numerical(function: NumericalFunction, values: Vec<EvaluatedValue>) -> E
                 if let Some(outcome) = absorbing_outcome(&result, &value) {
                     outcome
                 } else {
-                    let comparison = match (&result, &value) {
-                        (
-                            EvaluatedValue::Quantity(left, left_unit),
-                            EvaluatedValue::Quantity(right, right_unit),
-                        ) if left_unit.same_unit(right_unit) => fold_literal_comparison(
-                            BinaryOperator::Ge,
-                            *left.clone(),
-                            *right.clone(),
-                        ),
-                        (EvaluatedValue::Quantity(..), _) | (_, EvaluatedValue::Quantity(..)) => {
-                            EvaluatedValue::UnsupportedUnitOperation
-                        }
-                        _ => fold_literal_comparison(
-                            BinaryOperator::Ge,
-                            result.clone(),
-                            value.clone(),
-                        ),
-                    };
+                    let comparison =
+                        fold_literal_comparison(BinaryOperator::Ge, result.clone(), value.clone());
                     match comparison {
                         EvaluatedValue::Boolean(left_is_greater) => {
                             if left_is_greater == matches!(function, NumericalFunction::Max) {

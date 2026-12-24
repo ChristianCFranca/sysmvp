@@ -173,6 +173,13 @@ package Satisfaction {
     )
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/sysml_satisfy_by_feature.md") (path (named (kind package) (name "Satisfaction")) (named (kind part) (name "context")) (anonymous (kind satisfy) (ordinal 0))))) (verdict not-run) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/sysml_satisfy_by_feature.md") (path (named (kind package) (name "Satisfaction")) (named (kind part) (name "context")) (anonymous (kind satisfy) (ordinal 1))))) (verdict not-run) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation

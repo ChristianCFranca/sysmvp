@@ -649,6 +649,13 @@ package Trace {
   (connector (id (node (document "memory://snapshot/diagram_traceability_grid.md") (path (named (kind package) (name "Trace")) (anonymous (kind connection) (ordinal 0))))) (kind connection) (end (name (node (document "memory://snapshot/diagram_traceability_grid.md") (path (named (kind package) (name "Trace")) (anonymous (kind connection) (ordinal 0)) (anonymous (kind connection) (ordinal 0))))) (feature (resolved (node (document "memory://snapshot/diagram_traceability_grid.md") (qualified-name "Trace::systemNeed"))))) (end (name (node (document "memory://snapshot/diagram_traceability_grid.md") (path (named (kind package) (name "Trace")) (anonymous (kind connection) (ordinal 0)) (anonymous (kind connection) (ordinal 1))))) (feature (resolved (node (document "memory://snapshot/diagram_traceability_grid.md") (qualified-name "Trace::componentNeed"))))))
 )
 ~~~
+# SATISFACTIONS
+~~~sexpr
+(satisfactions
+  (satisfy (id (node (document "memory://snapshot/diagram_traceability_grid.md") (path (named (kind package) (name "Trace")) (anonymous (kind satisfy) (ordinal 0))))) (verdict no-constraint) (claim undecided))
+  (satisfy (id (node (document "memory://snapshot/diagram_traceability_grid.md") (path (named (kind package) (name "Trace")) (anonymous (kind satisfy) (ordinal 1))))) (verdict no-constraint) (claim undecided))
+)
+~~~
 # NAVIGATION
 ~~~sexpr
 (navigation
@@ -1303,6 +1310,13 @@ package Trace {
         "owner": null,
         "presentationKey": "p:d77bc49ccec027a6d044038060b35eec270ba38c4448b5568ca8fbe3ec9a5bae",
         "reference": 10,
+        "satisfaction": {
+          "claimHolds": null,
+          "reasons": [
+            "the requirement has no constraint expression to evaluate"
+          ],
+          "verdict": "no-constraint"
+        },
         "source": 6,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1322,6 +1336,13 @@ package Trace {
         "owner": null,
         "presentationKey": "p:51ce52d534fd1555cdf9ee1fec63388556f5f3a1356560cd8fff84a644de7600",
         "reference": 11,
+        "satisfaction": {
+          "claimHolds": null,
+          "reasons": [
+            "the requirement has no constraint expression to evaluate"
+          ],
+          "verdict": "no-constraint"
+        },
         "source": 9,
         "stateSubaction": null,
         "successionGuard": null,

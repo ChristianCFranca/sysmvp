@@ -1077,6 +1077,13 @@ impl ResolvedSemanticModel {
         writer::write_connections_only(self, output)
     }
 
+    pub(crate) fn write_satisfactions_sexpr(
+        &self,
+        output: &mut dyn std::fmt::Write,
+    ) -> std::fmt::Result {
+        writer::write_satisfactions(self, output)
+    }
+
     pub(crate) fn write_projection_sexpr(
         &self,
         source_digest: &source_identity::RootDigest,
@@ -4880,6 +4887,14 @@ impl<D> SemanticModel<D> {
         self.resolved_outcome(value)
     }
 
+    /// The settled verdict of one workspace satisfy usage, or `None` for any other element.
+    pub(crate) fn satisfaction_of(
+        &self,
+        symbol: SymbolId,
+    ) -> Option<&crate::RequirementSatisfaction> {
+        self.satisfaction.get(&self.declaration_of(symbol)?)
+    }
+
     pub(crate) fn satisfy_relationships(&self) -> QueryOutcome<Box<[SatisfyRelationship]>> {
         // A dotted operand (`by a.b`) is walked hop by hop; with every hop resolved it is
         // published as the chain, otherwise it reports the chain's status like a plain reference.
@@ -4978,6 +4993,7 @@ impl<D> SemanticModel<D> {
                     } else {
                         SatisfyPolarity::Satisfied
                     },
+                    satisfaction: self.satisfaction.get(&id)?.clone(),
                     provenance: RelationshipProvenance::Authored,
                     location: self.source_location(id)?,
                 })
