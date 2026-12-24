@@ -9,6 +9,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-24
+
+An existing model can get new errors: names that do not exist inside `:>> x { ... }`, or in the
+value of a requirement's subject, used to pass without a word and are now reported.
+
+### Requirements
+
+- SysMVP now says whether each `satisfy` holds for the values in the model. One that the values
+  contradict is the warning `requirement_not_satisfied`, with the values, and the verdict appears on
+  hover, in the General View and in the Grid View. When a claim cannot be calculated, the hover and
+  the Grid View say why, and Problems stays quiet.
+
+### Calculations
+
+- Values convert between units of the same quantity, so `12000 [g] <= 10 [kg]` is evaluated.
+- `sum` counts every value of a part with a fixed multiplicity: `sum(wheels.mass)` over `Wheel[4]`
+  adds four masses. With an open multiplicity such as `[*]`, the sum is left undecided instead of
+  counting one.
+- `1 / 2` evaluates to 0.5 instead of 0.
+- `a / b ^ 2` and mixes of `and`, `or` and `xor` are evaluated in the order the KerML specification
+  gives.
+
+### Validation
+
+- Unknown names inside `:>> x { ... }` and in the value of a requirement's subject are reported.
+- `metadata X { ... }` is accepted in every body that accepts `@X { ... }`, such as requirements,
+  use cases, verifications, states and ports.
+- `:>> engine { ... }`, without a kind keyword, no longer gets a false
+  `incompatible_subset_redefine_kind` warning.
+- New warning `library_unit_wrong_factor` on each use of `tonne` or `'astronomical unit'`, which the
+  OMG library declares with a wrong conversion factor, with the right value to write.
+
+### Views
+
+- The Grid View groups rows and columns by element type, fills each cell with its relationships, and
+  isolates `satisfy`, `verify` or `#derivation` with one click; what that relationship misses turns
+  yellow.
+- The General View labels a `#refinement` dependency, or one with any other prefix keyword, on its
+  arrow.
+
+### Generator plugins
+
+- **Breaking:** plugins must be rebuilt against the new generator ABI, whose satisfy nodes carry the
+  settled verdict.
+
 ## [0.9.2] - 2026-12-21
 
 ### Editor
@@ -126,7 +171,8 @@ The first SysMVP release. The version starts again below 1.0: SysMVP is a new ex
   documentation site. Upstream's own Views, Help and Library panels are still there behind
   `spec42.views.showOriginal` and `spec42.sidebar.showOriginal`.
 
-[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.2...HEAD
+[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.3...HEAD
+[0.9.3]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/ChristianCFranca/sysmvp/releases/tag/v0.9.0
