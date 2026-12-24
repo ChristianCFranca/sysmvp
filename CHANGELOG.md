@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.4] - 2026-12-24
+
+### Requirements
+
+- New error `satisfy_by_own_subject` when the name after `by` is the requirement's own subject, as in
+  `satisfy heaterPower by heater;` with `subject heater`. It gives the qualified name to write
+  instead. Before, the `satisfy` disappeared from the traceability matrix without a warning.
+
+### Documentation
+
+- The Grid View pictures on the Marketplace page, in the README and in Get Started show the matrix
+  with only `#derivation`, the way it is read in practice.
+
 ## [0.9.3] - 2026-12-24
 
 An existing model can get new errors: names that do not exist inside `:>> x { ... }`, or in the
@@ -171,7 +184,8 @@ The first SysMVP release. The version starts again below 1.0: SysMVP is a new ex
   documentation site. Upstream's own Views, Help and Library panels are still there behind
   `spec42.views.showOriginal` and `spec42.sidebar.showOriginal`.
 
-[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.3...HEAD
+[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.4...HEAD
+[0.9.4]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.3...v0.9.4
 [0.9.3]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.0...v0.9.1
