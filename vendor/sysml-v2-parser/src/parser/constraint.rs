@@ -231,6 +231,7 @@ pub(crate) fn constraint_def_body_element(
         || starts_with_keyword(input.fragment(), b"comment")
         || starts_with_keyword(input.fragment(), b"rep")
         || starts_with_keyword(input.fragment(), b"language")
+        || starts_with_keyword(input.fragment(), b"metadata")
         || input.fragment().starts_with(b"@")
     {
         map(

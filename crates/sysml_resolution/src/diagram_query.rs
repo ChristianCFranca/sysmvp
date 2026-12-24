@@ -1626,22 +1626,19 @@ impl PublishedResolution {
         } else {
             Vec::new()
         };
-        if grid {
+        if grid || view_entry.kind() == DiagramViewKind::General {
             // Fork: a Grid View marks a relationship's cell with the prefix keywords it was
             // declared with (`#refinement dependency`, `#derivation connection`), so the
             // relationship elements on the grid carry their prefix metadata annotations even
-            // where no expose reaches them.
+            // where no expose reaches them. A General View labels a dependency's arrow with them.
             let relationship_roots = occurrences
                 .iter()
                 .filter(|(_, (identity, owner))| {
                     owner.is_none()
-                        && all.get(identity).is_some_and(|entry| {
-                            matches!(
-                                entry.kind,
-                                ElementKind::Dependency
-                                    | ElementKind::ConnectionUsage
-                                    | ElementKind::AllocationUsage
-                            )
+                        && all.get(identity).is_some_and(|entry| match entry.kind {
+                            ElementKind::Dependency => true,
+                            ElementKind::ConnectionUsage | ElementKind::AllocationUsage => grid,
+                            _ => false,
                         })
                 })
                 .map(|(occurrence, (identity, _))| (occurrence.clone(), *identity))

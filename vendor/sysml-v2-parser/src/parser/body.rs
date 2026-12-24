@@ -96,12 +96,16 @@ pub(crate) fn starts_bare_comment(input: Input<'_>) -> bool {
 ///
 /// A scope accepts the whole production or none of it, so every scope that owns annotating
 /// members dispatches through here rather than repeating the four alternatives.
+///
+/// `MetadataUsage` opens with `'@'` or `'metadata'` (SysML 8.2.2.27), and both spellings are this
+/// production. The action, part and package scopes keep a typed `MetadataUsage` member of their
+/// own for the keyword spelling, and dispatch it before they reach this function.
 pub(crate) fn annotating_member(input: Input<'_>) -> IResult<Input<'_>, AnnotatingMember> {
     // `ws_and_notes`, not `ws_and_notes`: a bare `/* ... */` is this production's shortest
     // legal spelling, so skipping it as trivia here would delete the member before it could be
     // recognized. `//` and `//*` notes stay trivia, as the pinned lexical rules make them.
     let (input, _) = crate::parser::lex::ws_and_notes(input)?;
-    if input.fragment().starts_with(b"@") {
+    if input.fragment().starts_with(b"@") || starts_with_keyword(input.fragment(), b"metadata") {
         return map(metadata_annotation, AnnotatingMember::MetadataAnnotation).parse(input);
     }
     // Last resort among the four alternatives even though it is tested first: the keyword-led
@@ -122,22 +126,6 @@ pub(crate) fn annotating_member(input: Input<'_>) -> IResult<Input<'_>, Annotati
         return map(comment_annotation, AnnotatingMember::Comment).parse(input);
     }
     map(textual_representation, AnnotatingMember::TextualRep).parse(input)
-}
-
-/// AttributeBody's literal `metadata` spelling of [`MetadataFeature`](metadata_annotation).
-///
-/// Other owners retain their own `metadata` dispatch (notably `MetadataUsage` in action/package
-/// bodies). AttributeBody owns the item/default-reference form used by ExternalShapeRef, so it
-/// opts into the same typed [`AnnotatingMember::MetadataAnnotation`] without changing those
-/// sibling productions.
-pub(crate) fn attribute_annotating_member(
-    input: Input<'_>,
-) -> IResult<Input<'_>, AnnotatingMember> {
-    let (input, _) = crate::parser::lex::ws_and_notes(input)?;
-    if starts_with_keyword(input.fragment(), b"metadata") {
-        return map(metadata_annotation, AnnotatingMember::MetadataAnnotation).parse(input);
-    }
-    annotating_member(input)
 }
 
 pub(crate) fn relationship_body_element(

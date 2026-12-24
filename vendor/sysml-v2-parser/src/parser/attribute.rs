@@ -314,7 +314,7 @@ pub(crate) fn attribute_body_element(
     }
     let (input, elem) = alt((
         map(
-            crate::parser::body::attribute_annotating_member,
+            crate::parser::body::annotating_member,
             AttributeBodyElement::Annotating,
         ),
         map(attribute_def, AttributeBodyElement::AttributeDef),
@@ -1256,7 +1256,7 @@ fn metadata_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<AttributeB
     // metadata M; }`), so this body takes the `metadata`-keyword arm too.
     let (input, elem) = alt((
         map(
-            crate::parser::body::attribute_annotating_member,
+            crate::parser::body::annotating_member,
             AttributeBodyElement::Annotating,
         ),
         map(attribute_def, AttributeBodyElement::AttributeDef),
