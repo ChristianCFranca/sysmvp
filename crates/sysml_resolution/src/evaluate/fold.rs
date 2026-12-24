@@ -5,6 +5,7 @@ use sysml_v2_parser::{
     ParsedDocument,
 };
 
+use super::repetition::Repetition;
 use super::units::UnitShape;
 use crate::model::{EvaluatedValue, QuantityUnit, QuantityUnitBinding};
 
@@ -94,6 +95,57 @@ pub(crate) enum EvalNode {
     /// `Plus`/`BitNot`/`Other` unary operators are deliberately out of scope (unsupported), mirroring
     /// `is_arithmetic_operator`'s narrow-slice precedent: only `-`/`not` are folded (`fold_unary`).
     Unary(UnaryOperator, Box<EvalNode>),
+}
+
+/// What an operand names: a value, and how many times over it names it.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct OperandValue {
+    pub(crate) value: EvaluatedValue,
+    pub(crate) repetition: Repetition,
+}
+
+impl From<EvaluatedValue> for OperandValue {
+    fn from(value: EvaluatedValue) -> Self {
+        Self {
+            value,
+            repetition: Repetition::ONCE,
+        }
+    }
+}
+
+impl OperandValue {
+    fn is_constant(&self) -> bool {
+        matches!(
+            self.value,
+            EvaluatedValue::Boolean(_)
+                | EvaluatedValue::Integer(_)
+                | EvaluatedValue::Real(_)
+                | EvaluatedValue::String(_)
+                | EvaluatedValue::Quantity(..)
+        )
+    }
+
+    /// The value where exactly one is read.
+    fn single(self) -> EvaluatedValue {
+        if self.repetition == Repetition::ONCE || !self.is_constant() {
+            self.value
+        } else {
+            EvaluatedValue::NonConstant
+        }
+    }
+
+    /// The sum of the values, or `None` when there are none.
+    fn total(self) -> Option<EvaluatedValue> {
+        match self.repetition {
+            Repetition::Times(0) => None,
+            Repetition::Times(count) if count != 1 && self.is_constant() => Some(fold_arithmetic(
+                BinaryOperator::Mul,
+                self.value,
+                EvaluatedValue::Integer(count),
+            )),
+            _ => Some(self.single()),
+        }
+    }
 }
 
 impl EvalNode {
@@ -633,7 +685,7 @@ pub(crate) fn eval_node_is_pure_literal(node: &EvalNode) -> bool {
 /// resolver) and for `compute_evaluation`'s resolution-time constant-propagation fold (slice 3).
 pub(crate) fn fold_eval_node(
     node: &EvalNode,
-    resolve_operand: &mut impl FnMut(EvalOperand) -> EvaluatedValue,
+    resolve_operand: &mut impl FnMut(EvalOperand) -> OperandValue,
 ) -> EvaluatedValue {
     fold_eval_node_pending(node, &mut |ordinal| Some(resolve_operand(ordinal)))
         .expect("resolve_operand never returns None")
@@ -646,11 +698,11 @@ pub(crate) fn fold_eval_node(
 /// final once produced).
 pub(crate) fn fold_eval_node_pending(
     node: &EvalNode,
-    resolve_operand: &mut impl FnMut(EvalOperand) -> Option<EvaluatedValue>,
+    resolve_operand: &mut impl FnMut(EvalOperand) -> Option<OperandValue>,
 ) -> Option<EvaluatedValue> {
     match node {
         EvalNode::Literal(value) => Some(value.clone()),
-        EvalNode::Operand(ordinal) => resolve_operand(*ordinal),
+        EvalNode::Operand(ordinal) => resolve_operand(*ordinal).map(OperandValue::single),
         EvalNode::Comparison(op, left, right) => {
             let left = fold_eval_node_pending(left, resolve_operand)?;
             let right = fold_eval_node_pending(right, resolve_operand)?;
@@ -689,7 +741,7 @@ pub(crate) fn fold_eval_node_pending(
             fn collect(
                 argument: &EvalNode,
                 flatten: bool,
-                resolver: &mut impl FnMut(EvalOperand) -> Option<EvaluatedValue>,
+                resolver: &mut impl FnMut(EvalOperand) -> Option<OperandValue>,
                 values: &mut Vec<EvaluatedValue>,
             ) -> Option<()> {
                 if let EvalNode::Sequence(elements) = argument {
@@ -699,6 +751,10 @@ pub(crate) fn fold_eval_node_pending(
                         }
                         return Some(());
                     }
+                }
+                if let (EvalNode::Operand(operand), true) = (argument, flatten) {
+                    values.extend(resolver(*operand)?.total());
+                    return Some(());
                 }
                 values.push(fold_eval_node_pending(argument, resolver)?);
                 Some(())

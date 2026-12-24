@@ -60,6 +60,12 @@
    "basis": "SysML 7.21.1: a satisfy requirement usage is a kind of assert constraint usage that asserts its requirement is satisfied by the named feature. SysML 7.20: an asserted constraint that evaluates to other than its asserted value is \"a logical inconsistency in the model\" that \"can be flagged by tooling as needing resolution\". No validation constraint states it, and only the informative Annex A calls it an error.",
    "fixture": "tests/snapshots/conformance/requirement_satisfaction_claim.md",
    "evidence": "No instance in omg-corpus or xpect: of the 23 satisfy usages in omg-corpus one is met and the others have no constraint expression or lack a value that would decide them."
+  },
+  {
+   "code": "library_unit_wrong_factor",
+   "basis": "No spec clause. SI.sysml declares `tonne` as 1.0e-3 kg and `'astronomical unit'` as 149597870691e11 m; the right values (ISO 80000-4, SI Brochure) are 1000 kg and 149597870700 m. Decision in docs/spec-interpretations.md: warn at each use and never convert with the factor.",
+   "fixture": "tests/snapshots/conformance/library_unit_wrong_factor.md",
+   "evidence": "No instance in omg-corpus or xpect."
   }
  ]
 }

@@ -53,9 +53,24 @@ and integer powers combine units, so `2 [kg] * 3 [m/s^2] <= 6 [N]` is true.
 
 Some conversions have no usable factor and stay unevaluated: temperatures in different scales (no
 offset is applied), logarithmic units such as the decibel, `[bit]` with `[byte]`, and `[tonne]` or
-`['astronomical unit']` with other units, because the pinned library declares those two without a
-correct factor. See [Quantity diagnostics](VALIDATION.md#quantity-diagnostics) for Celsius
+`['astronomical unit']` with other units, because the pinned library declares those two with a wrong
+factor (each use reports `library_unit_wrong_factor`). See [Quantity diagnostics](VALIDATION.md#quantity-diagnostics) for Celsius
 temperatures.
+
+## Sums over repeated parts
+
+`sum(wheels.mass)` adds the mass of every wheel. With `part wheels : Wheel[4]` and a mass of
+`5 [kg]`, the result is `20 [kg]`, and a chain multiplies along the way: five bolts on each of
+four wheels are 20 bolts.
+
+The sum stays unevaluated, and no constraint that uses it is reported, when the model does not fix
+the values:
+
+- the multiplicity is open, such as `[*]` or `[2..8]`
+- a part of the element being evaluated subsets the feature and may change its value, such as
+  `part spare :> wheels { :>> mass = 6 [kg]; }`.
+
+`wheels.mass + 1 [kg]` is unevaluated too, because it needs one mass and there are four.
 
 ## Collection callbacks
 

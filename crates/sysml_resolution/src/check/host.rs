@@ -2957,13 +2957,14 @@ impl<D> SemanticModel<D> {
         // the authored text.
         // A name collision alone creates no redefinition and inherits no typing. Keep this
         // enumeration rule restricted to the canonical redefinition relationships it diagnoses.
-        if declaration.kind != DeclarationKind::AttributeUsage
-            || !self.types.specialization().reaches(
-                source,
-                target,
-                crate::index::types::ScopeBits::Redefinition,
-            )
-        {
+        if !matches!(
+            declaration.kind,
+            DeclarationKind::AttributeUsage | DeclarationKind::DefaultReferenceUsage
+        ) || !self.types.specialization().reaches(
+            source,
+            target,
+            crate::index::types::ScopeBits::Redefinition,
+        ) {
             return Ok(());
         }
         if !matches!(

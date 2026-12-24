@@ -3633,7 +3633,7 @@ macro_rules! ast_traversal {
         pub fn walk_attribute_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<AttributeUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let AttributeUsage { name, short_name, typing, subsets, redefines, references, crosses, intersects, value, body, typing_span, redefines_span, direction, multiplicity, multiplicity_modifiers, is_derived, usage_prefix, is_constant, is_reference, is_end, membership } = &$($mutability)? node.value;
+            let AttributeUsage { name, short_name, typing, subsets, redefines, references, crosses, intersects, value, body, typing_span, redefines_span, direction, multiplicity, multiplicity_modifiers, is_derived, usage_prefix, is_constant, is_reference, is_end, has_kind_keyword, membership } = &$($mutability)? node.value;
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
@@ -3680,6 +3680,7 @@ macro_rules! ast_traversal {
                 visitor.visit_definition_prefix_value(inner);
             }
             let _ = is_constant;
+            let _ = has_kind_keyword;
             let _ = is_reference;
             let _ = is_end;
             visitor.visit_membership(membership);

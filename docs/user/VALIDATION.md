@@ -56,6 +56,15 @@ A global qualification `$::A::b` starts in the global namespace, which holds eve
 
 With the pinned OMG library, use `20 [SI::'°C']` for a temperature difference or a `CelsiusTemperatureValue`, which measures the difference from the ice point. Use `293.15 [SI::K]` for a `ThermodynamicTemperatureValue`. The library also defines `SI::'°C_abs'` as an absolute interval scale. Spec42 resolves that scale and leaves scale expressions unevaluated. The dimension check does not apply temperature offsets.
 
+The pinned library declares two units with a wrong conversion factor, and `library_unit_wrong_factor` marks each use of them:
+
+| Unit | The library says | The right value | Write instead of `2 [...]` |
+|---|---|---|---|
+| `SI::tonne` (also `'metric ton'`) | 0.001 kg | 1000 kg | `2000 [kg]` |
+| `SI::'astronomical unit'` (also `ua`) | 1.49597870691e22 m | 149597870700 m | `299195741.4 [km]` |
+
+Spec42 does not convert with these factors, so a comparison with another unit stays undecided. The error is in the OMG library, up to at least its 2026-10 release; Spec42 ships the library as published.
+
 ## Requirement satisfaction
 
 `satisfy maxMass by heavy;` asserts that `maxMass` is true with `heavy` as its subject (SysML 7.21.1). Spec42 evaluates the requirement for that element and reports `requirement_not_satisfied` when the model's own values contradict the claim:

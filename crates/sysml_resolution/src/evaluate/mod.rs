@@ -4,6 +4,7 @@
 pub(crate) mod classify;
 pub(crate) mod contextual;
 pub(crate) mod fold;
+pub(crate) mod repetition;
 pub(crate) mod satisfaction;
 pub(crate) mod units;
 
@@ -12,7 +13,9 @@ use crate::evaluate::classify::ExpressionEvalShape;
 use crate::evaluate::fold::fold_eval_node;
 use crate::evaluate::fold::fold_eval_node_pending;
 use crate::evaluate::fold::EvalOperand;
+use crate::evaluate::fold::OperandValue;
 use crate::evaluate::fold::{CallTarget, EvalNode, NumericalFunction};
+use crate::evaluate::repetition::{Repetition, Repetitions};
 pub(crate) use crate::evaluate::units::{UnitBindings, UnitInputs};
 use crate::index::expressions as expression;
 use crate::lower::facts::AuthoredFilterCondition;
@@ -34,6 +37,27 @@ pub(crate) type OperandTargets = std::collections::BTreeMap<
     DeclarationId,
     std::collections::BTreeMap<EvalOperand, Option<DeclarationId>>,
 >;
+
+/// The operands that name more than one value, each with how many. Every other operand names one.
+type OperandRepetitions = std::collections::BTreeMap<(DeclarationId, EvalOperand), Repetition>;
+
+fn operand_repetitions(
+    storage: &SemanticModelStorage,
+    resolution: &ResolutionResults,
+) -> OperandRepetitions {
+    let features = Repetitions::new(storage, resolution);
+    resolution
+        .member_access_paths
+        .keys()
+        .filter_map(|id| {
+            let reference = storage.references.get(id.index())?;
+            let scope = Repetitions::scope_of(storage, reference.source);
+            let repetition = features.of_operand(storage, resolution, &scope, *id);
+            (repetition != Repetition::ONCE)
+                .then_some(((reference.source, operand_key(reference)?), repetition))
+        })
+        .collect()
+}
 
 type CalleeTargets = std::collections::BTreeMap<(DocumentIdx, usize), CallTarget>;
 
@@ -202,6 +226,7 @@ pub(crate) fn compute_evaluation(
     }
 
     let callees = numerical_callees(storage, resolution);
+    let repetitions = operand_repetitions(storage, resolution);
 
     // Every authored expression, classified exactly once. Classification walks the expression
     // tree, so the five passes below read this vector rather than re-deriving the shape each time
@@ -259,22 +284,30 @@ pub(crate) fn compute_evaluation(
                 continue;
             }
             let targets = operand_targets.get(&pending.declaration);
-            let mut resolve_operand = |operand: EvalOperand| -> Option<EvaluatedValue> {
-                match targets.and_then(|targets| targets.get(&operand).copied().flatten()) {
-                    None => Some(EvaluatedValue::UnresolvedOperand),
-                    Some(target) => {
-                        let target = value_expressions
-                            .get(target.index())
-                            .copied()
-                            .flatten()
-                            .unwrap_or(target);
-                        match outcomes.get(&target) {
-                            Some(value) => Some(value.clone()),
-                            None if has_fact.contains(&target) => None,
-                            None => Some(EvaluatedValue::NonConstant),
+            let mut resolve_operand = |operand: EvalOperand| -> Option<OperandValue> {
+                let value =
+                    match targets.and_then(|targets| targets.get(&operand).copied().flatten()) {
+                        None => Some(EvaluatedValue::UnresolvedOperand),
+                        Some(target) => {
+                            let target = value_expressions
+                                .get(target.index())
+                                .copied()
+                                .flatten()
+                                .unwrap_or(target);
+                            match outcomes.get(&target) {
+                                Some(value) => Some(value.clone()),
+                                None if has_fact.contains(&target) => None,
+                                None => Some(EvaluatedValue::NonConstant),
+                            }
                         }
-                    }
-                }
+                    }?;
+                Some(OperandValue {
+                    value,
+                    repetition: repetitions
+                        .get(&(pending.declaration, operand))
+                        .copied()
+                        .unwrap_or(Repetition::ONCE),
+                })
             };
             if let Some(value) = fold_eval_node_pending(tree, &mut resolve_operand) {
                 outcomes.insert(pending.declaration, value);
@@ -337,6 +370,7 @@ pub(crate) fn compute_evaluation(
                 &shape,
                 condition.owner,
                 operand_targets,
+                &repetitions,
                 &outcomes,
                 &value_expressions,
             ),
@@ -638,6 +672,7 @@ pub(crate) fn fold_settled_expression(
     shape: &ExpressionEvalShape,
     owner: DeclarationId,
     operand_targets: &OperandTargets,
+    repetitions: &OperandRepetitions,
     outcomes: &std::collections::BTreeMap<DeclarationId, EvaluatedValue>,
     value_expressions: &[Option<DeclarationId>],
 ) -> EvaluationState {
@@ -649,22 +684,30 @@ pub(crate) fn fold_settled_expression(
         ExpressionEvalShape::HasOperand(tree) => {
             let targets = operand_targets.get(&owner);
             let value = fold_eval_node(tree, &mut |operand: EvalOperand| {
-                match targets.and_then(|targets| targets.get(&operand).copied().flatten()) {
-                    None => EvaluatedValue::UnresolvedOperand,
-                    // A target with no settled constant of its own is correctly not a constant:
-                    // the declaration fixed point has already run to completion, so an absent
-                    // entry is an answer, not a pending one.
-                    Some(target) => {
-                        let expression = value_expressions
-                            .get(target.index())
-                            .copied()
-                            .flatten()
-                            .unwrap_or(target);
-                        outcomes
-                            .get(&expression)
-                            .cloned()
-                            .unwrap_or(EvaluatedValue::NonConstant)
-                    }
+                let value =
+                    match targets.and_then(|targets| targets.get(&operand).copied().flatten()) {
+                        None => EvaluatedValue::UnresolvedOperand,
+                        // A target with no settled constant of its own is correctly not a constant:
+                        // the declaration fixed point has already run to completion, so an absent
+                        // entry is an answer, not a pending one.
+                        Some(target) => {
+                            let expression = value_expressions
+                                .get(target.index())
+                                .copied()
+                                .flatten()
+                                .unwrap_or(target);
+                            outcomes
+                                .get(&expression)
+                                .cloned()
+                                .unwrap_or(EvaluatedValue::NonConstant)
+                        }
+                    };
+                OperandValue {
+                    value,
+                    repetition: repetitions
+                        .get(&(owner, operand))
+                        .copied()
+                        .unwrap_or(Repetition::ONCE),
                 }
             });
             evaluation::evaluation_state(&value, shape)

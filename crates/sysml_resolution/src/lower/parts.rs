@@ -1008,14 +1008,13 @@ impl SemanticModelBuilder {
             multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
             ..DeclarationFacts::none()
         };
-        let declaration = self.push_typed_declaration(
-            document,
-            owner,
-            DeclarationKind::AttributeUsage,
-            name,
-            node.span,
-            facts,
-        )?;
+        let kind = if node.value.has_kind_keyword {
+            DeclarationKind::AttributeUsage
+        } else {
+            DeclarationKind::DefaultReferenceUsage
+        };
+        let declaration =
+            self.push_typed_declaration(document, owner, kind, name, node.span, facts)?;
         self.push_membership(
             declaration,
             MembershipKind::Feature,

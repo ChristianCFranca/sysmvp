@@ -15,7 +15,8 @@ use std::rc::Rc;
 use sysml_contract::{MembershipRole, RequirementConstraintKind};
 
 use super::classify::{classify_authored, ExpressionEvalShape};
-use super::fold::{fold_eval_node_pending, EvalNode, EvalOperand};
+use super::fold::{fold_eval_node_pending, EvalNode, EvalOperand, OperandValue};
+use super::repetition::{Repetition, Repetitions};
 use super::UnitBindings;
 use crate::index::types::ScopeBits;
 use crate::lower::facts::PendingEvaluationFact;
@@ -84,6 +85,7 @@ pub(crate) fn settle<D>(
             .map(|fact| (fact.declaration, fact))
             .collect(),
         callees: super::numerical_callees(&model.storage, &model.resolution),
+        repetitions: Repetitions::new(&model.storage, &model.resolution),
         places: Vec::new(),
         interned: BTreeMap::new(),
         effective: BTreeMap::new(),
@@ -130,10 +132,28 @@ enum Naming {
     Subject,
     /// The value an expression or a binding reads: every feature on the way has exactly one.
     Value,
+    /// The values an expression reads: a feature on the way may have several, if how many is known.
+    Values,
 }
 
 /// An expression and the place its names are read from.
 type Site = (DeclarationId, PlaceId);
+
+/// Where an authored path leads.
+struct Walked {
+    place: PlaceId,
+    /// How many values the path has there, which is more than one only for [`Naming::Values`].
+    repetition: Repetition,
+    /// The first feature on the path with several values.
+    repeated: Option<Box<str>>,
+}
+
+/// The expression that gives an operand its value.
+struct OperandSite {
+    site: Site,
+    repetition: Repetition,
+    repeated: Option<Box<str>>,
+}
 
 struct Program {
     shape: ExpressionEvalShape,
@@ -153,6 +173,7 @@ struct Evaluator<'a, D> {
     units: &'a UnitBindings,
     pending: BTreeMap<DeclarationId, &'a PendingEvaluationFact>,
     callees: super::CalleeTargets,
+    repetitions: Repetitions,
     places: Vec<Place>,
     interned: BTreeMap<Place, PlaceId>,
     effective: BTreeMap<(DeclarationId, DeclarationId), EffectiveMember>,
@@ -203,14 +224,14 @@ impl<'a, D> Evaluator<'a, D> {
         let start = owner.unwrap_or_else(|| self.intern(satisfy, None, None, None));
         let context = match self.reference_of(satisfy, ReferenceKind::SatisfySource) {
             Some(reference) => match self.walk(start, reference, Naming::Element) {
-                Ok(requirement) => self.place(requirement).owner,
+                Ok(requirement) => self.place(requirement.place).owner,
                 Err(obstacle) => return undetermined(obstacle),
             },
             None => None,
         };
         let subject = match self.reference_of(satisfy, ReferenceKind::SatisfyTarget) {
             Some(reference) => match self.walk(start, reference, Naming::Subject) {
-                Ok(subject) => match self.referent(subject) {
+                Ok(subject) => match self.referent(subject.place) {
                     Ok(subject) => subject,
                     Err(obstacle) => return undetermined(obstacle),
                 },
@@ -374,7 +395,7 @@ impl<'a, D> Evaluator<'a, D> {
             .find_map(|kind| self.reference_of(member, kind));
         let context = match reference {
             Some(reference) => {
-                let target = self.walk(requirement, reference, Naming::Element)?;
+                let target = self.walk(requirement, reference, Naming::Element)?.place;
                 self.place(target).owner
             }
             None => None,
@@ -456,14 +477,19 @@ impl<'a, D> Evaluator<'a, D> {
             let value = self
                 .operand_site(site.1, reference)
                 .ok()
-                .map(|site| self.evaluate(site))
-                .and_then(|settled| {
-                    crate::model::evaluation::evaluation_state(
+                .map(|operand| (self.evaluate(operand.site), operand.repetition))
+                .and_then(|(settled, repetition)| {
+                    let state = crate::model::evaluation::evaluation_state(
                         &settled.value,
                         &ExpressionEvalShape::Literal(settled.value.clone()),
-                    )
-                    .value()
-                    .map(|value| value.display_text().into_boxed_str())
+                    );
+                    let value = state.value()?.display_text();
+                    Some(match repetition {
+                        Repetition::Times(count) if count != 1 => {
+                            format!("{count} × {value}").into_boxed_str()
+                        }
+                        _ => value.into_boxed_str(),
+                    })
                 });
             rows.push(ConstraintOperand {
                 text: text.into(),
@@ -508,25 +534,35 @@ impl<'a, D> Evaluator<'a, D> {
                 ExpressionEvalShape::Unsupported => Some(EvaluatedValue::NonConstant),
                 ExpressionEvalShape::HasOperand(tree) => {
                     fold_eval_node_pending(tree, &mut |operand| match operands.get(&operand) {
-                        None => Some(EvaluatedValue::UnresolvedOperand),
+                        None => Some(EvaluatedValue::UnresolvedOperand.into()),
                         Some(Err(obstacle)) => {
                             obstacles.insert(obstacle.clone());
-                            Some(match obstacle {
+                            Some(OperandValue::from(match obstacle {
                                 Obstacle::Unresolved { .. } => EvaluatedValue::UnresolvedOperand,
                                 Obstacle::Cyclic => EvaluatedValue::NonConverged,
                                 _ => EvaluatedValue::NonConstant,
-                            })
+                            }))
                         }
                         Some(Ok(target)) => {
-                            if let Some(settled) = self.settled.get(target) {
+                            if let Some(settled) = self.settled.get(&target.site) {
                                 obstacles.extend(settled.obstacles.iter().cloned());
-                                return Some(settled.value.clone());
+                                // Only the reason when the expression needs one value: a `sum`
+                                // that takes them all settles, which clears the obstacles.
+                                obstacles.extend(target.repeated.as_ref().map(|feature| {
+                                    Obstacle::NotSingleValued {
+                                        feature: feature.clone(),
+                                    }
+                                }));
+                                return Some(OperandValue {
+                                    value: settled.value.clone(),
+                                    repetition: target.repetition,
+                                });
                             }
-                            if stack.contains(target) {
+                            if stack.contains(&target.site) {
                                 obstacles.insert(Obstacle::Cyclic);
-                                return Some(EvaluatedValue::NonConverged);
+                                return Some(EvaluatedValue::NonConverged.into());
                             }
-                            needed = Some(*target);
+                            needed = Some(target.site);
                             None
                         }
                     })
@@ -635,8 +671,8 @@ impl<'a, D> Evaluator<'a, D> {
         &mut self,
         from: PlaceId,
         reference: AuthoredReferenceId,
-    ) -> Result<Site, Obstacle> {
-        let place = match self.follow_path(from, reference) {
+    ) -> Result<OperandSite, Obstacle> {
+        let walked = match self.walk(from, reference, Naming::Values) {
             // Only the default multiplicity leaves the feature open: what the reader can act on is
             // that nothing gives it a value.
             Err(Obstacle::NotSingleValued { feature })
@@ -645,10 +681,15 @@ impl<'a, D> Evaluator<'a, D> {
             {
                 return Err(Obstacle::MissingValue { feature });
             }
-            place => place?,
+            walked => walked?,
         };
+        let place = walked.place;
         match self.site(place)? {
-            Some(site) => Ok(site),
+            Some(site) => Ok(OperandSite {
+                site,
+                repetition: walked.repetition,
+                repeated: walked.repeated,
+            }),
             None if self.is_enumerated_value(place) => Err(Obstacle::EnumeratedValue {
                 value: self.spelling(reference),
             }),
@@ -750,6 +791,7 @@ impl<'a, D> Evaluator<'a, D> {
         reference: AuthoredReferenceId,
     ) -> Result<PlaceId, Obstacle> {
         self.walk(from, reference, Naming::Value)
+            .map(|walked| walked.place)
     }
 
     fn walk(
@@ -757,7 +799,7 @@ impl<'a, D> Evaluator<'a, D> {
         from: PlaceId,
         reference: AuthoredReferenceId,
         naming: Naming,
-    ) -> Result<PlaceId, Obstacle> {
+    ) -> Result<Walked, Obstacle> {
         let unresolved = |this: &Self| Obstacle::Unresolved {
             name: this.spelling(reference),
         };
@@ -767,11 +809,18 @@ impl<'a, D> Evaluator<'a, D> {
         let mut place = self.locate(from, first)?;
         let mut walked = self.label(first).into_string();
         let mut named = first;
+        let mut repetition = Repetition::ONCE;
+        let mut repeated = None;
         for target in targets {
             if !self.names_one(named, place, naming) {
-                return Err(Obstacle::NotSingleValued {
-                    feature: walked.into_boxed_str(),
-                });
+                let count = self.known_count(place).filter(|_| naming == Naming::Values);
+                let Some(count) = count else {
+                    return Err(Obstacle::NotSingleValued {
+                        feature: walked.into_boxed_str(),
+                    });
+                };
+                repetition = repetition.times(count);
+                repeated.get_or_insert_with(|| walked.as_str().into());
             }
             let within = self.referent(place)?;
             place = self
@@ -786,7 +835,23 @@ impl<'a, D> Evaluator<'a, D> {
                 feature: walked.into_boxed_str(),
             });
         }
-        Ok(place)
+        Ok(Walked {
+            place,
+            repetition,
+            repeated,
+        })
+    }
+
+    /// How many values a feature has where its multiplicity fixes a number other than one.
+    fn known_count(&self, place: PlaceId) -> Option<Repetition> {
+        let scope =
+            std::iter::successors(self.place(place).owner, |owner| self.place(*owner).owner)
+                .map(|owner| self.place(owner).declaration)
+                .collect::<Vec<_>>();
+        let repetition =
+            self.repetitions
+                .of_feature(&self.model.storage, &scope, self.place(place).declaration);
+        matches!(repetition, Repetition::Times(count) if count != 1).then_some(repetition)
     }
 
     /// The declaration each chained feature of a reference resolves to, or `None` when any hop
@@ -963,7 +1028,7 @@ impl<'a, D> Evaluator<'a, D> {
         match naming {
             Naming::Element => true,
             Naming::Subject => one(self, self.place(place).declaration),
-            Naming::Value => {
+            Naming::Value | Naming::Values => {
                 let role = self.model.effective_membership_role(named);
                 (role == Some(MembershipRole::Subject) && one(self, named))
                     || self.single_valued(place)

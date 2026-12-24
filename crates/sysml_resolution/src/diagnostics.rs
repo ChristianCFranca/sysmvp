@@ -721,6 +721,9 @@ semantic_diagnostic_codes! {
     /// A unit token names several admitted units, so it identifies none of them.
     AmbiguousUnitSymbol => "ambiguous_unit_symbol",
         "This unit token names several admitted units, so it identifies none of them.";
+    /// The pinned library declares the named unit with a wrong conversion factor.
+    LibraryUnitWrongFactor => "library_unit_wrong_factor",
+        "The library declares this unit with a wrong conversion factor.";
     /// A quantity value is measured in a unit whose dimension its feature's type does not admit.
     IncompatibleUnitDimension => "incompatible_unit_dimension",
         "This value's unit has a dimension the feature's type does not admit.";

@@ -429,7 +429,8 @@ fn value_keyword_binding(input: Input<'_>) -> IResult<Input<'_>, Node<AttributeU
     let (input, _) = ws_and_notes(input)?;
     let (input, _) = tag(&b"value"[..]).parse(input)?;
     let (input, _) = ws1(input)?;
-    let (input, binding) = attribute_feature_binding(input)?;
+    let (input, mut binding) = attribute_feature_binding(input)?;
+    binding.value.has_kind_keyword = true;
     Ok((input, node_from_to(start, input, binding.value)))
 }
 
@@ -535,6 +536,7 @@ pub(crate) fn attribute_feature_binding(
                 is_constant: false,
                 is_reference: false,
                 is_end: false,
+                has_kind_keyword: false,
                 // No visibility prefix exists on this ad hoc `(':>>' | ':>')? name` feature-binding
                 // shape (see `prefix_span`'s comment above) -- always `FeatureMembership`, no
                 // explicit visibility.
@@ -1208,6 +1210,7 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
                 is_constant,
                 is_reference,
                 is_end,
+                has_kind_keyword: true,
                 membership: Membership::feature(visibility, visibility_span),
             },
         ),

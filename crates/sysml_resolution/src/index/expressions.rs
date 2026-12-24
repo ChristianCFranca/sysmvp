@@ -100,6 +100,26 @@ pub(crate) const STRING_PATH: &[&str] = &["ScalarValues", "String"];
 pub(crate) const INTEGER_PATH: &[&str] = &["ScalarValues", "Integer"];
 pub(crate) const REAL_PATH: &[&str] = &["ScalarValues", "Real"];
 
+/// A unit the pinned library declares with a wrong conversion factor.
+pub(crate) struct MisdeclaredUnit {
+    pub(crate) path: &'static [&'static str],
+    /// What the library declares, what is right, and what to write instead.
+    pub(crate) correction: &'static str,
+}
+
+/// Every wrong factor in SysML-v2-Release 2026-04. Review this list when the pinned library
+/// changes: an entry the library has corrected must go.
+pub(crate) const MISDECLARED_UNITS: [MisdeclaredUnit; 2] = [
+    MisdeclaredUnit {
+        path: &["SI", "tonne"],
+        correction: "The SI library declares 'tonne' as 0.001 kg, but 1 tonne is 1000 kg. Write the value in kilograms: 2 tonnes is 2000 [kg].",
+    },
+    MisdeclaredUnit {
+        path: &["SI", "astronomical unit"],
+        correction: "The SI library declares 'astronomical unit' as 1.49597870691e22 m, but 1 astronomical unit is 149597870700 m. Write the value in metres or kilometres: 1 astronomical unit is 149597870.7 [km].",
+    },
+];
+
 /// The standard-library declarations the unit and value rules are rooted in.
 #[derive(Debug, Default)]
 pub(crate) struct LibraryAnchors {
