@@ -1894,6 +1894,7 @@ package Oven {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 1,
         "presentationKey": "p:41bce5a153e345e98d1f9e0451082a926a98059228dc147d4e276bb51a4f603a",
@@ -2052,6 +2053,7 @@ package Oven {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 8,
         "presentationKey": "p:3311d562745bf9cf9293d9350a6f48eb778656ff713da14d4d15e7b62ef3bd08",
@@ -2182,8 +2184,8 @@ package Oven {
           {
             "kind": "actions",
             "members": [
-              18,
               19,
+              18,
               20
             ],
             "provenance": "direct"

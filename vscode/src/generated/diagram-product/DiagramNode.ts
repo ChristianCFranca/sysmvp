@@ -12,6 +12,11 @@ export type DiagramNode = {
  */
 presentationKey: string, reference: number, metaclass: string, notationRole: NotationRole, name: string | null,
 /**
+ * `true` when the declaration writes no name of its own and `name` is the one it takes from
+ * the feature it redefines (`attribute :>> surface;`).
+ */
+nameIsImplied?: boolean,
+/**
  * The authored result expression of an anonymous required constraint.
  */
 requiredConstraintText?: string,
@@ -57,7 +62,12 @@ declarationPrefix?: Array<string>, typing: NodeTyping, owner: number | null, sou
  * The authored multiplicity as written in a label (`"[6]"`, `"[0..*]"`), or `null` when none
  * was authored or a bound is an expression.
  */
-multiplicity: string | null, direction: string | null, conjugated: boolean,
+multiplicity: string | null,
+/**
+ * The authored value of a usage, operator included (`"= 600 [m]"`, `"default = 5"`), which
+ * its compartment line shows after the declaration (8.2.3.6 `usage-cp`).
+ */
+valuePart?: string, direction: string | null, conjugated: boolean,
 /**
  * `"entry"`, `"do"` or `"exit"` for the action a state owns in that role.
  */

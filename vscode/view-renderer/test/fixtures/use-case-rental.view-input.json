@@ -952,7 +952,9 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": "= rent::rider"
     },
     {
      "reference": 18,

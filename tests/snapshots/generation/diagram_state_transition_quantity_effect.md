@@ -2295,6 +2295,7 @@ package Timer {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 1,
         "presentationKey": "p:0fce954946f98cb9c9c404926a590b87d14800357eb3f194579d2dbfe1ec68e9",
@@ -2341,6 +2342,7 @@ package Timer {
         "metaclass": "PerformActionUsage",
         "multiplicity": null,
         "name": "effect",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 1,
         "presentationKey": "p:ad709bb08e138684a6aa6a0f38094f933f02512cf3389e766fe29e8ae11f2509",
@@ -2580,6 +2582,7 @@ package Timer {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 13,
         "presentationKey": "p:5e8421736764a9f9ca9e14212f34a8292447a2c1d9b16c935e5f97542de34613",
@@ -2766,7 +2769,8 @@ package Timer {
               "reference": 14
             }
           ]
-        }
+        },
+        "valuePart": ":= 0 [s]"
       }
     ],
     "relationships": [

@@ -242,6 +242,7 @@ package M {
         "metaclass": "ConjugatedPortDefinition",
         "multiplicity": null,
         "name": "~P",
+        "nameIsImplied": true,
         "notationRole": "definition",
         "owner": 0,
         "presentationKey": "p:e61e6db2411330b165be61348f8573c45777e0bfdc5daba02af17e4b394854a4",

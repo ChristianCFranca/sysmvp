@@ -1004,7 +1004,7 @@ impl SemanticModelBuilder {
                     kerml_bare_end_multiplicity(&node.value.target),
                 ),
                 succession_guard: Some(SuccessionGuard::Condition(
-                    self.guard_text(document, &node.value.guard),
+                    self.expression_text(document, &node.value.guard),
                 )),
                 ..DeclarationFacts::none()
             },
@@ -1352,18 +1352,6 @@ impl SemanticModelBuilder {
         self.lower_constraint_expression(document, expression, family, guard)
     }
 
-    /// The guard of a conditional succession as it is written, with its white space collapsed.
-    pub(super) fn guard_text(&self, document: DocumentIdx, guard: &Node<Expression>) -> Box<str> {
-        let source = self.documents[document.index()].parsed.source.as_str();
-        source
-            .get(guard.span.offset..guard.span.offset + guard.span.len)
-            .unwrap_or("")
-            .split_whitespace()
-            .collect::<Vec<_>>()
-            .join(" ")
-            .into()
-    }
-
     /// The target of a brace-less `then <feature>;` branch of an `if`, when the branch is one.
     fn conditional_succession_branch(body: &ActionBranchBody) -> Option<&Node<ThenAction>> {
         match body {
@@ -1401,7 +1389,7 @@ impl SemanticModelBuilder {
                 None => return Ok(false),
             },
         };
-        let guard = self.guard_text(document, &node.condition);
+        let guard = self.expression_text(document, &node.condition);
         if let Some(declared) = self.lower_then_action_declared(document, owner, family, then)? {
             self.declaration_facts[declared].succession_guard =
                 Some(SuccessionGuard::Condition(guard));
@@ -2138,7 +2126,7 @@ impl SemanticModelBuilder {
             self.lower_constraint_expression(document, expression, family, argument)?;
         }
         self.declaration_facts[expression.index()].trigger_argument_text =
-            Some(self.guard_text(document, argument));
+            Some(self.expression_text(document, argument));
         self.declaration_facts[expression.index()].trigger_kind = Some(match kind {
             sysml_v2_parser::ast::TriggerKind::When => TriggerInvocationKind::When,
             sysml_v2_parser::ast::TriggerKind::At => TriggerInvocationKind::At,

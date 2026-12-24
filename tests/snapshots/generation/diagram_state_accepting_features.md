@@ -4358,20 +4358,20 @@ package Behavior {
           {
             "kind": "attributes",
             "members": [
+              49,
               47,
-              48,
-              49
+              48
             ],
             "provenance": "direct"
           },
           {
             "kind": "actions",
             "members": [
-              34,
-              43,
-              44,
               45,
-              46
+              44,
+              43,
+              46,
+              34
             ],
             "provenance": "direct"
           },
@@ -4472,6 +4472,7 @@ package Behavior {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 1,
         "presentationKey": "p:84fda8930df4c27dc6430ad7fdef131e2d63b1ad391d0f3bbe2f1546c7c38e25",
@@ -4636,6 +4637,7 @@ package Behavior {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 8,
         "presentationKey": "p:506e3e138187f88379e04a8b8af963d2cb91b2a2d1f33d89037239a3da8d0c9d",
@@ -4879,6 +4881,7 @@ package Behavior {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 19,
         "presentationKey": "p:36eb9a139ab578d1dad0f13a497c309a7e292d880ec862cc32a7bc24016f3de9",
@@ -5037,6 +5040,7 @@ package Behavior {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 26,
         "presentationKey": "p:b00070a7309579be9b07785bba3b2eb9b51e4e73655f7adcb22cbca108499a66",
@@ -5231,6 +5235,7 @@ package Behavior {
         "metaclass": "PerformActionUsage",
         "multiplicity": null,
         "name": "startRun",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 36,
         "presentationKey": "p:7bc8746fcc65f70761a3ef6050734f4cd3b6cd661cae924d47be0e569e6ef4eb",
@@ -5250,6 +5255,7 @@ package Behavior {
         "metaclass": "PerformActionUsage",
         "multiplicity": null,
         "name": "rememberLanding",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 36,
         "presentationKey": "p:5f73c758d3b92fb0b57039cb957f1df68c7331e56694dcd2fcd42fe114123638",
@@ -5269,6 +5275,7 @@ package Behavior {
         "metaclass": "PerformActionUsage",
         "multiplicity": null,
         "name": "stopRun",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 36,
         "presentationKey": "p:e798d91c195537405946f184f30a76c898fb058d751b4753c3e317dc69106372",
@@ -5316,6 +5323,7 @@ package Behavior {
         "metaclass": "PerformActionUsage",
         "multiplicity": null,
         "name": "externalStart",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 40,
         "presentationKey": "p:6af1f435573a12c835094d0c7a912cd2ed9d06cd32b8e46a24834ec7e4f18550",
@@ -5335,6 +5343,7 @@ package Behavior {
         "metaclass": "PerformActionUsage",
         "multiplicity": null,
         "name": "fullForce",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 40,
         "presentationKey": "p:65c4541fc4cdbf26ec64e7390b411c50671304399b339a1674f63382a1715826",
@@ -5445,7 +5454,8 @@ package Behavior {
               "reference": 31
             }
           ]
-        }
+        },
+        "valuePart": "= 0.1 [SI::s]"
       },
       {
         "compartments": [],
@@ -5495,7 +5505,8 @@ package Behavior {
               "reference": 31
             }
           ]
-        }
+        },
+        "valuePart": "= 5 [SI::s]"
       }
     ],
     "relationships": [

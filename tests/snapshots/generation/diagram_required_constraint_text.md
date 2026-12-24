@@ -834,9 +834,9 @@ package Checks {
           {
             "kind": "constraints",
             "members": [
-              1,
               2,
-              3
+              3,
+              1
             ],
             "provenance": "direct"
           }

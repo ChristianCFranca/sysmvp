@@ -941,8 +941,8 @@ package Handoff {
           {
             "kind": "ports",
             "members": [
-              3,
-              4
+              4,
+              3
             ],
             "provenance": "direct"
           },

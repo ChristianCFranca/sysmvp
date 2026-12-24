@@ -1425,12 +1425,12 @@
        "kind": "states",
        "provenance": "direct",
        "members": [
+        48,
         45,
         46,
-        47,
-        48,
+        50,
         49,
-        50
+        47
        ]
       }
      ],
@@ -1521,7 +1521,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 42,
@@ -1679,7 +1680,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 46,
@@ -1837,7 +1839,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 50,
@@ -1995,7 +1998,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 38,
@@ -2153,7 +2157,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 58,
@@ -2311,7 +2316,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 54,

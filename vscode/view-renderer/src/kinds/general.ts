@@ -8,10 +8,11 @@
 // - Definitions and usages (8.2.3.6-8.2.3.8): boxes with a name compartment and the features
 //   compartments the product reports (`attributes`, `ports`, `enums`...). A feature line is the
 //   usage declaration (`name : Type [m]`) followed by the subsetting (`:>`), reference
-//   subsetting (`::>`) or redefinition (`:>>`) the product states for it. Members inherited from
-//   a type that is itself drawn in the view are shown on that type, not repeated (`^` marks the
-//   inherited members of a node whose general type is not drawn). Annotations (doc, comment,
-//   metadata) are not listed as features.
+//   subsetting (`::>`) or redefinition (`:>>`) it was declared with, whether or not the general
+//   feature is in the view, and its value (`= 600 [m]`). Members inherited from a type that is
+//   itself drawn in the view are shown on that type, not repeated (`^` marks the inherited
+//   members of a node whose general type is not drawn, first in their compartment).
+//   Annotations (doc, comment, metadata) are not listed as features.
 // - Decomposition (8.2.3.6 composite-feature-membership and noncomposite-feature-membership): a
 //   part, item or occurrence usage owned by a drawn definition or usage is drawn as its own node
 //   below its owner, joined by a filled diamond (composite) or a hollow diamond (reference) at
@@ -20,7 +21,8 @@
 // - Type relationships (8.2.3.6): subclassification (hollow triangle), definition / feature
 //   typing (hollow triangle with two dots), subsetting (hollow triangle), reference subsetting
 //   (hollow triangle with four dots), redefinition (hollow triangle with a bar). They are drawn
-//   only between two drawn nodes; when an end is a compartment line the line says it in text.
+//   only between two drawn nodes; otherwise the specific end's name or feature line says it in
+//   text.
 // - Members a notation module places `beside` their owner (ElementNotation.placement) are drawn
 //   as boxes next to it, whatever their depth.
 // - Other relationships (dependencies, flows, satisfy...) keep the core rule: an end that is not
@@ -28,7 +30,7 @@
 //
 // Everything here is read from typed product facts: exposed roots, ownership, compartments,
 // notation roles, membership edges and relationship edges. Nothing is inferred from names.
-import { MEMBERSHIP_EDGE_KINDS, draftNode, edgeElementNodes, edgeId, isPrefixAnnotation, memberLine, nodeId, prefixKeywords, withoutBoxesDrawnAsEdges } from "../generic.ts";
+import { MEMBERSHIP_EDGE_KINDS, compartmentsOf, declaredRelationships, draftNode, edgeElementNodes, edgeId, isPrefixAnnotation, memberLine, nodeId, prefixKeywords, withoutBoxesDrawnAsEdges } from "../generic.ts";
 import type { Point } from "../geometry.ts";
 import type { ProductEdge, ProductNode } from "../input.ts";
 import type { BuildContext, EdgeNotation, EdgePainter, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
@@ -52,14 +54,6 @@ const TYPE_RELATIONSHIP_STYLES: Record<string, string> = {
   subsetting: "subsetting",
   "reference-subsetting": "reference-subsetting",
   redefinition: "redefinition",
-};
-
-/** The textual symbol a type relationship is written with in a feature line (7.6.2, 7.6.3). */
-const TYPE_RELATIONSHIP_SYMBOLS: Record<string, string> = {
-  specializes: ":>",
-  subsetting: ":>",
-  "reference-subsetting": "::>",
-  redefinition: ":>>",
 };
 
 const isTypeNode = (node: ProductNode) =>
@@ -151,18 +145,11 @@ export function generalContent(context: BuildContext): SceneContent {
   // inherited members there.
   const generalDrawn = (index: number) => (typeRelationships.get(index) ?? []).some((edge) => drawn.has(projection.edges[edge].target));
 
-  /** ` :> Owner::name` for each subsetting, reference subsetting or redefinition not drawn as an edge. */
-  const relationshipRuns = (index: number, role: "type" | "memberType", onlyUndrawn: boolean): TextLine => {
-    const runs: TextLine = [];
-    for (const edgeIndex of typeRelationships.get(index) ?? []) {
-      const edge = projection.edges[edgeIndex];
-      const symbol = TYPE_RELATIONSHIP_SYMBOLS[edge.kind];
-      if (!symbol || (onlyUndrawn && drawn.has(edge.target) && drawn.has(index))) continue;
-      const label = nodes[edge.target]?.name;
-      if (label) runs.push(run(` ${symbol} ${label}`, role));
-    }
-    return runs;
-  };
+  /** ` :> name` for each relationship in the node's declaration that is not drawn as an edge. */
+  const relationshipRuns = (index: number): TextLine =>
+    declaredRelationships(context, index)
+      .filter(({ target }) => target === undefined || !drawn.has(target))
+      .map(({ symbol, label }) => run(` ${symbol} ${label}`, "type"));
 
   const compartmentTitle = (node: ProductNode, kind: string, members: readonly number[]): string =>
     kind === "attributes" && members.length > 0 && members.every((member) => nodes[member].metaclass === "EnumerationUsage") ? "enums" : kind;
@@ -173,17 +160,17 @@ export function generalContent(context: BuildContext): SceneContent {
     const draft = draftNode(node, item.index, prefixKeywords(context.projection, item.index));
     const hideInherited = generalDrawn(item.index);
     draft.header = draft.header.map((line, position) =>
-      position === draft.header.length - 1 ? [...line, ...relationshipRuns(item.index, "type", true)] : line,
+      position === draft.header.length - 1 ? [...line, ...relationshipRuns(item.index)] : line,
     );
     draft.children = item.children.map(emit);
-    draft.compartments = node.compartments
-      .filter((compartment) => !(hideInherited && compartment.provenance === "inherited"))
-      .map((compartment): SceneCompartment => {
-        const members = compartment.members.filter((member) => listed(member) && !drawn.has(member) && !isPrefixAnnotation(nodes[member]));
-        const inherited = compartment.provenance === "inherited";
+    draft.compartments = compartmentsOf(context.projection, node)
+      .map(({ kind, members }): SceneCompartment => {
+        const shown = members.filter(
+          ({ index, inherited }) => !(hideInherited && inherited) && listed(index) && !drawn.has(index) && !isPrefixAnnotation(nodes[index]),
+        );
         return {
-          title: compartmentTitle(node, compartment.kind, members),
-          lines: members.map((member) => [...memberLine(nodes[member], inherited, prefixKeywords(context.projection, member)), ...relationshipRuns(member, "memberType", false)]),
+          title: compartmentTitle(node, kind, shown.map(({ index }) => index)),
+          lines: shown.map(({ index, inherited }) => memberLine(context, index, inherited)),
         };
       })
       .filter((compartment) => compartment.lines.length > 0);

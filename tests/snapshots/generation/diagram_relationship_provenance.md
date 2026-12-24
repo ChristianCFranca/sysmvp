@@ -459,7 +459,8 @@ package ProvenanceExample {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 1200"
       }
     ],
     "relationships": [

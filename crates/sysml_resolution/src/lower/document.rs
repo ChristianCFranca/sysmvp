@@ -427,6 +427,7 @@ impl SemanticModelBuilder {
                 is_default: record.is_default,
                 has_operator: record.has_operator,
                 is_expression_body: record.is_expression_body,
+                expression_text: record.expression_text.clone(),
                 span: record.span,
             });
         }

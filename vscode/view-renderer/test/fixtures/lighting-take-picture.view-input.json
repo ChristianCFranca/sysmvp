@@ -563,8 +563,8 @@
        "kind": "connections",
        "provenance": "direct",
        "members": [
-        1,
         6,
+        1,
         7
        ]
       }
@@ -756,8 +756,8 @@
        "kind": "attributes",
        "provenance": "direct",
        "members": [
-        9,
-        10
+        10,
+        9
        ]
       }
      ],

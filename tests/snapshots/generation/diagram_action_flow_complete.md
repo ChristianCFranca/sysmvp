@@ -426,8 +426,8 @@ package ActionFlowExample {
           {
             "kind": "actions",
             "members": [
-              2,
-              3
+              3,
+              2
             ],
             "provenance": "direct"
           }

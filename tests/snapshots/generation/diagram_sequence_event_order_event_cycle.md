@@ -1832,9 +1832,9 @@ package Seq {
           {
             "kind": "connections",
             "members": [
-              2,
               7,
-              12
+              12,
+              2
             ],
             "provenance": "direct"
           }
@@ -2240,8 +2240,8 @@ package Seq {
           {
             "kind": "occurrences",
             "members": [
-              18,
-              19
+              19,
+              18
             ],
             "provenance": "direct"
           }

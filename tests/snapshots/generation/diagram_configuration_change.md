@@ -802,9 +802,9 @@ package ScenarioViews {
             "kind": "actions",
             "members": [
               4,
-              5,
               6,
-              7
+              7,
+              5
             ],
             "provenance": "direct"
           }

@@ -1948,8 +1948,8 @@ package Counting {
           {
             "kind": "actions",
             "members": [
-              3,
               9,
+              3,
               13
             ],
             "provenance": "direct"
@@ -1957,8 +1957,8 @@ package Counting {
           {
             "kind": "actions",
             "members": [
-              18,
-              19
+              19,
+              18
             ],
             "provenance": "inherited"
           }
@@ -2394,7 +2394,8 @@ package Counting {
               "reference": 14
             }
           ]
-        }
+        },
+        "valuePart": ":= 0"
       },
       {
         "compartments": [],

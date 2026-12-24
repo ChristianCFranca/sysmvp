@@ -2447,13 +2447,13 @@ package Controls {
           {
             "kind": "actions",
             "members": [
-              4,
-              7,
-              9,
               11,
               14,
               17,
-              20
+              20,
+              9,
+              4,
+              7
             ],
             "provenance": "direct"
           }
@@ -2537,8 +2537,8 @@ package Controls {
           {
             "kind": "actions",
             "members": [
-              5,
-              6
+              6,
+              5
             ],
             "provenance": "direct"
           }
@@ -3076,7 +3076,8 @@ package Controls {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= x"
       }
     ],
     "relationships": [

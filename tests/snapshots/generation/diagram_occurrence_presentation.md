@@ -1747,7 +1747,8 @@ package Presentation {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= \"comment\""
       },
       {
         "compartments": [
@@ -1792,6 +1793,7 @@ package Presentation {
         "metaclass": "ReferenceUsage",
         "multiplicity": null,
         "name": "w",
+        "nameIsImplied": true,
         "notationRole": "reference-usage",
         "owner": 9,
         "presentationKey": "p:5b3834ee767cb3bc064be1efd2d144acd477c9176333fe4eaf1cae93d7e6ea27",
@@ -1801,7 +1803,8 @@ package Presentation {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 3"
       },
       {
         "compartments": [],
@@ -1811,6 +1814,7 @@ package Presentation {
         "metaclass": "ReferenceUsage",
         "multiplicity": null,
         "name": "h",
+        "nameIsImplied": true,
         "notationRole": "reference-usage",
         "owner": 9,
         "presentationKey": "p:910c72270f81aed724d4e69839e62ac108500cb933cf32e5591ea929ce8c0900",
@@ -1820,7 +1824,8 @@ package Presentation {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 4"
       },
       {
         "compartments": [],

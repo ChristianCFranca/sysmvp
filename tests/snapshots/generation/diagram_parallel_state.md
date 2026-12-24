@@ -1102,8 +1102,8 @@ package Washer {
           {
             "kind": "states",
             "members": [
-              10,
-              13
+              13,
+              10
             ],
             "provenance": "direct"
           }
@@ -1196,6 +1196,7 @@ package Washer {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 1,
         "presentationKey": "p:230998269d098996eff753c3d7a44293bc27894c99f436fa1cf1cf7924b66f63",

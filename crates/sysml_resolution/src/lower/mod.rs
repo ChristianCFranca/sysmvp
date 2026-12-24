@@ -838,9 +838,26 @@ impl SemanticModelBuilder {
             is_default: value.value.is_default,
             has_operator: value.value.has_operator,
             is_expression_body: matches!(value.value.expression.value, Expression::BodyExpr(_)),
+            expression_text: self.expression_text(document, &value.value.expression),
             span: value.value.span,
         });
         Ok(endpoints)
+    }
+
+    /// An expression as it is written, on one line: notes left out and white space collapsed
+    /// outside quoted text.
+    pub(super) fn expression_text(
+        &self,
+        document: DocumentIdx,
+        expression: &Node<Expression>,
+    ) -> Box<str> {
+        let span = expression.span;
+        let source = self.documents[document.index()].parsed.source.as_str();
+        one_line(
+            source
+                .get(span.offset..span.offset + span.len)
+                .unwrap_or_default(),
+        )
     }
 
     /// Mints the result expression `node` authored as a member of `owner`'s body (KerML and
@@ -4051,8 +4068,74 @@ impl SemanticModelBuilder {
     }
 }
 
+/// `text` on one line, as a label shows it: notes (`// ...`, `//* ... */`) are left out and white
+/// space is collapsed, except inside a string or an unrestricted name.
+fn one_line(text: &str) -> Box<str> {
+    let mut line = String::with_capacity(text.len());
+    let mut space = false;
+    let mut rest = text;
+    while let Some(next) = rest.chars().next() {
+        let taken = if rest.starts_with("//") {
+            space = true;
+            let block = rest
+                .strip_prefix("//*")
+                .and_then(|body| body.find("*/"))
+                .map(|end| end + "//**/".len());
+            block.unwrap_or_else(|| rest.find('\n').unwrap_or(rest.len()))
+        } else if next.is_whitespace() {
+            space = true;
+            next.len_utf8()
+        } else {
+            if std::mem::take(&mut space) && !line.is_empty() {
+                line.push(' ');
+            }
+            let length = match next {
+                '"' | '\'' => quoted_length(rest, next),
+                _ => next.len_utf8(),
+            };
+            line.push_str(&rest[..length]);
+            length
+        };
+        rest = &rest[taken..];
+    }
+    line.into()
+}
+
+/// The length of the quoted text `text` starts with, closing quote included; all of `text` when
+/// the quote is never closed.
+fn quoted_length(text: &str, quote: char) -> usize {
+    let mut escaped = false;
+    for (offset, character) in text.char_indices().skip(1) {
+        if escaped {
+            escaped = false;
+        } else if character == '\\' {
+            escaped = true;
+        } else if character == quote {
+            return offset + quote.len_utf8();
+        }
+    }
+    text.len()
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn an_expression_is_written_on_one_line() {
+        let cases = [
+            ("600 [m]", "600 [m]"),
+            ("a\n        + b", "a + b"),
+            ("600 // reviewed\n  [m]", "600 [m]"),
+            ("a //* why\n so */ + b", "a + b"),
+            ("a // note", "a"),
+            (r#""two  spaces // kept""#, r#""two  spaces // kept""#),
+            (r#""a \" b"  +  'x  y'"#, r#""a \" b" + 'x  y'"#),
+            ("\"open  text", "\"open  text"),
+        ];
+        for (written, expected) in cases {
+            assert_eq!(&*super::one_line(written), expected);
+        }
+    }
+
     use super::*;
     use sysml_v2_parser::ast::{QualifiedReferenceArena, RootNamespace, SourceStorage};
 

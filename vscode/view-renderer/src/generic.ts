@@ -144,23 +144,122 @@ export function nameLine(node: ProductNode): TextLine {
   return line;
 }
 
+/** The textual symbol a type relationship is written with in a declaration (7.6.2, 7.6.3). */
+const TYPE_RELATIONSHIP_SYMBOLS: Record<string, string> = {
+  specializes: ":>",
+  subsetting: ":>",
+  referenceSubsetting: "::>",
+  redefinition: ":>>",
+};
+
+/** An authored specialization, subsetting or redefinition of a declaration. */
+export interface DeclaredRelationship {
+  symbol: string;
+  /** The name of the general element. */
+  label: string;
+  /** The general element's node, when the product has one. */
+  target?: number;
+}
+
+const declaredCache = new WeakMap<Projection, Map<number, DeclaredRelationship[]>>();
+
 /**
- * `name : Type [m]` as a compartment line; `^` marks an inherited member (8.2.3.4). A compartment
- * element is `el-prefix? UsagePrefix usage-cp`; `UsagePrefix` is the direction and the other
- * language-defined prefix keywords, then the user-defined ones (`#mop`): `^in ref #mop name : Type`.
+ * The type relationships an element was declared with, whether or not their general end is in the
+ * view. An end that has the declaration's own name is told apart by its owner's
+ * (`mass :> ISQBase::mass`).
  */
-export function memberLine(node: ProductNode, inherited: boolean, keywords: readonly string[] = []): TextLine {
+export function declaredRelationships(context: BuildContext, index: number): DeclaredRelationship[] {
+  const { projection } = context;
+  let declared = declaredCache.get(projection);
+  if (!declared) {
+    declared = new Map();
+    for (const { source, kind, target } of projection.relationships) {
+      const symbol = TYPE_RELATIONSHIP_SYMBOLS[kind];
+      if (!symbol || target.status !== "resolved") continue;
+      const node = "node" in target ? target.node : undefined;
+      const reference = context.product.references[node === undefined ? (target as { reference: number }).reference : projection.nodes[node].reference];
+      const path = reference?.kind === "qualified-name" ? qualifiedNameSegments(reference.qualifiedName) : [];
+      const name = (node === undefined ? undefined : projection.nodes[node].name) ?? path.at(-1)?.replace(/^'(.*)'$/, "$1");
+      if (!name) continue;
+      const specific = projection.nodes[source];
+      const label = name === specific.name && !specific.nameIsImplied && path.length > 1 ? path.slice(-2).join("::") : name;
+      const list = declared.get(source) ?? [];
+      list.push({ symbol, label, target: node });
+      declared.set(source, list);
+    }
+    declaredCache.set(projection, declared);
+  }
+  return declared.get(index) ?? [];
+}
+
+/** The segments of a qualified name; a `::` inside a quoted name does not separate. */
+function qualifiedNameSegments(qualifiedName: string): string[] {
+  return qualifiedName.match(/'(?:\\.|[^'\\])*'|[^:']+/g) ?? [];
+}
+
+/** The longest value a compartment line writes in full, in characters. */
+const VALUE_MAX_LENGTH = 48;
+
+/** `= 600 [m]`, cut at a readable length: the declaration is one click away. */
+function valueText(valuePart: string): string {
+  const characters = [...valuePart];
+  return characters.length <= VALUE_MAX_LENGTH ? valuePart : `${characters.slice(0, VALUE_MAX_LENGTH - 1).join("").trimEnd()}…`;
+}
+
+/**
+ * A member as a compartment line. A compartment element is `el-prefix? UsagePrefix usage-cp` with
+ * `usage-cp = usageDeclaration ValuePart?` (8.2.3.4, 8.2.3.6): `^` marks an inherited member;
+ * `UsagePrefix` is the direction and the other language-defined prefix keywords, then the
+ * user-defined ones (`#mop`); then the declaration with its relationships, and its value:
+ * `^in ref #mop name : Type [m] :> general = value`. An unnamed redefinition is written without a
+ * name, `:>> general : Type` (Table 5).
+ */
+export function memberLine(context: BuildContext, index: number, inherited: boolean): TextLine {
+  const node = context.projection.nodes[index];
   const types = typeLabels(node);
+  const relationships = declaredRelationships(context, index);
   const line: TextLine = [];
   if (inherited) line.push(run("^", "memberType"));
   if (node.direction) line.push(run(`${node.direction} `, "memberType"));
-  const prefix = declarationPrefix(node, keywords);
+  const prefix = declarationPrefix(node, prefixKeywords(context.projection, index));
   if (prefix.length > 0) line.push(run(`${prefix.join(" ")} `, "memberType"));
-  line.push(run(node.name ?? keywordOf(node.metaclass), "member"));
+  // The name an unnamed redefinition takes is the one its `:>>` says, so that comes first.
+  const naming = node.nameIsImplied ? relationships.find(({ symbol }) => symbol === ":>>") : undefined;
+  if (naming) line.push(run(`${naming.symbol} `, "memberType"), run(naming.label, "member"));
+  else line.push(run(node.name ?? keywordOf(node.metaclass), "member"));
   // A conjugated port is typed `~P` (8.2.3.12).
   if (types.length > 0) line.push(run(" : ", "memberType"), run(`${node.conjugated ? "~" : ""}${types.join(", ")}`, "memberType"));
   if (node.multiplicity) line.push(run(` ${node.multiplicity}`, "memberType"));
+  for (const relationship of relationships) {
+    if (relationship !== naming) line.push(run(` ${relationship.symbol} ${relationship.label}`, "memberType"));
+  }
+  if (node.valuePart) line.push(run(` ${valueText(node.valuePart)}`, "memberType"));
   return line;
+}
+
+/** A member of a compartment and whether its owner inherits it. */
+export interface CompartmentMember {
+  index: number;
+  inherited: boolean;
+}
+
+/**
+ * The compartments of a node, one of each kind: a compartment lists the inherited members (`^`)
+ * and then the node's own (Tables 4 and 5), each in the order of the model text. The conjugated
+ * port definition (`~P`) that every port definition declares implicitly (7.12.3) is left out: it
+ * says nothing the port definition does not.
+ */
+export function compartmentsOf(projection: Projection, node: ProductNode): { kind: string; members: CompartmentMember[] }[] {
+  const byKind = new Map<string, CompartmentMember[]>();
+  for (const { kind, provenance, members } of node.compartments) {
+    const inherited = provenance === "inherited";
+    const listed = members
+      .filter((index) => projection.nodes[index].metaclass !== "ConjugatedPortDefinition")
+      .map((index) => ({ index, inherited }));
+    const known = byKind.get(kind) ?? [];
+    byKind.set(kind, inherited ? [...listed, ...known] : [...known, ...listed]);
+  }
+  return [...byKind].map(([kind, members]) => ({ kind, members }));
 }
 
 /** The shape painter a notation role is drawn with by default. */
@@ -286,14 +385,14 @@ export function genericContent(context: BuildContext, options: GenericOptions): 
         nested.add(child);
       }
     }
-    draft.compartments = node.compartments
-      .map((compartment): SceneCompartment => ({
-        title: compartment.kind,
-        lines: compartment.members
+    draft.compartments = compartmentsOf(projection, node)
+      .map(({ kind, members }): SceneCompartment => ({
+        title: kind,
+        lines: members
           // Relationship elements (connections, successions, transitions) are drawn as edges,
           // not listed as features.
-          .filter((member) => !nested.has(member) && !edgeElements.has(member) && !isPrefixAnnotation(nodes[member]) && !options.omit?.(nodes[member], member))
-          .map((member) => memberLine(nodes[member], compartment.provenance === "inherited", prefixKeywords(projection, member))),
+          .filter(({ index: member }) => !nested.has(member) && !edgeElements.has(member) && !isPrefixAnnotation(nodes[member]) && !options.omit?.(nodes[member], member))
+          .map((member) => memberLine(context, member.index, member.inherited)),
       }))
       .filter((compartment) => compartment.lines.length > 0);
     // A package whose members are drawn inside it carries its name in the tab (8.2.3.5).

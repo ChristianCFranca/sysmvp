@@ -565,6 +565,12 @@ impl NormalizedProduct {
             "successionGuard": value.succession_guard,
             "featureDirection": value.feature_direction,
         });
+        if value.name_is_implied {
+            node["nameIsImplied"] = json!(true);
+        }
+        if let Some(value_part) = &value.value_part {
+            node["valuePart"] = json!(value_part);
+        }
         if let Some(text) = &value.required_constraint_text {
             node["requiredConstraintText"] = json!(text);
         }
@@ -1507,6 +1513,8 @@ mod tests {
             source: source(1),
             compartments: Vec::new(),
             multiplicity: None,
+            value_part: None,
+            name_is_implied: false,
             direction: None,
             conjugated: false,
             required_constraint_text: None,
@@ -1564,6 +1572,8 @@ mod tests {
             source: source(line),
             compartments: Vec::new(),
             multiplicity: None,
+            value_part: None,
+            name_is_implied: false,
             direction: None,
             conjugated: false,
             required_constraint_text: None,
@@ -1660,6 +1670,8 @@ mod tests {
                 source: source(index),
                 compartments: Vec::new(),
                 multiplicity: None,
+                value_part: None,
+                name_is_implied: false,
                 direction: None,
                 conjugated: false,
                 required_constraint_text: None,

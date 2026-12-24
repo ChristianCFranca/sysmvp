@@ -1099,8 +1099,8 @@ package Repro {
           {
             "kind": "connections",
             "members": [
-              1,
-              6
+              6,
+              1
             ],
             "provenance": "direct"
           }
@@ -1386,8 +1386,8 @@ package Repro {
           {
             "kind": "occurrences",
             "members": [
-              13,
-              14
+              14,
+              13
             ],
             "provenance": "direct"
           }

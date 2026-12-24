@@ -1158,9 +1158,9 @@
        "kind": "parts",
        "provenance": "inherited",
        "members": [
-        13,
+        16,
         14,
-        16
+        13
        ]
       }
      ],
@@ -1272,7 +1272,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 13,
@@ -1813,17 +1814,17 @@
        "kind": "attributes",
        "provenance": "direct",
        "members": [
-        40,
-        47
+        47,
+        40
        ]
       },
       {
        "kind": "parts",
        "provenance": "direct",
        "members": [
-        34,
+        37,
         35,
-        37
+        34
        ]
       }
      ],

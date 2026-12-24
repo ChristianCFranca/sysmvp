@@ -576,9 +576,9 @@ package PackageExample {
           {
             "kind": "members",
             "members": [
-              3,
+              6,
               5,
-              6
+              3
             ],
             "provenance": "direct"
           }

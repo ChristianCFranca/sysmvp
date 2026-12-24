@@ -1341,6 +1341,10 @@ pub struct DiagramElement {
     /// Canonical effective name for display; authored names and their provenance remain in
     /// the semantic publication. An unnamed redefinition can therefore have a display name.
     pub name: Option<String>,
+    /// Whether `name` is only effective: the declaration writes no name of its own and takes it
+    /// from the feature it redefines.
+    #[serde(default)]
+    pub name_is_implied: bool,
     /// The authored result expression of an anonymous required constraint.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub required_constraint_text: Option<String>,
@@ -1381,6 +1385,10 @@ pub struct DiagramElement {
     /// label. `None` when no `[...]` was written, or when a bound is not a literal integer (an
     /// expression bound such as `[1..n]` is not reduced to text here).
     pub multiplicity: Option<Multiplicity>,
+    /// The authored value of a usage, operator included (`= 600 [m]`, `default = 5`), for its
+    /// compartment line. Authored text, not an evaluated value.
+    #[serde(default)]
+    pub value_part: Option<String>,
     /// The authored direction (`"in"` / `"out"` / `"inout"`) of a port or of a directed feature
     /// such as a parameter of an action. `None` for an element with no authored direction; a
     /// generator or renderer must not derive a side or a direction from this element's name or
@@ -1951,7 +1959,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0x1ae3998716434457,
+            SCHEMA_FINGERPRINT, 0x492d5d59b92ff120,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -1959,7 +1967,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0xac5300ebc62ab6e9,
+            COMPATIBILITY_TOKEN, 0xce2db01adfb7d8d9,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }

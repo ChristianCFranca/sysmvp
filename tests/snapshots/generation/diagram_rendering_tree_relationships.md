@@ -745,8 +745,8 @@ package Tree {
           {
             "kind": "parts",
             "members": [
-              3,
-              4
+              4,
+              3
             ],
             "provenance": "direct"
           },

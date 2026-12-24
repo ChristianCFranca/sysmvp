@@ -2146,11 +2146,11 @@
        "kind": "parts",
        "provenance": "direct",
        "members": [
+        35,
+        37,
         14,
         19,
         32,
-        35,
-        37,
         39
        ]
       },
@@ -2208,8 +2208,8 @@
        "kind": "connections",
        "provenance": "inherited",
        "members": [
-        2,
-        3
+        3,
+        2
        ]
       }
      ],
@@ -2484,8 +2484,8 @@
        "members": [
         15,
         16,
-        17,
-        18
+        18,
+        17
        ]
       }
      ],
@@ -2627,9 +2627,9 @@
        "provenance": "inherited",
        "members": [
         28,
-        29,
         30,
-        31
+        31,
+        29
        ]
       },
       {

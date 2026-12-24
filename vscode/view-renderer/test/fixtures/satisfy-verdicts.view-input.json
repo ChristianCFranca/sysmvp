@@ -906,7 +906,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "valuePart": "= 10 [kg]"
     },
     {
      "reference": 15,
@@ -1062,7 +1063,9 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": "= 12 [kg]"
     },
     {
      "reference": 5,
@@ -1114,7 +1117,9 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": "= 9500 [g]"
     },
     {
      "reference": 7,

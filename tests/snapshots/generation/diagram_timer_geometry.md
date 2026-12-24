@@ -14687,8 +14687,8 @@ package TimerGeometry {
             "kind": "parts",
             "members": [
               6,
-              126,
               132,
+              126,
               140
             ],
             "provenance": "inherited"
@@ -14828,10 +14828,10 @@ package TimerGeometry {
           {
             "kind": "parts",
             "members": [
-              11,
               22,
+              116,
               105,
-              116
+              11
             ],
             "provenance": "inherited"
           },
@@ -14950,9 +14950,9 @@ package TimerGeometry {
           {
             "kind": "ports",
             "members": [
-              12,
+              20,
               16,
-              20
+              12
             ],
             "provenance": "inherited"
           }
@@ -14985,9 +14985,9 @@ package TimerGeometry {
           {
             "kind": "attributes",
             "members": [
-              13,
+              15,
               14,
-              15
+              13
             ],
             "provenance": "inherited"
           }
@@ -15032,7 +15032,8 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "default = 0.5 [A]"
       },
       {
         "compartments": [],
@@ -15051,7 +15052,8 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 4.5 [V]"
       },
       {
         "compartments": [],
@@ -15084,8 +15086,8 @@ package TimerGeometry {
           {
             "kind": "attributes",
             "members": [
-              17,
-              18
+              18,
+              17
             ],
             "provenance": "inherited"
           }
@@ -15130,7 +15132,8 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 4.5 [V]"
       },
       {
         "compartments": [],
@@ -15159,6 +15162,7 @@ package TimerGeometry {
         "metaclass": "ReferenceUsage",
         "multiplicity": null,
         "name": "maxCurrent",
+        "nameIsImplied": true,
         "notationRole": "reference-usage",
         "owner": 16,
         "presentationKey": "p:65d3e1ebb38a3be598a9a2ebb41a5aeea62e8c24433917598978704bc65f7792",
@@ -15168,7 +15172,8 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 0.001 [A]"
       },
       {
         "compartments": [
@@ -15234,19 +15239,19 @@ package TimerGeometry {
             "kind": "attributes",
             "members": [
               102,
-              103,
-              104
+              104,
+              103
             ],
             "provenance": "inherited"
           },
           {
             "kind": "ports",
             "members": [
-              86,
-              88,
               92,
+              86,
               98,
-              100
+              100,
+              88
             ],
             "provenance": "inherited"
           },
@@ -15294,9 +15299,9 @@ package TimerGeometry {
             "kind": "states",
             "members": [
               82,
+              85,
               83,
-              84,
-              85
+              84
             ],
             "provenance": "inherited"
           }
@@ -15395,6 +15400,7 @@ package TimerGeometry {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 24,
         "presentationKey": "p:24b360077e1495484a0c89ba99bcc78d2791da7068b269fd9905cd147d9e597a",
@@ -15553,6 +15559,7 @@ package TimerGeometry {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 31,
         "presentationKey": "p:1d2209ed2fe639ae3b6bb3171948d6c7f397a8dddfe14da0e02c46a268db3183",
@@ -15711,6 +15718,7 @@ package TimerGeometry {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 38,
         "presentationKey": "p:24399a862694d480ae9acc192c6d73838942857c3a55d3d35f34d75ad299a4b9",
@@ -15869,6 +15877,7 @@ package TimerGeometry {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 45,
         "presentationKey": "p:285a710c690160a5945219f95f3eff0fb4cad709cb86eea21a0ad88146a033ab",
@@ -16027,6 +16036,7 @@ package TimerGeometry {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 52,
         "presentationKey": "p:3c0c49711882b75a0aebba1fc06fe60a48b0f714a900285c26ab2e09fe850d14",
@@ -16185,6 +16195,7 @@ package TimerGeometry {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 59,
         "presentationKey": "p:3b82df632b119bdf00af9ef5853b005039f1b9852c8c809b875f923eaaa6d559",
@@ -16343,6 +16354,7 @@ package TimerGeometry {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 66,
         "presentationKey": "p:fcac0dc76006879778f5db0d260bc843d3ac4be3a1a8bf8f909253ba048b6af0",
@@ -16501,6 +16513,7 @@ package TimerGeometry {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 73,
         "presentationKey": "p:9dce8a65de5b8e1472c91a1fedef1da35b10797460d799d98e971c573b4a3a07",
@@ -16796,8 +16809,8 @@ package TimerGeometry {
           {
             "kind": "attributes",
             "members": [
-              89,
-              90
+              90,
+              89
             ],
             "provenance": "inherited"
           }
@@ -16842,7 +16855,8 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 4.5 [V]"
       },
       {
         "compartments": [],
@@ -16871,6 +16885,7 @@ package TimerGeometry {
         "metaclass": "ReferenceUsage",
         "multiplicity": null,
         "name": "maxCurrent",
+        "nameIsImplied": true,
         "notationRole": "reference-usage",
         "owner": 88,
         "presentationKey": "p:31ac6cc18d783473a54a8180c4bbd6f2c1c3cff236792289a91616968356470c",
@@ -16880,18 +16895,19 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 0.02 [A]"
       },
       {
         "compartments": [
           {
             "kind": "attributes",
             "members": [
+              95,
               93,
               94,
-              95,
-              96,
-              97
+              97,
+              96
             ],
             "provenance": "inherited"
           }
@@ -17240,8 +17256,8 @@ package TimerGeometry {
           {
             "kind": "ports",
             "members": [
-              106,
-              110
+              110,
+              106
             ],
             "provenance": "inherited"
           }
@@ -17281,8 +17297,8 @@ package TimerGeometry {
           {
             "kind": "attributes",
             "members": [
-              107,
-              108
+              108,
+              107
             ],
             "provenance": "inherited"
           }
@@ -17327,7 +17343,8 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 4.5 [V]"
       },
       {
         "compartments": [],
@@ -17356,6 +17373,7 @@ package TimerGeometry {
         "metaclass": "ReferenceUsage",
         "multiplicity": null,
         "name": "maxCurrent",
+        "nameIsImplied": true,
         "notationRole": "reference-usage",
         "owner": 106,
         "presentationKey": "p:84aee96f5225839b8eb86838da0f355b808a13b6bd77ac5342e781e3cd9cd087",
@@ -17365,18 +17383,19 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 0.001 [A]"
       },
       {
         "compartments": [
           {
             "kind": "attributes",
             "members": [
+              113,
               111,
               112,
-              113,
-              114,
-              115
+              115,
+              114
             ],
             "provenance": "inherited"
           }
@@ -17542,8 +17561,8 @@ package TimerGeometry {
             "kind": "ports",
             "members": [
               117,
-              119,
-              123
+              123,
+              119
             ],
             "provenance": "inherited"
           }
@@ -17641,8 +17660,8 @@ package TimerGeometry {
           {
             "kind": "attributes",
             "members": [
-              120,
-              121
+              121,
+              120
             ],
             "provenance": "inherited"
           }
@@ -17687,7 +17706,8 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 4.5 [V]"
       },
       {
         "compartments": [],
@@ -17716,6 +17736,7 @@ package TimerGeometry {
         "metaclass": "ReferenceUsage",
         "multiplicity": null,
         "name": "maxCurrent",
+        "nameIsImplied": true,
         "notationRole": "reference-usage",
         "owner": 119,
         "presentationKey": "p:093c8922291d67cd0bb611b239d5930eedcf8e9deb3c0a6de7e8bcd65ff01c06",
@@ -17725,7 +17746,8 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 0.01 [A]"
       },
       {
         "compartments": [
@@ -17862,8 +17884,8 @@ package TimerGeometry {
           {
             "kind": "attributes",
             "members": [
-              128,
-              129
+              129,
+              128
             ],
             "provenance": "inherited"
           }
@@ -17908,7 +17930,8 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 4.5 [V]"
       },
       {
         "compartments": [],
@@ -17937,6 +17960,7 @@ package TimerGeometry {
         "metaclass": "ReferenceUsage",
         "multiplicity": null,
         "name": "maxCurrent",
+        "nameIsImplied": true,
         "notationRole": "reference-usage",
         "owner": 127,
         "presentationKey": "p:f354bf61f8191ecb9c3240f603c03bc893fed5260748eea7e07d1ee91e87c6bc",
@@ -17946,7 +17970,8 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 0.05 [A]"
       },
       {
         "compartments": [],
@@ -17978,9 +18003,9 @@ package TimerGeometry {
           {
             "kind": "attributes",
             "members": [
+              139,
               137,
-              138,
-              139
+              138
             ],
             "provenance": "inherited"
           },
@@ -18020,9 +18045,9 @@ package TimerGeometry {
           {
             "kind": "attributes",
             "members": [
-              134,
+              136,
               135,
-              136
+              134
             ],
             "provenance": "inherited"
           }
@@ -18067,7 +18092,8 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "default = 0.5 [A]"
       },
       {
         "compartments": [],
@@ -18086,7 +18112,8 @@ package TimerGeometry {
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= 4.5 [V]"
       },
       {
         "compartments": [],

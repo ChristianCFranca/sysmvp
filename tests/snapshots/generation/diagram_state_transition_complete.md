@@ -1121,6 +1121,7 @@ package StateExample {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 2,
         "presentationKey": "p:00c9667ee160fe3993cc9924ecfa72ff3a1c194694ad6a60180cd812df71a436",

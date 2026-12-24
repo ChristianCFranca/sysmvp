@@ -135,6 +135,10 @@ pub struct DiagramElement {
     /// KerML effectiveName for display, including an unnamed redefinition's inherited name.
     /// Authored identification and naming provenance remain owned by the publication.
     pub name: Option<Box<str>>,
+    /// Whether `name` is only effective: the declaration writes no name of its own and takes it
+    /// from the feature it redefines (`attribute :>> surface;`). A usage declaration is then
+    /// shown without a name (`:>> attribute5`, SysML Table 5).
+    pub name_is_implied: bool,
     /// The authored result expression of an anonymous required constraint in a General View.
     pub required_constraint_text: Option<Box<str>>,
     /// A use case's objective, as its `objective` compartment shows it in a General View
@@ -172,6 +176,10 @@ pub struct DiagramElement {
     /// The authored multiplicity of this element's declaration (`joints : Motor[6]`), which its
     /// label shows. `Absent` when no `[...]` was written.
     pub multiplicity: crate::MultiplicityFacts,
+    /// The authored `ValuePart` of a usage (`= 600 [m]`, `default = 5`), operator included, which
+    /// its compartment line shows after the declaration (`usage-cp`, SysML 8.2.3.6). It is the
+    /// authored text, not an evaluated value. `None` when none was written.
+    pub value_part: Option<Box<str>>,
     /// The authored direction (`in` / `out` / `inout`) of a port or of a directed feature such
     /// as a parameter of an action. `None` for an element with no authored direction; a
     /// renderer must not derive a side from this element's name or its owner's when it is
@@ -1674,6 +1682,11 @@ impl PublishedResolution {
                 }
             }
         }
+        // The first value of a declaration is its value (`value_expressions`).
+        let mut value_parts = HashMap::new();
+        for value in self.model.storage.feature_values.iter() {
+            value_parts.entry(value.declaration).or_insert(value);
+        }
         let mut elements = occurrences
             .iter()
             .filter_map(|(occurrence_id, (identity, owner))| {
@@ -1756,6 +1769,10 @@ impl PublishedResolution {
                             | crate::EffectiveName::NonConverged => None,
                         })
                         .or_else(|| entry.name.clone()),
+                    name_is_implied: entry.name.is_none()
+                        && identification.as_ref().is_some_and(|identification| {
+                            matches!(identification.name, crate::EffectiveName::Resolved(_))
+                        }),
                     objective_text: if view_entry.kind() == DiagramViewKind::General
                         && is_use_case(entry.kind)
                     {
@@ -1805,6 +1822,11 @@ impl PublishedResolution {
                     source: entry.location,
                     compartments: Box::default(),
                     multiplicity: self.model.symbol_multiplicity(entry.identity),
+                    value_part: self
+                        .model
+                        .declaration_of(entry.identity)
+                        .and_then(|declaration| value_parts.get(&declaration))
+                        .map(|value| value.value_part()),
                     direction,
                     conjugated,
                     state_subaction: self.model.state_subaction_kind(entry.identity),
@@ -1848,8 +1870,9 @@ impl PublishedResolution {
             .iter()
             .map(|element| (element.semantic_id, element.kind))
             .collect::<BTreeMap<_, _>>();
-        // Each occurrence's projected members, in occurrence order, gathered once rather than by
-        // scanning every occurrence for each owner.
+        // Each occurrence's projected members, gathered once rather than by scanning every
+        // occurrence for each owner, in the order they are declared: a compartment lists its
+        // members as the model text does.
         let mut members_of = HashMap::<&DiagramOccurrenceIdentity, Vec<_>>::new();
         for (child_occurrence, (child, projected_owner)) in &occurrences {
             if let Some(projected_owner) = projected_owner {
@@ -1858,6 +1881,16 @@ impl PublishedResolution {
                     .or_default()
                     .push((child_occurrence, child));
             }
+        }
+        for members in members_of.values_mut() {
+            members.sort_by(|(left_occurrence, left), (right_occurrence, right)| {
+                let location = |child: &SymbolId| all.get(child).map(|entry| &entry.location);
+                match (location(left), location(right)) {
+                    (Some(left), Some(right)) => self.model.location_order(left, right),
+                    (left, right) => right.is_some().cmp(&left.is_some()),
+                }
+                .then_with(|| left_occurrence.cmp(right_occurrence))
+            });
         }
         for owner in &mut elements {
             let mut grouped = BTreeMap::<

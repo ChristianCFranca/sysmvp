@@ -1379,9 +1379,9 @@ package NamedNodes {
           {
             "kind": "actions",
             "members": [
+              4,
               2,
-              3,
-              4
+              3
             ],
             "provenance": "direct"
           },
@@ -1604,7 +1604,8 @@ package NamedNodes {
               "reference": 13
             }
           ]
-        }
+        },
+        "valuePart": ":= 0"
       },
       {
         "compartments": [],

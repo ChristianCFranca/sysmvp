@@ -681,7 +681,27 @@ pub(crate) struct FeatureValueRecord {
     /// the feature to the Expression itself -- an Evaluation, typically of an expression-typed
     /// feature such as `whileTest : BooleanEvaluation` -- not to the scalar its body evaluates to.
     pub(crate) is_expression_body: bool,
+    /// The value expression as it is written ([`SemanticModelBuilder::expression_text`]).
+    pub(crate) expression_text: Box<str>,
     pub(crate) span: Span,
+}
+
+impl FeatureValueRecord {
+    /// The `ValuePart` this value was authored as (`= 600 [m]`, `:= 0`, `default = 5`,
+    /// `default 5`), as a compartment element repeats it (`usage-cp`, SysML 8.2.3.6).
+    pub(crate) fn value_part(&self) -> Box<str> {
+        let operator = match self.kind {
+            FeatureValueKind::Bind => "=",
+            FeatureValueKind::Assign => ":=",
+        };
+        let text = &self.expression_text;
+        match (self.is_default, self.has_operator) {
+            (true, true) => format!("default {operator} {text}"),
+            (true, false) => format!("default {text}"),
+            (false, _) => format!("{operator} {text}"),
+        }
+        .into()
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

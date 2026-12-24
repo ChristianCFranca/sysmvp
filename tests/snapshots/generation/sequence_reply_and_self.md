@@ -1140,9 +1140,9 @@ package Repro {
           {
             "kind": "connections",
             "members": [
-              1,
+              11,
               6,
-              11
+              1
             ],
             "provenance": "direct"
           }

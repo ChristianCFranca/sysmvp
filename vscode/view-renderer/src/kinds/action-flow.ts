@@ -23,7 +23,7 @@
 // Not drawn yet: `perform-actions-swimlanes` (the product carries no allocation lanes), loop and
 // if bodies (`loop-body`, `then-body`) and the payload of a send action (the product carries the
 // payload type and the target only).
-import { drawnEdgeKind, edgeElementNodes, edgeId, keywordLine, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, prefixKeywords, shapeForRole, typeLabels } from "../generic.ts";
+import { compartmentsOf, drawnEdgeKind, edgeElementNodes, edgeId, keywordLine, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, prefixKeywords, shapeForRole, typeLabels } from "../generic.ts";
 import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, MeasureContext, PaintContext, PortPainter, RendererModule, ShapeMetrics, ShapePainter } from "../registry.ts";
 import { run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneEdgeLabel, type SceneNode, type ScenePort, type Side, type TextLine } from "../scene.ts";
@@ -327,13 +327,13 @@ export function buildActionFlow(context: BuildContext): SceneContent {
       };
       controlled.add(draft.id);
     }
-    draft.compartments = node.compartments
-      .map((compartment): SceneCompartment => ({
-        title: compartment.kind,
-        lines: compartment.members
+    draft.compartments = compartmentsOf(context.projection, node)
+      .map(({ kind, members }): SceneCompartment => ({
+        title: kind,
+        lines: members
           // Documentation and comments are annotations, not members drawn in a compartment.
-          .filter((member) => !shown.has(member) && !edgeElements.has(member) && !flowNodes.has(member) && nodes[member].notationRole !== "annotation" && member !== acceptPayload(index))
-          .map((member) => memberLine(nodes[member], compartment.provenance === "inherited", prefixKeywords(context.projection, member))),
+          .filter(({ index: member }) => !shown.has(member) && !edgeElements.has(member) && !flowNodes.has(member) && nodes[member].notationRole !== "annotation" && member !== acceptPayload(index))
+          .map((member) => memberLine(context, member.index, member.inherited)),
       }))
       .filter((compartment) => compartment.lines.length > 0);
     if (isAction) return draft;

@@ -2531,8 +2531,8 @@ package Lamp {
           {
             "kind": "states",
             "members": [
-              24,
               33,
+              24,
               34
             ],
             "provenance": "direct"
@@ -2626,6 +2626,7 @@ package Lamp {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 1,
         "presentationKey": "p:10f1b84f6d9daac2971c3fc64c85ca32eb5708f5134940a1c8cb5bac75d9a3c2",
@@ -2784,6 +2785,7 @@ package Lamp {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 8,
         "presentationKey": "p:b4cba0353b583f4035b0dce33357a250c9e488062e25ff7838f7ffb3020d91a8",
@@ -2942,6 +2944,7 @@ package Lamp {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 15,
         "presentationKey": "p:44dc542e3641fc3cdf3867d363d874fbe721ddb6310154e921a5eb3ec1acc863",
@@ -3079,8 +3082,8 @@ package Lamp {
           {
             "kind": "states",
             "members": [
-              31,
-              32
+              32,
+              31
             ],
             "provenance": "direct"
           }

@@ -1640,8 +1640,8 @@
        "kind": "views",
        "provenance": "direct",
        "members": [
-        2,
-        4
+        4,
+        2
        ]
       },
       {
@@ -1649,8 +1649,8 @@
        "provenance": "direct",
        "members": [
         1,
-        7,
-        29
+        29,
+        7
        ]
       }
      ],
@@ -1836,8 +1836,8 @@
        "kind": "attributes",
        "provenance": "inherited",
        "members": [
-        14,
-        21
+        21,
+        14
        ]
       },
       {
@@ -1852,10 +1852,10 @@
        "kind": "parts",
        "provenance": "inherited",
        "members": [
-        11,
-        15,
+        18,
         16,
-        18
+        15,
+        11
        ]
       }
      ],
@@ -2017,7 +2017,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 21,
@@ -2403,14 +2404,14 @@
        "kind": "members",
        "provenance": "direct",
        "members": [
-        30,
         31,
+        30,
+        63,
         38,
-        56,
         57,
-        60,
+        56,
         61,
-        63
+        60
        ]
       }
      ],
@@ -2644,9 +2645,9 @@
        "kind": "parts",
        "provenance": "inherited",
        "members": [
-        43,
+        46,
         44,
-        46
+        43
        ]
       }
      ],
@@ -2758,7 +2759,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 21,
@@ -3299,17 +3301,17 @@
        "kind": "attributes",
        "provenance": "direct",
        "members": [
-        70,
-        77
+        77,
+        70
        ]
       },
       {
        "kind": "parts",
        "provenance": "direct",
        "members": [
-        64,
+        67,
         65,
-        67
+        64
        ]
       }
      ],
