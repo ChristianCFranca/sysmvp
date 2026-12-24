@@ -195,6 +195,28 @@ its warning, `analysis_constraint_failed`, for the same reason. A claim the valu
 is not reported. Fixture:
 [requirement_satisfaction_claim](../tests/snapshots/conformance/requirement_satisfaction_claim.md).
 
+### A satisfy whose `by` names its own subject
+
+```sysml
+requirement heaterPower { subject heater : Heater; }
+part heater : Heater;
+satisfy heaterPower by heater;          // the subject, not the part
+```
+
+The name after `by` is a feature reference, looked up first in the namespaces around it, from the
+inside out (KerML 1.0 8.2.3.5.2 and 8.2.3.5.4). The satisfy is one of them, and its subject takes
+the name `heater` from the subject it redefines, so `heater` is that subject and not the part
+declared outside. The subject is then bound to itself, while
+`checkSatisfyRequirementUsageBindingConnector` (SysML 2.0 8.3.21.10, p. 363) asks for a binding with
+"some Feature other than the subjectParameter". The OMG pilot 0.64.0 resolves the name the same way
+and reports nothing.
+
+Decision (2026-12-24): an **error**, `satisfy_by_own_subject`. The satisfy names no element, so it
+would disappear from every trace without a word. The message gives the qualified name of the outer
+element when there is one. A satisfy without `by` directly in a package, the same gap, is an error
+too (B1-034). Fixture:
+[satisfy_by_own_subject](../tests/snapshots/conformance/satisfy_by_own_subject.md).
+
 ### `sum` over a feature with a multiplicity
 
 `wheels.m` with `wheels : Wheel[4]` has a value for each wheel: the values of a chain are found "by

@@ -819,7 +819,7 @@
                 "hc": "media/walkthrough/grid-dark.png",
                 "hcLight": "media/walkthrough/grid-light.png"
               },
-              "altText": "Traceability matrix of a kettle, grouped by element type"
+              "altText": "Traceability matrix of a kettle with only #derivation shown, and the elements without one in yellow"
             }
           },
           {

@@ -44,7 +44,7 @@ to open its declaration, and export any view as SVG or PNG for your slides and r
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png" alt="Traceability matrix of a kettle, grouped by element type, with a satisfy the values contradict in red and untraced elements in yellow" width="750" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png" alt="Traceability matrix of a kettle with only #derivation shown: which need each requirement comes from, with the requirement and the need that have no derivation in yellow" width="750" />
 </p>
 
 ## Start in two minutes
