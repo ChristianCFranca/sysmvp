@@ -1517,8 +1517,8 @@ package Repro {
           {
             "kind": "occurrences",
             "members": [
-              12,
-              13
+              13,
+              12
             ],
             "provenance": "direct"
           }
@@ -1602,8 +1602,8 @@ package Repro {
           {
             "kind": "occurrences",
             "members": [
-              16,
-              17
+              17,
+              16
             ],
             "provenance": "direct"
           }

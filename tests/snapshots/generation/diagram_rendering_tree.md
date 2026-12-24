@@ -411,8 +411,8 @@ package Tree {
           {
             "kind": "parts",
             "members": [
-              1,
-              3
+              3,
+              1
             ],
             "provenance": "direct"
           }

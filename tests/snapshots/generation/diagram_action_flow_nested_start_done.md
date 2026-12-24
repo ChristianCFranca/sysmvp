@@ -1204,8 +1204,8 @@ package Nested {
           {
             "kind": "actions",
             "members": [
-              11,
-              12
+              12,
+              11
             ],
             "provenance": "inherited"
           }
@@ -1296,8 +1296,8 @@ package Nested {
           {
             "kind": "actions",
             "members": [
-              8,
-              9
+              9,
+              8
             ],
             "provenance": "inherited"
           }

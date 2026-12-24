@@ -676,8 +676,8 @@ package Shop {
           {
             "kind": "actions",
             "members": [
-              2,
-              3
+              3,
+              2
             ],
             "provenance": "direct"
           }
@@ -742,8 +742,8 @@ package Shop {
           {
             "kind": "actions",
             "members": [
-              5,
-              6
+              6,
+              5
             ],
             "provenance": "direct"
           }

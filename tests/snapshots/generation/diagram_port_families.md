@@ -2971,12 +2971,12 @@ package Families {
           {
             "kind": "parts",
             "members": [
+              23,
               9,
               13,
               18,
-              23,
-              26,
-              27
+              27,
+              26
             ],
             "provenance": "direct"
           },

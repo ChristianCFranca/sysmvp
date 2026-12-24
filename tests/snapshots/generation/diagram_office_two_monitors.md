@@ -1551,9 +1551,9 @@ package Office {
             "kind": "parts",
             "members": [
               4,
-              7,
               9,
-              12
+              12,
+              7
             ],
             "provenance": "direct"
           },
@@ -1646,8 +1646,8 @@ package Office {
           {
             "kind": "ports",
             "members": [
-              5,
-              6
+              6,
+              5
             ],
             "provenance": "inherited"
           }
@@ -1788,8 +1788,8 @@ package Office {
           {
             "kind": "ports",
             "members": [
-              10,
-              11
+              11,
+              10
             ],
             "provenance": "inherited"
           }
@@ -1872,8 +1872,8 @@ package Office {
           {
             "kind": "ports",
             "members": [
-              13,
-              14
+              14,
+              13
             ],
             "provenance": "inherited"
           }

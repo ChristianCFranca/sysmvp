@@ -971,10 +971,10 @@ package RedefinedParts {
           {
             "kind": "parts",
             "members": [
-              1,
               2,
               4,
-              6
+              6,
+              1
             ],
             "provenance": "direct"
           }
@@ -1062,6 +1062,7 @@ package RedefinedParts {
         "metaclass": "PartUsage",
         "multiplicity": null,
         "name": "component",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 2,
         "presentationKey": "p:ea08a3b867dc813b7db4b63b03e3b0dece4422c750e413a21c88895e6e16048a",
@@ -1114,6 +1115,7 @@ package RedefinedParts {
         "metaclass": "PartUsage",
         "multiplicity": null,
         "name": "component",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 4,
         "presentationKey": "p:c4f3eb7c83f418de83be58d15cb0fd465b16a53bc9f61828f30cec876f7e8902",

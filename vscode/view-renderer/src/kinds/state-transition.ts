@@ -19,7 +19,7 @@
 // The product names each vertex's node (`StateVertex.node`) and each transition's origin node
 // (`StateTransition.origin`); this module places by those indexes and never matches by name.
 import type { ProductNode, Projection } from "../input.ts";
-import { draftNode, isPrefixAnnotation, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels } from "../generic.ts";
+import { compartmentsOf, draftNode, isPrefixAnnotation, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels } from "../generic.ts";
 import type { PlacedNode } from "../geometry.ts";
 import type { BuildContext, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
 import { boxPainter, nodeGroup, type BoxStyle } from "../paint/shapes.ts";
@@ -207,12 +207,11 @@ export function stateTransitionContent(context: BuildContext): SceneContent {
     if (subactions.length > 0) {
       compartments.push({ lines: subactions.sort((a, b) => a.order - b.order).map((entry) => entry.line) });
     }
-    for (const compartment of node.compartments) {
-      const lines = compartment.members
-        .filter((member, position, all) => all.indexOf(member) === position)
-        .filter((member) => !listed.has(member) && !drawn.has(member) && !transitionParts.has(member) && !isPrefixAnnotation(nodes[member]))
-        .map((member) => memberLine(nodes[member], compartment.provenance === "inherited", prefixKeywords(context.projection, member)));
-      if (lines.length > 0) compartments.push({ title: compartment.kind, lines });
+    for (const { kind, members } of compartmentsOf(context.projection, node)) {
+      const lines = members
+        .filter(({ index: member }) => !listed.has(member) && !drawn.has(member) && !transitionParts.has(member) && !isPrefixAnnotation(nodes[member]))
+        .map((member) => memberLine(context, member.index, member.inherited));
+      if (lines.length > 0) compartments.push({ title: kind, lines });
     }
     draft.compartments = compartments;
     return decorate(draft, index);

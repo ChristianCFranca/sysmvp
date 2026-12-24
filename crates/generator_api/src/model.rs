@@ -1571,6 +1571,8 @@ impl GeneratorModelView {
                     .transpose()?,
                 source: source_reference(&element.source, self.model.document_identity(element.source.document).unwrap_or_default()),
                 multiplicity: diagram_multiplicity(element.multiplicity),
+                name_is_implied: element.name_is_implied,
+                value_part: element.value_part.as_deref().map(str::to_owned),
                 compartments: element.compartments.iter().map(|compartment| {
                     Ok(DiagramCompartment {
                         kind: match compartment.kind {

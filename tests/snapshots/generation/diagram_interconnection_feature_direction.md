@@ -1122,8 +1122,8 @@ package Feed {
           {
             "kind": "parts",
             "members": [
-              2,
-              5
+              5,
+              2
             ],
             "provenance": "direct"
           },
@@ -1260,9 +1260,9 @@ package Feed {
           {
             "kind": "ports",
             "members": [
-              6,
               7,
-              8
+              8,
+              6
             ],
             "provenance": "inherited"
           }

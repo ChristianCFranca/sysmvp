@@ -1459,8 +1459,8 @@ package NestedOwners {
           {
             "kind": "parts",
             "members": [
-              2,
-              8
+              8,
+              2
             ],
             "provenance": "direct"
           },

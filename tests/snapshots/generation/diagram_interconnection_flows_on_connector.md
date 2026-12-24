@@ -1171,8 +1171,8 @@ package Dispatch {
           {
             "kind": "parts",
             "members": [
-              4,
-              6
+              6,
+              4
             ],
             "provenance": "direct"
           },

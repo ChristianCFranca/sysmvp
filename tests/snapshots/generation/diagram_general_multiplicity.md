@@ -1708,12 +1708,12 @@ package Product {
           {
             "kind": "parts",
             "members": [
-              1,
-              2,
               3,
-              4,
               5,
-              6
+              6,
+              4,
+              2,
+              1
             ],
             "provenance": "inherited"
           }
@@ -1908,7 +1908,8 @@ package Product {
               "reference": 13
             }
           ]
-        }
+        },
+        "valuePart": "= 3"
       }
     ],
     "relationships": [

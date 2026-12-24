@@ -1807,8 +1807,8 @@ package Repro {
           {
             "kind": "connections",
             "members": [
-              2,
-              7
+              7,
+              2
             ],
             "provenance": "direct"
           }

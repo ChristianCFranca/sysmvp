@@ -936,8 +936,8 @@ require_no_diagnostics=true
           {
             "kind": "actors",
             "members": [
-              3,
-              4
+              4,
+              3
             ],
             "provenance": "direct"
           },

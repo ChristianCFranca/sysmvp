@@ -747,9 +747,9 @@ part def Trailer;
           {
             "kind": "members",
             "members": [
-              3,
+              8,
               7,
-              8
+              3
             ],
             "provenance": "direct"
           }

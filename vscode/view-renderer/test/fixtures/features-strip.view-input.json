@@ -1,0 +1,2220 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ScalarValues.kerml",
+    "sourceDomain": "standard-library"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ISQBase.sysml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     9,
+     13,
+     9,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     10,
+     13,
+     10,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     13,
+     11,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     17,
+     15,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     25,
+     15,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     18,
+     23,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     26,
+     23,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     13,
+     27,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     22,
+     27,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     29,
+     15,
+     29,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     13,
+     31,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     27,
+     31,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     18,
+     32,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     25,
+     32,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     8,
+     33,
+     51
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     22,
+     33,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     8,
+     35,
+     16
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     22,
+     34,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     36,
+     18,
+     36,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     36,
+     34,
+     36,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     8,
+     37,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     22,
+     37,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     8,
+     38,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     22,
+     38,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     39,
+     18,
+     39,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     39,
+     26,
+     39,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     18,
+     40,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     33,
+     40,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     13,
+     41,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     23,
+     41,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     8,
+     42,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     15,
+     42,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     29,
+     42,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     43,
+     15,
+     43,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     16,
+     47,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     25,
+     47,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     49,
+     8,
+     49,
+     55
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     51,
+     16,
+     51,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     51,
+     27,
+     51,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     52,
+     8,
+     52,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     52,
+     22,
+     52,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     61,
+     9,
+     61,
+     14
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::GrassStrip"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::GrassStrip::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::GrassStrip::backup"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::GrassStrip::mass"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::GrassStrip::mow"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::GrassStrip::strip"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::GrassStrip::usableLength"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::GrassStrip::zone"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::LitRunway"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::LitRunway::minimum"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::LitRunway::runway"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::Power"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::PowerPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::PowerPort::power"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::Runway"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::Runway::designator"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::Runway::inspect"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::Runway::isLit"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::Runway::length"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::Runway::radio"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::Runway::supply"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::Runway::surface"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::Runway::wear"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::Runway::width"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::SurfaceKind::asphalt"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::SurfaceKind::concrete"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::SurfaceKind::grass"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::litStrip"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::litStrip::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Airfield::strip"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ScalarValues::String"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "ISQBase::LengthValue"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "ISQBase::mass"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 14,
+    "ownerQualifiedName": "Airfield::GrassStrip",
+    "metaclass": "AttributeUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 16,
+    "ownerQualifiedName": "Airfield::GrassStrip",
+    "metaclass": "AttributeUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 20,
+    "ownerQualifiedName": "Airfield::GrassStrip",
+    "metaclass": "AttributeUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 22,
+    "ownerQualifiedName": "Airfield::GrassStrip",
+    "metaclass": "AttributeUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 30,
+    "ownerQualifiedName": "Airfield::GrassStrip",
+    "metaclass": "PortUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 36,
+    "ownerQualifiedName": "Airfield::LitRunway",
+    "metaclass": "ConstraintUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 39,
+    "ownerQualifiedName": "Airfield::litStrip",
+    "metaclass": "AttributeUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "specializes",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "redefinition",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "redefinition",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "redefinition",
+    "ordinal": 38
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "redefinition",
+    "ordinal": 41
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "redefinition",
+    "ordinal": 44
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "typing",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 56
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "subsetting",
+    "ordinal": 64
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "redefinition",
+    "ordinal": 70
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "typing",
+    "ordinal": 73
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 67
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "typing",
+    "ordinal": 81
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "typing",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "typing",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "typing",
+    "ordinal": 61
+   },
+   {
+    "kind": "relationship",
+    "source": 20,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 20,
+    "relationshipKind": "typing",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 23,
+    "relationshipKind": "typing",
+    "ordinal": 53
+   },
+   {
+    "kind": "relationship",
+    "source": 24,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 25,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 26,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 27,
+    "relationshipKind": "containment",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 27,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 23
+   },
+   {
+    "kind": "relationship",
+    "source": 27,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 27,
+    "relationshipKind": "typing",
+    "ordinal": 76
+   },
+   {
+    "kind": "relationship",
+    "source": 28,
+    "relationshipKind": "redefinition",
+    "ordinal": 78
+   }
+  ],
+  "selectedView": {
+   "reference": 29,
+   "kind": "general-view",
+   "name": "strip",
+   "source": 41
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    4
+   ],
+   "nodes": [
+    {
+     "reference": 27,
+     "presentationKey": "p:46921ede640f4475370ce01f054b361f17eb689928e2dde45c29be5270e3caa2",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "litStrip",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 8,
+        "label": "LitRunway"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 37,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "inherited",
+       "members": [
+        3
+       ]
+      },
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      },
+      {
+       "kind": "constraints",
+       "provenance": "inherited",
+       "members": [
+        2
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 39,
+     "presentationKey": "p:1e3a17bc16253f156796c8dda4d38d2b363b450b668419f35f1cbe2bcbe9bf47",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "minimum",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 39,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": "= 500 [m]"
+    },
+    {
+     "reference": 38,
+     "presentationKey": "p:f4097166c2b579c0aebeb91ca08b1ce83c28f7a3723c00d1a1764bbcac19d5b3",
+     "metaclass": "ConstraintUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 36,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "requiredConstraintText": "runway.length >= minimum",
+     "requirementConstraintKind": "requirement"
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:7510812e0913b5afc2b58197d0f8bee0ffd7028849fa3d9a89a44238e6ccfc43",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "runway",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 14,
+        "label": "Runway"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 34,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 0,
+     "presentationKey": "p:5d9c6f5c3bd52acef8bf27e97a6e366af21a3396413b3b622947a01490b446b5",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "GrassStrip",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 10,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        22,
+        10,
+        17,
+        23,
+        18,
+        19,
+        21,
+        20
+       ]
+      },
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        27
+       ]
+      },
+      {
+       "kind": "ports",
+       "provenance": "direct",
+       "members": [
+        7,
+        5
+       ]
+      },
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        24
+       ]
+      },
+      {
+       "kind": "actions",
+       "provenance": "direct",
+       "members": [
+        9
+       ]
+      },
+      {
+       "kind": "actions",
+       "provenance": "inherited",
+       "members": [
+        26
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 37,
+     "presentationKey": "p:195a816a10be115c8f22fd4b93fbae903d6186fb8dff8308b55c6229dc930bbd",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "radio",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 12,
+        "label": "PowerPort"
+       }
+      ]
+     },
+     "owner": 4,
+     "source": 30,
+     "compartments": [
+      {
+       "kind": "items",
+       "provenance": "inherited",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out",
+     "nameIsImplied": true
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:1a8481098219cb9c5b48d4bad6d552418473a8093a5b495d09c7217b541afd07",
+     "metaclass": "ItemUsage",
+     "notationRole": "usage",
+     "name": "power",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 11,
+        "label": "Power"
+       }
+      ]
+     },
+     "owner": 5,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "out",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:0025c8f16af50947183fc53021a27f56ca66d5b7a171f0aec20a53f7fb429950",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "backup",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 12,
+        "label": "PowerPort"
+       }
+      ]
+     },
+     "owner": 4,
+     "source": 28,
+     "compartments": [
+      {
+       "kind": "items",
+       "provenance": "inherited",
+       "members": [
+        8
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": true,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:eaf345a9471171bb340da7aac1bdea9ff4670c8b0a14e130f3c1fd71b1cd6841",
+     "metaclass": "ItemUsage",
+     "notationRole": "usage",
+     "name": "power",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 11,
+        "label": "Power"
+       }
+      ]
+     },
+     "owner": 7,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "out",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:487e7343ead98627674adf0d5e393517053df6447aee94281f87e960a0765cf1",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "mow",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 33,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 33,
+     "presentationKey": "p:6e1110356b9905f36f9233032a3ef2415def4470647c5a61dff702a5fd453da6",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "surface",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 14,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        13,
+        15,
+        11
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": "= SurfaceKind::grass"
+    },
+    {
+     "reference": 26,
+     "presentationKey": "p:d1da9b34f18b1c305829efc00844e0a086e6c4420c84a1b42615bd89050ab180",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "grass",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 10,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        12
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 26,
+     "presentationKey": "p:1eff771e81a8efbd0c0df53e763b60bf7ad90a59632df5a3679da3ba9f04423d",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "grass",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 11,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 24,
+     "presentationKey": "p:4a6ce046031b61d419f4f2bae1a76c09917688aad2c90db9afccc90e141c43a5",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "asphalt",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 10,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        14
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 24,
+     "presentationKey": "p:e8634564ef104eded4dcd73573d77075ef5b9caca95e9495656b0797f53743de",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "asphalt",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 13,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 25,
+     "presentationKey": "p:ff49f4937a6d3cce66ab88755491558c389335c16f968e56ea415fc4a8420ee0",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "concrete",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 10,
+     "source": 1,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        16
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 25,
+     "presentationKey": "p:885aed105a1093d4404346cfc595b84efdcb59af1b7bdd4fdad2c6b4dd9937d0",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "concrete",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 15,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 34,
+     "presentationKey": "p:747c1312b051cb2343ca6a36d320fd5c34e9adb8853717a711de0e0f1f2502b7",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "length",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": "= 600 [m]"
+    },
+    {
+     "reference": 35,
+     "presentationKey": "p:9c3876873a4a853e5b2e923e2cb4bbd4f934f366b93fe62082238e46034823bd",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "isLit",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 20,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": "default false"
+    },
+    {
+     "reference": 36,
+     "presentationKey": "p:9ea6d9cd46ffdc3003f32e822f9087009c38c231bf7dc08df51b2b34dbc55f50",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "wear",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 22,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": ":= 0.0"
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:2e3c96b9e017ae770fc8ecb6b5f39b92c97191b93d91104adfe054e9172492d6",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "usableLength",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 31,
+        "label": "LengthValue"
+       }
+      ]
+     },
+     "owner": 4,
+     "source": 26,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "valuePart": "= if isLit ? length - 60 [m] else length - 120 [m] - 2 * width"
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:57af8f740e4ae7a650f4ae94c6d34bb3676b219c43cfffea60114cb8be4670c9",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "mass",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 24,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "valuePart": "default = 12000 [kg]"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:3a548d105ffde21162af47844660ecf83a8acad670b3866743ddfe3e7e783c1f",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "zone",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 30,
+        "label": "String"
+       }
+      ]
+     },
+     "owner": 4,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:0016e17a9146d393a7d432085066577e3ebcad3a4d54aa7ae58980d782c8ba41",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "strip",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 18,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "valuePart": "= \"09  27\""
+    },
+    {
+     "reference": 20,
+     "presentationKey": "p:92fec2bbd00dd750da7bc87739f9638e78338fd17785017603a65901395f3619",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "supply",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 12,
+        "label": "PowerPort"
+       }
+      ]
+     },
+     "owner": 4,
+     "source": 7,
+     "compartments": [
+      {
+       "kind": "items",
+       "provenance": "inherited",
+       "members": [
+        25
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:cdfdfa12f71692bac885ee6e9e05c6999abec189bf2f2960b65fa07ff882a7ac",
+     "metaclass": "ItemUsage",
+     "notationRole": "usage",
+     "name": "power",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 11,
+        "label": "Power"
+       }
+      ]
+     },
+     "owner": 24,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "out",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:6fed2c929f350cdea1e25438e66e9755363c5b4b7f801116624495b00785308d",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "inspect",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 23,
+     "presentationKey": "p:7acfe5426b42e5ab9cccedbe64086d21bc07fe348d262299fa5da2b39a334ad1",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "width",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 31,
+        "label": "LengthValue"
+       }
+      ]
+     },
+     "owner": 4,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 54,
+     "source": 4,
+     "kind": "specializes",
+     "target": {
+      "status": "resolved",
+      "reference": 14
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 64,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 12
+     },
+     "provenance": "authored",
+     "navigation": 31
+    },
+    {
+     "reference": 59,
+     "source": 5,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 19
+     },
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 72,
+     "source": 6,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 11
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 76,
+     "source": 24,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 12
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 73,
+     "source": 25,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 11
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 60,
+     "source": 10,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 21
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 61,
+     "source": 17,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 18
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 62,
+     "source": 18,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 17
+     },
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 63,
+     "source": 19,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 22
+     },
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 77,
+     "source": 27,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 66,
+     "source": 7,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 12
+     },
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 74,
+     "source": 8,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 11
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 67,
+     "source": 21,
+     "kind": "subsetting",
+     "target": {
+      "status": "resolved",
+      "reference": 32
+     },
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 70,
+     "source": 22,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 30
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 68,
+     "source": 23,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 69,
+     "source": 20,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 84,
+     "source": 0,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 8
+     },
+     "provenance": "authored",
+     "navigation": 38
+    },
+    {
+     "reference": 85,
+     "source": 1,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 9
+     },
+     "provenance": "authored",
+     "navigation": 40
+    },
+    {
+     "reference": 71,
+     "source": 3,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 14
+     },
+     "provenance": "authored",
+     "navigation": 35
+    }
+   ],
+   "edges": [
+    {
+     "reference": 42,
+     "source": 4,
+     "target": 5,
+     "origin": 5,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 30
+    },
+    {
+     "reference": 55,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 3
+    },
+    {
+     "reference": 43,
+     "source": 4,
+     "target": 24,
+     "origin": 24,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 7
+    },
+    {
+     "reference": 75,
+     "source": 24,
+     "target": 25,
+     "origin": 25,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 3
+    },
+    {
+     "reference": 44,
+     "source": 4,
+     "target": 10,
+     "origin": 10,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 56,
+     "source": 10,
+     "target": 11,
+     "origin": 11,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 80,
+     "source": 11,
+     "target": 12,
+     "origin": 12,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 57,
+     "source": 10,
+     "target": 13,
+     "origin": 13,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 78,
+     "source": 13,
+     "target": 14,
+     "origin": 14,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 58,
+     "source": 10,
+     "target": 15,
+     "origin": 15,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 1
+    },
+    {
+     "reference": 79,
+     "source": 15,
+     "target": 16,
+     "origin": 16,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 1
+    },
+    {
+     "reference": 45,
+     "source": 4,
+     "target": 17,
+     "origin": 17,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 46,
+     "source": 4,
+     "target": 18,
+     "origin": 18,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 47,
+     "source": 4,
+     "target": 19,
+     "origin": 19,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 40,
+     "source": 4,
+     "target": 26,
+     "origin": 26,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 9
+    },
+    {
+     "reference": 41,
+     "source": 4,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 33
+    },
+    {
+     "reference": 48,
+     "source": 4,
+     "target": 27,
+     "origin": 27,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 5
+    },
+    {
+     "reference": 49,
+     "source": 4,
+     "target": 7,
+     "origin": 7,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 65,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 3
+    },
+    {
+     "reference": 50,
+     "source": 4,
+     "target": 21,
+     "origin": 21,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 51,
+     "source": 4,
+     "target": 22,
+     "origin": 22,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 52,
+     "source": 4,
+     "target": 23,
+     "origin": 23,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 53,
+     "source": 4,
+     "target": 20,
+     "origin": 20,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 82,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 39
+    },
+    {
+     "reference": 83,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 34
+    },
+    {
+     "reference": 81,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 36
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     4
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "strip",
+   "shortName": null,
+   "qualifiedName": "Airfield::strip",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+    "range": [
+     61,
+     9,
+     61,
+     14
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "GrassStrip",
+      "shortName": null,
+      "qualifiedName": "Airfield::GrassStrip",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+       "range": [
+        31,
+        13,
+        31,
+        23
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "litStrip",
+      "shortName": null,
+      "qualifiedName": "Airfield::litStrip",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+       "range": [
+        51,
+        16,
+        51,
+        24
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 2,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 2
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

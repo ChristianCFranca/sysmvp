@@ -18690,8 +18690,8 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           {
             "kind": "parts",
             "members": [
-              55,
               66,
+              55,
               72,
               87,
               95,
@@ -18702,15 +18702,15 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           {
             "kind": "connections",
             "members": [
+              20,
+              30,
+              40,
+              35,
               10,
               15,
-              20,
-              25,
-              30,
-              35,
-              40,
+              50,
               45,
-              50
+              25
             ],
             "provenance": "direct"
           },
@@ -19995,26 +19995,26 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           {
             "kind": "attributes",
             "members": [
-              64,
-              65
+              65,
+              64
             ],
             "provenance": "inherited"
           },
           {
             "kind": "ports",
             "members": [
-              60,
-              61,
+              63,
               62,
-              63
+              61,
+              60
             ],
             "provenance": "inherited"
           },
           {
             "kind": "occurrences",
             "members": [
-              56,
               57,
+              56,
               58,
               59
             ],
@@ -20204,6 +20204,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "metaclass": "AttributeUsage",
         "multiplicity": null,
         "name": "serviceName",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 55,
         "presentationKey": "p:a7b9752467ded139e80323175a0ebc0837b5aa0b56bf6ba5dc0a16023c6c0bb8",
@@ -20213,7 +20214,8 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= \"edge-gateway\""
       },
       {
         "compartments": [],
@@ -20252,8 +20254,8 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           {
             "kind": "ports",
             "members": [
-              69,
-              70
+              70,
+              69
             ],
             "provenance": "inherited"
           },
@@ -20373,6 +20375,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "metaclass": "AttributeUsage",
         "multiplicity": null,
         "name": "moduleName",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 66,
         "presentationKey": "p:8f67a1bb8cc7d86521f4b4bf4a07fcae3bb6880c9ee37802d2796074a69bc371",
@@ -20382,7 +20385,8 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= \"web-storefront\""
       },
       {
         "compartments": [
@@ -20397,24 +20401,24 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           {
             "kind": "ports",
             "members": [
+              85,
               81,
-              82,
               83,
               84,
-              85
+              82
             ],
             "provenance": "inherited"
           },
           {
             "kind": "occurrences",
             "members": [
-              73,
-              74,
-              75,
               76,
+              75,
+              79,
+              74,
               77,
               78,
-              79
+              73
             ],
             "provenance": "direct"
           }
@@ -20703,6 +20707,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "metaclass": "AttributeUsage",
         "multiplicity": null,
         "name": "serviceName",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 72,
         "presentationKey": "p:230ddff8424de9dfc0e69f12c4cb4720dc9e34ee78899c666af03dc0686c5e93",
@@ -20712,7 +20717,8 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= \"checkout-service\""
       },
       {
         "compartments": [
@@ -20727,17 +20733,17 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           {
             "kind": "ports",
             "members": [
-              91,
+              93,
               92,
-              93
+              91
             ],
             "provenance": "inherited"
           },
           {
             "kind": "occurrences",
             "members": [
-              88,
-              89
+              89,
+              88
             ],
             "provenance": "direct"
           }
@@ -20893,6 +20899,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "metaclass": "AttributeUsage",
         "multiplicity": null,
         "name": "serviceName",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 87,
         "presentationKey": "p:c8d9785eae7d11d7f894a07a63f31b41eb1a98d003e335411039e1d63feea492",
@@ -20902,7 +20909,8 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= \"payments-service\""
       },
       {
         "compartments": [
@@ -20917,18 +20925,18 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           {
             "kind": "ports",
             "members": [
-              99,
+              102,
               100,
-              101,
-              102
+              99,
+              101
             ],
             "provenance": "inherited"
           },
           {
             "kind": "occurrences",
             "members": [
-              96,
-              97
+              97,
+              96
             ],
             "provenance": "direct"
           }
@@ -21103,6 +21111,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "metaclass": "AttributeUsage",
         "multiplicity": null,
         "name": "serviceName",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 95,
         "presentationKey": "p:2b4052086edaab824e10e382f6d63701e6ee887cfa214ed705188cdbb20444db",
@@ -21112,7 +21121,8 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= \"inventory-service\""
       },
       {
         "compartments": [
@@ -21128,8 +21138,8 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           {
             "kind": "ports",
             "members": [
-              106,
-              107
+              107,
+              106
             ],
             "provenance": "inherited"
           },
@@ -21229,6 +21239,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "metaclass": "AttributeUsage",
         "multiplicity": null,
         "name": "channelName",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 104,
         "presentationKey": "p:bfd236f73835d3b9eed0abdb364d682b94f0fe658456a75007c19f28028ee9c3",
@@ -21238,7 +21249,8 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= \"commerce.orders.events.v1\""
       },
       {
         "compartments": [],
@@ -21248,6 +21260,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "metaclass": "AttributeUsage",
         "multiplicity": null,
         "name": "retention",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 104,
         "presentationKey": "p:3067de350cf399467f70545ca83755d5a27e88d7a8ccf42ea5330a098172c9c9",
@@ -21257,7 +21270,8 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= \"7d\""
       },
       {
         "compartments": [],
@@ -21267,6 +21281,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "metaclass": "AttributeUsage",
         "multiplicity": null,
         "name": "partitions",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 104,
         "presentationKey": "p:2ce78c36627825411e0b054c9bb6012bd2385f0bb00a561a944ffc1ba64c0a56",
@@ -21276,7 +21291,8 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         "successionGuard": null,
         "typing": {
           "status": "absent"
-        }
+        },
+        "valuePart": "= \"8\""
       }
     ],
     "relationships": [

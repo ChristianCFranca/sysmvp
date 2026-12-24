@@ -2670,8 +2670,8 @@ package Door {
           {
             "kind": "attributes",
             "members": [
-              29,
-              30
+              30,
+              29
             ],
             "provenance": "direct"
           },
@@ -2685,10 +2685,10 @@ package Door {
           {
             "kind": "states",
             "members": [
-              25,
               26,
+              28,
               27,
-              28
+              25
             ],
             "provenance": "direct"
           }
@@ -2781,6 +2781,7 @@ package Door {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 1,
         "presentationKey": "p:f9b6822868315310b9020745a3744da47f8ea60ec25ce15e0fc94e59f08f4f52",
@@ -2939,6 +2940,7 @@ package Door {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 8,
         "presentationKey": "p:1fab1056279d0b9256f213ce56f932e29803b50fb91a72c119a52f5de81c39a3",
@@ -3098,6 +3100,7 @@ package Door {
         "metaclass": "AcceptActionUsage",
         "multiplicity": null,
         "name": "accepter",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 15,
         "presentationKey": "p:fe7349e27e5982041a2802a87de24cecea5f4ac60c3cfb82dbfb89c80749a781",

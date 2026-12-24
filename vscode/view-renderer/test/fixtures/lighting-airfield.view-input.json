@@ -1166,12 +1166,12 @@
        "kind": "parts",
        "provenance": "direct",
        "members": [
-        4,
         6,
-        11,
-        13,
         14,
-        16
+        16,
+        11,
+        4,
+        13
        ]
       },
       {
@@ -1179,16 +1179,16 @@
        "provenance": "direct",
        "members": [
         1,
-        2,
-        3
+        3,
+        2
        ]
       },
       {
        "kind": "interfaces",
        "provenance": "direct",
        "members": [
-        18,
-        22
+        22,
+        18
        ]
       }
      ],
@@ -1343,9 +1343,9 @@
        "kind": "ports",
        "provenance": "inherited",
        "members": [
+        10,
         8,
-        9,
-        10
+        9
        ]
       }
      ],
@@ -1683,8 +1683,8 @@
        "kind": "ports",
        "provenance": "inherited",
        "members": [
-        20,
-        21
+        21,
+        20
        ]
       },
       {
@@ -1793,8 +1793,8 @@
        "kind": "ports",
        "provenance": "direct",
        "members": [
-        24,
-        25
+        25,
+        24
        ]
       },
       {

@@ -16,7 +16,7 @@
 // Every fact comes from the product: `shortName`, `documentation`, `requirementConstraintKind`,
 // `requiredConstraintText` / `assumedConstraintText`, `prefixKeyword` and the `frames`
 // compartment. Nothing here reads a name to decide what an element is.
-import { childrenOf, edgeElementNodes, keywordLine, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels } from "../generic.ts";
+import { childrenOf, compartmentsOf, edgeElementNodes, keywordLine, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels } from "../generic.ts";
 
 export { keywordLine, prefixKeywords };
 import type { ProductNode, Projection } from "../input.ts";
@@ -65,16 +65,18 @@ export function documentationLines(texts: readonly string[]): TextLine[] {
 }
 
 /** A constraint member: its expression when anonymous, else `name : Type`. */
-function constraintLine(node: ProductNode, inherited: boolean): TextLine {
+function constraintLine(context: BuildContext, index: number, inherited: boolean): TextLine {
+  const node = context.projection.nodes[index];
   const expression = node.name ? undefined : (node.requiredConstraintText ?? node.assumedConstraintText);
-  if (!expression) return memberLine(node, inherited);
+  if (!expression) return memberLine(context, index, inherited);
   return [...(inherited ? [run("^", "memberType")] : []), run(expression, "constraintText")];
 }
 
 /** A metadata compartment line names the metadata definition (Table 26). */
-function metadataLine(node: ProductNode, inherited: boolean): TextLine {
+function metadataLine(context: BuildContext, index: number, inherited: boolean): TextLine {
+  const node = context.projection.nodes[index];
   const types = typeLabels(node);
-  if (node.name || types.length === 0) return memberLine(node, inherited);
+  if (node.name || types.length === 0) return memberLine(context, index, inherited);
   return [...(inherited ? [run("^", "memberType")] : []), run(types.join(", "), "member")];
 }
 
@@ -107,16 +109,15 @@ export function requirementCompartments(draft: SceneNode, node: ProductNode, con
   };
   const docs = documentationLines(node.documentation ?? []);
   if (docs.length > 0) byTitle.set("doc", docs);
-  for (const compartment of node.compartments) {
-    const inherited = compartment.provenance === "inherited";
-    for (const index of compartment.members) {
+  for (const { kind, members } of compartmentsOf(context.projection, node)) {
+    for (const { index, inherited } of members) {
       if (shown.has(index)) continue;
       const member = nodes[index];
       // The doc compartment shows the documentation; the keyword line shows prefix metadata.
       if (member.metaclass === "Documentation" || member.prefixKeyword !== undefined) continue;
-      if (compartment.kind === "constraints") add(constraintTitle(member), constraintLine(member, inherited));
-      else if (compartment.kind === "metadata") add("metadata", metadataLine(member, inherited));
-      else add(compartment.kind, memberLine(member, inherited, prefixKeywords(context.projection, index)));
+      if (kind === "constraints") add(constraintTitle(member), constraintLine(context, index, inherited));
+      else if (kind === "metadata") add("metadata", metadataLine(context, index, inherited));
+      else add(kind, memberLine(context, index, inherited));
     }
   }
   const middle = [...byTitle.keys()].filter((title) => !LEADING.includes(title) && !TRAILING.includes(title));

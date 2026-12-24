@@ -2052,7 +2052,9 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": "= kettle.boilTime"
     },
     {
      "reference": 52,
@@ -2071,7 +2073,9 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": "= 240 [s]"
     },
     {
      "reference": 41,
@@ -2426,8 +2430,8 @@
        "kind": "attributes",
        "provenance": "direct",
        "members": [
-        35,
-        36
+        36,
+        35
        ]
       },
       {
@@ -2673,9 +2677,9 @@
        "kind": "attributes",
        "provenance": "inherited",
        "members": [
-        42,
         47,
-        48
+        48,
+        42
        ]
       }
      ],

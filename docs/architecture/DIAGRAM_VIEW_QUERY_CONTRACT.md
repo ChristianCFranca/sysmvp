@@ -33,7 +33,13 @@ Projected element `name` is the publication's canonical effective name (SysML 7.
 unnamed redefinition displays the name it inherits from its first redefined feature. This does
 not replace the syntax-owned authored identification or its naming provenance. An absent or
 unresolved effective name stays absent; consumers do not reconstruct it from qualified names,
-redefinition edges, source text, or product-local layout keys.
+redefinition edges, source text, or product-local layout keys. `nameIsImplied` is `true` on a
+declaration that writes no name of its own, so a compartment can show it as it was declared
+(`:>> attribute5`, SysML Table 5).
+`valuePart` is the authored value of a usage with its operator (`= 600 [m]`, `:= 0`,
+`default = 5`), on one line and without notes: the `ValuePart` of a compartment element
+(`usage-cp`, 8.2.3.6). It is authored text, never an evaluated value.
+A compartment lists its members in the order they are declared.
 For an anonymous required constraint in a General View, the optional `requiredConstraintText`
 field carries the authored result expression used for `«require constraint»` notation.
 

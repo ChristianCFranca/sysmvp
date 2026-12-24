@@ -33,7 +33,7 @@ describe("the general view", () => {
     // Decomposed usages leave the owner's compartments; attributes stay as lines.
     const titles = vehicle.compartments.map((compartment) => compartment.title);
     expect(titles).toEqual(["attributes"]);
-    expect(vehicle.compartments[0].lines.map(text)).toEqual(["gear : Gear", "mass : Mass"]);
+    expect(vehicle.compartments[0].lines.map(text)).toEqual(["mass : Mass", "gear : Gear"]);
   });
 
   it("draws each type relationship of 8.2.3.6 with its own glyph, between drawn nodes only", () => {
@@ -50,7 +50,7 @@ describe("the general view", () => {
   it("writes subsetting and redefinition in the feature line when an end is not drawn", () => {
     const { byName } = sceneOf("general-structure");
     const car = byName("Car");
-    expect(car.compartments.flatMap((compartment) => compartment.lines).map(text)).toEqual(["mass :>> mass"]);
+    expect(car.compartments.flatMap((compartment) => compartment.lines).map(text)).toEqual([":>> mass"]);
     expect(text(byName("frontWheels").header[1])).toBe("frontWheels [2] :> wheels");
   });
 
@@ -61,6 +61,46 @@ describe("the general view", () => {
     // frontWheels subsets a feature that is not drawn: its inherited members are listed with ^.
     const inherited = byName("frontWheels").compartments.flatMap((compartment) => compartment.lines).map(text);
     expect(inherited).toEqual(["^diameter : Real", "^hub : Hub"]);
+  });
+
+  it("writes a feature line as it was declared: name, relationships and value, in the order of the text", () => {
+    const { byName } = sceneOf("features-airfield");
+    const [attributes] = byName("GrassStrip").compartments;
+    expect(attributes.lines.map(text)).toEqual([
+      "zone : String",
+      ":>> surface = SurfaceKind::grass",
+      ":>> length = 600 [m]",
+      'strip :>> designator = "09  27"',
+      ":>> isLit default false",
+      ":>> wear := 0.0",
+      "mass :> ISQBase::mass default = 12000 [kg]",
+      "usableLength : LengthValue = if isLit ? length - 60 [m] else length - 120…",
+    ]);
+    expect(byName("Runway").compartments[0].lines.map(text)).toEqual([
+      "designator : String",
+      "length : LengthValue",
+      "width : LengthValue",
+      "surface : SurfaceKind",
+      "isLit : Boolean",
+      "wear : Real",
+    ]);
+  });
+
+  it("lists inherited features first in the one compartment of their kind when the general type is not drawn", () => {
+    const { byName } = sceneOf("features-strip");
+    const strip = byName("GrassStrip");
+    expect(text(strip.header[1])).toBe("GrassStrip :> Runway");
+    expect(strip.compartments.map((compartment) => compartment.title)).toEqual(["attributes", "ports", "actions"]);
+    const [attributes, ports, actions] = strip.compartments.map((compartment) => compartment.lines.map(text));
+    expect(attributes.slice(0, 3)).toEqual(["^width : LengthValue", "zone : String", ":>> surface = SurfaceKind::grass"]);
+    expect(ports).toEqual(["^supply : PowerPort", "backup : ~PowerPort", ":>> radio : PowerPort"]);
+    expect(actions).toEqual(["^inspect", "mow"]);
+  });
+
+  it("leaves the implicit conjugate of a port definition out of its compartments", () => {
+    const { byName, nodes } = sceneOf("features-airfield");
+    expect(nodes.some((node) => node.name === "~PowerPort")).toBe(true);
+    expect(byName("PowerPort").compartments.map((compartment) => compartment.title)).toEqual(["items"]);
   });
 
   it("titles enumeration literals `enums` and leaves annotations out of compartments", () => {

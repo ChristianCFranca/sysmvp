@@ -1771,17 +1771,17 @@ package Airfield {
           {
             "kind": "parts",
             "members": [
+              5,
               1,
-              3,
-              5
+              3
             ],
             "provenance": "direct"
           },
           {
             "kind": "interfaces",
             "members": [
-              7,
-              11
+              11,
+              7
             ],
             "provenance": "direct"
           }
@@ -1982,8 +1982,8 @@ package Airfield {
           {
             "kind": "ports",
             "members": [
-              9,
-              10
+              10,
+              9
             ],
             "provenance": "inherited"
           },
@@ -2092,8 +2092,8 @@ package Airfield {
           {
             "kind": "ports",
             "members": [
-              13,
-              14
+              14,
+              13
             ],
             "provenance": "direct"
           },

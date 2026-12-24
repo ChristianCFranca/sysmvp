@@ -90,6 +90,23 @@ types, specialization / subsetting / redefinition, inherited features, relations
 source location. Use **Resume following cursor** in the inspector to go back to live editor
 selection.
 
+## Reading a compartment
+
+A compartment lists members in the order of the model text, each written as it was declared:
+
+| Line | Meaning |
+| --- | --- |
+| `length : LengthValue` | A feature and its type. |
+| `:>> length = 600 [m]` | A redefinition without a name of its own, with its value. |
+| `strip :>> designator` | A redefinition that gives the feature a new name. |
+| `^width : LengthValue` | An inherited feature. Inherited features come first, and only when the general type is not in the view. |
+
+A `port def` does not list the conjugate (`~FuelPort`) that it declares implicitly; `~` appears where a
+port uses it, as in `inlet : ~FuelPort`.
+
+A long value is cut with `…`; click the element to read it in the text. When a type or feature that
+an element specializes is not in the view, the element's name line says it: `GrassStrip :> Runway`.
+
 ## View kinds
 
 A view's kind comes from the standard view definition that types it. The panel draws these:

@@ -970,12 +970,12 @@ package Product {
             "kind": "attributes",
             "members": [
               3,
+              15,
+              9,
+              13,
               5,
               7,
-              9,
               11,
-              13,
-              15,
               17
             ],
             "provenance": "inherited"

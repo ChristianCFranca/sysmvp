@@ -1472,8 +1472,8 @@ package SequenceExample {
           {
             "kind": "occurrences",
             "members": [
-              13,
-              14
+              14,
+              13
             ],
             "provenance": "direct"
           }

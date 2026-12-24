@@ -459,8 +459,8 @@ package Garage {
           {
             "kind": "parts",
             "members": [
-              1,
-              2
+              2,
+              1
             ],
             "provenance": "direct"
           }

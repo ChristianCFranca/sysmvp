@@ -1681,9 +1681,9 @@ package Seq {
           {
             "kind": "connections",
             "members": [
-              1,
               6,
-              11
+              11,
+              1
             ],
             "provenance": "direct"
           }
@@ -2070,8 +2070,8 @@ package Seq {
           {
             "kind": "occurrences",
             "members": [
-              17,
-              18
+              18,
+              17
             ],
             "provenance": "direct"
           }

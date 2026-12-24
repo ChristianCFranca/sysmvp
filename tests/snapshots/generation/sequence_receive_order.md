@@ -1173,16 +1173,16 @@ package Repro {
             "kind": "parts",
             "members": [
               11,
-              13,
-              17
+              17,
+              13
             ],
             "provenance": "direct"
           },
           {
             "kind": "connections",
             "members": [
-              1,
-              6
+              6,
+              1
             ],
             "provenance": "direct"
           }
