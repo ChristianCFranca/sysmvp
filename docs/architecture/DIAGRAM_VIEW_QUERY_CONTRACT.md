@@ -89,7 +89,9 @@ is not a second freshness authority. Readiness is settled before this wake is se
 of diagnostic fanout. The client coalesces wakes received during a request, rejects superseded
 selection responses, and keeps its existing frame visible while updating. Source navigation from
 a retained frame waits until a current response is accepted. It uses no publication
-polling timer, guessed retry delay, or error-message matching. Webview loading and server restart
+polling timer, guessed retry delay, or error-message matching. A selected view that cannot be
+projected answers `view-failed` with the catalog, the selection and the reason, so the editor names
+that view and drops the previous drawing. Webview loading and server restart
 recovery remain separate fault/lifecycle concerns. The older catalog and diagram RPCs remain
 available for existing clients.
 

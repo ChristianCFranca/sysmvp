@@ -22,7 +22,7 @@ import {
   type ThemeName,
 } from "../../view-renderer/src/index.ts";
 import { GridTable } from "./gridTable.ts";
-import type { ForkViewHostMessage, ForkViewInput, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
+import type { ForkViewCatalog, ForkViewHostMessage, ForkViewInput, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
 import { createViewPicker, type PickerState } from "./viewPickerUi";
 
 declare function acquireVsCodeApi(): {
@@ -222,15 +222,30 @@ function paint(): void {
 
 async function render(message: Extract<ForkViewHostMessage, { type: "render" }>): Promise<void> {
   picker.setCatalog(message.catalog, message.selectedHandle);
-  viewName = message.catalog.views.find((option) => option.handle === message.selectedHandle)?.name ?? "view";
+  viewName = nameOf(message.catalog, message.selectedHandle);
   await draw({ handle: message.selectedHandle, input: message.input, orientation: message.orientation ?? undefined });
+}
+
+function nameOf(catalog: ForkViewCatalog, handle: string): string {
+  return catalog.views.find((option) => option.handle === handle)?.name ?? "view";
 }
 
 /** Takes the last view off the panel: the model has none to draw. */
 function showEmpty(text: string): void {
-  generation += 1; // A layout still running must not bring the view back.
   picker.setCatalog({ views: [], pinned: [], recent: [] });
   viewName = "view";
+  clearDrawing(text);
+}
+
+/** The selected view could not be drawn: the picker names it, and no other drawing passes for it. */
+function showFailed(message: Extract<ForkViewHostMessage, { type: "failed" }>): void {
+  picker.setCatalog(message.catalog, message.selectedHandle);
+  viewName = nameOf(message.catalog, message.selectedHandle);
+  clearDrawing(message.text);
+}
+
+function clearDrawing(text: string): void {
+  generation += 1; // A layout still running must not bring the view back.
   drawnHandle = undefined;
   lastRender = undefined;
   rendered = undefined;
@@ -282,8 +297,9 @@ async function draw(next: NonNullable<typeof lastRender>, refit = false): Promis
     if (newView || refit || fitted) fit();
     else applyTransform();
   } catch (error) {
-    const text = error instanceof Error ? error.message : String(error);
-    showStatus(text, false);
+    if (ticket !== generation) return;
+    const text = `SysMVP could not draw this view: ${error instanceof Error ? error.message : String(error)}`;
+    clearDrawing(text);
     vscode.postMessage({ type: "error", text });
   }
 }
@@ -539,6 +555,7 @@ window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) =>
   const message = event.data;
   if (message.type === "render") void render(message);
   else if (message.type === "empty") showEmpty(message.text);
+  else if (message.type === "failed") showFailed(message);
   else if (message.type === "catalog") picker.setCatalog(message.catalog);
   else if (message.type === "follow") picker.setFollow(message.follow);
   else if (message.type === "exportPng") void exportPng(message.transparent);

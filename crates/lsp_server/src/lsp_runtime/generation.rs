@@ -283,6 +283,18 @@ pub(crate) enum DiagramPresentationResult {
         #[ts(type = "number")]
         duration_us: u128,
     },
+    /// The selected view exists but could not be drawn. The catalog and the selection travel with
+    /// the reason, so the editor names this view instead of keeping another one on screen, and
+    /// the reader can pick a different one.
+    ViewFailed {
+        semantic_state_version: String,
+        model_digest: String,
+        views: Vec<DiagramViewChoice>,
+        nonstandard_views: Vec<NonstandardViewChoice>,
+        selected_handle: String,
+        selection: Box<DiagramSelection>,
+        message: String,
+    },
 }
 
 pub(crate) fn diagram_presentation_typescript() -> String {
@@ -765,18 +777,48 @@ impl GeneratorService {
             });
         }
         let selected_handle = view.handle.clone();
-        let artifact = Self::diagram_for(&model, &selected_handle, expanded, started)?;
-        Ok(DiagramPresentationResult::Ready {
-            semantic_state_version: version,
-            model_digest: catalog.model_digest,
-            views: catalog.views,
-            nonstandard_views: catalog.nonstandard_views,
+        let artifact = Self::diagram_for(&model, &selected_handle, expanded, started);
+        Ok(Self::presented(
+            artifact,
+            version,
+            catalog,
             selected_handle,
-            selection: Box::new(selection),
-            product_json: artifact.product_json,
-            expanded: expanded.to_vec(),
-            duration_us: artifact.duration_us,
-        })
+            selection,
+            expanded,
+        ))
+    }
+
+    /// The answer for the selected view: its product, or why it could not be drawn.
+    fn presented(
+        artifact: Result<DiagramResult, String>,
+        semantic_state_version: String,
+        catalog: DiagramViewsResult,
+        selected_handle: String,
+        selection: DiagramSelection,
+        expanded: &[String],
+    ) -> DiagramPresentationResult {
+        match artifact {
+            Ok(artifact) => DiagramPresentationResult::Ready {
+                semantic_state_version,
+                model_digest: catalog.model_digest,
+                views: catalog.views,
+                nonstandard_views: catalog.nonstandard_views,
+                selected_handle,
+                selection: Box::new(selection),
+                product_json: artifact.product_json,
+                expanded: expanded.to_vec(),
+                duration_us: artifact.duration_us,
+            },
+            Err(message) => DiagramPresentationResult::ViewFailed {
+                semantic_state_version,
+                model_digest: catalog.model_digest,
+                views: catalog.views,
+                nonstandard_views: catalog.nonstandard_views,
+                selected_handle,
+                selection: Box::new(selection),
+                message,
+            },
+        }
     }
 
     pub(crate) fn diagram_views(
@@ -960,6 +1002,46 @@ mod tests {
             .publication
             .publish(&[standard, workspace], [])
             .expect("published state-transition model")
+    }
+
+    #[test]
+    fn a_view_that_cannot_be_drawn_is_named_with_the_catalog() {
+        let model = GeneratorService::new()
+            .model_for(state_transition_publication())
+            .expect("model view");
+        let catalog = GeneratorService::diagram_views_for(&model).expect("catalog");
+        let view = catalog
+            .views
+            .iter()
+            .find(|view| view.name == "lifecycle")
+            .expect("authored view");
+        let selection = DiagramSelection {
+            kind: view.kind,
+            reference: view.reference.clone(),
+        };
+        let (handle, listed) = (view.handle.clone(), catalog.views.len());
+        let answer = GeneratorService::presented(
+            Err("the reason".to_owned()),
+            "7".to_owned(),
+            catalog,
+            handle.clone(),
+            selection.clone(),
+            &[],
+        );
+        let DiagramPresentationResult::ViewFailed {
+            views,
+            selected_handle,
+            selection: selected,
+            message,
+            ..
+        } = answer
+        else {
+            panic!("a typed view failure");
+        };
+        assert_eq!(views.len(), listed);
+        assert_eq!(selected_handle, handle);
+        assert_eq!(*selected, selection);
+        assert_eq!(message, "the reason");
     }
 
     fn empty_generator(name: &str) -> Vec<u8> {
