@@ -64,6 +64,7 @@ pub(crate) const OCCURRENCE_BODY_STARTERS: &[&[u8]] = &[
     b"snapshot",
     b"timeslice",
     b"@",
+    b"metadata",
     b"#",
     b"end",
     b"ref",

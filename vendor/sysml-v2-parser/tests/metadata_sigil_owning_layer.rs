@@ -52,6 +52,9 @@ fn every_declaration_alternative_round_trips_and_formats_idempotently() {
         // The about clause, and both body forms.
         "package P {\n  part def A {\n    @Tag about A, Profile::Other;\n  }\n}\n",
         "package P {\n  part def A {\n    @Tag {\n      doc /* body */\n    }\n  }\n}\n",
+        // The same production introduced by the keyword, in a requirement and a relationship body.
+        "package P {\n  requirement def R {\n    metadata Tag;\n    metadata named : Tag;\n    metadata Tag about R;\n  }\n}\n",
+        "package P {\n  dependency d from a to b {\n    metadata Tag {\n      doc /* body */\n    }\n  }\n}\n",
         // `#` as a member (ExtendedUsage) and as a prefix (PrefixMetadataMember).
         "package P {\n  part def A {\n    #Tag;\n  }\n}\n",
         "package P {\n  part def A {\n    #Profile::Tag;\n  }\n}\n",

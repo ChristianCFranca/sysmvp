@@ -85,6 +85,7 @@ const ACTION_BODY_STARTERS: &[&[u8]] = &[
     b"if",
     b"transition",
     b"@",
+    b"metadata",
     b"#",
     // The rest of FIRST(`OccurrenceUsagePrefix`) on the item and part usages this scope
     // dispatches; `#`, `in`, `out`, `part`, `ref`, `snapshot` and `variation` were already
@@ -106,7 +107,16 @@ const UNTIL_SEMI_OR_BRACE: &[u8] = b";{";
 /// The terminator is not part of the production -- `Documentation` ends at its
 /// `REGULAR_COMMENT` -- but action bodies in the corpus write one anyway, and consuming it here
 /// keeps it from reaching the member parser as unrecognized content.
+///
+/// The keyword spelling of a metadata usage is left to this scope's own `MetadataUsage` arm.
 fn annotating_member_stmt(input: Input<'_>) -> IResult<Input<'_>, crate::ast::AnnotatingMember> {
+    let (member_start, _) = ws_and_notes(input)?;
+    if starts_with_keyword(member_start.fragment(), b"metadata") {
+        return Err(nom::Err::Error(nom::error::Error::new(
+            member_start,
+            nom::error::ErrorKind::Tag,
+        )));
+    }
     let (input, member) = crate::parser::body::annotating_member(input)?;
     let (input, _) = opt(preceded(ws_and_notes, tag(&b";"[..]))).parse(input)?;
     Ok((input, member))
@@ -2097,6 +2107,7 @@ fn peek_implicit_action_usage_body_end(input: Input<'_>) -> IResult<Input<'_>, (
                 b"snapshot",
                 b"doc",
                 b"@",
+                b"metadata",
                 b"#",
             ],
         )

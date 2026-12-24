@@ -135,6 +135,7 @@ pub(crate) const PORT_DEF_BODY_STARTERS: &[&[u8]] = &[
     b"comment",
     b"rep",
     b"@",
+    b"metadata",
     b"private",
     b"protected",
     b"public",
@@ -171,6 +172,7 @@ pub(crate) const PORT_BODY_STARTERS: &[&[u8]] = &[
     b"comment",
     b"rep",
     b"@",
+    b"metadata",
     b"private",
     b"protected",
     b"public",
@@ -185,6 +187,7 @@ pub(crate) const REQUIREMENT_BODY_STARTERS: &[&[u8]] = &[
     b"public",
     b"#",
     b"@",
+    b"metadata",
     // See `PART_BODY_STARTERS`: the two optional prefixes of `SatisfyRequirementUsage` are FIRST
     // tokens of this scope exactly as `satisfy` itself is.
     b"assert",
@@ -243,6 +246,7 @@ pub(crate) const STATE_BODY_STARTERS: &[&[u8]] = &[
     b"standard",
     b"#",
     b"@",
+    b"metadata",
     b"accept",
     b"allocation",
     b"connection",
@@ -290,6 +294,7 @@ pub(crate) const STATE_BODY_STARTERS: &[&[u8]] = &[
 pub(crate) const USE_CASE_BODY_STARTERS: &[&[u8]] = &[
     b"variant",
     b"@",
+    b"metadata",
     b"abstract",
     b"action",
     b"actor",
@@ -333,6 +338,7 @@ pub(crate) const USE_CASE_BODY_STARTERS: &[&[u8]] = &[
 
 pub(crate) const CALC_DEF_BODY_STARTERS: &[&[u8]] = &[
     b"@",
+    b"metadata",
     b"attribute",
     b"doc",
     b"in",
@@ -426,6 +432,7 @@ pub(crate) const CALCULATION_ACTION_STARTERS: &[&[u8]] = &[
 pub(crate) const CONSTRAINT_DEF_BODY_STARTERS: &[&[u8]] = &[
     b"doc",
     b"@",
+    b"metadata",
     b"in",
     b"out",
     b"inout",
@@ -457,7 +464,7 @@ pub(crate) const CONSTRAINT_DEF_BODY_STARTERS: &[&[u8]] = &[
 /// annotation-only leaf bodies): BNF `RelationshipBody : Relationship = ';' | '{'
 /// (ownedRelationship += OwnedAnnotation)* '}'`.
 pub(crate) const RELATIONSHIP_BODY_STARTERS: &[&[u8]] =
-    &[b"doc", b"comment", b"rep", b"@", b"feature"];
+    &[b"doc", b"comment", b"rep", b"@", b"metadata", b"feature"];
 
 /// `satisfy`, `assert` and `not` are here because `view_def_body_element` dispatches
 /// `SatisfyRequirementUsage`; the list had none of the three, so a malformed member before any
@@ -472,6 +479,7 @@ pub(crate) const VIEW_DEF_BODY_STARTERS: &[&[u8]] = &[
     b"public",
     b"attribute",
     b"@",
+    b"metadata",
     b"alias",
     b"assert",
     b"doc",
@@ -566,6 +574,7 @@ pub(crate) const CONNECTION_DEF_BODY_STARTERS: &[&[u8]] = &[
     b"comment",
     b"rep",
     b"@",
+    b"metadata",
     b"private",
     b"protected",
     b"public",
@@ -613,6 +622,7 @@ pub(crate) const INTERFACE_DEF_BODY_STARTERS: &[&[u8]] = &[
     b"comment",
     b"rep",
     b"@",
+    b"metadata",
     b"private",
     b"protected",
     b"public",
@@ -637,6 +647,7 @@ pub(crate) const INTERFACE_USAGE_BODY_STARTERS: &[&[u8]] = &[
     b"comment",
     b"rep",
     b"@",
+    b"metadata",
     b"abstract",
     b"variation",
     b"private",

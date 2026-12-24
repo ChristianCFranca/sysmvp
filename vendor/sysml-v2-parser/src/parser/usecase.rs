@@ -402,7 +402,7 @@ fn return_ref_body(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnRefBody>> 
             ),
         ));
     }
-    let starters: &[&[u8]] = &[b"doc", b"return"];
+    let starters: &[&[u8]] = &[b"doc", b"@", b"metadata", b"return"];
     let (input, members) = parse_structured_brace_members(
         input,
         starters,

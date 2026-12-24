@@ -123,6 +123,8 @@ const ENUMERATION_BODY_STARTERS: &[&[u8]] = &[
     b"comment",
     b"rep",
     b"language",
+    b"@",
+    b"metadata",
 ];
 
 fn enumeration_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<EnumerationBodyElement>> {

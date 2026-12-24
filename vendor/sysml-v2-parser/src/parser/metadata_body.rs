@@ -103,7 +103,7 @@ fn metadata_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<MetadataBo
     let start = input;
     let (input, _) = crate::parser::lex::ws_and_notes(input)?;
     if crate::parser::body::starts_bare_comment(input) {
-        let (next, member) = crate::parser::body::attribute_annotating_member(input)?;
+        let (next, member) = crate::parser::body::annotating_member(input)?;
         return Ok((
             next,
             node_from_to(start, next, MetadataBodyElement::Annotating(member)),
@@ -115,7 +115,7 @@ fn metadata_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<MetadataBo
     // declaration parsers would otherwise read as the start of a keyword-less usage.
     let (input, element) = nom::branch::alt((
         map(
-            crate::parser::body::attribute_annotating_member,
+            crate::parser::body::annotating_member,
             MetadataBodyElement::Annotating,
         ),
         map(crate::parser::alias::alias_def, MetadataBodyElement::Alias),
