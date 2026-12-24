@@ -92,6 +92,14 @@ export class ViewFollower implements vscode.Disposable {
     if (this.enabled && changed) this.scheduleIndex(this.index ? REINDEX_DELAY_MS : 0);
   }
 
+  /** The model has no views left: nothing is indexed until `update` brings some. */
+  clear(): void {
+    if (this.reindexTimer) clearTimeout(this.reindexTimer);
+    this.model = undefined;
+    this.index = undefined;
+    if (this.enabled) this.emit();
+  }
+
   private scheduleIndex(delay: number): void {
     if (this.reindexTimer) clearTimeout(this.reindexTimer);
     this.reindexTimer = setTimeout(() => void this.buildIndex(), delay);

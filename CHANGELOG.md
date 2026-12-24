@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Views
+
+- Deleting the model's last view clears the Views panel: its drawing and its name used to stay until
+  the window was reloaded.
+
 ## [0.9.4] - 2026-12-24
 
 ### Requirements

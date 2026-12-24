@@ -76,7 +76,7 @@ function themePreference(): ForkViewThemePreference {
 }
 
 /** Where the fork's view is shown: a side bar view or an editor panel. */
-interface ForkViewSurface {
+export interface ForkViewSurface {
   readonly webview: vscode.Webview;
   readonly visible: boolean;
   readonly onDidChangeVisibility: vscode.Event<unknown>;
@@ -85,7 +85,7 @@ interface ForkViewSurface {
   setViewName(name: string | undefined): void;
 }
 
-class ForkViewHost implements vscode.Disposable {
+export class ForkViewHost implements vscode.Disposable {
   private readonly disposables: vscode.Disposable[] = [];
   private selection: DiagramSelection | null = null;
   private views: DiagramViewChoice[] = [];
@@ -245,7 +245,7 @@ class ForkViewHost implements vscode.Disposable {
       await this.handles.clientReadyPromise;
       const projectUri = await this.anchorUri();
       if (!current()) return;
-      if (!projectUri) return this.post({ type: "status", text: "This workspace has no SysML files.", busy: false });
+      if (!projectUri) return this.showEmpty("This workspace has no SysML files.");
       this.post({ type: "status", text: "Updating view…", busy: true });
       const active = vscode.window.activeTextEditor?.document;
       const params: DiagramPresentationParams = {
@@ -269,9 +269,7 @@ class ForkViewHost implements vscode.Disposable {
         case "cancelled":
           return this.post({ type: "status", text: "Analysis cancelled.", busy: false });
         case "empty":
-          this.views = [];
-          this.surface.setViewName(undefined);
-          return this.post({ type: "status", text: "The model declares no views SysMVP can draw.", busy: false });
+          return this.showEmpty("The model declares no views SysMVP can draw.");
         case "ready": {
           const requested = this.takePendingView(result.views, result.selectedHandle);
           if (requested) {
@@ -307,6 +305,16 @@ class ForkViewHost implements vscode.Disposable {
     } catch (error) {
       if (current()) this.post({ type: "status", text: error instanceof Error ? error.message : String(error), busy: false });
     }
+  }
+
+  /** No view is left to draw: nothing of the last one stays, on the surface or here. The
+   * selection does, so a view that comes back, as after an undo, is the one shown again. */
+  private showEmpty(text: string): void {
+    this.views = [];
+    this.product = undefined;
+    this.surface.setViewName(undefined);
+    this.follower.clear();
+    this.post({ type: "empty", text });
   }
 
   private async navigate(node: number): Promise<void> {

@@ -15,6 +15,7 @@ export default defineConfig({
     path.join(__dirname, testOut, "test/suite/workspaceDiagnostics.test.js"),
     path.join(__dirname, testOut, "test/suite/featureInspectorViewProvider.test.js"),
     path.join(__dirname, testOut, "test/suite/featureInspectorViewModel.test.js"),
+    path.join(__dirname, testOut, "test/suite/forkViewPanel.test.js"),
   ],
   extensionDevelopmentPath: __dirname,
   workspaceFolder: path.resolve(__dirname, "testFixture", "workspaces", "ux-unit"),

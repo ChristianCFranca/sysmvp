@@ -45,6 +45,8 @@ const gridRoot = document.getElementById("fv-grid") as HTMLElement;
 const csvButton = document.getElementById("fv-csv") as HTMLButtonElement;
 /** Buttons that act on a drawing's canvas, hidden while a Grid View shows its table. */
 const canvasButtons = ["fv-fit", "fv-actual", "fv-orientation"].map((id) => document.getElementById(id)).filter((button): button is HTMLElement => !!button);
+/** Buttons that act on the view on screen, disabled while there is none. */
+const viewButtons = ["fv-fit", "fv-actual", "fv-export", "fv-png"].map((id) => document.getElementById(id) as HTMLButtonElement);
 const gridTable = new GridTable(gridRoot, (node) => vscode.postMessage({ type: "navigate", node }));
 /** The Grid View on screen, if the selected view is one: a table instead of a drawing. */
 let grid: GridModel | undefined;
@@ -112,6 +114,11 @@ function showTable(table: boolean): void {
   gridRoot.hidden = !table;
   csvButton.hidden = !table;
   for (const button of canvasButtons) button.hidden = table;
+}
+
+/** Whether a view is on screen for the buttons to act on. */
+function enableViewButtons(enabled: boolean): void {
+  for (const button of viewButtons) button.disabled = !enabled;
 }
 
 /** Canvas colours and the theme button follow the drawing's theme. */
@@ -219,6 +226,23 @@ async function render(message: Extract<ForkViewHostMessage, { type: "render" }>)
   await draw({ handle: message.selectedHandle, input: message.input, orientation: message.orientation ?? undefined });
 }
 
+/** Takes the last view off the panel: the model has none to draw. */
+function showEmpty(text: string): void {
+  generation += 1; // A layout still running must not bring the view back.
+  picker.setCatalog({ views: [], pinned: [], recent: [] });
+  viewName = "view";
+  drawnHandle = undefined;
+  lastRender = undefined;
+  rendered = undefined;
+  grid = undefined;
+  clearHover();
+  stage.replaceChildren();
+  showTable(false);
+  enableViewButtons(false);
+  showOrientation();
+  showStatus(text, false);
+}
+
 /** Lays out and paints one view input. A different view, or another direction, starts fitted;
  * an edit of the same view keeps where the reader is. */
 async function draw(next: NonNullable<typeof lastRender>, refit = false): Promise<void> {
@@ -235,6 +259,7 @@ async function draw(next: NonNullable<typeof lastRender>, refit = false): Promis
       stage.replaceChildren();
       showTable(true);
       gridTable.show(model, next.handle);
+      enableViewButtons(true);
       showStatus("", false);
       showOrientation();
       return;
@@ -251,6 +276,7 @@ async function draw(next: NonNullable<typeof lastRender>, refit = false): Promis
     stage.innerHTML = result.svg;
     addEdgeHitAreas();
     hovered = undefined;
+    enableViewButtons(true);
     showStatus("", false);
     showOrientation();
     if (newView || refit || fitted) fit();
@@ -512,6 +538,7 @@ new MutationObserver(() => {
 window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) => {
   const message = event.data;
   if (message.type === "render") void render(message);
+  else if (message.type === "empty") showEmpty(message.text);
   else if (message.type === "catalog") picker.setCatalog(message.catalog);
   else if (message.type === "follow") picker.setFollow(message.follow);
   else if (message.type === "exportPng") void exportPng(message.transparent);
@@ -524,6 +551,7 @@ window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) =>
 
 installFontFaces();
 showTable(false);
+enableViewButtons(false);
 applyChromeTheme();
 showOrientation();
 showStatus("Loading view…", true);
