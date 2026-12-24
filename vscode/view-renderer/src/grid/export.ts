@@ -7,7 +7,8 @@ import { attrs, esc, n } from "../paint/svg.ts";
 import type { PaintContext } from "../registry.ts";
 import type { TextMeasurer } from "../text.ts";
 import { themeTokens, TOKENS, type TextRole, type ThemeName, type Tokens } from "../tokens.ts";
-import { cellKey, markKindOf, type GridMark, type GridModel, type RelationshipMatrix } from "./model.ts";
+import { groupByType } from "./layout.ts";
+import { cellKey, markKindOf, type GridMark, type GridModel, type MarkToken, type RelationshipMatrix } from "./model.ts";
 
 /** What the reader sees: indexes into the model's rows (and columns), and the shown kinds. */
 export interface GridSelection {
@@ -16,14 +17,14 @@ export interface GridSelection {
   kinds?: ReadonlySet<string>;
 }
 
-/** Every row, column and kind, in model order; traceability kinds only. */
+/** Every row and column, grouped by element type in model order; traceability kinds only. */
 export function defaultSelection(model: GridModel): Required<GridSelection> {
   const content = model.content;
-  const rows = content.rows.map((_, index) => index);
-  if (content.layout === "table") return { rows, columns: [], kinds: new Set() };
+  if (content.layout === "table") return { rows: content.rows.map((_, index) => index), columns: [], kinds: new Set() };
+  const grouped = (entries: RelationshipMatrix["rows"]) => groupByType(entries, entries.map((_, index) => index)).flatMap((group) => group.members);
   return {
-    rows,
-    columns: content.columns.map((_, index) => index),
+    rows: grouped(content.rows),
+    columns: grouped(content.columns),
     kinds: new Set(content.kinds.filter((kind) => kind.traceability).map((kind) => kind.key)),
   };
 }
@@ -50,14 +51,34 @@ function verdictLabel(mark: GridMark): VerdictLabel | undefined {
   return { sign: "?", text: "not decided" };
 }
 
-/** The sign a mark shows for its verdict, or nothing. */
-export function verdictSign(mark: GridMark): string {
-  return verdictLabel(mark)?.sign ?? "";
-}
-
 /** Whether a mark is a satisfy whose claim the model's values contradict. */
 export function isContradicted(mark: GridMark): boolean {
   return mark.satisfaction?.claimHolds === false;
+}
+
+/** How a mark looks in its cell. */
+export interface MarkFace {
+  /** The relationship's abbreviation: `sat`, `not sat`, `der`. */
+  text: string;
+  /** Whether the model's values back the claim (`✓`, `✗`, `?`), or nothing. */
+  sign: string;
+  /** Towards the end the relationship points at: the row's name or the column's. */
+  arrow: "row" | "column";
+  token: MarkToken | "unmetFill";
+  /** Solid only for a claim the values contradict; a negated claim is an outline. */
+  fill: "tint" | "solid" | "outline";
+}
+
+export function markFace(mark: GridMark): MarkFace {
+  const kind = markKindOf(mark.kind);
+  const contradicted = isContradicted(mark);
+  return {
+    text: kind.short,
+    sign: verdictLabel(mark)?.sign ?? "",
+    arrow: mark.forward ? "column" : "row",
+    token: contradicted ? "unmetFill" : kind.token,
+    fill: contradicted ? "solid" : mark.kind === "not-satisfy" ? "outline" : "tint",
+  };
 }
 
 /** `→ satisfy (holds)`: a mark as words, the arrow pointing from the relationship's source. */
@@ -143,6 +164,163 @@ function textAt(text: string, x: number, baseline: number, role: TextRole, fill:
   return `<text ${attrs({ x, y: baseline, "font-family": family, "font-size": style.size, "font-weight": style.weight, fill, ...extra })} xml:space="preserve">${esc(text)}</text>`;
 }
 
+/** The baseline that centres a line of `role` in a box. */
+function baselineIn(y: number, height: number, role: TextRole, tokens: Tokens): number {
+  const { size } = tokens.text[role];
+  return y + (height - size) / 2 + size * 0.8;
+}
+
+interface MatrixPen {
+  left: number;
+  top: number;
+  tokens: Tokens;
+  grid: Tokens["themes"][ThemeName]["grid"];
+  measure: TextMeasurer;
+}
+
+const ARROW = { row: { width: 5, height: 8 }, column: { width: 8, height: 5 } };
+const MARK_GAP = 4;
+const TINT = 0.17;
+
+/** The matrix as the panel shows it: grouped axes, filled cells, one band per relationship. */
+function drawMatrix(content: RelationshipMatrix, selection: Required<GridSelection>, pen: MatrixPen): { parts: string[]; width: number; height: number } {
+  const { left, top, tokens, grid, measure } = pen;
+  const s = tokens.space;
+  const { kinds } = selection;
+  const baseline = (y: number, height: number, role: TextRole) => baselineIn(y, height, role, tokens);
+  const rect = (x: number, y: number, width: number, height: number, fill: string, extra: Record<string, string | number> = {}) => `<rect ${attrs({ x, y, width, height, fill, ...extra })}/>`;
+  const line = (x1: number, y1: number, x2: number, y2: number, stroke: string, width = 1) => `<line ${attrs({ x1, y1, x2, y2, stroke, "stroke-width": width })}/>`;
+  const contentW = (face: MarkFace) => ARROW[face.arrow].width + MARK_GAP + measure.width(face.text, "gridMark") + (face.sign ? MARK_GAP + measure.width(face.sign, "gridMark") : 0);
+
+  // Measure: a column is as wide as its widest mark, a row as tall as its fullest cell.
+  const columnGroups = groupByType(content.columns, selection.columns);
+  const rowGroups = groupByType(content.rows, selection.rows);
+  const columns = columnGroups.flatMap((group) => group.members);
+  const rows = rowGroups.flatMap((group) => group.members);
+  const faces = new Map(rows.map((row) => [row, columns.map((column) => visibleMarks(content, row, column, kinds).map(markFace))]));
+  const idW = Math.max(0, ...rows.map((row) => (content.rows[row].id ? measure.width(content.rows[row].id!, "gridId") : 0)));
+  const nameW = Math.max(measure.width("Traces", "gridHeader"), ...rows.map((row) => measure.width(content.rows[row].name, "gridCell")));
+  const labelW = Math.min(s.gridRowLabelMaxW, (idW > 0 ? idW + 8 : 0) + nameW) + 2 * s.gridPadX;
+  const widths = columns.map((_, position) => Math.ceil(Math.max(s.gridCellW, ...rows.flatMap((row) => faces.get(row)![position].map((face) => contentW(face) + 2 * (s.gridMarkPadX + s.gridMarkGap))))));
+  // A group's title needs its room too: the group's last column takes what is missing.
+  let at = 0;
+  for (const group of columnGroups) {
+    const last = at + group.members.length - 1;
+    const room = widths.slice(at, last + 1).reduce((sum, width) => sum + width, 0);
+    widths[last] += Math.max(0, Math.ceil(measure.width(group.type, "gridHeader") + 2 * s.gridMarkPadX) - room);
+    at = last + 1;
+  }
+  const xs = widths.reduce<number[]>((edges, width) => [...edges, edges[edges.length - 1] + width], [left + labelW]);
+  const countX = xs[xs.length - 1];
+  const width = countX + s.gridCellW - left;
+  const nameH = Math.min(s.gridColumnLabelMaxH, Math.max(60, ...columns.map((column) => {
+    const entry = content.columns[column];
+    return (entry.id ? measure.width(`${entry.id} `, "gridId") : 0) + measure.width(entry.name, "gridHeader") + 1;
+  }))) + 2 * s.gridHeaderPadY;
+  const headH = s.gridGroupH + nameH;
+  const bands = rowGroups.length > 1;
+  const heightOf = (row: number) => {
+    const most = Math.max(0, ...faces.get(row)!.map((marks) => marks.length));
+    return Math.max(s.gridCellH, most * s.gridMarkH + (most + 1) * s.gridMarkGap);
+  };
+  const bodyH = rows.reduce((sum, row) => sum + heightOf(row), 0) + (bands ? rowGroups.length * s.gridGroupH : 0);
+  const height = headH + bodyH + s.gridCellH;
+  const right = left + width;
+  const totals = columns.map((_, position) => rows.reduce((sum, row) => sum + faces.get(row)![position].length, 0));
+
+  // Fills go under the rules, marks and text over them.
+  const fills = [
+    rect(left, top, width, height, grid.fill, { stroke: grid.strongRule }),
+    rect(left, top, width, headH, grid.headerFill),
+    rect(left, top + headH + bodyH, width, s.gridCellH, grid.headerFill),
+  ];
+  const rules: string[] = [];
+  const over: string[] = [];
+
+  columns.forEach((column, position) => {
+    const entry = content.columns[column];
+    const gap = content.complete && totals[position] === 0;
+    const y = top + s.gridGroupH;
+    if (gap) fills.push(rect(xs[position], y, widths[position], nameH, grid.gapFill));
+    const x = xs[position] + widths[position] / 2 + tokens.text.gridHeader.size * 0.35;
+    const by = top + headH - s.gridHeaderPadY;
+    const idText = entry.id ? `${entry.id} ` : "";
+    const idWidth = idText ? measure.width(idText, "gridId") : 0;
+    over.push(`<g transform="rotate(-90 ${n(x)} ${n(by)})">${textAt(idText, x, by, "gridId", gap ? grid.gapText : grid.idText, tokens)}${textAt(fit(entry.name, nameH - 2 * s.gridHeaderPadY - idWidth, "gridHeader", measure), x + idWidth, by, "gridHeader", gap ? grid.gapText : grid.headerText, tokens)}</g>`);
+    rules.push(line(xs[position], y, xs[position], top + height, grid.rule));
+  });
+  rules.push(line(left + labelW, top + s.gridGroupH, right, top + s.gridGroupH, grid.rule));
+  at = 0;
+  for (const group of columnGroups) {
+    const end = at + group.members.length;
+    over.push(textAt(group.type, (xs[at] + xs[end]) / 2, baseline(top, s.gridGroupH, "gridHeader"), "gridHeader", grid.muted, tokens, { "text-anchor": "middle" }));
+    rules.push(line(xs[at], top, xs[at], top + height, grid.strongRule, 2));
+    at = end;
+  }
+  rules.push(line(countX, top, countX, top + height, grid.strongRule));
+  const tracesX = countX + s.gridCellW / 2 + 4;
+  const tracesY = top + headH - s.gridHeaderPadY;
+  over.push(textAt("Traces", tracesX, tracesY, "gridHeader", grid.muted, tokens, { transform: `rotate(-90 ${n(tracesX)} ${n(tracesY)})` }));
+
+  let y = top + headH;
+  for (const group of rowGroups) {
+    if (bands) {
+      // The band covers the column rules: it belongs to no column.
+      over.push(rect(left, y, width, s.gridGroupH, grid.headerFill), line(left, y, right, y, grid.rule), textAt(group.type, left + s.gridPadX, baseline(y, s.gridGroupH, "gridHeader"), "gridHeader", grid.muted, tokens));
+      y += s.gridGroupH;
+    }
+    for (const row of group.members) {
+      const entry = content.rows[row];
+      const rowH = heightOf(row);
+      const marks = faces.get(row)!;
+      const count = marks.reduce((sum, cell) => sum + cell.length, 0);
+      const gap = content.complete && count === 0;
+      if (gap) fills.push(rect(left, y, labelW, rowH, grid.gapFill));
+      rules.push(line(left, y, right, y, grid.rule));
+      let x = left + s.gridPadX;
+      if (entry.id) {
+        over.push(textAt(entry.id, x, baseline(y, rowH, "gridId"), "gridId", gap ? grid.gapText : grid.idText, tokens));
+        x += idW + 8;
+      }
+      over.push(textAt(fit(entry.name, left + labelW - s.gridPadX - x, "gridCell", measure), x, baseline(y, rowH, "gridCell"), "gridCell", gap ? grid.gapText : grid.headerText, tokens));
+      marks.forEach((cell, position) => {
+        const markH = (rowH - (cell.length + 1) * s.gridMarkGap) / cell.length;
+        cell.forEach((face, index) => {
+          const box = { x: xs[position] + s.gridMarkGap, y: y + s.gridMarkGap + index * (markH + s.gridMarkGap), width: widths[position] - 2 * s.gridMarkGap, height: markH };
+          over.push(...drawMark(face, box, contentW(face), pen));
+        });
+      });
+      over.push(textAt(String(count), countX + s.gridCellW / 2, baseline(y, rowH, "gridCell"), "gridCell", gap ? grid.gapText : grid.muted, tokens, { "text-anchor": "middle" }));
+      y += rowH;
+    }
+  }
+  over.push(textAt("Traces", left + s.gridPadX, baseline(y, s.gridCellH, "gridHeader"), "gridHeader", grid.muted, tokens));
+  totals.forEach((total, position) => {
+    over.push(textAt(String(total), xs[position] + widths[position] / 2, baseline(y, s.gridCellH, "gridCell"), "gridCell", content.complete && total === 0 ? grid.gapText : grid.muted, tokens, { "text-anchor": "middle" }));
+  });
+  rules.push(line(left, y, right, y, grid.strongRule), line(left, top + headH, right, top + headH, grid.strongRule));
+  return { parts: [...fills, ...rules, ...over], width, height };
+}
+
+function drawMark(face: MarkFace, box: { x: number; y: number; width: number; height: number }, contentWidth: number, pen: MatrixPen): string[] {
+  const { grid, tokens, measure } = pen;
+  const color = grid[face.token];
+  const ink = face.fill === "solid" ? grid.unmetText : color;
+  const parts: string[] = [];
+  if (face.fill === "outline") parts.push(`<rect ${attrs({ x: box.x + 0.75, y: box.y + 0.75, width: box.width - 1.5, height: box.height - 1.5, fill: grid.fill, stroke: color, "stroke-width": 1.5 })}/>`);
+  else parts.push(`<rect ${attrs({ ...box, fill: color, "fill-opacity": face.fill === "solid" ? 1 : TINT })}/>`);
+  const { width, height } = ARROW[face.arrow];
+  let x = box.x + (box.width - contentWidth) / 2;
+  const middle = box.y + box.height / 2;
+  const points = face.arrow === "row" ? [[x, middle], [x + width, middle - height / 2], [x + width, middle + height / 2]] : [[x + width / 2, middle - height / 2], [x + width, middle + height / 2], [x, middle + height / 2]];
+  parts.push(`<polygon ${attrs({ points: points.map(([px, py]) => `${n(px)},${n(py)}`).join(" "), fill: ink })}/>`);
+  x += width + MARK_GAP;
+  const y = baselineIn(box.y, box.height, "gridMark", tokens);
+  parts.push(textAt(face.text, x, y, "gridMark", ink, tokens));
+  if (face.sign) parts.push(textAt(face.sign, x + measure.width(face.text, "gridMark") + MARK_GAP, y, "gridMark", ink, tokens));
+  return parts;
+}
+
 /** The table as a static SVG inside the view's frame. */
 export function gridToSvg(model: GridModel, options: GridSvgOptions, selection: GridSelection = defaultSelection(model)): string {
   const tokens = options.tokens ?? TOKENS;
@@ -157,7 +335,7 @@ export function gridToSvg(model: GridModel, options: GridSvgOptions, selection: 
   const header = s.frameTabH + (rows.length > 0 ? body + 2 * s.frameSpecPadY : 0) + s.frameSpecGap;
   const left = s.frameInset + s.framePad;
   const top = s.frameInset + header + s.framePad;
-  const baseline = (y: number, height: number, role: TextRole) => y + (height - tokens.text[role].size) / 2 + tokens.text[role].size * 0.8;
+  const baseline = (y: number, height: number, role: TextRole) => baselineIn(y, height, role, tokens);
   const parts: string[] = [];
   let tableWidth: number;
   let tableHeight: number;
@@ -202,84 +380,10 @@ export function gridToSvg(model: GridModel, options: GridSvgOptions, selection: 
       parts.push(`<line ${attrs({ x1: lineX, y1: top, x2: lineX, y2: top + tableHeight, stroke: grid.rule })}/>`);
     }
   } else {
-    const columns = selection.columns ?? content.columns.map((_, index) => index);
-    const kinds = selection.kinds ?? defaultSelection(model).kinds;
-    const shownRows = selection.rows;
-    const idW = Math.max(0, ...shownRows.map((row) => (content.rows[row].id ? measure.width(content.rows[row].id!, "gridId") : 0)));
-    const nameW = Math.max(measure.width("Traces", "gridHeader"), ...shownRows.map((row) => measure.width(content.rows[row].name, "gridCell")));
-    const labelW = Math.min(s.gridRowLabelMaxW, (idW > 0 ? idW + 8 : 0) + nameW) + 2 * s.gridPadX;
-    const columnText = (column: number) => content.columns[column];
-    const headH = Math.min(s.gridColumnLabelMaxH, Math.max(60, ...columns.map((column) => {
-      const entry = columnText(column);
-      return (entry.id ? measure.width(`${entry.id} `, "gridId") : 0) + measure.width(entry.name, "gridHeader") + 1;
-    }))) + 2 * s.gridHeaderPadY;
-    const cellW = s.gridCellW;
-    const cellH = s.gridCellH;
-    const countW = cellW;
-    tableWidth = labelW + columns.length * cellW + countW;
-    tableHeight = headH + (shownRows.length + 1) * cellH;
-    const columnTotals = columns.map((column) => shownRows.reduce((sum, row) => sum + visibleMarks(content, row, column, kinds).length, 0));
-    parts.push(`<rect ${attrs({ x: left, y: top, width: tableWidth, height: tableHeight, fill: grid.fill, stroke: grid.strongRule })}/>`);
-    parts.push(`<rect ${attrs({ x: left, y: top, width: tableWidth, height: headH, fill: grid.headerFill })}/>`);
-    columns.forEach((column, position) => {
-      const x = left + labelW + position * cellW;
-      if (content.complete && columnTotals[position] === 0) parts.push(`<rect ${attrs({ x, y: top, width: cellW, height: headH, fill: grid.gapFill })}/>`);
-      const entry = columnText(column);
-      const room = headH - 2 * s.gridHeaderPadY;
-      const cx = x + cellW / 2 + tokens.text.gridHeader.size * 0.35;
-      const by = top + headH - s.gridHeaderPadY;
-      const idText = entry.id ? `${entry.id} ` : "";
-      const idWidth = idText ? measure.width(idText, "gridId") : 0;
-      const gap = content.complete && columnTotals[position] === 0;
-      parts.push(`<g transform="rotate(-90 ${n(cx)} ${n(by)})">${textAt(idText, cx, by, "gridId", gap ? grid.gapText : grid.idText, tokens)}${textAt(fit(entry.name, room - idWidth, "gridHeader", measure), cx + idWidth, by, "gridHeader", gap ? grid.gapText : grid.headerText, tokens)}</g>`);
-    });
-    parts.push(textAt("Traces", left + labelW + columns.length * cellW + cellW / 2, top + headH - s.gridHeaderPadY, "gridHeader", grid.muted, tokens, { "text-anchor": "start", transform: `rotate(-90 ${n(left + labelW + columns.length * cellW + cellW / 2 + 4)} ${n(top + headH - s.gridHeaderPadY)})` }));
-    shownRows.forEach((row, index) => {
-      const y = top + headH + index * cellH;
-      const entry = content.rows[row];
-      let count = 0;
-      const marks: string[] = [];
-      columns.forEach((column, position) => {
-        const shown = visibleMarks(content, row, column, kinds);
-        count += shown.length;
-        if (shown.length === 0) return;
-        // A contradicted claim must not hide behind another mark of its cell.
-        const first = shown.find(isContradicted) ?? shown[0];
-        const kind = markKindOf(first.kind);
-        const contradicted = isContradicted(first);
-        const text = `${first.forward ? "→" : "←"}${kind.short}${verdictSign(first)}${shown.length > 1 ? `+${shown.length - 1}` : ""}`;
-        const color = contradicted ? grid.unmetFill : grid[kind.token];
-        const width = Math.min(cellW - 4, measure.width(text, "gridMark") + 2 * s.gridMarkPadX);
-        const x = left + labelW + position * cellW + (cellW - width) / 2;
-        marks.push(`<rect ${attrs({ x, y: y + (cellH - s.gridMarkH) / 2, width, height: s.gridMarkH, rx: 3, fill: color, "fill-opacity": contradicted ? 1 : 0.14, stroke: color, "stroke-width": 1 })}/>`);
-        marks.push(textAt(text, x + width / 2, baseline(y, cellH, "gridMark"), "gridMark", contradicted ? grid.unmetText : color, tokens, { "text-anchor": "middle" }));
-      });
-      const gap = content.complete && count === 0;
-      if (gap) parts.push(`<rect ${attrs({ x: left, y, width: labelW, height: cellH, fill: grid.gapFill })}/>`);
-      else if (index % 2 === 1) parts.push(`<rect ${attrs({ x: left, y, width: tableWidth, height: cellH, fill: grid.stripe })}/>`);
-      parts.push(`<line ${attrs({ x1: left, y1: y, x2: left + tableWidth, y2: y, stroke: grid.rule })}/>`);
-      let x = left + s.gridPadX;
-      if (entry.id) {
-        parts.push(textAt(entry.id, x, baseline(y, cellH, "gridId"), "gridId", gap ? grid.gapText : grid.idText, tokens));
-        x += idW + 8;
-      }
-      parts.push(textAt(fit(entry.name, left + labelW - s.gridPadX - x, "gridCell", measure), x, baseline(y, cellH, "gridCell"), "gridCell", gap ? grid.gapText : grid.headerText, tokens));
-      parts.push(...marks);
-      parts.push(textAt(String(count), left + labelW + columns.length * cellW + countW / 2, baseline(y, cellH, "gridCell"), "gridCell", gap ? grid.gapText : grid.muted, tokens, { "text-anchor": "middle" }));
-    });
-    const totalsY = top + headH + shownRows.length * cellH;
-    parts.push(`<rect ${attrs({ x: left, y: totalsY, width: tableWidth, height: cellH, fill: grid.headerFill })}/>`);
-    parts.push(`<line ${attrs({ x1: left, y1: totalsY, x2: left + tableWidth, y2: totalsY, stroke: grid.strongRule })}/>`);
-    parts.push(textAt("Traces", left + s.gridPadX, baseline(totalsY, cellH, "gridHeader"), "gridHeader", grid.muted, tokens));
-    columnTotals.forEach((total, position) => {
-      const gap = content.complete && total === 0;
-      parts.push(textAt(String(total), left + labelW + position * cellW + cellW / 2, baseline(totalsY, cellH, "gridCell"), "gridCell", gap ? grid.gapText : grid.muted, tokens, { "text-anchor": "middle" }));
-    });
-    for (let position = 0; position <= columns.length; position += 1) {
-      const x = left + labelW + position * cellW;
-      parts.push(`<line ${attrs({ x1: x, y1: top, x2: x, y2: top + tableHeight, stroke: position === 0 || position === columns.length ? grid.strongRule : grid.rule })}/>`);
-    }
-    parts.push(`<line ${attrs({ x1: left, y1: top + headH, x2: left + tableWidth, y2: top + headH, stroke: grid.strongRule })}/>`);
+    const drawn = drawMatrix(content, { ...defaultSelection(model), ...selection }, { left, top, tokens, grid, measure });
+    tableWidth = drawn.width;
+    tableHeight = drawn.height;
+    parts.push(...drawn.parts);
   }
   const frameWidth = Math.max(tableWidth + 2 * s.framePad, measure.lineWidth(frame.title) + 2 * s.frameTabPadX + 8, ...rows.map((line) => measure.lineWidth(line) + 2 * s.frameTabPadX));
   const width = Math.ceil(frameWidth + 2 * s.frameInset);

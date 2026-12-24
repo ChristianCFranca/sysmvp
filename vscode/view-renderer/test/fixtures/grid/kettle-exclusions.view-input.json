@@ -1,0 +1,3091 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/grid-overview/KettleOverview.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ModelingMetadata.sysml",
+    "sourceDomain": "standard-library"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/RequirementDerivation.sysml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     10,
+     12,
+     10,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     31,
+     11,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     20,
+     12,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     30,
+     12,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     31,
+     15,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     16,
+     20,
+     16,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     16,
+     29,
+     16,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     31,
+     19,
+     46
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     20,
+     20,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     29,
+     20,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     31,
+     23,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     15,
+     24,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     15,
+     25,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     16,
+     27,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     35,
+     28,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     29,
+     35,
+     29,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     24,
+     30,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     34,
+     30,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     35,
+     33,
+     50
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     24,
+     34,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     34,
+     34,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     29,
+     45,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     46,
+     29,
+     46,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     29,
+     47,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     48,
+     13,
+     48,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     48,
+     22,
+     48,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     49,
+     13,
+     49,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     49,
+     26,
+     49,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
+     13,
+     50,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
+     21,
+     50,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     51,
+     17,
+     51,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     52,
+     21,
+     52,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     53,
+     24,
+     53,
+     58
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     53,
+     31,
+     53,
+     57
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     55,
+     21,
+     55,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     56,
+     24,
+     56,
+     58
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     56,
+     31,
+     56,
+     57
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     65,
+     8,
+     65,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     65,
+     8,
+     68,
+     9
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     65,
+     9,
+     65,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     69,
+     8,
+     69,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     69,
+     8,
+     73,
+     9
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     69,
+     9,
+     69,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     74,
+     8,
+     74,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     74,
+     9,
+     74,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     74,
+     20,
+     74,
+     58
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     74,
+     31,
+     74,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     74,
+     46,
+     74,
+     57
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     75,
+     8,
+     75,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     75,
+     9,
+     75,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     75,
+     20,
+     75,
+     49
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     75,
+     31,
+     75,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     75,
+     39,
+     75,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     76,
+     8,
+     76,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     76,
+     16,
+     76,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     76,
+     31,
+     76,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     77,
+     8,
+     77,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     77,
+     16,
+     77,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     77,
+     31,
+     77,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     78,
+     8,
+     78,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     78,
+     16,
+     78,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     78,
+     35,
+     78,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     79,
+     8,
+     79,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     79,
+     17,
+     79,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     79,
+     25,
+     79,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     80,
+     8,
+     80,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     80,
+     17,
+     80,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     80,
+     30,
+     80,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     82,
+     8,
+     82,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     82,
+     20,
+     82,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     82,
+     32,
+     82,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     83,
+     8,
+     83,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     83,
+     20,
+     83,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     83,
+     37,
+     83,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     84,
+     8,
+     84,
+     46
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     84,
+     20,
+     84,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     84,
+     39,
+     84,
+     45
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     91,
+     9,
+     91,
+     23
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Context::boilQuickly"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Context::boilWater"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Context::heater"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Context::powerTest"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Context::powerTest::objective::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Context::quiet"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Context::safeToTouch"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Context::shell"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Context::shutOffTest"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Context::shutOffTest::objective::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Context::thermostat"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Heater"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Shell"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::Exclusions"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::Exclusions::campingSupply"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::Exclusions::campingSupply::heating"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::Exclusions::cordless"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::Exclusions::householdSupply"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::Exclusions::householdSupply::heating"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::autoShutOff"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::autoShutOff::cutOff"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::heat"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::heaterPower"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::heaterPower::heating"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::noiseLimit"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::switchOff"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::wallTemperature"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Specification::wallTemperature::casing"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Thermostat"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Traces::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::Traces::::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleOverview::withExclusions"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ModelingMetadata::Refinement"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "RequirementDerivation::DerivationMetadata"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 32,
+    "ownerQualifiedName": "KettleOverview::Context::powerTest::objective",
+    "metaclass": "RequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 35,
+    "ownerQualifiedName": "KettleOverview::Context::shutOffTest::objective",
+    "metaclass": "RequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 62,
+    "ownerQualifiedName": "KettleOverview::Traces",
+    "metaclass": "AllocationUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 65,
+    "ownerQualifiedName": "KettleOverview::Traces",
+    "metaclass": "AllocationUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 38,
+    "ownerQualifiedName": "KettleOverview::Traces",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 41,
+    "ownerQualifiedName": "KettleOverview::Traces",
+    "metaclass": "ConnectionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 45,
+    "ownerQualifiedName": "KettleOverview::Traces",
+    "metaclass": "Dependency",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 50,
+    "ownerQualifiedName": "KettleOverview::Traces",
+    "metaclass": "Dependency",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 53,
+    "ownerQualifiedName": "KettleOverview::Traces",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 56,
+    "ownerQualifiedName": "KettleOverview::Traces",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 59,
+    "ownerQualifiedName": "KettleOverview::Traces",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 68,
+    "ownerQualifiedName": "KettleOverview::Traces",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 71,
+    "ownerQualifiedName": "KettleOverview::Traces",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 74,
+    "ownerQualifiedName": "KettleOverview::Traces",
+    "metaclass": "SatisfyRequirementUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 37,
+    "ownerQualifiedName": "KettleOverview::Traces::",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 40,
+    "ownerQualifiedName": "KettleOverview::Traces::",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 43,
+    "ownerQualifiedName": "KettleOverview::Traces::",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 48,
+    "ownerQualifiedName": "KettleOverview::Traces::",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "derivation",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "not-satisfy",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "not-satisfy",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "not-satisfy",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "satisfy",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 49
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "verify",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "verifyRequirementTarget",
+    "ordinal": 87
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "derivation",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "derivation",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "satisfy",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 47
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "verify",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "verifyRequirementTarget",
+    "ordinal": 92
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "satisfy",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "typing",
+    "ordinal": 51
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "typing",
+    "ordinal": 77
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "typing",
+    "ordinal": 80
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "typing",
+    "ordinal": 65
+   },
+   {
+    "kind": "relationship",
+    "source": 22,
+    "relationshipKind": "allocate",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 22,
+    "relationshipKind": "dependency",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 23,
+    "relationshipKind": "dependency",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 24,
+    "relationshipKind": "typing",
+    "ordinal": 68
+   },
+   {
+    "kind": "relationship",
+    "source": 26,
+    "relationshipKind": "allocate",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 28,
+    "relationshipKind": "typing",
+    "ordinal": 72
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "allocateSource",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "allocateSource",
+    "ordinal": 27
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "allocateTarget",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "allocateTarget",
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "containment",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "containment",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "containment",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "containment",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 39
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 43
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 40
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 44
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "satisfySource",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "satisfySource",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "satisfySource",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "satisfySource",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "satisfySource",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "satisfySource",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 30,
+    "relationshipKind": "satisfyTarget",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 31,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 33
+   },
+   {
+    "kind": "relationship",
+    "source": 31,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 37
+   },
+   {
+    "kind": "relationship",
+    "source": 31,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 41
+   },
+   {
+    "kind": "relationship",
+    "source": 31,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 45
+   }
+  ],
+  "selectedView": {
+   "reference": 32,
+   "kind": "grid-view",
+   "name": "withExclusions",
+   "source": 77
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "grid-view",
+   "exposedRoots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    32,
+    33,
+    34,
+    35,
+    37,
+    39,
+    40,
+    41,
+    42
+   ],
+   "nodes": [
+    {
+     "reference": 13,
+     "presentationKey": "p:095f6dcb49858dfc8f676b74797a3bd0c8759fac09c8a11ec8a19414a02c2b10",
+     "metaclass": "Package",
+     "notationRole": "namespace",
+     "name": "Specification",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 25,
+     "presentationKey": "p:32f60b0e934782d2acde54bf7782bb1779a7a51c98d6f28cb35ddadf21005495",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "noiseLimit",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-04"
+    },
+    {
+     "reference": 20,
+     "presentationKey": "p:1ba242012122136e871e391e04184baf97bc61116dd18ada049e8211cc58c41f",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "autoShutOff",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-02"
+    },
+    {
+     "reference": 21,
+     "presentationKey": "p:a2d14559cc951425c85381218ffe1e52f2ed53b6f8aaf2d14794a422515122fd",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "cutOff",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 29,
+        "label": "Thermostat"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 23,
+     "presentationKey": "p:27b0e6efb585314b773df40c6441e77a5d831d79addb5291eb0f3b644dc6dfff",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "heaterPower",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-01"
+    },
+    {
+     "reference": 24,
+     "presentationKey": "p:ff9c30e2fea3a60e19d1f7af4a31161303ca2d76d58dcf56b1f99d993bb91589",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "heating",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 11,
+        "label": "Heater"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 27,
+     "presentationKey": "p:e2cf6f9bcc462235342cb183e31447f9ad0b4916dd8e7213e5ab6f01bdf9a83b",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "wallTemperature",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-03"
+    },
+    {
+     "reference": 28,
+     "presentationKey": "p:9d682740defcfd409424b14c4d1f8b4791f897f9b784c7cf871cc2098045c8d2",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "casing",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 12,
+        "label": "Shell"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 22,
+     "presentationKey": "p:2ca88a64f3426a1658e276b060b059c2209014973b69776b5178dc7e0830592d",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "heat",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 11,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 26,
+     "presentationKey": "p:69324aa0bf027cf26a1fd20427327cab23720288ee7cd5e13389aedbfd6fda2f",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "switchOff",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:f101a5212f90183063640c4b3956af0062af6e4b36081e5afdcda4e54d89cae5",
+     "metaclass": "Package",
+     "notationRole": "namespace",
+     "name": "Exclusions",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 13,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 15,
+     "presentationKey": "p:6cf2cd8dfa7c041af07519d83a377b93ef6eebaabe9a6e4cff715204a381d3c6",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "campingSupply",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 15,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-06"
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:fdaab697a5a11cbfbcd7a2a091329f2569a36daaf701c9c52e4474cb530a5131",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "heating",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 11,
+        "label": "Heater"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:e392cc8532bb82195964797971cf5cec33d9da06a3e2b17d5cac5d6ed27a49c0",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "householdSupply",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 18,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-07"
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:799c86bd569861f1f4930464c0f0a6037b1ef27797c81d01239c7dcd747760ec",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "heating",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 11,
+        "label": "Heater"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 19,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:b9bed308319a49459e323bb0889223e721a10f47cbb8b5ad5270357b81cb0f36",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "cordless",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "SYS-05"
+    },
+    {
+     "reference": 39,
+     "presentationKey": "p:8757a852379eb2d02714b6592ee3d73e8f2aa4167b5e56e21d3c7c6f8885734a",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 38,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        17
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 49,
+     "presentationKey": "p:11fed55473eff9a4ed9f6d7d42979866480303e6448a5f9070ea0dd6eeb83853",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 16,
+     "source": 37,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "derivation"
+    },
+    {
+     "reference": 40,
+     "presentationKey": "p:a21153afd9301eabc7874fe7db67c293d08df7b823543a22c0af3d9a5aef565f",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 41,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        19
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 50,
+     "presentationKey": "p:bde0bc2bde7a9d254587c0d7872d9e62efce207f9fd61e5e2f6343f6ed2b65f4",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 18,
+     "source": 40,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "derivation"
+    },
+    {
+     "reference": 41,
+     "presentationKey": "p:4b403216c71a3b38bd2fa7e77ac56857bceb2f328871f01fd635731c965f97da",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 45,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        21
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 51,
+     "presentationKey": "p:1336877d296012bccc85114e0d25d7948006fdfb20673a7c10e0c0c5b4602b11",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 20,
+     "source": 43,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "refinement"
+    },
+    {
+     "reference": 42,
+     "presentationKey": "p:392102a0b33326c017ccb8fad4b65594cfdc0138ebf304b6eb5ec69c57d7d45f",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 50,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        23
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 52,
+     "presentationKey": "p:b3f1f21fe7215ca0e6924a0d3212a9d3744aadb3c4b8b0458d7217bab6411ee7",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 22,
+     "source": 48,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "refinement"
+    },
+    {
+     "reference": 43,
+     "presentationKey": "p:bdeb49057373bb8cff6ccdf1de092d102be1908b234572f18040b4df4ac71388",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 53,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "not-met",
+      "claimHolds": false,
+      "reasons": [
+       "`heating.power >= 2000 [W]` is false (heating.power = 1800 [W])"
+      ]
+     }
+    },
+    {
+     "reference": 44,
+     "presentationKey": "p:fee065cde993d90adcc44d10de5c5bdcfb205ebd207933c332c5b3df02339c34",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 56,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "met",
+      "claimHolds": true,
+      "reasons": [
+       "`cutOff.delay <= 5 [s]` is true (cutOff.delay = 4 [s])"
+      ]
+     }
+    },
+    {
+     "reference": 45,
+     "presentationKey": "p:1b210ef67e50c44fe9af7858877ff3f19976103d3111c6a3706929d0dbd47e1e",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 59,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "undetermined",
+      "claimHolds": null,
+      "reasons": [
+       "'casing.outerTemperature' has no value"
+      ]
+     }
+    },
+    {
+     "reference": 46,
+     "presentationKey": "p:aac3094e69dd8bbcfaa1d6a9893d7f3c1a743ccf8ab306b045c0c190bb64954b",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 68,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "no-constraint",
+      "claimHolds": null,
+      "reasons": [
+       "the requirement has no constraint expression to evaluate"
+      ]
+     }
+    },
+    {
+     "reference": 47,
+     "presentationKey": "p:7072cf01d95d1724a288a5372a0a9d37edd699e94d01b7eff803cdbb329d67a3",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 71,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "not-met",
+      "claimHolds": true,
+      "reasons": [
+       "`heating.power <= 1500 [W]` is false (heating.power = 1800 [W])"
+      ]
+     }
+    },
+    {
+     "reference": 48,
+     "presentationKey": "p:beb5ff49a41d0825d6d7e992a755af6ff7376da75aadc081a301accd6463b8a0",
+     "metaclass": "SatisfyRequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 74,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "satisfaction": {
+      "verdict": "met",
+      "claimHolds": false,
+      "reasons": [
+       "`heating.power <= 3000 [W]` is true (heating.power = 1800 [W])"
+      ]
+     }
+    },
+    {
+     "reference": 37,
+     "presentationKey": "p:900edbd93ebb1ff74a27fe3a60d51dc498f44d2bd8ce1c1fcc80d448e5d2f744",
+     "metaclass": "AllocationUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 62,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 38,
+     "presentationKey": "p:59f3d709602c31d7f9fe6ccb5cb2eb07b1c9a1272e84d6d1c07061d0a754ec04",
+     "metaclass": "AllocationUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 65,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 0,
+     "presentationKey": "p:654bfe17be0f80f672d73b931941d4c99493a87658c004244810615e68b094f6",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "boilQuickly",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 21,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "N-01"
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:1b83d4c10cfa4df40cb32351c93a637d6272668066468d83438e0a2457f5f4c8",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "safeToTouch",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 22,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "N-02"
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:d206acfc6cf225242668b7ed04d7884e82d300401a93f153e3afa7fa74576422",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "quiet",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 23,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "N-03"
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:e70eb339a472a7362bd4c80b6c975279dc0275586b4b10fef6f7d25486d546ef",
+     "metaclass": "VerificationCaseUsage",
+     "notationRole": "usage",
+     "name": "shutOffTest",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 34,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 36,
+     "presentationKey": "p:6b7ce6890799c44dc62c732e5b029a3678b4cf32b0881b9a52c165a9042d109c",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 35,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:fe570a1483070a156c028a71c6c53b36ec931dac06a75e449384b61e438e0836",
+     "metaclass": "VerificationCaseUsage",
+     "notationRole": "usage",
+     "name": "powerTest",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 31,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 35,
+     "presentationKey": "p:1dcbc67e95bcebb2591bceb8116c41a9f4cee8342341b66592924cd5796becaa",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 32,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:88f540945c7303ba5ee639aa9730f1dcbeeaf83b6415a5297f901e156c858188",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "thermostat",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 29,
+        "label": "Thermostat"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 26,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:0f450d94c4fb8c5b4a3c61a489d49334ab1503a0aee58c92be97a734d1779aaa",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "shell",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 12,
+        "label": "Shell"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 28,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:11789576d0e698feef3c62c9422aa0a0b645a31e987aaf0f8d5fdbb781c49f7e",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "heater",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 11,
+        "label": "Heater"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 24,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:85010a9c5c0bf72d1a07bcff401fd587ebb8158f5fc0275c5414f43d3091999d",
+     "metaclass": "UseCaseUsage",
+     "notationRole": "usage",
+     "name": "boilWater",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 30,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 90,
+     "source": 24,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 4
+     },
+     "provenance": "authored",
+     "navigation": 54
+    },
+    {
+     "reference": 96,
+     "source": 24,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 41
+     },
+     "provenance": "authored",
+     "navigation": 55
+    },
+    {
+     "reference": 91,
+     "source": 25,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 2
+     },
+     "provenance": "authored",
+     "navigation": 57
+    },
+    {
+     "reference": 97,
+     "source": 25,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 39
+     },
+     "provenance": "authored",
+     "navigation": 58
+    },
+    {
+     "reference": 92,
+     "source": 26,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 6
+     },
+     "provenance": "authored",
+     "navigation": 60
+    },
+    {
+     "reference": 98,
+     "source": 26,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 40
+     },
+     "provenance": "authored",
+     "navigation": 61
+    },
+    {
+     "reference": 93,
+     "source": 27,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 15
+     },
+     "provenance": "authored",
+     "navigation": 69
+    },
+    {
+     "reference": 99,
+     "source": 27,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 41
+     },
+     "provenance": "authored",
+     "navigation": 70
+    },
+    {
+     "reference": 94,
+     "source": 28,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 11
+     },
+     "provenance": "authored",
+     "navigation": 72
+    },
+    {
+     "reference": 100,
+     "source": 28,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 41
+     },
+     "provenance": "authored",
+     "navigation": 73
+    },
+    {
+     "reference": 95,
+     "source": 29,
+     "kind": "satisfySource",
+     "target": {
+      "status": "resolved",
+      "node": 13
+     },
+     "provenance": "authored",
+     "navigation": 75
+    },
+    {
+     "reference": 101,
+     "source": 29,
+     "kind": "satisfyTarget",
+     "target": {
+      "status": "resolved",
+      "node": 41
+     },
+     "provenance": "authored",
+     "navigation": 76
+    },
+    {
+     "reference": 78,
+     "source": 30,
+     "kind": "allocateSource",
+     "target": {
+      "status": "resolved",
+      "node": 8
+     },
+     "provenance": "authored",
+     "navigation": 63
+    },
+    {
+     "reference": 80,
+     "source": 30,
+     "kind": "allocateTarget",
+     "target": {
+      "status": "resolved",
+      "node": 41
+     },
+     "provenance": "authored",
+     "navigation": 64
+    },
+    {
+     "reference": 79,
+     "source": 31,
+     "kind": "allocateSource",
+     "target": {
+      "status": "resolved",
+      "node": 9
+     },
+     "provenance": "authored",
+     "navigation": 66
+    },
+    {
+     "reference": 81,
+     "source": 31,
+     "kind": "allocateTarget",
+     "target": {
+      "status": "resolved",
+      "node": 39
+     },
+     "provenance": "authored",
+     "navigation": 67
+    },
+    {
+     "reference": 102,
+     "source": 17,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 34
+     },
+     "provenance": "authored",
+     "navigation": 39
+    },
+    {
+     "reference": 103,
+     "source": 19,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 34
+     },
+     "provenance": "authored",
+     "navigation": 42
+    },
+    {
+     "reference": 86,
+     "source": 20,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 4
+     },
+     "provenance": "authored",
+     "navigation": 46
+    },
+    {
+     "reference": 88,
+     "source": 20,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 32
+     },
+     "provenance": "authored",
+     "navigation": 47
+    },
+    {
+     "reference": 104,
+     "source": 21,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 33
+     },
+     "provenance": "authored",
+     "navigation": 44
+    },
+    {
+     "reference": 87,
+     "source": 22,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 8
+     },
+     "provenance": "authored",
+     "navigation": 51
+    },
+    {
+     "reference": 89,
+     "source": 22,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 42
+     },
+     "provenance": "authored",
+     "navigation": 52
+    },
+    {
+     "reference": 105,
+     "source": 23,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 33
+     },
+     "provenance": "authored",
+     "navigation": 49
+    },
+    {
+     "reference": 64,
+     "source": 40,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 12
+     },
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 58,
+     "source": 41,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 11
+     },
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 68,
+     "source": 39,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 29
+     },
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 71,
+     "source": 3,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 29
+     },
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 75,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 11
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 77,
+     "source": 7,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 12
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 69,
+     "source": 12,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 11
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 70,
+     "source": 14,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 11
+     },
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 60,
+     "source": 38,
+     "kind": "verifyRequirementTarget",
+     "target": {
+      "status": "resolved",
+      "node": 4
+     },
+     "provenance": "authored",
+     "navigation": 33
+    },
+    {
+     "reference": 66,
+     "source": 36,
+     "kind": "verifyRequirementTarget",
+     "target": {
+      "status": "resolved",
+      "node": 2
+     },
+     "provenance": "authored",
+     "navigation": 36
+    }
+   ],
+   "edges": [
+    {
+     "reference": 57,
+     "source": 41,
+     "target": 4,
+     "origin": 24,
+     "kind": "satisfy",
+     "provenance": "authored",
+     "navigation": 53
+    },
+    {
+     "reference": 67,
+     "source": 39,
+     "target": 2,
+     "origin": 25,
+     "kind": "satisfy",
+     "provenance": "authored",
+     "navigation": 56
+    },
+    {
+     "reference": 63,
+     "source": 40,
+     "target": 6,
+     "origin": 26,
+     "kind": "satisfy",
+     "provenance": "authored",
+     "navigation": 59
+    },
+    {
+     "reference": 54,
+     "source": 41,
+     "target": 15,
+     "origin": 27,
+     "kind": "not-satisfy",
+     "provenance": "authored",
+     "navigation": 68
+    },
+    {
+     "reference": 55,
+     "source": 41,
+     "target": 11,
+     "origin": 28,
+     "kind": "not-satisfy",
+     "provenance": "authored",
+     "navigation": 71
+    },
+    {
+     "reference": 56,
+     "source": 41,
+     "target": 13,
+     "origin": 29,
+     "kind": "not-satisfy",
+     "provenance": "authored",
+     "navigation": 74
+    },
+    {
+     "reference": 72,
+     "source": 8,
+     "target": 41,
+     "origin": 30,
+     "kind": "allocate",
+     "provenance": "implied",
+     "navigation": 63
+    },
+    {
+     "reference": 76,
+     "source": 9,
+     "target": 39,
+     "origin": 31,
+     "kind": "allocate",
+     "provenance": "implied",
+     "navigation": 66
+    },
+    {
+     "reference": 53,
+     "source": 32,
+     "target": 4,
+     "origin": 16,
+     "kind": "derivation",
+     "provenance": "authored",
+     "navigation": 38
+    },
+    {
+     "reference": 82,
+     "source": 16,
+     "target": 17,
+     "origin": 17,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 37
+    },
+    {
+     "reference": 61,
+     "source": 33,
+     "target": 2,
+     "origin": 18,
+     "kind": "derivation",
+     "provenance": "authored",
+     "navigation": 41
+    },
+    {
+     "reference": 62,
+     "source": 33,
+     "target": 6,
+     "origin": 18,
+     "kind": "derivation",
+     "provenance": "authored",
+     "navigation": 41
+    },
+    {
+     "reference": 83,
+     "source": 18,
+     "target": 19,
+     "origin": 19,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 40
+    },
+    {
+     "reference": 74,
+     "source": 4,
+     "target": 32,
+     "origin": 20,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 46
+    },
+    {
+     "reference": 84,
+     "source": 20,
+     "target": 21,
+     "origin": 21,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 43
+    },
+    {
+     "reference": 73,
+     "source": 8,
+     "target": 42,
+     "origin": 22,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 51
+    },
+    {
+     "reference": 85,
+     "source": 22,
+     "target": 23,
+     "origin": 23,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 48
+    },
+    {
+     "reference": 59,
+     "source": 37,
+     "target": 4,
+     "origin": 38,
+     "kind": "verify",
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 65,
+     "source": 35,
+     "target": 2,
+     "origin": 36,
+     "kind": "verify",
+     "provenance": "authored",
+     "navigation": 35
+    }
+   ],
+   "metadata": {
+    "layout": "relationship-matrix",
+    "rows": [
+     4,
+     2,
+     6,
+     1,
+     8,
+     9,
+     15,
+     11,
+     13
+    ],
+    "columns": [
+     32,
+     33,
+     34,
+     41,
+     39,
+     40,
+     42,
+     37,
+     35
+    ],
+    "cells": [
+     {
+      "row": 4,
+      "column": 41,
+      "edge": 0
+     },
+     {
+      "row": 2,
+      "column": 39,
+      "edge": 1
+     },
+     {
+      "row": 6,
+      "column": 40,
+      "edge": 2
+     },
+     {
+      "row": 15,
+      "column": 41,
+      "edge": 3
+     },
+     {
+      "row": 11,
+      "column": 41,
+      "edge": 4
+     },
+     {
+      "row": 13,
+      "column": 41,
+      "edge": 5
+     },
+     {
+      "row": 8,
+      "column": 41,
+      "edge": 6
+     },
+     {
+      "row": 9,
+      "column": 39,
+      "edge": 7
+     },
+     {
+      "row": 4,
+      "column": 32,
+      "edge": 8
+     },
+     {
+      "row": 2,
+      "column": 33,
+      "edge": 10
+     },
+     {
+      "row": 6,
+      "column": 33,
+      "edge": 11
+     },
+     {
+      "row": 4,
+      "column": 32,
+      "edge": 13
+     },
+     {
+      "row": 8,
+      "column": 42,
+      "edge": 15
+     },
+     {
+      "row": 4,
+      "column": 37,
+      "edge": 17
+     },
+     {
+      "row": 2,
+      "column": 35,
+      "edge": 18
+     }
+    ]
+   },
+   "scene": {
+    "kind": "grid"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "withExclusions",
+   "shortName": null,
+   "qualifiedName": "KettleOverview::withExclusions",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/grid-overview/KettleOverview.sysml",
+    "range": [
+     91,
+     9,
+     91,
+     23
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GridView",
+    "shortName": "grv",
+    "qualifiedName": "StandardViewDefinitions::GridView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      102,
+      19,
+      102,
+      27
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Specification",
+      "shortName": null,
+      "qualifiedName": "KettleOverview::Specification",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/grid-overview/KettleOverview.sysml",
+       "range": [
+        10,
+        12,
+        10,
+        25
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": true,
+    "candidates": 16,
+    "selected": 16,
+    "exposed": 16,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Context",
+      "shortName": null,
+      "qualifiedName": "KettleOverview::Context",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/grid-overview/KettleOverview.sysml",
+       "range": [
+        44,
+        12,
+        44,
+        19
+       ]
+      }
+     }
+    },
+    "wildcard": true,
+    "recursive": false,
+    "candidates": 9,
+    "selected": 9,
+    "exposed": 9,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 25,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 25
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

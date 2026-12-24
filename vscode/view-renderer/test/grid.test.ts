@@ -2,10 +2,11 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildGrid, cellKey, gridToCsv, gridToSvg, THEMES, type RelationshipMatrix } from "../src/index.ts";
-import { defaultSelection, isContradicted, markText, verdictSign, visibleMarks } from "../src/grid/export.ts";
+import { filteredKinds, gridFilters, groupByType, participants } from "../src/grid/layout.ts";
+import { defaultSelection, isContradicted, markText, markFace, visibleMarks } from "../src/grid/export.ts";
 import { fixture, GOLDEN_DIR, measurer } from "./support.ts";
 
-const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table", "drone-verdicts"];
+const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table", "drone-verdicts", "kettle-overview", "kettle-exclusions"];
 const grid = (name: string) => buildGrid(fixture(`grid/${name}`));
 const matrix = (name: string) => {
   const content = grid(name).content;
@@ -73,7 +74,7 @@ describe("the verdict of a satisfy in a Grid View (7.21.4)", () => {
   };
 
   it("says whether each claim holds, and stays plain when there is nothing to evaluate", () => {
-    const read = (row: string, column: string) => [verdictSign(markOf(row, column)), markText(markOf(row, column))];
+    const read = (row: string, column: string) => [markFace(markOf(row, column)).sign, markText(markOf(row, column))];
     expect(read("SYS-01 maxMass", "light")).toEqual(["✓", "← satisfy (holds)"]);
     expect(read("SYS-01 maxMass", "heavy")).toEqual(["✗", "← satisfy (does not hold)"]);
     expect(read("SYS-01 maxMass", "sketch")).toEqual(["?", "← satisfy (not decided)"]);
@@ -86,6 +87,64 @@ describe("the verdict of a satisfy in a Grid View (7.21.4)", () => {
     const heavy = markOf("SYS-01 maxMass", "heavy");
     expect(isContradicted(heavy)).toBe(true);
     expect(heavy.satisfaction?.reasons).toEqual(["`drone.mass <= limit` is false (drone.mass = 12 [kg], limit = 10 [kg])"]);
+  });
+});
+
+describe("a matrix arranged for reading", () => {
+  const typesOf = (entries: RelationshipMatrix["rows"], indexes: number[]) => [...new Set(indexes.map((index) => entries[index].type))];
+
+  it("groups an axis by element type, by first appearance, keeping the order given inside a group", () => {
+    const content = matrix("kettle-overview");
+    const all = content.columns.map((_, index) => index);
+    expect(groupByType(content.columns, all).map((group) => [group.type, group.members.length])).toEqual([["requirement", 3], ["part", 3], ["use case", 1], ["verification", 2]]);
+    const reversed = groupByType(content.columns, [...all].reverse());
+    expect(reversed.map((group) => group.type)).toEqual(["verification", "use case", "part", "requirement"]);
+    expect(reversed[2].members.map((index) => content.columns[index].text)).toEqual(["shell", "thermostat", "heater"]);
+  });
+
+  it("shows every traceability relationship until one is isolated", () => {
+    const content = matrix("kettle-design");
+    expect(filteredKinds(content, new Set())).toEqual(defaultSelection(grid("kettle-design")).kinds);
+    expect([...filteredKinds(content, new Set(["satisfy"]))]).toEqual(["satisfy"]);
+  });
+
+  it("answers satisfy with its negated form too", () => {
+    const content = matrix("kettle-exclusions");
+    const satisfy = gridFilters(content).filter((filter) => filter.kinds.includes("not-satisfy"));
+    expect(satisfy.map((filter) => [filter.label, filter.kinds, filter.count])).toEqual([["satisfy", ["satisfy", "not-satisfy"], 6]]);
+  });
+
+  it("keeps the types an isolated relationship relates, with the elements that miss it", () => {
+    const content = matrix("kettle-overview");
+    const kinds = filteredKinds(content, new Set(["verify"]));
+    const { rows, columns } = participants(content, kinds);
+    expect(typesOf(content.rows, rows)).toEqual(["requirement"]);
+    expect(typesOf(content.columns, columns)).toEqual(["verification"]);
+    const missing = rows.filter((row) => columns.every((column) => visibleMarks(content, row, column, kinds).length === 0));
+    // SYS-03 is derived and satisfied, yet nothing verifies it.
+    expect(missing.map((row) => content.rows[row].text)).toEqual(["SYS-03 wallTemperature", "SYS-04 noiseLimit"]);
+  });
+});
+
+describe("the face of a mark", () => {
+  const faces = (name: string, row: string, column: string) => {
+    const content = matrix(name);
+    const r = content.rows.findIndex((entry) => entry.text === row);
+    const c = content.columns.findIndex((entry) => entry.text === column);
+    return (content.cells.get(cellKey(r, c)) ?? []).map(markFace);
+  };
+
+  it("says what the model states in words and whether its values back it as a sign", () => {
+    const read = (row: string) => faces("kettle-exclusions", row, "heater").map((face) => [face.text, face.sign, face.fill, face.token]);
+    expect(read("SYS-01 heaterPower")).toEqual([["sat", "✗", "solid", "unmetFill"]]);
+    expect(read("SYS-05 cordless")).toEqual([["not sat", "", "outline", "satisfy"]]);
+    expect(read("SYS-06 campingSupply")).toEqual([["not sat", "✓", "outline", "satisfy"]]);
+    expect(read("SYS-07 householdSupply")).toEqual([["not sat", "✗", "solid", "unmetFill"]]);
+  });
+
+  it("points at the end the relationship points at, one face per relationship of the cell", () => {
+    const both = faces("kettle-overview", "SYS-01 heaterPower", "N-01 boilQuickly");
+    expect(both.map((face) => [face.text, face.arrow]).sort()).toEqual([["der", "row"], ["ref", "column"]]);
   });
 });
 

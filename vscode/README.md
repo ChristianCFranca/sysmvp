@@ -33,7 +33,7 @@ A view is part of the model. Declare one, for example
 | Interconnection View | Parts, ports, connections, interfaces, flows with their items, and bindings. |
 | Action Flow View | Actions, successions, control nodes, parameters and swimlanes. |
 | State Transition View | Nested and parallel states, transitions with triggers, guards and effects. |
-| Grid View | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, gaps left visible. Exports CSV. |
+| Grid View | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type, gaps left visible. One click isolates `satisfy`, `verify` or `#derivation`. Exports CSV. |
 
 Press `/` in the Views panel to search views by name, package or kind; pin the ones you use, or
 let the panel follow the cursor. Turn a view to read top to bottom or left to right, click an element
@@ -44,7 +44,7 @@ to open its declaration, and export any view as SVG or PNG for your slides and r
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png" alt="Requirements-to-design traceability matrix" width="653" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png" alt="Traceability matrix of a kettle, grouped by element type, with a satisfy the values contradict in red and untraced elements in yellow" width="750" />
 </p>
 
 ## Start in two minutes

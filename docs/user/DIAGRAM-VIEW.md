@@ -100,7 +100,7 @@ A view's kind comes from the standard view definition that types it. The panel d
 | **Interconnection View** | Parts, ports on the part boundary, connections, interfaces, flows with their items, and bindings. |
 | **Action Flow View** | Actions, successions, control nodes, parameters and swimlanes. |
 | **State Transition View** | Nested and parallel states, with transitions labelled by their trigger, guard and effect. |
-| **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second. Otherwise a table of the exposed elements. |
+| **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. |
 
 Other standard view kinds (Sequence, Browser, Geometry) are not drawn yet.
 
@@ -121,6 +121,35 @@ The Views panel draws the model; the SysML text is the one place you change it. 
 add a part or a `satisfy`, or declare a new view in the editor, and every view, table and matrix
 that shows it refreshes once analysis of the changed text finishes. Views are laid out
 automatically each time they are drawn.
+
+## Reading a traceability matrix
+
+A Grid View with two `expose` statements puts the first on the rows and the second on the columns.
+Both are grouped by element type, and a cell shows one block per relationship:
+
+- The small triangle points at the end the relationship points at: left for the row, up for the
+  column.
+- `sat` is a `satisfy` and `not sat`, drawn as an outline, a `not satisfy`. The other blocks are
+  `ver` (`verify`), `der` (`#derivation`), `ref` (`#refinement`), `alloc` (`allocate`) and `dep`
+  (`dependency`).
+- A sign after `sat` or `not sat` says whether the model's values back that statement: `✓` when
+  they do, `✗` on solid red when they contradict it, and `?` when they do not decide it. `not sat ✓`
+  is therefore a correct statement about a requirement that is not met.
+
+**All** shows every relationship. Click one, such as `verify`, to see only that relationship and the
+element types it relates; click it again to go back, or hold Ctrl (Cmd on a Mac) to combine several.
+Yellow marks the rows and columns without any relationship shown: under **All** they trace to
+nothing, under `verify` they are the requirements nothing verifies. The SVG, PNG and CSV exports
+follow what the table shows.
+
+To choose the elements instead, filter the `expose` statements:
+
+```sysml
+view requirementsToParts : GridView {
+    expose Specification::*[@SysML::RequirementUsage];
+    expose Design::*[@SysML::PartUsage];
+}
+```
 
 ## Requirement traceability matrices
 
@@ -145,8 +174,7 @@ A satisfaction matrix lists every exposed requirement as a row and every other e
 a column. A filled cell is a `satisfy` of that requirement by that element; empty cells show what
 is not yet claimed. To add or remove one, write or delete the `satisfy` in the text.
 
-A mark also says whether the claim holds with the values in the model: `✓` when it does, `✗` on a
-red mark when it does not, and `?` when the values do not decide it. A requirement written only in
+Its sign says whether the claim holds with the values in the model. A requirement written only in
 words has nothing to evaluate, so its mark has no sign. Point at a mark to read the values behind
 it. The General View writes the same verdict, `holds` or `does not hold`, under `«satisfy»`; it is
 an addition of this panel, not part of the SysML notation. See

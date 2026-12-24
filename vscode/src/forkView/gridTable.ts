@@ -1,18 +1,24 @@
 // The Grid View in the fork's view panel: a table, not a drawing (SysML v2 9.2.20.2.5 arranges a
 // Grid View's elements and relationships in a rectangular grid and gives it no graphical
-// notation). Headers stay in place while the table scrolls; the reader can search, sort, choose
-// which relationship kinds to show and keep only the rows and columns without a trace. Hovering a
-// cell lights its row and column; clicking a name or a mark opens its declaration. The content
+// notation). Rows and columns are grouped by element type, and one click isolates a relationship
+// with the types that take part in it. Headers stay in place while the table scrolls; the reader
+// can search, sort and keep only the rows and columns without a trace. Hovering a cell lights its
+// row and column; clicking a name or a mark opens its declaration. The content
 // comes from `buildGrid` (view-renderer); this module only presents it. Its styles are its own,
 // injected once, with colours from the design tokens of the drawing's theme.
 import {
   markKindOf,
+  markFace,
   markText,
   TOKENS,
+  filteredKinds,
+  gridFilters,
+  groupByType,
   isContradicted,
-  verdictSign,
+  participants,
   visibleMarks,
   type GridEntry,
+  type GridMark,
   type GridModel,
   type GridSelection,
   type RelationshipMatrix,
@@ -25,7 +31,8 @@ type Order = "model" | "asc" | "desc";
 /** What the reader chose for one view; kept while the panel shows other views. */
 interface GridState {
   query: string;
-  kinds: Set<string> | undefined;
+  /** The relationships isolated by the reader; empty shows all of them. */
+  filters: Set<string>;
   gapsOnly: boolean;
   /** Matrix rows: by name, or by trace count. Table rows: by a column. */
   rowOrder: { by: "name" | "count" | number; order: Order };
@@ -45,11 +52,11 @@ const STYLE = `
 .fg-tools { display: contents; }
 .fg-bar input::placeholder { color: var(--fg-muted); }
 .fg-bar input:focus { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
-.fg-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--fg-rule); background: var(--fg-fill); color: var(--fg-text); border-radius: 10px; padding: 1px 8px; font: inherit; font-size: 11.5px; cursor: pointer; line-height: 18px; }
-.fg-chip .fg-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--fg-chip); }
-.fg-chip .fg-n { color: var(--fg-muted); }
-.fg-chip[aria-pressed="false"] { opacity: 0.5; }
-.fg-chip[aria-pressed="false"] .fg-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--fg-chip); }
+.fg-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--fg-rule); background: var(--fg-fill); color: var(--fg-chip, var(--fg-text)); border-radius: 5px; padding: 1px 8px; font: inherit; font-size: 11.5px; cursor: pointer; line-height: 18px; }
+.fg-chip .fg-n { color: var(--fg-muted); font-weight: 400; }
+.fg-chip:hover:not(:disabled) { border-color: var(--fg-strong-rule); }
+.fg-chip[aria-pressed="true"] { background: color-mix(in srgb, var(--fg-chip, var(--fg-text)) 14%, var(--fg-fill)); border-color: var(--fg-chip, var(--fg-text)); font-weight: 600; }
+.fg-filters { display: inline-flex; flex-wrap: wrap; gap: 5px; }
 .fg-chip.fg-gaps[aria-pressed="true"] { background: var(--fg-gap-fill); color: var(--fg-gap-text); border-color: transparent; }
 .fg-chip:disabled { cursor: default; opacity: 0.4; }
 .fg-chip:focus-visible { outline: 1px solid var(--vscode-focusBorder); }
@@ -64,24 +71,36 @@ table.fg-table { border-collapse: separate; border-spacing: 0; font-size: 11.5px
 .fg-table tbody th, .fg-table tfoot th { position: sticky; left: 0; z-index: 1; background: var(--fg-fill); text-align: left; font-weight: 400; border-right-color: var(--fg-strong-rule); }
 .fg-table tfoot th { z-index: 3; background: var(--fg-header-fill); }
 .fg-table thead th.fg-corner { left: 0; z-index: 4; vertical-align: bottom; text-align: left; border-right-color: var(--fg-strong-rule); }
-.fg-table tbody tr:nth-child(even) td, .fg-table tbody tr:nth-child(even) th { background: var(--fg-stripe); }
+.fg-table.fg-element tbody tr:nth-child(even) td { background: var(--fg-stripe); }
 .fg-name { display: flex; gap: 8px; align-items: baseline; padding: 5px 10px; white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; cursor: pointer; border-radius: 3px; }
 .fg-name:hover .fg-label { text-decoration: underline; }
 .fg-id { font-family: '${TOKENS.font.mono}', monospace; font-size: 11px; color: var(--fg-id-text); }
 .fg-label { color: var(--fg-header-text); overflow: hidden; text-overflow: ellipsis; }
-.fg-col { width: 38px; min-width: 38px; max-width: 38px; vertical-align: bottom; }
+.fg-matrix tbody th, .fg-matrix tfoot th, .fg-matrix thead th.fg-corner { border-right: 0; }
+.fg-matrix thead tr:first-child th { height: 22px; }
+.fg-matrix thead tr:nth-child(2) th { top: 23px; }
+.fg-table thead th.fg-type { color: var(--fg-muted); font-size: 11px; text-align: center; padding: 0 6px; white-space: nowrap; border-bottom-color: var(--fg-rule); }
+.fg-matrix .fg-first { border-left: 2px solid var(--fg-strong-rule); }
+.fg-table tbody .fg-band th { height: 22px; background: var(--fg-header-fill); color: var(--fg-muted); font-size: 11px; font-weight: 500; }
+.fg-band span { position: sticky; left: 0; padding: 0 10px; }
+.fg-col { min-width: 44px; vertical-align: bottom; }
 .fg-col .fg-name { writing-mode: vertical-rl; transform: rotate(180deg); max-height: 220px; max-width: none; padding: 8px 0; margin: 0 auto; gap: 6px; display: flex; }
 .fg-sort { background: none; border: none; color: var(--fg-muted); font: inherit; font-size: 11px; padding: 6px 10px; cursor: pointer; text-align: left; white-space: nowrap; }
 .fg-sort:hover { color: var(--fg-hover-text); }
 .fg-sort[data-active="true"] { color: var(--fg-hover-text); }
 .fg-count { text-align: center; color: var(--fg-muted); min-width: 38px; }
-.fg-cell { text-align: center; height: 28px; min-width: 38px; }
-.fg-mark { display: inline-block; margin: 1px; padding: 0 4px; border-radius: 3px; font-size: 10px; font-weight: 600; line-height: 16px; color: var(--fg-chip); border: 1px solid var(--fg-chip); background: color-mix(in srgb, var(--fg-chip) 14%, transparent); cursor: pointer; white-space: nowrap; }
-.fg-mark:hover { background: color-mix(in srgb, var(--fg-chip) 28%, transparent); }
-.fg-mark.fg-unmet { color: var(--fg-unmet-text); background: var(--fg-unmet-fill); border-color: var(--fg-unmet-fill); }
-.fg-mark.fg-unmet:hover { background: var(--fg-unmet-fill); filter: brightness(1.12); }
+.fg-cell { height: 28px; }
+.fg-stack { display: flex; flex-direction: column; gap: 2px; box-sizing: border-box; height: 100%; min-height: 28px; padding: 2px; }
+.fg-mark { display: flex; flex: 1 0 24px; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; padding: 0 6px; font-size: 11px; font-weight: 600; color: var(--fg-chip); background: color-mix(in srgb, var(--fg-chip) 17%, var(--fg-fill)); cursor: pointer; white-space: nowrap; }
+.fg-mark:hover { background: color-mix(in srgb, var(--fg-chip) 30%, var(--fg-fill)); }
+.fg-mark.fg-negated { background: var(--fg-fill); box-shadow: inset 0 0 0 1.5px var(--fg-chip); }
+.fg-mark.fg-unmet { color: var(--fg-unmet-text); background: var(--fg-unmet-fill); }
+.fg-mark.fg-unmet:hover { filter: brightness(1.12); }
+.fg-arrow { width: 0; height: 0; border: 4px solid transparent; }
+.fg-arrow[data-to="row"] { border-left-width: 0; border-right: 5px solid currentColor; }
+.fg-arrow[data-to="column"] { border-top-width: 0; border-bottom: 5px solid currentColor; }
 .fg-summary .fg-unmet-count { color: var(--fg-unmet-text); background: var(--fg-unmet-fill); border-radius: 3px; padding: 0 5px; }
-.fg-table .fg-gap, .fg-table tbody tr:nth-child(even) th.fg-gap { background: var(--fg-gap-fill); }
+.fg-table .fg-gap { background: var(--fg-gap-fill); }
 .fg-gap .fg-label, .fg-gap .fg-id, td.fg-count.fg-gap, tfoot td.fg-gap { color: var(--fg-gap-text); }
 .fg-table .fg-hot-row td, .fg-table .fg-hot-row th, .fg-table .fg-hot-col { background: var(--fg-cross); }
 .fg-table td.fg-hot-cell { background: var(--fg-hover); box-shadow: inset 0 0 0 1px var(--fg-hover-text); }
@@ -174,15 +193,11 @@ export class GridTable {
     });
   }
 
-  /** Shows a grid. The same view keeps the reader's search, sort and kinds across edits. */
+  /** Shows a grid. The same view keeps the reader's search, sort and filters across edits. */
   show(model: GridModel, key: string): void {
     this.model = model;
     this.key = key;
-    const state = this.state();
-    if (model.content.layout === "matrix" && state.kinds === undefined) {
-      state.kinds = new Set(model.content.kinds.filter((kind) => kind.traceability).map((kind) => kind.key));
-    }
-    this.search.value = state.query;
+    this.search.value = this.state().query;
     this.renderHead();
     this.renderBody();
   }
@@ -205,7 +220,7 @@ export class GridTable {
   private state(): GridState {
     let state = this.states.get(this.key);
     if (!state) {
-      state = { query: "", kinds: undefined, gapsOnly: false, rowOrder: { by: "name", order: "model" }, columnOrder: "model" };
+      state = { query: "", filters: new Set(), gapsOnly: false, rowOrder: { by: "name", order: "model" }, columnOrder: "model" };
       this.states.set(this.key, state);
     }
     return state;
@@ -245,7 +260,10 @@ export class GridTable {
 
   private renderMatrix(matrix: RelationshipMatrix): void {
     const state = this.state();
-    const kinds = state.kinds ?? new Set<string>();
+    const kinds = filteredKinds(matrix, state.filters);
+    const isolated = gridFilters(matrix).filter((filter) => state.filters.has(filter.key));
+    // An isolated relationship is read against the types it relates; the others are not missing it.
+    const axes = isolated.length > 0 ? participants(matrix, kinds) : { rows: matrix.rows.map((_, index) => index), columns: matrix.columns.map((_, index) => index) };
     const query = state.query.trim().toLowerCase();
     const counts = { rows: new Map<number, number>(), columns: new Map<number, number>() };
     matrix.rows.forEach((_, row) => {
@@ -255,13 +273,13 @@ export class GridTable {
         counts.columns.set(column, (counts.columns.get(column) ?? 0) + marks);
       });
     });
-    const gapRows = matrix.rows.filter((_, row) => (counts.rows.get(row) ?? 0) === 0).length;
-    const gapColumns = matrix.columns.filter((_, column) => (counts.columns.get(column) ?? 0) === 0).length;
+    const gapRows = axes.rows.filter((row) => (counts.rows.get(row) ?? 0) === 0).length;
+    const gapColumns = axes.columns.filter((column) => (counts.columns.get(column) ?? 0) === 0).length;
     const gapsOnly = state.gapsOnly && matrix.complete;
 
     // Search keeps the matching rows and the matching columns; an axis with no match stays whole.
-    const filter = (entries: GridEntry[], count: Map<number, number>) => {
-      let kept = entries.map((_, index) => index);
+    const filter = (entries: GridEntry[], axis: number[], count: Map<number, number>) => {
+      let kept = axis;
       if (query) {
         const found = kept.filter((index) => this.matches(entries[index], query));
         if (found.length > 0) kept = found;
@@ -272,12 +290,12 @@ export class GridTable {
       if (!matrix.complete) kept = kept.filter((index) => (count.get(index) ?? 0) > 0);
       return kept;
     };
-    let rows = filter(matrix.rows, counts.rows);
-    let columns = filter(matrix.columns, counts.columns);
+    let rows = filter(matrix.rows, axes.rows, counts.rows);
+    let columns = filter(matrix.columns, axes.columns, counts.columns);
     if (gapsOnly) {
       // A gap row keeps every column and a gap column every row, so its emptiness shows.
-      if (rows.length === 0) rows = matrix.rows.map((_, index) => index);
-      if (columns.length === 0) columns = matrix.columns.map((_, index) => index);
+      if (rows.length === 0) rows = axes.rows;
+      if (columns.length === 0) columns = axes.columns;
     }
     const byName = (entries: GridEntry[]) => (a: number, b: number) => entries[a].text.localeCompare(entries[b].text, undefined, { numeric: true });
     const sign = (order: Order) => (order === "desc" ? -1 : 1);
@@ -288,22 +306,42 @@ export class GridTable {
     if (state.columnOrder !== "model") {
       columns = [...columns].sort((a, b) => sign(state.columnOrder) * ((counts.columns.get(a) ?? 0) - (counts.columns.get(b) ?? 0)) || a - b);
     }
+    // The order chosen above holds inside each group.
+    const rowGroups = groupByType(matrix.rows, rows);
+    const columnGroups = groupByType(matrix.columns, columns);
+    rows = rowGroups.flatMap((group) => group.members);
+    columns = columnGroups.flatMap((group) => group.members);
     this.shown = { rows, columns, kinds };
 
-    // Bar: search, kinds, gaps, summary.
-    const chips = matrix.kinds.map((kind) => {
+    // Bar: search, relationships, gaps, summary.
+    const filters = element("span", "fg-filters");
+    filters.setAttribute("role", "group");
+    filters.setAttribute("aria-label", "Relationships shown");
+    const all = element("button", "fg-chip", "All");
+    all.setAttribute("aria-pressed", String(isolated.length === 0));
+    all.title = "Show every traceability relationship";
+    all.addEventListener("click", () => {
+      state.filters.clear();
+      this.renderBody();
+    });
+    filters.append(all, ...gridFilters(matrix).map((filter) => {
       const chip = element("button", "fg-chip");
-      chip.style.setProperty("--fg-chip", this.chipColor(kind.token));
-      chip.setAttribute("aria-pressed", String(kinds.has(kind.key)));
-      chip.title = `${kinds.has(kind.key) ? "Hide" : "Show"} ${kind.label} relationships`;
-      chip.append(element("span", "fg-dot"), element("span", undefined, kind.label), element("span", "fg-n", String(kind.count)));
-      chip.addEventListener("click", () => {
-        if (kinds.has(kind.key)) kinds.delete(kind.key);
-        else kinds.add(kind.key);
+      const active = state.filters.has(filter.key);
+      chip.style.setProperty("--fg-chip", this.chipColor(filter.token));
+      chip.setAttribute("aria-pressed", String(active));
+      chip.title = `Show only ${filter.label} and the elements it relates\nCtrl or Cmd + click to combine relationships`;
+      chip.append(element("span", undefined, filter.label), element("span", "fg-n", String(filter.count)));
+      chip.addEventListener("click", (event) => {
+        const combine = event.ctrlKey || event.metaKey;
+        // A click on the only active filter goes back to all of them.
+        const remove = active && (combine || state.filters.size === 1);
+        if (!combine) state.filters.clear();
+        if (remove) state.filters.delete(filter.key);
+        else state.filters.add(filter.key);
         this.renderBody();
       });
       return chip;
-    });
+    }));
     const gaps = element("button", "fg-chip fg-gaps", "Untraced only");
     gaps.setAttribute("aria-pressed", String(gapsOnly));
     gaps.disabled = !matrix.complete;
@@ -316,13 +354,13 @@ export class GridTable {
     const count = (shown: number, all: number, word: string) => `${shown === all ? shown : `${shown} of ${all}`} ${word}${all === 1 ? "" : "s"}`;
     summary.append(`${count(rows.length, matrix.rows.length, "row")} × ${count(columns.length, matrix.columns.length, "column")}`);
     if (matrix.complete && (gapRows > 0 || gapColumns > 0)) {
-      summary.append(" · ", element("span", "fg-gap-count", `untraced: ${gapRows} ${gapRows === 1 ? "row" : "rows"}, ${gapColumns} ${gapColumns === 1 ? "column" : "columns"}`));
+      summary.append(" · ", element("span", "fg-gap-count", `${isolated.length > 0 ? `without ${isolated.map((filter) => filter.label).join(" or ")}` : "untraced"}: ${gapRows} ${gapRows === 1 ? "row" : "rows"}, ${gapColumns} ${gapColumns === 1 ? "column" : "columns"}`));
     } else if (matrix.complete) summary.append(" · every row and column traced");
     const contradicted = rows.reduce((sum, row) => sum + columns.reduce((inRow, column) => inRow + visibleMarks(matrix, row, column, kinds).filter(isContradicted).length, 0), 0);
     if (contradicted > 0) {
       summary.append(" · ", element("span", "fg-unmet-count", `${contradicted} ${contradicted === 1 ? "claim does" : "claims do"} not hold`));
     }
-    this.tools.replaceChildren(...chips, gaps, summary);
+    this.tools.replaceChildren(filters, gaps, summary);
 
     if (matrix.rows.length === 0 && matrix.columns.length === 0) {
       this.scroll.replaceChildren(element("div", "fg-empty", "The view exposes no elements to arrange in a grid."));
@@ -331,8 +369,10 @@ export class GridTable {
 
     const table = element("table", "fg-table fg-matrix");
     const head = element("thead");
+    const typeRow = element("tr");
     const headRow = element("tr");
     const corner = element("th", "fg-corner");
+    corner.rowSpan = 2;
     const sortRows = element("button", "fg-sort", `Rows${state.rowOrder.by === "name" ? ARROWS[state.rowOrder.order] : ""}`);
     sortRows.dataset.active = String(state.rowOrder.by === "name" && state.rowOrder.order !== "model");
     sortRows.title = "Sort rows by ID and name";
@@ -341,7 +381,14 @@ export class GridTable {
       this.renderBody();
     });
     corner.appendChild(sortRows);
-    headRow.appendChild(corner);
+    typeRow.appendChild(corner);
+    // A thicker rule opens each group of columns, from the header to the footer.
+    const opens = new Set(columnGroups.map((group) => group.members[0]));
+    for (const group of columnGroups) {
+      const th = element("th", "fg-type fg-first", group.type);
+      th.colSpan = group.members.length;
+      typeRow.appendChild(th);
+    }
     const columnCells = new Map<number, HTMLElement[]>();
     const cellsOf = (column: number) => {
       let list = columnCells.get(column);
@@ -350,7 +397,7 @@ export class GridTable {
     };
     for (const column of columns) {
       const entry = matrix.columns[column];
-      const th = element("th", "fg-col");
+      const th = element("th", opens.has(column) ? "fg-col fg-first" : "fg-col");
       th.dataset.c = String(column);
       if (matrix.complete && (counts.columns.get(column) ?? 0) === 0) th.classList.add("fg-gap");
       th.appendChild(this.nameBlock(entry));
@@ -358,6 +405,7 @@ export class GridTable {
       headRow.appendChild(th);
     }
     const countHead = element("th", "fg-count");
+    countHead.rowSpan = 2;
     const sortCount = element("button", "fg-sort", `Traces${state.rowOrder.by === "count" ? ARROWS[state.rowOrder.order] : ""}`);
     sortCount.dataset.active = String(state.rowOrder.by === "count" && state.rowOrder.order !== "model");
     sortCount.title = "Sort rows by their number of traces";
@@ -366,39 +414,45 @@ export class GridTable {
       this.renderBody();
     });
     countHead.appendChild(sortCount);
-    headRow.appendChild(countHead);
-    head.appendChild(headRow);
+    typeRow.appendChild(countHead);
+    head.append(typeRow, headRow);
 
     const body = element("tbody");
-    for (const row of rows) {
-      const entry = matrix.rows[row];
-      const tr = element("tr");
-      tr.dataset.r = String(row);
-      const th = element("th");
-      const gap = matrix.complete && (counts.rows.get(row) ?? 0) === 0;
-      if (gap) th.classList.add("fg-gap");
-      th.appendChild(this.nameBlock(entry));
-      tr.appendChild(th);
-      for (const column of columns) {
-        const td = element("td", "fg-cell");
-        td.dataset.c = String(column);
-        for (const mark of visibleMarks(matrix, row, column, kinds)) {
-          const kind = markKindOf(mark.kind);
-          const span = element("span", isContradicted(mark) ? "fg-mark fg-unmet" : "fg-mark", `${mark.forward ? "→" : "←"}${kind.short}${verdictSign(mark)}`);
-          span.style.setProperty("--fg-chip", this.chipColor(kind.token));
-          span.dataset.node = String(mark.origin);
-          const [from, to] = mark.forward ? [entry, matrix.columns[column]] : [matrix.columns[column], entry];
-          const reasons = (mark.satisfaction?.reasons ?? []).map((reason) => `\n  ${reason}`).join("");
-          span.title = `${from.text}  «${kind.label}»  ${to.text}${reasons}\n${markText(mark)} · click to open its declaration`;
-          td.appendChild(span);
-        }
-        cellsOf(column).push(td);
-        tr.appendChild(td);
+    for (const group of rowGroups) {
+      if (rowGroups.length > 1) {
+        const band = element("tr", "fg-band");
+        const th = element("th");
+        th.colSpan = columns.length + 2;
+        th.appendChild(element("span", undefined, group.type));
+        band.appendChild(th);
+        body.appendChild(band);
       }
-      const count = element("td", "fg-count", String(counts.rows.get(row) ?? 0));
-      if (gap) count.classList.add("fg-gap");
-      tr.appendChild(count);
-      body.appendChild(tr);
+      for (const row of group.members) {
+        const entry = matrix.rows[row];
+        const tr = element("tr");
+        tr.dataset.r = String(row);
+        const th = element("th");
+        const gap = matrix.complete && (counts.rows.get(row) ?? 0) === 0;
+        if (gap) th.classList.add("fg-gap");
+        th.appendChild(this.nameBlock(entry));
+        tr.appendChild(th);
+        for (const column of columns) {
+          const td = element("td", opens.has(column) ? "fg-cell fg-first" : "fg-cell");
+          td.dataset.c = String(column);
+          const marks = visibleMarks(matrix, row, column, kinds);
+          if (marks.length > 0) {
+            const stack = element("div", "fg-stack");
+            stack.append(...marks.map((mark) => this.markBlock(mark, entry, matrix.columns[column])));
+            td.appendChild(stack);
+          }
+          cellsOf(column).push(td);
+          tr.appendChild(td);
+        }
+        const count = element("td", "fg-count", String(counts.rows.get(row) ?? 0));
+        if (gap) count.classList.add("fg-gap");
+        tr.appendChild(count);
+        body.appendChild(tr);
+      }
     }
     const foot = element("tfoot");
     const footRow = element("tr");
@@ -416,7 +470,7 @@ export class GridTable {
     for (const column of columns) {
       const value = counts.columns.get(column) ?? 0;
       total += rows.reduce((sum, row) => sum + visibleMarks(matrix, row, column, kinds).length, 0);
-      const td = element("td", "fg-count", String(value));
+      const td = element("td", opens.has(column) ? "fg-count fg-first" : "fg-count", String(value));
       td.dataset.c = String(column);
       if (matrix.complete && value === 0) td.classList.add("fg-gap");
       cellsOf(column).push(td);
@@ -430,6 +484,25 @@ export class GridTable {
   }
 
   private columnCells = new Map<number, HTMLElement[]>();
+
+  /** One relationship of a cell: its direction, its abbreviation and its verdict. */
+  private markBlock(mark: GridMark, row: GridEntry, column: GridEntry): HTMLElement {
+    const kind = markKindOf(mark.kind);
+    const face = markFace(mark);
+    const block = element("div", "fg-mark");
+    if (face.fill === "solid") block.classList.add("fg-unmet");
+    else if (face.fill === "outline") block.classList.add("fg-negated");
+    block.style.setProperty("--fg-chip", this.chipColor(face.token));
+    block.dataset.node = String(mark.origin);
+    const arrow = element("span", "fg-arrow");
+    arrow.dataset.to = face.arrow;
+    block.append(arrow, element("span", undefined, face.text));
+    if (face.sign) block.appendChild(element("span", undefined, face.sign));
+    const [from, to] = mark.forward ? [row, column] : [column, row];
+    const reasons = (mark.satisfaction?.reasons ?? []).map((reason) => `\n  ${reason}`).join("");
+    block.title = `${from.text}  «${kind.label}»  ${to.text}${reasons}\n${markText(mark)} · click to open its declaration`;
+    return block;
+  }
 
   private nameBlock(entry: GridEntry): HTMLElement {
     const block = element("div", "fg-name");
@@ -502,7 +575,7 @@ export class GridTable {
   /** Lights the row and the column under the pointer. */
   private hover(target: Element): void {
     const cell = target.closest<HTMLElement>("td, th");
-    const row = cell?.closest<HTMLElement>("tbody tr") ?? undefined;
+    const row = cell?.closest<HTMLElement>("tbody tr:not(.fg-band)") ?? undefined;
     const column = cell?.dataset.c !== undefined ? Number(cell.dataset.c) : undefined;
     if (cell === this.hot.cell) return;
     this.clearHot();

@@ -93,8 +93,9 @@ and gives it no graphical notation. The fork shows it as a table, so it skips th
 | File | Owns |
 |---|---|
 | `src/grid/model.ts` | `buildGrid(input)`: the product's grid metadata as rows, columns and marked cells (a relationship matrix), or its `elementTable` (`render asElementTable`) |
+| `src/grid/layout.ts` | how a matrix is arranged for reading, shared by the panel and the exports: axes grouped by element type, the relationship filters and the types that take part in one |
 | `src/grid/export.ts` | `gridToCsv` and `gridToSvg` of what the reader sees (`GridSelection`: rows, columns and relationship kinds, in screen order) |
-| `../src/forkView/gridTable.ts` | the panel's table: sticky headers, search, sort, relationship-kind chips, "untraced only", row and column hover, click to open a declaration |
+| `../src/forkView/gridTable.ts` | the panel's table: sticky headers, search, sort, one-click relationship filters, "untraced only", row and column hover, click to open a declaration |
 
 The core decides the axes (`grid_trace_matrix` in `crates/generator_api`): a Grid View with two
 `expose` members and no rendering lists every element of the first expose on the rows and of the
@@ -102,8 +103,9 @@ second on the columns, related or not, so an empty row or column is an element w
 feature chain end (`satisfy R by kettle.heater`) lands on the chain under its exposed root, and a
 dependency carries its prefix metadata (`#refinement`), which turns its mark into a refinement.
 With another number of exposes the matrix keeps upstream's axes (the ends of the relationships
-present), and the panel says that gaps cannot be read from it. Marks point from the
-relationship's source: `→` when the row is the source, `←` when the column is.
+present), and the panel says that gaps cannot be read from it. A mark's triangle points at the
+relationship's target: up to the column when the row is the source, left to the row when the
+column is (`→` and `←` in the CSV). `markFace` decides how a mark looks, for the panel and the SVG.
 
 ## Tests, fixtures and goldens
 
