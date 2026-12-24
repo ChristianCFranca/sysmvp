@@ -4,7 +4,7 @@
 use crate::index::documents::leaf_ranges_containing;
 use crate::lower::intern::{SymbolPath, SymbolPathArena};
 use crate::model::query::repair::{ImportCandidate, RepairNamespace};
-use crate::model::resolver::ResolvedSemanticModel;
+use crate::model::resolver::{ResolvedSemanticModel, SemanticModel};
 use crate::model::{
     AuthoredReferenceId, DeclarationId, DeclarationKind, ReferenceKind, SymbolPathId,
 };
@@ -61,7 +61,7 @@ pub struct ImportPlan {
     pub remaining: Box<[ImportRemainder]>,
 }
 
-impl ResolvedSemanticModel {
+impl<D> SemanticModel<D> {
     /// Imports name memberships. An alias has a membership spelling even though it is not an
     /// owned Element and therefore has no Element::qualifiedName of its own.
     pub(crate) fn import_spelling(&self, target: DeclarationId) -> Option<String> {
@@ -76,7 +76,9 @@ impl ResolvedSemanticModel {
             self.normative_qualified_name(target, 0)
         }
     }
+}
 
+impl ResolvedSemanticModel {
     pub(crate) fn import_path(&self, target: SymbolId) -> Option<String> {
         self.import_spelling(self.declaration_of(target)?)
     }

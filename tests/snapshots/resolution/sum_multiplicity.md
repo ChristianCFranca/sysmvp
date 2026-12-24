@@ -72,9 +72,9 @@ package Vehicles {
         require constraint { sum(car.several.mass) <= 1 [kg] }
     }
     part car : Car;
-    satisfy loose by car;
-    satisfy tight by car;
-    satisfy openWheels by car;
+    satisfy loose by Vehicles::car;
+    satisfy tight by Vehicles::car;
+    satisfy openWheels by Vehicles::car;
     satisfy loose by ownValue;
 }
 ~~~
@@ -108,7 +108,7 @@ package Vehicles {
         (code "requirement_not_satisfied")
         (source "semantic")
         (message "'car' does not satisfy 'tight': `sum(car.wheels.mass) <= limit` is false (car.wheels.mass = 4 × 5 [kg], limit = 19 [kg]).")
-        (range (start 66 4) (end 66 25))
+        (range (start 66 4) (end 66 35))
         (related-information
           (related
             (uri "memory://snapshot/sum_multiplicity.md")
@@ -123,16 +123,16 @@ package Vehicles {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:560590e2c08e11bb228b9f5ebf4acb49eecc1dec749af168ab8dc97493ce21d2") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:291d80b8829b0c7517847f168c5fea8af592bd8c805418c291a9331cf4fdf48a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind import) (ordinal 1))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "SI") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind import) (ordinal 2))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "NumericalFunctions") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind import) (ordinal 3))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))
-    (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 0))))) (kind satisfy) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (satisfySource (reference "loose")) (satisfyTarget (reference "car")))))
-    (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 1))))) (kind satisfy) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (satisfySource (reference "tight")) (satisfyTarget (reference "car")))))
-    (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 2))))) (kind satisfy) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (satisfySource (reference "openWheels")) (satisfyTarget (reference "car")))))
+    (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 0))))) (kind satisfy) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (satisfySource (reference "loose")) (satisfyTarget (reference "Vehicles::car")))))
+    (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 1))))) (kind satisfy) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (satisfySource (reference "tight")) (satisfyTarget (reference "Vehicles::car")))))
+    (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 2))))) (kind satisfy) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (satisfySource (reference "openWheels")) (satisfyTarget (reference "Vehicles::car")))))
     (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 3))))) (kind satisfy) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (satisfySource (reference "loose")) (satisfyTarget (reference "ownValue")))))
     (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::Bolt"))) (kind part-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::Bolt::m"))) (kind attribute) (membership (kind feature) (visibility default)) (feature-value (kind bind) (value (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (named (kind part-def) (name "Bolt")) (named (kind attribute) (name "m")) (anonymous (kind kerml-literal-rational) (ordinal 0))))) (result (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (named (kind part-def) (name "Bolt")) (named (kind attribute) (name "m")) (anonymous (kind kerml-literal-rational) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Real")))))
@@ -328,14 +328,14 @@ package Vehicles {
       (authored-target "loose")
       (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::loose")))))
     (reference (id (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 0))))) (kind satisfyTarget) (ordinal 0))
-      (authored-target "car")
-      (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::MaxWheelMass::car")))))
+      (authored-target "Vehicles::car")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::car")))))
     (reference (id (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 1))))) (kind satisfyTarget) (ordinal 0))
-      (authored-target "car")
-      (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::MaxWheelMass::car")))))
+      (authored-target "Vehicles::car")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::car")))))
     (reference (id (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 2))))) (kind satisfyTarget) (ordinal 0))
-      (authored-target "car")
-      (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::openWheels::car")))))
+      (authored-target "Vehicles::car")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::car")))))
     (reference (id (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 3))))) (kind satisfyTarget) (ordinal 0))
       (authored-target "ownValue")
       (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::ownValue")))))
@@ -582,9 +582,9 @@ package Vehicles {
     (relationship (kind satisfySource) (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 1))))) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::tight"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 1))))) (kind satisfySource) (ordinal 0)))
     (relationship (kind satisfySource) (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 2))))) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::openWheels"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 2))))) (kind satisfySource) (ordinal 0)))
     (relationship (kind satisfySource) (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 3))))) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::loose"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 3))))) (kind satisfySource) (ordinal 0)))
-    (relationship (kind satisfyTarget) (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 0))))) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::MaxWheelMass::car"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 0))))) (kind satisfyTarget) (ordinal 0)))
-    (relationship (kind satisfyTarget) (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 1))))) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::MaxWheelMass::car"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 1))))) (kind satisfyTarget) (ordinal 0)))
-    (relationship (kind satisfyTarget) (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 2))))) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::openWheels::car"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 2))))) (kind satisfyTarget) (ordinal 0)))
+    (relationship (kind satisfyTarget) (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 0))))) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::car"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 0))))) (kind satisfyTarget) (ordinal 0)))
+    (relationship (kind satisfyTarget) (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 1))))) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::car"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 1))))) (kind satisfyTarget) (ordinal 0)))
+    (relationship (kind satisfyTarget) (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 2))))) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::car"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 2))))) (kind satisfyTarget) (ordinal 0)))
     (relationship (kind satisfyTarget) (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 3))))) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::ownValue"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 3))))) (kind satisfyTarget) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::Bolt::m"))) (target (node (document "memory://snapshot/sysml.library/scalar_values.md") (qualified-name "ScalarValues::Real"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::Bolt::m"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind memberAccessOperand) (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (named (kind part-def) (name "Car")) (named (kind assert-constraint) (name "fails")) (anonymous (kind kerml-expression) (ordinal 0))))) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::Wheel::m"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (named (kind part-def) (name "Car")) (named (kind assert-constraint) (name "fails")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind memberAccessOperand) (ordinal 0)))
@@ -5283,19 +5283,19 @@ package Vehicles {
       (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::loose")))))
     )
   )
-  (query (document "memory://snapshot/sum_multiplicity.md") (range (start 65 21) (end 65 24)) (probe (position 65 21))
-    (reference (id (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 0))))) (kind satisfyTarget) (ordinal 0) (authored-target "car")
-      (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::MaxWheelMass::car")))))
+  (query (document "memory://snapshot/sum_multiplicity.md") (range (start 65 21) (end 65 34)) (probe (position 65 21))
+    (reference (id (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 0))))) (kind satisfyTarget) (ordinal 0) (authored-target "Vehicles::car")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::car")))))
     )
   )
-  (query (document "memory://snapshot/sum_multiplicity.md") (range (start 66 21) (end 66 24)) (probe (position 66 21))
-    (reference (id (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 1))))) (kind satisfyTarget) (ordinal 0) (authored-target "car")
-      (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::MaxWheelMass::car")))))
+  (query (document "memory://snapshot/sum_multiplicity.md") (range (start 66 21) (end 66 34)) (probe (position 66 21))
+    (reference (id (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 1))))) (kind satisfyTarget) (ordinal 0) (authored-target "Vehicles::car")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::car")))))
     )
   )
-  (query (document "memory://snapshot/sum_multiplicity.md") (range (start 67 26) (end 67 29)) (probe (position 67 26))
-    (reference (id (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 2))))) (kind satisfyTarget) (ordinal 0) (authored-target "car")
-      (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::openWheels::car")))))
+  (query (document "memory://snapshot/sum_multiplicity.md") (range (start 67 26) (end 67 39)) (probe (position 67 26))
+    (reference (id (source (node (document "memory://snapshot/sum_multiplicity.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind satisfy) (ordinal 2))))) (kind satisfyTarget) (ordinal 0) (authored-target "Vehicles::car")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sum_multiplicity.md") (qualified-name "Vehicles::car")))))
     )
   )
   (query (document "memory://snapshot/sum_multiplicity.md") (range (start 68 21) (end 68 29)) (probe (position 68 21))

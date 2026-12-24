@@ -1820,6 +1820,35 @@ impl<D> SemanticModel<D> {
         })
     }
 
+    /// The `by` reference of a satisfy that names the satisfy's own subject, and that subject.
+    ///
+    /// The name is looked up from inside the satisfy (KerML 8.2.3.5.2), whose subject takes the
+    /// name of the requirement's. With a subject `heater`, `satisfy R by heater;` therefore names
+    /// that subject, whatever `heater` is declared around the satisfy. A qualified name or a chain
+    /// names something else.
+    pub(crate) fn satisfy_by_own_subject(
+        &self,
+        satisfy: DeclarationId,
+    ) -> Option<(AuthoredReferenceId, DeclarationId)> {
+        let by = self.authored_references(satisfy, &[ReferenceKind::SatisfyTarget]);
+        let [(by, reference)] = by.as_slice() else {
+            return None;
+        };
+        if !matches!(self.storage.paths.get(reference.path), Some(([_], false))) {
+            return None;
+        }
+        let requirement = match self
+            .authored_references(satisfy, &[ReferenceKind::SatisfySource])
+            .as_slice()
+        {
+            [] => satisfy,
+            [(source, _)] => self.settled_target(*source)?,
+            _ => return None,
+        };
+        let subject = self.subject_parameter(requirement)?;
+        (self.settled_target(*by)? == subject).then_some((*by, subject))
+    }
+
     fn composite_viewpoint_usages(&self, owner: DeclarationId) -> Box<[SymbolId]> {
         self.symbols(
             self.child_declarations(owner)

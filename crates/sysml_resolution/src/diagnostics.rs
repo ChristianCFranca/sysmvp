@@ -941,6 +941,10 @@ semantic_diagnostic_codes! {
         "This satisfy relationship relates endpoints of incompatible kinds.";
     SatisfySubjectTypeIncompatible => "satisfy_subject_type_mismatch",
         "The satisfying feature's type is incompatible with the requirement subject.";
+    /// SysML 8.3.21.10 `checkSatisfyRequirementUsageBindingConnector`: the subject of a satisfy is
+    /// bound to some other feature.
+    SatisfyByOwnSubject => "satisfy_by_own_subject",
+        "The `by` clause of this satisfy names the satisfy's own subject.";
     /// A `verify` target does not resolve to a requirement.
     VerifiedRequirementInvalidTarget => "verified_requirement_invalid_target",
         "A verify target must resolve to a requirement definition or usage.";

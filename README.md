@@ -107,11 +107,11 @@ Actors, subjects, objectives and `include`.
 A traceability matrix from two `expose` statements, with the gaps left visible. The gaps are the
 point: a yellow row is an element nothing traces to yet. Rows and columns are grouped by element
 type, and one click on `satisfy`, `verify` or `#derivation` leaves a single question: who satisfies
-it, what verifies it, where it comes from. Each `satisfy` also says whether the values in the model
-back it: `✓`, `✗` in red, or `?` when they do not decide it.
+it, what verifies it or, below, which need it comes from. Each `satisfy` also says whether the
+values in the model back it: `✓`, `✗` in red, or `?` when they do not decide it.
 
 <p align="center">
-  <img src="vscode/media/marketplace/grid-view-light.png" alt="Grid View of a kettle: requirements and actions against needs, parts, use cases and verifications, with derivations, satisfies and their verdicts, verifications and allocations in the cells" width="750">
+  <img src="vscode/media/marketplace/grid-view-light.png" alt="Grid View of a kettle with only #derivation shown: which need each requirement comes from, with the requirement and the need that have no derivation in yellow" width="750">
 </p>
 
 The General View covers definitions, usages, specialization and compartments. Press `/` in the

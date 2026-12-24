@@ -8,7 +8,7 @@
 use crate::index::documents::leaf_ranges_containing;
 use crate::model::element_kind::element_kind;
 use crate::model::metaclass::{classify, definition_kind, Role};
-use crate::model::resolver::ResolvedSemanticModel;
+use crate::model::resolver::{ResolvedSemanticModel, SemanticModel};
 use crate::model::span::document_range;
 use crate::model::DeclarationId;
 use crate::model::DeclarationKind;
@@ -364,10 +364,12 @@ impl ResolvedSemanticModel {
                 != source_identity::SourceRole::Workspace,
         }))
     }
+}
 
+impl<D> SemanticModel<D> {
     /// The escaped qualified name of `target`, provided every segment of it is publicly visible
     /// and, looked up from `scope`, names exactly `target`.
-    pub(super) fn spelling_from(
+    pub(crate) fn spelling_from(
         &self,
         scope: Option<DeclarationId>,
         target: DeclarationId,
@@ -408,7 +410,7 @@ impl ResolvedSemanticModel {
         Ok(self.import_spelling(target))
     }
 
-    pub(super) fn lexical_candidates(
+    pub(crate) fn lexical_candidates(
         &self,
         scope: Option<DeclarationId>,
         name: NameId,
@@ -466,7 +468,7 @@ impl ResolvedSemanticModel {
         Ok(None)
     }
 
-    pub(super) fn effective_name_id(&self, declaration: DeclarationId) -> Option<NameId> {
+    pub(crate) fn effective_name_id(&self, declaration: DeclarationId) -> Option<NameId> {
         match self
             .resolution
             .effective_names
@@ -477,7 +479,9 @@ impl ResolvedSemanticModel {
             _ => None,
         }
     }
+}
 
+impl ResolvedSemanticModel {
     fn element_kind_of(&self, declaration: DeclarationId) -> Result<ElementKind, ResolutionError> {
         Ok(element_kind(
             self.storage

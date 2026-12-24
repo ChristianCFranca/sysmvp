@@ -78,6 +78,8 @@ Spec42 does not convert with these factors, so a comparison with another unit st
 - `not satisfy` claims the opposite, and is reported when the element does meet the requirement.
 - Without an explicit `by`, a `satisfy` inside a part is about that part.
 
+When the requirement's subject and the part have the same name, `satisfy heaterPower by heater;` names the subject itself, because the name is looked up inside the `satisfy` first (KerML 8.2.3.5). No element satisfies the requirement then, and the error `satisfy_by_own_subject` gives the name to write: `by Design::heater`. A chain, `by kettle.heater`, also reaches the part.
+
 A claim the values do not decide is not reported. Hover over the `satisfy` to see its verdict and what is missing: a feature without a value, a feature that may have several values, an expression Spec42 does not evaluate (a comparison of enumerated values, for example), or a requirement written only in words. A [Grid View](DIAGRAM-VIEW.md#reading-a-satisfaction-matrix) shows the verdict of every `satisfy` in its cell.
 
 ## How follow-on diagnostics are reported

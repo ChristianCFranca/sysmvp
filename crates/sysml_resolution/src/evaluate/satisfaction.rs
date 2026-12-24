@@ -229,6 +229,11 @@ impl<'a, D> Evaluator<'a, D> {
             },
             None => None,
         };
+        // A satisfy whose `by` names its own subject binds that subject to itself, so no element is
+        // there to judge; the check phase reports it.
+        if self.model.satisfy_by_own_subject(satisfy).is_some() {
+            return undetermined(Obstacle::NoSatisfyingElement);
+        }
         let subject = match self.reference_of(satisfy, ReferenceKind::SatisfyTarget) {
             Some(reference) => match self.walk(start, reference, Naming::Subject) {
                 Ok(subject) => match self.referent(subject.place) {

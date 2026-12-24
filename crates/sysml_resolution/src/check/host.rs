@@ -2341,12 +2341,17 @@ impl<D> SemanticModel<D> {
                 let Some(subject) = self.subject_parameter(requirement) else {
                     return Ok(());
                 };
+                let own_subject = self.satisfy_by_own_subject(id);
                 for (reference_id, reference) in
                     self.authored_references(id, &[ReferenceKind::SatisfyTarget])
                 {
                     let Some(target) = self.settled_target(reference_id) else {
                         continue;
                     };
+                    if own_subject.is_some_and(|(by, _)| by == reference_id) {
+                        diagnostics.push(self.own_subject_diagnostic(id, reference, subject)?);
+                        continue;
+                    }
                     // The by operand is a subject FeatureValue evaluated in the satisfy
                     // occurrence, so `that` denotes the occurrence featuring that check.
                     if let Some(severity) = self.reference_value_type_conflict(
@@ -2372,6 +2377,51 @@ impl<D> SemanticModel<D> {
                 Ok(())
             }
         }
+    }
+
+    /// SysML 8.3.21.10 `checkSatisfyRequirementUsageBindingConnector`: the subject parameter of a
+    /// satisfy is bound to some *other* feature. The message gives the spelling that reaches the
+    /// element of that name around the satisfy, when there is one and it is unambiguous.
+    fn own_subject_diagnostic(
+        &self,
+        satisfy: DeclarationId,
+        reference: &AuthoredReference,
+        subject: DeclarationId,
+    ) -> Result<Diagnostic, ResolutionError> {
+        let mut spelling = None;
+        if let Some(name) = self.effective_name_id(subject) {
+            let owner = self
+                .storage
+                .declaration(satisfy)
+                .and_then(|value| value.owner);
+            if let [outer] = self.lexical_candidates(owner, name)?.as_slice() {
+                let is_feature = self.kind_of(*outer).is_some_and(|kind| {
+                    crate::model::element_kind::element_kind(kind)
+                        .conforms_to(sysml_contract::ElementKind::Feature)
+                });
+                if is_feature && *outer != subject {
+                    spelling = self.spelling_from(Some(satisfy), *outer)?;
+                }
+            }
+        }
+        let name = self.known_name(subject);
+        let fix = match spelling {
+            Some(spelling) => {
+                format!("Write `by {spelling}` to name the '{name}' declared outside.")
+            }
+            None => "Write the qualified name of the element that satisfies it, or a chain to it."
+                .to_owned(),
+        };
+        self.reference_message_diagnostic(
+            reference,
+            DiagnosticCode::SatisfyByOwnSubject,
+            DiagnosticSeverity::Error,
+            format!(
+                "'{name}' here is the subject of the requirement itself, so this satisfy names no \
+                 element that satisfies it. {fix}"
+            ),
+            Some((subject, "Subject declared here.")),
+        )
     }
 
     // ------------------------------------------------------------------------------------------

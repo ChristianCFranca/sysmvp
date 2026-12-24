@@ -1114,6 +1114,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "satisfy_by_own_subject",
+        severity: "error",
+        meaning: "The name after `by` is the same as the name of the requirement's subject. That name is looked up inside the `satisfy` first (KerML 8.2.3.5), where it is the subject itself, so the subject is bound to itself and no element satisfies the requirement. SysML 8.3.21.10 requires the subject to be bound to some other feature.",
+        typical_fix: "Write the qualified name of the element (`satisfy heaterPower by Design::heater;`), a chain to it (`by kettle.heater`), or give the subject another name.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "satisfy_subject_type_mismatch",
         severity: "error",
         meaning: "The satisfying feature does not conform to the effective subject type of the requirement. It is an error when the types provably share no instance (a class and a data type, or disjoint types) and a warning otherwise.",
