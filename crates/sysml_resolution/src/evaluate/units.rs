@@ -12,7 +12,9 @@ use std::sync::Arc;
 use super::classify::{classify_authored, ExpressionEvalShape};
 use super::fold::{fold_eval_node, EvalNode, EvalOperand};
 use super::OperandTargets;
-use crate::index::expressions::{conforms, find_anchor, Anchor, SettledUnit, UnitOutcome};
+use crate::index::expressions::{
+    conforms, find_anchor, Anchor, SettledUnit, UnitOutcome, MISDECLARED_UNITS,
+};
 use crate::index::types::{ScopeBits, TypeIndex};
 use crate::lower::storage::{ParsedSources, SemanticModelStorage};
 use crate::model::{
@@ -116,10 +118,9 @@ struct ConversionAnchors {
     prefix: Anchor,
     prefix_factor: Anchor,
     one: Anchor,
-    /// Units the pinned library declares with a wrong conversion factor: `SI::tonne` as 0.001 kg
-    /// and `SI::'astronomical unit'` as 149597870691e11 m. Each stays a base of its own, so
-    /// nothing is computed from the wrong factor and tonnes still compare with tonnes.
-    misdeclared: [Anchor; 2],
+    /// [`MISDECLARED_UNITS`]. Each stays a base of its own, so nothing is computed from the wrong
+    /// factor and tonnes still compare with tonnes.
+    misdeclared: [Anchor; MISDECLARED_UNITS.len()],
     temperature_difference: Anchor,
     thermodynamic_temperature: Anchor,
 }
@@ -136,10 +137,7 @@ impl ConversionAnchors {
             prefix: measurement("ConversionByPrefix", "prefix"),
             prefix_factor: measurement("UnitPrefix", "conversionFactor"),
             one: find_anchor(storage, &["MeasurementReferences", "one"]),
-            misdeclared: [
-                find_anchor(storage, &["SI", "tonne"]),
-                find_anchor(storage, &["SI", "astronomical unit"]),
-            ],
+            misdeclared: MISDECLARED_UNITS.map(|unit| find_anchor(storage, unit.path)),
             temperature_difference: find_anchor(storage, &["ISQ", "TemperatureDifferenceUnit"]),
             thermodynamic_temperature: find_anchor(
                 storage,
@@ -348,7 +346,7 @@ impl<'a> ScaleDerivation<'a> {
                     let exponent = match right.as_ref() {
                         EvalNode::Literal(EvaluatedValue::Integer(_))
                         | EvalNode::Unary(UnaryOperator::Minus, _) => {
-                            fold_eval_node(right, &mut |_| EvaluatedValue::NonConstant)
+                            fold_eval_node(right, &mut |_| EvaluatedValue::NonConstant.into())
                         }
                         _ => return None,
                     };

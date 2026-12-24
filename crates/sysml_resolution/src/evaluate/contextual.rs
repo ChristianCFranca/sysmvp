@@ -7,7 +7,8 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use std::sync::Arc;
 
 use super::classify::{classify_authored, ExpressionEvalShape};
-use super::fold::{fold_eval_node_pending, CallTarget, EvalOperand};
+use super::fold::{fold_eval_node_pending, CallTarget, EvalOperand, OperandValue};
+use super::repetition::{Repetition, Repetitions};
 use super::units::UnitScale;
 use super::UnitBindings;
 use crate::expression::{ContextualExpressionResult, RawExpressionNodeKind, UnboundInput};
@@ -67,7 +68,7 @@ struct Program {
     authored: DeclarationId,
     expression: DeclarationId,
     shape: ExpressionEvalShape,
-    operands: BTreeMap<EvalOperand, Option<(DeclarationId, NameId)>>,
+    operands: BTreeMap<EvalOperand, Option<(DeclarationId, NameId, Repetition)>>,
     skipped: bool,
 }
 
@@ -98,9 +99,11 @@ pub(crate) fn settle<D>(
         .keys()
         .map(|(context, _)| *context)
         .collect::<BTreeSet<_>>();
+    let repetitions = Repetitions::new(&model.storage, &model.resolution);
     let mut shapes = BTreeMap::new();
     let mut updates = Vec::new();
     for context in contexts {
+        let scope = Repetitions::scope_of(&model.storage, context);
         let rows = model
             .resolved_expressions
             .contextual
@@ -131,7 +134,7 @@ pub(crate) fn settle<D>(
             for node in row.nodes.iter() {
                 let RawExpressionNodeKind::FeatureReference {
                     target,
-                    reference: Some(reference),
+                    reference: Some(id),
                     ..
                 } = &node.kind
                 else {
@@ -140,14 +143,16 @@ pub(crate) fn settle<D>(
                 let reference = model
                     .storage
                     .references
-                    .get(reference.index())
+                    .get(id.index())
                     .ok_or(ResolutionError::InvalidStorage)?;
                 if let Some(operand) = super::operand_key(reference) {
                     let input = if let Some(target) = *target {
                         let authored = reference
                             .operand_spelling
                             .ok_or(ResolutionError::InvalidStorage)?;
-                        Some((target, authored))
+                        let repetition =
+                            repetitions.of_operand(&model.storage, &model.resolution, &scope, *id);
+                        Some((target, authored, repetition))
                     } else {
                         None
                     };
@@ -236,18 +241,20 @@ pub(crate) fn settle<D>(
             };
             let mut unbound_inputs = BTreeSet::new();
             let value = fold_eval_node_pending(tree, &mut |operand| {
-                let Some((target, authored)) = program.operands.get(&operand).copied().flatten()
+                let Some((target, authored, repetition)) =
+                    program.operands.get(&operand).copied().flatten()
                 else {
-                    return Some(EvaluatedValue::UnresolvedOperand);
+                    return Some(EvaluatedValue::UnresolvedOperand.into());
                 };
+                let repeated = |value| Some(OperandValue { value, repetition });
                 if programs.contains_key(&target) {
                     let outcome = outcomes.get(&target)?;
                     unbound_inputs.extend(outcome.unbound_inputs.iter().copied());
-                    return Some(outcome.value.clone());
+                    return repeated(outcome.value.clone());
                 }
                 let expression = model.value_expression(target);
                 if let Some(value) = global.get(&expression.unwrap_or(target)) {
-                    return Some(value.clone());
+                    return repeated(value.clone());
                 }
                 if expression.is_none()
                     && model.authored_value(target).is_none()
@@ -255,7 +262,11 @@ pub(crate) fn settle<D>(
                         .storage
                         .declaration(target)
                         .is_some_and(|declaration| {
-                            declaration.kind == DeclarationKind::AttributeUsage
+                            matches!(
+                                declaration.kind,
+                                DeclarationKind::AttributeUsage
+                                    | DeclarationKind::DefaultReferenceUsage
+                            )
                         })
                 {
                     unbound_inputs.insert(UnboundInput {
@@ -263,7 +274,7 @@ pub(crate) fn settle<D>(
                         feature: target,
                     });
                 }
-                Some(EvaluatedValue::NonConstant)
+                Some(EvaluatedValue::NonConstant.into())
             })?;
             if !matches!(value, EvaluatedValue::NonConstant) {
                 unbound_inputs.clear();
@@ -292,7 +303,7 @@ pub(crate) fn settle<D>(
         let mut queued = BTreeSet::new();
         for element in pending {
             let mut ready = false;
-            for (target, _) in programs[&element].operands.values().flatten() {
+            for (target, ..) in programs[&element].operands.values().flatten() {
                 if programs.contains_key(target) {
                     if outcomes.contains_key(target) {
                         ready = true;

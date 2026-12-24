@@ -55,6 +55,7 @@ cada ocorrência no corpus antes.
 | `incompatible_unit_dimension`, `incompatible_quantity_dimensions` | dimensão de unidade e de grandeza (ISO 80000 pela biblioteca de Quantities and Units) |
 | `flow_direction_incompatible` | duas portas conectadas que, depois da conjugação de cada uma, só recebem (ou só enviam) o mesmo item; a conexão é válida, mas nada passa por ela |
 | `requirement_not_satisfied` | um `satisfy` que os valores do próprio modelo contradizem (SysML 7.21.1); a spec chama isso de inconsistência que a ferramenta pode apontar (7.20), e o pilot não avalia |
+| `library_unit_wrong_factor` | uso de `tonne` ou `'astronomical unit'`, que a biblioteca da OMG declara com o fator de conversão errado |
 | `interface_end_direction_reversed` | ponta de uma interface tipada (`end a : ~P`) que aponta para uma porta tipada `P`: os flows da definição naquela ponta saem de um item `in` e chegam a um `out`; a interface é válida, mas contradiz as portas |
 
 ## Violações da spec no corpus (`spec_rules.json`)

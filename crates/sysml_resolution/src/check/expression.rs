@@ -21,9 +21,11 @@
 
 use crate::check::conformance;
 use crate::index::expressions::conforms;
+use crate::index::expressions::find_anchor;
 use crate::index::expressions::owner_path_matches;
 use crate::index::expressions::RequiredMeasurement;
 use crate::index::expressions::UnitOutcome;
+use crate::index::expressions::MISDECLARED_UNITS;
 use crate::index::types::TypeIndex;
 use crate::lower::facts::ExpressionOperandRole;
 use crate::lower::facts::FilterForm;
@@ -93,6 +95,7 @@ impl<D> SemanticModel<D> {
         self.collect_value_conformance(document, diagnostics)?;
         self.collect_assignment_time_variation(document, diagnostics)?;
         self.collect_unit_conformance(document, diagnostics)?;
+        self.collect_misdeclared_units(document, diagnostics)?;
         if let Some(mismatches) = self.physical_dimensions.mismatches.get(&document) {
             for mismatch in mismatches {
                 let name = |id| {
@@ -781,6 +784,55 @@ impl<D> SemanticModel<D> {
                     });
                 }
             }
+        }
+        Ok(())
+    }
+
+    /// Reports each expression that measures by a unit the library declares with a wrong factor,
+    /// alone (`2 [tonne]`), in a compound (`[tonne/m^3]`) or in a unit of the model's own
+    /// (`:>> referenceUnit = tonne`).
+    fn collect_misdeclared_units(
+        &self,
+        document: DocumentIdx,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        let misdeclared =
+            MISDECLARED_UNITS.map(|unit| (find_anchor(&self.storage, unit.path), unit.correction));
+        if misdeclared.iter().all(|(unit, _)| unit.is_none()) {
+            return Ok(());
+        }
+        for (index, reference) in self.storage.references.iter().enumerate() {
+            if !matches!(
+                reference.kind,
+                ReferenceKind::QuantityUnit | ReferenceKind::ExpressionOperand
+            ) || reference.target.document != document
+            {
+                continue;
+            }
+            let id =
+                AuthoredReferenceId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
+            let Some(ResolutionStatus::Resolved(target)) = self.resolution.outcome(id) else {
+                continue;
+            };
+            let Some((_, correction)) = misdeclared.iter().find(|(unit, _)| *unit == Some(target))
+            else {
+                continue;
+            };
+            diagnostics.push(Diagnostic {
+                payload: None,
+                message: (*correction).into(),
+                code: DiagnosticCode::LibraryUnitWrongFactor,
+                severity: DiagnosticSeverity::Warning,
+                origin: DiagnosticOrigin::Semantic,
+                subject: self.symbol_id(reference.source),
+                location: DiagnosticLocation {
+                    document: writer::document_identity(self, document).into(),
+                    range: document_range(&self.storage, document, &reference.span)?,
+                },
+                related: Box::from([
+                    self.related_declaration(target, conformance::RELATED_DECLARED)?
+                ]),
+            });
         }
         Ok(())
     }

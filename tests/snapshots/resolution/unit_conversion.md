@@ -37,6 +37,18 @@ package U {
     (diagnostics
       (diagnostic
         (severity warning)
+        (code "library_unit_wrong_factor")
+        (source "semantic")
+        (range (start 13 22) (end 13 27))
+        (related-information
+          (related
+            (uri "memory://snapshot/sysml.library/si.md")
+            (range (start 98 4) (end 98 136))
+          )
+        )
+      )
+      (diagnostic
+        (severity warning)
         (code "incompatible_quantity_dimensions")
         (source "semantic")
         (range (start 18 25) (end 18 27))

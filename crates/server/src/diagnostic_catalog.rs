@@ -806,6 +806,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "library_unit_wrong_factor",
+        severity: "warning",
+        meaning: "The value is measured in a unit that the pinned OMG library declares with a wrong conversion factor: `SI::tonne` as 0.001 kg instead of 1000 kg, or `SI::'astronomical unit'` as 1.49597870691e22 m instead of 149597870700 m. Nothing is converted with that factor, so a comparison with another unit is left undecided.",
+        typical_fix: "Write the value in the unit the message gives, for example `2000 [kg]` instead of `2 [tonne]`.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "incompatible_unit_dimension",
         severity: "warning",
         meaning: "A recognized unit suffix has a quantity dimension incompatible with the attribute type.",

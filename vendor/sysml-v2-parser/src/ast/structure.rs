@@ -1145,6 +1145,9 @@ pub struct AttributeUsage {
     /// construct (`connection.rs`/`interface.rs`), which is a separate named-connector-end
     /// declaration (`end name : Type;`), not this boolean prefix modifier.
     pub is_end: bool,
+    /// Whether a keyword named the kind. `:>> engine { ... }` is a `DefaultReferenceUsage` (SysML
+    /// 8.2.2.6.3), which redefines a feature of any kind, and several bodies carry it in this node.
+    pub has_kind_keyword: bool,
     /// Ownership/visibility/kind wrapper (parser work item 4b, post-PAR-006). `kind` is always
     /// [`crate::ast::MembershipKind::FeatureMembership`] for a `*Usage` -- a nested attribute usage
     /// contributes a feature to its owning type, as opposed to a `*Def`'s
@@ -1172,6 +1175,7 @@ impl PartialEq for AttributeUsage {
             && self.is_derived == other.is_derived
             && self.is_constant == other.is_constant
             && self.is_end == other.is_end
+            && self.has_kind_keyword == other.has_kind_keyword
             && self.is_reference == other.is_reference
             && self.usage_prefix == other.usage_prefix
             && self.membership == other.membership

@@ -195,6 +195,44 @@ its warning, `analysis_constraint_failed`, for the same reason. A claim the valu
 is not reported. Fixture:
 [requirement_satisfaction_claim](../tests/snapshots/conformance/requirement_satisfaction_claim.md).
 
+### `sum` over a feature with a multiplicity
+
+`wheels.m` with `wheels : Wheel[4]` has a value for each wheel: the values of a chain are found "by
+starting with the values of the first feature" and then, "on each of those, finding the values of
+the second feature" (KerML 1.0 7.3.4.6). `sum` adds "the elements in the operand" (the function
+table of the SysML Quantities and Units library), so with `m = 5` the result is 20.
+
+The library declares the parameter as `in collection: ScalarValue[0..*]` without `nonunique`, and a
+feature is unique by default (KerML 7.3.4.2). Read literally, `collection` could not hold 5 four
+times. The specification's own example, `derived feature balance = sum(entries.amount)`, adds the
+amounts of an account, where two equal entries are ordinary, so SysMVP takes this as an omission.
+
+Decision (2026-12-24): a fixed multiplicity counts every value. An open one (`[*]`, `[2..8]`), or a
+value that a subset may change (`part spare :> wheels { :>> m = 6; }`) in the element being
+evaluated, leaves the sum undecided, and nothing is reported. The same holds for a chain with
+several values where one is read (`wheels.m + 1`). Fixture:
+[sum_multiplicity](../tests/snapshots/resolution/sum_multiplicity.md).
+
+### Units the library declares with a wrong factor
+
+`SI::tonne` has `conversionFactor = 1.0e-3` to `kg`, and `SI::'astronomical unit'` has
+`149597870691e11` to `m` (`SI.sysml`, SysML-v2-Release 2026-04; unchanged in 2026-10). In
+`ConversionByConvention` the factor is the size of the unit in its reference unit (`minute` is 60
+`s`), so 1 tonne would be 0.001 kg. The library is normative, but these two values contradict ISO
+80000 and the SI Brochure, which the library follows.
+
+Decision (2026-12-24): the library ships as published, no conversion uses the two factors, and
+each use of the units gets a **warning**, `library_unit_wrong_factor`, with the right value. The
+units are listed in `MISDECLARED_UNITS`; an entry goes when the pinned library corrects it.
+Fixture: [library_unit_wrong_factor](../tests/snapshots/conformance/library_unit_wrong_factor.md).
+
+### A redefinition without a kind keyword
+
+`:>> engine { ... }` has no kind keyword, so it is a reference usage (SysML 2.0 7.6.4 and
+`DefaultReferenceUsage`, 8.2.2.6.3), "not restricted to be of a particular kind". It may redefine a
+part, port, action or attribute in any body, and gets no `incompatible_subset_redefine_kind`.
+Fixture: [keywordless_redefinition_body](../tests/snapshots/resolution/keywordless_redefinition_body.md).
+
 ## Textual representations
 
 | Id | Rule | Example of a violation | Source | Decision | SysMVP before | Reason |
