@@ -708,29 +708,38 @@ fn collection_operator_body(input: Input<'_>) -> IResult<Input<'_>, Node<Collect
 /// Operator tokens yield the typed operator directly. Spelling a 1-3 byte token as an owned
 /// `String` only to convert it into this enum allocated once per token, on every speculative
 /// attempt as well as every accepted one, and left two representations of the same fact.
-fn logical_op_token(input: Input<'_>) -> IResult<Input<'_>, BinaryOperator> {
+fn logical_op_token(input: Input<'_>) -> IResult<Input<'_>, (BinaryOperator, u8)> {
     let (input, _) = ws_and_notes(input)?;
     alt((
-        // Symbolic forms first: `&&`/`||` must win over `additive_op_token`'s bare `&`/`|`, which
-        // would otherwise greedily match just the first character and misparse `a && b` as `a`
-        // followed by a stray, unparseable `& b`.
-        value(BinaryOperator::And, tag(&b"&&"[..])),
-        value(BinaryOperator::Or, tag(&b"||"[..])),
-        value(BinaryOperator::And, |i| keyword_token(i, b"and")),
-        value(BinaryOperator::Or, |i| keyword_token(i, b"or")),
-        value(BinaryOperator::Xor, |i| keyword_token(i, b"xor")),
+        // Doubled forms first: a bare `&`/`|` would otherwise match just the first character and
+        // misparse `a && b` as `a` followed by a stray, unparseable `& b`.
+        value((BinaryOperator::And, PREC_AND), tag(&b"&&"[..])),
+        value((BinaryOperator::Or, PREC_OR), tag(&b"||"[..])),
+        value((BinaryOperator::BitAnd, PREC_AND), tag(&b"&"[..])),
+        value((BinaryOperator::BitOr, PREC_OR), tag(&b"|"[..])),
+        value((BinaryOperator::And, PREC_AND), |i| {
+            keyword_token(i, b"and")
+        }),
+        value((BinaryOperator::Or, PREC_OR), |i| keyword_token(i, b"or")),
+        value((BinaryOperator::Xor, PREC_XOR), |i| {
+            keyword_token(i, b"xor")
+        }),
     ))
     .parse(input)
 }
 
-/// Implication tier: `implies` and the KerML null-coalescing `??` (BNF groups `'??' | 'or' |
-/// 'and' | 'implies'`; `??` binds loosest alongside `implies`), e.g. `collection->reduce '+'
-/// ?? zero` (Kernel Function Library `DataFunctions.kerml`).
-fn implies_op_token(input: Input<'_>) -> IResult<Input<'_>, BinaryOperator> {
+/// The two loosest binary operators: `implies`, and below it the null-coalescing `??`, e.g.
+/// `collection->reduce '+' ?? zero` (Kernel Function Library `DataFunctions.kerml`).
+fn implies_op_token(input: Input<'_>) -> IResult<Input<'_>, (BinaryOperator, u8)> {
     let (input, _) = ws_and_notes(input)?;
     alt((
-        value(BinaryOperator::Implies, |i| keyword_token(i, b"implies")),
-        value(BinaryOperator::NullCoalesce, tag(&b"??"[..])),
+        value((BinaryOperator::Implies, PREC_IMPLIES), |i| {
+            keyword_token(i, b"implies")
+        }),
+        value(
+            (BinaryOperator::NullCoalesce, PREC_NULL_COALESCE),
+            tag(&b"??"[..]),
+        ),
     ))
     .parse(input)
 }
@@ -753,7 +762,6 @@ fn comparison_op_token(input: Input<'_>) -> IResult<Input<'_>, BinaryOperator> {
         value(BinaryOperator::Le, tag(&b"<="[..])),
         value(BinaryOperator::Gt, tag(&b">"[..])),
         value(BinaryOperator::Lt, tag(&b"<"[..])),
-        value(BinaryOperator::Range, tag(&b".."[..])),
     ))
     .parse(input)
 }
@@ -763,8 +771,20 @@ fn additive_op_token(input: Input<'_>) -> IResult<Input<'_>, BinaryOperator> {
     alt((
         value(BinaryOperator::Add, tag(&b"+"[..])),
         value(BinaryOperator::Sub, tag(&b"-"[..])),
-        value(BinaryOperator::BitOr, tag(&b"|"[..])),
-        value(BinaryOperator::BitAnd, tag(&b"&"[..])),
+    ))
+    .parse(input)
+}
+
+fn range_op_token(input: Input<'_>) -> IResult<Input<'_>, BinaryOperator> {
+    let (input, _) = ws_and_notes(input)?;
+    value(BinaryOperator::Range, tag(&b".."[..])).parse(input)
+}
+
+fn exponentiation_op_token(input: Input<'_>) -> IResult<Input<'_>, BinaryOperator> {
+    let (input, _) = ws_and_notes(input)?;
+    alt((
+        value(BinaryOperator::Exp, tag(&b"**"[..])),
+        value(BinaryOperator::Pow, tag(&b"^"[..])),
     ))
     .parse(input)
 }
@@ -772,11 +792,9 @@ fn additive_op_token(input: Input<'_>) -> IResult<Input<'_>, BinaryOperator> {
 fn multiplicative_op_token(input: Input<'_>) -> IResult<Input<'_>, BinaryOperator> {
     let (input, _) = ws_and_notes(input)?;
     alt((
-        value(BinaryOperator::Exp, tag(&b"**"[..])),
         value(BinaryOperator::Mul, tag(&b"*"[..])),
         value(BinaryOperator::Div, tag(&b"/"[..])),
         value(BinaryOperator::Mod, tag(&b"%"[..])),
-        value(BinaryOperator::Pow, tag(&b"^"[..])),
     ))
     .parse(input)
 }
@@ -810,27 +828,33 @@ fn unary_op_token(input: Input<'_>) -> IResult<Input<'_>, UnaryOperator> {
 // regardless of how deeply the input nests.
 // ---------------------------------------------------------------------------------------------
 
-const PREC_IMPLIES: u8 = 0;
-const PREC_LOGICAL: u8 = 1;
-const PREC_EQUALITY: u8 = 2;
-const PREC_COMPARISON: u8 = 3;
-const PREC_ADDITIVE: u8 = 4;
-const PREC_MULTIPLICATIVE: u8 = 5;
+// Binary operator precedence, loosest to tightest: KerML 8.2.5.8.1 Table 6. The classification
+// operators (`istype`, `as`, ...) sit between equality and relational there; this parser applies
+// them as postfix operators of the atom they follow.
+const PREC_NULL_COALESCE: u8 = 0;
+const PREC_IMPLIES: u8 = 1;
+const PREC_OR: u8 = 2;
+const PREC_XOR: u8 = 3;
+const PREC_AND: u8 = 4;
+const PREC_EQUALITY: u8 = 5;
+const PREC_COMPARISON: u8 = 6;
+const PREC_RANGE: u8 = 7;
+const PREC_ADDITIVE: u8 = 8;
+const PREC_MULTIPLICATIVE: u8 = 9;
+const PREC_EXPONENTIATION: u8 = 10;
 
-/// Try each precedence tier's operator token, tightest-binding first -- the same order in which the
-/// original recursive ladder effectively tried them (each level only got a chance once every
-/// tighter-binding level nested inside it had already failed to match). Preserving that order
-/// preserves any token-overlap edge cases (e.g. `&` vs `&&`) exactly as they behaved before.
+/// Read the next binary operator and its precedence. `**` is tried before `*`; the other tiers
+/// share no leading characters that would make their order matter.
 fn any_binary_op_token(input: Input<'_>) -> IResult<Input<'_>, (BinaryOperator, u8)> {
     alt((
+        map(exponentiation_op_token, |op| (op, PREC_EXPONENTIATION)),
         map(multiplicative_op_token, |op| (op, PREC_MULTIPLICATIVE)),
-        // `logical_op_token` before `additive_op_token`: its symbolic `&&`/`||` forms must win over
-        // `additive_op_token`'s bare `&`/`|` (see the comment in `logical_op_token`).
-        map(logical_op_token, |op| (op, PREC_LOGICAL)),
+        logical_op_token,
         map(additive_op_token, |op| (op, PREC_ADDITIVE)),
+        map(range_op_token, |op| (op, PREC_RANGE)),
         map(comparison_op_token, |op| (op, PREC_COMPARISON)),
         map(equality_op_token, |op| (op, PREC_EQUALITY)),
-        map(implies_op_token, |op| (op, PREC_IMPLIES)),
+        implies_op_token,
     ))
     .parse(input)
 }
@@ -842,9 +866,9 @@ struct PendingOp {
 
 /// Precedence-climbing state for ONE expression (an argument value, a parenthesized group's item,
 /// or a full top-level expression): a `Vec`-backed operand stack and operator stack implementing
-/// the classic iterative operator-precedence algorithm. All operators here are left-associative --
-/// the original recursive ladder never treated any operator, including `**`, as right-associative,
-/// so this preserves that exactly (e.g. `a ** b ** c` still parses as `(a ** b) ** c`).
+/// the classic iterative operator-precedence algorithm. Every operator is left-associative except
+/// exponentiation, which groups to the right: `a ** b ** c` is `a ** (b ** c)` (KerML 8.2.5.8.1,
+/// note 2).
 #[derive(Default)]
 struct Climb {
     operands: Vec<Node<Expression>>,
@@ -853,10 +877,11 @@ struct Climb {
 
 impl Climb {
     /// Push a new operator, first reducing any already-pending operator whose precedence is at
-    /// least as tight (this is what gives left-associativity for same-precedence chains).
+    /// least as tight (this is what gives left-associativity for same-precedence chains). A
+    /// pending exponentiation stays put under another one, which groups the pair to the right.
     fn push_op(&mut self, op: BinaryOperator, prec: u8) {
         while let Some(top) = self.ops.last() {
-            if top.prec < prec {
+            if top.prec < prec || (top.prec == prec && prec == PREC_EXPONENTIATION) {
                 break;
             }
             self.reduce_one();
@@ -1758,6 +1783,41 @@ mod tests {
             !doc.errors.is_empty(),
             "an unrepresentable integer must surface as a diagnostic"
         );
+    }
+
+    /// Render the operator grouping of integer operands, fully parenthesized.
+    fn grouping(node: &Node<Expression>) -> String {
+        match &node.value {
+            Expression::BinaryOp { op, left, right } => {
+                format!("({} {op:?} {})", grouping(left), grouping(right))
+            }
+            Expression::UnaryOp { op, operand } => format!("({op:?} {})", grouping(operand)),
+            Expression::LiteralInteger(value) => value.to_string(),
+            other => panic!("unexpected node {other:?}"),
+        }
+    }
+
+    #[test]
+    fn operators_group_by_the_kerml_precedence_table() {
+        // KerML 8.2.5.8.1 Table 6 and note 2.
+        for (text, expected) in [
+            ("1 * 2 ^ 3", "(1 Mul (2 Pow 3))"),
+            ("1 / 2 ** 3", "(1 Div (2 Exp 3))"),
+            ("2 ^ 3 ** 4", "(2 Pow (3 Exp 4))"),
+            ("2 ^ 3 * 4", "((2 Pow 3) Mul 4)"),
+            ("-1 ^ 2", "((Minus 1) Pow 2)"),
+            ("8 / 4 / 2", "((8 Div 4) Div 2)"),
+            ("1 .. 2 + 3", "(1 Range (2 Add 3))"),
+            ("1 < 2 .. 3", "(1 Lt (2 Range 3))"),
+            ("1 or 2 and 3", "(1 Or (2 And 3))"),
+            ("1 | 2 xor 3 & 4", "(1 BitOr (2 Xor (3 BitAnd 4)))"),
+            ("1 & 2 == 3", "(1 BitAnd (2 Eq 3))"),
+            ("1 ?? 2 implies 3", "(1 NullCoalesce (2 Implies 3))"),
+        ] {
+            let (rest, node) = expression(span_input(text)).expect(text);
+            assert!(rest.fragment().is_empty(), "{text}");
+            assert_eq!(grouping(&node), expected, "{text}");
+        }
     }
 
     fn span_input(text: &str) -> Input<'_> {
