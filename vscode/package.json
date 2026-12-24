@@ -811,7 +811,7 @@
           {
             "id": "sysmvp.grid",
             "title": "Trace requirements in a Grid View",
-            "description": "A `GridView` with two `expose` statements becomes a matrix: rows from the first, columns from the second, and `satisfy`, `verify` or `#derivation` in the cells. Requirements without a trace stay visible as gaps. Export it as CSV or SVG.",
+            "description": "A `GridView` with two `expose` statements becomes a matrix: rows from the first, columns from the second, and `satisfy`, `verify` or `#derivation` in the cells. Click one of them above the table to see only that relationship; what it misses turns yellow. Export it as CSV or SVG.",
             "media": {
               "image": {
                 "light": "media/walkthrough/grid-light.png",
@@ -819,7 +819,7 @@
                 "hc": "media/walkthrough/grid-dark.png",
                 "hcLight": "media/walkthrough/grid-light.png"
               },
-              "altText": "Requirements-to-design traceability matrix"
+              "altText": "Traceability matrix of a kettle, grouped by element type"
             }
           },
           {

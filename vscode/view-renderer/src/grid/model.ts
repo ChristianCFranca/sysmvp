@@ -20,7 +20,6 @@ import type { SceneFrame } from "../scene.ts";
 /** The colour token of a mark kind in `themes.*.grid`. */
 export type MarkToken =
   | "satisfy"
-  | "notSatisfy"
   | "verify"
   | "derivation"
   | "refinement"
@@ -44,7 +43,7 @@ export interface MarkKind {
 
 const KNOWN: Record<string, Omit<MarkKind, "key" | "count">> = {
   satisfy: { label: "satisfy", short: "sat", token: "satisfy", traceability: true },
-  "not-satisfy": { label: "not satisfy", short: "¬sat", token: "notSatisfy", traceability: true },
+  "not-satisfy": { label: "not satisfy", short: "not sat", token: "satisfy", traceability: true },
   verify: { label: "verify", short: "ver", token: "verify", traceability: true },
   derivation: { label: "#derivation", short: "der", token: "derivation", traceability: true },
   refinement: { label: "#refinement", short: "ref", token: "refinement", traceability: true },
@@ -68,8 +67,10 @@ export interface GridEntry {
   id: string | null;
   /** The name, with the chain it was reached through (`kettle.heater`). */
   name: string;
-  /** `requirement`, `part def`... */
+  /** The declaration's keywords: `requirement`, `part def`, `#sysReq requirement`. */
   keyword: string;
+  /** The keyword without its prefix metadata, which groups the axis: `requirement`. */
+  type: string;
   /** `SYS-01 heaterPower`, for search, sort and export. */
   text: string;
 }
@@ -157,7 +158,8 @@ function entryOf(projection: Projection, index: number): GridEntry {
   const id = node.shortName ?? null;
   const name = chainName(projection, index);
   const keywords = prefixKeywords(projection, index).map((keyword) => `#${keyword} `).join("");
-  return { node: index, id, name, keyword: `${keywords}${keywordOf(node.metaclass)}`, text: id ? `${id} ${name}` : name };
+  const type = keywordOf(node.metaclass);
+  return { node: index, id, name, keyword: `${keywords}${type}`, type, text: id ? `${id} ${name}` : name };
 }
 
 function matrix(input: ViewInput, projection: Extract<Projection, { kind: "grid-view" }>): RelationshipMatrix {

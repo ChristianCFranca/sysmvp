@@ -41,6 +41,8 @@ const FIXTURES = [
   ["grid/drone-verdicts", "vscode/view-renderer/test/models/verdicts", "DroneVerdicts::matrix"],
   ["grid/kettle-tests", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementsToTests"],
   ["grid/kettle-refinement", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::functionsToUseCases"],
+  ["grid/kettle-overview", "vscode/view-renderer/test/models/grid-overview", "KettleOverview::overview"],
+  ["grid/kettle-exclusions", "vscode/view-renderer/test/models/grid-overview", "KettleOverview::withExclusions"],
   ["grid/kettle-table", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementTable"],
 ];
 
