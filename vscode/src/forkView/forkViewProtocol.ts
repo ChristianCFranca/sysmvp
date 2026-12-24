@@ -47,6 +47,9 @@ export type ForkViewHostMessage =
   | { type: "render"; catalog: ForkViewCatalog; selectedHandle: string; input: ForkViewInput; orientation: ForkViewOrientation | null }
   /** The model has no view to draw: the last drawing and its name go, `text` says why. */
   | { type: "empty"; text: string }
+  /** The selected view could not be drawn: the picker names it, the last drawing goes and `text`
+   * says why. */
+  | { type: "failed"; catalog: ForkViewCatalog; selectedHandle: string; text: string }
   | { type: "catalog"; catalog: ForkViewCatalog }
   | { type: "follow"; follow: ForkViewFollow }
   | { type: "status"; text: string; busy: boolean }

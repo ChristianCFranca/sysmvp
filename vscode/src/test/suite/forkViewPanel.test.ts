@@ -82,7 +82,7 @@ function openPanel(answer: () => DiagramPresentationResult) {
   const shown = (act: () => void) =>
     new Promise<ForkViewHostMessage>((resolve) => {
       const subscription = posted.event((message) => {
-        if (message.type !== "render" && message.type !== "empty") return;
+        if (message.type !== "render" && message.type !== "empty" && message.type !== "failed") return;
         subscription.dispose();
         resolve(message);
       });
@@ -127,6 +127,36 @@ describe("ForkViewHost", () => {
     assert.strictEqual(message.selectedHandle, second.handle);
     assert.deepStrictEqual(message.catalog.views.map((option) => option.name), ["second"]);
     assert.strictEqual(panel.names.at(-1), "second");
+    panel.host.dispose();
+  });
+
+  it("names the view that cannot be drawn and offers the others", async () => {
+    const [drawn, broken] = [view("drawn"), view("broken")];
+    let result = ready("one", drawn, [drawn, broken]);
+    const panel = openPanel(() => result);
+    await panel.open();
+
+    result = {
+      state: "view-failed",
+      semanticStateVersion: "one",
+      modelDigest: "one",
+      views: [drawn, broken],
+      nonstandardViews: [],
+      selectedHandle: broken.handle,
+      selection: { kind: broken.kind, reference: broken.reference },
+      message: "the reason",
+    };
+    const message = await panel.analysed();
+    assert.ok(message.type === "failed");
+    assert.strictEqual(message.selectedHandle, broken.handle);
+    assert.deepStrictEqual(message.catalog.views.map((option) => option.name), ["drawn", "broken"]);
+    assert.match(message.text, /could not draw this view: the reason/);
+    assert.strictEqual(panel.names.at(-1), "broken");
+
+    // Fixed: the panel asks for the same view and draws it.
+    result = ready("two", broken, [drawn, broken]);
+    assert.strictEqual((await panel.analysed()).type, "render");
+    assert.deepStrictEqual(panel.requests.at(-1)?.selection?.reference, broken.reference);
     panel.host.dispose();
   });
 });

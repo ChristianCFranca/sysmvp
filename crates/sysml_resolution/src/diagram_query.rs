@@ -1502,7 +1502,7 @@ impl PublishedResolution {
                 );
             }
         }
-        let projected_roots = occurrences
+        let mut projected_roots = occurrences
             .iter()
             .filter_map(|(_, (identity, owner))| owner.is_none().then_some(*identity))
             .collect::<BTreeSet<_>>();
@@ -1865,6 +1865,9 @@ impl PublishedResolution {
                 .flat_map(|element| element.occurrence_id.semantic_path.iter().copied())
                 .collect();
             elements.retain(|element| kept.contains(&element.semantic_id));
+            // An exposed element this view does not draw (an `item def` under `expose P::*`) is not
+            // a root either: every root names a drawn element.
+            projected_roots.retain(|root| kept.contains(root));
         }
         let element_kinds = elements
             .iter()
