@@ -1,0 +1,654 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ModelingMetadata.sysml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     5,
+     20,
+     5,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     6,
+     8,
+     6,
+     46
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     8,
+     17,
+     8,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     9,
+     13,
+     9,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     4,
+     11,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     5,
+     11,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     16,
+     11,
+     54
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     32,
+     11,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     44,
+     11,
+     53
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     4,
+     12,
+     45
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     20,
+     12,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     32,
+     12,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     14,
+     9,
+     14,
+     14
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Dependencies::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Dependencies::::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Dependencies::BrakeLibrary"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Dependencies::QuickStop"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Dependencies::StopTram"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Dependencies::trace"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ModelingMetadata::Refinement"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 6,
+    "ownerQualifiedName": "Dependencies",
+    "metaclass": "Dependency",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 9,
+    "ownerQualifiedName": "Dependencies",
+    "metaclass": "Dependency",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 4,
+    "ownerQualifiedName": "Dependencies::",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 1,
+    "ownerQualifiedName": "Dependencies::QuickStop",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "dependency",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "dependency",
+    "ordinal": 2
+   }
+  ],
+  "selectedView": {
+   "reference": 5,
+   "kind": "general-view",
+   "name": "trace",
+   "source": 12
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    3,
+    4,
+    6
+   ],
+   "nodes": [
+    {
+     "reference": 7,
+     "presentationKey": "p:a0b47fb30890e8e4773174f332ac26fd37223125601cd94065704d0556becb86",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:6fb39521479ba7640bc5ce1aba3672e8fcf2495063dd35edaa6832392adf608f",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "refinement"
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:53af77cd15e1b5440d435f72b34321873b98845023dc7f90e34e64cc6d06311d",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:6d3a9fe6e3596e98aa41c99a7b66932861e4b46a87c5a4214c1c28ca08064493",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "StopTram",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:a984102b4986bae09ddb73ab8efb8a39ca18a17b50db7ec8c636f31881b115a6",
+     "metaclass": "RequirementDefinition",
+     "notationRole": "definition",
+     "name": "QuickStop",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "documentation": [
+      "The tram shall stop quickly."
+     ]
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:e802b0d6a147df249f8cd4d47f4d6f61ae8a2a6a6e935c63f016fb24478742d4",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:ec6c3664962b10711a418f92014aa81893ee012c0d51bf1dc2f2927d420b57e1",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "BrakeLibrary",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 12,
+     "source": 0,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 14,
+     "source": 0,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 4
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 16,
+     "source": 1,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 6
+     },
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 13,
+     "source": 2,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 15,
+     "source": 2,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 6
+     },
+     "provenance": "authored",
+     "navigation": 11
+    }
+   ],
+   "edges": [
+    {
+     "reference": 18,
+     "source": 3,
+     "target": 4,
+     "origin": 0,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 11,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 19,
+     "source": 3,
+     "target": 6,
+     "origin": 2,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 17,
+     "source": 4,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    }
+   ],
+   "metadata": {
+    "roots": [
+     3,
+     4,
+     6
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "trace",
+   "shortName": null,
+   "qualifiedName": "Dependencies::trace",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
+    "range": [
+     14,
+     9,
+     14,
+     14
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "QuickStop",
+      "shortName": null,
+      "qualifiedName": "Dependencies::QuickStop",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
+       "range": [
+        5,
+        20,
+        5,
+        29
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "StopTram",
+      "shortName": null,
+      "qualifiedName": "Dependencies::StopTram",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
+       "range": [
+        8,
+        17,
+        8,
+        25
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "BrakeLibrary",
+      "shortName": null,
+      "qualifiedName": "Dependencies::BrakeLibrary",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
+       "range": [
+        9,
+        13,
+        9,
+        25
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 3,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 3
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

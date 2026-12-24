@@ -1,6 +1,6 @@
 // The core module: the shapes, ports, edge styles and edge notations every view shares, and the
 // generic drawing for view kinds no module claims yet.
-import { drawnEdgeKind, genericContent } from "./generic.ts";
+import { drawnEdgeKind, genericContent, prefixKeywords } from "./generic.ts";
 import type { EdgeNotation, RendererModule, ViewKindModule } from "./registry.ts";
 import { run } from "./scene.ts";
 import { CORE_SHAPES } from "./paint/shapes.ts";
@@ -26,7 +26,6 @@ const DEPENDENCY_KEYWORDS: Record<string, string> = {
   verify: "verify",
   derivation: "derive",
   allocate: "allocate",
-  dependency: "",
   perform: "perform",
 };
 
@@ -37,9 +36,15 @@ const coreEdges: EdgeNotation = {
     const style = EDGE_STYLES[drawnEdgeKind(edge, context.projection.nodes)];
     if (style === "binding") return { ...draft, style, labels: [{ line: [run("=", "edgeLabel")] }] };
     if (style) return { ...draft, style };
+    if (edge.kind === "dependency") {
+      // The standard notation (8.2.3.3) is a plain dashed arrow. The prefix keywords, written as on
+      // a derivation connection, tell a `#refinement` from any other dependency.
+      const keywords = prefixKeywords(context.projection, edge.origin);
+      const label = keywords.map((keyword) => `#${keyword}`).join(" ");
+      return { ...draft, style: "dependency", labels: label ? [{ line: [run(`«${label}»`, "edgeKeyword")] }] : [] };
+    }
     if (edge.kind in DEPENDENCY_KEYWORDS) {
-      const keyword = DEPENDENCY_KEYWORDS[edge.kind];
-      return { ...draft, style: "dependency", labels: keyword ? [{ line: [run(`«${keyword}»`, "edgeKeyword")] }] : [] };
+      return { ...draft, style: "dependency", labels: [{ line: [run(`«${DEPENDENCY_KEYWORDS[edge.kind]}»`, "edgeKeyword")] }] };
     }
     return { ...draft, style: "relationship", labels: [{ line: [run(`«${edge.kind}»`, "edgeKeyword")] }] };
   },
