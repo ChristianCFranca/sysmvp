@@ -26,5 +26,5 @@ export type DiagramPresentationResult = { "state": "updating", semanticStateVers
  * Views the model declares but no standard view definition types, so the editor can say
  * why it draws nothing.
  */
-nonstandardViews: Array<NonstandardViewChoice>, } | { "state": "ready", semanticStateVersion: string, modelDigest: string, views: Array<DiagramViewChoice>, nonstandardViews: Array<NonstandardViewChoice>, selectedHandle: string, selection: DiagramSelection, productJson: string, expanded: Array<string>, durationUs: number, };
+nonstandardViews: Array<NonstandardViewChoice>, } | { "state": "ready", semanticStateVersion: string, modelDigest: string, views: Array<DiagramViewChoice>, nonstandardViews: Array<NonstandardViewChoice>, selectedHandle: string, selection: DiagramSelection, productJson: string, expanded: Array<string>, durationUs: number, } | { "state": "view-failed", semanticStateVersion: string, modelDigest: string, views: Array<DiagramViewChoice>, nonstandardViews: Array<NonstandardViewChoice>, selectedHandle: string, selection: DiagramSelection, message: string, };
 export const DIAGRAM_PRESENTATION_METHOD = "spec42/diagramPresentation" as const;

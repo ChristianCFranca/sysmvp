@@ -114,7 +114,7 @@ A view's kind comes from the standard view definition that types it. The panel d
 | View kind | Shows |
 | --- | --- |
 | **General View** | Definitions, usages and the relationships between them, with compartments; packages as folders; use cases with actors and subjects; requirements with doc, subject, constraints, `satisfy` and `verify`. |
-| **Interconnection View** | Parts, ports on the part boundary, connections, interfaces, flows with their items, and bindings. |
+| **Interconnection View** | Parts, ports on the part boundary, connections, interfaces, flows with their items, and bindings. Flows that share their ends with a connection or interface are arrowheads on its line; a flow with no connection under it is a line of its own. |
 | **Action Flow View** | Actions, successions, control nodes, parameters and swimlanes. |
 | **State Transition View** | Nested and parallel states, with transitions labelled by their trigger, guard and effect. |
 | **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. |

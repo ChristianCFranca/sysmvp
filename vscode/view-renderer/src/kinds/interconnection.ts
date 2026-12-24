@@ -9,7 +9,9 @@
 //            `flow-node*`, each `flow-node-r`/`flow-node-l` a filled triangle on the line that
 //            points the way its flow goes, with its `flow-label`
 //            (`UsageDeclaration? ('of' FlowPayloadFeatureMember)? | FlowPayloadFeatureMember`);
-//            a flow without a connection under it is a `flow` edge with the same node.
+//            `flow` / `succession-flow`, a flow without a connection under it: a line of its own
+//            with a filled head at the end it goes to. Several between the same two ends are
+//            parallel lines, so they never read as one connection.
 //
 // What this module decides, all of it presentation: a flow whose ends are the drawn ends of a
 // connection or interface rides that connection as a flow node instead of a second line; the
@@ -18,17 +20,19 @@
 // leave or enter. Every fact (ends, payload, conjugation, direction) is read from the product;
 // a payload is labelled with the last segment of its qualified name, as types are.
 import { drawnEdgeKind, genericContent, keywordOf, typeLabels } from "../generic.ts";
-import type { PlacedEdge, PlacedLabel, Point } from "../geometry.ts";
+import type { Box, PlacedEdge, PlacedLabel, Point } from "../geometry.ts";
 import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, PaintContext, RendererModule } from "../registry.ts";
 import { run, type SceneContent, type SceneEdge, type SceneEdgeLabel, type SceneNode, type ScenePort, type Side, type TextLine } from "../scene.ts";
 import { edgeGroup, paintLabels } from "../paint/edges.ts";
-import { attrs, baselineOf, n, roundedPath, textLine } from "../paint/svg.ts";
+import { arrowHead, attrs, baselineOf, n, parallelRoute, roundedPath, shorten, textLine } from "../paint/svg.ts";
 import { TOKENS, type Palette } from "../tokens.ts";
 
-/** The edge style of a connection, interface or bare flow drawn by this module. */
+/** The edge style of a connection or interface drawn by this module. */
 export const CONNECTION_STYLE = "interconnection.connection";
-/** A bare succession flow: the connection style with a dashed line (8.2.3.16 `succession-flow`). */
+/** The flows without a connection between two ends, each a line of its own (8.2.3.16 `flow`). */
+export const FLOW_STYLE = "interconnection.flow";
+/** A single succession flow without a connection: the same, dashed (8.2.3.16 `succession-flow`). */
 export const SUCCESSION_FLOW_STYLE = "interconnection.succession-flow";
 
 /** One flow node on a connection: its label and which way it points along the drawn route. */
@@ -47,6 +51,21 @@ export interface FlowNode {
 export interface FlowGroupLabel extends SceneEdgeLabel {
   flows: FlowNode[];
 }
+
+/** One flow without a connection: a line of its own beside the others between the same ends. */
+export interface FlowLane {
+  line: TextLine;
+  direction: "forward" | "reverse";
+  /** The flow's own edge, for navigation and highlighting. */
+  edge: SceneEdge;
+}
+
+/** The label of an edge that stands for every flow without a connection between two ends. */
+export interface FlowLanesLabel extends SceneEdgeLabel {
+  lanes: FlowLane[];
+}
+
+const lanesOf = (edge: SceneEdge): FlowLane[] => edge.labels.flatMap((label) => (label as Partial<FlowLanesLabel>).lanes ?? []);
 
 const isFlowGroup = (label: SceneEdgeLabel): label is FlowGroupLabel => Array.isArray((label as FlowGroupLabel).flows);
 
@@ -125,6 +144,22 @@ function groupLabel(flows: FlowNode[]): FlowGroupLabel {
   return { line, placement: "center", flows };
 }
 
+/** The edge that holds the flows without a connection between two ends, in the order of the text.
+ * It runs the way most of them go, so the layering reads source to target. */
+function bareFlows(flows: FlowLane[]): SceneEdge {
+  const first = flows[0].edge;
+  const against = flows.filter((flow) => flow.edge.source !== first.source).length;
+  const [source, target] = against * 2 > flows.length ? [first.target, first.source] : [first.source, first.target];
+  const label: FlowLanesLabel = {
+    line: flows[0].line,
+    placement: "center",
+    lanes: flows.map((flow) => ({ ...flow, direction: flow.edge.source === source ? "forward" : "reverse" })),
+    // One line has its label beside it; parallel lines share a box on the route.
+    ...(flows.length > 1 ? { inline: true } : {}),
+  };
+  return { ...first, source, target, labels: [label], style: flows.length > 1 ? FLOW_STYLE : first.style };
+}
+
 /** Puts every flow whose drawn ends are a connection's drawn ends on that connection. */
 function rideFlowsOnConnections(content: SceneContent, context: BuildContext): SceneEdge[] {
   const edges = context.projection.edges;
@@ -151,6 +186,7 @@ function rideFlowsOnConnections(content: SceneContent, context: BuildContext): S
   };
 
   const drawn: SceneEdge[] = [];
+  const lanes = new Map<string, { index: number; edges: FlowLane[] }>();
   for (const edge of content.edges) {
     const productEdge = product(edge);
     if (!productEdge || !FLOW_KINDS.has(productEdge.kind) || !["flow", "succession-flow", "relationship"].includes(edge.style)) {
@@ -170,10 +206,14 @@ function rideFlowsOnConnections(content: SceneContent, context: BuildContext): S
       list.push(flow);
       flowsOn.set(carrier, list);
     } else {
-      const style = succession ? SUCCESSION_FLOW_STYLE : CONNECTION_STYLE;
-      drawn.push({ ...edge, style, labels: [groupLabel([flow])] });
+      const own = { ...edge, style: succession ? SUCCESSION_FLOW_STYLE : FLOW_STYLE, labels: [] };
+      const between = lanes.get(pair) ?? { index: drawn.push(own) - 1, edges: [] };
+      lanes.set(pair, between);
+      between.edges.push({ line: flow.line, direction: "forward", edge: own });
     }
   }
+  const place = (flow: FlowLane) => context.projection.nodes[product(flow.edge)!.origin]?.source ?? 0;
+  for (const { index, edges: flows } of lanes.values()) drawn[index] = bareFlows(flows.sort((a, b) => place(a) - place(b)));
 
   return drawn.map((edge) => {
     if (product(edge)?.kind !== "connector" || edge.style !== "connection") return edge;
@@ -239,8 +279,9 @@ function placeUndirectedPorts(nodes: SceneNode[], edges: SceneEdge[]): void {
   const fixed = (port: ScenePort) => port.side !== undefined || port.direction === "in" || port.direction === "out";
   const assign = (node: SceneNode) => {
     // ELK frees every port of a node as soon as one has no side; a node whose ports are all
-    // undirected is left to ELK, which then picks the sides that shorten its connections.
-    if (!node.ports.some(fixed)) {
+    // undirected is left to ELK, which then picks the sides that shorten its connections. A port
+    // that is drawn long for parallel flows needs a side, as its length runs along it.
+    if (!node.ports.some((port) => fixed(port) || port.lanes !== undefined)) {
       node.children.forEach(assign);
       return;
     }
@@ -252,6 +293,21 @@ function placeUndirectedPorts(nodes: SceneNode[], edges: SceneEdge[]): void {
     node.children.forEach(assign);
   };
   nodes.forEach(assign);
+}
+
+/** Tells every port how many parallel flows end on it, so each gets its own end. */
+function makeRoomForFlows(nodes: SceneNode[], edges: SceneEdge[]): void {
+  const lanes = new Map<string, number>();
+  for (const edge of edges) {
+    const count = lanesOf(edge).length;
+    if (count < 2) continue;
+    for (const end of [edge.source, edge.target]) lanes.set(end, Math.max(count, lanes.get(end) ?? 0));
+  }
+  const visit = (node: SceneNode) => {
+    node.ports = node.ports.map((port) => (lanes.has(port.id) ? { ...port, lanes: lanes.get(port.id) } : port));
+    node.children.forEach(visit);
+  };
+  nodes.forEach(visit);
 }
 
 function findNode(nodes: readonly SceneNode[], id: string): SceneNode | undefined {
@@ -269,6 +325,21 @@ function findNode(nodes: readonly SceneNode[], id: string): SceneNode | undefine
  */
 function flowNodeClearance(): number {
   return Math.ceil(TOKENS.arrow.filled.width / 2 + 2 * TOKENS.space.edgeLabelPadY);
+}
+
+/** ELK routes parallel flows as one edge: the room it keeps around edges grows by what the
+ * outermost lines stand out from that route, plus their arrowhead before the first bend. */
+function parallelFlowSpacing(edges: readonly SceneEdge[]): Record<string, string> {
+  const most = Math.max(1, ...edges.map((edge) => lanesOf(edge).length));
+  if (most < 2) return {};
+  const s = TOKENS.space;
+  const out = ((most - 1) / 2) * s.flowLaneGap;
+  return {
+    "elk.spacing.edgeNode": String(s.edgeNodeGap + out),
+    "elk.spacing.edgeEdge": String(s.edgeEdgeGap + 2 * out),
+    "elk.layered.spacing.edgeNodeBetweenLayers": String(s.edgeNodeGap + out + TOKENS.arrow.filled.length),
+    "elk.layered.spacing.edgeEdgeBetweenLayers": String(s.edgeEdgeGap + 2 * out),
+  };
 }
 
 /** Adds ELK options to every node that lays out children (ELK reads spacing per parent). */
@@ -374,15 +445,94 @@ function besideLine(line: TextLine, at: Point, left: boolean, gap: number, conte
   return textLine(line, x, baselineOf(line, top, context), context, palette, "start");
 }
 
-/** A connection, interface or bare flow: one line, its declaration label and its flow nodes. */
-function connectionPainter(id: string, dashed: boolean): EdgePainter {
+/** The stretch of a route that runs in the reading direction and passes nearest to `box`. */
+function readingStretch(points: readonly Point[], box: Box, turned: boolean): readonly [Point, Point] {
+  const centre = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const stretches = points.slice(1).map((point, i) => [points[i], point] as const);
+  const along = stretches.filter(([a, b]) => (Math.abs(b.y - a.y) > Math.abs(b.x - a.x)) === turned);
+  const distance = ([a, b]: readonly [Point, Point]) => {
+    const { point } = nearestOnRoute([a, b], centre, 0);
+    return Math.hypot(point.x - centre.x, point.y - centre.y);
+  };
+  return (along.length > 0 ? along : stretches).reduce((best, each) => (distance(each) < distance(best) ? each : best));
+}
+
+/**
+ * Flows without a connection between two ends: one line per flow, parallel, each with a filled
+ * head where it goes and its label beside it. The first line has its label on its outer side and
+ * the others on the opposite one, so no label sits between two lines nearer to the wrong one.
+ * Down the page there is no room for text between two lines: the inner lines carry their label on
+ * the line itself, one lower than the other.
+ */
+function flowPainter(id: string): EdgePainter {
+  return {
+    id,
+    labelSize(label, edge, context) {
+      const s = context.tokens.space;
+      const lines = ((label as Partial<FlowLanesLabel>).lanes ?? []).map((lane) => lane.line);
+      const width = Math.max(...lines.map((line) => context.measure.lineWidth(line))) + 2 * s.edgeLabelPadX;
+      const height = Math.max(...lines.map((line) => context.measure.lineHeightOf(line))) + 2 * s.edgeLabelPadY;
+      if (lines.length < 2) return { width: Math.ceil(width), height: Math.ceil(height) };
+      const span = (lines.length - 1) * s.flowLaneGap;
+      return edge.turned
+        ? { width: Math.ceil(span + 2 * width), height: Math.ceil(Math.max(1, lines.length - 2) * height) }
+        : { width: Math.ceil(width), height: Math.ceil(span + 2 * height) };
+    },
+    paint(placed, context) {
+      const lanes = lanesOf(placed.edge);
+      if (placed.points.length < 2 || lanes.length === 0) return "";
+      const { theme, tokens } = context;
+      const s = tokens.space;
+      const palette = { edgeLabel: theme.flow.label, edgeKeyword: theme.flow.label } as Palette;
+      const turned = placed.edge.turned === true;
+      const box = placed.labels[0]?.box;
+      const lines: string[] = [];
+      const onLine: string[] = [];
+      lanes.forEach((lane, index) => {
+        // The first flow of the text is the top line, or the left one down the page.
+        const offset = ((lanes.length - 1) / 2 - index) * s.flowLaneGap * (turned ? -1 : 1);
+        const course = parallelRoute(placed.points, offset);
+        const route = lane.direction === "forward" ? course : [...course].reverse();
+        const head = arrowHead(route, true, "filled", context, theme.flow.arrow, theme.flow.arrow);
+        const dash = lane.edge.style === SUCCESSION_FLOW_STYLE ? tokens.dash.succession : undefined;
+        const line = `<path ${attrs({ d: roundedPath(shorten(route, true, head.inset), tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": tokens.stroke.edge, "stroke-dasharray": dash, "stroke-linejoin": "round" })}/>`;
+        const own = { ...placed, edge: lane.edge };
+        const middle = (x: number, top: number) => textLine(lane.line, x, baselineOf(lane.line, top, context), context, palette, "middle");
+        let text = "";
+        if (box && lanes.length === 1) {
+          text = middle(box.x + box.width / 2, box.y + s.edgeLabelPadY);
+        } else if (box) {
+          const [a, b] = readingStretch(course, box, turned);
+          const height = context.measure.lineHeightOf(lane.line);
+          const first = index === 0;
+          if (!turned) {
+            const x = Math.min(Math.max(box.x + box.width / 2, Math.min(a.x, b.x)), Math.max(a.x, b.x));
+            text = middle(x, first ? a.y - height - s.edgeLabelPadY : a.y + s.edgeLabelPadY);
+          } else if (first || index === lanes.length - 1) {
+            text = besideLine(lane.line, { x: a.x, y: box.y + box.height / 2 }, first, s.edgeLabelPadX, context, palette);
+          } else {
+            const width = context.measure.lineWidth(lane.line) + 2 * s.edgeLabelPadX;
+            const row = height + 2 * s.edgeLabelPadY;
+            const top = box.y + (index - 1) * row;
+            const back = `<rect ${attrs({ x: a.x - width / 2, y: top, width, height: row, rx: tokens.radius.pill, fill: theme.edge.labelFill })}/>`;
+            onLine.push(edgeGroup(own, back + middle(a.x, top + s.edgeLabelPadY)));
+          }
+        }
+        lines.push(edgeGroup(own, line + head.svg + text));
+      });
+      return [...lines, ...onLine].join("");
+    },
+  };
+}
+
+/** A connection or interface: one line, its declaration label and its flow nodes. */
+function connectionPainter(id: string): EdgePainter {
   return {
     id,
     paint(placed: PlacedEdge, context: PaintContext) {
       if (placed.points.length < 2) return "";
       const theme = context.theme;
-      const dash = dashed ? context.tokens.dash.succession : undefined;
-      const line = `<path ${attrs({ d: roundedPath(placed.points, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-dasharray": dash, "stroke-linejoin": "round" })}/>`;
+      const line = `<path ${attrs({ d: roundedPath(placed.points, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-linejoin": "round" })}/>`;
       const plain = placed.labels.filter((label) => !isFlowGroup(label.label));
       const palette = { edgeLabel: theme.edge.label, edgeKeyword: theme.edge.keyword } as Palette;
       const groups = placed.labels
@@ -393,8 +543,9 @@ function connectionPainter(id: string, dashed: boolean): EdgePainter {
   };
 }
 
-export const connectionStyle = connectionPainter(CONNECTION_STYLE, false);
-export const successionFlowStyle = connectionPainter(SUCCESSION_FLOW_STYLE, true);
+export const connectionStyle = connectionPainter(CONNECTION_STYLE);
+export const flowStyle = flowPainter(FLOW_STYLE);
+export const successionFlowStyle = flowPainter(SUCCESSION_FLOW_STYLE);
 
 export const interconnectionModule: RendererModule = {
   id: "interconnection",
@@ -413,8 +564,9 @@ export const interconnectionModule: RendererModule = {
         });
         const edges = rideFlowsOnConnections(content, context);
         const nodes = content.nodes;
+        makeRoomForFlows(nodes, edges);
         placeUndirectedPorts(nodes, edges);
-        const clearance = { "elk.spacing.edgeLabel": String(flowNodeClearance()) };
+        const clearance = { "elk.spacing.edgeLabel": String(flowNodeClearance()), ...parallelFlowSpacing(edges) };
         return {
           ...content,
           nodes: withLayoutOptions(nodes, clearance),
@@ -425,5 +577,5 @@ export const interconnectionModule: RendererModule = {
       },
     },
   ],
-  edgeStyles: [connectionStyle, successionFlowStyle],
+  edgeStyles: [connectionStyle, flowStyle, successionFlowStyle],
 };

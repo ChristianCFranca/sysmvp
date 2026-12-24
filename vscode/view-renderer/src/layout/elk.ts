@@ -215,7 +215,13 @@ export async function layoutScene(scene: Scene, registry: Registry, context: Mea
     labels: edge.labels.map((label, index): ElkLabel => {
       const id = `${edge.id}:label:${index}`;
       built.labels.set(id, label);
-      return { id, text: [label.line, ...(label.below ?? [])].map(plain).join("\n"), ...labelSize(label.line, context, label.below) };
+      const size = registry.edgeStyle(edge.style).labelSize?.(label, edge, context) ?? labelSize(label.line, context, label.below);
+      return {
+        id,
+        text: [label.line, ...(label.below ?? [])].map(plain).join("\n"),
+        ...size,
+        ...(label.inline ? { layoutOptions: { "elk.edgeLabels.inline": "true" } } : {}),
+      };
     }),
   }));
   const graph: ElkNode = {

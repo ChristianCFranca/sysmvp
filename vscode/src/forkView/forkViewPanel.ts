@@ -270,6 +270,7 @@ export class ForkViewHost implements vscode.Disposable {
           return this.post({ type: "status", text: "Analysis cancelled.", busy: false });
         case "empty":
           return this.showEmpty("The model declares no views SysMVP can draw.");
+        case "view-failed":
         case "ready": {
           const requested = this.takePendingView(result.views, result.selectedHandle);
           if (requested) {
@@ -277,6 +278,19 @@ export class ForkViewHost implements vscode.Disposable {
             return this.refresh();
           }
           const selected = result.views.find((view) => view.handle === result.selectedHandle);
+          if (result.state === "view-failed") {
+            this.views = result.views;
+            this.selection = result.selection;
+            this.product = undefined;
+            this.surface.setViewName(selected?.name);
+            this.follower.update(projectUri, result.modelDigest, result.views);
+            return this.post({
+              type: "failed",
+              catalog: this.catalog(),
+              selectedHandle: result.selectedHandle,
+              text: `SysMVP could not draw this view: ${result.message}`,
+            });
+          }
           const product = JSON.parse(result.productJson) as DiagramProduct;
           if (!selected || product.modelDigest !== result.modelDigest) throw new Error("The diagram presentation response is incoherent.");
           const specification = await this.handles.client.sendRequest<ViewSpecificationResult>(VIEW_SPECIFICATION_METHOD, {
