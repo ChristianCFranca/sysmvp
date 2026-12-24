@@ -45,6 +45,8 @@ export type ForkViewOrientation = "horizontal" | "vertical";
 /** What the panel tells the webview. */
 export type ForkViewHostMessage =
   | { type: "render"; catalog: ForkViewCatalog; selectedHandle: string; input: ForkViewInput; orientation: ForkViewOrientation | null }
+  /** The model has no view to draw: the last drawing and its name go, `text` says why. */
+  | { type: "empty"; text: string }
   | { type: "catalog"; catalog: ForkViewCatalog }
   | { type: "follow"; follow: ForkViewFollow }
   | { type: "status"; text: string; busy: boolean }
