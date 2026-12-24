@@ -15,9 +15,9 @@
   },
   {
    "code": "flow_item_type_incompatible",
-   "basis": "Modeling guidance: no SysML validation constraint, because the payload only subsets Transfers::sourceOutput and item definitions are not disjoint by default, but the flow then carries something the item end does not declare.",
+   "basis": "Modeling guidance: no SysML validation constraint, because the payload only subsets Transfers::sourceOutput and item definitions are not disjoint by default, but the flow then carries something the item end does not declare. The same holds between the two ends (SysML 7.16.2: the flow receives its payload from the source's output feature and delivers it to the target's input feature): when neither end's type specializes the other's, nothing in the model says one value can be in both.",
    "fixture": "tests/snapshots/conformance/flow_item_type.md",
-   "evidence": "No instance in omg-corpus or xpect."
+   "evidence": "No instance in omg-corpus or xpect. Checked as not reported: the five flows of omg-corpus CartSample.sysml:62 and EVSample.sysml:182, 195, 206 and 207, from an `output` to an `input` of StateSpaceRepresentation, which types them `Output` and `Input`. Two ends: tests/snapshots/conformance/flow_end_item_types.md, from a user model (`flow tank.fuelSupply to engine.fuelReturn` with Fuel and NotFuel)."
   },
   {
    "code": "duplicate_root_package",
