@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildScene, createDefaultRegistry, renderView, type SceneEdge, type SceneNode, type ScenePort } from "../src/index.ts";
-import { CONNECTION_STYLE, type FlowGroupLabel } from "../src/kinds/interconnection.ts";
+import { CONNECTION_STYLE, FLOW_STYLE, SUCCESSION_FLOW_STYLE, type FlowGroupLabel, type FlowLanesLabel } from "../src/kinds/interconnection.ts";
 import { fixture, measurer } from "./support.ts";
 
 const registry = createDefaultRegistry();
@@ -64,8 +64,9 @@ describe("interconnection view", () => {
 
   it("draws a flow without a connection as its own line with the full flow label", () => {
     const level = edgeBetween(portId("tank", "levelOut"), portId("controller", "levelIn"));
-    expect(level.style).toBe(CONNECTION_STYLE);
-    expect(flowGroup(level)?.flows.map((flow) => text(flow.line))).toEqual(["levelReading of Level"]);
+    expect(level.style).toBe(FLOW_STYLE);
+    expect(flowGroup(level)).toBeUndefined();
+    expect(level.labels.map((label) => text(label.line))).toEqual(["levelReading of Level"]);
   });
 
   it("draws binding connectors to nested ports with `=`", () => {
@@ -88,7 +89,7 @@ describe("interconnection view", () => {
 
   it("paints one triangle per flow, on the line, pointing along the flow", async () => {
     const { svg, layout } = await renderView(input, { registry, measure: measurer, theme: "light" });
-    expect(svg.match(/class="vr-flow-node"/g)).toHaveLength(7);
+    expect(svg.match(/class="vr-flow-node"/g)).toHaveLength(6);
     const water = layout.edges.find((placed) => placed.edge.source === portId("well", "outlet"))!;
     const group = svg.slice(svg.indexOf(`data-id="${water.edge.id}"`));
     const triangle = /class="vr-flow-node"[^>]*><path d="M([\d.]+),([\d.]+) L([\d.]+),([\d.]+)/.exec(group)!;
@@ -129,5 +130,49 @@ describe("interfaces between the same two ports", () => {
     // Each line runs the way its own flow goes.
     expect([drive.source, drive.target, flowGroup(drive)!.flows[0].direction]).toEqual([port("shaft"), port("hub"), "forward"]);
     expect([regen.source, regen.target, flowGroup(regen)!.flows[0].direction]).toEqual([port("hub"), port("shaft"), "forward"]);
+  });
+});
+
+describe("flows with no connection between the same two ports", () => {
+  const input = fixture("bare-flows-circuits");
+  const nodes = input.product.projection.nodes;
+  const port = (part: string, name: string) => `n${nodes.findIndex((node) => node.name === name && nodes[node.owner ?? -1]?.name === part)}`;
+  const lanes = (edge: SceneEdge) => (edge.labels[0] as FlowLanesLabel).lanes;
+
+  it("keeps one flow per line, in the order of the text, each going its own way (8.2.3.16 flow)", () => {
+    const { edges } = buildScene(input, registry);
+    const water = edges.filter((edge) => edge.source === port("boiler", "water"));
+    expect(water).toHaveLength(1);
+    expect(lanes(water[0]).map((lane) => [text(lane.line), lane.direction])).toEqual([["Water", "forward"], ["Water", "reverse"]]);
+    const control = edges.find((edge) => edge.source === port("thermostat", "control"))!;
+    expect(lanes(control).map((lane) => [text(lane.line), lane.direction, lane.edge.style])).toEqual([
+      ["newSetpoint of Command", "forward", FLOW_STYLE],
+      ["Command", "forward", SUCCESSION_FLOW_STYLE],
+      ["Reading", "reverse", FLOW_STYLE],
+    ]);
+  });
+
+  it("draws parallel lines that end on their ports, a filled head where each flow goes", async () => {
+    for (const orientation of ["horizontal", "vertical"] as const) {
+      const { svg, layout } = await renderView(input, { registry, measure: measurer, theme: "light", orientation });
+      const boxes = new Map<string, { x: number; y: number; width: number; height: number }>();
+      const visit = (list: typeof layout.nodes) => list.forEach((node) => { node.ports.forEach((placed) => boxes.set(placed.port.id, placed.box)); visit(node.children); });
+      visit(layout.nodes);
+      const touches = (id: string, x: number, y: number) => {
+        const box = boxes.get(id)!;
+        return x >= box.x - 0.5 && x <= box.x + box.width + 0.5 && y >= box.y - 0.5 && y <= box.y + box.height + 0.5;
+      };
+      const starts = new Set<string>();
+      for (const [source, target] of [["thermostat", "boiler"], ["boiler", "thermostat"]].map(([a, b]) => [port(a, "control"), port(b, "control")])) {
+        const groups = [...svg.matchAll(new RegExp(`data-source="${source}" data-target="${target}"><path d="M([\\d.]+),([\\d.]+)[^>]*/><path d="M([\\d.]+),([\\d.]+)`, "g"))];
+        expect(groups, orientation).toHaveLength(source === port("thermostat", "control") ? 2 : 1);
+        for (const [, x, y, tipX, tipY] of groups) {
+          expect(touches(source, Number(x), Number(y)), orientation).toBe(true);
+          expect(touches(target, Number(tipX), Number(tipY)), orientation).toBe(true);
+          starts.add(orientation === "horizontal" ? y : x);
+        }
+      }
+      expect(starts.size, orientation).toBe(3);
+    }
   });
 });

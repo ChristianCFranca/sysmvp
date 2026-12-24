@@ -84,6 +84,7 @@ export function orientContent<T extends SceneContent>(content: T, orientation: O
   return {
     ...content,
     nodes: content.nodes.map(mirrorNode),
+    edges: content.edges.map((edge) => ({ ...edge, turned: !edge.turned })),
     layoutOptions: { ...mirrorOptions(content.layoutOptions), "elk.direction": orientation === "vertical" ? "DOWN" : "RIGHT" },
     orientation,
   };

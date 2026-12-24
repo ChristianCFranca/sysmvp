@@ -30,6 +30,7 @@ const FIXTURES = [
   ["features-strip", "vscode/view-renderer/test/models/features", "Airfield::strip"],
   ["solar-pump-station", "vscode/view-renderer/test/models/interconnection", "SolarPump::stationView"],
   ["parallel-interfaces-links", "vscode/view-renderer/test/models/parallel-interfaces", "HybridDrive::links"],
+  ["bare-flows-circuits", "vscode/view-renderer/test/models/bare-flows", "Heating::circuits"],
   ["boundary-ports-handover", "vscode/view-renderer/test/models/boundary-ports", "BoundaryPorts::handover"],
   ["states-washer-cycle", "vscode/view-renderer/test/models/states", "States::washerCycle"],
   ["lighting-airfield", "vscode/view-renderer/test/models/lighting", "Lighting::airfield"],

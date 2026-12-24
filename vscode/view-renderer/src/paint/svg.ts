@@ -123,6 +123,23 @@ export function shorten(points: readonly Point[], atEnd: boolean, inset: number)
   return copy;
 }
 
+/** The route moved sideways by `distance`, to its left as it runs (up, for one that runs right):
+ * a line parallel to it, with its corners moved so every stretch keeps its distance. */
+export function parallelRoute(points: readonly Point[], distance: number): Point[] {
+  const directions = points.slice(1).map((point, i) => {
+    const length = Math.hypot(point.x - points[i].x, point.y - points[i].y) || 1;
+    return { x: (point.x - points[i].x) / length, y: (point.y - points[i].y) / length };
+  });
+  return points.map((point, i) => {
+    const before = directions[Math.max(0, i - 1)];
+    const after = directions[Math.min(directions.length - 1, i)];
+    // The corner lies `distance` from both of its stretches.
+    const facing = 1 + before.x * after.x + before.y * after.y;
+    const scale = facing < 1e-6 ? distance / 2 : distance / facing;
+    return { x: point.x + (before.y + after.y) * scale, y: point.y - (before.x + after.x) * scale };
+  });
+}
+
 /** The point at half the route's length and the direction of the segment it lies on. */
 export function midpoint(points: readonly Point[]): { point: Point; direction: Point } {
   const lengths = points.slice(1).map((point, i) => Math.hypot(point.x - points[i].x, point.y - points[i].y));

@@ -46,6 +46,9 @@ export interface ScenePort {
    * children can place ports this way (an elkjs limit); a node with children ignores ratios.
    */
   ratio?: { x: number; y: number };
+  /** How many parallel lines end on this port, when several do: it is drawn long enough along
+   * its side for each to have its own end. */
+  lanes?: number;
 }
 
 export interface SceneNode {
@@ -74,6 +77,8 @@ export interface SceneEdgeLabel {
   /** Further lines stacked under `line` in the same label (a keyword line above a declaration). */
   below?: TextLine[];
   placement?: "center" | "head" | "tail";
+  /** The label's box sits on the line instead of beside it. */
+  inline?: boolean;
 }
 
 export interface SceneEdge {
@@ -85,6 +90,8 @@ export interface SceneEdge {
   style: string;
   labels: SceneEdgeLabel[];
   ref?: SceneRef;
+  /** The scene is turned to the other reading direction (see orientation.ts). */
+  turned?: boolean;
 }
 
 /** The «view» frame: its tab and the specification lines under it. */
