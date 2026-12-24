@@ -1,0 +1,1761 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/bare-flows/BareFlows.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     17,
+     13,
+     17,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     21,
+     17,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     13,
+     18,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     24,
+     18,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     13,
+     21,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     22,
+     21,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     13,
+     24,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     23,
+     24,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     13,
+     31,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     13,
+     32,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     22,
+     32,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     13,
+     33,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     24,
+     33,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     13,
+     34,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     26,
+     34,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     35,
+     13,
+     35,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     35,
+     23,
+     35,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     8,
+     37,
+     52
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     13,
+     37,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     33,
+     37,
+     51
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     8,
+     38,
+     54
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     13,
+     38,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     36,
+     38,
+     53
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     13,
+     40,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     28,
+     40,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     41,
+     40,
+     68
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     72,
+     40,
+     95
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     8,
+     41,
+     71
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     24,
+     41,
+     47
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     51,
+     41,
+     70
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     8,
+     42,
+     74
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     13,
+     42,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     43,
+     42,
+     73
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     8,
+     44,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     13,
+     44,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     34,
+     44,
+     47
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     9,
+     47,
+     17
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Boiler"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Boiler::control"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Boiler::water"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Command"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::ControlPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::ControlPort::setpoint"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::ControlPort::stop"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::ControlPort::temperature"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Display"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Display::shown"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::House"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::House::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::House::boiler"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::House::display"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::House::newSetpoint"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::House::radiator"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::House::thermostat"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Radiator"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Radiator::water"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Reading"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Thermostat"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Thermostat::control"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Thermostat::status"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::Water"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::WaterPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::WaterPort::cold"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::WaterPort::hot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Heating::circuits"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 17,
+    "ownerQualifiedName": "Heating::House",
+    "metaclass": "FlowUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 20,
+    "ownerQualifiedName": "Heating::House",
+    "metaclass": "FlowUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 30,
+    "ownerQualifiedName": "Heating::House",
+    "metaclass": "FlowUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 33,
+    "ownerQualifiedName": "Heating::House",
+    "metaclass": "FlowUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 27,
+    "ownerQualifiedName": "Heating::House",
+    "metaclass": "SuccessionFlowUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "flow",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "typing",
+    "ordinal": 45
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "flow",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 41
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 63
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowSource",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowSource",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowSource",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowSource",
+    "ordinal": 29
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowSource",
+    "ordinal": 64
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowTarget",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowTarget",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowTarget",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowTarget",
+    "ordinal": 30
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowTarget",
+    "ordinal": 65
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "typing",
+    "ordinal": 37
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "typing",
+    "ordinal": 50
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 78
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "flowSource",
+    "ordinal": 79
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "flowTarget",
+    "ordinal": 80
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "typing",
+    "ordinal": 54
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "flow",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "typing",
+    "ordinal": 70
+   },
+   {
+    "kind": "relationship",
+    "source": 18,
+    "relationshipKind": "flow",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 18,
+    "relationshipKind": "typing",
+    "ordinal": 58
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "flow",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "flow",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "typing",
+    "ordinal": 74
+   }
+  ],
+  "selectedView": {
+   "reference": 27,
+   "kind": "interconnection-view",
+   "name": "circuits",
+   "source": 36
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "interconnection-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 10,
+     "presentationKey": "p:d741b64bd962b3b232d1e95d538fc1447e6aa301fe5475c3b90e8d8e3f9d8173",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "House",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 8,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "direct",
+       "members": [
+        9,
+        13,
+        7,
+        12
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "direct",
+       "members": [
+        2,
+        3,
+        6,
+        1,
+        4,
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 32,
+     "presentationKey": "p:6105b538f197fc157fd391a37da8977a964bd0009dc9b08c18cf99b97a53be7b",
+     "metaclass": "SuccessionFlowUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 27,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 28,
+     "presentationKey": "p:f1c3bf4093b1a49c610d0f2bfad9e45a9bf7a72ca772421cd7747b27ba8073be",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 17,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 29,
+     "presentationKey": "p:2f2cec242f05e053a72c47005fdc780f4f59abaf2bdee6f75bd9aec8c4e672ed",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 20,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 30,
+     "presentationKey": "p:3eb63b244074134cdc585ed4aab4099eed40233a3d22d290928d3e653517b379",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 30,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 31,
+     "presentationKey": "p:01cda7d0b6b6cff2daa045115b76034c939f652a05445705d9364d82e4bc23cc",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 33,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:fb1d65623273a6ac95024fd6ad7fefbaf7ec0dc9acaaef7b694932c241a8a00c",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": "newSetpoint",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 23,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:d3bac032631f082925ed2bebc32acdbe31ebf2e3a5371c727dcc2f55959f0dac",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "thermostat",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 20,
+        "label": "Thermostat"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 13,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        8
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 21,
+     "presentationKey": "p:4373fecf365dfc8615036ff4c6441f01afce855f239ab46776689f7659bff74c",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "control",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 4,
+        "label": "ControlPort"
+       }
+      ]
+     },
+     "owner": 7,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "inout"
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:7e7dfaeff223cb9d631ab1c77b63620355b4980123ec7f54707ef11146060e5b",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "boiler",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Boiler"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 9,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        10,
+        11
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:d6687b3ca440655a49102e95a2b06227ad5b1f30d9b1d809da89b1f10280b722",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "water",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 24,
+        "label": "WaterPort"
+       }
+      ]
+     },
+     "owner": 9,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "inout"
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:f8103376f47a8e845ee59f0c19fddc3aa33c6ec2c992708a2775f2f84b6ff362",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "control",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 4,
+        "label": "ControlPort"
+       }
+      ]
+     },
+     "owner": 9,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": true,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "inout"
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:f27d55f39b2c807abba83f1ff8750dfa95c9d4750ae9180696c3f4976c378457",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "display",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 8,
+        "label": "Display"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 15,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 15,
+     "presentationKey": "p:6b20d5e0666c92a868b17fa04d3cd1c48a5ed3f78e9b495ff814cdeecfd87b10",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "radiator",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 17,
+        "label": "Radiator"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 11,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        14
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:7cb999f953f161fddf306f47ed0a9182c0122400859d106acde7b5582e5feb3f",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "water",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 24,
+        "label": "WaterPort"
+       }
+      ]
+     },
+     "owner": 13,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": true,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "inout"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 47,
+     "source": 2,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 23
+     },
+     "provenance": "implied",
+     "navigation": null
+    },
+    {
+     "reference": 52,
+     "source": 2,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 26
+     },
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 57,
+     "source": 2,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 26
+     },
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 48,
+     "source": 3,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 23
+     },
+     "provenance": "implied",
+     "navigation": null
+    },
+    {
+     "reference": 53,
+     "source": 3,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 25
+     },
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 58,
+     "source": 3,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 25
+     },
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 49,
+     "source": 4,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 19
+     },
+     "provenance": "implied",
+     "navigation": null
+    },
+    {
+     "reference": 54,
+     "source": 4,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 7
+     },
+     "provenance": "authored",
+     "navigation": 31
+    },
+    {
+     "reference": 59,
+     "source": 4,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 7
+     },
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 50,
+     "source": 5,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 19
+     },
+     "provenance": "implied",
+     "navigation": null
+    },
+    {
+     "reference": 55,
+     "source": 5,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 22
+     },
+     "provenance": "authored",
+     "navigation": 34
+    },
+    {
+     "reference": 60,
+     "source": 5,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 9
+     },
+     "provenance": "authored",
+     "navigation": 35
+    },
+    {
+     "reference": 64,
+     "source": 9,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 36,
+     "source": 10,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 24
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 34,
+     "source": 11,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 65,
+     "source": 12,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 8
+     },
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 70,
+     "source": 13,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 17
+     },
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 75,
+     "source": 14,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 24
+     },
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 51,
+     "source": 1,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "implied",
+     "navigation": null
+    },
+    {
+     "reference": 56,
+     "source": 1,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 6
+     },
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 61,
+     "source": 1,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 6
+     },
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 73,
+     "source": 7,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 20
+     },
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 78,
+     "source": 8,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 66,
+     "source": 6,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 67,
+     "source": 6,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "reference": 5
+     },
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 68,
+     "source": 6,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "reference": 5
+     },
+     "provenance": "authored",
+     "navigation": 26
+    }
+   ],
+   "edges": [
+    {
+     "reference": 37,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 35,
+     "source": 10,
+     "target": 14,
+     "origin": 2,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 18
+    },
+    {
+     "reference": 38,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 74,
+     "source": 14,
+     "target": 10,
+     "origin": 3,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 21
+    },
+    {
+     "reference": 39,
+     "source": 0,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 30
+    },
+    {
+     "reference": 33,
+     "source": 11,
+     "target": 8,
+     "origin": 4,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 31
+    },
+    {
+     "reference": 40,
+     "source": 0,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 33
+    },
+    {
+     "reference": 71,
+     "source": 7,
+     "target": 12,
+     "origin": 5,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 34
+    },
+    {
+     "reference": 41,
+     "source": 0,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 62,
+     "source": 9,
+     "target": 10,
+     "origin": 10,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 63,
+     "source": 9,
+     "target": 11,
+     "origin": 11,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 42,
+     "source": 0,
+     "target": 12,
+     "origin": 12,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 43,
+     "source": 0,
+     "target": 13,
+     "origin": 13,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 69,
+     "source": 13,
+     "target": 14,
+     "origin": 14,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 4
+    },
+    {
+     "reference": 44,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 76,
+     "source": 8,
+     "target": 11,
+     "origin": 1,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 28
+    },
+    {
+     "reference": 45,
+     "source": 0,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 72,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 6
+    },
+    {
+     "reference": 46,
+     "source": 0,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 77,
+     "source": 8,
+     "target": 11,
+     "origin": 6,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 24
+    }
+   ],
+   "metadata": {
+    "parts": [
+     0,
+     7,
+     9,
+     12,
+     13
+    ],
+    "ports": [
+     8,
+     10,
+     11,
+     14
+    ],
+    "connectors": [],
+    "portFamilies": []
+   },
+   "scene": {
+    "kind": "interconnection"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "circuits",
+   "shortName": null,
+   "qualifiedName": "Heating::circuits",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/bare-flows/BareFlows.sysml",
+    "range": [
+     47,
+     9,
+     47,
+     17
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "InterconnectionView",
+    "shortName": "iv",
+    "qualifiedName": "StandardViewDefinitions::InterconnectionView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      23,
+      18,
+      23,
+      37
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "House",
+      "shortName": null,
+      "qualifiedName": "Heating::House",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/bare-flows/BareFlows.sysml",
+       "range": [
+        31,
+        13,
+        31,
+        18
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

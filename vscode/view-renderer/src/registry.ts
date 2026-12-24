@@ -10,7 +10,7 @@
 //   notations/requirement.ts   requirement, concern, satisfy/verify/derive notation (in any view)
 import type { DiagramProduct, ProductEdge, ProductNode, Projection, ViewInput, ViewKind } from "./input.ts";
 import type { PlacedEdge, PlacedNode, PlacedPort } from "./geometry.ts";
-import type { SceneContent, SceneEdge, SceneNode, ScenePort } from "./scene.ts";
+import type { SceneContent, SceneEdge, SceneEdgeLabel, SceneNode, ScenePort } from "./scene.ts";
 import type { TextMeasurer } from "./text.ts";
 import type { ThemeTokens, Tokens } from "./tokens.ts";
 
@@ -100,6 +100,8 @@ export interface PortPainter {
 
 export interface EdgePainter {
   id: string;
+  /** The room a label of this edge needs, when it is not just its lines of text. */
+  labelSize?(label: SceneEdgeLabel, edge: SceneEdge, context: MeasureContext): { width: number; height: number };
   paint(edge: PlacedEdge, context: PaintContext): string;
 }
 

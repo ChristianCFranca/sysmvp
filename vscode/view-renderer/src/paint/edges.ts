@@ -8,7 +8,11 @@ import { arrowHead, attrs, baselineOf, midpoint, n, roundedPath, shorten, textLi
 
 export const corePort: PortPainter = {
   id: "port",
-  size: (_port, context) => ({ width: context.tokens.space.portSize, height: context.tokens.space.portSize }),
+  size: (port, context) => {
+    const size = context.tokens.space.portSize;
+    const long = size + ((port.lanes ?? 1) - 1) * context.tokens.space.flowLaneGap;
+    return port.side === "north" || port.side === "south" ? { width: long, height: size } : { width: size, height: long };
+  },
   paint(placed, _owner, context) {
     const { box, port, side } = placed;
     const theme = context.theme;
