@@ -35,7 +35,7 @@ members = [
 exclude = ["vendor/sysml-v2-parser"]
 
 [workspace.package]
-version = "0.9.4"
+version = "0.9.5"
 edition = "2021"
 authors = ["Elan8"]
 license = "MIT"

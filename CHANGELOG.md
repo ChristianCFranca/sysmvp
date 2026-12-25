@@ -9,10 +9,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.5] - 2026-12-25
+
+### Validation
+
+- New warning when a flow connects items of unrelated types, such as `Fuel` to `NotFuel`, also
+  without `of`. It is modeling guidance: SysML allows it.
+- `succession flow` is accepted directly in a package.
+- `attribute def`, `interface def` and `individual def` are accepted inside a `part`, and
+  `individual def` inside a `part def`.
+- A library imported only inside a definition or usage, such as
+  `part p { private import StateSpaceRepresentation::*; }`, is now loaded.
+
 ### Views
 
+- Compartments show the value of each feature, such as `:>> length = 600 [m]`, and list features in
+  the order of the model text.
+- Inherited features (`^`) and the element's own share one compartment, inherited first.
+- `:>`, `::>` and `:>>` stay on a feature line and on an element's name line when the general end is
+  not in the view.
+- A `port def` no longer lists its implicit conjugate (`~FuelPort`) under `members`.
+- In an Interconnection View, a flow with no connection or interface under it is a line of its own,
+  with the arrowhead at the end it goes to. Several between the same ports are parallel lines.
+- In an Interconnection View, the item type of a flow is always the label next to its arrow, with
+  the interface or connection label after it.
+- An Interconnection View over a package that declares an `item def` draws its parts instead of
+  failing.
+- When a view cannot be drawn, the panel names it and says why instead of keeping the previous
+  drawing.
 - Deleting the model's last view clears the Views panel: its drawing and its name used to stay until
   the window was reloaded.
+
+### Generator plugins
+
+- **Breaking:** plugins must be rebuilt against the new generator ABI, whose diagram elements carry
+  `value_part` and `name_is_implied`.
 
 ## [0.9.4] - 2026-12-24
 
@@ -189,7 +220,8 @@ The first SysMVP release. The version starts again below 1.0: SysMVP is a new ex
   documentation site. Upstream's own Views, Help and Library panels are still there behind
   `spec42.views.showOriginal` and `spec42.sidebar.showOriginal`.
 
-[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.4...HEAD
+[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.5...HEAD
+[0.9.5]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.4...v0.9.5
 [0.9.4]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.3...v0.9.4
 [0.9.3]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.1...v0.9.2

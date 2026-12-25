@@ -8,7 +8,7 @@ This page is generated from Spec42 product configuration so the docs stay aligne
 
 | | |
 | --- | --- |
-| Extension version | `0.9.4` |
+| Extension version | `0.9.5` |
 | Releases | [ChristianCFranca/sysmvp](https://github.com/ChristianCFranca/sysmvp/releases) (no Marketplace build) |
 | Source | [ChristianCFranca/sysmvp](https://github.com/ChristianCFranca/sysmvp), a fork of [elan8/spec42](https://github.com/elan8/spec42) |
 
