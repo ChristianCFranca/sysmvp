@@ -3,8 +3,8 @@
 
 use sysml_tokens::{
     legend_token_types, semantic_tokens_for_text, TYPE_COMMENT, TYPE_DEFINITION, TYPE_DOC,
-    TYPE_ENUM_VALUE, TYPE_KEYWORD, TYPE_METADATA, TYPE_NAMES, TYPE_RELATIONSHIP, TYPE_REQUIREMENT,
-    TYPE_TYPE, TYPE_USAGE,
+    TYPE_ENUM_VALUE, TYPE_KEYWORD, TYPE_METADATA, TYPE_NAMES, TYPE_OPERATOR, TYPE_RELATIONSHIP,
+    TYPE_REQUIREMENT, TYPE_TYPE, TYPE_USAGE,
 };
 
 /// `(line, text, type)` for every token of `content`.
@@ -170,4 +170,35 @@ fn the_extension_declares_every_sysml_token_type() {
             );
         }
     }
+}
+
+/// Every token spelled `<` or `>` on `line`, in order.
+fn angles_on(tokens: &[(u32, String, u32)], line: u32) -> Vec<(&str, u32)> {
+    tokens
+        .iter()
+        .filter(|(l, text, _)| *l == line && matches!(text.as_str(), "<" | ">"))
+        .map(|(_, text, ty)| (text.as_str(), *ty))
+        .collect()
+}
+
+#[test]
+fn both_brackets_of_a_short_name_are_operators() {
+    let content = "package P {\n    concern def <'CONC-01'> Weather;\n    part def < V > Vehicle;\n    part <'it\\'s'> car : Vehicle;\n    enum def E {\n        <r> red;\n    }\n    part def <'open\n}\n";
+    let t = tokens(content);
+    let pair = vec![("<", TYPE_OPERATOR), (">", TYPE_OPERATOR)];
+    for line in [1, 2, 3, 5] {
+        assert_eq!(angles_on(&t, line), pair, "line {line}; all tokens: {t:?}");
+    }
+    assert_type(&t, 1, "'CONC-01'", TYPE_REQUIREMENT);
+    // An unfinished short name, as while typing, has no pair to match yet.
+    assert_eq!(angles_on(&t, 7), vec![]);
+}
+
+#[test]
+fn comparisons_are_not_read_as_short_names() {
+    let content = "package P {\n    attribute a = 1;\n    attribute b = 2;\n    attribute low = a < b;\n    attribute high = a > b;\n    attribute both = a < b and b > a;\n}\n";
+    let t = tokens(content);
+    assert_eq!(angles_on(&t, 3), vec![]);
+    assert_eq!(angles_on(&t, 4), vec![(">", TYPE_OPERATOR)]);
+    assert_eq!(angles_on(&t, 5), vec![(">", TYPE_OPERATOR)]);
 }
