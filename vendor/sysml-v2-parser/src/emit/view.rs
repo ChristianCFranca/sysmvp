@@ -804,6 +804,20 @@ pub(crate) fn emit_assert_constraint(
     if let Some(typing) = &assert.typing {
         super::structure::emit_typing_clause(w, &typing.value)?;
     }
+    if let Some(multiplicity) = &assert.multiplicity {
+        super::structure::emit_multiplicity(w, &multiplicity.value)?;
+    }
+    if let Some(subsets) = &assert.subsets {
+        super::structure::emit_subsetting_clause(w, &subsets.value)?;
+    }
+    if let Some(redefines) = &assert.redefines {
+        super::structure::emit_subsetting_clause(w, &redefines.value)?;
+    }
+    super::structure::emit_single_target_subsettings(
+        w,
+        crate::ast::SubsettingKind::References,
+        &assert.references,
+    )?;
     emit_constraint_body(w, path, &assert.body)
 }
 
@@ -1198,6 +1212,11 @@ pub(crate) fn emit_viewpoint_usage(
     if let Some(redefines) = &usage.redefines {
         super::structure::emit_subsetting_clause(w, &redefines.value)?;
     }
+    super::structure::emit_single_target_subsettings(
+        w,
+        crate::ast::SubsettingKind::References,
+        &usage.references,
+    )?;
     if let Some(subsets) = &usage.subsets {
         super::structure::emit_subsetting_clause(w, &subsets.value)?;
     }

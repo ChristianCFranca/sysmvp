@@ -2941,7 +2941,7 @@ macro_rules! ast_traversal {
         pub fn walk_exhibit_state<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<ExhibitState>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let ExhibitState { direction, is_derived, is_abstract, is_reference, is_individual, name, short_name, state_reference, typing, multiplicity, subsets, redefines, body_modifier, body, membership } = &$($mutability)? node.value;
+            let ExhibitState { direction, is_derived, is_abstract, is_reference, is_individual, name, short_name, state_reference, typing, multiplicity, subsets, redefines, references, body_modifier, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
             }
@@ -2969,6 +2969,9 @@ macro_rules! ast_traversal {
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
+            }
+            for inner in references {
+                visitor.visit_single_target_subsetting(inner);
             }
             if let Some(inner) = body_modifier {
                 visitor.enter_node(&$($mutability)? inner.span);
@@ -4101,7 +4104,7 @@ macro_rules! ast_traversal {
         pub fn walk_ref_decl<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<RefDecl>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let RefDecl { direction, is_derived, usage_prefix, is_constant, kind_keyword, extension_keywords, name, short_name, typing, redefines, subsets, multiplicity, multiplicity_modifiers, value, body, type_ref_span, membership } = &$($mutability)? node.value;
+            let RefDecl { direction, is_derived, usage_prefix, is_constant, kind_keyword, extension_keywords, name, short_name, typing, redefines, subsets, references, multiplicity, multiplicity_modifiers, value, body, type_ref_span, membership } = &$($mutability)? node.value;
             for inner in extension_keywords {
                 visitor.visit_usage_extension_keyword(inner);
             }
@@ -4128,6 +4131,9 @@ macro_rules! ast_traversal {
             }
             if let Some(inner) = subsets {
                 visitor.visit_subsetting_relationship(inner);
+            }
+            for inner in references {
+                visitor.visit_single_target_subsetting(inner);
             }
             if let Some(inner) = multiplicity {
                 visitor.visit_multiplicity(inner);
@@ -4773,7 +4779,7 @@ macro_rules! ast_traversal {
         pub fn walk_assert_constraint_member<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<AssertConstraintMember>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let AssertConstraintMember { declaration_name, short_name, target, typing, body, is_negated, membership } = &$($mutability)? node.value;
+            let AssertConstraintMember { declaration_name, short_name, target, typing, multiplicity, subsets, redefines, references, body, is_negated, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
             }
@@ -4785,6 +4791,18 @@ macro_rules! ast_traversal {
             }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
+            }
+            if let Some(inner) = multiplicity {
+                visitor.visit_multiplicity(inner);
+            }
+            if let Some(inner) = subsets {
+                visitor.visit_subsetting_relationship(inner);
+            }
+            if let Some(inner) = redefines {
+                visitor.visit_subsetting_relationship(inner);
+            }
+            for inner in references {
+                visitor.visit_single_target_subsetting(inner);
             }
             visitor.visit_constraint_def_body(body);
             let _ = is_negated;
@@ -6968,7 +6986,7 @@ macro_rules! ast_traversal {
         pub fn walk_enumeration_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<EnumerationUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let EnumerationUsage { name, short_name, typing, multiplicity, references, value, body, is_end, membership } = &$($mutability)? node.value;
+            let EnumerationUsage { name, short_name, typing, multiplicity, subsets, redefines, references, value, body, is_end, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
             }
@@ -6983,6 +7001,12 @@ macro_rules! ast_traversal {
             }
             if let Some(inner) = multiplicity {
                 visitor.visit_multiplicity(inner);
+            }
+            if let Some(inner) = subsets {
+                visitor.visit_subsetting_relationship(inner);
+            }
+            if let Some(inner) = redefines {
+                visitor.visit_subsetting_relationship(inner);
             }
             if let Some(inner) = value {
                 visitor.visit_feature_value(inner);
@@ -7080,7 +7104,7 @@ macro_rules! ast_traversal {
         pub fn walk_concern_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<ConcernUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let ConcernUsage { name, short_name, is_abstract, is_individual, typing, multiplicity, subsets, redefines, body, is_definition, membership } = &$($mutability)? node.value;
+            let ConcernUsage { name, short_name, is_abstract, is_individual, typing, multiplicity, subsets, redefines, references, body, is_definition, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
             }
@@ -7100,6 +7124,9 @@ macro_rules! ast_traversal {
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
+            }
+            for inner in references {
+                visitor.visit_single_target_subsetting(inner);
             }
             visitor.visit_requirement_def_body(body);
             let _ = is_definition;
@@ -7127,7 +7154,7 @@ macro_rules! ast_traversal {
         pub fn walk_case_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<CaseUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let CaseUsage { name, short_name, typing, multiplicity, subsets, redefines, is_abstract, is_variation, body, membership } = &$($mutability)? node.value;
+            let CaseUsage { name, short_name, typing, multiplicity, subsets, redefines, references, is_abstract, is_variation, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
             }
@@ -7145,6 +7172,9 @@ macro_rules! ast_traversal {
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
+            }
+            for inner in references {
+                visitor.visit_single_target_subsetting(inner);
             }
             let _ = is_abstract;
             let _ = is_variation;
@@ -7173,7 +7203,7 @@ macro_rules! ast_traversal {
         pub fn walk_analysis_case_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<AnalysisCaseUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let AnalysisCaseUsage { prefix, name, short_name, typing, subsets, redefines, body, membership } = &$($mutability)? node.value;
+            let AnalysisCaseUsage { prefix, name, short_name, typing, subsets, redefines, references, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
             }
@@ -7189,6 +7219,9 @@ macro_rules! ast_traversal {
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
+            }
+            for inner in references {
+                visitor.visit_single_target_subsetting(inner);
             }
             visitor.visit_use_case_def_body_value(body);
             visitor.visit_membership(membership);
@@ -7215,7 +7248,7 @@ macro_rules! ast_traversal {
         pub fn walk_verification_case_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<VerificationCaseUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let VerificationCaseUsage { name, short_name, typing, multiplicity, subsets, redefines, is_abstract, is_variation, body, membership } = &$($mutability)? node.value;
+            let VerificationCaseUsage { name, short_name, typing, multiplicity, subsets, redefines, references, is_abstract, is_variation, body, membership } = &$($mutability)? node.value;
             let _ = is_variation;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
@@ -7231,6 +7264,9 @@ macro_rules! ast_traversal {
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
+            }
+            for inner in references {
+                visitor.visit_single_target_subsetting(inner);
             }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
@@ -7244,7 +7280,7 @@ macro_rules! ast_traversal {
         pub fn walk_use_case_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<UseCaseUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let UseCaseUsage { name, short_name, typing, is_abstract, is_variation, multiplicity, subsets, redefines, body, membership } = &$($mutability)? node.value;
+            let UseCaseUsage { name, short_name, typing, is_abstract, is_variation, multiplicity, subsets, redefines, references, body, membership } = &$($mutability)? node.value;
             let _ = is_variation;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
@@ -7260,6 +7296,9 @@ macro_rules! ast_traversal {
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
+            }
+            for inner in references {
+                visitor.visit_single_target_subsetting(inner);
             }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
@@ -8275,7 +8314,7 @@ macro_rules! ast_traversal {
         pub fn walk_viewpoint_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<ViewpointUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let ViewpointUsage { name, short_name, typing, subsets, redefines, body, membership } = &$($mutability)? node.value;
+            let ViewpointUsage { name, short_name, typing, subsets, redefines, references, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
                 visitor.visit_declaration_name(inner);
             }
@@ -8290,6 +8329,9 @@ macro_rules! ast_traversal {
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
+            }
+            for inner in references {
+                visitor.visit_single_target_subsetting(inner);
             }
             visitor.visit_requirement_def_body(body);
             visitor.visit_membership(membership);

@@ -885,6 +885,8 @@ pub struct ViewpointUsage {
     pub subsets: Option<Node<SubsettingRelationship>>,
     /// `:>>` redefines clause, mirroring [`ViewUsage::redefines`].
     pub redefines: Option<Node<SubsettingRelationship>>,
+    /// `::>` / `references` clauses.
+    pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     pub body: RequirementDefBody,
     pub membership: Membership,
 }

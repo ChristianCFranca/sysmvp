@@ -799,6 +799,12 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.redefines {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
+        self.lower_single_target_subsettings(
+            document,
+            declaration,
+            ReferenceKind::References,
+            &node.value.references,
+        )?;
         for element in node.value.body.members() {
             self.lower_part_usage_body_element(
                 document,
@@ -1461,6 +1467,12 @@ impl SemanticModelBuilder {
         )?;
         if let Some(relationship) = &node.value.typing {
             self.lower_typing_relationship(document, declaration, relationship)?;
+        }
+        for relationship in [&node.value.subsets, &node.value.redefines]
+            .into_iter()
+            .flatten()
+        {
+            self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
         self.lower_single_target_subsettings(
             document,

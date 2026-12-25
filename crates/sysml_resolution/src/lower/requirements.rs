@@ -1358,6 +1358,12 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.redefines {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
+        self.lower_single_target_subsettings(
+            document,
+            declaration,
+            ReferenceKind::References,
+            &node.value.references,
+        )?;
         self.lower_requirement_shaped_body(
             document,
             declaration,
@@ -1434,6 +1440,12 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.redefines {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
+        self.lower_single_target_subsettings(
+            document,
+            declaration,
+            ReferenceKind::References,
+            &node.value.references,
+        )?;
         self.lower_requirement_shaped_body(
             document,
             declaration,
@@ -1608,6 +1620,12 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.redefines {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
+        self.lower_single_target_subsettings(
+            document,
+            declaration,
+            ReferenceKind::References,
+            &node.value.references,
+        )?;
         self.lower_case_family_def_body(
             document,
             declaration,
@@ -1663,6 +1681,12 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.redefines {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
+        self.lower_single_target_subsettings(
+            document,
+            declaration,
+            ReferenceKind::References,
+            &node.value.references,
+        )?;
         self.lower_case_family_def_body(
             document,
             declaration,
@@ -1672,9 +1696,7 @@ impl SemanticModelBuilder {
     }
 
     /// Lowers a package/definition/usage-level `use case` feature member (BNF UseCaseUsage),
-    /// mirroring `lower_case_usage`. `ast::UseCaseUsage` still has no `redefines` field (see
-    /// `DeclarationKind::UseCaseUsage`), so `name`/`type_name`/`is_abstract`/`multiplicity`/
-    /// `subsets` are lowered as facts; owned members are walked through the shared
+    /// mirroring `lower_case_usage`; owned members are walked through the shared
     /// `lower_case_family_def_body`.
     pub(crate) fn lower_use_case_usage(
         &mut self,
@@ -1718,6 +1740,15 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
+        if let Some(relationship) = &node.value.redefines {
+            self.lower_subsetting_relationship(document, declaration, relationship)?;
+        }
+        self.lower_single_target_subsettings(
+            document,
+            declaration,
+            ReferenceKind::References,
+            &node.value.references,
+        )?;
         self.lower_case_family_def_body(
             document,
             declaration,
@@ -1727,8 +1758,7 @@ impl SemanticModelBuilder {
     }
 
     /// Lowers a package/definition/usage-level `verification` feature member (BNF
-    /// VerificationCaseUsage), mirroring `lower_use_case_usage` (shares the same field
-    /// shape/limitation: no `redefines` field on `ast::VerificationCaseUsage`).
+    /// VerificationCaseUsage), mirroring `lower_use_case_usage`.
     pub(crate) fn lower_verification_case_usage(
         &mut self,
         document: DocumentIdx,
@@ -1771,6 +1801,15 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
+        if let Some(relationship) = &node.value.redefines {
+            self.lower_subsetting_relationship(document, declaration, relationship)?;
+        }
+        self.lower_single_target_subsettings(
+            document,
+            declaration,
+            ReferenceKind::References,
+            &node.value.references,
+        )?;
         self.lower_case_family_def_body(
             document,
             declaration,
@@ -1781,9 +1820,7 @@ impl SemanticModelBuilder {
 
     /// Lowers a `verification def` (BNF VerificationCaseDefinition), mirroring `lower_case_def`.
     /// Verification-specific semantics are explicitly out of scope; unrecognized body elements
-    /// fall through to `unsupported_verification_case_definition_member`. `verification` usage
-    /// lowering (`DeclarationKind::VerificationCaseUsage`, `lower_verification_case_usage`): see
-    /// its own doc comment for the remaining `redefines` gap.
+    /// fall through to `unsupported_verification_case_definition_member`.
     pub(crate) fn lower_verification_case_def(
         &mut self,
         document: DocumentIdx,

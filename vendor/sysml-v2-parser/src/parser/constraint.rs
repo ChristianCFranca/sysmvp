@@ -110,7 +110,7 @@ fn constraint_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Constrain
     // body-only form `constraint { stateSpace.order == order }` (Domain Libraries
     // `StateSpaceRepresentation.sysml`; spec42 Gap 49a), the typed `constraint : C;` and the
     // short-name-only `constraint <'C1'> : C;` all omit it.
-    let (input, name_str) = opt(name).parse(input)?;
+    let (input, name_str) = crate::parser::usage::optional_usage_name(input)?;
     let (input, header) = feature_usage_header(input)?;
     let (input, body) = constraint_def_body(input)?;
     Ok((
@@ -486,81 +486,13 @@ fn calc_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<CalcUsage>> {
     let (input, prefix) = crate::parser::occurrence_prefix::occurrence_usage_prefix(input)?;
     let (input, _) = tag(&b"calc"[..]).parse(input)?;
     let (input, _) = ws_and_notes(input)?;
-    let (input, (identification, redefines)) = if input.fragment().starts_with(b":>>") {
-        let (input, _) = tag(&b":>>"[..]).parse(input)?;
-        let (target_start, _) = ws_and_notes(input)?;
-        let (input, target) = qualified_reference(target_start)?;
-        (
-            input,
-            (
-                crate::ast::Identification {
-                    short_name: None,
-                    name: None,
-                },
-                Some(vec![target]),
-            ),
-        )
-    } else if starts_with_keyword(input.fragment(), b"references") {
-        (
-            input,
-            (
-                crate::ast::Identification {
-                    short_name: None,
-                    name: None,
-                },
-                None,
-            ),
-        )
-    } else {
-        // `ws_and_notes` above already skipped gaps after `calc`; do not require `ws1`
-        // here or `calc name …` fails once the space was consumed (validation `10c`).
-        let (input, identification) = identification(input)?;
-        (input, (identification, None))
-    };
-    // `FeatureSpecializationPart = ... | MultiplicityPart FeatureSpecialization*`: the
-    // multiplicity may precede the typing (`calc c[2] : C;`, #181), as on the other usages.
-    let (input, leading_references) =
-        nom::multi::many0(crate::parser::usage::reference_subsetting).parse(input)?;
-    let (input, leading_multiplicity) = opt(preceded(
-        ws_and_notes,
-        crate::parser::usage::multiplicity_node,
-    ))
-    .parse(input)?;
-    let (input, type_result) = crate::parser::usage::optional_typings(input)?;
-    let (_, _, typing) = crate::parser::usage::typing_reference_fields_from_result(type_result);
-    let (input, trailing_multiplicity) = if leading_multiplicity.is_none() {
-        opt(preceded(
-            ws_and_notes,
-            crate::parser::usage::multiplicity_node,
-        ))
-        .parse(input)?
-    } else {
-        (input, None)
-    };
-    let multiplicity = leading_multiplicity.or(trailing_multiplicity);
-    let (input, multiplicity_modifiers) = crate::parser::usage::multiplicity_modifier_slots(input)?;
-    // `:>>` redefines may also follow the type instead of preceding the identification, e.g.
-    // `calc self: Calculation :>> Action::self, Evaluation::self;` (Systems Library
-    // `Calculations.sysml`) -- only retry if the earlier attempt (right after `calc`) didn't
-    // already find one, and reuse the shared comma-separated multi-target parser.
-    let (input, redefines) = if redefines.is_none() {
-        opt(preceded(ws_and_notes, redefinition))
-            .parse(input)
-            .map(|(input, r)| (input, r.map(|node| node.value.target)))?
-    } else {
-        (input, redefines)
-    };
-    // `:>` subsets, independent of `:>>` redefines, e.g. `abstract calc subcalculations:
-    // Calculation :> calculations, subactions { ... }` (Systems Library `Calculations.sysml`).
-    let (input, subsets) = opt(preceded(ws_and_notes, crate::parser::usage::subsetting))
-        .parse(input)
-        .map(|(input, clause)| (input, clause.map(|(relationship, _value)| relationship)))?;
-    let (input, trailing_references) =
-        nom::multi::many0(crate::parser::usage::reference_subsetting).parse(input)?;
-    let references = crate::parser::usage::append_single_target_subsettings(
-        leading_references,
-        trailing_references,
-    );
+    // `ws_and_notes` above already skipped gaps after `calc`; do not require `ws1` here or
+    // `calc name …` fails once the space was consumed (validation `10c`).
+    let (input, identification) = identification(input)?;
+    let (input, header) = feature_usage_header(input)?;
+    let subsetting_value = header
+        .subsetting_value
+        .map(crate::parser::feature_value::wrap_bind_expression);
     let (input, value) = opt(preceded(
         ws_and_notes,
         crate::parser::feature_value::feature_value_part,
@@ -575,13 +507,13 @@ fn calc_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<CalcUsage>> {
             CalcUsage {
                 prefix,
                 identification,
-                typing,
-                multiplicity,
-                multiplicity_modifiers,
-                subsets,
-                redefines,
-                references,
-                value,
+                typing: header.typing,
+                multiplicity: header.multiplicity,
+                multiplicity_modifiers: header.multiplicity_modifiers,
+                subsets: header.subsets,
+                redefines: header.redefines.map(|clause| clause.value.target),
+                references: header.references,
+                value: subsetting_value.or(value),
                 body,
                 membership: Membership::feature(visibility, visibility_span),
             },
@@ -2763,7 +2695,9 @@ fn return_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnDecl>> {
                 span,
             )),
         )
-    } else if input.fragment().starts_with(b":") {
+    } else if input.fragment().starts_with(b":")
+        || crate::parser::lex::starts_specialization_word(input)
+    {
         // Anonymous typed/subsetted form: `return : Type [= expr];` or `return :> Feature
         // [= expr];` (`return :> ISQ::power = system.subparts->select { ... };`, Apollo 11).
         // `:>>` was already consumed by the `is_redefine` branch above, so a leading `:` here
@@ -2778,24 +2712,26 @@ fn return_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnDecl>> {
     let (input, _) = ws_and_notes(input)?;
     // The typing is optional on named results: `return result [1..1];`, `return sampling =
     // new SampledFunction(...);` (Domain Libraries `SampledFunctions.sysml`).
-    let (input, is_subsetting, type_name) =
-        if input.fragment().starts_with(b":>") && !input.fragment().starts_with(b":>>") {
-            let (input, _) = tag(&b":>"[..]).parse(input)?;
-            let (input, target) = preceded(ws_and_notes, qualified_reference).parse(input)?;
-            (input, true, Some(target))
-        } else if input.fragment().starts_with(b":") {
-            let (input, _) = tag(&b":"[..]).parse(input)?;
-            let (input, target) = preceded(ws_and_notes, qualified_reference).parse(input)?;
-            (input, false, Some(target))
-        } else if n.is_none() && leading_redefines.is_none() {
-            // Nothing declared at all -- not a return declaration.
-            return Err(nom::Err::Error(nom::error::Error::new(
-                input,
-                nom::error::ErrorKind::Tag,
-            )));
-        } else {
-            (input, false, None)
-        };
+    let (input, is_subsetting, type_name) = if input.fragment().starts_with(b":>>")
+        || starts_with_keyword(input.fragment(), b"redefines")
+    {
+        // The redefinition is read below.
+        (input, false, None)
+    } else if let Ok((input, _)) = crate::parser::lex::spelled_subset_operator(input) {
+        let (input, target) = preceded(ws_and_notes, qualified_reference).parse(input)?;
+        (input, true, Some(target))
+    } else if let Ok((input, _)) = crate::parser::lex::typed_by_operator(input) {
+        let (input, target) = preceded(ws_and_notes, qualified_reference).parse(input)?;
+        (input, false, Some(target))
+    } else if n.is_none() && leading_redefines.is_none() {
+        // Nothing declared at all -- not a return declaration.
+        return Err(nom::Err::Error(nom::error::Error::new(
+            input,
+            nom::error::ErrorKind::Tag,
+        )));
+    } else {
+        (input, false, None)
+    };
     // Multiplicity and `ordered`/`nonunique` after the type: `return : Real[1] = x;`,
     // `return : Anything[0..*] ordered nonunique;` (Kernel Function Library).
     let (input, multiplicity) = opt(preceded(
