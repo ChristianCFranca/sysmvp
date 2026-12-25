@@ -11,7 +11,9 @@
 //   exposes is on both axes, and a relationship between two of them has a cell for each end;
 // - an element table (`render asElementTable`) comes from the product's `elementTable`.
 // A mark's kind is the edge's kind, refined by the prefix keyword its declaration carries
-// (`#refinement dependency` is a refinement); its direction is the edge's source.
+// (`#refinement dependency` is a refinement); its direction is the edge's source. A connection
+// with a keyword (`#conflict connection`) has no direction, and relates every pair of its ends:
+// however many cells it fills, it is one relationship.
 import { keywordOf } from "../generic.ts";
 import { buildFrame } from "../frame.ts";
 import type { ProductEdge, ProductNode, Projection, ViewInput } from "../input.ts";
@@ -29,7 +31,7 @@ export type MarkToken =
   | "structural";
 
 export interface MarkKind {
-  /** The edge kind, or the prefix keyword of a dependency (`refinement`). */
+  /** The edge kind, or the prefix keyword of a dependency or connection (`refinement`). */
   key: string;
   /** The keyword as SysML writes it: `satisfy`, `#derivation`. */
   label: string;
@@ -50,6 +52,7 @@ const KNOWN: Record<string, Omit<MarkKind, "key" | "count">> = {
   refinement: { label: "#refinement", short: "ref", token: "refinement", traceability: true },
   allocate: { label: "allocate", short: "alloc", token: "allocate", traceability: true },
   dependency: { label: "dependency", short: "dep", token: "dependency", traceability: true },
+  connection: { label: "connection", short: "conn", token: "dependency", traceability: true },
   typing: { label: "defined by", short: "typ", token: "structural", traceability: false },
   specializes: { label: "specializes", short: "spec", token: "structural", traceability: false },
   subsetting: { label: "subsets", short: "sub", token: "structural", traceability: false },
@@ -80,6 +83,11 @@ export interface GridMark {
   /** Index into the product's edges. */
   edge: number;
   kind: string;
+  /** The relationship the mark belongs to: its first edge. The marks of a connection between
+   * three elements share it, and count as one. */
+  relationship: number;
+  /** Whether the relationship has a source and a target; a connection has neither. */
+  directed: boolean;
   /** The row is the relationship's source (`→`); otherwise the column is (`←`). */
   forward: boolean;
   /** The node that declares the relationship (the satisfy, the connection), for navigation. */
@@ -127,16 +135,21 @@ export interface GridModel {
 
 export const cellKey = (row: number, column: number) => `${row}:${column}`;
 
-/** The kind of a mark: the edge's kind, or a dependency's prefix keyword. */
+/** How many relationships `marks` show, each counted once however many marks it has. */
+export function countRelationships(marks: readonly GridMark[]): number {
+  return new Set(marks.map((mark) => mark.relationship)).size;
+}
+
+/** The kind of a mark: the edge's kind, or the prefix keyword of a dependency or connection. */
 function markKind(projection: Projection, edge: ProductEdge): string {
-  if (edge.kind !== "dependency") return edge.kind;
+  if (edge.kind !== "dependency" && edge.kind !== "connection") return edge.kind;
   return prefixKeywords(projection, edge.origin)[0] ?? edge.kind;
 }
 
 export function markKindOf(key: string): Omit<MarkKind, "count"> {
   const known = KNOWN[key];
   if (known) return { key, ...known };
-  // A dependency with another prefix keyword (`#trace`) is a dependency with that keyword.
+  // A keyword of the model's own (`#trace dependency`, `#conflict connection`).
   return { key, label: `#${key}`, short: key.slice(0, 4), token: "dependency", traceability: true };
 }
 
@@ -171,6 +184,7 @@ function matrix(input: ViewInput, projection: Extract<Projection, { kind: "grid-
   const columnAt = new Map(metadata.columns.map((node, position) => [node, position]));
   const cells = new Map<string, GridMark[]>();
   const counts = new Map<string, Set<number>>();
+  const connections = new Map<number, number>();
   for (const cell of metadata.cells) {
     const row = rowAt.get(cell.row);
     const column = columnAt.get(cell.column);
@@ -180,12 +194,15 @@ function matrix(input: ViewInput, projection: Extract<Projection, { kind: "grid-
     const key = cellKey(row, column);
     const marks = cells.get(key) ?? [];
     const satisfaction = projection.nodes[edge.origin]?.satisfaction;
-    marks.push({ edge: cell.edge, kind, forward: edge.source === cell.row, origin: edge.origin, ...(satisfaction ? { satisfaction } : {}) });
+    const directed = edge.kind !== "connection";
+    if (!directed && !connections.has(edge.origin)) connections.set(edge.origin, cell.edge);
+    const relationship = directed ? cell.edge : connections.get(edge.origin)!;
+    marks.push({ edge: cell.edge, kind, relationship, directed, forward: edge.source === cell.row, origin: edge.origin, ...(satisfaction ? { satisfaction } : {}) });
     cells.set(key, marks);
-    counts.set(kind, (counts.get(kind) ?? new Set()).add(cell.edge));
+    counts.set(kind, (counts.get(kind) ?? new Set()).add(relationship));
   }
   const kinds = [...counts.entries()]
-    .map(([key, edges]) => ({ ...markKindOf(key), count: edges.size }))
+    .map(([key, relationships]) => ({ ...markKindOf(key), count: relationships.size }))
     .sort((a, b) => rank(a.key) - rank(b.key) || a.key.localeCompare(b.key));
   const specification = input.specification;
   const complete = !!specification && specification.rendering.status === "none" && specification.exposures.length === 2;
@@ -205,6 +222,8 @@ function elementTable(input: ViewInput, projection: Projection): ElementTable {
         return { title: "ID", role: "id" };
       case "name":
         return { title: "Name", role: "name" };
+      case "connects":
+        return { title: "Connects", role: "text" };
       case "documentation":
         return { title: "Text", role: "text" };
       case "view":

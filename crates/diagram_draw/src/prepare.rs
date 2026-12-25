@@ -3034,6 +3034,7 @@ fn prepare_element_table(
             let label = match column {
                 ElementTableColumn::Identifier => "Identifier",
                 ElementTableColumn::Name => "Name",
+                ElementTableColumn::Connects => "Connects",
                 ElementTableColumn::Documentation => "Documentation",
                 ElementTableColumn::View { name, .. } => name,
             };

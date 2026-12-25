@@ -28,6 +28,8 @@ const FIXTURES = [
   ["general-packages", "vscode/view-renderer/test/models/general", "General::fleet"],
   ["features-airfield", "vscode/view-renderer/test/models/features", "Airfield::airfield"],
   ["features-strip", "vscode/view-renderer/test/models/features", "Airfield::strip"],
+  ["connections-conflicts", "vscode/view-renderer/test/models/conflicts", "KettleConflicts::conflictMap"],
+  ["connections-mixed", "vscode/view-renderer/test/models/conflicts", "KettleConflicts::mixed"],
   ["solar-pump-station", "vscode/view-renderer/test/models/interconnection", "SolarPump::stationView"],
   ["parallel-interfaces-links", "vscode/view-renderer/test/models/parallel-interfaces", "HybridDrive::links"],
   ["bare-flows-circuits", "vscode/view-renderer/test/models/bare-flows", "Heating::circuits"],
@@ -48,6 +50,9 @@ const FIXTURES = [
   ["grid/kettle-exclusions", "vscode/view-renderer/test/models/grid-overview", "KettleOverview::withExclusions"],
   ["grid/kettle-concerns", "vscode/view-renderer/test/models/grid-square", "KettleConcerns::conflicts"],
   ["grid/kettle-no-columns", "vscode/view-renderer/test/models/grid-square", "KettleConcerns::noColumns"],
+  ["grid/kettle-conflicts", "vscode/view-renderer/test/models/conflicts", "KettleConflicts::conflictMatrix"],
+  ["grid/kettle-conflicts-derivation", "vscode/view-renderer/test/models/conflicts", "KettleConflicts::requirementMatrix"],
+  ["grid/kettle-conflicts-table", "vscode/view-renderer/test/models/conflicts", "KettleConflicts::conflictTable"],
   ["grid/kettle-table", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementTable"],
 ];
 

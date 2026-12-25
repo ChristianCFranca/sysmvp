@@ -48,6 +48,7 @@ switches on your view kind or metaclass, so streams do not conflict.
 | R4 State Transition View | `src/kinds/state-transition.ts` | `kinds` for `state-transition-view`, pseudostate shapes |
 | R5 Use cases | `src/notations/use-case.ts` | `elements`/`edges`/`shapes` for use case, actor, subject, include |
 | R6 Requirements | `src/notations/requirement.ts` | `elements`/`edges`/`shapes` for requirement, concern, satisfy/verify/derive |
+| Connections | `src/notations/connection.ts` | `edges`/`shapes`/`ports` for connections in a General View: a labelled line, or a dot for three ends or more |
 
 The contracts, all in `src/registry.ts`:
 

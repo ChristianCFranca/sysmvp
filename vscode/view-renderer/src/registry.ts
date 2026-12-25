@@ -7,6 +7,7 @@
 //   kinds/action-flow.ts       Action Flow View: actions, pins, control nodes, successions, flows
 //   kinds/state-transition.ts  State Transition View: states, pseudostates, transitions
 //   notations/use-case.ts      use case, actor, subject and include notation (in any view)
+//   notations/connection.ts    connections in a General View: a labelled line, or a dot (n-ary)
 //   notations/requirement.ts   requirement, concern, satisfy/verify/derive notation (in any view)
 import type { DiagramProduct, ProductEdge, ProductNode, Projection, ViewInput, ViewKind } from "./input.ts";
 import type { PlacedEdge, PlacedNode, PlacedPort } from "./geometry.ts";

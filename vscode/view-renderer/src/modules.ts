@@ -7,6 +7,7 @@ import { interconnectionModule } from "./kinds/interconnection.ts";
 import { actionFlowModule } from "./kinds/action-flow.ts";
 import { stateTransitionModule } from "./kinds/state-transition.ts";
 import { useCaseModule } from "./notations/use-case.ts";
+import { connectionModule } from "./notations/connection.ts";
 import { requirementModule } from "./notations/requirement.ts";
 
 export function createDefaultRegistry(): Registry {
@@ -16,6 +17,7 @@ export function createDefaultRegistry(): Registry {
     .use(interconnectionModule)
     .use(actionFlowModule)
     .use(stateTransitionModule)
+    .use(connectionModule)
     .use(useCaseModule)
     .use(requirementModule);
 }

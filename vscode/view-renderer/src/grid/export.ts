@@ -8,7 +8,7 @@ import type { PaintContext } from "../registry.ts";
 import type { TextMeasurer } from "../text.ts";
 import { themeTokens, TOKENS, type TextRole, type ThemeName, type Tokens } from "../tokens.ts";
 import { groupByType } from "./layout.ts";
-import { cellKey, markKindOf, type GridMark, type GridModel, type MarkToken, type RelationshipMatrix } from "./model.ts";
+import { cellKey, countRelationships, markKindOf, type GridMark, type GridModel, type MarkToken, type RelationshipMatrix } from "./model.ts";
 
 /** What the reader sees: indexes into the model's rows (and columns), and the shown kinds. */
 export interface GridSelection {
@@ -36,11 +36,12 @@ export function visibleMarks(matrix: RelationshipMatrix, row: number, column: nu
 
 /**
  * The relationships shown in `rows` and `columns`, each one once: between two elements that are
- * on both axes a relationship has a mark in the row of each end.
+ * on both axes a relationship has a mark in the row of each end, and a connection has one for
+ * every pair of its ends.
  */
 export function shownRelationships(matrix: RelationshipMatrix, rows: readonly number[], columns: readonly number[], kinds: ReadonlySet<string>): GridMark[] {
   const shown = new Map<number, GridMark>();
-  for (const row of rows) for (const column of columns) for (const mark of visibleMarks(matrix, row, column, kinds)) if (!shown.has(mark.edge)) shown.set(mark.edge, mark);
+  for (const row of rows) for (const column of columns) for (const mark of visibleMarks(matrix, row, column, kinds)) if (!shown.has(mark.relationship)) shown.set(mark.relationship, mark);
   return [...shown.values()];
 }
 
@@ -72,8 +73,9 @@ export interface MarkFace {
   text: string;
   /** Whether the model's values back the claim (`✓`, `✗`, `?`), or nothing. */
   sign: string;
-  /** Towards the end the relationship points at: the row's name or the column's. */
-  arrow: "row" | "column";
+  /** Towards the end the relationship points at: the row's name or the column's. A connection
+   * points at neither. */
+  arrow: "row" | "column" | null;
   token: MarkToken | "unmetFill";
   /** Solid only for a claim the values contradict; a negated claim is an outline. */
   fill: "tint" | "solid" | "outline";
@@ -85,16 +87,16 @@ export function markFace(mark: GridMark): MarkFace {
   return {
     text: kind.short,
     sign: verdictLabel(mark)?.sign ?? "",
-    arrow: mark.forward ? "column" : "row",
+    arrow: !mark.directed ? null : mark.forward ? "column" : "row",
     token: contradicted ? "unmetFill" : kind.token,
     fill: contradicted ? "solid" : mark.kind === "not-satisfy" ? "outline" : "tint",
   };
 }
 
-/** `→ satisfy (holds)`: a mark as words, the arrow pointing from the relationship's source. */
+/** `→ satisfy (holds)`: a mark as words, the arrow pointing from the relationship's source, if it has one. */
 export function markText(mark: GridMark): string {
   const verdict = verdictLabel(mark);
-  return `${mark.forward ? "→" : "←"} ${markKindOf(mark.kind).label}${verdict ? ` (${verdict.text})` : ""}`;
+  return `${mark.directed ? (mark.forward ? "→ " : "← ") : ""}${markKindOf(mark.kind).label}${verdict ? ` (${verdict.text})` : ""}`;
 }
 
 function csvField(value: string): string {
@@ -116,19 +118,19 @@ export function gridToCsv(model: GridModel, selection: GridSelection = defaultSe
     const columns = selection.columns ?? content.columns.map((_, index) => index);
     const kinds = selection.kinds ?? defaultSelection(model).kinds;
     lines.push(["ID", "Name", ...columns.map((column) => content.columns[column].text), "Traces"]);
-    const totals = columns.map(() => 0);
+    const inColumn = columns.map((): GridMark[] => []);
     for (const row of selection.rows) {
       const entry = content.rows[row];
-      let count = 0;
+      const inRow: GridMark[] = [];
       const cells = columns.map((column, position) => {
         const marks = visibleMarks(content, row, column, kinds);
-        count += marks.length;
-        totals[position] += marks.length;
+        inRow.push(...marks);
+        inColumn[position].push(...marks);
         return marks.map(markText).join("; ");
       });
-      lines.push([entry.id ?? "", entry.name, ...cells, String(count)]);
+      lines.push([entry.id ?? "", entry.name, ...cells, String(countRelationships(inRow))]);
     }
-    lines.push(["", "Traces", ...totals.map(String), String(shownRelationships(content, selection.rows, columns, kinds).length)]);
+    lines.push(["", "Traces", ...inColumn.map((marks) => String(countRelationships(marks))), String(shownRelationships(content, selection.rows, columns, kinds).length)]);
   }
   return `\uFEFF${lines.map((line) => line.map(csvField).join(",")).join("\r\n")}\r\n`;
 }
@@ -201,14 +203,15 @@ function drawMatrix(content: RelationshipMatrix, selection: Required<GridSelecti
   const baseline = (y: number, height: number, role: TextRole) => baselineIn(y, height, role, tokens);
   const rect = (x: number, y: number, width: number, height: number, fill: string, extra: Record<string, string | number> = {}) => `<rect ${attrs({ x, y, width, height, fill, ...extra })}/>`;
   const line = (x1: number, y1: number, x2: number, y2: number, stroke: string, width = 1) => `<line ${attrs({ x1, y1, x2, y2, stroke, "stroke-width": width })}/>`;
-  const contentW = (face: MarkFace) => ARROW[face.arrow].width + MARK_GAP + measure.width(face.text, "gridMark") + (face.sign ? MARK_GAP + measure.width(face.sign, "gridMark") : 0);
+  const contentW = (face: MarkFace) => (face.arrow ? ARROW[face.arrow].width + MARK_GAP : 0) + measure.width(face.text, "gridMark") + (face.sign ? MARK_GAP + measure.width(face.sign, "gridMark") : 0);
 
   // Measure: a column is as wide as its widest mark, a row as tall as its fullest cell.
   const columnGroups = groupByType(content.columns, selection.columns);
   const rowGroups = groupByType(content.rows, selection.rows);
   const columns = columnGroups.flatMap((group) => group.members);
   const rows = rowGroups.flatMap((group) => group.members);
-  const faces = new Map(rows.map((row) => [row, columns.map((column) => visibleMarks(content, row, column, kinds).map(markFace))]));
+  const marksAt = new Map(rows.map((row) => [row, columns.map((column) => visibleMarks(content, row, column, kinds))]));
+  const faces = new Map(rows.map((row) => [row, marksAt.get(row)!.map((marks) => marks.map(markFace))]));
   const idW = Math.max(0, ...rows.map((row) => (content.rows[row].id ? measure.width(content.rows[row].id!, "gridId") : 0)));
   const nameW = Math.max(measure.width("Traces", "gridHeader"), ...rows.map((row) => measure.width(content.rows[row].name, "gridCell")));
   const labelW = Math.min(s.gridRowLabelMaxW, (idW > 0 ? idW + 8 : 0) + nameW) + 2 * s.gridPadX;
@@ -237,7 +240,7 @@ function drawMatrix(content: RelationshipMatrix, selection: Required<GridSelecti
   const bodyH = rows.reduce((sum, row) => sum + heightOf(row), 0) + (bands ? rowGroups.length * s.gridGroupH : 0);
   const height = headH + bodyH + s.gridCellH;
   const right = left + width;
-  const totals = columns.map((_, position) => rows.reduce((sum, row) => sum + faces.get(row)![position].length, 0));
+  const totals = columns.map((_, position) => countRelationships(rows.flatMap((row) => marksAt.get(row)![position])));
 
   // Fills go under the rules, marks and text over them.
   const fills = [
@@ -284,7 +287,7 @@ function drawMatrix(content: RelationshipMatrix, selection: Required<GridSelecti
       const entry = content.rows[row];
       const rowH = heightOf(row);
       const marks = faces.get(row)!;
-      const count = marks.reduce((sum, cell) => sum + cell.length, 0);
+      const count = countRelationships(marksAt.get(row)!.flat());
       const gap = content.complete && count === 0;
       if (gap) fills.push(rect(left, y, labelW, rowH, grid.gapFill));
       rules.push(line(left, y, right, y, grid.rule));
@@ -320,12 +323,14 @@ function drawMark(face: MarkFace, box: { x: number; y: number; width: number; he
   const parts: string[] = [];
   if (face.fill === "outline") parts.push(`<rect ${attrs({ x: box.x + 0.75, y: box.y + 0.75, width: box.width - 1.5, height: box.height - 1.5, fill: grid.fill, stroke: color, "stroke-width": 1.5 })}/>`);
   else parts.push(`<rect ${attrs({ ...box, fill: color, "fill-opacity": face.fill === "solid" ? 1 : TINT })}/>`);
-  const { width, height } = ARROW[face.arrow];
   let x = box.x + (box.width - contentWidth) / 2;
-  const middle = box.y + box.height / 2;
-  const points = face.arrow === "row" ? [[x, middle], [x + width, middle - height / 2], [x + width, middle + height / 2]] : [[x + width / 2, middle - height / 2], [x + width, middle + height / 2], [x, middle + height / 2]];
-  parts.push(`<polygon ${attrs({ points: points.map(([px, py]) => `${n(px)},${n(py)}`).join(" "), fill: ink })}/>`);
-  x += width + MARK_GAP;
+  if (face.arrow) {
+    const { width, height } = ARROW[face.arrow];
+    const middle = box.y + box.height / 2;
+    const points = face.arrow === "row" ? [[x, middle], [x + width, middle - height / 2], [x + width, middle + height / 2]] : [[x + width / 2, middle - height / 2], [x + width, middle + height / 2], [x, middle + height / 2]];
+    parts.push(`<polygon ${attrs({ points: points.map(([px, py]) => `${n(px)},${n(py)}`).join(" "), fill: ink })}/>`);
+    x += width + MARK_GAP;
+  }
   const y = baselineIn(box.y, box.height, "gridMark", tokens);
   parts.push(textAt(face.text, x, y, "gridMark", ink, tokens));
   if (face.sign) parts.push(textAt(face.sign, x + measure.width(face.text, "gridMark") + MARK_GAP, y, "gridMark", ink, tokens));

@@ -2737,6 +2737,7 @@ impl GeneratorModelView {
                 Ok(match column {
                     Owned::Identifier => Wire::Identifier,
                     Owned::Name => Wire::Name,
+                    Owned::Connects => Wire::Connects,
                     Owned::Documentation => Wire::Documentation,
                     Owned::View { view, name } => Wire::View {
                         view: self.diagram_reference(view)?,

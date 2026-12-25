@@ -7,6 +7,7 @@
 // comes from `buildGrid` (view-renderer); this module only presents it. Its styles are its own,
 // injected once, with colours from the design tokens of the drawing's theme.
 import {
+  countRelationships,
   markKindOf,
   markFace,
   markText,
@@ -266,14 +267,12 @@ export class GridTable {
     // An isolated relationship is read against the types it relates; the others are not missing it.
     const axes = isolated.length > 0 ? participants(matrix, kinds) : { rows: matrix.rows.map((_, index) => index), columns: matrix.columns.map((_, index) => index) };
     const query = state.query.trim().toLowerCase();
-    const counts = { rows: new Map<number, number>(), columns: new Map<number, number>() };
-    matrix.rows.forEach((_, row) => {
-      matrix.columns.forEach((_, column) => {
-        const marks = visibleMarks(matrix, row, column, kinds).length;
-        counts.rows.set(row, (counts.rows.get(row) ?? 0) + marks);
-        counts.columns.set(column, (counts.columns.get(column) ?? 0) + marks);
-      });
-    });
+    const allRows = matrix.rows.map((_, row) => row);
+    const allColumns = matrix.columns.map((_, column) => column);
+    const counts = {
+      rows: new Map(allRows.map((row) => [row, countRelationships(allColumns.flatMap((column) => visibleMarks(matrix, row, column, kinds)))])),
+      columns: new Map(allColumns.map((column) => [column, countRelationships(allRows.flatMap((row) => visibleMarks(matrix, row, column, kinds)))])),
+    };
     const gapRows = axes.rows.filter((row) => (counts.rows.get(row) ?? 0) === 0).length;
     const gapColumns = axes.columns.filter((column) => (counts.columns.get(column) ?? 0) === 0).length;
     const gapsOnly = state.gapsOnly && matrix.complete;
@@ -493,9 +492,12 @@ export class GridTable {
     else if (face.fill === "outline") block.classList.add("fg-negated");
     block.style.setProperty("--fg-chip", this.chipColor(face.token));
     block.dataset.node = String(mark.origin);
-    const arrow = element("span", "fg-arrow");
-    arrow.dataset.to = face.arrow;
-    block.append(arrow, element("span", undefined, face.text));
+    if (face.arrow) {
+      const arrow = element("span", "fg-arrow");
+      arrow.dataset.to = face.arrow;
+      block.appendChild(arrow);
+    }
+    block.appendChild(element("span", undefined, face.text));
     if (face.sign) block.appendChild(element("span", undefined, face.sign));
     const [from, to] = mark.forward ? [row, column] : [column, row];
     const reasons = (mark.satisfaction?.reasons ?? []).map((reason) => `\n  ${reason}`).join("");

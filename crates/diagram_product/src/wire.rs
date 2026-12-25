@@ -167,6 +167,7 @@ pub struct ElementTable {
 pub enum ElementTableColumn {
     Identifier,
     Name,
+    Connects,
     Documentation,
     View { reference: usize, name: String },
 }

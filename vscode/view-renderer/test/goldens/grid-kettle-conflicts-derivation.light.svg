@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="371" height="405" viewBox="0 0 371 405" data-theme="light" data-view-kind="grid-view">
+
+<rect class="vr-canvas" width="371" height="405" fill="#EEEEF1"/>
+<g class="vr-frame"><rect x="8" y="8" width="355" height="389" rx="6" fill="none" stroke="#C9C8D6" stroke-width="1"/><path d="M14,8 H234.21 V26 L226.21,34 H8 V14 Q8,8 14,8 Z" fill="#E3E3EA" stroke="#C9C8D6" stroke-width="1"/><text x="20" y="24.45" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F">«view» </tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#040316">requirementMatrix</tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F"> : GridView</tspan></text><text x="20" y="51.29" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Requirements::*;</tspan></text><text x="20" y="67.56" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Requirements::*;</tspan></text></g>
+<rect x="28" y="108.55" width="314.41" height="268.18" fill="#FFFFFF" stroke="#B5B4C6"/>
+<rect x="28" y="108.55" width="314.41" height="156.18" fill="#E6E6EE"/>
+<rect x="28" y="348.73" width="314.41" height="28" fill="#E6E6EE"/>
+<line x1="164.41" y1="130.55" x2="164.41" y2="376.73" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="208.41" y1="130.55" x2="208.41" y2="376.73" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="254.41" y1="130.55" x2="254.41" y2="376.73" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="164.41" y1="130.55" x2="342.41" y2="130.55" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="164.41" y1="108.55" x2="164.41" y2="376.73" stroke="#B5B4C6" stroke-width="2"/>
+<line x1="298.41" y1="108.55" x2="298.41" y2="376.73" stroke="#B5B4C6" stroke-width="1"/>
+<line x1="28" y1="264.73" x2="342.41" y2="264.73" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="292.73" x2="342.41" y2="292.73" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="320.73" x2="342.41" y2="320.73" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="348.73" x2="342.41" y2="348.73" stroke="#B5B4C6" stroke-width="1"/>
+<line x1="28" y1="264.73" x2="342.41" y2="264.73" stroke="#B5B4C6" stroke-width="1"/>
+<g transform="rotate(-90 190.43 256.73)"><text x="190.43" y="256.73" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">R-1 </text><text x="216.83" y="256.73" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">boilTime</text></g>
+<g transform="rotate(-90 235.43 256.73)"><text x="235.43" y="256.73" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">R-2 </text><text x="261.83" y="256.73" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">heaterPower</text></g>
+<g transform="rotate(-90 280.43 256.73)"><text x="280.43" y="256.73" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">R-3 </text><text x="306.83" y="256.73" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">wallTemperature</text></g>
+<text x="231.41" y="123" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" text-anchor="middle" xml:space="preserve">requirement</text>
+<text x="324.41" y="256.73" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" transform="rotate(-90 324.41 256.73)" xml:space="preserve">Traces</text>
+<text x="38" y="282.03" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">R-1</text>
+<text x="65.8" y="282.18" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">boilTime</text>
+<rect x="210.41" y="266.73" width="42" height="24" fill="#2563EB" fill-opacity="0.17"/>
+<polygon points="220.88,276.23 224.88,281.23 216.88,281.23" fill="#2563EB"/>
+<text x="228.88" y="282.03" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#2563EB" xml:space="preserve">der</text>
+<rect x="256.41" y="266.73" width="40" height="24" fill="#475569" fill-opacity="0.17"/>
+<text x="265.33" y="282.03" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<text x="320.41" y="282.18" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">2</text>
+<text x="38" y="310.03" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">R-2</text>
+<text x="65.8" y="310.18" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">heaterPower</text>
+<rect x="166.41" y="294.73" width="40" height="24" fill="#2563EB" fill-opacity="0.17"/>
+<polygon points="173.38,306.73 178.38,302.73 178.38,310.73" fill="#2563EB"/>
+<text x="182.38" y="310.03" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#2563EB" xml:space="preserve">der</text>
+<rect x="256.41" y="294.73" width="40" height="24" fill="#475569" fill-opacity="0.17"/>
+<text x="265.33" y="310.03" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<text x="320.41" y="310.18" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">2</text>
+<text x="38" y="338.03" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">R-3</text>
+<text x="65.8" y="338.18" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">wallTemperature</text>
+<rect x="166.41" y="322.73" width="40" height="24" fill="#475569" fill-opacity="0.17"/>
+<text x="175.33" y="338.03" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<rect x="210.41" y="322.73" width="42" height="24" fill="#475569" fill-opacity="0.17"/>
+<text x="220.33" y="338.03" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<text x="320.41" y="338.18" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">2</text>
+<text x="38" y="366.18" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" xml:space="preserve">Traces</text>
+<text x="186.41" y="366.18" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">2</text>
+<text x="231.41" y="366.18" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">2</text>
+<text x="276.41" y="366.18" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">2</text>
+</svg>
