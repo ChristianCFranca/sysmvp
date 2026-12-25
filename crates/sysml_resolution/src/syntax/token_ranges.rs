@@ -1610,6 +1610,16 @@ fn collect_semantic_ranges_part_usage_body_element(
 ) {
     use sysml_v2_parser::ast::PartUsageBodyElement as PUBE;
     match &node.value {
+        PUBE::AttributeDef(n) => {
+            push_usage_name_type_spans(
+                ctx.source,
+                &n.span,
+                n.value.name,
+                ctx.typing_text(n.value.typing.as_deref()),
+                n.value.typing_span.as_ref(),
+                out,
+            );
+        }
         PUBE::AttributeUsage(n) => {
             push_usage_name_type_spans(
                 ctx.source,

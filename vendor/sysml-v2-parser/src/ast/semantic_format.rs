@@ -1901,6 +1901,13 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_item_prefix(&mut first)?;
                             self.write_requirement_usage(&_usage.value)?;
                         }
+                        PartDefBodyElement::IndividualDef(definition) => {
+                            self.write_definition_prefix_marker(
+                                &mut first,
+                                "individual-def",
+                                definition.value.definition_prefix.as_ref(),
+                            )?;
+                        }
                         PartDefBodyElement::ItemDef(definition) => {
                             self.write_item_prefix(&mut first)?;
                             self.write_item_definition(&definition.value)?;
@@ -4857,6 +4864,21 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         super::PartUsageBodyElement::ItemDef(definition) => {
                             self.write_item_prefix(&mut first)?;
                             self.write_item_definition(&definition.value)?;
+                        }
+                        super::PartUsageBodyElement::AttributeDef(definition) => {
+                            self.write_item_prefix(&mut first)?;
+                            self.write_attribute_definition(&definition.value)?;
+                        }
+                        super::PartUsageBodyElement::InterfaceDef(definition) => {
+                            self.write_item_prefix(&mut first)?;
+                            self.write_interface_definition(&definition.value)?;
+                        }
+                        super::PartUsageBodyElement::IndividualDef(definition) => {
+                            self.write_definition_prefix_marker(
+                                &mut first,
+                                "individual-def",
+                                definition.value.definition_prefix.as_ref(),
+                            )?;
                         }
                         super::PartUsageBodyElement::ItemUsage(usage) => {
                             self.write_item_usage_member(&mut first, &usage.value)?;

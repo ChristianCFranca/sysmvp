@@ -188,6 +188,9 @@ impl SemanticModelBuilder {
             PartDefBodyElement::PortUsage(port_usage) => {
                 self.lower_port_usage(document, Some(declaration), port_usage)?;
             }
+            PartDefBodyElement::IndividualDef(individual_def) => {
+                self.lower_individual_def(document, Some(declaration), individual_def)?;
+            }
             PartDefBodyElement::ItemDef(item_def) => {
                 self.lower_item_def(document, Some(declaration), item_def)?;
             }
@@ -562,6 +565,15 @@ impl SemanticModelBuilder {
             }
             PartUsageBodyElement::PortUsage(port_usage) => {
                 self.lower_port_usage(document, Some(owner), port_usage)?;
+            }
+            PartUsageBodyElement::AttributeDef(attribute) => {
+                self.lower_attribute_def(document, Some(owner), attribute)?;
+            }
+            PartUsageBodyElement::InterfaceDef(interface_def) => {
+                self.lower_interface_def(document, Some(owner), interface_def)?;
+            }
+            PartUsageBodyElement::IndividualDef(individual_def) => {
+                self.lower_individual_def(document, Some(owner), individual_def)?;
             }
             PartUsageBodyElement::ItemDef(item_def) => {
                 self.lower_item_def(document, Some(owner), item_def)?;

@@ -665,6 +665,49 @@ mod tests {
     }
 
     #[test]
+    fn an_import_stated_in_any_body_selects_its_library() {
+        let root = tempfile::tempdir().unwrap();
+        fs::write(root.path().join("First.sysml"), "package First;").unwrap();
+        fs::write(root.path().join("Second.sysml"), "package Second;").unwrap();
+        let authority = authority();
+        let catalog = authority.prepare_catalog(&library(root.path())).unwrap();
+        let options = LibraryClosureOptions::default();
+        let selected = |text: &str| {
+            let document = authority
+                .source
+                .admit(
+                    "memory://workspace/model.sysml",
+                    text,
+                    SourceKind::Workspace,
+                )
+                .unwrap();
+            catalog.publication_documents(
+                &authority.syntax.prepare([&document]),
+                &options,
+                LibraryAdmissionPolicy::Referenced,
+            )
+        };
+        let library_of = |text: &str| {
+            selected(text)
+                .iter()
+                .filter(|document| document.kind().is_library())
+                .map(|document| document.uri().clone())
+                .collect::<Vec<_>>()
+        };
+        let at_package_level = library_of("package App { private import First::*; }");
+        assert_eq!(at_package_level.len(), 1);
+        for text in [
+            "package App { part p { private import First::*; } }",
+            "package App { part def P { private import First::*; } }",
+            "package App { action def A { private import First::*; } }",
+            "package App { package Inner { part a { part b { private import First::*; } } } }",
+        ] {
+            assert_eq!(library_of(text), at_package_level, "{text}");
+        }
+        assert!(library_of("package App { part p; }").is_empty());
+    }
+
+    #[test]
     fn catalogue_selection_uses_only_the_last_authored_revision_for_each_uri() {
         let root = tempfile::tempdir().unwrap();
         fs::write(root.path().join("First.sysml"), "package First;").unwrap();

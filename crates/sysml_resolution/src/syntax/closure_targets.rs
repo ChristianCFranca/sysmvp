@@ -7,6 +7,7 @@
 
 use std::collections::HashSet;
 
+use sysml_v2_parser::ast::visit::Visitor;
 use sysml_v2_parser::ast::{
     AttributeBody, AttributeBodyElement, AttributeDef, AttributeUsage, DefaultReferenceUsage,
     Expression, Import, ItemUsage, LibraryPackage, MetadataBody, MetadataBodyElement, MetadataDef,
@@ -92,7 +93,7 @@ pub(crate) fn collect_type_reference_targets_from_root(document: &ParsedRoot, ou
     }
     push_qualified_references(document, out, |visitor| {
         for element in &document.elements {
-            sysml_v2_parser::ast::visit::Visitor::visit_root_element(visitor, element);
+            visitor.visit_root_element(element);
         }
     });
 }
@@ -129,7 +130,7 @@ struct QualifiedReferences<'a> {
     found: Vec<String>,
 }
 
-impl sysml_v2_parser::ast::visit::Visitor for QualifiedReferences<'_> {
+impl Visitor for QualifiedReferences<'_> {
     fn visit_qualified_reference(&mut self, reference: &sysml_v2_parser::QualifiedReferenceId) {
         let Some(view) = self.document.qualified_reference(*reference) else {
             return;
@@ -720,57 +721,44 @@ pub(crate) fn walk_nested_packages(
     }
 }
 
+/// Every import a package body authors, at any depth.
+///
+/// An import belongs to whatever namespace states it (SysML 7.5.3), and every definition and usage
+/// body is one: `part p { private import StateSpaceRepresentation::*; }` reaches the library as
+/// much as an import of the enclosing package does. The parser's structural visitor owns the
+/// inventory of places an import may stand, so no body is left out.
 pub(crate) fn collect_import_targets_from_package_body(
     document: &ParsedRoot,
     body: &PackageBody,
 ) -> Vec<String> {
-    let mut out = Vec::new();
-    walk_package_body(document, body, &mut out);
-    out
+    let mut visitor = Imports {
+        document,
+        targets: Vec::new(),
+    };
+    visitor.visit_package_body(body);
+    visitor.targets
 }
 
 pub(crate) fn collect_import_targets_from_root(document: &ParsedRoot, out: &mut Vec<String>) {
-    for element in &document.elements {
-        match &element.value {
-            RootElement::Package(package) => walk_package_imports(document, package, out),
-            RootElement::LibraryPackage(package) => {
-                walk_library_package_imports(document, package, out)
-            }
-            _ => {}
-        }
-    }
-}
-
-pub(crate) fn walk_package_body(document: &ParsedRoot, body: &PackageBody, out: &mut Vec<String>) {
-    let PackageBody::Brace { elements, .. } = body else {
-        return;
+    let mut visitor = Imports {
+        document,
+        targets: Vec::new(),
     };
-    for member in elements {
-        match &member.value {
-            PackageBodyElement::Import(import) => push_import_target(document, import, out),
-            PackageBodyElement::Package(nested) => walk_package_imports(document, nested, out),
-            PackageBodyElement::LibraryPackage(nested) => {
-                walk_library_package_imports(document, nested, out)
-            }
-            _ => {}
-        }
+    for element in &document.elements {
+        visitor.visit_root_element(element);
     }
+    out.append(&mut visitor.targets);
 }
 
-pub(crate) fn walk_package_imports(
-    document: &ParsedRoot,
-    package: &Node<Package>,
-    out: &mut Vec<String>,
-) {
-    walk_package_body(document, &package.value.body, out);
+struct Imports<'a> {
+    document: &'a ParsedRoot,
+    targets: Vec<String>,
 }
 
-pub(crate) fn walk_library_package_imports(
-    document: &ParsedRoot,
-    package: &Node<LibraryPackage>,
-    out: &mut Vec<String>,
-) {
-    walk_package_body(document, &package.value.body, out);
+impl Visitor for Imports<'_> {
+    fn visit_import(&mut self, import: &Node<Import>) {
+        push_import_target(self.document, import, &mut self.targets);
+    }
 }
 
 pub(crate) fn push_import_target(
@@ -839,7 +827,7 @@ pub(super) fn closure_facts(document: &ParsedRoot) -> super::SyntaxClosureFacts 
             &mut package_type_references,
         );
         push_qualified_references(document, &mut package_type_references, |visitor| {
-            sysml_v2_parser::ast::visit::Visitor::visit_package_body(visitor, body);
+            visitor.visit_package_body(body);
         });
         packages.push(PackageTargets {
             qualified_name,

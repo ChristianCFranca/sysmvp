@@ -1724,7 +1724,11 @@ fn part_usage_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartUsag
             map(allocation_def, PartUsageBodyElement::AllocationDef),
             map(allocation_usage, PartUsageBodyElement::AllocationUsage),
             map(variant_usage, PartUsageBodyElement::VariantUsage),
-            map(attribute_usage, PartUsageBodyElement::AttributeUsage),
+            // `def` before the usage, as in the part definition body.
+            alt((
+                map(attribute_def, PartUsageBodyElement::AttributeDef),
+                map(attribute_usage, PartUsageBodyElement::AttributeUsage),
+            )),
             // Keyword-less `:>> name …` redefinition (GH-12 fallout: previously swallowed via
             // ExtendedLibraryDecl). Same arm as occurrence bodies (§6 G15).
             map(
@@ -1739,9 +1743,16 @@ fn part_usage_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartUsag
                 map(enum_usage, PartUsageBodyElement::EnumerationUsage),
                 map(part_usage, |p| PartUsageBodyElement::PartUsage(Box::new(p))),
             )),
-            map(occurrence_usage, |n| {
-                PartUsageBodyElement::OccurrenceUsage(Box::new(n))
-            }),
+            // `individual def Name` before the usage that shares its `individual` prefix.
+            alt((
+                map(
+                    crate::parser::individual::individual_def,
+                    PartUsageBodyElement::IndividualDef,
+                ),
+                map(occurrence_usage, |n| {
+                    PartUsageBodyElement::OccurrenceUsage(Box::new(n))
+                }),
+            )),
         )),
         // PAR-002: nested `def` kinds -- usage bodies legally contain nested definitions per BNF
         // `UsageBody = DefinitionBody`. `port_def`/`calc_def_required`/
@@ -1800,7 +1811,10 @@ fn part_usage_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartUsag
                 crate::parser::occurrence_body::assert_constraint_member,
                 PartUsageBodyElement::AssertConstraint,
             ),
-            map(interface_usage, PartUsageBodyElement::InterfaceUsage),
+            alt((
+                map(interface_def_required, PartUsageBodyElement::InterfaceDef),
+                map(interface_usage, PartUsageBodyElement::InterfaceUsage),
+            )),
             map(connect_, PartUsageBodyElement::Connect),
             // `flow_def` must be tried before `flow_usage_member`: the latter has no guard
             // against a bare `def` keyword either (see comment above).

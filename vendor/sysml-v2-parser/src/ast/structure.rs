@@ -134,6 +134,8 @@ pub enum PartDefBodyElement {
     DefaultReferenceUsage(Node<DefaultReferenceUsage>),
     RequirementUsage(Node<RequirementUsage>),
     ItemDef(Node<ItemDef>),
+    /// Nested `individual def` (`DefinitionElement` admits `IndividualDefinition`).
+    IndividualDef(Node<IndividualDef>),
     ItemUsage(Node<ItemUsage>),
     Ref(Node<RefDecl>),
     PortUsage(Box<Node<PortUsage>>),
@@ -911,6 +913,12 @@ pub enum PartUsageBodyElement {
     RequirementUsage(Node<RequirementUsage>),
     /// `item def` nested inside a part usage body (§6 G25). See `StateDef`.
     ItemDef(Node<ItemDef>),
+    /// Nested `attribute def`; `UsageBody = DefinitionBody` admits every `DefinitionElement`.
+    AttributeDef(Node<AttributeDef>),
+    /// Nested `interface def`. See [`Self::AttributeDef`].
+    InterfaceDef(Node<InterfaceDef>),
+    /// Nested `individual def`. See [`Self::AttributeDef`].
+    IndividualDef(Node<IndividualDef>),
     /// `item <name> : Type (;|{ ... })` usage inside a part usage body (§6 G25: previously
     /// reachable from part *definition* bodies only, so every `item` member of a nested part
     /// usage -- e.g. `part fuelTank : FuelTank { item fuel : Fuel; }` in the OMG spec Annex

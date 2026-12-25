@@ -712,6 +712,14 @@ fn outline_symbols_from_part_usage_body(
         use sysml_v2_parser::ast::PartUsageBodyElement as PUBE;
         let range = node_range(document, &node.span);
         match &node.value {
+            PUBE::AttributeDef(n) => out.push(SyntaxOutlineNode {
+                name: declaration_name_text(document, n.name).unwrap_or_default(),
+                kind: SyntaxOutlineKind::AttributeDef,
+                range,
+                selection_range: range,
+                children: vec![],
+                ..SyntaxOutlineNode::bare(range)
+            }),
             PUBE::AttributeUsage(n) => out.push(SyntaxOutlineNode {
                 name: declaration_name_text(document, n.name).unwrap_or_default(),
                 kind: SyntaxOutlineKind::AttributeUsage,

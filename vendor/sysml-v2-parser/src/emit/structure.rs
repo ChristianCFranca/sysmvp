@@ -368,6 +368,7 @@ fn emit_part_def_body_element(
         PartDefBodyElement::InterfaceUsage(i) => emit_interface_usage(w, path, &i.value),
         PartDefBodyElement::Connect(c) => emit_connect(w, path, &c.value),
         PartDefBodyElement::ItemDef(i) => emit_item_def(w, path, &i.value),
+        PartDefBodyElement::IndividualDef(i) => emit_individual_def(w, path, &i.value),
         PartDefBodyElement::ItemUsage(i) => super::requirement::emit_item_usage(w, path, &i.value),
         PartDefBodyElement::ActionDef(a) => super::behavior::emit_action_def(w, path, &a.value),
         PartDefBodyElement::ActionUsage(a) => super::behavior::emit_action_usage(w, path, &a.value),
@@ -549,6 +550,9 @@ fn emit_part_usage_body_element(
         PartUsageBodyElement::InterfaceUsage(i) => emit_interface_usage(w, path, &i.value),
         PartUsageBodyElement::Connect(c) => emit_connect(w, path, &c.value),
         PartUsageBodyElement::ItemDef(i) => emit_item_def(w, path, &i.value),
+        PartUsageBodyElement::AttributeDef(a) => emit_attribute_def(w, path, &a.value),
+        PartUsageBodyElement::InterfaceDef(i) => emit_interface_def(w, path, &i.value),
+        PartUsageBodyElement::IndividualDef(i) => emit_individual_def(w, path, &i.value),
         PartUsageBodyElement::ItemUsage(i) => {
             super::requirement::emit_item_usage(w, path, &i.value)
         }
