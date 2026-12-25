@@ -26,6 +26,16 @@ use nom::Parser;
 fn connection_def_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<ConnectionDefBodyElement>> {
+    crate::parser::namespace_member::or_usage_member(
+        input,
+        own_connection_def_body_element,
+        ConnectionDefBodyElement::NamespaceMember,
+    )
+}
+
+fn own_connection_def_body_element(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Node<ConnectionDefBodyElement>> {
     if let Ok(member) = crate::parser::namespace_member::namespace_member(
         input,
         &[

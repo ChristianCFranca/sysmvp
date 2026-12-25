@@ -2543,6 +2543,9 @@ macro_rules! ast_traversal {
                 PackageBodyElement::PerformUsage(field_0) => {
                     visitor.visit_perform(field_0);
                 }
+                PackageBodyElement::Bind(field_0) => {
+                    visitor.visit_bind(field_0);
+                }
                 PackageBodyElement::BindingConnectorUsage(field_0) => {
                     visitor.visit_binding_connector_usage(field_0);
                 }
@@ -2876,6 +2879,7 @@ macro_rules! ast_traversal {
                 PartDefBodyElement::FirstStmt(field_0) => {
                     visitor.visit_first_stmt(field_0);
                 }
+                PartDefBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 PartDefBodyElement::Bind(field_0) => {
                     visitor.visit_bind(field_0);
                 }

@@ -343,6 +343,7 @@ pub(crate) fn root_element(input: Input<'_>) -> IResult<Input<'_>, Node<RootElem
         | PackageBodyElement::DefaultReferenceUsage(_)
         | PackageBodyElement::AssertConstraint(_)
         | PackageBodyElement::PerformUsage(_)
+        | PackageBodyElement::Bind(_)
         | PackageBodyElement::BindingConnectorUsage(_)
         | PackageBodyElement::Succession(_)
         | PackageBodyElement::ExhibitState(_)
@@ -1481,6 +1482,14 @@ fn try_package_body_structure<'a>(
         BindingConnectorAsUsage,
         binding_connector_usage,
         PackageBodyElement::BindingConnectorUsage
+    );
+    try_package_body_dispatch!(
+        input,
+        start,
+        starter,
+        BindingConnectorAsUsage,
+        crate::parser::part::bind_,
+        PackageBodyElement::Bind
     );
     // Package-level `SuccessionAsUsage` (BNF §8.2.2.13.3), e.g. `succession s1 : AB first a then
     // b;`, `first a then b;` -- reuses `first_stmt`, the identical shape already parsed inside

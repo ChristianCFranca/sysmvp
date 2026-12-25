@@ -1439,6 +1439,9 @@ fn collect_semantic_ranges_part_def_body_element(
 ) {
     use sysml_v2_parser::ast::PartDefBodyElement as PDBE;
     match &node.value {
+        PDBE::NamespaceMember(member) => {
+            collect_semantic_ranges_package_body_element(ctx, member.member(), out)
+        }
         PDBE::AttributeDef(n) => {
             push_usage_name_type_spans(
                 ctx.source,

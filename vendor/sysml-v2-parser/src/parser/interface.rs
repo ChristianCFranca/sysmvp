@@ -20,6 +20,16 @@ use nom::Parser;
 fn interface_def_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<InterfaceDefBodyElement>> {
+    crate::parser::namespace_member::or_interface_usage_member(
+        input,
+        own_interface_def_body_element,
+        InterfaceDefBodyElement::NamespaceMember,
+    )
+}
+
+fn own_interface_def_body_element(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Node<InterfaceDefBodyElement>> {
     if let Ok(member) = crate::parser::namespace_member::namespace_member(
         input,
         &[b"attribute", b"item", b"port"],

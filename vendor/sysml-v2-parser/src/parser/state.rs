@@ -642,6 +642,14 @@ fn state_structure_member(input: Input<'_>) -> IResult<Input<'_>, StateDefBodyEl
 }
 
 fn state_def_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<StateDefBodyElement>> {
+    crate::parser::namespace_member::or_usage_member(
+        input,
+        own_state_def_body_element,
+        StateDefBodyElement::NamespaceMember,
+    )
+}
+
+fn own_state_def_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<StateDefBodyElement>> {
     if let Ok(member) = crate::parser::namespace_member::namespace_member(
         input,
         &[b"package", b"library", b"standard"],
@@ -821,13 +829,14 @@ pub(crate) fn state_usage(input: Input<'_>) -> IResult<Input<'_>, Node<StateUsag
             nom::error::ErrorKind::Tag,
         )));
     }
-    let (input, n) = if (after_gap.fragment().starts_with(b":")
-        && !after_gap.fragment().starts_with(b":>")
-        && !after_gap.fragment().starts_with(b":>>"))
+    // `state :>> mode { ... }` and `state redefines mode;` are anonymous too: the clause is the
+    // `FeatureSpecializationPart` that follows the empty `Identification`.
+    let (input, n) = if after_gap.fragment().starts_with(b":")
+        || starts_with_keyword(after_gap.fragment(), b"redefines")
+        || starts_with_keyword(after_gap.fragment(), b"subsets")
         || after_gap.fragment().starts_with(b";")
         || after_gap.fragment().starts_with(b"{")
         || after_gap.fragment().starts_with(b"[")
-        || (short_name.is_some() && after_gap.fragment().starts_with(b":>"))
         || starts_with_keyword(after_gap.fragment(), b"parallel")
         || starts_with_keyword(after_gap.fragment(), b"defined")
     {

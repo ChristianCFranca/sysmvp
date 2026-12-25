@@ -2006,8 +2006,15 @@ fn emit_occurrence_exhibit(
     w.push_str("exhibit ");
     if let Some(reference) = usage.state_reference {
         w.push_qualified_reference(&format!("{path}/state"), reference)?;
-    } else if let Some(name) = usage.name {
-        w.push_declaration_name(&format!("{path}/name"), name)?;
+    } else {
+        w.push_str("state ");
+        emit_identification(
+            w,
+            &crate::ast::Identification {
+                short_name: usage.short_name,
+                name: usage.name,
+            },
+        )?;
     }
     if let Some(typing) = &usage.typing {
         emit_typing_clause(w, &typing.value)?;

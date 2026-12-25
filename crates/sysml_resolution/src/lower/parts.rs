@@ -105,6 +105,9 @@ impl SemanticModelBuilder {
         element: &Node<PartDefBodyElement>,
     ) -> Result<(), ConstructionError> {
         match &element.value {
+            PartDefBodyElement::NamespaceMember(member) => {
+                self.lower_package_element(document, Some(declaration), member.member())?;
+            }
             PartDefBodyElement::ExtendedDefinition(node) => {
                 self.lower_extended_definition(document, Some(declaration), node)?;
             }

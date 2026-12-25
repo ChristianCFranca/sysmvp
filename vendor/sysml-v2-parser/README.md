@@ -53,7 +53,7 @@ spelling and `target` for the referenced feature.
 Reference and cross subsettings are ordered lists of `SingleTargetSubsetting` nodes.
 Each authored `::>`, `references`, `=>`, or `crosses` clause contributes one target.
 
-Definition and usage bodies expose the imports, aliases and definitions they have no variant of their own for through `NamespaceMember`.
+Definition and usage bodies expose the imports, aliases, definitions and usages they have no variant of their own for through `NamespaceMember`.
 View bodies expose shared definition and usage members through `ViewDefinitionBodyMember`.
 Source successions expose the introduced occurrence usage and its optional source multiplicity.
 
