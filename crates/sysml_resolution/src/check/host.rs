@@ -53,6 +53,8 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use crate::check::conformance::Family;
 use crate::evaluation::{EvaluatedScalar, EvaluationState};
+use crate::index::types::ScopeBits;
+use source_identity::SourceRole;
 
 /// The note attached to the earlier member a duplicate name collides with.
 pub(crate) const RELATED_FIRST_DECLARATION: &str = "First declared here.";
@@ -1044,13 +1046,15 @@ impl<D> SemanticModel<D> {
         Ok(())
     }
 
-    /// Reports a flow whose `of` payload type is unrelated to the type of an item at its ends.
+    /// Reports a flow that would have to carry two unrelated item types at once: its `of` payload
+    /// type is unrelated to the type of an item at its ends, or the types of its two ends are
+    /// unrelated to each other.
     ///
     /// Modeling guidance, not a SysML constraint: the payload only subsets the source's output
     /// (`Transfers::sourceOutput`), and item definitions are not disjoint by default, so the OMG
     /// pilot accepts `flow of Water from tank.fuelOut.fuel to ...` when `fuel : Fuel`. A payload
     /// is reported when it neither specializes nor generalizes some settled type of the end.
-    /// Only item, attribute and parameter ends are compared: a port, a part or an event occurrence
+    /// Only the ends that hold the payload are compared: a port, a part or an event occurrence
     /// at an end names where the payload goes, not what it is.
     pub(crate) fn collect_flow_payloads(
         &self,
@@ -1064,9 +1068,9 @@ impl<D> SemanticModel<D> {
             ) {
                 continue;
             }
-            for (payload_reference_id, payload_reference) in
-                self.authored_references(id, &[ReferenceKind::FlowPayloadType])
-            {
+            let payloads = self.authored_references(id, &[ReferenceKind::FlowPayloadType]);
+            let mut payload_reported = false;
+            for (payload_reference_id, payload_reference) in payloads.iter().copied() {
                 let Some(payload) = self.settled_target(payload_reference_id) else {
                     continue;
                 };
@@ -1074,14 +1078,7 @@ impl<D> SemanticModel<D> {
                 for end in self
                     .settled_targets(id, &[ReferenceKind::FlowSource, ReferenceKind::FlowTarget])
                 {
-                    // An item or value end holds the payload. A message between parts or event
-                    // occurrences (`message m of Publish from a.sent to b.received;`) names who
-                    // sends and receives it, and their types say nothing about what it carries.
-                    let item_like = matches!(
-                        self.declaration_family(end),
-                        Some((Family::Item | Family::Attribute | Family::Enumeration, _))
-                    ) || self.kind_of(end) == Some(DeclarationKind::ParameterUsage);
-                    if !item_like {
+                    if !self.holds_flow_payload(end) {
                         continue;
                     }
                     let end_types = self.types.effective_types(end);
@@ -1091,19 +1088,9 @@ impl<D> SemanticModel<D> {
                     // Every type of the end constrains what it holds, so the payload must be
                     // comparable with each of them; the implicit library base types (`Item`)
                     // are comparable with any item payload and never decide this alone.
-                    let related = end_types.iter().all(|(end_type, _)| {
-                        let conforms = |specific: DeclarationId, general: DeclarationId| {
-                            !matches!(
-                                self.conformance(
-                                    specific,
-                                    general,
-                                    SpecializationScope::AnySpecialization,
-                                ),
-                                Conformance::DoesNotConform
-                            )
-                        };
-                        conforms(payload, *end_type) || conforms(*end_type, payload)
-                    });
+                    let related = end_types
+                        .iter()
+                        .all(|(end_type, _)| self.types_may_be_related(payload, *end_type));
                     if !related && !unrelated_ends.contains(&end) {
                         unrelated_ends.push(end);
                     }
@@ -1111,6 +1098,7 @@ impl<D> SemanticModel<D> {
                 let Some(first) = unrelated_ends.first().copied() else {
                     continue;
                 };
+                payload_reported = true;
                 let mut diagnostic = self.reference_message_diagnostic(
                     payload_reference,
                     DiagnosticCode::FlowItemTypeIncompatible,
@@ -1118,7 +1106,7 @@ impl<D> SemanticModel<D> {
                     format!(
                         "Flow payload '{}' is unrelated to the type of '{}' at this flow's end.",
                         self.display_name(payload),
-                        self.display_name(first)
+                        self.known_name(first)
                     ),
                     None,
                 )?;
@@ -1129,8 +1117,228 @@ impl<D> SemanticModel<D> {
                     .into_boxed_slice();
                 diagnostics.push(diagnostic);
             }
+            if !payload_reported {
+                self.collect_unrelated_flow_ends(id, &payloads, diagnostics)?;
+            }
         }
         Ok(())
+    }
+
+    /// Reports a streaming or succession flow whose source and target items have unrelated types.
+    ///
+    /// SysML 7.16.2: a flow receives its payload from the source's output feature and delivers it
+    /// to the target's input feature, so what `flow a.p.fuel to b.p.exhaust;` moves is a value of
+    /// both features. When neither end's type specializes the other's, nothing in the model says
+    /// such a value exists. The flow is legal, because definitions are not disjoint by default.
+    ///
+    /// Not compared: a `message`, whose ends are events rather than the features that hold the
+    /// payload; an end without an authored type; ends of which any two types are comparable; a
+    /// type whose own specializations did not all resolve; a flow whose `of` type specializes both
+    /// ends, which is how a model states that one thing is both; and ends that both redefine a
+    /// standard library feature, because there the library chose the types (the `output` and
+    /// `input` of `StateSpaceRepresentation::StateSpaceDynamics` are an `Output` and an `Input`).
+    fn collect_unrelated_flow_ends(
+        &self,
+        flow: DeclarationId,
+        payloads: &[(AuthoredReferenceId, &AuthoredReference)],
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        if self
+            .storage
+            .declaration_facts(flow)
+            .is_some_and(|facts| facts.is_message)
+        {
+            return Ok(());
+        }
+        let sources = self.authored_references(flow, &[ReferenceKind::FlowSource]);
+        let targets = self.authored_references(flow, &[ReferenceKind::FlowTarget]);
+        let ([(source_id, _)], [(target_id, target_reference)]) = (&sources[..], &targets[..])
+        else {
+            return Ok(());
+        };
+        let (Some(source), Some(target)) = (
+            self.settled_target(*source_id),
+            self.settled_target(*target_id),
+        ) else {
+            return Ok(());
+        };
+        if !self.holds_flow_payload(source) || !self.holds_flow_payload(target) {
+            return Ok(());
+        }
+        let (Some(source_types), Some(target_types)) = (
+            self.authored_feature_types(source),
+            self.authored_feature_types(target),
+        ) else {
+            return Ok(());
+        };
+        let comparable = source_types.iter().any(|source_type| {
+            target_types
+                .iter()
+                .any(|target_type| self.types_may_be_related(*source_type, *target_type))
+        });
+        if source_types.is_empty()
+            || target_types.is_empty()
+            || comparable
+            || (self.redefines_library_feature(source) && self.redefines_library_feature(target))
+        {
+            return Ok(());
+        }
+        let specializes_an_end = |payload: DeclarationId, end_types: &BTreeSet<DeclarationId>| {
+            end_types.iter().any(|end_type| {
+                self.conformance(payload, *end_type, SpecializationScope::AnySpecialization)
+                    != Conformance::DoesNotConform
+            })
+        };
+        let payload_is_both =
+            payloads
+                .iter()
+                .any(|(payload_id, _)| match self.settled_target(*payload_id) {
+                    Some(payload) => {
+                        specializes_an_end(payload, &source_types)
+                            && specializes_an_end(payload, &target_types)
+                    }
+                    None => true,
+                });
+        if payload_is_both {
+            return Ok(());
+        }
+        // The most specific types are enough to tell the reader what each end holds.
+        let names = |types: &BTreeSet<DeclarationId>| {
+            let mut names = types
+                .iter()
+                .filter(|general| {
+                    !types.iter().any(|specific| {
+                        specific != *general
+                            && self.conformance(
+                                *specific,
+                                **general,
+                                SpecializationScope::AnySpecialization,
+                            ) == Conformance::Conforms
+                    })
+                })
+                .map(|id| format!("'{}'", self.display_name(*id)))
+                .collect::<Vec<_>>();
+            names.sort_unstable();
+            names.join(", ")
+        };
+        let mut diagnostic = self.reference_message_diagnostic(
+            target_reference,
+            DiagnosticCode::FlowItemTypeIncompatible,
+            DiagnosticSeverity::Warning,
+            format!(
+                "This flow carries {} from '{}', but '{}' expects {}, and neither type specializes the other (modeling guidance: SysML allows it).",
+                names(&source_types),
+                self.known_name(source),
+                self.known_name(target),
+                names(&target_types)
+            ),
+            None,
+        )?;
+        diagnostic.related = Box::from([
+            self.related_declaration(source, RELATED_FLOW_END)?,
+            self.related_declaration(target, RELATED_FLOW_END)?,
+        ]);
+        diagnostics.push(diagnostic);
+        Ok(())
+    }
+
+    /// Whether a feature at a flow's end holds the payload, so that its type says what flows.
+    ///
+    /// An item, a value or a parameter does, and so does a part with a direction (`out part`). A
+    /// port, a part without one, or an event occurrence (`message m of Publish from a.sent to
+    /// b.received;`) names who sends and receives, and its type says nothing about what flows.
+    fn holds_flow_payload(&self, end: DeclarationId) -> bool {
+        matches!(
+            self.declaration_family(end),
+            Some((Family::Item | Family::Attribute | Family::Enumeration, _))
+        ) || self.kind_of(end) == Some(DeclarationKind::ParameterUsage)
+            || matches!(self.declaration_family(end), Some((Family::Part, _)))
+                && self
+                    .storage
+                    .declaration_facts(end)
+                    .is_some_and(|facts| facts.direction.is_some())
+    }
+
+    /// Whether either type may specialize the other: `false` only when both directions are
+    /// decided and neither holds.
+    fn types_may_be_related(&self, left: DeclarationId, right: DeclarationId) -> bool {
+        [(left, right), (right, left)]
+            .into_iter()
+            .any(|(specific, general)| {
+                self.conformance(specific, general, SpecializationScope::AnySpecialization)
+                    != Conformance::DoesNotConform
+            })
+    }
+
+    /// The types the author gave a feature, on the feature itself or on a feature it subsets,
+    /// references or redefines. Empty for a feature that states no type anywhere: the library
+    /// base type every item or attribute has is implied, not authored, and is left out.
+    ///
+    /// `None` when the answer is not settled, because one of those references or a specialization
+    /// of one of the types did not resolve.
+    fn authored_feature_types(&self, feature: DeclarationId) -> Option<BTreeSet<DeclarationId>> {
+        let mut types = BTreeSet::new();
+        let mut visited = BTreeSet::new();
+        let mut pending = vec![feature];
+        while let Some(current) = pending.pop() {
+            if !visited.insert(current) {
+                continue;
+            }
+            for (reference, _) in self.authored_references(current, &[ReferenceKind::FeatureTyping])
+            {
+                let definition = self.settled_target(reference)?;
+                if self.specialization_hierarchy_is_unsettled(definition) {
+                    return None;
+                }
+                types.insert(definition);
+            }
+            for (reference, _) in self.authored_references(
+                current,
+                &[
+                    ReferenceKind::Subsetting,
+                    ReferenceKind::References,
+                    ReferenceKind::Redefinition,
+                ],
+            ) {
+                pending.push(self.settled_target(reference)?);
+            }
+            pending.extend(self.redefined_features(current));
+        }
+        Some(types)
+    }
+
+    /// Whether a feature is, or redefines at any depth, one declared by the standard library.
+    fn redefines_library_feature(&self, feature: DeclarationId) -> bool {
+        let mut visited = BTreeSet::new();
+        let mut pending = vec![feature];
+        while let Some(current) = pending.pop() {
+            if !visited.insert(current) {
+                continue;
+            }
+            if self
+                .storage
+                .declaration(current)
+                .and_then(|declaration| self.storage.document(declaration.document))
+                .is_some_and(|document| document.role == SourceRole::StandardLibrary)
+            {
+                return true;
+            }
+            pending.extend(self.redefined_features(current));
+        }
+        false
+    }
+
+    /// The features one feature redefines directly, stated by the author or implied (a parameter
+    /// redefines the one at its position).
+    fn redefined_features(
+        &self,
+        feature: DeclarationId,
+    ) -> impl Iterator<Item = DeclarationId> + '_ {
+        self.types
+            .supertypes(feature)
+            .iter()
+            .filter(|(_, scopes)| scopes & ScopeBits::Redefinition.bit() != 0)
+            .map(|(general, _)| *general)
     }
 
     /// Reports interface ends that declare no port type.

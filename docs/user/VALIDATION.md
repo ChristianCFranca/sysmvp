@@ -101,6 +101,22 @@ Port compatibility checks apply when endpoints are ports:
 - `port_type_mismatch` compares port features and definitions. If two ports share a simple type name (for example `FillState`) but resolve to different `port def` elements in different packages, the message names the qualified definitions so you can align imports or reuse one port definition.
 - Conjugation and direction mismatches are reported separately when feature lists are unavailable.
 
+### Flows between unrelated items
+
+A flow transfers its payload; it does not change it. `flow_item_type_incompatible` marks a flow whose two ends hold items of unrelated types, or whose `of` type is unrelated to the item at one end:
+
+```text
+This flow carries 'Fuel' from 'fuelSupply', but 'fuelReturn' expects 'NotFuel', and neither type specializes the other (modeling guidance: SysML allows it).
+```
+
+There are three usual causes:
+
+- The flow ends at the wrong item. Name the one that belongs with the source.
+- The item changes on the way, as fuel becomes exhaust gas. Model an `action` that takes one and produces the other.
+- Both types mean the same thing. Declare it: `item def Coolant :> Water;`.
+
+It is a warning because SysML accepts the model: two definitions are not disjoint unless the model says so. Spec42 does not report an end without a type, a `message`, a flow between ports, ends where any two types are related, a flow whose `of` type specializes both ends, or ends that both redefine standard library features, whose types the library chose (`output` and `input` in `StateSpaceRepresentation`).
+
 ## Running in CI
 
 In CI, install the release archive and run `spec42 check` with `--format sarif` to upload SARIF to GitHub Code Scanning.

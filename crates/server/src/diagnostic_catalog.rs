@@ -941,8 +941,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "flow_item_type_incompatible",
         severity: "warning",
-        meaning: "Modeling guidance: a flow's payload type (`flow of T ...`) neither specializes nor generalizes the type of the item feature at one of its ends. SysML has no validation constraint for it, because item definitions are not disjoint by default, but the flow then carries something the port does not declare.",
-        typical_fix: "Use the end's item type or a specialization of it in `of`, or drop `of` and let the port declare the type.",
+        meaning: "Modeling guidance: a flow would have to carry two unrelated item types at once. Either its payload type (`flow of T ...`) neither specializes nor generalizes the type of the item feature at one of its ends, or the item types of its two ends are unrelated to each other (`flow tank.fuelSupply to engine.fuelReturn` with `Fuel` and `NotFuel`). SysML has no validation constraint for it, because item definitions are not disjoint by default, but a flow transfers its payload without changing it, so what leaves the source is what reaches the target. An end without a type, and ends of which any two types are related, are not reported.",
+        typical_fix: "Connect the items that belong together. If the item changes on the way, model an action that takes one and produces the other. If both names mean the same thing, declare it (`item def Coolant :> Water`). With `of`, use the end's item type or a specialization of it.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
