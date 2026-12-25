@@ -361,13 +361,6 @@ interface Anchor {
   length: number;
 }
 
-/** Whether `point` lies on the axis-parallel or straight segment from `a` to `b`. */
-function onSegment(point: Point, a: Point, b: Point): boolean {
-  const cross = (b.x - a.x) * (point.y - a.y) - (b.y - a.y) * (point.x - a.x);
-  const within = (v: number, p: number, q: number) => v >= Math.min(p, q) - 0.5 && v <= Math.max(p, q) + 0.5;
-  return Math.abs(cross) <= 0.5 * Math.hypot(b.x - a.x, b.y - a.y) && within(point.x, a.x, b.x) && within(point.y, a.y, b.y);
-}
-
 /** The point of the route nearest to `target`, kept off the segment's corners. */
 function nearestOnRoute(points: readonly Point[], target: Point, margin: number): Anchor {
   let best: (Anchor & { distance: number }) | undefined;
@@ -389,7 +382,7 @@ function nearestOnRoute(points: readonly Point[], target: Point, margin: number)
   return best ?? { point: points[0], along: { x: 1, y: 0 }, length: 0 };
 }
 
-function flowNodes(placed: PlacedLabel, flows: FlowNode[], route: readonly Point[], context: PaintContext): string {
+function flowNodes(placed: PlacedLabel, flows: FlowNode[], stretch: readonly [Point, Point], context: PaintContext): string {
   const tokens = context.tokens;
   const theme = context.theme;
   const arrow = tokens.arrow.filled;
@@ -399,19 +392,18 @@ function flowNodes(placed: PlacedLabel, flows: FlowNode[], route: readonly Point
   const box = placed.box;
   const parts: string[] = [];
   // The labels fill the box ELK reserved for the group, side by side, as plain text in the flow
-  // colour. Every triangle of the group sits on the one route segment nearest the group, so the
-  // triangles never land on another stretch of the line: under each label when the segment runs
-  // along the labels, or spread along the segment beside them when it runs across.
+  // colour. Every triangle of the group sits on the one stretch of the line the labels are beside:
+  // next to each label when the stretch runs along the labels, or spread along it when it runs
+  // across.
   const margin = arrow.length + tokens.radius.edgeCorner;
-  const groupAnchor = nearestOnRoute(route, { x: box.x + box.width / 2, y: box.y + box.height / 2 }, margin);
-  const segment = route.slice(0, -1).map((a, i) => [a, route[i + 1]] as const).find(([a, b]) => onSegment(groupAnchor.point, a, b));
+  const groupAnchor = nearestOnRoute(stretch, { x: box.x + box.width / 2, y: box.y + box.height / 2 }, margin);
   let x = box.x;
   const anchors = flows.map((flow) => {
     const width = context.measure.lineWidth(flow.line) + 2 * padX;
     const pill = { x, y: box.y, width, height: box.height };
     x += width + spacing;
     const centre = { x: pill.x + pill.width / 2, y: pill.y + pill.height / 2 };
-    return { flow, pill, anchor: segment ? nearestOnRoute(segment, centre, margin) : groupAnchor };
+    return { flow, pill, anchor: nearestOnRoute(stretch, centre, margin) };
   });
   // Beside a vertical segment the labels project to one point: stack the triangles along it, a
   // line of text apart, and set each label level with its own triangle.
@@ -525,6 +517,19 @@ function flowPainter(id: string): EdgePainter {
   };
 }
 
+/**
+ * ELK stacks the labels of an edge in one order on either side of the line, so above the line the
+ * flow labels come out farthest from their triangles. There the stack is turned over: the flow
+ * labels are always the ones next to the line, and the connection's own label comes after them.
+ */
+function flowsNextToLine(labels: readonly PlacedLabel[], [a, b]: readonly [Point, Point]): PlacedLabel[] {
+  const top = Math.min(...labels.map(({ box }) => box.y));
+  const bottom = Math.max(...labels.map(({ box }) => box.y + box.height));
+  const above = Math.abs(b.x - a.x) > Math.abs(b.y - a.y) && (top + bottom) / 2 < (a.y + b.y) / 2;
+  if (!above) return [...labels];
+  return labels.map((label) => ({ ...label, box: { ...label.box, y: top + bottom - label.box.y - label.box.height } }));
+}
+
 /** A connection or interface: one line, its declaration label and its flow nodes. */
 function connectionPainter(id: string): EdgePainter {
   return {
@@ -533,12 +538,15 @@ function connectionPainter(id: string): EdgePainter {
       if (placed.points.length < 2) return "";
       const theme = context.theme;
       const line = `<path ${attrs({ d: roundedPath(placed.points, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-linejoin": "round" })}/>`;
-      const plain = placed.labels.filter((label) => !isFlowGroup(label.label));
       const palette = { edgeLabel: theme.edge.label, edgeKeyword: theme.edge.keyword } as Palette;
-      const groups = placed.labels
+      const group = placed.labels.find((label) => isFlowGroup(label.label));
+      if (!group) return edgeGroup(placed, line + paintLabels(placed.labels, context, palette, theme.edge.labelFill));
+      const stretch = readingStretch(placed.points, group.box, placed.edge.turned === true);
+      const labels = flowsNextToLine(placed.labels, stretch);
+      const nodes = labels
         .filter((label) => isFlowGroup(label.label))
-        .map((label) => flowNodes(label, (label.label as FlowGroupLabel).flows, placed.points, context));
-      return edgeGroup(placed, line + paintLabels(plain, context, palette, theme.edge.labelFill) + groups.join(""));
+        .map((label) => flowNodes(label, (label.label as FlowGroupLabel).flows, stretch, context));
+      return edgeGroup(placed, line + paintLabels(labels.filter((label) => !isFlowGroup(label.label)), context, palette, theme.edge.labelFill) + nodes.join(""));
     },
   };
 }
