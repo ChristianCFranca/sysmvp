@@ -6,7 +6,7 @@ import { filteredKinds, gridFilters, groupByType, participants } from "../src/gr
 import { defaultSelection, isContradicted, markText, markFace, visibleMarks } from "../src/grid/export.ts";
 import { fixture, GOLDEN_DIR, measurer } from "./support.ts";
 
-const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table", "drone-verdicts", "kettle-overview", "kettle-exclusions", "kettle-conflicts", "kettle-conflicts-derivation", "kettle-conflicts-table", "kettle-concerns", "kettle-no-columns"];
+const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table", "drone-verdicts", "kettle-overview", "kettle-exclusions", "kettle-conflicts", "kettle-conflicts-derivation", "kettle-conflicts-table", "kettle-concerns", "kettle-no-columns", "kettle-frames", "kettle-frames-usages"];
 const grid = (name: string) => buildGrid(fixture(`grid/${name}`));
 const matrix = (name: string) => {
   const content = grid(name).content;
@@ -93,6 +93,33 @@ describe("a Grid View whose exposes name the same elements", () => {
     expect(content.layout === "matrix" && content.columns).toEqual([]);
     const text = frame.warnings.map((line) => line.map((part) => part.text).join(""));
     expect(text).toEqual(["The second expose gives no columns. Packages and relationships such as a dependency are never columns."]);
+  });
+});
+
+describe("the concerns a requirement frames (8.3.21.5)", () => {
+  it("points from the requirement to the definition of the concern it frames", () => {
+    const content = matrix("kettle-frames");
+    expect(labels(content.columns)).toEqual(["FastBoiling", "ChildSafety", "LowPrice"]);
+    expect(marksAt(content, "N-01 boilQuickly", "FastBoiling")).toEqual(["→frame"]);
+    // `frame burnt;` frames a concern usage; the view shows only its definition.
+    expect(marksAt(content, "N-02 safeToTouch", "ChildSafety")).toEqual(["→frame"]);
+    // Inherited from the requirement definition.
+    expect(marksAt(content, "N-03 safeForToddlers", "ChildSafety")).toEqual(["→frame"]);
+    expect(gridFilters(content).map((filter) => [filter.label, filter.count])).toEqual([["frame", 3]]);
+  });
+
+  it("leaves a concern that no requirement frames, and a frame of a new concern, without a mark", () => {
+    const content = matrix("kettle-frames");
+    const lines = gridToCsv(grid("kettle-frames")).slice(1).split("\r\n");
+    expect(lines[4]).toBe("N-04,cheap,,,,0");
+    expect(lines[5]).toBe(",Traces,1,2,0,3");
+    expect(marksAt(content, "N-04 cheap", "LowPrice")).toEqual([]);
+  });
+
+  it("points to the concern usage where the view shows it", () => {
+    const content = matrix("kettle-frames-usages");
+    expect(marksAt(content, "N-02 safeToTouch", "burnt")).toEqual(["→frame"]);
+    expect(marksAt(content, "N-01 boilQuickly", "burnt")).toEqual([]);
   });
 });
 

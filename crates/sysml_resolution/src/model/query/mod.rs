@@ -3,6 +3,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 pub(crate) mod ends;
+mod framed_concerns;
 mod import_plan;
 mod model_edit;
 pub use model_edit::{
@@ -2153,7 +2154,7 @@ impl<D> SemanticModel<D> {
 
     /// KerML `escapedName()`: the effective name, or the short name when there is none, quoted
     /// unless it is a basic name.
-    fn escaped_name(&self, declaration: DeclarationId) -> Option<String> {
+    pub(crate) fn escaped_name(&self, declaration: DeclarationId) -> Option<String> {
         let name = self
             .effective_name(declaration)
             .or_else(|| self.effective_short_name(declaration))?;

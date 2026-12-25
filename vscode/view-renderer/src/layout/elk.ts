@@ -46,6 +46,21 @@ export function defaultLayoutOptions(context: MeasureContext): LayoutOptions {
   };
 }
 
+/**
+ * Lays the graph out. ELK 0.12's network simplex placement throws ("NEdge must have a source and
+ * target NNode specified") on some graphs with an edge into a nested node, such as a relationship
+ * to an element inside a drawn package. Its other placement strategy handles them, so the drawing
+ * is a little less even there instead of missing.
+ */
+async function placed(graph: ElkNode): Promise<ElkNode> {
+  try {
+    return await new ELK().layout(graph);
+  } catch (error) {
+    if (!String(error).includes("NEdge must have a source and target")) throw error;
+    return new ELK().layout({ ...graph, layoutOptions: { ...graph.layoutOptions, "elk.layered.nodePlacement.strategy": "BRANDES_KOEPF" } });
+  }
+}
+
 function labelSize(line: TextLine, context: MeasureContext, below: readonly TextLine[] = []): { width: number; height: number } {
   const s = context.tokens.space;
   const lines = [line, ...below];
@@ -244,7 +259,7 @@ export async function layoutScene(scene: Scene, registry: Registry, context: Mea
     children: scene.nodes.map((node) => elkNode(node, registry, context, built)),
     edges,
   };
-  const result = await new ELK().layout(graph);
+  const result = await placed(graph);
 
   const place = (elk: ElkNode, node: SceneNode): PlacedNode => {
     const box = boxOf(elk);

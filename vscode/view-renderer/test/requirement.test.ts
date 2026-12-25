@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildScene, createDefaultRegistry, TOKENS } from "../src/index.ts";
+import { buildScene, createDefaultRegistry, renderView, TOKENS } from "../src/index.ts";
 import { documentationLines, wrapLine } from "../src/notations/requirement.ts";
 import { run, walkNodes, type SceneNode, type TextLine } from "../src/scene.ts";
 import { fixture, measurer } from "./support.ts";
@@ -48,6 +48,31 @@ describe("requirement notation (8.2.3.21)", () => {
     expect(concern.shape).toBe("requirement-definition");
     expect(concern.header.map(text)).toEqual(["«concern def»", "<C-1> WaitingTime"]);
     expect(compartments(concern).stakeholders).toEqual(["user : User"]);
+  });
+
+  it("draws `frame c;` as a solid arrow to the concern, in place of its compartment line", () => {
+    const { nodes, edges } = buildScene(fixture("requirement-frames"), createDefaultRegistry());
+    const frames = edges.filter((edge) => edge.style === "requirement-frame");
+    expect(frames.map((edge) => [edge.source, edge.target, edge.labels.map((label) => text(label.line)).join()])).toEqual([
+      [byName(nodes, "safeToTouch").id, byName(nodes, "burnt").id, "«frame»"],
+    ]);
+    expect(compartments(byName(nodes, "safeToTouch")).frames).toBeUndefined();
+    // The specification has no arrow to a concern definition: the framed concern is a member.
+    expect(compartments(byName(nodes, "boilQuickly")).frames).toEqual(["speed : FastBoiling"]);
+    expect(compartments(byName(nodes, "safeForToddlers")).frames).toEqual(["^safety : ChildSafety"]);
+  });
+
+  it("draws the arrow from requirements, viewpoints and their definitions, once per frame", () => {
+    const { nodes, edges } = buildScene(fixture("requirement-framers"), createDefaultRegistry());
+    const nameOf = (id: string) => [...walkNodes(nodes)].find((node) => node.id === id)?.header.flat().find((part) => part.role === "name")?.text;
+    const frames = edges.filter((edge) => edge.style === "requirement-frame").map((edge) => `${nameOf(edge.source)} → ${nameOf(edge.target)}`);
+    expect(frames.sort()).toEqual(["Parents → cold", "WarmNeed → cold", "parents → cold", "quietLid → sleepingHouse", "quietSwitch → sleepingHouse", "staysWarm → cold"]);
+  });
+
+  it("lays out an arrow into a package, where ELK's default placement throws", async () => {
+    const { svg } = await renderView(fixture("requirement-frame-into-package"), { registry: createDefaultRegistry(), measure: measurer, theme: "light" });
+    expect(svg).toContain("quietSwitch");
+    expect(svg).toContain("sleepingHouse");
   });
 
   it("keeps documentation and prefix metadata out of the member compartments", () => {

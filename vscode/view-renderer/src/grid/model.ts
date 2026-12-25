@@ -26,6 +26,7 @@ export type MarkToken =
   | "verify"
   | "derivation"
   | "refinement"
+  | "frame"
   | "allocate"
   | "dependency"
   | "structural";
@@ -50,6 +51,7 @@ const KNOWN: Record<string, Omit<MarkKind, "key" | "count">> = {
   verify: { label: "verify", short: "ver", token: "verify", traceability: true },
   derivation: { label: "#derivation", short: "der", token: "derivation", traceability: true },
   refinement: { label: "#refinement", short: "ref", token: "refinement", traceability: true },
+  frame: { label: "frame", short: "frame", token: "frame", traceability: true },
   allocate: { label: "allocate", short: "alloc", token: "allocate", traceability: true },
   dependency: { label: "dependency", short: "dep", token: "dependency", traceability: true },
   connection: { label: "connection", short: "conn", token: "dependency", traceability: true },

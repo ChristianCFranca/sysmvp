@@ -2206,6 +2206,7 @@ impl<D> SemanticModel<D> {
                         DiagnosticSeverity::Error,
                         diagnostics,
                     )?;
+                    self.collect_framed_concern_hides_definition(id, diagnostics)?;
                 }
                 // `include use case i references p;` declares the included use case inline; SysML
                 // 8.3.25.4 `validateIncludeUseCaseUsageReference` asks its reference subsetting to
@@ -2237,6 +2238,66 @@ impl<D> SemanticModel<D> {
             )?;
             self.collect_include_use_case_types(id, diagnostics)?;
         }
+        Ok(())
+    }
+
+    /// Modeling guidance: `frame concern C;` is a complete declaration (SysML 8.2.2.21
+    /// `FramedConcernUsage`), so it frames a new concern that happens to be named `C`, even next to
+    /// a `concern def C`. Only a frame that says nothing else about its concern is reported: a
+    /// type, a subsetting or a redefinition already ties it to one.
+    fn collect_framed_concern_hides_definition(
+        &self,
+        frame: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        const RELATIONS: &[ReferenceKind] = &[
+            ReferenceKind::FeatureTyping,
+            ReferenceKind::Subsetting,
+            ReferenceKind::Redefinition,
+            ReferenceKind::References,
+        ];
+        if !self.authored_references(frame, RELATIONS).is_empty() {
+            return Ok(());
+        }
+        let Some(name) = self.effective_name_id(frame) else {
+            return Ok(());
+        };
+        let owner = self
+            .storage
+            .declaration(frame)
+            .ok_or(ResolutionError::InvalidStorage)?
+            .owner;
+        let candidates = self.lexical_candidates_besides(Some(frame), owner, name)?;
+        let [definition] = candidates.as_slice() else {
+            return Ok(());
+        };
+        if self.kind_of(*definition) != Some(DeclarationKind::ConcernDefinition) {
+            return Ok(());
+        }
+        let Some(spelling) = self.escaped_name(*definition) else {
+            return Ok(());
+        };
+        // `frame concern brakingConcern : BrakingConcern;`, as the specification names it (7.21.3).
+        let mut letters = spelling.chars();
+        let usage = match letters.next() {
+            Some(first) if first.is_ascii_uppercase() => {
+                format!("{}{}", first.to_ascii_lowercase(), letters.as_str())
+            }
+            _ => "framed".to_owned(),
+        };
+        let mut diagnostic = self.declaration_message_diagnostic(
+            frame,
+            DiagnosticCode::FramedConcernHidesDefinition,
+            DiagnosticSeverity::Warning,
+            Some(format!(
+                "This frames a new concern named `{spelling}`, not the `concern def {spelling}`. To \
+                 frame the definition, write `frame concern {usage} : {spelling};` (modeling \
+                 guidance: SysML allows it)."
+            )),
+        )?;
+        diagnostic.related =
+            Box::from([self.related_declaration(*definition, "Concern def declared here.")?]);
+        diagnostics.push(diagnostic);
         Ok(())
     }
 

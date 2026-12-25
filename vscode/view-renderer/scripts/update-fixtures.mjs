@@ -40,6 +40,9 @@ const FIXTURES = [
   ["lighting-structure", "vscode/view-renderer/test/models/lighting", "Lighting::structure"],
   ["lighting-wiring", "vscode/view-renderer/test/models/lighting", "Lighting::wiring"],
   ["satisfy-verdicts", "vscode/view-renderer/test/models/verdicts", "DroneVerdicts::requirements"],
+  ["requirement-frames", "vscode/view-renderer/test/models/frames", "KettleFrames::frameArrows"],
+  ["requirement-framers", "vscode/view-renderer/test/models/frames", "KettleFrames::framers"],
+  ["requirement-frame-into-package", "vscode/view-renderer/test/models/frames", "KettleFrames::intoPackage"],
   // Grid Views are tables, not drawings: their fixtures live apart from the drawn ones.
   ["grid/kettle-needs", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::needsToRequirements"],
   ["grid/kettle-design", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementsToDesign"],
@@ -53,6 +56,8 @@ const FIXTURES = [
   ["grid/kettle-conflicts", "vscode/view-renderer/test/models/conflicts", "KettleConflicts::conflictMatrix"],
   ["grid/kettle-conflicts-derivation", "vscode/view-renderer/test/models/conflicts", "KettleConflicts::requirementMatrix"],
   ["grid/kettle-conflicts-table", "vscode/view-renderer/test/models/conflicts", "KettleConflicts::conflictTable"],
+  ["grid/kettle-frames", "vscode/view-renderer/test/models/frames", "KettleFrames::needsToConcerns"],
+  ["grid/kettle-frames-usages", "vscode/view-renderer/test/models/frames", "KettleFrames::needsToConcernUsages"],
   ["grid/kettle-table", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementTable"],
 ];
 

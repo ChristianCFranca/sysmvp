@@ -415,6 +415,16 @@ impl<D> SemanticModel<D> {
         scope: Option<DeclarationId>,
         name: NameId,
     ) -> Result<Vec<DeclarationId>, ResolutionError> {
+        self.lexical_candidates_besides(None, scope, name)
+    }
+
+    /// What `name` would name in `scope` if `excluded` were not declared there.
+    pub(crate) fn lexical_candidates_besides(
+        &self,
+        excluded: Option<DeclarationId>,
+        scope: Option<DeclarationId>,
+        name: NameId,
+    ) -> Result<Vec<DeclarationId>, ResolutionError> {
         let mut candidates = Vec::new();
         lookup_lexical_into(
             &self.storage.declarations,
@@ -430,7 +440,7 @@ impl<D> SemanticModel<D> {
             name,
             LookupTarget {
                 domain: DeclarationDomain::Any,
-                excluded: None,
+                excluded,
                 excludes_anonymous_performs: false,
                 first_scope: FirstScopePolicy::OwnedThenInherited,
             },

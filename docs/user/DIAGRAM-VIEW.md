@@ -113,7 +113,7 @@ A view's kind comes from the standard view definition that types it. The panel d
 
 | View kind | Shows |
 | --- | --- |
-| **General View** | Definitions, usages and the relationships between them, with compartments; packages as folders; use cases with actors and subjects; requirements with doc, subject, constraints, `satisfy` and `verify`. |
+| **General View** | Definitions, usages and the relationships between them, with compartments; packages as folders; use cases with actors and subjects; requirements with doc, subject, constraints, `satisfy`, `verify` and `frame`. |
 | **Interconnection View** | Parts, ports on the part boundary, connections, interfaces, flows with their items, and bindings. Flows that share their ends with a connection or interface are arrowheads on its line; a flow with no connection under it is a line of its own. |
 | **Action Flow View** | Actions, successions, control nodes, parameters and swimlanes. |
 | **State Transition View** | Nested and parallel states, with transitions labelled by their trigger, guard and effect. |
@@ -147,8 +147,8 @@ Both are grouped by element type, and a cell shows one block per relationship:
 - The small triangle points at the end the relationship points at: left for the row, up for the
   column.
 - `sat` is a `satisfy` and `not sat`, drawn as an outline, a `not satisfy`. The other blocks are
-  `ver` (`verify`), `der` (`#derivation`), `ref` (`#refinement`), `alloc` (`allocate`) and `dep`
-  (`dependency`).
+  `ver` (`verify`), `der` (`#derivation`), `ref` (`#refinement`), `frame`, `alloc` (`allocate`) and
+  `dep` (`dependency`).
 - A `dependency` or `connection` with a keyword of your own, such as `#conflict`, shows the first
   letters of the keyword (`conf`). A connection has no direction, so its block has no triangle. A
   connection without a keyword is not in the matrix.
@@ -209,6 +209,47 @@ view requirementsToParts : GridView {
     expose Design::*[@SysML::PartUsage];
 }
 ```
+
+### Which requirement frames which concern
+
+A `frame` relates a requirement to the concern it addresses. Put the requirements on the rows and the
+concerns on the columns: a yellow column is a concern that no requirement frames.
+
+```sysml
+package Needs {
+    concern def BrakingConcern;
+    requirement safeStop {
+        frame concern braking : BrakingConcern;
+    }
+}
+
+view needsToConcerns : GridView {
+    expose Needs::*[@SysML::RequirementUsage];
+    expose Needs::*[@SysML::ConcernDefinition];
+}
+```
+
+The columns can also be concern usages, framed as `frame safety;` or `frame concern c :> safety;`. When
+the view shows only the definitions, such a frame marks the definition of the usage. A requirement also
+has the frames it inherits from its definition.
+
+Give the framed concern a type. `frame concern BrakingConcern;` declares a new concern that has nothing
+to do with the definition, so its cell stays empty; SysMVP
+[warns about it](VALIDATION.md#frames-that-miss-their-concern-def).
+
+A General View draws an arrow labelled `«frame»` from the requirement to a concern usage that the view
+shows, when the requirement frames that usage itself:
+
+```sysml
+concern braking : BrakingConcern;
+requirement safeStop {
+    frame braking;
+}
+```
+
+The specification draws this arrow to a concern usage, not to a `concern def`. So
+`frame concern braking : BrakingConcern;`, which declares its own concern, stays a line in the `frames`
+compartment of the requirement.
 
 ## Requirement traceability matrices
 

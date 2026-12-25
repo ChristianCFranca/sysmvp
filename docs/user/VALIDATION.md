@@ -117,6 +117,16 @@ There are three usual causes:
 
 It is a warning because SysML accepts the model: two definitions are not disjoint unless the model says so. Spec42 does not report an end without a type, a `message`, a flow between ports, ends where any two types are related, a flow whose `of` type specializes both ends, or ends that both redefine standard library features, whose types the library chose (`output` and `input` in `StateSpaceRepresentation`).
 
+## Frames that miss their concern def
+
+`frame concern C;` is a complete declaration: it creates a concern named `C`, without a type, and frames that one. When a `concern def C` is visible there, `framed_concern_hides_definition` points it out:
+
+```text
+This frames a new concern named `BrakingConcern`, not the `concern def BrakingConcern`. To frame the definition, write `frame concern brakingConcern : BrakingConcern;` (modeling guidance: SysML allows it).
+```
+
+It is a warning because SysML accepts the model. If you do mean a separate concern, give it another name.
+
 ## Running in CI
 
 In CI, install the release archive and run `spec42 check` with `--format sarif` to upload SARIF to GitHub Code Scanning.

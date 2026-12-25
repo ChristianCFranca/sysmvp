@@ -1,0 +1,784 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     6,
+     20,
+     6,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     9,
+     20,
+     9,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     20,
+     12,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     22,
+     20,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     31,
+     20,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     29,
+     24,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     26,
+     25,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     34,
+     25,
+     45
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     29,
+     27,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     12,
+     28,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     18,
+     28,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     29,
+     30,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     47,
+     30,
+     57
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     29,
+     32,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     77,
+     9,
+     77,
+     24
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Concerns::ChildSafety"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Concerns::FastBoiling"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Concerns::LowPrice"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Concerns::burnt"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Needs::boilQuickly"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Needs::boilQuickly::speed"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Needs::cheap"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Needs::safeForToddlers"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Needs::safeToTouch"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Needs::safeToTouch::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::SafetyNeed"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::SafetyNeed::safety"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::needsToConcerns"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 9,
+    "ownerQualifiedName": "KettleFrames::Needs::safeToTouch",
+    "metaclass": "ConcernUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "frame",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "frame",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "frame",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "referenceSubsetting",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "typing",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "typing",
+    "ordinal": 4
+   }
+  ],
+  "selectedView": {
+   "reference": 12,
+   "kind": "grid-view",
+   "name": "needsToConcerns",
+   "source": 14
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "grid-view",
+   "exposedRoots": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "nodes": [
+    {
+     "reference": 11,
+     "presentationKey": "p:c194dc4e8cf4735dad67d213d018cd172dcd9a5c638cd75ce336950f89df29ff",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "safety",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "ChildSafety"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:6908cb179e95667909e7d89773e810a630f9da6eccfa725b5a33726bdecc359e",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "boilQuickly",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "N-01"
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:0c77be0191830c1aa5ea220cf1552cf10fd8724c28a3d5209eec530d6ff004b6",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "speed",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "FastBoiling"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:6c4ac58e6c5629ec495cdfaab6f3a17d8c8c9c9f1ede66b04cd347e69696e76e",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "safeToTouch",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "N-02"
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:ec28b8c5923ae102167ae0a99f8de88dd07e20017af8ad8c89f873e0dfd7a6fa",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:8e16e842d77839e5d1ac066ef996f52e8bd75d1764e953d78895db1422de9cb5",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "safeForToddlers",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 10,
+        "label": "SafetyNeed"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 11,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "N-03"
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:fdddb84f24ea65a16f8426e368cdb22871231629db9fe239f16d671ed62a9752",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "cheap",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 13,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "N-04"
+    },
+    {
+     "reference": 0,
+     "presentationKey": "p:374545d3c2f2710f6fe7dd77ab832c96417f6225bda899869acf38f94aa61cea",
+     "metaclass": "ConcernDefinition",
+     "notationRole": "definition",
+     "name": "ChildSafety",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "documentation": [
+      "A child who touches the kettle is not burnt."
+     ]
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:36ef0a54037167c5e7bcc701f48995d2775103796407a901563cd288c8c74fbc",
+     "metaclass": "ConcernDefinition",
+     "notationRole": "definition",
+     "name": "FastBoiling",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "documentation": [
+      "Water for one cup boils within two minutes."
+     ]
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:7206586cfa162ce8ae85bbe58d608556e73b0dad6c783e97ac3e9fd9a4bf7b91",
+     "metaclass": "ConcernDefinition",
+     "notationRole": "definition",
+     "name": "LowPrice",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "documentation": [
+      "The kettle costs less than 30 euros."
+     ]
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 22,
+     "source": 0,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 18,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 10
+     },
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 20,
+     "source": 4,
+     "kind": "referenceSubsetting",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 16,
+     "source": 2,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 8
+     },
+     "provenance": "authored",
+     "navigation": 7
+    }
+   ],
+   "edges": [
+    {
+     "reference": 17,
+     "source": 5,
+     "target": 7,
+     "origin": 0,
+     "kind": "frame",
+     "provenance": "implied",
+     "navigation": 3
+    },
+    {
+     "reference": 21,
+     "source": 0,
+     "target": 7,
+     "origin": 0,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 19,
+     "source": 3,
+     "target": 7,
+     "origin": 4,
+     "kind": "frame",
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 14,
+     "source": 1,
+     "target": 8,
+     "origin": 2,
+     "kind": "frame",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 15,
+     "source": 2,
+     "target": 8,
+     "origin": 2,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 7
+    }
+   ],
+   "metadata": {
+    "layout": "relationship-matrix",
+    "rows": [
+     1,
+     3,
+     5,
+     6
+    ],
+    "columns": [
+     8,
+     7,
+     9
+    ],
+    "cells": [
+     {
+      "row": 5,
+      "column": 7,
+      "edge": 0
+     },
+     {
+      "row": 3,
+      "column": 7,
+      "edge": 2
+     },
+     {
+      "row": 1,
+      "column": 8,
+      "edge": 3
+     }
+    ]
+   },
+   "scene": {
+    "kind": "grid"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "needsToConcerns",
+   "shortName": null,
+   "qualifiedName": "KettleFrames::needsToConcerns",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+    "range": [
+     77,
+     9,
+     77,
+     24
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GridView",
+    "shortName": "grv",
+    "qualifiedName": "StandardViewDefinitions::GridView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      102,
+      19,
+      102,
+      27
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Needs",
+      "shortName": null,
+      "qualifiedName": "KettleFrames::Needs",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+       "range": [
+        23,
+        12,
+        23,
+        17
+       ]
+      }
+     }
+    },
+    "wildcard": true,
+    "recursive": false,
+    "candidates": 4,
+    "selected": 4,
+    "exposed": 4,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Concerns",
+      "shortName": null,
+      "qualifiedName": "KettleFrames::Concerns",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+       "range": [
+        5,
+        12,
+        5,
+        20
+       ]
+      }
+     }
+    },
+    "wildcard": true,
+    "recursive": false,
+    "candidates": 4,
+    "selected": 3,
+    "exposed": 3,
+    "filters": [
+     {
+      "owner": {
+       "name": null,
+       "shortName": null,
+       "qualifiedName": "KettleFrames::needsToConcerns::",
+       "source": {
+        "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+        "range": [
+         79,
+         8,
+         79,
+         54
+        ]
+       }
+      },
+      "origin": "expose",
+      "predicate": {
+       "kind": "metadata",
+       "target": {
+        "status": "resolved",
+        "element": {
+         "name": "ConcernDefinition",
+         "shortName": null,
+         "qualifiedName": "SysML::Systems::ConcernDefinition",
+         "source": {
+          "uri": "file:///stdlib/2026-04/SysML.sysml",
+          "range": [
+           88,
+           15,
+           88,
+           32
+          ]
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 8,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 7
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

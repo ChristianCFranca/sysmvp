@@ -37,7 +37,7 @@ pub use derived::{
 pub use diagnostic::{DiagnosticCategory, DiagnosticOrigin, DiagnosticSeverity};
 pub use diagram::{
     DiagramCompartmentKind, DiagramCompartmentProvenance, DiagramRelationshipKind,
-    DiagramStateVertexKind, DiagramViewKind, CASE_ACTOR_EDGE, CASE_SUBJECT_EDGE,
+    DiagramStateVertexKind, DiagramViewKind, CASE_ACTOR_EDGE, CASE_SUBJECT_EDGE, FRAME_EDGE,
     INCLUDE_USE_CASE_EDGE,
 };
 pub use document::{DocumentId, DocumentToken};

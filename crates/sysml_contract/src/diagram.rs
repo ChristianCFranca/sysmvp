@@ -310,3 +310,5 @@ impl DiagramRelationshipKind {
 pub const CASE_ACTOR_EDGE: &str = "case-actor";
 pub const CASE_SUBJECT_EDGE: &str = "case-subject";
 pub const INCLUDE_USE_CASE_EDGE: &str = "include-use-case";
+/// From a requirement to a concern it frames (SysML 8.2.3.21 `frame-edge`, 8.3.21.5).
+pub const FRAME_EDGE: &str = "frame";

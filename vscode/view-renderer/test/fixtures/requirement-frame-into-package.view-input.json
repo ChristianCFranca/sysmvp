@@ -1,0 +1,568 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     45,
+     16,
+     45,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     46,
+     20,
+     46,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     47,
+     24,
+     47,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     48,
+     16,
+     48,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     48,
+     22,
+     48,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     65,
+     20,
+     65,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     66,
+     12,
+     66,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     66,
+     18,
+     66,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     73,
+     9,
+     73,
+     20
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Overview::Noise"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Overview::Noise::quietLid"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Overview::Noise::quietLid::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Overview::Noise::sleepingHouse"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Overview::quietSwitch"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::Overview::quietSwitch::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleFrames::intoPackage"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 3,
+    "ownerQualifiedName": "KettleFrames::Overview::Noise::quietLid",
+    "metaclass": "ConcernUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 6,
+    "ownerQualifiedName": "KettleFrames::Overview::quietSwitch",
+    "metaclass": "ConcernUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "frame",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "reference-subsetting",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "referenceSubsetting",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "frame",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "reference-subsetting",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "referenceSubsetting",
+    "ordinal": 7
+   }
+  ],
+  "selectedView": {
+   "reference": 6,
+   "kind": "general-view",
+   "name": "intoPackage",
+   "source": 8
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    2
+   ],
+   "nodes": [
+    {
+     "reference": 4,
+     "presentationKey": "p:18c016a43d637644b2ed40af5beb8e1f472f31f65da550c8023bc5fce185c203",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "quietSwitch",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 5,
+     "compartments": [
+      {
+       "kind": "frames",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:4778f87d53066ed59565b496cfaef140ca6a38f7b8fe2c99493e01560bb1b6b5",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 0,
+     "presentationKey": "p:450f8e5b341094f2f88899962021e3868f99a9208cad979374cb30d37f4a3e4c",
+     "metaclass": "Package",
+     "notationRole": "namespace",
+     "name": "Noise",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "requirements",
+       "provenance": "direct",
+       "members": [
+        5,
+        3
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:6392e33086de4c837977339ffa50b43a083b3cc928147ba027e78431bb13a636",
+     "metaclass": "RequirementUsage",
+     "notationRole": "usage",
+     "name": "quietLid",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "frames",
+       "provenance": "direct",
+       "members": [
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:5cdf3f367bd7da0af6239f1836522768b8596288f47222618ef33930d5cf0f56",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 3,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:976fa09b808a644a536fda8aa3c92345a42ddebc5b241e486894973548b6e61e",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "sleepingHouse",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 14,
+     "source": 4,
+     "kind": "referenceSubsetting",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 18,
+     "source": 1,
+     "kind": "referenceSubsetting",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 7
+    }
+   ],
+   "edges": [
+    {
+     "reference": 9,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 11,
+     "source": 3,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 12,
+     "source": 3,
+     "target": 5,
+     "origin": 4,
+     "kind": "frame",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 13,
+     "source": 4,
+     "target": 5,
+     "origin": 4,
+     "kind": "reference-subsetting",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 10,
+     "source": 2,
+     "target": 5,
+     "origin": 5,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 15,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 16,
+     "source": 0,
+     "target": 5,
+     "origin": 1,
+     "kind": "frame",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 17,
+     "source": 1,
+     "target": 5,
+     "origin": 1,
+     "kind": "reference-subsetting",
+     "provenance": "authored",
+     "navigation": 7
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     2
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "intoPackage",
+   "shortName": null,
+   "qualifiedName": "KettleFrames::intoPackage",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+    "range": [
+     73,
+     9,
+     73,
+     20
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "quietSwitch",
+      "shortName": null,
+      "qualifiedName": "KettleFrames::Overview::quietSwitch",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+       "range": [
+        65,
+        20,
+        65,
+        31
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Noise",
+      "shortName": null,
+      "qualifiedName": "KettleFrames::Overview::Noise",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+       "range": [
+        45,
+        16,
+        45,
+        21
+       ]
+      }
+     }
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 2,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 2
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}
