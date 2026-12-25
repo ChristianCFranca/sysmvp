@@ -309,7 +309,7 @@ fn collect_semantic_ranges_package_body_element(
             match &pd_node.body {
                 PortDefBody::Brace { elements, .. } => {
                     for n in elements {
-                        collect_semantic_ranges_port_def_body_element(n, out);
+                        collect_semantic_ranges_port_def_body_element(ctx, n, out);
                     }
                 }
                 PortDefBody::Semicolon { .. } => {}
@@ -329,7 +329,7 @@ fn collect_semantic_ranges_package_body_element(
             match &id_node.body {
                 InterfaceDefBody::Brace { elements, .. } => {
                     for n in elements {
-                        collect_semantic_ranges_interface_def_body_element(n, out);
+                        collect_semantic_ranges_interface_def_body_element(ctx, n, out);
                     }
                 }
                 InterfaceDefBody::Semicolon { .. } => {}
@@ -576,7 +576,7 @@ fn collect_semantic_ranges_package_body_element(
             );
             if let ConnectionDefBody::Brace { elements, .. } = &conn_node.body {
                 for element in elements {
-                    collect_semantic_ranges_connection_def_body_element(element, out);
+                    collect_semantic_ranges_connection_def_body_element(ctx, element, out);
                 }
             }
         }
@@ -935,6 +935,9 @@ fn collect_semantic_ranges_attribute_body_element(
     out: &mut Vec<(SyntaxRange, SyntaxRole)>,
 ) {
     match &node.value {
+        AttributeBodyElement::NamespaceMember(member) => {
+            collect_semantic_ranges_package_body_element(ctx, member.member(), out)
+        }
         AttributeBodyElement::AttributeDef(attribute) => {
             push_usage_name_type_spans(
                 ctx.source,
@@ -1244,6 +1247,9 @@ fn collect_semantic_ranges_state_def_body_element(
 ) {
     use StateDefBodyElement as SDBE;
     match &node.value {
+        SDBE::NamespaceMember(member) => {
+            collect_semantic_ranges_package_body_element(ctx, member.member(), out)
+        }
         SDBE::ExtendedDefinition(node) => collect_extended_definition(ctx, node, out),
         SDBE::Package(package) => {
             collect_semantic_ranges_nested_package(ctx, &package.identification, &package.body, out)
@@ -1269,7 +1275,7 @@ fn collect_semantic_ranges_state_def_body_element(
         SDBE::Transition(transition) => collect_semantic_ranges_transition(transition, out),
         SDBE::Then(then_stmt) => collect_semantic_ranges_then_stmt(ctx, &then_stmt.value, out),
         SDBE::Ref(ref_decl) => collect_semantic_ranges_ref_decl(ref_decl, out),
-        SDBE::PortUsage(port) => collect_semantic_ranges_port_usage(port, out),
+        SDBE::PortUsage(port) => collect_semantic_ranges_port_usage(ctx, port, out),
         SDBE::MetadataKeywordUsage(mk_node) => {
             collect_semantic_ranges_metadata_keyword_usage(ctx, mk_node, out);
         }
@@ -1312,6 +1318,9 @@ fn collect_semantic_ranges_occurrence_body_element(
 ) {
     use OccurrenceBodyElement as OBE;
     match &node.value {
+        OBE::NamespaceMember(member) => {
+            collect_semantic_ranges_package_body_element(ctx, member.member(), out)
+        }
         OBE::ExtendedDefinition(node) => collect_extended_definition(ctx, node, out),
         OBE::Package(package) => {
             collect_semantic_ranges_nested_package(ctx, &package.identification, &package.body, out)
@@ -1320,7 +1329,7 @@ fn collect_semantic_ranges_occurrence_body_element(
             collect_semantic_ranges_nested_package(ctx, &package.identification, &package.body, out)
         }
         OBE::ExtendedUsage(node) => collect_extended_usage(ctx, node, out),
-        OBE::PortUsage(node) => collect_semantic_ranges_port_usage(node, out),
+        OBE::PortUsage(node) => collect_semantic_ranges_port_usage(ctx, node, out),
         OBE::DefaultReferenceUsage(node) => {
             if let Some(name) = node.value.name {
                 out.push((span_to_source_range(name.span()), SyntaxRole::Property));
@@ -1400,11 +1409,15 @@ fn collect_semantic_ranges_occurrence_body_element(
 }
 
 fn collect_semantic_ranges_connection_def_body_element(
+    ctx: &RangeCtx<'_>,
     node: &sysml_v2_parser::Node<ConnectionDefBodyElement>,
     out: &mut Vec<(SyntaxRange, SyntaxRole)>,
 ) {
     use ConnectionDefBodyElement as CDBE;
     match &node.value {
+        CDBE::NamespaceMember(member) => {
+            collect_semantic_ranges_package_body_element(ctx, member.member(), out)
+        }
         CDBE::EndDecl(end_decl) => {
             if let EndIdentity::Declaration(label) = &end_decl.value.identity {
                 out.push((span_to_source_range(label.span()), SyntaxRole::Property));
@@ -1446,7 +1459,7 @@ fn collect_semantic_ranges_part_def_body_element(
                 out,
             );
         }
-        PDBE::PortUsage(n) => collect_semantic_ranges_port_usage(n, out),
+        PDBE::PortUsage(n) => collect_semantic_ranges_port_usage(ctx, n, out),
         PDBE::PartUsage(pu_node) => {
             if let Some(name) = pu_node.value.name {
                 out.push((span_to_source_range(name.span()), SyntaxRole::Property));
@@ -1518,7 +1531,7 @@ fn collect_semantic_ranges_part_def_body_element(
             out.push((span_to_source_range(&id_node.span), SyntaxRole::Interface));
             if let InterfaceDefBody::Brace { elements, .. } = &id_node.body {
                 for element in elements {
-                    collect_semantic_ranges_interface_def_body_element(element, out);
+                    collect_semantic_ranges_interface_def_body_element(ctx, element, out);
                 }
             }
         }
@@ -1529,7 +1542,7 @@ fn collect_semantic_ranges_part_def_body_element(
             ));
             if let ConnectionDefBody::Brace { elements, .. } = &connection_usage.value.body {
                 for element in elements {
-                    collect_semantic_ranges_connection_def_body_element(element, out);
+                    collect_semantic_ranges_connection_def_body_element(ctx, element, out);
                 }
             }
         }
@@ -1610,6 +1623,9 @@ fn collect_semantic_ranges_part_usage_body_element(
 ) {
     use sysml_v2_parser::ast::PartUsageBodyElement as PUBE;
     match &node.value {
+        PUBE::NamespaceMember(member) => {
+            collect_semantic_ranges_package_body_element(ctx, member.member(), out)
+        }
         PUBE::AttributeDef(n) => {
             push_usage_name_type_spans(
                 ctx.source,
@@ -1643,7 +1659,7 @@ fn collect_semantic_ranges_part_usage_body_element(
                 }
             }
         }
-        PUBE::PortUsage(n) => collect_semantic_ranges_port_usage(n, out),
+        PUBE::PortUsage(n) => collect_semantic_ranges_port_usage(ctx, n, out),
         PUBE::Ref(n) => {
             if let Some(name) = n.value.name {
                 out.push((span_to_source_range(name.span()), SyntaxRole::Property));
@@ -1663,6 +1679,7 @@ fn collect_semantic_ranges_part_usage_body_element(
 }
 
 fn collect_semantic_ranges_port_usage(
+    ctx: &RangeCtx<'_>,
     n: &sysml_v2_parser::Node<sysml_v2_parser::ast::PortUsage>,
     out: &mut Vec<(SyntaxRange, SyntaxRole)>,
 ) {
@@ -1674,18 +1691,22 @@ fn collect_semantic_ranges_port_usage(
     }
     if let PortBody::Brace { elements, .. } = &n.body {
         for child in elements {
-            collect_semantic_ranges_port_body_element(child, out);
+            collect_semantic_ranges_port_body_element(ctx, child, out);
         }
     }
 }
 
 fn collect_semantic_ranges_port_body_element(
+    ctx: &RangeCtx<'_>,
     node: &sysml_v2_parser::Node<PortBodyElement>,
     out: &mut Vec<(SyntaxRange, SyntaxRole)>,
 ) {
     use PortBodyElement as PBE;
     match &node.value {
-        PBE::PortUsage(n) => collect_semantic_ranges_port_usage(n, out),
+        PBE::NamespaceMember(member) => {
+            collect_semantic_ranges_package_body_element(ctx, member.member(), out)
+        }
+        PBE::PortUsage(n) => collect_semantic_ranges_port_usage(ctx, n, out),
         PBE::InOutDecl(w) => {
             out.push((span_to_source_range(&w.span), SyntaxRole::Property));
         }
@@ -1695,12 +1716,16 @@ fn collect_semantic_ranges_port_body_element(
 }
 
 fn collect_semantic_ranges_port_def_body_element(
+    ctx: &RangeCtx<'_>,
     node: &sysml_v2_parser::Node<PortDefBodyElement>,
     out: &mut Vec<(SyntaxRange, SyntaxRole)>,
 ) {
     use sysml_v2_parser::ast::PortDefBodyElement as PDBE;
     match &node.value {
-        PDBE::PortUsage(n) => collect_semantic_ranges_port_usage(n, out),
+        PDBE::NamespaceMember(member) => {
+            collect_semantic_ranges_package_body_element(ctx, member.member(), out)
+        }
+        PDBE::PortUsage(n) => collect_semantic_ranges_port_usage(ctx, n, out),
         PDBE::InOutDecl(w) => {
             out.push((span_to_source_range(&w.span), SyntaxRole::Property));
         }
@@ -1709,11 +1734,15 @@ fn collect_semantic_ranges_port_def_body_element(
 }
 
 fn collect_semantic_ranges_interface_def_body_element(
+    ctx: &RangeCtx<'_>,
     node: &sysml_v2_parser::Node<InterfaceDefBodyElement>,
     out: &mut Vec<(SyntaxRange, SyntaxRole)>,
 ) {
     use sysml_v2_parser::ast::InterfaceDefBodyElement as IDBE;
     match &node.value {
+        IDBE::NamespaceMember(member) => {
+            collect_semantic_ranges_package_body_element(ctx, member.member(), out)
+        }
         IDBE::EndDecl(n) => {
             if let EndIdentity::Declaration(label) = &n.value.identity {
                 out.push((span_to_source_range(label.span()), SyntaxRole::Property));
@@ -1960,6 +1989,9 @@ fn collect_semantic_ranges_requirement_def_body_element(
 ) {
     use RequirementDefBodyElement as RDBE;
     match &node.value {
+        RDBE::NamespaceMember(member) => {
+            collect_semantic_ranges_package_body_element(ctx, member.member(), out)
+        }
         RDBE::ExtendedDefinition(node) => collect_extended_definition(ctx, node, out),
         RDBE::Package(package) => {
             collect_semantic_ranges_nested_package(ctx, &package.identification, &package.body, out)
@@ -2127,6 +2159,9 @@ fn collect_semantic_ranges_action_def_body_element(
 ) {
     use ActionDefBodyElement as ADBE;
     match &node.value {
+        ADBE::NamespaceMember(member) => {
+            collect_semantic_ranges_package_body_element(ctx, member.member(), out)
+        }
         ADBE::ExtendedDefinition(node) => collect_extended_definition(ctx, node, out),
         ADBE::Package(package) => {
             collect_semantic_ranges_nested_package(ctx, &package.identification, &package.body, out)
@@ -2273,6 +2308,9 @@ fn collect_semantic_ranges_action_usage_body_element(
 ) {
     use sysml_v2_parser::ast::ActionUsageBodyElement as AUBE;
     match &node.value {
+        AUBE::NamespaceMember(member) => {
+            collect_semantic_ranges_package_body_element(ctx, member.member(), out)
+        }
         AUBE::ExtendedDefinition(node) => collect_extended_definition(ctx, node, out),
         AUBE::Package(package) => {
             collect_semantic_ranges_nested_package(ctx, &package.identification, &package.body, out)

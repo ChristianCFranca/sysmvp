@@ -130,6 +130,9 @@ impl SemanticModelBuilder {
                         );
                         self.lower_calc_expression(document, declaration, family, expression)?;
                     }
+                    ReturnRefBodyElement::NamespaceMember(member) => {
+                        self.lower_package_element(document, Some(owner), member.member())?;
+                    }
                     ReturnRefBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
                     }
@@ -1148,6 +1151,9 @@ impl SemanticModelBuilder {
             RequirementDefBodyElement::DefaultReferenceUsage(node) => {
                 self.lower_default_reference_usage(document, Some(owner), unsupported, node)?
             }
+            RequirementDefBodyElement::NamespaceMember(member) => {
+                self.lower_package_element(document, Some(owner), member.member())?;
+            }
             RequirementDefBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
             }
@@ -1906,6 +1912,9 @@ impl SemanticModelBuilder {
                 }
                 UseCaseDefBodyElement::VariantUsage(node) => {
                     self.lower_variant_usage(document, owner, unsupported, node)?;
+                }
+                UseCaseDefBodyElement::NamespaceMember(member) => {
+                    self.lower_package_element(document, Some(owner), member.member())?;
                 }
                 UseCaseDefBodyElement::Error(error) => {
                     self.push_recovery(document, error.span);

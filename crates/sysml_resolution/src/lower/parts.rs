@@ -527,6 +527,9 @@ impl SemanticModelBuilder {
             PartUsageBodyElement::LibraryPackage(node) => {
                 self.lower_library_package(document, Some(owner), node)?
             }
+            PartUsageBodyElement::NamespaceMember(member) => {
+                self.lower_package_element(document, Some(owner), member.member())?;
+            }
             PartUsageBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
             }
@@ -1190,6 +1193,9 @@ impl SemanticModelBuilder {
             }
             AttributeBodyElement::ExtendedUsage(node) => {
                 self.lower_extended_usage(document, Some(owner), node)?;
+            }
+            AttributeBodyElement::NamespaceMember(member) => {
+                self.lower_package_element(document, Some(owner), member.member())?;
             }
             AttributeBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
@@ -2065,6 +2071,9 @@ impl SemanticModelBuilder {
                 )?,
             OccurrenceBodyElement::PortUsage(node) => {
                 self.lower_port_usage(document, Some(owner), node)?
+            }
+            OccurrenceBodyElement::NamespaceMember(member) => {
+                self.lower_package_element(document, Some(owner), member.member())?;
             }
             OccurrenceBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);

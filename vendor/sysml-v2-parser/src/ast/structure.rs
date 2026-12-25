@@ -423,6 +423,9 @@ pub type AttributeBody = Body<AttributeBodyElement>;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum AttributeBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
     ExtendedUsage(Box<Node<crate::ast::ExtendedUsage>>),
 
@@ -812,6 +815,9 @@ impl PartialEq for MetadataKeywordUsage {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum PartUsageBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     Package(Box<Node<crate::ast::Package>>),
     LibraryPackage(Box<Node<crate::ast::LibraryPackage>>),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
@@ -1280,6 +1286,9 @@ pub type PortDefBody = Body<PortDefBodyElement>;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum PortDefBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
     ExtendedUsage(Box<Node<crate::ast::ExtendedUsage>>),
 
@@ -1399,6 +1408,9 @@ pub type PortBody = Body<PortBodyElement>;
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[allow(clippy::large_enum_variant)]
 pub enum PortBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
     ExtendedUsage(Box<Node<crate::ast::ExtendedUsage>>),
 
@@ -1477,6 +1489,9 @@ pub type InterfaceDefBody = Body<InterfaceDefBodyElement>;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum InterfaceDefBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
 
     /// The complete `AnnotatingElement` production; see [`crate::ast::AnnotatingMember`].
@@ -1821,6 +1836,9 @@ pub type ConnectionDefBody = Body<ConnectionDefBodyElement>;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ConnectionDefBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
     ExtendedUsage(Box<Node<crate::ast::ExtendedUsage>>),
 
@@ -2108,6 +2126,9 @@ pub struct AssertConstraintMember {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[allow(clippy::large_enum_variant)]
 pub enum OccurrenceBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     Package(Box<Node<crate::ast::Package>>),
     LibraryPackage(Box<Node<crate::ast::LibraryPackage>>),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
@@ -2423,6 +2444,9 @@ pub enum InterfaceUsage {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum InterfaceUsageBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
 
     /// A malformed member recovered within an interface usage body.

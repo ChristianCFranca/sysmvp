@@ -157,6 +157,9 @@ impl SemanticModelBuilder {
                 StateDefBodyElement::ExtendedUsage(node) => {
                     self.lower_extended_usage(document, Some(owner), node)?;
                 }
+                StateDefBodyElement::NamespaceMember(member) => {
+                    self.lower_package_element(document, Some(owner), member.member())?;
+                }
                 StateDefBodyElement::Error(error) => {
                     self.push_recovery(document, error.span);
                 }

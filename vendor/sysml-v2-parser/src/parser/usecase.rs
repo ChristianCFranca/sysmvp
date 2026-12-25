@@ -349,6 +349,13 @@ fn case_return_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<CaseRetur
 }
 
 fn return_ref_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnRefBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[],
+        ReturnRefBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok((next, member)) = crate::parser::metadata_annotation::extended_definition(input) {
         return Ok((
             next,
@@ -634,6 +641,13 @@ fn use_case_def_body_brace(input: Input<'_>) -> IResult<Input<'_>, UseCaseDefBod
 pub(crate) fn use_case_def_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<UseCaseDefBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[b"import", b"attribute"],
+        UseCaseDefBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok((next, member)) = crate::parser::metadata_annotation::extended_definition(input) {
         return Ok((
             next,

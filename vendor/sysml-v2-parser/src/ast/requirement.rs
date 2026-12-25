@@ -52,6 +52,9 @@ pub type RequirementDefBody = Body<RequirementDefBodyElement>;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RequirementDefBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     Package(Box<Node<crate::ast::Package>>),
     LibraryPackage(Box<Node<crate::ast::LibraryPackage>>),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
@@ -933,6 +936,9 @@ pub type ReturnRefBody = Body<ReturnRefBodyElement>;
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[allow(clippy::large_enum_variant)]
 pub enum ReturnRefBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
     ExtendedUsage(Box<Node<crate::ast::ExtendedUsage>>),
 
@@ -948,6 +954,9 @@ pub enum ReturnRefBodyElement {
 // Boxing it only in use cases would make the public AST depend on the containing body kind.
 #[allow(clippy::large_enum_variant)]
 pub enum UseCaseDefBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
     ExtendedUsage(Box<Node<crate::ast::ExtendedUsage>>),
 

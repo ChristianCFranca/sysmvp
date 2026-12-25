@@ -624,6 +624,13 @@ fn connect_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Connect>> {
 fn interface_usage_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<InterfaceUsageBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[],
+        InterfaceUsageBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok((next, member)) = crate::parser::metadata_annotation::extended_definition(input) {
         return Ok((
             next,
@@ -1570,6 +1577,38 @@ fn variant_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<VariantUsage
 }
 
 fn part_usage_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartUsageBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[
+            b"import",
+            b"alias",
+            b"package",
+            b"library",
+            b"standard",
+            b"attribute",
+            b"enum",
+            b"occurrence",
+            b"individual",
+            b"item",
+            b"flow",
+            b"interface",
+            b"allocation",
+            b"port",
+            b"calc",
+            b"state",
+            b"concern",
+            b"constraint",
+            b"requirement",
+            b"analysis",
+            b"connection",
+            b"view",
+            b"viewpoint",
+            b"rendering",
+        ],
+        PartUsageBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok(member) = crate::parser::package::definition_package_member(
         input,
         PartUsageBodyElement::Package,

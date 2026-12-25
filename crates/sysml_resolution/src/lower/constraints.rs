@@ -717,6 +717,9 @@ impl SemanticModelBuilder {
         if let ConstraintDefBody::Brace { elements, .. } = body {
             for element in elements {
                 match &element.value {
+                    ConstraintDefBodyElement::NamespaceMember(member) => {
+                        self.lower_package_element(document, Some(declaration), member.member())?;
+                    }
                     ConstraintDefBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
                         self.mark_result_expressions_incomplete(declaration)?;
@@ -1345,6 +1348,9 @@ impl SemanticModelBuilder {
         element: &Node<CalcDefBodyElement>,
     ) -> Result<(), ConstructionError> {
         match &element.value {
+            CalcDefBodyElement::NamespaceMember(member) => {
+                self.lower_package_element(document, Some(declaration), member.member())?;
+            }
             CalcDefBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
                 self.mark_result_expressions_incomplete(declaration)?;

@@ -26,6 +26,21 @@ use nom::Parser;
 fn connection_def_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<ConnectionDefBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[
+            b"attribute",
+            b"item",
+            b"port",
+            b"action",
+            b"state",
+            b"calc",
+            b"constraint",
+        ],
+        ConnectionDefBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok((next, member)) = crate::parser::metadata_annotation::extended_definition(input) {
         return Ok((
             next,

@@ -35,6 +35,13 @@ fn port_body(input: Input<'_>) -> IResult<Input<'_>, PortBody> {
 }
 
 fn port_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PortBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[],
+        PortBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok((next, member)) = crate::parser::metadata_annotation::extended_definition(input) {
         return Ok((
             next,
@@ -286,6 +293,13 @@ fn port_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<PortUsage>> {
 }
 
 fn port_def_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PortDefBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[b"alias", b"attribute", b"item"],
+        PortDefBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok((next, member)) = crate::parser::metadata_annotation::extended_definition(input) {
         return Ok((
             next,

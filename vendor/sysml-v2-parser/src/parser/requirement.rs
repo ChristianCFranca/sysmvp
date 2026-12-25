@@ -163,6 +163,22 @@ fn requirement_body_recovery_element(
 fn requirement_def_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<RequirementDefBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[
+            b"import",
+            b"package",
+            b"library",
+            b"standard",
+            b"dependency",
+            b"attribute",
+            b"requirement",
+            b"concern",
+        ],
+        RequirementDefBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok(member) = crate::parser::package::definition_package_member(
         input,
         RequirementDefBodyElement::Package,

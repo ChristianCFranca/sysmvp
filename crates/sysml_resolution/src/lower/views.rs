@@ -568,6 +568,9 @@ impl SemanticModelBuilder {
                     RenderingUsageBodyElement::ExtendedUsage(node) => {
                         self.lower_extended_usage(document, Some(declaration), node)?;
                     }
+                    RenderingUsageBodyElement::NamespaceMember(member) => {
+                        self.lower_package_element(document, Some(declaration), member.member())?;
+                    }
                     RenderingUsageBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
                     }
@@ -640,6 +643,9 @@ impl SemanticModelBuilder {
                 }
                 RenderingDefBodyElement::ExtendedUsage(node) => {
                     self.lower_extended_usage(document, Some(declaration), node)?;
+                }
+                RenderingDefBodyElement::NamespaceMember(member) => {
+                    self.lower_package_element(document, Some(declaration), member.member())?;
                 }
                 RenderingDefBodyElement::Error(error) => {
                     self.push_recovery(document, error.span);

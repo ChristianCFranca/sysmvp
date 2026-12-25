@@ -153,6 +153,7 @@ impl StateBodyPosition {
             | StateDefBodyElement::AssertConstraint(_) => Self::AfterBehavior,
             StateDefBodyElement::Do(_)
             | StateDefBodyElement::Exit(_)
+            | StateDefBodyElement::NamespaceMember(_)
             | StateDefBodyElement::Package(_)
             | StateDefBodyElement::LibraryPackage(_)
             | StateDefBodyElement::ExtendedDefinition(_)
@@ -191,6 +192,7 @@ impl StateBodyPosition {
                 matches!(self, Self::AfterBehavior | Self::Unknown)
             }
             StateDefBodyElement::Transition(_)
+            | StateDefBodyElement::NamespaceMember(_)
             | StateDefBodyElement::Package(_)
             | StateDefBodyElement::LibraryPackage(_)
             | StateDefBodyElement::ExtendedDefinition(_)
@@ -640,6 +642,13 @@ fn state_structure_member(input: Input<'_>) -> IResult<Input<'_>, StateDefBodyEl
 }
 
 fn state_def_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<StateDefBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[b"package", b"library", b"standard"],
+        StateDefBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok(member) = crate::parser::package::definition_package_member(
         input,
         StateDefBodyElement::Package,

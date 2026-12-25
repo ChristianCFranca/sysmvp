@@ -105,6 +105,76 @@ pub struct LibraryPackage {
     pub identification: QualifiedIdentification,
     pub body: PackageBody,
 }
+/// An `Import`, `AliasMember` or `DefinitionMember` owned by a definition or usage body.
+///
+/// Every such body admits the three, as a package does, so they are one wrapper over the package
+/// member rather than a variant per definition kind in each body. A body that has a variant of its
+/// own for a kind keeps using it; the wrapper holds the rest.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+#[cfg_attr(feature = "serde", serde(transparent))]
+pub struct NamespaceMember {
+    pub(crate) member: Box<Node<PackageBodyElement>>,
+}
+
+impl NamespaceMember {
+    pub fn member(&self) -> &Node<PackageBodyElement> {
+        &self.member
+    }
+
+    /// `None` for a package member outside the three productions, such as a usage.
+    pub(crate) fn from_package_member(member: Box<Node<PackageBodyElement>>) -> Option<Self> {
+        use PackageBodyElement::*;
+        // `concern def` is the `ConcernUsage` node with its definition flag set.
+        let is_concern_def =
+            matches!(&member.value, ConcernUsage(concern) if concern.value.is_definition);
+        (is_concern_def
+            || matches!(
+                member.value,
+                Import(_)
+                    | AliasDef(_)
+                    | Package(_)
+                    | LibraryPackage(_)
+                    | Dependency(_)
+                    | AttributeDef(_)
+                    | EnumDef(_)
+                    | OccurrenceDef(_)
+                    | IndividualDef(_)
+                    | ItemDef(_)
+                    | PartDef(_)
+                    | ConnectionDef(_)
+                    | FlowDef(_)
+                    | InterfaceDef(_)
+                    | AllocationDef(_)
+                    | PortDef(_)
+                    | ActionDef(_)
+                    | CalcDef(_)
+                    | StateDef(_)
+                    | ConstraintDef(_)
+                    | RequirementDef(_)
+                    | CaseDef(_)
+                    | AnalysisCaseDef(_)
+                    | VerificationCaseDef(_)
+                    | UseCaseDef(_)
+                    | ViewDef(_)
+                    | ViewpointDef(_)
+                    | RenderingDef(_)
+            ))
+        .then_some(Self { member })
+    }
+}
+
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for NamespaceMember {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let member =
+            <Box<Node<PackageBodyElement>> as serde::Deserialize>::deserialize(deserializer)?;
+        Self::from_package_member(member).ok_or_else(|| {
+            serde::de::Error::custom("member is not an import, an alias or a definition")
+        })
+    }
+}
+
 /// Top-level element inside a namespace or package body.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
