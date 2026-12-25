@@ -1,0 +1,1058 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     22,
+     25,
+     22,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     12,
+     23,
+     65
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     25,
+     25,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     26,
+     12,
+     26,
+     66
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     25,
+     28,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     29,
+     12,
+     29,
+     58
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     25,
+     31,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     12,
+     32,
+     57
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     25,
+     34,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     35,
+     12,
+     35,
+     49
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     8,
+     40,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     9,
+     40,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     38,
+     40,
+     54
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     21,
+     41,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     44,
+     41,
+     65
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     67,
+     41,
+     85
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     8,
+     44,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     9,
+     44,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     38,
+     44,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     20,
+     45,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     45,
+     45,
+     67
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     86,
+     9,
+     86,
+     20
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Concerns::childSafety"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Concerns::fastBoiling"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Concerns::longLife"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Concerns::lowPrice"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Concerns::quietMorning"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::ConflictLibrary::ConflictMetadata"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Conflicts::speedNoise"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Conflicts::speedNoise::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Conflicts::speedSafetyPrice"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Conflicts::speedSafetyPrice::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::conflictMap"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 3,
+    "ownerQualifiedName": "KettleConflicts::Concerns::childSafety",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 1,
+    "ownerQualifiedName": "KettleConflicts::Concerns::fastBoiling",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 9,
+    "ownerQualifiedName": "KettleConflicts::Concerns::longLife",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 5,
+    "ownerQualifiedName": "KettleConflicts::Concerns::lowPrice",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 7,
+    "ownerQualifiedName": "KettleConflicts::Concerns::quietMorning",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 16,
+    "ownerQualifiedName": "KettleConflicts::Conflicts::speedNoise",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 10,
+    "ownerQualifiedName": "KettleConflicts::Conflicts::speedSafetyPrice",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "connection",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "containment",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "containment",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 17
+   }
+  ],
+  "selectedView": {
+   "reference": 10,
+   "kind": "general-view",
+   "name": "conflictMap",
+   "source": 21
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    2,
+    4,
+    6,
+    8
+   ],
+   "nodes": [
+    {
+     "reference": 0,
+     "presentationKey": "p:6affe61f6f95692798f0a23fe14f7f16bf6192c049545ed41f48fa6d6ea03969",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "childSafety",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "CN-2",
+     "documentation": [
+      "A child who touches the kettle is not burnt."
+     ]
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:438e51c9b18c4703bd91ca0ff33452b065cca3a350a44f028ac9c77f3089b49f",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:a6f40b48616bcd948519a24770536955bc0b8127bbcf6e588c983bc531435e39",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "fastBoiling",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        3
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "CN-1",
+     "documentation": [
+      "Water for one cup boils within two minutes."
+     ]
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:13eca966cb5ff7f0794667bba24da21ccbe6349ea689d7794941e0574adb2200",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:bd22d23fdd4f631f2d4fd01d137242fd252bf8a2c4a2a48758b95fe0f90f64c4",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "quietMorning",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "CN-4",
+     "documentation": [
+      "The kettle does not wake the house."
+     ]
+    },
+    {
+     "reference": 15,
+     "presentationKey": "p:48c179b3cda0795f3289e088ca98b9cf8031dddcdd9c0816f7ebff80fd781ca5",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:a23d3f0e47e743c6765a72011935e11586d9ed592f536e273acfdce01c8aef08",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "longLife",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 8,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        7
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "CN-5",
+     "documentation": [
+      "The kettle lasts ten years."
+     ]
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:b0c26ca30a166932290313011e758311c4fd2c8a857badfa58c28b1d292622a8",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 6,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:acc470c8f254900131873558bfe693047fd04dee20dba2681eb5ec4863b999c9",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "lowPrice",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 4,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        9
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "CN-3",
+     "documentation": [
+      "The kettle costs less than 30 euros."
+     ]
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:2ecdccb09366db412671be35219abaafdfd251ede2140bec11d0fa0cf21134cc",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 8,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:b7c6dd052d6b6160da3e4cf53f7ca12cd5e1d95d2e942d7d8bbd4cfd33c75b1d",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": "speedNoise",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 18,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        11
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "C-02"
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:0799903e629220ca1300fab144166f15d03ef08021429b4201f19a69b2e7f546",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 10,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "conflict"
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:768cce00d12d5316f3f387f71d8edbc3a417437591eea337d09477b85566db3b",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": "speedSafetyPrice",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 12,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        13
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "C-01"
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:d361d2842ca1648e0bd1b6dea98b6761c6473b164d2fe08d5354b88744bec558",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 12,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "conflict"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 24,
+     "source": 10,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "node": 2
+     },
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 25,
+     "source": 10,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "node": 4
+     },
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 27,
+     "source": 11,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 5
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 31,
+     "source": 12,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "node": 2
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 32,
+     "source": 12,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "node": 0
+     },
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 33,
+     "source": 12,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "node": 8
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 35,
+     "source": 13,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 5
+     },
+     "provenance": "authored",
+     "navigation": 11
+    }
+   ],
+   "edges": [
+    {
+     "reference": 21,
+     "source": 6,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 22,
+     "source": 8,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 18,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 20,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 23,
+     "source": 4,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 19,
+     "source": 2,
+     "target": 4,
+     "origin": 10,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 26,
+     "source": 10,
+     "target": 11,
+     "origin": 11,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 28,
+     "source": 12,
+     "target": 2,
+     "origin": 12,
+     "kind": "connectorEnd",
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 29,
+     "source": 12,
+     "target": 0,
+     "origin": 12,
+     "kind": "connectorEnd",
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 30,
+     "source": 12,
+     "target": 8,
+     "origin": 12,
+     "kind": "connectorEnd",
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 34,
+     "source": 12,
+     "target": 13,
+     "origin": 13,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 10
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     2,
+     4,
+     6,
+     8
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "conflictMap",
+   "shortName": null,
+   "qualifiedName": "KettleConflicts::conflictMap",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
+    "range": [
+     86,
+     9,
+     86,
+     20
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Concerns",
+      "shortName": null,
+      "qualifiedName": "KettleConflicts::Concerns",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
+       "range": [
+        21,
+        12,
+        21,
+        20
+       ]
+      }
+     }
+    },
+    "wildcard": true,
+    "recursive": false,
+    "candidates": 5,
+    "selected": 5,
+    "exposed": 5,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 5,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 5
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

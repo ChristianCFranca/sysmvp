@@ -28,6 +28,8 @@ export interface PlacedNode {
   contentHeight: number;
   children: PlacedNode[];
   ports: PlacedPort[];
+  /** Where the lines written beside the shape go. */
+  labelBox?: Box;
 }
 
 export interface PlacedLabel {

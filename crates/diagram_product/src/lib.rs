@@ -761,6 +761,7 @@ impl NormalizedProduct {
                 Ok(match column {
                     Column::Identifier => Wire::Identifier,
                     Column::Name => Wire::Name,
+                    Column::Connects => Wire::Connects,
                     Column::Documentation => Wire::Documentation,
                     Column::View { view, name } => Wire::View {
                         reference: self.reference(view)?,

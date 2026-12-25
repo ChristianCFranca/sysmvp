@@ -1744,6 +1744,8 @@ pub struct DiagramElementTable {
 pub enum DiagramTableColumn {
     Identifier,
     Name,
+    /// The elements a connection joins, on a table that lists connections.
+    Connects,
     Documentation,
     View {
         view: DiagramSemanticReference,
@@ -1959,7 +1961,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0x492d5d59b92ff120,
+            SCHEMA_FINGERPRINT, 0xaa884356936a446e,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -1967,7 +1969,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0xce2db01adfb7d8d9,
+            COMPATIBILITY_TOKEN, 0xa09ee4028b8e04d6,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }

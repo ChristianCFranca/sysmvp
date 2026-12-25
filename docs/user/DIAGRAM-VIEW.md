@@ -117,7 +117,7 @@ A view's kind comes from the standard view definition that types it. The panel d
 | **Interconnection View** | Parts, ports on the part boundary, connections, interfaces, flows with their items, and bindings. Flows that share their ends with a connection or interface are arrowheads on its line; a flow with no connection under it is a line of its own. |
 | **Action Flow View** | Actions, successions, control nodes, parameters and swimlanes. |
 | **State Transition View** | Nested and parallel states, with transitions labelled by their trigger, guard and effect. |
-| **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. |
+| **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. With `render asElementTable;`, a table of each element's ID, name and `doc` text; connections also list what they connect. |
 
 Other standard view kinds (Sequence, Browser, Geometry) are not drawn yet.
 
@@ -149,6 +149,9 @@ Both are grouped by element type, and a cell shows one block per relationship:
 - `sat` is a `satisfy` and `not sat`, drawn as an outline, a `not satisfy`. The other blocks are
   `ver` (`verify`), `der` (`#derivation`), `ref` (`#refinement`), `alloc` (`allocate`) and `dep`
   (`dependency`).
+- A `dependency` or `connection` with a keyword of your own, such as `#conflict`, shows the first
+  letters of the keyword (`conf`). A connection has no direction, so its block has no triangle. A
+  connection without a keyword is not in the matrix.
 - A sign after `sat` or `not sat` says whether the model's values back that statement: `✓` when
   they do, `✗` on solid red when they contradict it, and `?` when they do not decide it. `not sat ✓`
   is therefore a correct statement about a requirement that is not met.
@@ -164,9 +167,12 @@ elements of one group relate to each other, such as conflicts between concerns:
 
 ```sysml
 metadata def <conflict> ConflictMarker {
-    :> annotatedElement : SysML::Dependency;
+    :> annotatedElement : SysML::ConnectionUsage;
 }
-#conflict dependency from Concerns::fastBoiling to Concerns::childSafety;
+#conflict connection <'C-01'> speedSafetyPrice
+    connect (Concerns::fastBoiling, Concerns::childSafety, Concerns::lowPrice) {
+    doc /* A hotter surface needs insulation, which costs money. */
+}
 
 view concernConflicts : GridView {
     expose Concerns::*;
@@ -175,7 +181,25 @@ view concernConflicts : GridView {
 ```
 
 Each relationship then appears twice, in the row of each of its ends, with the triangle at the same
-end both times. The filters and the total in the corner count it once.
+end both times. A connection between three elements or more fills the cell of every pair of them. The
+filters, the trace counts and the total in the corner count each relationship once.
+
+The same conflicts can be read in two other ways:
+
+```sysml
+view conflictMap : GeneralView {
+    expose Concerns::*;
+}
+view conflictList : GridView {
+    expose Conflicts::*;
+    render Views::asElementTable;
+}
+```
+
+The General View draws a connection as the specification does: a line between two elements, or a dot
+with a line to each of three or more. A connection with a keyword is drawn whenever the view shows the
+elements it connects, and its label says the keyword. The table lists one connection per row, with the
+elements it joins under **Connects** and its `doc` under **Text**.
 
 To choose the elements instead, filter the `expose` statements:
 

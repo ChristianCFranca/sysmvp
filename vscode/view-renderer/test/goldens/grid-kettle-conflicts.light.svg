@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="443" height="447" viewBox="0 0 443 447" data-theme="light" data-view-kind="grid-view">
+
+<rect class="vr-canvas" width="443" height="447" fill="#EEEEF1"/>
+<g class="vr-frame"><rect x="8" y="8" width="427" height="431" rx="6" fill="none" stroke="#C9C8D6" stroke-width="1"/><path d="M14,8 H207.73 V26 L199.73,34 H8 V14 Q8,8 14,8 Z" fill="#E3E3EA" stroke="#C9C8D6" stroke-width="1"/><text x="20" y="24.45" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F">«view» </tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#040316">conflictMatrix</tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F"> : GridView</tspan></text><text x="20" y="51.29" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Concerns::*;</tspan></text><text x="20" y="67.56" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Concerns::*;</tspan></text></g>
+<rect x="28" y="108.55" width="386.84" height="309.92" fill="#FFFFFF" stroke="#B5B4C6"/>
+<rect x="28" y="108.55" width="386.84" height="141.92" fill="#E6E6EE"/>
+<rect x="28" y="390.47" width="386.84" height="28" fill="#E6E6EE"/>
+<rect x="326.84" y="130.55" width="44" height="119.92" fill="#FEF3C7"/>
+<rect x="28" y="362.47" width="122.84" height="28" fill="#FEF3C7"/>
+<line x1="150.84" y1="130.55" x2="150.84" y2="418.47" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="194.84" y1="130.55" x2="194.84" y2="418.47" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="238.84" y1="130.55" x2="238.84" y2="418.47" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="282.84" y1="130.55" x2="282.84" y2="418.47" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="326.84" y1="130.55" x2="326.84" y2="418.47" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="150.84" y1="130.55" x2="414.84" y2="130.55" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="150.84" y1="108.55" x2="150.84" y2="418.47" stroke="#B5B4C6" stroke-width="2"/>
+<line x1="370.84" y1="108.55" x2="370.84" y2="418.47" stroke="#B5B4C6" stroke-width="1"/>
+<line x1="28" y1="250.47" x2="414.84" y2="250.47" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="278.47" x2="414.84" y2="278.47" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="306.47" x2="414.84" y2="306.47" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="334.47" x2="414.84" y2="334.47" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="362.47" x2="414.84" y2="362.47" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="390.47" x2="414.84" y2="390.47" stroke="#B5B4C6" stroke-width="1"/>
+<line x1="28" y1="250.47" x2="414.84" y2="250.47" stroke="#B5B4C6" stroke-width="1"/>
+<g transform="rotate(-90 176.86 242.47)"><text x="176.86" y="242.47" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">CN-1 </text><text x="209.86" y="242.47" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">fastBoiling</text></g>
+<g transform="rotate(-90 220.86 242.47)"><text x="220.86" y="242.47" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">CN-2 </text><text x="253.86" y="242.47" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">childSafety</text></g>
+<g transform="rotate(-90 264.86 242.47)"><text x="264.86" y="242.47" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">CN-3 </text><text x="297.86" y="242.47" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">lowPrice</text></g>
+<g transform="rotate(-90 308.86 242.47)"><text x="308.86" y="242.47" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">CN-4 </text><text x="341.86" y="242.47" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">quietMorning</text></g>
+<g transform="rotate(-90 352.86 242.47)"><text x="352.86" y="242.47" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#92400E" xml:space="preserve">CN-5 </text><text x="385.86" y="242.47" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#92400E" xml:space="preserve">longLife</text></g>
+<text x="260.84" y="123" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" text-anchor="middle" xml:space="preserve">concern</text>
+<text x="396.84" y="242.47" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" transform="rotate(-90 396.84 242.47)" xml:space="preserve">Traces</text>
+<text x="38" y="267.77" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">CN-1</text>
+<text x="72.4" y="267.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">fastBoiling</text>
+<rect x="196.84" y="252.47" width="40" height="24" fill="#475569" fill-opacity="0.17"/>
+<text x="205.76" y="267.77" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<rect x="240.84" y="252.47" width="40" height="24" fill="#475569" fill-opacity="0.17"/>
+<text x="249.76" y="267.77" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<rect x="284.84" y="252.47" width="40" height="24" fill="#475569" fill-opacity="0.17"/>
+<text x="293.76" y="267.77" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<text x="392.84" y="267.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">2</text>
+<text x="38" y="295.77" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">CN-2</text>
+<text x="72.4" y="295.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">childSafety</text>
+<rect x="152.84" y="280.47" width="40" height="24" fill="#475569" fill-opacity="0.17"/>
+<text x="161.76" y="295.77" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<rect x="240.84" y="280.47" width="40" height="24" fill="#475569" fill-opacity="0.17"/>
+<text x="249.76" y="295.77" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<text x="392.84" y="295.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="38" y="323.77" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">CN-3</text>
+<text x="72.4" y="323.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">lowPrice</text>
+<rect x="152.84" y="308.47" width="40" height="24" fill="#475569" fill-opacity="0.17"/>
+<text x="161.76" y="323.77" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<rect x="196.84" y="308.47" width="40" height="24" fill="#475569" fill-opacity="0.17"/>
+<text x="205.76" y="323.77" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<text x="392.84" y="323.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="38" y="351.77" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">CN-4</text>
+<text x="72.4" y="351.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">quietMorning</text>
+<rect x="152.84" y="336.47" width="40" height="24" fill="#475569" fill-opacity="0.17"/>
+<text x="161.76" y="351.77" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<text x="392.84" y="351.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="38" y="379.77" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#92400E" xml:space="preserve">CN-5</text>
+<text x="72.4" y="379.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" xml:space="preserve">longLife</text>
+<text x="392.84" y="379.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" text-anchor="middle" xml:space="preserve">0</text>
+<text x="38" y="407.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" xml:space="preserve">Traces</text>
+<text x="172.84" y="407.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">2</text>
+<text x="216.84" y="407.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="260.84" y="407.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="304.84" y="407.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="348.84" y="407.92" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" text-anchor="middle" xml:space="preserve">0</text>
+</svg>

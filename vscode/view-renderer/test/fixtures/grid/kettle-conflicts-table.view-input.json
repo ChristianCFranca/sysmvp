@@ -1,0 +1,708 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/Views.sysml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     40,
+     8,
+     40,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     9,
+     40,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     38,
+     40,
+     54
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     21,
+     41,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     44,
+     41,
+     65
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     67,
+     41,
+     85
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     8,
+     44,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     9,
+     44,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     38,
+     44,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     20,
+     45,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     45,
+     45,
+     67
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     49,
+     19,
+     49,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     49,
+     33,
+     49,
+     51
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     49,
+     55,
+     49,
+     73
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     79,
+     9,
+     79,
+     22
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Concerns::childSafety"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Concerns::fastBoiling"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Concerns::longLife"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Concerns::lowPrice"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Concerns::quietMorning"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::ConflictLibrary::ConflictMetadata"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Conflicts::plain"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Conflicts::speedNoise"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Conflicts::speedNoise::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Conflicts::speedSafetyPrice"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::Conflicts::speedSafetyPrice::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConflicts::conflictTable"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "Views::asElementTable"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 6,
+    "ownerQualifiedName": "KettleConflicts::Conflicts::speedNoise",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 0,
+    "ownerQualifiedName": "KettleConflicts::Conflicts::speedSafetyPrice",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "containment",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 16
+   }
+  ],
+  "selectedView": {
+   "reference": 11,
+   "kind": "grid-view",
+   "name": "conflictTable",
+   "source": 14
+  },
+  "rendering": {
+   "status": "supported",
+   "target": 12,
+   "kind": "element-table"
+  },
+  "elementTable": {
+   "columns": [
+    {
+     "kind": "identifier"
+    },
+    {
+     "kind": "name"
+    },
+    {
+     "kind": "connects"
+    },
+    {
+     "kind": "documentation"
+    }
+   ],
+   "rows": [
+    {
+     "reference": 9,
+     "source": 2,
+     "cells": [
+      "C-01",
+      "speedSafetyPrice",
+      "fastBoiling, childSafety, lowPrice",
+      "A hotter surface needs insulation, which costs money."
+     ]
+    },
+    {
+     "reference": 7,
+     "source": 8,
+     "cells": [
+      "C-02",
+      "speedNoise",
+      "fastBoiling, quietMorning",
+      "Fast boiling is loud."
+     ]
+    },
+    {
+     "reference": 6,
+     "source": 11,
+     "cells": [
+      null,
+      "plain",
+      "longLife, lowPrice",
+      null
+     ]
+    }
+   ]
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "grid-view",
+   "exposedRoots": [
+    0,
+    2,
+    4
+   ],
+   "nodes": [
+    {
+     "reference": 7,
+     "presentationKey": "p:b7c6dd052d6b6160da3e4cf53f7ca12cd5e1d95d2e942d7d8bbd4cfd33c75b1d",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": "speedNoise",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 8,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "C-02"
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:0799903e629220ca1300fab144166f15d03ef08021429b4201f19a69b2e7f546",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "conflict"
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:768cce00d12d5316f3f387f71d8edbc3a417437591eea337d09477b85566db3b",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": "speedSafetyPrice",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        3
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "C-01"
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:d361d2842ca1648e0bd1b6dea98b6761c6473b164d2fe08d5354b88744bec558",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "conflict"
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:9d9e4034af8d4f62b54b1d0de02601b818903bdf59b758b01781ae28fdb2fc10",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": "plain",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 11,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 15,
+     "source": 4,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "reference": 2
+     },
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 16,
+     "source": 4,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 17,
+     "source": 0,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 18,
+     "source": 0,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 20,
+     "source": 1,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 5
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 21,
+     "source": 2,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 22,
+     "source": 2,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 23,
+     "source": 2,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 25,
+     "source": 3,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 5
+     },
+     "provenance": "authored",
+     "navigation": 1
+    }
+   ],
+   "edges": [
+    {
+     "reference": 19,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 24,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 0
+    }
+   ],
+   "metadata": {
+    "layout": "element-table",
+    "rows": [
+     2,
+     0,
+     4
+    ],
+    "columns": [],
+    "cells": []
+   },
+   "scene": {
+    "kind": "grid"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "conflictTable",
+   "shortName": null,
+   "qualifiedName": "KettleConflicts::conflictTable",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
+    "range": [
+     79,
+     9,
+     79,
+     22
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GridView",
+    "shortName": "grv",
+    "qualifiedName": "StandardViewDefinitions::GridView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      102,
+      19,
+      102,
+      27
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "resolved",
+   "rendering": {
+    "name": "asElementTable",
+    "shortName": null,
+    "qualifiedName": "Views::asElementTable",
+    "source": {
+     "uri": "file:///stdlib/2026-04/Views.sysml",
+     "range": [
+      145,
+      11,
+      145,
+      25
+     ]
+    }
+   }
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Conflicts",
+      "shortName": null,
+      "qualifiedName": "KettleConflicts::Conflicts",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
+       "range": [
+        39,
+        12,
+        39,
+        21
+       ]
+      }
+     }
+    },
+    "wildcard": true,
+    "recursive": false,
+    "candidates": 3,
+    "selected": 3,
+    "exposed": 3,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 3,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 3
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

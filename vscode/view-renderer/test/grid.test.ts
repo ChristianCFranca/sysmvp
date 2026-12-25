@@ -6,7 +6,7 @@ import { filteredKinds, gridFilters, groupByType, participants } from "../src/gr
 import { defaultSelection, isContradicted, markText, markFace, visibleMarks } from "../src/grid/export.ts";
 import { fixture, GOLDEN_DIR, measurer } from "./support.ts";
 
-const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table", "drone-verdicts", "kettle-overview", "kettle-exclusions", "kettle-concerns", "kettle-no-columns"];
+const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table", "drone-verdicts", "kettle-overview", "kettle-exclusions", "kettle-conflicts", "kettle-conflicts-derivation", "kettle-conflicts-table", "kettle-concerns", "kettle-no-columns"];
 const grid = (name: string) => buildGrid(fixture(`grid/${name}`));
 const matrix = (name: string) => {
   const content = grid(name).content;
@@ -159,6 +159,50 @@ describe("a matrix arranged for reading", () => {
   });
 });
 
+describe("connections with a keyword of the model", () => {
+  const conflicts = () => matrix("kettle-conflicts");
+  const marksOf = (row: string, column: string) => {
+    const content = conflicts();
+    const at = (entries: RelationshipMatrix["rows"], name: string) => entries.findIndex((entry) => entry.name === name);
+    return content.cells.get(cellKey(at(content.rows, row), at(content.columns, column))) ?? [];
+  };
+
+  it("fills the cell of every pair of its ends, without an arrow", () => {
+    for (const [row, column] of [["fastBoiling", "childSafety"], ["childSafety", "lowPrice"], ["lowPrice", "fastBoiling"], ["quietMorning", "fastBoiling"]]) {
+      const marks = marksOf(row, column);
+      expect(marks.map(markText), `${row} × ${column}`).toEqual(["#conflict"]);
+      expect(marks.map((mark) => markFace(mark).arrow)).toEqual([null]);
+    }
+    expect(marksOf("childSafety", "quietMorning")).toEqual([]);
+  });
+
+  it("counts a connection between three elements as one relationship", () => {
+    expect(conflicts().kinds.map((kind) => [kind.label, kind.count])).toEqual([["#conflict", 2]]);
+    const lines = gridToCsv(grid("kettle-conflicts")).slice(1).split("\r\n");
+    expect(lines[1]).toBe("CN-1,fastBoiling,,#conflict,#conflict,#conflict,,2");
+    expect(lines[2]).toBe("CN-2,childSafety,#conflict,,#conflict,,,1");
+    expect(lines[6]).toBe(",Traces,2,1,1,1,0,2");
+  });
+
+  it("leaves out a connection without a keyword", () => {
+    // `plain` connects longLife and lowPrice.
+    expect(marksOf("longLife", "lowPrice")).toEqual([]);
+  });
+
+  it("keeps a derivation's own mark and direction, once", () => {
+    const content = matrix("kettle-conflicts-derivation");
+    expect(content.kinds.map((kind) => [kind.label, kind.count])).toEqual([["#derivation", 1], ["#conflict", 2]]);
+    expect([...content.cells.entries()].map(([key, marks]) => [key, marks.map(markText)]).sort()).toEqual([
+      ["0:1", ["→ #derivation"]],
+      ["0:2", ["#conflict"]],
+      ["1:0", ["← #derivation"]],
+      ["1:2", ["#conflict"]],
+      ["2:0", ["#conflict"]],
+      ["2:1", ["#conflict"]],
+    ]);
+  });
+});
+
 describe("the face of a mark", () => {
   const faces = (name: string, row: string, column: string) => {
     const content = matrix(name);
@@ -189,6 +233,17 @@ describe("Grid View as an element table", () => {
     expect(content.columns.map((column) => column.title)).toEqual(["ID", "Name", "Text"]);
     expect(content.rows.map((row) => row.cells[0])).toEqual(["SYS-01", "SYS-02", "SYS-03", "SYS-04"]);
     expect(content.rows.every((row) => row.node !== null)).toBe(true);
+  });
+
+  it("says what each connection connects, in one column however many ends it has", () => {
+    const content = grid("kettle-conflicts-table").content;
+    if (content.layout !== "table") throw new Error("not a table");
+    expect(content.columns.map((column) => column.title)).toEqual(["ID", "Name", "Connects", "Text"]);
+    expect(content.rows.map((row) => row.cells)).toEqual([
+      ["C-01", "speedSafetyPrice", "fastBoiling, childSafety, lowPrice", "A hotter surface needs insulation, which costs money."],
+      ["C-02", "speedNoise", "fastBoiling, quietMorning", "Fast boiling is loud."],
+      ["", "plain", "longLife, lowPrice", ""],
+    ]);
   });
 });
 

@@ -142,6 +142,16 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
     ...(node.layoutOptions ?? {}),
   };
   const base: ElkNode = { id: node.id, ports, layoutOptions: options };
+  if (node.label && node.label.length > 0) {
+    // Beside the shape, clear of the edges, which leave it along the reading direction.
+    const [first, ...rest] = node.label;
+    base.labels = [{
+      id: `${node.id}:label`,
+      text: node.label.map(plain).join("\n"),
+      ...labelSize(first, context, rest),
+      layoutOptions: { "elk.nodeLabels.placement": node.turned ? "OUTSIDE V_BOTTOM H_CENTER" : "OUTSIDE V_CENTER H_RIGHT" },
+    }];
+  }
   if (leaf && !ratios) {
     // Labels beside ports on the top or bottom run along that side: the node is made wide
     // enough for all of them side by side. In a turned scene ELK puts ports it may place freely
@@ -244,6 +254,7 @@ export async function layoutScene(scene: Scene, registry: Registry, context: Mea
       node,
       box,
       contentHeight: built.metrics.get(node.id)?.height ?? box.height,
+      labelBox: node.label && elk.labels?.[0] ? boxOf(elk.labels[0]) : undefined,
       children: node.children.map((child) => place(children.get(child.id)!, child)),
       ports: node.ports.map((port): PlacedPort => {
         const placed = ports.get(port.id)!;

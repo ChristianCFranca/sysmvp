@@ -61,6 +61,8 @@ export interface SceneNode {
   /** Nodes drawn inside this one. */
   children: SceneNode[];
   ports: ScenePort[];
+  /** Lines written beside the shape, outside its box: the label of a shape too small for one. */
+  label?: TextLine[];
   ref?: SceneRef;
   /** Extra ELK options for this node (for example a fixed port order). */
   layoutOptions?: Record<string, string>;

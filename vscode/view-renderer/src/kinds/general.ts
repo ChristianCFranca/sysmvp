@@ -25,6 +25,8 @@
 //   text.
 // - Members a notation module places `beside` their owner (ElementNotation.placement) are drawn
 //   as boxes next to it, whatever their depth.
+// - Connections (8.2.3.13): a line between two ends, a dot with a line to each end for more
+//   (notations/connection.ts).
 // - Other relationships (dependencies, flows, satisfy...) keep the core rule: an end that is not
 //   drawn attaches to its nearest drawn owner, and the notation modules pick their glyphs.
 //
@@ -35,6 +37,7 @@ import type { Point } from "../geometry.ts";
 import type { ProductEdge, ProductNode } from "../input.ts";
 import type { BuildContext, EdgeNotation, EdgePainter, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
 import { run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneNode, type TextLine } from "../scene.ts";
+import { connectionDot, connectionDots, connectionLabelLines, SEGMENT_EDGE_KIND, segmentEnds } from "../notations/connection.ts";
 import { edgeGroup, paintLabels } from "../paint/edges.ts";
 import { compartmentExtent, nodeGroup, paintCompartments } from "../paint/shapes.ts";
 import { arrowHead, attrs, baselineOf, endDirection, n, roundedPath, shorten, textLine } from "../paint/svg.ts";
@@ -138,7 +141,12 @@ export function generalContent(context: BuildContext): SceneContent {
     }
     return placed;
   };
-  const roots = projection.exposedRoots.filter((root) => nodes[root].notationRole !== "annotation");
+  const dots = connectionDots(projection.edges);
+  // A connection with a keyword is in the view because its ends are, exposed or not.
+  const roots = [...new Set([
+    ...projection.exposedRoots.filter((root) => nodes[root].notationRole !== "annotation"),
+    ...[...dots].filter((dot) => nodes[dot].owner === null),
+  ])];
   const planned = roots.filter((root) => !drawn.has(root)).flatMap((root) => plan(root, 0));
 
   // A node whose general type (typing, specialization, subsetting...) is drawn shows its
@@ -154,10 +162,32 @@ export function generalContent(context: BuildContext): SceneContent {
   const compartmentTitle = (node: ProductNode, kind: string, members: readonly number[]): string =>
     kind === "attributes" && members.length > 0 && members.every((member) => nodes[member].metaclass === "EnumerationUsage") ? "enums" : kind;
 
+  const attach = (index: number): string | undefined => {
+    let current: number | null = index;
+    while (current !== null) {
+      if (drawn.has(current)) return nodeId(current);
+      current = nodes[current]?.owner ?? null;
+    }
+    return undefined;
+  };
+
+  // The segments of each connection drawn as a dot, one for each box its ends are drawn as.
+  // Without one, the connection keeps its box.
+  const segments = new Map<number, { edge: number; end: string }[]>();
+  projection.edges.forEach((edge, index) => {
+    if (edge.kind !== SEGMENT_EDGE_KIND || !drawn.has(edge.source)) return;
+    const end = attach(edge.target);
+    const known = segments.get(edge.source) ?? [];
+    if (!end || end === nodeId(edge.source) || known.some((segment) => segment.end === end)) return;
+    segments.set(edge.source, [...known, { edge: index, end }]);
+  });
+  const drawnDots = new Set(segments.keys());
+
   // Pass 2: scene nodes.
   const emit = (item: Planned): SceneNode => {
     const node = nodes[item.index];
     const draft = draftNode(node, item.index, prefixKeywords(context.projection, item.index));
+    if (drawnDots.has(item.index)) return connectionDot(draft, connectionLabelLines(projection, item.index));
     const hideInherited = generalDrawn(item.index);
     draft.header = draft.header.map((line, position) =>
       position === draft.header.length - 1 ? [...line, ...relationshipRuns(item.index)] : line,
@@ -199,17 +229,16 @@ export function generalContent(context: BuildContext): SceneContent {
     });
   }
 
-  const attach = (index: number): string | undefined => {
-    let current: number | null = index;
-    while (current !== null) {
-      if (drawn.has(current)) return nodeId(current);
-      current = nodes[current]?.owner ?? null;
-    }
-    return undefined;
-  };
+  for (const [dot, ends] of segments) {
+    ends.forEach(({ edge, end }, position) => {
+      const draft: SceneEdge = { id: edgeId(edge), ...segmentEnds(dot, end, position, ends.length), style: "relationship", labels: [], ref: { edge, node: dot } };
+      const decorated = registry.edge(projection.edges[edge], context)!.decorate(draft, projection.edges[edge], edge, context);
+      if (decorated) sceneEdges.push(decorated);
+    });
+  }
 
   projection.edges.forEach((edge, index) => {
-    if (MEMBERSHIP_EDGE_KINDS.has(edge.kind)) return;
+    if (MEMBERSHIP_EDGE_KINDS.has(edge.kind) || edge.kind === SEGMENT_EDGE_KIND) return;
     let source: string | undefined;
     let target: string | undefined;
     if (edge.kind in TYPE_RELATIONSHIP_STYLES) {
@@ -223,12 +252,14 @@ export function generalContent(context: BuildContext): SceneContent {
       target = attach(edge.target);
     }
     if (!source || !target || source === target) return;
-    const key = `${edge.kind}:${source}>${target}`;
-    if (seen.has(key)) return;
-    seen.add(key);
     const draft: SceneEdge = { id: edgeId(index), source, target, style: "relationship", labels: [], ref: { edge: index, node: edge.origin } };
     const notation = registry.edge(edge, context);
     const decorated = notation ? notation.decorate(draft, edge, index, context) : draft;
+    // Two connections that say who they are stay two lines, even between the same elements.
+    const named = edge.kind === "connector" && decorated !== null && decorated.labels.length > 0;
+    const key = `${edge.kind}:${source}>${target}${named ? `:${edge.origin}` : ""}`;
+    if (seen.has(key)) return;
+    seen.add(key);
     if (decorated) sceneEdges.push(decorated);
   });
 

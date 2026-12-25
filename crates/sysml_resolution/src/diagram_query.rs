@@ -380,9 +380,23 @@ struct TraceabilityEdge {
     origin: DiagramOccurrenceIdentity,
     source: DiagramOccurrenceIdentity,
     target: DiagramOccurrenceIdentity,
-    kind: DiagramTraceabilityKind,
+    kind: DiagramEdgeKind,
     provenance: RelationshipProvenance,
     location: SourceLocation,
+}
+
+impl TraceabilityEdge {
+    /// Whether the edge is drawn from the ends of the connection usage that declares it.
+    fn is_connection(&self) -> bool {
+        !matches!(
+            self.kind,
+            DiagramEdgeKind::Traceability(
+                DiagramTraceabilityKind::Satisfy
+                    | DiagramTraceabilityKind::NotSatisfy
+                    | DiagramTraceabilityKind::Verify
+            )
+        )
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -691,8 +705,13 @@ pub struct DiagramElementTable {
 pub enum DiagramTableColumn {
     Identifier,
     Name,
+    /// The elements a connection joins, on a table that lists connections.
+    Connects,
     Documentation,
-    View { view: SymbolId, name: Box<str> },
+    View {
+        view: SymbolId,
+        name: Box<str>,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -1651,14 +1670,23 @@ impl PublishedResolution {
             // Fork: a Grid View marks a relationship's cell with the prefix keywords it was
             // declared with (`#refinement dependency`, `#derivation connection`), so the
             // relationship elements on the grid carry their prefix metadata annotations even
-            // where no expose reaches them. A General View labels a dependency's arrow with them.
+            // where no expose reaches them. A General View labels a dependency's arrow and a
+            // connection's line with them.
+            let tagged_connections = traceability
+                .iter()
+                .filter(|edge| !matches!(edge.kind, DiagramEdgeKind::Traceability(_)))
+                .map(|edge| edge.origin.semantic_id())
+                .collect::<BTreeSet<_>>();
             let relationship_roots = occurrences
                 .iter()
                 .filter(|(_, (identity, owner))| {
                     owner.is_none()
                         && all.get(identity).is_some_and(|entry| match entry.kind {
                             ElementKind::Dependency => true,
-                            ElementKind::ConnectionUsage | ElementKind::AllocationUsage => grid,
+                            ElementKind::ConnectionUsage => {
+                                grid || tagged_connections.contains(identity)
+                            }
+                            ElementKind::AllocationUsage => grid,
                             _ => false,
                         })
                 })
@@ -2149,9 +2177,10 @@ impl PublishedResolution {
                     })
                 })
                 .collect::<Vec<_>>();
-        let derivation_origins = traceability
+        // Connections whose edges are already composed from their ends.
+        let traced_connections = traceability
             .iter()
-            .filter(|edge| edge.kind == DiagramTraceabilityKind::Derivation)
+            .filter(|edge| edge.is_connection())
             .map(|edge| edge.origin.clone())
             .collect::<BTreeSet<_>>();
         // The first element drawing each occurrence: a traceability edge's origin.
@@ -2169,7 +2198,7 @@ impl PublishedResolution {
                 source: edge.source,
                 target_semantic_id: edge.target.semantic_id(),
                 target: edge.target,
-                kind: DiagramEdgeKind::Traceability(edge.kind),
+                kind: edge.kind,
                 provenance: edge.provenance,
                 source_location: Some(edge.location),
             });
@@ -2183,7 +2212,7 @@ impl PublishedResolution {
                 .push(relationship);
         }
         for (origin, element) in elements.iter().enumerate() {
-            if derivation_origins.contains(&element.occurrence_id) {
+            if traced_connections.contains(&element.occurrence_id) {
                 continue;
             }
             let outgoing = outgoing_of
@@ -2732,115 +2761,121 @@ impl PublishedResolution {
         };
         let mut edges = Vec::new();
         let grid = view.kind() == DiagramViewKind::Grid;
-        let mut add_edge =
-            |identity, source: &[SymbolId], target: &[SymbolId], kind, provenance, location| {
-                let (mut source, mut target) = (source, target);
-                if grid {
-                    // Fork: a Grid View lists its exposed elements flat, so a feature chain end
-                    // (`satisfy R by kettle.heater`) has no nested occurrence to land on. When
-                    // both ends can land, add the chain under the exposed element it starts
-                    // from: the deepest segment that is an exposed element
-                    // (`Design::kettle.heater` starts from `kettle`, not from the package).
-                    let landing = |path: &[SymbolId]| {
-                        if occurrences
+        let derivations = resolved_values(self.derivation_relationships());
+        let connections = self.diagram_traced_connections(view, &derivations, occurrences, reasons);
+        let mut add_edge = |identity,
+                            source: &[SymbolId],
+                            target: &[SymbolId],
+                            kind: DiagramEdgeKind,
+                            provenance,
+                            location| {
+            let (mut source, mut target) = (source, target);
+            if grid {
+                // Fork: a Grid View lists its exposed elements flat, so a feature chain end
+                // (`satisfy R by kettle.heater`) has no nested occurrence to land on. When
+                // both ends can land, add the chain under the exposed element it starts
+                // from: the deepest segment that is an exposed element
+                // (`Design::kettle.heater` starts from `kettle`, not from the package).
+                let landing = |path: &[SymbolId]| {
+                    if occurrences
+                        .keys()
+                        .any(|occurrence| occurrence.semantic_path.ends_with(path))
+                    {
+                        return Some(None);
+                    }
+                    (0..path.len().saturating_sub(1)).rev().find_map(|index| {
+                        occurrences
+                            .iter()
+                            .find(|(occurrence, (_, owner))| {
+                                owner.is_none()
+                                    && occurrence.semantic_path.as_ref() == [path[index]]
+                            })
+                            .map(|(occurrence, _)| Some((index, occurrence.clone())))
+                    })
+                };
+                if let (Some(source_landing), Some(target_landing)) =
+                    (landing(source), landing(target))
+                {
+                    for (path, landing) in
+                        [(&mut source, source_landing), (&mut target, target_landing)]
+                    {
+                        let Some((start, mut parent)) = landing else {
+                            continue;
+                        };
+                        let full: &[SymbolId] = path;
+                        *path = &full[start..];
+                        for segment in &full[start + 1..] {
+                            let Some(token) = self.symbol_token(*segment) else {
+                                break;
+                            };
+                            let child = parent.child(*segment, token.as_str());
+                            occurrences
+                                .entry(child.clone())
+                                .or_insert((*segment, Some(parent.clone())));
+                            parent = child;
+                        }
+                    }
+                }
+            }
+            let mut origins = occurrences
+                .keys()
+                .filter(|occurrence| occurrence.semantic_id() == identity)
+                .cloned()
+                .collect::<Vec<_>>();
+            if origins.is_empty() {
+                origins.extend(self.diagram_root_occurrence(identity));
+            }
+            for origin in origins {
+                let [source, target] = [source, target].map(|path| {
+                    contextual_occurrence(
+                        &origin,
+                        occurrences
                             .keys()
-                            .any(|occurrence| occurrence.semantic_path.ends_with(path))
-                        {
-                            return Some(None);
-                        }
-                        (0..path.len().saturating_sub(1)).rev().find_map(|index| {
-                            occurrences
-                                .iter()
-                                .find(|(occurrence, (_, owner))| {
-                                    owner.is_none()
-                                        && occurrence.semantic_path.as_ref() == [path[index]]
-                                })
-                                .map(|(occurrence, _)| Some((index, occurrence.clone())))
-                        })
-                    };
-                    if let (Some(source_landing), Some(target_landing)) =
-                        (landing(source), landing(target))
-                    {
-                        for (path, landing) in
-                            [(&mut source, source_landing), (&mut target, target_landing)]
-                        {
-                            let Some((start, mut parent)) = landing else {
-                                continue;
-                            };
-                            let full: &[SymbolId] = path;
-                            *path = &full[start..];
-                            for segment in &full[start + 1..] {
-                                let Some(token) = self.symbol_token(*segment) else {
-                                    break;
-                                };
-                                let child = parent.child(*segment, token.as_str());
-                                occurrences
-                                    .entry(child.clone())
-                                    .or_insert((*segment, Some(parent.clone())));
-                                parent = child;
-                            }
-                        }
-                    }
+                            .filter(|occurrence| occurrence.semantic_path.ends_with(path)),
+                        |_| 0,
+                    )
+                });
+                use DiagramEndpointOccurrence as Endpoint;
+                if matches!(source, Endpoint::OutsideProjection)
+                    || matches!(target, Endpoint::OutsideProjection)
+                    || !self.diagram_view_selects(view, identity, reasons)
+                {
+                    continue;
                 }
-                let mut origins = occurrences
-                    .keys()
-                    .filter(|occurrence| occurrence.semantic_id() == identity)
-                    .cloned()
-                    .collect::<Vec<_>>();
-                if origins.is_empty() {
-                    origins.extend(self.diagram_root_occurrence(identity));
-                }
-                for origin in origins {
-                    let [source, target] = [source, target].map(|path| {
-                        contextual_occurrence(
-                            &origin,
-                            occurrences
-                                .keys()
-                                .filter(|occurrence| occurrence.semantic_path.ends_with(path)),
-                            |_| 0,
-                        )
-                    });
-                    use DiagramEndpointOccurrence as Endpoint;
-                    if matches!(source, Endpoint::OutsideProjection)
-                        || matches!(target, Endpoint::OutsideProjection)
-                        || !self.diagram_view_selects(view, identity, reasons)
-                    {
-                        continue;
+                match (source, target) {
+                    (Endpoint::Resolved(source), Endpoint::Resolved(target)) => {
+                        edges.push(TraceabilityEdge {
+                            origin,
+                            source,
+                            target,
+                            kind: kind.clone(),
+                            provenance,
+                            location,
+                        });
                     }
-                    match (source, target) {
-                        (Endpoint::Resolved(source), Endpoint::Resolved(target)) => {
-                            edges.push(TraceabilityEdge {
-                                origin,
-                                source,
-                                target,
-                                kind,
-                                provenance,
-                                location,
-                            });
-                        }
-                        (source, target) => {
-                            use DiagramRelationshipKind as R;
-                            let roles = match kind {
+                    (source, target) => {
+                        use DiagramRelationshipKind as R;
+                        let roles = match kind {
+                            DiagramEdgeKind::Traceability(
                                 DiagramTraceabilityKind::Satisfy
-                                | DiagramTraceabilityKind::NotSatisfy => {
-                                    [R::SatisfyTarget, R::SatisfySource]
-                                }
-                                DiagramTraceabilityKind::Verify => [R::VerifyRequirementTarget; 2],
-                                DiagramTraceabilityKind::Derivation => [R::ConnectorEnd; 2],
-                            };
-                            for (endpoint, relationship) in [source, target].iter().zip(roles) {
-                                if matches!(endpoint, Endpoint::Ambiguous(_)) {
-                                    reasons.insert(
-                                        DiagramIncompleteReason::RelationshipAmbiguous {
-                                            relationship,
-                                        },
-                                    );
-                                }
+                                | DiagramTraceabilityKind::NotSatisfy,
+                            ) => [R::SatisfyTarget, R::SatisfySource],
+                            DiagramEdgeKind::Traceability(DiagramTraceabilityKind::Verify) => {
+                                [R::VerifyRequirementTarget; 2]
+                            }
+                            _ => [R::ConnectorEnd; 2],
+                        };
+                        for (endpoint, relationship) in [source, target].iter().zip(roles) {
+                            if matches!(endpoint, Endpoint::Ambiguous(_)) {
+                                reasons.insert(DiagramIncompleteReason::RelationshipAmbiguous {
+                                    relationship,
+                                });
                             }
                         }
                     }
                 }
-            };
+            }
+        };
 
         fn satisfy_path(endpoint: &SatisfyEndpoint) -> Option<&[SymbolId]> {
             match endpoint {
@@ -2862,7 +2897,7 @@ impl PublishedResolution {
                     fact.identity,
                     source,
                     target,
-                    kind,
+                    DiagramEdgeKind::Traceability(kind),
                     fact.provenance,
                     fact.location,
                 );
@@ -2874,7 +2909,7 @@ impl PublishedResolution {
                     fact.identity,
                     std::slice::from_ref(&fact.verification_case),
                     std::slice::from_ref(requirement),
-                    DiagramTraceabilityKind::Verify,
+                    DiagramEdgeKind::Traceability(DiagramTraceabilityKind::Verify),
                     fact.provenance,
                     fact.location,
                 );
@@ -2887,7 +2922,7 @@ impl PublishedResolution {
                 _ => None,
             }
         }
-        for fact in resolved_values(self.derivation_relationships()).iter() {
+        for fact in derivations.iter() {
             let [original] = fact.original.as_ref() else {
                 continue;
             };
@@ -2899,10 +2934,47 @@ impl PublishedResolution {
                     fact.identity,
                     source,
                     target,
-                    DiagramTraceabilityKind::Derivation,
+                    DiagramEdgeKind::Traceability(DiagramTraceabilityKind::Derivation),
                     fact.provenance,
                     fact.location,
                 );
+            }
+        }
+        for (connector, ends) in &connections {
+            let mut connect = |source: &[SymbolId], target: &[SymbolId], kind| {
+                add_edge(
+                    connector.identity,
+                    source,
+                    target,
+                    kind,
+                    RelationshipProvenance::Authored,
+                    connector.location,
+                );
+            };
+            if grid {
+                // A matrix relates each pair of its ends, without a direction.
+                for (index, source) in ends.iter().enumerate() {
+                    for target in &ends[index + 1..] {
+                        connect(
+                            source,
+                            target,
+                            DiagramEdgeKind::Relationship("connection".into()),
+                        );
+                    }
+                }
+            } else if let ([source, target], 2) = (ends.as_slice(), connector.ends.len()) {
+                connect(source, target, DiagramEdgeKind::Connector);
+            } else if connector.ends.len() > 2 {
+                // SysML 8.2.3.13 `n-ary-connection`: a dot with a segment to each end.
+                for end in ends {
+                    connect(
+                        &[connector.identity],
+                        end,
+                        DiagramEdgeKind::Relationship(
+                            DiagramRelationshipKind::ConnectorEnd.name().into(),
+                        ),
+                    );
+                }
             }
         }
 
@@ -2912,6 +2984,78 @@ impl PublishedResolution {
                 .or_insert_with(|| (edge.origin.semantic_id(), None));
         }
         edges
+    }
+
+    /// Fork: the connection usages whose edges [`Self::diagram_traceability`] composes, each with
+    /// the resolved paths of its ends in authored order.
+    ///
+    /// A prefix keyword (`#conflict connection connect (a, b, c)`) says that the author means a
+    /// relationship between the ends, to read like a dependency: a view shows it when it shows
+    /// the ends, wherever the connection is declared. A plain connection is not in a matrix, and
+    /// a General View composes one here only if it is exposed and has more than two ends. An
+    /// interface joins ports, and a derivation has its own edges, from the original requirement
+    /// to each derived one.
+    fn diagram_traced_connections(
+        &self,
+        view: &DiagramProjectedView,
+        derivations: &[crate::DerivationRelationship],
+        occurrences: &mut BTreeMap<
+            DiagramOccurrenceIdentity,
+            (SymbolId, Option<DiagramOccurrenceIdentity>),
+        >,
+        reasons: &mut BTreeSet<DiagramIncompleteReason>,
+    ) -> Vec<(crate::PublishedConnector, Vec<Vec<SymbolId>>)> {
+        let grid = view.kind() == DiagramViewKind::Grid;
+        let derivations = derivations
+            .iter()
+            .map(|fact| fact.identity)
+            .collect::<BTreeSet<_>>();
+        let shown = occurrences
+            .values()
+            .map(|(identity, _)| *identity)
+            .collect::<BTreeSet<_>>();
+        let mut connections = Vec::new();
+        for connector in self.model.all_connectors() {
+            let present = shown.contains(&connector.identity);
+            if connector.kind != crate::connection_query::ConnectorKind::Connection
+                || derivations.contains(&connector.identity)
+            {
+                continue;
+            }
+            let tagged = resolved_values(self.metadata_annotations(connector.identity))
+                .iter()
+                .any(|annotation| annotation.form == crate::MetadataAnnotationForm::PrefixKeyword);
+            let n_ary = connector.ends.len() > 2;
+            if !tagged && (grid || !present || !n_ary) {
+                continue;
+            }
+            let ends = connector
+                .ends
+                .iter()
+                .filter_map(|end| resolved_end_path(&end.endpoint))
+                .collect::<Vec<_>>();
+            if n_ary && !grid && !present {
+                // The dot is an element of its own, so it joins the view as soon as two of the
+                // ends it relates are in it.
+                let ends_shown = ends
+                    .iter()
+                    .filter(|end| {
+                        occurrences
+                            .keys()
+                            .any(|occurrence| occurrence.semantic_path.ends_with(end))
+                    })
+                    .count();
+                if ends_shown < 2 || !self.diagram_view_selects(view, connector.identity, reasons) {
+                    continue;
+                }
+                let Some(root) = self.diagram_root_occurrence(connector.identity) else {
+                    continue;
+                };
+                occurrences.insert(root, (connector.identity, None));
+            }
+            connections.push((connector, ends));
+        }
+        connections
     }
 
     fn diagram_satisfaction(&self, satisfy: SymbolId) -> Option<DiagramSatisfaction> {
@@ -3011,12 +3155,45 @@ impl PublishedResolution {
         reasons: &mut BTreeSet<DiagramIncompleteReason>,
     ) -> DiagramElementTable {
         use crate::AnnotationForm;
-        let documentation = exposed.iter().any(|id| {
-            entries
-                .get(id)
-                .is_some_and(|entry| is_table_requirement(entry.kind))
-        });
+        let documented = |inspection: &crate::ElementInspection| {
+            inspection
+                .documentation
+                .iter()
+                .filter(|doc| doc.form == AnnotationForm::Documentation)
+                .filter_map(|doc| self.text(doc.text))
+                .map(str::trim)
+                .collect::<Vec<_>>()
+                .join("\n")
+        };
+        // The text column is there for requirements, whose text is their content (an empty cell
+        // is a requirement without one), and for any other element that documents itself.
+        let texts = exposed
+            .iter()
+            .filter_map(|element| {
+                let entry = entries.get(element)?;
+                let own = documented(&usable_value(self.inspect(*element))?);
+                // A requirement or concern usage that documents nothing itself reads as its
+                // definition does: `requirement endurance : EnduranceReq;`.
+                let text =
+                    if own.is_empty() && entry.kind.conforms_to(ElementKind::RequirementUsage) {
+                        self.requirement_definition_documentation(*element, &documented)
+                    } else {
+                        own
+                    };
+                (!text.is_empty()).then_some((*element, text))
+            })
+            .collect::<BTreeMap<_, _>>();
+        let documentation = !texts.is_empty()
+            || exposed.iter().any(|id| {
+                entries
+                    .get(id)
+                    .is_some_and(|entry| is_table_requirement(entry.kind))
+            });
+        let connects = self.connected_elements(exposed);
         let mut columns = vec![DiagramTableColumn::Identifier, DiagramTableColumn::Name];
+        if !connects.is_empty() {
+            columns.push(DiagramTableColumn::Connects);
+        }
         if documentation {
             columns.push(DiagramTableColumn::Documentation);
         }
@@ -3089,30 +3266,11 @@ impl PublishedResolution {
                     return None;
                 };
                 let mut cells = vec![inspection.short_name.clone(), inspection.name.clone()];
+                if !connects.is_empty() {
+                    cells.push(connects.get(element).cloned());
+                }
                 if documentation {
-                    let documented = |inspection: &crate::ElementInspection| {
-                        inspection
-                            .documentation
-                            .iter()
-                            .filter(|doc| doc.form == AnnotationForm::Documentation)
-                            .filter_map(|doc| self.text(doc.text))
-                            .map(str::trim)
-                            .collect::<Vec<_>>()
-                            .join("\n")
-                    };
-                    let text = if is_table_requirement(entry.kind) {
-                        // A requirement usage that documents nothing itself reads as its
-                        // definition does: `requirement endurance : EnduranceReq;`.
-                        let own = documented(&inspection);
-                        if own.is_empty() {
-                            self.requirement_definition_documentation(*element, &documented)
-                        } else {
-                            own
-                        }
-                    } else {
-                        String::new()
-                    };
-                    cells.push((!text.is_empty()).then(|| text.into_boxed_str()));
+                    cells.push(texts.get(element).map(|text| text.as_str().into()));
                 }
                 let mut cell_features = BTreeMap::new();
                 if !column_exposures.is_empty() {
@@ -3172,6 +3330,34 @@ impl PublishedResolution {
             columns: columns.into_boxed_slice(),
             rows: rows.into_boxed_slice(),
         }
+    }
+
+    /// The elements each connection or interface usage in `exposed` joins, by name and in
+    /// authored order: `fastBoiling, childSafety, lowPrice`. A feature chain is its authored path.
+    fn connected_elements(&self, exposed: &BTreeSet<SymbolId>) -> BTreeMap<SymbolId, Box<str>> {
+        use crate::connection_query::ConnectorEndpoint;
+        self.model
+            .all_connectors()
+            .iter()
+            .filter(|connector| exposed.contains(&connector.identity))
+            .filter_map(|connector| {
+                let names = connector
+                    .ends
+                    .iter()
+                    .filter_map(|end| match &end.endpoint {
+                        ConnectorEndpoint::Feature(RelationshipTarget::Resolved(target)) => {
+                            Some(self.symbol_name(*target).unwrap_or("(unnamed)").to_owned())
+                        }
+                        ConnectorEndpoint::Feature(_) => Some("(unresolved)".to_owned()),
+                        ConnectorEndpoint::FeatureChain { authored, .. } => {
+                            Some(authored.replace("::", "."))
+                        }
+                        ConnectorEndpoint::Unconnected => None,
+                    })
+                    .collect::<Vec<_>>();
+                (!names.is_empty()).then(|| (connector.identity, names.join(", ").into()))
+            })
+            .collect()
     }
 
     /// The documentation of the definitions `usage` is typed by, joined, for a table row whose
@@ -4930,6 +5116,25 @@ fn edge_from_relationships(
             .iter()
             .find_map(|relationship| relationship.source_location),
     }
+}
+
+/// The features a connector end names, hop by hop, or `None` where a hop did not settle.
+fn resolved_end_path(
+    endpoint: &crate::connection_query::ConnectorEndpoint,
+) -> Option<Vec<SymbolId>> {
+    use crate::connection_query::ConnectorEndpoint;
+    let path = match endpoint {
+        ConnectorEndpoint::Feature(target) => std::slice::from_ref(target),
+        ConnectorEndpoint::FeatureChain { path, .. } => path,
+        ConnectorEndpoint::Unconnected => return None,
+    };
+    path.iter()
+        .map(|hop| match hop {
+            RelationshipTarget::Resolved(target) => Some(*target),
+            _ => None,
+        })
+        .collect::<Option<Vec<_>>>()
+        .filter(|path| !path.is_empty())
 }
 
 fn resolved_values<T>(outcome: QueryOutcome<Box<[T]>>) -> Box<[T]> {
