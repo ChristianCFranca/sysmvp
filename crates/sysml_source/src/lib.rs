@@ -146,8 +146,23 @@ pub fn discover_project_roots(ceilings: &[PathBuf]) -> Vec<PathBuf> {
     roots
 }
 
-fn canonicalize_or_self(path: &Path) -> PathBuf {
-    fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf())
+/// The canonical spelling of `path`, whether or not it exists.
+///
+/// The nearest existing ancestor is resolved and the missing rest is kept as written, so a file
+/// that was just moved away still has the identity it had on disk when its folder is reached
+/// through a link, a junction or a substituted drive.
+pub fn canonicalize_or_self(path: &Path) -> PathBuf {
+    if let Ok(canonical) = fs::canonicalize(path) {
+        return canonical;
+    }
+    path.ancestors()
+        .skip(1)
+        .filter(|ancestor| !ancestor.as_os_str().is_empty())
+        .find_map(|ancestor| {
+            let canonical = fs::canonicalize(ancestor).ok()?;
+            Some(canonical.join(path.strip_prefix(ancestor).ok()?))
+        })
+        .unwrap_or_else(|| path.to_path_buf())
 }
 use std::sync::Arc;
 
@@ -412,10 +427,25 @@ pub fn normalize_line_endings(text: &str) -> std::borrow::Cow<'_, str> {
 /// URI hosts are lowercased because DNS host names are case-insensitive, including for custom
 /// in-memory schemes whose parsers may preserve authored case. Existing file paths are
 /// canonicalised so alternate filesystem spellings (for example macOS's `/var` symlink to
-/// `/private/var`) cannot create distinct document identities. Nonexistent paths keep their
-/// lexical identity, which unsaved editor buffers require. Windows drive letters are lowercased
-/// in either case.
+/// `/private/var`) cannot create distinct document identities. A path that does not exist, such
+/// as an unsaved editor buffer or a file that was just moved away, has its existing folders
+/// canonicalised and keeps the rest as written. Windows drive letters are lowercased in either
+/// case.
 pub fn normalize_uri(uri: &Url) -> Url {
+    normalize_uri_with(uri, canonicalize_or_self)
+}
+
+/// [`normalize_uri`] for a path reported as removed: its last segment names the entry that was
+/// there and is never resolved. On a case-insensitive filesystem, resolving `model.sysml` after
+/// its rename to `Model.sysml` would answer with the new name and lose the old one.
+pub fn normalize_removed_uri(uri: &Url) -> Url {
+    normalize_uri_with(uri, |path| match (path.parent(), path.file_name()) {
+        (Some(folder), Some(name)) => canonicalize_or_self(folder).join(name),
+        _ => canonicalize_or_self(path),
+    })
+}
+
+fn normalize_uri_with(uri: &Url, canonicalize: impl FnOnce(&Path) -> PathBuf) -> Url {
     let mut uri = uri.clone();
     if let Some(host) = uri.host_str() {
         let normalized = host.to_ascii_lowercase();
@@ -431,8 +461,7 @@ pub fn normalize_uri(uri: &Url) -> Url {
     let Ok(path) = uri.to_file_path() else {
         return uri;
     };
-    let path = fs::canonicalize(&path).unwrap_or(path);
-    let Ok(normalized) = Url::from_file_path(path) else {
+    let Ok(normalized) = Url::from_file_path(canonicalize(&path)) else {
         return uri.clone();
     };
     lowercase_drive_letter(normalized)
@@ -1234,8 +1263,44 @@ mod tests {
     #[test]
     fn nonexistent_file_uri_keeps_its_lexical_identity() {
         let temp = tempfile::tempdir().expect("tempdir");
-        let uri = Url::from_file_path(temp.path().join("Unsaved.sysml")).unwrap();
-        assert_eq!(normalize_uri(&uri), lowercase_drive_letter(uri));
+        let folder = fs::canonicalize(temp.path()).unwrap();
+        for missing in ["Unsaved.sysml", "missing/folder/Unsaved.sysml"] {
+            let uri = Url::from_file_path(folder.join(missing)).unwrap();
+            assert_eq!(normalize_uri(&uri), lowercase_drive_letter(uri));
+        }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_removed_file_keeps_the_identity_it_had_on_disk() {
+        let temp = tempfile::tempdir().expect("tempdir");
+        let real = temp.path().join("real");
+        let link = temp.path().join("link");
+        fs::create_dir(&real).unwrap();
+        std::os::unix::fs::symlink(&real, &link).unwrap();
+        let file = real.join("Model.sysml");
+        fs::write(&file, "package P;").unwrap();
+        let alias = Url::from_file_path(link.join("Model.sysml")).unwrap();
+        let indexed = normalize_uri(&alias);
+
+        fs::remove_file(&file).unwrap();
+
+        assert_eq!(normalize_uri(&alias), indexed);
+        assert_eq!(normalize_removed_uri(&alias), indexed);
+    }
+
+    /// A link stands in for the case-only rename of a case-insensitive filesystem: the removed
+    /// name still opens a file, under another name.
+    #[cfg(unix)]
+    #[test]
+    fn a_removed_name_is_not_resolved_to_the_file_that_answers_for_it_now() {
+        let temp = tempfile::tempdir().expect("tempdir");
+        let folder = fs::canonicalize(temp.path()).unwrap();
+        fs::write(folder.join("Model.sysml"), "package P;").unwrap();
+        std::os::unix::fs::symlink(folder.join("Model.sysml"), folder.join("model.sysml")).unwrap();
+        let removed = Url::from_file_path(folder.join("model.sysml")).unwrap();
+
+        assert_eq!(normalize_removed_uri(&removed), removed);
     }
 
     #[test]

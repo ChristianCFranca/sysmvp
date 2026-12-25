@@ -268,20 +268,27 @@ pub(crate) async fn did_close(
 ) {
     let uri = params.text_document.uri;
     let uri_norm = util::normalize_file_uri(&uri);
-    let library = handle
-        .set_document_open(uri_norm.clone(), false)
+    let presence = handle
+        .close_document(uri_norm.clone())
         .await
-        .unwrap_or(false);
+        .unwrap_or_default();
+    let library = presence.library;
     // An unsaved editor buffer ceases to be authoritative on close. Re-admit the on-disk source
     // through the same watched-file path so dependants and project diagnostics use that
-    // revision. A URI with no backing file on disk is not this rule's concern -- it is either an
-    // unsaved buffer the workspace never scanned, or a file a concurrent delete already reported
-    // through the client's own file watcher -- so synthesizing a DELETED event here would remove
-    // it from the index on nothing more than a race with that watcher, or on every close of a
-    // buffer that was never saved at all.
-    if (!library || handle.snapshot().index.contains_key(&uri_norm))
-        && uri.to_file_path().ok().is_some_and(|path| path.is_file())
-    {
+    // revision. When the file is gone, the buffer goes with it only if its removal was reported
+    // while the editor was open: that event was held back in favour of the buffer, and nothing
+    // reports it again. A missing file nobody removed is a buffer that was never saved, and
+    // closing it is no reason to drop it from the index.
+    let on_disk = uri.to_file_path().ok().is_some_and(|path| path.is_file());
+    let event = if on_disk {
+        (!library || handle.snapshot().index.contains_key(&uri_norm))
+            .then_some(FileChangeType::CHANGED)
+    } else {
+        presence
+            .removed_from_disk
+            .then_some(FileChangeType::DELETED)
+    };
+    if let Some(typ) = event {
         did_change_watched_files(
             client,
             handle,
@@ -290,7 +297,7 @@ pub(crate) async fn did_close(
             DidChangeWatchedFilesParams {
                 changes: vec![FileEvent {
                     uri: uri.clone(),
-                    typ: FileChangeType::CHANGED,
+                    typ,
                 }],
             },
         )
@@ -331,7 +338,11 @@ pub(crate) async fn did_change_watched_files(
     let mut deleted_client_uris = Vec::new();
     let mut changes = Vec::new();
     for event in params.changes {
-        let uri_norm = util::normalize_file_uri(&event.uri);
+        let uri_norm = if event.typ == FileChangeType::DELETED {
+            util::normalize_removed_file_uri(&event.uri)
+        } else {
+            util::normalize_file_uri(&event.uri)
+        };
         if event.typ == FileChangeType::CREATED || event.typ == FileChangeType::CHANGED {
             // The source authority reads the file: admission, line-ending policy and digest are
             // its decisions, and the document is a memo candidate for the publication.
@@ -445,12 +456,11 @@ pub(crate) async fn did_change_watched_files(
     drop(current);
     for uri in removed_uris {
         client.publish_diagnostics(uri.clone(), vec![], None).await;
-        // `normalize_uri` canonicalizes the path. A file that has already been renamed away
-        // cannot be canonicalized, so the stored key can differ from the URI the client sent.
+        // The stored key is the canonical path, which can differ from the URI the client sent.
         // Publish the clear for that client URI too, or the editor keeps stale diagnostics.
         if let Some(index) = deleted_client_uris
             .iter()
-            .position(|client_uri| util::normalize_file_uri(client_uri) == uri)
+            .position(|client_uri| util::normalize_removed_file_uri(client_uri) == uri)
         {
             let client_uri = deleted_client_uris.swap_remove(index);
             if client_uri != uri {

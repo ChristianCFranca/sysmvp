@@ -186,33 +186,7 @@ impl LanguageServer for Backend {
             ordinary_changes.push(change);
         }
         if project_inputs_changed {
-            let previous_workspace_uris = self
-                .projects
-                .handles()
-                .iter()
-                .flat_map(|handle| {
-                    handle
-                        .snapshot()
-                        .index
-                        .iter()
-                        .filter(|(_, entry)| !entry.document.kind().is_library())
-                        .map(|(uri, _)| uri.clone())
-                        .collect::<Vec<_>>()
-                })
-                .collect::<Vec<_>>();
-            self.projects.rediscover().await;
-            for uri in previous_workspace_uris {
-                if self.projects.existing_handle_for_uri(&uri).is_none() {
-                    self.client.publish_diagnostics(uri, Vec::new(), None).await;
-                }
-            }
-            documents::initialized(
-                &self.client,
-                &self.projects,
-                &self.server_name,
-                &self.runtime_config,
-            )
-            .await;
+            self.rediscover_projects().await;
         }
         self.publish_grouped_file_events(ordinary_changes).await;
     }
@@ -220,17 +194,22 @@ impl LanguageServer for Backend {
     /// A rename reported this way is one user action, not two independent filesystem events: the
     /// old and new halves rebuild in the same batch this dispatches, so a dependant's diagnostics
     /// never observe the gap between a delete and a create the way two separate watched-file
-    /// notifications could. The declared capability filter admits only file-pattern matches, so a
-    /// folder rename (reported as one URI covering unlisted children) never reaches this handler;
-    /// the filesystem watcher's per-file delete/create pairs remain the path for those.
+    /// notifications could. A renamed folder arrives as one pair of folder URIs, and the client's
+    /// file watcher may report nothing about its contents, so its files are named here.
     async fn did_rename_files(&self, params: RenameFilesParams) {
         let mut events = Vec::new();
+        let mut projects_moved = false;
         for rename in params.files {
             let (Ok(old_uri), Ok(new_uri)) =
                 (Url::parse(&rename.old_uri), Url::parse(&rename.new_uri))
             else {
                 continue;
             };
+            if new_uri.to_file_path().is_ok_and(|path| path.is_dir()) {
+                projects_moved |= self.projects.folder_holds_project(&old_uri);
+                events.extend(self.projects.moved_folder_events(&old_uri, &new_uri));
+                continue;
+            }
             events.push(FileEvent {
                 uri: old_uri,
                 typ: FileChangeType::DELETED,
@@ -241,6 +220,27 @@ impl LanguageServer for Backend {
             });
         }
         self.publish_grouped_file_events(events).await;
+        if projects_moved {
+            self.rediscover_projects().await;
+        }
+    }
+
+    /// Only folders are reported here. The client's file watcher sends one event for a removed
+    /// folder and none for the files that were in it; a removed file has its own event.
+    async fn did_delete_files(&self, params: DeleteFilesParams) {
+        let mut events = Vec::new();
+        let mut projects_removed = false;
+        for file in params.files {
+            let Ok(uri) = Url::parse(&file.uri) else {
+                continue;
+            };
+            projects_removed |= self.projects.folder_holds_project(&uri);
+            events.extend(self.projects.removed_folder_events(&uri));
+        }
+        self.publish_grouped_file_events(events).await;
+        if projects_removed {
+            self.rediscover_projects().await;
+        }
     }
 
     async fn did_change_configuration(&self, params: DidChangeConfigurationParams) {
@@ -709,6 +709,37 @@ impl LanguageServer for Backend {
 }
 
 impl Backend {
+    /// Reads the project boundaries again and republishes every project they delimit.
+    async fn rediscover_projects(&self) {
+        let previous_workspace_uris = self
+            .projects
+            .handles()
+            .iter()
+            .flat_map(|handle| {
+                handle
+                    .snapshot()
+                    .index
+                    .iter()
+                    .filter(|(_, entry)| !entry.document.kind().is_library())
+                    .map(|(uri, _)| uri.clone())
+                    .collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>();
+        self.projects.rediscover().await;
+        for uri in previous_workspace_uris {
+            if self.projects.existing_handle_for_uri(&uri).is_none() {
+                self.client.publish_diagnostics(uri, Vec::new(), None).await;
+            }
+        }
+        documents::initialized(
+            &self.client,
+            &self.projects,
+            &self.server_name,
+            &self.runtime_config,
+        )
+        .await;
+    }
+
     /// Groups file-change events by the project they resolve to and applies each project's group
     /// as one batch, so one file operation on many URIs becomes one semantic publication per
     /// project rather than one per event. Shared by `did_change_watched_files` and
@@ -716,10 +747,19 @@ impl Backend {
     async fn publish_grouped_file_events(&self, changes: Vec<FileEvent>) {
         let mut grouped: Vec<(WorkspaceHandle, Vec<FileEvent>)> = Vec::new();
         for change in changes {
-            let handles = self
+            let mut handles = self
                 .projects
                 .mutation_handles_for_uri(&change.uri, true)
                 .await;
+            if change.typ == FileChangeType::DELETED {
+                // A manifest that left with its folder no longer routes to the project that
+                // still holds the file.
+                for holder in self.projects.handles_indexing_removed_uri(&change.uri) {
+                    if !handles.iter().any(|handle| handle.same_session(&holder)) {
+                        handles.push(holder);
+                    }
+                }
+            }
             for handle in handles {
                 if let Some((_, events)) = grouped
                     .iter_mut()

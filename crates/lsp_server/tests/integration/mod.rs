@@ -16,6 +16,7 @@ mod editor_versions;
 mod experimental_capabilities;
 mod experimental_requests;
 mod feature_inspector;
+mod file_moves;
 mod generation;
 mod harness;
 mod hover;
