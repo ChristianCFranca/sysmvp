@@ -235,7 +235,11 @@ fn occurrence_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Occurrenc
     // next token is `item`, that family's kind keyword, not a declaration label. A reserved
     // keyword can never be an unquoted declaration name, so the keyword-less spellings refuse it
     // and leave the member to the family that owns it.
-    if !has_kind_keyword && next_word_is_reserved(input) {
+    // A specialization word is the exception: `individual redefines x;` has no name.
+    if !has_kind_keyword
+        && next_word_is_reserved(input)
+        && !crate::parser::lex::starts_specialization_word(input)
+    {
         return Err(nom::Err::Error(nom::error::Error::new(
             input,
             nom::error::ErrorKind::Tag,
@@ -276,7 +280,7 @@ fn occurrence_usage_tail(
         }
         let (input, reference) = reference_path(input)?;
         (input, None, Some(reference))
-    } else if starts_specialization_or_body(input) {
+    } else if crate::parser::lex::starts_unnamed_usage(input) {
         (input, None, None)
     } else {
         let (input, name) = name(input)?;
@@ -349,16 +353,6 @@ fn occurrence_usage_tail(
             },
         ),
     ))
-}
-
-/// True when the next token starts a specialization clause, a typing clause, or the body -- i.e.
-/// the usage has no name of its own.
-fn starts_specialization_or_body(input: Input<'_>) -> bool {
-    let Ok((peek, _)) = ws_and_notes(input) else {
-        return false;
-    };
-    let frag = peek.fragment();
-    frag.starts_with(b":") || frag.starts_with(b"{") || frag.starts_with(b";")
 }
 
 fn occurrence_usage_body(input: Input<'_>) -> IResult<Input<'_>, OccurrenceUsageBody> {
@@ -796,21 +790,17 @@ fn assert_constraint_member_inner(
         (input, None)
     };
     let (input, _) = ws_and_notes(input)?;
-    let (input, declaration_name, target) = if constraint_keyword.is_some()
-        && (input.fragment().starts_with(b"{")
-            || input.fragment().starts_with(b";")
-            || (short_name.is_some() && input.fragment().starts_with(b":")))
-    {
-        (input, None, None)
-    } else if constraint_keyword.is_some() {
-        let (input, parsed_name) = name(input)?;
-        (input, Some(parsed_name), None)
-    } else {
-        let (input, target) = reference_path(input)?;
-        (input, None, Some(target))
-    };
-    let (input, typing) = optional_typings(input)?;
-    let (_, _, typing) = crate::parser::usage::typing_reference_fields_from_result(typing);
+    let (input, declaration_name, target) =
+        if constraint_keyword.is_some() && crate::parser::lex::starts_unnamed_usage(input) {
+            (input, None, None)
+        } else if constraint_keyword.is_some() {
+            let (input, parsed_name) = name(input)?;
+            (input, Some(parsed_name), None)
+        } else {
+            let (input, target) = reference_path(input)?;
+            (input, None, Some(target))
+        };
+    let (input, header) = crate::parser::usage::feature_usage_header(input)?;
     let (input, body) = constraint_def_body(input)?;
     Ok((
         input,
@@ -821,7 +811,11 @@ fn assert_constraint_member_inner(
                 declaration_name,
                 short_name,
                 target,
-                typing,
+                typing: header.typing,
+                multiplicity: header.multiplicity,
+                subsets: header.subsets,
+                redefines: header.redefines,
+                references: header.references,
                 body,
                 is_negated,
                 membership: Membership::feature(visibility, visibility_span),

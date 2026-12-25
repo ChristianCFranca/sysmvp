@@ -911,6 +911,7 @@ impl SemanticModelBuilder {
             node.span,
             DeclarationFacts {
                 short_name,
+                multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
                 negated: Some(node.value.is_negated),
                 ..DeclarationFacts::none()
             },
@@ -944,6 +945,18 @@ impl SemanticModelBuilder {
         if let Some(typing) = &node.value.typing {
             self.lower_typing_relationship(document, declaration, typing)?;
         }
+        for relationship in [&node.value.subsets, &node.value.redefines]
+            .into_iter()
+            .flatten()
+        {
+            self.lower_subsetting_relationship(document, declaration, relationship)?;
+        }
+        self.lower_single_target_subsettings(
+            document,
+            declaration,
+            ReferenceKind::References,
+            &node.value.references,
+        )?;
         self.lower_constraint_def_body(document, declaration, &node.value.body)
     }
 

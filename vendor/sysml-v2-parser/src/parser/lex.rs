@@ -1604,6 +1604,15 @@ fn starts_new_declaration_after_newline(fragment: &[u8], newline_end: usize) -> 
 /// Identification: ( '<' ShortName '>' )? ( Name )?
 pub(crate) fn identification(input: Input<'_>) -> IResult<Input<'_>, Identification> {
     let (input, short_name) = short_name_prefix(input)?;
+    if starts_specialization_word(input) {
+        return Ok((
+            input,
+            Identification {
+                short_name,
+                name: None,
+            },
+        ));
+    }
     let (input, decl_name) = opt(preceded(ws_and_notes, name)).parse(input)?;
     Ok((
         input,
@@ -1612,6 +1621,56 @@ pub(crate) fn identification(input: Input<'_>) -> IResult<Input<'_>, Identificat
             name: decl_name,
         },
     ))
+}
+
+/// Whether a specialization clause spelled as a word starts here: `redefines x`, `subsets x`,
+/// `references x`, `crosses x.y`, `defined by T`, `specializes T`.
+///
+/// A declaration that opens with one has no name. [`name`] retains a reserved word so that
+/// `part redefines;` can be diagnosed as a bad name, so the word counts as a clause only when its
+/// target follows it.
+pub(crate) fn starts_specialization_word(input: Input<'_>) -> bool {
+    fn after<'a>(input: Input<'a>, word: &[u8]) -> Option<Input<'a>> {
+        if !starts_with_keyword(input.fragment(), word) {
+            return None;
+        }
+        let (rest, _) =
+            nom::bytes::complete::take::<_, _, nom::error::Error<Input<'a>>>(word.len())
+                .parse(input)
+                .ok()?;
+        ws_and_notes(rest).ok().map(|(rest, _)| rest)
+    }
+    fn starts_target(input: Input<'_>) -> bool {
+        input.fragment().first().is_some_and(|byte| {
+            byte.is_ascii_alphabetic() || matches!(byte, b'_' | b'\'' | b'$' | b'~')
+        })
+    }
+    let Ok((input, _)) = ws_and_notes(input) else {
+        return false;
+    };
+    if let Some(rest) = after(input, b"defined") {
+        return after(rest, b"by").is_some_and(starts_target);
+    }
+    [
+        &b"redefines"[..],
+        b"subsets",
+        b"references",
+        b"crosses",
+        b"specializes",
+    ]
+    .iter()
+    .any(|word| after(input, word).is_some_and(starts_target))
+}
+
+/// Whether a `FeatureSpecializationPart` or the body starts here, so the usage has no declared
+/// name: a clause spelled as a symbol or a word, a multiplicity, `;` or `{`.
+pub(crate) fn starts_unnamed_usage(input: Input<'_>) -> bool {
+    let Ok((peek, _)) = ws_and_notes(input) else {
+        return false;
+    };
+    matches!(peek.fragment().first(), Some(b':' | b'[' | b';' | b'{'))
+        || peek.fragment().starts_with(b"=>")
+        || starts_specialization_word(peek)
 }
 
 /// `Identification` in a production whose next mandatory token after it is a keyword:

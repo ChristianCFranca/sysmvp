@@ -613,6 +613,10 @@ pub(crate) fn default_reference_usage(
                 cursor = rest;
                 continue;
             }
+            // `subsets x;`: a clause spelled as a word, so the usage has no name.
+            if crate::parser::lex::starts_specialization_word(cursor) {
+                break;
+            }
             let word_len = fragment
                 .iter()
                 .take_while(|byte| byte.is_ascii_alphanumeric() || **byte == b'_')
@@ -707,8 +711,10 @@ pub(crate) fn default_reference_value_binding(
     // DefaultReferenceUsage is nullable up to its UsageBody. A bare semicolon is therefore an
     // explicit empty anonymous usage, including in action and requirement bodies.
     let empty_member = fragment.starts_with(b";");
-    let specialization_led =
-        fragment.starts_with(b":") && !fragment.starts_with(b"::") && !fragment.starts_with(b":=");
+    let specialization_led = (fragment.starts_with(b":")
+        && !fragment.starts_with(b"::")
+        && !fragment.starts_with(b":="))
+        || crate::parser::lex::starts_specialization_word(peek);
     let (input, usage) = default_reference_usage(input)?;
     if usage.value.value.is_none() && !specialization_led && !empty_member {
         return Err(nom::Err::Error(nom::error::Error::new(
@@ -1026,6 +1032,9 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
         } else if (peek.fragment().starts_with(b":")
             && !peek.fragment().starts_with(b":>")
             && !peek.fragment().starts_with(b":>>"))
+            || peek.fragment().starts_with(b"[")
+            || peek.fragment().starts_with(b"=>")
+            || starts_with_keyword(peek.fragment(), b"crosses")
             || starts_with_keyword(peek.fragment(), b"defined")
         {
             (input, AttributeUsageHead::Named { name: None })
@@ -1157,6 +1166,14 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
         }
     };
     let (input, leading_clauses) = specialization_clauses(input)?;
+    // `attribute [2] :>> x : T;`: the typing may also follow the clauses.
+    let (input, typing_span, typing) = if typing.is_none() {
+        let (input, typing_result) = optional_typings(input)?;
+        let typing = typing_result.map(|(span, is_conj, s, sp)| typing_node(span, is_conj, s, sp));
+        (input, typing.as_ref().map(|typing| typing.span), typing)
+    } else {
+        (input, typing_span, typing)
+    };
     let (input, mods) = feature_modifiers_after(mods0, input)?;
     let leading_subsets_value = leading_clauses
         .subsets

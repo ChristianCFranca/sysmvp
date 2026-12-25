@@ -12,6 +12,9 @@ pub(crate) struct EditorRevision {
     open_identity: Arc<()>,
     token: u64,
     version: Option<i32>,
+    /// The file was removed from disk during this open interval. The buffer stays authoritative
+    /// until it closes, and then leaves with the file.
+    pub(crate) removed_from_disk: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -30,6 +33,7 @@ impl EditorRevision {
                 .try_update(Ordering::Relaxed, Ordering::Relaxed, |n| n.checked_add(1))
                 .expect("editor interval identities exhausted"),
             version,
+            removed_from_disk: false,
         }
     }
 
@@ -70,7 +74,10 @@ impl EditorRevision {
     }
 
     pub(crate) fn rekey_for_owner(&mut self) {
-        *self = Self::new(self.version);
+        *self = Self {
+            removed_from_disk: self.removed_from_disk,
+            ..Self::new(self.version)
+        };
     }
 }
 

@@ -806,6 +806,10 @@ semantic_diagnostic_codes! {
     /// name a definition.
     BindingEndNotFeature => "binding_end_not_feature",
         "A binding connector end must be a feature, not a definition.";
+    /// SysML 8.2.2.13.1 / KerML 8.3.3.3.9: a connector end reference-subsets a feature, so it
+    /// cannot name a definition.
+    ConnectorEndNotFeature => "connector_end_not_feature",
+        "A connector end must be a feature, not a definition.";
     /// KerML 7.4.6.1: a feature typed by data types is bound only to one typed by data types.
     BindingDataTypeToClass => "binding_data_type_to_class",
         "This binding binds a feature typed by data types to one typed by classes.";

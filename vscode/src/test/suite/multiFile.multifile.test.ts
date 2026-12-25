@@ -56,6 +56,50 @@ describe("Multi-file VS Code Flows", () => {
     );
   });
 
+  // VS Code names only the folder; the files in it reach the server through that one event.
+  it("keeps one declaration of a package when its folder is renamed", async function () {
+    this.timeout(integrationHookTimeoutMs);
+    const root = getTestWorkspaceFolder().uri;
+    const before = vscode.Uri.joinPath(root, "folder-before");
+    const after = vscode.Uri.joinPath(root, "folder-after");
+    const declaringFolders = async () => {
+      const symbols =
+        (await vscode.commands.executeCommand<vscode.SymbolInformation[]>(
+          "vscode.executeWorkspaceSymbolProvider",
+          "RenamedFolderPackage"
+        )) ?? [];
+      return symbols
+        .filter((symbol) => symbol.name === "RenamedFolderPackage")
+        .map((symbol) => vscode.workspace.asRelativePath(symbol.location.uri).split("/")[0]);
+    };
+    const declaredOnlyIn = (folder: string) =>
+      waitFor(
+        `RenamedFolderPackage declared only in ${folder}`,
+        declaringFolders,
+        (folders) => folders?.length === 1 && folders[0] === folder
+      );
+    try {
+      const file = vscode.Uri.joinPath(before, "renamed.sysml");
+      await vscode.workspace.fs.writeFile(
+        file,
+        Buffer.from("package RenamedFolderPackage { part def Mast; }\n")
+      );
+      await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(file));
+      await declaredOnlyIn("folder-before");
+
+      const rename = new vscode.WorkspaceEdit();
+      rename.renameFile(before, after);
+      assert.ok(await vscode.workspace.applyEdit(rename), "the folder was not renamed");
+
+      await declaredOnlyIn("folder-after");
+    } finally {
+      await closeAllEditorsForTests();
+      for (const folder of [before, after]) {
+        await vscode.workspace.fs.delete(folder, { recursive: true }).then(undefined, () => {});
+      }
+    }
+  });
+
   it("finds references across files", async function () {
     this.timeout(20000);
     const useDoc = await vscode.workspace.openTextDocument(getFixturePath("use.sysml"));

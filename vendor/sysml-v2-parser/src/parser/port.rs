@@ -1,8 +1,7 @@
 //! Port definition and port usage parsing.
 
 use crate::ast::{
-    DeclarationName, Node, PortBody, PortBodyElement, PortDef, PortDefBody, PortDefBodyElement,
-    PortUsage,
+    Node, PortBody, PortBodyElement, PortDef, PortDefBody, PortDefBodyElement, PortUsage,
 };
 use crate::parser::action::in_out_decl;
 use crate::parser::attribute::{
@@ -17,9 +16,6 @@ use crate::parser::lex::{
     PORT_DEF_BODY_STARTERS,
 };
 use crate::parser::node_from_to;
-use crate::parser::usage::{
-    multiplicity_node, optional_typings, prefix_redefinition_target, specialization_clauses,
-};
 use crate::parser::Input;
 use nom::branch::alt;
 use nom::bytes::complete::tag;
@@ -181,15 +177,6 @@ pub(crate) fn port_usage(input: Input<'_>) -> IResult<Input<'_>, Node<PortUsage>
 }
 
 fn port_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<PortUsage>> {
-    enum PortUsageHead {
-        PrefixRedefines {
-            redefines: Node<crate::ast::SubsettingRelationship>,
-        },
-        Named {
-            name: Option<DeclarationName>,
-        },
-    }
-
     let start = input;
     let (input, _) = ws_and_notes(input)?;
     // `OccurrenceUsageMember = MemberPrefix ownedRelatedElement += OccurrenceUsageElement`, so
@@ -227,45 +214,13 @@ fn port_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<PortUsage>> {
     // `attribute::attribute_usage`'s identical fix for why this can't reuse `ws1`'s earlier
     // consumption (a short name leaves fresh un-consumed whitespace after it).
     let (input, _) = ws_and_notes(input)?;
-    let peek = input;
-    let (input, usage_head) = if (peek.fragment().starts_with(b":")
-        && !peek.fragment().starts_with(b":>")
-        && !peek.fragment().starts_with(b":>>"))
-        || starts_with_keyword(peek.fragment(), b"defined")
-    {
-        (input, PortUsageHead::Named { name: None })
+    let (input, name) = if crate::parser::lex::starts_unnamed_usage(input) {
+        (input, None)
     } else {
-        alt((
-            map(
-                preceded(ws_and_notes, prefix_redefinition_target),
-                |(_, redefines)| PortUsageHead::PrefixRedefines { redefines },
-            ),
-            map(name, |name| PortUsageHead::Named { name: Some(name) }),
-        ))
-        .parse(input)?
+        map(name, Some).parse(input)?
     };
-    let (input, name, prefix_redefines) = match usage_head {
-        PortUsageHead::PrefixRedefines { redefines } => (input, None, Some(redefines)),
-        PortUsageHead::Named { name } => (input, name, None),
-    };
-    let (input, type_result) = optional_typings(input)?;
-    let (type_ref_span, _, typing) =
-        crate::parser::usage::typing_reference_fields_from_result(type_result);
-    let (input, multiplicity) = opt(multiplicity_node).parse(input)?;
-    // `MultiplicityPart`'s `ordered`/`nonunique`, which may sit either side of a specialization
-    // clause: `port ports : Port[0..*] nonunique :> objects;` (`Systems Library/Ports.sysml:48`).
-    let (input, modifiers) = crate::parser::usage::multiplicity_modifier_slots(input)?;
-    let (input, clauses) = specialization_clauses(input)?;
-    // `FeatureSpecialization+ MultiplicityPart?`: the multiplicity may follow the clauses,
-    // `port lugNutPort :>> lugNutPort [5];` (SysML v2 Spec Annex A SimpleVehicleModel.sysml).
-    let (input, multiplicity) = if multiplicity.is_none() {
-        opt(preceded(ws_and_notes, multiplicity_node)).parse(input)?
-    } else {
-        (input, multiplicity)
-    };
-    let (input, modifiers) =
-        crate::parser::usage::multiplicity_modifier_slots_after(modifiers, input)?;
-    let redefines = clauses.redefines.or(prefix_redefines);
+    let (input, header) = crate::parser::usage::feature_usage_header(input)?;
+    let type_ref_span = header.typing.as_ref().map(|typing| typing.span);
     // §6 G11: `port :>> pe = c1.pb;` -- a port usage may carry a feature value, which binds it to
     // another port rather than declaring a fresh one.
     let (input, value) = opt(preceded(
@@ -283,14 +238,16 @@ fn port_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<PortUsage>> {
                 prefix,
                 name,
                 short_name,
-                typing,
-                multiplicity,
-                multiplicity_modifiers: modifiers,
-                subsets: clauses.subsets,
-                redefines,
-                references: clauses.references,
-                crosses: clauses.crosses,
-                intersects: clauses.intersects,
+                typing: header.typing,
+                multiplicity: header.multiplicity,
+                multiplicity_modifiers: header.multiplicity_modifiers,
+                subsets: header
+                    .subsets
+                    .map(|relationship| (relationship, header.subsetting_value)),
+                redefines: header.redefines,
+                references: header.references,
+                crosses: header.crosses,
+                intersects: header.intersects,
                 value,
                 body,
                 type_ref_span,

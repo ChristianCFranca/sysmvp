@@ -402,17 +402,9 @@ pub(crate) fn parse_requirement_usage_payload_with_abstract(
     // Without this, the `<…>` form fails `name()` and falls through to `ExtendedLibraryDecl`.
     let (input, short_name) = short_name_prefix(input)?;
     let (input, name) = {
-        let (peek, _) = ws_and_notes(input)?;
-        let starts_body_or_spec = peek.fragment().starts_with(b":")
-            || peek.fragment().starts_with(b";")
-            || peek.fragment().starts_with(b"{")
-            || peek.fragment().starts_with(b"::>")
-            || starts_with_keyword(peek.fragment(), b"references")
-            || starts_with_keyword(peek.fragment(), b"redefines")
-            || starts_with_keyword(peek.fragment(), b"subsets");
         // The anonymous `requirement references X { … }` / `requirement : Type { … }` forms
         // leave the name unauthored.
-        if starts_body_or_spec {
+        if crate::parser::lex::starts_unnamed_usage(input) {
             (input, None)
         } else {
             let (input, n) = preceded(ws_and_notes, name).parse(input)?;
@@ -606,7 +598,7 @@ fn stakeholder_redefinition_member_inner(
     let start = input;
     let (input, _) = preceded(ws_and_notes, tag(&b"stakeholder"[..])).parse(input)?;
     let (input, _) = ws1(input)?;
-    let (input, _) = tag(&b":>>"[..]).parse(input)?;
+    let (input, _) = crate::parser::lex::spelled_redefine_operator(input)?;
     let (input, target) = preceded(ws_and_notes, qualified_reference).parse(input)?;
     let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
     Ok((
@@ -1448,6 +1440,7 @@ pub(crate) fn concern_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Concern
         multiplicity: header.multiplicity,
         subsets: header.subsets,
         redefines: header.redefines,
+        references: header.references,
         body,
         is_definition: def_kw.is_some(),
         membership: crate::ast::Membership::feature(visibility, visibility_span),

@@ -974,6 +974,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "connector_end_not_feature",
+        severity: "error",
+        meaning: "A connection, allocation or succession end names a definition; a connector end reference-subsets a feature (SysML 8.2.2.13.1, KerML 8.3.3.3.9).",
+        typical_fix: "Declare a usage of that definition and connect it: `concern a : A;`, then `connect a to b`.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "binding_data_type_to_class",
         severity: "error",
         meaning: "A binding connects a feature typed only by data types (attributes) with one typed only by classes (parts, items). KerML 7.4.6.1: data types and classes are disjoint, so the binding can never hold.",

@@ -171,6 +171,7 @@ fn use_case_usage_tail(
             multiplicity: header.multiplicity,
             subsets: header.subsets,
             redefines: header.redefines,
+            references: header.references,
             body,
             membership,
         },

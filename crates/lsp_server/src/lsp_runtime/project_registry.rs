@@ -1,10 +1,11 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, RwLock};
 
+use sysml_query::source::canonicalize_or_self;
 use sysml_query::Services;
 use sysml_query::StandardLibraryAvailability;
-use tower_lsp::lsp_types::Url;
+use tower_lsp::lsp_types::{FileChangeType, FileEvent, Url};
 
 use crate::session::state::ServerState;
 use crate::session::WorkspaceHandle;
@@ -540,6 +541,75 @@ impl ProjectRegistry {
             .collect()
     }
 
+    pub(crate) fn handles_indexing_removed_uri(&self, uri: &Url) -> Vec<WorkspaceHandle> {
+        let uri = crate::common::util::normalize_removed_file_uri(uri);
+        self.handles()
+            .into_iter()
+            .filter(|handle| handle.snapshot().index.contains_key(&uri))
+            .collect()
+    }
+
+    /// Whether a project of this editor is rooted at `folder` or below it.
+    pub(crate) fn folder_holds_project(&self, folder: &Url) -> bool {
+        let folder = [crate::common::util::normalize_removed_file_uri(folder)];
+        self.inner
+            .read()
+            .expect("project registry poisoned")
+            .handles
+            .keys()
+            .filter_map(|root| library_root_url(&root.0))
+            .any(|root| sysml_query::source::uri_under_any(&root, &folder))
+    }
+
+    /// Indexed documents below a folder that no longer exists, as removals.
+    pub(crate) fn removed_folder_events(&self, folder: &Url) -> Vec<FileEvent> {
+        self.documents_under(folder)
+            .into_iter()
+            .map(|uri| FileEvent {
+                uri,
+                typ: FileChangeType::DELETED,
+            })
+            .collect()
+    }
+
+    /// Indexed documents below a renamed folder, as removals paired with their new places.
+    pub(crate) fn moved_folder_events(&self, old: &Url, new: &Url) -> Vec<FileEvent> {
+        let old_folder = crate::common::util::normalize_removed_file_uri(old);
+        let (Ok(old_folder), Ok(new_folder)) = (old_folder.to_file_path(), new.to_file_path())
+        else {
+            return Vec::new();
+        };
+        let mut events = Vec::new();
+        for removed in self.removed_folder_events(old) {
+            let moved = removed.uri.to_file_path().ok().and_then(|path| {
+                let moved = new_folder.join(path.strip_prefix(&old_folder).ok()?);
+                moved.is_file().then(|| Url::from_file_path(moved).ok())?
+            });
+            events.push(removed);
+            events.extend(moved.map(|uri| FileEvent {
+                uri,
+                typ: FileChangeType::CREATED,
+            }));
+        }
+        events
+    }
+
+    fn documents_under(&self, folder: &Url) -> BTreeSet<Url> {
+        let folder = [crate::common::util::normalize_removed_file_uri(folder)];
+        self.handles()
+            .iter()
+            .flat_map(|handle| {
+                handle
+                    .snapshot()
+                    .index
+                    .keys()
+                    .filter(|uri| sysml_query::source::uri_under_any(uri, &folder))
+                    .cloned()
+                    .collect::<Vec<_>>()
+            })
+            .collect()
+    }
+
     pub(crate) fn admission_errors(&self) -> Vec<(PathBuf, String)> {
         self.inner
             .read()
@@ -694,10 +764,6 @@ impl ProjectRegistry {
             }
         }
     }
-}
-
-fn canonicalize_or_self(path: &Path) -> PathBuf {
-    std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf())
 }
 
 /// A manifest-admitted library root as a URL normalised the same way indexed document URIs are.

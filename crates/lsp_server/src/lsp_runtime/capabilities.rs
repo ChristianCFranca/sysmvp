@@ -66,20 +66,22 @@ pub(crate) fn server_capabilities(
         // A single-file rename in the Explorer is otherwise only visible as a delete/create pair
         // from the filesystem watcher, which is not atomic: a dependent's diagnostics can observe
         // the gap between the two events. `didRenameFiles` reports both halves of one user action
-        // together, so the rebuild happens as one batch with no such window. Folder renames are
-        // deliberately excluded (`matches: File`): the protocol reports only the folder URI, not
-        // its contents, and the watcher's per-file delete/create pairs already rebuild correctly.
+        // together, so the rebuild happens as one batch with no such window. Folders are declared
+        // too: the watcher filters by file extension and may report a renamed or deleted folder
+        // as one event for the folder, which that filter drops.
         workspace: Some(WorkspaceServerCapabilities {
             file_operations: Some(WorkspaceFileOperationsServerCapabilities {
                 did_rename: Some(FileOperationRegistrationOptions {
-                    filters: vec![FileOperationFilter {
-                        scheme: Some("file".to_string()),
-                        pattern: FileOperationPattern {
-                            glob: "**/*.{sysml,kerml}".to_string(),
-                            matches: Some(FileOperationPatternKind::File),
-                            options: None,
-                        },
-                    }],
+                    filters: vec![
+                        file_operation_filter("**/*.{sysml,kerml}", FileOperationPatternKind::File),
+                        file_operation_filter("**/*", FileOperationPatternKind::Folder),
+                    ],
+                }),
+                did_delete: Some(FileOperationRegistrationOptions {
+                    filters: vec![file_operation_filter(
+                        "**/*",
+                        FileOperationPatternKind::Folder,
+                    )],
                 }),
                 ..WorkspaceFileOperationsServerCapabilities::default()
             }),
@@ -103,4 +105,15 @@ pub(crate) fn server_capabilities(
     }
 
     capabilities
+}
+
+fn file_operation_filter(glob: &str, matches: FileOperationPatternKind) -> FileOperationFilter {
+    FileOperationFilter {
+        scheme: Some("file".to_string()),
+        pattern: FileOperationPattern {
+            glob: glob.to_string(),
+            matches: Some(matches),
+            options: None,
+        },
+    }
 }

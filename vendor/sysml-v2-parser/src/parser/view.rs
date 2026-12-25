@@ -871,6 +871,7 @@ pub(crate) fn viewpoint_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Viewp
                 typing: header.typing,
                 subsets: header.subsets,
                 redefines: header.redefines,
+                references: header.references,
                 body,
                 membership: Membership::feature(visibility, visibility_span),
             },
@@ -896,12 +897,7 @@ pub(crate) fn rendering_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Rende
     } else {
         (after_gap, input)
     };
-    let (input, name_str) = if after_gap.fragment().starts_with(b":")
-        || crate::parser::lex::starts_with_keyword(after_gap.fragment(), b"references")
-        || after_gap.fragment().starts_with(b"[")
-        || after_gap.fragment().starts_with(b"{")
-        || after_gap.fragment().starts_with(b";")
-    {
+    let (input, name_str) = if crate::parser::lex::starts_unnamed_usage(after_gap) {
         (after_gap, None)
     } else if short_name.is_some() {
         let (input, n) = name(input)?;
@@ -914,42 +910,14 @@ pub(crate) fn rendering_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Rende
     // Header clauses, each retained: leading `:>>` redefinition (the anonymous form), typing,
     // multiplicity (before or after the typing), and a `:>` subsets clause -- `asTreeDiagram :
     // GraphicalRendering[1] :> renderings { ... }` (Systems Library `Views.sysml`).
-    let (input, leading_redefines) =
-        opt(preceded(ws_and_notes, crate::parser::usage::redefinition)).parse(input)?;
-    let (input, leading_references) =
-        nom::multi::many0(crate::parser::usage::reference_subsetting).parse(input)?;
-    let (input, leading_multiplicity) = opt(preceded(
-        ws_and_notes,
-        crate::parser::usage::multiplicity_node,
-    ))
-    .parse(input)?;
-    let (input, type_result) = crate::parser::usage::optional_typings(input)?;
-    let (_, type_name, typing) =
-        crate::parser::usage::typing_reference_fields_from_result(type_result);
-    let (input, trailing_multiplicity) = if leading_multiplicity.is_none() {
-        opt(preceded(
-            ws_and_notes,
-            crate::parser::usage::multiplicity_node,
-        ))
-        .parse(input)?
-    } else {
-        (input, None)
-    };
-    let (input, modifiers) = crate::parser::usage::multiplicity_modifier_slots(input)?;
-    let (input, redefines) = if leading_redefines.is_none() {
-        opt(preceded(ws_and_notes, crate::parser::usage::redefinition)).parse(input)?
-    } else {
-        (input, leading_redefines)
-    };
-    let (input, subsets) =
-        opt(preceded(ws_and_notes, crate::parser::usage::subsetting)).parse(input)?;
-    let subsets = subsets.map(|(target, _value)| target);
-    let (input, trailing_references) =
-        nom::multi::many0(crate::parser::usage::reference_subsetting).parse(input)?;
-    let references = crate::parser::usage::append_single_target_subsettings(
-        leading_references,
-        trailing_references,
-    );
+    let (input, header) = parse_feature_usage_header(input)?;
+    let type_name = header
+        .typing
+        .as_ref()
+        .and_then(|typing| typing.value.target.first().copied());
+    let subsetting_value = header
+        .subsetting_value
+        .map(crate::parser::feature_value::wrap_bind_expression);
     // Optional value clause: `= columnView.viewRendering` (Systems Library `Views.sysml`).
     let (input, value) = opt(crate::parser::feature_value::feature_value_part).parse(input)?;
     let (input, body) = rendering_usage_body(input)?;
@@ -963,13 +931,13 @@ pub(crate) fn rendering_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Rende
                 name: name_str,
                 short_name,
                 type_name,
-                typing,
-                multiplicity: leading_multiplicity.or(trailing_multiplicity),
-                multiplicity_modifiers: modifiers,
-                subsets,
-                redefines,
-                references,
-                value,
+                typing: header.typing,
+                multiplicity: header.multiplicity,
+                multiplicity_modifiers: header.multiplicity_modifiers,
+                subsets: header.subsets,
+                redefines: header.redefines,
+                references: header.references,
+                value: subsetting_value.or(value),
                 body,
                 membership: Membership::feature(visibility, visibility_span),
             },

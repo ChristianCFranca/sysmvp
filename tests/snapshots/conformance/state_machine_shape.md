@@ -60,8 +60,8 @@ package Machines {
   (document "memory://snapshot/state_machine_shape.md"
     (diagnostics
       (diagnostic
-        (severity warning)
-        (code "initial_state_invalid_target")
+        (severity error)
+        (code "connector_end_not_feature")
         (source "semantic")
         (range (start 4 20) (end 4 29))
         (related-information

@@ -1,4 +1,5 @@
 import { ANALYSIS_STATUS_CHANGED_METHOD } from "../generated/editor-status";
+import { MODEL_FILES_GLOB, PROJECT_FILES_GLOB, watchFolders } from "./folderEvents";
 import { analysisRequestMiddleware } from "./pendingAnalysis";
 import { MODEL_DOCUMENT_SELECTOR } from "./lspDocumentSelector";
 import * as fs from "fs";
@@ -386,8 +387,8 @@ export function startLanguageClient(
     synchronize: {
       configurationSection: ["spec42.inlayHints"],
       fileEvents: [
-        vscode.workspace.createFileSystemWatcher("**/*.{sysml,kerml}"),
-        vscode.workspace.createFileSystemWatcher("**/{.project.json,spec42.toml,sysand-lock.toml,env.toml}"),
+        vscode.workspace.createFileSystemWatcher(MODEL_FILES_GLOB),
+        vscode.workspace.createFileSystemWatcher(PROJECT_FILES_GLOB),
       ],
     },
     initializationOptions: {
@@ -457,6 +458,7 @@ export function startLanguageClient(
   });
 
   context.subscriptions.push(
+    watchFolders(client),
     client.onDidChangeState(({ newState }) => {
       if (newState === State.Starting) {
         setServerHealth(context, "starting", "Starting SysML language server.");

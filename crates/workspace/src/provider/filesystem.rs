@@ -9,8 +9,8 @@ use std::path::{Path, PathBuf};
 
 use sysml_query::library::{LibraryClosureOptions, LibraryRoot};
 use sysml_query::source::{
-    FilesystemProvider, ProjectSourceScope, SourceAuthority, SourceError, SourceKind,
-    SourceLoadReport, SourceProvider,
+    canonicalize_or_self, FilesystemProvider, ProjectSourceScope, SourceAuthority, SourceError,
+    SourceKind, SourceLoadReport, SourceProvider,
 };
 use sysml_query::Services;
 
@@ -228,10 +228,6 @@ fn merge_library_paths(configured: &[PathBuf], project: &[PathBuf]) -> Vec<PathB
         }
     }
     merged
-}
-
-fn canonicalize_or_self(path: &Path) -> PathBuf {
-    std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf())
 }
 
 fn resolve_workspace_root(target: &Path, workspace_root: Option<&Path>) -> PathBuf {

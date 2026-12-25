@@ -527,6 +527,8 @@ pub struct EnumerationUsage {
     /// Every authored typing target in source order (`Typings`, SysML 8.2.2.6.5).
     pub typing: Option<Node<crate::ast::TypingRelationship>>,
     pub multiplicity: Option<Node<Multiplicity>>,
+    pub subsets: Option<Node<SubsettingRelationship>>,
+    pub redefines: Option<Node<SubsettingRelationship>>,
     /// Authored reference subsetting (`::>` or `references`).
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     /// `ValuePart`: `enum size : SizeChoice = SizeChoice::small;` (`Usage` admits it).
@@ -594,6 +596,8 @@ pub struct ConcernUsage {
     pub multiplicity: Option<Node<Multiplicity>>,
     pub subsets: Option<Node<SubsettingRelationship>>,
     pub redefines: Option<Node<SubsettingRelationship>>,
+    /// `::>` / `references` clauses.
+    pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     pub body: RequirementDefBody,
     /// True for `concern def ...`, false for a bare `concern ...` usage. `concern_usage` handles
     /// both the `concern` and `concern def` textual forms itself rather than through a separate
@@ -641,6 +645,8 @@ pub struct CaseUsage {
     pub multiplicity: Option<Node<Multiplicity>>,
     pub subsets: Option<Node<SubsettingRelationship>>,
     pub redefines: Option<Node<SubsettingRelationship>>,
+    /// `::>` / `references` clauses.
+    pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     /// True for `abstract case ...`.
     pub is_abstract: bool,
     /// True for `variation case ...` (VariabilityTest.sysml), as on [`UseCaseUsage`].
@@ -689,6 +695,8 @@ pub struct AnalysisCaseUsage {
     pub typing: Option<Node<crate::ast::TypingRelationship>>,
     pub subsets: Option<Node<SubsettingRelationship>>,
     pub redefines: Option<Node<SubsettingRelationship>>,
+    /// `::>` / `references` clauses.
+    pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     pub body: UseCaseDefBody,
     /// See [`RequirementUsage::membership`]; `analysis_case_usage` captures real visibility,
     /// `kind` always [`crate::ast::MembershipKind::FeatureMembership`].
@@ -735,6 +743,8 @@ pub struct VerificationCaseUsage {
     /// `parse_feature_usage_header` header and then silently discarded when this struct was
     /// built, e.g. `verification v :>> BaseV;` re-emitted as `verification v;`.
     pub redefines: Option<Node<SubsettingRelationship>>,
+    /// `::>` / `references` clauses.
+    pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     /// True for `abstract verification ...`.
     pub is_abstract: bool,
     /// `variation` (`RefPrefix`'s alternative to `abstract`).
@@ -772,6 +782,8 @@ pub struct UseCaseUsage {
     /// built, e.g. `use case uc :>> BaseUC;` re-emitted as `use case uc;`. Shared by both the
     /// member-position `use case` and the `then use case ...` succession form.
     pub redefines: Option<Node<SubsettingRelationship>>,
+    /// `::>` / `references` clauses.
+    pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     pub body: UseCaseDefBody,
     /// See [`RequirementUsage::membership`]; captures real visibility at member position
     /// (`use_case_usage`), `visibility: None` at the `then use case ...` control-flow position
