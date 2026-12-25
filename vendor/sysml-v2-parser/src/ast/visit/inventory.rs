@@ -2699,6 +2699,9 @@ macro_rules! ast_traversal {
                 PartDefBodyElement::ItemDef(field_0) => {
                     visitor.visit_item_def(field_0);
                 }
+                PartDefBodyElement::IndividualDef(field_0) => {
+                    visitor.visit_individual_def(field_0);
+                }
                 PartDefBodyElement::ItemUsage(field_0) => {
                     visitor.visit_item_usage(field_0);
                 }
@@ -3441,6 +3444,15 @@ macro_rules! ast_traversal {
                 }
                 PartUsageBodyElement::ItemDef(field_0) => {
                     visitor.visit_item_def(field_0);
+                }
+                PartUsageBodyElement::AttributeDef(field_0) => {
+                    visitor.visit_attribute_def(field_0);
+                }
+                PartUsageBodyElement::InterfaceDef(field_0) => {
+                    visitor.visit_interface_def(field_0);
+                }
+                PartUsageBodyElement::IndividualDef(field_0) => {
+                    visitor.visit_individual_def(field_0);
                 }
                 PartUsageBodyElement::ItemUsage(field_0) => {
                     visitor.visit_item_usage(field_0);

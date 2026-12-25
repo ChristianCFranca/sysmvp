@@ -349,9 +349,16 @@ fn part_def_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartDefBod
             }),
             map(variant_usage, PartDefBodyElement::VariantUsage),
             map(part_usage, |p| PartDefBodyElement::PartUsage(Box::new(p))),
-            map(occurrence_usage, |n| {
-                PartDefBodyElement::OccurrenceUsage(Box::new(n))
-            }),
+            // `individual def Name` before the usage that shares its `individual` prefix.
+            alt((
+                map(
+                    crate::parser::individual::individual_def,
+                    PartDefBodyElement::IndividualDef,
+                ),
+                map(occurrence_usage, |n| {
+                    PartDefBodyElement::OccurrenceUsage(Box::new(n))
+                }),
+            )),
         )),
         alt((
             map(interface_usage, PartDefBodyElement::InterfaceUsage),

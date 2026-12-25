@@ -1600,6 +1600,11 @@ fn try_package_body_structure<'a>(
     try_package_body_dispatch!(input, start, starter, Message, flow_usage, |usage| {
         PackageBodyElement::FlowUsage(Box::new(usage))
     });
+    // `succession flow a.x to b.y;` (BNF `SuccessionFlowUsage`) shares its first keyword with
+    // `SuccessionAsUsage`, which the connector group declined.
+    try_package_body_dispatch!(input, start, starter, Succession, flow_usage, |usage| {
+        PackageBodyElement::FlowUsage(Box::new(usage))
+    });
     Err(nom::Err::Error(nom::error::Error::new(
         input,
         nom::error::ErrorKind::Alt,
