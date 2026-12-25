@@ -7,7 +7,8 @@
 // - a relationship matrix comes from the product's grid metadata: its rows, its columns and its
 //   cells, each cell naming a relationship edge between its row and its column. A Grid View with
 //   two `expose` members and no rendering puts the first on the rows and the second on the
-//   columns, untraced elements included (the fork's `grid_trace_matrix`);
+//   columns, untraced elements included (the fork's `grid_trace_matrix`). An element of both
+//   exposes is on both axes, and a relationship between two of them has a cell for each end;
 // - an element table (`render asElementTable`) comes from the product's `elementTable`.
 // A mark's kind is the edge's kind, refined by the prefix keyword its declaration carries
 // (`#refinement dependency` is a refinement); its direction is the edge's source.
@@ -37,7 +38,7 @@ export interface MarkKind {
   token: MarkToken;
   /** Traceability relationships are shown by default; typing and specialization are not. */
   traceability: boolean;
-  /** Marks of this kind in the matrix. */
+  /** Relationships of this kind in the matrix, each counted once. */
   count: number;
 }
 
@@ -169,7 +170,7 @@ function matrix(input: ViewInput, projection: Extract<Projection, { kind: "grid-
   const rowAt = new Map(metadata.rows.map((node, position) => [node, position]));
   const columnAt = new Map(metadata.columns.map((node, position) => [node, position]));
   const cells = new Map<string, GridMark[]>();
-  const counts = new Map<string, number>();
+  const counts = new Map<string, Set<number>>();
   for (const cell of metadata.cells) {
     const row = rowAt.get(cell.row);
     const column = columnAt.get(cell.column);
@@ -181,10 +182,10 @@ function matrix(input: ViewInput, projection: Extract<Projection, { kind: "grid-
     const satisfaction = projection.nodes[edge.origin]?.satisfaction;
     marks.push({ edge: cell.edge, kind, forward: edge.source === cell.row, origin: edge.origin, ...(satisfaction ? { satisfaction } : {}) });
     cells.set(key, marks);
-    counts.set(kind, (counts.get(kind) ?? 0) + 1);
+    counts.set(kind, (counts.get(kind) ?? new Set()).add(cell.edge));
   }
   const kinds = [...counts.entries()]
-    .map(([key, count]) => ({ ...markKindOf(key), count }))
+    .map(([key, edges]) => ({ ...markKindOf(key), count: edges.size }))
     .sort((a, b) => rank(a.key) - rank(b.key) || a.key.localeCompare(b.key));
   const specification = input.specification;
   const complete = !!specification && specification.rendering.status === "none" && specification.exposures.length === 2;
@@ -247,6 +248,12 @@ export function buildGrid(input: ViewInput): GridModel {
     const built = matrix(input, projection);
     if (!built.complete && input.specification?.rendering.status === "none") {
       notices.push("Rows and columns list only elements with a relationship. Expose two groups, rows first, to see untraced elements.");
+    }
+    if (built.complete) {
+      const empty = [["first", "rows", built.rows], ["second", "columns", built.columns]] as const;
+      for (const [expose, axis, entries] of empty) {
+        if (entries.length === 0) notices.push(`The ${expose} expose gives no ${axis}. Packages and relationships such as a dependency are never ${axis}.`);
+      }
     }
     content = built;
   } else if (input.product.elementTable) {

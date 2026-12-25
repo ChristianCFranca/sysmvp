@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="548" height="391" viewBox="0 0 548 391" data-theme="light" data-view-kind="grid-view">
+
+<rect class="vr-canvas" width="548" height="391" fill="#EEEEF1"/>
+<g class="vr-frame"><rect x="8" y="8" width="532" height="375" rx="6" fill="none" stroke="#C9C8D6" stroke-width="1"/><path d="M14,8 H193.71 V26 L185.71,34 H8 V14 Q8,8 14,8 Z" fill="#E3E3EA" stroke="#C9C8D6" stroke-width="1"/><text x="20" y="24.45" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F">«view» </tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#040316">noColumns</tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F"> : GridView</tspan></text><text x="20" y="51.29" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Concerns::*;</tspan></text><text x="20" y="67.56" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Conflicts::*;</tspan></text><rect x="14" y="72.55" width="520" height="16.28" rx="3" fill="#FEF3C7"/><text x="20" y="83.84" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="400" fill="#B45309">The second expose gives no columns. Packages and relationships such as a dependency are never columns.</tspan></text></g>
+<rect x="28" y="124.83" width="133.91" height="238" fill="#FFFFFF" stroke="#B5B4C6"/>
+<rect x="28" y="124.83" width="133.91" height="98" fill="#E6E6EE"/>
+<rect x="28" y="334.83" width="133.91" height="28" fill="#E6E6EE"/>
+<rect x="28" y="222.83" width="89.91" height="28" fill="#FEF3C7"/>
+<rect x="28" y="250.83" width="89.91" height="28" fill="#FEF3C7"/>
+<rect x="28" y="278.83" width="89.91" height="28" fill="#FEF3C7"/>
+<rect x="28" y="306.83" width="89.91" height="28" fill="#FEF3C7"/>
+<line x1="117.91" y1="146.82" x2="161.91" y2="146.82" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="117.91" y1="124.83" x2="117.91" y2="362.83" stroke="#B5B4C6" stroke-width="1"/>
+<line x1="28" y1="222.83" x2="161.91" y2="222.83" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="250.83" x2="161.91" y2="250.83" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="278.83" x2="161.91" y2="278.83" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="306.83" x2="161.91" y2="306.83" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="334.83" x2="161.91" y2="334.83" stroke="#B5B4C6" stroke-width="1"/>
+<line x1="28" y1="222.83" x2="161.91" y2="222.83" stroke="#B5B4C6" stroke-width="1"/>
+<text x="143.91" y="214.83" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" transform="rotate(-90 143.91 214.83)" xml:space="preserve">Traces</text>
+<text x="38" y="240.27" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" xml:space="preserve">FastBoiling</text>
+<text x="139.91" y="240.27" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" text-anchor="middle" xml:space="preserve">0</text>
+<text x="38" y="268.27" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" xml:space="preserve">ChildSafety</text>
+<text x="139.91" y="268.27" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" text-anchor="middle" xml:space="preserve">0</text>
+<text x="38" y="296.27" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" xml:space="preserve">LowPrice</text>
+<text x="139.91" y="296.27" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" text-anchor="middle" xml:space="preserve">0</text>
+<text x="38" y="324.27" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" xml:space="preserve">QuietMorning</text>
+<text x="139.91" y="324.27" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" text-anchor="middle" xml:space="preserve">0</text>
+<text x="38" y="352.28" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" xml:space="preserve">Traces</text>
+</svg>

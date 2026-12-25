@@ -3264,13 +3264,15 @@ fn diagram_metadata(
 
 /// Fork: a Grid View with no rendering and two `expose` members as a traceability matrix
 /// (SysML v2 9.2.20.2.5, relationship matrix view). The elements the first expose names are
-/// the rows and those the second names (and the first does not) the columns, in declaration
-/// order, whether or not they take part in a relationship: an empty row or column is an
-/// element without a trace. Elements that declare a drawn relationship (a satisfy, a derivation
+/// the rows and those the second names the columns, in declaration order, whether or not they
+/// take part in a relationship: an empty row or column is an element without a trace. An
+/// element both exposes name is on both axes, so the same expose twice is a square matrix of
+/// how its elements relate to each other. Elements that declare a drawn relationship (a satisfy, a derivation
 /// connection, a dependency) are its cells, never rows, and packages are never on an axis. An
 /// element nested in another exposed element that is not a package is listed only where it
 /// takes part in a relationship with the other axis. A cell is a relationship between its row
-/// and its column in either direction; its edge says which end is the source.
+/// and its column in either direction; its edge says which end is the source. A relationship
+/// between two elements that are on both axes has two cells, one in the row of each end.
 fn grid_trace_matrix(
     roots: &[DiagramOccurrenceIdentity],
     elements: &[DiagramElement],
@@ -3342,23 +3344,23 @@ fn grid_trace_matrix(
         .collect::<Vec<_>>();
     let mut nested = nested.to_vec();
     nested.extend(chain_ends.iter().map(|(occurrence, _)| occurrence.clone()));
-    let pool = |group: &[DiagramOccurrenceIdentity], skip: &[DiagramOccurrenceIdentity]| {
+    let pool = |group: &[DiagramOccurrenceIdentity]| {
         let mut pool = Vec::new();
         for root in ordered.iter().filter(|root| group.contains(root)) {
-            if !skip.contains(root) && eligible(root) {
+            if eligible(root) {
                 pool.push(root.clone());
             }
             pool.extend(
                 chain_ends
                     .iter()
-                    .filter(|(_, top)| top == root && !skip.contains(root))
+                    .filter(|(_, top)| top == root)
                     .map(|(occurrence, _)| occurrence.clone()),
             );
         }
         pool
     };
-    let row_pool = pool(first, &[]);
-    let column_pool = pool(second, first);
+    let row_pool = pool(first);
+    let column_pool = pool(second);
     let linked = |root: &DiagramOccurrenceIdentity, others: &[DiagramOccurrenceIdentity]| {
         relationships.iter().any(|(_, edge)| {
             (&edge.source_occurrence == root && others.contains(&edge.target_occurrence))
@@ -3377,20 +3379,18 @@ fn grid_trace_matrix(
         .collect::<Vec<_>>();
     let cells = relationships
         .iter()
-        .filter_map(|(index, edge)| {
+        .flat_map(|(index, edge)| {
             let (source, target) = (&edge.source_occurrence, &edge.target_occurrence);
-            let (row, column) = if rows.contains(source) && columns.contains(target) {
-                (source, target)
-            } else if rows.contains(target) && columns.contains(source) {
-                (target, source)
-            } else {
-                return None;
-            };
-            Some(DiagramGridCell {
-                row: row.clone(),
-                column: column.clone(),
-                edge: *index as u32,
-            })
+            let reversed = (source != target).then_some((target, source));
+            std::iter::once((source, target))
+                .chain(reversed)
+                .filter(|(row, column)| rows.contains(row) && columns.contains(column))
+                .map(|(row, column)| DiagramGridCell {
+                    row: row.clone(),
+                    column: column.clone(),
+                    edge: *index as u32,
+                })
+                .collect::<Vec<_>>()
         })
         .collect();
     DiagramViewMetadata::Grid {
@@ -3540,8 +3540,8 @@ fn grid_metadata(
     };
     if let Some((first, second)) = axes {
         // Local patch: every element of the first expose that can take the row end is a row,
-        // every element of the second that can take the column end is a column, and a cell is
-        // a relationship from a row to a column.
+        // every element of the second that can take the column end is a column (one that both
+        // expose can be both), and a cell is a relationship from a row to a column.
         let rows = roots
             .iter()
             .filter(|root| first.contains(root))
@@ -3553,7 +3553,7 @@ fn grid_metadata(
             .collect::<Vec<_>>();
         let columns = roots
             .iter()
-            .filter(|root| second.contains(root) && !first.contains(root))
+            .filter(|root| second.contains(root))
             .filter(|root| {
                 can_be(root, rows_are_targets)
                     || relationships.iter().any(|(_, edge)| column(edge) == *root)

@@ -34,6 +34,16 @@ export function visibleMarks(matrix: RelationshipMatrix, row: number, column: nu
   return (matrix.cells.get(cellKey(row, column)) ?? []).filter((mark) => kinds.has(mark.kind));
 }
 
+/**
+ * The relationships shown in `rows` and `columns`, each one once: between two elements that are
+ * on both axes a relationship has a mark in the row of each end.
+ */
+export function shownRelationships(matrix: RelationshipMatrix, rows: readonly number[], columns: readonly number[], kinds: ReadonlySet<string>): GridMark[] {
+  const shown = new Map<number, GridMark>();
+  for (const row of rows) for (const column of columns) for (const mark of visibleMarks(matrix, row, column, kinds)) if (!shown.has(mark.edge)) shown.set(mark.edge, mark);
+  return [...shown.values()];
+}
+
 interface VerdictLabel {
   sign: string;
   text: string;
@@ -93,7 +103,8 @@ function csvField(value: string): string {
 
 /**
  * The table as CSV (RFC 4180, CRLF, UTF-8 with a byte order mark so spreadsheet programs read
- * the accents). A matrix gets a trace count per row and per column; a cell lists its marks.
+ * the accents). A matrix gets a trace count per row and per column, and in the corner its number of
+ * relationships; a cell lists its marks.
  */
 export function gridToCsv(model: GridModel, selection: GridSelection = defaultSelection(model)): string {
   const content = model.content;
@@ -117,7 +128,7 @@ export function gridToCsv(model: GridModel, selection: GridSelection = defaultSe
       });
       lines.push([entry.id ?? "", entry.name, ...cells, String(count)]);
     }
-    lines.push(["", "Traces", ...totals.map(String), String(totals.reduce((sum, value) => sum + value, 0))]);
+    lines.push(["", "Traces", ...totals.map(String), String(shownRelationships(content, selection.rows, columns, kinds).length)]);
   }
   return `\uFEFF${lines.map((line) => line.map(csvField).join(",")).join("\r\n")}\r\n`;
 }
