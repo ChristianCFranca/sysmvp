@@ -57,6 +57,17 @@ pub(crate) fn usage_declaration(input: Input<'_>) -> IResult<Input<'_>, Node<Usa
     usage_declaration_with_identification(start, input, identification)
 }
 
+/// The `declaredName?` half of a usage's `Identification`, which a specialization clause spelled
+/// as a word (`ref redefines x;`) must not be read as.
+pub(crate) fn optional_usage_name(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Option<crate::ast::DeclarationName>> {
+    if crate::parser::lex::starts_specialization_word(input) {
+        return Ok((input, None));
+    }
+    opt(crate::parser::lex::name).parse(input)
+}
+
 /// [`usage_declaration`] for a production whose clause after the declaration starts with one of
 /// the `follow` keywords; see [`crate::parser::lex::identification_before`].
 pub(crate) fn usage_declaration_before<'a>(
@@ -64,7 +75,13 @@ pub(crate) fn usage_declaration_before<'a>(
     follow: &[&[u8]],
 ) -> IResult<Input<'a>, Node<UsageDeclaration>> {
     let start = input;
-    let (input, identification) = crate::parser::lex::identification_before(input, follow)?;
+    let (after_short_name, _) = crate::parser::lex::short_name_prefix(input)?;
+    let (input, identification) =
+        if crate::parser::lex::starts_specialization_word(after_short_name) {
+            identification(input)?
+        } else {
+            crate::parser::lex::identification_before(input, follow)?
+        };
     usage_declaration_with_identification(start, input, identification)
 }
 
@@ -451,21 +468,6 @@ pub(crate) fn typing_node(
     spelling: crate::ast::TypingSpelling,
 ) -> Node<TypingRelationship> {
     typing_relationship_node(span, TypingKind::Typing, is_conjugated, target, spelling)
-}
-
-/// Build a single-target `TypingRelationship` from an already-parsed arena identity and the
-/// surrounding relationship span. Used by ad hoc `ref`-declaration call sites that parse one
-/// symbolic `:` target rather than the comma-aware `typings`/`optional_typings` production.
-pub(crate) fn single_target_typing(
-    span: Span,
-    target: QualifiedReferenceId,
-) -> Node<TypingRelationship> {
-    typing_node(
-        span,
-        false,
-        vec![target],
-        crate::ast::TypingSpelling::Operator,
-    )
 }
 
 /// Single-target convenience over [`subsetting_relationship_node`] for ad hoc `:>`/`:>>`-family

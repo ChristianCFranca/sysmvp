@@ -87,15 +87,11 @@ package Behavior {
         )
       )
       (diagnostic
-        (severity warning)
-        (code "transition_endpoint_invalid_state")
+        (severity error)
+        (code "connector_end_not_feature")
         (source "semantic")
-        (range (start 21 8) (end 21 46))
+        (range (start 21 36) (end 21 45))
         (related-information
-          (related
-            (uri "memory://snapshot/behavior_conformance.md")
-            (range (start 20 8) (end 20 20))
-          )
           (related
             (uri "memory://snapshot/behavior_conformance.md")
             (range (start 2 4) (end 2 23))
@@ -148,15 +144,11 @@ package Behavior {
         )
       )
       (diagnostic
-        (severity warning)
-        (code "transition_endpoint_invalid_state")
+        (severity error)
+        (code "connector_end_not_feature")
         (source "semantic")
-        (range (start 21 8) (end 21 46))
+        (range (start 21 36) (end 21 45))
         (related-information
-          (related
-            (uri "memory://snapshot/behavior_conformance.md")
-            (range (start 20 8) (end 20 20))
-          )
           (related
             (uri "memory://snapshot/behavior_conformance.md")
             (range (start 2 4) (end 2 23))

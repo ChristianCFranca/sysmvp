@@ -52,13 +52,16 @@ pub(crate) fn allocation_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Allo
     let (input, _) = nom::combinator::opt(preceded(tag(&b"abstract"[..]), ws1)).parse(input)?;
     let (input, _) = tag(&b"allocation"[..]).parse(input)?;
     let (input, _) = ws1(input)?;
-    let (
-        input,
-        crate::ast::Identification {
-            short_name,
-            name: name_str,
-        },
-    ) = crate::parser::lex::identification(input)?;
+    // `allocation allocate a to b;`: the keyword opens the ends, it does not name the usage.
+    let (input, short_name) = crate::parser::lex::short_name_prefix(input)?;
+    let (peek, _) = ws_and_notes(input)?;
+    let (input, name_str) = if crate::parser::lex::starts_with_keyword(peek.fragment(), b"allocate")
+    {
+        (input, None)
+    } else {
+        let (input, identification) = crate::parser::lex::identification(input)?;
+        (input, identification.name)
+    };
 
     let (input, header) = feature_usage_header(input)?;
     let typing = header.typing;

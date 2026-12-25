@@ -10,7 +10,7 @@ use crate::parser::build_recovery_error_node_from_span;
 use crate::parser::definition_prefix::{parse_definition_prefix, DefinitionPrefixOptions};
 use crate::parser::lex::{identification, visibility_prefix, ws1, ws_and_notes};
 use crate::parser::node_from_to;
-use crate::parser::usage::{feature_usage_header, multiplicity_node};
+use crate::parser::usage::feature_usage_header;
 use crate::parser::with_span;
 use crate::parser::Input;
 use nom::bytes::complete::tag;
@@ -184,7 +184,6 @@ pub(crate) fn enum_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Enumeratio
     let (input, _) = ws1(input)?;
     let (input, crate::ast::Identification { short_name, name }) =
         crate::parser::lex::identification(input)?;
-    let (input, multiplicity) = opt(multiplicity_node).parse(input)?;
     let (input, header) = feature_usage_header(input)?;
     let (input, value) = opt(crate::parser::feature_value::feature_value_part).parse(input)?;
     let (input, body) = attribute_body(input)?;
@@ -197,9 +196,13 @@ pub(crate) fn enum_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Enumeratio
                 name,
                 short_name,
                 typing: header.typing,
+                subsets: header.subsets,
+                redefines: header.redefines,
                 references: header.references,
-                multiplicity,
-                value,
+                multiplicity: header.multiplicity,
+                value: value.or(header
+                    .subsetting_value
+                    .map(crate::parser::feature_value::wrap_bind_expression)),
                 body,
                 is_end,
                 membership: Membership::feature(visibility, visibility_span),

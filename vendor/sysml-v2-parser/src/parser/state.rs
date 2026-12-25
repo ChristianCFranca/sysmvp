@@ -452,7 +452,7 @@ fn state_ref_inner(input: Input<'_>) -> IResult<Input<'_>, Node<RefDecl>> {
     )))
     .parse(input)?;
     let kind_keyword = kind_keyword.flatten();
-    let (input, name) = opt(name).parse(input)?;
+    let (input, name) = crate::parser::usage::optional_usage_name(input)?;
     let (input, leading_multiplicity) = opt(preceded(
         ws_and_notes,
         crate::parser::usage::multiplicity_node,
@@ -494,6 +494,8 @@ fn state_ref_inner(input: Input<'_>) -> IResult<Input<'_>, Node<RefDecl>> {
     let (input, subsets) = opt(preceded(ws_and_notes, subsetting))
         .parse(input)
         .map(|(input, clause)| (input, clause.map(|(relationship, _value)| relationship)))?;
+    let (input, references) =
+        nom::multi::many0(crate::parser::usage::reference_subsetting).parse(input)?;
 
     let (input, _) = ws_and_notes(input)?;
     let (mut input, value) = opt(preceded(
@@ -529,6 +531,7 @@ fn state_ref_inner(input: Input<'_>) -> IResult<Input<'_>, Node<RefDecl>> {
                 typing,
                 redefines,
                 subsets,
+                references,
                 multiplicity,
                 multiplicity_modifiers,
                 value,
@@ -831,14 +834,8 @@ pub(crate) fn state_usage(input: Input<'_>) -> IResult<Input<'_>, Node<StateUsag
     }
     // `state :>> mode { ... }` and `state redefines mode;` are anonymous too: the clause is the
     // `FeatureSpecializationPart` that follows the empty `Identification`.
-    let (input, n) = if after_gap.fragment().starts_with(b":")
-        || starts_with_keyword(after_gap.fragment(), b"redefines")
-        || starts_with_keyword(after_gap.fragment(), b"subsets")
-        || after_gap.fragment().starts_with(b";")
-        || after_gap.fragment().starts_with(b"{")
-        || after_gap.fragment().starts_with(b"[")
+    let (input, n) = if crate::parser::lex::starts_unnamed_usage(after_gap)
         || starts_with_keyword(after_gap.fragment(), b"parallel")
-        || starts_with_keyword(after_gap.fragment(), b"defined")
     {
         (after_gap, None)
     } else {
@@ -846,24 +843,11 @@ pub(crate) fn state_usage(input: Input<'_>) -> IResult<Input<'_>, Node<StateUsag
         let (input, n) = name(input)?;
         (input, Some(n))
     };
-    let (input, leading) = crate::parser::usage::specialization_clauses(input)?;
-    let (input, type_result) = crate::parser::usage::optional_typings(input)?;
-    let (input, multiplicity) =
-        nom::combinator::opt(crate::parser::usage::multiplicity_node).parse(input)?;
-    let (input, multiplicity_modifiers) = crate::parser::usage::multiplicity_modifier_slots(input)?;
-    let (input, trailing) = crate::parser::usage::specialization_clauses(input)?;
-    let (_type_ref_span, type_name, typing) =
-        crate::parser::usage::typing_reference_fields_from_result(type_result);
-    let subsets = trailing
-        .subsets
-        .clone()
-        .or(leading.subsets.clone())
-        .map(|(target, _)| target);
-    let redefines = trailing.redefines.clone().or(leading.redefines.clone());
-    let references = crate::parser::usage::append_single_target_subsettings(
-        leading.references,
-        trailing.references,
-    );
+    let (input, header) = crate::parser::usage::feature_usage_header(input)?;
+    let type_name = header
+        .typing
+        .as_ref()
+        .and_then(|typing| typing.value.target.first().copied());
     // Optional modifier before body: `parallel` or `initial` (SysML state usage)
     let (input, body_modifier) = state_body_modifier(input)?;
     let (input, _) = ws_and_notes(input)?;
@@ -885,12 +869,12 @@ pub(crate) fn state_usage(input: Input<'_>) -> IResult<Input<'_>, Node<StateUsag
                 short_name,
                 state_reference: None,
                 type_name,
-                typing,
-                multiplicity,
-                multiplicity_modifiers,
-                subsets,
-                redefines,
-                references,
+                typing: header.typing,
+                multiplicity: header.multiplicity,
+                multiplicity_modifiers: header.multiplicity_modifiers,
+                subsets: header.subsets,
+                redefines: header.redefines,
+                references: header.references,
                 body_modifier,
                 body,
                 membership: Membership::feature(visibility, visibility_span),

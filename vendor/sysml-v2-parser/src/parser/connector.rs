@@ -31,11 +31,9 @@ use crate::ast::{
 };
 use crate::parser::expr::path_expression;
 use crate::parser::feature_value::feature_value_part;
-use crate::parser::lex::{name, qualified_reference, starts_with_keyword, ws1, ws_and_notes};
+use crate::parser::lex::{name, starts_with_keyword, ws1, ws_and_notes};
 use crate::parser::node_from_to;
-use crate::parser::usage::{
-    feature_usage_header, multiplicity_node, redefinition, single_target_typing, subsetting,
-};
+use crate::parser::usage::{feature_usage_header, multiplicity_node, redefinition};
 use crate::parser::with_span;
 use crate::parser::Input;
 use nom::branch::alt;
@@ -115,7 +113,9 @@ pub(crate) fn end_decl(input: Input<'_>) -> IResult<Input<'_>, Node<EndDecl>> {
         || crate::parser::lex::starts_with_any_keyword(
             fragment,
             &[b"subsets", b"redefines", b"references", b"crosses"],
-        ) {
+        )
+        || crate::parser::lex::starts_specialization_word(input)
+    {
         // `UsageDeclaration = Identification? FeatureSpecializationPart?`: a specialization
         // operator right after `end` means the end has no label of its own.
         (input, EndIdentity::Anonymous)
@@ -256,7 +256,7 @@ pub(crate) fn ref_decl(input: Input<'_>) -> IResult<Input<'_>, Node<RefDecl>> {
         nom::combinator::verify(name, |n| {
             !matches!(
                 crate::parser::lex::name_bytes(input, *n),
-                b"redefines" | b"subsets" | b"references" | b"crosses"
+                b"redefines" | b"subsets" | b"references" | b"crosses" | b"defined"
             )
         }),
     ))
@@ -269,20 +269,9 @@ pub(crate) fn ref_decl(input: Input<'_>) -> IResult<Input<'_>, Node<RefDecl>> {
     // participant[2] nonunique ordered;` (`Interfaces.sysml`).
     let (input, redefines) = opt(preceded(ws_and_notes, redefinition)).parse(input)?;
 
-    let (input, type_ref_span, typing) = {
-        let (peek, _) = ws_and_notes(input)?;
-        if peek.fragment().starts_with(b":") && !peek.fragment().starts_with(b":>") {
-            let (input, (type_ref_span, type_name)) = preceded(
-                ws_and_notes,
-                preceded(tag(&b":"[..]), with_span(qualified_reference)),
-            )
-            .parse(input)?;
-            let typing = Some(single_target_typing(type_ref_span, type_name));
-            (input, Some(type_ref_span), typing)
-        } else {
-            (input, None, None)
-        }
-    };
+    let (input, type_result) = crate::parser::usage::optional_typings(input)?;
+    let (type_ref_span, _, typing) =
+        crate::parser::usage::typing_reference_fields_from_result(type_result);
     let (input, trailing_multiplicity) =
         opt(preceded(ws_and_notes, multiplicity_node)).parse(input)?;
     // `nonunique`/`ordered` may directly follow the multiplicity, before any further
@@ -305,23 +294,30 @@ pub(crate) fn ref_decl(input: Input<'_>) -> IResult<Input<'_>, Node<RefDecl>> {
     //
     // Both kinds may repeat, and they may interleave: `derived ref item subjectParameter :
     // Usage[1..1] subsets parameter, usage subsets Metadata::metadataItems;`
-    // (`sysml.library/Systems Library/SysML.sysml:78`) writes two `subsets` clauses. Only these
-    // two kinds are read, because they are the only two `RefDecl` can hold -- a `::>`/`=>`
-    // clause stays unconsumed and is reported rather than silently dropped.
-    let (input, subsets, redefines) = {
+    // (`sysml.library/Systems Library/SysML.sysml:78`) writes two `subsets` clauses. A `=>` clause,
+    // which `RefDecl` cannot hold, stays unconsumed and is reported rather than silently dropped.
+    let (input, subsets, redefines, references) = {
         let mut input = input;
         let mut subsets: Option<Node<crate::ast::SubsettingRelationship>> = None;
         let mut redefines = redefines;
+        let mut references = Vec::new();
         loop {
             let (after_ws, _) = ws_and_notes(input)?;
-            if let Ok((rest, (relationship, _value))) = subsetting(after_ws) {
+            if let Ok((rest, relationship)) =
+                crate::parser::usage::subsetting_before_value(after_ws)
+            {
                 crate::parser::usage::merge_into(&mut subsets, relationship);
                 input = rest;
             } else if let Ok((rest, relationship)) = redefinition(after_ws) {
                 crate::parser::usage::merge_into(&mut redefines, relationship);
                 input = rest;
+            } else if let Ok((rest, relationship)) =
+                crate::parser::usage::reference_subsetting(after_ws)
+            {
+                references.push(relationship);
+                input = rest;
             } else {
-                break (input, subsets, redefines);
+                break (input, subsets, redefines, references);
             }
         }
     };
@@ -329,18 +325,10 @@ pub(crate) fn ref_decl(input: Input<'_>) -> IResult<Input<'_>, Node<RefDecl>> {
     // leading `:>`: `ref :> annotatedElement : SysML::ConnectionDefinition;` (Domain Libraries
     // `CauseAndEffect.sysml`). The position before the specializations is read above.
     let (input, type_ref_span, typing) = if typing.is_none() {
-        let (peek, _) = ws_and_notes(input)?;
-        if peek.fragment().starts_with(b":") && !peek.fragment().starts_with(b":>") {
-            let (input, (type_ref_span, type_name)) = preceded(
-                ws_and_notes,
-                preceded(tag(&b":"[..]), with_span(qualified_reference)),
-            )
-            .parse(input)?;
-            let typing = Some(single_target_typing(type_ref_span, type_name));
-            (input, Some(type_ref_span), typing)
-        } else {
-            (input, type_ref_span, typing)
-        }
+        let (input, type_result) = crate::parser::usage::optional_typings(input)?;
+        let (type_ref_span, _, typing) =
+            crate::parser::usage::typing_reference_fields_from_result(type_result);
+        (input, type_ref_span, typing)
     } else {
         (input, type_ref_span, typing)
     };
@@ -369,6 +357,7 @@ pub(crate) fn ref_decl(input: Input<'_>) -> IResult<Input<'_>, Node<RefDecl>> {
                 name: parsed_name,
                 typing,
                 subsets,
+                references,
                 redefines,
                 multiplicity: trailing_multiplicity.or(leading_multiplicity),
                 multiplicity_modifiers: modifiers,

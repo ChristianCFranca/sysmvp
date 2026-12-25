@@ -356,6 +356,8 @@ pub struct ExhibitState {
     pub subsets: Option<Node<SubsettingRelationship>>,
     /// Optional `redefines` / `:>>` clause, from before or after the body.
     pub redefines: Option<Node<SubsettingRelationship>>,
+    /// `::>` / `references` clauses.
+    pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     /// Authored `parallel`/`initial` modifier before the body, with its keyword span:
     /// `ExhibitStateUsage` shares `StateUsageBody` with a plain state usage. See
     /// [`crate::ast::StateBodyModifier`].
@@ -1680,6 +1682,8 @@ pub struct RefDecl {
     /// requirement originalRequirement[1] :>> originalRequirements :> participant { ... }`
     /// (Systems Library `Domain Libraries/Requirement Derivation/DerivationConnections.sysml`).
     pub subsets: Option<Node<SubsettingRelationship>>,
+    /// `::>` / `references` clauses.
+    pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     /// Multiplicity clause (BNF `MultiplicityPart`), from either the pre-specialization
     /// position (`ref originalRequirement[1] :>> ...`) or the post-typing position (`ref
     /// otherParticipants : Port [1..*] nonunique :> ...`, Systems Library `Interfaces.sysml`).
@@ -1710,6 +1714,7 @@ impl PartialEq for RefDecl {
             && self.typing == other.typing
             && self.redefines == other.redefines
             && self.subsets == other.subsets
+            && self.references == other.references
             && self.multiplicity == other.multiplicity
             && self.multiplicity_modifiers == other.multiplicity_modifiers
             && self.value == other.value
@@ -2109,6 +2114,11 @@ pub struct AssertConstraintMember {
     /// comma-separated target in authored order: `assert constraint c : A, B;` is one
     /// `FeatureTyping` clause with two targets (`UsageDeclaration`), not a malformed member.
     pub typing: Option<Node<TypingRelationship>>,
+    pub multiplicity: Option<Node<Multiplicity>>,
+    pub subsets: Option<Node<SubsettingRelationship>>,
+    pub redefines: Option<Node<SubsettingRelationship>>,
+    /// `::>` / `references` clauses.
+    pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     pub body: ConstraintDefBody,
     /// `true` for a negated assert: `assert not constraint ...`.
     pub is_negated: bool,

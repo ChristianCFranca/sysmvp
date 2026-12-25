@@ -1054,6 +1054,11 @@ pub(crate) fn emit_exhibit_state(
     if let Some(redefines) = &exhibit.redefines {
         emit_subsetting_clause(w, &redefines.value)?;
     }
+    crate::emit::structure::emit_single_target_subsettings(
+        w,
+        crate::ast::SubsettingKind::References,
+        &exhibit.references,
+    )?;
     emit_state_def_body(w, path, &exhibit.body)
 }
 

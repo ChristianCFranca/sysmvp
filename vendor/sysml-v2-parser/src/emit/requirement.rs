@@ -561,6 +561,11 @@ pub(crate) fn emit_concern_usage(
     if let Some(redefines) = &concern.redefines {
         emit_subsetting_clause(w, &redefines.value)?;
     }
+    super::structure::emit_single_target_subsettings(
+        w,
+        crate::ast::SubsettingKind::References,
+        &concern.references,
+    )?;
     emit_requirement_body(w, path, &concern.body)
 }
 
@@ -611,6 +616,11 @@ pub(crate) fn emit_use_case_usage(
     if let Some(redefines) = &usage.redefines {
         emit_subsetting_clause(w, &redefines.value)?;
     }
+    super::structure::emit_single_target_subsettings(
+        w,
+        crate::ast::SubsettingKind::References,
+        &usage.references,
+    )?;
     emit_use_case_body(w, path, &usage.body)
 }
 
@@ -656,6 +666,11 @@ pub(crate) fn emit_analysis_case_usage(
     if let Some(redefines) = &usage.redefines {
         emit_subsetting_clause(w, &redefines.value)?;
     }
+    super::structure::emit_single_target_subsettings(
+        w,
+        crate::ast::SubsettingKind::References,
+        &usage.references,
+    )?;
     emit_use_case_body(w, path, &usage.body)
 }
 
@@ -709,6 +724,11 @@ pub(crate) fn emit_verification_case_usage(
     if let Some(redefines) = &usage.redefines {
         emit_subsetting_clause(w, &redefines.value)?;
     }
+    super::structure::emit_single_target_subsettings(
+        w,
+        crate::ast::SubsettingKind::References,
+        &usage.references,
+    )?;
     emit_use_case_body(w, path, &usage.body)
 }
 
@@ -762,6 +782,11 @@ pub(crate) fn emit_case_usage(
     if let Some(redefines) = &usage.redefines {
         emit_subsetting_clause(w, &redefines.value)?;
     }
+    super::structure::emit_single_target_subsettings(
+        w,
+        crate::ast::SubsettingKind::References,
+        &usage.references,
+    )?;
     emit_use_case_body(w, path, &usage.body)
 }
 
@@ -1063,6 +1088,9 @@ pub(crate) fn emit_enumeration_usage(
     }
     if let Some(mult) = &usage.multiplicity {
         emit_multiplicity(w, &mult.value)?;
+    }
+    for relationship in [&usage.subsets, &usage.redefines].into_iter().flatten() {
+        super::structure::emit_subsetting_clause(w, &relationship.value)?;
     }
     super::structure::emit_single_target_subsettings(
         w,

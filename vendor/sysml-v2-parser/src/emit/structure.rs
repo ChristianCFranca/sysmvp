@@ -1510,6 +1510,7 @@ pub(crate) fn emit_ref_decl(
     if let Some(subsets) = &decl.subsets {
         emit_subsetting_clause(w, &subsets.value)?;
     }
+    emit_single_target_subsettings(w, crate::ast::SubsettingKind::References, &decl.references)?;
     if let Some(value) = &decl.value {
         emit_feature_value(w, value)?;
     }

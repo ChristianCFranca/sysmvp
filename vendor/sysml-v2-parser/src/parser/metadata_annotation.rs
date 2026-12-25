@@ -391,7 +391,8 @@ fn extended_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<crate::ast:
     let (peek, _) = ws_and_notes(input)?;
     if peek.fragment().starts_with(b";")
         || peek.fragment().starts_with(b"{")
-        || crate::parser::occurrence_prefix::next_word_is_reserved(peek)
+        || (crate::parser::occurrence_prefix::next_word_is_reserved(peek)
+            && !crate::parser::lex::starts_specialization_word(peek))
     {
         return Err(nom::Err::Error(nom::error::Error::new(
             peek,

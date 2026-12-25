@@ -80,6 +80,34 @@ impl<D> SemanticModel<D> {
             {
                 self.collect_connection_usage_related_features(id, diagnostics)?;
             }
+            // SysML 8.2.2.13.1 `ConnectorEnd`: an end owns a ReferenceSubsetting, whose
+            // `referencedFeature` is a Feature (KerML 8.3.3.3.9), so `connect A to b` cannot name
+            // a definition. An interface end is judged by the stricter port rule below, a binding
+            // by `binding_end_not_feature`, and a declared end (`a ::> A`) as the reference
+            // subsetting it spells.
+            if !matches!(
+                declaration.kind,
+                DeclarationKind::InterfaceUsage
+                    | DeclarationKind::Bind
+                    | DeclarationKind::KermlBinding
+            ) && !self.is_end_feature(id)
+            {
+                self.collect_target_kind(
+                    id,
+                    &[
+                        ReferenceKind::ConnectorEnd,
+                        ReferenceKind::AllocateSource,
+                        ReferenceKind::AllocateTarget,
+                        ReferenceKind::Succession,
+                        ReferenceKind::ThenTarget,
+                        ReferenceKind::InitialState,
+                    ],
+                    |kind| element_kind(kind).conforms_to(ElementKind::Feature),
+                    DiagnosticCode::ConnectorEndNotFeature,
+                    DiagnosticSeverity::Error,
+                    diagnostics,
+                )?;
+            }
             // KerML `validateConnectorRelatedFeatures` for a flow with a bare `from`/`to` end:
             // its FlowEnd subsets nothing, so the flow relates fewer than two features.
             if matches!(

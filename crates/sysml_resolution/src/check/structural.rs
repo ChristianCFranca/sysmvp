@@ -943,11 +943,22 @@ impl<D> SemanticModel<D> {
             // no Feature to chain from, so the chain does not resolve (the Pilot reports
             // "Couldn't resolve reference to Feature 'A'"), even though name lookup reaches `x`
             // through `A`'s namespace. Expression operands (`A.x` inside a value) are judged by
-            // the expression rules instead.
-            if reference.flags.dotted
-                && reference.kind != ReferenceKind::MemberAccessOperand
-                && reference.chaining_feature_ends.len() > 1
-            {
+            // the expression rules instead. An end written as an expression (`connect A.x to b`,
+            // `allocate`, `bind`) is lowered as an operand sourced at its connector, without the
+            // `dotted` flag.
+            let connector_end = matches!(
+                reference.kind,
+                ReferenceKind::MemberAccessOperand
+                    | ReferenceKind::AllocateSource
+                    | ReferenceKind::AllocateTarget
+                    | ReferenceKind::BindSource
+                    | ReferenceKind::BindTarget
+                    | ReferenceKind::Succession
+            ) && (crate::resolve::is_connector_declaration(source.kind)
+                || source.kind == DeclarationKind::BareConnect);
+            let dotted_name =
+                reference.flags.dotted && reference.kind != ReferenceKind::MemberAccessOperand;
+            if (connector_end || dotted_name) && reference.chaining_feature_ends.len() > 1 {
                 if let Some(path) = self.resolution.member_access_paths.get(&index) {
                     let non_feature = reference.chaining_feature_ends.iter().find_map(|end| {
                         match path.get(*end as usize) {

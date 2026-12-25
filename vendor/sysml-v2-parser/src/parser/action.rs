@@ -175,7 +175,7 @@ fn action_ref_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<crate::ast
     let (input, kind_keyword) =
         opt(crate::parser::connector::ref_decl_kind_keyword).parse(input)?;
     // `ref :>> name ...` (redefinition) may omit the name before `:>>`.
-    let (input, parsed_name) = opt(name).parse(input)?;
+    let (input, parsed_name) = crate::parser::usage::optional_usage_name(input)?;
     let (input, multiplicity) = opt(preceded(
         ws_and_notes,
         crate::parser::usage::multiplicity_node,
@@ -221,6 +221,8 @@ fn action_ref_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<crate::ast
         crate::parser::usage::subsetting_before_value,
     ))
     .parse(input)?;
+    let (input, references) =
+        nom::multi::many0(crate::parser::usage::reference_subsetting).parse(input)?;
     // The whole `ValuePart` (`=`, `:=`, `default`, `default :=`), as the part-body route keeps
     // it. Only `= expr` was read here, so `ref :>> x default y;` lost its value to the skip
     // below with no diagnostic (#173).
@@ -255,6 +257,7 @@ fn action_ref_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<crate::ast
                 typing,
                 redefines,
                 subsets,
+                references,
                 multiplicity,
                 multiplicity_modifiers: crate::ast::MultiplicityModifiers::default(),
                 value,
@@ -382,6 +385,61 @@ pub(crate) fn in_out_decl(input: Input<'_>) -> IResult<Input<'_>, Node<InOutDecl
     crate::parser::span::reference_transaction(input, in_out_decl_inner)
 }
 
+/// Whether a subsetting, redefinition or reference opens the declaration in place of a name.
+fn starts_unnamed_relationship(input: Input<'_>) -> bool {
+    crate::parser::lex::starts_unnamed_usage(input)
+        && ws_and_notes(input).is_ok_and(|(peek, _)| {
+            let text = peek.fragment();
+            text.starts_with(b":>") || text.starts_with(b"::>") || text[0].is_ascii_alphabetic()
+        })
+}
+
+/// Whether the declaration ends here (`in;`, `in {`), which leaves nothing declared.
+fn starts_parameter_end(input: Input<'_>) -> bool {
+    ws_and_notes(input).is_ok_and(|(peek, _)| matches!(peek.fragment().first(), Some(b';' | b'{')))
+}
+
+/// `port :>> x`, `state : S`: a usage kind followed directly by a specialization. The kind's own
+/// production owns the member; read here, the keyword would become the parameter's name.
+fn starts_unnamed_kinded_usage(input: Input<'_>) -> bool {
+    const KINDS: &[&[u8]] = &[
+        b"port",
+        b"state",
+        b"connection",
+        b"interface",
+        b"allocation",
+        b"flow",
+        b"message",
+        b"constraint",
+        b"requirement",
+        b"concern",
+        b"case",
+        b"analysis",
+        b"verification",
+        b"view",
+        b"viewpoint",
+        b"rendering",
+        b"enum",
+        b"individual",
+        b"snapshot",
+        b"timeslice",
+    ];
+    let Some(kind) = KINDS
+        .iter()
+        .find(|kind| starts_with_keyword(input.fragment(), kind))
+    else {
+        return false;
+    };
+    let after =
+        nom::bytes::complete::take::<_, _, nom::error::Error<Input<'_>>>(kind.len()).parse(input);
+    after
+        .and_then(|(rest, _)| ws_and_notes(rest))
+        .is_ok_and(|(rest, _)| {
+            !matches!(rest.fragment().first(), Some(b';' | b'{'))
+                && crate::parser::lex::starts_unnamed_usage(rest)
+        })
+}
+
 fn in_out_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InOutDecl>> {
     let start = input;
     let (input, _) = ws_and_notes(input)?;
@@ -404,6 +462,7 @@ fn in_out_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InOutDecl>> {
         || starts_with_keyword(peek.fragment(), b"bool")
         || starts_with_keyword(peek.fragment(), b"feature")
         || starts_with_keyword(peek.fragment(), b"calc")
+        || starts_unnamed_kinded_usage(peek)
     {
         return Err(nom::Err::Error(nom::error::Error::new(
             input,
@@ -475,9 +534,16 @@ fn in_out_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InOutDecl>> {
         // The parameter's `UsageDeclaration` reaches `Identification`, so a short name may
         // precede the name or stand alone: `in <'X1'> x : T;`, `in <'X1'> : T;`.
         let (input, short_name) = crate::parser::lex::short_name_prefix(input)?;
-        let (peek_anon, _) = ws_and_notes(input)?;
+        // `out ref :>> publish;` is a `ReferenceUsage`, which `RefDecl` models like the named
+        // `out ref publish : T;` of a port body.
+        if is_reference.is_some() && starts_unnamed_relationship(input) {
+            return Err(nom::Err::Error(nom::error::Error::new(
+                input,
+                nom::error::ErrorKind::Not,
+            )));
+        }
         let (input, param_name) =
-            if peek_anon.fragment().starts_with(b":") && !peek_anon.fragment().starts_with(b":>") {
+            if crate::parser::lex::starts_unnamed_usage(input) && !starts_parameter_end(input) {
                 (input, None)
             } else {
                 let (input, n) = preceded(ws_and_notes, name).parse(input)?;
@@ -2695,10 +2761,7 @@ pub(crate) fn action_usage(input: Input<'_>) -> IResult<Input<'_>, Node<ActionUs
     // (`action :>> subactions :> middle { ... }`, Systems Library `States.sysml`) -- the
     // clauses themselves are picked up by `specialization_clauses` below, mirroring
     // `attribute_usage`'s `PrefixRedefines`/`PrefixSubsets` heads.
-    let (input, name_str) = if after_gap.fragment().starts_with(b":")
-        || after_gap.fragment().starts_with(b"{")
-        || after_gap.fragment().starts_with(b";")
-        || starts_with_keyword(after_gap.fragment(), b"defined")
+    let (input, name_str) = if crate::parser::lex::starts_unnamed_usage(after_gap)
         || is_anonymous_accept_or_send_payload(after_gap.fragment())
     {
         (after_gap, None)
@@ -2727,6 +2790,10 @@ pub(crate) fn action_usage(input: Input<'_>) -> IResult<Input<'_>, Node<ActionUs
     // below, not part of a subsetting.
     let (input, trailing) = crate::parser::usage::specialization_clauses_before_value(input)?;
     let type_result = leading_type_result.or(trailing_type_result);
+    let (input, type_result) = match type_result {
+        Some(type_result) => (input, Some(type_result)),
+        None => crate::parser::usage::optional_typings(input)?,
+    };
     let (type_ref_span, type_name, typing) =
         crate::parser::usage::typing_reference_fields_from_result(type_result);
     let subsets = trailing

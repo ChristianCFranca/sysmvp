@@ -129,19 +129,7 @@ fn exhibit_state_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ExhibitState
         let (input, reference) = crate::parser::lex::reference_path(input)?;
         (input, None, None, Some(reference))
     };
-    let (input, leading) = specialization_clauses(input)?;
-    let (input, type_result) = optional_typings(input)?;
-    let (input, multiplicity) = opt(multiplicity_node).parse(input)?;
-    let (input, _) = crate::parser::usage::skip_usage_feature_modifiers(input)?;
-    let (input, trailing) = specialization_clauses(input)?;
-    let (_type_ref_span, _, typing) =
-        crate::parser::usage::typing_reference_fields_from_result(type_result);
-    let subsets = trailing
-        .subsets
-        .clone()
-        .or(leading.subsets.clone())
-        .map(|(target, _)| target);
-    let redefines_before_body = trailing.redefines.clone().or(leading.redefines.clone());
+    let (input, header) = crate::parser::usage::feature_usage_header(input)?;
     // §8.2.2.18.2: `ExhibitStateUsage` shares `StateUsageBody` with plain `state` usages, so the
     // same `parallel`/`initial` modifier is legal here too (OMG spec Annex `exhibit state
     // vehicleStates parallel { ... }` in `5-State-based Behavior-2.sysml`) -- GH-17.
@@ -166,7 +154,7 @@ fn exhibit_state_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ExhibitState
     } else {
         input
     };
-    let redefines = post_body_redefines.or(redefines_before_body);
+    let redefines = post_body_redefines.or(header.redefines);
     Ok((
         input,
         node_from_to(
@@ -182,10 +170,11 @@ fn exhibit_state_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ExhibitState
                 is_individual: is_individual.is_some(),
                 name,
                 state_reference,
-                typing,
-                multiplicity,
-                subsets,
+                typing: header.typing,
+                multiplicity: header.multiplicity,
+                subsets: header.subsets,
                 redefines,
+                references: header.references,
                 body,
                 membership: Membership::feature(visibility, visibility_span),
             },

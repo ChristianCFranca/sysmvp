@@ -1022,111 +1022,57 @@ fn interface_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InterfaceU
     } else {
         ws1(input)?
     };
-    // The `Identification` of the interface's `UsageDeclaration`; the name alternatives below
-    // then run unchanged on what follows it.
+    // The `Identification` of the interface's `UsageDeclaration`.
     let (input, short_name) = crate::parser::lex::short_name_prefix(input)?;
     let (input, _) = if short_name.is_some() {
         ws_and_notes(input)?
     } else {
         (input, ())
     };
-    // The typing is `UsageDeclaration`'s `FeatureTyping` clause: every comma-separated target
-    // (`interface original : FuelInterface, FuelInterface2 connect ...`, Pilot Xpect
-    // `InterfaceUsage_Invalid.sysml.xt`), not only the first.
-    let (input, named_interface) =
-        opt((name, opt(multiplicity_node), crate::parser::usage::typings)).parse(input)?;
-    let (input, iface_name, leading_multiplicity, typing) =
-        if let Some((iface_name, multiplicity, typing)) = named_interface {
-            (
-                input,
-                Some(iface_name),
-                multiplicity,
-                crate::parser::usage::typing_reference_fields_from_result(Some(typing)).2,
-            )
-        } else {
-            // GH-85: a bare name with no `: Type` at all, immediately followed by `connect`, e.g.
-            // `interface userToFlashlight connect user.onOffCmdPort to
-            // flashlight.onOffCmdPort { ... }` (OMG spec Annex `Flashlight Example/Flashlight
-            // Example.sysml`). Only *peeks* the `connect` keyword (doesn't consume it) so the
-            // `starts_with(b"connect")` dispatch below still finds it; guarded on the literal
-            // keyword following so a genuinely anonymous `interface connect a to b;` can't have
-            // `connect` itself misread as this name (that would require a second `connect`
-            // immediately after it, which never occurs in real source).
-            let (input, bare_named) = opt((
-                name,
-                opt(multiplicity_node),
-                preceded(ws_and_notes, nom::combinator::peek(tag(&b"connect"[..]))),
-            ))
-            .parse(input)?;
-            if let Some((iface_name, multiplicity, _)) = bare_named {
-                (input, Some(iface_name), multiplicity, None)
-            } else {
-                // A declared interface usage with a name but no typing and no `connect` clause:
-                // `interface i;`, `interface i { ... }`, `interface i :> J;`. `UsageDeclaration`
-                // makes the `: Type` optional, so the name above was reachable only through the
-                // typed or the `connect` spelling and this form fell through to the body parser
-                // with the name still unconsumed -- which then failed on it, sending the whole
-                // member to recovery.
-                //
-                // The lookahead is what keeps `interface a to b;` anonymous: `to` is not a
-                // declaration terminator, so `a` there stays the first connector end.
-                let (input, declared_name) = opt((
-                    name,
-                    opt(multiplicity_node),
-                    preceded(
-                        ws_and_notes,
-                        nom::combinator::peek(alt((
-                            tag(&b";"[..]),
-                            tag(&b"{"[..]),
-                            // `ValuePart`: `interface i = i1;` (InterfaceTest.sysml).
-                            tag(&b"="[..]),
-                            tag(&b":="[..]),
-                            tag(&b"default"[..]),
-                            tag(&b":>>"[..]),
-                            tag(&b":>"[..]),
-                            tag(&b"subsets"[..]),
-                            tag(&b"redefines"[..]),
-                            tag(&b"::>"[..]),
-                            tag(&b"references"[..]),
-                        ))),
-                    ),
-                ))
-                .parse(input)?;
-                if let Some((iface_name, multiplicity, _)) = declared_name {
-                    (input, Some(iface_name), multiplicity, None)
-                } else {
-                    let (input, typing) = opt(crate::parser::usage::typings).parse(input)?;
-                    (
-                        input,
-                        None,
-                        None,
-                        crate::parser::usage::typing_reference_fields_from_result(typing).2,
+    // A name counts only when something that may follow a declared name does: `to` may not, so
+    // `a` in `interface a to b;` stays the first connector end. `interface i connect a to b;`,
+    // `interface i;`, `interface i = i1;` and `interface i : I;` all name the interface.
+    let (input, iface_name) = opt(nom::sequence::terminated(
+        nom::combinator::verify(name, |_| !crate::parser::lex::starts_unnamed_usage(input)),
+        nom::combinator::peek(nom::combinator::verify(
+            preceded(opt(multiplicity_node), |input| {
+                ws_and_notes(input).map(|(rest, ())| (rest, rest))
+            }),
+            |rest| {
+                crate::parser::lex::starts_unnamed_usage(*rest)
+                    || rest.fragment().starts_with(b"=")
+                    || crate::parser::lex::starts_with_any_keyword(
+                        rest.fragment(),
+                        &[b"connect", b"default", b"typed", b"ordered", b"nonunique"],
                     )
-                }
-            }
-        };
-    // `FeatureSpecializationPart` also admits the `MultiplicityPart` after the typing
-    // (`interfaces : Interface[0..*] nonunique :> connections`), and its keyword slots follow
-    // the multiplicity in either position.
-    let declared = iface_name.is_some() || typing.is_some() || short_name.is_some();
-    let (input, multiplicity) = match leading_multiplicity {
-        Some(multiplicity) => (input, Some(multiplicity)),
-        None if declared => opt(multiplicity_node).parse(input)?,
-        None => (input, None),
-    };
-    let multiplicity = multiplicity.map(Box::new);
-    let (input, multiplicity_modifiers) = if declared {
-        crate::parser::usage::multiplicity_modifier_slots(input)?
+            },
+        )),
+    ))
+    .parse(input)?;
+    // `interface [1] a to [2] b;`: with nothing declared, a multiplicity belongs to the first end.
+    let opens_with_part = iface_name.is_none()
+        && short_name.is_none()
+        && input.fragment().starts_with(b"[")
+        && interface_part(input).is_ok();
+    let (input, header) = if opens_with_part {
+        (input, crate::parser::usage::UsageHeader::default())
     } else {
-        (input, crate::ast::MultiplicityModifiers::default())
+        crate::parser::usage::feature_usage_header(input)?
     };
-    let (input, spec) = crate::parser::usage::specialization_clauses(input)?;
-    let subsets = spec.subsets.map(|(target, _)| target);
-    let redefines = spec.redefines;
-    let references = spec.references;
+    let declared = iface_name.is_some()
+        || short_name.is_some()
+        || header.typing.is_some()
+        || header.multiplicity.is_some();
+    let had_specialization = header.had_specialization;
+    let typing = header.typing;
+    let multiplicity = header.multiplicity.map(Box::new);
+    let multiplicity_modifiers = header.multiplicity_modifiers;
+    let subsets = header.subsets;
+    let redefines = header.redefines;
+    let references = header.references;
     // `InterfaceUsageDeclaration = UsageDeclaration ValuePart? ( 'connect' InterfacePart )?`:
     // only a declared usage has a `ValuePart`.
-    let (input, value) = if declared {
+    let (input, value) = if declared || had_specialization {
         opt(preceded(
             ws_and_notes,
             crate::parser::feature_value::feature_value_part,
@@ -1135,7 +1081,11 @@ fn interface_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InterfaceU
     } else {
         (input, None)
     };
-    let value = value.map(Box::new);
+    let value = value
+        .or(header
+            .subsetting_value
+            .map(crate::parser::feature_value::wrap_bind_expression))
+        .map(Box::new);
     let (input, _) = ws_and_notes(input)?;
     if input.fragment().starts_with(b"connect") {
         let (input, _) = tag(&b"connect"[..]).parse(input)?;
@@ -1248,11 +1198,10 @@ pub(crate) fn part_ref_usage(input: Input<'_>) -> IResult<Input<'_>, Node<RefDec
             nom::error::ErrorKind::Tag,
         )));
     }
-    // An anonymous leading `:>> target` is a redefinition relationship, not punctuation before
-    // a declaration label. Leave that form to `connector::ref_decl`, which retains it in
-    // `RefDecl::redefines`; consuming it here would turn the target into `RefDecl::name`.
-    let (after_ref, _) = ws_and_notes(input)?;
-    if after_ref.fragment().starts_with(b":>>") {
+    // This route reads the named form; `connector::ref_decl` owns `ref :>> x;`, `ref redefines x;`
+    // and every other declaration that opens with its specializations.
+    let (after_short_name, _) = crate::parser::lex::short_name_prefix(input)?;
+    if crate::parser::lex::starts_unnamed_usage(after_short_name) {
         return Err(nom::Err::Error(nom::error::Error::new(
             input,
             nom::error::ErrorKind::Tag,
@@ -1293,6 +1242,7 @@ pub(crate) fn part_ref_usage(input: Input<'_>) -> IResult<Input<'_>, Node<RefDec
     let (input, subsets) =
         opt(preceded(ws_and_notes, crate::parser::usage::subsetting)).parse(input)?;
     let subsets = subsets.map(|(target, _value)| target);
+    let (input, references) = many0(crate::parser::usage::reference_subsetting).parse(input)?;
     let (input, value) = opt(preceded(
         preceded(ws_and_notes, tag(&b"="[..])),
         preceded(ws_and_notes, expression),
@@ -1317,6 +1267,7 @@ pub(crate) fn part_ref_usage(input: Input<'_>) -> IResult<Input<'_>, Node<RefDec
                 typing,
                 redefines,
                 subsets,
+                references,
                 multiplicity: leading_multiplicity.or(trailing_multiplicity),
                 multiplicity_modifiers,
                 value,
@@ -1986,7 +1937,7 @@ pub(crate) fn exhibit_state_as_state_usage(
         // §6 G18: previously dropped, which silently lost the redefinition target of
         // `exhibit <name> :>> <target>;`.
         redefines: exhibit.value.redefines,
-        references: Vec::new(),
+        references: exhibit.value.references,
         body_modifier: exhibit.value.body_modifier,
         body: exhibit.value.body,
         // GH-27: `ExhibitState` now carries its own `membership` (visibility prefix), so thread

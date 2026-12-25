@@ -1876,7 +1876,11 @@ impl<D> SemanticModel<D> {
                         let Some(target_kind) = self.kind_of(target) else {
                             continue;
                         };
-                        if is_state_kind(target_kind) {
+                        // A definition is reported as `connector_end_not_feature`.
+                        if is_state_kind(target_kind)
+                            || !crate::model::element_kind::element_kind(target_kind)
+                                .conforms_to(crate::ElementKind::Feature)
+                        {
                             continue;
                         }
                         diagnostics.push(self.reference_message_diagnostic(
@@ -1918,6 +1922,10 @@ impl<D> SemanticModel<D> {
                             continue;
                         }
                         let metaclass = crate::model::element_kind::element_kind(target_kind);
+                        // Reported as `connector_end_not_feature`.
+                        if !metaclass.conforms_to(crate::ElementKind::Feature) {
+                            continue;
+                        }
                         // SysML 7.17.5: a succession orders occurrences, so an item, part or
                         // other occurrence is a legal end even when it is not an action.
                         if metaclass.conforms_to(crate::ElementKind::OccurrenceUsage) {
@@ -2061,6 +2069,13 @@ impl<D> SemanticModel<D> {
         else {
             return Ok(());
         };
+        // A definition is reported as `connector_end_not_feature`.
+        if [source_kind, target_kind]
+            .iter()
+            .any(|kind| !crate::resolve::is_feature_declaration(*kind))
+        {
+            return Ok(());
+        }
         // The entry action is a valid implicit source of TargetTransitionUsage (SysML 7.18.3).
         let entry_source = self.memberships.get(*source).is_some_and(|membership| {
             membership.role
