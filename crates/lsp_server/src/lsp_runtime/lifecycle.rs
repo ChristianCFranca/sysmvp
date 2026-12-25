@@ -1,5 +1,6 @@
 use std::path::{Path, PathBuf};
 
+use sysml_query::source::canonicalize_or_self;
 use tower_lsp::lsp_types::{InitializeParams, Url};
 
 pub(crate) fn workspace_roots_from_initialize(params: &InitializeParams) -> Vec<Url> {
@@ -50,10 +51,6 @@ fn project_ceiling_for_path(document: &Path, workspace_roots: &[Url]) -> Option<
         .map(|root| canonicalize_or_self(&root))
         .filter(|root| document.starts_with(root))
         .max_by_key(|root| root.components().count())
-}
-
-fn canonicalize_or_self(path: &Path) -> PathBuf {
-    std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf())
 }
 
 #[cfg(test)]

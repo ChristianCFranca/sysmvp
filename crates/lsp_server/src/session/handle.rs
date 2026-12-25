@@ -1994,6 +1994,15 @@ pub(crate) struct LibraryScanRequest {
     pub(crate) disk_revision: super::readiness::DiskRevisionToken,
 }
 
+/// What an editor opening or closing a document tells about it.
+#[derive(Debug, Clone, Copy, Default)]
+pub(crate) struct DocumentPresence {
+    /// The document is a library source, whose reporting follows its editor.
+    pub(crate) library: bool,
+    /// The file was removed from disk while its buffer was open.
+    pub(crate) removed_from_disk: bool,
+}
+
 pub(crate) struct ObservedFileChange {
     pub(crate) uri: Url,
     pub(crate) content: Option<String>,
@@ -2605,12 +2614,22 @@ impl WorkspaceHandle {
     /// Which documents are open decides which library files the publication reports diagnostics
     /// for, so this republishes: an opened library file has none until the model is rebuilt with
     /// it named. Returns whether the set changed.
+    #[cfg(test)]
     pub(crate) async fn set_document_open(
         &self,
         uri: Url,
         open: bool,
     ) -> Result<bool, MutatePanicked> {
-        self.set_document_presence(uri, open, None).await
+        let presence = self.set_document_presence(uri, open, None).await?;
+        Ok(presence.library)
+    }
+
+    /// Ends the open interval of `uri` and tells what the editor leaves behind.
+    pub(crate) async fn close_document(
+        &self,
+        uri: Url,
+    ) -> Result<DocumentPresence, MutatePanicked> {
+        self.set_document_presence(uri, false, None).await
     }
 
     pub(crate) async fn set_editor_document_open(
@@ -2618,7 +2637,8 @@ impl WorkspaceHandle {
         uri: Url,
         version: i32,
     ) -> Result<bool, MutatePanicked> {
-        self.set_document_presence(uri, true, Some(version)).await
+        let presence = self.set_document_presence(uri, true, Some(version)).await?;
+        Ok(presence.library)
     }
 
     async fn set_document_presence(
@@ -2626,13 +2646,18 @@ impl WorkspaceHandle {
         uri: Url,
         open: bool,
         version: Option<i32>,
-    ) -> Result<bool, MutatePanicked> {
-        let library = self
+    ) -> Result<DocumentPresence, MutatePanicked> {
+        let presence = self
             .actor
             .mutate_if_changed(move |s| {
+                let mut presence = DocumentPresence::default();
                 let Some(entry) = s.index.get_mut(&uri) else {
-                    return Mutation::Unchanged(false);
+                    return Mutation::Unchanged(presence);
                 };
+                presence.removed_from_disk = entry
+                    .editor_revision
+                    .as_ref()
+                    .is_some_and(|revision| revision.removed_from_disk);
                 let changed = if open {
                     entry.open_editor(version)
                 } else {
@@ -2640,9 +2665,9 @@ impl WorkspaceHandle {
                 };
                 if !changed {
                     if open && version.is_some() {
-                        return Mutation::Changed(false);
+                        return Mutation::Changed(presence);
                     }
-                    return Mutation::Unchanged(false);
+                    return Mutation::Unchanged(presence);
                 }
                 // Only a library file's reporting depends on this; a workspace document is
                 // reported either way, so rebuilding for one would be pure cost.
@@ -2673,14 +2698,15 @@ impl WorkspaceHandle {
                     s.semantic_revision = s.semantic_revision.wrapping_add(1);
                     s.invalidate_inputs();
                 }
-                Mutation::Changed(library)
+                presence.library = library;
+                Mutation::Changed(presence)
             })
             .await
             .map(|outcome| outcome.value)?;
-        if library {
+        if presence.library {
             self.request_rebuild();
         }
-        Ok(library)
+        Ok(presence)
     }
 
     /// Store admitted source, optionally establishing an editor open interval atomically.
@@ -2865,6 +2891,7 @@ impl WorkspaceHandle {
                 let mut warnings = Vec::new();
                 let mut changed = false;
                 let mut catalog_changed = false;
+                let mut presence_changed = false;
                 for ObservedFileChange {
                     uri,
                     content,
@@ -2873,7 +2900,14 @@ impl WorkspaceHandle {
                 {
                     // The editor remains authoritative until didClose, including across saves,
                     // renames and a delayed disk-read completion.
-                    if state.is_editor_open(&uri) {
+                    if let Some(revision) = state
+                        .index
+                        .get_mut(&uri)
+                        .and_then(|entry| entry.editor_revision.as_mut())
+                    {
+                        let removed = content.is_none();
+                        presence_changed |= revision.removed_from_disk != removed;
+                        revision.removed_from_disk = removed;
                         continue;
                     }
                     if let Some(catalog) = &state.library_catalog {
@@ -2940,13 +2974,15 @@ impl WorkspaceHandle {
                             .values()
                             .filter_map(|entry| entry.parsed.as_ref().map(ParsedSource::digest)),
                     );
-                    Mutation::Changed(warnings)
+                    Mutation::Changed((true, warnings))
+                } else if presence_changed {
+                    Mutation::Changed((false, warnings))
                 } else {
-                    Mutation::Unchanged(warnings)
+                    Mutation::Unchanged((false, warnings))
                 }
             })
             .await?;
-        Ok((outcome.published, outcome.value))
+        Ok(outcome.value)
     }
 
     #[cfg(test)]

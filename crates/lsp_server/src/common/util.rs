@@ -27,6 +27,11 @@ pub fn normalize_file_uri(uri: &Url) -> Url {
     sysml_query::source::normalize_uri(uri)
 }
 
+/// [`normalize_file_uri`] for a file or folder that a client reports as removed.
+pub fn normalize_removed_file_uri(uri: &Url) -> Url {
+    sysml_query::source::normalize_removed_uri(uri)
+}
+
 /// The first `max_errors` parser diagnostics of a parsed document, formatted for a log line.
 pub fn parse_failure_diagnostics(
     parsed: &sysml_query::syntax::ParsedSource,
