@@ -194,6 +194,14 @@ fn exhibit_state_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ExhibitState
 }
 
 fn part_def_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartDefBodyElement>> {
+    crate::parser::namespace_member::or_usage_member(
+        input,
+        own_part_def_body_element,
+        PartDefBodyElement::NamespaceMember,
+    )
+}
+
+fn own_part_def_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartDefBodyElement>> {
     if let Ok((next, member)) = crate::parser::metadata_annotation::extended_definition(input) {
         return Ok((
             next,

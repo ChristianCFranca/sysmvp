@@ -72,8 +72,10 @@ impl<D> SemanticModel<D> {
         }
         // SysML 8.3.7.2 `validateAttributeDefinitionFeatures`, 8.3.7.3
         // `validateAttributeUsageFeatures` (also enumerations), SysML 7.6.3 and 7.7: the features
-        // of an attribute are not composite. Part, item and occurrence usages are judged.
-        // Behavioral members (assert constraints, calculations) are not: the standard library's
+        // of an attribute are not composite. Part, item and occurrence usages are judged, and so
+        // are states, requirements, cases and views; `event`, `perform`, `exhibit` and `include`
+        // are references by definition.
+        // Actions, constraints and calculations are not judged: the standard library's
         // attribute definitions own them, pending the OMG's KERML-4 resolution.
         let in_attribute = owner.is_some_and(|owner| {
             self.metaclass_conforms(owner, ElementKind::AttributeDefinition)
@@ -90,12 +92,23 @@ impl<D> SemanticModel<D> {
         });
         if in_attribute
             && !referential
+            && self.usage_is_composite(id)
             && matches!(
                 self.declaration_family(id),
                 Some((
                     crate::model::metaclass::Family::Part
                         | crate::model::metaclass::Family::Item
-                        | crate::model::metaclass::Family::Occurrence,
+                        | crate::model::metaclass::Family::Occurrence
+                        | crate::model::metaclass::Family::State
+                        | crate::model::metaclass::Family::Requirement
+                        | crate::model::metaclass::Family::Concern
+                        | crate::model::metaclass::Family::UseCase
+                        | crate::model::metaclass::Family::Case
+                        | crate::model::metaclass::Family::AnalysisCase
+                        | crate::model::metaclass::Family::VerificationCase
+                        | crate::model::metaclass::Family::View
+                        | crate::model::metaclass::Family::Viewpoint
+                        | crate::model::metaclass::Family::Rendering,
                     crate::model::metaclass::Role::Usage
                 ))
             )

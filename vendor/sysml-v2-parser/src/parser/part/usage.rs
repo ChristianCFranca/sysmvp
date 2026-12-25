@@ -624,6 +624,16 @@ fn connect_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Connect>> {
 fn interface_usage_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<InterfaceUsageBodyElement>> {
+    crate::parser::namespace_member::or_interface_usage_member(
+        input,
+        own_interface_usage_body_element,
+        InterfaceUsageBodyElement::NamespaceMember,
+    )
+}
+
+fn own_interface_usage_body_element(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Node<InterfaceUsageBodyElement>> {
     if let Ok(member) = crate::parser::namespace_member::namespace_member(
         input,
         &[],
@@ -1577,6 +1587,14 @@ fn variant_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<VariantUsage
 }
 
 fn part_usage_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartUsageBodyElement>> {
+    crate::parser::namespace_member::or_usage_member(
+        input,
+        own_part_usage_body_element,
+        PartUsageBodyElement::NamespaceMember,
+    )
+}
+
+fn own_part_usage_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartUsageBodyElement>> {
     if let Ok(member) = crate::parser::namespace_member::namespace_member(
         input,
         &[
@@ -1585,6 +1603,7 @@ fn part_usage_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartUsag
             b"package",
             b"library",
             b"standard",
+            b"metadata",
             b"attribute",
             b"enum",
             b"occurrence",

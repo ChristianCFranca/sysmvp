@@ -105,11 +105,12 @@ pub struct LibraryPackage {
     pub identification: QualifiedIdentification,
     pub body: PackageBody,
 }
-/// An `Import`, `AliasMember` or `DefinitionMember` owned by a definition or usage body.
+/// An `Import`, `AliasMember`, `DefinitionMember` or usage member owned by a definition or usage
+/// body.
 ///
-/// Every such body admits the three, as a package does, so they are one wrapper over the package
-/// member rather than a variant per definition kind in each body. A body that has a variant of its
-/// own for a kind keeps using it; the wrapper holds the rest.
+/// Every such body admits them, as a package does, so they are one wrapper over the package
+/// member rather than a variant per kind in each body. A body that has a variant of its own for a
+/// kind keeps using it; the wrapper holds the rest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 #[cfg_attr(feature = "serde", serde(transparent))]
@@ -122,13 +123,15 @@ impl NamespaceMember {
         &self.member
     }
 
-    /// `None` for a package member outside the three productions, such as a usage.
+    /// `None` for a package member outside those productions. `ExtendedUsage` is outside too:
+    /// `InterfaceBodyItem` does not admit it, and every other body has a variant for it.
     pub(crate) fn from_package_member(member: Box<Node<PackageBodyElement>>) -> Option<Self> {
         use PackageBodyElement::*;
-        // `concern def` is the `ConcernUsage` node with its definition flag set.
-        let is_concern_def =
-            matches!(&member.value, ConcernUsage(concern) if concern.value.is_definition);
-        (is_concern_def
+        // A package reads `first x;` leniently as this node too. Without `then` it is an
+        // `InitialNodeMember`, which only `ActionBodyItem` admits.
+        let is_succession =
+            matches!(&member.value, Succession(first) if first.value.then.is_some());
+        (is_succession
             || matches!(
                 member.value,
                 Import(_)
@@ -138,6 +141,7 @@ impl NamespaceMember {
                     | Dependency(_)
                     | AttributeDef(_)
                     | EnumDef(_)
+                    | MetadataDef(_)
                     | OccurrenceDef(_)
                     | IndividualDef(_)
                     | ItemDef(_)
@@ -159,6 +163,39 @@ impl NamespaceMember {
                     | ViewDef(_)
                     | ViewpointDef(_)
                     | RenderingDef(_)
+                    | DefaultReferenceUsage(_)
+                    | AttributeUsage(_)
+                    | EnumerationUsage(_)
+                    | Ref(_)
+                    | Bind(_)
+                    | BindingConnectorUsage(_)
+                    | OccurrenceUsage(_)
+                    | ItemUsage(_)
+                    | PartUsage(_)
+                    | PortUsage(_)
+                    | ViewUsage(_)
+                    | RenderingUsage(_)
+                    | ConnectionUsage(_)
+                    | Connect(_)
+                    | InterfaceUsage(_)
+                    | AllocationUsage(_)
+                    | FlowUsage(_)
+                    | ActionUsage(_)
+                    | CalcUsage(_)
+                    | StateUsage(_)
+                    | ConstraintUsage(_)
+                    | RequirementUsage(_)
+                    | ConcernUsage(_)
+                    | CaseUsage(_)
+                    | AnalysisCaseUsage(_)
+                    | VerificationCaseUsage(_)
+                    | UseCaseUsage(_)
+                    | ViewpointUsage(_)
+                    | PerformUsage(_)
+                    | ExhibitState(_)
+                    | IncludeUseCase(_)
+                    | AssertConstraint(_)
+                    | Satisfy(_)
             ))
         .then_some(Self { member })
     }
@@ -170,7 +207,7 @@ impl<'de> serde::Deserialize<'de> for NamespaceMember {
         let member =
             <Box<Node<PackageBodyElement>> as serde::Deserialize>::deserialize(deserializer)?;
         Self::from_package_member(member).ok_or_else(|| {
-            serde::de::Error::custom("member is not an import, an alias or a definition")
+            serde::de::Error::custom("member is not an import, an alias, a definition or a usage")
         })
     }
 }
@@ -309,6 +346,8 @@ pub enum PackageBodyElement {
     /// Package-level `BindingConnectorAsUsage`, e.g. `binding instant[instantNum] of startShot =
     /// endShot;`. See `crate::ast::BindingConnectorUsage`'s doc comment for the full grammar.
     BindingConnectorUsage(Node<crate::ast::BindingConnectorUsage>),
+    /// `BindingConnectorAsUsage` without the `binding` prefix, e.g. `bind a.x = b.y;`.
+    Bind(Node<crate::ast::Bind>),
     /// Package-level `SuccessionAsUsage` (BNF §8.2.2.13.3), e.g. `succession s1 : AB first a then
     /// b;`, `first a then b;`. Reuses [`FirstStmt`], the identical shape already parsed inside
     /// action bodies (GH-38): optional `succession` name/type/multiplicity prefix, `first`

@@ -360,6 +360,9 @@ fn emit_part_def_body_element(
         PartDefBodyElement::PartDef(p) => emit_part_def(w, path, &p.value),
         PartDefBodyElement::PartUsage(p) => emit_part_usage(w, path, &p.value),
         PartDefBodyElement::Import(i) => emit_import(w, &i.value),
+        PartDefBodyElement::NamespaceMember(member) => {
+            super::root::emit_package_body_element(w, path, &member.member().value)
+        }
         PartDefBodyElement::Bind(b) => emit_bind(w, path, &b.value),
         PartDefBodyElement::Ref(r) => emit_ref_decl(w, path, &r.value),
         PartDefBodyElement::PortDef(p) => emit_port_def(w, path, &p.value),
@@ -1107,10 +1110,9 @@ fn emit_interface_def_body_element(
         InterfaceDefBodyElement::ConstraintUsage(c) => {
             super::view::emit_constraint_usage(w, path, &c.value)
         }
-        other @ InterfaceDefBodyElement::ItemUsage(_) => w.unsupported(
-            path,
-            format!("{other:?}").chars().take(64).collect::<String>(),
-        ),
+        InterfaceDefBodyElement::ItemUsage(i) => {
+            super::requirement::emit_item_usage(w, path, &i.value)
+        }
     }
 }
 

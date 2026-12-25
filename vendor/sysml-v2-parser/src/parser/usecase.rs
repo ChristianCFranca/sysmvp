@@ -349,6 +349,14 @@ fn case_return_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<CaseRetur
 }
 
 fn return_ref_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnRefBodyElement>> {
+    crate::parser::namespace_member::or_usage_member(
+        input,
+        own_return_ref_body_element,
+        ReturnRefBodyElement::NamespaceMember,
+    )
+}
+
+fn own_return_ref_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnRefBodyElement>> {
     if let Ok(member) = crate::parser::namespace_member::namespace_member(
         input,
         &[],
@@ -865,6 +873,10 @@ pub(crate) fn use_case_def_body_element(
                     ))
                 },
             )),
+            map(
+                crate::parser::namespace_member::usage_member,
+                UseCaseDefBodyElement::NamespaceMember,
+            ),
             other_use_case_body_element,
         )),
     ))

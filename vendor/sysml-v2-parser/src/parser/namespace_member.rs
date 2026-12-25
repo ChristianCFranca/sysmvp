@@ -1,13 +1,15 @@
-//! `Import`, `AliasMember` and `DefinitionMember`, which every definition and usage body owns.
+//! `Import`, `AliasMember`, `DefinitionMember` and the usage members, which every definition and
+//! usage body owns.
 //!
 //! `DefinitionBodyItem` (SysML 8.2.2.6.1), `InterfaceBodyItem` (8.2.2.14.1), `NonBehaviorBodyItem`
 //! (8.2.2.17.1, reached by action, state, calculation and case bodies) and `MetadataBody`
-//! (8.2.2.27) each list the same three alternatives. Only `EnumerationBody` leaves them out.
+//! (8.2.2.27) each list the first three alternatives. Only `EnumerationBody` leaves them out.
 //!
-//! `metadata def` is the one `DefinitionElement` not read here; the bodies that own it have a
-//! variant for it.
+//! The same productions list `NonOccurrenceUsageElement`, `StructureUsageElement` and
+//! `BehaviorUsageElement` (8.2.2.6.4), the usages a package owns too. A body tries its own
+//! variants first; [`or_usage_member`] reads the usages it has none for.
 
-use crate::ast::{NamespaceMember, Node};
+use crate::ast::{NamespaceMember, Node, PackageBodyElement};
 use crate::parser::lex::{starts_with_keyword, visibility_prefix, ws_and_notes};
 use crate::parser::{node_from_to, Input};
 use nom::IResult;
@@ -26,6 +28,7 @@ const NAMESPACE_KEYWORDS: &[&[u8]] = &[
 const DEFINITION_KINDS: &[&[u8]] = &[
     b"attribute",
     b"enum",
+    b"metadata",
     b"occurrence",
     b"individual",
     b"item",
@@ -59,18 +62,91 @@ pub(crate) fn namespace_member<'a, T>(
     owned: &[&[u8]],
     variant: impl FnOnce(NamespaceMember) -> T,
 ) -> IResult<Input<'a>, Node<T>> {
-    let refuse = || nom::Err::Error(nom::error::Error::new(input, nom::error::ErrorKind::Tag));
     let start = input;
     let (at, _) = ws_and_notes(input)?;
     match leading_keyword(at) {
         Some(keyword) if !owned.contains(&keyword) => {}
-        _ => return Err(refuse()),
+        _ => return Err(refusal(input)),
     }
     crate::parser::span::reference_transaction(at, |at| {
         let (rest, member) = crate::parser::package::package_body_element(at)?;
-        let member = NamespaceMember::from_package_member(member).ok_or_else(refuse)?;
+        let member = NamespaceMember::from_package_member(member).ok_or_else(|| refusal(at))?;
         Ok((rest, node_from_to(start, rest, variant(member))))
     })
+}
+
+/// Parse a member with the body's `own` parser and, when that refuses it, as the usage a package
+/// would own, wrapped with `variant`.
+///
+/// `own` keeps first refusal, so a member it reads keeps the node it always had. Its error is the
+/// one reported when the member is no usage either.
+pub(crate) fn or_usage_member<'a, T>(
+    input: Input<'a>,
+    own: impl FnOnce(Input<'a>) -> IResult<Input<'a>, Node<T>>,
+    variant: impl FnOnce(NamespaceMember) -> T,
+) -> IResult<Input<'a>, Node<T>> {
+    or_member(input, own, usage_member, variant)
+}
+
+/// [`or_usage_member`] for an interface body, whose `InterfaceNonOccurrenceUsageElement`
+/// (SysML 8.2.2.14.1) leaves `DefaultReferenceUsage` out.
+pub(crate) fn or_interface_usage_member<'a, T>(
+    input: Input<'a>,
+    own: impl FnOnce(Input<'a>) -> IResult<Input<'a>, Node<T>>,
+    variant: impl FnOnce(NamespaceMember) -> T,
+) -> IResult<Input<'a>, Node<T>> {
+    let keyword_led = |input: Input<'a>| {
+        let (rest, member) = usage_member(input)?;
+        if matches!(
+            member.member().value,
+            PackageBodyElement::DefaultReferenceUsage(_)
+        ) {
+            return Err(refusal(input));
+        }
+        Ok((rest, member))
+    };
+    or_member(input, own, keyword_led, variant)
+}
+
+fn or_member<'a, T>(
+    input: Input<'a>,
+    own: impl FnOnce(Input<'a>) -> IResult<Input<'a>, Node<T>>,
+    usage: impl FnOnce(Input<'a>) -> IResult<Input<'a>, NamespaceMember>,
+    variant: impl FnOnce(NamespaceMember) -> T,
+) -> IResult<Input<'a>, Node<T>> {
+    match own(input) {
+        Err(nom::Err::Error(refused)) => match usage(input) {
+            Ok((rest, member)) => Ok((rest, node_from_to(input, rest, variant(member)))),
+            Err(_) => Err(nom::Err::Error(refused)),
+        },
+        parsed => parsed,
+    }
+}
+
+/// A usage read as the package-level production of the same name. A KerML body has no SysML usage
+/// members, so it refuses every one.
+///
+/// A keyword-less usage is read only with a typing or specialization clause. Without one
+/// (`misspelt;`, `x = y;`) it is far more often a mistake, and the body's recovery names it.
+pub(crate) fn usage_member(input: Input<'_>) -> IResult<Input<'_>, NamespaceMember> {
+    if input.extra.name_language() == crate::ast::NameLanguage::Kerml {
+        return Err(refusal(input));
+    }
+    crate::parser::span::reference_transaction(input, |input| {
+        let (rest, member) = crate::parser::package::package_body_element(input)?;
+        if let PackageBodyElement::DefaultReferenceUsage(usage) = &member.value {
+            let usage = &usage.value;
+            if usage.typing.is_none() && usage.subsets.is_none() && usage.redefines.is_none() {
+                return Err(refusal(input));
+            }
+        }
+        let member = NamespaceMember::from_package_member(member).ok_or_else(|| refusal(input))?;
+        Ok((rest, member))
+    })
+}
+
+fn refusal(input: Input<'_>) -> nom::Err<nom::error::Error<Input<'_>>> {
+    nom::Err::Error(nom::error::Error::new(input, nom::error::ErrorKind::Tag))
 }
 
 /// The keyword that says which namespace member starts here, past `MemberPrefix` and

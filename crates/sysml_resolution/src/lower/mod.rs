@@ -3021,6 +3021,14 @@ impl SemanticModelBuilder {
                 self.push_unsupported(document, UnsupportedFamily::PackageMember, node.span)
             }
             PackageBodyElement::PerformUsage(node) => self.lower_perform(document, owner, node)?,
+            PackageBodyElement::Bind(node) => match owner {
+                Some(owner) => {
+                    self.lower_bind(document, owner, UnsupportedFamily::PackageMember, node)?
+                }
+                None => {
+                    self.push_unsupported(document, UnsupportedFamily::PackageMember, node.span)
+                }
+            },
             PackageBodyElement::BindingConnectorUsage(node) => match owner {
                 Some(owner) => self.lower_binding_connector_usage(
                     document,

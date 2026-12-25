@@ -2169,6 +2169,9 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_item_prefix(&mut first)?;
                             self.write_first_statement(&statement.value)?;
                         }
+                        PartDefBodyElement::NamespaceMember(member) => {
+                            self.write_package_element(member.member(), &mut first)?;
+                        }
                         PartDefBodyElement::Bind(_bind) => {
                             self.write_marker(&mut first, "bind")?;
                         }
@@ -8335,6 +8338,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 self.write_item_prefix(first)?;
                 self.write_perform(&perform.value)
             }
+            PackageBodyElement::Bind(_bind) => self.write_marker(first, "bind"),
             PackageBodyElement::BindingConnectorUsage(_binding) => {
                 self.write_marker(first, "binding-connector-usage")
             }

@@ -176,6 +176,16 @@ pub(crate) fn constraint_def_body(input: Input<'_>) -> IResult<Input<'_>, Constr
 pub(crate) fn constraint_def_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<ConstraintDefBodyElement>> {
+    crate::parser::namespace_member::or_usage_member(
+        input,
+        own_constraint_def_body_element,
+        ConstraintDefBodyElement::NamespaceMember,
+    )
+}
+
+fn own_constraint_def_body_element(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Node<ConstraintDefBodyElement>> {
     if let Ok(member) = crate::parser::namespace_member::namespace_member(
         input,
         &[b"alias"],
@@ -2040,7 +2050,20 @@ const PART_USAGE_PREFIX_STARTERS: &[&[u8]] = &[
 pub(crate) fn calc_def_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<CalcDefBodyElement>> {
-    body_element(input, true)
+    crate::parser::namespace_member::or_usage_member(
+        input,
+        |input| body_element(input, true),
+        CalcDefBodyElement::NamespaceMember,
+    )
+}
+
+/// The `UsageBody` of a `return` parameter: a type body that also owns the SysML usage members.
+fn return_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<CalcDefBodyElement>> {
+    crate::parser::namespace_member::or_usage_member(
+        input,
+        type_body_element,
+        CalcDefBodyElement::NamespaceMember,
+    )
 }
 
 fn type_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<CalcDefBodyElement>> {
@@ -2799,7 +2822,7 @@ fn return_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnDecl>> {
     let (input, value) = opt(crate::parser::feature_value::feature_value_part).parse(input)?;
     // `;` or a `{ ... }` result body (`return positionVector : Position3dVector[1] {
     // attribute :>> mRef = ...; }`, Domain Libraries `SpatialItems.sysml`).
-    let (input, body) = type_body(input)?;
+    let (input, body) = calc_body_with_element_parser(input, return_body_element)?;
     Ok((
         input,
         node_from_to(

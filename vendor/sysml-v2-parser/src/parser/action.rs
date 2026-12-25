@@ -873,6 +873,16 @@ fn control_node_action_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Action
 pub(crate) fn action_def_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<crate::ast::ActionDefBodyElement>> {
+    crate::parser::namespace_member::or_usage_member(
+        input,
+        own_action_def_body_element,
+        crate::ast::ActionDefBodyElement::NamespaceMember,
+    )
+}
+
+fn own_action_def_body_element(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Node<crate::ast::ActionDefBodyElement>> {
     if let Ok(member) = crate::parser::namespace_member::namespace_member(
         input,
         &[
@@ -2165,6 +2175,16 @@ fn action_usage_body_brace(input: Input<'_>) -> IResult<Input<'_>, ActionUsageBo
 
 /// Action usage body element: InOutDecl | Bind | Flow | FirstStmt | MergeStmt | ActionUsage
 pub(crate) fn action_usage_body_element(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Node<ActionUsageBodyElement>> {
+    crate::parser::namespace_member::or_usage_member(
+        input,
+        own_action_usage_body_element,
+        ActionUsageBodyElement::NamespaceMember,
+    )
+}
+
+fn own_action_usage_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<ActionUsageBodyElement>> {
     if let Ok(member) = crate::parser::namespace_member::namespace_member(

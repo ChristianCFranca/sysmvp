@@ -374,6 +374,10 @@ fn requirement_def_body_element(
                 |usage| RequirementDefBodyElement::DefaultReferenceUsage(Box::new(usage)),
             ),
         )),
+        map(
+            crate::parser::namespace_member::usage_member,
+            RequirementDefBodyElement::NamespaceMember,
+        ),
         other_requirement_body_element,
     ))
     .parse(input)?;

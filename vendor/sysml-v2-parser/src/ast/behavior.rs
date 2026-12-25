@@ -46,8 +46,7 @@ pub type ActionDefBody = Body<ActionDefBodyElement>;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ActionDefBodyElement {
-    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
-    /// [`crate::ast::NamespaceMember`].
+    /// A member without a variant of its own here; see [`crate::ast::NamespaceMember`].
     NamespaceMember(crate::ast::NamespaceMember),
     Package(Box<Node<crate::ast::Package>>),
     LibraryPackage(Box<Node<crate::ast::LibraryPackage>>),
@@ -549,8 +548,7 @@ pub type ActionUsageBody = Body<ActionUsageBodyElement>;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ActionUsageBodyElement {
-    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
-    /// [`crate::ast::NamespaceMember`].
+    /// A member without a variant of its own here; see [`crate::ast::NamespaceMember`].
     NamespaceMember(crate::ast::NamespaceMember),
     Package(Box<Node<crate::ast::Package>>),
     LibraryPackage(Box<Node<crate::ast::LibraryPackage>>),
@@ -1200,8 +1198,7 @@ pub type StateDefBody = Body<StateDefBodyElement>;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum StateDefBodyElement {
-    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
-    /// [`crate::ast::NamespaceMember`].
+    /// A member without a variant of its own here; see [`crate::ast::NamespaceMember`].
     NamespaceMember(crate::ast::NamespaceMember),
     Package(Box<Node<crate::ast::Package>>),
     LibraryPackage(Box<Node<crate::ast::LibraryPackage>>),

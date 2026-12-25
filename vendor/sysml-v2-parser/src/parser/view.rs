@@ -231,6 +231,16 @@ fn view_filter_member(input: Input<'_>) -> IResult<Input<'_>, Node<FilterMember>
 fn rendering_usage_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<RenderingUsageBodyElement>> {
+    crate::parser::namespace_member::or_usage_member(
+        input,
+        own_rendering_usage_body_element,
+        RenderingUsageBodyElement::NamespaceMember,
+    )
+}
+
+fn own_rendering_usage_body_element(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Node<RenderingUsageBodyElement>> {
     if let Ok(member) = crate::parser::namespace_member::namespace_member(
         input,
         &[],
@@ -453,6 +463,16 @@ pub(crate) fn viewpoint_def(input: Input<'_>) -> IResult<Input<'_>, Node<Viewpoi
 }
 
 fn rendering_def_body_element(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Node<RenderingDefBodyElement>> {
+    crate::parser::namespace_member::or_usage_member(
+        input,
+        own_rendering_def_body_element,
+        RenderingDefBodyElement::NamespaceMember,
+    )
+}
+
+fn own_rendering_def_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<RenderingDefBodyElement>> {
     if let Ok(member) = crate::parser::namespace_member::namespace_member(

@@ -67,6 +67,7 @@ const MEMBERS: &[&str] = &[
     "attribute def Z;",
     "private abstract attribute def Z { attribute z; }",
     "enum def Z { enum a; }",
+    "metadata def Z;",
     "occurrence def Z;",
     "individual def Z;",
     "item def Z;",
@@ -92,11 +93,88 @@ const MEMBERS: &[&str] = &[
     "rendering def Z;",
 ];
 
+/// `NonOccurrenceUsageElement`, `StructureUsageElement` and `BehaviorUsageElement` (8.2.2.6.4).
+const USAGES: &[&str] = &[
+    "attribute z;",
+    "derived attribute z;",
+    "enum z : E;",
+    "ref z;",
+    "ref part z : T;",
+    "bind p.x = q.y;",
+    "binding z bind p.x = q.y;",
+    "succession z first a then b;",
+    "occurrence z;",
+    "individual z : I;",
+    "snapshot z;",
+    "timeslice z;",
+    "event occurrence z;",
+    "item z;",
+    "in item z;",
+    "part z : T { attribute a; }",
+    "private abstract part z;",
+    "port z : ~T;",
+    "view z;",
+    "rendering z;",
+    "connection z connect p to q;",
+    "connect p to q;",
+    "interface z connect p to q;",
+    "allocation z allocate p to q;",
+    "allocate p to q;",
+    "message z from p to q;",
+    "flow z from p.o to q.i;",
+    "flow p.o to q.i;",
+    "succession flow z from p.o to q.i;",
+    "action z;",
+    "ref action z;",
+    "calc z;",
+    "state z;",
+    "constraint z;",
+    "requirement z;",
+    "concern z;",
+    "case z;",
+    "analysis z;",
+    "verification z;",
+    "use case z;",
+    "viewpoint z;",
+    "perform a;",
+    "perform action z;",
+    "exhibit state z;",
+    "include use case z;",
+    "assert constraint z;",
+    "satisfy r by p;",
+];
+
+/// `DefaultReferenceUsage`, which `InterfaceNonOccurrenceUsageElement` (8.2.2.14.1) leaves out.
+const DEFAULT_REFERENCES: &[&str] = &["z : T;", ":>> z;", ":>> z : T { attribute a; }"];
+
 #[test]
 fn every_body_owns_every_namespace_member_and_emits_it() {
+    let interface = |body: &&&str| body.starts_with("interface");
+    let mut failures = check(BODIES, MEMBERS);
+    failures.extend(check(BODIES, USAGES));
+    let others: Vec<_> = BODIES.iter().filter(|b| !interface(b)).copied().collect();
+    // Several bodies keep a keyword-less usage in their attribute node, which emission spells
+    // with the keyword, so these are checked for acceptance alone.
+    for body in others {
+        for member in DEFAULT_REFERENCES {
+            let source = format!("package P {{ {} }}", body.replace('%', member));
+            if let Some(error) = parse_with_diagnostics(&source).errors.first() {
+                failures.push(format!("{source}\n    refused: {}", error.message));
+            }
+        }
+    }
+    assert!(
+        failures.is_empty(),
+        "{} combinations fail:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
+}
+
+fn check(bodies: &[&str], members: &[&str]) -> Vec<String> {
     let mut failures = Vec::new();
-    for body in BODIES {
-        for member in MEMBERS {
+    for body in bodies {
+        for member in members {
             let source = format!("package P {{ {} }}", body.replace('%', member));
             let parsed = parse_with_diagnostics(&source);
             if !parsed.errors.is_empty() {
@@ -122,19 +200,16 @@ fn every_body_owns_every_namespace_member_and_emits_it() {
             }
         }
     }
-    assert!(
-        failures.is_empty(),
-        "{} of {} combinations fail:\n{}",
-        failures.len(),
-        BODIES.len() * MEMBERS.len(),
-        failures.join("\n")
-    );
+    failures
 }
 
 /// `EnumerationBody = ';' | '{' ( AnnotatingMember | EnumerationUsageMember )* '}'`.
 #[test]
 fn an_enumeration_body_owns_none_of_them() {
-    for member in MEMBERS {
+    for member in MEMBERS.iter().chain(USAGES) {
+        if member.starts_with("enum z") {
+            continue;
+        }
         let source = format!("package P {{ enum def E {{ {member} }} }}");
         assert!(
             !parse_with_diagnostics(&source).errors.is_empty(),
