@@ -159,6 +159,24 @@ Yellow marks the rows and columns without any relationship shown: under **All** 
 nothing, under `verify` they are the requirements nothing verifies. The SVG, PNG and CSV exports
 follow what the table shows.
 
+An element that both statements expose is on both axes. Repeat the same `expose` to see how the
+elements of one group relate to each other, such as conflicts between concerns:
+
+```sysml
+metadata def <conflict> ConflictMarker {
+    :> annotatedElement : SysML::Dependency;
+}
+#conflict dependency from Concerns::fastBoiling to Concerns::childSafety;
+
+view concernConflicts : GridView {
+    expose Concerns::*;
+    expose Concerns::*;
+}
+```
+
+Each relationship then appears twice, in the row of each of its ends, with the triangle at the same
+end both times. The filters and the total in the corner count it once.
+
 To choose the elements instead, filter the `expose` statements:
 
 ```sysml

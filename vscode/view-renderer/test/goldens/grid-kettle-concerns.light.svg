@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="387" viewBox="0 0 384 387" data-theme="light" data-view-kind="grid-view">
+
+<rect class="vr-canvas" width="384" height="387" fill="#EEEEF1"/>
+<g class="vr-frame"><rect x="8" y="8" width="368" height="371" rx="6" fill="none" stroke="#C9C8D6" stroke-width="1"/><path d="M14,8 H179.4 V26 L171.4,34 H8 V14 Q8,8 14,8 Z" fill="#E3E3EA" stroke="#C9C8D6" stroke-width="1"/><text x="20" y="24.45" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F">«view» </tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#040316">conflicts</tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F"> : GridView</tspan></text><text x="20" y="51.29" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Concerns::*;</tspan></text><text x="20" y="67.56" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Concerns::*;</tspan></text></g>
+<rect x="28" y="108.55" width="327.91" height="250.29" fill="#FFFFFF" stroke="#B5B4C6"/>
+<rect x="28" y="108.55" width="327.91" height="110.29" fill="#E6E6EE"/>
+<rect x="28" y="330.84" width="327.91" height="28" fill="#E6E6EE"/>
+<rect x="267.91" y="130.55" width="44" height="88.29" fill="#FEF3C7"/>
+<rect x="28" y="302.84" width="89.91" height="28" fill="#FEF3C7"/>
+<line x1="117.91" y1="130.55" x2="117.91" y2="358.84" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="165.91" y1="130.55" x2="165.91" y2="358.84" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="216.91" y1="130.55" x2="216.91" y2="358.84" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="267.91" y1="130.55" x2="267.91" y2="358.84" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="117.91" y1="130.55" x2="355.91" y2="130.55" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="117.91" y1="108.55" x2="117.91" y2="358.84" stroke="#B5B4C6" stroke-width="2"/>
+<line x1="311.91" y1="108.55" x2="311.91" y2="358.84" stroke="#B5B4C6" stroke-width="1"/>
+<line x1="28" y1="218.84" x2="355.91" y2="218.84" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="246.84" x2="355.91" y2="246.84" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="274.84" x2="355.91" y2="274.84" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="302.84" x2="355.91" y2="302.84" stroke="#DCDCE4" stroke-width="1"/>
+<line x1="28" y1="330.84" x2="355.91" y2="330.84" stroke="#B5B4C6" stroke-width="1"/>
+<line x1="28" y1="218.84" x2="355.91" y2="218.84" stroke="#B5B4C6" stroke-width="1"/>
+<g transform="rotate(-90 145.93 210.84)"><text x="145.93" y="210.84" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">FastBoiling</text></g>
+<g transform="rotate(-90 195.43 210.84)"><text x="195.43" y="210.84" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">ChildSafety</text></g>
+<g transform="rotate(-90 246.43 210.84)"><text x="246.43" y="210.84" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">LowPrice</text></g>
+<g transform="rotate(-90 293.93 210.84)"><text x="293.93" y="210.84" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#92400E" xml:space="preserve">QuietMorning</text></g>
+<text x="214.91" y="123" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" text-anchor="middle" xml:space="preserve">concern def</text>
+<text x="337.91" y="210.84" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" transform="rotate(-90 337.91 210.84)" xml:space="preserve">Traces</text>
+<text x="38" y="236.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">FastBoiling</text>
+<rect x="167.91" y="220.84" width="47" height="24" fill="#475569" fill-opacity="0.17"/>
+<polygon points="178.33,230.34 182.33,235.34 174.33,235.34" fill="#475569"/>
+<text x="186.33" y="236.14" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<text x="333.91" y="236.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="38" y="264.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">ChildSafety</text>
+<rect x="119.91" y="248.84" width="44" height="24" fill="#475569" fill-opacity="0.17"/>
+<polygon points="126.33,260.84 131.33,256.84 131.33,264.84" fill="#475569"/>
+<text x="135.33" y="264.14" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<rect x="218.91" y="248.84" width="47" height="24" fill="#475569" fill-opacity="0.17"/>
+<polygon points="229.33,258.34 233.33,263.34 225.33,263.34" fill="#475569"/>
+<text x="237.33" y="264.14" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<text x="333.91" y="264.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">2</text>
+<text x="38" y="292.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">LowPrice</text>
+<rect x="167.91" y="276.84" width="47" height="24" fill="#475569" fill-opacity="0.17"/>
+<polygon points="175.83,288.84 180.83,284.84 180.83,292.84" fill="#475569"/>
+<text x="184.83" y="292.14" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#475569" xml:space="preserve">conf</text>
+<text x="333.91" y="292.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="38" y="320.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" xml:space="preserve">QuietMorning</text>
+<text x="333.91" y="320.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" text-anchor="middle" xml:space="preserve">0</text>
+<text x="38" y="348.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#7A7990" xml:space="preserve">Traces</text>
+<text x="141.91" y="348.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="191.41" y="348.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">2</text>
+<text x="242.41" y="348.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#7A7990" text-anchor="middle" xml:space="preserve">1</text>
+<text x="289.91" y="348.29" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#92400E" text-anchor="middle" xml:space="preserve">0</text>
+</svg>

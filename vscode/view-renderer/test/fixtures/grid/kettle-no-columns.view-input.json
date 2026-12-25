@@ -1,0 +1,697 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/grid-square/KettleConcerns.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     10,
+     20,
+     10,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     13,
+     20,
+     13,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     16,
+     20,
+     16,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     20,
+     19,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     8,
+     25,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     9,
+     25,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     29,
+     25,
+     45
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     51,
+     25,
+     72
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     76,
+     25,
+     97
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     8,
+     28,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     9,
+     28,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     29,
+     28,
+     46
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     52,
+     28,
+     73
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     77,
+     28,
+     95
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     9,
+     38,
+     18
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConcerns::Concerns::ChildSafety"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConcerns::Concerns::FastBoiling"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConcerns::Concerns::LowPrice"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConcerns::Concerns::QuietMorning"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConcerns::ConflictMarker"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConcerns::Conflicts::cookVersusParent"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConcerns::Conflicts::cookVersusParent::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConcerns::Conflicts::parentVersusBuyer"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConcerns::Conflicts::parentVersusBuyer::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "KettleConcerns::noColumns"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 4,
+    "ownerQualifiedName": "KettleConcerns::Conflicts::cookVersusParent",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 9,
+    "ownerQualifiedName": "KettleConcerns::Conflicts::parentVersusBuyer",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependency",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "dependency",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 10
+   }
+  ],
+  "selectedView": {
+   "reference": 9,
+   "kind": "grid-view",
+   "name": "noColumns",
+   "source": 14
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "grid-view",
+   "exposedRoots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "nodes": [
+    {
+     "reference": 0,
+     "presentationKey": "p:1c29257ec4ef07320f831158e4739dcee914af02c0e0b31e203e29d3931b7c9f",
+     "metaclass": "ConcernDefinition",
+     "notationRole": "definition",
+     "name": "ChildSafety",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "documentation": [
+      "A child who touches the kettle is not burnt."
+     ]
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:045f3ec0d823aa196784ad2c4c0e5daa5274a7265a65d1dc47041e94a01a4c2d",
+     "metaclass": "ConcernDefinition",
+     "notationRole": "definition",
+     "name": "FastBoiling",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "documentation": [
+      "Water for one cup boils within two minutes."
+     ]
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:7f4d21e285170065e7b2a757cd221620837128c35a675de36c3431db11d31efb",
+     "metaclass": "ConcernDefinition",
+     "notationRole": "definition",
+     "name": "QuietMorning",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "documentation": [
+      "The kettle does not wake the house."
+     ]
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:c0c160d44441ce1f3ac5b80588eb7fb156f9f0722dd85c3dfe43f78a7a4db6f9",
+     "metaclass": "ConcernDefinition",
+     "notationRole": "definition",
+     "name": "LowPrice",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "documentation": [
+      "The kettle costs less than 30 euros."
+     ]
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:9bf8f7d144a3909c464500e2c498a296cdf4051306315109eb7432a06d80a560",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": "cookVersusParent",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:ac504da4a796dbf54979764c8752d92dd8c05c39eb37f0b3987d2fb81639b0ff",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "conflict"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:569350a5312128a03b850bf061a7f406fe6dbc212d698e9b1fa166004dc39b0d",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": "parentVersusBuyer",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 11,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        7
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:b2798719c3993650c365dfa6bd90099d0f0fe530aa27677f723a3761b0bccfab",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 6,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "conflict"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 15,
+     "source": 4,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 1
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 16,
+     "source": 4,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 0
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 17,
+     "source": 5,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 19,
+     "source": 6,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 0
+     },
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 20,
+     "source": 6,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 21,
+     "source": 7,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 10
+    }
+   ],
+   "edges": [
+    {
+     "reference": 13,
+     "source": 1,
+     "target": 0,
+     "origin": 4,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 14,
+     "source": 4,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 12,
+     "source": 0,
+     "target": 3,
+     "origin": 6,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 18,
+     "source": 6,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 9
+    }
+   ],
+   "metadata": {
+    "layout": "relationship-matrix",
+    "rows": [
+     1,
+     0,
+     3,
+     2
+    ],
+    "columns": [],
+    "cells": []
+   },
+   "scene": {
+    "kind": "grid"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 1,
+  "view": {
+   "name": "noColumns",
+   "shortName": null,
+   "qualifiedName": "KettleConcerns::noColumns",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/grid-square/KettleConcerns.sysml",
+    "range": [
+     38,
+     9,
+     38,
+     18
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GridView",
+    "shortName": "grv",
+    "qualifiedName": "StandardViewDefinitions::GridView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      102,
+      19,
+      102,
+      27
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Concerns",
+      "shortName": null,
+      "qualifiedName": "KettleConcerns::Concerns",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/grid-square/KettleConcerns.sysml",
+       "range": [
+        9,
+        12,
+        9,
+        20
+       ]
+      }
+     }
+    },
+    "wildcard": true,
+    "recursive": false,
+    "candidates": 4,
+    "selected": 4,
+    "exposed": 4,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Conflicts",
+      "shortName": null,
+      "qualifiedName": "KettleConcerns::Conflicts",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/grid-square/KettleConcerns.sysml",
+       "range": [
+        24,
+        12,
+        24,
+        21
+       ]
+      }
+     }
+    },
+    "wildcard": true,
+    "recursive": false,
+    "candidates": 2,
+    "selected": 2,
+    "exposed": 2,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 6,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 6
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

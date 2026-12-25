@@ -16,6 +16,7 @@ import {
   groupByType,
   isContradicted,
   participants,
+  shownRelationships,
   visibleMarks,
   type GridEntry,
   type GridMark,
@@ -355,8 +356,8 @@ export class GridTable {
     summary.append(`${count(rows.length, matrix.rows.length, "row")} × ${count(columns.length, matrix.columns.length, "column")}`);
     if (matrix.complete && (gapRows > 0 || gapColumns > 0)) {
       summary.append(" · ", element("span", "fg-gap-count", `${isolated.length > 0 ? `without ${isolated.map((filter) => filter.label).join(" or ")}` : "untraced"}: ${gapRows} ${gapRows === 1 ? "row" : "rows"}, ${gapColumns} ${gapColumns === 1 ? "column" : "columns"}`));
-    } else if (matrix.complete) summary.append(" · every row and column traced");
-    const contradicted = rows.reduce((sum, row) => sum + columns.reduce((inRow, column) => inRow + visibleMarks(matrix, row, column, kinds).filter(isContradicted).length, 0), 0);
+    } else if (matrix.complete && rows.length > 0 && columns.length > 0) summary.append(" · every row and column traced");
+    const contradicted = shownRelationships(matrix, rows, columns, kinds).filter(isContradicted).length;
     if (contradicted > 0) {
       summary.append(" · ", element("span", "fg-unmet-count", `${contradicted} ${contradicted === 1 ? "claim does" : "claims do"} not hold`));
     }
@@ -466,17 +467,15 @@ export class GridTable {
     });
     footLabel.appendChild(sortColumns);
     footRow.appendChild(footLabel);
-    let total = 0;
     for (const column of columns) {
       const value = counts.columns.get(column) ?? 0;
-      total += rows.reduce((sum, row) => sum + visibleMarks(matrix, row, column, kinds).length, 0);
       const td = element("td", opens.has(column) ? "fg-count fg-first" : "fg-count", String(value));
       td.dataset.c = String(column);
       if (matrix.complete && value === 0) td.classList.add("fg-gap");
       cellsOf(column).push(td);
       footRow.appendChild(td);
     }
-    footRow.appendChild(element("td", "fg-count", String(total)));
+    footRow.appendChild(element("td", "fg-count", String(shownRelationships(matrix, rows, columns, kinds).length)));
     foot.appendChild(footRow);
     table.append(head, body, foot);
     this.columnCells = columnCells;

@@ -46,6 +46,8 @@ const FIXTURES = [
   ["grid/kettle-refinement", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::functionsToUseCases"],
   ["grid/kettle-overview", "vscode/view-renderer/test/models/grid-overview", "KettleOverview::overview"],
   ["grid/kettle-exclusions", "vscode/view-renderer/test/models/grid-overview", "KettleOverview::withExclusions"],
+  ["grid/kettle-concerns", "vscode/view-renderer/test/models/grid-square", "KettleConcerns::conflicts"],
+  ["grid/kettle-no-columns", "vscode/view-renderer/test/models/grid-square", "KettleConcerns::noColumns"],
   ["grid/kettle-table", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementTable"],
 ];
 

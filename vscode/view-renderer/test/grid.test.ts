@@ -6,7 +6,7 @@ import { filteredKinds, gridFilters, groupByType, participants } from "../src/gr
 import { defaultSelection, isContradicted, markText, markFace, visibleMarks } from "../src/grid/export.ts";
 import { fixture, GOLDEN_DIR, measurer } from "./support.ts";
 
-const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table", "drone-verdicts", "kettle-overview", "kettle-exclusions"];
+const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table", "drone-verdicts", "kettle-overview", "kettle-exclusions", "kettle-concerns", "kettle-no-columns"];
 const grid = (name: string) => buildGrid(fixture(`grid/${name}`));
 const matrix = (name: string) => {
   const content = grid(name).content;
@@ -60,6 +60,39 @@ describe("Grid View as a traceability matrix (9.2.20.2.5)", () => {
     for (const kind of content.kinds) expect(shown.has(kind.key), kind.key).toBe(kind.traceability);
     const row = content.rows.findIndex((entry) => entry.text === "SYS-04 noiseLimit");
     expect(content.columns.every((_, column) => visibleMarks(content, row, column, shown).length === 0)).toBe(true);
+  });
+});
+
+describe("a Grid View whose exposes name the same elements", () => {
+  const CONCERNS = ["FastBoiling", "ChildSafety", "LowPrice", "QuietMorning"];
+
+  it("is a square matrix: every element on both axes, untraced ones included", () => {
+    const content = matrix("kettle-concerns");
+    expect(labels(content.rows)).toEqual(CONCERNS);
+    expect(labels(content.columns)).toEqual(CONCERNS);
+    expect(grid("kettle-concerns").frame.warnings).toEqual([]);
+  });
+
+  it("shows a relationship in the row of each end, pointing the same way", () => {
+    const content = matrix("kettle-concerns");
+    expect(marksAt(content, "FastBoiling", "ChildSafety")).toEqual(["→conflict"]);
+    expect(marksAt(content, "ChildSafety", "FastBoiling")).toEqual(["←conflict"]);
+    expect(marksAt(content, "FastBoiling", "FastBoiling")).toEqual([]);
+    expect(marksAt(content, "FastBoiling", "LowPrice")).toEqual([]);
+  });
+
+  it("counts each relationship once in the filter and in the total", () => {
+    expect(gridFilters(matrix("kettle-concerns")).map((filter) => [filter.label, filter.count])).toEqual([["#conflict", 2]]);
+    const lines = gridToCsv(grid("kettle-concerns")).slice(1).split("\r\n");
+    expect(lines[2]).toBe(",ChildSafety,← #conflict,,→ #conflict,,2");
+    expect(lines[5]).toBe(",Traces,1,2,1,0,2");
+  });
+
+  it("says why an axis is empty", () => {
+    const { frame, content } = grid("kettle-no-columns");
+    expect(content.layout === "matrix" && content.columns).toEqual([]);
+    const text = frame.warnings.map((line) => line.map((part) => part.text).join(""));
+    expect(text).toEqual(["The second expose gives no columns. Packages and relationships such as a dependency are never columns."]);
   });
 });
 
