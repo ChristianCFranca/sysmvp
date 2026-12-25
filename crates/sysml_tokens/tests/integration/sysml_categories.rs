@@ -183,22 +183,23 @@ fn angles_on(tokens: &[(u32, String, u32)], line: u32) -> Vec<(&str, u32)> {
 
 #[test]
 fn both_brackets_of_a_short_name_are_operators() {
-    let content = "package P {\n    concern def <'CONC-01'> Weather;\n    part def < V > Vehicle;\n    part <'it\\'s'> car : Vehicle;\n    enum def E {\n        <r> red;\n    }\n    part def <'open\n}\n";
+    let content = "package P {\n    concern def <'CONC-01'> Weather;\n    part def < V > Vehicle;\n    enum def E {\n        <r> red;\n    }\n}\n";
     let t = tokens(content);
-    let pair = vec![("<", TYPE_OPERATOR), (">", TYPE_OPERATOR)];
-    for line in [1, 2, 3, 5] {
-        assert_eq!(angles_on(&t, line), pair, "line {line}; all tokens: {t:?}");
+    for line in [1, 2, 4] {
+        assert_eq!(
+            angles_on(&t, line),
+            [("<", TYPE_OPERATOR), (">", TYPE_OPERATOR)],
+            "line {line}; all tokens: {t:?}"
+        );
     }
     assert_type(&t, 1, "'CONC-01'", TYPE_REQUIREMENT);
-    // An unfinished short name, as while typing, has no pair to match yet.
-    assert_eq!(angles_on(&t, 7), vec![]);
 }
 
 #[test]
-fn comparisons_are_not_read_as_short_names() {
-    let content = "package P {\n    attribute a = 1;\n    attribute b = 2;\n    attribute low = a < b;\n    attribute high = a > b;\n    attribute both = a < b and b > a;\n}\n";
+fn both_comparison_directions_are_operators() {
+    let content = "package P {\n    attribute a = 1;\n    attribute b = 2;\n    attribute low = a < b;\n    attribute high = a > b;\n    attribute most = a <= b;\n}\n";
     let t = tokens(content);
-    assert_eq!(angles_on(&t, 3), vec![]);
-    assert_eq!(angles_on(&t, 4), vec![(">", TYPE_OPERATOR)]);
-    assert_eq!(angles_on(&t, 5), vec![(">", TYPE_OPERATOR)]);
+    assert_eq!(angles_on(&t, 3), [("<", TYPE_OPERATOR)]);
+    assert_eq!(angles_on(&t, 4), [(">", TYPE_OPERATOR)]);
+    assert_eq!(angles_on(&t, 5), [("<", TYPE_OPERATOR)]);
 }

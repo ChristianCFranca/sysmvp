@@ -31,36 +31,6 @@ fn is_relationship_keyword(word: &str) -> bool {
     RELATIONSHIP_KEYWORDS.binary_search(&word).is_ok()
 }
 
-/// Whether the `<` at `open` starts a short name: `<`, one name, `>` (SysML 8.2.2.2, Identification).
-///
-/// No operand is checked before the `<`: `a < b > c` compares a Boolean, so it is never a valid
-/// expression.
-fn opens_short_name(chars: &[char], open: usize) -> bool {
-    let skip_spaces = |mut i: usize| {
-        while chars.get(i).is_some_and(|c| c.is_whitespace()) {
-            i += 1;
-        }
-        i
-    };
-    let start = skip_spaces(open + 1);
-    let mut i = start;
-    if chars.get(i) == Some(&'\'') {
-        i += 1;
-        while chars.get(i).is_some_and(|c| *c != '\'') {
-            i += if chars[i] == '\\' { 2 } else { 1 };
-        }
-        i += 1;
-    } else {
-        while chars
-            .get(i)
-            .is_some_and(|c| c.is_alphanumeric() || *c == '_')
-        {
-            i += 1;
-        }
-    }
-    i > start && chars.get(skip_spaces(i)) == Some(&'>')
-}
-
 /// Token: (line, start_char, length, type_index).
 /// Returns (tokens, still_inside_block_comment).
 pub fn tokenize_line(
@@ -345,9 +315,9 @@ pub fn tokenize_line(
             || chars[i] == '='
             || chars[i] == '.'
             || chars[i] == ':'
+            || chars[i] == '<'
             || chars[i] == '>'
             || chars[i] == '-'
-            || (chars[i] == '<' && opens_short_name(&chars, i))
         {
             let start = i;
             last_was_colon = chars[i] == ':';
