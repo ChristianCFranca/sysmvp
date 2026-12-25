@@ -9,6 +9,54 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.6] - 2026-12-25
+
+An existing model can get new errors: a definition used where SysML asks for a usage, as in
+`connect A to B` with `part def A`, and some relationship targets that do not exist used to pass
+without a word and are now reported.
+
+### Validation
+
+- `connector_end_not_feature` (error) reports a connection, allocation, succession or transition that
+  connects a definition, such as `connect A to B` with `part def A`. Connect usages instead.
+- The targets of `redefines` in `use case` and `verification` usages, of `subsets` and `redefines` in
+  `enum` usages, and of `references` in cases, concerns, viewpoints and exhibited states are
+  resolved, so a target that does not exist is reported as `unresolved_reference`.
+- A composite state, requirement, case or view owned by an attribute is reported as
+  `attribute_feature_composite`.
+- `import`, `alias`, `package`, `dependency` and every definition are accepted inside every
+  definition and usage body, such as `port def`, `item def`, `action def` and `state def`. An
+  `enum def` still refuses them, as SysML requires.
+- Every kind of usage is accepted inside every definition and usage body that SysML allows, such as
+  `port` in an `item def`, `state` in an `occurrence def` and `requirement` in an `action def`.
+- A usage without a name may open with a spelled relationship, such as `action redefines pump;`,
+  `state subsets mode;` or `port defined by FuelPort;`, in every usage kind.
+- `state :>> mode { ... }`, a state usage without a name, `allocation allocate a to b;`, an
+  allocation without a name, and `bind a = b;` directly in a package are accepted.
+
+### Editor
+
+- Renaming, moving or deleting a model file or its folder no longer leaves the old file in the model,
+  which reported imports as `ambiguous_import_target` until the window was reloaded. If the old file
+  is still open in a tab, it leaves the model when the tab closes.
+
+### Views
+
+- A `connection` with a keyword, such as `#conflict connection`, is a relationship in the Grid View
+  matrix. One that joins three elements or more marks every pair and counts as one.
+- The General View draws a connection as SysML does: a line between two elements, or a dot with a
+  line to each of three or more, labelled with its keyword and name.
+- `render asElementTable` lists what each connection joins under Connects, and shows the `doc` text of
+  any element, not only of requirements.
+- A Grid View that repeats the same `expose` is a square matrix of how those elements relate to each
+  other, such as conflicts between concerns; before, it had no columns. When an `expose` gives no
+  rows or no columns, the view says why.
+
+### Generator plugins
+
+- **Breaking:** plugins must be rebuilt against the new generator ABI, whose element table gains the
+  `Connects` column kind.
+
 ## [0.9.5] - 2026-12-25
 
 ### Validation
@@ -220,7 +268,8 @@ The first SysMVP release. The version starts again below 1.0: SysMVP is a new ex
   documentation site. Upstream's own Views, Help and Library panels are still there behind
   `spec42.views.showOriginal` and `spec42.sidebar.showOriginal`.
 
-[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.5...HEAD
+[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.6...HEAD
+[0.9.6]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.5...v0.9.6
 [0.9.5]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.4...v0.9.5
 [0.9.4]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.3...v0.9.4
 [0.9.3]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.2...v0.9.3
