@@ -171,7 +171,7 @@ function prepareTypedDiagramProduct(input: unknown): PreparedView | null {
     const table = input.elementTable;
     if (!table) throw new Error("The projected element table is missing.");
     const columns = table.columns.map((column, index) => {
-      const labels = { identifier: "Identifier", name: "Name", documentation: "Documentation" };
+      const labels = { identifier: "Identifier", name: "Name", connects: "Connects", documentation: "Documentation" };
       return { key: `c:${index}`, label: column.kind === "view" ? column.name : labels[column.kind] };
     });
     const nodes = table.rows.map((row, index) => ({
