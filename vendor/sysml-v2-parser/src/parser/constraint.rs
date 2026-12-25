@@ -176,6 +176,13 @@ pub(crate) fn constraint_def_body(input: Input<'_>) -> IResult<Input<'_>, Constr
 pub(crate) fn constraint_def_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<ConstraintDefBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[b"alias"],
+        ConstraintDefBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     // CalculationBodyItem delegates extension declarations to ActionBodyItem before
     // PrefixMetadataMember can consume only their leading tag.
     if let Ok((next, member)) = crate::parser::metadata_annotation::extended_definition(input) {
@@ -2047,6 +2054,20 @@ fn body_element(
     input: Input<'_>,
     owns_result_expression: bool,
 ) -> IResult<Input<'_>, Node<CalcDefBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[
+            b"import",
+            b"alias",
+            b"package",
+            b"library",
+            b"standard",
+            b"calc",
+        ],
+        CalcDefBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     let start = input;
     // Member boundary: `ws_and_notes` leaves a bare `/* ... */` for this scope's
     // annotating member, which is the `Comment` production's keyword-less spelling.

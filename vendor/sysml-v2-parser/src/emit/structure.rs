@@ -527,6 +527,9 @@ fn emit_part_usage_body_element(
         PartUsageBodyElement::ExtendedDefinition(member) => {
             super::root::emit_extended_definition(w, path, &member.value)
         }
+        PartUsageBodyElement::NamespaceMember(member) => {
+            super::root::emit_package_body_element(w, path, &member.member().value)
+        }
         PartUsageBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         PartUsageBodyElement::KermlClassifier(n) => {
             super::root::emit_kerml_classifier_decl(w, path, &n.value)
@@ -551,6 +554,9 @@ fn emit_part_usage_body_element(
         PartUsageBodyElement::Connect(c) => emit_connect(w, path, &c.value),
         PartUsageBodyElement::ItemDef(i) => emit_item_def(w, path, &i.value),
         PartUsageBodyElement::AttributeDef(a) => emit_attribute_def(w, path, &a.value),
+        PartUsageBodyElement::OccurrenceDef(o) => {
+            super::behavior::emit_occurrence_def(w, path, &o.value)
+        }
         PartUsageBodyElement::InterfaceDef(i) => emit_interface_def(w, path, &i.value),
         PartUsageBodyElement::IndividualDef(i) => emit_individual_def(w, path, &i.value),
         PartUsageBodyElement::ItemUsage(i) => {
@@ -643,10 +649,6 @@ fn emit_part_usage_body_element(
         PartUsageBodyElement::RenderingUsage(n) => {
             super::view::emit_rendering_usage(w, path, &n.value)
         }
-        other @ PartUsageBodyElement::OccurrenceDef(_) => w.unsupported(
-            path,
-            format!("{other:?}").chars().take(64).collect::<String>(),
-        ),
     }
 }
 
@@ -688,6 +690,9 @@ fn emit_attribute_body_element(
         }
         AttributeBodyElement::ExtendedUsage(member) => {
             super::structure::emit_extended_usage(w, path, &member.value)
+        }
+        AttributeBodyElement::NamespaceMember(member) => {
+            super::root::emit_package_body_element(w, path, &member.member().value)
         }
         AttributeBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         AttributeBodyElement::Unsupported(unsupported) => {
@@ -860,6 +865,9 @@ fn emit_port_def_body_element(
         PortDefBodyElement::ExtendedUsage(member) => {
             super::structure::emit_extended_usage(w, path, &member.value)
         }
+        PortDefBodyElement::NamespaceMember(member) => {
+            super::root::emit_package_body_element(w, path, &member.member().value)
+        }
         PortDefBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         PortDefBodyElement::Unsupported(unsupported) => {
             w.push_recovery_span(path, &unsupported.span)
@@ -925,6 +933,9 @@ fn emit_port_body_element(
         }
         PortBodyElement::ExtendedUsage(member) => {
             super::structure::emit_extended_usage(w, path, &member.value)
+        }
+        PortBodyElement::NamespaceMember(member) => {
+            super::root::emit_package_body_element(w, path, &member.member().value)
         }
         PortBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         PortBodyElement::Annotating(member) => super::root::emit_annotating_member(w, path, member),
@@ -1070,6 +1081,9 @@ fn emit_interface_def_body_element(
         InterfaceDefBodyElement::ExtendedDefinition(member) => {
             super::root::emit_extended_definition(w, path, &member.value)
         }
+        InterfaceDefBodyElement::NamespaceMember(member) => {
+            super::root::emit_package_body_element(w, path, &member.member().value)
+        }
         InterfaceDefBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         InterfaceDefBodyElement::Annotating(member) => {
             super::root::emit_annotating_member(w, path, member)
@@ -1081,6 +1095,7 @@ fn emit_interface_def_body_element(
         InterfaceDefBodyElement::RefDecl(r) => emit_ref_decl(w, path, &r.value),
         InterfaceDefBodyElement::ConnectStmt(c) => emit_connect_stmt(w, path, &c.value),
         InterfaceDefBodyElement::AttributeDef(a) => emit_attribute_def(w, path, &a.value),
+        InterfaceDefBodyElement::ItemDef(i) => emit_item_def(w, path, &i.value),
         InterfaceDefBodyElement::AttributeUsage(a) => emit_attribute_usage(w, path, &a.value),
         InterfaceDefBodyElement::PortDef(p) => emit_port_def(w, path, &p.value),
         InterfaceDefBodyElement::InterfaceUsage(i) => emit_interface_usage(w, path, &i.value),
@@ -1092,11 +1107,10 @@ fn emit_interface_def_body_element(
         InterfaceDefBodyElement::ConstraintUsage(c) => {
             super::view::emit_constraint_usage(w, path, &c.value)
         }
-        other @ (InterfaceDefBodyElement::ItemDef(_) | InterfaceDefBodyElement::ItemUsage(_)) => w
-            .unsupported(
-                path,
-                format!("{other:?}").chars().take(64).collect::<String>(),
-            ),
+        other @ InterfaceDefBodyElement::ItemUsage(_) => w.unsupported(
+            path,
+            format!("{other:?}").chars().take(64).collect::<String>(),
+        ),
     }
 }
 
@@ -1400,6 +1414,9 @@ fn emit_interface_usage_body_element(
     el: &InterfaceUsageBodyElement,
 ) -> Result<(), EmitError> {
     match el {
+        InterfaceUsageBodyElement::NamespaceMember(member) => {
+            super::root::emit_package_body_element(w, path, &member.member().value)
+        }
         InterfaceUsageBodyElement::ExtendedDefinition(member) => {
             super::root::emit_extended_definition(w, path, &member.value)
         }
@@ -2539,6 +2556,9 @@ fn emit_connection_def_body_element(
         }
         crate::ast::ConnectionDefBodyElement::ExtendedUsage(member) => {
             super::structure::emit_extended_usage(w, path, &member.value)
+        }
+        crate::ast::ConnectionDefBodyElement::NamespaceMember(member) => {
+            super::root::emit_package_body_element(w, path, &member.member().value)
         }
         crate::ast::ConnectionDefBodyElement::Error(error) => {
             w.push_recovery_span(path, &error.span)

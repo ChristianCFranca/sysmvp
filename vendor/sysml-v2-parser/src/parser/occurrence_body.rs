@@ -469,6 +469,13 @@ fn occurrence_usage_body_brace_inner(input: Input<'_>) -> IResult<Input<'_>, Occ
 pub(crate) fn occurrence_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<OccurrenceBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[b"package", b"library", b"standard"],
+        OccurrenceBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok(member) = crate::parser::package::definition_package_member(
         input,
         OccurrenceBodyElement::Package,

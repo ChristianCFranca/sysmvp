@@ -179,6 +179,9 @@ impl SemanticModelBuilder {
             ActionDefBodyElement::UseCaseUsage(node) => {
                 self.lower_use_case_usage(document, Some(owner), node)?;
             }
+            ActionDefBodyElement::NamespaceMember(member) => {
+                self.lower_package_element(document, Some(owner), member.member())?;
+            }
             ActionDefBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
             }
@@ -674,6 +677,9 @@ impl SemanticModelBuilder {
             }
             ActionUsageBodyElement::UseCaseUsage(node) => {
                 self.lower_use_case_usage(document, Some(owner), node)?;
+            }
+            ActionUsageBodyElement::NamespaceMember(member) => {
+                self.lower_package_element(document, Some(owner), member.member())?;
             }
             ActionUsageBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);

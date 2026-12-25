@@ -262,6 +262,13 @@ enum MetadataBindingPrefix {
 pub(crate) fn attribute_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<AttributeBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[b"attribute"],
+        AttributeBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok((next, member)) = crate::parser::metadata_annotation::extended_definition(input) {
         return Ok((
             next,
@@ -1218,6 +1225,13 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
 }
 
 fn metadata_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<AttributeBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[b"attribute"],
+        AttributeBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok((next, member)) = crate::parser::metadata_annotation::extended_definition(input) {
         return Ok((
             next,

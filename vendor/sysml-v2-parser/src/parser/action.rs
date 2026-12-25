@@ -308,6 +308,7 @@ fn first_merge_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<FirstMe
         | ActionDefBodyElement::ActionDef(_)
         | ActionDefBodyElement::Error(_)
         | ActionDefBodyElement::Import(_)
+        | ActionDefBodyElement::NamespaceMember(_)
         | ActionDefBodyElement::Package(_)
         | ActionDefBodyElement::LibraryPackage(_)
         | ActionDefBodyElement::InOutDecl(_)
@@ -872,6 +873,25 @@ fn control_node_action_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Action
 pub(crate) fn action_def_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<crate::ast::ActionDefBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[
+            b"import",
+            b"package",
+            b"library",
+            b"standard",
+            b"dependency",
+            b"part",
+            b"item",
+            b"action",
+            b"view",
+            b"viewpoint",
+            b"rendering",
+        ],
+        ActionDefBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok(member) = crate::parser::package::definition_package_member(
         input,
         ActionDefBodyElement::Package,
@@ -2147,6 +2167,25 @@ fn action_usage_body_brace(input: Input<'_>) -> IResult<Input<'_>, ActionUsageBo
 pub(crate) fn action_usage_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<ActionUsageBodyElement>> {
+    if let Ok(member) = crate::parser::namespace_member::namespace_member(
+        input,
+        &[
+            b"import",
+            b"package",
+            b"library",
+            b"standard",
+            b"dependency",
+            b"part",
+            b"item",
+            b"action",
+            b"view",
+            b"viewpoint",
+            b"rendering",
+        ],
+        ActionUsageBodyElement::NamespaceMember,
+    ) {
+        return Ok(member);
+    }
     if let Ok(member) = crate::parser::package::definition_package_member(
         input,
         ActionUsageBodyElement::Package,

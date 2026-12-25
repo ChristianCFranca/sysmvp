@@ -3031,6 +3031,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                AttributeBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 AttributeBodyElement::ExtendedDefinition(member) => visitor.visit_extended_definition(&$($mutability)? **member),
                 AttributeBodyElement::ExtendedUsage(member) => visitor.visit_extended_usage(&$($mutability)? **member),
                 AttributeBodyElement::Error(field_0) => {
@@ -3313,6 +3314,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                PartUsageBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 PartUsageBodyElement::ExtendedDefinition(member) => visitor.visit_extended_definition(&$($mutability)? **member),
                 PartUsageBodyElement::Error(field_0) => {
                     visitor.visit_parse_error_node(field_0);
@@ -3780,6 +3782,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                PortDefBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 PortDefBodyElement::InOutDecl(field_0) => {
                     visitor.visit_in_out_decl(field_0);
                 }
@@ -3900,6 +3903,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                PortBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 PortBodyElement::ExtendedDefinition(member) => visitor.visit_extended_definition(&$($mutability)? **member),
                 PortBodyElement::ExtendedUsage(member) => visitor.visit_extended_usage(&$($mutability)? **member),
                 PortBodyElement::Error(field_0) => {
@@ -3981,6 +3985,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                InterfaceDefBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 InterfaceDefBodyElement::Annotating(field_0) => {
                     visitor.visit_annotating_member(field_0);
                 }
@@ -4232,6 +4237,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                ConnectionDefBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 ConnectionDefBodyElement::EndDecl(field_0) => {
                     visitor.visit_end_decl(field_0);
                 }
@@ -4786,6 +4792,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                OccurrenceBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 OccurrenceBodyElement::ExtendedDefinition(member) => visitor.visit_extended_definition(&$($mutability)? **member),
                 OccurrenceBodyElement::ExtendedUsage(member) => visitor.visit_extended_usage(&$($mutability)? **member),
                 OccurrenceBodyElement::Error(field_0) => {
@@ -5074,6 +5081,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                InterfaceUsageBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 InterfaceUsageBodyElement::ExtendedDefinition(member) => visitor.visit_extended_definition(&$($mutability)? **member),
                 InterfaceUsageBodyElement::Error(field_0) => {
                     visitor.visit_parse_error_node(field_0);
@@ -5247,6 +5255,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                ActionDefBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 ActionDefBodyElement::PartDef(member) => {
                     visitor.visit_part_def(&$($mutability)? **member);
                 }
@@ -5730,6 +5739,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                ActionUsageBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 ActionUsageBodyElement::PartDef(member) => {
                     visitor.visit_part_def(&$($mutability)? **member);
                 }
@@ -6300,6 +6310,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                StateDefBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 StateDefBodyElement::VariantUsage(member) => visitor.visit_variant_usage(member),
                 StateDefBodyElement::ExtendedDefinition(member) => visitor.visit_extended_definition(&$($mutability)? **member),
                 StateDefBodyElement::ExtendedUsage(member) => visitor.visit_extended_usage(&$($mutability)? **member),
@@ -6562,6 +6573,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                RequirementDefBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 RequirementDefBodyElement::ExtendedDefinition(member) => visitor.visit_extended_definition(&$($mutability)? **member),
                 RequirementDefBodyElement::ExtendedUsage(member) => visitor.visit_extended_usage(&$($mutability)? **member),
                 RequirementDefBodyElement::Error(field_0) => {
@@ -7435,6 +7447,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                ReturnRefBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 ReturnRefBodyElement::Annotating(field_0) => {
                     visitor.visit_annotating_member(field_0);
                 }
@@ -7454,6 +7467,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                UseCaseDefBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 UseCaseDefBodyElement::VariantUsage(member) => visitor.visit_variant_usage(member),
                 UseCaseDefBodyElement::ExtendedDefinition(member) => visitor.visit_extended_definition(&$($mutability)? **member),
                 UseCaseDefBodyElement::ExtendedUsage(member) => visitor.visit_extended_usage(&$($mutability)? **member),
@@ -7673,6 +7687,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                ConstraintDefBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 ConstraintDefBodyElement::Error(field_0) => {
                     visitor.visit_parse_error_node(field_0);
                 }
@@ -7786,6 +7801,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                CalcDefBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 CalcDefBodyElement::Error(field_0) => {
                     visitor.visit_parse_error_node(field_0);
                 }
@@ -8033,6 +8049,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                RenderingUsageBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 RenderingUsageBodyElement::ExtendedDefinition(member) => visitor.visit_extended_definition(&$($mutability)? **member),
                 RenderingUsageBodyElement::ExtendedUsage(member) => visitor.visit_extended_usage(&$($mutability)? **member),
                 RenderingUsageBodyElement::Error(field_0) => {
@@ -8106,6 +8123,7 @@ macro_rules! ast_traversal {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
             match &$($mutability)? node.value {
+                RenderingDefBodyElement::NamespaceMember(member) => visitor.visit_package_body_element(&$($mutability)? member.member),
                 RenderingDefBodyElement::ExtendedDefinition(member) => visitor.visit_extended_definition(&$($mutability)? **member),
                 RenderingDefBodyElement::ExtendedUsage(member) => visitor.visit_extended_usage(&$($mutability)? **member),
                 RenderingDefBodyElement::Error(field_0) => {

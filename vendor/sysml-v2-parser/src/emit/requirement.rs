@@ -123,6 +123,9 @@ fn emit_requirement_body_element(
         RequirementDefBodyElement::ExtendedUsage(member) => {
             super::structure::emit_extended_usage(w, path, &member.value)
         }
+        RequirementDefBodyElement::NamespaceMember(member) => {
+            super::root::emit_package_body_element(w, path, &member.member().value)
+        }
         RequirementDefBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         RequirementDefBodyElement::Package(member) => {
             super::root::emit_package(w, path, &member.value)
@@ -831,6 +834,9 @@ fn emit_use_case_body_element(
         UseCaseDefBodyElement::ExtendedUsage(member) => {
             super::structure::emit_extended_usage(w, path, &member.value)
         }
+        UseCaseDefBodyElement::NamespaceMember(member) => {
+            super::root::emit_package_body_element(w, path, &member.member().value)
+        }
         UseCaseDefBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         UseCaseDefBodyElement::Import(i) => emit_import(w, &i.value),
         UseCaseDefBodyElement::Annotating(member) => {
@@ -969,6 +975,13 @@ fn emit_return_ref(
                         }
                         ReturnRefBodyElement::ExtendedUsage(member) => {
                             super::structure::emit_extended_usage(w, path, &member.value)?;
+                        }
+                        ReturnRefBodyElement::NamespaceMember(member) => {
+                            super::root::emit_package_body_element(
+                                w,
+                                path,
+                                &member.member().value,
+                            )?;
                         }
                         ReturnRefBodyElement::Error(error) => w.push_recovery_span(
                             &format!("{path}/return-ref-body[{index}]"),

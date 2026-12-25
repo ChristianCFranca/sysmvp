@@ -83,6 +83,9 @@ pub type ConstraintDefBody = Body<ConstraintDefBodyElement>;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum ConstraintDefBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     Error(Node<ParseErrorNode>),
     /// The complete `AnnotatingElement` production; see [`crate::ast::AnnotatingMember`].
     Annotating(AnnotatingMember),
@@ -234,6 +237,9 @@ pub struct CalcDefBodyLibraryPackageMember {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[allow(clippy::large_enum_variant)]
 pub enum CalcDefBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     Error(Node<ParseErrorNode>),
     /// The complete `AnnotatingElement` production; see [`crate::ast::AnnotatingMember`].
     Annotating(AnnotatingMember),
@@ -681,6 +687,9 @@ pub type RenderingUsageBody = Body<RenderingUsageBodyElement>;
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[allow(clippy::large_enum_variant)]
 pub enum RenderingUsageBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
     ExtendedUsage(Box<Node<crate::ast::ExtendedUsage>>),
 
@@ -743,6 +752,9 @@ pub type RenderingDefBody = Body<RenderingDefBodyElement>;
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum RenderingDefBodyElement {
+    /// An `Import`, `AliasMember` or `DefinitionMember` without a variant of its own here; see
+    /// [`crate::ast::NamespaceMember`].
+    NamespaceMember(crate::ast::NamespaceMember),
     ExtendedDefinition(Box<Node<crate::ast::ExtendedDefinition>>),
     ExtendedUsage(Box<Node<crate::ast::ExtendedUsage>>),
 

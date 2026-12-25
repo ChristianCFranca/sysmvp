@@ -47,8 +47,8 @@ pub use ast::{
     ImportSuffixSpans, ImportTarget, InOut, InOutDecl, InlineRequirementDeclaration, InterfaceDef,
     InterfaceDefBody, InterfaceDefBodyElement, InterfaceEnd, InterfaceEndMember,
     InterfaceEndReferenceOperator, InterfaceEndTarget, InterfacePart, InterfaceUsage,
-    InterfaceUsageBodyElement, ItemUsage, LoopStmt, MergeStmt, NamespaceDecl, Node,
-    OccurrenceBodyElement, OccurrencePortionKind, OccurrenceUsage, OccurrenceUsageBody,
+    InterfaceUsageBodyElement, ItemUsage, LoopStmt, MergeStmt, NamespaceDecl, NamespaceMember,
+    Node, OccurrenceBodyElement, OccurrencePortionKind, OccurrenceUsage, OccurrenceUsageBody,
     OccurrenceUsagePrefix, Package, PackageBody, PackageBodyElement, ParseErrorNode,
     ParsedDocument, PartDef, PartDefBody, PartDefBodyElement, PartUsage, PartUsageBody,
     PartUsageBodyElement, PayloadFeature, Perform, PerformActionTarget, PerformBody,
@@ -71,7 +71,7 @@ pub use error::{DiagnosticCategory, DiagnosticSeverity, ParseError};
 
 /// Incremented on every breaking AST change. The parse cache uses this to
 /// invalidate entries built against an older schema.
-pub const PARSE_AST_VERSION: u32 = 317;
+pub const PARSE_AST_VERSION: u32 = 318;
 
 /// The pinned grammar release understood by this build of the parser.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
