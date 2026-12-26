@@ -12,8 +12,8 @@ pub(crate) use def::part_def_or_usage;
 // `package.rs`'s `#[cfg(test)]` module can call `crate::parser::part::part_def_body`/`part_def`
 // directly, which is why a plain (non-test) `cargo build` sees the re-export itself as unused.
 pub(crate) use usage::{
-    allocate_, bind_, connect_, interface_usage, part_ref_usage,
-    part_usage, part_usage_body, perform_action_decl, perform_usage, ref_body, variant_usage,
+    allocate_, bind_, connect_, interface_usage, part_ref_usage, part_usage, part_usage_body,
+    perform_action_decl, perform_usage, ref_body, variant_usage,
 };
 #[allow(unused_imports)]
 pub(crate) use {body::part_def_body, def::part_def};
