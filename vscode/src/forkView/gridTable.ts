@@ -16,8 +16,10 @@ import {
   gridFilters,
   groupByType,
   isContradicted,
+  nothingUntraced,
   participants,
   shownRelationships,
+  untracedAxes,
   visibleMarks,
   type GridEntry,
   type GridMark,
@@ -65,7 +67,7 @@ const STYLE = `
 .fg-summary { color: var(--fg-muted); font-size: 11.5px; }
 .fg-summary .fg-gap-count { color: var(--fg-gap-text); background: var(--fg-gap-fill); border-radius: 3px; padding: 0 5px; }
 .fg-scroll { position: relative; flex: 1; min-height: 0; overflow: auto; border: 1px solid var(--fg-rule); border-radius: 4px; background: var(--fg-canvas); }
-.fg-empty { padding: 16px; color: var(--fg-muted); }
+.fg-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px; color: var(--fg-muted); font-size: 12px; }
 table.fg-table { border-collapse: separate; border-spacing: 0; font-size: 11.5px; color: var(--fg-text); background: var(--fg-fill); }
 .fg-table th, .fg-table td { border-right: 1px solid var(--fg-rule); border-bottom: 1px solid var(--fg-rule); padding: 0; }
 .fg-table thead th { position: sticky; top: 0; z-index: 2; background: var(--fg-header-fill); color: var(--fg-header-text); font-weight: 500; border-bottom-color: var(--fg-strong-rule); }
@@ -284,7 +286,6 @@ export class GridTable {
         const found = kept.filter((index) => this.matches(entries[index], query));
         if (found.length > 0) kept = found;
       }
-      if (gapsOnly) kept = kept.filter((index) => (count.get(index) ?? 0) === 0);
       // Without whole axes, an element is listed for its relationships: with all of them
       // hidden, it is not listed.
       if (!matrix.complete) kept = kept.filter((index) => (count.get(index) ?? 0) > 0);
@@ -292,10 +293,12 @@ export class GridTable {
     };
     let rows = filter(matrix.rows, axes.rows, counts.rows);
     let columns = filter(matrix.columns, axes.columns, counts.columns);
-    if (gapsOnly) {
-      // A gap row keeps every column and a gap column every row, so its emptiness shows.
-      if (rows.length === 0) rows = axes.rows;
-      if (columns.length === 0) columns = axes.columns;
+    const empty = matrix.rows.length === 0 && matrix.columns.length === 0;
+    let message: string | undefined;
+    if (gapsOnly && !empty) {
+      const untraced = untracedAxes({ rows, columns }, counts);
+      if (!untraced) message = nothingUntraced(isolated, gapRows + gapColumns > 0 ? state.query.trim() : "");
+      ({ rows, columns } = untraced ?? { rows: [], columns: [] });
     }
     const byName = (entries: GridEntry[]) => (a: number, b: number) => entries[a].text.localeCompare(entries[b].text, undefined, { numeric: true });
     const sign = (order: Order) => (order === "desc" ? -1 : 1);
@@ -311,7 +314,7 @@ export class GridTable {
     const columnGroups = groupByType(matrix.columns, columns);
     rows = rowGroups.flatMap((group) => group.members);
     columns = columnGroups.flatMap((group) => group.members);
-    this.shown = { rows, columns, kinds };
+    this.shown = { rows, columns, kinds, message };
 
     // Bar: search, relationships, gaps, summary.
     const filters = element("span", "fg-filters");
@@ -321,6 +324,8 @@ export class GridTable {
     all.setAttribute("aria-pressed", String(isolated.length === 0));
     all.title = "Show every traceability relationship";
     all.addEventListener("click", () => {
+      // With no relationship to release, All releases the filter for the missing traces.
+      if (isolated.length === 0) state.gapsOnly = false;
       state.filters.clear();
       this.renderBody();
     });
@@ -362,8 +367,19 @@ export class GridTable {
     }
     this.tools.replaceChildren(filters, gaps, summary);
 
-    if (matrix.rows.length === 0 && matrix.columns.length === 0) {
+    if (empty) {
       this.scroll.replaceChildren(element("div", "fg-empty", "The view exposes no elements to arrange in a grid."));
+      return;
+    }
+    if (message) {
+      const block = element("div", "fg-empty");
+      const back = element("button", "fg-chip", "Turn off “Untraced only”");
+      back.addEventListener("click", () => {
+        state.gapsOnly = false;
+        this.renderBody();
+      });
+      block.append(element("span", undefined, message), back);
+      this.scroll.replaceChildren(block);
       return;
     }
 

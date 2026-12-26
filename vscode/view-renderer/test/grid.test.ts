@@ -2,7 +2,8 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildGrid, cellKey, gridToCsv, gridToSvg, THEMES, type RelationshipMatrix } from "../src/index.ts";
-import { filteredKinds, gridFilters, groupByType, participants } from "../src/grid/layout.ts";
+import { filteredKinds, gridFilters, groupByType, nothingUntraced, participants, untracedAxes, type GridAxes } from "../src/grid/layout.ts";
+import { countRelationships } from "../src/grid/model.ts";
 import { defaultSelection, isContradicted, markText, markFace, visibleMarks } from "../src/grid/export.ts";
 import { fixture, GOLDEN_DIR, measurer } from "./support.ts";
 
@@ -159,6 +160,51 @@ describe("a matrix arranged for reading", () => {
   });
 });
 
+describe("the filter for the missing traces", () => {
+  /** What the filter lists of `axes`, with the relationships of `active` isolated. */
+  const untraced = (content: RelationshipMatrix, active: string[] = [], axes?: GridAxes) => {
+    const kinds = filteredKinds(content, new Set(active));
+    const whole = { rows: content.rows.map((_, row) => row), columns: content.columns.map((_, column) => column) };
+    const counts = {
+      rows: new Map(whole.rows.map((row) => [row, countRelationships(whole.columns.flatMap((column) => visibleMarks(content, row, column, kinds)))])),
+      columns: new Map(whole.columns.map((column) => [column, countRelationships(whole.rows.flatMap((row) => visibleMarks(content, row, column, kinds)))])),
+    };
+    const listed = untracedAxes(axes ?? (active.length > 0 ? participants(content, kinds) : whole), counts);
+    return listed && { rows: listed.rows.map((row) => content.rows[row].text), columns: listed.columns.map((column) => content.columns[column].text) };
+  };
+
+  it("lists the gap rows and the gap columns", () => {
+    expect(untraced(matrix("kettle-needs"))).toEqual({ rows: ["N-03 quiet"], columns: ["SYS-04 noiseLimit"] });
+  });
+
+  it("keeps the whole other axis when only one has gaps, so the emptiness shows", () => {
+    const content = matrix("kettle-needs");
+    expect(untraced(content, [], { rows: [0, 1, 2], columns: [0, 1, 2] })).toEqual({ rows: ["N-03 quiet"], columns: ["SYS-01 heaterPower", "SYS-02 autoShutOff", "SYS-03 wallTemperature"] });
+    expect(untraced(content, [], { rows: [0, 1], columns: [0, 1, 2, 3] })).toEqual({ rows: ["N-01 boilQuickly", "N-02 safeToTouch"], columns: ["SYS-04 noiseLimit"] });
+  });
+
+  it("lists nothing when every row and column has a trace", () => {
+    expect(untraced(matrix("kettle-needs"), [], { rows: [0, 1], columns: [0, 1, 2] })).toBeUndefined();
+  });
+
+  it("looks for the isolated relationship: a requirement with other traces is still without verify", () => {
+    const content = matrix("kettle-overview");
+    expect(untraced(content)?.rows).not.toContain("SYS-03 wallTemperature");
+    expect(untraced(content, ["verify"])?.rows).toEqual(["SYS-03 wallTemperature", "SYS-04 noiseLimit"]);
+    // Combined relationships: only what has neither.
+    expect(untraced(content, ["verify", "derivation"])?.rows).not.toContain("SYS-03 wallTemperature");
+  });
+
+  it("says in its empty result which relationship it looks for", () => {
+    const filters = gridFilters(matrix("kettle-overview"));
+    const of = (...keys: string[]) => filters.filter((filter) => keys.includes(filter.key));
+    expect(nothingUntraced([])).toBe("Nothing is untraced: every row and column has a trace.");
+    expect(nothingUntraced(of("verify"))).toBe("Nothing is without verify: every element of the types it relates has one.");
+    expect(nothingUntraced(of("satisfy", "verify"))).toBe("Nothing is without satisfy or verify: every element of the types they relate has one.");
+    expect(nothingUntraced(of("verify"), "SYS-01")).toBe("No row or column without verify matches “SYS-01”.");
+  });
+});
+
 describe("connections with a keyword of the model", () => {
   const conflicts = () => matrix("kettle-conflicts");
   const marksOf = (row: string, column: string) => {
@@ -271,6 +317,16 @@ describe("Grid View exports", () => {
       ",Traces,0,1,1",
       "",
     ]);
+  });
+
+  it("writes the message the reader sees when a filter leaves no table", () => {
+    const model = grid("kettle-needs");
+    const selection = { rows: [], columns: [], kinds: new Set(["derivation"]), message: nothingUntraced([]) };
+    expect(gridToCsv(model, selection)).toBe("\uFEFFNothing is untraced: every row and column has a trace.\r\n");
+    const svg = gridToSvg(model, { measure: measurer, theme: "light" }, selection);
+    expect(svg).toContain(">Nothing is untraced: every row and column has a trace.</text>");
+    expect(svg).not.toContain(">Traces</text>");
+    expect(svg).not.toMatch(/NaN|Infinity|undefined/);
   });
 
   it("quotes CSV fields with commas, quotes and line breaks", () => {

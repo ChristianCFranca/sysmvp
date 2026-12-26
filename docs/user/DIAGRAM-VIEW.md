@@ -159,8 +159,12 @@ Both are grouped by element type, and a cell shows one block per relationship:
 **All** shows every relationship. Click one, such as `verify`, to see only that relationship and the
 element types it relates; click it again to go back, or hold Ctrl (Cmd on a Mac) to combine several.
 Yellow marks the rows and columns without any relationship shown: under **All** they trace to
-nothing, under `verify` they are the requirements nothing verifies. The SVG, PNG and CSV exports
-follow what the table shows.
+nothing, under `verify` they are the requirements nothing verifies.
+
+**Untraced only** keeps just the yellow rows and columns. It combines with the relationship you
+clicked: under `verify`, it also lists a requirement that is satisfied but not verified. When nothing
+is missing, a message says so in place of the table. The SVG, PNG and CSV exports follow what the
+panel shows, that message included.
 
 An element that both statements expose is on both axes. Repeat the same `expose` to see how the
 elements of one group relate to each other, such as conflicts between concerns:

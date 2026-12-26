@@ -15,10 +15,14 @@ export interface GridSelection {
   rows: readonly number[];
   columns?: readonly number[];
   kinds?: ReadonlySet<string>;
+  /** What the reader sees instead of a table, when a filter leaves nothing to list. */
+  message?: string;
 }
 
+type WholeSelection = Required<Omit<GridSelection, "message">>;
+
 /** Every row and column, grouped by element type in model order; traceability kinds only. */
-export function defaultSelection(model: GridModel): Required<GridSelection> {
+export function defaultSelection(model: GridModel): WholeSelection {
   const content = model.content;
   if (content.layout === "table") return { rows: content.rows.map((_, index) => index), columns: [], kinds: new Set() };
   const grouped = (entries: RelationshipMatrix["rows"]) => groupByType(entries, entries.map((_, index) => index)).flatMap((group) => group.members);
@@ -106,12 +110,13 @@ function csvField(value: string): string {
 /**
  * The table as CSV (RFC 4180, CRLF, UTF-8 with a byte order mark so spreadsheet programs read
  * the accents). A matrix gets a trace count per row and per column, and in the corner its number of
- * relationships; a cell lists its marks.
+ * relationships; a cell lists its marks. A selection without a table is its message.
  */
 export function gridToCsv(model: GridModel, selection: GridSelection = defaultSelection(model)): string {
   const content = model.content;
   const lines: string[][] = [];
-  if (content.layout === "table") {
+  if (selection.message) lines.push([selection.message]);
+  else if (content.layout === "table") {
     lines.push(content.columns.map((column) => column.title));
     for (const row of selection.rows) lines.push(content.rows[row].cells);
   } else {
@@ -196,7 +201,7 @@ const MARK_GAP = 4;
 const TINT = 0.17;
 
 /** The matrix as the panel shows it: grouped axes, filled cells, one band per relationship. */
-function drawMatrix(content: RelationshipMatrix, selection: Required<GridSelection>, pen: MatrixPen): { parts: string[]; width: number; height: number } {
+function drawMatrix(content: RelationshipMatrix, selection: WholeSelection, pen: MatrixPen): { parts: string[]; width: number; height: number } {
   const { left, top, tokens, grid, measure } = pen;
   const s = tokens.space;
   const { kinds } = selection;
@@ -356,7 +361,11 @@ export function gridToSvg(model: GridModel, options: GridSvgOptions, selection: 
   let tableWidth: number;
   let tableHeight: number;
   const content = model.content;
-  if (content.layout === "table") {
+  if (selection.message) {
+    tableWidth = measure.width(selection.message, "gridCell");
+    tableHeight = s.gridCellH;
+    parts.push(textAt(selection.message, left, baseline(top, tableHeight, "gridCell"), "gridCell", grid.muted, tokens));
+  } else if (content.layout === "table") {
     const shown = selection.rows.map((row) => content.rows[row]);
     const widths = content.columns.map((column, position) => {
       const role: TextRole = column.role === "id" ? "gridId" : "gridCell";
