@@ -25,7 +25,7 @@ package CelsiusMeasurements {
     (diagnostics
       (diagnostic
         (severity warning)
-        (code "incompatible_unit_dimension")
+        (code "unit_of_another_quantity")
         (source "semantic")
         (range (start 5 78) (end 5 86))
         (related-information
@@ -37,7 +37,7 @@ package CelsiusMeasurements {
       )
       (diagnostic
         (severity warning)
-        (code "incompatible_unit_dimension")
+        (code "unit_of_another_quantity")
         (source "semantic")
         (range (start 7 77) (end 7 89))
         (related-information
@@ -58,7 +58,7 @@ package CelsiusMeasurements {
     (diagnostics
       (diagnostic
         (severity warning)
-        (code "incompatible_unit_dimension")
+        (code "unit_of_another_quantity")
         (source "semantic")
         (range (start 5 78) (end 5 86))
         (related-information
@@ -70,7 +70,7 @@ package CelsiusMeasurements {
       )
       (diagnostic
         (severity warning)
-        (code "incompatible_unit_dimension")
+        (code "unit_of_another_quantity")
         (source "semantic")
         (range (start 7 77) (end 7 89))
         (related-information

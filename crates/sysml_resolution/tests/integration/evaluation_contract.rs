@@ -101,8 +101,9 @@ fn an_admitted_quantity_library_answers_a_non_quantity_element_affirmatively() {
 }
 
 /// Every migrated expression rule the parity cases below rely on actually firing.
-const MEASUREMENT_CODES: [&str; 4] = [
+const MEASUREMENT_CODES: [&str; 5] = [
     "incompatible_unit_dimension",
+    "unit_of_another_quantity",
     "unknown_unit_symbol",
     "attribute_value_type_mismatch",
     "non_boolean_expression",

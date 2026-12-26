@@ -40,7 +40,8 @@ any other name, and calculates with the unit it resolves to, not with its text:
 - Operators check dimensions. With a speed `v_inf`, a force `mu_Moon` and a length
   `r_periapsis`, the expression `v_inf^2 + 2*mu_Moon/r_periapsis` reports
   `incompatible_quantity_dimensions`, because it adds L^2·T^-2 to M·T^-2. An operand whose type
-  is unknown is not reported.
+  is unknown is not reported. A number without a unit has dimension 1, so `mass <= 2000` is reported
+  too: write `mass <= 2000 [kg]`.
 - A measured value bound to a scalar feature, such as `attribute mixed : Real = 2 [SI::kg];`,
   reports `attribute_value_type_mismatch`.
 

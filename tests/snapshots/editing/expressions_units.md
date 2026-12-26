@@ -29,7 +29,7 @@ package Expr {
   (document "memory://snapshot/expressions_units.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_unit_dimension")
         (source "semantic")
         (range (start 6 50) (end 6 51))

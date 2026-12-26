@@ -207,7 +207,7 @@ reference implementation included.
 - **Few false alarms.** On the pilot's own corpus of valid models, SysMVP reports one false
   error in 255 files. A tool that cries wolf teaches you to ignore it.
 - **Its own advice, labelled as such.** A handful of extra warnings that the specification does
-  not require (incompatible unit dimensions, a flow whose ports can only receive, a package that
+  not require (a unit of another quantity, a flow whose ports can only receive, a package that
   shadows a library root) are documented in [`conformance/own_rules.json`](conformance/own_rules.json)
   and never raised as errors.
 
