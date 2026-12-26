@@ -1,6 +1,6 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
-use sysml_contract::{CASE_ACTOR_EDGE, CASE_SUBJECT_EDGE, INCLUDE_USE_CASE_EDGE};
+use sysml_contract::{CASE_ACTOR_EDGE, CASE_SUBJECT_EDGE, FRAME_EDGE, INCLUDE_USE_CASE_EDGE};
 
 use crate::{
     ElementDetails, ElementKind, ElementSearch, ElementSource, FeatureDirection,
@@ -368,6 +368,12 @@ pub enum DiagramEdgeKind {
     Relationship(Box<str>),
 }
 
+impl DiagramEdgeKind {
+    fn is_frame(&self) -> bool {
+        matches!(self, Self::Relationship(kind) if kind.as_ref() == FRAME_EDGE)
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DiagramTraceabilityKind {
     Satisfy,
@@ -388,14 +394,15 @@ struct TraceabilityEdge {
 impl TraceabilityEdge {
     /// Whether the edge is drawn from the ends of the connection usage that declares it.
     fn is_connection(&self) -> bool {
-        !matches!(
-            self.kind,
-            DiagramEdgeKind::Traceability(
-                DiagramTraceabilityKind::Satisfy
-                    | DiagramTraceabilityKind::NotSatisfy
-                    | DiagramTraceabilityKind::Verify
+        !self.kind.is_frame()
+            && !matches!(
+                self.kind,
+                DiagramEdgeKind::Traceability(
+                    DiagramTraceabilityKind::Satisfy
+                        | DiagramTraceabilityKind::NotSatisfy
+                        | DiagramTraceabilityKind::Verify
+                )
             )
-        )
     }
 }
 
@@ -2763,6 +2770,20 @@ impl PublishedResolution {
         let grid = view.kind() == DiagramViewKind::Grid;
         let derivations = resolved_values(self.derivation_relationships());
         let connections = self.diagram_traced_connections(view, &derivations, occurrences, reasons);
+        let frames = if grid || view.kind() == DiagramViewKind::General {
+            let shown = occurrences
+                .values()
+                .map(|(identity, _)| *identity)
+                .collect::<BTreeSet<_>>();
+            let mut frames = self.model.framed_concerns_among(&shown);
+            // The matrix asks which concern a requirement addresses. A General View draws the
+            // specification's `frame-edge` (SysML 8.2.3.21), which ends at a concern usage: a
+            // concern the requirement declares itself is a member, in its `frames` compartment.
+            frames.retain(|frame| grid || frame.referenced);
+            frames
+        } else {
+            Vec::new()
+        };
         let mut add_edge = |identity,
                             source: &[SymbolId],
                             target: &[SymbolId],
@@ -2822,6 +2843,14 @@ impl PublishedResolution {
                 .filter(|occurrence| occurrence.semantic_id() == identity)
                 .cloned()
                 .collect::<Vec<_>>();
+            if kind.is_frame() {
+                // A requirement typed by the one that declares the frame shows it too, as an
+                // inherited member; the edge belongs to the declaring one alone.
+                origins.retain(|origin| match origin.semantic_path.as_ref() {
+                    [.., owner, _] => source.last() == Some(owner),
+                    _ => true,
+                });
+            }
             if origins.is_empty() {
                 origins.extend(self.diagram_root_occurrence(identity));
             }
@@ -2836,9 +2865,11 @@ impl PublishedResolution {
                     )
                 });
                 use DiagramEndpointOccurrence as Endpoint;
+                // A framed concern is a member of its requirement, not an element of the view: a
+                // filter that keeps the requirement and the concern keeps what relates them.
                 if matches!(source, Endpoint::OutsideProjection)
                     || matches!(target, Endpoint::OutsideProjection)
-                    || !self.diagram_view_selects(view, identity, reasons)
+                    || !(kind.is_frame() || self.diagram_view_selects(view, identity, reasons))
                 {
                     continue;
                 }
@@ -2914,6 +2945,16 @@ impl PublishedResolution {
                     fact.location,
                 );
             }
+        }
+        for frame in &frames {
+            add_edge(
+                frame.identity,
+                std::slice::from_ref(&frame.requirement),
+                std::slice::from_ref(&frame.concern),
+                DiagramEdgeKind::Relationship(FRAME_EDGE.into()),
+                frame.provenance,
+                frame.location,
+            );
         }
         fn derivation_path(endpoint: &DerivationEndpoint) -> Option<&[SymbolId]> {
             match endpoint {

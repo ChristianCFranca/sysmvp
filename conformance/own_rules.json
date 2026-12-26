@@ -20,6 +20,12 @@
    "evidence": "No instance in omg-corpus or xpect. Checked as not reported: the five flows of omg-corpus CartSample.sysml:62 and EVSample.sysml:182, 195, 206 and 207, from an `output` to an `input` of StateSpaceRepresentation, which types them `Output` and `Input`. Two ends: tests/snapshots/conformance/flow_end_item_types.md, from a user model (`flow tank.fuelSupply to engine.fuelReturn` with Fuel and NotFuel)."
   },
   {
+   "code": "framed_concern_hides_definition",
+   "basis": "Modeling guidance: `frame concern C;` is a complete FramedConcernUsage declaration (SysML 8.2.2.21), so it frames a new concern named C and nothing relates it to a visible `concern def C`. SysML 7.21.3 frames a definition by typing: `frame concern brakingConcern : BrakingConcern`.",
+   "fixture": "tests/snapshots/conformance/framed_concern_hides_definition.md",
+   "evidence": "No instance in omg-corpus or xpect. From a user model, where both needs wrote `frame concern BrakingConcern;` and the traceability matrix stayed empty."
+  },
+  {
    "code": "duplicate_root_package",
    "basis": "Modeling guidance: KerML permits two root packages with one name, but a reference that reaches both is ambiguous (KerML 8.2.3.5.4).",
    "fixture": "tests/snapshots/multi/duplicate_qualified_names.md",

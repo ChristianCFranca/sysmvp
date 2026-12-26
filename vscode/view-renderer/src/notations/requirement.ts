@@ -8,6 +8,9 @@
 //   `require constraints` and `assume constraints` compartments.
 // - 8.2.3.4 `documentation-compartment` (`doc`): 7.21.2 makes a requirement's documentation its
 //   text and its short name its ID.
+// - 8.2.3.21 `frame-edge` (solid, open arrowhead at the concern usage, `«frame»`), for `frame c;`.
+//   A concern the requirement declares itself (`frame concern c : C;`) is a member, listed in the
+//   `frames` compartment: the specification draws no edge to a concern definition.
 // - 8.2.3.21 `satisfy-edge` (dashed, open arrowhead at the requirement, `«satisfy»`), 8.2.3.24
 //   verify (`«verify»`), and 9.6 RequirementDerivation: a `#derivation` connection drawn as a
 //   line from the `#original` end to each `#derive` end, its arrowhead on the derived end.
@@ -180,6 +183,13 @@ const derivationEdges: EdgeNotation = {
   },
 };
 
+/** `frame-edge` (8.2.3.21): solid, open arrowhead at the concern usage that `frame c;` names. */
+const frameEdges: EdgeNotation = {
+  id: "requirement.frame",
+  appliesTo: (edge) => edge.kind === "frame",
+  decorate: (draft) => ({ ...draft, style: "requirement-frame", labels: [{ line: [run("«frame»", "edgeKeyword")] }] }),
+};
+
 /** Splits a line into words that keep their trailing space, each with its run's role. */
 function words(line: TextLine): TextRun[] {
   return line.flatMap((part) => (part.text.match(/\S+\s*|\s+/g) ?? []).map((text) => ({ text, role: part.role })));
@@ -254,7 +264,7 @@ const requirementShapes: ShapePainter[] = [
 export const requirementModule: RendererModule = {
   id: "requirement",
   elements: [requirementElements],
-  edges: [traceEdges, derivationEdges],
+  edges: [traceEdges, derivationEdges, frameEdges],
   shapes: requirementShapes,
-  edgeStyles: [lineStyle({ id: "derivation", head: "open" })],
+  edgeStyles: [lineStyle({ id: "derivation", head: "open" }), lineStyle({ id: "requirement-frame", head: "open" })],
 };

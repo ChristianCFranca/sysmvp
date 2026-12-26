@@ -956,6 +956,10 @@ semantic_diagnostic_codes! {
     /// A `frame` target does not resolve to a concern (SysML 8.3.21.6 `FramedConcernUsage`).
     FramedConcernInvalidTarget => "framed_concern_invalid_target",
         "A frame target must resolve to a concern definition or usage.";
+    /// `frame concern C;` declares a new, untyped concern named like a `concern def C` that the
+    /// name would otherwise reach. Modeling guidance of this fork: SysML allows it.
+    FramedConcernHidesDefinition => "framed_concern_hides_definition",
+        "This frame declares a new concern with the name of a concern def, and does not frame the definition (modeling guidance: SysML allows it).";
     /// An `include` target does not resolve to a use case.
     UseCaseIncludeInvalidTarget => "use_case_include_invalid_target",
         "An include target must resolve to a use case definition or usage.";

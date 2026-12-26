@@ -1163,6 +1163,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "framed_concern_hides_definition",
+        severity: "warning",
+        meaning: "Modeling guidance: `frame concern BrakingConcern;` declares a new concern without a type, although a `concern def BrakingConcern` is visible there. SysML allows it, but the requirement then frames the new concern, and nothing relates it to the definition.",
+        typical_fix: "Give the framed concern a name and the definition as its type: `frame concern braking : BrakingConcern;`. If a separate concern is meant, give it another name.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "association_end_type_not_one",
         severity: "error",
         meaning: "An owned end feature of a KerML association does not have exactly one type, after redundant supertypes are removed (KerML validateAssociationEndTypes).",
@@ -1607,6 +1614,7 @@ const MODELING_GUIDANCE_CODES: &[&str] = &[
     "duplicate_root_package",
     "flow_direction_incompatible",
     "flow_item_type_incompatible",
+    "framed_concern_hides_definition",
     "interface_end_direction_reversed",
     "missing_final_state",
     "missing_initial_state",
