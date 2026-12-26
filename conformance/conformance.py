@@ -12,7 +12,8 @@ Subcommands (run ``python3 conformance/conformance.py <cmd> -h``):
   oracle     Run the pilot on every available suite and write ``oracle/<suite>.json``.
   run        Run a Spec42 binary on every available suite and write ``<out>/spec42/<suite>.json``.
   compare    Compare Spec42 output with the oracle and write ``<out>/report.json`` and ``report.md``.
-  check      Fail if the report has a divergence that the baseline does not list (the ratchet).
+  check      Fail if the report's findings and the baseline differ in any way (the ratchet), or if
+             a suite's folder gives other findings when it is opened alone.
   baseline   Write the current report's divergences as the new baseline.
   guard      Fail if a baseline gains divergences compared with another baseline (PR guard).
   diff       List divergences added and removed between two reports or baselines.
@@ -25,8 +26,8 @@ A divergence is one of:
 Its identity is (kind, file, line, code); messages are informative only.
 
 A FP_WARNING whose code is a documented Spec42 rule in ``own_rules.json`` is reported as OWN
-instead: a finding the pilot does not look for, kept on purpose. OWN findings are listed and
-counted, and kept in the baseline, but they are not divergences. An error is never OWN.
+instead: a finding the pilot does not look for, kept on purpose. OWN findings are kept in the
+baseline, but they are not divergences: ``guard`` lets a baseline gain them. An error is never OWN.
 
 A FP_ERROR listed occurrence by occurrence in ``spec_rules.json`` is reported as SPEC instead: a
 corpus model that violates a specification rule the pilot does not check, reviewed by hand against
@@ -34,12 +35,17 @@ corpus model that violates a specification rule the pilot does not check, review
 opinion. SPEC findings are kept in the baseline like OWN, and a listed occurrence that no longer
 appears fails ``compare`` so the list cannot go stale.
 
+A workspace suite may name ``folders``. ``run`` then also checks each folder alone, and ``check``
+requires the same findings as in the whole workspace: a file must not depend on models that happen
+to be open next to it.
+
 Only the Python standard library is used.
 """
 from __future__ import annotations
 
 import argparse
 import collections
+import concurrent.futures
 import hashlib
 import json
 import os
@@ -380,6 +386,27 @@ def inputs_identity(suite: dict, root: Path, staged: dict[str, Path]) -> dict:
 # run (spec42)
 
 
+def finding(d: dict) -> tuple:
+    return (d["file"], d["line"], d["severity"], d["code"])
+
+
+def folder_differences(whole: list[dict], by_folder: list[dict]) -> list[dict]:
+    """Findings that appear only in the whole workspace or only when a folder is opened alone."""
+    all_open = collections.Counter(map(finding, whole))
+    alone = collections.Counter(map(finding, by_folder))
+    return [dict(zip(("file", "line", "severity", "code"), k), only=only)
+            for only, counts in (("whole workspace", all_open - alone), ("folder alone", alone - all_open))
+            for k in sorted(counts.elements())]
+
+
+def run_folders(binary: str, suite: dict, work: Path, staged: dict[str, Path]) -> list[dict]:
+    outside = sorted(f for f in staged if Path(f).parts[0] not in suite["folders"])
+    if outside:
+        raise SystemExit(f"suite {suite['name']}: files outside `folders` in sources.json: {outside[:3]}")
+    return [d for folder in suite["folders"]
+            for d in parse_spec42(spec42_check(binary, work / folder), staged)]
+
+
 def spec42_check(binary: str, directory: Path) -> dict:
     res = subprocess.run([binary, "check", str(directory), "--format", "json"], capture_output=True,
                          text=True, encoding="utf-8")
@@ -416,15 +443,22 @@ def cmd_run(args) -> None:
         work = cache / "work" / "spec42" / suite["name"]
         staged = stage(suite, root, work)
         log(f"spec42: {suite['name']} ({len(staged)} files, {suite['mode']})")
+        extra = {}
         if suite["mode"] == "workspace":
             diags = parse_spec42(spec42_check(binary, work), staged)
+            if suite.get("folders"):
+                by_folder = run_folders(binary, suite, work, staged)
+                extra["folder_differences"] = folder_differences(diags, by_folder)
         else:
-            diags = []
-            for rel, path in staged.items():
-                diags += parse_spec42(spec42_check(binary, path.parent), {rel: path})
+            def check_file(item: tuple[str, Path]) -> list[dict]:
+                rel, path = item
+                return parse_spec42(spec42_check(binary, path.parent), {rel: path})
+
+            with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
+                diags = [d for found in pool.map(check_file, staged.items()) for d in found]
         write_json(out_dir / "spec42" / f"{suite['name']}.json",
                    {"suite": suite["name"], "inputs": inputs_identity(suite, root, staged),
-                    "files": sorted(staged), "diagnostics": normalize(diags)})
+                    "files": sorted(staged), "diagnostics": normalize(diags), **extra})
 
 
 # --------------------------------------------------------------------------------------------
@@ -511,7 +545,8 @@ def compare_suite(suite: dict, oracle: dict, s42: dict, tol: int) -> dict:
     by_cat[OWN] = dict(collections.Counter(d["code"] for d in own).most_common())
     by_cat[SPEC] = dict(collections.Counter(d["code"] for d in spec).most_common())
     return {"suite": suite["name"], "title": suite["title"], "summary": summary, "by_category": by_cat,
-            "divergences": div, "own_findings": own, "spec_findings": spec}
+            "divergences": div, "own_findings": own, "spec_findings": spec,
+            "folder_differences": s42.get("folder_differences", [])}
 
 
 def cmd_compare(args) -> None:
@@ -606,41 +641,43 @@ def cmd_baseline(args) -> None:
         log(f"baseline {name}: {len(r['divergences'])} divergences -> {baseline_path(suite)}")
 
 
+FINDING_LISTS = (("divergences", "divergence(s)"), ("own_findings", "own-rule finding(s)"),
+                 ("spec_findings", "spec-rule finding(s)"))
+
+
+def check_suite(name: str, base: dict, report: dict) -> list[str]:
+    """Every way the report and the baseline differ, one message each; empty when they match."""
+    problems = []
+    for field, label in FINDING_LISTS:
+        added, removed = multiset_delta(base.get(field, []), report.get(field, []))
+        if added:
+            problems.append("\n".join([f"{name}: {len(added)} new {label} not in the baseline; fix them, or "
+                                       "review them and run `baseline`", *map(fmt, added)]))
+        if removed:
+            problems.append("\n".join([f"{name}: {len(removed)} {label} no longer reported; run `baseline` and "
+                                       "commit, so that they cannot come back unnoticed", *map(fmt, removed)]))
+    differences = report.get("folder_differences", [])
+    if differences:
+        problems.append("\n".join([
+            f"{name}: {len(differences)} finding(s) depend on which other models are open",
+            *(f"  only in the {d['only']}: {d['file']}:{d['line']}  {d['severity']} {d['code']}"
+              for d in differences)]))
+    return problems
+
+
 def cmd_check(args) -> None:
-    cache = Path(args.cache)
     report = read_json(Path(args.out) / "report.json")
     failed = False
-    notes = []
     for name, r in report["suites"].items():
-        suite = suite_by_name(name)
-        bp = baseline_path(suite)
+        bp = baseline_path(suite_by_name(name))
         if not bp.is_file():
             raise SystemExit(f"no baseline for {name} at {bp}; run `baseline`")
-        base_data = read_json(bp)
-        base = base_data["divergences"]
-        added, removed = multiset_delta(base, r["divergences"])
-        own_added, own_removed = multiset_delta(base_data.get("own_findings", []), r.get("own_findings", []))
-        if own_added or own_removed:
-            print(f"{name}: own-rule findings +{len(own_added)} -{len(own_removed)} (not divergences; "
-                  "review them and run `baseline`)")
-            print("\n".join(fmt(d) for d in own_added))
-        spec_added, spec_removed = multiset_delta(base_data.get("spec_findings", []), r.get("spec_findings", []))
-        if spec_added or spec_removed:
-            print(f"{name}: spec-rule findings +{len(spec_added)} -{len(spec_removed)} (reviewed in "
-                  "spec_rules.json, not divergences; run `baseline`)")
-            print("\n".join(fmt(d) for d in spec_added))
-        if added:
+        problems = check_suite(name, read_json(bp), r)
+        for problem in problems:
             failed = True
-            print(f"::error::{name}: {len(added)} new divergence(s) not in the baseline")
-            print("\n".join(fmt(d) for d in added))
-        if removed:
-            notes.append(f"{name}: {len(removed)} divergence(s) fixed; run `baseline` and commit to lock them in")
-            print(f"{name}: {len(removed)} divergence(s) no longer present:")
-            print("\n".join(fmt(d) for d in removed))
-        if not added and not removed:
-            print(f"{name}: matches the baseline ({len(base)} divergences)")
-    for n in notes:
-        print(f"::notice::{n}")
+            print(f"::error::{problem}")
+        if not problems:
+            print(f"{name}: matches the baseline ({len(r['divergences'])} divergences)")
     if failed:
         raise SystemExit(1)
 

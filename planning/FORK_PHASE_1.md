@@ -19,11 +19,11 @@ snapshots com cláusula da spec) e, quando forem gerais, viram PR também no `el
 | V4. Resolução de nomes | Fechada nas suítes na rodada 2; `unresolved_*` agora é erro (FORK.md item 8). Fora da contagem: o pilot esconde um membro herdado redefinido por posição (`k3.a` quando `a` foi redefinido por um parâmetro próprio) e o Spec42 ainda o resolve (o índice de herdados só exclui o resultado redefinido; KerML 8.3.3.1.10 `removeRedefinedFeatures`); a síntese de `checkFeatureValuationSpecialization` trata subject/actor/stakeholder como sem direção; uma raiz da biblioteca escondida que não é pacote âncora não entra no closure (`$::ScalarValues::Real` com package `ScalarValues` do usuário) | `resolve/names.rs`, `resolve/implied.rs`, `resolve/library_seed.rs` |
 | V5. Case, requisito, estado, variação, metadata | Resta: SEV `invalidateMetadataFeatureBody` (MetadataUsage_Invalid:83 depende do parser, `x = ~3` sai como `unsupported_attribute_member`; :86 precisa da avaliabilidade em nível de modelo do valor de uma feature de corpo de metadata, hoje derivada só para filtros); os SEV de metadata do guia (BrokenTrace) são nomes que não resolvem (V4). Divergência aceita: FN `validateCase{Usage,Definition}OnlyOneObjective` em CaseSubjectObjective_Invalid:64/77 (ver abaixo) | checagens específicas |
 
-Divergência aceita (V3), corpus `15_12-Compound Value Type.sysml:28`: `hubDiameter : LengthValue =
-18.0['in']` com `attribute def LengthValue :> Real`. O Spec42 dá `attribute_value_type_mismatch`
-(erro): o valor é uma quantidade medida e o tipo esperado é um escalar. O pilot não verifica tipo de
-valor, então o silêncio dele não é evidência de modelo válido; o modelo do corpus está errado (o
-comentário dele mesmo diz que um modelo real usaria os tipos de quantidade da biblioteca).
+Violação da spec (V3), corpus `15_12-Compound Value Type.sysml:28`: `hubDiameter : LengthValue =
+18.0['in']` com `attribute def LengthValue :> Real`. O SysMVP dá `attribute_value_type_mismatch`
+(erro), e a spec o apoia: a unidade precisa ter a dimensão do atributo, e um número tem dimensão 1
+(SysML 9.8.9.1, p. 625 e 626). Registrada em `conformance/spec_rules.json` em 2026-12-26; antes
+contava como divergência aceita. O pilot não verifica isso.
 
 Divergência aceita (V5), CaseSubjectObjective_Invalid:64/77: quando o caso geral declara dois
 objetivos, `checkRequirementUsageObjectiveRedefinition` (SysML 8.3.21.9) manda o objetivo próprio

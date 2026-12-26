@@ -1,9 +1,7 @@
 {
  "by_category": {
   "FN": {},
-  "FP_ERROR": {
-   "attribute_value_type_mismatch": 1
-  },
+  "FP_ERROR": {},
   "FP_WARNING": {
    "attribute_value_type_mismatch": 1,
    "connection_endpoint_not_port": 1,
@@ -19,17 +17,11 @@
   "SEV": {},
   "SPEC": {
    "attribute_feature_composite": 5,
+   "attribute_value_type_mismatch": 1,
    "control_node_body_not_annotation": 3
   }
  },
  "divergences": [
-  {
-   "code": "attribute_value_type_mismatch",
-   "file": "validation/15-Properties-Values-Expressions/15_12-Compound Value Type.sysml",
-   "kind": "FP_ERROR",
-   "line": 28,
-   "message": "The value is a measured quantity, but feature 'hubDiameter' expects '15_12-Compound Value Type'::LengthValue."
-  },
   {
    "code": "unsupported_view_definition_member",
    "file": "examples/Simple Tests/ViewTest.sysml",
@@ -243,16 +235,23 @@
    "kind": "SPEC",
    "line": 7,
    "message": "An attribute cannot own a part, item or occurrence: its features must be referential (declare it `ref`)."
+  },
+  {
+   "code": "attribute_value_type_mismatch",
+   "file": "validation/15-Properties-Values-Expressions/15_12-Compound Value Type.sysml",
+   "kind": "SPEC",
+   "line": 28,
+   "message": "The value is a measured quantity, but feature 'hubDiameter' expects '15_12-Compound Value Type'::LengthValue."
   }
  ],
  "suite": "omg-corpus",
  "summary": {
   "FN": 0,
-  "FP_ERROR": 1,
+  "FP_ERROR": 0,
   "FP_WARNING": 4,
   "OWN": 18,
   "SEV": 0,
-  "SPEC": 8,
+  "SPEC": 9,
   "caught": 0,
   "caught_as_error": 0,
   "files": 255,

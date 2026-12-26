@@ -109,6 +109,9 @@ jobs:
       - name: Clone SysML-v2-Release
         run: git clone --depth 1 --branch "$SPEC42_STDLIB_VERSION" https://github.com/Systems-Modeling/SysML-v2-Release.git sysml-v2-release
 
+      # A report, not a gate: it covers the KerML examples and the models of the embedded library's
+      # release. Every PR checks the SysML examples against the reviewed findings, in the
+      # "Conformance ratchet" job of conformance.yml.
       - name: Report OMG corpus diagnostics
         env:
           SPEC42_DATA_DIR: ${{ runner.temp }}/omg-corpus-spec42
@@ -133,11 +136,6 @@ jobs:
       - name: Check SysML/KerML textual syntax inventory
         continue-on-error: true
         run: node scripts/generate-textual-syntax-inventory.mjs --check
-
-      - name: Check the pinned SysML diagnostic baseline
-        run: |
-          node --test scripts/omg-corpus-baseline.test.mjs
-          node scripts/omg-corpus-baseline.mjs config/omg-corpus-baseline.json "$RUNNER_TEMP/omg-corpus-report/diagnostics.json"
 
       - name: Run workspace scan test with SysML release
         env:

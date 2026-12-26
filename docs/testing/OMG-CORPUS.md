@@ -1,38 +1,35 @@
-# OMG corpus diagnostic baseline
+# OMG example models
 
-Nightly checks the `sysml/src/validation`, `sysml/src/examples`, and `sysml/src/training` trees from the OMG release pinned in `config/standard-library.json`. Each tree is checked as a workspace with the pinned standard library. The KerML examples appear in the report and are outside the gate.
+The OMG publishes its SysML examples, training models and validation models with the pilot
+implementation. SysMVP checks all of them on every pull request, in the `Conformance ratchet` job
+([`conformance.yml`](../../.github/workflows/conformance.yml)).
 
-The baseline identifies each finding by corpus, relative file, severity, stable code, and complete source range. It preserves repetitions. The report must account for every tracked model file in the clean pinned checkout. Nightly uploads the full report before comparing it with the baseline. A new occurrence or a resolved one requires review of the baseline change, so an earlier fix cannot hide a later recurrence.
+There is one list of accepted findings: [`conformance/baseline/omg-corpus.json`](../../conformance/baseline/omg-corpus.json).
+The job fails when
 
-Prepare the pinned library bundle and checkout, then reproduce the report locally.
+- a finding appears that the list does not have, of any severity;
+- a listed finding is no longer reported, so that a fixed problem cannot come back unnoticed;
+- a folder (`examples`, `training` or `validation`) gives other findings when it is opened alone
+  than when all three are open together.
+
+After reviewing a change, record it with `python3 conformance/conformance.py baseline` and commit
+the file. [`conformance/README.md`](../../conformance/README.md) has the commands and says how each
+kind of finding is reviewed: a model that violates the specification goes to `spec_rules.json`,
+and a warning of SysMVP's own to `own_rules.json`.
+
+## Nightly report
+
+The `SysML release validation` job of [`nightly.yml`](../../.github/workflows/nightly.yml) runs
+SysMVP on the models of the release pinned in `config/standard-library.json`, KerML examples
+included, and uploads the diagnostics as the `omg-corpus-report` artifact. It is a report, not a
+gate. To reproduce it:
 
 ```bash
 cargo build --locked -p server --bin spec42
 node scripts/report-omg-corpus.mjs target/debug/spec42 path/to/SysML-v2-Release .cache/omg-corpus-report
-node scripts/omg-corpus-baseline.mjs config/omg-corpus-baseline.json .cache/omg-corpus-report/diagnostics.json
 ```
 
-After reviewing the reported changes, regenerate the baseline with the same comparison command followed by `--record`. Include the reason for each accepted addition in the pull request and remove occurrences fixed by the change. A pin update requires a fresh review of the new corpus.
-
-## Findings retained in the baseline
-
-The inventory includes findings on examples as authored, incomplete semantic coverage, and diagnostics under investigation. It records them so that work on one code cannot mask a regression at another site.
-
-| Codes | Evidence and disposition |
-| --- | --- |
-| `incompatible_quantity_dimensions` | `Dynamics.sysml:9` subtracts the product of `Cd: Real` and a speed from a power. The checker reads the declared types and reports power versus speed. SysML v2 §9.8.9.1. |
-| `incompatible_unit_dimension` | `AnalysisIndividualExample.sysml:88` assigns mph to a fuel economy result. Annex A line 1264 assigns metres to `Vehicle::velocity`. The pinned measurement types distinguish speed, distance per volume, and length. SysML v2 §9.8.9. |
-| `attribute_value_type_mismatch` | `15_12-Compound Value Type.sysml:28` binds a measured value to a local definition that specializes `Real`. `TimeVaryingAttribute.sysml:41` binds a calculation over the `Real` magnitude `elapseTime.num` to an `Integer` level. The examples declare the types that give rise to these reports. SysML v2 §§7.7, 9.8. |
-| `ambiguous_reference`, `duplicate_root_package` | `13a-Model Containment.sysml:21` imports two packages that expose `vehicle1_c1`. Training contains parallel variants with shared top-level package names. These findings reflect the combined workspaces checked by this job. KerML §8.3.2.4.5. |
-| `implicit_redefinition_without_operator` | The training example binds actors in the specialized use case. The applicability of implied parameter redefinition is tracked in [#542](https://github.com/elan8/spec42/issues/542). SysML v2 §§7.17.2, 7.22.2, 7.25.3. |
-| `recovered_requirement_body_element` | Annex A uses feature chains as `require` and `verify` targets. [#544](https://github.com/elan8/spec42/issues/544) tracks their parser recovery. SysML v2 §§8.2.2.21.1, 8.2.2.24. |
-| `recovered_connection_def_body_element`, `unexpected_keyword_in_scope` | [#545](https://github.com/elan8/spec42/issues/545) tracks the compound connection end in `ConnectionTest.sysml` and the nested constraint in Annex A. SysML v2 §§8.2.2.13.1, 8.2.2.17, 8.2.2.19. |
-| `recovered_package_body_element`, `recovery_cascade_suppressed`, `connection_context_invalid` | The cause-and-effect examples and validation files exercise semantic-metadata connection forms. [#543](https://github.com/elan8/spec42/issues/543) tracks their parsing and endpoint rules. SysML v2 §§8.2.2.6, 9.5. |
-| `redefinition_direction_mismatch`, `flow_direction_incompatible` | The reported redefinitions include members of conjugated ports. The Annex A warning links an outgoing ignition command to its matching incoming command. [#546](https://github.com/elan8/spec42/issues/546) tracks the effective directions. KerML §8.3.3.3.8 and SysML v2 §7.12. |
-| `unsupported_filtered_import` | [#547](https://github.com/elan8/spec42/issues/547) tracks supported syntax whose filtered memberships are missing from the model. SysML v2 §7.5.4. |
-| `unresolved_import_target`, `unresolved_reference`, `unresolved_type_reference` | `Metadata Example-2.sysml` imports `AnalysisTooling` inside an action body; this job resolves neither that import nor the `ToolExecution` metadata it supplies. This set also mixes dotted endpoints and feature values, variability members, and nested types in `AscentSample`, `CartSample`, and `EVSample`. [#541](https://github.com/elan8/spec42/issues/541) tracks the Arrowhead reproducer. Other cases still require separate scope or coverage checks under [#425](https://github.com/elan8/spec42/issues/425). KerML §§8.3.2.4.5, 8.3.3.3.5. |
-| `analysis_evaluation_unresolved` | An evaluation result explicitly reports missing operands. Variability and other contextual cases belong to [#403](https://github.com/elan8/spec42/issues/403). SysML v2 §§7.19, 7.20. |
-| `connection_endpoint_not_port`, `perform_target_invalid_kind`, `incompatible_subset_redefine_kind`, `subsetting_target_not_accessible`, `invocation_argument_redefines_no_parameter` | Inspect the resolved endpoint, effective action kind, metadata usage, featured type, or invocation parameter before deciding whether each occurrence is a model error. These sites remain under [#425](https://github.com/elan8/spec42/issues/425). SysML v2 §§7.13, 7.17.6, 7.19, 7.27 and KerML §8.3.3.3.10. |
-| `unsupported_action_usage_member`, `unsupported_connection_definition_member`, `unsupported_interface_definition_member`, `unsupported_occurrence_definition_member`, `unsupported_part_usage_member`, `unsupported_view_definition_member` | The parser recognizes these forms and the semantic publication reports missing members. The occurrences include assignments, binding connectors, an instantiation feature value, a comment and a valued `ref :>>` redefinition in connection and interface definitions, and aliases in a view body. Per-form follow-up remains under [#425](https://github.com/elan8/spec42/issues/425). SysML v2 §8.2.2. |
-
-The specifications and pinned source support these dispositions. [SysML v2](https://www.omg.org/spec/SysML/2.0/Language/PDF), [KerML](https://www.omg.org/spec/KerML/1.0/PDF), [OMG 2026-04 release](https://github.com/Systems-Modeling/SysML-v2-Release/tree/2026-04).
+Until 2026-12-26 this job compared the SysML models with a list of its own. Nobody updated that
+list when new rules came in, so the job failed every night without saying anything new. On the same
+models, both lists held the same findings, and the pull request job now covers what only the nightly
+job did.

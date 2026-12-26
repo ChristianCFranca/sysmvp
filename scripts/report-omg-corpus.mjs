@@ -3,9 +3,13 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sysmlCorpora } from './omg-corpus-baseline.mjs';
 
-const corpora = [...sysmlCorpora, 'kerml/src/examples'];
+const corpora = [
+  'sysml/src/validation',
+  'sysml/src/examples',
+  'sysml/src/training',
+  'kerml/src/examples',
+];
 
 function collect(binary, release, corpus) {
   const root = join(release, corpus);
