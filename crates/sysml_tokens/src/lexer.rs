@@ -315,6 +315,7 @@ pub fn tokenize_line(
             || chars[i] == '='
             || chars[i] == '.'
             || chars[i] == ':'
+            || chars[i] == '<'
             || chars[i] == '>'
             || chars[i] == '-'
         {

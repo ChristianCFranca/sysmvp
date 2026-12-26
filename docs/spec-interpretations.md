@@ -83,6 +83,12 @@ fails the comparison, so the list cannot go stale.
 
 ## Composite features inside attributes and enumerations
 
+The pilot is silent on S2-011, S3-001, S3-002, S3-004, S3-005 and S3-028 because it already follows
+the SysML 2.1 beta: issue SYSML21-19, implemented in
+[commit 87e395e](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/commit/87e395e),
+makes these features referential instead of rejecting them. SysMVP checks SysML 2.0, where they are
+errors. Writing `ref item` or `ref part` is valid in both versions.
+
 | Id | Rule | Example of a violation | Source | Decision | SysMVP before | Reason |
 |---|---|---|---|---|---|---|
 | [S2-011](../tests/snapshots/validation/spec_rules/s2_011.md) | A composite usage must be featured by an occurrence; a composite `part` in an `attribute def` is invalid. | `attribute def A { part p; }` | SysML 2.0 7.6.3, p. 42: "A composite usage must be featured by an occurrence (such as an item, part or action; see 7.9 and following)." | **error** | nothing | Same check as S3-001/S3-002. |
