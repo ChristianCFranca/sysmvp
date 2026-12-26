@@ -28,6 +28,9 @@ use crate::host::config::Spec42Config;
 use crate::session::state::ServerState;
 use crate::session::{RuntimeConfig, WorkspaceHandle};
 use crate::views::dto;
+use ::views::trace_wire::{
+    TraceFocusParams, TraceFocusResult, TraceLevelsParams, TraceLevelsResult,
+};
 use custom::{
     sysml_feature_inspector_result, sysml_library_search_result, sysml_server_stats_result,
 };
@@ -1018,6 +1021,49 @@ impl Backend {
         .map_err(tower_lsp::jsonrpc::Error::invalid_params)
     }
 
+    /// The publication a trace is read from. A library document has no project of its own, so the
+    /// client names the one it was opened from.
+    fn trace_publication(
+        &self,
+        model_uri: &str,
+        project_uri: Option<&str>,
+    ) -> Result<(Url, Arc<sysml_query::resolved_slice::PublishedModel>)> {
+        let parse = |uri: &str| {
+            Url::parse(uri).map_err(|error| {
+                tower_lsp::jsonrpc::Error::invalid_params(format!("invalid model URI: {error}"))
+            })
+        };
+        let uri = crate::common::util::normalize_file_uri(&parse(model_uri)?);
+        let project = project_uri.map(parse).transpose()?;
+        let state = self
+            .projects
+            .query_handle_for_uri(&uri, project.as_ref())
+            .map_err(tower_lsp::jsonrpc::Error::invalid_params)?
+            .snapshot();
+        require_current_analysis(&state)?;
+        Ok((uri, Arc::clone(state.session.current())))
+    }
+
+    async fn spec42_trace_focus(&self, params: TraceFocusParams) -> Result<TraceFocusResult> {
+        let (uri, model) =
+            self.trace_publication(&params.model_uri, params.project_uri.as_deref())?;
+        Ok(::views::trace::trace_focus(
+            &model,
+            uri.as_str(),
+            &params.at,
+        ))
+    }
+
+    async fn spec42_trace_levels(&self, params: TraceLevelsParams) -> Result<TraceLevelsResult> {
+        let (_, model) =
+            self.trace_publication(&params.model_uri, params.project_uri.as_deref())?;
+        Ok(::views::trace::trace_levels(
+            &model,
+            params.side,
+            &params.elements,
+        ))
+    }
+
     async fn spec42_layout(&self, params: LayoutParams) -> Result<LayoutResult> {
         if legacy_engine_requested() {
             return Err(tower_lsp::jsonrpc::Error::invalid_params(
@@ -1196,6 +1242,14 @@ pub async fn run(config: Arc<Spec42Config>, server_name: &str) {
     .custom_method(
         generation::VIEW_SPECIFICATION_METHOD,
         Backend::spec42_view_specification,
+    )
+    .custom_method(
+        ::views::trace::TRACE_FOCUS_METHOD,
+        Backend::spec42_trace_focus,
+    )
+    .custom_method(
+        ::views::trace::TRACE_LEVELS_METHOD,
+        Backend::spec42_trace_levels,
     )
     .custom_method("spec42/modelEdit", Backend::spec42_model_edit)
     .custom_method(

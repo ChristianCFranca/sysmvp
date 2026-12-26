@@ -4832,6 +4832,10 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         super::PartUsageBodyElement::StateUsage(_member) => {
                             self.write_marker(&mut first, "state-usage")?;
                         }
+                        super::PartUsageBodyElement::ExhibitState(exhibit) => {
+                            self.write_item_prefix(&mut first)?;
+                            self.write_exhibit_state(&exhibit.value)?;
+                        }
                         super::PartUsageBodyElement::ActionUsage(_member) => {
                             self.write_marker(&mut first, "action-usage")?;
                         }
@@ -6452,7 +6456,10 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 self.write_succession_usage(first, &member.value)
             }
             super::OccurrenceBodyElement::Allocate(_) => self.write_marker(first, "allocate"),
-            super::OccurrenceBodyElement::StateUsage(_) => self.write_marker(first, "state-usage"),
+            super::OccurrenceBodyElement::ExhibitState(exhibit) => {
+                self.write_item_prefix(first)?;
+                self.write_exhibit_state(&exhibit.value)
+            }
             super::OccurrenceBodyElement::ConnectionUsage(usage) => {
                 self.write_item_prefix(first)?;
                 self.write_connection_usage(&usage.value)

@@ -3,25 +3,10 @@
 //! `baseType` specializes the connection and its ends, and `derivation_relationships` classifies
 //! the ends by what they specialize.
 
-use spec42::cli::Cli;
 use spec42::host_snapshot::load_snapshot_for_paths;
 use sysml_query::resolved_slice::{DerivationEndpoint, ElementKind, QueryAnswer};
 
-use crate::common::with_isolated_data_dir;
-
-fn stdlib_cli() -> Cli {
-    Cli {
-        config_path: None,
-        library_paths: vec![],
-        stdlib_path: None,
-        kpar_library_paths: Vec::new(),
-        project_libraries: Vec::new(),
-        disabled_kpar_libraries: Vec::new(),
-        no_stdlib: false,
-        stdio: false,
-        command: None,
-    }
-}
+use crate::common::{stdlib_cli, with_isolated_data_dir};
 
 /// The OMG `RequirementDerivationExample` (SysML v2 release), plus a package-level def-less
 /// `#derivation connection` with anonymous `#original`/`#derive` ends and a feature-chain end.

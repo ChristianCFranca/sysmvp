@@ -6,7 +6,7 @@
     "examples": { "route": "examples", "title": "Examples", "source": "docs/user/EXAMPLES.md", "group": "Start here" },
     "features": { "route": "features", "title": "Features and support", "source": "docs/user/SUPPORTED-WORKFLOWS.md", "group": "Use Spec42" },
     "diagrams": { "route": "diagrams", "title": "Diagram views", "source": "docs/user/DIAGRAM-VIEW.md", "group": "Use Spec42" },
-    "inspector": { "route": "inspector", "title": "Feature Inspector", "source": "docs/user/FEATURE-INSPECTOR.md", "group": "Use Spec42" },
+    "traceability": { "route": "traceability-map", "title": "Traceability Map", "source": "docs/user/TRACEABILITY-MAP.md", "group": "Use Spec42" },
     "libraries": { "route": "libraries", "title": "Projects and libraries", "source": "docs/user/LIBRARIES.md", "group": "Use Spec42" },
     "validation": { "route": "validation", "title": "Validation and diagnostics", "source": "docs/user/VALIDATION.md", "group": "Use Spec42" },
     "calculations": { "route": "calculations", "title": "Calculation expressions", "source": "docs/user/CALCULATION-EXPRESSIONS.md", "group": "Use Spec42" },

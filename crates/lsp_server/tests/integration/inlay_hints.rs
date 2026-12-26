@@ -65,7 +65,7 @@ fn inlay_hints_show_only_resolved_results_and_follow_settings() {
             .map(|hint| hint["label"].clone())
             .collect::<Vec<_>>()
     };
-    // A value a usage inherits (`total` of `actual`) is shown in the Feature Inspector, not inline.
+    // A value a usage inherits (`total` of `actual`) is not shown inline.
     assert_eq!(labels(all), [json!(": Count"), json!("⇒ 5")]);
     assert_eq!(
         hints(&mut session, uri, 11, 12)[0]["position"],

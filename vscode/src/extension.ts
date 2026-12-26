@@ -1,5 +1,4 @@
 import * as vscode from "vscode";
-import { FeatureInspectorViewProvider } from "./inspector/featureInspectorViewProvider";
 import { LibraryWebviewViewProvider } from "./library/libraryWebviewViewProvider";
 import { KPAR_LIBRARIES_DEFAULTS } from "./generated/kparLibrariesDefaults";
 import { STANDARD_LIBRARY_DEFAULTS } from "./generated/standardLibraryDefaults";
@@ -20,12 +19,8 @@ import {
   setLspModelProviderForStatus,
   setServerHealth,
 } from "./activation/statusBar";
-import {
-  deactivateWorkspaceIndexing,
-  registerWorkspaceIndexing,
-  resetSemanticIndexTracking,
-} from "./activation/workspaceIndexing";
 import { registerForkView } from "./forkView/forkViewPanel";
+import { registerTraceMap } from "./traceMap/traceMapView";
 
 export function activate(context: vscode.ExtensionContext): void {
   const startupTraceId = `startup-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -76,10 +71,6 @@ export function activate(context: vscode.ExtensionContext): void {
   setLspModelProviderForStatus(handles.lspModelProvider);
   registerStatusBar(context);
 
-  const featureInspectorProvider = new FeatureInspectorViewProvider(
-    context.extensionUri,
-    handles.lspModelProvider
-  );
   const libraryWebviewProvider = new LibraryWebviewViewProvider(
     context.extensionUri,
     handles.lspModelProvider,
@@ -101,20 +92,13 @@ export function activate(context: vscode.ExtensionContext): void {
     }
   );
 
-  registerWorkspaceIndexing(
-    context,
-    handles,
-    featureInspectorProvider,
-    logStartupPhase,
-    logPerf
-  );
-
   registerExplorerCommands(context, handles);
   registerLibraryCommands(context, libraryWebviewProvider, handles);
   registerForkView(context, handles);
+  registerTraceMap(context, handles);
 
   registerRestartServerCommand(context, handles, {
-    onBeforeRestart: resetSemanticIndexTracking,
+    onBeforeRestart: () => {},
     onRestartComplete: () => {},
   });
   registerLanguageClientDebugCommands(context, handles);
@@ -145,18 +129,9 @@ export function activate(context: vscode.ExtensionContext): void {
     vscode.window.registerWebviewViewProvider("spec42Library", libraryWebviewProvider)
   );
 
-  context.subscriptions.push(
-    vscode.window.registerWebviewViewProvider(
-      "sysmlFeatureInspectorView",
-      featureInspectorProvider,
-      { webviewOptions: { retainContextWhenHidden: true } }
-    )
-  );
-
   logStartupPhase("activate:complete");
 }
 
 export function deactivate(): Thenable<void> | undefined {
-  deactivateWorkspaceIndexing();
   return deactivateLanguageClient();
 }

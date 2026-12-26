@@ -65,6 +65,7 @@ pub use sysml_contract::{
 };
 
 pub use sysml_source as source;
+mod trace_query;
 mod traceability;
 mod type_query;
 mod verification;
@@ -167,6 +168,10 @@ pub use state_query::{
     PublishedTrigger,
 };
 pub use sysml_contract::EffectiveNameProvenance;
+pub use trace_query::{
+    TraceElement, TraceFocus, TraceGap, TraceKind, TraceLateral, TraceLateralRole, TraceLevel,
+    TraceNeighbour, TraceRelation, TraceSide, TraceTarget, TraceType,
+};
 pub use traceability::{
     BindingConnector, BindingConnectorCheckKind, BindingConnectorValidationOutcome,
     BindingConnectorValidationPrerequisite, BindingEndpoint, ConstraintCheck, ConstraintOperand,
@@ -815,6 +820,9 @@ impl std::error::Error for BuildFailure {}
 pub struct PublishedResolution {
     identity: PublicationIdentity,
     model: ResolvedSemanticModel,
+    /// Built by the first trace query. `model` is its only prerequisite and never changes, so
+    /// the index cannot go stale; a new publication starts without one.
+    trace_index: std::sync::OnceLock<model::query::trace::TraceIndex>,
 }
 
 pub fn build(request: BuildRequest) -> Result<PublishedResolution, BuildFailure> {
@@ -876,6 +884,7 @@ fn build_parts(
         PublishedResolution {
             identity: request.identity,
             model,
+            trace_index: std::sync::OnceLock::new(),
         },
         BuildMeasurements {
             parse: measurements.parse,
@@ -1309,6 +1318,52 @@ impl PublishedResolution {
     /// when `symbol` is not a workspace satisfy usage.
     pub fn satisfaction_of(&self, symbol: SymbolId) -> Option<&RequirementSatisfaction> {
         self.model.satisfaction_of(symbol)
+    }
+
+    fn trace_index(&self) -> &model::query::trace::TraceIndex {
+        self.trace_index.get_or_init(|| self.model.trace_index())
+    }
+
+    /// What a trace is centred on for a cursor, or `None` in the blank space of a package.
+    pub fn trace_focus_at(
+        &self,
+        document: &str,
+        position: TextPosition,
+    ) -> QueryOutcome<Option<TraceFocus>> {
+        self.model
+            .trace_focus_at(self.trace_index(), document, position)
+    }
+
+    /// What a trace is centred on for one element: itself, or the statement it is.
+    pub fn trace_focus(&self, symbol: SymbolId) -> QueryOutcome<TraceFocus> {
+        self.model.trace_focus(self.trace_index(), symbol)
+    }
+
+    /// The neighbours of one element, or the ends of one relationship, on one side. `within` names
+    /// the features the element is reached through, as [`TraceNeighbour::within`] gives them.
+    pub fn trace_level(
+        &self,
+        symbol: SymbolId,
+        within: &[SymbolId],
+        side: TraceSide,
+    ) -> QueryOutcome<TraceLevel> {
+        self.model
+            .trace_level(self.trace_index(), symbol, within, side)
+    }
+
+    /// The elements related to `symbol` by a relationship that states no reason.
+    pub fn trace_laterals(&self, symbol: SymbolId) -> QueryOutcome<Box<[TraceLateral]>> {
+        self.model.trace_laterals(self.trace_index(), symbol)
+    }
+
+    /// How a trace presents one element.
+    pub fn trace_element(&self, symbol: SymbolId) -> Option<TraceElement> {
+        self.model.trace_element(symbol)
+    }
+
+    /// The name of an element as the source writes it: in quotes unless it is a basic name.
+    pub fn trace_spelling(&self, symbol: SymbolId) -> Option<std::borrow::Cow<'_, str>> {
+        self.model.trace_spelling(symbol)
     }
 
     /// Workspace requirement derivation connections in canonical declaration order.

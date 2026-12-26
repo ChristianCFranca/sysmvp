@@ -866,6 +866,8 @@ pub enum PartUsageBodyElement {
     /// `SatisfyRequirementUsage` inside a part usage body.
     Satisfy(Box<Node<SatisfyRequirementUsage>>),
     StateUsage(Node<StateUsage>),
+    /// `exhibit (state)? <name> ...` inside a part usage body.
+    ExhibitState(Node<ExhibitState>),
     /// `action` / `ref action` usage inside a part usage body.
     ActionUsage(Box<Node<ActionUsage>>),
     MetadataKeywordUsage(Node<MetadataKeywordUsage>),
@@ -2176,7 +2178,7 @@ pub enum OccurrenceBodyElement {
     /// `exhibit (state)? <name> ...` inside an occurrence body (§6 G30). An individual/snapshot
     /// exhibits states just as a part usage does -- real usage: `exhibit vehicleStates.on { ... }`
     /// in the OMG spec Annex `6-Individual and Snapshots.sysml`.
-    StateUsage(Node<StateUsage>),
+    ExhibitState(Node<ExhibitState>),
     /// `ref`-prefixed feature declaration, e.g. `ref self : SuccessionFlow :>> Flow::self,
     /// FlowTransfer::self;` and `private ref action thisConnection = self;` (Systems Library
     /// `Flows.sysml`). Occurrence bodies accepted no `ref` member at all.

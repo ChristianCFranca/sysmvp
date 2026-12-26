@@ -41,3 +41,18 @@ where
     }
     result
 }
+
+/// The host configured with its embedded standard library and nothing else.
+pub fn stdlib_cli() -> spec42::cli::Cli {
+    spec42::cli::Cli {
+        config_path: None,
+        library_paths: vec![],
+        stdlib_path: None,
+        kpar_library_paths: Vec::new(),
+        project_libraries: Vec::new(),
+        disabled_kpar_libraries: Vec::new(),
+        no_stdlib: false,
+        stdio: false,
+        command: None,
+    }
+}

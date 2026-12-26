@@ -600,6 +600,9 @@ fn emit_part_usage_body_element(
         }
         PartUsageBodyElement::StateDef(s) => super::behavior::emit_state_def(w, path, &s.value),
         PartUsageBodyElement::StateUsage(s) => super::behavior::emit_state_usage(w, path, &s.value),
+        PartUsageBodyElement::ExhibitState(e) => {
+            super::behavior::emit_exhibit_state(w, path, &e.value)
+        }
         PartUsageBodyElement::Allocate(a) => super::behavior::emit_allocate(w, path, &a.value),
         PartUsageBodyElement::AllocationDef(a) => {
             super::behavior::emit_allocation_def(w, path, &a.value)

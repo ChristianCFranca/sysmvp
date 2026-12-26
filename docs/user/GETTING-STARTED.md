@@ -76,19 +76,19 @@ Once open, pick an authored view from the toolbar dropdown to render your model 
 regenerates on its own as the model changes. See the [Views panel guide](DIAGRAM-VIEW.md) for the
 toolbar and export options.
 
-## Inspecting elements
+## Tracing elements
 
-The **Feature Inspector** also lives in the secondary side bar alongside the Views panel.
+The **Traceability Map** is below the Views panel.
 
-- Place the cursor on a SysML/KerML keyword, element, reference, value, or unit.
-- The inspector follows the current selection and shows resolved semantics, relationships, source location, and language help.
-- Clicking a node in the Views panel pins the inspector to that element until you resume following the cursor.
+- Place the cursor on an element to see why it exists and what realizes it.
+- Open a row to follow the chain, or click it to read its declaration. The map stays where it is.
+- Double-click a row to trace from that element.
 
 ## Next steps
 
 - [Browse the examples](EXAMPLES.md) to see what Spec42 can do.
 - [Learn about diagram views](DIAGRAM-VIEW.md) for rendering authored views.
-- [Learn the Feature Inspector](FEATURE-INSPECTOR.md) for resolved semantic details.
+- [Learn the Traceability Map](TRACEABILITY-MAP.md) to follow an element to its need.
 - [Set up projects and libraries](LIBRARIES.md) for standard, domain, custom, and Sysand-backed content.
 - Learn SysML v2 language patterns from the [OMG SysML v2 specification](https://www.omg.org/spec/SysML/2.0/) or the in-editor **SysML v2 Quick Reference** (Spec42 sidebar → Help).
 - [What's included](../reference/WHATS-INCLUDED.md) for Spec42 and bundled library versions.
