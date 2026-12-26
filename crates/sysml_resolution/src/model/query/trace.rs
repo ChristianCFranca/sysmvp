@@ -924,7 +924,8 @@ impl<D> SemanticModel<D> {
         };
         if side == TraceSide::Why {
             let ends_here = !links.is_empty() || is_concern(kind) || is_use_case(kind);
-            return if ends_here {
+            // What a definition is for is stated where it is used.
+            return if ends_here || !self.trace_usages(index, id).is_empty() {
                 Box::default()
             } else {
                 Box::new([TraceGap::ChainStops])

@@ -20,7 +20,7 @@ has one, its `doc` text. The relationship has the colour it has in the traceabil
 | Note | Meaning |
 | --- | --- |
 | `via BrakeController` | The definition, or the more general element, states the relationship. The element inherits it. |
-| `chain stops here` | Nothing in the model says why this element exists, and it is neither a concern nor a use case. |
+| `chain stops here` | Nothing in the model says why this element exists, and it is neither a concern nor a use case. A definition with usages never gets this note: open a usage under **How** to see why it is there. |
 | `nothing satisfies it`, `nothing verifies it` | A requirement with no `satisfy` or no `verify`, neither its own nor in the requirements below it. |
 | `loop: already on this path` | The chain comes back to an element it went through. |
 | `already open above` | The same element is open in another row. |

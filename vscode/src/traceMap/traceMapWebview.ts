@@ -454,7 +454,12 @@ function sectionNodes({ name, title, hint: subtitle }: (typeof SECTIONS)[number]
     if (!found) {
       notes.push(...focus[name].gaps.map((gap) => gapNote(GAPS[gap])));
       if (!rows.length && !notes.length) {
-        notes.push(make("div", "tm-hint", name === "how" ? "Nothing below" : focus.element.isOrigin ? "Top of the chain" : "Nothing above"));
+        const above = focus.element.isOrigin
+          ? "Top of the chain"
+          : focus.how.rows.some((row) => row.relation.kind === "usage")
+            ? "Nothing above the definition. See its usages under How."
+            : "Nothing above";
+        notes.push(make("div", "tm-hint", name === "how" ? "Nothing below" : above));
       }
       if (stopped.has(name)) notes.push(make("div", "tm-hint", `Stopped at ${ROW_LIMIT} rows. Open a row to go further.`));
     } else if (!found.complete[name]) {

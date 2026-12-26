@@ -294,6 +294,8 @@ fn a_gap_is_what_the_model_does_not_state() {
             ("P::need", TraceSide::Why, &[][..]),
             ("P::keepControl", TraceSide::Why, &[]),
             ("P::group", TraceSide::Why, &[ChainStops]),
+            // Its usage carries on the chain.
+            ("P::Modes", TraceSide::Why, &[]),
             // What it is broken into is satisfied and verified there.
             ("P::need", TraceSide::How, &[]),
             ("P::group", TraceSide::How, &[]),

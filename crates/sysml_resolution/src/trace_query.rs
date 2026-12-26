@@ -118,7 +118,8 @@ pub enum TraceLateralRole {
 /// Something a chain lacks, stated as a fact about the model.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum TraceGap {
-    /// Nothing says why the element exists, and it is neither a concern nor a use case.
+    /// Nothing says why the element exists, and it is neither a concern, a use case nor a
+    /// definition with usages.
     ChainStops,
     /// A requirement that nothing below it covers and no `satisfy` names.
     NotSatisfied,
