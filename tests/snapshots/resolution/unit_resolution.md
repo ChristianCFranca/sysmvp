@@ -24,7 +24,7 @@ package Units {
   (document "memory://snapshot/unit_resolution.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_unit_dimension")
         (source "semantic")
         (range (start 5 50) (end 5 51))

@@ -26,6 +26,8 @@ use crate::index::expressions::owner_path_matches;
 use crate::index::expressions::RequiredMeasurement;
 use crate::index::expressions::UnitOutcome;
 use crate::index::expressions::MISDECLARED_UNITS;
+use crate::index::physical_dimensions::BareNumber;
+use crate::index::physical_dimensions::Dimension;
 use crate::index::types::TypeIndex;
 use crate::lower::facts::ExpressionOperandRole;
 use crate::lower::facts::FilterForm;
@@ -98,25 +100,39 @@ impl<D> SemanticModel<D> {
         self.collect_misdeclared_units(document, diagnostics)?;
         if let Some(mismatches) = self.physical_dimensions.mismatches.get(&document) {
             for mismatch in mismatches {
-                let name = |id| {
-                    self.storage
-                        .declaration_facts(id)
-                        .and_then(|facts| facts.short_name.resolved())
-                        .and_then(|name| self.storage.symbol(name))
-                        .unwrap_or_else(|| self.display_name(id))
-                        .to_owned()
-                };
                 diagnostics.push(Diagnostic {
                     payload: None,
-                    message: format!(
-                        "Operator '{}' combines incompatible quantity dimensions {} and {}.",
-                        mismatch.operator.as_str(),
-                        mismatch.left.display(name),
-                        mismatch.right.display(name),
-                    )
+                    message: match mismatch.number {
+                        None => format!(
+                            "Operator '{}' combines incompatible quantity dimensions {} and {}.",
+                            mismatch.operator.as_str(),
+                            self.dimension_text(&mismatch.left),
+                            self.dimension_text(&mismatch.right),
+                        ),
+                        Some(number) => format!(
+                            "Operator '{}' combines a quantity of dimension {} with a number \
+                             that has no unit. Give the number a unit, as in {} for a mass.",
+                            mismatch.operator.as_str(),
+                            self.dimension_text(if mismatch.left.is_one() {
+                                &mismatch.right
+                            } else {
+                                &mismatch.left
+                            }),
+                            match number {
+                                BareNumber::ComparedZero => "`0 [kg]`",
+                                BareNumber::Other => "`2000 [kg]`",
+                            },
+                        ),
+                    }
                     .into(),
                     code: DiagnosticCode::IncompatibleQuantityDimensions,
-                    severity: DiagnosticSeverity::Warning,
+                    // The normative ShapeItems library compares a length with a bare `0`, so the
+                    // specification contradicts itself there: docs/spec-interpretations.md.
+                    severity: if mismatch.number == Some(BareNumber::ComparedZero) {
+                        DiagnosticSeverity::Warning
+                    } else {
+                        DiagnosticSeverity::Error
+                    },
                     origin: DiagnosticOrigin::Semantic,
                     subject: self.symbol_id(mismatch.declaration),
                     location: DiagnosticLocation {
@@ -136,6 +152,18 @@ impl<D> SemanticModel<D> {
         self.collect_instantiation_argument_redefinitions(document, diagnostics)?;
         self.collect_trigger_invocation_arguments(document, diagnostics)?;
         Ok(())
+    }
+
+    /// A dimension by the short names of its base quantities, as the library writes them.
+    fn dimension_text(&self, dimension: &Dimension) -> String {
+        dimension.display(|id| {
+            self.storage
+                .declaration_facts(id)
+                .and_then(|facts| facts.short_name.resolved())
+                .and_then(|name| self.storage.symbol(name))
+                .unwrap_or_else(|| self.display_name(id))
+                .to_owned()
+        })
     }
 
     /// The evaluated value one declaration settled to, if it settled to one at all.
@@ -339,21 +367,42 @@ impl<D> SemanticModel<D> {
                 .and_then(|root| row.nodes.get(root as usize))
                 .map(|node| &node.kind);
             use crate::expression::RawExpressionNodeKind::Literal;
-            if matches!(root, Some(Literal(EvaluatedScalar::Quantity { .. })))
-                && self
-                    .expressions
+            let measured_by = if matches!(root, Some(Literal(EvaluatedScalar::Quantity { .. }))) {
+                self.expressions
                     .units(value_expression)
                     .iter()
-                    .any(|unit| matches!(unit.outcome, UnitOutcome::Resolved { .. }))
-            {
+                    .find_map(|unit| match &unit.outcome {
+                        UnitOutcome::Resolved { dimensions, .. } => Some(dimensions),
+                        _ => None,
+                    })
+            } else {
+                None
+            };
+            if let Some(measured_by) = measured_by {
                 if let Some((expected, _)) = self
                     .types
                     .effective_types(receiver)
                     .iter()
                     .find(|(target, _)| self.is_scalar_datatype(*target))
                 {
+                    // A number has dimension 1 (SysML 9.8.9.1), so it is never `18 ['in']`. A
+                    // quantity that also has dimension 1 (`5 [rad]`), or whose dimension the
+                    // library does not decide, is not proven to be no number.
+                    let anchors = &self.expressions.anchors;
+                    let number = [anchors.real, anchors.integer]
+                        .into_iter()
+                        .flatten()
+                        .any(|number| conforms(&self.types, *expected, number));
+                    let another_dimension = self
+                        .physical_dimensions
+                        .for_measurement_types(measured_by)
+                        .is_some_and(|dimension| !dimension.is_one());
                     return Some(ValueTypeConflict {
-                        severity: DiagnosticSeverity::Error,
+                        severity: if number && !another_dimension {
+                            DiagnosticSeverity::Warning
+                        } else {
+                            DiagnosticSeverity::Error
+                        },
                         actual: ValueType::MeasuredQuantity,
                         expected: *expected,
                     });
@@ -682,12 +731,33 @@ impl<D> SemanticModel<D> {
         disjoint_from(left, right) || disjoint_from(right, left)
     }
 
-    /// Reports unit tokens that name no unit, name several, or name one of the wrong dimension.
+    /// Reports unit tokens that name no unit, name several, or measure another quantity than the
+    /// receiving feature's.
+    ///
+    /// SysML 9.8.9.1: the measurement reference "must have a quantity dimension that is the same
+    /// as the quantity dimension of the scalar quantity attribute being bound, assigned, defaulted
+    /// or compared". The rule is about the dimension, so only two known, different dimensions are
+    /// an error. A unit of another type with the same dimension (joules for a torque), or of a
+    /// type whose dimension the library does not decide, is a warning.
     pub(crate) fn collect_unit_conformance(
         &self,
         document: DocumentIdx,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
+        let assigned = self
+            .storage
+            .assignments
+            .iter()
+            .filter_map(|assignment| {
+                let ResolutionStatus::Resolved(target) =
+                    self.resolution.outcome(assignment.referent?)?
+                else {
+                    return None;
+                };
+                Some((assignment.assignment, target))
+            })
+            .collect::<std::collections::BTreeMap<_, _>>();
+        let mut judged = std::collections::BTreeSet::new();
         for unit in self.expressions.all_units().iter() {
             if unit.document != document {
                 continue;
@@ -733,53 +803,105 @@ impl<D> SemanticModel<D> {
                     unit: resolved_unit,
                     dimensions,
                 } => {
-                    let receiver = self
+                    let owner = self
                         .storage
                         .declaration_facts(unit.declaration)
                         .filter(|facts| facts.expression_result.is_some())
                         .and_then(|_| self.storage.declaration(unit.declaration))
                         .and_then(|declaration| declaration.owner)
                         .unwrap_or(unit.declaration);
+                    let receiver = assigned.get(&owner).copied().unwrap_or(owner);
                     let RequiredMeasurement::Required(expected) =
                         self.expressions.required_measurement(receiver)
                     else {
                         continue;
                     };
-                    // Only a value that is itself a quantity is measured by this token. An
-                    // expression that merely mentions a unit somewhere -- `mass > 0 [kg]` -- states
-                    // a comparison, not the feature's own value.
-                    if !matches!(
-                        self.evaluated_value(unit.declaration),
-                        Some(EvaluatedScalar::Quantity { .. })
-                    ) {
+                    let Some((root, root_span)) = self
+                        .resolved_expressions
+                        .body(unit.declaration)
+                        .and_then(|row| row.nodes.get(row.root? as usize))
+                        .map(|node| (&node.kind, &node.span))
+                    else {
                         continue;
-                    }
-                    if dimensions.iter().any(|dimension| {
-                        expected
-                            .iter()
-                            .any(|want| conforms(&self.types, *dimension, *want))
-                    }) {
-                        continue;
-                    }
-                    if self.has_documented_standard_unit_compatibility(
-                        *resolved_unit,
-                        dimensions,
-                        expected,
-                    ) {
+                    };
+                    let expected_dimension =
+                        self.physical_dimensions.for_measurement_types(expected);
+                    // Only a value written with one unit is measured by that token. The units of
+                    // `5 [kW] * 3 [h]` say what the value measures together, so a compound value
+                    // is judged once, by the dimension its operators give it.
+                    let literal = matches!(
+                        root,
+                        crate::expression::RawExpressionNodeKind::Literal(
+                            EvaluatedScalar::Quantity { .. }
+                        )
+                    );
+                    let actual_dimension = if literal {
+                        self.physical_dimensions.for_measurement_types(dimensions)
+                    } else if judged.insert(unit.declaration) {
+                        self.physical_dimensions
+                            .for_measured_value(unit.declaration)
+                    } else {
+                        None
+                    };
+                    let mismatch = actual_dimension
+                        .zip(expected_dimension)
+                        .filter(|(actual, expected)| actual != expected);
+                    if mismatch.is_none()
+                        && (!literal
+                            || dimensions.iter().any(|dimension| {
+                                expected
+                                    .iter()
+                                    .any(|want| conforms(&self.types, *dimension, *want))
+                            })
+                            || self.has_documented_standard_unit_compatibility(
+                                *resolved_unit,
+                                dimensions,
+                                expected,
+                            ))
+                    {
                         continue;
                     }
                     let mut related = Vec::with_capacity(expected.len());
                     for want in expected.iter() {
                         related.push(self.related_declaration(*want, RELATED_EXPECTED_DIMENSION)?);
                     }
+                    let (code, severity, message) = match mismatch {
+                        Some((actual, expected)) => (
+                            DiagnosticCode::IncompatibleUnitDimension,
+                            DiagnosticSeverity::Error,
+                            format!(
+                                "This value has quantity dimension {}, but {} has quantity \
+                                 dimension {}.",
+                                self.dimension_text(actual),
+                                self.effective_name(receiver)
+                                    .or_else(|| self.effective_short_name(receiver))
+                                    .map(|name| format!("feature '{name}'"))
+                                    .unwrap_or_else(|| "the receiving feature".into()),
+                                self.dimension_text(expected),
+                            )
+                            .into(),
+                        ),
+                        None => (
+                            DiagnosticCode::UnitOfAnotherQuantity,
+                            DiagnosticSeverity::Warning,
+                            DiagnosticCode::UnitOfAnotherQuantity.describe().into(),
+                        ),
+                    };
                     diagnostics.push(Diagnostic {
                         payload: None,
-                        message: DiagnosticCode::IncompatibleUnitDimension.describe().into(),
-                        code: DiagnosticCode::IncompatibleUnitDimension,
-                        severity: DiagnosticSeverity::Warning,
+                        message,
+                        code,
+                        severity,
                         origin: DiagnosticOrigin::Semantic,
-                        subject: self.symbol_id(receiver),
-                        location,
+                        subject: self.symbol_id(owner),
+                        location: if literal {
+                            location
+                        } else {
+                            DiagnosticLocation {
+                                document: writer::document_identity(self, document).into(),
+                                range: document_range(&self.storage, document, root_span)?,
+                            }
+                        },
                         related: related.into_boxed_slice(),
                     });
                 }

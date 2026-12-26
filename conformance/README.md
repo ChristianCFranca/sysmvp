@@ -53,7 +53,8 @@ cada ocorrência no corpus antes.
 | `flow_item_type_incompatible` | `flow of T` com `T` sem relação com o tipo do item na ponta, ou flow entre itens de tipos sem relação entre si (`Fuel` → `NotFuel`); a spec não tem regra porque item defs não são disjuntos |
 | `framed_concern_hides_definition` | `frame concern C;` sem tipo, com um `concern def C` visível: a spec cria um concern novo com esse nome, sem ligação com a definição (8.2.2.21, `FramedConcernUsage`) |
 | `duplicate_root_package` | dois packages raiz com o mesmo nome no workspace (KerML 8.2.3.5.4) |
-| `incompatible_unit_dimension`, `incompatible_quantity_dimensions` | dimensão de unidade e de grandeza (ISO 80000 pela biblioteca de Quantities and Units) |
+| `unit_of_another_quantity` | unidade de outra grandeza com a mesma dimensão (`J` num torque); a spec (9.8.9.1) só exige a mesma dimensão |
+| `incompatible_quantity_dimensions` | só a comparação de uma grandeza com `0` sem unidade, que a biblioteca normativa também escreve; os outros casos do código são erro |
 | `flow_direction_incompatible` | duas portas conectadas que, depois da conjugação de cada uma, só recebem (ou só enviam) o mesmo item; a conexão é válida, mas nada passa por ela |
 | `requirement_not_satisfied` | um `satisfy` que os valores do próprio modelo contradizem (SysML 7.21.1); a spec chama isso de inconsistência que a ferramenta pode apontar (7.20), e o pilot não avalia |
 | `library_unit_wrong_factor` | uso de `tonne` ou `'astronomical unit'`, que a biblioteca da OMG declara com o fator de conversão errado |
@@ -74,7 +75,7 @@ aparecer faz o `compare` falhar, então a lista não envelhece. As decisões fic
 
 | Suíte | Erros do pilot | Pegos (como erro) | FN | SEV | FP erro | FP warning | Próprias (OWN) | Arquivos calados | Exercícios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| omg-corpus | 0 | 0 | 0 | 0 | 0 | 4 | 18 | 0 | |
+| omg-corpus | 0 | 0 | 0 | 0 | 0 | 4 | 14 | 0 | |
 | xpect | 254 | 251 (251) | 3 | 0 | 0 | 3 | 1 | 0 | |
 | guide | 32 | 30 (30) | 2 | 0 | 0 | 1 | 2 | 0 | 9/9 |
 | awos | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |

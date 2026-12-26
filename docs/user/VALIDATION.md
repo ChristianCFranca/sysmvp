@@ -52,7 +52,17 @@ A global qualification `$::A::b` starts in the global namespace, which holds eve
 
 ## Quantity diagnostics
 
-`incompatible_quantity_dimensions` highlights an addition, subtraction, or comparison of quantities whose resolved operands have different physical dimensions. The message includes both dimensions. Spec42 uses the declared types and resolved units to derive dimensions through multiplication, division, unary minus, and integer powers. An unresolved operand can leave its expression's dimension unknown.
+A value must have the quantity dimension of its attribute (SysML 9.8.9.1), and so must the operands of an addition, a subtraction or a comparison:
+
+| Written | Reported | Write instead |
+|---|---|---|
+| `velocity : SpeedValue = 0 [m]` | error `incompatible_unit_dimension` | `0 [m/s]` |
+| `length > 3 [s]` | error `incompatible_quantity_dimensions` | a length on both sides |
+| `vehicle.mass <= 2000` | error `incompatible_quantity_dimensions`: a number has no unit | `vehicle.mass <= 2000 [kg]` |
+| `vehicle.mass > 0` | warning `incompatible_quantity_dimensions`, because the OMG library writes it too | `vehicle.mass > 0 [kg]` |
+| `torque : TorqueValue = 3 [J]` | warning `unit_of_another_quantity`: the dimension is the same, the quantity is not | `3 ['N⋅m']` |
+
+Another unit of the same dimension, such as `250 [mm]` for a length, is valid. Spec42 uses the declared types and resolved units to derive dimensions through multiplication, division, unary minus, and integer powers. An unresolved operand can leave its expression's dimension unknown.
 
 With the pinned OMG library, use `20 [SI::'°C']` for a temperature difference or a `CelsiusTemperatureValue`, which measures the difference from the ice point. Use `293.15 [SI::K]` for a `ThermodynamicTemperatureValue`. The library also defines `SI::'°C_abs'` as an absolute interval scale. Spec42 resolves that scale and leaves scale expressions unevaluated. The dimension check does not apply temperature offsets.
 

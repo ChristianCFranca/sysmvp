@@ -48,7 +48,7 @@ package U {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_quantity_dimensions")
         (source "semantic")
         (range (start 18 25) (end 18 27))

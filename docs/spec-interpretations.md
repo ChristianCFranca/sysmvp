@@ -254,6 +254,40 @@ each use of the units gets a **warning**, `library_unit_wrong_factor`, with the 
 units are listed in `MISDECLARED_UNITS`; an entry goes when the pinned library corrects it.
 Fixture: [library_unit_wrong_factor](../tests/snapshots/conformance/library_unit_wrong_factor.md).
 
+### Quantity dimensions
+
+The reading that produced the 856 rules did not cover the library clauses, so these three sentences
+of SysML 2.0 9.8.9.1 are recorded here. None has an OCL constraint, and the pilot checks none.
+
+- p. 626: "The provided ScalarMeasurementReference must have a quantity dimension that is the same as
+  the quantity dimension of the scalar quantity attribute being bound, assigned, defaulted or
+  compared."
+- p. 628: "The operands and result of addition (+) and subtraction (-) operations must all have the
+  same quantity dimension, and be of the same top level quantity type." Note 1 asks the same type of
+  the operands of `min`, `max` and the relational operators.
+- p. 626: "A mathematical number or a quantity defined by DimensionOneValue has by definition
+  quantity dimension 1".
+
+Decision (2026-12-26), by the [policy](#policy) above. Until then all of this was a warning or
+silent.
+
+| Case | Example | Decision | Reason |
+|---|---|---|---|
+| A value of another dimension than its attribute | `velocity : SpeedValue = 0 [m]` | **error**, `incompatible_unit_dimension` | "must have a quantity dimension that is the same". Another unit of the same dimension (`[mm]`, `['in']`) is valid, and `5 [kW] * 3 [h]` is judged by the dimension of the whole product. |
+| Operands of different dimensions in `+`, `-` or a comparison | `length > 3 [s]` | **error**, `incompatible_quantity_dimensions` | "must all have the same quantity dimension". |
+| A quantity with a number that has no unit | `vehicle.mass <= 2000` | **error**, `incompatible_quantity_dimensions` | The number has dimension 1. A number next to a quantity of dimension 1 is accepted. |
+| A quantity compared with a bare `0` | `vehicle.mass > 0` | **warning**, `incompatible_quantity_dimensions` | The normative Geometry library does it (`xoffset > 0`, ShapeItems.sysml, lines 461 and 510), so the specification contradicts itself. |
+| A unit of another quantity with the same dimension | `torque : TorqueValue = 3 [J]` | **warning**, `unit_of_another_quantity` | The sentence is about the dimension, which is the same; the unit is probably a mistake. Also when the library does not decide the dimension. |
+| A measured value for a number | `hubDiameter : Real = 18 ['in']` | **error**, `attribute_value_type_mismatch` | No value is both a "mathematical (extended) real number" (KerML 1.0 9.3.2.2.9, p. 372), of dimension 1, and a length; "the declared co-domains of the related features of a binding connector must at least overlap" (KerML 1.0 7.4.6.1, p. 47). |
+| A measured value of dimension 1 for a number | `ratio : Real = 5 [rad]` | **warning**, `attribute_value_type_mismatch` | The dimensions agree, so the argument above does not hold; the value is still not a number. |
+
+An operand or unit whose dimension the model does not decide is not an error. Six lines of the OMG
+examples break the first three rows, `velocity=0 [m]` in the Annex A model among them. They are
+listed in `conformance/spec_rules.json`. Fixtures:
+[quantity_dimension_of_value](../tests/snapshots/conformance/quantity_dimension_of_value.md),
+[quantity_compared_with_number](../tests/snapshots/conformance/quantity_compared_with_number.md) and
+[quantity_scalar_bindings](../tests/snapshots/resolution/quantity_scalar_bindings.md).
+
 ### A redefinition without a kind keyword
 
 `:>> engine { ... }` has no kind keyword, so it is a reference usage (SysML 2.0 7.6.4 and

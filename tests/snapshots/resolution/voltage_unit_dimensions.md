@@ -20,7 +20,7 @@ package VoltageCheck {
   (document "memory://snapshot/voltage_unit_dimensions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_unit_dimension")
         (source "semantic")
         (range (start 5 70) (end 5 72))
@@ -41,7 +41,7 @@ package VoltageCheck {
   (document "memory://snapshot/voltage_unit_dimensions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_unit_dimension")
         (source "semantic")
         (range (start 5 70) (end 5 72))
