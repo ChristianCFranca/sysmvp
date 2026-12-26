@@ -45,12 +45,18 @@ pub(crate) fn declaration_identifier_range(
     let header = source
         .find(['{', ';'])
         .map_or(source, |body| &source[..body]);
-    let relative = word_boundary_matches(header, identifier)
-        .find(|start| !inside_short_name(header, *start))
-        .or_else(|| word_boundary_matches(header, identifier).next())
-        .or_else(|| word_boundary_matches(source, identifier).last())
+    let find = |identifier: &str| {
+        word_boundary_matches(header, identifier)
+            .find(|start| !inside_short_name(header, *start))
+            .or_else(|| word_boundary_matches(header, identifier).next())
+            .or_else(|| word_boundary_matches(source, identifier).last())
+            .map(|start| (start, identifier.len()))
+    };
+    // The source writes the quotes and backslashes of an unrestricted name with a backslash.
+    let (relative, length) = find(identifier)
+        .or_else(|| find(&identifier.replace('\\', "\\\\").replace('\'', "\\'")))
         .ok_or(ResolutionError::InvalidStorage)?;
-    identifier_text_range(lines, span, relative, identifier.len())
+    identifier_text_range(lines, span, relative, length)
 }
 
 fn inside_short_name(header: &str, start: usize) -> bool {
