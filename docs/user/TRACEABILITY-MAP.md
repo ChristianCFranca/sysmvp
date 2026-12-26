@@ -33,10 +33,11 @@ has one, its `doc` text. The relationship has the colour it has in the traceabil
 | --- | --- |
 | Move the cursor in the editor | The map shows the element there. On blank space, it keeps the last one. |
 | Click a row | Its declaration opens. The map stays. |
+| Click the type, as `Pump` in `pump : Pump` | The definition opens. A usage with no `doc` of its own shows the text of its definition. |
 | Click the relationship, as **satisfies** | The statement that declares it opens. |
 | Double-click a row, or click its target icon | The map traces from that element. |
 | **Back**, **Forward** | The elements traced before, with the rows you had open. `Alt+Left`, `Alt+Right`. |
-| **Filter** | Keeps the rows that match a name, an ID or a text, and the ones that lead to them. |
+| **Filter** | Keeps the rows that match a name, a type, an ID or a text, and the ones that lead to them. |
 | **Expand all** | Opens the whole trace, each element once, up to 500 rows a side. |
 | **Collapse all** | Closes the rows. Again, closes Why, How and Related. |
 | Click **Why**, **How** or **Related** | Closes the group, for the next elements too, until you open it again. |
@@ -44,7 +45,7 @@ has one, its `doc` text. The relationship has the colour it has in the traceabil
 
 Opening a row shows its own neighbours, all closed. With more than five neighbours of one kind, the
 map shows four and offers the rest. In the list, the arrow keys move, `Enter` opens the
-declaration and `Shift+Enter` traces from the row.
+declaration, `F12` opens the definition that types it and `Shift+Enter` traces from the row.
 
 The cursor on a word such as `satisfy` or `#derivation` traces the relationship itself: **Why** is
 its one end, **How** is the other.

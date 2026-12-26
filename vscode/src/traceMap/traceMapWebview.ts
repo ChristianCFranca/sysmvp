@@ -287,6 +287,19 @@ function marked(node: HTMLElement, text: string): HTMLElement {
   return node;
 }
 
+/** The definitions a usage is typed by, as the notation writes them. Each opens on its own. */
+function typesNode({ types }: TraceElementLabel): HTMLElement {
+  const node = make("span", "tm-types", ": ");
+  types.forEach(({ name }, index) => {
+    const type = marked(make("button", "tm-type"), name);
+    type.title = `Show the definition ${name} in the code`;
+    type.dataset.act = "type";
+    type.dataset.type = String(index);
+    node.append(index ? ", " : "", type);
+  });
+  return node;
+}
+
 function say(text: string): void {
   note.textContent = text;
   note.hidden = !text;
@@ -389,8 +402,13 @@ function rowNode({ key, level, verb, relation, target, path, ownPath, via, owner
   line.append(button);
   if (element) {
     if (element.shortName) line.append(marked(make("span", "tm-id"), element.shortName));
-    const name = path ?? nameOf(element);
+    const name = path ?? element.name ?? (element.types.length ? "" : nameOf(element));
     if (name) line.append(marked(make("span", "tm-name"), name));
+    if (element.types.length) {
+      const types = typesNode(element);
+      types.querySelectorAll("button").forEach((type) => (type.tabIndex = -1));
+      line.append(types);
+    }
     const facts: string[] = [];
     // "unnamed action" says the kind already.
     if (element.kind !== "requirement" && !name.endsWith(` ${element.kind}`)) facts.push(element.kind);
@@ -493,7 +511,7 @@ function matches(texts: Array<string | null>): boolean {
 function rowTexts({ target, relation, path, ownPath }: Pick<TraceRow, "target" | "relation" | "path" | "ownPath">, verb: string): Array<string | null> {
   const element = target.status === "resolved" ? target.element : null;
   const authored = target.status === "unresolved" ? target.authored : null;
-  return [verb, keywordOf(relation), path, ownPath, authored, element?.shortName ?? null, element && nameOf(element), element?.kind ?? null, element?.doc ?? null];
+  return [verb, keywordOf(relation), path, ownPath, authored, element?.shortName ?? null, element && nameOf(element), ...(element?.types.map((type) => type.name) ?? []), element?.kind ?? null, element?.doc ?? null];
 }
 
 function sectionNodes({ name, title, hint: subtitle }: (typeof SECTIONS)[number], current: TraceTree): HTMLElement[] {
@@ -560,22 +578,26 @@ function sectionNodes({ name, title, hint: subtitle }: (typeof SECTIONS)[number]
   return [head, ...rows, ...notes];
 }
 
-/** The element at the centre. Its click shows its declaration. */
+/** The element at the centre. Its click shows its declaration, and the click of its type the
+ * definition. */
 function centreNode({ focus }: TraceTree): HTMLElement {
   const { element, relation } = focus;
-  const centre = make("button", "tm-centre");
-  centre.dataset.key = "centre";
+  const centre = make("div", "tm-centre");
   centre.title = "Show it in the code";
   const context = [relation ? "relationship" : element.kind, element.owners.length ? `in ${element.owners.join(" › ")}` : ""].filter(Boolean).join(" ");
   centre.append(make("span", "tm-context", context));
   const line = make("span", "tm-line");
-  if (element.shortName) line.append(make("span", "tm-id", element.shortName));
+  const names = make("button", "tm-names");
+  names.dataset.key = "centre";
+  if (element.shortName) names.append(make("span", "tm-id", element.shortName));
   const keyword = relation ? keywordOf(relation) : null;
   const kind = relation ? `${keyword ? `${keyword} ` : ""}${relation.kind === "not-satisfy" ? "not satisfy" : relation.kind}` : "";
-  const title = make("span", "tm-name", relation && !element.name ? kind : nameOf(element));
+  const title = make("span", "tm-name", element.name ?? (relation ? kind : element.types.length ? "unnamed" : nameOf(element)));
   if (relation) title.style.color = `var(--tm-${COLOURS[relation.kind]})`;
-  line.append(title);
-  if (element.types.length && element.name) line.append(make("span", "tm-kind", `: ${element.types.join(", ")}`));
+  if (title.textContent) names.append(title);
+  line.append(spaced(names));
+  if (element.types.length) line.append(typesNode(element));
+  line.querySelectorAll<HTMLElement>(".tm-type").forEach((type, index) => (type.dataset.key = `centre-type-${index}`));
   centre.append(spaced(line));
   if (element.doc) centre.append(make("span", "tm-doc", element.doc));
   return centre;
@@ -682,6 +704,16 @@ function select(key: string, source: SourceRef, name: boolean): void {
   post({ type: "open", source, name });
 }
 
+/** Which type of its element a click is on, or -1. */
+function typeAt(target: HTMLElement): number {
+  return Number(target.closest<HTMLElement>("[data-type]")?.dataset.type ?? -1);
+}
+
+function openType(key: string, index: number): void {
+  const type = rowsByKey.get(key)?.element?.types[index];
+  if (type) select(key, type.source, true);
+}
+
 function openRow(key: string): void {
   const row = rowsByKey.get(key);
   // An end the model does not declare has no code of its own but the relationship's.
@@ -765,7 +797,10 @@ map.addEventListener("click", (event) => {
   const target = event.target as HTMLElement;
   if (target.closest(".tm-centre")) {
     const focus = tree?.focus;
-    if (focus && !gone) post({ type: "open", source: focus.relation?.source ?? focus.element.source, name: focus.element.name !== null });
+    if (!focus || gone) return;
+    const type = focus.element.types[typeAt(target)];
+    if (type) post({ type: "open", source: type.source, name: true });
+    else post({ type: "open", source: focus.relation?.source ?? focus.element.source, name: focus.element.name !== null });
     return;
   }
   const item = target.closest<HTMLElement>("[role=treeitem]");
@@ -776,6 +811,7 @@ map.addEventListener("click", (event) => {
   if (item.dataset.section) toggleSection(item.dataset.section as SectionName);
   else if (act === "more") showMore(item);
   else if (act === "relation") select(key, (rowsByKey.get(key) as { relation: TraceRelationLabel }).relation.source, false);
+  else if (act === "type") openType(key, typeAt(target));
   else if (act === "trace") traceFrom(rowsByKey.get(key)?.token as string);
   else if (target.closest(".tm-twist")) toggleRow(item);
   // The second click of a double click is the trace's.
@@ -834,6 +870,9 @@ map.addEventListener("keydown", (event) => {
       } else openRow(key);
       break;
     }
+    case "F12":
+      openType(item.dataset.key as string, 0);
+      break;
     default:
       return;
   }

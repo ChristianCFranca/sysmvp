@@ -6,7 +6,6 @@ html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
 body {
   --tm-structure: var(--vscode-descriptionForeground);
   --tm-surface: var(--vscode-sideBar-background, var(--vscode-editor-background));
-  --tm-strong: var(--vscode-sideBarTitle-foreground, var(--vscode-foreground));
   --tm-line: var(--vscode-sideBarSectionHeader-border, var(--vscode-panel-border, var(--vscode-widget-border, transparent)));
   display: flex; flex-direction: column;
   font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); line-height: 1.45;
@@ -32,10 +31,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tm-empty { margin: 0; padding: 12px; color: var(--vscode-descriptionForeground); }
 
 /* The element at the centre. */
-.tm-centre { display: block; width: 100%; padding: 8px 12px 10px; }
-.tm-centre:hover .tm-name { text-decoration: underline; }
+.tm-centre { padding: 8px 12px 10px; cursor: pointer; }
+.tm-centre:hover:not(:has(.tm-type:hover)) .tm-names { text-decoration: underline; }
 .tm-context { display: block; font-size: 0.92em; color: var(--vscode-descriptionForeground); overflow-wrap: anywhere; }
 .tm-centre .tm-line { display: block; }
+.tm-names { display: inline; overflow-wrap: anywhere; }
 .tm-centre .tm-name { font-size: 1.1em; font-weight: 600; }
 .tm-centre .tm-doc { margin-top: 2px; -webkit-line-clamp: 8; opacity: 1; }
 
@@ -44,7 +44,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 4px; min-height: 26px; padding: 0 10px 0 6px;
   background: var(--tm-surface); border-top: 1px solid var(--tm-line); cursor: pointer; user-select: none;
 }
-.tm-title { font-weight: 700; color: var(--tm-strong); }
+.tm-title { font-weight: 700; }
 .tm-subtitle { flex: 1; min-width: 0; margin-left: 2px; font-size: 0.92em; color: var(--vscode-descriptionForeground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tm-count { flex: none; min-width: 18px; padding: 0 5px; border-radius: 9px; font-size: 11px; line-height: 16px; text-align: center; background: var(--vscode-badge-background); color: var(--vscode-badge-foreground); }
 
@@ -64,8 +64,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tm-depth { padding: 0 4px; border-radius: 7px; font-size: 10px; color: var(--vscode-descriptionForeground); border: 1px solid var(--tm-line); }
 .tm-verb { font-weight: 600; font-size: 0.95em; }
 .tm-verb:hover { text-decoration: underline; }
-.tm-id { display: inline-block; max-width: 100%; font-family: var(--vscode-editor-font-family); font-size: 0.95em; color: var(--tm-strong); }
-.tm-name { color: var(--tm-strong); }
+.tm-id { display: inline-block; max-width: 100%; font-family: var(--vscode-editor-font-family); font-size: 0.95em; }
+.tm-type { display: inline; overflow-wrap: anywhere; }
+.tm-type:hover { text-decoration: underline; }
 .tm-kind { font-size: 0.92em; color: var(--vscode-descriptionForeground); }
 .tm-doc { font-size: 0.95em; line-height: 1.38; opacity: 0.88; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .tm-row[aria-selected="true"] .tm-doc { -webkit-line-clamp: 8; opacity: 1; }

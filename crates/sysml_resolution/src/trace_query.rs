@@ -180,6 +180,14 @@ pub enum TraceFocus {
     Relation(TraceRelation),
 }
 
+/// A definition that types an element.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TraceType {
+    /// Its name as the source writes it, in quotes unless it is a basic name.
+    pub name: Box<str>,
+    pub location: SourceLocation,
+}
+
 /// How a trace presents one element: what identifies it to a reader.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TraceElement {
@@ -187,8 +195,8 @@ pub struct TraceElement {
     pub kind: ElementKind,
     pub name: Option<Box<str>>,
     pub short_name: Option<Box<str>>,
-    /// The names of the definitions the author typed it by.
-    pub types: Box<[Box<str>]>,
+    /// The definitions the author typed it by.
+    pub types: Box<[TraceType]>,
     /// The first `doc` of the element or, when it has none, of what it specializes.
     pub documentation: Option<crate::TextId>,
     /// The names of its owners, outermost first.

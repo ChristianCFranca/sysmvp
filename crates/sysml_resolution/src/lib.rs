@@ -170,7 +170,7 @@ pub use state_query::{
 pub use sysml_contract::EffectiveNameProvenance;
 pub use trace_query::{
     TraceElement, TraceFocus, TraceGap, TraceKind, TraceLateral, TraceLateralRole, TraceLevel,
-    TraceNeighbour, TraceRelation, TraceSide, TraceTarget,
+    TraceNeighbour, TraceRelation, TraceSide, TraceTarget, TraceType,
 };
 pub use traceability::{
     BindingConnector, BindingConnectorCheckKind, BindingConnectorValidationOutcome,

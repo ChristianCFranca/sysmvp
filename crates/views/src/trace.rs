@@ -11,7 +11,7 @@ use sysml_query::resolved_slice::{
 use crate::trace_wire::{
     TraceAt, TraceElementLabel, TraceFocusDocument, TraceFocusResult, TraceGapName, TraceKindName,
     TraceLevelDocument, TraceLevelsResult, TracePlace, TraceRelatedRow, TraceRelationLabel,
-    TraceRole, TraceRow, TraceSideName, TraceTargetLabel,
+    TraceRole, TraceRow, TraceSideName, TraceTargetLabel, TraceTypeLabel,
 };
 use crate::wire::SourceRef;
 
@@ -248,7 +248,13 @@ fn element(model: &PublishedModel, symbol: SymbolId) -> Option<TraceElementLabel
         kind: kind_label(kind),
         name: name.map(String::from),
         short_name: short_name.map(String::from),
-        types: types.iter().map(|name| name.to_string()).collect(),
+        types: types
+            .iter()
+            .map(|definition| TraceTypeLabel {
+                name: definition.name.to_string(),
+                source: source(model, definition.location),
+            })
+            .collect(),
         doc: documentation
             .and_then(|text| model.text(text))
             .map(|text| text.split_whitespace().collect::<Vec<_>>().join(" "))

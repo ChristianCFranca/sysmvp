@@ -46,7 +46,8 @@ fn a_trace_is_read_one_level_at_a_time() {
         focus["element"],
         json!({
             "token": focus["element"]["token"],
-            "kind": "part", "name": "controller", "shortName": null, "types": ["Controller"],
+            "kind": "part", "name": "controller", "shortName": null,
+            "types": [{ "name": "Controller", "source": { "uri": URI, "range": [5, 13, 5, 23] } }],
             "doc": null, "owners": ["Brakes"], "isPackage": false, "isOrigin": false,
             "source": { "uri": URI, "range": [6, 9, 6, 19] }
         })

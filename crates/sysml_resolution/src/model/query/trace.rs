@@ -23,7 +23,7 @@ use crate::model::{
 use crate::resolve::results::ResolutionStatus;
 use crate::trace_query::{
     TraceElement, TraceFocus, TraceGap, TraceKind, TraceLateral, TraceLateralRole, TraceLevel,
-    TraceNeighbour, TraceRelation, TraceSide, TraceTarget,
+    TraceNeighbour, TraceRelation, TraceSide, TraceTarget, TraceType,
 };
 use crate::type_query::{Conformance, SpecializationScope};
 use crate::{
@@ -1996,7 +1996,12 @@ impl<D> SemanticModel<D> {
             types: self
                 .settled_targets(id, &[ReferenceKind::FeatureTyping])
                 .into_iter()
-                .filter_map(|definition| self.effective_name(definition).map(Into::into))
+                .filter_map(|definition| {
+                    Some(TraceType {
+                        name: spelled_name(self.effective_name(definition)?).into(),
+                        location: self.source_location(definition)?,
+                    })
+                })
                 .collect(),
             documentation,
             owners: owners.into_boxed_slice(),

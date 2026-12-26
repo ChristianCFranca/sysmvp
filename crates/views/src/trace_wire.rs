@@ -156,6 +156,15 @@ pub enum TraceTargetLabel {
     },
 }
 
+/// A definition that types an element.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceTypeLabel {
+    /// Its name as the source writes it: `Pump`, `'Stuck Shut'`.
+    pub name: String,
+    pub source: SourceRef,
+}
+
 /// An element as a trace shows it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -165,7 +174,7 @@ pub struct TraceElementLabel {
     pub kind: String,
     pub name: Option<String>,
     pub short_name: Option<String>,
-    pub types: Vec<String>,
+    pub types: Vec<TraceTypeLabel>,
     pub doc: Option<String>,
     /// The names of its owners, outermost first.
     pub owners: Vec<String>,

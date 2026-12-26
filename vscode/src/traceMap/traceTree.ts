@@ -73,7 +73,7 @@ function comesBack(place: string, path: readonly string[]): boolean {
 /** How a reader names an element that may have no name of its own. */
 export function nameOf(element: TraceElementLabel): string {
   if (element.name) return element.name;
-  if (element.types.length) return `: ${element.types.join(", ")}`;
+  if (element.types.length) return `: ${element.types.map(({ name }) => name).join(", ")}`;
   return element.shortName ? "" : `unnamed ${element.kind}`;
 }
 

@@ -64,7 +64,7 @@ pub use sysml_resolution::{
     SpecializationCheckOutcome, SpecializationCheckPrerequisite, SpecializationScope,
     StateSubactionKind, SubsettingConformance, SuggestedView, SymbolEntry, SymbolId, SymbolToken,
     TextId, TextPosition, TextRange, TraceElement, TraceFocus, TraceGap, TraceKind, TraceLateral,
-    TraceLateralRole, TraceLevel, TraceNeighbour, TraceRelation, TraceSide, TraceTarget,
+    TraceLateralRole, TraceLevel, TraceNeighbour, TraceRelation, TraceSide, TraceTarget, TraceType,
     TriggerKind, TypeDerivedElementCollection, TypeDerivedFactCollection, TypeDerivedFactKind,
     TypeDerivedFactOutcome, TypeDerivedFactPrerequisite, TypeDerivedFactValue,
     TypeDerivedRelationshipCollection, TypeFeaturingCheckKind, TypeFeaturingCheckOutcome,
