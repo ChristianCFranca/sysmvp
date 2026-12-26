@@ -24,7 +24,8 @@
       "source": "pilot_repo",
       "root": "sysml/src",
       "glob": "**/*.sysml",
-      "mode": "workspace"
+      "mode": "workspace",
+      "folders": ["examples", "training", "validation"]
     },
     {
       "name": "xpect",

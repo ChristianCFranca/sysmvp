@@ -104,9 +104,11 @@ Também são do fork, e o sync deve manter: o nome SysMVP em tudo o que o usuár
 `vscode/media/walkthrough/`, o `CHANGELOG.md` (só o SysMVP; o histórico do upstream até 0.65.1 está em
 `docs/history/SPEC42-CHANGELOG.md`), a identidade `ChristianCFranca.sysmvp` no `vscode/package.json`
 (e no `smoke-vsix-activation.js`), a linha do fork no `LICENSE` e as seções do fork no
-`THIRD_PARTY_NOTICES.md`. `config/omg-corpus-baseline.json` (verificado pelo Nightly) registra os
-diagnósticos do fork: depois de um sync, regenere com
-`node scripts/omg-corpus-baseline.mjs config/omg-corpus-baseline.json <diagnostics.json> --record`.
+`THIRD_PARTY_NOTICES.md`. Os achados nos modelos da
+OMG ficam numa lista só, `conformance/baseline/omg-corpus.json`, verificada em cada PR: depois de um
+sync, revise as mudanças e regrave com `python3 conformance/conformance.py baseline`
+(`docs/testing/OMG-CORPUS.md`). A lista do upstream, `config/omg-corpus-baseline.json`, e o
+`scripts/omg-corpus-baseline.mjs` saíram do fork: não os traga de volta.
 
 ## Parser vendorizado
 

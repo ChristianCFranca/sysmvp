@@ -1,14 +1,14 @@
 # Suíte de conformidade diferencial (fork)
 
 Compara os diagnósticos do Spec42 com os do pilot da OMG (`jupyter-sysml-kernel` 0.64.0) e
-guarda as diferenças numa linha de base versionada. O CI falha se um PR criar qualquer
-divergência que a linha de base não tenha. A regra do fork é: **nenhum PR aumenta divergência**.
+guarda as diferenças numa linha de base versionada. O CI falha se os achados de um PR forem
+diferentes dos da linha de base. A regra do fork é: **nenhum PR aumenta divergência**.
 
 ## Suítes
 
 | Suíte | Fonte | Modo | No CI |
 |---|---|---|---|
-| `omg-corpus` | `sysml/src` do pilot, tag `2026-10` (255 arquivos válidos) | um workspace | sim |
+| `omg-corpus` | `sysml/src` do pilot, tag `2026-10` (255 arquivos) | um workspace, e cada pasta sozinha | sim |
 | `xpect` | testes Xpect `*.sysml.xt` do pilot, mesma tag (128, 49 inválidos de propósito) | um arquivo por vez | sim |
 | `guide` | listagens do guia SRR v2.0 (79; 4 que dependem de outras listagens ficam fora) | um arquivo por vez | não (local) |
 | `awos` | modelo AWOS v2 (10 arquivos) | um workspace | não (local) |
@@ -42,8 +42,8 @@ no corpus de snapshots com `EXPECTED DIAGNOSTICS` e a evidência conferida à m�
 `compare` recusa entrada sem esses campos ou com caso inexistente.
 
 Só avisos entram: um erro com o mesmo código continua `FP_ERROR`. Os achados `OWN` ficam no
-relatório e na linha de base (`own_findings`), e `check` e `guard` mostram quantos entraram ou
-saíram, mas não falham por eles. Pôr um código novo na lista é decisão de revisão do PR: confira
+relatório e na linha de base (`own_findings`). O `check` falha se um deles entrar ou sair sem estar
+gravado na linha de base; o `guard` só mostra quantos mudaram. Pôr um código novo na lista é decisão de revisão do PR: confira
 cada ocorrência no corpus antes.
 
 | Código | Base |
@@ -74,8 +74,8 @@ aparecer faz o `compare` falhar, então a lista não envelhece. As decisões fic
 
 | Suíte | Erros do pilot | Pegos (como erro) | FN | SEV | FP erro | FP warning | Próprias (OWN) | Arquivos calados | Exercícios |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| omg-corpus | 0 | 0 | 0 | 0 | 1 | 14 | 8 | 0 | |
-| xpect | 254 | 251 (249) | 3 | 2 | 0 | 6 | 1 | 0 | |
+| omg-corpus | 0 | 0 | 0 | 0 | 0 | 4 | 18 | 0 | |
+| xpect | 254 | 251 (251) | 3 | 0 | 0 | 3 | 1 | 0 | |
 | guide | 32 | 30 (30) | 2 | 0 | 0 | 1 | 2 | 0 | 9/9 |
 | awos | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | |
 
@@ -98,9 +98,9 @@ direção em porta conjugada, `perform` de case, state e calc).
     cargo build --release -p server
     python3 conformance/conformance.py run        # Spec42 em todas as suítes disponíveis
     python3 conformance/conformance.py compare    # target/conformance/report.{json,md}
-    python3 conformance/conformance.py check      # falha se houver divergência nova
+    python3 conformance/conformance.py check      # falha se algo diferir da linha de base
 
-    # depois de uma melhoria: grave a linha de base nova e faça commit dela
+    # depois de revisar uma mudança: grave a linha de base nova e faça commit dela
     python3 conformance/conformance.py baseline
 
     # comparar dois commits
@@ -123,6 +123,9 @@ corpus ou o driver; para regerar precisa de Java 21:
   publica o relatório no resumo do job e como artefato. Em PR, também roda `guard`: a linha de
   base do PR não pode ter divergência que a da base não tenha. Para aceitar uma regressão de
   propósito, o PR precisa do rótulo `conformance-regression-accepted` e de justificativa.
+  O `check` falha também quando um achado some, para que ele não volte sem ninguém ver, e quando
+  uma pasta do `omg-corpus` dá achados diferentes sozinha e junto das outras: um arquivo não pode
+  depender de modelos que só por acaso estão abertos ao lado.
 - **Pilot oracle is reproducible**: em PR que mexe em `conformance/`, toda segunda-feira e sob
   demanda, baixa o pilot (cacheado), regera o oráculo e falha se ele não bater com o versionado.
 

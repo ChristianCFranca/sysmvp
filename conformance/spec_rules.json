@@ -120,6 +120,21 @@
      "review": "`fuelTankPort0` and an anonymous port both redefine `FuelTankAssembly::fuelTankPort` in `tank`."
     }
    ]
+  },
+  {
+   "code": "attribute_value_type_mismatch",
+   "rule_id": "sysml-2.0:9.8.9.1:quantity-dimension-of-bound-attribute",
+   "basis": "SysML 9.8.9.1, p. 625-626: \"The provided ScalarMeasurementReference must have a quantity dimension that is the same as the quantity dimension of the scalar quantity attribute being bound, assigned, defaulted or compared\", and \"A mathematical number [...] has by definition quantity dimension 1\". The model binds a length in inches to an attribute whose type specializes Real, which is a number. Its own comment says that real models would use the library's quantity types.",
+   "fixture": "tests/snapshots/resolution/quantity_scalar_bindings.md",
+   "rewrite": "Type the attribute by the library's quantity: `private import ISQ::LengthValue;` in place of the local `attribute def LengthValue :> Real;`. Clean in SysMVP and in the pilot 0.64.0.",
+   "occurrences": [
+    {
+     "suite": "omg-corpus",
+     "file": "validation/15-Properties-Values-Expressions/15_12-Compound Value Type.sysml",
+     "line": 28,
+     "review": "`attribute :>> hubDiameter = 18.0['in'];`, where `hubDiameter : LengthValue` and the local `LengthValue :> Real`."
+    }
+   ]
   }
  ]
 }
