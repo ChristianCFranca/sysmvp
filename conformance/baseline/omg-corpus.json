@@ -10,15 +10,15 @@
   "OWN": {
    "ambiguous_imported_name": 1,
    "duplicate_root_package": 3,
-   "incompatible_quantity_dimensions": 1,
-   "incompatible_unit_dimension": 3,
    "subsetting_not_ordered": 10
   },
   "SEV": {},
   "SPEC": {
    "attribute_feature_composite": 5,
    "attribute_value_type_mismatch": 1,
-   "control_node_body_not_annotation": 3
+   "control_node_body_not_annotation": 3,
+   "incompatible_quantity_dimensions": 3,
+   "incompatible_unit_dimension": 3
   }
  },
  "divergences": [
@@ -52,34 +52,6 @@
   }
  ],
  "own_findings": [
-  {
-   "code": "incompatible_quantity_dimensions",
-   "file": "examples/Analysis Examples/Dynamics.sysml",
-   "kind": "OWN",
-   "line": 9,
-   "message": "Operator '-' combines incompatible quantity dimensions L^2·M·T^-3 and L·T^-1."
-  },
-  {
-   "code": "incompatible_unit_dimension",
-   "file": "examples/Individuals Examples/AnalysisIndividualExample.sysml",
-   "kind": "OWN",
-   "line": 88,
-   "message": "This value's unit has a dimension the feature's type does not admit."
-  },
-  {
-   "code": "incompatible_unit_dimension",
-   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
-   "kind": "OWN",
-   "line": 852,
-   "message": "This value's unit has a dimension the feature's type does not admit."
-  },
-  {
-   "code": "incompatible_unit_dimension",
-   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
-   "kind": "OWN",
-   "line": 1264,
-   "message": "This value's unit has a dimension the feature's type does not admit."
-  },
   {
    "code": "duplicate_root_package",
    "file": "training/14. Action Definitions/Action Succession Example-2.sysml",
@@ -181,6 +153,20 @@
  ],
  "spec_findings": [
   {
+   "code": "incompatible_quantity_dimensions",
+   "file": "examples/Analysis Examples/Dynamics.sysml",
+   "kind": "SPEC",
+   "line": 9,
+   "message": "Operator '-' combines incompatible quantity dimensions L^2·M·T^-3 and L·T^-1."
+  },
+  {
+   "code": "incompatible_quantity_dimensions",
+   "file": "examples/Analysis Examples/Turbojet Stage Analysis.sysml",
+   "kind": "SPEC",
+   "line": 25,
+   "message": "Operator '+' combines incompatible quantity dimensions L^6 and Θ."
+  },
+  {
    "code": "attribute_feature_composite",
    "file": "examples/Geometry Examples/CarWithShapeAndCSG.sysml",
    "kind": "SPEC",
@@ -202,6 +188,20 @@
    "message": "An attribute cannot own a part, item or occurrence: its features must be referential (declare it `ref`)."
   },
   {
+   "code": "incompatible_quantity_dimensions",
+   "file": "examples/Geometry Examples/VehicleGeometryAndCoordinateFrames.sysml",
+   "kind": "SPEC",
+   "line": 38,
+   "message": "Operator '+' combines a quantity of dimension L with a number that has no unit. Give the number a unit, as in `2000 [kg]` for a mass."
+  },
+  {
+   "code": "incompatible_unit_dimension",
+   "file": "examples/Individuals Examples/AnalysisIndividualExample.sysml",
+   "kind": "SPEC",
+   "line": 88,
+   "message": "This value has quantity dimension L·T^-1, but feature 'fuelEconomy' has quantity dimension L^-2."
+  },
+  {
    "code": "control_node_body_not_annotation",
    "file": "examples/Simple Tests/ControlNodeTest.sysml",
    "kind": "SPEC",
@@ -221,6 +221,20 @@
    "kind": "SPEC",
    "line": 16,
    "message": "A control node's body may contain only comments, documentation and metadata."
+  },
+  {
+   "code": "incompatible_unit_dimension",
+   "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
+   "kind": "SPEC",
+   "line": 852,
+   "message": "This value has quantity dimension L, but feature 'velocity' has quantity dimension L·T^-1."
+  },
+  {
+   "code": "incompatible_unit_dimension",
+   "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
+   "kind": "SPEC",
+   "line": 1264,
+   "message": "This value has quantity dimension L, but feature 'velocity' has quantity dimension L·T^-1."
   },
   {
    "code": "attribute_feature_composite",
@@ -249,13 +263,13 @@
   "FN": 0,
   "FP_ERROR": 0,
   "FP_WARNING": 4,
-  "OWN": 18,
+  "OWN": 14,
   "SEV": 0,
-  "SPEC": 9,
+  "SPEC": 15,
   "caught": 0,
   "caught_as_error": 0,
   "files": 255,
-  "fp_error_files": 6,
+  "fp_error_files": 12,
   "pilot_error_files": 0,
   "pilot_errors": 0,
   "silent_files": 0

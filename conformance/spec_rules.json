@@ -123,8 +123,8 @@
   },
   {
    "code": "attribute_value_type_mismatch",
-   "rule_id": "sysml-2.0:9.8.9.1:quantity-dimension-of-bound-attribute",
-   "basis": "SysML 9.8.9.1, p. 625-626: \"The provided ScalarMeasurementReference must have a quantity dimension that is the same as the quantity dimension of the scalar quantity attribute being bound, assigned, defaulted or compared\", and \"A mathematical number [...] has by definition quantity dimension 1\". The model binds a length in inches to an attribute whose type specializes Real, which is a number. Its own comment says that real models would use the library's quantity types.",
+   "rule_id": "kerml-1.0:7.4.6.1:binding-co-domains-overlap",
+   "basis": "KerML 7.4.6.1, p. 47: \"To be meaningful, the declared co-domains of the related features of a binding connector must at least overlap.\" The attribute specializes Real, \"the type of mathematical (extended) real numbers\" (KerML 9.3.2.2.9, p. 372), and SysML 9.8.9.1, p. 626, says that \"A mathematical number [...] has by definition quantity dimension 1\". 18 inches has the dimension of a length, so no value is both. The sentence of 9.8.9.1 about the measurement reference is not the basis: it speaks of a scalar quantity attribute, and this one is a number. The model's own comment says that real models would use the library's quantity types.",
    "fixture": "tests/snapshots/resolution/quantity_scalar_bindings.md",
    "rewrite": "Type the attribute by the library's quantity: `private import ISQ::LengthValue;` in place of the local `attribute def LengthValue :> Real;`. Clean in SysMVP and in the pilot 0.64.0.",
    "occurrences": [
@@ -133,6 +133,60 @@
      "file": "validation/15-Properties-Values-Expressions/15_12-Compound Value Type.sysml",
      "line": 28,
      "review": "`attribute :>> hubDiameter = 18.0['in'];`, where `hubDiameter : LengthValue` and the local `LengthValue :> Real`."
+    }
+   ]
+  },
+  {
+   "code": "incompatible_unit_dimension",
+   "rule_id": "sysml-2.0:9.8.9.1:quantity-dimension-of-value",
+   "basis": "SysML 9.8.9.1, p. 626: \"The provided ScalarMeasurementReference must have a quantity dimension that is the same as the quantity dimension of the scalar quantity attribute being bound, assigned, defaulted or compared.\"",
+   "fixture": "tests/snapshots/conformance/quantity_dimension_of_value.md",
+   "rewrite": "Write the value in a unit of the attribute's dimension: `velocity = 0 [m/s]`, `fuelEconomy = 35 [mi/gal]`.",
+   "occurrences": [
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Individuals Examples/AnalysisIndividualExample.sysml",
+     "line": 88,
+     "review": "`out :>> fuelEconomy = 35[mph];`: a speed for a DistancePerVolumeValue. Miles per gallon was meant."
+    },
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Vehicle Example/Annex_A_VehicleViews.sysml",
+     "line": 852,
+     "review": "`:>>Vehicle::velocity=0 [m];`: a length for a speed. The later snapshots write `[m/s]`."
+    },
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Vehicle Example/SysML v2 Spec Annex A SimpleVehicleModel.sysml",
+     "line": 1264,
+     "review": "Same model: `velocity=0 [m]`."
+    }
+   ]
+  },
+  {
+   "code": "incompatible_quantity_dimensions",
+   "rule_id": "sysml-2.0:9.8.9.1:quantity-dimension-of-operands",
+   "basis": "SysML 9.8.9.1, p. 628: \"The operands and result of addition (+) and subtraction (-) operations must all have the same quantity dimension, and be of the same top level quantity type.\" Its Note 1 says the same of min, max and the relational operators, and p. 626 says that a mathematical number has by definition quantity dimension 1.",
+   "fixture": "tests/snapshots/conformance/quantity_compared_with_number.md",
+   "rewrite": "Give each operand the quantity it stands for: `(22/2*25.4 + 110) [mm]`, `in V : SpeedValue`, a drag coefficient with its own dimension.",
+   "occurrences": [
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Analysis Examples/Dynamics.sysml",
+     "line": 9,
+     "review": "`whlpwr - Cd * v`, where `Cd : Real`: a speed subtracted from a power."
+    },
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Analysis Examples/Turbojet Stage Analysis.sysml",
+     "line": 25,
+     "review": "`1/(2 * Cp) * V^2 + T_static`, where `V : VolumeValue` and `Cp : DimensionOneValue`: a squared volume added to a temperature. V is the velocity in the formula."
+    },
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Geometry Examples/VehicleGeometryAndCoordinateFrames.sysml",
+     "line": 38,
+     "review": "`22/2*25.4 + 110 [mm]`: only 110 has the unit, so a number is added to a length."
     }
    ]
   }

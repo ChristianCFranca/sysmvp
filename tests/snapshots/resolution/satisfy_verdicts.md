@@ -304,7 +304,7 @@ package EnumeratedValues {
         )
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_quantity_dimensions")
         (source "semantic")
         (range (start 81 73) (end 81 75))

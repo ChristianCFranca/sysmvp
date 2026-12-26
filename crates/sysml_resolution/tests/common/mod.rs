@@ -330,22 +330,43 @@ pub fn seeded_and_unseeded(workspace: &str) -> (String, String) {
 /// The unit rules are rooted in library declarations, so parity for them cannot be shown
 /// against a library that declares none. This mirrors the standard library's shape exactly
 /// where the rules read it: `MeasurementUnit` as the root of unit types, `TensorQuantityValue`
-/// with the `mRef` feature a quantity value redefines, and units declared as attribute usages
-/// carrying a short-name symbol.
+/// with the `mRef` feature a quantity value redefines, unit types that state their quantity
+/// dimension in power factors, and units declared as attribute usages carrying a short-name symbol.
 pub const MEASUREMENT_LIBRARY_SOURCE: &str = concat!(
     "standard library package ScalarValues { datatype Boolean; datatype String; ",
     "datatype Real; datatype Integer :> Real; }\n",
     "standard library package MeasurementReferences { ",
-    "abstract attribute def MeasurementUnit; ",
-    "attribute def MassUnit :> MeasurementUnit; ",
-    "attribute def DurationUnit :> MeasurementUnit; }\n",
+    "private import Quantities::*; ",
+    "abstract attribute def ScalarMeasurementReference { ",
+    "attribute quantityDimension : QuantityDimension; } ",
+    "abstract attribute def MeasurementUnit :> ScalarMeasurementReference; ",
+    "attribute def MassUnit :> MeasurementUnit { ",
+    "private attribute massPF : QuantityPowerFactor { ",
+    ":>> quantity = base.M; :>> exponent = 1; } ",
+    "attribute :>> quantityDimension { :>> quantityPowerFactors = massPF; } } ",
+    "attribute def WeighingUnit :> MeasurementUnit { ",
+    "private attribute massPF : QuantityPowerFactor { ",
+    ":>> quantity = base.M; :>> exponent = 1; } ",
+    "attribute :>> quantityDimension { :>> quantityPowerFactors = massPF; } } ",
+    "attribute def DurationUnit :> MeasurementUnit { ",
+    "private attribute durationPF : QuantityPowerFactor { ",
+    ":>> quantity = base.T; :>> exponent = 1; } ",
+    "attribute :>> quantityDimension { :>> quantityPowerFactors = durationPF; } } }\n",
     "standard library package Quantities { ",
     "abstract attribute def TensorQuantityValue { ",
     "attribute mRef : MeasurementReferences::MeasurementUnit; } ",
+    "attribute def SystemOfQuantities { ",
+    "attribute M : TensorQuantityValue; attribute T : TensorQuantityValue; } ",
+    "attribute base : SystemOfQuantities; ",
+    "attribute def QuantityPowerFactor { ",
+    "attribute quantity : TensorQuantityValue; attribute exponent : ScalarValues::Real; } ",
+    "attribute def QuantityDimension { ",
+    "attribute quantityPowerFactors : QuantityPowerFactor[*] ordered; } ",
     "attribute def MassValue :> TensorQuantityValue { ",
     "attribute :>> mRef : MeasurementReferences::MassUnit; } }\n",
     "standard library package SI { ",
     "attribute <kg> kilogram : MeasurementReferences::MassUnit; ",
+    "attribute <wu> weighingUnit : MeasurementReferences::WeighingUnit; ",
     "attribute <s> second : MeasurementReferences::DurationUnit; }",
 );
 
@@ -354,6 +375,7 @@ pub const MEASUREMENT_WORKSPACE: &str = concat!(
     "package W { private import SI::*; part def zz; ",
     "attribute good : Quantities::MassValue = 1 [kg]; ",
     "attribute wrongDimension : Quantities::MassValue = 1 [s]; ",
+    "attribute otherQuantity : Quantities::MassValue = 1 [wu]; ",
     "attribute unknownUnit : Quantities::MassValue = 1 [zz]; ",
     "attribute mistyped : ScalarValues::Boolean = \"no\"; ",
     "constraint def Counted { 1 + 2 } }",

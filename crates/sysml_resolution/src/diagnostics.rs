@@ -724,9 +724,13 @@ semantic_diagnostic_codes! {
     /// The pinned library declares the named unit with a wrong conversion factor.
     LibraryUnitWrongFactor => "library_unit_wrong_factor",
         "The library declares this unit with a wrong conversion factor.";
-    /// A quantity value is measured in a unit whose dimension its feature's type does not admit.
+    /// SysML 9.8.9.1: a value has the quantity dimension of the feature it is given to.
     IncompatibleUnitDimension => "incompatible_unit_dimension",
-        "This value's unit has a dimension the feature's type does not admit.";
+        "This value's quantity dimension is not the feature's.";
+    /// The unit is declared for another kind of quantity than the feature's, with the same
+    /// dimension (joules for a torque) or one the library does not decide.
+    UnitOfAnotherQuantity => "unit_of_another_quantity",
+        "This unit is declared for another kind of quantity than the feature's type.";
     /// SysML 9.8.9.1 requires matching dimensions for additive and comparison operations.
     IncompatibleQuantityDimensions => "incompatible_quantity_dimensions",
         "This operator combines incompatible quantity dimensions.";

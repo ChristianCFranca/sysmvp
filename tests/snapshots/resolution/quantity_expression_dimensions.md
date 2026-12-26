@@ -43,19 +43,19 @@ package QuantityExpressions {
   (document "memory://snapshot/quantity_expression_dimensions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_quantity_dimensions")
         (source "semantic")
         (range (start 6 21) (end 6 22))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_quantity_dimensions")
         (source "semantic")
         (range (start 17 31) (end 17 33))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_quantity_dimensions")
         (source "semantic")
         (range (start 26 38) (end 26 39))
@@ -70,19 +70,19 @@ package QuantityExpressions {
   (document "memory://snapshot/quantity_expression_dimensions.md"
     (diagnostics
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_quantity_dimensions")
         (source "semantic")
         (range (start 6 21) (end 6 22))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_quantity_dimensions")
         (source "semantic")
         (range (start 17 31) (end 17 33))
       )
       (diagnostic
-        (severity warning)
+        (severity error)
         (code "incompatible_quantity_dimensions")
         (source "semantic")
         (range (start 26 38) (end 26 39))

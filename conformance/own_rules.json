@@ -32,16 +32,16 @@
    "evidence": "omg-corpus runs as one workspace, where three training files reuse the root package name of a sibling ('Action Definition Example', 'Messaging Example', 'State Decomposition-1')."
   },
   {
-   "code": "incompatible_unit_dimension",
-   "basis": "Quantity dimensions (ISO 80000 through the Quantities and Units library, SysML 9.8): the pilot does not check them.",
-   "fixture": "tests/snapshots/resolution/voltage_unit_dimensions.md",
-   "evidence": "All three omg-corpus cases are real: 'velocity = 0 [m]' in Annex A (twice) and 'fuelEconomy = 35[mph]' in AnalysisIndividualExample."
+   "code": "unit_of_another_quantity",
+   "basis": "SysML 9.8.9.1 asks for the same quantity dimension, and here the dimension is the same or the library does not decide it, so the model is not invalid by it. The unit is declared for another kind of quantity (joules for a torque), which is probably a mistake.",
+   "fixture": "tests/snapshots/conformance/quantity_dimension_of_value.md",
+   "evidence": "No instance in omg-corpus or xpect. Checked as not reported: each of the 448 units that SI and USCustomaryUnits declare, given to an attribute of its own quantity type."
   },
   {
    "code": "incompatible_quantity_dimensions",
-   "basis": "Quantity dimensions (ISO 80000 through the Quantities and Units library, SysML 9.8): the pilot does not check them.",
-   "fixture": "tests/snapshots/resolution/quantity_expression_dimensions.md",
-   "evidence": "omg-corpus examples/Analysis Examples/Dynamics.sysml:9 subtracts a speed term from a power."
+   "basis": "A comparison of a quantity with a bare `0`. SysML 9.8.9.1 (p. 628) asks for operands of the same quantity type, but the normative Geometry library writes `xoffset > 0` for a length, so the specification says two things and this case is a warning; see docs/spec-interpretations.md. Every other mismatch is an error and is never exempt.",
+   "fixture": "tests/snapshots/conformance/quantity_compared_with_number.md",
+   "evidence": "No instance in omg-corpus or xpect. In the library: ShapeItems.sysml:461 and 510."
   },
   {
    "code": "flow_direction_incompatible",

@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Validation
+
+An existing model can get new errors here: the first two cases used to be warnings, and the third
+passed without a word. SysML 9.8.9.1 rules them out
+([decision](docs/spec-interpretations.md#quantity-dimensions)).
+
+- A value of another dimension than its attribute, such as `velocity : SpeedValue = 0 [m]`, is an
+  error. The message gives both dimensions. `assign` is checked too.
+- Adding, subtracting or comparing quantities of different dimensions is an error.
+- `vehicle.mass <= 2000` is an error: a number without a unit is not a mass. Write `2000 [kg]`. A
+  comparison with a bare `0` is a warning.
+- A unit of another quantity with the same dimension, such as joules for a torque, keeps a warning,
+  with its own code `unit_of_another_quantity`.
+- **Fixed:** `energy : EnergyValue = 5 [kW] * 3 [h]` was reported, although the product is an energy.
+- A value of dimension 1 for a number, such as `ratio : Real = 5 [rad]`, is a warning, not an error.
+
 ## [0.10.0] - 2026-12-26
 
 The Traceability Map takes the place of the Feature Inspector panel. An existing model can get a new
