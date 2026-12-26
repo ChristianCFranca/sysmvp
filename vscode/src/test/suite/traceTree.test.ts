@@ -22,6 +22,7 @@ function level(graph: Graph, name: string): TraceLevelDocument {
         relation: { kind, keyword: null, source: element(target).source },
         target: target.endsWith("?") ? { status: "unresolved", authored: target.slice(0, -1) } : { status: "resolved", element: element(target) },
         path: null,
+        ownPath: null,
         via: null,
         continues: (graph[target] ?? []).length > 0,
         gaps: [],
@@ -118,6 +119,26 @@ describe("the tree of a trace", () => {
     const next = await tree.refreshed("2", newer.document, newer.read);
     assert.deepEqual(shown(next), ["b open", "  c open", "    d leaf", "  n leaf"]);
     assert.deepEqual(newer.requests, [["b"], ["c"]]);
+  });
+
+  it("keeps what the reader opens while the newer model is read", async () => {
+    const graph = { a: ["satisfy b", "satisfy x"], b: ["derivation c"], x: ["derivation y"] };
+    const { tree } = open(graph);
+    await tree.toggle("why", keyOf(tree, "b"));
+    const newer = open(graph);
+    const refreshed = tree.refreshed("2", newer.document, newer.read);
+    await tree.toggle("why", keyOf(tree, "x"));
+    assert.deepEqual(shown(await refreshed), ["b open", "  c leaf", "x open", "  y leaf"]);
+  });
+
+  it("reads again a row that got no answer", async () => {
+    const { document, read } = open({ a: ["satisfy b"], b: ["derivation c"] });
+    let answers = false;
+    const tree = new TraceTree("1", document, (side, tokens) => (answers ? read(side, tokens) : Promise.reject(new NewerModel())));
+    await tree.toggle("why", keyOf(tree, "b")).catch(() => undefined);
+    answers = true;
+    await tree.settle();
+    assert.deepEqual(shown(tree), ["b open", "  c leaf"]);
   });
 
   it("leaves a row open for the refresh when the server is on a newer model", async () => {

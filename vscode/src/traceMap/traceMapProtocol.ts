@@ -15,6 +15,8 @@ export type TraceMapHostMessage =
   | { type: "levels"; id: number; digest: string; levels: TraceLevelDocument[] | null }
   /** The element shown is no longer declared. */
   | { type: "gone" }
+  /** The element a `trace` asked for is no longer declared. */
+  | { type: "missing"; token: string }
   /** An analysis is in progress: what the map shows is from before the last change. */
   | { type: "waiting"; waiting: boolean }
   | { type: "problem"; text: string };

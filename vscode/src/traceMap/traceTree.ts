@@ -77,6 +77,7 @@ const VERBS: Record<TraceKindName, readonly [string, string]> = {
   subrequirement: ["within", "contains"],
   step: ["within", "contains"],
   usage: ["defined by", "used as"],
+  specialization: ["specializes", "specialized by"],
   dependency: ["depends on", "needed by"],
   connection: ["connected to", "connected to"],
 };
@@ -111,8 +112,17 @@ export class TraceTree {
    * levels are read, so the panel changes in one step. */
   async refreshed(digest: string, focus: TraceFocusDocument, read: LevelReader): Promise<TraceTree> {
     const next = new TraceTree(digest, focus, read);
-    await next.restore(this.opened);
+    let opened: string;
+    // The reader may open more meanwhile.
+    do {
+      opened = this.openedKeys;
+      await next.restore(this.opened);
+    } while (opened !== this.openedKeys);
     return next;
+  }
+
+  private get openedKeys(): string {
+    return JSON.stringify((["why", "how"] as const).map((side) => [[...this.opened[side].rows], [...this.opened[side].groups]]));
   }
 
   /** Opens again what `opened` lists, and reads it. */
@@ -120,7 +130,7 @@ export class TraceTree {
     for (const side of ["why", "how"] as const) {
       this.opened[side] = { rows: new Set(opened[side].rows), groups: new Set(opened[side].groups) };
     }
-    await Promise.all((["why", "how"] as const).map((side) => this.readOpened(side, this.opened[side])));
+    await this.settle();
   }
 
   /** Reads the levels of the open rows, from the focus down. */
@@ -146,7 +156,9 @@ export class TraceTree {
   lines(side: TraceSideName, opened: Opened = this.opened[side]): TreeLine[] {
     const lines: TreeLine[] = [];
     const open = new Map<string, number>();
-    const walk = (level: TraceLevelDocument, parent: string, depth: number, path: readonly string[]) => {
+    const walk = (read: TraceLevelDocument, parent: string, depth: number, path: readonly string[], inContext = false) => {
+      // `car.engine` is one engine, and not the ones that specialize it elsewhere.
+      const level = inContext ? { ...read, rows: read.rows.filter((row) => row.relation.kind !== "specialization") } : read;
       const seen = new Map<string, number>();
       const totals = new Map<TraceKindName, number>();
       for (const row of level.rows) totals.set(row.relation.kind, (totals.get(row.relation.kind) ?? 0) + 1);
@@ -170,7 +182,7 @@ export class TraceTree {
           const state: RowState = loop ? "loop" : !row.continues ? "leaf" : !isOpen ? "closed" : below ? "open" : "loading";
           if (state === "open") open.set(token as string, open.get(token as string) ?? lines.length);
           lines.push({ type: "row", key, depth, row, state, openElsewhere: null });
-          if (state === "open") walk(below as TraceLevelDocument, key, depth + 1, [...path, token as string]);
+          if (state === "open") walk(below as TraceLevelDocument, key, depth + 1, [...path, token as string], row.path !== null);
         }
         const last = !level.rows.slice(index + 1).some((other) => other.relation.kind === kind);
         if (cut && last) lines.push({ type: "more", key: group, depth, count: total - GROUP_SHOWN, kind });
@@ -184,6 +196,11 @@ export class TraceTree {
       if (at !== undefined) line.openElsewhere = at < index ? "above" : "below";
     });
     return lines;
+  }
+
+  /** Reads again what is open and was not answered, as after an answer for another model. */
+  async settle(): Promise<void> {
+    await Promise.all((["why", "how"] as const).map((side) => this.readOpened(side, this.opened[side])));
   }
 
   /** Opens a row with everything under it closed, or closes it. Resolves once it is read. */
@@ -208,8 +225,8 @@ export class TraceTree {
     this.opened[side].groups.add(key);
   }
 
-  get hasOpenRows(): boolean {
-    return (["why", "how"] as const).some((side) => this.opened[side].rows.size > 0 || this.opened[side].groups.size > 0);
+  hasOpenRows(side: TraceSideName): boolean {
+    return this.opened[side].rows.size > 0 || this.opened[side].groups.size > 0;
   }
 
   collapse(): void {

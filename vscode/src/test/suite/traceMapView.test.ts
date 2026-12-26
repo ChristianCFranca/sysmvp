@@ -136,6 +136,20 @@ describe("TraceMapView", () => {
     assert.strictEqual(vscode.window.activeTextEditor?.selection.active.line, 3);
   });
 
+  it("goes back to the cursor's element when the cursor returns to it", async () => {
+    panel = await openPanel();
+    await panel.send({ type: "trace", token: "third" });
+    await panel.moveTo(1);
+    assert.deepStrictEqual(panel.shown(), ["cursor first", "panel third", "cursor first"]);
+  });
+
+  it("names the element asked for that is no longer declared", async () => {
+    panel = await openPanel((params) => (params.at.by === "element" ? { modelDigest: "1", focus: null } : (panel?.byLine ?? (() => ({ modelDigest: "1", focus: null })))(params)));
+    await panel.moveTo(2);
+    await panel.send({ type: "trace", token: "third" });
+    assert.deepStrictEqual(panel.messages[panel.messages.length - 1], { type: "missing", token: "third" });
+  });
+
   it("does not follow the cursor while pinned", async () => {
     panel = await openPanel();
     await panel.send({ type: "pin", pinned: true });

@@ -240,8 +240,12 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
     if (isPendingAnalysisError(error)) return this.setWaiting(true);
     this.setWaiting(false);
     if (isClientNotRunningError(error)) return;
+    const text = error instanceof Error ? error.message : String(error);
+    if (text.includes("is not admitted")) {
+      return this.post({ type: "problem", text: "This file is not in the model. Save it in the project folder to trace it." });
+    }
     logError("Traceability Map request failed", error);
-    this.post({ type: "problem", text: error instanceof Error ? error.message : String(error) });
+    this.post({ type: "problem", text });
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -257,8 +261,10 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
       const result = await this.ask(anchor, { by: "element", token });
       if (!result) return;
       this.wanted = undefined;
-      if (!result.focus) return this.post({ type: "problem", text: "This element is no longer in the model." });
+      if (!result.focus) return this.post({ type: "missing", token });
       this.followed.model = model;
+      // The map left the cursor's element: the cursor back at the same place is a move.
+      this.lastCursor = "";
       this.show(anchor, result, "panel");
       const { element, relation } = result.focus;
       await this.open(relation?.source ?? element.source, element.name !== null);

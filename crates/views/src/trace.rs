@@ -103,6 +103,7 @@ fn focus_document(model: &PublishedModel, focus: &TraceFocus) -> Option<TraceFoc
                     relation: relation_label(model, &lateral.relation),
                     target: target(model, &lateral.target)?,
                     path: lateral.path.as_deref().map(str::to_owned),
+                    own_path: lateral.own_path.as_deref().map(str::to_owned),
                     via: lateral.via.and_then(|via| name(model, via)),
                     role: match lateral.role {
                         TraceLateralRole::Supplier => TraceRole::Supplier,
@@ -142,6 +143,7 @@ fn row(model: &PublishedModel, neighbour: &TraceNeighbour) -> Option<TraceRow> {
         relation: relation_label(model, &neighbour.relation),
         target: target(model, &neighbour.target)?,
         path: neighbour.path.as_deref().map(str::to_owned),
+        own_path: neighbour.own_path.as_deref().map(str::to_owned),
         via: neighbour.via.and_then(|via| name(model, via)),
         continues: neighbour.continues,
         gaps: neighbour.gaps.iter().copied().map(gap).collect(),
@@ -173,6 +175,7 @@ fn relation_label(model: &PublishedModel, relation: &TraceRelation) -> TraceRela
             TraceKind::Subrequirement => TraceKindName::Subrequirement,
             TraceKind::Step => TraceKindName::Step,
             TraceKind::Usage => TraceKindName::Usage,
+            TraceKind::Specialization => TraceKindName::Specialization,
             TraceKind::Dependency => TraceKindName::Dependency,
             TraceKind::Connection => TraceKindName::Connection,
         },

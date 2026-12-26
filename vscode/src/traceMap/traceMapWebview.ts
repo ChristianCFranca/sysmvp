@@ -39,6 +39,9 @@ type Entry = { token: string; opened: Record<TraceSideName, Opened>; selected: s
 
 const HISTORY_LIMIT = 50;
 const SLOW_MS = 300;
+const GONE = "This element is no longer in the model.";
+/** Rows deeper than this are not indented further: a narrow panel would have no room for the text. */
+const INDENTED_LEVELS = 9;
 const vscode = acquireVsCodeApi();
 const post = (message: TraceMapWebviewMessage) => vscode.postMessage(message);
 const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -69,6 +72,10 @@ let at = -1;
 let returning: number | undefined;
 /** Grows with every new trace: what was asked for an older one is dropped. */
 let generation = 0;
+/** Whether the element shown is being read in a newer model. */
+let refreshing = false;
+/** What a model change interrupted, to do again in the new one. */
+let interrupted: (() => void) | undefined;
 
 // ------------------------------------------------------------------------------------------------
 // Reading levels
@@ -98,21 +105,26 @@ function answer({ id, digest, levels }: Extract<TraceMapHostMessage, { type: "le
 }
 
 /** Runs a reader's request on the tree and draws its result, unless another trace took over. The
- * page says it is busy only when the wait is noticeable. */
-async function during(work: (current: TraceTree) => Promise<void>): Promise<void> {
+ * page says it is busy only when the wait is noticeable. `again` is for a request that a newer
+ * model leaves without an answer: it runs once the map shows that model. */
+async function during(work: (current: TraceTree) => Promise<void>, again?: () => void): Promise<void> {
   const current = tree;
   if (!current) return;
-  const mine = generation;
   const busy = setTimeout(() => {
-    if (mine === generation) document.body.classList.add("tm-busy");
+    if (current === tree) document.body.classList.add("tm-busy");
   }, SLOW_MS);
   try {
     await work(current);
   } catch (error) {
-    if (!(error instanceof NewerModel) && mine === generation) say(error instanceof Error ? error.message : String(error));
+    if (error instanceof NewerModel) {
+      // The newer model may be on screen already, and then nothing else would resume it.
+      if (again && current !== tree && current.token === tree?.token) again();
+      else interrupted = again ?? interrupted;
+    }
+    else if (current === tree) say(error instanceof Error ? error.message : String(error));
   } finally {
     clearTimeout(busy);
-    if (mine === generation) {
+    if (current === tree) {
       document.body.classList.remove("tm-busy");
       draw();
     }
@@ -125,24 +137,47 @@ async function during(work: (current: TraceTree) => Promise<void>): Promise<void
 
 async function show({ digest, focus, cause }: Extract<TraceMapHostMessage, { type: "focus" }>): Promise<void> {
   const token = focus.element.token;
+  // The answer to an older Back or Forward, or the cursor moved before the answer to one.
+  if (returning !== undefined && history[returning]?.token !== token) {
+    if (cause === "panel") return;
+    returning = undefined;
+  } else if (cause === "cursor") returning = undefined;
   const same = tree?.token === token;
   if (same && tree?.digest === digest && !gone && returning === undefined) {
+    // The model on screen is the current one again, as after an undo.
+    if (refreshing) generation += 1;
+    refreshing = false;
+    say("");
     if (cause === "panel") map.scrollTop = 0;
-    return;
+    void during((current) => current.settle());
+    return resume();
   }
   const mine = ++generation;
   document.body.classList.remove("tm-busy");
   if (same && tree && returning === undefined) {
     // The model changed under the map: what is on screen stays until the new state is read.
-    const next = await tree.refreshed(digest, focus, reader(digest)).catch(() => undefined);
+    refreshing = true;
+    let next: TraceTree;
+    try {
+      next = await tree.refreshed(digest, focus, reader(digest));
+    } catch (error) {
+      if (mine !== generation) return;
+      refreshing = false;
+      // It changed again. The rows the reader opened are still those of the tree on screen.
+      if (error instanceof NewerModel) return post({ type: "refresh" });
+      next = new TraceTree(digest, focus, reader(digest));
+    }
     if (mine !== generation) return;
-    tree = next ?? new TraceTree(digest, focus, reader(digest));
+    refreshing = false;
+    tree = next;
     gone = false;
     stopped = new Set();
     say("");
-    if (found) await filter();
-    return draw();
+    draw();
+    return resume();
   }
+  refreshing = false;
+  interrupted = undefined;
   remember();
   const entry = returning === undefined ? undefined : history[returning];
   const next = new TraceTree(digest, focus, reader(digest));
@@ -166,6 +201,14 @@ async function show({ digest, focus, cause }: Extract<TraceMapHostMessage, { typ
   map.scrollTop = entry?.scroll ?? 0;
 }
 
+/** Goes on with what the model change interrupted, and filters the new state as the old one. */
+function resume(): void {
+  const again = interrupted;
+  interrupted = undefined;
+  if (search.value.trim()) void filter();
+  again?.();
+}
+
 /** Keeps how the current trace looks, for the way back to it. */
 function remember(): void {
   const entry = history[at];
@@ -177,10 +220,27 @@ function remember(): void {
 }
 
 function go(step: number): void {
-  const entry = history[at + step];
-  if (!entry) return;
-  returning = at + step;
-  post({ type: "trace", token: entry.token });
+  const next = (returning ?? at) + step;
+  if (!history[next]) return;
+  returning = next;
+  post({ type: "trace", token: history[next].token });
+}
+
+/** The element asked for is gone: the way back goes on past it. */
+function skip(token: string): void {
+  const missing = returning;
+  if (missing === undefined || history[missing]?.token !== token) return say(missing === undefined ? GONE : "");
+  const step = missing < at ? -1 : 1;
+  history.splice(missing, 1);
+  if (step < 0) at -= 1;
+  returning = step < 0 ? missing : missing - 1;
+  const more = history[returning + step] !== undefined && returning + step !== at;
+  if (more) go(step);
+  else {
+    returning = undefined;
+    say("The elements traced before are no longer in the model.");
+    draw();
+  }
 }
 
 function traceFrom(token: string): void {
@@ -248,6 +308,7 @@ const COLOURS: Record<TraceKindName, string> = {
   subrequirement: "structure",
   step: "structure",
   usage: "structure",
+  specialization: "structure",
   dependency: "dependency",
   connection: "dependency",
 };
@@ -286,17 +347,18 @@ interface RowParts {
   relation: TraceRelationLabel;
   target: TraceRow["target"];
   path: string | null;
+  ownPath: string | null;
   via: string | null;
   /** Name the owner too: another row beside it has the same name. */
   owner: boolean;
 }
 
 /** One neighbour. Its click shows the declaration, its double click traces from it. */
-function rowNode({ key, level, verb, relation, target, path, via, owner }: RowParts, state: string, notes: HTMLElement[]): HTMLElement {
+function rowNode({ key, level, verb, relation, target, path, ownPath, via, owner }: RowParts, state: string, notes: HTMLElement[]): HTMLElement {
   const element = target.status === "resolved" ? target.element : null;
   const row = make("div", "tm-row");
   row.dataset.key = key;
-  row.style.setProperty("--tm-level", String(level));
+  row.style.setProperty("--tm-level", String(Math.min(level, INDENTED_LEVELS)));
   row.setAttribute("role", "treeitem");
   row.setAttribute("aria-level", String(level));
   row.setAttribute("aria-selected", String(selected === key));
@@ -312,14 +374,21 @@ function rowNode({ key, level, verb, relation, target, path, via, owner }: RowPa
   button.title = "Show the relationship in the code";
   button.style.color = `var(--tm-${COLOURS[relation.kind]})`;
   button.dataset.act = "relation";
+  if (level > INDENTED_LEVELS) {
+    const depth = make("span", "tm-depth", String(level - 1));
+    depth.title = `${level - 1} steps from the element above`;
+    line.append(depth);
+  }
   line.append(button);
   if (element) {
     if (element.shortName) line.append(marked(make("span", "tm-id"), element.shortName));
     const name = path ?? nameOf(element);
     if (name) line.append(marked(make("span", "tm-name"), name));
     const facts: string[] = [];
-    if (element.kind !== "requirement") facts.push(element.kind);
+    // "unnamed action" says the kind already.
+    if (element.kind !== "requirement" && !name.endsWith(` ${element.kind}`)) facts.push(element.kind);
     if (owner && !path && element.owners.length) facts.push(`in ${element.owners[element.owners.length - 1]}`);
+    if (ownPath) facts.push(`as ${ownPath}`);
     if (via) facts.push(`via ${via}`);
     if (facts.length) line.append(make("span", "tm-kind", facts.join(" · ")));
     body.title = [...element.owners, element.name ?? element.shortName ?? nameOf(element)].join("::") + (element.doc ? `\n\n${element.doc}` : "");
@@ -370,7 +439,7 @@ function lineNodes(side: TraceSideName, lines: TreeLine[]): HTMLElement[] {
     if (line.type !== "row") {
       const level = line.depth + 2;
       const more = make(line.type === "more" ? "button" : "div", line.type === "more" ? "tm-more" : "tm-more tm-static");
-      more.style.setProperty("--tm-level", String(level));
+      more.style.setProperty("--tm-level", String(Math.min(level, INDENTED_LEVELS)));
       more.textContent = line.type === "more"
         ? `Show ${line.count} more ${verbOf(line.kind, side)}`
         : `${line.count} more are not shown`;
@@ -398,6 +467,7 @@ function lineNodes(side: TraceSideName, lines: TreeLine[]): HTMLElement[] {
         relation: row.relation,
         target: row.target,
         path: row.path,
+        ownPath: row.ownPath,
         via: row.via,
         owner: row.target.status === "resolved" && (shared.get(parentOf(line.key))?.has(nameOf(row.target.element)) ?? false),
       },
@@ -413,10 +483,10 @@ function matches(texts: Array<string | null>): boolean {
   return texts.some((text) => text?.toLowerCase().includes(found?.query ?? ""));
 }
 
-function rowTexts({ target, relation, path }: Pick<TraceRow, "target" | "relation" | "path">, verb: string): Array<string | null> {
+function rowTexts({ target, relation, path, ownPath }: Pick<TraceRow, "target" | "relation" | "path" | "ownPath">, verb: string): Array<string | null> {
   const element = target.status === "resolved" ? target.element : null;
   const authored = target.status === "unresolved" ? target.authored : null;
-  return [verb, keywordOf(relation), path, authored, element?.shortName ?? null, element && nameOf(element), element?.kind ?? null, element?.doc ?? null];
+  return [verb, keywordOf(relation), path, ownPath, authored, element?.shortName ?? null, element && nameOf(element), element?.kind ?? null, element?.doc ?? null];
 }
 
 function sectionNodes({ name, title, hint: subtitle }: (typeof SECTIONS)[number], current: TraceTree): HTMLElement[] {
@@ -438,6 +508,7 @@ function sectionNodes({ name, title, hint: subtitle }: (typeof SECTIONS)[number]
           relation: row.relation,
           target: row.target,
           path: row.path,
+          ownPath: row.ownPath,
           via: row.via,
           owner: row.target.status === "resolved" && shared.has(nameOf(row.target.element)),
         },
@@ -525,7 +596,7 @@ function draw(): void {
     nodes.push(make("p", "tm-empty", "Place the cursor on an element of the model to see why it exists and what realizes it."));
   } else {
     nodes.push(centreNode(tree));
-    if (gone) nodes.push(make("p", "tm-empty", "This element is no longer in the model."));
+    if (gone) nodes.push(make("p", "tm-empty", GONE));
     else if (tree.focus.element.isPackage) nodes.push(make("p", "tm-empty", "A package has no trace of its own. Place the cursor on an element."));
     else {
       const list = make("div", "tm-tree");
@@ -541,7 +612,8 @@ function draw(): void {
   const items = treeItems();
   const active = items.find((item) => item.dataset.key === focused) ?? items.find((item) => item.dataset.key === selected) ?? items[0];
   if (active) active.tabIndex = 0;
-  if (hadFocus && focused) Array.from(map.querySelectorAll<HTMLElement>("[data-key]")).find((item) => item.dataset.key === focused)?.focus({ preventScroll: true });
+  // The keyboard stays in the tree, on the same row or on the one that stands for it now.
+  if (hadFocus) (Array.from(map.querySelectorAll<HTMLElement>("[data-key]")).find((item) => item.dataset.key === focused) ?? active)?.focus({ preventScroll: true });
 }
 
 function treeItems(): HTMLElement[] {
@@ -614,13 +686,14 @@ function expandAll(): void {
     if (current !== tree) return;
     sides.forEach((side, index) => (current.opened[side] = all[index].opened));
     stopped = new Set(sides.filter((_, index) => !all[index].complete));
-  });
+  }, expandAll);
 }
 
 /** Closes the rows; when they are all closed, the sections. */
 function collapseAll(): void {
-  if (tree?.hasOpenRows) tree.collapse();
-  else {
+  const open = (["why", "how"] as const).some((side) => !closed.has(side) && tree?.hasOpenRows(side));
+  tree?.collapse();
+  if (!open) {
     SECTIONS.forEach(({ name }) => closed.add(name));
     keepClosed();
   }
@@ -761,6 +834,13 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
+// The panel takes the keyboard (its command, `F6`, `Tab` from the workbench): the tree has it.
+window.addEventListener("focus", () =>
+  setTimeout(() => {
+    if (document.activeElement === document.body) treeItems().find((item) => item.tabIndex === 0)?.focus({ preventScroll: true });
+  }),
+);
+
 window.addEventListener("message", (event: MessageEvent<TraceMapHostMessage>) => {
   const message = event.data;
   switch (message.type) {
@@ -768,6 +848,8 @@ window.addEventListener("message", (event: MessageEvent<TraceMapHostMessage>) =>
       return void show(message);
     case "levels":
       return answer(message);
+    case "missing":
+      return skip(message.token);
     case "gone":
       generation += 1;
       gone = true;

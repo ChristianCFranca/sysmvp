@@ -12,6 +12,11 @@ export type TraceRow = { relation: TraceRelationLabel, target: TraceTargetLabel,
  */
 path: string | null,
 /**
+ * The feature chain the author reached the element itself through: the relationship holds in
+ * that context only.
+ */
+ownPath: string | null,
+/**
  * The definition or general element that states the relationship, when it is inherited.
  */
 via: string | null,

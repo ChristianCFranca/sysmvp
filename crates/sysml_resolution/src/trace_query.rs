@@ -43,6 +43,8 @@ pub enum TraceKind {
     Step,
     /// A usage of a definition.
     Usage,
+    /// A usage that subsets or redefines another one.
+    Specialization,
     /// A dependency without a meaning of its own (SysML 7.3.1).
     Dependency,
     /// A connection the author marked with a keyword (`#conflict connection`).
@@ -67,6 +69,7 @@ impl TraceKind {
             Self::Subrequirement => "subrequirement",
             Self::Step => "step",
             Self::Usage => "usage",
+            Self::Specialization => "specialization",
             Self::Dependency => "dependency",
             Self::Connection => "connection",
         }
@@ -135,6 +138,9 @@ pub struct TraceNeighbour {
     /// The feature chain the author reached the target through (`brakes.caliper`), when the end is
     /// a chain. It says in which context the relationship holds.
     pub path: Option<Box<str>>,
+    /// The feature chain the author reached the element itself through: `satisfy r by car.engine`
+    /// says something of `engine` in `car` only.
+    pub own_path: Option<Box<str>>,
     /// The definition or general element that states the relationship, when it is inherited.
     pub via: Option<SymbolId>,
     /// Whether the target has neighbours of its own on the same side.
@@ -149,6 +155,8 @@ pub struct TraceLateral {
     pub relation: TraceRelation,
     pub target: TraceTarget,
     pub path: Option<Box<str>>,
+    /// See [`TraceNeighbour::own_path`].
+    pub own_path: Option<Box<str>>,
     pub via: Option<SymbolId>,
     pub role: TraceLateralRole,
 }

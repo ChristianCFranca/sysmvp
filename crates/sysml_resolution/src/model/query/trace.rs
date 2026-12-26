@@ -10,16 +10,17 @@ use std::collections::{BTreeMap, BTreeSet, VecDeque};
 use source_identity::SourceRole;
 use sysml_contract::ElementKind;
 
-use super::connector_kind;
 use super::ends::ConnectorEndSource;
+use super::{connector_kind, leaf_ranges_containing};
 use crate::connection_query::ConnectorKind;
-use crate::lower::facts::MetadataAnnotationForm;
+use crate::lower::facts::{MetadataAnnotationForm, TransitionFeatureRole};
 use crate::model::element_kind::element_kind;
 use crate::model::resolver::SemanticModel;
 use crate::model::span::document_range;
 use crate::model::{
-    AuthoredReferenceId, DeclarationId, DeclarationKind, DocumentIdx, ReferenceKind,
+    AuthoredReferenceId, DeclarationId, DeclarationKind, DocumentIdx, ReferenceKind, SymbolPathId,
 };
+use crate::resolve::results::ResolutionStatus;
 use crate::trace_query::{
     TraceElement, TraceFocus, TraceGap, TraceKind, TraceLateral, TraceLateralRole, TraceLevel,
     TraceNeighbour, TraceRelation, TraceSide, TraceTarget,
@@ -98,15 +99,39 @@ pub(crate) struct TraceIndex {
     by_identity: BTreeMap<DeclarationId, usize>,
     /// The usages the author typed by a definition.
     usages: BTreeMap<DeclarationId, Vec<DeclarationId>>,
+    /// The usages that subset or redefine a usage.
+    specializations: BTreeMap<DeclarationId, Vec<DeclarationId>>,
     subclassifiers: BTreeMap<DeclarationId, Vec<DeclarationId>>,
 }
+
+/// The kinds of the How neighbours of some elements, kept while one level is answered.
+type StatedKinds = BTreeMap<DeclarationId, BTreeSet<TraceKind>>;
 
 /// One step from an element: a statement or a typing, and the end it leads to.
 struct Link {
     kind: TraceKind,
     statement: Option<usize>,
     end: End,
+    own_path: Option<Box<str>>,
     via: Option<DeclarationId>,
+}
+
+/// A name as the source writes it: in quotes unless it is a basic name (KerML 8.2.2.3).
+fn spelled_name(name: &str) -> std::borrow::Cow<'_, str> {
+    let is_basic = name.starts_with(|first: char| first.is_ascii_alphabetic() || first == '_')
+        && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_');
+    if is_basic {
+        name.into()
+    } else {
+        format!("'{}'", name.replace('\\', "\\\\").replace('\'', "\\'")).into()
+    }
+}
+
+/// The feature chain through which `ends` reach `id`, unless one of them names it directly.
+fn context_of(ends: &[End], id: DeclarationId) -> Option<&str> {
+    let mut own = ends.iter().filter(|end| end.target == Ok(id));
+    let path = own.next()?.path.as_ref()?;
+    own.all(|end| end.path.is_some()).then_some(path)
 }
 
 /// The declarations and conformance roles of the `RequirementDerivation` library.
@@ -137,13 +162,21 @@ fn is_state(kind: ElementKind) -> bool {
     kind.conforms_to(ElementKind::StateUsage) || kind.conforms_to(ElementKind::StateDefinition)
 }
 
+fn is_definition(kind: ElementKind) -> bool {
+    kind.conforms_to(ElementKind::Definition)
+}
+
 fn is_namespace(kind: ElementKind) -> bool {
     kind == ElementKind::Namespace || kind.conforms_to(ElementKind::Package)
 }
 
-/// The keywords each declaration is marked with: as authored, and the metadata definition each
-/// one settles to.
-type Keywords = BTreeMap<DeclarationId, Vec<(Box<str>, Option<DeclarationId>)>>;
+/// The metadata definitions each declaration is annotated with, and the name of each annotation the
+/// author wrote as a `#keyword`.
+type Keywords = BTreeMap<DeclarationId, Vec<(Option<Box<str>>, Option<DeclarationId>)>>;
+
+fn first_keyword(marks: &[(Option<Box<str>>, Option<DeclarationId>)]) -> Option<Box<str>> {
+    marks.iter().find_map(|(name, _)| name.clone())
+}
 
 impl<D> SemanticModel<D> {
     // ------------------------------------------------------------------------------------------
@@ -178,6 +211,10 @@ impl<D> SemanticModel<D> {
         for (position, statement) in index.statements.iter().enumerate() {
             if let Some(identity) = statement.identity {
                 index.by_identity.entry(identity).or_insert(position);
+                // A definition says what its usages may relate; none of them is related by it.
+                if self.trace_kind(identity).is_some_and(is_definition) {
+                    continue;
+                }
             }
             for (ends, map) in [
                 (&statement.lower, &mut index.by_lower),
@@ -216,6 +253,54 @@ impl<D> SemanticModel<D> {
             .is_some_and(|facts| facts.positional_end.is_some() || facts.modifiers.end)
     }
 
+    /// The declaration kind a reader means: `:>> brake;` redefines a feature without saying again
+    /// what it is.
+    fn traced_declaration_kind(&self, id: DeclarationId) -> Option<DeclarationKind> {
+        let mut current = id;
+        for _ in 0..8 {
+            match self.short_redefinition(current) {
+                Some(redefined) => current = redefined,
+                None => break,
+            }
+        }
+        self.kind_of(current)
+    }
+
+    fn trace_kind(&self, id: DeclarationId) -> Option<ElementKind> {
+        self.traced_declaration_kind(id).map(element_kind)
+    }
+
+    /// The feature that a redefinition without a kind of its own (`:>> brake;`) redefines.
+    fn short_redefinition(&self, id: DeclarationId) -> Option<DeclarationId> {
+        matches!(
+            self.kind_of(id)?,
+            DeclarationKind::DefaultReferenceUsage | DeclarationKind::ReferenceUsage
+        )
+        .then(|| self.settled_targets(id, &[ReferenceKind::Redefinition]))?
+        .into_iter()
+        .find(|redefined| *redefined != id)
+    }
+
+    /// A usage the author gave neither a name nor anything to know it by: the body of an `if`, or
+    /// `do action { ... }`. What it contains belongs to the element around it.
+    fn is_anonymous(&self, id: DeclarationId) -> bool {
+        self.storage
+            .declaration(id)
+            .is_none_or(|declaration| declaration.name.resolved().is_none())
+            && self.trace_reference(id).is_none()
+            && self
+                .settled_targets(
+                    id,
+                    &[
+                        ReferenceKind::Redefinition,
+                        ReferenceKind::Subsetting,
+                        ReferenceKind::References,
+                        ReferenceKind::FeatureTyping,
+                    ],
+                )
+                .is_empty()
+    }
+
     fn source_order(&self, left: &SourceLocation, right: &SourceLocation) -> Ordering {
         self.document_order(left.document, right.document)
             .then_with(|| left.range.cmp(&right.range))
@@ -241,20 +326,20 @@ impl<D> SemanticModel<D> {
             == Conformance::Conforms
     }
 
-    /// The `#keyword` annotations of each declaration, with the definition each one names.
+    /// The metadata of each declaration, with the definition each annotation names.
     fn trace_keywords(&self) -> Keywords {
         let mut keywords = BTreeMap::<_, Vec<_>>::new();
         for record in self.storage.metadata_annotations.iter() {
-            if record.form != MetadataAnnotationForm::PrefixKeyword
-                || !self.is_traced(record.annotation)
-            {
+            if !self.is_traced(record.annotation) {
                 continue;
             }
             for (reference, authored) in
                 self.authored_references(record.annotation, &[ReferenceKind::MetadataAnnotation])
             {
-                let path = self.authored_path(authored.path);
-                let name = path.rsplit("::").next().unwrap_or(&path).into();
+                let name = (record.form == MetadataAnnotationForm::PrefixKeyword)
+                    .then(|| self.path_segments(authored.path).last().copied())
+                    .flatten()
+                    .map(Into::into);
                 keywords
                     .entry(record.annotated_element)
                     .or_default()
@@ -265,10 +350,10 @@ impl<D> SemanticModel<D> {
     }
 
     fn index_typing(&self, id: DeclarationId, index: &mut TraceIndex) {
-        let Some(kind) = self.kind_of(id).map(element_kind) else {
+        let Some(kind) = self.trace_kind(id) else {
             return;
         };
-        if kind.conforms_to(ElementKind::Definition) {
+        if is_definition(kind) {
             for general in self.settled_targets(id, &[ReferenceKind::Subclassification]) {
                 index.subclassifiers.entry(general).or_default().push(id);
             }
@@ -294,11 +379,29 @@ impl<D> SemanticModel<D> {
                 index.usages.entry(definition).or_default().push(id);
             }
         }
+        for general in self.settled_targets(
+            id,
+            &[ReferenceKind::Subsetting, ReferenceKind::Redefinition],
+        ) {
+            if general != id && self.is_traced(general) {
+                index.specializations.entry(general).or_default().push(id);
+            }
+        }
     }
 
     // ------------------------------------------------------------------------------------------
     // Statements
     // ------------------------------------------------------------------------------------------
+
+    fn path_segments(&self, path: SymbolPathId) -> Vec<&str> {
+        let Some((segments, _)) = self.storage.paths.get(path) else {
+            return Vec::new();
+        };
+        segments
+            .iter()
+            .map(|segment| self.storage.symbol(*segment).unwrap_or_default())
+            .collect()
+    }
 
     /// What an authored reference leads to: the element, or its spelling when it did not settle.
     fn trace_end(&self, reference: AuthoredReferenceId) -> End {
@@ -309,17 +412,21 @@ impl<D> SemanticModel<D> {
             };
         };
         // `a::b.c` as authored: a `.` ends each chaining feature, and `::` qualifies within one.
+        // `chain` leaves out the qualifiers, which say where a feature is and not in what context.
+        let ends_hop = |index: usize| {
+            u32::try_from(index).is_ok_and(|index| authored.chaining_feature_ends.contains(&index))
+        };
         let mut spelled = String::new();
-        for (index, segment) in self.authored_path(authored.path).split("::").enumerate() {
-            let hop = index > 0
-                && u32::try_from(index - 1)
-                    .is_ok_and(|last| authored.chaining_feature_ends.contains(&last));
-            spelled += match index {
-                0 => "",
-                _ if hop => ".",
-                _ => "::",
-            };
-            spelled += segment;
+        let mut chain = Vec::new();
+        for (index, segment) in self.path_segments(authored.path).into_iter().enumerate() {
+            let segment = spelled_name(segment);
+            if index > 0 {
+                spelled += if ends_hop(index - 1) { "." } else { "::" };
+            }
+            spelled += &segment;
+            if ends_hop(index) {
+                chain.push(segment);
+            }
         }
         let dotted = authored.chaining_feature_ends.len() > 1;
         // A chain whose interior hop failed has no settled end either.
@@ -329,14 +436,13 @@ impl<D> SemanticModel<D> {
                 .member_access_paths
                 .get(&reference)
                 .is_none_or(|hops| {
-                    hops.iter().all(|hop| {
-                        matches!(hop, crate::resolve::results::ResolutionStatus::Resolved(_))
-                    })
+                    hops.iter()
+                        .all(|hop| matches!(hop, ResolutionStatus::Resolved(_)))
                 });
         match self.settled_target(reference).filter(|_| whole) {
             Some(target) => End {
                 target: Ok(self.trace_subject(target)),
-                path: dotted.then(|| spelled.into()),
+                path: dotted.then(|| chain.join(".").into()),
             },
             None => End {
                 target: Err(spelled.into()),
@@ -350,9 +456,13 @@ impl<D> SemanticModel<D> {
     fn trace_subject(&self, id: DeclarationId) -> DeclarationId {
         let mut current = id;
         for _ in 0..8 {
-            let next = self
-                .trace_reference(current)
-                .and_then(|reference| self.settled_target(reference));
+            let next = match self.trace_reference(current) {
+                Some(reference) => self.settled_target(reference),
+                // `:>> brake;` of a `perform brake;` still stands for `brake`.
+                None => self
+                    .short_redefinition(current)
+                    .filter(|redefined| self.trace_reference(*redefined).is_some()),
+            };
             match next {
                 Some(next) if next != current => current = next,
                 _ => break,
@@ -365,7 +475,21 @@ impl<D> SemanticModel<D> {
     /// declare one itself.
     fn trace_reference(&self, id: DeclarationId) -> Option<AuthoredReferenceId> {
         use DeclarationKind as K;
+        let facts = self.storage.declaration_facts(id);
+        let mut source = id;
         let kinds: &[ReferenceKind] = match self.kind_of(id)? {
+            K::UseCaseUsage if facts.is_some_and(|facts| facts.is_included_use_case) => {
+                &[ReferenceKind::References]
+            }
+            // The transition holds the reference of `do a`.
+            K::ActionUsage
+                if facts.is_some_and(|facts| {
+                    facts.transition_feature_role == Some(TransitionFeatureRole::Effect)
+                }) =>
+            {
+                source = self.storage.declaration(id)?.owner?;
+                &[ReferenceKind::TransitionEffect]
+            }
             K::PerformActionUsage | K::ExhibitStateUsage | K::Frame => &[
                 ReferenceKind::References,
                 ReferenceKind::EntryActionBinding,
@@ -379,25 +503,46 @@ impl<D> SemanticModel<D> {
             K::Satisfy => &[ReferenceKind::SatisfySource],
             _ => return None,
         };
-        self.authored_references(id, kinds)
+        self.authored_references(source, kinds)
             .first()
             .map(|(reference, _)| *reference)
     }
 
     fn subject_end(&self, id: DeclarationId) -> End {
-        self.trace_reference(id)
-            .map_or_else(|| End::element(id), |reference| self.trace_end(reference))
+        self.trace_reference(id).map_or_else(
+            || End::element(self.trace_subject(id)),
+            |reference| self.trace_end(reference),
+        )
     }
 
-    /// The element a member belongs to, past the transition that carries an effect.
+    /// The element a member belongs to, past what only groups its members: a transition, the
+    /// objective of a case, and the body of an `if` or a loop.
     fn trace_owner(&self, id: DeclarationId) -> Option<(DeclarationId, ElementKind)> {
         let mut owner = self.storage.declaration(id)?.owner?;
-        while self.kind_of(owner) == Some(DeclarationKind::Transition) {
+        loop {
+            let kind = self.kind_of(owner)?;
+            let groups = matches!(
+                kind,
+                DeclarationKind::Transition | DeclarationKind::ObjectiveRequirement
+            ) || (is_behavior(element_kind(kind))
+                && !is_definition(element_kind(kind))
+                && self.is_anonymous(owner));
+            if !groups {
+                break;
+            }
             owner = self.storage.declaration(owner)?.owner?;
         }
         let owner = self.trace_subject(owner);
-        let kind = element_kind(self.kind_of(owner)?);
+        let kind = self.trace_kind(owner)?;
         (!is_namespace(kind)).then_some((owner, kind))
+    }
+
+    /// Whether the objective of a case owns `id`: the case stands for its objective.
+    fn is_in_objective(&self, id: DeclarationId) -> bool {
+        self.storage
+            .declaration(id)
+            .and_then(|declaration| self.kind_of(declaration.owner?))
+            == Some(DeclarationKind::ObjectiveRequirement)
     }
 
     fn index_statements(
@@ -409,7 +554,9 @@ impl<D> SemanticModel<D> {
         statements: &mut Vec<Statement>,
     ) {
         use DeclarationKind as K;
-        let (Some(kind), Some(location)) = (self.kind_of(id), self.source_location(id)) else {
+        let (Some(kind), Some(location)) =
+            (self.traced_declaration_kind(id), self.source_location(id))
+        else {
             return;
         };
         let references = |kinds: &[ReferenceKind]| {
@@ -435,6 +582,9 @@ impl<D> SemanticModel<D> {
             | K::DoActionBinding
             | K::ExitActionBinding
             | K::ExhibitStateUsage => {
+                if self.is_anonymous(id) && self.short_redefinition(id).is_none() {
+                    return;
+                }
                 let Some((owner, owner_kind)) = self.trace_owner(id) else {
                     return;
                 };
@@ -450,8 +600,15 @@ impl<D> SemanticModel<D> {
                     push(trace, owner, performed, Member::OfLower, None);
                 }
             }
+            K::ActionUsage if self.trace_reference(id).is_some() => {
+                if let Some((owner, _)) = self.trace_owner(id) {
+                    let performed = vec![self.subject_end(id)];
+                    let owner = vec![End::element(owner)];
+                    push(TraceKind::Call, performed, owner, Member::OfUpper, None);
+                }
+            }
             K::ActionUsage | K::StateUsage | K::AcceptActionUsage | K::SendActionUsage => {
-                if self.effective_name(id).is_none()
+                if self.is_anonymous(id)
                     || !matches!(
                         self.effective_membership_role(id),
                         None | Some(MembershipRole::StateSubaction(_) | MembershipRole::Variant)
@@ -471,11 +628,45 @@ impl<D> SemanticModel<D> {
                     push(TraceKind::Perform, owner, own, Member::OfLower, None);
                 }
             }
+            K::CaseUsage | K::AnalysisCaseUsage | K::VerificationCaseUsage | K::UseCaseUsage
+                if !self
+                    .storage
+                    .declaration_facts(id)
+                    .is_some_and(|facts| facts.is_included_use_case) =>
+            {
+                if self.is_anonymous(id) || self.effective_membership_role(id).is_some() {
+                    return;
+                }
+                if let Some((owner, _)) = self
+                    .trace_owner(id)
+                    .filter(|(_, owner)| is_behavior(*owner))
+                {
+                    let (owner, own) = (vec![End::element(owner)], vec![End::element(id)]);
+                    push(TraceKind::Step, own, owner, Member::OfUpper, None);
+                }
+            }
+            // A view satisfies the viewpoints it owns (SysML 7.26.3).
+            K::ViewpointUsage => {
+                let owner = self.trace_owner(id).filter(|(_, owner)| {
+                    owner.conforms_to(ElementKind::ViewUsage)
+                        || owner.conforms_to(ElementKind::ViewDefinition)
+                });
+                if let Some((owner, _)) = owner {
+                    let (owner, own) = (vec![End::element(owner)], vec![End::element(id)]);
+                    push(TraceKind::Satisfy, owner, own, Member::OfLower, None);
+                }
+            }
             K::Allocate | K::AllocationDefinition => {
-                // A named end (`allocate (x ::> a, y ::> b)`) holds the reference itself.
+                // A named end (`allocate (x ::> a, y ::> b)`) holds the reference itself; another
+                // `allocate` in the body has ends of its own.
                 let wired = |kind| {
                     std::iter::once(id)
-                        .chain(self.child_declarations(id).iter().copied())
+                        .chain(
+                            self.child_declarations(id)
+                                .iter()
+                                .copied()
+                                .filter(|child| self.is_connector_end(*child)),
+                        )
                         .flat_map(|source| self.authored_references(source, &[kind]))
                         .map(|(reference, _)| self.trace_end(reference))
                         .collect::<Vec<_>>()
@@ -512,7 +703,7 @@ impl<D> SemanticModel<D> {
                     references(&[ReferenceKind::DependencyClient]),
                     references(&[ReferenceKind::DependencySupplier]),
                     Member::Apart,
-                    marks.first().map(|(name, _)| name.clone()),
+                    first_keyword(marks),
                 );
             }
             K::Satisfy => {
@@ -567,10 +758,9 @@ impl<D> SemanticModel<D> {
                 }
             }
             K::RequirementUsage | K::ConcernUsage | K::RequireConstraintUsage => {
-                let Some((owner, _)) = self
-                    .trace_owner(id)
-                    .filter(|(_, owner_kind)| is_requirement(*owner_kind))
-                else {
+                let Some((owner, _)) = self.trace_owner(id).filter(|(_, owner_kind)| {
+                    is_requirement(*owner_kind) || self.is_in_objective(id)
+                }) else {
                     return;
                 };
                 let lower = if kind == K::RequireConstraintUsage {
@@ -604,7 +794,7 @@ impl<D> SemanticModel<D> {
                     .is_some_and(|facts| facts.is_included_use_case) =>
             {
                 if let Some((owner, owner_kind)) = self.trace_owner(id) {
-                    let (owner, own) = (vec![End::element(owner)], vec![End::element(id)]);
+                    let (owner, own) = (vec![End::element(owner)], vec![self.subject_end(id)]);
                     if is_behavior(owner_kind) {
                         push(TraceKind::Include, own, owner, Member::OfUpper, None);
                     } else {
@@ -622,8 +812,14 @@ impl<D> SemanticModel<D> {
                     derivation.filter(|anchors| self.specializes(id, anchors.derivation))
                 {
                     let (mut original, mut derived) = (Vec::new(), Vec::new());
-                    for (role, end) in self.trace_connector_ends(id) {
-                        let is = |general| role.is_some_and(|role| self.specializes(role, general));
+                    let declared = self.trace_end_roles(id);
+                    for (position, (role, end)) in
+                        self.trace_connector_ends(id).into_iter().enumerate()
+                    {
+                        // The n-th end redefines the n-th end of the definition (SysML 7.13.2).
+                        let roles = role.into_iter().chain(declared.get(position).copied());
+                        let is =
+                            |general| roles.clone().any(|role| self.specializes(role, general));
                         if is(anchors.original) {
                             original.push(end);
                         } else if is(anchors.derived) {
@@ -638,13 +834,13 @@ impl<D> SemanticModel<D> {
                             derived,
                             original,
                             Member::Apart,
-                            marks.first().map(|(name, _)| name.clone()),
+                            first_keyword(marks),
                         );
                         return;
                     }
                     peers.extend(original);
                     peers.extend(derived);
-                } else if !marks.is_empty() {
+                } else if first_keyword(marks).is_some() {
                     peers.extend(
                         self.trace_connector_ends(id)
                             .into_iter()
@@ -657,7 +853,7 @@ impl<D> SemanticModel<D> {
                         Vec::new(),
                         peers,
                         Member::Apart,
-                        marks.first().map(|(name, _)| name.clone()),
+                        first_keyword(marks),
                     );
                 }
             }
@@ -723,20 +919,31 @@ impl<D> SemanticModel<D> {
             .collect()
     }
 
+    /// The ends that the definition of a connector declares, in order.
+    fn trace_end_roles(&self, id: DeclarationId) -> Vec<DeclarationId> {
+        self.trace_definitions(id)
+            .into_iter()
+            .map(|definition| {
+                self.child_declarations(definition)
+                    .iter()
+                    .copied()
+                    .filter(|member| self.is_connector_end(*member))
+                    .collect::<Vec<_>>()
+            })
+            .find(|ends| !ends.is_empty())
+            .unwrap_or_default()
+    }
+
     // ------------------------------------------------------------------------------------------
     // Neighbours
     // ------------------------------------------------------------------------------------------
 
-    /// What `id` specializes in the model, nearest first, and the members it redefines on the way.
-    fn trace_generals(&self, id: DeclarationId) -> (Vec<DeclarationId>, BTreeSet<DeclarationId>) {
+    /// What `id` specializes in the model, nearest first.
+    fn trace_generals(&self, id: DeclarationId) -> Vec<DeclarationId> {
         let mut seen = BTreeSet::from([id]);
-        let mut redefined = BTreeSet::new();
         let mut generals = Vec::new();
         let mut pending = VecDeque::from([id]);
         while let Some(current) = pending.pop_front() {
-            for member in self.child_declarations(current) {
-                redefined.extend(self.settled_targets(*member, &[ReferenceKind::Redefinition]));
-            }
             for general in self.types.ordered_generals(current) {
                 if self.is_traced(*general) && seen.insert(*general) {
                     generals.push(*general);
@@ -744,7 +951,20 @@ impl<D> SemanticModel<D> {
                 }
             }
         }
-        (generals, redefined)
+        generals
+    }
+
+    /// The members that `id` and its `generals` redefine.
+    fn trace_redefined(
+        &self,
+        id: DeclarationId,
+        generals: &[DeclarationId],
+    ) -> BTreeSet<DeclarationId> {
+        std::iter::once(id)
+            .chain(generals.iter().copied())
+            .flat_map(|current| self.child_declarations(current).iter().copied())
+            .flat_map(|member| self.settled_targets(member, &[ReferenceKind::Redefinition]))
+            .collect()
     }
 
     /// The definitions of a usage, with what those specialize.
@@ -782,7 +1002,8 @@ impl<D> SemanticModel<D> {
     }
 
     fn trace_links(&self, index: &TraceIndex, id: DeclarationId, side: TraceSide) -> Vec<Link> {
-        let (generals, redefined) = self.trace_generals(id);
+        let generals = self.trace_generals(id);
+        let redefined = self.trace_redefined(id, &generals);
         let definitions = match side {
             TraceSide::Why => BTreeSet::new(),
             TraceSide::How => self.trace_definitions(id),
@@ -815,7 +1036,11 @@ impl<D> SemanticModel<D> {
                         definitions.contains(&source)
                     }
                 };
-                if via.is_some() && !inherited {
+                let own_path = match side {
+                    TraceSide::Why => context_of(&statement.lower, source),
+                    TraceSide::How => context_of(&statement.upper, source),
+                };
+                if via.is_some() && (!inherited || own_path.is_some()) {
                     continue;
                 }
                 let ends = match side {
@@ -823,12 +1048,15 @@ impl<D> SemanticModel<D> {
                     TraceSide::How => &statement.lower,
                 };
                 for end in ends {
-                    let mut push = |end: End, via| {
-                        if end.target != Ok(id) {
+                    // `allocate a to a` is a loop to show; what a general element says of its
+                    // specializations is not.
+                    let mut push = |end: End, via: Option<DeclarationId>| {
+                        if end.target != Ok(id) || via.is_none() {
                             links.push(Link {
                                 kind: statement.kind,
                                 statement: Some(*position),
                                 end,
+                                own_path: own_path.map(Into::into),
                                 via,
                             });
                         }
@@ -842,6 +1070,15 @@ impl<D> SemanticModel<D> {
                         push(end.clone(), via);
                     }
                     for (usage, _) in usages {
+                        // The usage may redefine the member that states it.
+                        if statement.member == Member::OfLower
+                            && statement.identity.is_some_and(|identity| {
+                                let generals = self.trace_generals(usage);
+                                self.trace_redefined(usage, &generals).contains(&identity)
+                            })
+                        {
+                            continue;
+                        }
                         push(End::element(usage), end.target.as_ref().ok().copied());
                     }
                 }
@@ -853,7 +1090,17 @@ impl<D> SemanticModel<D> {
                     kind: TraceKind::Usage,
                     statement: None,
                     end: End::element(usage),
+                    own_path: None,
                     via: (definition != id).then_some(definition),
+                });
+            }
+            for usage in index.specializations.get(&id).into_iter().flatten() {
+                links.push(Link {
+                    kind: TraceKind::Specialization,
+                    statement: None,
+                    end: End::element(*usage),
+                    own_path: None,
+                    via: None,
                 });
             }
         }
@@ -881,7 +1128,14 @@ impl<D> SemanticModel<D> {
     }
 
     /// Whether something states `wanted` of a requirement that contains `id`, at any depth.
-    fn container_has(&self, index: &TraceIndex, id: DeclarationId, wanted: TraceKind) -> bool {
+    /// `stated` keeps what each container has, for the next of its members.
+    fn container_has(
+        &self,
+        index: &TraceIndex,
+        id: DeclarationId,
+        wanted: TraceKind,
+        stated: &mut StatedKinds,
+    ) -> bool {
         let mut seen = BTreeSet::from([id]);
         let mut pending = vec![id];
         while let Some(current) = pending.pop() {
@@ -898,11 +1152,11 @@ impl<D> SemanticModel<D> {
                     if !seen.insert(*container) {
                         continue;
                     }
-                    if self
-                        .trace_links(index, *container, TraceSide::How)
-                        .iter()
-                        .any(|link| link.kind == wanted)
-                    {
+                    let kinds = stated.entry(*container).or_insert_with(|| {
+                        let links = self.trace_links(index, *container, TraceSide::How);
+                        links.iter().map(|link| link.kind).collect()
+                    });
+                    if kinds.contains(&wanted) {
                         return true;
                     }
                     pending.push(*container);
@@ -918,8 +1172,9 @@ impl<D> SemanticModel<D> {
         id: DeclarationId,
         side: TraceSide,
         links: &[Link],
+        stated: &mut StatedKinds,
     ) -> Box<[TraceGap]> {
-        let Some(kind) = self.kind_of(id).map(element_kind) else {
+        let Some(kind) = self.trace_kind(id) else {
             return Box::default();
         };
         if side == TraceSide::Why {
@@ -935,11 +1190,21 @@ impl<D> SemanticModel<D> {
             || kind == ElementKind::RequirementDefinition
             || kind == ElementKind::SatisfyRequirementUsage;
         let has = |wanted| links.iter().any(|link| link.kind == wanted);
+        let refined = links.iter().any(|link| {
+            link.kind == TraceKind::Refinement
+                && link
+                    .end
+                    .target
+                    .as_ref()
+                    .is_ok_and(|target| self.trace_kind(*target).is_some_and(is_requirement))
+        });
         // What a requirement is broken into is satisfied and verified there.
         if !states_a_requirement
             || has(TraceKind::Derivation)
             || has(TraceKind::Subrequirement)
             || has(TraceKind::Usage)
+            || has(TraceKind::Specialization)
+            || refined
         {
             return Box::default();
         }
@@ -949,7 +1214,7 @@ impl<D> SemanticModel<D> {
         ]
         .into_iter()
         // Satisfying a requirement satisfies its members (SysML 7.21.1), and so does verifying it.
-        .filter(|(wanted, _)| !has(*wanted) && !self.container_has(index, id, *wanted))
+        .filter(|(wanted, _)| !has(*wanted) && !self.container_has(index, id, *wanted, stated))
         .map(|(_, gap)| gap)
         .collect()
     }
@@ -981,6 +1246,7 @@ impl<D> SemanticModel<D> {
         index: &TraceIndex,
         side: TraceSide,
         link: &Link,
+        stated: &mut StatedKinds,
     ) -> Option<TraceNeighbour> {
         let relation = match link.statement {
             Some(position) => self.trace_relation(&index.statements[position]),
@@ -996,10 +1262,14 @@ impl<D> SemanticModel<D> {
         };
         let (continues, gaps) = match link.end.target {
             Ok(target) => {
-                let links = self.trace_links(index, target, side);
+                let mut links = self.trace_links(index, target, side);
+                // `car.engine` is one engine, and not the ones that specialize it elsewhere.
+                if link.end.path.is_some() {
+                    links.retain(|link| link.kind != TraceKind::Specialization);
+                }
                 (
                     !links.is_empty(),
-                    self.trace_gaps(index, target, side, &links),
+                    self.trace_gaps(index, target, side, &links, stated),
                 )
             }
             Err(_) => (false, Box::default()),
@@ -1008,6 +1278,7 @@ impl<D> SemanticModel<D> {
             relation,
             target: self.trace_target(&link.end)?,
             path: link.end.path.clone(),
+            own_path: link.own_path.clone(),
             via: link.via.and_then(|via| self.symbol_id(via)),
             continues,
             gaps,
@@ -1024,7 +1295,8 @@ impl<D> SemanticModel<D> {
             Ok(id) => id,
             Err(outcome) => return outcome,
         };
-        let (links, gaps) = match self.relation_only(index, id) {
+        let mut stated = StatedKinds::new();
+        let (mut links, gaps) = match self.relation_only(index, id) {
             Some(position) => {
                 let statement = &index.statements[position];
                 let ends = match side {
@@ -1038,6 +1310,7 @@ impl<D> SemanticModel<D> {
                         kind: statement.kind,
                         statement: Some(position),
                         end: end.clone(),
+                        own_path: None,
                         via: None,
                     })
                     .collect::<Vec<_>>();
@@ -1045,14 +1318,19 @@ impl<D> SemanticModel<D> {
             }
             None => {
                 let links = self.trace_links(index, id, side);
-                let gaps = self.trace_gaps(index, id, side, &links);
+                let gaps = self.trace_gaps(index, id, side, &links, &mut stated);
                 (links, gaps)
             }
         };
+        // A relationship may be traced too: an action may satisfy the decision on a conflict.
+        if self.relation_only(index, id).is_some() {
+            let own = self.trace_links(index, id, side).into_iter();
+            links.extend(own.filter(|link| link.statement.is_some() && link.via.is_none()));
+        }
         self.resolved_outcome(TraceLevel {
             neighbours: links
                 .iter()
-                .filter_map(|link| self.trace_neighbour(index, side, link))
+                .filter_map(|link| self.trace_neighbour(index, side, link, &mut stated))
                 .collect(),
             gaps,
         })
@@ -1068,11 +1346,16 @@ impl<D> SemanticModel<D> {
             Err(outcome) => return outcome,
         };
         let mut laterals = Vec::new();
-        let mut push = |statement: &Statement, end: &End, role, via: Option<DeclarationId>| {
+        let mut push = |statement: &Statement,
+                        end: &End,
+                        role,
+                        own_path: Option<&str>,
+                        via: Option<DeclarationId>| {
             laterals.extend(self.trace_target(end).map(|target| TraceLateral {
                 relation: self.trace_relation(statement),
                 target,
                 path: end.path.clone(),
+                own_path: own_path.map(Into::into),
                 via: via.and_then(|via| self.symbol_id(via)),
                 role,
             }));
@@ -1084,17 +1367,20 @@ impl<D> SemanticModel<D> {
         if let Some(position) = self.relation_only(index, id) {
             let statement = &index.statements[position];
             if statement.is_lateral() {
-                for end in &statement.upper {
-                    push(statement, end, supplier(statement), None);
-                }
                 for end in &statement.lower {
-                    push(statement, end, TraceLateralRole::Client, None);
+                    push(statement, end, TraceLateralRole::Client, None, None);
+                }
+                for end in &statement.upper {
+                    push(statement, end, supplier(statement), None, None);
                 }
             }
-            return self.resolved_outcome(laterals.into_boxed_slice());
         }
         let mut seen = BTreeSet::new();
-        for source in std::iter::once(id).chain(self.trace_generals(id).0) {
+        let generals = match self.relation_only(index, id) {
+            Some(_) => Vec::new(),
+            None => self.trace_generals(id),
+        };
+        for source in std::iter::once(id).chain(generals) {
             let via = (source != id).then_some(source);
             let positions = [&index.by_lower, &index.by_upper]
                 .into_iter()
@@ -1109,14 +1395,19 @@ impl<D> SemanticModel<D> {
                 let is_source = |end: &&End| end.target == Ok(source);
                 let depends = statement.lower.iter().any(|end| is_source(&end));
                 let supplies = statement.upper.iter().any(|end| is_source(&end));
+                let own_path = context_of(&statement.lower, source)
+                    .or_else(|| context_of(&statement.upper, source));
+                if via.is_some() && own_path.is_some() {
+                    continue;
+                }
                 if depends || statement.kind == TraceKind::Connection {
                     for end in statement.upper.iter().filter(|end| !is_source(end)) {
-                        push(statement, end, supplier(statement), via);
+                        push(statement, end, supplier(statement), own_path, via);
                     }
                 }
                 if supplies {
                     for end in statement.lower.iter().filter(|end| !is_source(end)) {
-                        push(statement, end, TraceLateralRole::Client, via);
+                        push(statement, end, TraceLateralRole::Client, own_path, via);
                     }
                 }
             }
@@ -1158,23 +1449,24 @@ impl<D> SemanticModel<D> {
         document: &str,
         position: TextPosition,
     ) -> QueryOutcome<Option<TraceFocus>> {
-        let named = match self.target_at(document, position).answer {
-            QueryAnswer::Resolved(target) => self.declaration_of(target.symbol).filter(|id| {
-                match self.kind_of(*id) {
-                    // An objective stands for its case, which is what verifies.
-                    Some(DeclarationKind::ObjectiveRequirement) => false,
-                    // `#derivation` names its metadata definition and means the marked statement.
-                    Some(DeclarationKind::MetadataDefinition) => {
-                        self.declaration_identifier_at(*id, document, position)
-                    }
-                    _ => {
-                        self.is_traced(*id)
-                            || self.declaration_identifier_at(*id, document, position)
-                    }
+        let named = self
+            .redefinition_at(document, position)
+            .or_else(|| self.chain_hop_at(document, position))
+            .or_else(|| self.referenced_at(document, position))
+            .or_else(|| match self.target_at(document, position).answer {
+                QueryAnswer::Resolved(target) => self.declaration_of(target.symbol),
+                _ => None,
+            })
+            .map(|id| self.aliased(id))
+            .filter(|id| match self.kind_of(*id) {
+                // An objective stands for its case, which is what verifies.
+                Some(DeclarationKind::ObjectiveRequirement) => false,
+                // `#derivation` names its metadata definition and means the marked statement.
+                Some(DeclarationKind::MetadataDefinition) => {
+                    self.declaration_identifier_at(*id, document, position)
                 }
-            }),
-            _ => None,
-        };
+                _ => self.is_traced(*id) || self.declaration_identifier_at(*id, document, position),
+            });
         let around = || {
             let document = self.documents.document(&self.storage, document)?;
             let mut current = self
@@ -1222,6 +1514,89 @@ impl<D> SemanticModel<D> {
         }
     }
 
+    /// The element an alias is another name for.
+    fn aliased(&self, id: DeclarationId) -> DeclarationId {
+        if self.kind_of(id) != Some(DeclarationKind::Alias) {
+            return id;
+        }
+        self.settled_targets(id, &[ReferenceKind::AliasBinding])
+            .first()
+            .copied()
+            .unwrap_or(id)
+    }
+
+    /// The declaration that a redefinition names at `position`: in `requirement :>> low;` the name
+    /// is that of the new element, which has no other.
+    fn redefinition_at(&self, document: &str, position: TextPosition) -> Option<DeclarationId> {
+        let document = self.documents.document(&self.storage, document)?;
+        let id = self
+            .documents
+            .positions(document)?
+            .spans
+            .innermost_containing(position)?;
+        if self.storage.declaration(id)?.name.resolved().is_some() || self.is_connector_end(id) {
+            return None;
+        }
+        let (_, reference) = *self
+            .authored_references(id, &[ReferenceKind::Redefinition])
+            .first()?;
+        let range = document_range(&self.storage, document, &reference.span).ok()?;
+        super::range_contains(range, position).then_some(id)
+    }
+
+    /// What the references written at `position` mean. `do brake` of a transition is a reference to
+    /// `brake` and to the action that performs it, which stands for it.
+    fn referenced_at(&self, document: &str, position: TextPosition) -> Option<DeclarationId> {
+        let document = self.documents.document(&self.storage, document)?;
+        let positions = self.documents.positions(document)?;
+        let mut meant = leaf_ranges_containing(&positions.references, position)
+            .filter_map(|reference| self.settled_target(reference))
+            .map(|target| (self.trace_subject(target), target))
+            .collect::<Vec<_>>();
+        meant.dedup_by_key(|(subject, _)| *subject);
+        match meant.as_slice() {
+            [(_, target)] => Some(*target),
+            _ => None,
+        }
+    }
+
+    /// The feature that the name at `position` means within a feature chain: `car` in `car.engine`.
+    /// The publication holds no text, so the names are found by their
+    /// lengths, and only when the chain is written without spaces or comments.
+    fn chain_hop_at(&self, document: &str, position: TextPosition) -> Option<DeclarationId> {
+        let document = self.documents.document(&self.storage, document)?;
+        let positions = self.documents.positions(document)?;
+        leaf_ranges_containing(&positions.references, position).find_map(|id| {
+            let reference = self.storage.references.get(id.index())?;
+            let hops = self.resolution.member_access_paths.get(&id)?;
+            let range = document_range(&self.storage, document, &reference.span).ok()?;
+            let segments = self.path_segments(reference.path);
+            let mut hop = 0;
+            let mut found = None;
+            let mut character = range.start.character;
+            for (index, segment) in segments.iter().enumerate() {
+                let ends_hop = reference
+                    .chaining_feature_ends
+                    .contains(&u32::try_from(index).ok()?);
+                character += u32::try_from(spelled_name(segment).encode_utf16().count()).ok()?;
+                if found.is_none() && position.character <= character {
+                    found = Some(hop);
+                }
+                if index + 1 < segments.len() {
+                    character += if ends_hop { 1 } else { 2 };
+                }
+                hop += usize::from(ends_hop);
+            }
+            if range.start.line != range.end.line || character != range.end.character {
+                return None;
+            }
+            match hops.get(found?)? {
+                ResolutionStatus::Resolved(target) => Some(*target),
+                _ => None,
+            }
+        })
+    }
+
     fn declaration_identifier_at(
         &self,
         id: DeclarationId,
@@ -1243,7 +1618,7 @@ impl<D> SemanticModel<D> {
                 .map(|doc| doc.text)
         };
         let documentation =
-            own_doc(id).or_else(|| self.trace_generals(id).0.into_iter().find_map(own_doc));
+            own_doc(id).or_else(|| self.trace_generals(id).into_iter().find_map(own_doc));
         let mut owners = Vec::new();
         let mut owner = self.storage.declaration(id)?.owner;
         while let Some(current) = owner {
@@ -1253,7 +1628,7 @@ impl<D> SemanticModel<D> {
         owners.reverse();
         Some(TraceElement {
             identity: symbol,
-            kind: element_kind(self.kind_of(id)?),
+            kind: self.trace_kind(id)?,
             name: self.effective_name(id).map(Into::into),
             short_name: self.effective_short_name(id).map(Into::into),
             types: self

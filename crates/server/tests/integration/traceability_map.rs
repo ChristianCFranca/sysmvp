@@ -84,6 +84,9 @@ impl Model {
                 if let Some(path) = &row.path {
                     text += &format!(" as {path}");
                 }
+                if let Some(path) = &row.own_path {
+                    text += &format!(" of {path}");
+                }
                 text
             })
             .collect()
@@ -217,7 +220,10 @@ fn each_relationship_has_one_side() {
         // `by brakes.controller.modulate` names the performed action through the part.
         assert_eq!(
             model.why("P::modulate"),
-            ["refinement emergencyStop", "satisfy root"]
+            [
+                "refinement emergencyStop",
+                "satisfy root of brakes.controller.modulate",
+            ]
         );
         assert_eq!(
             model.how("P::modulate"),
@@ -268,9 +274,9 @@ fn each_relationship_has_one_side() {
             model.why("P::brakes::pump"),
             [
                 "perform pressurize",
-                "allocation modulate",
-                "satisfy missing?",
-                "not-satisfy leaf",
+                "allocation modulate of brakes.pump",
+                "satisfy missing? of brakes.pump",
+                "not-satisfy leaf of brakes.pump",
             ]
         );
         assert_eq!(
@@ -401,9 +407,9 @@ fn a_project_keyword_means_what_it_specializes() {
                 "connection conflict with c",
             ]
         );
-        // The definition relates the types of its ends, and the ends are not usages of them.
-        assert_eq!(model.why("K::special"), ["derivation General via Special"]);
-        assert_eq!(model.how("K::General"), ["derivation special via Special"]);
+        // A connection definition says what its usages may relate, and relates nothing itself.
+        assert!(model.why("K::special").is_empty());
+        assert!(model.how("K::General").is_empty());
     });
 }
 
@@ -469,5 +475,85 @@ fn answers_do_not_depend_on_what_was_asked_before() {
             cold.why("P::brakes::controller"),
             warm.why("P::brakes::controller")
         );
+    });
+}
+
+/// Forms that state a relationship indirectly: a chain, a redefinition without a keyword, an
+/// objective, a branch, an alias.
+#[test]
+fn each_form_of_a_statement_reaches_the_element_it_means() {
+    with_isolated_data_dir(|| {
+        let model = Model::load(
+            r#"package F {
+    private import DerivationConnections::*;
+    requirement stop; requirement grip; requirement cool;
+
+    part def Engine; part def Car { part engine : Engine; perform action drive; }
+    part car : Car; part other : Car { :>> drive; }
+    satisfy stop by car.engine;
+
+    part station { exhibit running; } state running;
+    connection def Flow :> Derivation {
+        end source :>> originalRequirement; end target :>> derivedRequirements;
+    }
+    connection flow : Flow connect stop to grip;
+
+    allocation def Rule { end part from : Engine; end part to : Engine; }
+    part engine1 : Engine;
+
+    concern comfort; action spin;
+    use case trip { objective { frame comfort; } }
+    action cycle { if true { perform spin; } }
+
+    part def Mill { part motor; } part mill : Mill { part :>> motor; }
+    satisfy cool by mill.motor;
+    alias Cooling for cool;
+
+    part 'it\'s'; part 'a::b' { part inner; }
+    satisfy cool by 'it\'s'; satisfy cool by 'a::b'.inner;
+}
+"#,
+        );
+        // Only the engine of `car` satisfies, not every engine.
+        assert_eq!(model.why("F::Car::engine"), ["satisfy stop of car.engine"]);
+        assert!(model.why("F::Engine").is_empty());
+        assert!(model.why("F::engine1").is_empty());
+        assert_eq!(model.why("F::other"), ["perform drive"]);
+        assert_eq!(model.why("F::station"), ["exhibit running"]);
+        assert_eq!(model.why("F::grip"), ["derivation stop"]);
+        assert_eq!(model.how("F::comfort"), ["frame trip"]);
+        assert_eq!(model.why("F::spin"), ["call cycle"]);
+        // The redefined motor names only its mill's.
+        assert_eq!(model.how("F::Mill::motor"), ["specialization motor"]);
+        assert_eq!(
+            model.how("F::cool"),
+            [
+                "satisfy motor as mill.motor",
+                "satisfy it's",
+                "satisfy inner as 'a::b'.inner",
+            ]
+        );
+        for (cursor, focus) in [
+            ("by ca|r.engine", "car"),
+            ("by car.eng|ine", "engine"),
+            ("by mill.mot|or", "motor"),
+            ("part 'it|\\'s'", "it's"),
+            ("by 'it|\\'s'", "it's"),
+            ("by 'a::|b'.inner", "a::b"),
+            ("alias Cool|ing", "cool"),
+        ] {
+            assert_eq!(model.cursor(cursor), focus, "{cursor}");
+        }
+    });
+}
+
+/// `allocate p to p` states a loop, and the element is not without a chain.
+#[test]
+fn an_element_linked_to_itself_is_shown() {
+    with_isolated_data_dir(|| {
+        let model = Model::load("package L { part p; allocate p to p; }");
+        assert_eq!(model.why("L::p"), ["allocation p"]);
+        assert_eq!(model.how("L::p"), ["allocation p"]);
+        assert!(model.gaps("L::p", TraceSide::Why).is_empty());
     });
 }

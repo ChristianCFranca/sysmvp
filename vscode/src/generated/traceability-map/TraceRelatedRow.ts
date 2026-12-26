@@ -6,4 +6,4 @@ import type { TraceTargetLabel } from "./TraceTargetLabel";
 /**
  * One neighbour the model relates without saying which one is the reason.
  */
-export type TraceRelatedRow = { relation: TraceRelationLabel, target: TraceTargetLabel, path: string | null, via: string | null, role: TraceRole, };
+export type TraceRelatedRow = { relation: TraceRelationLabel, target: TraceTargetLabel, path: string | null, ownPath: string | null, via: string | null, role: TraceRole, };

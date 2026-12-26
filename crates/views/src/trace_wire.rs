@@ -101,6 +101,9 @@ pub struct TraceRow {
     pub target: TraceTargetLabel,
     /// The feature chain the author reached the target through.
     pub path: Option<String>,
+    /// The feature chain the author reached the element itself through: the relationship holds in
+    /// that context only.
+    pub own_path: Option<String>,
     /// The definition or general element that states the relationship, when it is inherited.
     pub via: Option<String>,
     /// Whether the target has neighbours of its own on the same side.
@@ -115,6 +118,7 @@ pub struct TraceRelatedRow {
     pub relation: TraceRelationLabel,
     pub target: TraceTargetLabel,
     pub path: Option<String>,
+    pub own_path: Option<String>,
     pub via: Option<String>,
     pub role: TraceRole,
 }
@@ -177,6 +181,7 @@ pub enum TraceKindName {
     Subrequirement,
     Step,
     Usage,
+    Specialization,
     Dependency,
     Connection,
 }

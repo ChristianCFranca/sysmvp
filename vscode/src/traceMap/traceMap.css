@@ -61,6 +61,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .tm-line { overflow-wrap: anywhere; }
 .tm-body > .tm-line { padding-right: 20px; }
 .tm-line > * { margin-right: 2px; }
+.tm-depth { padding: 0 4px; border-radius: 7px; font-size: 10px; color: var(--vscode-descriptionForeground); border: 1px solid var(--tm-line); }
 .tm-verb { font-weight: 600; font-size: 0.95em; }
 .tm-verb:hover { text-decoration: underline; }
 .tm-id { display: inline-block; max-width: 100%; font-family: var(--vscode-editor-font-family); font-size: 0.95em; color: var(--tm-strong); }
