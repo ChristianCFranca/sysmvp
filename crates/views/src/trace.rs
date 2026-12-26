@@ -10,8 +10,8 @@ use sysml_query::resolved_slice::{
 
 use crate::trace_wire::{
     TraceAt, TraceElementLabel, TraceFocusDocument, TraceFocusResult, TraceGapName, TraceKindName,
-    TraceLevelDocument, TraceLevelsResult, TraceRelatedRow, TraceRelationLabel, TraceRole,
-    TraceRow, TraceSideName, TraceTargetLabel,
+    TraceLevelDocument, TraceLevelsResult, TracePlace, TraceRelatedRow, TraceRelationLabel,
+    TraceRole, TraceRow, TraceSideName, TraceTargetLabel,
 };
 use crate::wire::SourceRef;
 
@@ -45,12 +45,12 @@ pub fn trace_focus(model: &PublishedModel, document: &str, at: &TraceAt) -> Trac
     }
 }
 
-/// The next level on `side` of each element of `tokens`. An element that is no longer declared
+/// The next level on `side` of each of `elements`. An element that is no longer declared
 /// has an empty level.
 pub fn trace_levels(
     model: &PublishedModel,
     side: TraceSideName,
-    tokens: &[String],
+    elements: &[TracePlace],
 ) -> TraceLevelsResult {
     let side = match side {
         TraceSideName::Why => TraceSide::Why,
@@ -58,11 +58,13 @@ pub fn trace_levels(
     };
     TraceLevelsResult {
         model_digest: digest(model),
-        levels: tokens
+        levels: elements
             .iter()
-            .map(|token| {
+            .map(|TracePlace { token, within }| {
+                let within = within.iter().map(|token| symbol(model, token));
                 symbol(model, token)
-                    .map(|symbol| level(model, symbol, side))
+                    .zip(within.collect::<Option<Vec<_>>>())
+                    .map(|(symbol, within)| level(model, symbol, &within, side))
                     .unwrap_or_default()
             })
             .collect(),
@@ -93,8 +95,8 @@ fn focus_document(model: &PublishedModel, focus: &TraceFocus) -> Option<TraceFoc
     Some(TraceFocusDocument {
         element: element(model, symbol)?,
         relation: relation.map(|relation| relation_label(model, relation)),
-        why: level(model, symbol, TraceSide::Why),
-        how: level(model, symbol, TraceSide::How),
+        why: level(model, symbol, &[], TraceSide::Why),
+        how: level(model, symbol, &[], TraceSide::How),
         related: related
             .iter()
             .take(MAX_ROWS)
@@ -116,9 +118,14 @@ fn focus_document(model: &PublishedModel, focus: &TraceFocus) -> Option<TraceFoc
     })
 }
 
-fn level(model: &PublishedModel, symbol: SymbolId, side: TraceSide) -> TraceLevelDocument {
+fn level(
+    model: &PublishedModel,
+    symbol: SymbolId,
+    within: &[SymbolId],
+    side: TraceSide,
+) -> TraceLevelDocument {
     let TraceLevel { neighbours, gaps } =
-        settled(model.trace().level(symbol, side)).unwrap_or_default();
+        settled(model.trace().level(symbol, within, side)).unwrap_or_default();
     let mut counts = BTreeMap::<TraceKind, usize>::new();
     let shown: Vec<_> = neighbours
         .iter()
@@ -144,7 +151,11 @@ fn row(model: &PublishedModel, neighbour: &TraceNeighbour) -> Option<TraceRow> {
         target: target(model, &neighbour.target)?,
         path: neighbour.path.as_deref().map(str::to_owned),
         own_path: neighbour.own_path.as_deref().map(str::to_owned),
-        context: neighbour.context.as_deref().map(str::to_owned),
+        within: neighbour
+            .within
+            .iter()
+            .filter_map(|feature| Some(model.symbol_token(*feature)?.into_string()))
+            .collect(),
         via: neighbour.via.and_then(|via| name(model, via)),
         continues: neighbour.continues,
         gaps: neighbour.gaps.iter().copied().map(gap).collect(),

@@ -275,9 +275,15 @@ impl TraceQueries<'_> {
         self.model.trace_focus(symbol)
     }
 
-    /// The neighbours of one element, or the ends of one relationship, on one side.
-    pub fn level(&self, symbol: SymbolId, side: TraceSide) -> QueryOutcome<TraceLevel> {
-        self.model.trace_level(symbol, side)
+    /// The neighbours of one element, or the ends of one relationship, on one side. `within` names
+    /// the features the element is reached through, as [`TraceNeighbour::within`] gives them.
+    pub fn level(
+        &self,
+        symbol: SymbolId,
+        within: &[SymbolId],
+        side: TraceSide,
+    ) -> QueryOutcome<TraceLevel> {
+        self.model.trace_level(symbol, within, side)
     }
 
     /// The elements related to `symbol` by a relationship that states no reason.

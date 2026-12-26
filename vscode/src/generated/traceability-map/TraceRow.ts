@@ -17,10 +17,10 @@ path: string | null,
  */
 ownPath: string | null,
 /**
- * The one context in which the target is meant. Below this row, leave out the target's
- * `specialization` rows and those whose `ownPath` is another context.
+ * The tokens of the features through which the target is meant, when it is one of several.
+ * The level below this row is asked for with them.
  */
-context: string | null,
+within: Array<string>,
 /**
  * The definition or general element that states the relationship, when it is inherited.
  */

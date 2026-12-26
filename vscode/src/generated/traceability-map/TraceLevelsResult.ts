@@ -2,6 +2,6 @@
 import type { TraceLevelDocument } from "./TraceLevelDocument";
 
 /**
- * `spec42/traceLevels` result, one level per requested token and in the same order.
+ * `spec42/traceLevels` result, one level per requested element and in the same order.
  */
 export type TraceLevelsResult = { modelDigest: string, levels: Array<TraceLevelDocument>, };

@@ -272,9 +272,9 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
     }
   }
 
-  private async levels({ id, side, tokens }: Extract<TraceMapWebviewMessage, { type: "levels" }>): Promise<void> {
+  private async levels({ id, side, elements }: Extract<TraceMapWebviewMessage, { type: "levels" }>): Promise<void> {
     if (!this.shown) return;
-    const params: TraceLevelsParams = { ...this.shown.anchor, side, tokens };
+    const params: TraceLevelsParams = { ...this.shown.anchor, side, elements };
     const deadline = Date.now() + ANALYSIS_WAIT_MS;
     for (;;) {
       try {

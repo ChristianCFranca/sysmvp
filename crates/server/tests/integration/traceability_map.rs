@@ -5,7 +5,7 @@ use std::sync::Arc;
 
 use sysml_query::resolved_slice::{
     PublishedModel, QueryAnswer, SymbolId, TextPosition, TraceFocus, TraceGap, TraceLateralRole,
-    TraceSide, TraceTarget,
+    TraceLevel, TraceSide, TraceTarget,
 };
 
 use crate::common::{stdlib_cli, with_isolated_data_dir};
@@ -72,9 +72,41 @@ impl Model {
     }
 
     fn level(&self, symbol: SymbolId, side: TraceSide) -> Vec<String> {
-        let QueryAnswer::Resolved(level) = self.model.trace().level(symbol, side).answer else {
-            panic!("level");
-        };
+        self.rows(&self.read(symbol, &[], side))
+    }
+
+    fn read(&self, symbol: SymbolId, within: &[SymbolId], side: TraceSide) -> TraceLevel {
+        match self.model.trace().level(symbol, within, side).answer {
+            QueryAnswer::Resolved(level) => level,
+            other => panic!("{other:?}"),
+        }
+    }
+
+    /// The level below the rows that lead from `element` to each of `path`, and what it lacks.
+    fn below(&self, element: &str, side: TraceSide, path: &[&str]) -> (Vec<String>, Vec<TraceGap>) {
+        let mut level = self.read(self.element(element), &[], side);
+        for name in path {
+            let row = level
+                .neighbours
+                .iter()
+                .find(|row| self.target(&row.target) == *name)
+                .unwrap_or_else(|| panic!("{name} not in {:?}", self.rows(&level)));
+            let TraceTarget::Element(symbol) = row.target else {
+                panic!("{name}");
+            };
+            let next = self.read(symbol, &row.within, side);
+            assert_eq!(
+                row.continues,
+                !next.neighbours.is_empty(),
+                "{path:?} {name}"
+            );
+            assert_eq!(row.gaps, next.gaps, "{path:?} {name}");
+            level = next;
+        }
+        (self.rows(&level), level.gaps.to_vec())
+    }
+
+    fn rows(&self, level: &TraceLevel) -> Vec<String> {
         level
             .neighbours
             .iter()
@@ -107,12 +139,7 @@ impl Model {
     }
 
     fn gaps(&self, element: &str, side: TraceSide) -> Vec<TraceGap> {
-        let QueryAnswer::Resolved(level) =
-            self.model.trace().level(self.element(element), side).answer
-        else {
-            panic!("level");
-        };
-        level.gaps.to_vec()
+        self.read(self.element(element), &[], side).gaps.to_vec()
     }
 
     fn related(&self, element: &str) -> Vec<String> {
@@ -606,33 +633,14 @@ fn an_inherited_member_keeps_its_context() {
             model.why("C::station::pump"),
             ["satisfy stop", "satisfy third"]
         );
-        let below = |element: &str| {
-            let QueryAnswer::Resolved(level) = model
-                .model
-                .trace()
-                .level(model.element(element), TraceSide::How)
-                .answer
-            else {
-                panic!("level");
-            };
-            let row = level
-                .neighbours
-                .iter()
-                .find(|row| row.relation.kind.as_str() == "subrequirement")
-                .expect("a member");
-            (row.context.clone(), row.continues, row.gaps.to_vec())
-        };
+        use TraceGap::{NotSatisfied, NotVerified};
         assert_eq!(
-            below("C::second"),
-            (
-                Some("second.one".into()),
-                false,
-                vec![TraceGap::NotSatisfied, TraceGap::NotVerified]
-            )
+            model.below("C::second", TraceSide::How, &["one"]),
+            (vec![], vec![NotSatisfied, NotVerified])
         );
         assert_eq!(
-            below("C::third"),
-            (Some("third.one".into()), false, vec![TraceGap::NotVerified])
+            model.below("C::third", TraceSide::How, &["one"]),
+            (vec![], vec![NotVerified])
         );
 
         assert_eq!(model.why("C::p"), ["perform act", "exhibit lit"]);
@@ -642,6 +650,107 @@ fn an_inherited_member_keeps_its_context() {
         assert_eq!(model.why("C::f"), ["frame care"]);
         assert_eq!(model.how("C::whole"), ["step branch", "step sum"]);
         assert_eq!(model.why("C::whole::branch"), ["step whole"]);
+    });
+}
+
+/// A chain goes on with the usage it came through, and not with every usage of the definition.
+#[test]
+fn a_context_holds_for_the_whole_chain() {
+    with_isolated_data_dir(|| {
+        let model = Model::load(
+            r#"package C {
+    private import RequirementDerivation::*;
+    concern cc; requirement need { frame cc; }
+    requirement def Spec { requirement mass { requirement dry; } }
+    requirement spec : Spec; requirement other : Spec;
+    #derivation connection { end #original ::> need; end #derive ::> spec; }
+    part car; part dash; part shell;
+    satisfy spec.mass by car;
+    satisfy other.mass by dash;
+    satisfy spec.mass.dry by shell;
+
+    use case uc; action def Drive { action brake; }
+    action drive : Drive; action park : Drive;
+    allocate uc to drive;
+    part pedal { perform drive.brake; }
+    state def Modes { state on; } state modes : Modes;
+    part panel { exhibit modes.on; }
+
+    requirement def RD { requirement sub { requirement leaf; } }
+    requirement r7 : RD { requirement :>> sub { requirement :>> leaf; } }
+    requirement r8 : RD; requirement r9 : RD;
+    verification v { objective { verify r7.sub.leaf; verify r9.sub.leaf; } }
+
+    requirement q;
+    part def Engine { part pump; } part def Car { part engine : Engine; }
+    part def Van :> Car { satisfy q by engine.pump; }
+    part v1 : Van { part :>> engine { part :>> pump; } }
+    part v2 : Van; part plain : Car { part :>> engine { part :>> pump; } }
+
+    requirement s1 : Spec; requirement s2 : Spec;
+    #derivation connection { end #original ::> s1.mass; end #derive ::> s2.mass; }
+
+    part def A { perform action act { action one; } }
+    part b : A { perform action :>> act { action two; } }
+    part d :> b { perform action :>> act { action three; } }
+}
+"#,
+        );
+        use TraceGap::{ChainStops, NotSatisfied, NotVerified};
+        use TraceSide::{How, Why};
+        let rows = |element, side, path: &[&str]| model.below(element, side, path).0;
+        assert_eq!(model.why("C::car"), ["satisfy mass as spec.mass"]);
+        assert_eq!(rows("C::car", Why, &["mass"]), ["subrequirement spec"]);
+        assert_eq!(rows("C::car", Why, &["mass", "spec"]), ["derivation need"]);
+        assert_eq!(rows("C::car", Why, &["mass", "spec", "need"]), ["frame cc"]);
+        assert_eq!(
+            rows("C::shell", Why, &["dry", "mass", "spec"]),
+            ["derivation need"]
+        );
+        // Nothing derives `other`.
+        assert_eq!(
+            model.below("C::dash", Why, &["mass", "other"]),
+            (vec![], vec![ChainStops])
+        );
+        // Back down, the masses are those of `spec`.
+        assert_eq!(
+            model.below("C::spec", How, &["mass"]).0,
+            ["satisfy car", "subrequirement dry"]
+        );
+        assert_eq!(
+            model.below("C::spec", How, &["mass", "dry"]).0,
+            ["satisfy shell"]
+        );
+
+        assert_eq!(rows("C::pedal", Why, &["brake"]), ["step drive"]);
+        assert_eq!(
+            rows("C::pedal", Why, &["brake", "drive"]),
+            ["allocation uc"]
+        );
+        assert_eq!(rows("C::panel", Why, &["on"]), ["step modes"]);
+
+        assert_eq!(
+            model.below("C::r8", How, &["sub", "leaf"]),
+            (vec![], vec![NotSatisfied, NotVerified])
+        );
+        assert_eq!(
+            model.below("C::r9", How, &["sub", "leaf"]),
+            (vec!["verification v".to_owned()], vec![NotSatisfied])
+        );
+        assert_eq!(rows("C::r7", How, &["sub", "leaf"]), ["verification v"]);
+
+        assert_eq!(model.why("C::v1::engine::pump"), ["satisfy q via pump"]);
+        assert!(model.why("C::plain::engine::pump").is_empty());
+
+        // One `mass` derives from the other: this is no loop.
+        assert_eq!(rows("C::s2", How, &[]), ["subrequirement mass via Spec"]);
+        assert_eq!(
+            rows("C::s1", How, &["mass"]),
+            ["derivation mass as s2.mass", "subrequirement dry"]
+        );
+
+        assert!(model.how("C::d::act").contains(&"perform d".to_owned()));
+        assert_eq!(model.gaps("C::d::act", Why), [ChainStops]);
     });
 }
 

@@ -23,7 +23,7 @@ function level(graph: Graph, name: string): TraceLevelDocument {
         target: target.endsWith("?") ? { status: "unresolved", authored: target.slice(0, -1) } : { status: "resolved", element: element(target) },
         path: null,
         ownPath: null,
-        context: null,
+        within: [],
         via: null,
         continues: (graph[target] ?? []).length > 0,
         gaps: [],
@@ -34,12 +34,12 @@ function level(graph: Graph, name: string): TraceLevelDocument {
   };
 }
 
-/** A tree of `graph` on the Why side, and the tokens each request asked for. */
+/** A tree of `graph` on the Why side, and the elements each request asked for. */
 function open(graph: Graph, focus = "a") {
   const requests: string[][] = [];
-  const read: LevelReader = (_side: TraceSideName, tokens) => {
-    requests.push(tokens);
-    return Promise.resolve(tokens.map((token) => level(graph, token)));
+  const read: LevelReader = (_side: TraceSideName, elements) => {
+    requests.push(elements.map(({ token, within }) => [...within, token].join(".")));
+    return Promise.resolve(elements.map(({ token }) => level(graph, token)));
   };
   const document: TraceFocusDocument = { element: element(focus), relation: null, why: level(graph, focus), how: level({}, focus), related: [] };
   return { tree: new TraceTree("1", document, read), requests, read, document };
@@ -161,15 +161,30 @@ describe("the tree of a trace", () => {
     assert.deepEqual(keep("nothing"), []);
   });
 
-  it("leaves out below a row what the model states of another context", async () => {
-    const { tree, document } = open({ a: ["satisfy b"], b: ["derivation c", "derivation d", "specialization e"] });
-    document.why.rows[0].context = "a.b";
-    await tree.toggle("why", keyOf(tree, "b"));
-    const [, inner] = tree.lines("why");
-    if (inner.type === "row") inner.row.ownPath = "other.b";
-    assert.deepEqual(shown(tree), ["b open", "  d leaf"]);
-    if (inner.type === "row") inner.row.ownPath = "a.b";
-    assert.deepEqual(shown(tree), ["b open", "  c leaf", "  d leaf"]);
+  it("tells apart one element meant within two others", async () => {
+    // `s.mass` derives from `t.mass`: the same declaration, and no loop.
+    const { tree, requests, document } = open({ a: ["satisfy mass", "satisfy mass"], mass: ["derivation b"], b: ["frame c"] });
+    document.why.rows[0].within = ["s"];
+    document.why.rows[1].within = ["t"];
+    await tree.toggle("why", keyOf(tree, "mass"));
+    assert.deepEqual(shown(tree), ["mass open", "  b closed", "mass closed"]);
+    await tree.toggle("why", keyOf(tree, "mass", 1));
+    assert.deepEqual(requests, [["s.mass"], ["t.mass"]]);
+    const all = await tree.everything("why", nothingOpened());
+    assert.deepEqual(tree.lines("why", all.opened).map(text), ["mass open", "  b open", "    c leaf", "mass open", "  b closed above"]);
+  });
+
+  it("stops in a definition that contains itself", async () => {
+    const { document } = open({ a: ["subrequirement sub"], sub: ["subrequirement sub"] });
+    document.why.rows[0].within = ["a"];
+    const tree = new TraceTree("1", document, (_side, elements) =>
+      Promise.resolve(elements.map(({ token, within }) => {
+        const below = level({ sub: ["subrequirement sub"] }, token);
+        for (const row of below.rows) row.within = [...within, token];
+        return below;
+      })));
+    const all = await tree.everything("why", nothingOpened());
+    assert.deepEqual(tree.lines("why", all.opened).map(text), ["sub open", "  sub loop"]);
   });
 
   it("tells apart two relationships to one element", () => {

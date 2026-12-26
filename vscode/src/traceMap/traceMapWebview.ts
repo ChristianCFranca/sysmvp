@@ -5,6 +5,7 @@ import type { TraceElementLabel } from "../generated/traceability-map/TraceEleme
 import type { TraceGapName } from "../generated/traceability-map/TraceGapName";
 import type { TraceKindName } from "../generated/traceability-map/TraceKindName";
 import type { TraceLevelDocument } from "../generated/traceability-map/TraceLevelDocument";
+import type { TracePlace } from "../generated/traceability-map/TracePlace";
 import type { TraceRelatedRow } from "../generated/traceability-map/TraceRelatedRow";
 import type { TraceRelationLabel } from "../generated/traceability-map/TraceRelationLabel";
 import type { TraceRow } from "../generated/traceability-map/TraceRow";
@@ -85,11 +86,11 @@ let requests = 0;
 const waiting = new Map<number, { digest: string; resolve(levels: TraceLevelDocument[]): void; reject(error: Error): void }>();
 
 function reader(digest: string) {
-  return (side: TraceSideName, tokens: string[]) =>
+  return (side: TraceSideName, elements: TracePlace[]) =>
     new Promise<TraceLevelDocument[]>((resolve, reject) => {
       requests += 1;
       waiting.set(requests, { digest, resolve, reject });
-      post({ type: "levels", id: requests, side, tokens });
+      post({ type: "levels", id: requests, side, elements });
     });
 }
 
@@ -603,7 +604,8 @@ function draw(): void {
   tools.pin.replaceChildren(icon(pinned ? "pinned" : "pin"));
   tools.filter.setAttribute("aria-pressed", String(!search.hidden));
   if (!tree) {
-    nodes.push(make("p", "tm-empty", "Place the cursor on an element of the model to see why it exists and what realizes it."));
+    const reading = document.body.classList.contains("tm-waiting");
+    nodes.push(make("p", "tm-empty", reading ? "Reading the model…" : "Place the cursor on an element of the model to see why it exists and what realizes it."));
   } else {
     nodes.push(centreNode(tree));
     if (gone) nodes.push(make("p", "tm-empty", GONE));
@@ -865,7 +867,8 @@ window.addEventListener("message", (event: MessageEvent<TraceMapHostMessage>) =>
       gone = true;
       return draw();
     case "waiting":
-      return void document.body.classList.toggle("tm-waiting", message.waiting);
+      document.body.classList.toggle("tm-waiting", message.waiting);
+      return tree ? undefined : draw();
     case "problem":
       returning = undefined;
       return say(message.text);

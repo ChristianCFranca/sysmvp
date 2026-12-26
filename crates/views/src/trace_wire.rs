@@ -65,10 +65,19 @@ pub struct TraceLevelsParams {
     #[ts(optional)]
     pub project_uri: Option<String>,
     pub side: TraceSideName,
-    pub tokens: Vec<String>,
+    pub elements: Vec<TracePlace>,
 }
 
-/// `spec42/traceLevels` result, one level per requested token and in the same order.
+/// An element, and where it is meant when it is one of several: the `engine` of `car`.
+#[derive(Debug, Clone, PartialEq, Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct TracePlace {
+    pub token: String,
+    /// As the row of the element gives it.
+    pub within: Vec<String>,
+}
+
+/// `spec42/traceLevels` result, one level per requested element and in the same order.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct TraceLevelsResult {
@@ -104,9 +113,9 @@ pub struct TraceRow {
     /// The feature chain the author reached the element itself through: the relationship holds in
     /// that context only.
     pub own_path: Option<String>,
-    /// The one context in which the target is meant. Below this row, leave out the target's
-    /// `specialization` rows and those whose `ownPath` is another context.
-    pub context: Option<String>,
+    /// The tokens of the features through which the target is meant, when it is one of several.
+    /// The level below this row is asked for with them.
+    pub within: Vec<String>,
     /// The definition or general element that states the relationship, when it is inherited.
     pub via: Option<String>,
     /// Whether the target has neighbours of its own on the same side.

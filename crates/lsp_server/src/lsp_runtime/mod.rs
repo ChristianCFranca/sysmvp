@@ -1060,7 +1060,7 @@ impl Backend {
         Ok(::views::trace::trace_levels(
             &model,
             params.side,
-            &params.tokens,
+            &params.elements,
         ))
     }
 

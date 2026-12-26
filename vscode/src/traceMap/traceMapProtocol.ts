@@ -3,6 +3,7 @@
 import type { SourceRef } from "../generated/traceability-map/SourceRef";
 import type { TraceFocusDocument } from "../generated/traceability-map/TraceFocusDocument";
 import type { TraceLevelDocument } from "../generated/traceability-map/TraceLevelDocument";
+import type { TracePlace } from "../generated/traceability-map/TracePlace";
 import type { TraceSideName } from "../generated/traceability-map/TraceSideName";
 
 /** Why a trace arrives: the editor's cursor moved, the reader asked for it in the panel, or the
@@ -23,7 +24,7 @@ export type TraceMapHostMessage =
 
 export type TraceMapWebviewMessage =
   | { type: "ready" }
-  | { type: "levels"; id: number; side: TraceSideName; tokens: string[] }
+  | { type: "levels"; id: number; side: TraceSideName; elements: TracePlace[] }
   /** Centre the map on an element, and show its declaration. */
   | { type: "trace"; token: string }
   /** Show a declaration or statement in the editor. `name`: the range is a name, to select. */

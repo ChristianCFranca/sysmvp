@@ -141,11 +141,9 @@ pub struct TraceNeighbour {
     /// The feature chain the author reached the element itself through: `satisfy r by car.engine`
     /// says something of `engine` in `car` only.
     pub own_path: Option<Box<str>>,
-    /// The one context in which the target is meant, when it is not the target in general: its
-    /// `path`, or `car.engine` for the `engine` that `car` inherits. Of the target's neighbours,
-    /// those stated for another context (another `own_path`) and the elements that specialize it
-    /// do not belong below this one.
-    pub context: Option<Box<str>>,
+    /// The features through which the target is meant, when it is one of several: `car`, for the
+    /// `engine` of `car.engine` that `Car` declares. The next level is asked for with them.
+    pub within: Box<[SymbolId]>,
     /// The definition or general element that states the relationship, when it is inherited.
     pub via: Option<SymbolId>,
     /// Whether the target has neighbours of its own on the same side.

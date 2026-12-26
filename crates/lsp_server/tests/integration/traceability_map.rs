@@ -25,10 +25,10 @@ fn at(session: &mut TestSession, line: u32, character: u32) -> Value {
     ))
 }
 
-fn levels(session: &mut TestSession, side: &str, tokens: &[&Value]) -> Value {
+fn levels(session: &mut TestSession, side: &str, elements: &[Value]) -> Value {
     result(session.request(
         "spec42/traceLevels",
-        json!({ "modelUri": URI, "side": side, "tokens": tokens }),
+        json!({ "modelUri": URI, "side": side, "elements": elements }),
     ))
 }
 
@@ -63,9 +63,16 @@ fn a_trace_is_read_one_level_at_a_time() {
     assert_eq!(performed["via"], "Controller");
     assert_eq!(performed["continues"], true);
 
-    // The next level is asked for by the token of the row.
+    // The next level is asked for by what the row gives of its element.
     let modulate = &performed["target"]["element"]["token"];
-    let next = levels(&mut session, "why", &[modulate, &json!("gone")]);
+    let next = levels(
+        &mut session,
+        "why",
+        &[
+            json!({ "token": modulate, "within": performed["within"] }),
+            json!({ "token": "gone", "within": [] }),
+        ],
+    );
     assert_eq!(next["modelDigest"], answer["modelDigest"]);
     let satisfied = &next["levels"][0]["rows"][0];
     assert_eq!(satisfied["relation"]["kind"], "satisfy");

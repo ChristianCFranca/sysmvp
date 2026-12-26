@@ -4,6 +4,7 @@ import type { TraceFocusDocument } from "../generated/traceability-map/TraceFocu
 import type { TraceElementLabel } from "../generated/traceability-map/TraceElementLabel";
 import type { TraceKindName } from "../generated/traceability-map/TraceKindName";
 import type { TraceLevelDocument } from "../generated/traceability-map/TraceLevelDocument";
+import type { TracePlace } from "../generated/traceability-map/TracePlace";
 import type { TraceRelationLabel } from "../generated/traceability-map/TraceRelationLabel";
 import type { TraceRow } from "../generated/traceability-map/TraceRow";
 import type { TraceSideName } from "../generated/traceability-map/TraceSideName";
@@ -13,7 +14,7 @@ import type { TraceTargetLabel } from "../generated/traceability-map/TraceTarget
  * reads what is open then. */
 export class NewerModel extends Error {}
 
-export type LevelReader = (side: TraceSideName, tokens: string[]) => Promise<TraceLevelDocument[]>;
+export type LevelReader = (side: TraceSideName, elements: TracePlace[]) => Promise<TraceLevelDocument[]>;
 
 /** Rows Expand All and the filter read on one side before they stop. */
 export const ROW_LIMIT = 500;
@@ -22,6 +23,7 @@ const GROUP_LIMIT = 5;
 const GROUP_SHOWN = 4;
 /** No name or token holds it, so a key's prefix is exactly a row above it. */
 export const SEPARATOR = "\u001f";
+const WITHIN = "\u001e";
 
 /** What the reader opened, on one side. */
 export interface Opened {
@@ -53,6 +55,19 @@ export type TreeLine =
 
 export function tokenOf(target: TraceTargetLabel): string | null {
   return target.status === "resolved" ? target.element.token : null;
+}
+
+/** The element of a row, apart from the same one meant within other features. */
+function placeOf(row: TraceRow): string | null {
+  const token = tokenOf(row.target);
+  return token && [token, ...row.within].join(WITHIN);
+}
+
+/** Whether a chain through `path` is at the same element again, or only one level deeper in a
+ * definition that contains itself, which has no end. */
+function comesBack(place: string, path: readonly string[]): boolean {
+  const [token, ...within] = place.split(WITHIN);
+  return path.includes(place) || (within.includes(token) && path.some((above) => above.split(WITHIN)[0] === token));
 }
 
 /** How a reader names an element that may have no name of its own. */
@@ -95,6 +110,7 @@ export function keywordOf(relation: TraceRelationLabel): string | null {
 }
 
 export class TraceTree {
+  /** By `placeOf`. */
   private readonly levels: Record<TraceSideName, Map<string, TraceLevelDocument>> = { why: new Map(), how: new Map() };
   opened: Record<TraceSideName, Opened> = { why: nothingOpened(), how: nothingOpened() };
 
@@ -138,28 +154,29 @@ export class TraceTree {
     for (;;) {
       const missing = new Set<string>();
       for (const line of this.lines(side, opened)) {
-        if (line.type === "row" && line.state === "loading") missing.add(tokenOf(line.row.target) as string);
+        if (line.type === "row" && line.state === "loading") missing.add(placeOf(line.row) as string);
       }
       if (!missing.size) return;
       await this.load(side, [...missing]);
     }
   }
 
-  private async load(side: TraceSideName, tokens: string[]): Promise<void> {
-    const wanted = tokens.filter((token) => !this.levels[side].has(token));
+  private async load(side: TraceSideName, places: string[]): Promise<void> {
+    const wanted = places.filter((place) => !this.levels[side].has(place));
     if (!wanted.length) return;
-    const levels = await this.read(side, wanted);
-    wanted.forEach((token, index) => this.levels[side].set(token, levels[index]));
+    const elements = wanted.map((place) => {
+      const [token, ...within] = place.split(WITHIN);
+      return { token, within };
+    });
+    const levels = await this.read(side, elements);
+    wanted.forEach((place, index) => this.levels[side].set(place, levels[index]));
   }
 
   /** The lines of one side, in reading order. */
   lines(side: TraceSideName, opened: Opened = this.opened[side]): TreeLine[] {
     const lines: TreeLine[] = [];
     const open = new Map<string, number>();
-    const walk = (read: TraceLevelDocument, parent: string, depth: number, path: readonly string[], context: string | null = null) => {
-      // `car.engine` is one engine: not the ones that specialize it, nor what is stated of another.
-      const belongs = (row: TraceRow) => row.relation.kind !== "specialization" && (row.ownPath === null || row.ownPath === context);
-      const level = context === null ? read : { ...read, rows: read.rows.filter(belongs) };
+    const walk = (level: TraceLevelDocument, parent: string, depth: number, path: readonly string[]) => {
       const seen = new Map<string, number>();
       const totals = new Map<TraceKindName, number>();
       for (const row of level.rows) totals.set(row.relation.kind, (totals.get(row.relation.kind) ?? 0) + 1);
@@ -172,18 +189,18 @@ export class TraceTree {
         const group = `${parent}${SEPARATOR}${kind}`;
         const cut = total > GROUP_LIMIT && !opened.groups.has(group);
         if (!cut || position <= GROUP_SHOWN) {
-          const token = tokenOf(row.target);
-          const name = `${kind}:${token ?? (row.target.status === "unresolved" ? row.target.authored : "")}`;
+          const place = placeOf(row);
+          const name = `${kind}:${place ?? (row.target.status === "unresolved" ? row.target.authored : "")}`;
           const nth = seen.get(name) ?? 0;
           seen.set(name, nth + 1);
           const key = `${group}${SEPARATOR}${name}${nth ? `:${nth}` : ""}`;
-          const loop = token !== null && path.includes(token);
-          const below = token === null ? undefined : this.levels[side].get(token);
+          const loop = place !== null && comesBack(place, path);
+          const below = place === null ? undefined : this.levels[side].get(place);
           const isOpen = opened.rows.has(key) && row.continues && !loop;
           const state: RowState = loop ? "loop" : !row.continues ? "leaf" : !isOpen ? "closed" : below ? "open" : "loading";
-          if (state === "open") open.set(token as string, open.get(token as string) ?? lines.length);
+          if (state === "open") open.set(place as string, open.get(place as string) ?? lines.length);
           lines.push({ type: "row", key, depth, row, state, openElsewhere: null });
-          if (state === "open") walk(below as TraceLevelDocument, key, depth + 1, [...path, token as string], row.context);
+          if (state === "open") walk(below as TraceLevelDocument, key, depth + 1, [...path, place as string]);
         }
         const last = !level.rows.slice(index + 1).some((other) => other.relation.kind === kind);
         if (cut && last) lines.push({ type: "more", key: group, depth, count: total - GROUP_SHOWN, kind });
@@ -193,7 +210,7 @@ export class TraceTree {
     walk(this.focus[side], side, 0, [this.token]);
     lines.forEach((line, index) => {
       if (line.type !== "row" || line.state !== "closed") return;
-      const at = open.get(tokenOf(line.row.target) ?? "");
+      const at = open.get(placeOf(line.row) ?? "");
       if (at !== undefined) line.openElsewhere = at < index ? "above" : "below";
     });
     return lines;
@@ -245,19 +262,19 @@ export class TraceTree {
     for (;;) {
       for (const line of this.lines(side, all)) if (line.type === "more") all.groups.add(line.key);
       const rows = this.lines(side, all).filter((line) => line.type === "row");
-      const frontier: Array<{ key: string; token: string }> = [];
-      for (const { row, state } of rows) if (state === "open") visited.add(tokenOf(row.target) as string);
+      const frontier: Array<{ key: string; place: string }> = [];
+      for (const { row, state } of rows) if (state === "open") visited.add(placeOf(row) as string);
       for (const { key, row, state } of rows) {
-        const token = tokenOf(row.target);
-        if (state !== "closed" || token === null || visited.has(token)) continue;
-        visited.add(token);
-        frontier.push({ key, token });
+        const place = placeOf(row);
+        if (state !== "closed" || place === null || visited.has(place)) continue;
+        visited.add(place);
+        frontier.push({ key, place });
       }
       if (!frontier.length || !complete) return { opened: all, complete };
-      await this.load(side, frontier.map(({ token }) => token));
+      await this.load(side, frontier.map(({ place }) => place));
       let count = rows.length;
-      for (const { key, token } of frontier) {
-        count += this.levels[side].get(token)?.rows.length ?? 0;
+      for (const { key, place } of frontier) {
+        count += this.levels[side].get(place)?.rows.length ?? 0;
         complete = count <= ROW_LIMIT;
         if (!complete) break;
         all.rows.add(key);
