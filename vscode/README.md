@@ -47,6 +47,22 @@ to open its declaration, and export any view as SVG or PNG for your slides and r
   <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png" alt="Traceability matrix of a kettle with only #derivation shown: which need each requirement comes from, with the requirement and the need that have no derivation in yellow" width="750" />
 </p>
 
+## Traceability Map
+
+Put the cursor on an element and the map answers two questions. **Why** is it there: up to the
+requirement, the need and the concern behind it. **How** is it done: down to what satisfies it,
+performs it and verifies it. The map follows the cursor, shows the `doc` text of what it lists, and
+says where the chain stops: a requirement that nothing satisfies or verifies, a part that nothing
+gives a reason for.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/traceability-map-light.png" alt="The cursor on requirement SYS-02 of a kettle and the Traceability Map beside it. Why: derived from the need N-02, which frames the concern of boiling dry. How: satisfied by the action switchOff, performed by the thermostat, and verified by shutOffTest" width="880" />
+</p>
+
+It needs no `view` in the model. Click a row to open its declaration, click its type to open the
+definition, and double-click to trace from there. [The guide](https://github.com/ChristianCFranca/sysmvp/blob/main/docs/user/TRACEABILITY-MAP.md)
+says which side each relationship is on.
+
 ## Start in two minutes
 
 1. Open an empty folder, create `kettle.sysml` and paste this small electric kettle:
@@ -93,7 +109,6 @@ SysML standard library are inside the extension: nothing to install or configure
 | --- | --- |
 | Completion and import fixes | Names from your model and the libraries. Accepting one adds the missing import. |
 | Navigation | Go to definition, find references, rename, document symbols and type hierarchy. |
-| Traceability Map | Why the element at the cursor exists and what realizes it: from a part to its action, its requirements and the need, in one tree. |
 | Hover | Documentation, resolved types and values. |
 | Formatting and highlighting | A formatter for SysML v2 and KerML, and highlighting by SysML category (below). |
 | Libraries | The OMG standard library is bundled. Add your own with **SysMVP: Library: Manage Custom Libraries**. |

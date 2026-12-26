@@ -7,6 +7,8 @@ what realizes it. It lives in the **SysMVP** container of the secondary side bar
 It needs no `view` in the model. Place the cursor on a part and read the action it performs, the
 requirements that action satisfies, with their text, and the chain up to the need and its concern.
 
+![The cursor on requirement SYS-02 of a kettle and the Traceability Map beside it, with its need and concern under Why and its action, part and test under How](../../vscode/media/marketplace/traceability-map-light.png)
+
 ## Reading the map
 
 - **Why** goes up: where the element comes from.

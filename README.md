@@ -7,6 +7,7 @@ clean diagrams, so you can spend your time modeling the system.</p>
   <a href="#why">Why</a> ·
   <a href="#what-it-feels-like">What it feels like</a> ·
   <a href="#views">Views</a> ·
+  <a href="#traceability-map">Traceability Map</a> ·
   <a href="#start-in-two-minutes">Start in two minutes</a> ·
   <a href="#the-spec-is-the-law">The spec is the law</a> ·
   <a href="#the-numbers">The numbers</a>
@@ -117,6 +118,25 @@ values in the model back it: `✓`, `✗` in red, or `?` when they do not decide
 The General View covers definitions, usages, specialization and compartments. Press `/` in the
 Views panel to search every view by name, package or kind, pin the ones you use, or let the
 panel follow the cursor.
+
+## Traceability Map
+
+Put the cursor on an element and the map answers two questions. **Why** is it there: up to the
+requirement, the need and the concern behind it. **How** is it done: down to what satisfies it,
+performs it and verifies it. The map follows the cursor, shows the `doc` text of what it lists, and
+says where the chain stops: a requirement that nothing satisfies or verifies, a part that nothing
+gives a reason for.
+
+<p align="center">
+  <img src="vscode/media/marketplace/traceability-map-light.png" alt="The cursor on requirement SYS-02 of a kettle and the Traceability Map beside it. Why: derived from the need N-02, which frames the concern of boiling dry. How: satisfied by the action switchOff, performed by the thermostat, and verified by shutOffTest" width="880">
+</p>
+
+<p align="center"><sub>The cursor is on <code>SYS-02</code>. Up, the need it derives from and the concern behind
+that need. Down, the action that satisfies it, the part that performs the action, and the test.</sub></p>
+
+It needs no `view` in the model. Click a row to open its declaration, click its type to open the
+definition, and double-click to trace from there. [The guide](docs/user/TRACEABILITY-MAP.md)
+says which side each relationship is on, with its clause.
 
 ## Start in two minutes
 
