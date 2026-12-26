@@ -224,6 +224,10 @@ reader.
 | … that SysMVP enforces today | **361** |
 | … that the OMG pilot does not check, so the decision comes from the text | 54 |
 
+Six of those 54 rules concern a composite `item` or `part` inside an attribute. The pilot 0.64.0 is
+silent there because it already follows the SysML 2.1 beta, which makes such a feature referential
+(SYSML21-19). In SysML 2.0, the version SysMVP checks, it is an error.
+
 The 365 pairs live in the snapshot corpus
 ([`tests/snapshots/validation/spec_rules/`](tests/snapshots/validation/spec_rules/)), and CI fails
 a pull request that breaks one. A rule SysMVP does not enforce yet stays visible as `BLOCKED`, with
