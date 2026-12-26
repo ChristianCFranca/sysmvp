@@ -3391,6 +3391,9 @@ macro_rules! ast_traversal {
                 PartUsageBodyElement::StateUsage(field_0) => {
                     visitor.visit_state_usage(field_0);
                 }
+                PartUsageBodyElement::ExhibitState(field_0) => {
+                    visitor.visit_exhibit_state(field_0);
+                }
                 PartUsageBodyElement::ActionUsage(field_0) => {
                     visitor.visit_action_usage(&$($mutability)? **field_0);
                 }
@@ -4861,8 +4864,8 @@ macro_rules! ast_traversal {
                 OccurrenceBodyElement::EndDecl(field_0) => {
                     visitor.visit_end_decl(field_0);
                 }
-                OccurrenceBodyElement::StateUsage(field_0) => {
-                    visitor.visit_state_usage(field_0);
+                OccurrenceBodyElement::ExhibitState(field_0) => {
+                    visitor.visit_exhibit_state(field_0);
                 }
                 OccurrenceBodyElement::PortUsage(field_0) => {
                     visitor.visit_port_usage(&$($mutability)? **field_0);

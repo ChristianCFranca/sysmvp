@@ -1974,10 +1974,7 @@ pub(crate) fn emit_occurrence_body_element(
             crate::emit::structure::emit_connection_usage(w, path, &c.value)
         }
         crate::ast::OccurrenceBodyElement::Perform(p) => emit_perform(w, path, &p.value),
-        crate::ast::OccurrenceBodyElement::StateUsage(s) => {
-            // Occurrence-body `StateUsage` nodes are exhibit usages (§6 G30 / G18).
-            emit_occurrence_exhibit(w, path, &s.value)
-        }
+        crate::ast::OccurrenceBodyElement::ExhibitState(e) => emit_exhibit_state(w, path, &e.value),
         crate::ast::OccurrenceBodyElement::SuccessionUsage(s) => {
             emit_succession_usage(w, path, &s.value)
         }
@@ -1985,58 +1982,6 @@ pub(crate) fn emit_occurrence_body_element(
             structure::emit_metadata_keyword_usage(w, path, &m.value)
         }
     }
-}
-
-fn emit_occurrence_exhibit(
-    w: &mut EmitWriter<'_>,
-    path: &str,
-    usage: &StateUsage,
-) -> Result<(), EmitError> {
-    emit_visibility(w, usage.membership.visibility);
-    if let Some(dir) = usage.direction {
-        emit_direction(w, dir);
-    }
-    if usage.is_derived {
-        w.push_str("derived ");
-    }
-    if usage.is_abstract {
-        w.push_str("abstract ");
-    }
-    if usage.is_reference {
-        w.push_str("ref ");
-    }
-    if usage.is_individual {
-        w.push_str("individual ");
-    }
-    w.push_str("exhibit ");
-    if let Some(reference) = usage.state_reference {
-        w.push_qualified_reference(&format!("{path}/state"), reference)?;
-    } else {
-        w.push_str("state ");
-        emit_identification(
-            w,
-            &crate::ast::Identification {
-                short_name: usage.short_name,
-                name: usage.name,
-            },
-        )?;
-    }
-    if let Some(typing) = &usage.typing {
-        emit_typing_clause(w, &typing.value)?;
-    } else if let Some(ty) = usage.type_name {
-        w.push_str(" : ");
-        w.push_qualified_reference(path, ty)?;
-    }
-    if let Some(mult) = &usage.multiplicity {
-        emit_multiplicity(w, &mult.value)?;
-    }
-    if let Some(subsets) = &usage.subsets {
-        emit_subsetting_clause(w, &subsets.value)?;
-    }
-    if let Some(redefines) = &usage.redefines {
-        emit_subsetting_clause(w, &redefines.value)?;
-    }
-    emit_state_def_body(w, path, &usage.body)
 }
 
 pub(crate) fn emit_succession_usage(

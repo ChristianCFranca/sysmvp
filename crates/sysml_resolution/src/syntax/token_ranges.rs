@@ -1381,7 +1381,7 @@ fn collect_semantic_ranges_occurrence_body_element(
             }
         }
         OBE::FlowUsage(flow) => collect_semantic_ranges_flow_usage(ctx, flow, out),
-        OBE::StateUsage(state_usage) => collect_semantic_ranges_state_usage(ctx, state_usage, out),
+        OBE::ExhibitState(exhibit) => collect_semantic_ranges_exhibit_state(ctx, exhibit, out),
         // `end name : Type;` (or nested forms) inside allocation/connection-like definition
         // bodies -- same highlighting `CDBE::EndDecl`/`IDBE::EndDecl` already use.
         OBE::EndDecl(end_decl) => {
@@ -1550,26 +1550,7 @@ fn collect_semantic_ranges_part_def_body_element(
             }
         }
         PDBE::Perform(perform) => collect_semantic_ranges_perform(ctx, perform, out),
-        PDBE::ExhibitState(exhibit) => {
-            push_usage_name_type_spans(
-                ctx.source,
-                &exhibit.span,
-                exhibit.value.name,
-                exhibit
-                    .value
-                    .typing
-                    .as_ref()
-                    .and_then(|relationship| relationship.value.target.first().copied())
-                    .and_then(|target| ctx.type_text(Some(target))),
-                None,
-                out,
-            );
-            if let StateDefBody::Brace { elements, .. } = &exhibit.value.body {
-                for element in elements {
-                    collect_semantic_ranges_state_def_body_element(ctx, element, out);
-                }
-            }
-        }
+        PDBE::ExhibitState(exhibit) => collect_semantic_ranges_exhibit_state(ctx, exhibit, out),
         PDBE::CalcUsage(calc_node) => {
             out.push((span_to_source_range(&calc_node.span), SyntaxRole::Function));
             if let CalcDefBody::Brace { .. } = &calc_node.value.body {}
@@ -1675,6 +1656,7 @@ fn collect_semantic_ranges_part_usage_body_element(
         }
         PUBE::ActionUsage(usage) => collect_semantic_ranges_action_usage(ctx, usage.as_ref(), out),
         PUBE::StateUsage(state_usage) => collect_semantic_ranges_state_usage(ctx, state_usage, out),
+        PUBE::ExhibitState(exhibit) => collect_semantic_ranges_exhibit_state(ctx, exhibit, out),
         PUBE::Satisfy(satisfy) => collect_semantic_ranges_satisfy(ctx, satisfy, out),
         PUBE::FlowUsage(flow) => collect_semantic_ranges_flow_usage(ctx, flow, out),
         _ => {}
@@ -1961,6 +1943,31 @@ fn collect_semantic_ranges_for_loop(
     if let ActionDefBody::Brace { elements, .. } = &for_loop.body.body {
         for element in elements {
             collect_semantic_ranges_action_def_body_element(ctx, element, out);
+        }
+    }
+}
+
+fn collect_semantic_ranges_exhibit_state(
+    ctx: &RangeCtx<'_>,
+    exhibit: &sysml_v2_parser::Node<sysml_v2_parser::ast::ExhibitState>,
+    out: &mut Vec<(SyntaxRange, SyntaxRole)>,
+) {
+    push_usage_name_type_spans(
+        ctx.source,
+        &exhibit.span,
+        exhibit.value.name,
+        exhibit
+            .value
+            .typing
+            .as_ref()
+            .and_then(|relationship| relationship.value.target.first().copied())
+            .and_then(|target| ctx.type_text(Some(target))),
+        None,
+        out,
+    );
+    if let StateDefBody::Brace { elements, .. } = &exhibit.value.body {
+        for element in elements {
+            collect_semantic_ranges_state_def_body_element(ctx, element, out);
         }
     }
 }

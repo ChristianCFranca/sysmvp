@@ -1483,17 +1483,14 @@ fn nested_occurrence_usage_inside_attribute_def_body_lowers_as_occurrence() {
     );
 }
 
-/// A nested `exhibit` state usage inside an `occurrence def`/usage body (BNF
-/// `OccurrenceBodyElement::StateUsage`, e.g. `exhibit vehicleStates.on;` from the OMG spec
-/// Annex's individuals/snapshots examples) must lower as its own `state` declaration via the
-/// already-existing `lower_state_usage`, not fall through to
-/// `unsupported_occurrence_definition_member`.
+/// An `exhibit` inside an `occurrence def`/usage body, e.g. `exhibit vehicleStates.on;` from the
+/// spec's individuals and snapshots examples, lowers as the exhibit it is.
 #[test]
-fn nested_state_usage_inside_occurrence_def_body_lowers_as_state() {
+fn exhibit_inside_occurrence_def_body_lowers_as_exhibit() {
     let sexpr = semantic_sexpr_for("package P { occurrence def O { exhibit vehicleStates.on; } }");
     assert!(
-        sexpr.contains("(kind state)"),
-        "expected nested state declaration, got: {sexpr}"
+        sexpr.contains("(kind exhibit-state)"),
+        "expected an exhibit, got: {sexpr}"
     );
     assert!(
         !sexpr.contains("unsupported_occurrence_definition_member"),

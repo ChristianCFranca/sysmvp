@@ -599,6 +599,9 @@ impl SemanticModelBuilder {
             PartUsageBodyElement::StateDef(state_def) => {
                 self.lower_state_def(document, Some(owner), state_def)?;
             }
+            PartUsageBodyElement::ExhibitState(node) => {
+                self.lower_exhibit_state(document, Some(owner), family, node)?;
+            }
             PartUsageBodyElement::StateUsage(state_usage) => {
                 self.lower_state_usage(document, Some(owner), state_usage)?;
             }
@@ -2134,8 +2137,13 @@ impl SemanticModelBuilder {
             OccurrenceBodyElement::Perform(perform) => {
                 self.lower_perform(document, Some(owner), perform)?;
             }
-            OccurrenceBodyElement::StateUsage(state_usage) => {
-                self.lower_state_usage(document, Some(owner), state_usage)?;
+            OccurrenceBodyElement::ExhibitState(node) => {
+                self.lower_exhibit_state(
+                    document,
+                    Some(owner),
+                    UnsupportedFamily::OccurrenceDefinitionMember,
+                    node,
+                )?;
             }
             OccurrenceBodyElement::Satisfy(node) => {
                 self.lower_satisfy(

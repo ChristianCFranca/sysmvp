@@ -19,7 +19,7 @@ use crate::parser::node_from_to;
 use crate::parser::occurrence_prefix::{
     next_word_is_reserved, occurrence_usage_prefix, optional_keyword_token,
 };
-use crate::parser::part::{bind_, exhibit_state_as_state_usage, part_usage};
+use crate::parser::part::{bind_, exhibit_state, part_usage};
 use crate::parser::requirement::satisfy;
 use crate::parser::usage::{
     multiplicity_node as multiplicity_parser, optional_typings, specialization_clauses,
@@ -609,10 +609,7 @@ fn own_occurrence_body_element(
         // §6 G30: `exhibit (state)? <name> ...` inside occurrence/snapshot bodies (found while
         // closing G15/G18 — real usage: `exhibit vehicleStates.on { ... }` in OMG spec Annex
         // `6-Individual and Snapshots.sysml`).
-        map(
-            exhibit_state_as_state_usage,
-            OccurrenceBodyElement::StateUsage,
-        ),
+        map(exhibit_state, OccurrenceBodyElement::ExhibitState),
         map(crate::parser::part::connection_usage_member, |n| {
             OccurrenceBodyElement::ConnectionUsage(Box::new(n))
         }),
@@ -914,7 +911,7 @@ mod assert_constraint_name_tests {
         let (rest, node) =
             occurrence_body_element(input("exhibit vehicleStates.on;")).expect("exhibit state");
         assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
-        assert!(matches!(node.value, OccurrenceBodyElement::StateUsage(_)));
+        assert!(matches!(node.value, OccurrenceBodyElement::ExhibitState(_)));
     }
 
     #[test]

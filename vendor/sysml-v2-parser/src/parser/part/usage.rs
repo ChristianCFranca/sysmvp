@@ -1,4 +1,4 @@
-use super::body::{connection_usage_member, exhibit_state};
+use super::body::connection_usage_member;
 use super::prelude::*;
 use crate::parser::attribute::directed_attribute_usage;
 use crate::parser::feature_value_part as usage_value_part;
@@ -1712,8 +1712,8 @@ fn own_part_usage_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<Part
                 ),
             )),
             map(
-                exhibit_state_as_state_usage,
-                PartUsageBodyElement::StateUsage,
+                crate::parser::part::exhibit_state,
+                PartUsageBodyElement::ExhibitState,
             ),
             map(action_usage, |a| {
                 PartUsageBodyElement::ActionUsage(Box::new(a))
@@ -1908,43 +1908,6 @@ fn own_part_usage_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<Part
     ))
     .parse(input)?;
     Ok((input, node_from_to(start, input, elem)))
-}
-
-pub(crate) fn exhibit_state_as_state_usage(
-    input: Input<'_>,
-) -> IResult<Input<'_>, Node<crate::ast::StateUsage>> {
-    let (input, exhibit) = exhibit_state(input)?;
-    let state = crate::ast::StateUsage {
-        then_span: None,
-        direction: exhibit.value.direction,
-        is_derived: exhibit.value.is_derived,
-        is_abstract: exhibit.value.is_abstract,
-        is_variation: false,
-        is_reference: exhibit.value.is_reference,
-        is_individual: exhibit.value.is_individual,
-        name: exhibit.value.name,
-        short_name: exhibit.value.short_name,
-        state_reference: exhibit.value.state_reference,
-        type_name: exhibit
-            .value
-            .typing
-            .as_ref()
-            .and_then(|typing| typing.value.target.first().copied()),
-        typing: exhibit.value.typing,
-        multiplicity: exhibit.value.multiplicity,
-        multiplicity_modifiers: crate::ast::MultiplicityModifiers::default(),
-        subsets: exhibit.value.subsets,
-        // §6 G18: previously dropped, which silently lost the redefinition target of
-        // `exhibit <name> :>> <target>;`.
-        redefines: exhibit.value.redefines,
-        references: exhibit.value.references,
-        body_modifier: exhibit.value.body_modifier,
-        body: exhibit.value.body,
-        // GH-27: `ExhibitState` now carries its own `membership` (visibility prefix), so thread
-        // it through instead of the previous ad hoc `visibility: None`.
-        membership: exhibit.value.membership,
-    };
-    Ok((input, Node::new(exhibit.span, state)))
 }
 
 #[cfg(test)]
