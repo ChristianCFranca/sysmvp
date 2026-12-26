@@ -1971,6 +1971,12 @@ impl<D> SemanticModel<D> {
                 .is_some_and(|range| super::range_contains(range, position))
     }
 
+    /// The name of an element as the source writes it: in quotes unless it is a basic name.
+    pub(crate) fn trace_spelling(&self, symbol: SymbolId) -> Option<std::borrow::Cow<'_, str>> {
+        self.effective_name(self.declaration_of(symbol)?)
+            .map(spelled_name)
+    }
+
     pub(crate) fn trace_element(&self, symbol: SymbolId) -> Option<TraceElement> {
         let id = self.declaration_of(symbol)?;
         let own_doc = |id: DeclarationId| {
@@ -1998,7 +2004,7 @@ impl<D> SemanticModel<D> {
                 .into_iter()
                 .filter_map(|definition| {
                     Some(TraceType {
-                        name: spelled_name(self.effective_name(definition)?).into(),
+                        identity: self.symbol_id(definition)?,
                         location: self.source_location(definition)?,
                     })
                 })

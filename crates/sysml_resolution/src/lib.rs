@@ -1361,6 +1361,11 @@ impl PublishedResolution {
         self.model.trace_element(symbol)
     }
 
+    /// The name of an element as the source writes it: in quotes unless it is a basic name.
+    pub fn trace_spelling(&self, symbol: SymbolId) -> Option<std::borrow::Cow<'_, str>> {
+        self.model.trace_spelling(symbol)
+    }
+
     /// Workspace requirement derivation connections in canonical declaration order.
     pub fn derivation_relationships(&self) -> QueryOutcome<Box<[DerivationRelationship]>> {
         self.model.derivation_relationships()

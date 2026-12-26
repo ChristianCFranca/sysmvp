@@ -181,10 +181,9 @@ pub enum TraceFocus {
 }
 
 /// A definition that types an element.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct TraceType {
-    /// Its name as the source writes it, in quotes unless it is a basic name.
-    pub name: Box<str>,
+    pub identity: SymbolId,
     pub location: SourceLocation,
 }
 

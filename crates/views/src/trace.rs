@@ -250,9 +250,11 @@ fn element(model: &PublishedModel, symbol: SymbolId) -> Option<TraceElementLabel
         short_name: short_name.map(String::from),
         types: types
             .iter()
-            .map(|definition| TraceTypeLabel {
-                name: definition.name.to_string(),
-                source: source(model, definition.location),
+            .filter_map(|definition| {
+                Some(TraceTypeLabel {
+                    name: model.trace().spelling(definition.identity)?.into_owned(),
+                    source: source(model, definition.location),
+                })
             })
             .collect(),
         doc: documentation

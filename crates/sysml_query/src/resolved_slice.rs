@@ -295,6 +295,11 @@ impl TraceQueries<'_> {
     pub fn element(&self, symbol: SymbolId) -> Option<TraceElement> {
         self.model.trace_element(symbol)
     }
+
+    /// The name of an element as the source writes it: in quotes unless it is a basic name.
+    pub fn spelling(&self, symbol: SymbolId) -> Option<std::borrow::Cow<'_, str>> {
+        self.model.trace_spelling(symbol)
+    }
 }
 
 /// Publication topology and dependency queries.
