@@ -299,15 +299,18 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
     const selection = new vscode.Selection(name ? new vscode.Position(endLine, endCharacter) : start, start);
     this.placing += 1;
     try {
-      const document = await vscode.workspace.openTextDocument(vscode.Uri.parse(source.uri));
-      const visible = vscode.window.visibleTextEditors.find((editor) => editor.document === document);
-      const editor = await vscode.window.showTextDocument(document, {
+      const uri = vscode.Uri.parse(source.uri);
+      const shows = (editor: vscode.TextEditor) => editor.document.uri.toString() === uri.toString();
+      const visible = vscode.window.visibleTextEditors.find(shows);
+      // `openTextDocument` would keep the document, and its file in the model, minutes after its
+      // tab is closed.
+      await vscode.commands.executeCommand("vscode.open", uri, {
         viewColumn: visible?.viewColumn ?? vscode.window.activeTextEditor?.viewColumn ?? vscode.ViewColumn.One,
         selection,
         preserveFocus: true,
         preview: true,
-      });
-      this.placed = placeOf(document.uri.toString(), editor.selection.active);
+      } satisfies vscode.TextDocumentShowOptions);
+      this.placed = placeOf(uri.toString(), start);
       // The cursor back where it was before is a move, and one the panel left alone is not.
       const active = vscode.window.activeTextEditor;
       if (active) this.lastCursor = placeOf(active.document.uri.toString(), active.selection.active);
