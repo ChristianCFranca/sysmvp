@@ -509,7 +509,7 @@ export function startLanguageClient(
   log("Language client started");
   logStartupPhase("languageClient:start");
 
-  lspModelProvider = new LspModelProvider(client, clientReadyPromise);
+  lspModelProvider = new LspModelProvider(client);
 
   return {
     client,

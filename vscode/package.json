@@ -513,8 +513,8 @@
         },
         {
           "type": "webview",
-          "id": "sysmlFeatureInspectorView",
-          "name": "Feature Inspector"
+          "id": "spec42TraceabilityMap",
+          "name": "Traceability Map"
         }
       ]
     },
@@ -847,9 +847,10 @@
     "vscode:prepublish": "node scripts/copy-changelog.js && npm run compile",
     "build:extension": "node scripts/build-extension.js",
     "build:fork-view-webview": "node scripts/build-fork-view-webview.js",
-    "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:fork-view-webview",
+    "build:trace-map-webview": "node scripts/build-trace-map-webview.js",
+    "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:fork-view-webview && npm run build:trace-map-webview",
     "test:lm-cli-unit": "tsc -p ./ && node --test out/test/suite/spec42Cli.test.js",
-    "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/forkViewPicker.test.js",
+    "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/forkViewPicker.test.js out/test/suite/traceTree.test.js",
     "typecheck": "tsc -p ./ --noEmit",
     "watch": "tsc -watch -p ./",
     "test": "vscode-test",

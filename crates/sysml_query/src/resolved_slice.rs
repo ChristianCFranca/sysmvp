@@ -63,16 +63,18 @@ pub use sysml_resolution::{
     SatisfyEndpoint, SatisfyPolarity, SatisfyRelationship, SourceLocation, SpecializationCheckKind,
     SpecializationCheckOutcome, SpecializationCheckPrerequisite, SpecializationScope,
     StateSubactionKind, SubsettingConformance, SuggestedView, SymbolEntry, SymbolId, SymbolToken,
-    TextId, TextPosition, TextRange, TriggerKind, TypeDerivedElementCollection,
-    TypeDerivedFactCollection, TypeDerivedFactKind, TypeDerivedFactOutcome,
-    TypeDerivedFactPrerequisite, TypeDerivedFactValue, TypeDerivedRelationshipCollection,
-    TypeFeaturingCheckKind, TypeFeaturingCheckOutcome, TypeFeaturingCheckPrerequisite,
-    TypeReference, UnitResolution, UnsupportedConstruct, UnsupportedConstructId, UsageKind,
-    ValueKind, VerificationOutcome, VerificationRequirement, ViewExposedElements, ViewExposure,
-    ViewExposureObstacle, ViewExposureTarget, ViewFilterComparison, ViewFilterCondition,
-    ViewFilterOperand, ViewFilterPredicate, ViewFilterSource, ViewFilterTarget, ViewRendering,
-    ViewSelection, ViewSelectionObstacle, ViewSelectionOutcome, ViewSpecification, ViewSuggestion,
-    Visibility, VisibilityProvenance, VisibleMemberRef, VisibleMembers,
+    TextId, TextPosition, TextRange, TraceElement, TraceFocus, TraceGap, TraceKind, TraceLateral,
+    TraceLateralRole, TraceLevel, TraceNeighbour, TraceRelation, TraceSide, TraceTarget,
+    TriggerKind, TypeDerivedElementCollection, TypeDerivedFactCollection, TypeDerivedFactKind,
+    TypeDerivedFactOutcome, TypeDerivedFactPrerequisite, TypeDerivedFactValue,
+    TypeDerivedRelationshipCollection, TypeFeaturingCheckKind, TypeFeaturingCheckOutcome,
+    TypeFeaturingCheckPrerequisite, TypeReference, UnitResolution, UnsupportedConstruct,
+    UnsupportedConstructId, UsageKind, ValueKind, VerificationOutcome, VerificationRequirement,
+    ViewExposedElements, ViewExposure, ViewExposureObstacle, ViewExposureTarget,
+    ViewFilterComparison, ViewFilterCondition, ViewFilterOperand, ViewFilterPredicate,
+    ViewFilterSource, ViewFilterTarget, ViewRendering, ViewSelection, ViewSelectionObstacle,
+    ViewSelectionOutcome, ViewSpecification, ViewSuggestion, Visibility, VisibilityProvenance,
+    VisibleMemberRef, VisibleMembers,
 };
 
 pub use sysml_resolution::source::RootDigest;
@@ -246,6 +248,46 @@ impl PublishedModel {
 
     pub fn diagrams(&self) -> DiagramQueries<'_> {
         DiagramQueries { model: &self.inner }
+    }
+
+    pub fn trace(&self) -> TraceQueries<'_> {
+        TraceQueries { model: &self.inner }
+    }
+}
+
+/// Why an element exists and how it is achieved, one level at a time.
+pub struct TraceQueries<'a> {
+    model: &'a sysml_resolution::PublishedResolution,
+}
+
+impl TraceQueries<'_> {
+    /// What a trace is centred on for a cursor, or `None` in the blank space of a package.
+    pub fn focus_at(
+        &self,
+        document: &str,
+        position: TextPosition,
+    ) -> QueryOutcome<Option<TraceFocus>> {
+        self.model.trace_focus_at(document, position)
+    }
+
+    /// What a trace is centred on for one element: itself, or the statement it is.
+    pub fn focus(&self, symbol: SymbolId) -> QueryOutcome<TraceFocus> {
+        self.model.trace_focus(symbol)
+    }
+
+    /// The neighbours of one element, or the ends of one relationship, on one side.
+    pub fn level(&self, symbol: SymbolId, side: TraceSide) -> QueryOutcome<TraceLevel> {
+        self.model.trace_level(symbol, side)
+    }
+
+    /// The elements related to `symbol` by a relationship that states no reason.
+    pub fn laterals(&self, symbol: SymbolId) -> QueryOutcome<Box<[TraceLateral]>> {
+        self.model.trace_laterals(symbol)
+    }
+
+    /// How a trace presents one element.
+    pub fn element(&self, symbol: SymbolId) -> Option<TraceElement> {
+        self.model.trace_element(symbol)
     }
 }
 

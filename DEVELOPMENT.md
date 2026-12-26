@@ -541,7 +541,7 @@ Extension Development Host workflow:
 2. Open the `vscode/` folder in VS Code.
 3. Press F5 to launch the Extension Development Host.
 4. Open a folder containing `.sysml` or `.kerml` files.
-5. Use Feature Inspector, hover, definition, references, and `spec42 check` to compare editor and CLI behavior.
+5. Use the Traceability Map, hover, definition, references, and `spec42 check` to compare editor and CLI behavior.
 
 ## Concurrent publication stress
 

@@ -1,0 +1,94 @@
+/* The Traceability Map. Everything but the relationship colours (`--tm-*`, set by the page from
+   the matrix's tokens) follows the editor's theme. */
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+body {
+  --tm-structure: var(--vscode-descriptionForeground);
+  --tm-surface: var(--vscode-sideBar-background, var(--vscode-editor-background));
+  --tm-strong: var(--vscode-sideBarTitle-foreground, var(--vscode-foreground));
+  --tm-line: var(--vscode-sideBarSectionHeader-border, var(--vscode-panel-border, var(--vscode-widget-border, transparent)));
+  display: flex; flex-direction: column;
+  font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); line-height: 1.45;
+  color: var(--vscode-foreground); background: var(--tm-surface);
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+
+.tm-toolbar { flex: none; display: flex; align-items: center; gap: 2px; padding: 2px 8px; border-bottom: 1px solid var(--tm-line); }
+.tm-spacer { flex: 1; }
+.tm-tool { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 5px; color: var(--vscode-icon-foreground, var(--vscode-foreground)); }
+.tm-tool:hover:enabled { background: var(--vscode-toolbar-hoverBackground); }
+.tm-tool:disabled { opacity: 0.35; cursor: default; }
+.tm-tool[aria-pressed="true"] { background: var(--vscode-inputOption-activeBackground); color: var(--vscode-inputOption-activeForeground); outline: 1px solid var(--vscode-inputOption-activeBorder, transparent); outline-offset: -1px; }
+.tm-search {
+  flex: none; margin: 6px 10px; padding: 4px 6px; font: inherit; border-radius: 2px;
+  color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, var(--tm-line));
+}
+.tm-search:focus { outline: none; border-color: var(--vscode-focusBorder); }
+.tm-note { flex: none; padding: 4px 12px; color: var(--vscode-descriptionForeground); border-bottom: 1px solid var(--tm-line); overflow-wrap: anywhere; }
+
+.tm-map { flex: 1; min-height: 0; overflow: auto; overflow-anchor: none; padding-bottom: 12px; }
+.tm-empty { margin: 0; padding: 12px; color: var(--vscode-descriptionForeground); }
+
+/* The element at the centre. */
+.tm-centre { display: block; width: 100%; padding: 8px 12px 10px; }
+.tm-centre:hover .tm-name { text-decoration: underline; }
+.tm-context { display: block; font-size: 0.92em; color: var(--vscode-descriptionForeground); overflow-wrap: anywhere; }
+.tm-centre .tm-line { display: block; }
+.tm-centre .tm-name { font-size: 1.1em; font-weight: 600; }
+.tm-centre .tm-doc { margin-top: 2px; -webkit-line-clamp: 8; opacity: 1; }
+
+/* Why, How and Related. */
+.tm-section {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 4px; min-height: 26px; padding: 0 10px 0 6px;
+  background: var(--tm-surface); border-top: 1px solid var(--tm-line); cursor: pointer; user-select: none;
+}
+.tm-title { font-weight: 700; color: var(--tm-strong); }
+.tm-subtitle { flex: 1; min-width: 0; margin-left: 2px; font-size: 0.92em; color: var(--vscode-descriptionForeground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tm-count { flex: none; min-width: 18px; padding: 0 5px; border-radius: 9px; font-size: 11px; line-height: 16px; text-align: center; background: var(--vscode-badge-background); color: var(--vscode-badge-foreground); }
+
+/* Rows. One level is one step to the right. */
+.tm-row { position: relative; display: flex; align-items: flex-start; padding: 3px 8px 3px calc(6px + (var(--tm-level) - 2) * 14px); cursor: pointer; }
+.tm-row::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 15px; width: calc((var(--tm-level) - 2) * 14px); pointer-events: none;
+  background: repeating-linear-gradient(to right, var(--vscode-tree-inactiveIndentGuidesStroke, transparent) 0 1px, transparent 1px 14px);
+}
+.tm-row:hover { background: var(--vscode-list-hoverBackground); }
+.tm-row[aria-selected="true"] { background: var(--vscode-list-inactiveSelectionBackground); }
+.tm-twist { flex: none; display: inline-flex; justify-content: center; width: 20px; height: 1.45em; align-items: center; color: var(--vscode-icon-foreground, var(--vscode-foreground)); }
+.tm-body { flex: 1; min-width: 0; }
+.tm-line { overflow-wrap: anywhere; }
+.tm-body > .tm-line { padding-right: 20px; }
+.tm-line > * { margin-right: 2px; }
+.tm-verb { font-weight: 600; font-size: 0.95em; }
+.tm-verb:hover { text-decoration: underline; }
+.tm-id { display: inline-block; max-width: 100%; font-family: var(--vscode-editor-font-family); font-size: 0.95em; color: var(--tm-strong); }
+.tm-name { color: var(--tm-strong); }
+.tm-kind { font-size: 0.92em; color: var(--vscode-descriptionForeground); }
+.tm-doc { font-size: 0.95em; line-height: 1.38; opacity: 0.88; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.tm-row[aria-selected="true"] .tm-doc { -webkit-line-clamp: 8; opacity: 1; }
+.tm-hint { display: flex; align-items: center; gap: 4px; font-size: 0.92em; color: var(--vscode-descriptionForeground); }
+.tm-hint .codicon { font-size: 13px; }
+.tm-hint.tm-foot { padding: 3px 12px 5px 26px; }
+.tm-gap { color: var(--tm-gapText); }
+.tm-trace {
+  position: absolute; top: 2px; right: 6px; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 5px;
+  background: var(--tm-surface); color: var(--vscode-icon-foreground, var(--vscode-foreground)); opacity: 0;
+}
+.tm-row:hover .tm-trace, .tm-row:focus-within .tm-trace, .tm-row[aria-selected="true"] .tm-trace { opacity: 1; }
+.tm-trace:hover { background: var(--vscode-toolbar-hoverBackground, var(--tm-surface)); }
+.tm-more { display: block; padding: 2px 8px 5px calc(26px + (var(--tm-level) - 2) * 14px); color: var(--vscode-textLink-foreground); }
+.tm-more:hover { text-decoration: underline; }
+.tm-more.tm-static { color: var(--vscode-descriptionForeground); text-decoration: none; }
+mark { background: var(--vscode-editor-findMatchHighlightBackground, rgba(234, 92, 0, 0.33)); color: inherit; }
+
+/* A level being read, or a model being analysed again. It shows only when the wait is noticeable. */
+.tm-toolbar { position: relative; }
+.tm-toolbar::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 30%; height: 2px; background: var(--vscode-progressBar-background); opacity: 0; }
+.tm-busy .tm-toolbar::after, .tm-waiting .tm-toolbar::after { animation: tm-progress 1.6s linear 0.5s infinite; }
+@keyframes tm-progress { from { opacity: 1; transform: translateX(0); } to { opacity: 1; transform: translateX(233%); } }
+
+.vscode-high-contrast .tm-section, .vscode-high-contrast-light .tm-section { border-color: var(--vscode-contrastBorder); }
+.vscode-high-contrast .tm-row[aria-selected="true"], .vscode-high-contrast-light .tm-row[aria-selected="true"] { outline: 1px dashed var(--vscode-contrastActiveBorder); outline-offset: -1px; }
+@media (prefers-reduced-motion: reduce) { .codicon-modifier-spin { animation: none; } .tm-toolbar::after { animation-duration: 6s !important; } }

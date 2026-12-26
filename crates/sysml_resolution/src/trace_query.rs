@@ -1,0 +1,185 @@
+//! The published contract of the traceability neighbourhood of one element.
+//!
+//! A trace answers two questions about an element: *why* it exists (what it performs, satisfies,
+//! derives from) and *how* it is achieved (what realizes, satisfies or verifies it). Each
+//! relationship family has one direction, fixed here from the specification, so that a chain that
+//! goes up never turns back down. A relationship whose direction the specification does not give
+//! (`dependency`, a connection with a project keyword) is lateral: it is *related*, never a reason.
+//!
+//! The answer is one level deep. A consumer that draws a tree asks again for the elements the
+//! reader opens, so the cost of a trace is that of what is on screen, not of the whole model.
+
+use crate::{ElementKind, SourceLocation, SymbolId};
+
+/// The family of a trace relationship, in the order a reader meets them.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum TraceKind {
+    /// `perform` of an action by a part (SysML 7.17.6).
+    Perform,
+    /// `exhibit` of a state by a part (SysML 7.18.4).
+    Exhibit,
+    /// An action or state that performs another as part of itself: `perform` in an action, or the
+    /// `entry`, `do` or `exit` action of a state.
+    Call,
+    /// `include` of a use case.
+    Include,
+    /// `allocate a to b`: `b` is responsible for realizing `a` (SysML 7.15.1).
+    Allocation,
+    /// A dependency marked `#refinement`: the client is the more precise one (SysML 9.3.2.2.3).
+    Refinement,
+    /// `satisfy requirement by feature` (SysML 7.21.4).
+    Satisfy,
+    /// `not satisfy requirement by feature`.
+    NotSatisfy,
+    /// A `#derivation` connection: from each derived requirement to the original (SysML 9.6.2).
+    Derivation,
+    /// `frame` of a concern by a requirement (SysML 7.21.1).
+    Frame,
+    /// `verify` of a requirement by a verification case (SysML 7.24.2).
+    Verification,
+    /// A requirement that is a member of another one, or that another one requires.
+    Subrequirement,
+    /// An action that is a step of another one.
+    Step,
+    /// A usage of a definition.
+    Usage,
+    /// A dependency without a meaning of its own (SysML 7.3.1).
+    Dependency,
+    /// A connection the author marked with a keyword (`#conflict connection`).
+    Connection,
+}
+
+impl TraceKind {
+    /// A stable kebab-case name.
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Perform => "perform",
+            Self::Exhibit => "exhibit",
+            Self::Call => "call",
+            Self::Include => "include",
+            Self::Allocation => "allocation",
+            Self::Refinement => "refinement",
+            Self::Satisfy => "satisfy",
+            Self::NotSatisfy => "not-satisfy",
+            Self::Derivation => "derivation",
+            Self::Frame => "frame",
+            Self::Verification => "verification",
+            Self::Subrequirement => "subrequirement",
+            Self::Step => "step",
+            Self::Usage => "usage",
+            Self::Dependency => "dependency",
+            Self::Connection => "connection",
+        }
+    }
+}
+
+/// Which side of a trace a neighbour is on.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum TraceSide {
+    /// Where the element comes from.
+    Why,
+    /// What realizes, satisfies or verifies it.
+    How,
+}
+
+/// The authored statement a neighbour is related by.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TraceRelation {
+    pub kind: TraceKind,
+    /// The relationship's own element, or `None` when the publication gives it none (`include u;`).
+    pub identity: Option<SymbolId>,
+    /// The keyword the author marked a lateral relationship with, without its `#`.
+    pub keyword: Option<Box<str>>,
+    pub location: SourceLocation,
+}
+
+/// What a trace relationship leads to.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum TraceTarget {
+    Element(SymbolId),
+    /// The authored end did not settle to one element. It is reported, not dropped: the author did
+    /// state a relationship.
+    Unresolved {
+        authored: Box<str>,
+    },
+}
+
+/// The role a lateral neighbour has in the relationship.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum TraceLateralRole {
+    /// The element depends on this one.
+    Supplier,
+    /// This one depends on the element.
+    Client,
+    /// The relationship has no direction.
+    Peer,
+}
+
+/// Something a chain lacks, stated as a fact about the model.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum TraceGap {
+    /// Nothing says why the element exists, and it is neither a concern nor a use case.
+    ChainStops,
+    /// A requirement that nothing below it covers and no `satisfy` names.
+    NotSatisfied,
+    /// A requirement that nothing below it covers and no `verify` names.
+    NotVerified,
+}
+
+/// One neighbour on the Why or How side of an element.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TraceNeighbour {
+    pub relation: TraceRelation,
+    pub target: TraceTarget,
+    /// The feature chain the author reached the target through (`brakes.caliper`), when the end is
+    /// a chain. It says in which context the relationship holds.
+    pub path: Option<Box<str>>,
+    /// The definition or general element that states the relationship, when it is inherited.
+    pub via: Option<SymbolId>,
+    /// Whether the target has neighbours of its own on the same side.
+    pub continues: bool,
+    /// What the chain lacks at the target.
+    pub gaps: Box<[TraceGap]>,
+}
+
+/// One lateral neighbour of an element.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TraceLateral {
+    pub relation: TraceRelation,
+    pub target: TraceTarget,
+    pub path: Option<Box<str>>,
+    pub via: Option<SymbolId>,
+    pub role: TraceLateralRole,
+}
+
+/// The neighbours of an element on one side, and what the element itself lacks there.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct TraceLevel {
+    pub neighbours: Box<[TraceNeighbour]>,
+    pub gaps: Box<[TraceGap]>,
+}
+
+/// What a trace is centred on.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum TraceFocus {
+    Element(SymbolId),
+    /// The author's cursor is on a statement such as `satisfy a by b`, which relates elements and
+    /// is not one a trace starts from. Its ends are the neighbours.
+    Relation(TraceRelation),
+}
+
+/// How a trace presents one element: what identifies it to a reader.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TraceElement {
+    pub identity: SymbolId,
+    pub kind: ElementKind,
+    pub name: Option<Box<str>>,
+    pub short_name: Option<Box<str>>,
+    /// The names of the definitions the author typed it by.
+    pub types: Box<[Box<str>]>,
+    /// The first `doc` of the element or, when it has none, of what it specializes.
+    pub documentation: Option<crate::TextId>,
+    /// The names of its owners, outermost first.
+    pub owners: Box<[Box<str>]>,
+    pub location: SourceLocation,
+}

@@ -1,0 +1,471 @@
+//! The trace queries against the real standard library: which side each relationship family is on,
+//! what is inherited, what a chain lacks, and what a cursor means.
+
+use std::sync::Arc;
+
+use sysml_query::resolved_slice::{
+    PublishedModel, QueryAnswer, SymbolId, TextPosition, TraceFocus, TraceGap, TraceLateralRole,
+    TraceSide, TraceTarget,
+};
+
+use crate::common::{stdlib_cli, with_isolated_data_dir};
+
+struct Model {
+    source: String,
+    uri: String,
+    model: Arc<PublishedModel>,
+}
+
+impl Model {
+    fn load(source: &str) -> Self {
+        let workspace = tempfile::tempdir().expect("workspace");
+        let file = workspace.path().join("model.sysml");
+        std::fs::write(&file, source).expect("model");
+        let snapshot = spec42::host_snapshot::load_snapshot_for_paths(
+            &stdlib_cli(),
+            &file,
+            Some(workspace.path()),
+            false,
+        )
+        .expect("the model publishes");
+        Self {
+            source: source.to_owned(),
+            uri: url::Url::from_file_path(&file).expect("uri").to_string(),
+            model: snapshot.published_model_arc(),
+        }
+    }
+
+    fn element(&self, qualified_name: &str) -> SymbolId {
+        let QueryAnswer::Resolved(all) = self.model.inspection().all_elements().answer else {
+            panic!("elements");
+        };
+        all.iter()
+            .map(|element| element.entry.identity)
+            .find(|symbol| self.model.qualified_name(*symbol) == Some(qualified_name))
+            .unwrap_or_else(|| panic!("{qualified_name} is not declared"))
+    }
+
+    fn name(&self, symbol: SymbolId) -> String {
+        self.model
+            .trace()
+            .element(symbol)
+            .and_then(|element| element.name)
+            .map_or_else(|| "?".to_owned(), String::from)
+    }
+
+    fn target(&self, target: &TraceTarget) -> String {
+        match target {
+            TraceTarget::Element(symbol) => self.name(*symbol),
+            TraceTarget::Unresolved { authored } => format!("{authored}?"),
+        }
+    }
+
+    /// The neighbours of one element on one side: `kind target`, then `via` and the chain.
+    fn side(&self, element: &str, side: TraceSide) -> Vec<String> {
+        self.level(self.element(element), side)
+    }
+
+    fn level(&self, symbol: SymbolId, side: TraceSide) -> Vec<String> {
+        let QueryAnswer::Resolved(level) = self.model.trace().level(symbol, side).answer else {
+            panic!("level");
+        };
+        level
+            .neighbours
+            .iter()
+            .map(|row| {
+                let mut text = format!(
+                    "{} {}",
+                    row.relation.kind.as_str(),
+                    self.target(&row.target)
+                );
+                if let Some(via) = row.via {
+                    text += &format!(" via {}", self.name(via));
+                }
+                if let Some(path) = &row.path {
+                    text += &format!(" as {path}");
+                }
+                text
+            })
+            .collect()
+    }
+
+    fn why(&self, element: &str) -> Vec<String> {
+        self.side(element, TraceSide::Why)
+    }
+
+    fn how(&self, element: &str) -> Vec<String> {
+        self.side(element, TraceSide::How)
+    }
+
+    fn gaps(&self, element: &str, side: TraceSide) -> Vec<TraceGap> {
+        let QueryAnswer::Resolved(level) =
+            self.model.trace().level(self.element(element), side).answer
+        else {
+            panic!("level");
+        };
+        level.gaps.to_vec()
+    }
+
+    fn related(&self, element: &str) -> Vec<String> {
+        let QueryAnswer::Resolved(rows) = self.model.trace().laterals(self.element(element)).answer
+        else {
+            panic!("laterals");
+        };
+        rows.iter()
+            .map(|row| {
+                let role = match row.role {
+                    TraceLateralRole::Supplier => "on",
+                    TraceLateralRole::Client => "from",
+                    TraceLateralRole::Peer => "with",
+                };
+                let keyword = row.relation.keyword.as_deref().unwrap_or("-");
+                format!(
+                    "{} {keyword} {role} {}",
+                    row.relation.kind.as_str(),
+                    self.target(&row.target)
+                )
+            })
+            .collect()
+    }
+
+    /// What the cursor means at the first `marker` of the source, `|` marking the character.
+    fn cursor(&self, marker: &str) -> String {
+        let skip = marker.find('|').expect("a cursor");
+        let text = marker.replacen('|', "", 1);
+        let offset = self.source.find(&text).expect("the marker is in the model") + skip;
+        let before = &self.source[..offset];
+        let position = TextPosition {
+            line: before.matches('\n').count() as u32,
+            character: before.len() as u32 - before.rfind('\n').map_or(0, |at| at as u32 + 1),
+        };
+        match self.model.trace().focus_at(&self.uri, position).answer {
+            QueryAnswer::Resolved(Some(TraceFocus::Element(symbol))) => self.name(symbol),
+            QueryAnswer::Resolved(Some(TraceFocus::Relation(relation))) => {
+                let symbol = relation.identity.expect("a declared relationship");
+                format!(
+                    "{}: {:?} <- {:?}",
+                    relation.kind.as_str(),
+                    self.level(symbol, TraceSide::Why),
+                    self.level(symbol, TraceSide::How)
+                )
+            }
+            QueryAnswer::Resolved(None) => "nothing".to_owned(),
+            other => panic!("{other:?}"),
+        }
+    }
+}
+
+const RELATIONS: &str = r#"package P {
+    private import ModelingMetadata::*;
+    private import RequirementDerivation::*;
+
+    concern keepControl;
+    use case emergencyStop { include use case pressPedal; include releasePedal; }
+    use case releasePedal;
+
+    requirement need { frame keepControl; }
+    requirement root;
+    requirement leaf;
+    requirement def Response { requirement delay; }
+    requirement response : Response;
+    requirement group { requirement inner; require response; }
+
+    action modulate { action measure; perform report; }
+    action report;
+    state def Modes { do report; state on; }
+
+    part def Controller {
+        perform modulate;
+        exhibit state modes : Modes;
+        satisfy response;
+    }
+    part brakes {
+        part controller : Controller;
+        part caliper { satisfy requirement grip : Response by controller; }
+        part pump { action pressurize; }
+    }
+    satisfy root by brakes.controller.modulate;
+    not satisfy leaf by brakes.pump;
+    satisfy missing by brakes.pump;
+
+    #derivation connection { end #original ::> need; end #derive ::> root; end #derive ::> leaf; }
+    #refinement dependency from modulate to emergencyStop;
+    dependency from modulate to brakes::pump;
+    allocate modulate to brakes.pump;
+    allocation both allocate (from ::> report, to ::> brakes.caliper);
+
+    verification def Bench { objective { verify root; } }
+    verification bench : Bench;
+}
+"#;
+
+#[test]
+fn each_relationship_has_one_side() {
+    with_isolated_data_dir(|| {
+        let model = Model::load(RELATIONS);
+        // A part exists for what it performs, exhibits and satisfies, its definition's included.
+        assert_eq!(
+            model.why("P::brakes::controller"),
+            [
+                "perform modulate via Controller",
+                "exhibit modes via Controller",
+                "satisfy response via Controller",
+                "satisfy grip",
+            ]
+        );
+        assert!(model.how("P::brakes::controller").is_empty());
+        // `by brakes.controller.modulate` names the performed action through the part.
+        assert_eq!(
+            model.why("P::modulate"),
+            ["refinement emergencyStop", "satisfy root"]
+        );
+        assert_eq!(
+            model.how("P::modulate"),
+            [
+                "perform controller via Controller",
+                "call report",
+                "allocation pump as brakes.pump",
+                "step measure",
+            ]
+        );
+        assert_eq!(model.why("P::report"), ["call modulate", "call Modes"]);
+        assert_eq!(
+            model.how("P::report"),
+            ["allocation caliper as brakes.caliper"]
+        );
+        assert_eq!(model.why("P::root"), ["derivation need"]);
+        assert_eq!(
+            model.how("P::root"),
+            [
+                "satisfy modulate as brakes.controller.modulate",
+                "verification bench via Bench",
+            ]
+        );
+        assert_eq!(model.why("P::need"), ["frame keepControl"]);
+        assert_eq!(model.how("P::keepControl"), ["frame need"]);
+        assert_eq!(
+            model.how("P::emergencyStop"),
+            [
+                "include pressPedal",
+                "include releasePedal",
+                "refinement modulate"
+            ]
+        );
+        assert_eq!(model.why("P::releasePedal"), ["include emergencyStop"]);
+        assert_eq!(model.why("P::group::inner"), ["subrequirement group"]);
+        assert_eq!(
+            model.how("P::group"),
+            ["subrequirement inner", "subrequirement response"]
+        );
+        assert_eq!(
+            model.how("P::response"),
+            [
+                "satisfy controller via Controller",
+                "subrequirement delay via Response"
+            ]
+        );
+        assert_eq!(
+            model.why("P::brakes::pump"),
+            [
+                "perform pressurize",
+                "allocation modulate",
+                "satisfy missing?",
+                "not-satisfy leaf",
+            ]
+        );
+        assert_eq!(
+            model.how("P::Modes"),
+            ["call report", "step on", "usage modes"]
+        );
+        assert_eq!(model.related("P::modulate"), ["dependency - on pump"]);
+        assert_eq!(
+            model.related("P::brakes::pump"),
+            ["dependency - from modulate"]
+        );
+    });
+}
+
+#[test]
+fn a_gap_is_what_the_model_does_not_state() {
+    with_isolated_data_dir(|| {
+        let model = Model::load(RELATIONS);
+        use TraceGap::{ChainStops, NotSatisfied, NotVerified};
+        for (element, side, gaps) in [
+            ("P::need", TraceSide::Why, &[][..]),
+            ("P::keepControl", TraceSide::Why, &[]),
+            ("P::group", TraceSide::Why, &[ChainStops]),
+            // What it is broken into is satisfied and verified there.
+            ("P::need", TraceSide::How, &[]),
+            ("P::group", TraceSide::How, &[]),
+            ("P::root", TraceSide::How, &[]),
+            // Only a `not satisfy` names it.
+            ("P::leaf", TraceSide::How, &[NotSatisfied, NotVerified]),
+            (
+                "P::group::inner",
+                TraceSide::How,
+                &[NotSatisfied, NotVerified],
+            ),
+            // `response` is satisfied, and with it what it contains.
+            (
+                "P::Response::delay",
+                TraceSide::How,
+                &[NotSatisfied, NotVerified],
+            ),
+        ] {
+            assert_eq!(model.gaps(element, side), gaps, "{element} {side:?}");
+        }
+    });
+}
+
+#[test]
+fn a_cursor_means_the_name_under_it_or_the_statement_around_it() {
+    with_isolated_data_dir(|| {
+        let model = Model::load(RELATIONS);
+        for (cursor, focus) in [
+            ("part contr|oller", "controller"),
+            ("part controller : Contr|oller", "Controller"),
+            ("|part controller", "controller"),
+            ("perform mod|ulate", "modulate"),
+            ("satisfy ro|ot by", "root"),
+            (
+                "sat|isfy root by",
+                r#"satisfy: ["satisfy root"] <- ["satisfy modulate as brakes.controller.modulate"]"#,
+            ),
+            (
+                "ver|ify root",
+                r#"verification: ["verification root"] <- ["verification Bench"]"#,
+            ),
+            // The keyword of a marked relationship means the relationship.
+            (
+                "#refi|nement",
+                r#"refinement: ["refinement emergencyStop"] <- ["refinement modulate"]"#,
+            ),
+            (
+                "#deriv|ation connection",
+                r#"derivation: ["derivation need"] <- ["derivation root", "derivation leaf"]"#,
+            ),
+            (
+                "end #orig|inal",
+                r#"derivation: ["derivation need"] <- ["derivation root", "derivation leaf"]"#,
+            ),
+            ("obj|ective", "Bench"),
+            (
+                "    |#derivation connection",
+                r#"derivation: ["derivation need"] <- ["derivation root", "derivation leaf"]"#,
+            ),
+            ("private import Mod|elingMetadata", "nothing"),
+            ("requirement root;\n  |", "nothing"),
+            ("package |P", "P"),
+        ] {
+            assert_eq!(model.cursor(cursor), focus, "{cursor}");
+        }
+    });
+}
+
+/// SysML 9.3.2, 9.6.2: a project keyword whose metadata specializes `#derivation` or `#refinement`
+/// is one, by what its `baseType` or its definition specializes. Any other has no direction.
+#[test]
+fn a_project_keyword_means_what_it_specializes() {
+    with_isolated_data_dir(|| {
+        let model = Model::load(
+            r#"package K {
+    private import ModelingMetadata::*;
+    private import RequirementDerivation::*;
+    metadata def <flowdown> FlowDown :> DerivationMetadata;
+    metadata def <detail> Detail :> Refinement;
+    metadata def <conflict> Conflict;
+
+    requirement a; requirement b; requirement c;
+    action rough; action precise;
+    #flowdown connection { end #original ::> a; end #derive ::> b; }
+    #detail dependency from precise to rough;
+    #conflict connection c1 connect (a, b, c);
+    #conflict dependency from a to c;
+    connection plain connect a to c;
+    #derivation connection def Rule { end #original o : General; end #derive d : Special; }
+    requirement def General; requirement def Special;
+    requirement special : Special;
+}
+"#,
+        );
+        assert_eq!(model.why("K::b"), ["derivation a"]);
+        assert_eq!(model.how("K::a"), ["derivation b"]);
+        assert_eq!(model.why("K::precise"), ["refinement rough"]);
+        assert_eq!(
+            model.related("K::a"),
+            [
+                "dependency conflict on c",
+                "connection conflict with b",
+                "connection conflict with c",
+            ]
+        );
+        // The definition relates the types of its ends, and the ends are not usages of them.
+        assert_eq!(model.why("K::special"), ["derivation General via Special"]);
+        assert_eq!(model.how("K::General"), ["derivation special via Special"]);
+    });
+}
+
+#[test]
+fn a_usage_replaces_what_it_redefines_and_keeps_the_rest() {
+    with_isolated_data_dir(|| {
+        let model = Model::load(
+            r#"package R {
+    requirement def Base { requirement kept; requirement changed; }
+    requirement def Special :> Base { requirement :>> changed; }
+    requirement special : Special;
+    requirement general;
+    requirement specific :> general;
+    requirement source;
+    #RequirementDerivation::derivation connection {
+        end #RequirementDerivation::original ::> source;
+        end #RequirementDerivation::derive ::> general;
+    }
+    part p; satisfy general by p;
+    requirement x; requirement y;
+    dependency from x to x;
+}
+"#,
+        );
+        assert_eq!(
+            model.how("R::special"),
+            [
+                "subrequirement kept via Base",
+                "subrequirement changed via Special"
+            ]
+        );
+        // Every `specific` is a `general`, so it shares the reason; satisfying one `general` does
+        // not satisfy the `specific` one.
+        assert_eq!(model.why("R::specific"), ["derivation source via general"]);
+        assert!(model.how("R::specific").is_empty());
+    });
+}
+
+/// The index is built by the first query and kept: later answers must not depend on the order of
+/// the questions, nor differ from those of a publication that was asked nothing before.
+#[test]
+fn answers_do_not_depend_on_what_was_asked_before() {
+    with_isolated_data_dir(|| {
+        let warm = Model::load(RELATIONS);
+        let elements = [
+            "P::modulate",
+            "P::root",
+            "P::brakes::controller",
+            "P::emergencyStop",
+            "P::response",
+        ];
+        let forward = elements.map(|element| (warm.why(element), warm.how(element)));
+        let mut reversed = elements;
+        reversed.reverse();
+        let mut backward = reversed.map(|element| {
+            let how = warm.how(element);
+            (warm.why(element), how)
+        });
+        backward.reverse();
+        assert_eq!(forward, backward);
+        let cold = Model::load(RELATIONS);
+        assert_eq!(
+            cold.why("P::brakes::controller"),
+            warm.why("P::brakes::controller")
+        );
+    });
+}

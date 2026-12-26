@@ -11,6 +11,7 @@ pub use model_edit::{
 };
 mod redefinition;
 mod repair;
+pub(crate) mod trace;
 pub use import_plan::{
     CompletionImports, ImportChoice, ImportPlan, ImportRemainder, ImportRemainderReason,
 };
@@ -5042,22 +5043,8 @@ impl<D> SemanticModel<D> {
     /// metadata (its `SemanticMetadata` `baseType`) or by typing -- with its ends classified by
     /// what they specialize. Without the library in the publication there are no derivations.
     pub(crate) fn derivation_relationships(&self) -> QueryOutcome<Box<[DerivationRelationship]>> {
-        let anchor = |name: &str| -> Option<DeclarationId> {
-            match self.resolve_qualifier_scopes(None, name).ok()?.as_slice() {
-                [declaration] => Some(*declaration),
-                _ => None,
-            }
-        };
-        let (Some(derivation), Some(original), Some(derived)) = (
-            anchor("DerivationConnections::Derivation"),
-            anchor("DerivationConnections::originalRequirements"),
-            anchor("DerivationConnections::derivedRequirements"),
-        ) else {
+        let Some(anchors) = self.derivation_anchors() else {
             return self.resolved_outcome(Box::default());
-        };
-        let conforms = |specific: DeclarationId, general: DeclarationId| {
-            self.conformance(specific, general, SpecializationScope::AnySpecialization)
-                == Conformance::Conforms
         };
         let target = |target: &RelationshipTarget| match target {
             RelationshipTarget::Resolved(symbol) => DerivationEndpoint::Resolved(*symbol),
@@ -5103,7 +5090,7 @@ impl<D> SemanticModel<D> {
                     return None;
                 }
                 let id = DeclarationId::from_index(index).ok()?;
-                if !conforms(id, derivation) {
+                if !self.specializes(id, anchors.derivation) {
                     return None;
                 }
                 let kind = connector_kind(declaration.kind)?;
@@ -5116,8 +5103,10 @@ impl<D> SemanticModel<D> {
                         .and_then(|symbol| self.declaration_of(symbol));
                     let value = endpoint(&end.endpoint);
                     match role {
-                        Some(end) if conforms(end, original) => originals.push(value),
-                        Some(end) if conforms(end, derived) => deriveds.push(value),
+                        Some(end) if self.specializes(end, anchors.original) => {
+                            originals.push(value)
+                        }
+                        Some(end) if self.specializes(end, anchors.derived) => deriveds.push(value),
                         _ => unclassified.push(value),
                     }
                 }

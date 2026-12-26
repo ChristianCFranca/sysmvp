@@ -1,0 +1,198 @@
+//! The Traceability Map wire contract. TypeScript bindings are generated from these declarations
+//! by `cargo run -p views --bin view_bindings`.
+//!
+//! An answer is one level deep: a client asks for the elements its reader opens. An element token
+//! identifies the same element in a later publication, as long as it is still declared.
+
+use serde::{Deserialize, Serialize};
+use ts_rs::TS;
+
+use crate::wire::SourceRef;
+
+/// `spec42/traceFocus` parameters: the trace of the element at a cursor, or of a known element.
+#[derive(Debug, Clone, PartialEq, Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct TraceFocusParams {
+    /// A document of the project to read.
+    pub model_uri: String,
+    /// The project a library document was opened from, when `modelUri` belongs to several.
+    #[serde(default)]
+    #[ts(optional)]
+    pub project_uri: Option<String>,
+    pub at: TraceAt,
+}
+
+#[derive(Debug, Clone, PartialEq, Deserialize, TS)]
+#[serde(tag = "by", rename_all = "kebab-case", deny_unknown_fields)]
+pub enum TraceAt {
+    /// Zero-based position in `modelUri`, in UTF-16 units.
+    Position {
+        line: u32,
+        character: u32,
+    },
+    Element {
+        token: String,
+    },
+}
+
+/// `spec42/traceFocus` result.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceFocusResult {
+    /// Changes whenever the model does. Levels of different digests must not be mixed.
+    pub model_digest: String,
+    /// Absent in the blank space of a package, and when the element is no longer declared.
+    pub focus: Option<TraceFocusDocument>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceFocusDocument {
+    pub element: TraceElementLabel,
+    /// Set when the focus is a statement such as `satisfy a by b`; `why` and `how` are its ends.
+    pub relation: Option<TraceRelationLabel>,
+    pub why: TraceLevelDocument,
+    pub how: TraceLevelDocument,
+    pub related: Vec<TraceRelatedRow>,
+}
+
+/// `spec42/traceLevels` parameters: the next level below some elements, all on one side.
+#[derive(Debug, Clone, PartialEq, Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct TraceLevelsParams {
+    pub model_uri: String,
+    #[serde(default)]
+    #[ts(optional)]
+    pub project_uri: Option<String>,
+    pub side: TraceSideName,
+    pub tokens: Vec<String>,
+}
+
+/// `spec42/traceLevels` result, one level per requested token and in the same order.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceLevelsResult {
+    pub model_digest: String,
+    pub levels: Vec<TraceLevelDocument>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, TS)]
+#[serde(rename_all = "kebab-case")]
+pub enum TraceSideName {
+    Why,
+    How,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceLevelDocument {
+    pub rows: Vec<TraceRow>,
+    /// Neighbours beyond the size limit of one level, for each kind of relationship.
+    pub omitted: usize,
+    /// What the element itself lacks on this side.
+    pub gaps: Vec<TraceGapName>,
+}
+
+/// One neighbour on the Why or How side.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceRow {
+    pub relation: TraceRelationLabel,
+    pub target: TraceTargetLabel,
+    /// The feature chain the author reached the target through.
+    pub path: Option<String>,
+    /// The definition or general element that states the relationship, when it is inherited.
+    pub via: Option<String>,
+    /// Whether the target has neighbours of its own on the same side.
+    pub continues: bool,
+    pub gaps: Vec<TraceGapName>,
+}
+
+/// One neighbour the model relates without saying which one is the reason.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceRelatedRow {
+    pub relation: TraceRelationLabel,
+    pub target: TraceTargetLabel,
+    pub path: Option<String>,
+    pub via: Option<String>,
+    pub role: TraceRole,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceRelationLabel {
+    pub kind: TraceKindName,
+    /// The keyword the author marked the relationship with, without its `#`.
+    pub keyword: Option<String>,
+    pub source: SourceRef,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[serde(tag = "status", rename_all = "kebab-case")]
+pub enum TraceTargetLabel {
+    Resolved {
+        element: TraceElementLabel,
+    },
+    /// The authored name does not settle to one element.
+    Unresolved {
+        authored: String,
+    },
+}
+
+/// An element as a trace shows it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceElementLabel {
+    pub token: String,
+    /// How the notation spells the kind: `part def`, `use case`.
+    pub kind: String,
+    pub name: Option<String>,
+    pub short_name: Option<String>,
+    pub types: Vec<String>,
+    pub doc: Option<String>,
+    /// The names of its owners, outermost first.
+    pub owners: Vec<String>,
+    /// Whether it is a package, which has no trace of its own.
+    pub is_package: bool,
+    /// Whether a chain is expected to end at it: a concern or a use case.
+    pub is_origin: bool,
+    pub source: SourceRef,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "kebab-case")]
+pub enum TraceKindName {
+    Perform,
+    Exhibit,
+    Call,
+    Include,
+    Allocation,
+    Refinement,
+    Satisfy,
+    NotSatisfy,
+    Derivation,
+    Frame,
+    Verification,
+    Subrequirement,
+    Step,
+    Usage,
+    Dependency,
+    Connection,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "kebab-case")]
+pub enum TraceGapName {
+    ChainStops,
+    NotSatisfied,
+    NotVerified,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "kebab-case")]
+pub enum TraceRole {
+    Supplier,
+    Client,
+    Peer,
+}

@@ -11,7 +11,7 @@ removed features) is in [`FORK.md`](../FORK.md) and the [README](../README.md).
 | Getting started | [user/GETTING-STARTED.md](user/GETTING-STARTED.md) |
 | Supported product workflows | [user/SUPPORTED-WORKFLOWS.md](user/SUPPORTED-WORKFLOWS.md) |
 | Diagram view | [user/DIAGRAM-VIEW.md](user/DIAGRAM-VIEW.md) |
-| Feature Inspector | [user/FEATURE-INSPECTOR.md](user/FEATURE-INSPECTOR.md) |
+| Traceability Map | [user/TRACEABILITY-MAP.md](user/TRACEABILITY-MAP.md) |
 | Libraries & dependencies | [user/LIBRARIES.md](user/LIBRARIES.md) |
 | Examples | [user/EXAMPLES.md](user/EXAMPLES.md) |
 | Calculation expressions and evaluation limits | [user/CALCULATION-EXPRESSIONS.md](user/CALCULATION-EXPRESSIONS.md) |

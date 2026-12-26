@@ -177,6 +177,7 @@ export function registerStatusBar(context: vscode.ExtensionContext): void {
   );
   context.subscriptions.push(
     vscode.languages.onDidChangeDiagnostics(() => updateStatusBar(context)),
+    vscode.window.onDidChangeActiveTextEditor(() => updateStatusBar(context)),
     vscode.workspace.onDidChangeTextDocument((event) => { if (isSysmlDoc(event.document)) updateStatusBar(context); })
   );
   context.subscriptions.push(

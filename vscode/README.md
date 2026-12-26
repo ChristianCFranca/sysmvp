@@ -93,7 +93,8 @@ SysML standard library are inside the extension: nothing to install or configure
 | --- | --- |
 | Completion and import fixes | Names from your model and the libraries. Accepting one adds the missing import. |
 | Navigation | Go to definition, find references, rename, document symbols and type hierarchy. |
-| Hover and Feature Inspector | Documentation, resolved types, inherited features, relationships and values. |
+| Traceability Map | Why the element at the cursor exists and what realizes it: from a part to its action, its requirements and the need, in one tree. |
+| Hover | Documentation, resolved types and values. |
 | Formatting and highlighting | A formatter for SysML v2 and KerML, and highlighting by SysML category (below). |
 | Libraries | The OMG standard library is bundled. Add your own with **SysMVP: Library: Manage Custom Libraries**. |
 
