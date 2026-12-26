@@ -9,6 +9,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-26
+
+The Traceability Map takes the place of the Feature Inspector panel. An existing model can get a new
+error: `exhibit` in a part usage with a name that is not declared used to pass without a word.
+
+### Traceability Map
+
+- Place the cursor on an element to follow it up to its need and down to what realizes and verifies
+  it, in one tree. The
+  [guide](https://github.com/ChristianCFranca/sysmvp/blob/v0.10.0/docs/user/TRACEABILITY-MAP.md)
+  says how to read it.
+- **Removed:** the Feature Inspector panel. The calculated values a part inherits, which only that
+  panel listed, are no longer shown in the editor. `model-export` still has them.
+
+### Validation
+
+- `exhibit` in a part usage names the state it exhibits, and a name that is not declared is reported.
+- `frame concern X;` declares a new concern. When a `concern def X` is visible, the new warning
+  `framed_concern_hides_definition` says that the definition is not framed and how to frame it.
+
+### Views
+
+- The Grid View marks the concerns each requirement frames, and the General View draws the «frame»
+  arrow.
+- "Untraced only" in a Grid View says when nothing is untraced, instead of leaving the table as it
+  was.
+- A view with an arrow into a package that draws another element, such as a `satisfy`, no longer fails.
+
+### Editor
+
+- An element whose quoted name contains an apostrophe is found again by Go to Definition and in the
+  views.
+- `<` has the same color as `>`, in short names such as `<'REQ-01'>` and in comparisons.
+
 ## [0.9.6] - 2026-12-25
 
 An existing model can get new errors: a definition used where SysML asks for a usage, as in
@@ -268,7 +302,8 @@ The first SysMVP release. The version starts again below 1.0: SysMVP is a new ex
   documentation site. Upstream's own Views, Help and Library panels are still there behind
   `spec42.views.showOriginal` and `spec42.sidebar.showOriginal`.
 
-[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.6...HEAD
+[Unreleased]: https://github.com/ChristianCFranca/sysmvp/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.6...v0.10.0
 [0.9.6]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.5...v0.9.6
 [0.9.5]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.4...v0.9.5
 [0.9.4]: https://github.com/ChristianCFranca/sysmvp/compare/v0.9.3...v0.9.4
