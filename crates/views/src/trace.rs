@@ -144,6 +144,7 @@ fn row(model: &PublishedModel, neighbour: &TraceNeighbour) -> Option<TraceRow> {
         target: target(model, &neighbour.target)?,
         path: neighbour.path.as_deref().map(str::to_owned),
         own_path: neighbour.own_path.as_deref().map(str::to_owned),
+        context: neighbour.context.as_deref().map(str::to_owned),
         via: neighbour.via.and_then(|via| name(model, via)),
         continues: neighbour.continues,
         gaps: neighbour.gaps.iter().copied().map(gap).collect(),

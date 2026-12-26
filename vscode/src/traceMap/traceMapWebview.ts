@@ -35,7 +35,7 @@ declare function acquireVsCodeApi(): {
 
 type SectionName = TraceSideName | "related";
 type SavedState = { closed: SectionName[] };
-type Entry = { token: string; opened: Record<TraceSideName, Opened>; selected: string; scroll: number };
+type Entry = { token: string; opened: Record<TraceSideName, Opened>; selected: string; focused: string; scroll: number };
 
 const HISTORY_LIMIT = 50;
 const SLOW_MS = 300;
@@ -117,9 +117,9 @@ async function during(work: (current: TraceTree) => Promise<void>, again?: () =>
     await work(current);
   } catch (error) {
     if (error instanceof NewerModel) {
-      // The newer model may be on screen already, and then nothing else would resume it.
-      if (again && current !== tree && current.token === tree?.token) again();
-      else interrupted = again ?? interrupted;
+      if (current === tree) interrupted = again ?? interrupted;
+      // The newer model is on screen already, and nothing else would resume it.
+      else if (current.token === tree?.token) again?.();
     }
     else if (current === tree) say(error instanceof Error ? error.message : String(error));
   } finally {
@@ -165,7 +165,9 @@ async function show({ digest, focus, cause }: Extract<TraceMapHostMessage, { typ
       refreshing = false;
       // It changed again. The rows the reader opened are still those of the tree on screen.
       if (error instanceof NewerModel) return post({ type: "refresh" });
+      // No answer. The rows stay open, and are read with the next one.
       next = new TraceTree(digest, focus, reader(digest));
+      next.opened = tree.opened;
     }
     if (mine !== generation) return;
     refreshing = false;
@@ -186,7 +188,7 @@ async function show({ digest, focus, cause }: Extract<TraceMapHostMessage, { typ
     await next.restore(entry.opened).catch(() => next.collapse());
     if (mine !== generation) return;
   } else {
-    history = [...history.slice(0, at + 1), { token, opened: next.opened, selected: "", scroll: 0 }].slice(-HISTORY_LIMIT);
+    history = [...history.slice(0, at + 1), { token, opened: next.opened, selected: "", focused: "", scroll: 0 }].slice(-HISTORY_LIMIT);
     at = history.length - 1;
   }
   returning = undefined;
@@ -197,8 +199,11 @@ async function show({ digest, focus, cause }: Extract<TraceMapHostMessage, { typ
   found = undefined;
   search.value = "";
   say("");
+  const hadFocus = map.contains(document.activeElement);
   draw();
   map.scrollTop = entry?.scroll ?? 0;
+  // Back puts the keyboard on the row it left from.
+  if (hadFocus && entry) treeItems().find((item) => item.dataset.key === entry.focused)?.focus({ preventScroll: true });
 }
 
 /** Goes on with what the model change interrupted, and filters the new state as the old one. */
@@ -215,6 +220,7 @@ function remember(): void {
   if (tree && entry?.token === tree.token) {
     entry.opened = tree.opened;
     entry.selected = selected;
+    entry.focused = focusedKey();
     entry.scroll = map.scrollTop;
   }
 }
@@ -388,7 +394,7 @@ function rowNode({ key, level, verb, relation, target, path, ownPath, via, owner
     // "unnamed action" says the kind already.
     if (element.kind !== "requirement" && !name.endsWith(` ${element.kind}`)) facts.push(element.kind);
     if (owner && !path && element.owners.length) facts.push(`in ${element.owners[element.owners.length - 1]}`);
-    if (ownPath) facts.push(`as ${ownPath}`);
+    if (ownPath) facts.push(`only for ${ownPath}`);
     if (via) facts.push(`via ${via}`);
     if (facts.length) line.append(make("span", "tm-kind", facts.join(" · ")));
     body.title = [...element.owners, element.name ?? element.shortName ?? nameOf(element)].join("::") + (element.doc ? `\n\n${element.doc}` : "");
@@ -469,7 +475,7 @@ function lineNodes(side: TraceSideName, lines: TreeLine[]): HTMLElement[] {
         path: row.path,
         ownPath: row.ownPath,
         via: row.via,
-        owner: row.target.status === "resolved" && (shared.get(parentOf(line.key))?.has(nameOf(row.target.element)) ?? false),
+        owner: row.relation.kind === "specialization" || (shared.get(parentOf(line.key))?.has(row.target.status === "resolved" ? nameOf(row.target.element) : "") ?? false),
       },
       found ? "leaf" : state,
       notes,
@@ -574,8 +580,12 @@ function centreNode({ focus }: TraceTree): HTMLElement {
   return centre;
 }
 
+function focusedKey(): string {
+  return (document.activeElement as HTMLElement | null)?.closest<HTMLElement>("[data-key]")?.dataset.key ?? "";
+}
+
 function draw(): void {
-  const focused = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>("[data-key]")?.dataset.key;
+  const focused = focusedKey();
   const hadFocus = map.contains(document.activeElement);
   const scroll = map.scrollTop;
   rowsByKey.clear();

@@ -42,8 +42,8 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
   /** What the panel has yet to follow. Counted, so a change during a request is not lost. */
   private readonly changes = { cursor: 1, model: 1 };
   private readonly followed = { cursor: 0, model: 0 };
-  /** Where the panel itself put the cursor. The map stays as it is until the reader moves it. */
-  private placed: { uri: string; position: vscode.Position } | undefined;
+  /** Where the panel itself put a cursor. The map stays as it is until the reader moves it. */
+  private placed: string | undefined;
   private placing = 0;
   /** The element the reader asked to trace, until the server answers. */
   private wanted: string | undefined;
@@ -111,7 +111,7 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
       case "ready":
         // A new page shows nothing yet, whatever the last one did.
         this.ready = true;
-        this.followed.cursor = 0;
+        if (!this.shown) this.followed.cursor = 0;
         this.followed.model = 0;
         return this.schedule(0);
       case "refresh":
@@ -144,17 +144,13 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
     }, delay);
   }
 
-  /** The cursor, unless the panel put it where it is. */
+  /** The cursor, unless the panel is moving it. */
   private cursor(): { anchor: Anchor; position: vscode.Position } | undefined {
     const editor = vscode.window.activeTextEditor;
     if (this.placing || !editor || !isSysmlDoc(editor.document)) return undefined;
     const uri = editor.document.uri;
     const position = editor.selection.active;
     if (vscode.workspace.getWorkspaceFolder(uri)) this.projectUri = uri.toString();
-    if (this.placed) {
-      if (this.placed.uri === uri.toString() && this.placed.position.isEqual(position)) return undefined;
-      this.placed = undefined;
-    }
     return { anchor: { modelUri: uri.toString(), ...(this.projectUri ? { projectUri: this.projectUri } : {}) }, position };
   }
 
@@ -162,26 +158,30 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
   private async sync(): Promise<void> {
     const cursor = this.cursor();
     if (cursor) {
-      const place = `${cursor.anchor.modelUri}#${cursor.position.line}:${cursor.position.character}`;
-      if (place !== this.lastCursor) {
+      const place = placeOf(cursor.anchor.modelUri, cursor.position);
+      if (place !== this.lastCursor && place !== this.placed) {
         this.changes.cursor += 1;
-        if (!this.pinned) this.wanted = undefined;
+        this.placed = undefined;
       }
       this.lastCursor = place;
     }
     if (!this.ready || !this.view?.visible) return;
-    if (this.wanted !== undefined) return this.trace(this.wanted);
     const { cursor: moves, model } = this.changes;
+    const moved = cursor && !this.pinned && this.followed.cursor !== moves;
+    if (this.wanted !== undefined && !moved) return this.trace(this.wanted);
     try {
-      if (cursor && !this.pinned && this.followed.cursor !== moves) {
+      if (moved) {
         const { line, character } = cursor.position;
         const result = await this.ask(cursor.anchor, { by: "position", line, character });
         if (!result) return;
         this.followed.cursor = moves;
         if (result.focus) {
           this.followed.model = model;
+          this.wanted = undefined;
           return this.show(cursor.anchor, result, "cursor");
         }
+        // Over blank space the cursor asks for nothing, and what the reader asked for stands.
+        if (this.wanted !== undefined) return this.trace(this.wanted);
       }
       if (this.shown && this.followed.model !== model) {
         const { anchor, token } = this.shown;
@@ -263,8 +263,6 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
       this.wanted = undefined;
       if (!result.focus) return this.post({ type: "missing", token });
       this.followed.model = model;
-      // The map left the cursor's element: the cursor back at the same place is a move.
-      this.lastCursor = "";
       this.show(anchor, result, "panel");
       const { element, relation } = result.focus;
       await this.open(relation?.source ?? element.source, element.name !== null);
@@ -284,6 +282,8 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
         return this.post({ type: "levels", id, digest: modelDigest, levels });
       } catch (error) {
         if (!isPendingAnalysisError(error) || !this.view?.visible || Date.now() >= deadline) {
+          // What stays unread is read when the panel shows again or the analysis ends.
+          this.changes.model += 1;
           this.post({ type: "levels", id, digest: "", levels: null });
           return this.report(error);
         }
@@ -307,13 +307,20 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
         preserveFocus: true,
         preview: true,
       });
-      this.placed = { uri: document.uri.toString(), position: editor.selection.active };
+      this.placed = placeOf(document.uri.toString(), editor.selection.active);
+      // The cursor back where it was before is a move, and one the panel left alone is not.
+      const active = vscode.window.activeTextEditor;
+      if (active) this.lastCursor = placeOf(active.document.uri.toString(), active.selection.active);
     } catch (error) {
       void vscode.window.showErrorMessage(`SysMVP could not open the declaration: ${error instanceof Error ? error.message : String(error)}`);
     } finally {
       this.placing -= 1;
     }
   }
+}
+
+function placeOf(uri: string, position: vscode.Position): string {
+  return `${uri}#${position.line}:${position.character}`;
 }
 
 function html(webview: vscode.Webview, media: vscode.Uri): string {

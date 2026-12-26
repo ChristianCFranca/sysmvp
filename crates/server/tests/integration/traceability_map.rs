@@ -41,7 +41,13 @@ impl Model {
         };
         all.iter()
             .map(|element| element.entry.identity)
-            .find(|symbol| self.model.qualified_name(*symbol) == Some(qualified_name))
+            .find(|symbol| {
+                // A redefinition without a name of its own is known by the one it takes.
+                self.model.trace().element(*symbol).is_some_and(|found| {
+                    let path = found.owners.iter().chain(&found.name);
+                    path.map(|name| &**name).eq(qualified_name.split("::"))
+                })
+            })
             .unwrap_or_else(|| panic!("{qualified_name} is not declared"))
     }
 
@@ -274,9 +280,9 @@ fn each_relationship_has_one_side() {
             model.why("P::brakes::pump"),
             [
                 "perform pressurize",
-                "allocation modulate of brakes.pump",
-                "satisfy missing? of brakes.pump",
-                "not-satisfy leaf of brakes.pump",
+                "allocation modulate",
+                "satisfy missing?",
+                "not-satisfy leaf",
             ]
         );
         assert_eq!(
@@ -511,6 +517,9 @@ fn each_form_of_a_statement_reaches_the_element_it_means() {
 
     part 'it\'s'; part 'a::b' { part inner; }
     satisfy cool by 'it\'s'; satisfy cool by 'a::b'.inner;
+
+    package Lib { action press; part unit { part pump; } }
+    allocate Lib::press to Lib::unit.pump;
 }
 "#,
         );
@@ -540,10 +549,99 @@ fn each_form_of_a_statement_reaches_the_element_it_means() {
             ("part 'it|\\'s'", "it's"),
             ("by 'it|\\'s'", "it's"),
             ("by 'a::|b'.inner", "a::b"),
+            ("allocate Lib|::press", "press"),
+            ("to Li|b::unit.pump", "unit"),
+            ("to Lib::un|it.pump", "unit"),
+            ("to Lib::unit.pu|mp", "pump"),
             ("alias Cool|ing", "cool"),
         ] {
             assert_eq!(model.cursor(cursor), focus, "{cursor}");
         }
+    });
+}
+
+/// What a usage says of a feature it inherits holds of its own feature, not of every one; and below
+/// an inherited member, another usage's redefinition of it is not its own.
+#[test]
+fn an_inherited_member_keeps_its_context() {
+    with_isolated_data_dir(|| {
+        let model = Model::load(
+            r#"package C {
+    requirement stop; requirement tow;
+    part def Car { part engine; }
+    part truck : Car { satisfy stop by engine; }
+    part bus : Car { part :>> engine; }
+    part def Van :> Car { satisfy tow by engine; }
+    part van : Van { part :>> engine; }
+
+    requirement def Set { requirement one; }
+    requirement first : Set { requirement :>> one; }
+    requirement second : Set;
+    requirement third : Set;
+    verification bench { objective { verify first.one; } }
+    part station { part pump; }
+    satisfy stop by station.pump;
+    satisfy third by station.pump;
+
+    action act; state lit; use case brew; concern care;
+    part def P { perform act; exhibit lit; }
+    part p : P { perform action :>> act; exhibit state :>> lit { state extra; } }
+    use case def U { include brew; }
+    use case u : U { include use case better :>> brew; }
+    requirement def F { frame care; }
+    requirement f : F { frame concern :>> care; }
+
+    action whole { if true action branch { action inner; } calc sum; }
+}
+"#,
+        );
+        assert_eq!(
+            model.why("C::Car::engine"),
+            ["satisfy stop of truck.engine", "satisfy tow of Van::engine"]
+        );
+        assert!(model.why("C::bus::engine").is_empty());
+        assert_eq!(model.why("C::van::engine"), ["satisfy tow via engine"]);
+        // `station` declares its pump: the chain is no other context.
+        assert_eq!(
+            model.why("C::station::pump"),
+            ["satisfy stop", "satisfy third"]
+        );
+        let below = |element: &str| {
+            let QueryAnswer::Resolved(level) = model
+                .model
+                .trace()
+                .level(model.element(element), TraceSide::How)
+                .answer
+            else {
+                panic!("level");
+            };
+            let row = level
+                .neighbours
+                .iter()
+                .find(|row| row.relation.kind.as_str() == "subrequirement")
+                .expect("a member");
+            (row.context.clone(), row.continues, row.gaps.to_vec())
+        };
+        assert_eq!(
+            below("C::second"),
+            (
+                Some("second.one".into()),
+                false,
+                vec![TraceGap::NotSatisfied, TraceGap::NotVerified]
+            )
+        );
+        assert_eq!(
+            below("C::third"),
+            (Some("third.one".into()), false, vec![TraceGap::NotVerified])
+        );
+
+        assert_eq!(model.why("C::p"), ["perform act", "exhibit lit"]);
+        assert_eq!(model.how("C::act"), ["perform p"]);
+        assert_eq!(model.why("C::p::lit::extra"), ["step lit as p.lit"]);
+        assert_eq!(model.how("C::u"), ["include better"]);
+        assert_eq!(model.why("C::f"), ["frame care"]);
+        assert_eq!(model.how("C::whole"), ["step branch", "step sum"]);
+        assert_eq!(model.why("C::whole::branch"), ["step whole"]);
     });
 }
 

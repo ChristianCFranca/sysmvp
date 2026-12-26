@@ -104,6 +104,9 @@ pub struct TraceRow {
     /// The feature chain the author reached the element itself through: the relationship holds in
     /// that context only.
     pub own_path: Option<String>,
+    /// The one context in which the target is meant. Below this row, leave out the target's
+    /// `specialization` rows and those whose `ownPath` is another context.
+    pub context: Option<String>,
     /// The definition or general element that states the relationship, when it is inherited.
     pub via: Option<String>,
     /// Whether the target has neighbours of its own on the same side.

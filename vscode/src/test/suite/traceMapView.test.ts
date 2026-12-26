@@ -143,6 +143,15 @@ describe("TraceMapView", () => {
     assert.deepStrictEqual(panel.shown(), ["cursor first", "panel third", "cursor first"]);
   });
 
+  it("stays on the element asked for when the model changes and the cursor does not move", async () => {
+    panel = await openPanel();
+    const beside = await vscode.workspace.openTextDocument({ language: "sysml", content: TEXT });
+    await vscode.window.showTextDocument(beside, { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true });
+    await panel.send({ type: "trace", token: "third" });
+    await panel.modelChanged();
+    assert.deepStrictEqual(panel.shown(), ["cursor first", "panel third", "model third"]);
+  });
+
   it("names the element asked for that is no longer declared", async () => {
     panel = await openPanel((params) => (params.at.by === "element" ? { modelDigest: "1", focus: null } : (panel?.byLine ?? (() => ({ modelDigest: "1", focus: null })))(params)));
     await panel.moveTo(2);

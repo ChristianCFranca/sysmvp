@@ -96,7 +96,7 @@ export function keywordOf(relation: TraceRelationLabel): string | null {
 
 export class TraceTree {
   private readonly levels: Record<TraceSideName, Map<string, TraceLevelDocument>> = { why: new Map(), how: new Map() };
-  readonly opened: Record<TraceSideName, Opened> = { why: nothingOpened(), how: nothingOpened() };
+  opened: Record<TraceSideName, Opened> = { why: nothingOpened(), how: nothingOpened() };
 
   constructor(
     readonly digest: string,
@@ -156,9 +156,10 @@ export class TraceTree {
   lines(side: TraceSideName, opened: Opened = this.opened[side]): TreeLine[] {
     const lines: TreeLine[] = [];
     const open = new Map<string, number>();
-    const walk = (read: TraceLevelDocument, parent: string, depth: number, path: readonly string[], inContext = false) => {
-      // `car.engine` is one engine, and not the ones that specialize it elsewhere.
-      const level = inContext ? { ...read, rows: read.rows.filter((row) => row.relation.kind !== "specialization") } : read;
+    const walk = (read: TraceLevelDocument, parent: string, depth: number, path: readonly string[], context: string | null = null) => {
+      // `car.engine` is one engine: not the ones that specialize it, nor what is stated of another.
+      const belongs = (row: TraceRow) => row.relation.kind !== "specialization" && (row.ownPath === null || row.ownPath === context);
+      const level = context === null ? read : { ...read, rows: read.rows.filter(belongs) };
       const seen = new Map<string, number>();
       const totals = new Map<TraceKindName, number>();
       for (const row of level.rows) totals.set(row.relation.kind, (totals.get(row.relation.kind) ?? 0) + 1);
@@ -182,7 +183,7 @@ export class TraceTree {
           const state: RowState = loop ? "loop" : !row.continues ? "leaf" : !isOpen ? "closed" : below ? "open" : "loading";
           if (state === "open") open.set(token as string, open.get(token as string) ?? lines.length);
           lines.push({ type: "row", key, depth, row, state, openElsewhere: null });
-          if (state === "open") walk(below as TraceLevelDocument, key, depth + 1, [...path, token as string], row.path !== null);
+          if (state === "open") walk(below as TraceLevelDocument, key, depth + 1, [...path, token as string], row.context);
         }
         const last = !level.rows.slice(index + 1).some((other) => other.relation.kind === kind);
         if (cut && last) lines.push({ type: "more", key: group, depth, count: total - GROUP_SHOWN, kind });

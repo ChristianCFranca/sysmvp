@@ -20,7 +20,7 @@ has one, its `doc` text. The relationship has the colour it has in the traceabil
 | Note | Meaning |
 | --- | --- |
 | `via BrakeController` | The definition, or the more general element, states the relationship. The element inherits it. |
-| `as car.engine` | The author names the element in one context. The relationship holds there, not everywhere the element is used. |
+| `only for car.engine` | The author names an inherited element in one context, as the `engine` of `car`. The relationship holds there, not everywhere the element is used. |
 | `chain stops here` | Nothing in the model says why this element exists, and it is neither a concern nor a use case. A definition with usages never gets this note: open a usage under **How** to see why it is there. |
 | `nothing satisfies it`, `nothing verifies it` | A requirement with no `satisfy` or no `verify`, neither its own nor in the requirements below it. A member of a requirement that is satisfied or verified never gets this note: it is satisfied or verified with the outer one (7.21.1). |
 | `loop: already on this path` | The chain comes back to an element it went through. |

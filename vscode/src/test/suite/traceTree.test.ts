@@ -23,6 +23,7 @@ function level(graph: Graph, name: string): TraceLevelDocument {
         target: target.endsWith("?") ? { status: "unresolved", authored: target.slice(0, -1) } : { status: "resolved", element: element(target) },
         path: null,
         ownPath: null,
+        context: null,
         via: null,
         continues: (graph[target] ?? []).length > 0,
         gaps: [],
@@ -158,6 +159,17 @@ describe("the tree of a trace", () => {
     assert.deepEqual(keep("d"), ["b open", "  c open", "    d leaf"]);
     assert.deepEqual(keep("y"), ["x open", "  y leaf"]);
     assert.deepEqual(keep("nothing"), []);
+  });
+
+  it("leaves out below a row what the model states of another context", async () => {
+    const { tree, document } = open({ a: ["satisfy b"], b: ["derivation c", "derivation d", "specialization e"] });
+    document.why.rows[0].context = "a.b";
+    await tree.toggle("why", keyOf(tree, "b"));
+    const [, inner] = tree.lines("why");
+    if (inner.type === "row") inner.row.ownPath = "other.b";
+    assert.deepEqual(shown(tree), ["b open", "  d leaf"]);
+    if (inner.type === "row") inner.row.ownPath = "a.b";
+    assert.deepEqual(shown(tree), ["b open", "  c leaf", "  d leaf"]);
   });
 
   it("tells apart two relationships to one element", () => {

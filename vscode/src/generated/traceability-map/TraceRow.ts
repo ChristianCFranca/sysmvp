@@ -17,6 +17,11 @@ path: string | null,
  */
 ownPath: string | null,
 /**
+ * The one context in which the target is meant. Below this row, leave out the target's
+ * `specialization` rows and those whose `ownPath` is another context.
+ */
+context: string | null,
+/**
  * The definition or general element that states the relationship, when it is inherited.
  */
 via: string | null,
