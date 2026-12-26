@@ -56,12 +56,37 @@ export function filteredKinds(matrix: RelationshipMatrix, active: ReadonlySet<st
   return new Set(matrix.kinds.filter((kind) => kind.traceability).map((kind) => kind.key));
 }
 
+/** An axis pair: indexes into a matrix' rows and columns. */
+export interface GridAxes {
+  rows: number[];
+  columns: number[];
+}
+
+/**
+ * The part of `axes` without a trace. A gap row keeps every column and a gap column every row, so
+ * its emptiness shows; without a gap on either axis there is nothing to list.
+ */
+export function untracedAxes(axes: GridAxes, counts: { rows: ReadonlyMap<number, number>; columns: ReadonlyMap<number, number> }): GridAxes | undefined {
+  const rows = axes.rows.filter((row) => !counts.rows.get(row));
+  const columns = axes.columns.filter((column) => !counts.columns.get(column));
+  if (rows.length === 0 && columns.length === 0) return undefined;
+  return { rows: rows.length > 0 ? rows : axes.rows, columns: columns.length > 0 ? columns : axes.columns };
+}
+
+/** Why the filter for the missing traces lists nothing. `query` is the search that hides the gaps there are. */
+export function nothingUntraced(isolated: readonly GridFilter[], query = ""): string {
+  const labels = isolated.map((filter) => filter.label).join(" or ");
+  if (query) return `No row or column ${labels ? `without ${labels}` : "without a trace"} matches “${query}”.`;
+  if (!labels) return "Nothing is untraced: every row and column has a trace.";
+  return `Nothing is without ${labels}: every element of the types ${isolated.length > 1 ? "they relate" : "it relates"} has one.`;
+}
+
 /**
  * The rows and columns whose element type takes part in `kinds`. With `verify` isolated, parts
  * and needs leave the matrix, and every requirement stays: one without a mark is a requirement
  * nothing verifies.
  */
-export function participants(matrix: RelationshipMatrix, kinds: ReadonlySet<string>): { rows: number[]; columns: number[] } {
+export function participants(matrix: RelationshipMatrix, kinds: ReadonlySet<string>): GridAxes {
   const rowTypes = new Set<string>();
   const columnTypes = new Set<string>();
   for (const [key, marks] of matrix.cells) {
