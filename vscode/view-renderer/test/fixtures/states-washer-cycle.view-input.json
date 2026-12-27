@@ -2274,7 +2274,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "parallel": true
     },
     {
      "reference": 19,

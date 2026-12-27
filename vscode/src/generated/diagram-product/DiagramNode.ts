@@ -30,8 +30,9 @@ objective?: string,
  */
 shortName?: string,
 /**
- * On a requirement or a concern: the texts of its own `doc` comments, in authored order,
- * for its `doc` compartment. Absent when it has none.
+ * The texts of its own `doc` comments, in authored order, for its `doc` compartment: on a
+ * requirement or a concern, and on a state in a State Transition View. Absent when it has
+ * none.
  */
 documentation?: Array<string>,
 /**
@@ -72,6 +73,16 @@ valuePart?: string, direction: string | null, conjugated: boolean,
  * `"entry"`, `"do"` or `"exit"` for the action a state owns in that role.
  */
 stateSubaction: string | null,
+/**
+ * Present and `true` on a state definition or usage declared `parallel`: its name
+ * compartment ends in `«parallel»` (8.2.3.18).
+ */
+parallel?: boolean,
+/**
+ * On an accept, send or assignment action: what is written after its keyword, on one line
+ * (`"after 60 [s]"`, `"new Ready() to controller"`, `"count := 0"`).
+ */
+actionText?: string,
 /**
  * On a conditional succession: its guard expression as written, or `"else"`.
  */

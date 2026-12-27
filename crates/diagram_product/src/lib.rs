@@ -568,6 +568,12 @@ impl NormalizedProduct {
         if value.name_is_implied {
             node["nameIsImplied"] = json!(true);
         }
+        if value.is_parallel {
+            node["parallel"] = json!(true);
+        }
+        if let Some(text) = &value.action_node_text {
+            node["actionText"] = json!(text);
+        }
         if let Some(value_part) = &value.value_part {
             node["valuePart"] = json!(value_part);
         }
@@ -1528,6 +1534,8 @@ mod tests {
             prefix_keyword: None,
             declaration_prefix: Vec::new(),
             state_subaction: None,
+            is_parallel: false,
+            action_node_text: None,
             succession_guard: None,
             feature_direction: None,
         }]);
@@ -1587,6 +1595,8 @@ mod tests {
             prefix_keyword: None,
             declaration_prefix: Vec::new(),
             state_subaction: None,
+            is_parallel: false,
+            action_node_text: None,
             succession_guard: None,
             feature_direction: None,
         };
@@ -1685,6 +1695,8 @@ mod tests {
                 prefix_keyword: None,
                 declaration_prefix: Vec::new(),
                 state_subaction: None,
+                is_parallel: false,
+                action_node_text: None,
                 succession_guard: None,
                 feature_direction: None,
             })

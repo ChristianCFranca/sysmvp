@@ -1,0 +1,1611 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     7,
+     35,
+     7,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     7,
+     45,
+     7,
+     52
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     53,
+     27,
+     53,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     53,
+     38,
+     53,
+     49
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     55,
+     13,
+     55,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     55,
+     25,
+     55,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     55,
+     40,
+     55,
+     47
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     56,
+     13,
+     56,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     57,
+     18,
+     57,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     57,
+     25,
+     57,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     58,
+     23,
+     58,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     58,
+     30,
+     58,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     59,
+     25,
+     59,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     59,
+     31,
+     59,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     60,
+     25,
+     60,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     60,
+     38,
+     60,
+     54
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     62,
+     13,
+     62,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     62,
+     20,
+     62,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     86,
+     9,
+     86,
+     16
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Reading"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::ReadingPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::ReadingPort::reading"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Sensor"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Sensor::readings"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::SensorChoice"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::SensorChoice::rain"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::SensorChoice::site"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::SensorChoice::wind"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::SensorChoice::wind::cup"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::SensorChoice::wind::ultrasonic"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Site"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Site::airfield"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Site::harbour"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::UltrasonicSensor"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::choices"
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 33
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 42
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 51
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "typing",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "typing",
+    "ordinal": 29
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "typing",
+    "ordinal": 38
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "typing",
+    "ordinal": 47
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "typing",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 54
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "containment",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "containment",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "typing",
+    "ordinal": 36
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "typing",
+    "ordinal": 45
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 19
+   }
+  ],
+  "selectedView": {
+   "reference": 15,
+   "kind": "general-view",
+   "name": "choices",
+   "source": 18
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    5
+   ],
+   "nodes": [
+    {
+     "reference": 11,
+     "presentationKey": "p:1008710355453e1773eb13717bd87cbfbaadb713a77633371d1113593c041e72",
+     "metaclass": "EnumerationDefinition",
+     "notationRole": "definition",
+     "name": "Site",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 4,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        3,
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:839bc50667677fe43e01a5a275e984041fbea93c5a4a5158b9f8856e2067b2ae",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "harbour",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        2
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:e0495448722c878a07ce35fb02443e8841a73c5448df431eb90d0004e737f372",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "harbour",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 1,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:84ab7587c53ee6e352ae85980eed1be34961f4054cdd8ad1f813e423c597e34b",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "airfield",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 5,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:a23571757a44a4fd060772b5df5ae0a6bf4caab6777df5cd1acd63ac2c10c8bc",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "airfield",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 3,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:f24a4cbf43e508a0893ab774dcbc837bf0458b4e87b872986c3ef37f4c4defa4",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "SensorChoice",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 7,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        18
+       ]
+      },
+      {
+       "kind": "parts",
+       "provenance": "direct",
+       "members": [
+        9,
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:80a0fdc51faef6b41aa2f2f7f612074d5c170105e1f3fa90b96cb6c5bd21897a",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "rain",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 3,
+        "label": "Sensor"
+       }
+      ]
+     },
+     "owner": 5,
+     "source": 16,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        7
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:0c75e6e33f962491d97c44882c24c512fcdf06ea029023e58d5df764a21873eb",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "readings",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "ReadingPort"
+       }
+      ]
+     },
+     "owner": 6,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "items",
+       "provenance": "inherited",
+       "members": [
+        8
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:cb59d116240589378087205487d1aaa1fb0dd215dd86ab05656b9faa1bb9bfec",
+     "metaclass": "ItemUsage",
+     "notationRole": "usage",
+     "name": "reading",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Reading"
+       }
+      ]
+     },
+     "owner": 7,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:f61aa791fac4a266d64a66a30d4b59c525a006623be7b35e4c6952473aeea95d",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "wind",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 3,
+        "label": "Sensor"
+       }
+      ]
+     },
+     "owner": 5,
+     "source": 10,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "direct",
+       "members": [
+        13,
+        10
+       ]
+      },
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        16
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "variation"
+     ]
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:77cf8af9f9507b84d1b186489aae086b3edba0dcfcb982e33ee726419852271c",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "ultrasonic",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 14,
+        "label": "UltrasonicSensor"
+       }
+      ]
+     },
+     "owner": 9,
+     "source": 14,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        11
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "variant"
+     ]
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:ed8ad30d655156902d264a9548cb27631146989b316d45ba92982fe56779b317",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "readings",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "ReadingPort"
+       }
+      ]
+     },
+     "owner": 10,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "items",
+       "provenance": "inherited",
+       "members": [
+        12
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:cd5d5242c5bc0a7caf9714fce594f55e820997cba857e8596b6762722451a302",
+     "metaclass": "ItemUsage",
+     "notationRole": "usage",
+     "name": "reading",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Reading"
+       }
+      ]
+     },
+     "owner": 11,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:7d096581ffb9e832b8d5d8715515533290de21b2870dd189aa901146dd11ed8d",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "cup",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 3,
+        "label": "Sensor"
+       }
+      ]
+     },
+     "owner": 9,
+     "source": 12,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        14
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "variant"
+     ]
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:96ea364bffde7e237726b15ab0fe413c3101521fdbf98276c2279c6e9133027d",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "readings",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "ReadingPort"
+       }
+      ]
+     },
+     "owner": 13,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "items",
+       "provenance": "inherited",
+       "members": [
+        15
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:f00270a8d3a69e324e014db0a72a8f682cf757085a884e03397fab41067f64c0",
+     "metaclass": "ItemUsage",
+     "notationRole": "usage",
+     "name": "reading",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Reading"
+       }
+      ]
+     },
+     "owner": 14,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:f969f63c6691e0558a89cfd3d03b8fcfd3f38b03b965b47e62010694b787e6e4",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "readings",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "ReadingPort"
+       }
+      ]
+     },
+     "owner": 9,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "items",
+       "provenance": "inherited",
+       "members": [
+        17
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:d1bcd9c6c7f3b11ae5ad63cf6d28740cd21d94526c09e5ef7cb8cd881e7c1194",
+     "metaclass": "ItemUsage",
+     "notationRole": "usage",
+     "name": "reading",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Reading"
+       }
+      ]
+     },
+     "owner": 16,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:34959080ad57ecad9653f1f88a06168cfa0cec6ef388e5a4fb5505385ad050db",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "site",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 11,
+        "label": "Site"
+       }
+      ]
+     },
+     "owner": 5,
+     "source": 8,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        21,
+        19
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:49e4c8d0c2dd4752e06b5411b7dc5f82653c8e8e05002c6f08f669fa17f083c2",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "harbour",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 18,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        20
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:5e6d20800c804d911172627eb34918800b2330f049c2030214cb33dffe40415d",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "harbour",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 19,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:62441798c57e82875a74b6d193b25954eacb81f750048b7352a57ac51d9c670c",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "airfield",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 18,
+     "source": 5,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        22
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:162ba102d85f539225ba77d4d409624fe3f068e2db82c932fb24bdac4cd4bf98",
+     "metaclass": "EnumerationUsage",
+     "notationRole": "usage",
+     "name": "airfield",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 21,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 32,
+     "source": 6,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 24,
+     "source": 7,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 16,
+     "source": 8,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 40,
+     "source": 9,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 25,
+     "source": 16,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 17,
+     "source": 17,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 42,
+     "source": 13,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 26,
+     "source": 14,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 18,
+     "source": 15,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 44,
+     "source": 10,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 14
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 27,
+     "source": 11,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 19,
+     "source": 12,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 36,
+     "source": 18,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 0
+     },
+     "provenance": "authored",
+     "navigation": 9
+    }
+   ],
+   "edges": [
+    {
+     "reference": 45,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 49,
+     "source": 1,
+     "target": 2,
+     "origin": 2,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 6
+    },
+    {
+     "reference": 46,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 47,
+     "source": 3,
+     "target": 4,
+     "origin": 4,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 5
+    },
+    {
+     "reference": 28,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 31,
+     "source": 6,
+     "target": 7,
+     "origin": 7,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 20,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 29,
+     "source": 5,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 39,
+     "source": 9,
+     "target": 16,
+     "origin": 16,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 21,
+     "source": 16,
+     "target": 17,
+     "origin": 17,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 37,
+     "source": 9,
+     "target": 13,
+     "origin": 13,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 41,
+     "source": 13,
+     "target": 14,
+     "origin": 14,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 22,
+     "source": 14,
+     "target": 15,
+     "origin": 15,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 38,
+     "source": 9,
+     "target": 10,
+     "origin": 10,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 43,
+     "source": 10,
+     "target": 11,
+     "origin": 11,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 23,
+     "source": 11,
+     "target": 12,
+     "origin": 12,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 30,
+     "source": 5,
+     "target": 18,
+     "origin": 18,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 35,
+     "source": 18,
+     "target": 0,
+     "origin": 18,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 33,
+     "source": 18,
+     "target": 19,
+     "origin": 19,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 6
+    },
+    {
+     "reference": 50,
+     "source": 19,
+     "target": 20,
+     "origin": 20,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 6
+    },
+    {
+     "reference": 34,
+     "source": 18,
+     "target": 21,
+     "origin": 21,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 5
+    },
+    {
+     "reference": 48,
+     "source": 21,
+     "target": 22,
+     "origin": 22,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 5
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     5
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "choices",
+   "shortName": null,
+   "qualifiedName": "WeatherStation::choices",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "range": [
+     86,
+     9,
+     86,
+     16
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "SensorChoice",
+      "shortName": null,
+      "qualifiedName": "WeatherStation::SensorChoice",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+       "range": [
+        56,
+        13,
+        56,
+        25
+       ]
+      }
+     },
+     "path": "SensorChoice"
+    },
+    "wildcard": false,
+    "recursive": true,
+    "candidates": 9,
+    "selected": 9,
+    "exposed": 9,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Site",
+      "shortName": null,
+      "qualifiedName": "WeatherStation::Site",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+       "range": [
+        55,
+        13,
+        55,
+        17
+       ]
+      }
+     },
+     "path": "Site"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 10,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 10
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

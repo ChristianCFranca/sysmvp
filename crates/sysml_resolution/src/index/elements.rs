@@ -838,6 +838,14 @@ impl<D> SemanticModel<D> {
         }
     }
 
+    /// What an accept, send or assignment action writes after its keyword, on one line, keyed by
+    /// [`SymbolId`] like [`Self::state_subaction_kind`]. `None` for every other element.
+    pub(crate) fn action_node_text(&self, symbol: SymbolId) -> Option<Box<str>> {
+        self.declaration_of(symbol)
+            .and_then(|id| self.storage.declaration_facts(id))
+            .and_then(|facts| facts.action_node_text.clone())
+    }
+
     /// Whether a state definition or usage is declared `parallel` (SysML 8.2.2.17: its nested
     /// states are concurrent regions), keyed by [`SymbolId`] like [`Self::state_subaction_kind`].
     pub(crate) fn is_parallel_state(&self, symbol: SymbolId) -> bool {

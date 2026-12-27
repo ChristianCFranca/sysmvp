@@ -6,6 +6,7 @@ import type { PlacedNode } from "../geometry.ts";
 import type { MeasureContext, PaintContext, ShapeMetrics, ShapePainter } from "../registry.ts";
 import type { SceneCompartment, SceneNode, TextLine } from "../scene.ts";
 import { run } from "../scene.ts";
+import { wrapLine } from "../text.ts";
 import type { Palette, ThemeTokens } from "../tokens.ts";
 import { attrs, baselineOf, n, textLine } from "./svg.ts";
 
@@ -50,6 +51,7 @@ export function measureBox(node: SceneNode, context: MeasureContext, extraWidth 
   return {
     width: Math.max(s.nodeMinW, contentWidth + 2 * s.nodePadX + extraWidth),
     height: Math.max(s.nodeMinH, height),
+    header: { top: s.nodePadY, width: header.width, height: header.height - 2 * s.nodePadY },
     childInset: {
       top: node.children.length > 0 ? s.childGap : 0,
       right: s.childPad,
@@ -63,14 +65,18 @@ function paletteOf(theme: ThemeTokens, key: PaletteKey): Palette {
   return theme[key] as Palette;
 }
 
-/** Header lines centred from `top`; returns the y below the header. */
+/**
+ * Header lines centred from `top`, on `centreX` or where the layout found room for them beside
+ * the lines that cross the header; returns the y below the header.
+ */
 export function paintHeader(node: PlacedNode, top: number, context: PaintContext, palette: Palette, centreX: number): { svg: string; bottom: number } {
   const s = context.tokens.space;
+  const x = node.headerCentre ?? centreX;
   let y = top + s.nodePadY;
   const parts: string[] = [];
   node.node.header.forEach((line, index) => {
     if (index > 0) y += s.nodeHeaderGap;
-    parts.push(textLine(line, centreX, baselineOf(line, y, context), context, palette, "middle"));
+    parts.push(textLine(line, x, baselineOf(line, y, context), context, palette, "middle"));
     y += context.measure.lineHeightOf(line);
   });
   return { svg: parts.join(""), bottom: y + s.nodePadY };
@@ -131,11 +137,36 @@ export function boxPainter(style: BoxStyle): ShapePainter {
   };
 }
 
+/** The node with those of its compartment lines that `wraps` accepts wrapped to the text width. */
+function wrapped(node: SceneNode, context: MeasureContext, wraps: (line: TextLine) => boolean): SceneNode {
+  const width = context.tokens.space.requirementTextW;
+  return {
+    ...node,
+    compartments: node.compartments.map((compartment) => ({
+      ...compartment,
+      lines: compartment.lines.flatMap((line) => (wraps(line) ? wrapLine(line, width, context.measure) : [line])),
+    })),
+  };
+}
+
+/**
+ * A box shape whose compartment text wraps, so a requirement's text or a documentation keeps a
+ * readable width. `wraps` says which lines may; every line does when it is left out.
+ */
+export function wrappingBox(base: ShapePainter, wraps: (line: TextLine) => boolean = () => true): ShapePainter {
+  return {
+    id: base.id,
+    measure: (node, context) => base.measure(wrapped(node, context, wraps), context),
+    paint: (placed, context) => base.paint({ ...placed, node: wrapped(placed.node, context, wraps) }, context),
+  };
+}
+
 const packagePainter: ShapePainter = {
   id: "package",
   measure(node, context) {
     const s = context.tokens.space;
-    return measureBox(node, context, 0, s.packageTabH);
+    const metrics = measureBox(node, context, 0, s.packageTabH);
+    return { ...metrics, header: { ...metrics.header!, top: metrics.header!.top + s.packageTabH } };
   },
   paint(placed, context) {
     const { box } = placed;

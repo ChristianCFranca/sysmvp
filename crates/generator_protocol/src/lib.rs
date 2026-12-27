@@ -1355,7 +1355,8 @@ pub struct DiagramElement {
     /// The effective short name (`<'SYS-01'>`), drawn before the name; a requirement's ID.
     #[serde(default)]
     pub short_name: Option<String>,
-    /// On a requirement or a concern: the texts of its own `doc` comments, in authored order.
+    /// The texts of its own `doc` comments, in authored order, for its `doc` compartment: on a
+    /// requirement or a concern, and on a state in a State Transition View.
     #[serde(default)]
     pub documentation: Vec<String>,
     /// On a constraint a requirement owns as `assume` or `require`: `"assumption"` or
@@ -1400,6 +1401,15 @@ pub struct DiagramElement {
     /// `"entry"`, `"do"` or `"exit"` for the action a state owns in that role. The three are
     /// action usages that only their membership tells apart. `None` for every other element.
     pub state_subaction: Option<String>,
+    /// Whether a state definition or usage is declared `parallel`: its name compartment ends in
+    /// `«parallel»` (SysML 8.2.3.18). `false` for every other element.
+    #[serde(default)]
+    pub is_parallel: bool,
+    /// On an accept, send or assignment action: what is written after its keyword, on one line
+    /// (`after 60 [s]`, `new Ready() to controller`, `count := 0`), for the node's expression.
+    /// Authored text. `None` for every other element.
+    #[serde(default)]
+    pub action_node_text: Option<String>,
     /// On a conditional succession, when it is taken: its guard expression as written, or
     /// `"else"`. `None` for every other element.
     pub succession_guard: Option<String>,
@@ -1961,7 +1971,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0xaa884356936a446e,
+            SCHEMA_FINGERPRINT, 0x087256a0d2a0c82a,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -1969,7 +1979,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0xa09ee4028b8e04d6,
+            COMPATIBILITY_TOKEN, 0xb446ed2257832c5e,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }

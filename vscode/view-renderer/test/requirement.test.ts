@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildScene, createDefaultRegistry, renderView, TOKENS } from "../src/index.ts";
-import { documentationLines, wrapLine } from "../src/notations/requirement.ts";
+import { documentationLines } from "../src/generic.ts";
+import { wrapLine } from "../src/text.ts";
 import { run, walkNodes, type SceneNode, type TextLine } from "../src/scene.ts";
 import { fixture, measurer } from "./support.ts";
 

@@ -26,6 +26,8 @@ export interface PlacedNode {
   box: Box;
   /** Height of the header and compartments; children are placed below it. */
   contentHeight: number;
+  /** Where the header is centred when a line crosses it in the middle of the node. */
+  headerCentre?: number;
   children: PlacedNode[];
   ports: PlacedPort[];
   /** Where the lines written beside the shape go. */

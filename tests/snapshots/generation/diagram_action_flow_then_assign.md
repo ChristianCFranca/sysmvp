@@ -2072,6 +2072,7 @@ package Counting {
         }
       },
       {
+        "actionText": "count := count + 1",
         "compartments": [
           {
             "kind": "attributes",
@@ -2172,6 +2173,7 @@ package Counting {
         }
       },
       {
+        "actionText": "count := 0",
         "compartments": [
           {
             "kind": "attributes",
@@ -2272,6 +2274,7 @@ package Counting {
         }
       },
       {
+        "actionText": "count := 5",
         "compartments": [
           {
             "kind": "attributes",
