@@ -22,7 +22,7 @@ export async function createViewAt(uri: vscode.Uri, position: vscode.Position): 
   }
   if (actions.length === 0) {
     await vscode.window.showInformationMessage(
-      "No standard view fits the element at the cursor. Put the cursor in a package, part, state, action or use case.");
+      "No standard view fits the element at the cursor. Put the cursor in a package, part, state, action or use case, or in an occurrence with messages.");
     return;
   }
   const choice = actions.length === 1 ? actions[0] : (await vscode.window.showQuickPick(

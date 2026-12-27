@@ -8,7 +8,7 @@ use super::sequence_order::{
     order, OrderClosing, OrderEvent, OrderInput, OrderMessage, OrderPoint,
 };
 use super::{
-    usable_value, DiagramEdge, DiagramEdgeKind, DiagramElement, DiagramEndpointOccurrence,
+    DiagramEdge, DiagramEdgeKind, DiagramElement, DiagramEndpointOccurrence,
     DiagramIncompleteReason, DiagramOccurrenceIdentity, DiagramRelationship,
     DiagramRelationshipKind, DiagramRelationshipTarget,
 };
@@ -178,8 +178,9 @@ pub(super) fn sequence_scene(
                     .as_ref()
                     .is_some_and(|owner| phase_of.contains_key(owner)))
     });
-    let participants =
-        found(&|element| is_direct_member(element) && has_lifeline(resolution, element, entries));
+    let participants = found(&|element| {
+        is_direct_member(element) && resolution.model.has_lifeline(element.semantic_id)
+    });
 
     let mut events = Events {
         resolution,
@@ -442,32 +443,6 @@ fn phases<'a>(
         }
     }
     phases
-}
-
-/// `sq-head-node = sq-part | sq-port` (8.2.3.9). The subject of a case and a `ref` usage are
-/// reference usages, so what they refer to decides.
-fn has_lifeline(
-    resolution: &PublishedResolution,
-    element: &DiagramElement,
-    entries: &BTreeMap<SymbolId, SymbolEntry>,
-) -> bool {
-    match element.kind {
-        ElementKind::PartUsage | ElementKind::PortUsage => true,
-        ElementKind::ReferenceUsage => {
-            let types = usable_value(resolution.effective_types(element.semantic_id));
-            types.iter().flatten().any(|type_| {
-                entries.get(&type_.symbol).is_some_and(|entry| {
-                    matches!(
-                        entry.kind,
-                        ElementKind::PartDefinition
-                            | ElementKind::PortDefinition
-                            | ElementKind::ConjugatedPortDefinition
-                    )
-                })
-            })
-        }
-        _ => false,
-    }
 }
 
 /// `event occurrence`, and the usages that are kinds of event occurrence usage: a performed
