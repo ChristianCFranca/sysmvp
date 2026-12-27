@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-27
+
+### Views
+
+- A part, state or action that specializes another one with `:>` or `:>>` shows the members it
+  inherits from it in every view. Before, `part travel :> basic { ... }` showed none of the parts
+  that `basic` declares, and `state :>> on { ... }` lost the substates and transitions of `on`.
+
+### Traceability matrix
+
+- A matrix shows again the relationship to an inner part, such as `allocate x to assembly.lens`,
+  when its view exposes the part as `Package::Assembly::*`. 0.11.0 lost that cell without a warning.
+
 ## [0.11.0] - 2026-12-27
 
 SysMVP draws Sequence Views. An existing model can get new errors: a quantity of the wrong dimension
