@@ -120,12 +120,13 @@ struct Contradiction {
 }
 
 /// The sequence of a scene, or `None` when the scene is of another kind. `nodes` are the prepared
-/// ones and `raw_nodes` those of the product; `item` names what a message carries.
+/// ones and `raw_nodes` those of the product; `related` names the end of a relationship of the given
+/// kind.
 pub(crate) fn diagram(
     scene: &Value,
     nodes: &[Value],
     raw_nodes: &[Value],
-    item: impl Fn(usize) -> Option<String>,
+    related: impl Fn(&str, usize) -> Option<String>,
 ) -> Option<Diagram> {
     let scene = SequenceScene::deserialize(scene).ok()?;
     let id = |node: usize| format!("n:{node}");
@@ -137,6 +138,9 @@ pub(crate) fn diagram(
     };
     let raw = |node: usize, key: &str| raw_nodes.get(node).and_then(|raw| text(field(raw, key)));
     let name = |node: usize| raw(node, "name").unwrap_or_default();
+    // `event braking;` has no name of its own: it stands for `braking`.
+    let event_name_of =
+        |node: usize| raw(node, "name").or_else(|| related("referenceSubsetting", node));
     // A message whose end the model leaves open cannot be placed. The view says what is missing.
     let mut drawn = Vec::new();
     let messages = scene
@@ -155,7 +159,7 @@ pub(crate) fn diagram(
             Some(Message {
                 node: id(message.node),
                 name: message.label.clone().unwrap_or_default(),
-                item: item(message.node),
+                item: related("flowPayloadType", message.node),
                 multiplicity: raw(message.node, "multiplicity"),
                 ends: [*source, *target],
             })
@@ -181,7 +185,7 @@ pub(crate) fn diagram(
             .map(|event| Event {
                 node: event.node.map(id),
                 lifeline: event.lifeline,
-                name: event.node.map(name).unwrap_or_default(),
+                name: event.node.and_then(event_name_of).unwrap_or_default(),
                 multiplicity: event.node.and_then(|node| raw(node, "multiplicity")),
                 performed: event
                     .node

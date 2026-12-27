@@ -4118,6 +4118,10 @@
      {
       "node": 38,
       "lifeline": 0
+     },
+     {
+      "node": 57,
+      "lifeline": 2
      }
     ],
     "messages": [
@@ -4272,6 +4276,16 @@
       "source": 5,
       "target": 10,
       "navigation": 21
+     },
+     {
+      "source": 6,
+      "target": 14,
+      "navigation": 23
+     },
+     {
+      "source": 14,
+      "target": 5,
+      "navigation": 26
      }
     ],
     "phases": [],
@@ -4307,11 +4321,23 @@
      },
      {
       "events": [
+       14
+      ],
+      "phase": null,
+      "unorderedWith": [
+       0,
+       2
+      ]
+     },
+     {
+      "events": [
        5,
        7
       ],
       "phase": null,
-      "unorderedWith": []
+      "unorderedWith": [
+       3
+      ]
      },
      {
       "events": [
@@ -4320,7 +4346,8 @@
       ],
       "phase": null,
       "unorderedWith": [
-       3
+       3,
+       4
       ]
      },
      {
@@ -4343,13 +4370,8 @@
     "stretches": [
      {
       "first": 0,
-      "last": 2,
-      "unordered": true
-     },
-     {
-      "first": 3,
-      "last": 4,
-      "unordered": true
+      "last": 5,
+      "unordered": false
      }
     ],
     "contradictions": []

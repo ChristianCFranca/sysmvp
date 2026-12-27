@@ -141,9 +141,18 @@ function simpleName(qualifiedName: string): string {
 
 /** The labels of the flow's payload types, from its `flowPayloadType` relationships. */
 export function payloadLabels(product: DiagramProduct, flow: number): string[] {
+  return relatedLabels(product, flow, "flowPayloadType", "payload");
+}
+
+/** What an event that has no name of its own stands for: `event braking;` (8.3.9.2). */
+export function referencedLabel(product: DiagramProduct, event: number): string {
+  return relatedLabels(product, event, "referenceSubsetting", "event")[0] ?? "";
+}
+
+function relatedLabels(product: DiagramProduct, source: number, kind: Projection["relationships"][number]["kind"], what: string): string[] {
   const labels: string[] = [];
   for (const relationship of product.projection.relationships) {
-    if (relationship.source !== flow || relationship.kind !== "flowPayloadType") continue;
+    if (relationship.source !== source || relationship.kind !== kind) continue;
     const target = relationship.target;
     if ("node" in target) {
       const node = product.projection.nodes[target.node];
@@ -152,7 +161,7 @@ export function payloadLabels(product: DiagramProduct, flow: number): string[] {
       const reference = product.references[target.reference];
       if (reference?.kind === "qualified-name") labels.push(simpleName(reference.qualifiedName));
     } else {
-      labels.push(`(${target.status} payload)`);
+      labels.push(`(${target.status} ${what})`);
     }
   }
   return labels;

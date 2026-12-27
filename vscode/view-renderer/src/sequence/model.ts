@@ -10,7 +10,7 @@ import type { SequenceHead } from "../../../src/generated/diagram-product/Sequen
 import type { SequenceRow } from "../../../src/generated/diagram-product/SequenceRow.ts";
 import type { SequenceStretch } from "../../../src/generated/diagram-product/SequenceStretch.ts";
 import { buildFrame } from "../frame.ts";
-import { payloadLabels, typeLabels } from "../generic.ts";
+import { payloadLabels, referencedLabel, typeLabels } from "../generic.ts";
 import type { Projection, ViewInput } from "../input.ts";
 import type { SceneFrame } from "../scene.ts";
 
@@ -111,7 +111,7 @@ export function buildSequence(input: ViewInput): SequenceModel {
   const events = scene.events.map(({ node, lifeline }): SequenceEventMark => ({
     node,
     lifeline,
-    name: withMultiplicity(node === null ? "" : (nodes[node].name ?? ""), node),
+    name: withMultiplicity(node === null ? "" : (nodes[node].name ?? referencedLabel(input.product, node)), node),
     hasMultiplicity: node !== null && nodes[node].multiplicity !== null,
     performed: node !== null && nodes[node].metaclass === "PerformActionUsage",
   }));

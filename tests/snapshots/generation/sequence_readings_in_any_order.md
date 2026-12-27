@@ -3911,6 +3911,10 @@ package BedsideRound {
         {
           "lifeline": 4,
           "node": 38
+        },
+        {
+          "lifeline": 4,
+          "node": 37
         }
       ],
       "kind": "sequence",
@@ -4041,6 +4045,13 @@ package BedsideRound {
           ],
           "phase": null,
           "unorderedWith": []
+        },
+        {
+          "events": [
+            8
+          ],
+          "phase": null,
+          "unorderedWith": []
         }
       ],
       "stretches": [
@@ -4065,6 +4076,11 @@ package BedsideRound {
           "navigation": 24,
           "source": 5,
           "target": 6
+        },
+        {
+          "navigation": 29,
+          "source": 7,
+          "target": 8
         }
       ]
     }

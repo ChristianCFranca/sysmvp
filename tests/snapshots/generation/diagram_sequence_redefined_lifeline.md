@@ -3218,6 +3218,10 @@ package Model {
         {
           "lifeline": 2,
           "node": null
+        },
+        {
+          "lifeline": 1,
+          "node": 8
         }
       ],
       "kind": "sequence",
@@ -3302,12 +3306,20 @@ package Model {
         },
         {
           "events": [
+            6
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
             2,
             3
           ],
           "phase": null,
           "unorderedWith": [
-            0
+            0,
+            1
           ]
         },
         {
@@ -3318,18 +3330,25 @@ package Model {
           "phase": null,
           "unorderedWith": [
             0,
-            1
+            1,
+            2
           ]
         }
       ],
       "stretches": [
         {
           "first": 0,
-          "last": 2,
-          "unordered": true
+          "last": 3,
+          "unordered": false
         }
       ],
-      "successions": []
+      "successions": [
+        {
+          "navigation": 14,
+          "source": 1,
+          "target": 6
+        }
+      ]
     }
   }
 }

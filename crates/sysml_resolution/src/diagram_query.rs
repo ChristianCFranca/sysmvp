@@ -4371,7 +4371,6 @@ fn diagram_scene(
             elements,
             relationships,
             edges,
-            entries,
             reasons,
         )),
         DiagramViewKind::Browser => DiagramScene::Browser,

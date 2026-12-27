@@ -83,7 +83,7 @@ it open: here, `heating` may reach the panel before or after the water boils. Cl
 read what it has no order with. When a scenario gets long, close a phase or isolate a lifeline.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/sequence-view-light.png" alt="Sequence View of one boil: the user presses start, the panel commands the base, the base powers the jug and reports, the jug reports that the water boils and the panel rings" width="860" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/sequence-view-light.png" alt="Sequence View of one boil: the user presses start, the panel commands the base, the base powers the jug and reports, the jug reports that the water boils, the base cuts the power and the panel rings" width="860" />
 </p>
 
 ### Grid View: the traceability matrix

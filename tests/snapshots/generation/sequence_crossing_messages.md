@@ -5489,6 +5489,10 @@ package SatellitePass {
         {
           "lifeline": 0,
           "node": 38
+        },
+        {
+          "lifeline": 2,
+          "node": 57
         }
       ],
       "kind": "sequence",
@@ -5654,11 +5658,23 @@ package SatellitePass {
         },
         {
           "events": [
+            14
+          ],
+          "phase": null,
+          "unorderedWith": [
+            0,
+            2
+          ]
+        },
+        {
+          "events": [
             5,
             7
           ],
           "phase": null,
-          "unorderedWith": []
+          "unorderedWith": [
+            3
+          ]
         },
         {
           "events": [
@@ -5667,7 +5683,8 @@ package SatellitePass {
           ],
           "phase": null,
           "unorderedWith": [
-            3
+            3,
+            4
           ]
         },
         {
@@ -5690,13 +5707,8 @@ package SatellitePass {
       "stretches": [
         {
           "first": 0,
-          "last": 2,
-          "unordered": true
-        },
-        {
-          "first": 3,
-          "last": 4,
-          "unordered": true
+          "last": 5,
+          "unordered": false
         }
       ],
       "successions": [
@@ -5744,6 +5756,16 @@ package SatellitePass {
           "navigation": 21,
           "source": 5,
           "target": 10
+        },
+        {
+          "navigation": 23,
+          "source": 6,
+          "target": 14
+        },
+        {
+          "navigation": 26,
+          "source": 14,
+          "target": 5
         }
       ]
     }
