@@ -135,7 +135,7 @@ package SequenceNegative {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:e49f096ded33e353e45ae149807f1b0c98c0ddbec00818ce5847f6a26d26963f",
   "documents": [
     {
@@ -203,9 +203,15 @@ package SequenceNegative {
     "nodes": [],
     "relationships": [],
     "scene": {
+      "contradictions": [],
+      "events": [],
       "kind": "sequence",
       "lifelines": [],
-      "messages": []
+      "messages": [],
+      "phases": [],
+      "rows": [],
+      "stretches": [],
+      "successions": []
     }
   }
 }

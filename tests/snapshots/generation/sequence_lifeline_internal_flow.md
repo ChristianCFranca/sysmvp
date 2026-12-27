@@ -552,7 +552,7 @@ package Repro {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:8b280ae7fc1cdd19f89c62233f606d1581925f2f305c2ec8409094746bd7f360",
   "documents": [
     {
@@ -1974,31 +1974,60 @@ package Repro {
       }
     ],
     "scene": {
+      "contradictions": [],
+      "events": [
+        {
+          "lifeline": 0,
+          "node": 13
+        },
+        {
+          "lifeline": 1,
+          "node": 22
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        12,
-        21
+        {
+          "head": "part",
+          "node": 12,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 21,
+          "owner": null
+        }
       ],
       "messages": [
         {
           "label": "M1",
           "navigation": 10,
           "node": 7,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 12,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 21,
+            "event": 1,
             "status": "resolved"
           }
         }
-      ]
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        }
+      ],
+      "stretches": [],
+      "successions": []
     }
   }
 }

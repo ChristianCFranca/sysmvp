@@ -553,7 +553,7 @@ package Washer {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:a7e05ff7cdcbb708f75bb7ec640ed7d900fc2834a3fd2a6cb3b41e160cfaf530",
   "documents": [
     {

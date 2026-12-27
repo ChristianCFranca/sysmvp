@@ -356,7 +356,7 @@ package SingleCycle {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:14deec6c578c5c80e3ae218ea184f770c001652a5ad3bd4415c2c08124a5c430",
   "documents": [
     {
@@ -698,17 +698,9 @@ package SingleCycle {
     "reasons": [
       {
         "code": "sequence-ordering-cycle",
-        "witness": [
-          {
-            "events": [
-              8,
-              10,
-              8
-            ],
-            "provenance": "implied",
-            "source": 2,
-            "target": 2
-          }
+        "elements": [
+          8,
+          10
         ]
       }
     ]
@@ -1186,28 +1178,75 @@ package SingleCycle {
       }
     ],
     "scene": {
+      "contradictions": [
+        {
+          "closing": {
+            "kind": "succession",
+            "succession": 0
+          },
+          "events": [
+            0,
+            1
+          ]
+        }
+      ],
+      "events": [
+        {
+          "lifeline": 0,
+          "node": 8
+        },
+        {
+          "lifeline": 1,
+          "node": 10
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        7,
-        9
+        {
+          "head": "part",
+          "node": 7,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 9,
+          "owner": null
+        }
       ],
       "messages": [
         {
           "label": "only",
           "navigation": 7,
           "node": 2,
-          "order": {
-            "status": "cyclic"
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 7,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 9,
+            "event": 1,
             "status": "resolved"
           }
+        }
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        }
+      ],
+      "stretches": [],
+      "successions": [
+        {
+          "navigation": 11,
+          "source": 1,
+          "target": 0
         }
       ]
     }

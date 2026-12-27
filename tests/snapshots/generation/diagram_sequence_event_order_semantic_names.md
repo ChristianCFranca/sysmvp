@@ -670,7 +670,7 @@ package Seq {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:92045f5ec04d78bcbe7c9b0cd9592ad24ac95b055bb5512144e271144cbdfbaa",
   "documents": [
     {
@@ -1656,9 +1656,9 @@ package Seq {
     "kind": "sequence-view",
     "metadata": {
       "messages": [
-        1,
         6,
-        11
+        11,
+        1
       ],
       "participants": [
         16,
@@ -2417,46 +2417,64 @@ package Seq {
       }
     ],
     "scene": {
+      "contradictions": [],
+      "events": [
+        {
+          "lifeline": 1,
+          "node": 22
+        },
+        {
+          "lifeline": 0,
+          "node": 17
+        },
+        {
+          "lifeline": 0,
+          "node": 18
+        },
+        {
+          "lifeline": 1,
+          "node": 20
+        },
+        {
+          "lifeline": 1,
+          "node": 21
+        },
+        {
+          "lifeline": 2,
+          "node": 24
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        16,
-        19,
-        23
+        {
+          "head": "part",
+          "node": 16,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 19,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 23,
+          "owner": null
+        }
       ],
       "messages": [
-        {
-          "label": "telemetryMsg",
-          "navigation": 21,
-          "node": 1,
-          "order": {
-            "status": "resolved",
-            "value": 2
-          },
-          "provenance": "authored",
-          "source": {
-            "lifeline": 19,
-            "status": "resolved"
-          },
-          "target": {
-            "lifeline": 23,
-            "status": "resolved"
-          }
-        },
         {
           "label": "ackMsg",
           "navigation": 13,
           "node": 6,
-          "order": {
-            "status": "resolved",
-            "value": 3
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 19,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 16,
+            "event": 1,
             "status": "resolved"
           }
         },
@@ -2464,19 +2482,76 @@ package Seq {
           "label": "pressMsg",
           "navigation": 17,
           "node": 11,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 16,
+            "event": 2,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 19,
+            "event": 3,
             "status": "resolved"
           }
+        },
+        {
+          "label": "telemetryMsg",
+          "navigation": 21,
+          "node": 1,
+          "phase": null,
+          "provenance": "authored",
+          "source": {
+            "event": 4,
+            "status": "resolved"
+          },
+          "target": {
+            "event": 5,
+            "status": "resolved"
+          }
+        }
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            2,
+            3
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            4,
+            5
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        }
+      ],
+      "stretches": [],
+      "successions": [
+        {
+          "navigation": 4,
+          "source": 2,
+          "target": 1
+        },
+        {
+          "navigation": 8,
+          "source": 3,
+          "target": 4
+        },
+        {
+          "navigation": 9,
+          "source": 4,
+          "target": 0
         }
       ]
     }

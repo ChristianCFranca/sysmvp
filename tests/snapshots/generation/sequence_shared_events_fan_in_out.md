@@ -665,7 +665,7 @@ package Repro {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:fe6ce6523f08c0847c0facecc263356561f0b884ecd76860974c0df6ee0afa95",
   "documents": [
     {
@@ -1653,10 +1653,10 @@ package Repro {
     "kind": "sequence-view",
     "metadata": {
       "messages": [
-        1,
-        6,
         11,
-        16
+        16,
+        1,
+        6
       ],
       "participants": [
         21,
@@ -2474,64 +2474,64 @@ package Repro {
       }
     ],
     "scene": {
+      "contradictions": [],
+      "events": [
+        {
+          "lifeline": 0,
+          "node": 22
+        },
+        {
+          "lifeline": 1,
+          "node": 26
+        },
+        {
+          "lifeline": 2,
+          "node": 29
+        },
+        {
+          "lifeline": 1,
+          "node": 25
+        },
+        {
+          "lifeline": 0,
+          "node": 23
+        },
+        {
+          "lifeline": 2,
+          "node": 28
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        21,
-        24,
-        27
+        {
+          "head": "part",
+          "node": 21,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 24,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 27,
+          "owner": null
+        }
       ],
       "messages": [
-        {
-          "label": "FanInOne",
-          "navigation": 16,
-          "node": 1,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
-          "provenance": "authored",
-          "source": {
-            "lifeline": 24,
-            "status": "resolved"
-          },
-          "target": {
-            "lifeline": 21,
-            "status": "resolved"
-          }
-        },
-        {
-          "label": "FanInTwo",
-          "navigation": 19,
-          "node": 6,
-          "order": {
-            "status": "resolved",
-            "value": 2
-          },
-          "provenance": "authored",
-          "source": {
-            "lifeline": 27,
-            "status": "resolved"
-          },
-          "target": {
-            "lifeline": 21,
-            "status": "resolved"
-          }
-        },
         {
           "label": "FanOutOne",
           "navigation": 10,
           "node": 11,
-          "order": {
-            "status": "resolved",
-            "value": 3
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 21,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 24,
+            "event": 1,
             "status": "resolved"
           }
         },
@@ -2539,21 +2539,95 @@ package Repro {
           "label": "FanOutTwo",
           "navigation": 13,
           "node": 16,
-          "order": {
-            "status": "resolved",
-            "value": 4
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 21,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 27,
+            "event": 2,
+            "status": "resolved"
+          }
+        },
+        {
+          "label": "FanInOne",
+          "navigation": 16,
+          "node": 1,
+          "phase": null,
+          "provenance": "authored",
+          "source": {
+            "event": 3,
+            "status": "resolved"
+          },
+          "target": {
+            "event": 4,
+            "status": "resolved"
+          }
+        },
+        {
+          "label": "FanInTwo",
+          "navigation": 19,
+          "node": 6,
+          "phase": null,
+          "provenance": "authored",
+          "source": {
+            "event": 5,
+            "status": "resolved"
+          },
+          "target": {
+            "event": 4,
             "status": "resolved"
           }
         }
-      ]
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            2
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            5
+          ],
+          "phase": null,
+          "unorderedWith": [
+            0,
+            1
+          ]
+        },
+        {
+          "events": [
+            3,
+            4
+          ],
+          "phase": null,
+          "unorderedWith": [
+            0,
+            1
+          ]
+        }
+      ],
+      "stretches": [
+        {
+          "first": 0,
+          "last": 3,
+          "unordered": false
+        }
+      ],
+      "successions": []
     }
   }
 }

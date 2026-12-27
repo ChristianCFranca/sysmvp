@@ -826,7 +826,7 @@ package Station {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:900886af423f1efa09a1ddc5ed830c9839f8a71da52d9929db7b5eaf1e5b7716",
   "documents": [
     {

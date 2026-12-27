@@ -4,6 +4,7 @@ import { normalizeEdgeKind } from "../graph-normalization";
 import type { DiagramProduct } from "../../../src/generated/diagram-product/DiagramProduct";
 import type { ProjectionFeature } from "../../../src/generated/diagram-product/ProjectionFeature";
 import type { SequenceScene } from "../../../src/generated/diagram-product/SequenceScene";
+import type { SequenceEndpoint } from "../../../src/generated/diagram-product/SequenceEndpoint";
 import type { TransitionTrigger } from "../../../src/generated/diagram-product/TransitionTrigger";
 import { prepareActivity, prepareSequence, prepareState } from "./behavior";
 import { normalizeVisualizationPayload } from "./normalize-payload";
@@ -96,30 +97,23 @@ function sequenceDiagramFromScene(
   nodes: PreparedNode[],
   scene: SequenceScene,
 ): Record<string, unknown> | undefined {
-  const asIndex = (value: unknown): number | undefined =>
-    typeof value === "number" && nodes[value] !== undefined ? value : undefined;
-  const participantIdx = scene.lifelines
-    .map(asIndex)
-    .filter((value): value is number => value !== undefined);
-
-  const lifelines = participantIdx.map((index) => ({
-    id: nodes[index].id,
-    name: nodes[index].label || nodes[index].kind,
-  }));
-  const messages = scene.messages.map((message) => {
-    const index = asIndex(message.node);
-    const sourceIndex = message.source.status === "resolved" ? asIndex(message.source.lifeline) : undefined;
-    const targetIndex = message.target.status === "resolved" ? asIndex(message.target.lifeline) : undefined;
-    return {
-      id: index === undefined ? undefined : nodes[index].id,
-      name: message.label,
-      source: sourceIndex === undefined ? undefined : nodes[sourceIndex].id,
-      target: targetIndex === undefined ? undefined : nodes[targetIndex].id,
-      kind: index === undefined ? "FlowUsage" : nodes[index].kind,
-      order: message.order.status === "resolved" ? message.order.value : undefined,
-    };
-  }).filter((message) => message.id !== undefined && message.source !== undefined &&
-    message.target !== undefined && message.order !== undefined);
+  const lifelines = scene.lifelines.flatMap(({ node }) =>
+    nodes[node] ? [{ id: nodes[node].id, name: nodes[node].label || nodes[node].kind }] : []);
+  const lifelineOf = (end: SequenceEndpoint): string | undefined =>
+    end.status === "resolved"
+      ? nodes[scene.lifelines[scene.events[end.event]?.lifeline]?.node]?.id
+      : undefined;
+  const rowOf = (end: SequenceEndpoint): number =>
+    end.status === "resolved" ? scene.rows.findIndex((row) => row.events.includes(end.event)) : -1;
+  const messages = scene.messages.map((message) => ({
+    id: nodes[message.node]?.id,
+    name: message.label,
+    source: lifelineOf(message.source),
+    target: lifelineOf(message.target),
+    kind: nodes[message.node]?.kind ?? "FlowUsage",
+    order: rowOf(message.source) + 1,
+  })).filter((message) => message.id !== undefined && message.source !== undefined &&
+    message.target !== undefined && message.order > 0);
 
   return { name, lifelines, messages, activations: [], fragments: [] };
 }

@@ -488,7 +488,7 @@ package SequenceCycle {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:4d381cc9f655f5607efec4d80c0bb1bd1f8497ae36b63337f940de68d621bd17",
   "documents": [
     {
@@ -1006,19 +1006,11 @@ package SequenceCycle {
     "reasons": [
       {
         "code": "sequence-ordering-cycle",
-        "witness": [
-          {
-            "events": [],
-            "provenance": "authored",
-            "source": 3,
-            "target": 8
-          },
-          {
-            "events": [],
-            "provenance": "authored",
-            "source": 8,
-            "target": 3
-          }
+        "elements": [
+          14,
+          18,
+          17,
+          15
         ]
       }
     ]
@@ -1777,26 +1769,64 @@ package SequenceCycle {
       }
     ],
     "scene": {
+      "contradictions": [
+        {
+          "closing": {
+            "kind": "succession",
+            "succession": 1
+          },
+          "events": [
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "events": [
+        {
+          "lifeline": 0,
+          "node": 14
+        },
+        {
+          "lifeline": 1,
+          "node": 18
+        },
+        {
+          "lifeline": 1,
+          "node": 17
+        },
+        {
+          "lifeline": 0,
+          "node": 15
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        13,
-        16
+        {
+          "head": "part",
+          "node": 13,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 16,
+          "owner": null
+        }
       ],
       "messages": [
         {
           "label": "first",
           "navigation": 7,
           "node": 3,
-          "order": {
-            "status": "cyclic"
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 13,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 16,
+            "event": 1,
             "status": "resolved"
           }
         },
@@ -1804,18 +1834,48 @@ package SequenceCycle {
           "label": "second",
           "navigation": 10,
           "node": 8,
-          "order": {
-            "status": "cyclic"
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 16,
+            "event": 2,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 13,
+            "event": 3,
             "status": "resolved"
           }
+        }
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            2,
+            3
+          ],
+          "phase": null,
+          "unorderedWith": []
+        }
+      ],
+      "stretches": [],
+      "successions": [
+        {
+          "navigation": 14,
+          "source": 1,
+          "target": 2
+        },
+        {
+          "navigation": 17,
+          "source": 3,
+          "target": 0
         }
       ]
     }

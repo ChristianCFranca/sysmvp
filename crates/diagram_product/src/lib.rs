@@ -15,7 +15,7 @@ use serde_json::{json, Value};
 use spec42_generator_protocol as model;
 
 /// Version of the product format `diagram_draw` consumes.
-pub const SCHEMA_VERSION: u32 = 15;
+pub const SCHEMA_VERSION: u32 = 16;
 
 /// The file name under which generators publish the product.
 pub const ARTIFACT_PATH: &str = "diagram.json";
@@ -426,29 +426,73 @@ impl NormalizedProduct {
         }))
     }
 
+    fn sequence_scene(&self, scene: &model::SequenceScene) -> Result<Value, String> {
+        Ok(json!({
+            "kind": "sequence",
+            "lifelines": scene.lifelines.iter().map(|lifeline| Ok(json!({
+                "node": self.node(&lifeline.occurrence)?,
+                "head": match lifeline.head {
+                    model::SequenceHead::Part => "part",
+                    model::SequenceHead::Port => "port",
+                    model::SequenceHead::Subject => "subject",
+                    model::SequenceHead::Actor => "actor",
+                },
+                "owner": lifeline.owner,
+            }))).collect::<Result<Vec<Value>, String>>()?,
+            "events": scene.events.iter().map(|event| Ok(json!({
+                "node": event.occurrence.as_ref().map(|occurrence| self.node(occurrence)).transpose()?,
+                "lifeline": event.lifeline,
+            }))).collect::<Result<Vec<Value>, String>>()?,
+            "messages": scene.messages.iter().map(|message| Ok(json!({
+                "node": self.node(&message.occurrence)?,
+                "label": message.label,
+                "source": sequence_endpoint(&message.source),
+                "target": sequence_endpoint(&message.target),
+                "phase": message.phase,
+                "provenance": provenance(&message.provenance),
+                "navigation": self.source(&message.source_reference)?,
+            }))).collect::<Result<Vec<Value>, String>>()?,
+            "successions": scene.successions.iter().map(|succession| Ok(json!({
+                "source": succession.source,
+                "target": succession.target,
+                "navigation": succession.source_reference.as_ref().map(|source| self.source(source)).transpose()?,
+            }))).collect::<Result<Vec<Value>, String>>()?,
+            "phases": scene.phases.iter().map(|phase| Ok(json!({
+                "node": self.node(&phase.occurrence)?,
+                "owner": phase.owner,
+            }))).collect::<Result<Vec<Value>, String>>()?,
+            "rows": scene.rows.iter().map(|row| json!({
+                "events": row.events,
+                "phase": row.phase,
+                "unorderedWith": row.unordered_with,
+            })).collect::<Vec<_>>(),
+            "stretches": scene.stretches.iter().map(|stretch| json!({
+                "first": stretch.first,
+                "last": stretch.last,
+                "unordered": stretch.unordered,
+            })).collect::<Vec<_>>(),
+            "contradictions": scene.contradictions.iter().map(|contradiction| json!({
+                "closing": match contradiction.closing {
+                    model::SequenceClosing::Message(message) => {
+                        json!({ "kind": "message", "message": message })
+                    }
+                    model::SequenceClosing::Succession(succession) => {
+                        json!({ "kind": "succession", "succession": succession })
+                    }
+                    model::SequenceClosing::Phases => json!({ "kind": "phases" }),
+                },
+                "events": contradiction.events,
+            })).collect::<Vec<_>>(),
+        }))
+    }
+
     fn scene(&self, value: &model::DiagramScene) -> Result<Value, String> {
         let marker = |kind: &'static str| json!({ "kind": kind });
         Ok(match value {
             model::DiagramScene::General => marker("general"),
             model::DiagramScene::Interconnection => marker("interconnection"),
             model::DiagramScene::ActionFlow => marker("action-flow"),
-            model::DiagramScene::Sequence(scene) => json!({
-                "kind": "sequence",
-                "lifelines": scene.lifelines.iter().map(|value| self.node(value)).collect::<Result<Vec<_>, _>>()?,
-                "messages": scene.messages.iter().map(|message| Ok(json!({
-                    "node": self.node(&message.occurrence)?,
-                    "label": message.label,
-                    "source": sequence_endpoint(&message.source, self)?,
-                    "target": sequence_endpoint(&message.target, self)?,
-                    "order": match message.order {
-                        model::SequenceOrder::Resolved(order) => json!({ "status": "resolved", "value": order }),
-                        model::SequenceOrder::Cyclic => json!({ "status": "cyclic" }),
-                        model::SequenceOrder::BlockedByCycle => json!({ "status": "blocked-by-cycle" }),
-                    },
-                    "provenance": provenance(&message.provenance),
-                    "navigation": self.source(&message.source_reference)?,
-                }))).collect::<Result<Vec<Value>, String>>()?,
-            }),
+            model::DiagramScene::Sequence(scene) => self.sequence_scene(scene)?,
             model::DiagramScene::Browser => marker("browser"),
             model::DiagramScene::Grid => marker("grid"),
             model::DiagramScene::Geometry => marker("geometry"),
@@ -864,12 +908,8 @@ impl NormalizedProduct {
             model::DiagramIncompleteReason::SequenceMessageEndpointOutsideLifeline => {
                 json!({ "code": "sequence-message-endpoint-outside-lifeline" })
             }
-            model::DiagramIncompleteReason::SequenceOrderingCycle { witness } => {
-                json!({ "code": "sequence-ordering-cycle", "witness": witness.iter().map(|step| Ok(json!({
-                    "source": self.node(&step.source)?, "target": self.node(&step.target)?,
-                    "events": step.events.iter().map(|event| self.node(event)).collect::<Result<Vec<_>, _>>()?,
-                    "provenance": provenance(&step.provenance),
-                }))).collect::<Result<Vec<Value>, String>>()? })
+            model::DiagramIncompleteReason::SequenceOrderingCycle { elements } => {
+                json!({ "code": "sequence-ordering-cycle", "elements": elements.iter().map(|element| self.node(element)).collect::<Result<Vec<_>, _>>()? })
             }
             model::DiagramIncompleteReason::SequenceContentOmitted { elements } => {
                 json!({ "code": "sequence-content-omitted", "elements": elements.iter().map(|element| self.node(element)).collect::<Result<Vec<_>, _>>()? })
@@ -1049,6 +1089,13 @@ fn collect_scene_sources(
         for message in &scene.messages {
             collect_source(values, &message.source_reference);
         }
+        for source in scene
+            .successions
+            .iter()
+            .filter_map(|succession| succession.source_reference.as_ref())
+        {
+            collect_source(values, source);
+        }
         return;
     }
     let model::DiagramScene::StateTransition(scene) = scene else {
@@ -1073,19 +1120,16 @@ fn collect_scene_sources(
     }
 }
 
-fn sequence_endpoint(
-    value: &model::SequenceEndpoint,
-    normalized: &NormalizedProduct,
-) -> Result<Value, String> {
-    Ok(match value {
-        model::SequenceEndpoint::Resolved(occurrence) => {
-            json!({ "status": "resolved", "lifeline": normalized.node(occurrence)? })
+fn sequence_endpoint(value: &model::SequenceEndpoint) -> Value {
+    match value {
+        model::SequenceEndpoint::Resolved(event) => {
+            json!({ "status": "resolved", "event": event })
         }
         model::SequenceEndpoint::Ambiguous => json!({ "status": "ambiguous" }),
         model::SequenceEndpoint::Unresolved => json!({ "status": "unresolved" }),
         model::SequenceEndpoint::Unsupported => json!({ "status": "unsupported" }),
         model::SequenceEndpoint::OutsideLifeline => json!({ "status": "outside-lifeline" }),
-    })
+    }
 }
 
 fn state_vertex_kind(value: &model::StateTransitionNodeKind) -> &'static str {
@@ -1154,16 +1198,8 @@ fn collect_reason_reference(
         | model::DiagramIncompleteReason::ExposureUnsupported { exposure } => {
             collect_reference(values, exposure)
         }
-        model::DiagramIncompleteReason::SequenceOrderingCycle { witness } => {
-            for step in witness {
-                collect_occurrence_references(values, &step.source);
-                collect_occurrence_references(values, &step.target);
-                for event in &step.events {
-                    collect_occurrence_references(values, event);
-                }
-            }
-        }
-        model::DiagramIncompleteReason::SequenceContentOmitted { elements } => {
+        model::DiagramIncompleteReason::SequenceOrderingCycle { elements }
+        | model::DiagramIncompleteReason::SequenceContentOmitted { elements } => {
             for element in elements {
                 collect_occurrence_references(values, element);
             }

@@ -10,8 +10,10 @@ use spec42_generator_protocol::{
     DiagramOccurrenceIdentity, DiagramPortFamily, DiagramRelationship, DiagramRelationshipEndpoint,
     DiagramRelationshipTarget, DiagramScene, DiagramSemanticReference, DiagramSourceDomain,
     DiagramViewKind, DiagramViewMetadata, DiagramViewProjection, DiagramViewSummary,
-    ElementIdentity, ProjectionCompleteness, ProjectionFeature, SequenceEndpoint, SequenceMessage,
-    SequenceOrder, SequenceScene, SourceReference, StateMachineIdentity, StateMachineSummary,
+    ElementIdentity, ProjectionCompleteness, ProjectionFeature, SequenceClosing,
+    SequenceContradiction, SequenceEndpoint, SequenceEvent, SequenceHead, SequenceLifeline,
+    SequenceMessage, SequencePhase, SequenceRow, SequenceScene, SequenceStretch,
+    SequenceSuccession, SourceReference, StateMachineIdentity, StateMachineSummary,
     StateTransitionEdge, StateTransitionNode, StateTransitionNodeKind, StateTransitionScene,
     StateTransitionViewProjection, StateTransitionViewSummary, TransitionTrigger,
 };
@@ -1845,66 +1847,7 @@ impl GeneratorModelView {
             }
             sysml_query::resolved_slice::DiagramScene::ActionFlow => DiagramScene::ActionFlow,
             sysml_query::resolved_slice::DiagramScene::Sequence(sequence) => {
-                let endpoint = |value: &sysml_query::resolved_slice::DiagramSequenceEndpoint| {
-                    Ok(match value {
-                        sysml_query::resolved_slice::DiagramSequenceEndpoint::Resolved(value) => {
-                            SequenceEndpoint::Resolved(self.diagram_occurrence(value)?)
-                        }
-                        sysml_query::resolved_slice::DiagramSequenceEndpoint::Ambiguous => {
-                            SequenceEndpoint::Ambiguous
-                        }
-                        sysml_query::resolved_slice::DiagramSequenceEndpoint::Unresolved => {
-                            SequenceEndpoint::Unresolved
-                        }
-                        sysml_query::resolved_slice::DiagramSequenceEndpoint::Unsupported => {
-                            SequenceEndpoint::Unsupported
-                        }
-                        sysml_query::resolved_slice::DiagramSequenceEndpoint::OutsideLifeline => {
-                            SequenceEndpoint::OutsideLifeline
-                        }
-                    })
-                };
-                DiagramScene::Sequence(SequenceScene {
-                    lifelines: sequence
-                        .lifelines
-                        .iter()
-                        .map(|value| self.diagram_occurrence(value))
-                        .collect::<Result<Vec<_>, _>>()?,
-                    messages: sequence
-                        .messages
-                        .iter()
-                        .map(|message| {
-                            let occurrence = projection
-                                .elements
-                                .get(message.origin as usize)
-                                .ok_or(ModelQueryError::Incomplete)?
-                                .occurrence_id
-                                .clone();
-                            Ok(SequenceMessage {
-                                occurrence: self.diagram_occurrence(&occurrence)?,
-                                label: message.label.as_deref().map(str::to_owned),
-                                source: endpoint(&message.source)?,
-                                target: endpoint(&message.target)?,
-                                order: match message.order {
-                                    sysml_query::resolved_slice::DiagramSequenceOrder::Resolved(
-                                        order,
-                                    ) => SequenceOrder::Resolved(order),
-                                    sysml_query::resolved_slice::DiagramSequenceOrder::Cyclic => {
-                                        SequenceOrder::Cyclic
-                                    }
-                                    sysml_query::resolved_slice::DiagramSequenceOrder::BlockedByCycle => SequenceOrder::BlockedByCycle,
-                                },
-                                provenance: relationship_provenance(message.provenance),
-                                source_reference: source_reference(
-                                    &message.source_location,
-                                    self.model
-                                        .document_identity(message.source_location.document)
-                                        .unwrap_or_default(),
-                                ),
-                            })
-                        })
-                        .collect::<Result<Vec<_>, ModelQueryError>>()?,
-                })
+                DiagramScene::Sequence(self.sequence_scene(sequence, projection)?)
             }
             sysml_query::resolved_slice::DiagramScene::Browser => DiagramScene::Browser,
             sysml_query::resolved_slice::DiagramScene::Grid => DiagramScene::Grid,
@@ -2927,27 +2870,12 @@ impl GeneratorModelView {
             Owned::SequenceMessageEndpointOutsideLifeline => {
                 DiagramIncompleteReason::SequenceMessageEndpointOutsideLifeline
             }
-            Owned::SequenceOrderingCycle { witness } => {
+            Owned::SequenceOrderingCycle { elements } => {
                 DiagramIncompleteReason::SequenceOrderingCycle {
-                    witness: witness
+                    elements: elements
                         .iter()
-                        .map(|step| {
-                            Ok(spec42_generator_protocol::SequenceCycleStep {
-                                source: self.diagram_occurrence(&step.source)?,
-                                target: self.diagram_occurrence(&step.target)?,
-                                events: step
-                                    .events
-                                    .iter()
-                                    .map(|event| self.diagram_occurrence(event))
-                                    .collect::<Result<Vec<_>, _>>()?,
-                                provenance: if step.authored {
-                                    spec42_generator_protocol::RelationshipProvenance::Authored
-                                } else {
-                                    spec42_generator_protocol::RelationshipProvenance::Implied
-                                },
-                            })
-                        })
-                        .collect::<Result<Vec<_>, ModelQueryError>>()?,
+                        .map(|element| self.diagram_occurrence(element))
+                        .collect::<Result<Vec<_>, _>>()?,
                 }
             }
             Owned::SequenceContentOmitted { elements } => {
@@ -2958,6 +2886,137 @@ impl GeneratorModelView {
                         .collect::<Result<Vec<_>, _>>()?,
                 }
             }
+        })
+    }
+
+    fn sequence_scene(
+        &self,
+        sequence: &sysml_query::resolved_slice::DiagramSequenceScene,
+        projection: &sysml_query::resolved_slice::DiagramViewProjection,
+    ) -> Result<SequenceScene, ModelQueryError> {
+        use sysml_query::resolved_slice::{
+            DiagramSequenceClosing, DiagramSequenceEndpoint, DiagramSequenceHead,
+        };
+        let occurrence = |occurrence: &Option<_>| {
+            occurrence
+                .as_ref()
+                .map(|occurrence| self.diagram_occurrence(occurrence))
+                .transpose()
+        };
+        let source = |location: &sysml_query::resolved_slice::SourceLocation| {
+            source_reference(
+                location,
+                self.model
+                    .document_identity(location.document)
+                    .unwrap_or_default(),
+            )
+        };
+        let endpoint = |endpoint| match endpoint {
+            DiagramSequenceEndpoint::Resolved(event) => SequenceEndpoint::Resolved(event),
+            DiagramSequenceEndpoint::Ambiguous => SequenceEndpoint::Ambiguous,
+            DiagramSequenceEndpoint::Unresolved => SequenceEndpoint::Unresolved,
+            DiagramSequenceEndpoint::Unsupported => SequenceEndpoint::Unsupported,
+            DiagramSequenceEndpoint::OutsideLifeline => SequenceEndpoint::OutsideLifeline,
+        };
+        Ok(SequenceScene {
+            lifelines: sequence
+                .lifelines
+                .iter()
+                .map(|lifeline| {
+                    Ok(SequenceLifeline {
+                        occurrence: self.diagram_occurrence(&lifeline.occurrence)?,
+                        head: match lifeline.head {
+                            DiagramSequenceHead::Part => SequenceHead::Part,
+                            DiagramSequenceHead::Port => SequenceHead::Port,
+                            DiagramSequenceHead::Subject => SequenceHead::Subject,
+                            DiagramSequenceHead::Actor => SequenceHead::Actor,
+                        },
+                        owner: lifeline.owner,
+                    })
+                })
+                .collect::<Result<Vec<_>, ModelQueryError>>()?,
+            events: sequence
+                .events
+                .iter()
+                .map(|event| {
+                    Ok(SequenceEvent {
+                        occurrence: occurrence(&event.occurrence)?,
+                        lifeline: event.lifeline,
+                    })
+                })
+                .collect::<Result<Vec<_>, ModelQueryError>>()?,
+            messages: sequence
+                .messages
+                .iter()
+                .map(|message| {
+                    let element = projection
+                        .elements
+                        .get(message.origin as usize)
+                        .ok_or(ModelQueryError::Incomplete)?;
+                    Ok(SequenceMessage {
+                        occurrence: self.diagram_occurrence(&element.occurrence_id)?,
+                        label: message.label.as_deref().map(str::to_owned),
+                        source: endpoint(message.source),
+                        target: endpoint(message.target),
+                        phase: message.phase,
+                        provenance: relationship_provenance(message.provenance),
+                        source_reference: source(&message.source_location),
+                    })
+                })
+                .collect::<Result<Vec<_>, ModelQueryError>>()?,
+            successions: sequence
+                .successions
+                .iter()
+                .map(|succession| SequenceSuccession {
+                    source: succession.source,
+                    target: succession.target,
+                    source_reference: succession.source_location.as_ref().map(source),
+                })
+                .collect(),
+            phases: sequence
+                .phases
+                .iter()
+                .map(|phase| {
+                    Ok(SequencePhase {
+                        occurrence: self.diagram_occurrence(&phase.occurrence)?,
+                        owner: phase.owner,
+                    })
+                })
+                .collect::<Result<Vec<_>, ModelQueryError>>()?,
+            rows: sequence
+                .rows
+                .iter()
+                .map(|row| SequenceRow {
+                    events: row.events.to_vec(),
+                    phase: row.phase,
+                    unordered_with: row.unordered_with.to_vec(),
+                })
+                .collect(),
+            stretches: sequence
+                .stretches
+                .iter()
+                .map(|stretch| SequenceStretch {
+                    first: stretch.first,
+                    last: stretch.last,
+                    unordered: stretch.unordered,
+                })
+                .collect(),
+            contradictions: sequence
+                .contradictions
+                .iter()
+                .map(|contradiction| SequenceContradiction {
+                    closing: match contradiction.closing {
+                        DiagramSequenceClosing::Message(message) => {
+                            SequenceClosing::Message(message)
+                        }
+                        DiagramSequenceClosing::Succession(succession) => {
+                            SequenceClosing::Succession(succession)
+                        }
+                        DiagramSequenceClosing::Phases => SequenceClosing::Phases,
+                    },
+                    events: contradiction.events.to_vec(),
+                })
+                .collect(),
         })
     }
 
@@ -3257,7 +3316,11 @@ fn diagram_metadata(
         },
         DiagramViewKind::SequenceView => DiagramViewMetadata::Sequence {
             participants: match scene {
-                DiagramScene::Sequence(scene) => scene.lifelines.clone(),
+                DiagramScene::Sequence(scene) => scene
+                    .lifelines
+                    .iter()
+                    .map(|lifeline| lifeline.occurrence.clone())
+                    .collect(),
                 _ => Vec::new(),
             },
             messages: match scene {

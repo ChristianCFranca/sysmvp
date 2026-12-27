@@ -294,7 +294,7 @@ package SequenceUnresolved {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:31de93dbf03d60e78d3cec8d1462e1ceaab46f5b52f5235564bb22c39ab59a19",
   "documents": [
     {
@@ -906,30 +906,54 @@ package SequenceUnresolved {
       }
     ],
     "scene": {
+      "contradictions": [],
+      "events": [
+        {
+          "lifeline": 0,
+          "node": 7
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        6,
-        8
+        {
+          "head": "part",
+          "node": 6,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 8,
+          "owner": null
+        }
       ],
       "messages": [
         {
           "label": "delivery",
           "navigation": 5,
           "node": 1,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 6,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
             "status": "unresolved"
           }
         }
-      ]
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0
+          ],
+          "phase": null,
+          "unorderedWith": []
+        }
+      ],
+      "stretches": [],
+      "successions": []
     }
   }
 }

@@ -480,7 +480,7 @@ package Repro {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:edb4709e8f4e18998838a6f848c075b59be90e448579bda183994f80ebd2d5cd",
   "documents": [
     {
@@ -1157,8 +1157,8 @@ package Repro {
     "kind": "sequence-view",
     "metadata": {
       "messages": [
-        1,
-        6
+        6,
+        1
       ],
       "participants": [
         11,
@@ -1691,48 +1691,100 @@ package Repro {
       }
     ],
     "scene": {
+      "contradictions": [],
+      "events": [
+        {
+          "lifeline": 1,
+          "node": 18
+        },
+        {
+          "lifeline": 2,
+          "node": 15
+        },
+        {
+          "lifeline": 0,
+          "node": 12
+        },
+        {
+          "lifeline": 2,
+          "node": 14
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        11,
-        17,
-        13
+        {
+          "head": "part",
+          "node": 11,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 17,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 13,
+          "owner": null
+        }
       ],
       "messages": [
-        {
-          "label": "M1",
-          "navigation": 14,
-          "node": 1,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
-          "provenance": "authored",
-          "source": {
-            "lifeline": 11,
-            "status": "resolved"
-          },
-          "target": {
-            "lifeline": 13,
-            "status": "resolved"
-          }
-        },
         {
           "label": "M2",
           "navigation": 11,
           "node": 6,
-          "order": {
-            "status": "resolved",
-            "value": 2
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 17,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 13,
+            "event": 1,
             "status": "resolved"
           }
+        },
+        {
+          "label": "M1",
+          "navigation": 14,
+          "node": 1,
+          "phase": null,
+          "provenance": "authored",
+          "source": {
+            "event": 2,
+            "status": "resolved"
+          },
+          "target": {
+            "event": 3,
+            "status": "resolved"
+          }
+        }
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            2,
+            3
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        }
+      ],
+      "stretches": [],
+      "successions": [
+        {
+          "navigation": 9,
+          "source": 3,
+          "target": 1
         }
       ]
     }

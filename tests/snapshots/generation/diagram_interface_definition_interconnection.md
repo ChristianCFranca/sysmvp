@@ -567,7 +567,7 @@ package Handoff {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:32584d43852673e69e6bf8510db4f3df43c8b95a52466fb18f98f9f8ba604e1d",
   "documents": [
     {

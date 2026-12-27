@@ -1243,7 +1243,9 @@ pub enum DiagramIncompleteReason {
     GeometryFactsUnavailable,
     SequenceMessageEndpointOutsideLifeline,
     SequenceOrderingCycle {
-        witness: Vec<SequenceCycleStep>,
+        /// The elements of a closed path: each happens before the next, and the last before the
+        /// first.
+        elements: Vec<DiagramOccurrenceIdentity>,
     },
     SequenceContentOmitted {
         elements: Vec<DiagramOccurrenceIdentity>,
@@ -1307,14 +1309,6 @@ pub struct DiagramSyntaxDiagnostic {
     pub code: String,
     pub message: String,
     pub source: SourceReference,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
-pub struct SequenceCycleStep {
-    pub source: DiagramOccurrenceIdentity,
-    pub target: DiagramOccurrenceIdentity,
-    pub events: Vec<DiagramOccurrenceIdentity>,
-    pub provenance: RelationshipProvenance,
 }
 
 /// The verdict of a satisfy usage: whether its requirement is true for its satisfying element.
@@ -1688,10 +1682,51 @@ pub enum DiagramScene {
     Geometry,
 }
 
+/// An interaction as a sequence view draws it (SysML 8.2.3.9). Indexes are into the lists of this
+/// scene.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
 pub struct SequenceScene {
-    pub lifelines: Vec<DiagramOccurrenceIdentity>,
+    pub lifelines: Vec<SequenceLifeline>,
+    pub events: Vec<SequenceEvent>,
+    /// In declaration order.
     pub messages: Vec<SequenceMessage>,
+    /// The authored successions between two events, in declaration order.
+    pub successions: Vec<SequenceSuccession>,
+    /// The parts of the interaction's life (`timeslice`) that hold messages of their own.
+    pub phases: Vec<SequencePhase>,
+    /// The events from top to bottom.
+    pub rows: Vec<SequenceRow>,
+    /// Consecutive rows whose order the model leaves open.
+    pub stretches: Vec<SequenceStretch>,
+    /// Statements that cannot all hold.
+    pub contradictions: Vec<SequenceContradiction>,
+}
+
+/// What a lifeline hangs from, which names the keyword its head is drawn with.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Schema)]
+pub enum SequenceHead {
+    Part,
+    Port,
+    /// The subject and the actors of a case.
+    Subject,
+    Actor,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
+pub struct SequenceLifeline {
+    pub occurrence: DiagramOccurrenceIdentity,
+    pub head: SequenceHead,
+    /// On the lifeline of a port: the lifeline of the part that has it, which comes just before
+    /// the lifelines of its ports.
+    pub owner: Option<u32>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
+pub struct SequenceEvent {
+    /// `None` when a message names the part or port itself, and the model has no element for the
+    /// event.
+    pub occurrence: Option<DiagramOccurrenceIdentity>,
+    pub lifeline: u32,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
@@ -1700,25 +1735,66 @@ pub struct SequenceMessage {
     pub label: Option<String>,
     pub source: SequenceEndpoint,
     pub target: SequenceEndpoint,
-    pub order: SequenceOrder,
+    pub phase: Option<u32>,
     pub provenance: RelationshipProvenance,
     pub source_reference: SourceReference,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Schema)]
 pub enum SequenceEndpoint {
-    Resolved(DiagramOccurrenceIdentity),
+    /// Index into the scene's events.
+    Resolved(u32),
     Ambiguous,
     Unresolved,
     Unsupported,
     OutsideLifeline,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
+pub struct SequenceSuccession {
+    pub source: u32,
+    pub target: u32,
+    pub source_reference: Option<SourceReference>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
+pub struct SequencePhase {
+    pub occurrence: DiagramOccurrenceIdentity,
+    /// The phase that contains this one, which comes before it in the list.
+    pub owner: Option<u32>,
+}
+
+/// One height of the drawing. Rows that the model does not order stand in declaration order.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
+pub struct SequenceRow {
+    /// Both ends of a message, one event, or the ends of messages that cross in transit.
+    pub events: Vec<u32>,
+    pub phase: Option<u32>,
+    /// The rows above it that the model does not put before it.
+    pub unordered_with: Vec<u32>,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Schema)]
-pub enum SequenceOrder {
-    Resolved(u32),
-    Cyclic,
-    BlockedByCycle,
+pub struct SequenceStretch {
+    pub first: u32,
+    pub last: u32,
+    /// Whether no two of the rows are ordered, and not only some.
+    pub unordered: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
+pub struct SequenceContradiction {
+    /// The last declared statement of the cycle, which is left out of the order.
+    pub closing: SequenceClosing,
+    pub events: Vec<u32>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Schema)]
+pub enum SequenceClosing {
+    Message(u32),
+    Succession(u32),
+    /// A succession between phases, which has no line of its own.
+    Phases,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
@@ -1974,7 +2050,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0xfb7962eb6c10b188,
+            SCHEMA_FINGERPRINT, 0x3042cc8669a9f80e,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -1982,7 +2058,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0xeb77d13c0acbf230,
+            COMPATIBILITY_TOKEN, 0xa9e180a026100f56,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }

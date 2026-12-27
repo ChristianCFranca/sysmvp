@@ -431,7 +431,7 @@ package StateExample {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:40cc2caa718ac848271edf479180c9d0e7f974b91598b967f142b463aadcf11d",
   "documents": [
     {

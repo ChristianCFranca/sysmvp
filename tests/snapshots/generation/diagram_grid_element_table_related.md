@@ -238,7 +238,7 @@ package Related {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:1131a7a880febdcb0836aa559306a44fd79f65222718abf4ad5636c1615d5b59",
   "documents": [
     {

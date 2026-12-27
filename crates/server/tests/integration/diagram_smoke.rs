@@ -167,26 +167,26 @@ fn a_sequence_view_projects_lifelines_messages_and_their_order() {
         assert_eq!(scene["lifelines"].as_array().map(Vec::len), Some(3));
         let messages = scene["messages"].as_array().expect("sequence messages");
         assert_eq!(messages.len(), 4);
-        let mut orders = Vec::new();
         for message in messages {
             assert_eq!(message["source"]["status"], "resolved");
-            assert!(message["source"]["lifeline"].is_number());
             assert_eq!(message["target"]["status"], "resolved");
-            assert!(message["target"]["lifeline"].is_number());
-            assert_eq!(message["order"]["status"], "resolved");
-            orders.push(message["order"]["value"].as_u64().expect("numeric order"));
         }
-        orders.sort_unstable();
-        assert_eq!(orders, vec![1, 2, 3, 4]);
+        let rows = scene["rows"].as_array().expect("sequence rows");
+        assert_eq!(
+            rows.len(),
+            4,
+            "every message has a height of its own: {scene}"
+        );
+        assert!(
+            rows.iter()
+                .all(|row| row["unorderedWith"] == serde_json::json!([])),
+            "the model orders each message after the one before it: {scene}"
+        );
 
         let svg = spec42::headless_renderer::render_shared_svg(&diagram)
             .unwrap_or_else(|error| panic!("the generated SequenceView renders as SVG: {error}"));
         assert_eq!(svg.matches("class=\"sequence-lifeline\"").count(), 3);
-        assert_eq!(
-            svg.matches("<line class=\"sequence-message").count()
-                + svg.matches("<path class=\"sequence-message").count(),
-            4
-        );
+        assert_eq!(svg.matches("class=\"sequence-message\"").count(), 4);
         for label in [
             "apiGateway",
             "storefront",
@@ -207,7 +207,7 @@ fn a_sequence_view_projects_lifelines_messages_and_their_order() {
             .as_array()
             .expect("lifelines")
             .iter()
-            .map(|index| nodes[index.as_u64().expect("node index") as usize]["name"].clone())
+            .map(|line| nodes[line["node"].as_u64().expect("node index") as usize]["name"].clone())
             .collect::<Vec<_>>();
         assert_eq!(
             lifeline_names,
@@ -223,13 +223,13 @@ fn a_sequence_view_projects_lifelines_messages_and_their_order() {
                 && column("apiGateway") < column("checkoutService"),
             "the SVG draws the lifelines in authored order"
         );
-        // SysML 8.2.3.25: a lifeline shows its type, and a typed message the item it carries.
+        // SysML 8.2.3.9: a lifeline shows its type. SysML 8.2.3.16: a message shows its payload.
         assert!(
             svg.contains(": Storefront"),
             "the lifeline is labelled with its type: {svg}"
         );
         assert!(
-            svg.contains("submitCheckout : CheckoutRequest"),
+            svg.contains(">submitCheckout<") && svg.contains(">of CheckoutRequest<"),
             "the typed message is labelled with its payload: {svg}"
         );
         assert!(

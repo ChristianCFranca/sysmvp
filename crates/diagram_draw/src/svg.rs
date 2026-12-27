@@ -283,6 +283,12 @@ pub(crate) fn estimated_text_width(text: &str, font_size: f64) -> f64 {
     text.chars().map(advance_em).sum::<f64>() * font_size
 }
 
+/// The room regular text needs. The estimate above is one for bold text, and what is laid out by it
+/// alone is mostly empty.
+pub(crate) fn regular_text_width(text: &str, font_size: f64) -> f64 {
+    estimated_text_width(text, font_size) * 0.85
+}
+
 fn advance_em(character: char) -> f64 {
     match character {
         'W' | 'M' | 'm' | 'w' | '@' | '%' | 'Æ' | 'Œ' | 'æ' | 'œ' | '—' => 1.05,

@@ -1186,7 +1186,7 @@ package Lamp {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:96d4b23c1f2aef3eade35c753a27c13579b238227c92fc2d2fd7f71338a36369",
   "documents": [
     {

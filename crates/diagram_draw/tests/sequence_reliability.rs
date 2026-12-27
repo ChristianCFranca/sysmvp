@@ -17,6 +17,14 @@ fn product(name: &str) -> Value {
     serde_json::from_str(json).unwrap()
 }
 
+/// The messages drawn, with the contradicted ones.
+fn messages(svg: &str) -> usize {
+    svg.matches("class=\"sequence-message\"").count()
+        + svg
+            .matches("class=\"sequence-message contradicted\"")
+            .count()
+}
+
 #[test]
 fn incompatible_products_do_not_fall_through_to_legacy_empty_drawings() {
     for version in [
@@ -43,13 +51,8 @@ fn supported_shared_anonymous_reply_and_self_messages_draw() {
         ("sequence_reply_and_self", 3),
     ] {
         let svg = render_svg_from_payload(&product(name), 1000.0, 700.0).unwrap();
-        assert_eq!(
-            svg.matches("class=\"sequence-message\"").count()
-                + svg.matches("class=\"sequence-message ").count(),
-            count,
-            "{name}: {svg}"
-        );
-        assert!(!svg.contains("No sequence"));
+        assert_eq!(messages(&svg), count, "{name}: {svg}");
+        assert!(!svg.contains("No part or port"));
     }
 }
 
@@ -60,34 +63,98 @@ fn anonymous_labels_stay_empty_and_payload_labels_remain_visible() {
     let messages = &input["meta"]["sequenceDiagram"]["messages"];
     assert_eq!(messages[0]["name"], "");
     assert_eq!(messages[1]["name"], "");
-    assert_eq!(messages[1]["payloadName"], "Funny");
+    assert_eq!(messages[1]["item"], "Funny");
     assert_eq!(messages[2]["name"], "Named");
     let svg = render_svg_from_payload(&product, 1000.0, 700.0).unwrap();
-    assert!(svg.contains("Named : Funny"));
+    assert!(svg.contains(">Named</tspan>"), "{svg}");
+    assert_eq!(svg.matches(">of Funny</tspan>").count(), 2, "{svg}");
 }
 
 #[test]
 fn partial_sequences_preserve_useful_messages_and_show_the_limitation() {
-    for (name, code) in [
-        ("sequence_event_cycle", "sequence-ordering-cycle"),
-        ("sequence_receive_event_cycle", "sequence-ordering-cycle"),
+    // A contradiction leaves out no message: the statement that closes the cycle is drawn red.
+    for (name, code, count) in [
+        ("sequence_event_cycle", "sequence-ordering-cycle", 3),
+        ("sequence_receive_event_cycle", "sequence-ordering-cycle", 2),
         (
             "sequence_message_cycle_and_blocked",
             "sequence-ordering-cycle",
+            4,
         ),
-        ("sequence_omitted_nested", "sequence-content-omitted"),
-        ("sequence_omitted_structured", "sequence-content-omitted"),
-        ("sequence_recovery", "parse-recovery"),
+        ("sequence_omitted_nested", "sequence-content-omitted", 1),
+        ("sequence_omitted_structured", "sequence-content-omitted", 1),
+        ("sequence_recovery", "parse-recovery", 1),
     ] {
         let svg = render_svg_from_payload(&product(name), 1000.0, 700.0).unwrap();
-        assert_eq!(
-            svg.matches("class=\"sequence-message\"").count()
-                + svg.matches("class=\"sequence-message ").count(),
-            1,
-            "{name}: {svg}"
-        );
+        assert_eq!(messages(&svg), count, "{name}");
         assert!(svg.contains("Incomplete projection"));
         assert!(svg.contains(code));
-        assert!(!svg.contains("No sequence"));
+        assert!(!svg.contains("No part or port"));
     }
+}
+
+/// The rail says which rows the model orders, and never that it orders one it does not.
+#[test]
+fn an_open_order_is_drawn_as_open() {
+    for (name, set, open, braces) in [
+        ("sequence_alarm_call", 2, 0, 0),
+        ("sequence_readings_in_any_order", 1, 2, 1),
+        ("sequence_crossing_messages", 3, 3, 2),
+    ] {
+        let svg = render_svg_from_payload(&product(name), 1000.0, 700.0).unwrap();
+        let count = |class: &str| svg.matches(&format!("class=\"{class}\"")).count();
+        assert_eq!(
+            [
+                count("sequence-order-set"),
+                count("sequence-order-open"),
+                count("sequence-order-brace")
+            ],
+            [set, open, braces],
+            "{name}: {svg}"
+        );
+    }
+}
+
+#[test]
+fn the_heads_name_the_subject_the_actors_and_the_ports() {
+    let product = product("sequence_use_case_ports");
+    let input = draw_input_from_payload(&product).unwrap();
+    let heads = input["meta"]["sequenceDiagram"]["lifelines"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|lifeline| {
+            (
+                lifeline["keyword"].as_str().unwrap(),
+                lifeline["name"].as_str().unwrap(),
+            )
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(
+        heads,
+        [
+            ("subject", "station"),
+            ("port", "plug"),
+            ("port", "network"),
+            ("actor", "driver"),
+            ("actor", "car"),
+            ("actor", "operator"),
+        ]
+    );
+}
+
+#[test]
+fn only_the_statement_that_closes_a_cycle_is_drawn_as_a_contradiction() {
+    let svg = render_svg_from_payload(&product("sequence_contradiction"), 1000.0, 700.0).unwrap();
+    assert_eq!(
+        svg.matches("class=\"sequence-succession contradicted\"")
+            .count(),
+        1,
+        "{svg}"
+    );
+    assert_eq!(
+        svg.matches("class=\"sequence-event contradicted\"").count(),
+        3
+    );
+    assert_eq!(messages(&svg), 4);
 }

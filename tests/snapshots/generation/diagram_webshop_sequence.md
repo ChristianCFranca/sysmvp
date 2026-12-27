@@ -14174,7 +14174,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:8f0e2472171cf2f81fe3207d45e03ba86c351471cb2bceaa0689c130cb05b398",
   "documents": [
     {
@@ -18659,15 +18659,15 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
     "kind": "sequence-view",
     "metadata": {
       "messages": [
+        20,
+        30,
+        40,
+        35,
         10,
         15,
-        20,
-        25,
-        30,
-        35,
-        40,
+        50,
         45,
-        50
+        25
       ],
       "participants": [
         66,
@@ -21968,85 +21968,127 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
       }
     ],
     "scene": {
+      "contradictions": [],
+      "events": [
+        {
+          "lifeline": 0,
+          "node": 67
+        },
+        {
+          "lifeline": 1,
+          "node": 57
+        },
+        {
+          "lifeline": 1,
+          "node": 56
+        },
+        {
+          "lifeline": 2,
+          "node": 76
+        },
+        {
+          "lifeline": 2,
+          "node": 75
+        },
+        {
+          "lifeline": 3,
+          "node": 89
+        },
+        {
+          "lifeline": 3,
+          "node": 88
+        },
+        {
+          "lifeline": 2,
+          "node": 79
+        },
+        {
+          "lifeline": 2,
+          "node": 74
+        },
+        {
+          "lifeline": 4,
+          "node": 97
+        },
+        {
+          "lifeline": 4,
+          "node": 96
+        },
+        {
+          "lifeline": 2,
+          "node": 77
+        },
+        {
+          "lifeline": 2,
+          "node": 78
+        },
+        {
+          "lifeline": 5,
+          "node": 105
+        },
+        {
+          "lifeline": 2,
+          "node": 73
+        },
+        {
+          "lifeline": 1,
+          "node": 58
+        },
+        {
+          "lifeline": 1,
+          "node": 59
+        },
+        {
+          "lifeline": 0,
+          "node": 68
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        66,
-        55,
-        72,
-        87,
-        95,
-        104
+        {
+          "head": "part",
+          "node": 66,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 55,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 72,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 87,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 95,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 104,
+          "owner": null
+        }
       ],
       "messages": [
-        {
-          "label": "reserveStock",
-          "navigation": 87,
-          "node": 10,
-          "order": {
-            "status": "resolved",
-            "value": 5
-          },
-          "provenance": "authored",
-          "source": {
-            "lifeline": 72,
-            "status": "resolved"
-          },
-          "target": {
-            "lifeline": 95,
-            "status": "resolved"
-          }
-        },
-        {
-          "label": "stockReserved",
-          "navigation": 91,
-          "node": 15,
-          "order": {
-            "status": "resolved",
-            "value": 6
-          },
-          "provenance": "authored",
-          "source": {
-            "lifeline": 95,
-            "status": "resolved"
-          },
-          "target": {
-            "lifeline": 72,
-            "status": "resolved"
-          }
-        },
         {
           "label": "submitCheckout",
           "navigation": 71,
           "node": 20,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 66,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 55,
-            "status": "resolved"
-          }
-        },
-        {
-          "label": "checkoutOutcome",
-          "navigation": 103,
-          "node": 25,
-          "order": {
-            "status": "resolved",
-            "value": 9
-          },
-          "provenance": "authored",
-          "source": {
-            "lifeline": 55,
-            "status": "resolved"
-          },
-          "target": {
-            "lifeline": 66,
+            "event": 1,
             "status": "resolved"
           }
         },
@@ -22054,35 +22096,14 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "label": "forwardCheckout",
           "navigation": 75,
           "node": 30,
-          "order": {
-            "status": "resolved",
-            "value": 2
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 55,
+            "event": 2,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 72,
-            "status": "resolved"
-          }
-        },
-        {
-          "label": "paymentApproved",
-          "navigation": 83,
-          "node": 35,
-          "order": {
-            "status": "resolved",
-            "value": 4
-          },
-          "provenance": "authored",
-          "source": {
-            "lifeline": 87,
-            "status": "resolved"
-          },
-          "target": {
-            "lifeline": 72,
+            "event": 3,
             "status": "resolved"
           }
         },
@@ -22090,35 +22111,59 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "label": "authorizePayment",
           "navigation": 79,
           "node": 40,
-          "order": {
-            "status": "resolved",
-            "value": 3
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 72,
+            "event": 4,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 87,
+            "event": 5,
             "status": "resolved"
           }
         },
         {
-          "label": "checkoutAccepted",
-          "navigation": 99,
-          "node": 45,
-          "order": {
-            "status": "resolved",
-            "value": 8
-          },
+          "label": "paymentApproved",
+          "navigation": 83,
+          "node": 35,
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 72,
+            "event": 6,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 55,
+            "event": 7,
+            "status": "resolved"
+          }
+        },
+        {
+          "label": "reserveStock",
+          "navigation": 87,
+          "node": 10,
+          "phase": null,
+          "provenance": "authored",
+          "source": {
+            "event": 8,
+            "status": "resolved"
+          },
+          "target": {
+            "event": 9,
+            "status": "resolved"
+          }
+        },
+        {
+          "label": "stockReserved",
+          "navigation": 91,
+          "node": 15,
+          "phase": null,
+          "provenance": "authored",
+          "source": {
+            "event": 10,
+            "status": "resolved"
+          },
+          "target": {
+            "event": 11,
             "status": "resolved"
           }
         },
@@ -22126,19 +22171,224 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
           "label": "publishOrderCreated",
           "navigation": 95,
           "node": 50,
-          "order": {
-            "status": "resolved",
-            "value": 7
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 72,
+            "event": 12,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 104,
+            "event": 13,
             "status": "resolved"
           }
+        },
+        {
+          "label": "checkoutAccepted",
+          "navigation": 99,
+          "node": 45,
+          "phase": null,
+          "provenance": "authored",
+          "source": {
+            "event": 14,
+            "status": "resolved"
+          },
+          "target": {
+            "event": 15,
+            "status": "resolved"
+          }
+        },
+        {
+          "label": "checkoutOutcome",
+          "navigation": 103,
+          "node": 25,
+          "phase": null,
+          "provenance": "authored",
+          "source": {
+            "event": 16,
+            "status": "resolved"
+          },
+          "target": {
+            "event": 17,
+            "status": "resolved"
+          }
+        }
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            2,
+            3
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            4,
+            5
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            6,
+            7
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            8,
+            9
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            10,
+            11
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            12,
+            13
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            14,
+            15
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            16,
+            17
+          ],
+          "phase": null,
+          "unorderedWith": []
+        }
+      ],
+      "stretches": [],
+      "successions": [
+        {
+          "navigation": 44,
+          "source": 0,
+          "target": 17
+        },
+        {
+          "navigation": 48,
+          "source": 1,
+          "target": 2
+        },
+        {
+          "navigation": 49,
+          "source": 2,
+          "target": 15
+        },
+        {
+          "navigation": 50,
+          "source": 15,
+          "target": 16
+        },
+        {
+          "navigation": 54,
+          "source": 3,
+          "target": 4
+        },
+        {
+          "navigation": 55,
+          "source": 4,
+          "target": 7
+        },
+        {
+          "navigation": 56,
+          "source": 7,
+          "target": 8
+        },
+        {
+          "navigation": 57,
+          "source": 8,
+          "target": 11
+        },
+        {
+          "navigation": 58,
+          "source": 11,
+          "target": 12
+        },
+        {
+          "navigation": 59,
+          "source": 12,
+          "target": 14
+        },
+        {
+          "navigation": 63,
+          "source": 5,
+          "target": 6
+        },
+        {
+          "navigation": 67,
+          "source": 9,
+          "target": 10
+        },
+        {
+          "navigation": 108,
+          "source": 1,
+          "target": 2
+        },
+        {
+          "navigation": 111,
+          "source": 3,
+          "target": 4
+        },
+        {
+          "navigation": 114,
+          "source": 5,
+          "target": 6
+        },
+        {
+          "navigation": 117,
+          "source": 7,
+          "target": 8
+        },
+        {
+          "navigation": 120,
+          "source": 9,
+          "target": 10
+        },
+        {
+          "navigation": 123,
+          "source": 11,
+          "target": 12
+        },
+        {
+          "navigation": 126,
+          "source": 13,
+          "target": 14
+        },
+        {
+          "navigation": 129,
+          "source": 15,
+          "target": 16
         }
       ]
     }

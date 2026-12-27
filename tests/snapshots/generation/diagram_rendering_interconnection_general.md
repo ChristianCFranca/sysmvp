@@ -329,7 +329,7 @@ package Wiring {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:9860f3c60295406c65813f38775bf2d267d935abe38e607ba536faa6b0fbd565",
   "documents": [
     {
