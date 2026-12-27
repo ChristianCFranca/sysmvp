@@ -76,6 +76,10 @@ pub struct ElementRelationship {
     /// `None` for an implied relationship, which by definition was never written.
     pub authored: Option<Box<str>>,
     pub target: RelationshipTarget,
+    /// The features that a feature chain goes through, the target last (SysML 7.6.6): `jug` and
+    /// `supply` of `Kettle::jug.supply`, without what only qualifies a name. The target alone for
+    /// a reference that is no chain; empty when a feature of the path did not settle.
+    pub features: Box<[SymbolId]>,
     /// Where the reference was written; `None` for an implied relationship.
     pub location: Option<SourceLocation>,
 }

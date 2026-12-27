@@ -1,5 +1,6 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
+mod ends;
 mod sequence;
 mod sequence_order;
 mod tables;
@@ -11,6 +12,7 @@ pub use sequence::{
     DiagramSequenceSuccession,
 };
 
+use ends::{EndReading, ExposureContexts, ViewEnds};
 use sysml_contract::{CASE_ACTOR_EDGE, CASE_SUBJECT_EDGE, FRAME_EDGE, INCLUDE_USE_CASE_EDGE};
 
 use crate::{
@@ -1018,6 +1020,7 @@ impl PublishedResolution {
             DiagramProjectedView::Default(view),
             &exposed,
             &[],
+            &ExposureContexts::new(),
             BTreeSet::new(),
             &|_| false,
         )
@@ -1125,20 +1128,23 @@ impl PublishedResolution {
             DiagramProjectedView::Authored(view_entry),
             &exposed.elements,
             &exposed.inherited_within,
+            &exposed.reached_through,
             reasons,
             expanded,
         )
     }
 
     /// The projection of `view` with `exposed` as its exposed elements, `inherited_within` of
-    /// them only as members another one inherits. Authored and default views
-    /// share it, so a default view draws exactly what an authored view with the same exposure
-    /// draws. `reasons` carries the incompleteness the exposure already found.
+    /// them only as members another one inherits, and `reached_through` how they were named.
+    /// Authored and default views share it, so a default view draws exactly what an authored view
+    /// with the same exposure draws. `reasons` carries the incompleteness the exposure already
+    /// found.
     fn project_view(
         &self,
         view_entry: DiagramProjectedView,
         exposed: &[SymbolId],
         inherited_within: &[SymbolId],
+        reached_through: &ExposureContexts,
         mut reasons: BTreeSet<DiagramIncompleteReason>,
         expanded: &dyn Fn(&str) -> bool,
     ) -> QueryOutcome<DiagramViewProjection> {
@@ -1307,6 +1313,7 @@ impl PublishedResolution {
             DiagramOccurrenceIdentity,
             (SymbolId, Option<DiagramOccurrenceIdentity>),
         >::new();
+        let ends = ViewEnds::new(self, &all, reached_through);
         // Each connector with the resolved feature path of each of its ends.
         let mut connected_ports: Vec<(SymbolId, Vec<SymbolId>)> = Vec::new();
         if view_entry.kind() == DiagramViewKind::Interconnection {
@@ -1314,27 +1321,13 @@ impl PublishedResolution {
             // Do not expand generic library collections such as Port::subports as if
             // they were contextual physical ports.
             for connector in self.model.all_connectors().iter() {
-                for end in connector.ends.iter() {
-                    use crate::connection_query::ConnectorEndpoint;
-                    match &end.endpoint {
-                        ConnectorEndpoint::Feature(RelationshipTarget::Resolved(target)) => {
-                            connected_ports.push((connector.identity, vec![*target]));
-                        }
-                        ConnectorEndpoint::FeatureChain { path, .. } => {
-                            let resolved = path
-                                .iter()
-                                .map_while(|target| match target {
-                                    RelationshipTarget::Resolved(target) => Some(*target),
-                                    _ => None,
-                                })
-                                .collect::<Vec<_>>();
-                            if !resolved.is_empty() {
-                                connected_ports.push((connector.identity, resolved));
-                            }
-                        }
-                        _ => {}
-                    }
-                }
+                connected_ports.extend(
+                    connector
+                        .ends
+                        .iter()
+                        .filter_map(|end| ends.settled_path(&end.endpoint))
+                        .map(|path| (connector.identity, path)),
+                );
             }
         }
         let mut queue = VecDeque::new();
@@ -1449,7 +1442,13 @@ impl PublishedResolution {
                                     && if length == 1 {
                                         owned_connectors.contains(connector)
                                     } else {
-                                        path.ends_with(hops)
+                                        path.len() >= length
+                                            && ends.admits(
+                                                *connector,
+                                                &path,
+                                                hops,
+                                                EndReading::Feature,
+                                            )
                                     }
                             })
                         })
@@ -1542,11 +1541,12 @@ impl PublishedResolution {
             view_entry.kind(),
             DiagramViewKind::General | DiagramViewKind::Grid
         ) {
-            let represented = occurrences
+            let already_present = occurrences
                 .values()
                 .map(|(id, _)| *id)
                 .collect::<BTreeSet<_>>();
-            let already_present = represented.clone();
+            let represented = occurrences.keys().cloned().collect::<Vec<_>>();
+            let represented = ends.drawn(&represented);
             for entry in all
                 .values()
                 .filter(|entry| workspace.contains(&entry.identity))
@@ -1563,22 +1563,24 @@ impl PublishedResolution {
                 let Some(inspection) = usable_value(self.inspect(entry.identity)) else {
                     continue;
                 };
+                let Some(token) = self.symbol_token(entry.identity) else {
+                    continue;
+                };
+                let origin = DiagramOccurrenceIdentity::root(entry.identity, token.as_str());
                 let end_present = |kind| {
                     inspection.relationships.iter().any(|relationship| {
-                    relationship_kind_from_name(relationship.kind) == Some(kind)
-                        && matches!(&relationship.target, RelationshipTarget::Resolved(target) if represented.contains(target))
-                })
+                        relationship_kind_from_name(relationship.kind) == Some(kind)
+                            && represented.occurrence(
+                                &origin,
+                                &relationship.features,
+                                EndReading::of(kind),
+                            ) != DiagramEndpointOccurrence::OutsideProjection
+                    })
                 };
                 if !end_present(source_kind) || !end_present(target_kind) {
                     continue;
                 }
-                let Some(token) = self.symbol_token(entry.identity) else {
-                    continue;
-                };
-                occurrences.insert(
-                    DiagramOccurrenceIdentity::root(entry.identity, token.as_str()),
-                    (entry.identity, None),
-                );
+                occurrences.insert(origin, (entry.identity, None));
             }
         }
         if view_entry.kind() == DiagramViewKind::Interconnection {
@@ -1586,83 +1588,64 @@ impl PublishedResolution {
             // their enclosing assembly. Select their canonical endpoint paths, not
             // merely their terminal port declarations: two sensors may inherit the
             // same port while only one sensor is exposed.
-            use crate::connection_query::ConnectorEndpoint;
-            let represented_paths = occurrences
-                .keys()
-                .map(|occurrence| occurrence.semantic_path.as_ref())
-                .collect::<Vec<_>>();
-            let shows_end = |endpoint: &ConnectorEndpoint| match endpoint {
-                ConnectorEndpoint::Feature(RelationshipTarget::Resolved(target)) => {
-                    represented_paths
-                        .iter()
-                        .any(|path| path.last() == Some(target))
-                }
-                ConnectorEndpoint::FeatureChain { path, .. } => {
-                    let resolved = path
-                        .iter()
-                        .map(|segment| match segment {
-                            RelationshipTarget::Resolved(id) => Some(*id),
-                            _ => None,
-                        })
-                        .collect::<Option<Vec<_>>>();
-                    resolved.is_some_and(|resolved| {
-                        represented_paths.iter().any(|shown| {
-                            shown.len() >= 2
-                                && (shown.ends_with(&resolved) || resolved.ends_with(shown))
-                        })
-                    })
-                }
-                _ => false,
+            let represented = occurrences.keys().cloned().collect::<Vec<_>>();
+            let represented = ends.drawn(&represented);
+            // A chain needs more than its last feature: a port exposed by itself does not say of
+            // which part it is.
+            let shows_end = |origin: &DiagramOccurrenceIdentity, named: &[SymbolId]| {
+                represented.shows(origin, named, EndReading::Feature, named.len().min(2))
             };
             // SysML 8.2.3.13: a flow between features of two ports is drawn on the line
             // between those ports, so a flow end is shown when the port on its path is: the
             // longest leading part of the chain (`a.p` of `a.p.x`) that is drawn.
-            let shows_flow_end = |endpoint: &ConnectorEndpoint| {
-                shows_end(endpoint)
-                    || matches!(endpoint, ConnectorEndpoint::FeatureChain { path, .. }
-                    if (2..path.len()).rev().any(|length| {
-                        shows_end(&ConnectorEndpoint::FeatureChain {
-                            root: path[0].clone(),
-                            terminal: path[length - 1].clone(),
-                            authored: "".into(),
-                            path: path[..length].into(),
-                        })
-                    }))
+            let shows_flow_end = |origin: &DiagramOccurrenceIdentity, named: &[SymbolId]| {
+                shows_end(origin, named)
+                    || (2..named.len()).any(|length| shows_end(origin, &named[..length]))
             };
             let not_drawn = |identity: SymbolId| {
                 workspace.contains(&identity)
                     && !occurrences.values().any(|(id, _)| *id == identity)
             };
+            let root = |identity: SymbolId| {
+                self.symbol_token(identity)
+                    .map(|token| DiagramOccurrenceIdentity::root(identity, token.as_str()))
+            };
             let connectors = self.model.all_connectors();
             let flows = self.model.all_flows();
             let incident = connectors
                 .iter()
-                .filter(|connector| {
-                    not_drawn(connector.identity)
-                        && connector.ends.len() >= 2
-                        && connector.ends.iter().all(|end| shows_end(&end.endpoint))
+                .filter(|connector| not_drawn(connector.identity) && connector.ends.len() >= 2)
+                .filter_map(|connector| {
+                    let origin = root(connector.identity)?;
+                    connector
+                        .ends
+                        .iter()
+                        .all(|end| {
+                            ends.path(&end.endpoint)
+                                .is_some_and(|named| shows_end(&origin, &named))
+                        })
+                        .then_some(origin)
                 })
-                .map(|connector| connector.identity)
                 .chain(
                     flows
                         .iter()
-                        .filter(|flow| {
-                            not_drawn(flow.identity)
-                                && shows_flow_end(&flow.source)
-                                && shows_flow_end(&flow.target)
-                        })
-                        .map(|flow| flow.identity),
+                        .filter(|flow| not_drawn(flow.identity))
+                        .filter_map(|flow| {
+                            let origin = root(flow.identity)?;
+                            [&flow.source, &flow.target]
+                                .into_iter()
+                                .all(|end| {
+                                    ends.path(end)
+                                        .is_some_and(|named| shows_flow_end(&origin, &named))
+                                })
+                                .then_some(origin)
+                        }),
                 )
                 .collect::<Vec<_>>();
-            for identity in incident {
-                if !self.diagram_view_selects(&view_entry, identity, &mut reasons) {
-                    continue;
-                }
-                if let Some(token) = self.symbol_token(identity) {
-                    occurrences.insert(
-                        DiagramOccurrenceIdentity::root(identity, token.as_str()),
-                        (identity, None),
-                    );
+            for origin in incident {
+                let identity = origin.semantic_id();
+                if self.diagram_view_selects(&view_entry, identity, &mut reasons) {
+                    occurrences.insert(origin, (identity, None));
                 }
             }
         }
@@ -1670,7 +1653,7 @@ impl PublishedResolution {
             view_entry.kind(),
             DiagramViewKind::General | DiagramViewKind::Grid
         ) {
-            self.diagram_traceability(&view_entry, &mut occurrences, &mut reasons)
+            self.diagram_traceability(&view_entry, &ends, &mut occurrences, &mut reasons)
         } else {
             Vec::new()
         };
@@ -1989,20 +1972,8 @@ impl PublishedResolution {
             DiagramRelationshipKind,
             DiagramOccurrenceIdentity,
         )> = Vec::new();
-        // The occurrences of each element the view draws, in element order: the candidates a
-        // relationship end chooses among.
-        let mut drawn_occurrences = HashMap::<SymbolId, Vec<&DiagramOccurrenceIdentity>>::new();
-        for element in &elements {
-            drawn_occurrences
-                .entry(element.semantic_id)
-                .or_default()
-                .push(&element.occurrence_id);
-        }
-        let drawn_occurrences = |semantic_id: SymbolId| {
-            drawn_occurrences
-                .get(&semantic_id)
-                .map_or(&[][..], Vec::as_slice)
-        };
+        // The occurrences the view draws: the candidates a relationship end chooses among.
+        let drawn = ends.drawn(elements.iter().map(|element| &element.occurrence_id));
         for element in &elements {
             if let Some(inspection) = usable_value(self.inspect(element.semantic_id)) {
                 for (index, relationship) in inspection.relationships.iter().enumerate() {
@@ -2019,14 +1990,14 @@ impl PublishedResolution {
                     let required = relationship_is_required(view_entry.kind(), kind)
                         || (interconnection_presentation
                             && kind == DiagramRelationshipKind::ConnectorEnd);
+                    let reading = EndReading::of(kind);
                     let target = match &relationship.target {
                         RelationshipTarget::Resolved(target) => {
-                            let endpoint = contextual_endpoint(
+                            let endpoint = drawn.endpoint(
                                 &element.occurrence_id,
                                 *target,
-                                drawn_occurrences(*target),
-                                relationship.authored.as_deref(),
-                                |identity| self.symbol_name(identity),
+                                &relationship.features,
+                                reading,
                             );
                             // SysML 8.2.3.13: a flow between features of two ports is shown
                             // on the line between those ports. Its end is a feature the view
@@ -2040,11 +2011,10 @@ impl PublishedResolution {
                                 && endpoint.occurrence
                                     == DiagramEndpointOccurrence::OutsideProjection
                             {
-                                if let Some(carrier) = chain_carrier(
+                                if let Some(carrier) = drawn.carrier(
                                     &element.occurrence_id,
-                                    relationship.authored.as_deref(),
-                                    &elements,
-                                    |identity| self.symbol_name(identity),
+                                    &relationship.features,
+                                    reading,
                                 ) {
                                     flow_carriers.push((
                                         element.occurrence_id.clone(),
@@ -2065,12 +2035,11 @@ impl PublishedResolution {
                                 candidates
                                     .iter()
                                     .map(|candidate| {
-                                        contextual_endpoint(
+                                        drawn.endpoint(
                                             &element.occurrence_id,
                                             *candidate,
-                                            drawn_occurrences(*candidate),
-                                            relationship.authored.as_deref(),
-                                            |identity| self.symbol_name(identity),
+                                            &[*candidate],
+                                            reading,
                                         )
                                     })
                                     .collect::<Vec<_>>()
@@ -2116,12 +2085,11 @@ impl PublishedResolution {
                             source: element.occurrence_id.clone(),
                             source_semantic_id: element.semantic_id,
                             kind: DiagramRelationshipKind::FlowPayloadType,
-                            target: DiagramRelationshipTarget::Resolved(contextual_endpoint(
+                            target: DiagramRelationshipTarget::Resolved(drawn.endpoint(
                                 &element.occurrence_id,
                                 payload,
-                                drawn_occurrences(payload),
-                                None,
-                                |identity| self.symbol_name(identity),
+                                &[payload],
+                                EndReading::Element,
                             )),
                             provenance: RelationshipProvenance::Implied,
                             source_location: None,
@@ -2234,14 +2202,9 @@ impl PublishedResolution {
                          element: &DiagramElement,
                          outgoing: &[&DiagramRelationship]| {
             let source = self.model.then_source(element.semantic_id)?;
-            let source = contextual_endpoint(
-                &element.occurrence_id,
-                source,
-                drawn_occurrences(source),
-                None,
-                |id| self.symbol_name(id),
-            );
-            let DiagramEndpointOccurrence::Resolved(source) = source.occurrence else {
+            let DiagramEndpointOccurrence::Resolved(source) =
+                drawn.occurrence(&element.occurrence_id, &[source], EndReading::Feature)
+            else {
                 return None;
             };
             let target = if element.kind == ElementKind::SuccessionAsUsage {
@@ -2548,17 +2511,11 @@ impl PublishedResolution {
             // feature (`in item scene = trigger.scene;`) binds the two, and an action flow view
             // draws that binding as a line marked `=`, like an authored `bind`.
             if view_entry.kind() == DiagramViewKind::ActionFlow {
-                if let Some((target, authored, location)) =
-                    self.model.bound_feature_value(element.semantic_id)
+                if let Some((path, location)) = self.model.bound_feature_value(element.semantic_id)
                 {
-                    let endpoint = contextual_endpoint(
-                        &element.occurrence_id,
-                        target,
-                        drawn_occurrences(target),
-                        Some(authored.as_str()),
-                        |id| self.symbol_name(id),
-                    );
-                    if let DiagramEndpointOccurrence::Resolved(target) = endpoint.occurrence {
+                    if let DiagramEndpointOccurrence::Resolved(target) =
+                        drawn.occurrence(&element.occurrence_id, &path, EndReading::Feature)
+                    {
                         if target != element.occurrence_id {
                             edges.push(DiagramEdge {
                                 origin: origin as u32,
@@ -2767,6 +2724,7 @@ impl PublishedResolution {
     fn diagram_traceability(
         &self,
         view: &DiagramProjectedView,
+        ends: &ViewEnds<'_>,
         occurrences: &mut BTreeMap<
             DiagramOccurrenceIdentity,
             (SymbolId, Option<DiagramOccurrenceIdentity>),
@@ -2779,7 +2737,8 @@ impl PublishedResolution {
         let mut edges = Vec::new();
         let grid = view.kind() == DiagramViewKind::Grid;
         let derivations = resolved_values(self.derivation_relationships());
-        let connections = self.diagram_traced_connections(view, &derivations, occurrences, reasons);
+        let connections =
+            self.diagram_traced_connections(view, ends, &derivations, occurrences, reasons);
         // The matrix asks what a case verifies, and `verifiedRequirement` counts the `verify` of an
         // inherited objective (SysML 8.3.24.3, 8.3.24.4). A General View draws the member where it
         // is declared.
@@ -2822,7 +2781,7 @@ impl PublishedResolution {
                 let landing = |path: &[SymbolId]| {
                     if occurrences
                         .keys()
-                        .any(|occurrence| occurrence.semantic_path.ends_with(path))
+                        .any(|occurrence| ends.shows_whole(identity, occurrence, path))
                     {
                         return Some(None);
                     }
@@ -2878,12 +2837,14 @@ impl PublishedResolution {
             }
             for origin in origins {
                 let [source, target] = [source, target].map(|path| {
-                    contextual_occurrence(
+                    let path = ends.features(path);
+                    ends.occurrence_among(
                         &origin,
                         occurrences
                             .keys()
-                            .filter(|occurrence| occurrence.semantic_path.ends_with(path)),
-                        |_| 0,
+                            .filter(|occurrence| occurrence.semantic_path.len() >= path.len()),
+                        path,
+                        EndReading::Feature,
                     )
                 });
                 use DiagramEndpointOccurrence as Endpoint;
@@ -3071,6 +3032,7 @@ impl PublishedResolution {
     fn diagram_traced_connections(
         &self,
         view: &DiagramProjectedView,
+        ends: &ViewEnds<'_>,
         derivations: &[crate::DerivationRelationship],
         occurrences: &mut BTreeMap<
             DiagramOccurrenceIdentity,
@@ -3102,20 +3064,20 @@ impl PublishedResolution {
             if !tagged && (grid || !present || !n_ary) {
                 continue;
             }
-            let ends = connector
+            let paths = connector
                 .ends
                 .iter()
-                .filter_map(|end| resolved_end_path(&end.endpoint))
+                .filter_map(|end| ends.path(&end.endpoint))
                 .collect::<Vec<_>>();
             if n_ary && !grid && !present {
                 // The dot is an element of its own, so it joins the view as soon as two of the
                 // ends it relates are in it.
-                let ends_shown = ends
+                let ends_shown = paths
                     .iter()
-                    .filter(|end| {
-                        occurrences
-                            .keys()
-                            .any(|occurrence| occurrence.semantic_path.ends_with(end))
+                    .filter(|path| {
+                        occurrences.keys().any(|occurrence| {
+                            ends.shows_whole(connector.identity, occurrence, path)
+                        })
                     })
                     .count();
                 if ends_shown < 2 || !self.diagram_view_selects(view, connector.identity, reasons) {
@@ -3126,7 +3088,7 @@ impl PublishedResolution {
                 };
                 occurrences.insert(root, (connector.identity, None));
             }
-            connections.push((connector, ends));
+            connections.push((connector, paths));
         }
         connections
     }
@@ -4301,150 +4263,6 @@ fn semantic_reference(
     }
 }
 
-/// The projected element that carries the feature an authored feature chain ends at, when that
-/// feature is not projected itself: for `tank::outlet::fuel` the occurrence of `outlet` below
-/// `tank`. It is the element whose path of names ends with the longest proper prefix of the
-/// chain; among several, the one that shares most of its path with `source`. `None` when no
-/// prefix names a projected element, or when the choice is not unique.
-fn chain_carrier<'a>(
-    source: &DiagramOccurrenceIdentity,
-    authored: Option<&str>,
-    elements: &[DiagramElement],
-    symbol_name: impl Fn(SymbolId) -> Option<&'a str>,
-) -> Option<DiagramOccurrenceIdentity> {
-    let segments: Vec<&str> = authored?
-        .split("::")
-        .filter(|segment| !segment.is_empty() && *segment != "$")
-        .collect();
-    for length in (1..segments.len()).rev() {
-        let prefix = &segments[..length];
-        let mut candidates = elements
-            .iter()
-            .filter_map(|element| {
-                let names = element
-                    .occurrence_id
-                    .semantic_path
-                    .iter()
-                    .filter_map(|identity| symbol_name(*identity))
-                    .collect::<Vec<_>>();
-                if !names.ends_with(prefix) {
-                    return None;
-                }
-                let shared = source
-                    .semantic_path
-                    .iter()
-                    .zip(element.occurrence_id.semantic_path.iter())
-                    .take_while(|(left, right)| left == right)
-                    .count();
-                Some((shared, &element.occurrence_id))
-            })
-            .collect::<Vec<_>>();
-        candidates.sort();
-        match candidates.as_slice() {
-            [] => continue,
-            [.., (runner_up, _), (best, _)] if runner_up == best => return None,
-            [.., (_, carrier)] => return Some((*carrier).clone()),
-        }
-    }
-    None
-}
-
-/// How much of an authored feature-chain (`propulsion::propulsionUnit1::cmd`) appears, in
-/// order, along one occurrence's name path. Shared-prefix scoring alone ties when several
-/// usages of the same definition contribute the same terminal `semantic_id` (four
-/// `PropulsionUnit::cmd` ports) and the connector itself does not sit under a distinguishing
-/// ancestor; the authored intermediates break that tie.
-fn authored_chain_score(authored: Option<&str>, names: &[&str]) -> usize {
-    let Some(authored) = authored.filter(|text| !text.is_empty()) else {
-        return 0;
-    };
-    let segments = authored
-        .split("::")
-        .filter(|segment| !segment.is_empty() && *segment != "$");
-    let mut matched = 0;
-    let mut names = names.iter();
-    for segment in segments {
-        loop {
-            match names.next() {
-                Some(name) if *name == segment => {
-                    matched += 1;
-                    break;
-                }
-                Some(_) => continue,
-                None => return matched,
-            }
-        }
-    }
-    matched
-}
-
-fn contextual_endpoint<'a>(
-    source: &DiagramOccurrenceIdentity,
-    semantic_id: SymbolId,
-    occurrences: &[&DiagramOccurrenceIdentity],
-    authored: Option<&str>,
-    symbol_name: impl Fn(SymbolId) -> Option<&'a str>,
-) -> DiagramRelationshipEndpoint {
-    let candidates = occurrences.iter().copied();
-    let occurrence = contextual_occurrence(source, candidates, |occurrence| {
-        let names = occurrence
-            .semantic_path
-            .iter()
-            .filter_map(|identity| symbol_name(*identity))
-            .collect::<Vec<_>>();
-        authored_chain_score(authored, &names)
-    });
-    DiagramRelationshipEndpoint {
-        semantic_id,
-        occurrence,
-    }
-}
-
-fn contextual_occurrence<'a>(
-    source: &DiagramOccurrenceIdentity,
-    occurrences: impl Iterator<Item = &'a DiagramOccurrenceIdentity>,
-    authored_score: impl Fn(&DiagramOccurrenceIdentity) -> usize,
-) -> DiagramEndpointOccurrence {
-    let mut candidates = occurrences
-        .map(|occurrence| {
-            let authored_match = authored_score(occurrence);
-            let shared = source
-                .semantic_path
-                .iter()
-                .zip(occurrence.semantic_path.iter())
-                .take_while(|(left, right)| left == right)
-                .count();
-            // Of two occurrences equally close to the source, one that is a member of their
-            // common owner is the one the source's scope names: `first start then propel;` in
-            // `Drive` means `Drive`'s own `start`, not the `start` of its nested `propel`. Two
-            // occurrences that are both deeper stay ambiguous.
-            let in_scope = occurrence.semantic_path.len() == shared + 1;
-            (authored_match, shared, in_scope, occurrence.clone())
-        })
-        .collect::<Vec<_>>();
-    candidates.sort();
-    match candidates
-        .last()
-        .map(|candidate| (candidate.0, candidate.1, candidate.2))
-    {
-        None => DiagramEndpointOccurrence::OutsideProjection,
-        Some(best) => {
-            let best = candidates
-                .into_iter()
-                .filter_map(|(authored_match, shared, in_scope, occurrence)| {
-                    (authored_match == best.0 && shared == best.1 && in_scope == best.2)
-                        .then_some(occurrence)
-                })
-                .collect::<Vec<_>>();
-            if let [occurrence] = best.as_slice() {
-                DiagramEndpointOccurrence::Resolved(occurrence.clone())
-            } else {
-                DiagramEndpointOccurrence::Ambiguous(best.into_boxed_slice())
-            }
-        }
-    }
-}
-
 fn resolved_target(target: &DiagramRelationshipTarget) -> Option<&DiagramOccurrenceIdentity> {
     match target {
         DiagramRelationshipTarget::Resolved(DiagramRelationshipEndpoint {
@@ -4783,25 +4601,6 @@ fn edge_from_relationships(
     }
 }
 
-/// The features a connector end names, hop by hop, or `None` where a hop did not settle.
-fn resolved_end_path(
-    endpoint: &crate::connection_query::ConnectorEndpoint,
-) -> Option<Vec<SymbolId>> {
-    use crate::connection_query::ConnectorEndpoint;
-    let path = match endpoint {
-        ConnectorEndpoint::Feature(target) => std::slice::from_ref(target),
-        ConnectorEndpoint::FeatureChain { path, .. } => path,
-        ConnectorEndpoint::Unconnected => return None,
-    };
-    path.iter()
-        .map(|hop| match hop {
-            RelationshipTarget::Resolved(target) => Some(*target),
-            _ => None,
-        })
-        .collect::<Option<Vec<_>>>()
-        .filter(|path| !path.is_empty())
-}
-
 fn resolved_values<T>(outcome: QueryOutcome<Box<[T]>>) -> Box<[T]> {
     match outcome.answer {
         QueryAnswer::Resolved(values) => values,
@@ -4999,7 +4798,7 @@ impl DiagramViewProjection {
 #[cfg(test)]
 mod tests {
 
-    use super::{authored_chain_score, compartment_kind, usable_value, DiagramCompartmentKind};
+    use super::{compartment_kind, usable_value, DiagramCompartmentKind};
     use crate::{
         ElementKind, PublicationCompleteness, PublicationObstacle, QueryAnswer, QueryOutcome,
     };
@@ -5082,21 +4881,5 @@ mod tests {
             compartment_kind(ElementKind::PartDefinition),
             Some(DiagramCompartmentKind::Members)
         );
-    }
-
-    #[test]
-    fn authored_chain_score_uses_intermediate_segments() {
-        let unit1 = ["vehicle", "propulsion", "propulsionUnit1", "cmd"];
-        let unit2 = ["vehicle", "propulsion", "propulsionUnit2", "cmd"];
-        assert_eq!(
-            authored_chain_score(Some("propulsion::propulsionUnit1::cmd"), &unit1),
-            3
-        );
-        assert_eq!(
-            authored_chain_score(Some("propulsion::propulsionUnit1::cmd"), &unit2),
-            1
-        );
-        assert_eq!(authored_chain_score(Some("pcb"), &["left", "pcb"]), 1);
-        assert_eq!(authored_chain_score(None, &unit1), 0);
     }
 }

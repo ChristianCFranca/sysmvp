@@ -1,5 +1,7 @@
 //! Canonical `ViewUsage::exposedElement` projection.
 
+use std::collections::BTreeMap;
+
 use crate::SymbolId;
 
 /// The exposed elements of one view after applying all effective view filters.
@@ -15,6 +17,10 @@ pub struct ViewExposedElements {
     /// reaches the features `Plant::pump` has from its type. A view that draws the inheriting
     /// element draws them inside it.
     pub inherited_within: Box<[SymbolId]>,
+    /// How each exposed element is named: the elements an `expose` goes through to it, outermost
+    /// first (`prototype` and `jug` of `prototype.jug.supply`), one list for each way. A list is
+    /// empty where the element is named on its own.
+    pub reached_through: BTreeMap<SymbolId, Box<[Box<[SymbolId]>]>>,
     /// The namespaces whose members a wildcard (`::*` or `::**`) exposure exposes, ordered by
     /// canonical symbol identity. An element added to one of them is a candidate of the view.
     pub namespaces: Box<[SymbolId]>,

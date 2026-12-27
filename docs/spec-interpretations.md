@@ -251,6 +251,30 @@ Two sets that the OCL includes are left out, because a view of them says nothing
 Fixture:
 [sysml_view_exposes_inherited_members](../tests/snapshots/validation/sysml_view_exposes_inherited_members.md).
 
+### Which occurrence a relationship is drawn on
+
+A view can draw the same feature several times: `jug` of `part def Kettle` is in every kettle. The
+specification says which of them a relationship means:
+
+- "A Usage may have nestedUsages that model features that apply in the context of the owningUsage"
+  (SysML 2.0 8.3.6.4, p. 269). So a `bind`, `connect`, `allocate` or `satisfy` written in
+  `part wired : Kettle` is not drawn in `prototype`, another part of the same type.
+- "A redefining usage replaces the redefined usage in the context of redefining usage" (7.6.1,
+  p. 32). So an end that names `jug.supply` is drawn on the `jug` that redefines it, also when the
+  relationship is inherited.
+- A feature chain records its path, so "different paths to the same usage can be distinguished"
+  (7.6.6, p. 43). So `satisfy r by kettle.heater` is drawn on the `heater` of `kettle`, not on the
+  one in `part def Kettle`.
+
+A view that exposes a feature by itself draws nothing around it, so nothing in the drawing says whose
+it is. SysMVP then reads how the `expose` names it: `expose prototype.jug` and `expose prototype::*`
+show the `jug` of `prototype`, without what `wired` declares. The specification does not define this
+case. A feature exposed through its definition, `expose Kettle::jug`, belongs to every kettle, and
+shows what the exposed definition or a usage of it declares about it. Fixtures:
+[diagram_general_relationships_of_another_usage](../tests/snapshots/generation/diagram_general_relationships_of_another_usage.md),
+[diagram_general_redefined_ends](../tests/snapshots/generation/diagram_general_redefined_ends.md) and
+[diagram_grid_relationships_of_another_usage](../tests/snapshots/generation/diagram_grid_relationships_of_another_usage.md).
+
 ### What a column view shows
 
 `asElementTable` "renders a View as a table, with one row for each exposed Element and columns rendered
