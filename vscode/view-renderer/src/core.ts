@@ -51,7 +51,7 @@ const coreEdges: EdgeNotation = {
 };
 
 /** Kinds the fork renderer has no dedicated module for; drawn generically and said so. */
-const GENERIC_KINDS: ViewKind[] = ["sequence-view", "browser-view", "grid-view", "geometry-view"];
+const GENERIC_KINDS: ViewKind[] = ["browser-view", "grid-view", "geometry-view"];
 
 const genericKinds: ViewKindModule[] = GENERIC_KINDS.map((kind) => ({
   kind,
