@@ -1971,7 +1971,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0xaa884356936a446e,
+            SCHEMA_FINGERPRINT, 0x087256a0d2a0c82a,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -1979,7 +1979,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0xa09ee4028b8e04d6,
+            COMPATIBILITY_TOKEN, 0xb446ed2257832c5e,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }
