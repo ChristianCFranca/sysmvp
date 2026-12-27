@@ -724,9 +724,36 @@ impl<D> SemanticModel<D> {
         else {
             return Ok(Vec::new());
         };
-        let Some(first) = segments.first().copied() else {
+        let Some((first, rest)) = segments.split_first() else {
             return Ok(Vec::new());
         };
+        let mut candidates = self.resolve_first_segment(owner, *first)?;
+        let mut next = Vec::new();
+        for segment in rest {
+            next.clear();
+            for candidate in candidates.iter().copied() {
+                let direct = self.direct_names.candidates(Some(candidate), *segment);
+                if direct.is_empty() {
+                    next.extend_from_slice(
+                        self.effective_imports.candidates(Some(candidate), *segment),
+                    );
+                } else {
+                    next.extend_from_slice(direct);
+                }
+            }
+            next.sort_unstable();
+            next.dedup();
+            std::mem::swap(&mut candidates, &mut next);
+        }
+        Ok(candidates)
+    }
+
+    /// The elements that the first segment of a name means where `owner` writes it.
+    fn resolve_first_segment(
+        &self,
+        owner: Option<DeclarationId>,
+        first: crate::model::NameId,
+    ) -> Result<Vec<DeclarationId>, ResolutionError> {
         let mut candidates = Vec::new();
         let mut work = ResolutionWork::default();
         lookup_lexical_into(
@@ -751,23 +778,6 @@ impl<D> SemanticModel<D> {
             &mut candidates,
             &mut work,
         )?;
-        let mut next = Vec::new();
-        for segment in &segments[1..] {
-            next.clear();
-            for candidate in candidates.iter().copied() {
-                let direct = self.direct_names.candidates(Some(candidate), *segment);
-                if direct.is_empty() {
-                    next.extend_from_slice(
-                        self.effective_imports.candidates(Some(candidate), *segment),
-                    );
-                } else {
-                    next.extend_from_slice(direct);
-                }
-            }
-            next.sort_unstable();
-            next.dedup();
-            std::mem::swap(&mut candidates, &mut next);
-        }
         Ok(candidates)
     }
 
@@ -1335,6 +1345,16 @@ impl<D> SemanticModel<D> {
                 .specialization()
                 .ancestors_in_scope(member, types::ScopeBits::Redefinition),
         );
+    }
+
+    /// The features that `symbol` redefines, directly or through others. In the context that
+    /// `symbol` is a feature of, it replaces each of them (SysML 7.6.1).
+    pub(crate) fn all_redefined_features(&self, symbol: SymbolId) -> Box<[SymbolId]> {
+        let mut redefined = std::collections::BTreeSet::new();
+        if let Some(member) = self.declaration_of(symbol) {
+            self.collect_all_redefined_members(member, &mut redefined);
+        }
+        self.symbols(redefined.into_iter())
     }
 
     /// The direct Redefinition targets owned by one Feature, preserving the distinction from
@@ -4588,6 +4608,7 @@ impl<D> SemanticModel<D> {
             recursive: false,
             filtered: false,
             namespace: None,
+            named_through: Vec::new(),
             candidates: NamespaceMembers::default(),
         };
         let [reference_id] = references.as_slice() else {
@@ -4597,6 +4618,7 @@ impl<D> SemanticModel<D> {
         members.wildcard = reference.flags.wildcard;
         members.recursive = reference.flags.recursive;
         members.filtered = reference.flags.filtered;
+        members.named_through = self.reference_context(exposure, *reference_id);
         members.target = match self.resolution.outcome(*reference_id) {
             // Every Type is a Namespace, so `vehicle::*` on a part usage exposes its members
             // just as `Catalog::*` does on a package. An alias target is not expanded here.
@@ -4641,6 +4663,94 @@ impl<D> SemanticModel<D> {
         members
     }
 
+    /// The elements that `source` names a reference through, outermost first: `prototype` and `jug`
+    /// of `prototype::jug.supply`. Empty for a name with nothing before it, and for a path that
+    /// does not settle.
+    fn reference_context(
+        &self,
+        source: DeclarationId,
+        reference: AuthoredReferenceId,
+    ) -> Vec<DeclarationId> {
+        let context = || {
+            let authored = self.storage.references.get(reference.index())?;
+            let (segments, _) = self.storage.paths.get(authored.path)?;
+            let mut features = self.chain_features(reference)?;
+            features.pop()?;
+            let first = match authored.chaining_feature_ends.first() {
+                Some(end) => usize::try_from(*end).ok()?,
+                None => segments.len().checked_sub(1)?,
+            };
+            let owner = self.storage.declaration(source)?.owner;
+            // One element for the qualifier as a whole: `a::b::jug` names `jug` through `b`.
+            if first > 0 {
+                features.insert(0, *self.named_in_turn(owner, &segments[..first])?.last()?);
+            }
+            Some(features)
+        };
+        context().unwrap_or_default()
+    }
+
+    /// What each segment of a name means where `owner` writes it, each one a member of the one
+    /// before it. `None` when a segment names nothing, or more than one element.
+    pub(crate) fn named_in_turn(
+        &self,
+        owner: Option<DeclarationId>,
+        segments: &[crate::model::NameId],
+    ) -> Option<Vec<DeclarationId>> {
+        let single = |named: &[DeclarationId]| match named {
+            [named] => Some(*named),
+            _ => None,
+        };
+        let (first, rest) = segments.split_first()?;
+        let mut named = vec![single(&self.resolve_first_segment(owner, *first).ok()?)?];
+        for segment in rest {
+            let namespace = named.last().copied();
+            // Its own members come before the inherited ones, and these before the imported.
+            let members = [
+                self.direct_names.candidates(namespace, *segment),
+                self.resolution
+                    .inherited_names
+                    .candidates(namespace, *segment),
+                self.effective_imports.candidates(namespace, *segment),
+            ]
+            .into_iter()
+            .find(|members| !members.is_empty())?;
+            named.push(single(members)?);
+        }
+        Some(named)
+    }
+
+    /// The ways that one `expose` reaches `member`, each as the elements it is named through.
+    fn exposure_contexts(
+        &self,
+        exposure: &ExposureMembers,
+        member: DeclarationId,
+    ) -> Vec<Vec<DeclarationId>> {
+        let through = |namespace: DeclarationId| {
+            let mut context = if exposure.namespace == Some(namespace) {
+                exposure.named_through.clone()
+            } else {
+                Vec::new()
+            };
+            context.push(namespace);
+            context
+        };
+        if let Some(namespaces) = exposure.candidates.inherited.get(&member) {
+            return namespaces.iter().copied().map(through).collect();
+        }
+        let named_itself =
+            matches!(exposure.target, ExposureTarget::Resolved(target) if target == member);
+        if named_itself {
+            return vec![exposure.named_through.clone()];
+        }
+        self.storage
+            .declaration(member)
+            .and_then(|declaration| declaration.owner)
+            .map(through)
+            .into_iter()
+            .collect()
+    }
+
     /// Projects `ViewUsage::exposedElement` from owned expose members and effective filters.
     /// Namespace exposes expand their importable members; the target namespace itself is not an
     /// exposed element merely because it is the reference's resolution target. A bracketed
@@ -4667,17 +4777,21 @@ impl<D> SemanticModel<D> {
         let mut namespaces = std::collections::BTreeSet::new();
         let mut obstacles = std::collections::BTreeSet::new();
         let mut named = NamespaceMembers::default();
+        let mut reached_through = std::collections::BTreeMap::<
+            DeclarationId,
+            std::collections::BTreeSet<Vec<DeclarationId>>,
+        >::new();
         for exposure in self.view_exposures(view) {
             let Some(exposure_symbol) = self.symbol_id(exposure) else {
                 return self.query_outcome(QueryAnswer::Unsupported);
             };
             let members = self.exposure_members(exposure);
-            match members.target {
+            match &members.target {
                 ExposureTarget::Resolved(_) => {}
                 ExposureTarget::Ambiguous(candidates) => {
                     obstacles.insert(ViewExposureObstacle::ExposureAmbiguous {
                         exposure: exposure_symbol,
-                        candidates,
+                        candidates: candidates.clone(),
                     });
                 }
                 ExposureTarget::Unresolved => {
@@ -4693,14 +4807,19 @@ impl<D> SemanticModel<D> {
             }
             namespaces.extend(members.namespace.and_then(|target| self.symbol_id(target)));
             for candidate in members.candidates.all() {
-                if !members.filtered {
+                let mut expose = || {
                     candidates.insert(candidate);
+                    reached_through
+                        .entry(candidate)
+                        .or_default()
+                        .extend(self.exposure_contexts(&members, candidate));
+                };
+                if !members.filtered {
+                    expose();
                     continue;
                 }
                 match self.expose_filter_truth(exposure, candidate) {
-                    PredicateTruth::True => {
-                        candidates.insert(candidate);
-                    }
+                    PredicateTruth::True => expose(),
                     PredicateTruth::False => {}
                     PredicateTruth::Indeterminate(selection_obstacles) => {
                         if let Some(candidate_symbol) = self.symbol_id(candidate) {
@@ -4768,6 +4887,20 @@ impl<D> SemanticModel<D> {
         self.resolved_outcome(ViewExposedElements {
             view: symbol,
             inherited_within: inherited_within.into_iter().collect(),
+            reached_through: reached_through
+                .into_iter()
+                .filter_map(|(member, ways)| {
+                    let ways = ways
+                        .into_iter()
+                        .map(|way| {
+                            way.into_iter()
+                                .filter_map(|namespace| self.symbol_id(namespace))
+                                .collect()
+                        })
+                        .collect();
+                    Some((is_exposed(&member)?, ways))
+                })
+                .collect(),
             elements: elements.into_boxed_slice(),
             namespaces: namespaces
                 .into_iter()
@@ -6953,6 +7086,8 @@ pub(crate) struct ExposureMembers {
     pub(crate) filtered: bool,
     /// The namespace whose members a `::*` or `::**` expose contributes.
     pub(crate) namespace: Option<DeclarationId>,
+    /// The elements the target is named through, outermost first.
+    pub(crate) named_through: Vec<DeclarationId>,
     pub(crate) candidates: NamespaceMembers,
 }
 

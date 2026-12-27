@@ -1246,7 +1246,7 @@
      "kind": "satisfyTarget",
      "target": {
       "status": "resolved",
-      "node": 24
+      "node": 18
      },
      "provenance": "authored",
      "navigation": 21
@@ -1268,7 +1268,7 @@
      "kind": "satisfyTarget",
      "target": {
       "status": "resolved",
-      "node": 22
+      "node": 16
      },
      "provenance": "authored",
      "navigation": 24
@@ -1290,7 +1290,7 @@
      "kind": "satisfyTarget",
      "target": {
       "status": "resolved",
-      "node": 23
+      "node": 17
      },
      "provenance": "authored",
      "navigation": 27
@@ -1312,7 +1312,7 @@
      "kind": "allocateTarget",
      "target": {
       "status": "resolved",
-      "node": 24
+      "node": 18
      },
      "provenance": "authored",
      "navigation": 30
@@ -1415,7 +1415,7 @@
     {
      "reference": 30,
      "source": 19,
-     "target": 24,
+     "target": 18,
      "origin": 10,
      "kind": "allocate",
      "provenance": "implied",

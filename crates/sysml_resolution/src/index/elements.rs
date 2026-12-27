@@ -601,6 +601,7 @@ impl<D> SemanticModel<D> {
                 },
                 authored: Some(self.authored_path(reference.path).into()),
                 target,
+                features: self.reference_features(*reference_id),
                 location: Some(SourceLocation {
                     document,
                     range,
@@ -624,10 +625,28 @@ impl<D> SemanticModel<D> {
                 provenance: RelationshipProvenance::Implied,
                 authored: None,
                 target: RelationshipTarget::Resolved(target),
+                features: Box::new([target]),
                 location: None,
             });
         }
         relationships.into_boxed_slice()
+    }
+
+    /// The features a reference goes through ([`ElementRelationship::features`]).
+    pub(crate) fn reference_features(&self, reference: AuthoredReferenceId) -> Box<[SymbolId]> {
+        let target = || match self.resolution.outcome(reference) {
+            Some(ResolutionStatus::Resolved(target)) => Some(vec![target]),
+            _ => None,
+        };
+        self.chain_features(reference)
+            .or_else(target)
+            .and_then(|features| {
+                features
+                    .into_iter()
+                    .map(|feature| self.symbol_id(feature))
+                    .collect()
+            })
+            .unwrap_or_default()
     }
 
     /// The authored path text of a reference, as written.
@@ -995,13 +1014,13 @@ impl<D> SemanticModel<D> {
 
     /// Local patch: the feature a fixed feature value binds this feature to, when the value is
     /// nothing but a reference to it (`in item scene = trigger.scene;`): SysML 7.13.4 makes such
-    /// a value a binding, and Table 15 draws it as one. Returns that feature, the path as
-    /// written, and where it is written. `None` for a default or initial value (`default =`,
+    /// a value a binding, and Table 15 draws it as one. Returns the features the reference goes
+    /// through, that feature last, and where it is written. `None` for a default or initial value (`default =`,
     /// `:=`), which binds nothing at declaration, and for any value that computes something.
     pub(crate) fn bound_feature_value(
         &self,
         symbol: SymbolId,
-    ) -> Option<(SymbolId, String, Option<crate::SourceLocation>)> {
+    ) -> Option<(Box<[SymbolId]>, Option<crate::SourceLocation>)> {
         use crate::lower::facts::FeatureValueKind;
         let id = self.declaration_of(symbol)?;
         let record = self
@@ -1049,11 +1068,10 @@ impl<D> SemanticModel<D> {
         if !bare {
             return None;
         }
-        let Some(ResolutionStatus::Resolved(target)) = self.resolution.outcome(*reference_id)
-        else {
+        let path = self.reference_features(*reference_id);
+        if path.is_empty() {
             return None;
-        };
-        let target = self.symbol_id(target)?;
+        }
         let location = self
             .storage
             .declaration(reference.source)
@@ -1065,7 +1083,7 @@ impl<D> SemanticModel<D> {
                     role: crate::OccurrenceRole::Reference,
                 })
             });
-        Some((target, self.authored_path(reference.path), location))
+        Some((path, location))
     }
 
     /// Where the succession of a `then` shorthand starts, keyed by the [`SymbolId`] of what the

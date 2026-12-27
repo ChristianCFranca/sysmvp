@@ -453,20 +453,39 @@ impl<D> SemanticModel<D> {
     }
 
     /// The features that a reference names, one for each `.`: `car` and `engine` of `Lib::car.engine`.
-    fn chain_features(&self, reference: AuthoredReferenceId) -> Option<Vec<DeclarationId>> {
+    pub(crate) fn chain_features(
+        &self,
+        reference: AuthoredReferenceId,
+    ) -> Option<Vec<DeclarationId>> {
         let authored = self.storage.references.get(reference.index())?;
         if authored.chaining_feature_ends.len() < 2 {
             return self.settled_target(reference).map(|target| vec![target]);
         }
         // One hop for each segment, qualifiers included.
-        let hops = self.resolution.member_access_paths.get(&reference)?;
+        let hops = match self.resolution.member_access_paths.get(&reference) {
+            Some(hops) => hops
+                .iter()
+                .map(|hop| match hop {
+                    ResolutionStatus::Resolved(feature) => Some(*feature),
+                    _ => None,
+                })
+                .collect::<Vec<_>>(),
+            // The end of a succession or of a transition (`first on.ready`) resolves as one name,
+            // so no outcome is published for its hops.
+            None => {
+                let (segments, _) = self.storage.paths.get(authored.path)?;
+                let owner = self.storage.declaration(authored.source)?.owner;
+                let named = self.named_in_turn(owner, segments)?;
+                if named.last() != self.settled_target(reference).as_ref() {
+                    return None;
+                }
+                named.into_iter().map(Some).collect()
+            }
+        };
         authored
             .chaining_feature_ends
             .iter()
-            .map(|end| match hops.get(usize::try_from(*end).ok()?)? {
-                ResolutionStatus::Resolved(feature) => Some(*feature),
-                _ => None,
-            })
+            .map(|end| *hops.get(usize::try_from(*end).ok()?)?)
             .collect()
     }
 

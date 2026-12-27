@@ -4982,6 +4982,7 @@ fn feature_membership_publishes_an_implied_type_featuring_fact() {
             provenance: RelationshipProvenance::Implied,
             authored: None,
             target: RelationshipTarget::Resolved(vehicle),
+            features: [vehicle].into(),
             location: None,
         }]
     );
@@ -5214,6 +5215,7 @@ fn exact_feature_relationship_collections_project_canonical_authored_and_implied
             authored: None,
             target: RelationshipTarget::Resolved(target),
             location: None,
+            ..
         } if target == &vehicle
     ));
     assert!(matches!(
@@ -5939,6 +5941,7 @@ fn generated_library_specialization_rules_publish_generic_anchor_outcomes() {
             provenance: RelationshipProvenance::Implied,
             authored: None,
             target: RelationshipTarget::Resolved(item),
+            features: [item].into(),
             location: None,
         }]
     );
@@ -6147,6 +6150,7 @@ fn specialization_cycle_validation_consumes_the_implied_part_definition_fact() {
             provenance: RelationshipProvenance::Implied,
             authored: None,
             target: RelationshipTarget::Resolved(part),
+            features: [part].into(),
             location: None,
         }]
     );
