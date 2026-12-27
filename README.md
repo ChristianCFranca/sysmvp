@@ -50,74 +50,118 @@ the usual fix is. You declare a view, and the diagram is there.
 <p align="center"><sub>Real output on a small pump station model. Each underlined line breaks a rule of the
 specification, and the OMG pilot reports an error on every one of them too.</sub></p>
 
-<p align="center">
-  <img src="vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station, read top to bottom: parts, ports, flows with their items, and an interface" width="760">
-</p>
-
-<p align="center"><sub>The same kind of model, once it is valid, as an Interconnection View.</sub></p>
-
 The loop is short on purpose: write a few lines, fix what is red, look at the view, ask yourself
 whether that is really the system you mean. Repeat. That loop is where the learning happens.
 
 ## Views
 
-A view is part of the model. Declare one and SysMVP draws it in the SysML v2 graphical notation,
-in a light or dark theme. Turn any view to read top to bottom or left to right, click an element
-to jump to its declaration, and export the view as SVG or PNG for your slides and reports.
+A view is part of the model. Declare one, for example
+`view wiring : InterconnectionView { expose Design::kettle; }`, and SysMVP draws it in the SysML v2
+graphical notation, in a light or dark theme. Most views turn, to read top to bottom or left to right.
+Click an element to open its declaration, and export the view as SVG or PNG for your slides and
+reports.
+
+[General](#general-view) · [Interconnection](#interconnection-view) ·
+[Action Flow](#action-flow-view) · [State Transition](#state-transition-view) ·
+[Sequence](#sequence-view) · [Grid](#grid-view-the-traceability-matrix)
+
+Every picture in this section comes from one model, [an electric kettle](docs/pictures/ElectricKettle.sysml).
+The lines at the top of each picture are the view as the model declares it.
+
+### General View
+
+What the system is made of: definitions, usages, and what relates them, from specialization and
+composition to typing, with attributes, ports and values in compartments.
+
+<p align="center">
+  <img src="vscode/media/marketplace/general-view-light.png" alt="General View of an electric kettle: Kettle is made of a control panel, a power base and a jug, the jug of a thermostat, a heater and a sensor, each typed by its definition, and GlassKettle specializes Kettle" width="740">
+</p>
+
+The same kind of view shows **requirements**. The need `N-01` frames a concern and leads to the
+requirement `SYS-01`; a test verifies it, and the prototype satisfies it. SysMVP checks that last claim
+against the values in the model: 150 s is within the limit of 180 s, so it `holds`.
+
+<p align="center">
+  <img src="vscode/media/marketplace/requirements-view-light.png" alt="Requirements of the kettle: the need N-01 frames the concern of waiting and leads to the requirement SYS-01, a boiling time of at most 180 s, which boilTest verifies and the prototype satisfies, marked as holds" width="640">
+</p>
+
+And **use cases**, with their actors, subjects, objectives and `include`.
+
+<p align="center">
+  <img src="vscode/media/marketplace/use-case-view-light.png" alt="Use cases of the kettle: making tea is a case of boiling water and includes choosing the temperature, with the user as actor and the kettle as subject" width="620">
+</p>
 
 ### Interconnection View
 
-Parts, ports, flows with the items they carry, and interfaces, nested as in the model. See the
-picture above.
-
-### Requirements
-
-Doc, subject, constraints, `satisfy`, `verify` and derivation.
+How the parts are wired: ports, connections, interfaces and the items that flow through them, nested
+as in the model. An arrowhead on a line says what goes through it and which way.
 
 <p align="center">
-  <img src="vscode/media/marketplace/requirements-view-light.png" alt="Requirements of an electric kettle with their constraints and satisfy and verify links" width="880">
-</p>
-
-### State Transition View
-
-Nested and parallel states with triggers, guards and effects.
-
-<p align="center">
-  <img src="vscode/media/marketplace/state-transition-view-light.png" alt="Order lifecycle state machine" width="565">
+  <img src="vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of the kettle, read top to bottom: the panel and the base exchange commands and status over an interface, power goes from the mains through the base and the thermostat to the heater, and the temperature comes back from the sensor" width="680">
 </p>
 
 ### Action Flow View
 
-Actions with their parameters, successions, control nodes, flows between parameters and bindings to
-the owner's parameters, here read top to bottom.
+What the system does, and in which order: actions with their parameters, forks and joins, guarded
+decisions, and what each action passes to the next.
 
 <p align="center">
-  <img src="vscode/media/marketplace/action-flow-view-light.png" alt="Action Flow View of an order fulfilment, read top to bottom: an accept action, fork and join, a guarded decision, flows between parameters, bindings to the owner's parameters and a send action" width="886">
+  <img src="vscode/media/marketplace/action-flow-view-light.png" alt="Action Flow View of boiling water: an accept action, a fork into measuring and heating, a join, a decision on keeping the water warm, a merge and a send action, with the water and the temperature passed between parameters" width="680">
 </p>
 
-### Use cases
+### State Transition View
 
-Actors, subjects, objectives and `include`.
+The modes of the system: nested and parallel states, entry and exit actions, and transitions with
+their trigger, guard and effect. A trigger can also be time, as in `after 30 [min]`.
 
 <p align="center">
-  <img src="vscode/media/marketplace/use-case-view-light.png" alt="Bike rental use cases with riders, docks and a payment provider" width="880">
+  <img src="vscode/media/marketplace/state-transition-view-light.png" alt="State Transition View of the kettle: off and on, with a guard and an effect on Start, a parallel state inside on, and a transition after 30 minutes" width="650">
 </p>
 
-### Grid View
+### Sequence View
 
-A traceability matrix from two `expose` statements, with the gaps left visible. The gaps are the
-point: a yellow row is an element nothing traces to yet. Rows and columns are grouped by element
-type, and one click on `satisfy`, `verify` or `#derivation` leaves a single question: who satisfies
-it, what verifies it or, below, which need it comes from. Each `satisfy` also says whether the
-values in the model back it: `✓`, `✗` in red, or `?` when they do not decide it.
+Who sends what to whom, and when. Each part has a lifeline, and so does each port with events of its
+own; messages carry their items, and time runs down the page. The order comes from the model alone. On
+the rail at the left, a solid line means that the model sets the order and a dotted one that it leaves
+it open: here, `heating` may reach the panel before or after the water boils. Click a message to
+read what it has no order with. When a scenario gets long, close a phase or isolate a lifeline.
 
 <p align="center">
-  <img src="vscode/media/marketplace/grid-view-light.png" alt="Grid View of a kettle with only #derivation shown: which need each requirement comes from, with the requirement and the need that have no derivation in yellow" width="750">
+  <img src="vscode/media/marketplace/sequence-view-light.png" alt="Sequence View of one boil: the user presses start, the panel commands the base, the base powers the jug and reports, the jug reports that the water boils and the panel rings" width="860">
 </p>
 
-The General View covers definitions, usages, specialization and compartments. Press `/` in the
-Views panel to search every view by name, package or kind, pin the ones you use, or let the
-panel follow the cursor.
+### Grid View: the traceability matrix
+
+Two `expose` statements make a matrix: the first gives the rows, the second the columns. The gaps are
+the point, so they are in yellow. When a matrix mixes relationships, one click on `satisfy`, `verify`
+or `#derivation` leaves a single question. These are the same five requirements, asked three.
+
+**Where does each requirement come from?** No need asks for `SYS-05`, and no requirement answers
+`N-04` yet.
+
+<p align="center">
+  <img src="vscode/media/marketplace/grid-view-light.png" alt="Matrix of five requirements against four needs with only #derivation shown: the requirement SYS-05 and the need N-04 are yellow because nothing relates them" width="420">
+</p>
+
+**Who satisfies it, and do the numbers agree?** `✓` when the values in the model back the claim, `?`
+when they do not decide it, and `✗` in red when they contradict it: the jug weighs 1.15 kg and the limit
+is 1 kg.
+
+<p align="center">
+  <img src="vscode/media/marketplace/grid-view-satisfy-light.png" alt="Matrix of the same requirements against the prototype and its parts with only satisfy shown: two claims hold, one cannot be decided, the mass of the jug fails in red, and SYS-05 is yellow" width="420">
+</p>
+
+**What verifies it?** `SYS-03` and `SYS-05` have no test.
+
+<p align="center">
+  <img src="vscode/media/marketplace/grid-view-verify-light.png" alt="Matrix of the same requirements against the tests with only verify shown: SYS-03 and SYS-05 are yellow because no test verifies them" width="390">
+</p>
+
+A Grid View is also a table when you ask for one, with columns you declare. A matrix or a table exports
+as CSV too. [The guide](docs/user/DIAGRAM-VIEW.md) covers every view in detail.
+
+Press `/` in the Views panel to search every view by name, package or kind, pin the ones you use, or
+let the panel follow the cursor.
 
 ## Traceability Map
 
@@ -183,7 +227,8 @@ says which side each relationship is on, with its clause.
    why, then put it back.
 
 From there, model something you know well: your bike, a coffee machine, the project you are
-working on. **Get Started** in the SysMVP side bar walks you through the rest.
+working on. **Get Started** in the SysMVP side bar walks you through the rest, and
+[the kettle of the pictures](docs/pictures/ElectricKettle.sysml) is there to open and change.
 
 Nothing to configure: the language server and the SysML standard library come inside the
 package, and nothing leaves your machine.
@@ -204,8 +249,10 @@ reference implementation included.
 - **When the pilot is silent, the text decides.** Where the OMG pilot implementation does not
   check a rule, the decision comes from the specification text and is recorded in [`docs/spec-interpretations.md`](docs/spec-interpretations.md): an error when the
   text says the model is invalid, a warning when the model is valid but very likely a mistake.
-- **Few false alarms.** On the pilot's own corpus of valid models, SysMVP reports one false
-  error in 255 files. A tool that cries wolf teaches you to ignore it.
+- **Few false alarms.** On the pilot's own corpus of 255 files, SysMVP reports no false error. The
+  12 files it does reject break a rule of the specification, and each is listed with a rewrite that
+  conforms in [`conformance/spec_rules.json`](conformance/spec_rules.json). A tool that cries wolf
+  teaches you to ignore it.
 - **Its own advice, labelled as such.** A handful of extra warnings that the specification does
   not require (a unit of another quantity, a flow whose ports can only receive, a package that
   shadows a library root) are documented in [`conformance/own_rules.json`](conformance/own_rules.json)
@@ -269,7 +316,7 @@ makes SysMVP disagree with it where the specification is clear fails.
 | Pilot errors in the Xpect validation tests reported as errors on the same line | **251** of 254 | 79 of 254 |
 | … reported only as warnings | 0 | 110 |
 | … missed | 3 | 65 |
-| False errors in the 250 valid corpus files that break no rule of the specification | **1** | 13 |
+| False errors in the corpus files that break no rule of the specification | **0** in 243 | 13 in 250 |
 
 Spec42 0.65.0 is the release SysMVP started from, measured with the same suite. The numbers
 come from [`conformance/`](conformance/README.md): CI runs the pilot, compares every pull request
@@ -310,9 +357,8 @@ Each column has a different bias, from the cleanest to the most favourable to on
   the tool, so the other tools lose those points by construction.
 - **OMG Xpect tests.** The OMG's own validation tests, the pilot's test suite: the pilot passes
   them by construction, and SysMVP was tuned against them.
-- **Valid files.** The OMG corpus without the 5 files that break a rule of the specification
-  (listed with a conforming rewrite in [`conformance/spec_rules.json`](conformance/spec_rules.json))
-  and 84 private models.
+- **Valid files.** The OMG corpus without the 5 files known at the time to break a rule of the
+  specification, and 84 private models.
 
 ¹ Syside's language server ran without a licence key and applies some rules more strictly than the
 specification. Method, the 8 pairs of the new battery that SysMVP still misses, and the earlier
