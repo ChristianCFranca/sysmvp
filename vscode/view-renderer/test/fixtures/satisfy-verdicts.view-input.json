@@ -553,19 +553,13 @@
     "kind": "relationship",
     "source": 4,
     "relationshipKind": "redefinition",
-    "ordinal": 5
-   },
-   {
-    "kind": "relationship",
-    "source": 4,
-    "relationshipKind": "redefinition",
     "ordinal": 18
    },
    {
     "kind": "relationship",
     "source": 5,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 6
+    "ordinal": 5
    },
    {
     "kind": "relationship",
@@ -589,19 +583,13 @@
     "kind": "relationship",
     "source": 6,
     "relationshipKind": "redefinition",
-    "ordinal": 7
-   },
-   {
-    "kind": "relationship",
-    "source": 6,
-    "relationshipKind": "redefinition",
     "ordinal": 23
    },
    {
     "kind": "relationship",
     "source": 7,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 8
+    "ordinal": 6
    },
    {
     "kind": "relationship",
@@ -619,25 +607,25 @@
     "kind": "relationship",
     "source": 8,
     "relationshipKind": "containment",
-    "ordinal": 11
+    "ordinal": 9
    },
    {
     "kind": "relationship",
     "source": 8,
     "relationshipKind": "containment",
-    "ordinal": 14
-   },
-   {
-    "kind": "relationship",
-    "source": 8,
-    "relationshipKind": "noncomposite-membership",
     "ordinal": 12
    },
    {
     "kind": "relationship",
     "source": 8,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 13
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 11
    },
    {
     "kind": "relationship",
@@ -655,13 +643,13 @@
     "kind": "relationship",
     "source": 11,
     "relationshipKind": "containment",
-    "ordinal": 9
+    "ordinal": 7
    },
    {
     "kind": "relationship",
     "source": 11,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 10
+    "ordinal": 8
    },
    {
     "kind": "relationship",
@@ -1275,18 +1263,18 @@
      "navigation": 7
     },
     {
-     "reference": 37,
+     "reference": 36,
      "source": 13,
      "kind": "redefinition",
      "target": {
       "status": "resolved",
-      "node": 17
+      "reference": 2
      },
      "provenance": "authored",
      "navigation": 9
     },
     {
-     "reference": 41,
+     "reference": 40,
      "source": 14,
      "kind": "typing",
      "target": {
@@ -1297,18 +1285,18 @@
      "navigation": 3
     },
     {
-     "reference": 43,
+     "reference": 41,
      "source": 15,
      "kind": "redefinition",
      "target": {
       "status": "resolved",
-      "node": 17
+      "reference": 2
      },
      "provenance": "authored",
      "navigation": 5
     },
     {
-     "reference": 46,
+     "reference": 44,
      "source": 16,
      "kind": "typing",
      "target": {
@@ -1330,7 +1318,7 @@
      "navigation": 1
     },
     {
-     "reference": 55,
+     "reference": 53,
      "source": 2,
      "kind": "typing",
      "target": {
@@ -1341,7 +1329,7 @@
      "navigation": 22
     },
     {
-     "reference": 51,
+     "reference": 49,
      "source": 6,
      "kind": "typing",
      "target": {
@@ -1352,7 +1340,7 @@
      "navigation": 15
     },
     {
-     "reference": 52,
+     "reference": 50,
      "source": 7,
      "kind": "subsetting",
      "target": {
@@ -1365,7 +1353,7 @@
    ],
    "edges": [
     {
-     "reference": 39,
+     "reference": 38,
      "source": 14,
      "target": 3,
      "origin": 8,
@@ -1383,7 +1371,7 @@
      "navigation": 26
     },
     {
-     "reference": 45,
+     "reference": 43,
      "source": 16,
      "target": 3,
      "origin": 10,
@@ -1392,7 +1380,7 @@
      "navigation": 29
     },
     {
-     "reference": 40,
+     "reference": 39,
      "source": 14,
      "target": 0,
      "origin": 11,
@@ -1410,16 +1398,7 @@
      "navigation": 8
     },
     {
-     "reference": 36,
-     "source": 13,
-     "target": 17,
-     "origin": 13,
-     "kind": "redefinition",
-     "provenance": "authored",
-     "navigation": 9
-    },
-    {
-     "reference": 38,
+     "reference": 37,
      "source": 14,
      "target": 15,
      "origin": 15,
@@ -1429,15 +1408,6 @@
     },
     {
      "reference": 42,
-     "source": 15,
-     "target": 17,
-     "origin": 15,
-     "kind": "redefinition",
-     "provenance": "authored",
-     "navigation": 5
-    },
-    {
-     "reference": 44,
      "source": 16,
      "target": 17,
      "origin": 17,
@@ -1446,7 +1416,7 @@
      "navigation": 0
     },
     {
-     "reference": 53,
+     "reference": 51,
      "source": 0,
      "target": 1,
      "origin": 1,
@@ -1455,7 +1425,7 @@
      "navigation": 20
     },
     {
-     "reference": 54,
+     "reference": 52,
      "source": 0,
      "target": 2,
      "origin": 2,
@@ -1464,7 +1434,7 @@
      "navigation": 21
     },
     {
-     "reference": 47,
+     "reference": 45,
      "source": 3,
      "target": 4,
      "origin": 4,
@@ -1473,7 +1443,7 @@
      "navigation": 13
     },
     {
-     "reference": 49,
+     "reference": 47,
      "source": 3,
      "target": 6,
      "origin": 6,
@@ -1482,7 +1452,7 @@
      "navigation": 14
     },
     {
-     "reference": 50,
+     "reference": 48,
      "source": 3,
      "target": 7,
      "origin": 7,
@@ -1491,7 +1461,7 @@
      "navigation": 16
     },
     {
-     "reference": 48,
+     "reference": 46,
      "source": 3,
      "target": 5,
      "origin": 5,

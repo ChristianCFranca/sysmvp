@@ -28,6 +28,8 @@ use crate::{
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum EndReading {
     /// The element itself: a relationship between declarations, such as a typing or a redefinition.
+    /// A view can draw the element more than once, also in every usage that inherits it. The end is
+    /// the one around the relationship, or else the declaration.
     Element,
     /// The feature in the context the relationship is declared in.
     InContext,
@@ -324,7 +326,10 @@ impl<'a> ViewEnds<'a> {
             // Of two occurrences equally close to the source, one that is a member of their common
             // owner is the one the source's scope names.
             let in_scope = shown.len() == shared + 1;
-            let rank = Some((exact, shared, in_scope));
+            let rank = Some(match reading {
+                EndReading::Element => (exact, usize::from(in_scope), shared),
+                _ => (exact, shared, usize::from(in_scope)),
+            });
             if rank > best_rank {
                 best_rank = rank;
                 best.clear();
@@ -341,6 +346,16 @@ impl<'a> ViewEnds<'a> {
                 DiagramEndpointOccurrence::Ambiguous(best.into_boxed_slice())
             }
         }
+    }
+
+    /// Whether the occurrence at `shown` is where its element is declared: each element on the path
+    /// is a member that the one before it owns, and none is inherited.
+    fn is_declaration(&self, shown: &[SymbolId]) -> bool {
+        shown.windows(2).all(|pair| {
+            self.entries
+                .get(&pair[1])
+                .is_some_and(|entry| entry.owner == Some(pair[0]))
+        })
     }
 
     /// The occurrences that the end `named` can be, for a relationship drawn at `source`.
@@ -369,7 +384,10 @@ impl<'a> ViewEnds<'a> {
         occurrences.filter(move |occurrence| {
             let shown = &occurrence.semantic_path;
             match (reading, start) {
-                (EndReading::Element, _) => named.last() == shown.last(),
+                (EndReading::Element, _) => shown.split_last().is_some_and(|(last, owner)| {
+                    named.last() == Some(last)
+                        && (around.starts_with(owner) || self.is_declaration(shown))
+                }),
                 (_, Some(start)) => {
                     shown.len() == start + 1 + named.len()
                         && shown[..=start] == around[..=start]

@@ -36,8 +36,8 @@ import { MEMBERSHIP_EDGE_KINDS, compartmentsOf, declaredRelationships, draftNode
 import type { Point } from "../geometry.ts";
 import type { ProductEdge, ProductNode } from "../input.ts";
 import type { BuildContext, EdgeNotation, EdgePainter, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
-import { run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneNode, type TextLine } from "../scene.ts";
-import { connectionDot, connectionDots, connectionLabelLines, SEGMENT_EDGE_KIND, segmentEnds } from "../notations/connection.ts";
+import { boxesAround, run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneNode, type TextLine } from "../scene.ts";
+import { connectionDot, connectionDots, connectionLabelLines, SEGMENT_EDGE_KIND, segmentEnds, segmentPlaces } from "../notations/connection.ts";
 import { edgeGroup, paintLabels } from "../paint/edges.ts";
 import { compartmentExtent, nodeGroup, paintCompartments } from "../paint/shapes.ts";
 import { arrowHead, attrs, baselineOf, endDirection, n, roundedPath, shorten, textLine } from "../paint/svg.ts";
@@ -230,9 +230,12 @@ export function generalContent(context: BuildContext): SceneContent {
     });
   }
 
+  const around = boxesAround(sceneNodes);
   for (const [dot, ends] of segments) {
-    ends.forEach(({ edge, end }, position) => {
-      const draft: SceneEdge = { id: edgeId(edge), ...segmentEnds(dot, end, position, ends.length), style: "relationship", labels: [], ref: { edge, node: dot } };
+    const places = segmentPlaces(nodeId(dot), ends.map(({ end }) => end), (id) => around.get(id) ?? []);
+    ends.forEach(({ edge, end }, index) => {
+      const { position, count } = places[index];
+      const draft: SceneEdge = { id: edgeId(edge), ...segmentEnds(dot, end, position, count), style: "relationship", labels: [], ref: { edge, node: dot } };
       const decorated = registry.edge(projection.edges[edge], context)!.decorate(draft, projection.edges[edge], edge, context);
       if (decorated) sceneEdges.push(decorated);
     });
@@ -295,10 +298,12 @@ const packageWithNameInTab: ShapePainter = {
     const title = node.header[0] ?? [];
     const tabHeight = Math.max(s.packageTabH, context.measure.lineHeightOf(title) + 2 * s.compartmentPadY);
     const compartments = node.compartments.map((compartment) => compartmentExtent(compartment, context));
-    const width = Math.max(s.nodeMinW, context.measure.lineWidth(title) + 2 * s.packageTabPadX, ...compartments.map((c) => c.width + 2 * s.nodePadX));
+    const tabWidth = context.measure.lineWidth(title) + 2 * s.packageTabPadX;
+    const width = Math.max(s.nodeMinW, tabWidth, ...compartments.map((c) => c.width + 2 * s.nodePadX));
     return {
       width,
       height: tabHeight + compartments.reduce((sum, c) => sum + c.height, 0),
+      tab: { width: tabWidth, height: tabHeight },
       childInset: { top: s.childGap, right: s.childPad, bottom: s.childPad, left: s.childPad },
     };
   },

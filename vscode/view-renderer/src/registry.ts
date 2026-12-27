@@ -74,6 +74,8 @@ export interface ShapeMetrics {
   height: number;
   /** The text block of a header that `paintHeader` centres: its top below the node's own. */
   header?: { top: number; width: number; height: number };
+  /** The tab at the top left corner that holds the name. */
+  tab?: { width: number; height: number };
   /** Space around the children area; `top` is added below `height`. */
   childInset: Insets;
 }

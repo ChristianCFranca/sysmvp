@@ -50,6 +50,14 @@ export function headerCentre(node: PlacedNode, header: ShapeMetrics["header"], e
   return places[0] ?? "crowded";
 }
 
+/**
+ * Whether a line runs over the name tab of `node`. The tab keeps its corner (8.2.3.5
+ * `package-with-name-in-tab`), so it is what the box holds that has to move.
+ */
+export function isTabCrossed(node: PlacedNode, tab: NonNullable<ShapeMetrics["tab"]>, edges: readonly PlacedEdge[]): boolean {
+  return covered({ x: node.box.x, y: node.box.y, ...tab }, edges).length > 0;
+}
+
 /** The width that gives the header of a crowded box a place of its own beside its lines. */
 export function widthWithRoom(node: PlacedNode, header: NonNullable<ShapeMetrics["header"]>, context: MeasureContext): number {
   const s = context.tokens.space;

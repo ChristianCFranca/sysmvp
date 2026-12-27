@@ -1678,11 +1678,10 @@ impl PublishedResolution {
             // Fork: a Grid View marks a relationship's cell with the prefix keywords it was
             // declared with (`#refinement dependency`, `#derivation connection`), so the
             // relationship elements on the grid carry their prefix metadata annotations even
-            // where no expose reaches them. A General View labels a dependency's arrow and a
-            // connection's line with them.
-            let tagged_connections = traceability
+            // where no expose reaches them. A General View labels a dependency's arrow, a
+            // connection's line and a derivation's arrow with them (SysML 7.27.4).
+            let connections = traceability
                 .iter()
-                .filter(|edge| !matches!(edge.kind, DiagramEdgeKind::Traceability(_)))
                 .map(|edge| edge.origin.semantic_id())
                 .collect::<BTreeSet<_>>();
             let relationship_roots = occurrences
@@ -1691,9 +1690,7 @@ impl PublishedResolution {
                     owner.is_none()
                         && all.get(identity).is_some_and(|entry| match entry.kind {
                             ElementKind::Dependency => true,
-                            ElementKind::ConnectionUsage => {
-                                grid || tagged_connections.contains(identity)
-                            }
+                            ElementKind::ConnectionUsage => grid || connections.contains(identity),
                             ElementKind::AllocationUsage => grid,
                             _ => false,
                         })

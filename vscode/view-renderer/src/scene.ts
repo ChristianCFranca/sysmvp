@@ -126,6 +126,15 @@ export function run(text: string, role: TextRole): TextRun {
   return { text, role };
 }
 
+/** The boxes around each node, and around each port, by its id: the outermost first. */
+export function boxesAround(nodes: readonly SceneNode[], outer: readonly string[] = [], around = new Map<string, readonly string[]>()): Map<string, readonly string[]> {
+  for (const node of nodes) {
+    for (const id of [node.id, ...node.ports.map((port) => port.id)]) around.set(id, outer);
+    boxesAround(node.children, [...outer, node.id], around);
+  }
+  return around;
+}
+
 /** Every node of the scene, depth first in declaration order. */
 export function* walkNodes(nodes: readonly SceneNode[]): Generator<SceneNode> {
   for (const node of nodes) {

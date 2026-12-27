@@ -59,13 +59,26 @@ export function connectionDot(draft: SceneNode, lines: TextLine[]): SceneNode {
 const dotSide = (id: string, side: "before" | "after") => `${id}:${side}`;
 
 /**
- * The ends of one segment. A connection has no direction, so half of its ends are laid out
- * before the dot and half after it, which leaves the dot between the elements it joins.
+ * The ends of one segment, at place `position` of the `count` places around the dot. A connection
+ * has no direction, so half of the places are laid out before the dot and half after it, which
+ * leaves the dot between the elements it joins.
  */
 export function segmentEnds(dot: number, end: string, position: number, count: number): { source: string; target: string } {
   return position < Math.floor(count / 2)
     ? { source: end, target: dotSide(nodeId(dot), "before") }
     : { source: dotSide(nodeId(dot), "after"), target: end };
+}
+
+/**
+ * The places around `dot` of the boxes its connection ends at. Ends inside one box that the dot is
+ * outside of, such as a package, share a place: on both sides of the dot, one of their lines would
+ * have to go around the whole box. `around` gives the boxes around a node, the outermost first.
+ */
+export function segmentPlaces(dot: string, ends: readonly string[], around: (id: string) => readonly string[]): { position: number; count: number }[] {
+  const outside = new Set(around(dot));
+  const places = ends.map((end) => around(end).find((box) => !outside.has(box)) ?? end);
+  const distinct = [...new Set(places)];
+  return places.map((place) => ({ position: distinct.indexOf(place), count: distinct.length }));
 }
 
 const connectionLine: EdgeNotation = {
