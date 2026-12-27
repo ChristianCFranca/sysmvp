@@ -87,6 +87,18 @@ impl ResolvedSemanticModel {
         self.escaped_name(self.declaration_of(target)?)
     }
 
+    /// The path that names `target` where the text of `scope` is written: its qualified name
+    /// without the namespaces both share.
+    pub(crate) fn path_in(&self, scope: SymbolId, target: SymbolId) -> Option<Box<str>> {
+        self.reference_spelling(self.declaration_of(scope)?, self.declaration_of(target)?)
+    }
+
+    /// The shortest spelling that names `target` where the text of `scope` is written.
+    pub(crate) fn spelling_in(&self, scope: SymbolId, target: SymbolId) -> Option<String> {
+        self.shortest_spelling(self.declaration_of(scope)?, self.declaration_of(target)?)
+            .ok()?
+    }
+
     pub(super) fn import_referent(&self, target: DeclarationId) -> Option<DeclarationId> {
         if self.storage.declaration(target)?.kind != DeclarationKind::Alias {
             return Some(target);

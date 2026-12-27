@@ -211,6 +211,50 @@ fn cli_diagram_warns_when_a_filter_excludes_the_exposed_root() {
     });
 }
 
+#[test]
+fn cli_diagram_warns_when_a_filter_is_not_evaluated() {
+    with_isolated_data_dir(|| {
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("filter.sysml");
+        for (property, warned) in [
+            ("(as SysML::PartUsage).isReference", false),
+            ("(as SysML::PartUsage).nestedPart == null", true),
+        ] {
+            std::fs::write(
+                &path,
+                format!(
+                    "package Undecided {{
+                private import StandardViewDefinitions::*;
+                part def Sys {{ part owned; ref part referred; }}
+                view parts : GridView {{
+                    expose Sys::*[{property}];
+                }}
+            }}"
+                ),
+            )
+            .unwrap();
+            let output = Command::new(spec42_bin())
+                .args([
+                    "diagram",
+                    path.to_str().unwrap(),
+                    "--view",
+                    "Undecided::parts",
+                    "--format",
+                    "json",
+                ])
+                .output()
+                .unwrap();
+            let stderr = String::from_utf8(output.stderr).unwrap();
+            assert!(output.status.success(), "{stderr}");
+            assert_eq!(
+                stderr.contains("warning[undecided_filter]: `Undecided::parts`"),
+                warned,
+                "{property}: {stderr}"
+            );
+        }
+    });
+}
+
 fn spec42_bin() -> PathBuf {
     std::env::var_os("CARGO_BIN_EXE_spec42")
         .map(PathBuf::from)

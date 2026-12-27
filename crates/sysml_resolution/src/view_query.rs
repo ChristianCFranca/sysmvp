@@ -11,6 +11,10 @@ use crate::SymbolId;
 pub struct ViewExposedElements {
     pub view: SymbolId,
     pub elements: Box<[SymbolId]>,
+    /// The elements exposed only as members another exposed element inherits: `expose Plant::**`
+    /// reaches the features `Plant::pump` has from its type. A view that draws the inheriting
+    /// element draws them inside it.
+    pub inherited_within: Box<[SymbolId]>,
     /// The namespaces whose members a wildcard (`::*` or `::**`) exposure exposes, ordered by
     /// canonical symbol identity. An element added to one of them is a candidate of the view.
     pub namespaces: Box<[SymbolId]>,

@@ -1,6 +1,7 @@
 // The «view» frame: the view's name and definition in the tab, and under it what the view
 // specification says it exposes, filters and renders. Every fact comes from the specification
-// document or the product; this module only words them.
+// document or the product; this module only words them. The `expose`, `filter` and `render` lines
+// are the textual notation the frame carries (SysML 8.2.3.26), so they read back as SysML.
 import type { ElementLabel } from "../../src/generated/view-specification/ElementLabel.ts";
 import type { ExposureSpec } from "../../src/generated/view-specification/ExposureSpec.ts";
 import type { FilterOperand } from "../../src/generated/view-specification/FilterOperand.ts";
@@ -38,16 +39,10 @@ export function relativeName(label: ElementLabel, context: ElementLabel | undefi
   return segments.slice(shared).join("::");
 }
 
-/** `Owner::name` for an enumeration literal or similar element operand. */
-function ownedName(label: ElementLabel): string {
-  const segments = label.qualifiedName?.split("::") ?? [];
-  return segments.length >= 2 ? segments.slice(-2).join("::") : labelName(label);
-}
-
 function targetText(target: FilterTarget): string {
   switch (target.status) {
     case "resolved":
-      return labelName(target.element);
+      return target.spelling;
     case "ambiguous":
       return `${labelName(target.candidates[0] ?? { name: "?", shortName: null, qualifiedName: null, source: null })}?`;
     case "unresolved":
@@ -67,9 +62,9 @@ function operandText(operand: FilterOperand): string {
     case "string":
       return JSON.stringify(operand.value);
     case "element":
-      return ownedName(operand.element);
+      return operand.spelling;
     case "metadata-feature":
-      return `(as ${labelName(operand.metadata)}).${labelName(operand.feature)}`;
+      return `(as ${operand.metadataSpelling}).${operand.featureSpelling}`;
     case "unsettled":
       return targetText(operand.target);
   }
@@ -77,13 +72,15 @@ function operandText(operand: FilterOperand): string {
 
 const OPERATORS = { eq: "==", ne: "!=", lt: "<", le: "<=", gt: ">", ge: ">=" } as const;
 
-/** A filter condition as SysML text, parenthesised only where the structure needs it. */
+/** The conditions `not` takes without parentheses: its operand is a primary (KerML 8.2.5.8.1). */
+const PRIMARY: ReadonlySet<FilterPredicate["kind"]> = new Set(["boolean", "truthy"]);
+
+/** A filter condition as SysML text, parenthesised only where the grammar needs it. */
 export function predicateText(predicate: FilterPredicate): string {
-  const nested = (inner: FilterPredicate, outer: "and" | "or" | "not") => {
-    const text = predicateText(inner);
-    const needs = (inner.kind === "or" && outer !== "or") || (inner.kind === "and" && outer === "not");
-    return needs ? `(${text})` : text;
-  };
+  // A condition the model could not read already words itself in parentheses.
+  const primary = (inner: FilterPredicate) =>
+    PRIMARY.has(inner.kind) || inner.kind === "unsupported" ? predicateText(inner) : `(${predicateText(inner)})`;
+  const conjunct = (inner: FilterPredicate) => (inner.kind === "or" ? `(${predicateText(inner)})` : predicateText(inner));
   switch (predicate.kind) {
     case "boolean":
       return String(predicate.value);
@@ -94,11 +91,11 @@ export function predicateText(predicate: FilterPredicate): string {
     case "truthy":
       return operandText(predicate.operand);
     case "not":
-      return `not ${nested(predicate.operand, "not")}`;
+      return `not ${primary(predicate.operand)}`;
     case "and":
-      return `${nested(predicate.left, "and")} and ${nested(predicate.right, "and")}`;
+      return `${conjunct(predicate.left)} and ${conjunct(predicate.right)}`;
     case "or":
-      return `${nested(predicate.left, "or")} or ${nested(predicate.right, "or")}`;
+      return `${predicateText(predicate.left)} or ${predicateText(predicate.right)}`;
     case "unsupported":
       return "(condition not evaluated)";
   }
@@ -107,7 +104,7 @@ export function predicateText(predicate: FilterPredicate): string {
 function exposureText(exposure: ExposureSpec, view: ElementLabel): string {
   const target =
     exposure.target.status === "resolved"
-      ? relativeName(exposure.target.element, view)
+      ? exposure.target.path
       : exposure.target.status === "ambiguous"
         ? `${relativeName(exposure.target.candidates[0], view)} (ambiguous)`
         : `(${exposure.target.status})`;
@@ -172,7 +169,7 @@ export function buildFrame(input: ViewInput, notices: readonly string[]): SceneF
     }
     for (const filter of specification.filters) lines.push(filterLine(filter, view));
     if (specification.rendering.status === "resolved") {
-      lines.push([run(`render ${relativeName(specification.rendering.rendering, view)};`, "frameCode")]);
+      lines.push([run(`render ${specification.rendering.path};`, "frameCode")]);
     }
     const { selection } = specification;
     if (specification.filters.length > 0 || specification.exposures.some((exposure) => exposure.filters.length > 0)) {

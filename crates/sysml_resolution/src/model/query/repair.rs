@@ -15,10 +15,10 @@ use crate::model::DeclarationKind;
 use crate::model::NameId;
 use crate::model::ReferenceKind;
 use crate::resolve::names::{lookup_lexical_into, FirstScopePolicy, LookupTarget};
-use crate::resolve::reference_target_domain;
 use crate::resolve::results::{
     EffectiveNameOutcome, ResolutionError, ResolutionStatus, ResolutionWork,
 };
+use crate::resolve::{reference_target_domain, visible_members_named};
 use crate::resolve::{DeclarationDomain, ResolutionIndexes};
 use crate::ElementKind;
 use crate::QueryAnswer;
@@ -408,6 +408,62 @@ impl<D> SemanticModel<D> {
             }
         }
         Ok(self.import_spelling(target))
+    }
+
+    /// The shortest escaped spelling that names `target` from inside `scope`: its own name where
+    /// that alone finds it, else the name behind the outermost namespace that shows it
+    /// (`SysML::PartUsage`, which `SysML` re-exports from `SysML::Systems`).
+    pub(crate) fn shortest_spelling(
+        &self,
+        scope: DeclarationId,
+        target: DeclarationId,
+    ) -> Result<Option<String>, ResolutionError> {
+        let (Some(name), Some(text)) = (self.effective_name_id(target), self.escaped_name(target))
+        else {
+            return Ok(None);
+        };
+        if self.lexical_candidates(Some(scope), name)? == [target] {
+            return Ok(Some(text));
+        }
+        let mut namespaces = Vec::new();
+        let mut cursor = target;
+        while let Some(owner) = self
+            .storage
+            .declaration(cursor)
+            .ok_or(ResolutionError::InvalidStorage)?
+            .owner
+        {
+            if namespaces.len() > self.storage.declarations.len() {
+                return Err(ResolutionError::InvalidStorage);
+            }
+            namespaces.push(owner);
+            cursor = owner;
+        }
+        for namespace in namespaces.into_iter().rev() {
+            let mut members = Vec::new();
+            visible_members_named(
+                &ResolutionIndexes {
+                    direct_names: &self.direct_names,
+                    exported_names: &self.direct_names,
+                    effective_imports: Some(&self.effective_imports),
+                    exported_imports: Some(&self.exported_imports),
+                    inherited_names: Some(&self.resolution.inherited_names),
+                    memberships: Some(&self.memberships),
+                },
+                namespace,
+                name,
+                false,
+                &mut members,
+                &mut ResolutionWork::default(),
+            )?;
+            if members != [target] {
+                continue;
+            }
+            if let Some(qualifier) = self.shortest_spelling(scope, namespace)? {
+                return Ok(Some(format!("{qualifier}::{text}")));
+            }
+        }
+        Ok(None)
     }
 
     pub(crate) fn lexical_candidates(

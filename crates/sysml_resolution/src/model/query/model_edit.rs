@@ -994,7 +994,11 @@ impl<D> SemanticModel<D> {
     /// the innermost namespace enclosing `at` that also owns `end`, provided name resolution from
     /// `at` (owned, inherited and imported names alike) finds `end` and nothing else by it; else
     /// its full qualified name.
-    fn reference_spelling(&self, at: DeclarationId, end: DeclarationId) -> Option<Box<str>> {
+    pub(crate) fn reference_spelling(
+        &self,
+        at: DeclarationId,
+        end: DeclarationId,
+    ) -> Option<Box<str>> {
         let owner_of = |id: DeclarationId| self.storage.declaration(id).and_then(|d| d.owner);
         let qualified = self.normative_qualified_name(end, 0)?;
         let ancestors =

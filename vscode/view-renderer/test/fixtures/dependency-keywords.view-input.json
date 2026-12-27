@@ -530,7 +530,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "trace",
    "shortName": null,
@@ -581,7 +581,8 @@
         29
        ]
       }
-     }
+     },
+     "path": "QuickStop"
     },
     "wildcard": false,
     "recursive": false,
@@ -606,7 +607,8 @@
         25
        ]
       }
-     }
+     },
+     "path": "StopTram"
     },
     "wildcard": false,
     "recursive": false,
@@ -631,7 +633,8 @@
         25
        ]
       }
-     }
+     },
+     "path": "BrakeLibrary"
     },
     "wildcard": false,
     "recursive": false,

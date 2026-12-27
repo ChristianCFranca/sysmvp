@@ -1682,7 +1682,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "missions",
    "shortName": null,
@@ -1733,7 +1733,8 @@
         29
        ]
       }
-     }
+     },
+     "path": "SurveillanceDroneRequirements::PatrolOverwatch"
     },
     "wildcard": false,
     "recursive": false,
@@ -1758,7 +1759,8 @@
         34
        ]
       }
-     }
+     },
+     "path": "SurveillanceDroneRequirements::PointOfInterestOrbit"
     },
     "wildcard": false,
     "recursive": false,
@@ -1783,7 +1785,8 @@
         26
        ]
       }
-     }
+     },
+     "path": "SurveillanceDroneRequirements::FollowTarget"
     },
     "wildcard": false,
     "recursive": false,
@@ -1808,7 +1811,8 @@
         24
        ]
       }
-     }
+     },
+     "path": "SurveillanceDroneRequirements::Inspection"
     },
     "wildcard": false,
     "recursive": false,
@@ -1833,7 +1837,8 @@
         20
        ]
       }
-     }
+     },
+     "path": "SurveillanceDroneRequirements::Search"
     },
     "wildcard": false,
     "recursive": false,
@@ -1858,7 +1863,8 @@
         35
        ]
       }
-     }
+     },
+     "path": "SurveillanceDroneRequirements::ReturnToLaunchLanding"
     },
     "wildcard": false,
     "recursive": false,

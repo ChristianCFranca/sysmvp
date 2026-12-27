@@ -1515,7 +1515,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "requirements",
    "shortName": null,
@@ -1566,7 +1566,8 @@
         38
        ]
       }
-     }
+     },
+     "path": "Requirements::maxMass"
     },
     "wildcard": false,
     "recursive": false,
@@ -1591,7 +1592,8 @@
         36
        ]
       }
-     }
+     },
+     "path": "Requirements::quiet"
     },
     "wildcard": false,
     "recursive": false,
@@ -1616,7 +1618,8 @@
         18
        ]
       }
-     }
+     },
+     "path": "Design::light"
     },
     "wildcard": false,
     "recursive": false,
@@ -1641,7 +1644,8 @@
         18
        ]
       }
-     }
+     },
+     "path": "Design::heavy"
     },
     "wildcard": false,
     "recursive": false,
@@ -1666,7 +1670,8 @@
         19
        ]
       }
-     }
+     },
+     "path": "Design::sketch"
     },
     "wildcard": false,
     "recursive": false,

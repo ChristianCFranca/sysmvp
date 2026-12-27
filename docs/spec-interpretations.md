@@ -221,6 +221,36 @@ makes the owning namespace their annotated element and the KerML packages clause
 (`struct System { @ApprovalAnnotation { approved = true; ... } }`). Fixture:
 [sysml_view_filter_annotation_forms](../tests/snapshots/validation/sysml_view_filter_annotation_forms.md).
 
+A filter condition can also test the element's own abstract syntax: "abstract syntax metadata for
+the element can be tested as if the element had an implicit metadata usage defined by the
+definition from the SysML package corresponding to the abstract syntax metaclass of the element"
+(SysML 2.0 7.5.4, p. 30). So `not (as SysML::PartUsage).isReference` keeps the composite parts.
+SysMVP evaluates the attributes it owns a settled fact for: `isReference`, `isComposite`,
+`isAbstract`, `isVariation`, `isIndividual`, `isDerived`, `isEnd`, `isConstant`, `isOrdered`,
+`isUnique`, `isParallel`, `isPortion`, `name`, `declaredName` and `declaredShortName`. Any other
+property leaves the element undecided, and the view says that its form is not evaluated instead of
+answering false. Fixture:
+[sysml_view_filter_abstract_syntax](../tests/snapshots/validation/sysml_view_filter_abstract_syntax.md).
+
+### What `expose T::*` exposes
+
+An `Expose` is an import of all members: `isImportAll` is always true, and "Visibility is always
+ignored for an Expose" (SysML 2.0 8.3.26.2, p. 383). The memberships it imports are the visible memberships
+of `T`, which for a type include the ones it inherits (KerML 8.3.3.1.10,
+`Type::visibleMemberships`). So `expose T::*` exposes the private and protected members of `T`, and
+the members `T` inherits, except those `T` redefines; `T::**` goes on through the members `T` owns.
+A table gives every exposed element its row (SysML 2.0 9.2.19.2.1), inherited or not. Where the view
+also exposes the element that inherits a member (`T::**` exposes `T`), a drawing draws the member
+once, inside that element, and a matrix lists it for the relationships it has.
+
+Two sets that the OCL includes are left out, because a view of them says nothing about the model:
+
+- what `T` inherits from the standard library (`Parts::Part::ownedPorts` and dozens more);
+- what a private `import` in `T` brings in: the import says that the names are for use inside `T`.
+
+Fixture:
+[sysml_view_exposes_inherited_members](../tests/snapshots/validation/sysml_view_exposes_inherited_members.md).
+
 ### A satisfy the model's values contradict
 
 `satisfy R by x` is a kind of assert constraint usage that asserts `R` is satisfied with `x` as its

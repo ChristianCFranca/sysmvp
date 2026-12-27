@@ -4,4 +4,8 @@ import type { ElementLabel } from "./ElementLabel";
 /**
  * The rendering a view selects with a direct or inherited `render` member.
  */
-export type RenderingSpec = { "status": "none" } | { "status": "resolved", rendering: ElementLabel, } | { "status": "unresolved" } | { "status": "ambiguous" } | { "status": "unsupported" } | { "status": "incomplete" };
+export type RenderingSpec = { "status": "none" } | { "status": "resolved", rendering: ElementLabel,
+/**
+ * The path of the rendering in SysML text, valid where the view is declared.
+ */
+path: string, } | { "status": "unresolved" } | { "status": "ambiguous" } | { "status": "unsupported" } | { "status": "incomplete" };

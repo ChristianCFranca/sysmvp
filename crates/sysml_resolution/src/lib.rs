@@ -1065,6 +1065,18 @@ impl PublishedResolution {
         self.model.import_reference_spelling(target)
     }
 
+    /// The path that names `target` where the text of `scope` is written: its qualified name
+    /// without the namespaces both share.
+    pub fn path_in(&self, scope: SymbolId, target: SymbolId) -> Option<Box<str>> {
+        self.model.path_in(scope, target)
+    }
+
+    /// The shortest spelling that names `target` where the text of `scope` is written, or `None`
+    /// when no name reaches it from there.
+    pub fn spelling_in(&self, scope: SymbolId, target: SymbolId) -> Option<String> {
+        self.model.spelling_in(scope, target)
+    }
+
     pub fn missing_import_plan(&self, document: &str) -> QueryOutcome<ImportPlan> {
         self.model.missing_import_plan(document)
     }

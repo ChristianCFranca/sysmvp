@@ -96,14 +96,14 @@ fn a_plain_view_lists_its_definition_rendering_and_exposure() {
             .collect::<Vec<_>>(),
         ["Filters::Overview"]
     );
-    let RenderingSpec::Resolved { rendering } = &document.rendering else {
+    let RenderingSpec::Resolved { rendering, .. } = &document.rendering else {
         panic!("the view renders asList: {:?}", document.rendering);
     };
     assert_eq!(qualified(rendering), "Filters::asList");
     let [exposure] = document.exposures.as_slice() else {
         panic!("one expose");
     };
-    let ExposureTarget::Resolved { element } = &exposure.target else {
+    let ExposureTarget::Resolved { element, .. } = &exposure.target else {
         panic!("the expose resolves");
     };
     assert_eq!(qualified(element), "Filters::Parts");
@@ -147,7 +147,7 @@ fn view_filters_keep_their_typed_structure_and_the_selection_counts_come_from_th
         panic!("a conjunction: {:?}", filter.predicate);
     };
     let FilterPredicate::Metadata {
-        target: FilterTarget::Resolved { element },
+        target: FilterTarget::Resolved { element, .. },
     } = left.as_ref()
     else {
         panic!("@Safety: {left:?}");
@@ -156,7 +156,10 @@ fn view_filters_keep_their_typed_structure_and_the_selection_counts_come_from_th
     let FilterPredicate::Truthy { operand } = right.as_ref() else {
         panic!("(as Safety).isMandatory: {right:?}");
     };
-    let FilterOperand::MetadataFeature { metadata, feature } = operand.as_ref() else {
+    let FilterOperand::MetadataFeature {
+        metadata, feature, ..
+    } = operand.as_ref()
+    else {
         panic!("(as Safety).isMandatory: {operand:?}");
     };
     assert_eq!(qualified(metadata), "Filters::Safety");
@@ -217,7 +220,7 @@ fn bracketed_conditions_belong_to_their_exposure() {
     else {
         panic!("status != done: {:?}", filter.predicate);
     };
-    let (FilterOperand::MetadataFeature { feature, .. }, FilterOperand::Element { element }) =
+    let (FilterOperand::MetadataFeature { feature, .. }, FilterOperand::Element { element, .. }) =
         (left.as_ref(), right.as_ref())
     else {
         panic!("status != done: {:?}", filter.predicate);
@@ -233,6 +236,64 @@ fn bracketed_conditions_belong_to_their_exposure() {
     assert_eq!(document.selection.exposed, 2);
 }
 
+/// The names a frame writes find the element where the view's text is, quoted where the grammar
+/// asks for it. An expose and a render give the path; a condition gives the name alone where an
+/// import or the enclosing namespace shows it, else behind the outermost namespace that shows it.
+#[test]
+fn names_are_spelled_as_they_read_back_where_the_view_is_declared() {
+    let model = publish(
+        r#"package Library {
+    public import Inner::*;
+    package Inner { metadata def Open; metadata def Mark { attribute 'is set'; } }
+}
+package 'Design Model' { package parts { part station; } }
+package Views {
+    private import Library::Mark;
+    private import 'Design Model'::*;
+    package Tables {
+        rendering asList;
+        view marked { expose parts::*; filter @Library::Open or (as Mark).'is set'; render asList; }
+    }
+}
+"#,
+    );
+    let document =
+        view_specification(&model, view(&model, "Views::Tables::marked")).expect("document");
+    let ExposureTarget::Resolved { path, .. } = &document.exposures[0].target else {
+        panic!("the expose resolves: {:?}", document.exposures[0]);
+    };
+    assert_eq!(path, "'Design Model'::parts");
+    let RenderingSpec::Resolved { path, .. } = &document.rendering else {
+        panic!("the view renders asList: {:?}", document.rendering);
+    };
+    assert_eq!(path, "asList");
+    let FilterPredicate::Or { left, right } = &document.filters[0].predicate else {
+        panic!("a disjunction: {:?}", document.filters[0]);
+    };
+    let FilterPredicate::Metadata {
+        target: FilterTarget::Resolved { spelling, .. },
+    } = left.as_ref()
+    else {
+        panic!("@Library::Open: {left:?}");
+    };
+    assert_eq!(spelling, "Library::Open");
+    let FilterPredicate::Truthy { operand } = right.as_ref() else {
+        panic!("(as Mark).'is set': {right:?}");
+    };
+    let FilterOperand::MetadataFeature {
+        metadata_spelling,
+        feature_spelling,
+        ..
+    } = operand.as_ref()
+    else {
+        panic!("(as Mark).'is set': {operand:?}");
+    };
+    assert_eq!(
+        (metadata_spelling.as_str(), feature_spelling.as_str()),
+        ("Mark", "'is set'")
+    );
+}
+
 #[test]
 fn an_elements_short_name_is_carried_for_display() {
     let model = publish(MODEL);
@@ -242,11 +303,11 @@ fn an_elements_short_name_is_carried_for_display() {
     let model = publish(&MODEL.replace("expose Parts::wheel;", "expose Reqs::r1;"));
     let relabelled =
         view_specification(&model, view(&model, "Filters::bracketed")).expect("document");
-    let ExposureTarget::Resolved { element } = &relabelled.exposures[1].target else {
+    let ExposureTarget::Resolved { element, .. } = &relabelled.exposures[1].target else {
         panic!("the second expose resolves");
     };
     assert_eq!(element.short_name.as_deref(), Some("R1"));
-    let ExposureTarget::Resolved { element } = &document.exposures[1].target else {
+    let ExposureTarget::Resolved { element, .. } = &document.exposures[1].target else {
         panic!("the second expose resolves");
     };
     assert_eq!(element.short_name, None);

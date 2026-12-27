@@ -469,7 +469,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "intoPackage",
    "shortName": null,
@@ -520,7 +520,8 @@
         31
        ]
       }
-     }
+     },
+     "path": "Overview::quietSwitch"
     },
     "wildcard": false,
     "recursive": false,
@@ -545,7 +546,8 @@
         21
        ]
       }
-     }
+     },
+     "path": "Overview::Noise"
     },
     "wildcard": false,
     "recursive": false,

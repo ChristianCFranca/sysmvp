@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 pub(crate) mod ends;
 mod framed_concerns;
 mod import_plan;
+mod inherited_verifications;
 mod model_edit;
 pub use model_edit::{
     EditPlan, EditRefusal, EditTarget, NewMember, SuggestedView, UsageKind, ViewSuggestion,
@@ -190,6 +191,9 @@ use sysml_contract::{DocumentId, DocumentToken};
 /// making the entry cyclic; the specialization graph includes typing and feature specialization.
 pub(crate) struct InheritedFeatureQueries<'m, D> {
     model: &'m SemanticModel<D>,
+    /// Leaves out what the standard library contributes. No library feature redefines a feature
+    /// of a design, so the members that remain are the ones the full closure has.
+    outside_standard_library: bool,
     memo: std::collections::BTreeMap<DeclarationId, Vec<DeclarationId>>,
 }
 
@@ -201,6 +205,7 @@ impl<'m, D> InheritedFeatureQueries<'m, D> {
     pub(crate) fn members(&mut self, declaration: DeclarationId) -> Vec<DeclarationId> {
         self.model.inherited_feature_members_excluding(
             declaration,
+            self.outside_standard_library,
             &mut std::collections::BTreeSet::new(),
             &mut self.memo,
         )
@@ -1372,13 +1377,23 @@ impl<D> SemanticModel<D> {
     pub(crate) fn inherited_feature_queries(&self) -> InheritedFeatureQueries<'_, D> {
         InheritedFeatureQueries {
             model: self,
+            outside_standard_library: false,
             memo: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// [`Self::inherited_feature_queries`] without the features the standard library declares.
+    fn inherited_feature_queries_outside_standard_library(&self) -> InheritedFeatureQueries<'_, D> {
+        InheritedFeatureQueries {
+            outside_standard_library: true,
+            ..self.inherited_feature_queries()
         }
     }
 
     fn inherited_feature_members_excluding(
         &self,
         declaration: DeclarationId,
+        outside_standard_library: bool,
         excluded: &mut std::collections::BTreeSet<DeclarationId>,
         memo: &mut std::collections::BTreeMap<DeclarationId, Vec<DeclarationId>>,
     ) -> Vec<DeclarationId> {
@@ -1391,7 +1406,9 @@ impl<D> SemanticModel<D> {
         excluded.insert(declaration);
         let mut candidates = Vec::new();
         for general in self.types.ordered_generals(declaration) {
-            if excluded.contains(general) {
+            if excluded.contains(general)
+                || (outside_standard_library && self.is_standard_library(*general))
+            {
                 continue;
             }
             candidates.extend(
@@ -1404,7 +1421,12 @@ impl<D> SemanticModel<D> {
                         })
                     }),
             );
-            candidates.extend(self.inherited_feature_members_excluding(*general, excluded, memo));
+            candidates.extend(self.inherited_feature_members_excluding(
+                *general,
+                outside_standard_library,
+                excluded,
+                memo,
+            ));
         }
         excluded.remove(&declaration);
         let mut seen = std::collections::BTreeSet::new();
@@ -1974,30 +1996,47 @@ impl<D> SemanticModel<D> {
     /// .verifiedRequirement`: each `verify` member of the case's objective, as its referenced
     /// requirement or, declared inline, itself.
     fn verified_requirements(&self, case: DeclarationId) -> Box<[SymbolId]> {
+        let mut values = self
+            .requirement_verification_members(case)
+            .into_iter()
+            .map(|(_, requirement)| requirement)
+            .collect::<Vec<_>>();
+        values.dedup();
+        values.into_boxed_slice()
+    }
+
+    /// The `verify` members of the case's objective, each with its verified requirement. Both the
+    /// objective and its members may be inherited: `featureMembership` includes what a type
+    /// inherits (KerML 8.3.3.1.10), so a case usage verifies what its definition verifies.
+    pub(crate) fn requirement_verification_members(
+        &self,
+        case: DeclarationId,
+    ) -> Vec<(DeclarationId, SymbolId)> {
         let Some(objective) = self.feature_members(case).into_iter().find(|member| {
             self.storage
                 .declaration(*member)
                 .is_some_and(|member| member.kind == DeclarationKind::ObjectiveRequirement)
         }) else {
-            return Box::new([]);
+            return Vec::new();
         };
-        let mut values = Vec::new();
-        for member in self.feature_members(objective) {
-            if self.storage.declaration(member).map(|member| member.kind)
-                != Some(DeclarationKind::VerifyRequirement)
-            {
-                continue;
-            }
-            let targets =
-                self.relationships_of_kinds(member, &[ReferenceKind::VerifyRequirementTarget]);
-            match targets.first().map(|relationship| &relationship.target) {
-                None => values.extend(self.symbol_id(member)),
-                Some(RelationshipTarget::Resolved(target)) => values.push(*target),
-                Some(_) => {}
-            }
-        }
-        values.dedup();
-        values.into_boxed_slice()
+        self.feature_members(objective)
+            .into_iter()
+            .filter(|member| {
+                self.storage
+                    .declaration(*member)
+                    .is_some_and(|member| member.kind == DeclarationKind::VerifyRequirement)
+            })
+            .filter_map(|member| {
+                let targets =
+                    self.relationships_of_kinds(member, &[ReferenceKind::VerifyRequirementTarget]);
+                let requirement = match targets.first().map(|relationship| &relationship.target) {
+                    None => self.symbol_id(member)?,
+                    Some(RelationshipTarget::Resolved(target)) => *target,
+                    Some(_) => return None,
+                };
+                Some((member, requirement))
+            })
+            .collect()
     }
 
     /// `ownedUseCase->selectByKind(IncludeUseCaseUsage).useCaseIncluded`: each `include` of the
@@ -4529,7 +4568,8 @@ impl<D> SemanticModel<D> {
 
     /// What one `expose` names before any filter: its settled target and, for a resolved
     /// target, the candidates it contributes (the target itself for a membership expose, the
-    /// target's visible members for `::*`, and everything below for `::**`).
+    /// target's members for `::*`, and everything below for `::**`); see
+    /// [`Self::collect_namespace_members`].
     ///
     /// This is the one expansion every consumer uses: `view_exposed_elements`, the per-expose
     /// groups of an `axesByExpose` matrix, and the published view specification.
@@ -4548,7 +4588,7 @@ impl<D> SemanticModel<D> {
             recursive: false,
             filtered: false,
             namespace: None,
-            candidates: std::collections::BTreeSet::new(),
+            candidates: NamespaceMembers::default(),
         };
         let [reference_id] = references.as_slice() else {
             return members;
@@ -4570,23 +4610,17 @@ impl<D> SemanticModel<D> {
                 ExposureTarget::Unsupported
             }
             Some(ResolutionStatus::Resolved(target)) => {
-                if reference.flags.wildcard {
+                if !reference.flags.wildcard {
+                    members.candidates.members.insert(target);
+                }
+                if reference.flags.wildcard || reference.flags.recursive {
                     members.namespace = Some(target);
-                    self.collect_exposed_namespace_members(
+                    self.collect_namespace_members(
                         target,
                         reference.flags.recursive,
+                        NamespaceAccess::Expose,
                         &mut members.candidates,
                     );
-                } else {
-                    members.candidates.insert(target);
-                    if reference.flags.recursive {
-                        members.namespace = Some(target);
-                        self.collect_exposed_namespace_members(
-                            target,
-                            true,
-                            &mut members.candidates,
-                        );
-                    }
                 }
                 ExposureTarget::Resolved(target)
             }
@@ -4632,6 +4666,7 @@ impl<D> SemanticModel<D> {
         let mut candidates = std::collections::BTreeSet::new();
         let mut namespaces = std::collections::BTreeSet::new();
         let mut obstacles = std::collections::BTreeSet::new();
+        let mut named = NamespaceMembers::default();
         for exposure in self.view_exposures(view) {
             let Some(exposure_symbol) = self.symbol_id(exposure) else {
                 return self.query_outcome(QueryAnswer::Unsupported);
@@ -4657,7 +4692,7 @@ impl<D> SemanticModel<D> {
                 }
             }
             namespaces.extend(members.namespace.and_then(|target| self.symbol_id(target)));
-            for candidate in members.candidates {
+            for candidate in members.candidates.all() {
                 if !members.filtered {
                     candidates.insert(candidate);
                     continue;
@@ -4678,6 +4713,7 @@ impl<D> SemanticModel<D> {
                     }
                 }
             }
+            named.merge(members.candidates);
         }
 
         let mut elements = Vec::new();
@@ -4713,8 +4749,25 @@ impl<D> SemanticModel<D> {
                 }
             }
         }
+        let exposed = elements.iter().copied().collect::<BTreeSet<_>>();
+        let is_exposed = |declaration: &DeclarationId| {
+            self.symbol_id(*declaration)
+                .filter(|symbol| exposed.contains(symbol))
+        };
+        let inherited_within = named
+            .inherited
+            .iter()
+            .filter(|(member, through)| {
+                !named.members.contains(member)
+                    && through
+                        .iter()
+                        .any(|namespace| is_exposed(namespace).is_some())
+            })
+            .filter_map(|(member, _)| is_exposed(member))
+            .collect::<BTreeSet<_>>();
         self.resolved_outcome(ViewExposedElements {
             view: symbol,
+            inherited_within: inherited_within.into_iter().collect(),
             elements: elements.into_boxed_slice(),
             namespaces: namespaces
                 .into_iter()
@@ -4740,6 +4793,7 @@ impl<D> SemanticModel<D> {
                 let members = self.exposure_members(exposure);
                 members
                     .candidates
+                    .all()
                     .into_iter()
                     .filter(|candidate| {
                         !members.filtered
@@ -4754,18 +4808,27 @@ impl<D> SemanticModel<D> {
             .collect()
     }
 
-    /// The visible members of a Namespace: its public owned members (an unauthored visibility is
-    /// public), plus its public imports. Every Type is a Namespace, so this covers
-    /// `vehicle::*` on a part usage as well as `Catalog::*` on a package. A recursive expose
-    /// descends into each such member. Inherited memberships are not expanded: through the
-    /// library specialization chain they would expose every standard feature of `Part`.
-    pub(crate) fn collect_exposed_namespace_members(
+    /// The members of a Namespace that `target::*` names, or, with `recursive`, `target::**`:
+    /// KerML 8.3.2.4.5 `Namespace::visibleMemberships`. Every Type is a Namespace, so this covers
+    /// `vehicle::*` on a part usage as well as `Catalog::*` on a package.
+    ///
+    /// A [`NamespaceAccess::Import`] takes the public owned members (an unauthored visibility is
+    /// public). A [`NamespaceAccess::Expose`] takes them all, since an `expose` ignores visibility
+    /// (SysML 8.3.26.2, `isImportAll = true`), and those a Type inherits (KerML 8.3.3.1.10
+    /// `Type::visibleMemberships`). A recursion descends into the owned members only, never into
+    /// an inherited one, as `visibleMemberships` does.
+    ///
+    /// Two kinds of member the specification admits are left out of an expose, because no view of
+    /// a design means them: what a private import brings into the namespace (`private import
+    /// ISQ::*`), and what a Type inherits from the standard library (every feature of `Part`).
+    pub(crate) fn collect_namespace_members(
         &self,
         target: DeclarationId,
         recursive: bool,
-        into: &mut std::collections::BTreeSet<DeclarationId>,
+        access: NamespaceAccess,
+        into: &mut NamespaceMembers,
     ) {
-        let exposable = |member: DeclarationId| self.memberships.is_public(member);
+        let mut inherited = self.inherited_feature_queries_outside_standard_library();
         let mut pending = vec![target];
         let mut visited = std::collections::BTreeSet::new();
         while let Some(namespace) = pending.pop() {
@@ -4783,27 +4846,82 @@ impl<D> SemanticModel<D> {
                 .iter()
                 .any(|filter| filter.form == FilterForm::PackageImport);
             for (_, imported) in self.exported_imports.entries_for_owner(Some(namespace)) {
-                into.extend(imported.iter().copied().filter(|member| {
-                    !package_filtered
-                        || !matches!(
-                            self.bracket_filter_truth(
-                                namespace,
-                                FilterForm::PackageImport,
-                                *member
-                            ),
-                            PredicateTruth::False
-                        )
-                }));
+                into.members
+                    .extend(imported.iter().copied().filter(|member| {
+                        !package_filtered
+                            || !matches!(
+                                self.bracket_filter_truth(
+                                    namespace,
+                                    FilterForm::PackageImport,
+                                    *member
+                                ),
+                                PredicateTruth::False
+                            )
+                    }));
             }
             for (_, named) in self.direct_names.entries_for_owner(Some(namespace)) {
-                for member in named.iter().copied().filter(|member| exposable(*member)) {
-                    into.insert(member);
+                for member in named.iter().copied().filter(|member| {
+                    access == NamespaceAccess::Expose || self.memberships.is_public(*member)
+                }) {
+                    into.members.insert(member);
                     if recursive {
                         pending.push(member);
                     }
                 }
             }
+            if access == NamespaceAccess::Expose {
+                for member in self.inherited_named_members(namespace, &mut inherited) {
+                    into.inherited.entry(member).or_default().insert(namespace);
+                }
+            }
         }
+    }
+
+    /// The named members `namespace` inherits from Types outside the standard library: its
+    /// inherited features, less the redefined ones, and the other members its general Types own
+    /// that are not private (`Type::nonPrivateMemberships`, KerML 8.3.3.1.10).
+    fn inherited_named_members(
+        &self,
+        namespace: DeclarationId,
+        inherited: &mut InheritedFeatureQueries<'_, D>,
+    ) -> std::collections::BTreeSet<DeclarationId> {
+        if self
+            .types
+            .ordered_generals(namespace)
+            .iter()
+            .all(|general| self.is_standard_library(*general))
+        {
+            return std::collections::BTreeSet::new();
+        }
+        let features = inherited
+            .members(namespace)
+            .into_iter()
+            .collect::<std::collections::BTreeSet<_>>();
+        self.resolution
+            .inherited_names
+            .entries_for_owner(Some(namespace))
+            .flat_map(|(_, members)| members.iter().copied())
+            .filter(|member| {
+                self.memberships
+                    .get(*member)
+                    .is_some_and(|membership| match membership.kind {
+                        MembershipKind::Feature => features.contains(member),
+                        _ => {
+                            membership.visibility
+                                != crate::resolve::names::EffectiveVisibility::Private
+                                && !self.is_standard_library(*member)
+                        }
+                    })
+            })
+            .collect()
+    }
+
+    /// Whether `declaration` is in a document of the standard library.
+    pub(crate) fn is_standard_library(&self, declaration: DeclarationId) -> bool {
+        self.storage
+            .declaration(declaration)
+            .and_then(|declaration| self.storage.document(declaration.document))
+            .is_some_and(|document| document.role == SourceRole::StandardLibrary)
     }
 
     /// Projects `deriveNamespaceImportImportedElement` for every direct authored NamespaceImport
@@ -6835,7 +6953,41 @@ pub(crate) struct ExposureMembers {
     pub(crate) filtered: bool,
     /// The namespace whose members a `::*` or `::**` expose contributes.
     pub(crate) namespace: Option<DeclarationId>,
-    pub(crate) candidates: std::collections::BTreeSet<DeclarationId>,
+    pub(crate) candidates: NamespaceMembers,
+}
+
+/// Which members of a namespace `X::*` names; see `SemanticModel::collect_namespace_members`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum NamespaceAccess {
+    Import,
+    Expose,
+}
+
+/// The members `X::*` or `X::**` names.
+#[derive(Debug, Default)]
+pub(crate) struct NamespaceMembers {
+    /// The members a namespace owns or publicly imports, and an element named by itself.
+    pub(crate) members: std::collections::BTreeSet<DeclarationId>,
+    /// The members a namespace inherits, each with the namespaces that inherit it.
+    pub(crate) inherited:
+        std::collections::BTreeMap<DeclarationId, std::collections::BTreeSet<DeclarationId>>,
+}
+
+impl NamespaceMembers {
+    pub(crate) fn all(&self) -> std::collections::BTreeSet<DeclarationId> {
+        self.members
+            .iter()
+            .chain(self.inherited.keys())
+            .copied()
+            .collect()
+    }
+
+    fn merge(&mut self, other: Self) {
+        self.members.extend(other.members);
+        for (member, through) in other.inherited {
+            self.inherited.entry(member).or_default().extend(through);
+        }
+    }
 }
 
 /// The settled target of one `expose`.

@@ -1604,7 +1604,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "requirements",
    "shortName": null,
@@ -1655,7 +1655,8 @@
         38
        ]
       }
-     }
+     },
+     "path": "WebShopRequirements::CheckoutLatencyReq"
     },
     "wildcard": false,
     "recursive": false,
@@ -1680,7 +1681,8 @@
         43
        ]
       }
-     }
+     },
+     "path": "WebShopRequirements::CheckoutAvailabilityReq"
     },
     "wildcard": false,
     "recursive": false,
@@ -1705,7 +1707,8 @@
         41
        ]
       }
-     }
+     },
+     "path": "WebShopRequirements::PaymentReliabilityReq"
     },
     "wildcard": false,
     "recursive": false,
@@ -1730,7 +1733,8 @@
         38
        ]
       }
-     }
+     },
+     "path": "WebShopRequirements::EventDurabilityReq"
     },
     "wildcard": false,
     "recursive": false,
@@ -1755,7 +1759,8 @@
         39
        ]
       }
-     }
+     },
+     "path": "WebShopRequirements::SecurityBoundaryReq"
     },
     "wildcard": false,
     "recursive": false,

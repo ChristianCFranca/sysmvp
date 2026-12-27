@@ -1,6 +1,6 @@
 # META
 ~~~ini
-description=ViewUsage exposedElement expands namespace exposes and applies view filters
+description=ViewUsage exposedElement expands namespace exposes and applies view filters; an Expose ignores visibility (SysML 2.0 8.3.26.2 `isImportAll = true`) so a private member is exposed
 source_expectation=accepted
 rule_family=derive
 expectation=semantics
@@ -108,7 +108,7 @@ package ExposureExample {
     (rule_id "sysml-2.0:8.3.26.11:deriveViewUsageExposedElement")
     (source "ExposureExample::usageMembers")
     (target "ExposureExample::vehicle::secret")
-    (outcome absent))
+    (outcome resolved))
   (view-exposed-element
     (rule_id "sysml-2.0:8.3.26.11:deriveViewUsageExposedElement")
     (source "ExposureExample::usageMembers")

@@ -2,4 +2,16 @@
 import type { ElementLabel } from "./ElementLabel";
 import type { FilterTarget } from "./FilterTarget";
 
-export type FilterOperand = { "kind": "boolean", value: boolean, } | { "kind": "integer", value: number, } | { "kind": "real", value: number, } | { "kind": "string", value: string, } | { "kind": "element", element: ElementLabel, } | { "kind": "metadata-feature", metadata: ElementLabel, feature: ElementLabel, } | { "kind": "unsettled", target: FilterTarget, };
+export type FilterOperand = { "kind": "boolean", value: boolean, } | { "kind": "integer", value: number, } | { "kind": "real", value: number, } | { "kind": "string", value: string, } | { "kind": "element", element: ElementLabel,
+/**
+ * The name of the element in SysML text, valid where the condition is written.
+ */
+spelling: string, } | { "kind": "metadata-feature", metadata: ElementLabel, feature: ElementLabel,
+/**
+ * The name of the metadata in SysML text, valid where the condition is written.
+ */
+metadataSpelling: string,
+/**
+ * The name of the feature in SysML text, as a feature chain step.
+ */
+featureSpelling: string, } | { "kind": "unsettled", target: FilterTarget, };

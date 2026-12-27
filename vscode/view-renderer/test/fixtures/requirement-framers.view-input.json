@@ -1276,7 +1276,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "framers",
    "shortName": null,
@@ -1327,7 +1327,8 @@
         20
        ]
       }
-     }
+     },
+     "path": "Overview"
     },
     "wildcard": true,
     "recursive": false,

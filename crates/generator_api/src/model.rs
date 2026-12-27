@@ -2133,7 +2133,20 @@ impl GeneratorModelView {
                     };
                     (group(0), group(1))
                 });
-                grid_metadata(&roots, &elements, &edges, Some(*selection), axes)
+                let inherited = projection
+                    .exposed_roots
+                    .iter()
+                    .zip(roots.iter())
+                    .filter(|(symbol, _)| projection.grid_inherited.contains(symbol))
+                    .map(|(_, occurrence)| occurrence.clone())
+                    .collect::<Vec<_>>();
+                grid_metadata(
+                    &roots,
+                    &elements,
+                    &edges,
+                    Some((*selection, &inherited)),
+                    axes,
+                )
             } else if view.kind == DiagramViewKind::GridView
                 && rendering.is_none()
                 && projection.exposure_groups.len() == 2
@@ -2153,6 +2166,17 @@ impl GeneratorModelView {
                 let columns = occurrences(&|symbol| projection.exposure_groups[1].contains(symbol));
                 let nested = occurrences(&|symbol| projection.grid_nested.contains(symbol));
                 grid_trace_matrix(&roots, &elements, &edges, &rows, &columns, &nested)
+            } else if view.kind == DiagramViewKind::GridView
+                && matches!(
+                    rendering,
+                    Some(spec42_generator_protocol::DiagramRendering::Supported {
+                        kind: spec42_generator_protocol::DiagramRenderingKind::ElementTable,
+                        ..
+                    })
+                )
+            {
+                // `render asElementTable` asks for the table, whatever relates its elements.
+                grid_table(&roots, &elements, &edges)
             } else {
                 diagram_metadata(
                     view.kind,
@@ -3283,21 +3307,7 @@ fn grid_trace_matrix(
     nested: &[DiagramOccurrenceIdentity],
 ) -> DiagramViewMetadata {
     use spec42_generator_protocol::{DiagramGridCell, DiagramGridLayout, Metaclass as M};
-    let declared = |occurrence: &DiagramOccurrenceIdentity| {
-        elements
-            .iter()
-            .find(|element| &element.occurrence == occurrence)
-            .map(|element| {
-                let range = &element.source.range;
-                (
-                    element.source.uri.clone(),
-                    range.start_line,
-                    range.start_character,
-                )
-            })
-    };
-    let mut ordered = roots.to_vec();
-    ordered.sort_by_cached_key(|root| declared(root));
+    let ordered = in_declaration_order(roots, elements);
     let relationships = edges
         .iter()
         .enumerate()
@@ -3402,17 +3412,68 @@ fn grid_trace_matrix(
     }
 }
 
+/// `roots` in the order the model text declares them.
+fn in_declaration_order(
+    roots: &[DiagramOccurrenceIdentity],
+    elements: &[DiagramElement],
+) -> Vec<DiagramOccurrenceIdentity> {
+    let mut roots = roots.to_vec();
+    roots.sort_by_cached_key(|root| {
+        elements
+            .iter()
+            .find(|element| &element.occurrence == root)
+            .map(|element| {
+                let range = &element.source.range;
+                (
+                    element.source.uri.clone(),
+                    range.start_line,
+                    range.start_character,
+                )
+            })
+    });
+    roots
+}
+
+/// A Grid View as a table with one row for each of `roots`, in declaration order.
+fn grid_table(
+    roots: &[DiagramOccurrenceIdentity],
+    elements: &[DiagramElement],
+    edges: &[DiagramEdge],
+) -> DiagramViewMetadata {
+    // The elements that declare a relationship are drawn as cells, never as rows.
+    let origins = edges
+        .iter()
+        .filter(|edge| matches!(edge.kind, DiagramEdgeKind::Relationship(_)))
+        .map(|edge| &edge.origin_occurrence)
+        .collect::<Vec<_>>();
+    DiagramViewMetadata::Grid {
+        layout: spec42_generator_protocol::DiagramGridLayout::ElementTable,
+        rows: in_declaration_order(roots, elements)
+            .into_iter()
+            .filter(|root| !origins.contains(&root))
+            .collect(),
+        columns: Vec::new(),
+        cells: Vec::new(),
+    }
+}
+
 /// A Grid View as a relationship matrix (SysML v2 9.2.20.2.5): the exposed elements at the
 /// source ends of the relationships between exposed elements are its rows, those at the target
 /// ends its columns, and each relationship a cell. Without a selected relationship, an exposed
 /// element without such a relationship is in neither; with one, every exposed element that can
-/// take an end is on that axis, so an empty cell is a relationship that could be added. Where no relationship joins two exposed elements, the grid is a
-/// table with one row for each exposed element. Rows and columns are in declaration order.
+/// take an end is on that axis, so an empty cell is a relationship that could be added. The
+/// elements beside the selection are those only another exposed element's inheritance exposes:
+/// they are on an axis for the relationships they have, not for one that could be added. Where
+/// no relationship joins two exposed elements, the grid is a table with one row for each exposed
+/// element. Rows and columns are in declaration order.
 fn grid_metadata(
     roots: &[DiagramOccurrenceIdentity],
     elements: &[DiagramElement],
     edges: &[DiagramEdge],
-    selection: Option<spec42_generator_protocol::DiagramMatrixSelection>,
+    selection: Option<(
+        spec42_generator_protocol::DiagramMatrixSelection,
+        &[DiagramOccurrenceIdentity],
+    )>,
     axes: Option<(
         Vec<DiagramOccurrenceIdentity>,
         Vec<DiagramOccurrenceIdentity>,
@@ -3422,22 +3483,11 @@ fn grid_metadata(
         DiagramGridCell, DiagramGridLayout, DiagramMatrixRelationship, DiagramMatrixRows,
         RelationshipKind,
     };
-    let declared = |occurrence: &DiagramOccurrenceIdentity| {
-        elements
-            .iter()
-            .find(|element| &element.occurrence == occurrence)
-            .map(|element| {
-                let range = &element.source.range;
-                (
-                    element.source.uri.clone(),
-                    range.start_line,
-                    range.start_character,
-                )
-            })
+    let (selection, inherited) = match selection {
+        Some((selection, inherited)) => (Some(selection), inherited),
+        None => (None, &[][..]),
     };
-    let mut roots = roots.to_vec();
-    roots.sort_by_cached_key(|root| declared(root));
-    let roots = roots.as_slice();
+    let roots = &in_declaration_order(roots, elements)[..];
     let relationships = edges
         .iter()
         .enumerate()
@@ -3465,22 +3515,7 @@ fn grid_metadata(
         .filter(|(_, edge)| roots.contains(&edge.target_occurrence))
         .collect::<Vec<_>>();
     if relationships.is_empty() && selection.is_none() {
-        // The elements that declare a relationship are drawn as cells, never as rows.
-        let origins = edges
-            .iter()
-            .filter(|edge| matches!(edge.kind, DiagramEdgeKind::Relationship(_)))
-            .map(|edge| &edge.origin_occurrence)
-            .collect::<Vec<_>>();
-        return DiagramViewMetadata::Grid {
-            layout: DiagramGridLayout::ElementTable,
-            rows: roots
-                .iter()
-                .filter(|root| !origins.contains(root))
-                .cloned()
-                .collect(),
-            columns: Vec::new(),
-            cells: Vec::new(),
-        };
+        return grid_table(roots, elements, edges);
     }
     type EdgeEnd = fn(&DiagramEdge) -> &DiagramOccurrenceIdentity;
     let metaclass = |root: &DiagramOccurrenceIdentity| {
@@ -3493,6 +3528,9 @@ fn grid_metadata(
     // element that can take that end, not only the ones that already do.
     let can_be = |root: &DiagramOccurrenceIdentity, source: bool| {
         use spec42_generator_protocol::Metaclass as M;
+        if inherited.contains(root) {
+            return false;
+        }
         let requirement = matches!(
             metaclass(root),
             Some(&M::RequirementUsage | &M::RequirementDefinition)
