@@ -129,19 +129,25 @@ describe("Multi-file VS Code Flows", () => {
 
   it("registers type hierarchy and follows the referenced type across files", async () => {
     const useDoc = await vscode.workspace.openTextDocument(getFixturePath("use.sysml"));
-    const items = await waitFor(
-      "type hierarchy provider",
-      () => vscode.commands.executeCommand<vscode.TypeHierarchyItem[]>(
-        "vscode.prepareTypeHierarchy", useDoc.uri, findPosition(useDoc, "Spec42SmokeWidget")
-      ),
-      value => Array.isArray(value) && value.length > 0,
+    // The server refuses an item of an earlier analysis with ContentModified, which VS Code turns
+    // into no result. The folder the rename test deletes can start an analysis between the two
+    // requests, so a retry asks for a fresh item too.
+    let item: vscode.TypeHierarchyItem | undefined;
+    await waitFor(
+      "subtypes of Spec42SmokeWidget",
+      async () => {
+        const items = await vscode.commands.executeCommand<vscode.TypeHierarchyItem[]>(
+          "vscode.prepareTypeHierarchy", useDoc.uri, findPosition(useDoc, "Spec42SmokeWidget")
+        );
+        item = items?.[0];
+        return item && vscode.commands.executeCommand<vscode.TypeHierarchyItem[]>(
+          "vscode.provideSubtypes", item
+        );
+      },
+      subtypes => Boolean(subtypes?.some(subtype => subtype.name === "widget")),
     );
-    assert.strictEqual(items[0].name, "Spec42SmokeWidget");
-    assert.ok(items[0].uri.fsPath.endsWith("def.sysml"));
-    const subtypes = await vscode.commands.executeCommand<vscode.TypeHierarchyItem[]>(
-      "vscode.provideSubtypes", items[0]
-    );
-    assert.ok(subtypes?.some(item => item.name === "widget"));
+    assert.strictEqual(item?.name, "Spec42SmokeWidget");
+    assert.ok(item?.uri.fsPath.endsWith("def.sysml"));
   });
 
   it("accepts an import completion and undoes the reference and import together", async function () {
