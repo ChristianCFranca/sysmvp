@@ -1538,7 +1538,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "requirementsToDesign",
    "shortName": null,
@@ -1589,7 +1589,8 @@
         30
        ]
       }
-     }
+     },
+     "path": "SystemRequirements"
     },
     "wildcard": false,
     "recursive": true,
@@ -1614,7 +1615,8 @@
         18
        ]
       }
-     }
+     },
+     "path": "Design"
     },
     "wildcard": false,
     "recursive": true,

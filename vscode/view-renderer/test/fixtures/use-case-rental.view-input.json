@@ -1391,7 +1391,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "rental",
    "shortName": null,
@@ -1442,7 +1442,8 @@
         25
        ]
       }
-     }
+     },
+     "path": "RentBike"
     },
     "wildcard": false,
     "recursive": false,
@@ -1467,7 +1468,8 @@
         26
        ]
       }
-     }
+     },
+     "path": "PayRental"
     },
     "wildcard": false,
     "recursive": false,
@@ -1492,7 +1494,8 @@
         17
        ]
       }
-     }
+     },
+     "path": "rent"
     },
     "wildcard": false,
     "recursive": false,
@@ -1517,7 +1520,8 @@
         20
        ]
       }
-     }
+     },
+     "path": "release"
     },
     "wildcard": false,
     "recursive": false,

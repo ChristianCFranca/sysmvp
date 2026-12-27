@@ -4879,7 +4879,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "connections",
    "shortName": null,
@@ -4930,7 +4930,8 @@
         22
        ]
       }
-     }
+     },
+     "path": "WebShopExample::webshopSystem"
     },
     "wildcard": false,
     "recursive": false,

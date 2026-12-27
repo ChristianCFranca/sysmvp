@@ -2178,7 +2178,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "overview",
    "shortName": null,
@@ -2229,7 +2229,8 @@
         25
        ]
       }
-     }
+     },
+     "path": "Specification"
     },
     "wildcard": true,
     "recursive": false,
@@ -2254,7 +2255,8 @@
         19
        ]
       }
-     }
+     },
+     "path": "Context"
     },
     "wildcard": true,
     "recursive": false,

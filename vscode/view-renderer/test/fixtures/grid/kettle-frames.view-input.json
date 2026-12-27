@@ -647,7 +647,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "needsToConcerns",
    "shortName": null,
@@ -698,7 +698,8 @@
         17
        ]
       }
-     }
+     },
+     "path": "Needs"
     },
     "wildcard": true,
     "recursive": false,
@@ -723,7 +724,8 @@
         20
        ]
       }
-     }
+     },
+     "path": "Concerns"
     },
     "wildcard": true,
     "recursive": false,
@@ -764,7 +766,8 @@
            32
           ]
          }
-        }
+        },
+        "spelling": "ConcernDefinition"
        }
       }
      }

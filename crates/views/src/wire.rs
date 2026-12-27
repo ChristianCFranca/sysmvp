@@ -58,6 +58,8 @@ pub enum RenderingSpec {
     None,
     Resolved {
         rendering: ElementLabel,
+        /// The path of the rendering in SysML text, valid where the view is declared.
+        path: String,
     },
     Unresolved,
     Ambiguous,
@@ -89,8 +91,14 @@ pub struct ExposureSpec {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[serde(tag = "status", rename_all = "kebab-case")]
 pub enum ExposureTarget {
-    Resolved { element: ElementLabel },
-    Ambiguous { candidates: Vec<ElementLabel> },
+    Resolved {
+        element: ElementLabel,
+        /// The path of the element in SysML text, valid where the expose is written.
+        path: String,
+    },
+    Ambiguous {
+        candidates: Vec<ElementLabel>,
+    },
     Unresolved,
     Unsupported,
 }
@@ -165,8 +173,14 @@ pub enum ComparisonOperator {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[serde(tag = "status", rename_all = "kebab-case")]
 pub enum FilterTarget {
-    Resolved { element: ElementLabel },
-    Ambiguous { candidates: Vec<ElementLabel> },
+    Resolved {
+        element: ElementLabel,
+        /// The name of the element in SysML text, valid where the condition is written.
+        spelling: String,
+    },
+    Ambiguous {
+        candidates: Vec<ElementLabel>,
+    },
     Unresolved,
     Unsupported,
 }
@@ -191,11 +205,19 @@ pub enum FilterOperand {
     /// A name that stands for the element it names (`StatusKind::tbc`).
     Element {
         element: ElementLabel,
+        /// The name of the element in SysML text, valid where the condition is written.
+        spelling: String,
     },
-    /// A feature of a metadata definition, read on each candidate's annotation of it.
+    /// A feature of a metadata definition, read on each candidate's annotation of it, or of a
+    /// metaclass, read on the candidate itself.
+    #[serde(rename_all = "camelCase")]
     MetadataFeature {
         metadata: ElementLabel,
         feature: ElementLabel,
+        /// The name of the metadata in SysML text, valid where the condition is written.
+        metadata_spelling: String,
+        /// The name of the feature in SysML text, as a feature chain step.
+        feature_spelling: String,
     },
     /// A name that did not settle to one element, or an operand shape the model does not read.
     Unsettled {

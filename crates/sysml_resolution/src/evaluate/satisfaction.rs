@@ -1230,11 +1230,7 @@ impl<'a, D> Evaluator<'a, D> {
     }
 
     fn is_standard_library(&self, declaration: DeclarationId) -> bool {
-        self.model
-            .storage
-            .declaration(declaration)
-            .and_then(|declaration| self.model.storage.document(declaration.document))
-            .is_some_and(|document| document.role == SourceRole::StandardLibrary)
+        self.model.is_standard_library(declaration)
     }
 
     /// The first authored reference of one kind that a declaration is the source of.

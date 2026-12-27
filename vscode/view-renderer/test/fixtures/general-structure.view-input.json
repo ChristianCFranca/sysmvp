@@ -3000,7 +3000,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "structure",
    "shortName": null,
@@ -3051,7 +3051,8 @@
         20
        ]
       }
-     }
+     },
+     "path": "Vehicles"
     },
     "wildcard": true,
     "recursive": false,

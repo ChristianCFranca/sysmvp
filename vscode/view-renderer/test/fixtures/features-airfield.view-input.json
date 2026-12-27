@@ -3350,7 +3350,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "airfield",
    "shortName": null,
@@ -3401,7 +3401,8 @@
         24
        ]
       }
-     }
+     },
+     "path": "SurfaceKind"
     },
     "wildcard": false,
     "recursive": false,
@@ -3426,7 +3427,8 @@
         22
        ]
       }
-     }
+     },
+     "path": "PowerPort"
     },
     "wildcard": false,
     "recursive": false,
@@ -3451,7 +3453,8 @@
         19
        ]
       }
-     }
+     },
+     "path": "Runway"
     },
     "wildcard": false,
     "recursive": false,
@@ -3476,7 +3479,8 @@
         23
        ]
       }
-     }
+     },
+     "path": "GrassStrip"
     },
     "wildcard": false,
     "recursive": false,

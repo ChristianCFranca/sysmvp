@@ -5132,7 +5132,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "fleet",
    "shortName": null,
@@ -5183,7 +5183,8 @@
         15
        ]
       }
-     }
+     },
+     "path": "General"
     },
     "wildcard": false,
     "recursive": true,

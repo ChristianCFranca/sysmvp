@@ -633,6 +633,9 @@ pub struct DiagramViewProjection {
     /// a package (a requirement's subject, a part's own parts). A matrix lists them on an axis
     /// only where they take part in a relationship. Empty for other view kinds.
     pub grid_nested: BTreeSet<SymbolId>,
+    /// Fork: on a Grid View, those of `grid_nested` that are exposed only because another exposed
+    /// element inherits them. A matrix never lists one for a relationship it could take.
+    pub grid_inherited: BTreeSet<SymbolId>,
     pub elements: Box<[DiagramElement]>,
     pub relationships: Box<[DiagramRelationship]>,
     pub edges: Box<[DiagramEdge]>,
@@ -1031,6 +1034,7 @@ impl PublishedResolution {
         self.project_view(
             DiagramProjectedView::Default(view),
             &exposed,
+            &[],
             BTreeSet::new(),
             &|_| false,
         )
@@ -1137,18 +1141,21 @@ impl PublishedResolution {
         self.project_view(
             DiagramProjectedView::Authored(view_entry),
             &exposed.elements,
+            &exposed.inherited_within,
             reasons,
             expanded,
         )
     }
 
-    /// The projection of `view` with `exposed` as its exposed elements. Authored and default views
+    /// The projection of `view` with `exposed` as its exposed elements, `inherited_within` of
+    /// them only as members another one inherits. Authored and default views
     /// share it, so a default view draws exactly what an authored view with the same exposure
     /// draws. `reasons` carries the incompleteness the exposure already found.
     fn project_view(
         &self,
         view_entry: DiagramProjectedView,
         exposed: &[SymbolId],
+        inherited_within: &[SymbolId],
         mut reasons: BTreeSet<DiagramIncompleteReason>,
         expanded: &dyn Fn(&str) -> bool,
     ) -> QueryOutcome<DiagramViewProjection> {
@@ -1213,6 +1220,9 @@ impl PublishedResolution {
                 if grid {
                     return true;
                 }
+                if inherited_within.contains(element) {
+                    return false;
+                }
                 let mut owner = all.get(element).and_then(|entry| entry.owner);
                 while let Some(current) = owner {
                     if exposed_set.contains(&current) {
@@ -1231,6 +1241,9 @@ impl PublishedResolution {
                 .iter()
                 .copied()
                 .filter(|element| {
+                    if inherited_within.contains(element) {
+                        return true;
+                    }
                     let mut owner = all.get(element).and_then(|entry| entry.owner);
                     while let Some(current) = owner {
                         let entry = all.get(&current);
@@ -1247,6 +1260,11 @@ impl PublishedResolution {
         } else {
             BTreeSet::new()
         };
+        let grid_inherited = grid_nested
+            .iter()
+            .copied()
+            .filter(|element| inherited_within.contains(element))
+            .collect::<BTreeSet<_>>();
         let mut interconnection_presentation =
             view_entry.kind() == DiagramViewKind::Interconnection;
         if view_entry.kind() == DiagramViewKind::General {
@@ -2737,6 +2755,7 @@ impl PublishedResolution {
             .query_outcome(QueryAnswer::Resolved(DiagramViewProjection {
                 exposure_groups,
                 grid_nested,
+                grid_inherited,
                 view: view_entry,
                 rendering,
                 element_table,
@@ -2770,6 +2789,18 @@ impl PublishedResolution {
         let grid = view.kind() == DiagramViewKind::Grid;
         let derivations = resolved_values(self.derivation_relationships());
         let connections = self.diagram_traced_connections(view, &derivations, occurrences, reasons);
+        // The matrix asks what a case verifies, and `verifiedRequirement` counts the `verify` of an
+        // inherited objective (SysML 8.3.24.3, 8.3.24.4). A General View draws the member where it
+        // is declared.
+        let inherited_verifications = if grid {
+            let cases = occurrences
+                .values()
+                .map(|(identity, _)| *identity)
+                .collect::<BTreeSet<_>>();
+            self.model.inherited_verifications_among(&cases)
+        } else {
+            Vec::new()
+        };
         let frames = if grid || view.kind() == DiagramViewKind::General {
             let shown = occurrences
                 .values()
@@ -2945,6 +2976,16 @@ impl PublishedResolution {
                     fact.location,
                 );
             }
+        }
+        for verification in &inherited_verifications {
+            add_edge(
+                verification.identity,
+                std::slice::from_ref(&verification.verification_case),
+                std::slice::from_ref(&verification.requirement),
+                DiagramEdgeKind::Traceability(DiagramTraceabilityKind::Verify),
+                RelationshipProvenance::Implied,
+                verification.location,
+            );
         }
         for frame in &frames {
             add_edge(

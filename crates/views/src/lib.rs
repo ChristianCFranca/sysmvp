@@ -31,7 +31,7 @@ use wire::{
 
 /// Version of the [`wire::ViewSpecificationDocument`] contract. Bump it with any change a
 /// consumer of the generated bindings must act on.
-pub const SCHEMA_VERSION: u32 = 1;
+pub const SCHEMA_VERSION: u32 = 2;
 
 /// The language-server request that answers [`wire::ViewSpecificationParams`] with a
 /// [`wire::ViewSpecificationResult`].
@@ -95,6 +95,7 @@ pub fn view_specification(
         QueryAnswer::Resolved(None) => RenderingSpec::None,
         QueryAnswer::Resolved(Some(rendering)) => RenderingSpec::Resolved {
             rendering: labels.of(rendering.referenced_rendering),
+            path: labels.path(view, rendering.referenced_rendering),
         },
         QueryAnswer::Unresolved => RenderingSpec::Unresolved,
         QueryAnswer::Ambiguous(_) => RenderingSpec::Ambiguous,
@@ -118,6 +119,7 @@ pub fn view_specification(
                 target: match &exposure.target {
                     ViewExposureTarget::Resolved(target) => ExposureTarget::Resolved {
                         element: labels.of(*target),
+                        path: labels.path(view, *target),
                     },
                     ViewExposureTarget::Ambiguous(candidates) => ExposureTarget::Ambiguous {
                         candidates: labels.all(candidates),
@@ -270,6 +272,37 @@ impl Labels<'_> {
         symbols.iter().map(|symbol| self.of(*symbol)).collect()
     }
 
+    /// The path to `target` in the text of `scope`: an expose or a render shows where its element
+    /// is.
+    fn path(&self, scope: SymbolId, target: SymbolId) -> String {
+        self.model
+            .inspection()
+            .path_in(scope, target)
+            .map(String::from)
+            .or_else(|| self.model.qualified_name(target).map(str::to_owned))
+            .unwrap_or_default()
+    }
+
+    /// The name an author writes for `target` in the text of `scope`: a condition names its
+    /// metadata as the imports allow. A name that does not reach it from there (a private member)
+    /// is spelled in full.
+    fn spelling(&self, scope: SymbolId, target: SymbolId) -> String {
+        self.model
+            .inspection()
+            .spelling_in(scope, target)
+            .or_else(|| self.model.edits().import_path(target))
+            .or_else(|| self.model.qualified_name(target).map(str::to_owned))
+            .unwrap_or_default()
+    }
+
+    /// The escaped own name of `feature`, as it follows the dot of a feature chain.
+    fn step(&self, feature: SymbolId) -> String {
+        self.model
+            .edits()
+            .import_reference_spelling(feature)
+            .unwrap_or_default()
+    }
+
     fn filter(&self, condition: &ViewFilterCondition) -> FilterSpec {
         FilterSpec {
             owner: self.of(condition.owner),
@@ -278,15 +311,15 @@ impl Labels<'_> {
                 ViewFilterSource::Inherited => FilterOrigin::Inherited,
                 ViewFilterSource::Expose => FilterOrigin::Expose,
             },
-            predicate: self.predicate(&condition.predicate),
+            predicate: self.predicate(condition.owner, &condition.predicate),
         }
     }
 
-    fn predicate(&self, predicate: &ViewFilterPredicate) -> FilterPredicate {
+    fn predicate(&self, scope: SymbolId, predicate: &ViewFilterPredicate) -> FilterPredicate {
         match predicate {
             ViewFilterPredicate::Boolean(value) => FilterPredicate::Boolean { value: *value },
             ViewFilterPredicate::Metadata(target) => FilterPredicate::Metadata {
-                target: self.target(target),
+                target: self.target(scope, target),
             },
             ViewFilterPredicate::Compare(operator, left, right) => FilterPredicate::Compare {
                 operator: match operator {
@@ -297,31 +330,32 @@ impl Labels<'_> {
                     ViewFilterComparison::Gt => ComparisonOperator::Gt,
                     ViewFilterComparison::Ge => ComparisonOperator::Ge,
                 },
-                left: Box::new(self.operand(left)),
-                right: Box::new(self.operand(right)),
+                left: Box::new(self.operand(scope, left)),
+                right: Box::new(self.operand(scope, right)),
             },
             ViewFilterPredicate::Truthy(operand) => FilterPredicate::Truthy {
-                operand: Box::new(self.operand(operand)),
+                operand: Box::new(self.operand(scope, operand)),
             },
             ViewFilterPredicate::Not(operand) => FilterPredicate::Not {
-                operand: Box::new(self.predicate(operand)),
+                operand: Box::new(self.predicate(scope, operand)),
             },
             ViewFilterPredicate::And(left, right) => FilterPredicate::And {
-                left: Box::new(self.predicate(left)),
-                right: Box::new(self.predicate(right)),
+                left: Box::new(self.predicate(scope, left)),
+                right: Box::new(self.predicate(scope, right)),
             },
             ViewFilterPredicate::Or(left, right) => FilterPredicate::Or {
-                left: Box::new(self.predicate(left)),
-                right: Box::new(self.predicate(right)),
+                left: Box::new(self.predicate(scope, left)),
+                right: Box::new(self.predicate(scope, right)),
             },
             ViewFilterPredicate::Unsupported => FilterPredicate::Unsupported,
         }
     }
 
-    fn target(&self, target: &ViewFilterTarget) -> FilterTarget {
+    fn target(&self, scope: SymbolId, target: &ViewFilterTarget) -> FilterTarget {
         match target {
             ViewFilterTarget::Resolved(element) => FilterTarget::Resolved {
                 element: self.of(*element),
+                spelling: self.spelling(scope, *element),
             },
             ViewFilterTarget::Ambiguous(candidates) => FilterTarget::Ambiguous {
                 candidates: self.all(candidates),
@@ -331,7 +365,7 @@ impl Labels<'_> {
         }
     }
 
-    fn operand(&self, operand: &ViewFilterOperand) -> FilterOperand {
+    fn operand(&self, scope: SymbolId, operand: &ViewFilterOperand) -> FilterOperand {
         match operand {
             ViewFilterOperand::Boolean(value) => FilterOperand::Boolean { value: *value },
             ViewFilterOperand::Integer(value) => FilterOperand::Integer { value: *value },
@@ -341,15 +375,18 @@ impl Labels<'_> {
             },
             ViewFilterOperand::Element(element) => FilterOperand::Element {
                 element: self.of(*element),
+                spelling: self.spelling(scope, *element),
             },
             ViewFilterOperand::MetadataFeature { metadata, feature } => {
                 FilterOperand::MetadataFeature {
                     metadata: self.of(*metadata),
                     feature: self.of(*feature),
+                    metadata_spelling: self.spelling(scope, *metadata),
+                    feature_spelling: self.step(*feature),
                 }
             }
             ViewFilterOperand::Unsettled(target) => FilterOperand::Unsettled {
-                target: self.target(target),
+                target: self.target(scope, target),
             },
         }
     }

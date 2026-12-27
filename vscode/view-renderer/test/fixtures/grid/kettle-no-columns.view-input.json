@@ -598,7 +598,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "noColumns",
    "shortName": null,
@@ -649,7 +649,8 @@
         20
        ]
       }
-     }
+     },
+     "path": "Concerns"
     },
     "wildcard": true,
     "recursive": false,
@@ -674,7 +675,8 @@
         21
        ]
       }
-     }
+     },
+     "path": "Conflicts"
     },
     "wildcard": true,
     "recursive": false,

@@ -3908,7 +3908,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "washerCycle",
    "shortName": null,
@@ -3959,7 +3959,8 @@
         25
        ]
       }
-     }
+     },
+     "path": "WasherCycle"
     },
     "wildcard": false,
     "recursive": false,
