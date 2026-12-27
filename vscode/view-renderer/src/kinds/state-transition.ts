@@ -5,8 +5,9 @@
 //
 // What it draws, all from the product's state-transition scene and its nodes:
 // - States as nested boxes: `«state def» Name` or `«state» name` (`«exhibit state»` for an
-//   exhibited one), `«parallel»` under the name of a parallel state (8.2.3.18,
-//   state-name-compartment). Their entry, do and exit actions are lines of one untitled
+//   exhibited one), `«parallel»` under the name of a parallel state, definition or usage
+//   (8.2.3.18, state-def-name-compartment, state-name-compartment). Their documentation is a
+//   `doc` compartment (8.2.3.4); their entry, do and exit actions are lines of one untitled
 //   compartment (state-entry-action, state-do-action, state-exit-action); other features (an
 //   attribute a guard reads) stay in their named compartments.
 // - The initial pseudostate (start-node, a filled circle) where the machine's `entry; then s;`
@@ -19,10 +20,10 @@
 // The product names each vertex's node (`StateVertex.node`) and each transition's origin node
 // (`StateTransition.origin`); this module places by those indexes and never matches by name.
 import type { ProductNode, Projection } from "../input.ts";
-import { compartmentsOf, draftNode, isPrefixAnnotation, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels } from "../generic.ts";
+import { compartmentsOf, documentationLines, draftNode, isPrefixAnnotation, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels, valueText } from "../generic.ts";
 import type { PlacedNode } from "../geometry.ts";
 import type { BuildContext, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
-import { boxPainter, nodeGroup, type BoxStyle } from "../paint/shapes.ts";
+import { boxPainter, nodeGroup, wrappingBox, type BoxStyle } from "../paint/shapes.ts";
 import { attrs } from "../paint/svg.ts";
 import { run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneNode, type TextLine } from "../scene.ts";
 
@@ -68,13 +69,28 @@ export function vertexNodes(scene: StateScene): { byNode: Map<number, VertexMatc
   return { byNode, byVertex };
 }
 
-/** `entry lockDoor : LockDoor`; `undefined` for an empty `entry;`, which only starts the initial succession. */
+/**
+ * `entry lockDoor : LockDoor`, or for an accept, send or assignment action its own declaration:
+ * `entry assign count := 0`, `do action report : Report send r to base` (8.2.3.18
+ * `state-subaction-declaration`), or `entry action` when only its body is written. `undefined`
+ * for an empty `entry;`, which only starts the initial succession.
+ */
 function subactionLine(node: ProductNode): TextLine | undefined {
   const types = typeLabels(node);
-  if (!node.name && types.length === 0) return undefined;
   const line: TextLine = [run(`${node.stateSubaction} `, "keyword")];
-  line.push(run(node.name ?? keywordOf(node.metaclass), "member"));
-  if (types.length > 0) line.push(run(" : ", "memberType"), run(types.join(", "), "memberType"));
+  const isNamed = Boolean(node.name) || types.length > 0;
+  if (!isNamed && node.actionText === undefined) {
+    return node.metaclass === "PerformActionUsage" ? [...line, run("action", "keyword")] : undefined;
+  }
+  if (isNamed) {
+    // `ActionNodeUsageDeclaration = 'action' UsageDeclaration?` (8.2.2.17.2).
+    if (node.actionText !== undefined) line.push(run("action ", "keyword"));
+    line.push(run(node.name ?? keywordOf(node.metaclass), "member"));
+    if (types.length > 0) line.push(run(" : ", "memberType"), run(types.join(", "), "memberType"));
+  }
+  if (node.actionText !== undefined) {
+    line.push(run(`${isNamed ? " " : ""}${keywordOf(node.metaclass)} `, "keyword"), run(valueText(node.actionText), "member"));
+  }
   return line;
 }
 
@@ -145,15 +161,14 @@ export function stateTransitionContent(context: BuildContext): SceneContent {
 
   const box = (index: number): SceneNode => {
     const node = nodes[index];
-    const match = byNode.get(index);
     const draft = draftNode(node, index, prefixKeywords(context.projection, index));
     drawn.set(index, draft.id);
     const isState = STATE_METACLASSES.has(node.metaclass);
     if (isState) {
       const keyword = node.metaclass === "StateDefinition" ? "state def" : node.metaclass === "ExhibitStateUsage" ? "exhibit state" : "state";
       draft.header = [[run(`«${keyword}»`, "keyword")], nameLine(node)];
-      if (match?.vertex.parallel) draft.header.push([run("«parallel»", "keyword")]);
-      const parallel = match?.vertex.parallel === true;
+      const parallel = node.parallel === true;
+      if (parallel) draft.header.push([run("«parallel»", "keyword")]);
       if (node.metaclass === "StateDefinition") draft.shape = parallel ? STATE_SHAPES.parallelStateDefinition : STATE_SHAPES.stateDefinition;
       else draft.shape = parallel ? STATE_SHAPES.parallelState : STATE_SHAPES.state;
     }
@@ -204,12 +219,15 @@ export function stateTransitionContent(context: BuildContext): SceneContent {
     if (draft.children.length > 0) draft.layoutOptions = { ...draft.layoutOptions, ...REGION_LAYOUT };
 
     const compartments: SceneCompartment[] = [];
+    const documentation = documentationLines(node.documentation ?? []);
+    if (documentation.length > 0) compartments.push({ title: "doc", lines: documentation });
     if (subactions.length > 0) {
       compartments.push({ lines: subactions.sort((a, b) => a.order - b.order).map((entry) => entry.line) });
     }
     for (const { kind, members } of compartmentsOf(context.projection, node)) {
       const lines = members
-        .filter(({ index: member }) => !listed.has(member) && !drawn.has(member) && !transitionParts.has(member) && !isPrefixAnnotation(nodes[member]))
+        // Documentation and comments are annotations, not members drawn in a compartment.
+        .filter(({ index: member }) => !listed.has(member) && !drawn.has(member) && !transitionParts.has(member) && !isPrefixAnnotation(nodes[member]) && nodes[member].notationRole !== "annotation")
         .map((member) => memberLine(context, member.index, member.inherited));
       if (lines.length > 0) compartments.push({ title: kind, lines });
     }
@@ -290,6 +308,9 @@ function parallelStatePainter(style: BoxStyle): ShapePainter {
   };
 }
 
+/** The text of a `doc` compartment wraps; the other lines of a state keep to one line each. */
+const isDocumentation = (line: TextLine) => line[0]?.role === "docText";
+
 const stateStyle = (id: string): BoxStyle => ({ id, palette: "usage", radius: (c) => c.tokens.radius.usage, stroke: (c) => c.tokens.stroke.usage, accent: true, shadow: true });
 const stateDefinitionStyle = (id: string): BoxStyle => ({ id, palette: "definition", radius: (c) => c.tokens.radius.definition, stroke: (c) => c.tokens.stroke.definition });
 
@@ -361,10 +382,10 @@ export const stateTransitionModule: RendererModule = {
   id: "state-transition",
   kinds: [{ kind: "state-transition-view", build: stateTransitionContent }],
   shapes: [
-    boxPainter(stateStyle(STATE_SHAPES.state)),
-    boxPainter(stateDefinitionStyle(STATE_SHAPES.stateDefinition)),
-    parallelStatePainter(stateStyle(STATE_SHAPES.parallelState)),
-    parallelStatePainter(stateDefinitionStyle(STATE_SHAPES.parallelStateDefinition)),
+    wrappingBox(boxPainter(stateStyle(STATE_SHAPES.state)), isDocumentation),
+    wrappingBox(boxPainter(stateDefinitionStyle(STATE_SHAPES.stateDefinition)), isDocumentation),
+    wrappingBox(parallelStatePainter(stateStyle(STATE_SHAPES.parallelState)), isDocumentation),
+    wrappingBox(parallelStatePainter(stateDefinitionStyle(STATE_SHAPES.parallelStateDefinition)), isDocumentation),
     initialPainter,
     finalPainter,
   ],

@@ -251,6 +251,17 @@ Two sets that the OCL includes are left out, because a view of them says nothing
 Fixture:
 [sysml_view_exposes_inherited_members](../tests/snapshots/validation/sysml_view_exposes_inherited_members.md).
 
+### Connectors inside an action, in an Interconnection View
+
+The graphical notation lists what an interconnection view holds as alternatives of
+`interconnection-element`: parts, ports, items, connections, bindings, interfaces, flows and others
+(SysML 2.0 8.2.3.10 to 8.2.3.26). An action is not among them. A binding or a flow between the
+parameters of an action is an `action-flow-relationship` of the action flow view (8.2.3.17,
+p. 225). So when a part performs an action, SysMVP leaves out of the part's Interconnection View
+the connectors the action declares between its own parameters, and does not report them as
+missing. A connector inside an action that joins parts or ports is drawn. Fixture:
+[diagram_interconnection_action_connectors](../tests/snapshots/generation/diagram_interconnection_action_connectors.md).
+
 ### A satisfy the model's values contradict
 
 `satisfy R by x` is a kind of assert constraint usage that asserts `R` is satisfied with `x` as its

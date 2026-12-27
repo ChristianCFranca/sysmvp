@@ -2067,7 +2067,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "actionText": "invoice to customer"
     },
     {
      "reference": 34,
@@ -2094,7 +2095,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "actionText": "orderPlaced : Order"
     },
     {
      "reference": 4,

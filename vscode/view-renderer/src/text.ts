@@ -1,7 +1,7 @@
 // Text measurement. Every size in the drawing comes from the same font files the SVG names, so
 // the editor, the CLI and the tests lay out identically.
 import opentype from "opentype.js";
-import type { TextLine } from "./scene.ts";
+import type { TextLine, TextRun } from "./scene.ts";
 import type { TextRole, Tokens } from "./tokens.ts";
 
 export type FontKey = "sans-400" | "sans-500" | "sans-600" | "mono-400";
@@ -55,6 +55,50 @@ export function createMeasurer(tokens: Tokens, fonts: Record<FontKey, ArrayBuffe
     lineHeight,
     lineHeightOf: (line) => line.reduce((max, part) => Math.max(max, lineHeight(part.role)), 0),
   };
+}
+
+/** Splits a line into words that keep their trailing space, each with its run's role. */
+function words(line: TextLine): TextRun[] {
+  return line.flatMap((part) => (part.text.match(/\S+\s*|\s+/g) ?? []).map((text) => ({ text, role: part.role })));
+}
+
+/** Joins consecutive words of one role into one run. */
+function merge(pieces: readonly TextRun[]): TextLine {
+  const line: TextLine = [];
+  for (const piece of pieces) {
+    const last = line[line.length - 1];
+    if (last && last.role === piece.role) line[line.length - 1] = { text: last.text + piece.text, role: last.role };
+    else line.push({ ...piece });
+  }
+  if (line.length > 0) {
+    const last = line[line.length - 1];
+    line[line.length - 1] = { ...last, text: last.text.trimEnd() };
+  }
+  return line;
+}
+
+/**
+ * Wraps a line at word boundaries so no line is wider than `width`, measured with the drawing's
+ * fonts. A single word wider than `width` keeps a line of its own.
+ */
+export function wrapLine(line: TextLine, width: number, measure: TextMeasurer): TextLine[] {
+  if (measure.lineWidth(line) <= width) return [line];
+  const lines: TextLine[] = [];
+  let current: TextRun[] = [];
+  let used = 0;
+  for (const piece of words(line)) {
+    const trimmed = measure.width(piece.text.trimEnd(), piece.role);
+    if (current.length > 0 && used + trimmed > width) {
+      lines.push(merge(current));
+      current = [];
+      used = 0;
+    }
+    if (current.length === 0 && piece.text.trim() === "") continue;
+    current.push(piece);
+    used += measure.width(piece.text, piece.role);
+  }
+  if (current.length > 0) lines.push(merge(current));
+  return lines;
 }
 
 /**

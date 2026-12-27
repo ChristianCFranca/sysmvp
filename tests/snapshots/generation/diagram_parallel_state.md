@@ -1341,6 +1341,7 @@ package Washer {
         "name": "monitoring",
         "notationRole": "usage",
         "owner": 0,
+        "parallel": true,
         "presentationKey": "p:35847ee81875b8fb27ac9901fce6b49f3c14ab1b6d17c32ebf60d98ff7b87c86",
         "reference": 6,
         "source": 5,

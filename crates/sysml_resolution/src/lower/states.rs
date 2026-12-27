@@ -423,6 +423,28 @@ impl SemanticModelBuilder {
         effect: &TransitionEffect,
     ) -> Result<(), ConstructionError> {
         let family = UnsupportedFamily::StateDefinitionMember;
+        if let TransitionEffect::Accept {
+            payload,
+            type_name,
+            via,
+            ..
+        }
+        | TransitionEffect::Send {
+            payload,
+            type_name,
+            via,
+            ..
+        } = effect
+        {
+            let to = match effect {
+                TransitionEffect::Send { to, .. } => to.as_ref(),
+                _ => None,
+            };
+            let payload = self.expression_text(document, payload);
+            let payload = self.typed_payload_text(document, &payload, *type_name);
+            self.declaration_facts[declaration.index()].action_node_text =
+                Some(self.action_node_text(document, Some(payload), via.as_ref(), to));
+        }
         match effect {
             TransitionEffect::Accept {
                 payload,

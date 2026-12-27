@@ -23,7 +23,7 @@
 // Not drawn yet: `perform-actions-swimlanes` (the product carries no allocation lanes), loop and
 // if bodies (`loop-body`, `then-body`) and the payload of a send action (the product carries the
 // payload type and the target only).
-import { compartmentsOf, drawnEdgeKind, edgeElementNodes, edgeId, keywordLine, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, prefixKeywords, shapeForRole, typeLabels } from "../generic.ts";
+import { compartmentsOf, drawnEdgeKind, edgeElementNodes, edgeId, keywordLine, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, prefixKeywords, shapeForRole, typeLabels, valueText } from "../generic.ts";
 import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, MeasureContext, PaintContext, PortPainter, RendererModule, ShapeMetrics, ShapePainter } from "../registry.ts";
 import { run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneEdgeLabel, type SceneNode, type ScenePort, type Side, type TextLine } from "../scene.ts";
@@ -97,8 +97,14 @@ function targetLabel(context: BuildContext, target: BuildContext["projection"]["
   return segments[segments.length - 1];
 }
 
-/** `to target`, `: Payload via port` or `target :=`: the expression line of a send, accept or assign node. */
-function expressionLine(index: number, node: ProductNode, context: BuildContext, payloadName?: string): TextLine | undefined {
+/**
+ * `to target`, `scene : Scene via port` or `target :=`: the expression line of a send, accept or
+ * assign node. An accept node repeats what its declaration writes after `accept`, whatever it
+ * waits for: a payload, `after 60 [s]`, `at noon`, `when level > limit` (8.2.3.17
+ * `accept-action-expression = AcceptParameterPart`).
+ */
+function expressionLine(index: number, node: ProductNode, context: BuildContext): TextLine | undefined {
+  if (node.metaclass === "AcceptActionUsage") return node.actionText === undefined ? undefined : [run(valueText(node.actionText), "type")];
   const facts = new Map<string, string>();
   for (const relationship of context.projection.relationships) {
     if (relationship.source !== index || facts.has(relationship.kind)) continue;
@@ -109,11 +115,6 @@ function expressionLine(index: number, node: ProductNode, context: BuildContext,
   switch (node.metaclass) {
     case "SendActionUsage":
       if (facts.has("sendTarget")) line.push(run("to ", "keyword"), run(facts.get("sendTarget")!, "type"));
-      break;
-    case "AcceptActionUsage":
-      if (payloadName) line.push(run(payloadName, "name"));
-      if (facts.has("acceptPayloadType")) line.push(run(payloadName ? " : " : ": ", "type"), run(facts.get("acceptPayloadType")!, "type"));
-      if (facts.has("acceptVia")) line.push(run(line.length > 0 ? " via " : "via ", "keyword"), run(facts.get("acceptVia")!, "type"));
       break;
     case "AssignmentActionUsage":
       if (facts.has("assignTarget")) line.push(run(facts.get("assignTarget")!, "type"), run(" := …", "type"));
@@ -262,8 +263,7 @@ export function buildActionFlow(context: BuildContext): SceneContent {
       header.push(keywordLine(node, prefixKeywords(context.projection, index), ACTION_KEYWORDS[node.metaclass] ?? keywordOf(node.metaclass)));
       const name = actionNameLine(node);
       if (name) header.push(name);
-      const payload = acceptPayload(index);
-      const expression = expressionLine(index, node, context, payload === undefined ? undefined : nodes[payload].name ?? undefined);
+      const expression = expressionLine(index, node, context);
       if (expression) header.push(expression);
       if (node.metaclass === "AcceptActionUsage") shape = "af-accept";
       else if (node.metaclass === "SendActionUsage") shape = "af-send";
