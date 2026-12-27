@@ -56,6 +56,7 @@ cada ocorrência no corpus antes.
 | `unit_of_another_quantity` | unidade de outra grandeza com a mesma dimensão (`J` num torque); a spec (9.8.9.1) só exige a mesma dimensão |
 | `incompatible_quantity_dimensions` | só a comparação de uma grandeza com `0` sem unidade, que a biblioteca normativa também escreve; os outros casos do código são erro |
 | `flow_direction_incompatible` | duas portas conectadas que, depois da conjugação de cada uma, só recebem (ou só enviam) o mesmo item; a conexão é válida, mas nada passa por ela |
+| `port_type_mismatch` | numa ponta de `interface x : I connect ...`, uma porta de tipo sem relação com o que `I` declara; a spec não tem regra porque port defs não são disjuntos (vira erro quando os dois tipos têm uma feature com o mesmo nome, KerML 8.3.2.4.5) |
 | `requirement_not_satisfied` | um `satisfy` que os valores do próprio modelo contradizem (SysML 7.21.1); a spec chama isso de inconsistência que a ferramenta pode apontar (7.20), e o pilot não avalia |
 | `library_unit_wrong_factor` | uso de `tonne` ou `'astronomical unit'`, que a biblioteca da OMG declara com o fator de conversão errado |
 | `interface_end_direction_reversed` | ponta de uma interface tipada (`end a : ~P`) que aponta para uma porta tipada `P`: os flows da definição naquela ponta saem de um item `in` e chegam a um `out`; a interface é válida, mas contradiz as portas |

@@ -56,6 +56,12 @@
    "evidence": "Reported by the user (interface caboRoda2 with swapped ends between engine.saidaPower and wheels.entradaPower). inout items, delegation through a boundary port and correctly oriented ends are not reported."
   },
   {
+   "code": "port_type_mismatch",
+   "basis": "Modeling guidance at an end of a typed interface usage. The end redefines the end of the interface definition and references the port (SysML 8.4.10.2), so it has the types of both, and port definitions are not disjoint by default: the model is legal. But when no type of one side specializes a type of the other, the port has nothing the interface definition says about that end. When both port definitions declare a feature of one name, the end inherits it twice, which KerML 8.3.2.4.5 forbids, and the finding is an error. Decision in docs/spec-interpretations.md, \"The type of a port at an interface end\".",
+   "fixture": "tests/snapshots/conformance/interface_end_ports.md",
+   "evidence": "omg-corpus examples/Metadata Examples/IssueMetadataExample.sysml:28: the end asks for `ClutchPort` and gets a port typed `~DrivePwrPort`. The model has that fault on purpose; its own metadata says that this \"should have surfaced a compatibility issue, since the interface is not really compatible with its definition\". No instance in xpect. Checked as not reported: the plain `connect driver.handPort to vehicle_b_1.ignitionCmdPort` of the Annex A vehicle model (line 1477), where no interface definition states an expectation."
+  },
+  {
    "code": "subsetting_not_ordered",
    "basis": "KerML 1.0 7.3.4.4: \"If a subsetted feature is ordered, then the subsetting feature must also be ordered.\" A warning because the normative model libraries break the sentence and no OCL constraint states it; see docs/spec-interpretations.md (K2-028).",
    "fixture": "tests/snapshots/validation/spec_rules/k2_028.md",

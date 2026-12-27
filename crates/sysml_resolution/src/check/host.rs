@@ -1944,14 +1944,26 @@ impl<D> SemanticModel<D> {
         }
     }
 
-    /// Whether two features both have authored types and no pair of them is comparable.
+    /// Whether two features both have effective types and no pair of them is comparable.
     ///
-    /// Answers `false` when either side has no authored type: that is a question this publication
+    /// Answers `false` when either side has no effective type: that is a question this publication
     /// cannot answer, and answering it as "unrelated" would report the absence of a type as a
     /// mismatch. Comparability rather than conformance in one direction, for the same reason the
     /// value rules use it: either side may legitimately be the narrower one.
     pub(crate) fn types_are_unrelated(&self, left: DeclarationId, right: DeclarationId) -> bool {
-        self.unrelated_authored_types(left, right).is_some()
+        let left_types = self.types.effective_types(left);
+        let right_types = self.types.effective_types(right);
+        if left_types.is_empty() || right_types.is_empty() {
+            return false;
+        }
+        !left_types.iter().any(|(left, _)| {
+            right_types.iter().any(|(right, _)| {
+                self.conformance(*left, *right, SpecializationScope::AnySpecialization)
+                    == Conformance::Conforms
+                    || self.conformance(*right, *left, SpecializationScope::AnySpecialization)
+                        == Conformance::Conforms
+            })
+        })
     }
 
     /// The authored types of two features, when both have some and no pair of them is comparable.
