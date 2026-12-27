@@ -460,7 +460,7 @@ pub(crate) fn emit_action_def_body_element(
             super::structure::emit_extended_usage(w, path, &member.value)
         }
         ActionDefBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         ActionDefBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         ActionDefBodyElement::Import(import) => super::root::emit_import(w, &import.value),
@@ -614,7 +614,7 @@ pub(crate) fn emit_action_usage_body_element(
             super::structure::emit_extended_usage(w, path, &member.value)
         }
         ActionUsageBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         ActionUsageBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         ActionUsageBodyElement::Import(import) => super::root::emit_import(w, &import.value),
@@ -1105,7 +1105,7 @@ fn emit_state_def_body_element(
             super::structure::emit_extended_usage(w, path, &member.value)
         }
         StateDefBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         StateDefBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         StateDefBodyElement::InOutDecl(d) => emit_inout_decl(w, path, &d.value),
@@ -1933,7 +1933,7 @@ pub(crate) fn emit_occurrence_body_element(
             super::structure::emit_extended_usage(w, path, &member.value)
         }
         crate::ast::OccurrenceBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         crate::ast::OccurrenceBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         crate::ast::OccurrenceBodyElement::Package(member) => {

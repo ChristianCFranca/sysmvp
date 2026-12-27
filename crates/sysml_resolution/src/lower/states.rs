@@ -158,7 +158,7 @@ impl SemanticModelBuilder {
                     self.lower_extended_usage(document, Some(owner), node)?;
                 }
                 StateDefBodyElement::NamespaceMember(member) => {
-                    self.lower_package_element(document, Some(owner), member.member())?;
+                    self.lower_namespace_member(document, owner, member)?;
                 }
                 StateDefBodyElement::Error(error) => {
                     self.push_recovery(document, error.span);
@@ -1156,6 +1156,7 @@ impl SemanticModelBuilder {
     ) -> Result<(), ConstructionError> {
         let name = self.intern_declaration_name(document, node.value.name)?;
         let short_name = self.intern_short_name(document, node.value.short_name)?;
+        let then_source = self.own_then_source(owner, node.value.then_span.as_ref());
         let declaration = self.push_typed_declaration(
             document,
             owner,
@@ -1163,6 +1164,7 @@ impl SemanticModelBuilder {
             name,
             node.span,
             DeclarationFacts {
+                then_source,
                 short_name,
                 modifiers: DeclarationModifiers {
                     is_abstract: node.value.is_abstract,

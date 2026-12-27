@@ -951,7 +951,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_extended_usage(&member.value)?;
                         }
                         RequirementDefBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         RequirementDefBodyElement::Error(error) => {
                             self.write_item_prefix(&mut first)?;
@@ -1264,7 +1264,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_extended_usage(&member.value)?;
                         }
                         UseCaseDefBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         UseCaseDefBodyElement::Error(error) => {
                             self.write_item_prefix(&mut first)?;
@@ -1396,10 +1396,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                                             super::ReturnRefBodyElement::NamespaceMember(
                                                 member,
                                             ) => {
-                                                self.write_package_element(
-                                                    member.member(),
-                                                    &mut first,
-                                                )?;
+                                                self.write_namespace_member(member, &mut first)?;
                                             }
                                             super::ReturnRefBodyElement::Error(error) => {
                                                 self.write_malformed(&error.value, &element.span)?;
@@ -1492,7 +1489,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_extended_usage(&member.value)?;
                         }
                         StateDefBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         StateDefBodyElement::Error(error) => {
                             self.write_item_prefix(&mut first)?;
@@ -2170,7 +2167,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_first_statement(&statement.value)?;
                         }
                         PartDefBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         PartDefBodyElement::Bind(_bind) => {
                             self.write_marker(&mut first, "bind")?;
@@ -3151,7 +3148,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 for element in elements {
                     match &element.value {
                         super::ConstraintDefBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         super::ConstraintDefBodyElement::Error(error) => {
                             self.write_item_prefix(&mut first)?;
@@ -3377,7 +3374,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         for element in elements {
             match &element.value {
                 super::CalcDefBodyElement::NamespaceMember(member) => {
-                    self.write_package_element(member.member(), &mut first)?;
+                    self.write_namespace_member(member, &mut first)?;
                 }
                 super::CalcDefBodyElement::Error(error) => {
                     self.write_item_prefix(&mut first)?;
@@ -3512,7 +3509,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             }
             ActionDefBodyElement::ExtendedUsage(member) => self.write_extended_usage(&member.value),
             ActionDefBodyElement::NamespaceMember(member) => {
-                self.write_package_element(member.member(), &mut true)
+                self.write_namespace_member(member, &mut true)
             }
             ActionDefBodyElement::Error(error) => self.write_malformed(&error.value, span),
             ActionDefBodyElement::Import(import) => self.write_import(&import.value),
@@ -4041,7 +4038,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_extended_definition(&member.value)?;
                         }
                         InterfaceDefBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         InterfaceDefBodyElement::Error(error) => {
                             self.write_item_prefix(&mut first)?;
@@ -4134,7 +4131,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_extended_usage(&member.value)?;
                         }
                         ConnectionDefBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         ConnectionDefBodyElement::Error(error) => {
                             self.write_item_prefix(&mut first)?;
@@ -4517,7 +4514,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_extended_usage(&member.value)?;
                         }
                         super::ActionUsageBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         super::ActionUsageBodyElement::Error(error) => {
                             self.write_item_prefix(&mut first)?;
@@ -4741,7 +4738,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_extended_definition(&member.value)?;
                         }
                         super::PartUsageBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         super::PartUsageBodyElement::Error(error) => {
                             self.write_item_prefix(&mut first)?;
@@ -5159,7 +5156,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 self.write_extended_usage(&member.value)?;
             }
             super::AttributeBodyElement::NamespaceMember(member) => {
-                self.write_package_element(member.member(), first)?;
+                self.write_namespace_member(member, first)?;
             }
             super::AttributeBodyElement::Error(error) => {
                 self.write_item_prefix(first)?;
@@ -6166,7 +6163,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 for element in elements {
                     match &element.value {
                         super::InterfaceUsageBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         super::InterfaceUsageBodyElement::ExtendedDefinition(member) => {
                             self.write_item_prefix(&mut first)?;
@@ -6397,7 +6394,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 self.write_extended_usage(&member.value)
             }
             super::OccurrenceBodyElement::NamespaceMember(member) => {
-                self.write_package_element(member.member(), first)
+                self.write_namespace_member(member, first)
             }
             super::OccurrenceBodyElement::Error(error) => {
                 self.write_item_prefix(first)?;
@@ -6675,6 +6672,22 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_char(')')
     }
 
+    fn write_namespace_member(
+        &mut self,
+        member: &super::NamespaceMember,
+        first: &mut bool,
+    ) -> io::Result<()> {
+        let Some(succession) = member.succession() else {
+            return self.write_package_element(member.member(), first);
+        };
+        self.write_item_prefix(first)?;
+        self.writer.write_str("(source-succession (multiplicity ")?;
+        self.write_multiplicity_clause(succession.multiplicity.as_ref())?;
+        self.writer.write_str(") ")?;
+        self.write_package_element(member.member(), &mut true)?;
+        self.writer.write_char(')')
+    }
+
     fn write_view_source_succession(
         &mut self,
         succession: &super::ViewSourceSuccession,
@@ -6872,7 +6885,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_extended_usage(&member.value)?
                         }
                         super::RenderingDefBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         super::RenderingDefBodyElement::Error(error) => {
                             self.write_malformed(&error.value, &element.span)?
@@ -7184,7 +7197,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_extended_usage(&member.value)?;
                         }
                         super::RenderingUsageBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         super::RenderingUsageBodyElement::Error(error) => {
                             self.write_item_prefix(&mut first)?;
@@ -7713,6 +7726,11 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         if !actor.extension_keywords.is_empty() {
             self.write_extension_keywords(&actor.extension_keywords)?;
         }
+        // Written only for a braced body, so actors that end in `;` keep their projection.
+        if matches!(actor.body, super::DefinitionBody::Brace { .. }) {
+            self.writer.write_char(' ')?;
+            self.write_definition_body(&actor.body)?;
+        }
         self.writer.write_char(')')?;
         Ok(())
     }
@@ -7827,7 +7845,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_extended_usage(&member.value)?;
                         }
                         super::PortBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         super::PortBodyElement::Error(error) => {
                             self.write_item_prefix(&mut first)?;
@@ -7916,7 +7934,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_extended_usage(&member.value)?;
                         }
                         PortDefBodyElement::NamespaceMember(member) => {
-                            self.write_package_element(member.member(), &mut first)?;
+                            self.write_namespace_member(member, &mut first)?;
                         }
                         PortDefBodyElement::Error(error) => {
                             self.write_item_prefix(&mut first)?;

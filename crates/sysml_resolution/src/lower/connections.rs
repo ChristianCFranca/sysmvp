@@ -78,7 +78,7 @@ impl SemanticModelBuilder {
                         self.lower_extended_usage(document, Some(declaration), node)?;
                     }
                     PortDefBodyElement::NamespaceMember(member) => {
-                        self.lower_package_element(document, Some(declaration), member.member())?;
+                        self.lower_namespace_member(document, declaration, member)?;
                     }
                     PortDefBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
@@ -232,7 +232,7 @@ impl SemanticModelBuilder {
                         self.lower_extended_usage(document, Some(declaration), node)?;
                     }
                     PortBodyElement::NamespaceMember(member) => {
-                        self.lower_package_element(document, Some(declaration), member.member())?;
+                        self.lower_namespace_member(document, declaration, member)?;
                     }
                     PortBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
@@ -456,7 +456,7 @@ impl SemanticModelBuilder {
                             node,
                         )?,
                     ConnectionDefBodyElement::NamespaceMember(member) => {
-                        self.lower_package_element(document, Some(declaration), member.member())?;
+                        self.lower_namespace_member(document, declaration, member)?;
                     }
                     ConnectionDefBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
@@ -990,7 +990,7 @@ impl SemanticModelBuilder {
                         self.lower_interface_usage(document, Some(declaration), node)?
                     }
                     InterfaceDefBodyElement::NamespaceMember(member) => {
-                        self.lower_package_element(document, Some(declaration), member.member())?;
+                        self.lower_namespace_member(document, declaration, member)?;
                     }
                     InterfaceDefBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
@@ -1207,7 +1207,7 @@ impl SemanticModelBuilder {
         for element in body.members() {
             match &element.value {
                 InterfaceUsageBodyElement::NamespaceMember(member) => {
-                    self.lower_package_element(document, owner, member.member())?;
+                    self.lower_namespace_member(document, declaration, member)?;
                 }
                 InterfaceUsageBodyElement::ExtendedDefinition(node) => {
                     self.lower_extended_definition(document, Some(declaration), node)?;

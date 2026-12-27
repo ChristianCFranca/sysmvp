@@ -1071,6 +1071,9 @@ pub struct ActorUsage {
     /// `ValuePart` of the `Usage` an actor is (`ActorUsage : PartUsage = 'actor' Usage`), e.g.
     /// `actor user = UseSystem::user;` (Simple Tests/UseCaseTest.sysml).
     pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
+    /// The terminating `UsageBody`, e.g. `actor driver : Person { event occurrence arrives; }`
+    /// (SysML 7.25.2).
+    pub body: DefinitionBody,
     /// Ownership/visibility/kind wrapper (parser work item 4b final sweep), `kind` always
     /// [`crate::ast::MembershipKind::ActorMembership`] -- confirmed against
     /// `SysML-textual-bnf.kebnf`'s `ActorMember : ActorMembership = MemberPrefix

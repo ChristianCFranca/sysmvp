@@ -12,8 +12,9 @@ use super::visit::{
     walk_flow_payload_clause, walk_import_target, walk_in_out_decl, walk_interface_end,
     walk_interface_part, walk_kerml_binding_end_pair, walk_kerml_binding_member,
     walk_metadata_annotation, walk_metadata_body_usage, walk_metadata_keyword_usage,
-    walk_occurrence_usage_prefix, walk_satisfy_requirement_usage, walk_single_target_subsetting,
-    walk_succession_usage, walk_usage_extension_keyword, walk_view_source_succession, Visitor,
+    walk_namespace_member, walk_occurrence_usage_prefix, walk_satisfy_requirement_usage,
+    walk_single_target_subsetting, walk_succession_usage, walk_usage_extension_keyword,
+    walk_view_source_succession, Visitor,
 };
 use super::*;
 
@@ -310,8 +311,16 @@ impl Visitor for ProvenanceValidator<'_> {
         walk_single_target_subsetting(self, node);
     }
 
+    fn visit_namespace_member(&mut self, node: &NamespaceMember) {
+        if let Some(succession) = node.succession() {
+            self.check(self.delimiter(&succession.then_span, "then", "source succession keyword"));
+            self.check(self.owned(&succession.then_span, "source succession keyword"));
+        }
+        walk_namespace_member(self, node);
+    }
+
     fn visit_view_source_succession(&mut self, node: &ViewSourceSuccession) {
-        if !is_view_occurrence_usage(&node.usage().value) {
+        if !is_occurrence_usage_member(&node.usage().value) {
             self.check(Err(
                 "view source succession requires an occurrence usage".to_owned()
             ));

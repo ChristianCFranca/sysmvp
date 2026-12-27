@@ -8,12 +8,13 @@
 //!
 //! The same productions list `NonOccurrenceUsageElement`, `StructureUsageElement` and
 //! `BehaviorUsageElement` (8.2.2.6.4), the usages a package owns too. A body tries its own
-//! variants first; [`or_usage_member`] reads the usages it has none for.
+//! variants first; [`or_usage_member`] reads the usages it has none for, and the occurrence usages
+//! a `SourceSuccessionMember` (`then`) introduces.
 
-use crate::ast::{NamespaceMember, Node, PackageBodyElement};
+use crate::ast::{NamespaceMember, Node, PackageBodyElement, SourceSuccession};
 use crate::parser::lex::{starts_with_keyword, visibility_prefix, ws_and_notes};
 use crate::parser::{node_from_to, Input};
-use nom::IResult;
+use nom::{IResult, Parser};
 
 /// Members named by one keyword.
 const NAMESPACE_KEYWORDS: &[&[u8]] = &[
@@ -142,6 +143,9 @@ pub(crate) fn usage_member(input: Input<'_>) -> IResult<Input<'_>, NamespaceMemb
     if input.extra.name_language() == crate::ast::NameLanguage::Kerml {
         return Err(refusal(input));
     }
+    if let Ok((rest, then_span)) = crate::parser::occurrence_prefix::keyword_token(input, b"then") {
+        return successor_member(rest, then_span);
+    }
     crate::parser::span::reference_transaction(input, |input| {
         let (rest, member) = crate::parser::package::package_body_element(input)?;
         if let PackageBodyElement::DefaultReferenceUsage(usage) = &member.value {
@@ -153,6 +157,37 @@ pub(crate) fn usage_member(input: Input<'_>) -> IResult<Input<'_>, NamespaceMemb
         let member = NamespaceMember::from_package_member(member).ok_or_else(|| refusal(input))?;
         Ok((rest, member))
     })
+}
+
+/// The rest of `( SourceSuccessionMember )? OccurrenceUsageMember` (SysML 8.2.2.6.1) after its
+/// `then`: the source end's multiplicity and the occurrence usage.
+fn successor_member(
+    input: Input<'_>,
+    then_span: crate::ast::Span,
+) -> IResult<Input<'_>, NamespaceMember> {
+    crate::parser::span::reference_transaction(input, |input| {
+        let (at, multiplicity) =
+            nom::combinator::opt(crate::parser::usage::multiplicity_node).parse(input)?;
+        refuse_second_then(at)?;
+        let (rest, member) = crate::parser::package::package_body_element(at)?;
+        let succession = SourceSuccession {
+            then_span,
+            multiplicity,
+        };
+        let member =
+            NamespaceMember::from_successor(succession, member).ok_or_else(|| refusal(input))?;
+        Ok((rest, member))
+    })
+}
+
+/// A usage with a `then` of its own would read the second one of `then then part p;`.
+pub(crate) fn refuse_second_then(
+    input: Input<'_>,
+) -> Result<(), nom::Err<nom::error::Error<Input<'_>>>> {
+    match crate::parser::occurrence_prefix::keyword_token(input, b"then") {
+        Ok(_) => Err(refusal(input)),
+        Err(_) => Ok(()),
+    }
 }
 
 fn refusal(input: Input<'_>) -> nom::Err<nom::error::Error<Input<'_>>> {

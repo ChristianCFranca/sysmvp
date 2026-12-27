@@ -114,14 +114,46 @@ pub struct LibraryPackage {
 /// kind keeps using it; the wrapper holds the rest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
-#[cfg_attr(feature = "serde", serde(transparent))]
 pub struct NamespaceMember {
+    /// `None` for a member written without `then`, and for the usages whose own node keeps the
+    /// `then` span ([`PartUsage`](crate::ast::PartUsage) and the others with a `then_span`).
+    pub(crate) succession: Option<SourceSuccession>,
     pub(crate) member: Box<Node<PackageBodyElement>>,
+}
+
+/// `SourceSuccessionMember = 'then' SourceSuccession` (SysML 8.2.2.9.3), written before the
+/// occurrence usage it leads to.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+pub struct SourceSuccession {
+    pub then_span: crate::ast::Span,
+    /// `SourceEnd`'s optional multiplicity: `then [0..1] perform action retry;`.
+    pub multiplicity: Option<Node<crate::ast::Multiplicity>>,
 }
 
 impl NamespaceMember {
     pub fn member(&self) -> &Node<PackageBodyElement> {
         &self.member
+    }
+
+    /// The `then` written before the member.
+    pub fn succession(&self) -> Option<&SourceSuccession> {
+        self.succession.as_ref()
+    }
+
+    /// `( SourceSuccessionMember )? OccurrenceUsageMember`: only an occurrence usage can follow
+    /// `then`, so `None` for any other member.
+    pub(crate) fn from_successor(
+        succession: SourceSuccession,
+        member: Box<Node<PackageBodyElement>>,
+    ) -> Option<Self> {
+        if !crate::ast::view::is_occurrence_usage_member(&member.value) {
+            return None;
+        }
+        Some(Self {
+            succession: Some(succession),
+            ..Self::from_package_member(member)?
+        })
     }
 
     /// `None` for a package member outside those productions. `ExtendedUsage` is outside too:
@@ -206,18 +238,31 @@ impl NamespaceMember {
                     | AssertConstraint(_)
                     | Satisfy(_)
             ))
-        .then_some(Self { member })
+        .then_some(Self {
+            succession: None,
+            member,
+        })
     }
 }
 
 #[cfg(feature = "serde")]
 impl<'de> serde::Deserialize<'de> for NamespaceMember {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let member =
-            <Box<Node<PackageBodyElement>> as serde::Deserialize>::deserialize(deserializer)?;
-        Self::from_package_member(member).ok_or_else(|| {
-            serde::de::Error::custom("member is not an import, an alias, a definition or a usage")
-        })
+        #[derive(serde::Deserialize)]
+        struct Wire {
+            succession: Option<SourceSuccession>,
+            member: Box<Node<PackageBodyElement>>,
+        }
+        let Wire { succession, member } = Wire::deserialize(deserializer)?;
+        match succession {
+            None => Self::from_package_member(member).ok_or_else(|| {
+                serde::de::Error::custom(
+                    "member is not an import, an alias, a definition or a usage",
+                )
+            }),
+            Some(succession) => Self::from_successor(succession, member)
+                .ok_or_else(|| serde::de::Error::custom("`then` requires an occurrence usage")),
+        }
     }
 }
 

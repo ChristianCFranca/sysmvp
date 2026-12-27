@@ -361,7 +361,7 @@ fn emit_part_def_body_element(
         PartDefBodyElement::PartUsage(p) => emit_part_usage(w, path, &p.value),
         PartDefBodyElement::Import(i) => emit_import(w, &i.value),
         PartDefBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         PartDefBodyElement::Bind(b) => emit_bind(w, path, &b.value),
         PartDefBodyElement::Ref(r) => emit_ref_decl(w, path, &r.value),
@@ -531,7 +531,7 @@ fn emit_part_usage_body_element(
             super::root::emit_extended_definition(w, path, &member.value)
         }
         PartUsageBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         PartUsageBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         PartUsageBodyElement::KermlClassifier(n) => {
@@ -698,7 +698,7 @@ fn emit_attribute_body_element(
             super::structure::emit_extended_usage(w, path, &member.value)
         }
         AttributeBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         AttributeBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         AttributeBodyElement::Unsupported(unsupported) => {
@@ -872,7 +872,7 @@ fn emit_port_def_body_element(
             super::structure::emit_extended_usage(w, path, &member.value)
         }
         PortDefBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         PortDefBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         PortDefBodyElement::Unsupported(unsupported) => {
@@ -941,7 +941,7 @@ fn emit_port_body_element(
             super::structure::emit_extended_usage(w, path, &member.value)
         }
         PortBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         PortBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         PortBodyElement::Annotating(member) => super::root::emit_annotating_member(w, path, member),
@@ -1078,7 +1078,7 @@ fn emit_interface_def_body_element(
             super::root::emit_extended_definition(w, path, &member.value)
         }
         InterfaceDefBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         InterfaceDefBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         InterfaceDefBodyElement::Annotating(member) => {
@@ -1410,7 +1410,7 @@ fn emit_interface_usage_body_element(
 ) -> Result<(), EmitError> {
     match el {
         InterfaceUsageBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         InterfaceUsageBodyElement::ExtendedDefinition(member) => {
             super::root::emit_extended_definition(w, path, &member.value)
@@ -2555,7 +2555,7 @@ fn emit_connection_def_body_element(
             super::structure::emit_extended_usage(w, path, &member.value)
         }
         crate::ast::ConnectionDefBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         crate::ast::ConnectionDefBodyElement::Error(error) => {
             w.push_recovery_span(path, &error.span)

@@ -989,7 +989,7 @@ fn actor_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ActorUsage>> {
         crate::parser::feature_value::feature_value_part,
     ))
     .parse(input)?;
-    let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
+    let (input, body) = crate::parser::body::semicolon_or_structured_definition_body(input)?;
     Ok((
         input,
         node_from_to(
@@ -1003,6 +1003,7 @@ fn actor_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ActorUsage>> {
                 redefines,
                 multiplicity,
                 value: value.map(Box::new),
+                body,
                 membership: Membership::actor(visibility, visibility_span),
             },
         ),

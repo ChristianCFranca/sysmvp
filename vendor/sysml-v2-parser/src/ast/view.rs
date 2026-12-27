@@ -560,7 +560,7 @@ impl ViewSourceSuccession {
         source_multiplicity: Option<Node<crate::ast::Multiplicity>>,
         usage: Box<Node<crate::ast::PackageBodyElement>>,
     ) -> Option<Self> {
-        if !is_view_occurrence_usage(&usage.value) {
+        if !is_occurrence_usage_member(&usage.value) {
             return None;
         }
         Some(Self {
@@ -571,7 +571,8 @@ impl ViewSourceSuccession {
     }
 }
 
-pub(crate) fn is_view_occurrence_usage(member: &crate::ast::PackageBodyElement) -> bool {
+/// Whether `member` is an `OccurrenceUsageElement` (SysML 8.2.2.6.4), what a `then` may precede.
+pub(crate) fn is_occurrence_usage_member(member: &crate::ast::PackageBodyElement) -> bool {
     match view_member_membership(member) {
         ViewMemberMembership::SharedOccurrenceUsage
         | ViewMemberMembership::DirectOccurrenceUsage => true,
