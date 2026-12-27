@@ -20,8 +20,8 @@ system you mean. Each underlined line comes with why it is wrong and the usual f
 ## Views
 
 A view is part of the model. Declare one, for example
-`view wiring : InterconnectionView { expose Design::kettle; }`, and run **SysMVP: Open Views**. Turn
-any view to read top to bottom or left to right, click an element to open its declaration, and export
+`view wiring : InterconnectionView { expose Design::kettle; }`, and run **SysMVP: Open Views**. Most
+views turn, to read top to bottom or left to right. Click an element to open its declaration, and export
 the view as SVG or PNG for your slides and reports. Press `/` to search every view by name, package or
 kind, pin the ones you use, or let the panel follow the cursor.
 
