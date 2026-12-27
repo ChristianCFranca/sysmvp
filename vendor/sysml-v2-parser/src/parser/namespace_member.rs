@@ -182,9 +182,7 @@ fn successor_member(
 
 /// Refuses a `then` where the grammar has none. The usages that keep a `then` of their own would
 /// read the second one of `then then part p;`, and the one of `return then part p;`.
-pub(crate) fn refuse_then(
-    input: Input<'_>,
-) -> Result<(), nom::Err<nom::error::Error<Input<'_>>>> {
+pub(crate) fn refuse_then(input: Input<'_>) -> Result<(), nom::Err<nom::error::Error<Input<'_>>>> {
     match crate::parser::occurrence_prefix::keyword_token(input, b"then") {
         Ok(_) => Err(refusal(input)),
         Err(_) => Ok(()),
