@@ -750,7 +750,7 @@ package Trace {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:07802ce9587d817ead77aeedc7e422205f74f2cce1e97043ff7fcb82642c53fa",
   "documents": [
     {

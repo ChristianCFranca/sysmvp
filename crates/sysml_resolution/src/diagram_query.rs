@@ -1,6 +1,15 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
+mod sequence;
+mod sequence_order;
 mod tables;
+
+pub use sequence::{
+    DiagramSequenceClosing, DiagramSequenceContradiction, DiagramSequenceEndpoint,
+    DiagramSequenceEvent, DiagramSequenceHead, DiagramSequenceLifeline, DiagramSequenceMessage,
+    DiagramSequencePhase, DiagramSequenceRow, DiagramSequenceScene, DiagramSequenceStretch,
+    DiagramSequenceSuccession,
+};
 
 use sysml_contract::{CASE_ACTOR_EDGE, CASE_SUBJECT_EDGE, FRAME_EDGE, INCLUDE_USE_CASE_EDGE};
 
@@ -97,20 +106,13 @@ pub enum DiagramIncompleteReason {
     GeometryFactsUnavailable,
     SequenceMessageEndpointOutsideLifeline,
     SequenceOrderingCycle {
-        witness: Box<[DiagramSequenceCycleStep]>,
+        /// The elements of a closed path: each happens before the next, and the last before the
+        /// first.
+        elements: Box<[DiagramOccurrenceIdentity]>,
     },
     SequenceContentOmitted {
         elements: Box<[DiagramOccurrenceIdentity]>,
     },
-}
-
-/// One edge of an actual closed precedence path, retained by the projection owner.
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-pub struct DiagramSequenceCycleStep {
-    pub source: DiagramOccurrenceIdentity,
-    pub target: DiagramOccurrenceIdentity,
-    pub events: Box<[DiagramOccurrenceIdentity]>,
-    pub authored: bool,
 }
 
 /// The verdict of a satisfy usage, as a diagram shows it.
@@ -446,40 +448,6 @@ pub enum DiagramScene {
     Browser,
     Grid,
     Geometry,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct DiagramSequenceScene {
-    pub lifelines: Box<[DiagramOccurrenceIdentity]>,
-    pub messages: Box<[DiagramSequenceMessage]>,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct DiagramSequenceMessage {
-    /// Index into the projection's `elements` of the message usage.
-    pub origin: u32,
-    pub label: Option<Box<str>>,
-    pub source: DiagramSequenceEndpoint,
-    pub target: DiagramSequenceEndpoint,
-    pub order: DiagramSequenceOrder,
-    pub provenance: RelationshipProvenance,
-    pub source_location: SourceLocation,
-}
-
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum DiagramSequenceEndpoint {
-    Resolved(DiagramOccurrenceIdentity),
-    Ambiguous,
-    Unresolved,
-    Unsupported,
-    OutsideLifeline,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum DiagramSequenceOrder {
-    Resolved(u32),
-    Cyclic,
-    BlockedByCycle,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -2260,6 +2228,42 @@ impl PublishedResolution {
                 .or_default()
                 .push(relationship);
         }
+        // A `then` shorthand declares a succession from the source the lowering settled for it (SysML
+        // 7.17.4) to the feature it names, or to the node written after it.
+        let then_edge = |origin: usize,
+                         element: &DiagramElement,
+                         outgoing: &[&DiagramRelationship]| {
+            let source = self.model.then_source(element.semantic_id)?;
+            let source = contextual_endpoint(
+                &element.occurrence_id,
+                source,
+                drawn_occurrences(source),
+                None,
+                |id| self.symbol_name(id),
+            );
+            let DiagramEndpointOccurrence::Resolved(source) = source.occurrence else {
+                return None;
+            };
+            let target = if element.kind == ElementKind::SuccessionAsUsage {
+                outgoing
+                    .iter()
+                    .find(|relationship| relationship.kind == DiagramRelationshipKind::ThenTarget)
+                    .and_then(|relationship| resolved_target(&relationship.target))
+                    .cloned()?
+            } else {
+                element.occurrence_id.clone()
+            };
+            Some(DiagramEdge {
+                origin: origin as u32,
+                source_semantic_id: source.semantic_id(),
+                source,
+                target_semantic_id: target.semantic_id(),
+                target,
+                kind: DiagramEdgeKind::Succession,
+                provenance: RelationshipProvenance::Authored,
+                source_location: Some(element.source),
+            })
+        };
         for (origin, element) in elements.iter().enumerate() {
             if traced_connections.contains(&element.occurrence_id) {
                 continue;
@@ -2335,6 +2339,9 @@ impl PublishedResolution {
                 DiagramEdgeKind::Flow,
             ) {
                 edges.push(edge);
+                if view_entry.kind() == DiagramViewKind::Sequence {
+                    edges.extend(then_edge(origin, element, outgoing));
+                }
                 continue;
             }
             // A flow whose ends are features of ports runs between those ports.
@@ -2531,51 +2538,11 @@ impl PublishedResolution {
                     ));
                 }
             }
-            // A `then` shorthand declares a succession from the source the lowering settled
-            // for it (SysML 7.17.4) to the feature it names, or to the node written after it.
             if matches!(
                 view_entry.kind(),
                 DiagramViewKind::ActionFlow | DiagramViewKind::Sequence
             ) {
-                let source = self
-                    .model
-                    .then_source(element.semantic_id)
-                    .map(|source| {
-                        contextual_endpoint(
-                            &element.occurrence_id,
-                            source,
-                            drawn_occurrences(source),
-                            None,
-                            |id| self.symbol_name(id),
-                        )
-                    })
-                    .and_then(|endpoint| match endpoint.occurrence {
-                        DiagramEndpointOccurrence::Resolved(source) => Some(source),
-                        _ => None,
-                    });
-                let target = if element.kind == ElementKind::SuccessionAsUsage {
-                    outgoing
-                        .iter()
-                        .find(|relationship| {
-                            relationship.kind == DiagramRelationshipKind::ThenTarget
-                        })
-                        .and_then(|relationship| resolved_target(&relationship.target))
-                        .cloned()
-                } else {
-                    Some(element.occurrence_id.clone())
-                };
-                if let (Some(source), Some(target)) = (source, target) {
-                    edges.push(DiagramEdge {
-                        origin: origin as u32,
-                        source_semantic_id: source.semantic_id(),
-                        source,
-                        target_semantic_id: target.semantic_id(),
-                        target,
-                        kind: DiagramEdgeKind::Succession,
-                        provenance: RelationshipProvenance::Authored,
-                        source_location: Some(element.source),
-                    });
-                }
+                edges.extend(then_edge(origin, element, outgoing));
             }
             // Local patch. SysML 7.13.4 and Table 15: a feature value that only names another
             // feature (`in item scene = trigger.scene;`) binds the two, and an action flow view
@@ -4563,11 +4530,13 @@ fn diagram_scene(
         DiagramViewKind::General => DiagramScene::General,
         DiagramViewKind::Interconnection => DiagramScene::Interconnection,
         DiagramViewKind::ActionFlow => DiagramScene::ActionFlow,
-        DiagramViewKind::Sequence => DiagramScene::Sequence(sequence_scene(
+        DiagramViewKind::Sequence => DiagramScene::Sequence(sequence::sequence_scene(
+            resolution,
             roots,
             elements,
             relationships,
             edges,
+            entries,
             reasons,
         )),
         DiagramViewKind::Browser => DiagramScene::Browser,
@@ -4694,463 +4663,6 @@ fn is_library_done(symbol: SymbolId, entries: &BTreeMap<SymbolId, SymbolEntry>) 
             (owner.name.as_deref(), package.name.as_deref()),
             (Some("StateAction"), Some("States")) | (Some("Action"), Some("Actions"))
         )
-}
-
-fn sequence_scene(
-    roots: &BTreeSet<SymbolId>,
-    elements: &[DiagramElement],
-    relationships: &[DiagramRelationship],
-    edges: &[DiagramEdge],
-    reasons: &mut BTreeSet<DiagramIncompleteReason>,
-) -> DiagramSequenceScene {
-    let is_direct_member = |element: &&DiagramElement| {
-        element
-            .owner
-            .as_ref()
-            .is_some_and(|owner| roots.contains(&owner.semantic_id()))
-    };
-    // A sequence view owns a stronger order than semantic-ID order: lifelines stand in the
-    // order the scenario declares its participants, so messages read the way they were written
-    // rather than across an alphabetical column order.
-    let mut lifeline_elements = elements
-        .iter()
-        .filter(is_direct_member)
-        .filter(|element| {
-            matches!(
-                element.kind,
-                ElementKind::PartUsage | ElementKind::PortUsage
-            )
-        })
-        .collect::<Vec<_>>();
-    lifeline_elements.sort_by_key(|element| (element.source.document, element.source.range));
-    let lifelines = lifeline_elements
-        .into_iter()
-        .map(|element| element.occurrence_id.clone())
-        .collect::<Vec<_>>();
-    let lifeline_set = lifelines.iter().cloned().collect::<BTreeSet<_>>();
-    let messages = elements
-        .iter()
-        .enumerate()
-        .filter(|(_, element)| element.kind.conforms_to(ElementKind::FlowConnectionUsage))
-        .filter(|(_, element)| is_direct_member(element))
-        .map(|(index, element)| (index as u32, element))
-        .collect::<Vec<_>>();
-
-    // A flow the scene cannot place is omitted scenario content only when it sits in nested
-    // behaviour (a sub-scenario or structured action). A flow inside a lifeline's own structure,
-    // or inside any definition, is that participant's internals, not a message of this
-    // interaction, so it is not reported.
-    let by_occurrence = elements
-        .iter()
-        .map(|element| (&element.occurrence_id, element))
-        .collect::<BTreeMap<_, _>>();
-    let in_structure = |element: &DiagramElement| {
-        let mut owner = element.owner.as_ref();
-        while let Some(current) = owner {
-            if roots.contains(&current.semantic_id()) {
-                return false;
-            }
-            let Some(entry) = by_occurrence.get(current) else {
-                return false;
-            };
-            if lifeline_set.contains(current)
-                || [
-                    ElementKind::Definition,
-                    ElementKind::PartUsage,
-                    ElementKind::PortUsage,
-                    ElementKind::ItemUsage,
-                ]
-                .into_iter()
-                .any(|kind| entry.kind.conforms_to(kind))
-            {
-                return true;
-            }
-            owner = entry.owner.as_ref();
-        }
-        false
-    };
-    let omitted = elements
-        .iter()
-        .filter(|element| element.kind.conforms_to(ElementKind::FlowConnectionUsage))
-        .filter(|element| !is_direct_member(element))
-        .filter(|element| !in_structure(element))
-        .map(|element| element.occurrence_id.clone())
-        .collect::<BTreeSet<_>>();
-    if !omitted.is_empty() {
-        reasons.insert(DiagramIncompleteReason::SequenceContentOmitted {
-            elements: omitted.into_iter().collect::<Vec<_>>().into_boxed_slice(),
-        });
-    }
-
-    let owner_by_occurrence = elements
-        .iter()
-        .filter_map(|element| {
-            element
-                .owner
-                .as_ref()
-                .map(|owner| (element.occurrence_id.clone(), owner.clone()))
-        })
-        .collect::<BTreeMap<_, _>>();
-    let endpoint = |message: &DiagramElement, kind: DiagramRelationshipKind| {
-        let Some(relationship) = relationships.iter().find(|relationship| {
-            relationship.source == message.occurrence_id && relationship.kind == kind
-        }) else {
-            return DiagramSequenceEndpoint::Unresolved;
-        };
-        let occurrence = match &relationship.target {
-            DiagramRelationshipTarget::Resolved(target) => match &target.occurrence {
-                DiagramEndpointOccurrence::Resolved(occurrence) => occurrence,
-                DiagramEndpointOccurrence::Ambiguous(_) => {
-                    return DiagramSequenceEndpoint::Ambiguous;
-                }
-                DiagramEndpointOccurrence::OutsideProjection => {
-                    return DiagramSequenceEndpoint::OutsideLifeline;
-                }
-            },
-            DiagramRelationshipTarget::Ambiguous(_) => {
-                return DiagramSequenceEndpoint::Ambiguous;
-            }
-            DiagramRelationshipTarget::Unresolved => {
-                return DiagramSequenceEndpoint::Unresolved;
-            }
-            DiagramRelationshipTarget::Unsupported => {
-                return DiagramSequenceEndpoint::Unsupported;
-            }
-        };
-        let mut current = occurrence.clone();
-        let mut seen = BTreeSet::new();
-        loop {
-            if lifeline_set.contains(&current) {
-                return DiagramSequenceEndpoint::Resolved(current);
-            }
-            if !seen.insert(current.clone()) {
-                return DiagramSequenceEndpoint::OutsideLifeline;
-            }
-            let Some(owner) = owner_by_occurrence.get(&current) else {
-                return DiagramSequenceEndpoint::OutsideLifeline;
-            };
-            current = owner.clone();
-        }
-    };
-
-    // Kahn's algorithm gives a true topological order. The element index is the deterministic
-    // tie-break for unrelated messages and therefore preserves the projection's canonical order.
-    let message_indexes = messages
-        .iter()
-        .map(|(index, _)| *index)
-        .collect::<BTreeSet<_>>();
-    let occurrence_to_index = messages
-        .iter()
-        .map(|(index, element)| (element.occurrence_id.clone(), *index))
-        .collect::<BTreeMap<_, _>>();
-    let mut precedence = edges
-        .iter()
-        .filter(|edge| edge.kind == DiagramEdgeKind::Succession)
-        .filter_map(|edge| {
-            Some((
-                *occurrence_to_index.get(&edge.source)?,
-                *occurrence_to_index.get(&edge.target)?,
-            ))
-        })
-        .collect::<BTreeSet<_>>();
-    // A message is ordered by its event occurrences, not by its name or declaration order.
-    // Preserve the event graph through each transfer so causal paths may cross lifelines.
-    let event_end = |message: &DiagramElement, kind| {
-        relationships
-            .iter()
-            .find(|relationship| {
-                relationship.source == message.occurrence_id && relationship.kind == kind
-            })
-            .and_then(|relationship| resolved_target(&relationship.target))
-            .cloned()
-    };
-    // Only event occurrences order messages. A lifeline, or a port or part of one, is structure
-    // that every message to it shares; treating it as an event would order repeated or reply
-    // messages through it into a false cycle.
-    let kind_by_occurrence = elements
-        .iter()
-        .map(|element| (&element.occurrence_id, element.kind))
-        .collect::<BTreeMap<_, _>>();
-    let is_event = |occurrence: &DiagramOccurrenceIdentity| {
-        !lifeline_set.contains(occurrence)
-            && !matches!(
-                kind_by_occurrence.get(occurrence),
-                Some(ElementKind::PartUsage | ElementKind::PortUsage | ElementKind::ItemUsage)
-            )
-    };
-    let message_events = messages
-        .iter()
-        .map(|(index, message)| {
-            (
-                *index,
-                event_end(message, DiagramRelationshipKind::FlowSource).filter(is_event),
-                event_end(message, DiagramRelationshipKind::FlowTarget).filter(is_event),
-            )
-        })
-        .collect::<Vec<_>>();
-    let mut event_successors =
-        BTreeMap::<DiagramOccurrenceIdentity, BTreeSet<DiagramOccurrenceIdentity>>::new();
-    for edge in edges
-        .iter()
-        .filter(|edge| edge.kind == DiagramEdgeKind::Succession)
-    {
-        event_successors
-            .entry(edge.source.clone())
-            .or_default()
-            .insert(edge.target.clone());
-    }
-    for (_, source, target) in &message_events {
-        let (Some(source), Some(target)) = (source, target) else {
-            continue;
-        };
-        event_successors
-            .entry(source.clone())
-            .or_default()
-            .insert(target.clone());
-    }
-    // A row is a deterministic display position respecting known precedence, not a claim
-    // that unrelated messages have an authored temporal order. A message precedes another when
-    // one of its events (send or receive) reaches one of the other's events. An event the two
-    // share carries no order between them, so a path may neither start nor end at one.
-    let mut evidence = precedence
-        .iter()
-        .map(|pair| (*pair, None))
-        .collect::<BTreeMap<_, Option<(DiagramOccurrenceIdentity, DiagramOccurrenceIdentity)>>>();
-    let events_of = |source: &Option<DiagramOccurrenceIdentity>,
-                     target: &Option<DiagramOccurrenceIdentity>| {
-        [source.as_ref(), target.as_ref()]
-            .into_iter()
-            .flatten()
-            .cloned()
-            .collect::<BTreeSet<_>>()
-    };
-    let message_event_sets = message_events
-        .iter()
-        .map(|(index, source, target)| (*index, events_of(source, target)))
-        .collect::<BTreeMap<_, _>>();
-    let mut messages_by_event = BTreeMap::<&DiagramOccurrenceIdentity, Vec<u32>>::new();
-    for (index, events) in &message_event_sets {
-        for event in events {
-            messages_by_event.entry(event).or_default().push(*index);
-        }
-    }
-    let mut cyclic_events = BTreeSet::new();
-    // Visit each distinct endpoint once and discard its search tree after use, rather than
-    // retaining a potentially graph-sized predecessor map for every event.
-    for (event, indexes) in &messages_by_event {
-        let reachable = directed_sequence_parents(&event_successors, *event);
-        if reachable.contains_key(*event) {
-            cyclic_events.insert(*event);
-        }
-        for (next, next_events) in &message_event_sets {
-            if next_events.contains(*event) {
-                continue;
-            }
-            for next_event in next_events {
-                if !reachable.contains_key(next_event) {
-                    continue;
-                }
-                for index in indexes {
-                    if index == next || message_event_sets[index].contains(next_event) {
-                        continue;
-                    }
-                    let pair = (*index, *next);
-                    precedence.insert(pair);
-                    evidence
-                        .entry(pair)
-                        .or_insert_with(|| Some(((*event).clone(), next_event.clone())));
-                }
-            }
-        }
-    }
-    for (index, source, target) in &message_events {
-        // A receive-only event cycle is contradictory even if it cannot return to the send.
-        for event in [source.as_ref(), target.as_ref()].into_iter().flatten() {
-            if cyclic_events.contains(event) {
-                let pair = (*index, *index);
-                precedence.insert(pair);
-                evidence
-                    .entry(pair)
-                    .or_insert_with(|| Some((event.clone(), event.clone())));
-            }
-        }
-    }
-    let order = canonical_sequence_order(&message_indexes, precedence.iter().copied());
-    let graph = precedence.iter().fold(
-        BTreeMap::<u32, BTreeSet<u32>>::new(),
-        |mut graph, (a, b)| {
-            graph.entry(*a).or_default().insert(*b);
-            graph
-        },
-    );
-    let cyclic = message_indexes
-        .iter()
-        .copied()
-        .filter(|index| !order.contains_key(index))
-        .filter(|index| directed_sequence_path(&graph, index, index).is_some())
-        .collect::<BTreeSet<_>>();
-    // Publish a real closed path for each cycle not already witnessed. Downstream messages
-    // blocked by a cycle are distinct from messages that belong to it.
-    let mut witnessed = BTreeSet::new();
-    for index in &cyclic {
-        if witnessed.contains(index) {
-            continue;
-        }
-        let path = directed_sequence_path(&graph, index, index).expect("cyclic member has a path");
-        witnessed.extend(path.iter().copied());
-        let witness = path
-            .windows(2)
-            .map(|pair| {
-                let event_ends = &evidence[&(pair[0], pair[1])];
-                let events = event_ends
-                    .as_ref()
-                    .map(|(source, target)| {
-                        directed_sequence_path(&event_successors, source, target)
-                            .expect("precedence has an event path")
-                    })
-                    .unwrap_or_default();
-                DiagramSequenceCycleStep {
-                    source: elements[pair[0] as usize].occurrence_id.clone(),
-                    target: elements[pair[1] as usize].occurrence_id.clone(),
-                    authored: event_ends.is_none(),
-                    events: events.into_boxed_slice(),
-                }
-            })
-            .collect::<Vec<_>>()
-            .into_boxed_slice();
-        reasons.insert(DiagramIncompleteReason::SequenceOrderingCycle { witness });
-    }
-
-    let messages = messages
-        .into_iter()
-        .map(|(index, element)| {
-            let source = endpoint(element, DiagramRelationshipKind::FlowSource);
-            let target = endpoint(element, DiagramRelationshipKind::FlowTarget);
-            if matches!(source, DiagramSequenceEndpoint::OutsideLifeline)
-                || matches!(target, DiagramSequenceEndpoint::OutsideLifeline)
-            {
-                reasons.insert(DiagramIncompleteReason::SequenceMessageEndpointOutsideLifeline);
-            }
-            DiagramSequenceMessage {
-                origin: index,
-                label: element.name.clone(),
-                source,
-                target,
-                order: order
-                    .get(&index)
-                    .copied()
-                    .map(DiagramSequenceOrder::Resolved)
-                    .unwrap_or_else(|| {
-                        if cyclic.contains(&index) {
-                            DiagramSequenceOrder::Cyclic
-                        } else {
-                            DiagramSequenceOrder::BlockedByCycle
-                        }
-                    }),
-                provenance: if relationships
-                    .iter()
-                    .filter(|relationship| {
-                        relationship.source == element.occurrence_id
-                            && matches!(
-                                relationship.kind,
-                                DiagramRelationshipKind::FlowSource
-                                    | DiagramRelationshipKind::FlowTarget
-                            )
-                    })
-                    .all(|relationship| relationship.provenance == RelationshipProvenance::Authored)
-                {
-                    RelationshipProvenance::Authored
-                } else {
-                    RelationshipProvenance::Implied
-                },
-                source_location: element.source,
-            }
-        })
-        .collect::<Vec<_>>();
-    DiagramSequenceScene {
-        lifelines: lifelines.into_boxed_slice(),
-        messages: messages.into_boxed_slice(),
-    }
-}
-
-/// Breadth-first predecessor tree. The source has a predecessor only for a real nonempty cycle.
-fn directed_sequence_parents<N: Ord + Clone>(
-    graph: &BTreeMap<N, BTreeSet<N>>,
-    source: &N,
-) -> BTreeMap<N, N> {
-    let mut pending = VecDeque::from([source.clone()]);
-    let mut parents = BTreeMap::new();
-    let mut seen = BTreeSet::from([source.clone()]);
-    while let Some(current) = pending.pop_front() {
-        for next in graph.get(&current).into_iter().flatten() {
-            if next == source {
-                parents
-                    .entry(next.clone())
-                    .or_insert_with(|| current.clone());
-            }
-            if seen.insert(next.clone()) {
-                parents.insert(next.clone(), current.clone());
-                pending.push_back(next.clone());
-            }
-        }
-    }
-    parents
-}
-
-/// A shortest nonempty directed path, with stable neighbor order. Identity alone is not a path.
-fn directed_sequence_path<N: Ord + Clone>(
-    graph: &BTreeMap<N, BTreeSet<N>>,
-    source: &N,
-    target: &N,
-) -> Option<Vec<N>> {
-    let parents = directed_sequence_parents(graph, source);
-    let mut current = parents.get(target)?.clone();
-    let mut path = vec![target.clone(), current.clone()];
-    while &current != source {
-        current = parents.get(&current)?.clone();
-        path.push(current.clone());
-    }
-    path.reverse();
-    Some(path)
-}
-
-fn canonical_sequence_order(
-    message_indexes: &BTreeSet<u32>,
-    precedence: impl IntoIterator<Item = (u32, u32)>,
-) -> BTreeMap<u32, u32> {
-    let mut successors = BTreeMap::<u32, BTreeSet<u32>>::new();
-    let mut incoming = message_indexes
-        .iter()
-        .map(|index| (*index, 0_u32))
-        .collect::<BTreeMap<_, _>>();
-    for (source, target) in precedence {
-        if !message_indexes.contains(&source) || !message_indexes.contains(&target) {
-            continue;
-        }
-        if successors.entry(source).or_default().insert(target) {
-            *incoming
-                .get_mut(&target)
-                .expect("every message has an indegree") += 1;
-        }
-    }
-    let mut ready = incoming
-        .iter()
-        .filter_map(|(index, degree)| (*degree == 0).then_some(*index))
-        .collect::<BTreeSet<_>>();
-    let mut order = BTreeMap::new();
-    while let Some(index) = ready.pop_first() {
-        order.insert(index, order.len() as u32 + 1);
-        for successor in successors.get(&index).into_iter().flatten() {
-            let degree = incoming
-                .get_mut(successor)
-                .expect("a successor is a projected message");
-            *degree -= 1;
-            if *degree == 0 {
-                ready.insert(*successor);
-            }
-        }
-    }
-    order
 }
 
 /// The effect of a transition whose `do action a : A` binds `A` from the owned effect action.
@@ -5486,12 +4998,8 @@ impl DiagramViewProjection {
 
 #[cfg(test)]
 mod tests {
-    use std::collections::BTreeSet;
 
-    use super::{
-        authored_chain_score, canonical_sequence_order, compartment_kind, directed_sequence_path,
-        usable_value, DiagramCompartmentKind,
-    };
+    use super::{authored_chain_score, compartment_kind, usable_value, DiagramCompartmentKind};
     use crate::{
         ElementKind, PublicationCompleteness, PublicationObstacle, QueryAnswer, QueryOutcome,
     };
@@ -5574,45 +5082,6 @@ mod tests {
             compartment_kind(ElementKind::PartDefinition),
             Some(DiagramCompartmentKind::Members)
         );
-    }
-
-    #[test]
-    fn sequence_order_respects_every_predecessor_in_a_diamond() {
-        let messages = BTreeSet::from([0, 1, 2, 3]);
-        let order = canonical_sequence_order(&messages, [(0, 1), (0, 2), (1, 3), (2, 3)]);
-        assert_eq!(order.len(), 4);
-        for (before, after) in [(0, 1), (0, 2), (1, 3), (2, 3)] {
-            assert!(order[&before] < order[&after]);
-        }
-    }
-
-    #[test]
-    fn sequence_order_leaves_cycles_explicit() {
-        let messages = BTreeSet::from([0, 1, 2]);
-        let order = canonical_sequence_order(&messages, [(0, 1), (1, 0)]);
-        assert_eq!(order, [(2, 1)].into_iter().collect());
-    }
-
-    #[test]
-    fn a_shared_endpoint_is_not_a_nonempty_ordering_path() {
-        let graph = [(0, BTreeSet::from([1, 2])), (3, BTreeSet::from([1]))]
-            .into_iter()
-            .collect();
-        assert_eq!(directed_sequence_path(&graph, &0, &0), None);
-        assert_eq!(directed_sequence_path(&graph, &0, &3), None);
-        assert_eq!(directed_sequence_path(&graph, &3, &0), None);
-        assert_eq!(directed_sequence_path(&graph, &0, &1), Some(vec![0, 1]));
-    }
-
-    #[test]
-    fn cycle_witness_is_closed_and_does_not_include_a_blocked_successor() {
-        let graph = [(0, BTreeSet::from([1])), (1, BTreeSet::from([0, 2]))]
-            .into_iter()
-            .collect();
-        assert_eq!(directed_sequence_path(&graph, &0, &0), Some(vec![0, 1, 0]));
-        assert_eq!(directed_sequence_path(&graph, &2, &2), None);
-        let graph = [(0, BTreeSet::from([0]))].into_iter().collect();
-        assert_eq!(directed_sequence_path(&graph, &0, &0), Some(vec![0, 0]));
     }
 
     #[test]

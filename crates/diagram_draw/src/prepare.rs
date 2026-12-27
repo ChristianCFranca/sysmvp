@@ -34,7 +34,6 @@ fn prepare_legacy_view_data(input: &Value) -> Value {
         "interconnection-view" => prepare_interconnection(&visualization),
         "action-flow-view" => prepare_activity(&visualization),
         "state-transition-view" => prepare_state(&visualization),
-        "sequence-view" => prepare_sequence(&visualization),
         "browser-view" => prepare_browser(&visualization),
         "grid-view" => prepare_grid(&visualization),
         "geometry-view" => prepare_geometry(&visualization),
@@ -108,11 +107,6 @@ fn normalize_visualization_payload(data: &Value) -> Value {
             object.insert("stateMachines".into(), Value::Array(state_machines));
             object.insert("states".into(), Value::Array(states));
             object.insert("transitions".into(), Value::Array(transitions));
-            Value::Object(object)
-        }
-        "sequence-view" => {
-            let mut object = as_object(data);
-            object.insert("diagrams".into(), field(data, "sequenceDiagrams").clone());
             Value::Object(object)
         }
         _ => data.clone(),
@@ -449,7 +443,7 @@ fn best_behavior_diagram(diagrams: &[Value]) -> Option<Value> {
 }
 
 fn diagram_to_prepared(diagram_input: &Value, view: &str, fallback_title: &str) -> Value {
-    let mut nodes: Vec<Value> = as_array(first_present([
+    let nodes: Vec<Value> = as_array(first_present([
         field(diagram_input, "nodes"),
         field(diagram_input, "states"),
     ]))
@@ -497,53 +491,6 @@ fn diagram_to_prepared(diagram_input: &Value, view: &str, fallback_title: &str) 
         })
     })
     .collect();
-    if view == "sequence-view" && nodes.is_empty() {
-        nodes = as_array(field(diagram_input, "lifelines"))
-            .iter()
-            .enumerate()
-            .map(|(index, lifeline)| {
-                build_behavior_node(
-                    lifeline,
-                    (
-                        &format!("lifeline-{index}"),
-                        &format!("Lifeline {}", index + 1),
-                        "lifeline",
-                    ),
-                )
-            })
-            .collect();
-        edges = as_array(field(diagram_input, "messages"))
-            .iter()
-            .enumerate()
-            .map(|(index, message)| {
-                json!({
-                    "id": as_string(field(message, "id"), &format!("message-{index}")),
-                    "source": as_string(first_present([
-                        field(message, "source"),
-                        field(message, "from"),
-                        field(message, "sourceId"),
-                    ]), ""),
-                    "target": as_string(first_present([
-                        field(message, "target"),
-                        field(message, "to"),
-                        field(message, "targetId"),
-                    ]), ""),
-                    "label": as_string(first_present([
-                        field(message, "name"),
-                        field(message, "label"),
-                        field(message, "type"),
-                    ]), ""),
-                    "attributes": {
-                        "messageKind": as_string(first_present([
-                            field(message, "kind"),
-                            field(message, "type"),
-                        ]), ""),
-                        "order": field(message, "order"),
-                    },
-                })
-            })
-            .collect();
-    }
     let ids: HashSet<String> = nodes
         .iter()
         .map(|node| as_string(field(node, "id"), ""))
@@ -617,31 +564,6 @@ fn resolve_activity_node_ref(value: &Value, aliases: &HashMap<String, String>) -
         })
         .cloned()
         .unwrap_or(key)
-}
-
-fn prepare_sequence(visualization: &Value) -> Value {
-    let selected_name = as_string(field(visualization, "selectedViewName"), "");
-    let selected_view = as_string(field(visualization, "selectedView"), "");
-    let selected = select_named_diagram(
-        field(visualization, "sequenceDiagrams"),
-        &selected_name,
-        &selected_view,
-    );
-    let fallback = as_array(field(visualization, "sequenceDiagrams"))
-        .first()
-        .cloned();
-    let effective = selected.or(fallback);
-    if let Some(effective) = effective {
-        let mut prepared = diagram_to_prepared(&effective, "sequence-view", "Sequence View");
-        prepared["meta"] = json!({
-            "selectedDiagramName": as_string(field(&effective, "name"), ""),
-            "sequenceDiagram": effective,
-            "parentContext": as_string(field(&effective, "name"), ""),
-        });
-        prepared
-    } else {
-        prepare_graph(field(visualization, "graph"), visualization)
-    }
 }
 
 fn collect_activity_nodes(diagram: &Value) -> Vec<Value> {
@@ -1608,106 +1530,6 @@ fn flow_payload_name(
                 })
         })
         .filter(|item| !item.is_empty())
-}
-
-fn sequence_diagram_from_scene(
-    name: &str,
-    nodes: &[Value],
-    scene: &Value,
-    relationships: &[Value],
-    raw_nodes: &[Value],
-    references: &[Value],
-) -> Option<Value> {
-    if as_string(field(scene, "kind"), "") != "sequence" {
-        return None;
-    }
-    let as_index = |value: &Value| -> Option<usize> {
-        value.as_u64().and_then(|index| {
-            let index = index as usize;
-            if nodes.get(index).is_some() {
-                Some(index)
-            } else {
-                None
-            }
-        })
-    };
-    let lifelines: Vec<Value> = as_array(field(scene, "lifelines"))
-        .iter()
-        .filter_map(as_index)
-        .map(|index| {
-            let name = {
-                let label = as_string(field(&nodes[index], "label"), "");
-                if label.is_empty() {
-                    field(&nodes[index], "kind").clone()
-                } else {
-                    Value::String(label)
-                }
-            };
-            // SysML 8.2.3.25: a lifeline is labelled by its occurrence and type.
-            json!({
-                "id": field(&nodes[index], "id"),
-                "name": name,
-                "typeName": field(field(&nodes[index], "attributes"), "typedByName"),
-            })
-        })
-        .collect();
-    let messages: Vec<Value> = as_array(field(scene, "messages"))
-        .iter()
-        .filter_map(|message| {
-            let index = as_index(field(message, "node"));
-            let source = field(message, "source");
-            let target = field(message, "target");
-            let order = field(message, "order");
-            let source_index = if as_string(field(source, "status"), "") == "resolved" {
-                as_index(field(source, "lifeline"))
-            } else {
-                None
-            };
-            let target_index = if as_string(field(target, "status"), "") == "resolved" {
-                as_index(field(target, "lifeline"))
-            } else {
-                None
-            };
-            let order_value = if as_string(field(order, "status"), "") == "resolved" {
-                field(order, "value").as_f64()
-            } else {
-                None
-            };
-            if index.is_none()
-                || source_index.is_none()
-                || target_index.is_none()
-                || order_value.is_none()
-            {
-                return None;
-            }
-            Some(json!({
-                "id": field(&nodes[index.unwrap()], "id"),
-                "name": if field(message, "label").is_string() {
-                    field(message, "label").clone()
-                } else {
-                    Value::String(String::new())
-                },
-                "payloadName": flow_payload_name(
-                    index.unwrap() as u64,
-                    relationships,
-                    raw_nodes,
-                    references,
-                ),
-                "source": field(&nodes[source_index.unwrap()], "id"),
-                "target": field(&nodes[target_index.unwrap()], "id"),
-                "kind": field(&nodes[index.unwrap()], "kind"),
-                "order": order_value.unwrap(),
-            }))
-        })
-        .collect();
-    Some(json!({
-        "name": name,
-        "lifelines": lifelines,
-        "messages": messages,
-        "sourceMessageCount": as_array(field(scene, "messages")).len(),
-        "activations": [],
-        "fragments": [],
-    }))
 }
 
 fn is_part_metaclass(metaclass: &str) -> bool {
@@ -3479,18 +3301,19 @@ fn prepare_typed_diagram_product(input: &Value) -> Option<Result<Value, String>>
         })
         .collect();
     let metadata = field(projection, "metadata");
-    let sequence_diagram = if selected_kind == "sequence-view" {
-        sequence_diagram_from_scene(
-            selected_name,
-            &nodes,
-            field(projection, "scene"),
-            as_array(field(projection, "relationships")),
-            projection_nodes,
-            &references,
-        )
-    } else {
-        None
-    };
+    let sequence = crate::sequence::diagram(
+        field(projection, "scene"),
+        &nodes,
+        projection_nodes,
+        |message| {
+            flow_payload_name(
+                message as u64,
+                as_array(field(projection, "relationships")),
+                projection_nodes,
+                &references,
+            )
+        },
+    );
     let mut meta = json!({
         "selectedDiagramReference": field(selected, "reference")
             .as_u64()
@@ -3506,8 +3329,8 @@ fn prepare_typed_diagram_product(input: &Value) -> Option<Result<Value, String>>
     if let Some(matrix) = crate::grid_matrix::matrix(projection) {
         meta["matrix"] = json!(matrix);
     }
-    if let Some(sequence_diagram) = sequence_diagram {
-        meta["sequenceDiagram"] = sequence_diagram;
+    if let Some(sequence) = sequence {
+        meta["sequenceDiagram"] = json!(sequence);
     }
     let mut edges = edges;
     if tree {

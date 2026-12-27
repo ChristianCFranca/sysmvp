@@ -428,7 +428,7 @@ package Repro {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:d5f8153fc533aa51a1d15029c85428b11c0c16634a9d95eeef42fa5f917af953",
   "documents": [
     {
@@ -1477,27 +1477,51 @@ package Repro {
       }
     ],
     "scene": {
+      "contradictions": [],
+      "events": [
+        {
+          "lifeline": 0,
+          "node": 13
+        },
+        {
+          "lifeline": 1,
+          "node": null
+        },
+        {
+          "lifeline": 0,
+          "node": 14
+        },
+        {
+          "lifeline": 1,
+          "node": null
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        12,
-        15
+        {
+          "head": "part",
+          "node": 12,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 15,
+          "owner": null
+        }
       ],
       "messages": [
         {
           "label": "ZFirst",
           "navigation": 5,
           "node": 2,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 12,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 15,
+            "event": 1,
             "status": "resolved"
           }
         },
@@ -1505,19 +1529,43 @@ package Repro {
           "label": "ASecond",
           "navigation": 8,
           "node": 7,
-          "order": {
-            "status": "resolved",
-            "value": 2
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 12,
+            "event": 2,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 15,
+            "event": 3,
             "status": "resolved"
           }
+        }
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            2,
+            3
+          ],
+          "phase": null,
+          "unorderedWith": []
+        }
+      ],
+      "stretches": [],
+      "successions": [
+        {
+          "navigation": 12,
+          "source": 0,
+          "target": 2
         }
       ]
     }

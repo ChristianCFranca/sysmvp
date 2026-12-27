@@ -288,6 +288,37 @@ the connectors the action declares between its own parameters, and does not repo
 missing. A connector inside an action that joins parts or ports is drawn. Fixture:
 [diagram_interconnection_action_connectors](../tests/snapshots/generation/diagram_interconnection_action_connectors.md).
 
+### What a Sequence View shows beside its notation
+
+SysML 2.0 8.2.3.9 (p. 206) gives a sequence view parts and ports with lifelines, events, messages and
+successions, and 9.2.20.2.7 (p. 518) says that time runs down the page. Neither says how to place
+what the model leaves without an order. Our choices:
+
+- **Order**: it comes from successions (7.13.5) and from each message, which is sent before it is
+  received (9.2.9.2.3, p. 473). Rows the model does not order stand in declaration order. A rail to
+  the left of the drawing, outside the notation, is solid where the model sets the order and dotted
+  where it does not, and a brace marks each stretch where the order is open.
+- **A message is level** when nothing else happens between its two ends. Messages that cross in
+  transit are drawn slanted, since no level line can hold their order.
+- **Event names** appear where they tell something: at the ends of a slanted message, at the ends of
+  a succession between lifelines, with a multiplicity, on an event without a message, and in a
+  contradiction.
+- **Ports**: `sq-port` gives a port a lifeline. We draw it for a port that has an event of its own.
+- **Phases**: a `timeslice` that holds messages is a titled area around them. A succession between
+  two phases orders everything in them.
+- **An event takes time**, as any occurrence does. So `first call then reply` holds when `call` ends
+  in the event where `reply` starts.
+- **A contradiction** is drawn, not hidden: the succession that closes the cycle goes up the page, in
+  red, and the view is reported as incomplete. The specification makes such a model unsatisfiable,
+  not badly formed, so the model itself gets no error.
+
+Fixtures: [crossing messages](../tests/snapshots/generation/sequence_crossing_messages.md),
+[no order](../tests/snapshots/generation/sequence_readings_in_any_order.md),
+[ports](../tests/snapshots/generation/sequence_use_case_ports.md),
+[phases](../tests/snapshots/generation/sequence_phases.md),
+[a contradiction](../tests/snapshots/generation/sequence_contradiction.md) and
+[one event](../tests/snapshots/generation/diagram_sequence_complete.md).
+
 ### A satisfy the model's values contradict
 
 `satisfy R by x` is a kind of assert constraint usage that asserts `R` is satisfied with `x` as its

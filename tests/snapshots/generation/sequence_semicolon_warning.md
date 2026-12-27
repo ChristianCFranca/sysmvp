@@ -310,7 +310,7 @@ package WarningView {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:880fea6937da1203c584e7bbe7583b0c2fe332725ba804b3676a08bf0ebffb6e",
   "documents": [
     {
@@ -890,31 +890,60 @@ package WarningView {
       }
     ],
     "scene": {
+      "contradictions": [],
+      "events": [
+        {
+          "lifeline": 0,
+          "node": null
+        },
+        {
+          "lifeline": 1,
+          "node": null
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        6,
-        7
+        {
+          "head": "part",
+          "node": 6,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 7,
+          "owner": null
+        }
       ],
       "messages": [
         {
           "label": "M",
           "navigation": 5,
           "node": 1,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 6,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 7,
+            "event": 1,
             "status": "resolved"
           }
         }
-      ]
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        }
+      ],
+      "stretches": [],
+      "successions": []
     }
   }
 }

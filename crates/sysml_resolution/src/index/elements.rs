@@ -854,6 +854,21 @@ impl<D> SemanticModel<D> {
             .is_some_and(|facts| facts.modifiers.parallel)
     }
 
+    /// Whether a usage is declared `event` (SysML `EventOccurrenceUsage`).
+    pub(crate) fn is_event_occurrence(&self, symbol: SymbolId) -> bool {
+        self.declaration_of(symbol)
+            .and_then(|id| self.storage.declaration_facts(id))
+            .is_some_and(|facts| facts.modifiers.event)
+    }
+
+    pub(crate) fn is_timeslice(&self, symbol: SymbolId) -> bool {
+        self.declaration_of(symbol)
+            .and_then(|id| self.storage.declaration_facts(id))
+            .is_some_and(|facts| {
+                facts.portion_kind == Some(crate::lower::facts::PortionKind::Timeslice)
+            })
+    }
+
     /// The accepting feature carried by a transition's canonical trigger action.
     pub(crate) fn owned_transition_trigger(
         &self,

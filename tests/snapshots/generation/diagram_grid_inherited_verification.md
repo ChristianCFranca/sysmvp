@@ -528,7 +528,7 @@ package Verify {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:3566f1ed01de41e6a3d938e39c48a063d724d40cd2a94950c26c1f4d74431e82",
   "documents": [
     {

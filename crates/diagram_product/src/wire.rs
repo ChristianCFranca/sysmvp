@@ -202,14 +202,28 @@ pub enum CompletenessStatus {
 )]
 pub enum IncompleteReason {
     ParseRecovery,
-    UnsupportedSyntax { diagnostics: Vec<SyntaxDiagnostic> },
+    UnsupportedSyntax {
+        diagnostics: Vec<SyntaxDiagnostic>,
+    },
     NonConverged,
-    ExposureUnresolved { exposure: usize },
-    ExposureAmbiguous { exposure: usize },
-    ExposureUnsupported { exposure: usize },
-    RelationshipUnresolved { relationship_kind: String },
-    RelationshipAmbiguous { relationship_kind: String },
-    RelationshipUnsupported { relationship_kind: String },
+    ExposureUnresolved {
+        exposure: usize,
+    },
+    ExposureAmbiguous {
+        exposure: usize,
+    },
+    ExposureUnsupported {
+        exposure: usize,
+    },
+    RelationshipUnresolved {
+        relationship_kind: String,
+    },
+    RelationshipAmbiguous {
+        relationship_kind: String,
+    },
+    RelationshipUnsupported {
+        relationship_kind: String,
+    },
     ViewFilterUnresolved,
     ViewFilterAmbiguous,
     ViewFilterUnsupported,
@@ -218,8 +232,13 @@ pub enum IncompleteReason {
     ViewRenderingUnsupported,
     GeometryFactsUnavailable,
     SequenceMessageEndpointOutsideLifeline,
-    SequenceOrderingCycle { witness: Vec<SequenceCycleStep> },
-    SequenceContentOmitted { elements: Vec<usize> },
+    /// Each element happens before the next, and the last before the first.
+    SequenceOrderingCycle {
+        elements: Vec<usize>,
+    },
+    SequenceContentOmitted {
+        elements: Vec<usize>,
+    },
 }
 
 #[derive(Deserialize, TS)]
@@ -228,15 +247,6 @@ pub struct SyntaxDiagnostic {
     pub code: String,
     pub message: String,
     pub source: usize,
-}
-
-#[derive(Deserialize, TS)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct SequenceCycleStep {
-    pub source: usize,
-    pub target: usize,
-    pub events: Vec<usize>,
-    pub provenance: Provenance,
 }
 
 macro_rules! projection {
@@ -683,14 +693,58 @@ marker_scene! {
     GeometryScene => (GeometrySceneKind, "geometry"),
 }
 
+/// An interaction (SysML 8.2.3.9). `node` is an index into the projection's nodes; every other
+/// index is into a list of this scene.
 #[derive(Deserialize, TS)]
 #[serde(deny_unknown_fields)]
 pub struct SequenceScene {
     pub kind: SequenceSceneKind,
-    pub lifelines: Vec<usize>,
+    pub lifelines: Vec<SequenceLifeline>,
+    pub events: Vec<SequenceEvent>,
+    /// In declaration order.
     pub messages: Vec<SequenceMessage>,
+    /// The authored successions between two events, in declaration order.
+    pub successions: Vec<SequenceSuccession>,
+    /// The parts of the interaction's life (`timeslice`) that hold messages of their own.
+    pub phases: Vec<SequencePhase>,
+    /// The events from top to bottom.
+    pub rows: Vec<SequenceRow>,
+    /// Consecutive rows whose order the model leaves open.
+    pub stretches: Vec<SequenceStretch>,
+    /// Statements that cannot all hold.
+    pub contradictions: Vec<SequenceContradiction>,
 }
 status!(SequenceSceneKind, Sequence, "sequence");
+
+/// What a lifeline hangs from, which names the keyword its head is drawn with.
+#[derive(Clone, Copy, PartialEq, Eq, Deserialize, TS)]
+#[serde(rename_all = "kebab-case")]
+pub enum SequenceHead {
+    Part,
+    Port,
+    /// The subject and the actors of a case.
+    Subject,
+    Actor,
+}
+
+#[derive(Deserialize, TS)]
+#[serde(deny_unknown_fields)]
+pub struct SequenceLifeline {
+    pub node: usize,
+    pub head: SequenceHead,
+    /// On the lifeline of a port: the lifeline of the part that has it, which comes just before
+    /// the lifelines of its ports.
+    pub owner: Option<usize>,
+}
+
+#[derive(Deserialize, TS)]
+#[serde(deny_unknown_fields)]
+pub struct SequenceEvent {
+    /// `null` when a message names the part or port itself, and the model has no element for the
+    /// event.
+    pub node: Option<usize>,
+    pub lifeline: usize,
+}
 
 #[derive(Deserialize, TS)]
 #[serde(deny_unknown_fields)]
@@ -699,7 +753,7 @@ pub struct SequenceMessage {
     pub label: Option<String>,
     pub source: SequenceEndpoint,
     pub target: SequenceEndpoint,
-    pub order: SequenceOrder,
+    pub phase: Option<usize>,
     pub provenance: Provenance,
     pub navigation: usize,
 }
@@ -707,7 +761,7 @@ pub struct SequenceMessage {
 #[derive(Deserialize, TS)]
 #[serde(tag = "status", rename_all = "kebab-case")]
 pub enum SequenceEndpoint {
-    Resolved { lifeline: usize },
+    Resolved { event: usize },
     Ambiguous,
     Unresolved,
     Unsupported,
@@ -715,11 +769,60 @@ pub enum SequenceEndpoint {
 }
 
 #[derive(Deserialize, TS)]
-#[serde(tag = "status", rename_all = "kebab-case")]
-pub enum SequenceOrder {
-    Resolved { value: u32 },
-    Cyclic,
-    BlockedByCycle,
+#[serde(deny_unknown_fields)]
+pub struct SequenceSuccession {
+    pub source: usize,
+    pub target: usize,
+    pub navigation: Option<usize>,
+}
+
+#[derive(Deserialize, TS)]
+#[serde(deny_unknown_fields)]
+pub struct SequencePhase {
+    pub node: usize,
+    /// The phase that contains this one, which comes before it in the list.
+    pub owner: Option<usize>,
+}
+
+/// One height of the drawing. Rows that the model does not order stand in declaration order.
+#[derive(Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct SequenceRow {
+    /// Both ends of a message, one event, or the ends of messages that cross in transit.
+    pub events: Vec<usize>,
+    pub phase: Option<usize>,
+    /// The rows above it that the model does not put before it.
+    pub unordered_with: Vec<usize>,
+}
+
+#[derive(Deserialize, TS)]
+#[serde(deny_unknown_fields)]
+pub struct SequenceStretch {
+    pub first: usize,
+    pub last: usize,
+    /// Whether no two of the rows are ordered, and not only some.
+    pub unordered: bool,
+}
+
+#[derive(Deserialize, TS)]
+#[serde(deny_unknown_fields)]
+pub struct SequenceContradiction {
+    /// The last declared statement of the cycle, which is left out of the order.
+    pub closing: SequenceClosing,
+    pub events: Vec<usize>,
+}
+
+#[derive(Deserialize, TS)]
+#[serde(tag = "kind", rename_all = "kebab-case")]
+pub enum SequenceClosing {
+    Message {
+        message: usize,
+    },
+    Succession {
+        succession: usize,
+    },
+    /// A succession between phases, which has no line of its own.
+    Phases,
 }
 
 #[derive(Deserialize, TS)]

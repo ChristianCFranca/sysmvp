@@ -116,7 +116,7 @@ package Model {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:9b9663f8f42180d57513a0f10a44ffeed8e3323ee548b16d72ba0c5547d79778",
   "documents": [
     {
@@ -203,9 +203,15 @@ package Model {
     ],
     "relationships": [],
     "scene": {
+      "contradictions": [],
+      "events": [],
       "kind": "sequence",
       "lifelines": [],
-      "messages": []
+      "messages": [],
+      "phases": [],
+      "rows": [],
+      "stretches": [],
+      "successions": []
     }
   }
 }

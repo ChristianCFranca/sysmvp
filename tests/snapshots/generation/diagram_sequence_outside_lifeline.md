@@ -284,7 +284,7 @@ package SequenceOutside {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:2217f62073824d52eb25a7e5845317178fbbbf4d70f69a568e1634c13543a0b0",
   "documents": [
     {
@@ -795,29 +795,49 @@ package SequenceOutside {
       }
     ],
     "scene": {
+      "contradictions": [],
+      "events": [
+        {
+          "lifeline": 0,
+          "node": 7
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        6
+        {
+          "head": "part",
+          "node": 6,
+          "owner": null
+        }
       ],
       "messages": [
         {
           "label": "delivery",
           "navigation": 3,
           "node": 1,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 6,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
             "status": "outside-lifeline"
           }
         }
-      ]
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0
+          ],
+          "phase": null,
+          "unorderedWith": []
+        }
+      ],
+      "stretches": [],
+      "successions": []
     }
   }
 }

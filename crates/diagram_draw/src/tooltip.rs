@@ -139,11 +139,9 @@ fn behavior_node_label(nodes_by_id: &HashMap<&str, &PreparedNode>, id: &str) -> 
     }
 }
 
-/// Port of the `action-flow-view`/`state-transition-view`/`sequence-view` branches of
-/// `edgeTooltipDescriptor` (the `interconnection-view` and default/General-View branches are
-/// covered by `edge_tooltip_descriptor` above, which operates on the unrelated `LaidOutEdge`
-/// shape). Sequence never actually resolves this descriptor in practice -- see `sequence.rs`'s
-/// module docs -- but the branch is ported for completeness/future reuse.
+/// Port of the `action-flow-view`/`state-transition-view` branches of `edgeTooltipDescriptor` (the
+/// `interconnection-view` and default/General-View branches are covered by
+/// `edge_tooltip_descriptor` above, which operates on the unrelated `LaidOutEdge` shape).
 pub fn behavior_edge_tooltip_descriptor(
     view: &str,
     edge: &PreparedEdge,
@@ -151,7 +149,6 @@ pub fn behavior_edge_tooltip_descriptor(
 ) -> TooltipDescriptor {
     let attrs = &edge.attributes;
     let raw_kind = match view {
-        "sequence-view" => "message".to_string(),
         "state-transition-view" => "transition".to_string(),
         "action-flow-view" => {
             let succession_flag = matches!(attrs.get("succession"), Some(Value::Bool(true)));
@@ -165,11 +162,7 @@ pub fn behavior_edge_tooltip_descriptor(
         _ => "relationship".to_string(),
     };
     let title = humanize(if raw_kind.is_empty() {
-        if view == "sequence-view" {
-            "message"
-        } else {
-            "relationship"
-        }
+        "relationship"
     } else {
         &raw_kind
     });
@@ -221,16 +214,6 @@ pub fn behavior_edge_tooltip_descriptor(
             push_row(&mut rows, "Guard", &attr_text(attrs, "guard"));
             push_row(&mut rows, "Effect", &attr_text(attrs, "effect"));
             push_row(&mut rows, "Send", &attr_text(attrs, "send"));
-        }
-        "sequence-view" => {
-            let message_kind = attr_text(attrs, "messageKind");
-            let kind = if !message_kind.is_empty() {
-                message_kind
-            } else {
-                attr_text(attrs, "kind")
-            };
-            push_row(&mut rows, "Message kind", &kind);
-            push_row(&mut rows, "Order", &attr_text(attrs, "order"));
         }
         _ => {}
     }

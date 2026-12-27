@@ -657,7 +657,7 @@ package InheritedViews {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:4ddbaf8f6231f65274ce6596145cded173a5394217706a7f5428c0a2bfa7bde6",
   "documents": [
     {

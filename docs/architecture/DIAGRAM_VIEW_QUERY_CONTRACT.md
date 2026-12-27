@@ -64,7 +64,7 @@ negation preserves unresolved, ambiguous and unsupported predicate outcomes.
 | Interconnection | Exposed parts; ports; nested ownership; connector declarations and resolved connector ends; authored direction/conjugation when published; the direction a port's directed features give it (`featureDirection`), derived and kept apart from the authored one; provenance | Nested part nodes with ports on the node boundary and connector edges (SysML 8.2.3.11). Ports and connector usages are not peer boxes. Missing or unsupported connector ends/direction remain typed incomplete facts |
 | Action flow | Exposed action definitions/usages and control nodes; resolved successions/flows, including the source the lowering settles for a `then` shorthand (SysML 7.17.4); the inherited `start`/`done` where a succession begins or ends at them; directed features (parameters) with their authored direction; the guard of a conditional succession as written, or `else` (`successionGuard`); effects when published | Action/control nodes, start and done nodes, parameters on the boundary of their action, and ordered flow edges. A consumer does not work out the source of a `then` from member order. Unsupported guards or effects are explicit reasons |
 | State transition | Exposed state definitions; states and the states they own; final nodes; initial/succession and transition endpoints; trigger/guard/effect facts; the entry, do and exit action of a state with its role (`stateSubaction`); provenance | State/control nodes, a state's nested states inside it, its state actions, and transition edges with typed trigger, guard, effect, source, and completeness |
-| Sequence | Exposed participants/lifelines; authored sends/messages and resolved ends; authoritative ordering; activations/fragments only when published | Lifeline columns and message edges. No activation, fragment, or message order is fabricated |
+| Sequence | Exposed participants/lifelines, ports included; events, messages and successions; phases; rows with what the model orders and what it leaves open | Lifeline columns, message lines, phases and an order rail. No order is fabricated: an open one is drawn as open |
 | Browser | Resolved exposure plus canonical membership facts (owned and inherited) and source identities | Collapsible membership tree rooted at the exposed scope (SysML 9.2.20.2.2): each row's owned members and, for a usage, the members it inherits from its types, siblings in declaration order. The exposed roots' members are projected; deeper branches are projected when the client names them by row key (`spec42/diagram` `expanded`). Each row records its membership (`owned`/`inherited`) and whether its members are `loaded`, `unloaded` or `none`; inherited rows are drawn with the `^` prefix (8.2.3.6). Lowering structure (flow ends and their descendants, value expressions) is not a member to browse. Authored anonymous features remain members; an absent name does not identify lowering structure |
 | Grid | Explicit exposed elements; authored relationships between two exposed elements (allocation, dependency, binding, and the General View's specialization family), including relationship usages owned outside the exposed scope | SysML 9.2.20.2.5: a relationship matrix. Rows are the exposed elements at the source ends of those relationships, columns those at the target ends, both in declaration order, and each relationship is a cell naming its edge; an exposed element with no such relationship is neither. The members of exposed elements are not rows. Without any such relationship the grid is an element table with one row per exposed element. With two exposures and no rendering, the exposures are the two axes: the matrix lists every element of each, related or not (`complete`). Labels never create a cell or column |
 | Geometry | Authored or evaluated geometry facts and their source/provenance | Provisional 2D primitives only for authoritative coordinates. Otherwise the exposed elements remain present with typed geometry incompleteness |
@@ -209,7 +209,7 @@ complete item/part subtree; a descendant never becomes a loose root because its 
 
 ## Generated consumer contract
 
-The schema-15 wire shape is declared in `crates/diagram_product/src/wire.rs`. Unsupported-syntax
+The schema-16 wire shape is declared in `crates/diagram_product/src/wire.rs`. Unsupported-syntax
 reasons carry `diagnostics`, each with a `code`, `message`, and interned `source` index.
 Its `projection` is a discriminated union keyed by the view kind, so each view carries only its own metadata and scene
 shape. The Rust publisher validates every product against this contract before returning it.
@@ -235,7 +235,8 @@ port types itself. Schema 10 adds a node's authored `multiplicity` as it is writ
 (`[6]`, `[0..*]`), or `null` when none was authored or a bound is an expression; a multiplicity, its
 bounds and any KerML expression that is not a SysML usage are never nodes of a view. The grid
 metadata's `complete` says that a matrix's axes list every element their exposures give, so an empty
-row or column is an untraced element. The generated schema constant is derived from the Rust owner and imported by
+row or column is an untraced element. Schema 16 replaces the sequence scene's ordinals and cycle
+witnesses with the events, rows, phases and contradictions described below. The generated schema constant is derived from the Rust owner and imported by
 TypeScript consumers. A product of an earlier schema is not accepted. The renderer's legacy pre-schema-5 adapters
 remain boundary-only compatibility code. A future incompatible wire change must increment `schemaVersion`, regenerate
 the bindings, update the checked-in product corpus, and migrate consumers in the same change.
@@ -253,20 +254,37 @@ Messages relate source and target events; graphical lifeline ordering represents
 precedence. A nested occurrence alone is not a nested sequence view. The fixtures named
 `sequence_*` in the generation corpus exercise these boundaries and the current support limits.
 
-The semantic projection derives precedence from authored message successions and nonempty paths
-between sending events, including message transfer arcs between actual events. A participant
-used directly as a message endpoint is a lifeline, not a shared event. Shared lifelines, fan-in,
-fan-out, reply messages, and self messages do not alone establish precedence or a cycle. A
-resolved ordinal gives deterministic display order consistent with modeled precedence; an
-unconstrained tie does not assert an authored execution order.
+The scene of a sequence view is drawn without further analysis of the model. All its indexes are
+into its own lists, except `node`, which is an index into the projection's nodes:
 
-`sequence-ordering-cycle` carries closed witnesses whose steps name source and target message
-node indexes, event-path node indexes, and authored or implied provenance. Contextual occurrence
-identity is retained before assigning indexes. Only messages on a cycle are `cyclic`; dependent
-messages that cannot be ordered are `blocked-by-cycle`. Unrelated messages retain their order.
+- `lifelines`: the parts and ports, the subject and the actors of the exposed occurrence, in
+  declaration order. `head` says which one it is. A port that has an event of its own gets a
+  lifeline, right after the one of its part (`owner`).
+- `events`: what stands on a lifeline. An event has no `node` when a message names the part or port
+  itself.
+- `messages` and `successions`: the authored statements. An end that is not `resolved` has no event.
+- `phases`: the `timeslice` usages of the exposed occurrence that hold messages, outermost first.
+- `rows`: the events from top to bottom. A row holds both ends of a message, the ends of messages
+  that cross in transit, or one event. `unorderedWith` lists the rows above that the model does
+  not put before this one. Rows it does not order stand in declaration order, which asserts nothing.
+- `stretches`: runs of consecutive rows that are not all ordered; `unordered` when no two are.
+- `contradictions`: statements that cannot all hold.
 
-Only messages directly owned by the exposed sequence occurrence are currently drawn. Messages
-inside nested or structured behavior within that exposure produce `sequence-content-omitted`
+Precedence comes from the authored successions, from each message (its source event happens before
+its target event) and from successions between phases. A participant used directly as a message
+endpoint is a lifeline, not a shared event. Shared lifelines, fan-in, fan-out, reply messages, and
+self messages do not alone establish precedence or a cycle, and two messages that cross in transit
+are not a cycle: each then takes two rows. A succession between messages relates the end of the
+first to the start of the second. The two may be one event, which takes time as any occurrence.
+
+When the statements form a cycle, the messages are read first and then the successions in
+declaration order, and each one that would close a cycle is left out of the order and listed in
+`contradictions` with its events. `sequence-ordering-cycle` names the same `elements`: each happens
+before the next, and the last before the first. Everything is still drawn, and unrelated messages
+keep their order.
+
+Only messages directly owned by the exposed sequence occurrence or by one of its phases are
+currently drawn. Messages inside nested or structured behavior within that exposure produce `sequence-content-omitted`
 with the omitted node indexes. A narrow exposure does not report unrelated outer content.
 Renderers retain usable content and display typed limitations, including for empty incomplete
 results. The editor explains each reason, links its supplied source identities, and can copy the

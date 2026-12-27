@@ -1341,7 +1341,7 @@ package Verdicts {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:b1bc7f4e53cd84cd4ad50a8ab59b2de35226eb539cdf2188a1e2258413f0cf15",
   "documents": [
     {
