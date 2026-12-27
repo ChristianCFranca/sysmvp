@@ -1,0 +1,898 @@
+{
+ "product": {
+  "schemaVersion": 16,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     26,
+     12,
+     26,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     16,
+     27,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     16,
+     28,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     29,
+     16,
+     29,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     16,
+     30,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     16,
+     41,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     12,
+     42,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     13,
+     42,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     33,
+     42,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     48,
+     42,
+     58
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     60,
+     42,
+     71
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     73,
+     42,
+     83
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     43,
+     12,
+     43,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     43,
+     13,
+     43,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     43,
+     33,
+     43,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     43,
+     47,
+     43,
+     58
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     43,
+     62,
+     43,
+     73
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
+     9,
+     50,
+     21
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::TradeOffs::Found"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::TradeOffs::Found::tubes"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::TradeOffs::Found::tubes::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::TradeOffs::Found::welds"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::TradeOffs::Found::welds::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::TradeOffs::TradeOffMetadata"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Wishes"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Wishes::cheapFrame"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Wishes::lightFrame"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Wishes::quickRepair"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Wishes::strongFrame"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::dotElsewhere"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 6,
+    "ownerQualifiedName": "BikeWorkshop::TradeOffs::Found::tubes",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 12,
+    "ownerQualifiedName": "BikeWorkshop::TradeOffs::Found::welds",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "connectorEnd",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "connection",
+    "ordinal": 10
+   }
+  ],
+  "selectedView": {
+   "reference": 11,
+   "kind": "general-view",
+   "name": "dotElsewhere",
+   "source": 17
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    5
+   ],
+   "nodes": [
+    {
+     "reference": 6,
+     "presentationKey": "p:0a8e7194e6979de9bbbe5bc7ced6d87dea5eeed0317f55fef67ee9b6b9f6eff7",
+     "metaclass": "Package",
+     "notationRole": "namespace",
+     "name": "Wishes",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "requirements",
+       "provenance": "direct",
+       "members": [
+        2,
+        4,
+        1,
+        3
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:8318cb0150890dd9997e1045c666d82d5e225a7fcacad5b2ef33455efdcbb2aa",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "cheapFrame",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:76845fa40f92d47ce06c414f357862df2f0ea9cb25e92403293f79f7328b9165",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "lightFrame",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:9d913f9e76a66b17a1e482b61bf68f566f80822b419483fbe0565467481a57f6",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "quickRepair",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:2234c4c9086717d69daafccc88344fb7d470e61adcf5242d3be0a29f6e0f4fcb",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "strongFrame",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 0,
+     "presentationKey": "p:b7989098bfa33f94b0c9e67647230cbe338e3afba54ef83674333ac2473903ee",
+     "metaclass": "Package",
+     "notationRole": "namespace",
+     "name": "Found",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 5,
+     "compartments": [
+      {
+       "kind": "connections",
+       "provenance": "direct",
+       "members": [
+        6,
+        8
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:6eb2d4ab0bae1c487764ee533eb83617e0d2213161746e660f9c1d7fdddab18d",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": "tubes",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 8,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        7
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:9bc46023b9adf39f5c48ca684febd6f512ea7779f51c725aefea2b11456365a3",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 6,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "tradeoff"
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:3e87704a40baf25062c23b234092e0532a13802301b6eaec45942f7fa2684be0",
+     "metaclass": "ConnectionUsage",
+     "notationRole": "usage",
+     "name": "welds",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 14,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        9
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:8faf48ce052ece137714a027bd022ca0198f84ffab70b75f757bb56a3f0d328a",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 8,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "tradeoff"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 16,
+     "source": 6,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "node": 2
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 17,
+     "source": 6,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "node": 4
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 18,
+     "source": 6,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "node": 1
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 21,
+     "source": 7,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 5
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 22,
+     "source": 8,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "node": 4
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 23,
+     "source": 8,
+     "kind": "connectorEnd",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 25,
+     "source": 9,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 5
+     },
+     "provenance": "authored",
+     "navigation": 13
+    }
+   ],
+   "edges": [
+    {
+     "reference": 26,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 27,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 28,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 29,
+     "source": 0,
+     "target": 4,
+     "origin": 4,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 14,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 17,
+     "source": 6,
+     "target": 2,
+     "origin": 6,
+     "kind": "connectorEnd",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 18,
+     "source": 6,
+     "target": 4,
+     "origin": 6,
+     "kind": "connectorEnd",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 19,
+     "source": 6,
+     "target": 1,
+     "origin": 6,
+     "kind": "connectorEnd",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 20,
+     "source": 6,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 15,
+     "source": 5,
+     "target": 8,
+     "origin": 8,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 30,
+     "source": 4,
+     "target": 3,
+     "origin": 8,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 24,
+     "source": 8,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 12
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     5
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "dotElsewhere",
+   "shortName": null,
+   "qualifiedName": "BikeWorkshop::dotElsewhere",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+    "range": [
+     50,
+     9,
+     50,
+     21
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Wishes",
+      "shortName": null,
+      "qualifiedName": "BikeWorkshop::Wishes",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "range": [
+        26,
+        12,
+        26,
+        18
+       ]
+      }
+     },
+     "path": "Wishes"
+    },
+    "wildcard": false,
+    "recursive": true,
+    "candidates": 5,
+    "selected": 5,
+    "exposed": 5,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Found",
+      "shortName": null,
+      "qualifiedName": "BikeWorkshop::TradeOffs::Found",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "range": [
+        41,
+        16,
+        41,
+        21
+       ]
+      }
+     },
+     "path": "TradeOffs::Found"
+    },
+    "wildcard": false,
+    "recursive": true,
+    "candidates": 3,
+    "selected": 3,
+    "exposed": 3,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 8,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 8
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

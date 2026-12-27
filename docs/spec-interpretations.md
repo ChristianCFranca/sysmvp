@@ -266,6 +266,16 @@ specification says which of them a relationship means:
   (7.6.6, p. 43). So `satisfy r by kettle.heater` is drawn on the `heater` of `kettle`, not on the
   one in `part def Kettle`.
 
+A specialization, a redefinition or a typing relates two declarations, not features in a context: the
+arrow of Table 4 goes from one usage to the other (p. 37; 8.2.3.6, p. 200). A view that draws the
+redefined feature in the definition that owns it, and again in every part that inherits it, has several
+occurrences of it. SysMVP draws the arrow to the one around the redefinition, or else to the
+declaration, and never to a copy that another part inherits. When the view leaves the declaration out,
+there is no arrow, and the redefining usage is written `pedals :>> pedals`. Fixtures:
+[diagram_general_redefined_feature_drawn_twice](../tests/snapshots/generation/diagram_general_redefined_feature_drawn_twice.md)
+and
+[diagram_general_redefined_feature_outside](../tests/snapshots/generation/diagram_general_redefined_feature_outside.md).
+
 A view that exposes a feature by itself draws nothing around it, so nothing in the drawing says whose
 it is. SysMVP then reads how the `expose` names it: `expose prototype.jug` and `expose prototype::*`
 show the `jug` of `prototype`, without what `wired` declares. The specification does not define this

@@ -1351,25 +1351,25 @@ package Model {
     },
     {
       "kind": "relationship",
-      "ordinal": 11,
+      "ordinal": 10,
       "relationshipKind": "containment",
       "source": 8
     },
     {
       "kind": "relationship",
-      "ordinal": 13,
+      "ordinal": 12,
       "relationshipKind": "containment",
       "source": 8
     },
     {
       "kind": "relationship",
-      "ordinal": 15,
+      "ordinal": 14,
       "relationshipKind": "containment",
       "source": 8
     },
     {
       "kind": "relationship",
-      "ordinal": 9,
+      "ordinal": 8,
       "relationshipKind": "noncomposite-membership",
       "source": 8
     },
@@ -1399,32 +1399,26 @@ package Model {
     },
     {
       "kind": "relationship",
-      "ordinal": 12,
+      "ordinal": 11,
       "relationshipKind": "satisfy",
       "source": 9
     },
     {
       "kind": "relationship",
-      "ordinal": 16,
+      "ordinal": 15,
       "relationshipKind": "allocate",
       "source": 10
     },
     {
       "kind": "relationship",
-      "ordinal": 10,
+      "ordinal": 9,
       "relationshipKind": "bind",
       "source": 10
     },
     {
       "kind": "relationship",
-      "ordinal": 8,
-      "relationshipKind": "noncomposite-membership",
-      "source": 10
-    },
-    {
-      "kind": "relationship",
       "ordinal": 7,
-      "relationshipKind": "redefinition",
+      "relationshipKind": "noncomposite-membership",
       "source": 10
     },
     {
@@ -1435,7 +1429,7 @@ package Model {
     },
     {
       "kind": "relationship",
-      "ordinal": 14,
+      "ordinal": 13,
       "relationshipKind": "satisfy",
       "source": 10
     },
@@ -1528,15 +1522,6 @@ package Model {
         "target": 4
       },
       {
-        "kind": "redefinition",
-        "navigation": 29,
-        "origin": 4,
-        "provenance": "authored",
-        "reference": 53,
-        "source": 4,
-        "target": 10
-      },
-      {
         "kind": "noncomposite-membership",
         "navigation": 30,
         "origin": 5,
@@ -1595,7 +1580,7 @@ package Model {
         "navigation": 10,
         "origin": 12,
         "provenance": "authored",
-        "reference": 55,
+        "reference": 54,
         "source": 4,
         "target": 1
       },
@@ -2081,10 +2066,10 @@ package Model {
         "kind": "redefinition",
         "navigation": 29,
         "provenance": "authored",
-        "reference": 54,
+        "reference": 53,
         "source": 4,
         "target": {
-          "node": 10,
+          "reference": 1,
           "status": "resolved"
         }
       },
@@ -2180,7 +2165,7 @@ package Model {
         "kind": "typing",
         "navigation": 2,
         "provenance": "authored",
-        "reference": 56,
+        "reference": 55,
         "source": 0,
         "target": {
           "reference": 7,
@@ -2191,7 +2176,7 @@ package Model {
         "kind": "typing",
         "navigation": 4,
         "provenance": "authored",
-        "reference": 57,
+        "reference": 56,
         "source": 1,
         "target": {
           "reference": 7,

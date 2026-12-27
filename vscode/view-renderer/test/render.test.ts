@@ -62,6 +62,20 @@ describe("rendering", () => {
     }
   });
 
+  it("routes every edge along the axes, without a jump where it crosses the border of a box", async () => {
+    for (const name of fixtureNames()) {
+      for (const orientation of ["vertical", "horizontal"] as const) {
+        const { layout } = await renderView(fixture(name), { registry, measure: measurer, theme: "light", orientation });
+        for (const { edge, points } of layout.edges) {
+          points.slice(1).forEach((point, index) => {
+            const offAxis = Math.min(Math.abs(point.x - points[index].x), Math.abs(point.y - points[index].y));
+            expect(offAxis, `${name} ${orientation} ${edge.id}`).toBeLessThanOrEqual(1);
+          });
+        }
+      }
+    }
+  });
+
   it("changes only colours between themes", async () => {
     const light = await render("webshop-connections", "light");
     const dark = await render("webshop-connections", "dark");

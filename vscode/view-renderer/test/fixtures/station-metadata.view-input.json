@@ -330,7 +330,13 @@
     "kind": "relationship",
     "source": 4,
     "relationshipKind": "containment",
-    "ordinal": 7
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 8
    },
    {
     "kind": "relationship",
@@ -343,12 +349,6 @@
     "source": 4,
     "relationshipKind": "noncomposite-membership",
     "ordinal": 10
-   },
-   {
-    "kind": "relationship",
-    "source": 4,
-    "relationshipKind": "noncomposite-membership",
-    "ordinal": 11
    },
    {
     "kind": "relationship",
@@ -366,7 +366,7 @@
     "kind": "relationship",
     "source": 5,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 8
+    "ordinal": 7
    },
    {
     "kind": "relationship",
@@ -414,7 +414,7 @@
     "kind": "relationship",
     "source": 7,
     "relationshipKind": "noncomposite-membership",
-    "ordinal": 6
+    "ordinal": 5
    },
    {
     "kind": "relationship",
@@ -439,12 +439,6 @@
     "source": 8,
     "relationshipKind": "noncomposite-membership",
     "ordinal": 1
-   },
-   {
-    "kind": "relationship",
-    "source": 8,
-    "relationshipKind": "redefinition",
-    "ordinal": 5
    },
    {
     "kind": "relationship",
@@ -859,7 +853,7 @@
      "navigation": 10
     },
     {
-     "reference": 44,
+     "reference": 43,
      "source": 1,
      "kind": "typing",
      "target": {
@@ -881,7 +875,7 @@
      "navigation": 12
     },
     {
-     "reference": 46,
+     "reference": 45,
      "source": 2,
      "kind": "redefinition",
      "target": {
@@ -892,7 +886,7 @@
      "navigation": 13
     },
     {
-     "reference": 45,
+     "reference": 44,
      "source": 3,
      "kind": "typing",
      "target": {
@@ -914,7 +908,7 @@
      "navigation": 15
     },
     {
-     "reference": 42,
+     "reference": 41,
      "source": 4,
      "kind": "redefinition",
      "target": {
@@ -925,12 +919,12 @@
      "navigation": 17
     },
     {
-     "reference": 43,
+     "reference": 42,
      "source": 5,
      "kind": "redefinition",
      "target": {
       "status": "resolved",
-      "node": 12
+      "reference": 2
      },
      "provenance": "authored",
      "navigation": 19
@@ -1036,15 +1030,6 @@
      "kind": "noncomposite-membership",
      "provenance": "authored",
      "navigation": 18
-    },
-    {
-     "reference": 41,
-     "source": 5,
-     "target": 12,
-     "origin": 5,
-     "kind": "redefinition",
-     "provenance": "authored",
-     "navigation": 19
     },
     {
      "reference": 36,

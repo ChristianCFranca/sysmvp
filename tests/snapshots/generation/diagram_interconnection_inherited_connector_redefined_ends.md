@@ -1990,7 +1990,7 @@ package Model {
         "reference": 48,
         "source": 4,
         "target": {
-          "node": 2,
+          "reference": 3,
           "status": "resolved"
         }
       }

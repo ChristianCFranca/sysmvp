@@ -3,10 +3,10 @@
 // result is returned in absolute coordinates.
 import ELK from "elkjs/lib/elk.bundled.js";
 import type { ElkExtendedEdge, ElkLabel, ElkNode, ElkPort, LayoutOptions } from "elkjs/lib/elk-api.js";
-import { headerCentre, widthWithRoom } from "./header.ts";
+import { headerCentre, isTabCrossed, widthWithRoom } from "./header.ts";
 import { sideOf, type Box, type PlacedEdge, type PlacedNode, type PlacedPort, type PlacedScene, type Point } from "../geometry.ts";
 import type { MeasureContext, Registry, ShapeMetrics } from "../registry.ts";
-import type { Scene, SceneEdgeLabel, SceneNode, ScenePort, Side, TextLine } from "../scene.ts";
+import { boxesAround, type Scene, type SceneEdgeLabel, type SceneNode, type ScenePort, type Side, type TextLine } from "../scene.ts";
 
 const ELK_SIDE: Record<Side, string> = { north: "NORTH", south: "SOUTH", east: "EAST", west: "WEST" };
 
@@ -78,12 +78,35 @@ function defaultSide(port: ScenePort): Side | undefined {
   return undefined;
 }
 
+/** What the first layout found that some boxes need beyond their own measure, by node id. */
+interface Room {
+  /** The width that leaves a header a place beside the lines through it. */
+  widths: Map<string, number>;
+  /** The space on the left that leaves a name tab clear of the lines to what is inside. */
+  indents: Map<string, number>;
+}
+
+const NO_ROOM: Room = { widths: new Map(), indents: new Map() };
+
 interface Built {
-  /** The width some boxes need beyond their own measure, by node id. */
-  widths: ReadonlyMap<string, number>;
+  room: Room;
+  /** The boxes that an edge crosses the border of, by node id. */
+  crossed: ReadonlySet<string>;
   metrics: Map<string, ShapeMetrics>;
   ports: Map<string, ScenePort>;
   labels: Map<string, SceneEdgeLabel>;
+}
+
+/** The boxes with an end of some edge inside them and its other end outside. */
+function crossedBoxes(scene: Scene): Set<string> {
+  const around = boxesAround(scene.nodes);
+  const crossed = new Set<string>();
+  for (const { source, target } of scene.edges) {
+    const [from, to] = [around.get(source) ?? [], around.get(target) ?? []];
+    for (const box of from) if (!to.includes(box)) crossed.add(box);
+    for (const box of to) if (!from.includes(box)) crossed.add(box);
+  }
+  return crossed;
 }
 
 /** Where ELK puts a port of `size` whose centre is at `ratio` of a `width` x `height` node: on
@@ -135,7 +158,7 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
   const leaf = node.children.length === 0;
   const inset = metrics.childInset;
   // The size ELK starts from; it is also the size port ratios are measured against.
-  let width = Math.ceil(Math.max(metrics.width, node.minWidth ?? 0, built.widths.get(node.id) ?? 0));
+  let width = Math.ceil(Math.max(metrics.width, node.minWidth ?? 0, built.room.widths.get(node.id) ?? 0));
   let height = Math.ceil(Math.max(leaf ? metrics.height : metrics.height + inset.top + inset.bottom, node.minHeight ?? 0));
   // FIXED_RATIO is honoured on leaf nodes only: elkjs 0.12 fails on a node with children and
   // FIXED_RATIO ports under INCLUDE_CHILDREN. A node with children ignores the ratios.
@@ -155,8 +178,12 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
       labels: port.label ? [{ id: `${port.id}:label`, text: plain(port.label), ...labelSize(port.label, context) }] : [],
     };
   });
+  // A box that edges cross the border of has a side to keep only if it has ports. Told to keep its
+  // sides without any, ELK takes those edges through its left and right, where a scene that reads
+  // top to bottom leaves them no way, and joins the two ends with a diagonal over everything.
+  const fixed = sides.every((side) => side !== undefined) && (sides.length > 0 || !built.crossed.has(node.id));
   const options: LayoutOptions = {
-    "elk.portConstraints": ratios ? "FIXED_RATIO" : sides.every((side) => side !== undefined) ? "FIXED_SIDE" : "FREE",
+    "elk.portConstraints": ratios ? "FIXED_RATIO" : fixed ? "FIXED_SIDE" : "FREE",
     ...(node.layoutOptions ?? {}),
   };
   const base: ElkNode = { id: node.id, ports, layoutOptions: options };
@@ -208,7 +235,7 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
     layoutOptions: {
       ...spacing(context),
       ...options,
-      "elk.padding": `[top=${Math.ceil(metrics.height + inset.top)},left=${inset.left},bottom=${inset.bottom},right=${inset.right}]`,
+      "elk.padding": `[top=${Math.ceil(metrics.height + inset.top)},left=${Math.max(inset.left, built.room.indents.get(node.id) ?? 0)},bottom=${inset.bottom},right=${inset.right}]`,
       "elk.nodeSize.constraints": "MINIMUM_SIZE",
       "elk.nodeSize.minimum": minimum,
     },
@@ -232,19 +259,19 @@ function frameMinWidth(scene: Scene, context: MeasureContext): number {
 }
 
 /**
- * The scene laid out. When the lines that cross the header of some box leave no room for its
- * name, that box gets room for it and the scene is laid out once more.
+ * The scene laid out. When the lines that cross the border of some box run over its name, that
+ * box gets room for both and the scene is laid out once more.
  */
 export async function layoutScene(scene: Scene, registry: Registry, context: MeasureContext): Promise<PlacedScene> {
-  const first = await layoutWith(scene, registry, context, new Map());
-  if (first.crowded.size === 0) return first.scene;
-  return (await layoutWith(scene, registry, context, first.crowded)).scene;
+  const { scene: first, needed } = await layoutWith(scene, registry, context, NO_ROOM);
+  if (needed.widths.size === 0 && needed.indents.size === 0) return first;
+  return (await layoutWith(scene, registry, context, needed)).scene;
 }
 
-/** One layout, and the width each box needs whose name found no room between the lines. */
-async function layoutWith(scene: Scene, registry: Registry, context: MeasureContext, widths: ReadonlyMap<string, number>): Promise<{ scene: PlacedScene; crowded: Map<string, number> }> {
+/** One layout, and what the boxes need whose name found no room between the lines. */
+async function layoutWith(scene: Scene, registry: Registry, context: MeasureContext, room: Room): Promise<{ scene: PlacedScene; needed: Room }> {
   const s = context.tokens.space;
-  const built: Built = { widths, metrics: new Map(), ports: new Map(), labels: new Map() };
+  const built: Built = { room, crossed: crossedBoxes(scene), metrics: new Map(), ports: new Map(), labels: new Map() };
   const header = frameHeaderHeight(scene, context);
   const inset = s.frameInset + s.framePad;
   const edges: ElkExtendedEdge[] = scene.edges.map((edge) => ({
@@ -319,13 +346,14 @@ async function layoutWith(scene: Scene, registry: Registry, context: MeasureCont
     };
   });
 
-  const crowded = new Map<string, number>();
+  const needed: Room = { widths: new Map(), indents: new Map() };
   const placeHeaders = (placed: readonly PlacedNode[]) => {
     for (const node of placed) {
-      const header = built.metrics.get(node.node.id)?.header;
+      const { header, tab } = built.metrics.get(node.node.id) ?? {};
       const centre = headerCentre(node, header, placedEdges, context);
-      if (centre === "crowded") crowded.set(node.node.id, widthWithRoom(node, header!, context));
+      if (centre === "crowded") needed.widths.set(node.node.id, widthWithRoom(node, header!, context));
       else node.headerCentre = centre;
+      if (tab && isTabCrossed(node, tab, placedEdges)) needed.indents.set(node.node.id, tab.width + s.headerLineGap);
       placeHeaders(node.children);
     }
   };
@@ -342,7 +370,7 @@ async function layoutWith(scene: Scene, registry: Registry, context: MeasureCont
     nodes,
     edges: placedEdges.sort((a, b) => scene.edges.indexOf(a.edge) - scene.edges.indexOf(b.edge)),
   };
-  return { scene: laidOut, crowded };
+  return { scene: laidOut, needed };
 }
 
 function boxOf(shape: { x?: number; y?: number; width?: number; height?: number }): Box {

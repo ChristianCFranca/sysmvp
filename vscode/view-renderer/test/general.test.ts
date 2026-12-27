@@ -131,6 +131,40 @@ describe("the general view", () => {
     expect(scene.layoutOptions["elk.hierarchyHandling"]).toBe("INCLUDE_CHILDREN");
   });
 
+  it("keeps the lines that enter a package off the name in its tab", async () => {
+    for (const name of ["general-packages", "packages-both-ways", "packages-dot-elsewhere", "requirement-frame-into-package"]) {
+      const { layout } = await renderView(fixture(name), { registry, measure: measurer, theme: "light" });
+      const packages = layout.nodes.filter((placed) => placed.node.shape === "package-with-name-in-tab");
+      expect(packages.length, name).toBeGreaterThan(0);
+      for (const { box, node } of packages) {
+        const right = box.x + measurer.lineWidth(node.header[0]);
+        for (const { points } of layout.edges) {
+          const crossed = points.slice(1).some((point, index) => {
+            const before = points[index];
+            return Math.max(point.x, before.x) >= box.x && Math.min(point.x, before.x) <= right && Math.min(point.y, before.y) < box.y + 10 && Math.max(point.y, before.y) > box.y + 10;
+          });
+          expect(crossed, `${name} ${text(node.header[0])}`).toBe(false);
+        }
+      }
+    }
+  });
+
+  it("draws the redefinition of a feature that other parts in the view inherit (7.6.5, Table 4)", () => {
+    // `front` and `rear` have the pedals of `Bike` too. `Unicycle` redefines those of `Bike`.
+    const drawn = sceneOf("redefinition-drawn");
+    const [redefining, redefined] = ["Unicycle", "Bike"].map((owner) => {
+      const membership = drawn.scene.edges.find((edge) => edge.style === "composite-membership" && edge.source === drawn.byName(owner).id)!;
+      return [...walkNodes(drawn.scene.nodes)].find((node) => node.id === membership.target)!;
+    });
+    expect(text(redefining.header[1])).toBe("pedals [1]");
+    expect(text(redefined.header[1])).toBe("pedals : Pedal [1..2]");
+    expect(drawn.edgesBetween(redefining, redefined).map((edge) => edge.style)).toEqual(["redefinition"]);
+    // Without `Bike` in the view, neither of the inherited pedals is the one that is redefined.
+    const outside = sceneOf("redefinition-outside");
+    expect(text(outside.byName("pedals").header[1])).toBe("pedals [1] :>> pedals");
+    expect(outside.scene.edges.some((edge) => edge.style === "redefinition")).toBe(false);
+  });
+
   it("stops decomposing below the depth limit", () => {
     const { byName, edgesBetween } = sceneOf("general-structure");
     expect(DECOMPOSITION_DEPTH).toBe(2);

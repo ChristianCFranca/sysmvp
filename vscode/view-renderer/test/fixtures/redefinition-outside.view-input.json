@@ -1,0 +1,675 @@
+{
+ "product": {
+  "schemaVersion": 16,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     8,
+     17,
+     8,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     8,
+     26,
+     8,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     17,
+     11,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     29,
+     11,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     12,
+     12,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     27,
+     12,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     13,
+     21,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     22,
+     13,
+     22,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     22,
+     21,
+     22,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     13,
+     23,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     20,
+     23,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     49,
+     9,
+     49,
+     25
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Bikes::Bike"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Bikes::Bike::pedals"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Bikes::Pedal"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Bikes::Unicycle"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Bikes::Unicycle::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Tandem"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Tandem::front"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::Tandem::rear"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BikeWorkshop::redefinedOutside"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 4,
+    "ownerQualifiedName": "BikeWorkshop::Bikes::Unicycle",
+    "metaclass": "PartUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "typing",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "typing",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "specializes",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "redefinition",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "typing",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "containment",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 1
+   }
+  ],
+  "selectedView": {
+   "reference": 8,
+   "kind": "general-view",
+   "name": "redefinedOutside",
+   "source": 11
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    2
+   ],
+   "nodes": [
+    {
+     "reference": 3,
+     "presentationKey": "p:49642fa817c4628b157bdb82c6f2a2644a15bebcb92f79aceaf08854af9fa315",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "Unicycle",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:2b7f312348f4eab379ce636ec123440d1d611f3f9b93b8280505f19128e5d359",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pedals",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": "[1]",
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "nameIsImplied": true
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:c226acedb7346df850b1f520d97b64e9e23876cb91be0e0ff8b2d1ad18259e20",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "Tandem",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "direct",
+       "members": [
+        5,
+        3
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:9cbbcdd77542300a44422d8ba108cce1866ad24e429efc1d71e9bc179168105f",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "rear",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Bike"
+       }
+      ]
+     },
+     "owner": 2,
+     "source": 9,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "inherited",
+       "members": [
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:52899c9d57e7f732553eab65d7edd1042ff35faede2a47eacea3a41425a51075",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pedals",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 2,
+        "label": "Pedal"
+       }
+      ]
+     },
+     "owner": 3,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": "[1..2]",
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:c0714ce8ca3fa48cf8cef6fa855a56608c88dd34523af13a4ec62d1e56519cb3",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "front",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Bike"
+       }
+      ]
+     },
+     "owner": 2,
+     "source": 7,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "inherited",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:7786813181035822d510bc9be8ce36768ae59210c78548c8553184ac854236a9",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pedals",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 2,
+        "label": "Pedal"
+       }
+      ]
+     },
+     "owner": 5,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": "[1..2]",
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 20,
+     "source": 3,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 10,
+     "source": 4,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 2
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 18,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 11,
+     "source": 6,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 2
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 13,
+     "source": 0,
+     "kind": "specializes",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 14,
+     "source": 1,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 5
+    }
+   ],
+   "edges": [
+    {
+     "reference": 15,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 19,
+     "source": 3,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 16,
+     "source": 2,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 17,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 12,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 4
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     2
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "redefinedOutside",
+   "shortName": null,
+   "qualifiedName": "BikeWorkshop::redefinedOutside",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+    "range": [
+     49,
+     9,
+     49,
+     25
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Unicycle",
+      "shortName": null,
+      "qualifiedName": "BikeWorkshop::Bikes::Unicycle",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "range": [
+        11,
+        17,
+        11,
+        25
+       ]
+      }
+     },
+     "path": "Bikes::Unicycle"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Tandem",
+      "shortName": null,
+      "qualifiedName": "BikeWorkshop::Tandem",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "range": [
+        21,
+        13,
+        21,
+        19
+       ]
+      }
+     },
+     "path": "Tandem"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 2,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 2
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

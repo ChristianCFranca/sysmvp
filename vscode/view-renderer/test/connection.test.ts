@@ -43,7 +43,15 @@ describe("connections in a General View (8.2.3.13)", () => {
     const drawn = lines(scene("connections-mixed"));
     expect(drawn.filter((line) => line.ends.includes("<C-03> named")).flatMap((line) => line.ends).filter((end) => end !== "<C-03> named").sort()).toEqual(["<R-1> boilTime", "<R-3> wallTemperature", "kettle"]);
     expect(drawn.find((line) => line.label.includes("<C-04> chained"))?.ends).toEqual(["<R-2> heaterPower", "kettle"]);
-    expect(drawn.filter((line) => line.style === "derivation").map((line) => line.ends)).toEqual([["<R-1> boilTime", "<R-2> heaterPower"]]);
+    // Its keyword is the user's, so it keeps the `#` (7.27.4), though the view does not expose it.
+    expect(drawn.filter((line) => line.style === "derivation")).toEqual([{ ends: ["<R-1> boilTime", "<R-2> heaterPower"], style: "derivation", label: ["«#derivation»"] }]);
+  });
+
+  it("lays out ends inside one package on one side of a dot outside it", () => {
+    const content = scene("packages-dot-elsewhere");
+    const segments = content.edges.filter((edge) => edge.style === "connection" && edge.labels.length === 0);
+    expect(segments).toHaveLength(3);
+    expect(new Set(segments.map((segment) => segment.source)).size).toBe(1);
   });
 
   it("draws the dot once, with its lines meeting on it in both reading directions", async () => {

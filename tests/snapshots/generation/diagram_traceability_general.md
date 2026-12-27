@@ -756,6 +756,10 @@ package Trace {
     {
       "uri": "memory://snapshot/diagram_traceability_general.md",
       "sourceDomain": "workspace"
+    },
+    {
+      "uri": "memory://snapshot/sysml.library/requirement_derivation.md",
+      "sourceDomain": "standard-library"
     }
   ],
   "sources": [
@@ -881,8 +885,26 @@ package Trace {
       "range": [
         11,
         4,
+        11,
+        15
+      ]
+    },
+    {
+      "document": 0,
+      "range": [
+        11,
+        4,
         14,
         5
+      ]
+    },
+    {
+      "document": 0,
+      "range": [
+        11,
+        5,
+        11,
+        15
       ]
     },
     {
@@ -900,6 +922,11 @@ package Trace {
       "document": 0,
       "kind": "qualified-name",
       "qualifiedName": "Trace::"
+    },
+    {
+      "document": 0,
+      "kind": "qualified-name",
+      "qualifiedName": "Trace::::"
     },
     {
       "document": 0,
@@ -937,10 +964,15 @@ package Trace {
       "qualifiedName": "Trace::vehicle"
     },
     {
+      "document": 1,
+      "kind": "qualified-name",
+      "qualifiedName": "RequirementDerivation::DerivationMetadata"
+    },
+    {
       "kind": "source-anchor",
       "metaclass": "ConnectionUsage",
       "ownerQualifiedName": "Trace",
-      "source": 13,
+      "source": 14,
       "sourceDomain": "workspace"
     },
     {
@@ -959,10 +991,23 @@ package Trace {
     },
     {
       "kind": "source-anchor",
+      "metaclass": "MetadataUsage",
+      "ownerQualifiedName": "Trace::",
+      "source": 13,
+      "sourceDomain": "workspace"
+    },
+    {
+      "kind": "source-anchor",
       "metaclass": "RequirementUsage",
       "ownerQualifiedName": "Trace::roadTest::objective",
       "source": 5,
       "sourceDomain": "workspace"
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 6,
+      "relationshipKind": "containment",
+      "source": 0
     },
     {
       "kind": "relationship",
@@ -990,52 +1035,58 @@ package Trace {
     },
     {
       "kind": "relationship",
+      "ordinal": 24,
+      "relationshipKind": "metadataAnnotation",
+      "source": 1
+    },
+    {
+      "kind": "relationship",
       "ordinal": 0,
-      "relationshipKind": "containment",
-      "source": 2
-    },
-    {
-      "kind": "relationship",
-      "ordinal": 2,
-      "relationshipKind": "verify",
-      "source": 2
-    },
-    {
-      "kind": "relationship",
-      "ordinal": 1,
       "relationshipKind": "containment",
       "source": 3
     },
     {
       "kind": "relationship",
+      "ordinal": 2,
+      "relationshipKind": "verify",
+      "source": 3
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 1,
+      "relationshipKind": "containment",
+      "source": 4
+    },
+    {
+      "kind": "relationship",
       "ordinal": 10,
       "relationshipKind": "verifyRequirementTarget",
-      "source": 4
+      "source": 5
     },
     {
       "kind": "relationship",
       "ordinal": 5,
       "relationshipKind": "derivation",
-      "source": 6
+      "source": 7
     },
     {
       "kind": "relationship",
       "ordinal": 4,
       "relationshipKind": "not-satisfy",
-      "source": 7
+      "source": 8
     },
     {
       "kind": "relationship",
       "ordinal": 3,
       "relationshipKind": "satisfy",
-      "source": 7
+      "source": 8
     }
   ],
   "selectedView": {
-    "reference": 5,
+    "reference": 6,
     "kind": "general-view",
     "name": "selected",
-    "source": 14
+    "source": 16
   },
   "completeness": {
     "status": "complete",
@@ -1046,76 +1097,93 @@ package Trace {
       {
         "kind": "containment",
         "navigation": 4,
-        "origin": 4,
-        "provenance": "authored",
-        "reference": 16,
-        "source": 3,
-        "target": 4
-      },
-      {
-        "kind": "containment",
-        "navigation": 5,
         "origin": 5,
         "provenance": "authored",
-        "reference": 18,
+        "reference": 21,
         "source": 4,
         "target": 5
       },
       {
+        "kind": "containment",
+        "navigation": 5,
+        "origin": 6,
+        "provenance": "authored",
+        "reference": 23,
+        "source": 5,
+        "target": 6
+      },
+      {
         "kind": "verify",
         "navigation": 5,
-        "origin": 5,
+        "origin": 6,
         "provenance": "authored",
-        "reference": 17,
-        "source": 3,
-        "target": 1
+        "reference": 22,
+        "source": 4,
+        "target": 2
       },
       {
         "kind": "satisfy",
         "navigation": 7,
-        "origin": 7,
+        "origin": 8,
         "provenance": "authored",
-        "reference": 22,
-        "source": 6,
-        "target": 1
+        "reference": 27,
+        "source": 7,
+        "target": 2
       },
       {
         "kind": "not-satisfy",
         "navigation": 10,
-        "origin": 8,
+        "origin": 9,
         "provenance": "authored",
-        "reference": 21,
-        "source": 6,
-        "target": 2
+        "reference": 26,
+        "source": 7,
+        "target": 3
       },
       {
         "kind": "derivation",
-        "navigation": 13,
+        "navigation": 14,
         "origin": 0,
         "provenance": "authored",
-        "reference": 20,
-        "source": 1,
-        "target": 2
+        "reference": 25,
+        "source": 2,
+        "target": 3
+      },
+      {
+        "kind": "containment",
+        "navigation": 13,
+        "origin": 1,
+        "provenance": "authored",
+        "reference": 15,
+        "source": 0,
+        "target": 1
       }
     ],
     "exposedRoots": [
-      1,
       2,
       3,
-      6
+      4,
+      7
     ],
     "kind": "general-view",
     "metadata": {
       "roots": [
-        1,
         2,
         3,
-        6
+        4,
+        7
       ]
     },
     "nodes": [
       {
-        "compartments": [],
+        "compartments": [
+          {
+            "kind": "metadata",
+            "members": [
+              1
+            ],
+            "provenance": "direct"
+          }
+        ],
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
@@ -1125,7 +1193,27 @@ package Trace {
         "notationRole": "usage",
         "owner": null,
         "presentationKey": "p:4be1174deca042e539d4b8ac6a5f5e2853dbcda24f213200089eb2872c30a8db",
-        "reference": 8,
+        "reference": 10,
+        "source": 14,
+        "stateSubaction": null,
+        "successionGuard": null,
+        "typing": {
+          "status": "absent"
+        }
+      },
+      {
+        "compartments": [],
+        "conjugated": false,
+        "direction": null,
+        "featureDirection": null,
+        "metaclass": "MetadataUsage",
+        "multiplicity": null,
+        "name": null,
+        "notationRole": "annotation",
+        "owner": 0,
+        "prefixKeyword": "derivation",
+        "presentationKey": "p:d68199f038d83436b22e15652b62fbea57f5adc25095b6c83303813270d0d2ca",
+        "reference": 13,
         "source": 13,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1144,7 +1232,7 @@ package Trace {
         "notationRole": "usage",
         "owner": null,
         "presentationKey": "p:f2d2db9241bc828d8f8461b55806128d1beaca72d7d9d623ce2ebcf41d9821bb",
-        "reference": 6,
+        "reference": 7,
         "source": 0,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1163,35 +1251,8 @@ package Trace {
         "notationRole": "usage",
         "owner": null,
         "presentationKey": "p:eaebdc05e5e313b5722890db087275255fbba7ac3d547fe3deb7b54529727c54",
-        "reference": 1,
-        "source": 1,
-        "stateSubaction": null,
-        "successionGuard": null,
-        "typing": {
-          "status": "absent"
-        }
-      },
-      {
-        "compartments": [
-          {
-            "kind": "requirements",
-            "members": [
-              4
-            ],
-            "provenance": "direct"
-          }
-        ],
-        "conjugated": false,
-        "direction": null,
-        "featureDirection": null,
-        "metaclass": "VerificationCaseUsage",
-        "multiplicity": null,
-        "name": "roadTest",
-        "notationRole": "usage",
-        "owner": null,
-        "presentationKey": "p:8f815f39f0b8c7d4f45283d3f4dae98e58694fa50750f7bc362bfdccf58a2e6e",
         "reference": 2,
-        "source": 3,
+        "source": 1,
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
@@ -1211,13 +1272,40 @@ package Trace {
         "conjugated": false,
         "direction": null,
         "featureDirection": null,
+        "metaclass": "VerificationCaseUsage",
+        "multiplicity": null,
+        "name": "roadTest",
+        "notationRole": "usage",
+        "owner": null,
+        "presentationKey": "p:8f815f39f0b8c7d4f45283d3f4dae98e58694fa50750f7bc362bfdccf58a2e6e",
+        "reference": 3,
+        "source": 3,
+        "stateSubaction": null,
+        "successionGuard": null,
+        "typing": {
+          "status": "absent"
+        }
+      },
+      {
+        "compartments": [
+          {
+            "kind": "requirements",
+            "members": [
+              6
+            ],
+            "provenance": "direct"
+          }
+        ],
+        "conjugated": false,
+        "direction": null,
+        "featureDirection": null,
         "metaclass": "RequirementUsage",
         "multiplicity": null,
         "name": "objective",
         "notationRole": "usage",
-        "owner": 3,
+        "owner": 4,
         "presentationKey": "p:2363e637f0a5d6c2777c776e7c03166156a761fbba55baeb9a6ee2b9a0af3e8a",
-        "reference": 3,
+        "reference": 4,
         "source": 4,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1234,9 +1322,9 @@ package Trace {
         "multiplicity": null,
         "name": null,
         "notationRole": "usage",
-        "owner": 4,
+        "owner": 5,
         "presentationKey": "p:6853ca57551b0152a1774e351d27144f81174145f88beb62c70105070d03fc4e",
-        "reference": 11,
+        "reference": 14,
         "source": 5,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1255,7 +1343,7 @@ package Trace {
         "notationRole": "usage",
         "owner": null,
         "presentationKey": "p:8dfb15e07bc60999b1e978787feb1e088fb2c6f69040a72668e68fca6e38d6f7",
-        "reference": 7,
+        "reference": 8,
         "source": 2,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1274,7 +1362,7 @@ package Trace {
         "notationRole": "usage",
         "owner": null,
         "presentationKey": "p:987f9aecde5f6ce2e1fbdd587a80fc81f4d9be7dab87f2b62f9d3325cc6be084",
-        "reference": 9,
+        "reference": 11,
         "satisfaction": {
           "claimHolds": null,
           "reasons": [
@@ -1300,7 +1388,7 @@ package Trace {
         "notationRole": "usage",
         "owner": null,
         "presentationKey": "p:c48e61c88ca8a03899130440cbc69e4ca881a88c6721ab52ffe33569c6b3f5c1",
-        "reference": 10,
+        "reference": 12,
         "satisfaction": {
           "claimHolds": null,
           "reasons": [
@@ -1321,10 +1409,10 @@ package Trace {
         "kind": "verifyRequirementTarget",
         "navigation": 6,
         "provenance": "authored",
-        "reference": 19,
-        "source": 5,
+        "reference": 24,
+        "source": 6,
         "target": {
-          "node": 1,
+          "node": 2,
           "status": "resolved"
         }
       },
@@ -1332,29 +1420,7 @@ package Trace {
         "kind": "satisfySource",
         "navigation": 8,
         "provenance": "authored",
-        "reference": 12,
-        "source": 7,
-        "target": {
-          "node": 1,
-          "status": "resolved"
-        }
-      },
-      {
-        "kind": "satisfyTarget",
-        "navigation": 9,
-        "provenance": "authored",
-        "reference": 14,
-        "source": 7,
-        "target": {
-          "node": 6,
-          "status": "resolved"
-        }
-      },
-      {
-        "kind": "satisfySource",
-        "navigation": 11,
-        "provenance": "authored",
-        "reference": 13,
+        "reference": 16,
         "source": 8,
         "target": {
           "node": 2,
@@ -1363,12 +1429,45 @@ package Trace {
       },
       {
         "kind": "satisfyTarget",
-        "navigation": 12,
+        "navigation": 9,
         "provenance": "authored",
-        "reference": 15,
+        "reference": 18,
         "source": 8,
         "target": {
-          "node": 6,
+          "node": 7,
+          "status": "resolved"
+        }
+      },
+      {
+        "kind": "satisfySource",
+        "navigation": 11,
+        "provenance": "authored",
+        "reference": 17,
+        "source": 9,
+        "target": {
+          "node": 3,
+          "status": "resolved"
+        }
+      },
+      {
+        "kind": "satisfyTarget",
+        "navigation": 12,
+        "provenance": "authored",
+        "reference": 19,
+        "source": 9,
+        "target": {
+          "node": 7,
+          "status": "resolved"
+        }
+      },
+      {
+        "kind": "metadataAnnotation",
+        "navigation": 15,
+        "provenance": "authored",
+        "reference": 20,
+        "source": 1,
+        "target": {
+          "reference": 9,
           "status": "resolved"
         }
       }
