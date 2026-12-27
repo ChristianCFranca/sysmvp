@@ -9802,9 +9802,8 @@ package EnumeratedValues {
     (constraint (kind requirement) (outcome false) (expression "e.mass <= 4 [kg]") (operand "e.mass" "7 [kg]")))
   (satisfy (id (node (document "memory://snapshot/satisfy_verdicts.md") (qualified-name "Claims::inl"))) (verdict not-met) (claim does-not-hold)
     (constraint (kind requirement) (outcome false) (expression "actual <= limit") (operand "actual" "12000 [g]") (operand "limit" "11 [kg]")))
-  (satisfy (id (node (document "memory://snapshot/satisfy_verdicts.md") (path (named (kind package) (name "EnumeratedValues")) (anonymous (kind satisfy) (ordinal 0))))) (verdict undetermined) (claim undecided)
-    (constraint (kind requirement) (outcome undetermined) (expression "d.mode == Mode::cruise") (operand "d.mode") (operand "Mode::cruise"))
-    (obstacle "comparing the enumerated value 'Mode::cruise' is not supported"))
+  (satisfy (id (node (document "memory://snapshot/satisfy_verdicts.md") (path (named (kind package) (name "EnumeratedValues")) (anonymous (kind satisfy) (ordinal 0))))) (verdict met) (claim holds)
+    (constraint (kind requirement) (outcome true) (expression "d.mode == Mode::cruise") (operand "d.mode" "cruise") (operand "Mode::cruise")))
 )
 ~~~
 # NAVIGATION

@@ -38,7 +38,9 @@ pub(crate) fn evaluation_state(
         // Reserved internally and never published: the policy gate settles a skipped build before
         // any outcome exists, so `NotRun` is produced there rather than folded to here.
         EvaluatedValue::NotEvaluated => EvaluationState::NotRun,
-        EvaluatedValue::NonConstant => EvaluationState::NonConstant,
+        // The published contract has scalar values only; an enumerated value is read as the element
+        // the expression names.
+        EvaluatedValue::NonConstant | EvaluatedValue::Enumerated(_) => EvaluationState::NonConstant,
         // The bounded pass count already covers every acyclic chain -- a chain of N facts settles
         // within N passes, and the loop stops as soon as a pass changes nothing -- so an outcome
         // still unsettled at the fixed point depends on itself. The internal name predates the
@@ -71,6 +73,7 @@ pub(crate) fn evaluated_scalar(outcome: &EvaluatedValue) -> Option<EvaluatedScal
         EvaluatedValue::NotEvaluated
         | EvaluatedValue::UnresolvedOperand
         | EvaluatedValue::NonConstant
+        | EvaluatedValue::Enumerated(_)
         | EvaluatedValue::NonConverged
         | EvaluatedValue::DivisionByZero
         | EvaluatedValue::TypeMismatch => None,
@@ -140,6 +143,7 @@ mod tests {
                 text: "kg".into(),
                 binding: crate::model::QuantityUnitBinding::Unsupported,
                 scale: None,
+                powers: Default::default(),
             },
         );
         assert_eq!(

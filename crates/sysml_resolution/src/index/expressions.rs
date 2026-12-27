@@ -1101,7 +1101,7 @@ impl<D> SemanticModel<D> {
         Some(ElementEvaluation {
             element: self.symbol_id(declaration)?,
             state: fact.map_or(EvaluationState::NotApplicable, |fact| fact.state.clone()),
-            resolved_unit: fact.and_then(|fact| self.symbol_id(fact.unit?)),
+            resolved_unit: fact.and_then(|fact| self.symbol_id(fact.unit_identity()?)),
             authored_value_range,
             units: units.into_boxed_slice(),
             expected_measurement: self.published_measurement(declaration),

@@ -3560,6 +3560,20 @@ impl<D> SemanticModel<D> {
         Some(label)
     }
 
+    /// `Constraint 'massLimit'`, or the definition of one without a name: `Constraint 'AtMost'`.
+    fn asserted_constraint_label(&self, id: DeclarationId) -> String {
+        let named = self
+            .storage
+            .declaration(id)
+            .is_some_and(|declaration| declaration.name.resolved().is_some());
+        let definition = self
+            .authored_references(id, &[ReferenceKind::FeatureTyping])
+            .first()
+            .and_then(|(reference, _)| self.settled_target(*reference));
+        let shown = definition.filter(|_| !named).unwrap_or(id);
+        format!("Constraint '{}'", self.display_name(shown))
+    }
+
     /// Reports the settled verdict of an authored analysis, and the analyses that could not settle.
     ///
     /// Authored failures are reported at their declaration. A concrete false verdict after
@@ -3583,6 +3597,22 @@ impl<D> SemanticModel<D> {
             .filter(|check| check.outcome != crate::ConstraintOutcome::Undetermined)
             .filter_map(|check| check.constraint)
             .collect::<std::collections::BTreeSet<_>>();
+        // `assert not constraint` claims that its expression is false (SysML 7.20.3).
+        let denied = |id: DeclarationId| {
+            self.storage
+                .declaration_facts(id)
+                .is_some_and(|facts| facts.negated == Some(true))
+        };
+        let contradicts = |id: DeclarationId, state: &EvaluationState| {
+            state.value() == Some(&EvaluatedScalar::Boolean(denied(id)))
+        };
+        let outcome = |id: DeclarationId| {
+            if denied(id) {
+                "true, which this `assert not` denies"
+            } else {
+                "false"
+            }
+        };
         for id in declared.iter().copied() {
             if !self.authors_an_analysis(id)
                 || self
@@ -3592,8 +3622,7 @@ impl<D> SemanticModel<D> {
                 continue;
             }
             match self.evaluation_for(id) {
-                EvaluationState::Literal(EvaluatedScalar::Boolean(false))
-                | EvaluationState::Evaluated(EvaluatedScalar::Boolean(false)) => {
+                state if contradicts(id, &state) => {
                     let label = self.required_constraint_label(id).unwrap_or_else(|| {
                         format!("Analysis constraint on '{}'", self.display_name(id))
                     });
@@ -3601,7 +3630,7 @@ impl<D> SemanticModel<D> {
                         id,
                         DiagnosticCode::AnalysisConstraintFailed,
                         DiagnosticSeverity::Warning,
-                        Some(format!("{label} evaluated to false.")),
+                        Some(format!("{label} evaluated to {}.", outcome(id))),
                     )?);
                 }
                 EvaluationState::Failed(failure) => {
@@ -3619,6 +3648,42 @@ impl<D> SemanticModel<D> {
                 _ => {}
             }
         }
+        for found in &self.contradicted_assertions {
+            let inherited = self
+                .storage
+                .declaration(found.assertion)
+                .is_none_or(|assertion| assertion.owner != Some(found.context));
+            let reported = if inherited {
+                found.context
+            } else {
+                found.assertion
+            };
+            if !declared.contains(&reported) {
+                continue;
+            }
+            let mut diagnostic = self.declaration_message_diagnostic(
+                reported,
+                DiagnosticCode::AnalysisConstraintFailed,
+                DiagnosticSeverity::Warning,
+                Some(format!(
+                    "{} is asserted {}in '{}', but {}.",
+                    self.asserted_constraint_label(found.assertion),
+                    if denied(found.assertion) {
+                        "to be false "
+                    } else {
+                        ""
+                    },
+                    self.display_name(found.context),
+                    found.check,
+                )),
+            )?;
+            if inherited {
+                diagnostic.related = Box::from([
+                    self.related_declaration(found.assertion, "Constraint asserted here.")?
+                ]);
+            }
+            diagnostics.push(diagnostic);
+        }
         let mut reported = std::collections::BTreeSet::new();
         for context in declared.iter().copied() {
             let satisfy = self.kind_of(context) == Some(DeclarationKind::Satisfy);
@@ -3627,19 +3692,15 @@ impl<D> SemanticModel<D> {
                 .contextual
                 .range((context, DeclarationId(0))..=(context, DeclarationId(u32::MAX)))
             {
-                if !matches!(
-                    contextual.evaluation,
-                    EvaluationState::Literal(EvaluatedScalar::Boolean(false))
-                        | EvaluationState::Evaluated(EvaluatedScalar::Boolean(false))
-                ) || !self.authors_an_analysis(contextual.authored)
+                if !contradicts(contextual.authored, &contextual.evaluation)
+                    || !self.authors_an_analysis(contextual.authored)
                     || (satisfy
                         && self
                             .required_constraint_label(contextual.authored)
                             .is_some())
-                    || matches!(
-                        self.evaluation_for(contextual.authored),
-                        EvaluationState::Literal(EvaluatedScalar::Boolean(false))
-                            | EvaluationState::Evaluated(EvaluatedScalar::Boolean(false))
+                    || contradicts(
+                        contextual.authored,
+                        &self.evaluation_for(contextual.authored),
                     )
                     || !reported.insert((context, contextual.effective))
                 {
@@ -3655,7 +3716,8 @@ impl<D> SemanticModel<D> {
                     DiagnosticCode::AnalysisConstraintFailed,
                     DiagnosticSeverity::Warning,
                     Some(format!(
-                        "{label} evaluated to false in '{}'.",
+                        "{label} evaluated to {} in '{}'.",
+                        outcome(contextual.authored),
                         self.display_name(context)
                     )),
                 )?;

@@ -986,6 +986,7 @@ impl Evaluated {
             physical_dimensions: Default::default(),
             resolved_expressions,
             satisfaction: Default::default(),
+            contradicted_assertions: Vec::new(),
             diagnostics: NotYetDiagnosed,
             metadata: PublicationMetadata {
                 phase: PublicationPhase::Resolved,
@@ -994,9 +995,22 @@ impl Evaluated {
             },
         };
         crate::index::expression_typing::settle(&mut indexed);
-        crate::evaluate::contextual::settle(&mut indexed, &self.sources, &self.unit_bindings)?;
-        indexed.satisfaction =
+        let settlement =
             crate::evaluate::satisfaction::settle(&indexed, &self.sources, &self.unit_bindings);
+        indexed.satisfaction = settlement.satisfaction;
+        indexed.contradicted_assertions = settlement.contradicted_assertions;
+        for fact in indexed.evaluation.iter_mut() {
+            if let Some((state, unit)) = settlement.values.get(&fact.declaration) {
+                fact.state = state.clone();
+                fact.unit = unit.clone();
+            }
+        }
+        crate::evaluate::contextual::settle(
+            &mut indexed,
+            &self.sources,
+            &self.unit_bindings,
+            &settlement.contextual_values,
+        )?;
         indexed.physical_dimensions = crate::index::physical_dimensions::settle(&indexed);
         Ok((indexed, self.sources))
     }
@@ -1043,6 +1057,7 @@ impl Indexed {
                 physical_dimensions: self.physical_dimensions,
                 resolved_expressions: self.resolved_expressions,
                 satisfaction: self.satisfaction,
+                contradicted_assertions: self.contradicted_assertions,
                 diagnostics: SettledDiagnostics {
                     diagnostics,
                     by_document,

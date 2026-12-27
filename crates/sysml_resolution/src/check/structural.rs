@@ -1136,11 +1136,23 @@ impl<D> SemanticModel<D> {
             for (code, severity) in
                 self.redefinition_structure(relationship.source, relationship.target)
             {
-                diagnostics.push(self.declaration_diagnostic(
+                let positional = (code == DiagnosticCode::RedefinitionDirectionMismatch)
+                    .then(|| {
+                        self.positional_direction_message(relationship.source, relationship.target)
+                    })
+                    .flatten();
+                let mut diagnostic = self.declaration_message_diagnostic(
                     relationship.source,
                     code,
                     severity,
-                )?);
+                    positional.clone(),
+                )?;
+                if positional.is_some() {
+                    diagnostic.related = Box::from([
+                        self.related_declaration(relationship.target, RELATED_DECLARED)?
+                    ]);
+                }
+                diagnostics.push(diagnostic);
             }
             if let Some(code) = self.featuring_structure(relationship.source, relationship.target) {
                 diagnostics.push(self.declaration_diagnostic(
@@ -1274,6 +1286,62 @@ impl<D> SemanticModel<D> {
             }
         }
         !indeterminate
+    }
+
+    /// Why a parameter redefines one it was not meant to: nothing in the model says which
+    /// parameter it redefines, only its place in the list does (SysML 7.17.2).
+    fn positional_direction_message(
+        &self,
+        source: DeclarationId,
+        target: DeclarationId,
+    ) -> Option<String> {
+        let owner = |id: DeclarationId| self.storage.declaration(id)?.owner;
+        let direction = |id: DeclarationId| {
+            Some(writer::parameter_direction(
+                self.storage.declaration_facts(id)?.direction?,
+            ))
+        };
+        let parameters = |owner: DeclarationId| {
+            self.child_declarations(owner)
+                .iter()
+                .copied()
+                .filter(|child| {
+                    direction(*child).is_some()
+                        && self.effective_membership_role(*child)
+                            != Some(MembershipRole::ReturnParameter)
+                })
+                .collect::<Vec<_>>()
+        };
+        let (specific, general) = (owner(source)?, owner(target)?);
+        let position = parameters(specific).iter().position(|id| *id == source)?;
+        let inherited = parameters(general);
+        if inherited.get(position) != Some(&target) {
+            return None;
+        }
+        let mut message = format!(
+            "Parameters redefine by position: '{}' is parameter {} of '{}', so it redefines \
+             parameter {} of '{}', which is `{} {}`, not `{}`.",
+            self.display_name(source),
+            position + 1,
+            self.display_name(specific),
+            position + 1,
+            self.display_name(general),
+            direction(target)?,
+            self.display_name(target),
+            direction(source)?,
+        );
+        let meant = inherited
+            .iter()
+            .position(|id| self.display_name(*id) == self.display_name(source));
+        if let Some(meant) = meant.filter(|meant| *meant > position) {
+            let before = inherited[position..meant]
+                .iter()
+                .filter_map(|id| Some(format!("`{} {};`", direction(*id)?, self.display_name(*id))))
+                .collect::<Vec<_>>()
+                .join(" and ");
+            message.push_str(&format!(" Declare {before} before it."));
+        }
+        Some(message)
     }
 
     /// The end and direction rules of one redefinition.

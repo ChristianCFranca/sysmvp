@@ -4,12 +4,12 @@
 //! algebra as authored evaluation. It never changes an authored declaration's value.
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
-use std::sync::Arc;
 
 use super::classify::{classify_authored, ExpressionEvalShape};
 use super::fold::{fold_eval_node_pending, CallTarget, EvalOperand, OperandValue};
 use super::repetition::{Repetition, Repetitions};
-use super::units::UnitScale;
+use super::satisfaction::ContextualValues;
+use super::units::UnitPowers;
 use super::UnitBindings;
 use crate::expression::{ContextualExpressionResult, RawExpressionNodeKind, UnboundInput};
 use crate::lower::storage::ParsedSources;
@@ -21,26 +21,20 @@ use crate::model::{
 use crate::resolve::results::ResolutionError;
 use crate::{EvaluatedScalar, EvaluationFailure, EvaluationState};
 
-fn scalar(
-    value: &EvaluatedScalar,
-    identity: Option<DeclarationId>,
-    scale: Option<&Arc<UnitScale>>,
-) -> EvaluatedValue {
+fn scalar(value: &EvaluatedScalar, measured_in: Option<&QuantityUnit>) -> EvaluatedValue {
     match value {
         EvaluatedScalar::Boolean(value) => EvaluatedValue::Boolean(*value),
         EvaluatedScalar::Integer(value) => EvaluatedValue::Integer(*value),
         EvaluatedScalar::Real(value) => EvaluatedValue::Real(*value),
         EvaluatedScalar::String(value) => EvaluatedValue::String(value.to_string()),
         EvaluatedScalar::Quantity { magnitude, unit } => EvaluatedValue::Quantity(
-            Box::new(scalar(magnitude, None, None)),
-            QuantityUnit {
+            Box::new(scalar(magnitude, None)),
+            measured_in.cloned().unwrap_or_else(|| QuantityUnit {
                 text: unit.to_string(),
-                binding: identity.map_or(
-                    QuantityUnitBinding::Unsupported,
-                    QuantityUnitBinding::Resolved,
-                ),
-                scale: scale.cloned(),
-            },
+                binding: QuantityUnitBinding::Unsupported,
+                scale: None,
+                powers: UnitPowers::default(),
+            }),
         ),
     }
 }
@@ -48,7 +42,7 @@ fn scalar(
 fn value(fact: &super::EvaluationFact) -> EvaluatedValue {
     match &fact.state {
         EvaluationState::Literal(value) | EvaluationState::Evaluated(value) => {
-            scalar(value, fact.unit, fact.scale.as_ref())
+            scalar(value, fact.unit.as_ref())
         }
         EvaluationState::NotRun => EvaluatedValue::NotEvaluated,
         EvaluationState::Cyclic => EvaluatedValue::NonConverged,
@@ -81,6 +75,7 @@ pub(crate) fn settle<D>(
     model: &mut SemanticModel<D>,
     sources: &ParsedSources,
     units: &UnitBindings,
+    decided: &ContextualValues,
 ) -> Result<(), ResolutionError> {
     let pending = model
         .storage
@@ -171,7 +166,7 @@ pub(crate) fn settle<D>(
                         .offset
                         .checked_add(reference.span.len)
                         .ok_or(ResolutionError::InvalidStorage)?;
-                    let callee = super::resolved_callee(&model.storage, *target);
+                    let callee = super::resolved_callee(&model.storage, *target, end);
                     callees
                         .entry((row.document, end))
                         .and_modify(|existing| {
@@ -240,7 +235,7 @@ pub(crate) fn settle<D>(
                 return None;
             };
             let mut unbound_inputs = BTreeSet::new();
-            let value = fold_eval_node_pending(tree, &mut |operand| {
+            let value = fold_eval_node_pending(tree, &mut |operand: EvalOperand| {
                 let Some((target, authored, repetition)) =
                     program.operands.get(&operand).copied().flatten()
                 else {
@@ -380,6 +375,13 @@ pub(crate) fn settle<D>(
             .ok_or(ResolutionError::InvalidStorage)?;
         if let Some(candidates) = ambiguity {
             row.result = ContextualExpressionResult::Ambiguous(candidates);
+        } else if let Some((state, unit)) = decided.get(&key) {
+            // The rows above rebind the members of the context. A path that goes on through a part
+            // of it (`assembly.sensor.cost`) needs the place of that part, which `decided` has.
+            row.evaluation = state.clone();
+            row.resolved_unit = unit.as_ref().and_then(QuantityUnit::identity);
+            row.unbound_inputs = Box::default();
+            continue;
         }
         row.evaluation = state;
         row.resolved_unit = resolved_unit;

@@ -26,6 +26,7 @@ use crate::model::AuthoredReferenceId;
 use crate::model::DeclarationId;
 use crate::model::DocumentIdx;
 use crate::model::EvaluatedValue;
+use crate::model::QuantityUnit;
 use crate::model::ReferenceKind;
 use crate::resolve::results::ResolutionResults;
 use crate::resolve::results::ResolutionStatus;
@@ -61,34 +62,50 @@ fn operand_repetitions(
 
 type CalleeTargets = std::collections::BTreeMap<(DocumentIdx, usize), CallTarget>;
 
-fn resolved_callee(storage: &SemanticModelStorage, target: Option<DeclarationId>) -> CallTarget {
+/// What the call whose callee spelling ends at `end` applies.
+fn resolved_callee(
+    storage: &SemanticModelStorage,
+    target: Option<DeclarationId>,
+    end: usize,
+) -> CallTarget {
+    use crate::model::DeclarationKind;
     let Some(target) = target else {
         return CallTarget::Unresolved;
     };
-    let function = storage.declaration(target).and_then(|declaration| {
-        if declaration.kind != crate::model::DeclarationKind::KermlFunction {
+    let callee = storage.declaration(target).and_then(|declaration| {
+        if !matches!(
+            declaration.kind,
+            DeclarationKind::KermlFunction
+                | DeclarationKind::CalcDefinition
+                | DeclarationKind::CalcUsage
+        ) {
             return None;
         }
         if storage.documents.get(declaration.document.index())?.role
             != source_identity::SourceRole::StandardLibrary
         {
-            return None;
+            return Some(CallTarget::Calculation {
+                calculation: target,
+                end,
+            });
         }
         let owner = storage.declaration(declaration.owner?)?;
-        if owner.owner.is_some() || storage.symbol(owner.name.resolved()?)? != "NumericalFunctions"
-        {
+        if owner.owner.is_some() {
             return None;
         }
-        match storage.symbol(declaration.name.resolved()?)? {
-            "sum" => Some(NumericalFunction::Sum),
-            "max" => Some(NumericalFunction::Max),
-            "min" => Some(NumericalFunction::Min),
-            _ => None,
-        }
+        let function = match (
+            storage.symbol(owner.name.resolved()?)?,
+            storage.symbol(declaration.name.resolved()?)?,
+        ) {
+            ("NumericalFunctions", "sum") => NumericalFunction::Sum,
+            ("NumericalFunctions", "max") => NumericalFunction::Max,
+            ("NumericalFunctions", "min") => NumericalFunction::Min,
+            ("RealFunctions" | "QuantityCalculations", "sqrt") => NumericalFunction::SquareRoot,
+            _ => return None,
+        };
+        Some(CallTarget::Numerical(function))
     });
-    function
-        .map(CallTarget::Numerical)
-        .unwrap_or(CallTarget::Unsupported)
+    callee.unwrap_or(CallTarget::Unsupported)
 }
 
 /// Intrinsics bind to the resolved, admitted standard-library declaration, never to the
@@ -115,7 +132,7 @@ fn numerical_callees(
             continue;
         };
         let target = match resolution.outcome(id) {
-            Some(ResolutionStatus::Resolved(target)) => resolved_callee(storage, Some(target)),
+            Some(ResolutionStatus::Resolved(target)) => resolved_callee(storage, Some(target), end),
             _ => CallTarget::Unresolved,
         };
         targets
@@ -156,10 +173,14 @@ fn bind_callees(shape: &mut ExpressionEvalShape, document: DocumentIdx, callees:
 pub(crate) struct EvaluationFact {
     pub(crate) declaration: DeclarationId,
     pub(crate) state: EvaluationState,
-    /// Identity of the unit carried by a quantity result, including computed values.
-    pub(crate) unit: Option<DeclarationId>,
-    /// What that unit is worth, which a compound or computed unit has without an identity.
-    pub(crate) scale: Option<std::sync::Arc<units::UnitScale>>,
+    /// The unit carried by a quantity result, including computed values.
+    pub(crate) unit: Option<QuantityUnit>,
+}
+
+impl EvaluationFact {
+    pub(crate) fn unit_identity(&self) -> Option<DeclarationId> {
+        self.unit.as_ref()?.identity()
+    }
 }
 
 /// Slice 2 of the constraint/calc expression fact family (see `4ca42166` for slice 1). Runs
@@ -209,7 +230,6 @@ pub(crate) fn compute_evaluation(
                     declaration: pending.declaration,
                     state: skipped(&classify_authored(sources, &pending.expression, units)),
                     unit: None,
-                    scale: None,
                 })
                 .collect(),
             filters: settled_filters(storage, resolution, |condition| {
@@ -338,7 +358,6 @@ pub(crate) fn compute_evaluation(
                 declaration: pending.declaration,
                 state: EvaluationState::Unsupported,
                 unit: None,
-                scale: None,
             });
             continue;
         }
@@ -349,11 +368,7 @@ pub(crate) fn compute_evaluation(
             declaration: pending.declaration,
             state: evaluation::evaluation_state(outcome, shape),
             unit: match outcome {
-                EvaluatedValue::Quantity(_, unit) => unit.identity(),
-                _ => None,
-            },
-            scale: match outcome {
-                EvaluatedValue::Quantity(_, unit) => unit.scale.clone(),
+                EvaluatedValue::Quantity(_, unit) => Some(unit.clone()),
                 _ => None,
             },
         });

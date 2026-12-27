@@ -33,6 +33,12 @@ package PolaritySpecializations {
 (fixture-diagnostics
   (document "memory://snapshot/generated_conditional_polarity_specializations.md"
     (diagnostics
+      (diagnostic
+        (severity warning)
+        (code "analysis_constraint_failed")
+        (source "semantic")
+        (range (start 4 4) (end 4 49))
+      )
     )
   )
 )

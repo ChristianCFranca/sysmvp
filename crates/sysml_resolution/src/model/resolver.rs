@@ -192,6 +192,8 @@ pub(crate) struct SemanticModel<D> {
     pub(crate) resolved_expressions: crate::index::resolved_expressions::ResolvedExpressionIndex,
     /// Whether each workspace satisfy usage's requirement is true for its satisfying element.
     pub(crate) satisfaction: crate::evaluate::satisfaction::SatisfactionIndex,
+    /// Asserted constraints typed by a definition that the model's values contradict.
+    pub(crate) contradicted_assertions: Vec<crate::evaluate::satisfaction::ContradictedAssertion>,
     /// Settled at the publication barrier alongside the indexes, so reading them is a lookup and
     /// a broken storage invariant fails the build instead of a later query.
     pub(crate) diagnostics: D,
