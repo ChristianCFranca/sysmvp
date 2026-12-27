@@ -949,6 +949,19 @@ impl InspectionQueries<'_> {
         self.model.view_exposed_elements(view)
     }
 
+    /// The escaped path that names `target` where the text of `scope` is written: its qualified
+    /// name without the namespaces both share, whatever `scope` imports.
+    pub fn path_in(&self, scope: SymbolId, target: SymbolId) -> Option<Box<str>> {
+        self.model.path_in(scope, target)
+    }
+
+    /// The shortest escaped spelling that names `target` where the text of `scope` is written, or
+    /// `None` when no name reaches it from there. Text rebuilt from settled facts, such as the
+    /// frame of a view, reads back as the element it came from.
+    pub fn spelling_in(&self, scope: SymbolId, target: SymbolId) -> Option<String> {
+        self.model.spelling_in(scope, target)
+    }
+
     /// What a view usage specifies before any candidate is evaluated: each `expose` with its
     /// settled target and the elements it names, and every filter condition that applies,
     /// classified (metadata test, comparison of metadata feature values, Boolean structure).

@@ -1687,7 +1687,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "circuits",
    "shortName": null,
@@ -1738,7 +1738,8 @@
         18
        ]
       }
-     }
+     },
+     "path": "House"
     },
     "wildcard": false,
     "recursive": false,

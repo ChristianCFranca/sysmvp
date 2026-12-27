@@ -20,10 +20,11 @@
 //! in, either unfiltered or through a filter that does not exclude it.
 
 use std::collections::BTreeMap;
-use std::collections::BTreeSet;
 
 use crate::lower::facts::FilterForm;
 use crate::lower::facts::FilterPredicate;
+use crate::model::query::NamespaceAccess;
+use crate::model::query::NamespaceMembers;
 use crate::model::resolver::details::PredicateTruth;
 use crate::model::resolver::SemanticModel;
 use crate::model::DeclarationId;
@@ -253,15 +254,19 @@ impl<D> SemanticModel<D> {
             }
             _ => return None,
         };
-        let mut members = BTreeSet::new();
-        if wildcard {
-            self.collect_exposed_namespace_members(target, reference.flags.recursive, &mut members);
-        } else {
-            members.insert(target);
-            if reference.flags.recursive {
-                self.collect_exposed_namespace_members(target, true, &mut members);
-            }
+        let mut named = NamespaceMembers::default();
+        if !wildcard {
+            named.members.insert(target);
         }
+        if wildcard || reference.flags.recursive {
+            self.collect_namespace_members(
+                target,
+                reference.flags.recursive,
+                NamespaceAccess::Import,
+                &mut named,
+            );
+        }
+        let members = named.members;
         let exclusion_is_reliable = self
             .expressions
             .filters_for(import)

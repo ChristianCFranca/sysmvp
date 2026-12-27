@@ -2629,7 +2629,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "airfield",
    "shortName": null,
@@ -2680,7 +2680,8 @@
         36
        ]
       }
-     }
+     },
+     "path": "AirfieldLightingContext"
     },
     "wildcard": false,
     "recursive": false,

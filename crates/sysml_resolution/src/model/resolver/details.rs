@@ -533,7 +533,7 @@ impl<D> SemanticModel<D> {
                 target,
                 wildcard: members.wildcard,
                 recursive: members.recursive,
-                members: self.symbols(members.candidates.into_iter()),
+                members: self.symbols(members.candidates.all().into_iter()),
                 filters,
             });
         }
@@ -744,17 +744,103 @@ impl<D> SemanticModel<D> {
         }
     }
 
+    /// Whether an operand can read a feature of `declaration`: it is a metadata definition, or a
+    /// metaclass of the abstract syntax, which KerML declares as one (`KerML::Feature`).
     fn is_metadata_definition(&self, declaration: DeclarationId) -> bool {
         self.symbol_entry(declaration)
             .is_some_and(|entry| entry.kind == ElementKind::MetadataDefinition)
+            || self.abstract_syntax_metaclass(declaration).is_some()
+    }
+
+    /// The abstract syntax metaclass `definition` reflects, if it is one of `KerML` or `SysML`.
+    fn abstract_syntax_metaclass(
+        &self,
+        definition: DeclarationId,
+    ) -> Option<AbstractSyntaxMetaclass> {
+        if let Some(kind) = self.standard_element_classification(definition) {
+            return Some(AbstractSyntaxMetaclass::Kind(kind));
+        }
+        let entry = self.symbol_entry(definition)?;
+        let reflective = self.is_standard_library(definition)
+            && (entry.kind == ElementKind::Metaclass
+                || (entry.kind == ElementKind::MetadataDefinition
+                    && self
+                        .qualified_name(definition)
+                        .starts_with("SysML::Systems::")));
+        if !reflective {
+            return None;
+        }
+        Some(match entry.name.as_deref() {
+            Some("Element") => AbstractSyntaxMetaclass::Element,
+            _ => AbstractSyntaxMetaclass::Unpublished,
+        })
+    }
+
+    /// The value of an abstract syntax attribute (`isReference`) for one candidate.
+    ///
+    /// SysML 7.5.4: "abstract syntax metadata for the element can be tested as if the element had
+    /// an implicit metadata usage defined by the definition from the SysML package corresponding
+    /// to the abstract syntax metaclass of the element". Each value is the settled fact this
+    /// model already owns for the declaration. A property it does not publish (`ownedPart`) is an
+    /// unsupported predicate input, never an absent value.
+    fn abstract_syntax_value(
+        &self,
+        candidate: DeclarationId,
+        feature: DeclarationId,
+    ) -> Result<FilterValue, ViewSelectionObstacle> {
+        let unsupported = || ViewSelectionObstacle::UnsupportedPredicate;
+        let declaration = self
+            .storage
+            .declaration(candidate)
+            .ok_or_else(unsupported)?;
+        let facts = self
+            .storage
+            .declaration_facts(candidate)
+            .ok_or_else(unsupported)?;
+        let modifiers = &facts.modifiers;
+        let text = |name: Option<&str>| {
+            Ok(name.map_or(FilterValue::Absent, |name| FilterValue::String(name.into())))
+        };
+        let value = match self.authored_name(feature).ok_or_else(unsupported)? {
+            "isReference" => self
+                .types
+                .usage_is_reference(&self.storage, candidate)
+                .ok_or_else(unsupported)?,
+            "isComposite" => self.usage_is_composite(candidate),
+            "isAbstract" => modifiers.effectively_abstract(declaration.kind),
+            "isVariation" => modifiers.effectively_variation(declaration.kind),
+            "isIndividual" => modifiers.individual,
+            "isDerived" => modifiers.derived,
+            "isEnd" => modifiers.end,
+            "isConstant" => modifiers.constant,
+            "isOrdered" => modifiers.ordered,
+            "isUnique" => !modifiers.nonunique,
+            "isParallel" => modifiers.parallel,
+            "isPortion" => modifiers.portion || facts.portion_kind.is_some(),
+            "declaredName" => return text(self.authored_name(candidate)),
+            "name" => return text(self.effective_name(candidate)),
+            "declaredShortName" => {
+                return text(
+                    facts
+                        .short_name
+                        .resolved()
+                        .and_then(|name| self.storage.symbol(name)),
+                )
+            }
+            _ => return Err(unsupported()),
+        };
+        Ok(FilterValue::Boolean(value))
     }
 
     /// The value a filter operand has for one candidate.
     ///
-    /// A metadata feature is read on the candidate's first annotation whose definition is, or
-    /// specializes, the operand's metadata definition: the value of the annotation feature that
-    /// redefines it, else the definition's own default. A candidate without such an annotation
-    /// has no value ([`FilterValue::Absent`], the empty sequence a cast of it yields).
+    /// A feature of a metaclass (`(as SysML::PartUsage).isReference`) is read on the candidate
+    /// itself ([`Self::abstract_syntax_value`]), and has no value on an element of another
+    /// metaclass. Any other metadata feature is read on the candidate's first annotation whose
+    /// definition is, or specializes, the operand's metadata definition: the value of the
+    /// annotation feature that redefines it, else the definition's own default. A candidate
+    /// without such an annotation has no value ([`FilterValue::Absent`], the empty sequence a cast
+    /// of it yields).
     fn filter_operand_value(
         &self,
         owner: DeclarationId,
@@ -765,6 +851,26 @@ impl<D> SemanticModel<D> {
             SettledFilterOperand::Value(value) => return Ok(value),
             SettledFilterOperand::MetadataFeature { metadata, feature } => (metadata, feature),
         };
+        if let Some(metaclass) = self.abstract_syntax_metaclass(metadata) {
+            let applies = match metaclass {
+                AbstractSyntaxMetaclass::Element => true,
+                AbstractSyntaxMetaclass::Kind(general) => self
+                    .storage
+                    .declaration(candidate)
+                    .is_some_and(|declaration| {
+                        crate::model::element_kind::element_kind(declaration.kind)
+                            .conforms_to(general)
+                    }),
+                AbstractSyntaxMetaclass::Unpublished => {
+                    return Err(ViewSelectionObstacle::UnsupportedPredicate)
+                }
+            };
+            return if applies {
+                self.abstract_syntax_value(candidate, feature)
+            } else {
+                Ok(FilterValue::Absent)
+            };
+        }
         let Some((annotation, _)) = self
             .bound_metadata_annotations(candidate, AnnotationScope::Owned)
             .into_iter()
@@ -1605,6 +1711,16 @@ pub(crate) enum ViewFilterSource {
     Own,
     /// In a view definition or view the view specializes.
     Inherited,
+}
+
+/// A metaclass of the KerML or SysML abstract syntax, as a filter condition names it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum AbstractSyntaxMetaclass {
+    /// `KerML::Element`, which every element is.
+    Element,
+    Kind(ElementKind),
+    /// A metaclass this model publishes no element of.
+    Unpublished,
 }
 
 /// A filter operand settled independently of any candidate.

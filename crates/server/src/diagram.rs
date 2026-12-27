@@ -110,6 +110,9 @@ pub fn run_diagram(cli: &Cli, args: &DiagramArgs) -> Result<ExitCode, String> {
                     "warning[empty_diagram]: `{view}` has no exposed roots; check its expose and filter declarations."
                 );
             }
+            for warning in filter_warnings(&projection.incomplete_reasons) {
+                eprintln!("warning[undecided_filter]: `{view}`: {warning}");
+            }
             let product = diagram_product::diagram_product_json(&projection)?;
             let product = String::from_utf8(product).expect("serde_json writes UTF-8");
             if args.stats {
@@ -131,6 +134,26 @@ pub fn run_diagram(cli: &Cli, args: &DiagramArgs) -> Result<ExitCode, String> {
         None => print!("{output}"),
     }
     Ok(ExitCode::SUCCESS)
+}
+
+/// Why conditions of the view decided nothing for some elements. A drawing cannot show what a
+/// filter left out for want of an answer, so the command says it.
+fn filter_warnings(
+    reasons: &[generator_api::DiagramIncompleteReason],
+) -> impl Iterator<Item = &'static str> + '_ {
+    use generator_api::DiagramIncompleteReason as Reason;
+    reasons.iter().filter_map(|reason| match reason {
+        Reason::ViewFilterUnresolved => {
+            Some("a filter names something this model does not declare; the elements it could not decide are left out.")
+        }
+        Reason::ViewFilterAmbiguous => {
+            Some("a filter has a name with more than one meaning; the elements it could not decide are left out.")
+        }
+        Reason::ViewFilterUnsupported => {
+            Some("a filter has a form SysMVP does not evaluate; the elements it could not decide are left out.")
+        }
+        _ => None,
+    })
 }
 
 /// The fork view renderer's input: the diagram product and, for an authored view, its

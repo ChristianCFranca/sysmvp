@@ -3715,7 +3715,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "requirements",
    "shortName": null,
@@ -3766,7 +3766,8 @@
         35
        ]
       }
-     }
+     },
+     "path": "WaitingTime"
     },
     "wildcard": false,
     "recursive": false,
@@ -3791,7 +3792,8 @@
         39
        ]
       }
-     }
+     },
+     "path": "MaximumTime"
     },
     "wildcard": false,
     "recursive": false,
@@ -3816,7 +3818,8 @@
         35
        ]
       }
-     }
+     },
+     "path": "quickBoil"
     },
     "wildcard": false,
     "recursive": false,
@@ -3841,7 +3844,8 @@
         47
        ]
       }
-     }
+     },
+     "path": "boilTimeLimit"
     },
     "wildcard": false,
     "recursive": false,
@@ -3866,7 +3870,8 @@
         47
        ]
       }
-     }
+     },
+     "path": "capacityRange"
     },
     "wildcard": false,
     "recursive": false,
@@ -3891,7 +3896,8 @@
         41
        ]
       }
-     }
+     },
+     "path": "boilDerivation"
     },
     "wildcard": false,
     "recursive": false,
@@ -3916,7 +3922,8 @@
         18
        ]
       }
-     }
+     },
+     "path": "prototype"
     },
     "wildcard": false,
     "recursive": false,
@@ -3941,7 +3948,8 @@
         29
        ]
       }
-     }
+     },
+     "path": "BoilTest"
     },
     "wildcard": false,
     "recursive": false,

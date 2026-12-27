@@ -1419,7 +1419,7 @@
   }
  },
  "specification": {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "view": {
    "name": "handover",
    "shortName": null,
@@ -1470,7 +1470,8 @@
         13
        ]
       }
-     }
+     },
+     "path": "hall"
     },
     "wildcard": false,
     "recursive": false,
@@ -1495,7 +1496,8 @@
         14
        ]
       }
-     }
+     },
+     "path": "depot"
     },
     "wildcard": false,
     "recursive": false,
