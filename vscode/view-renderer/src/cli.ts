@@ -3,7 +3,7 @@
 // A Grid View is a table: it is written as an SVG of the table, or with --csv as CSV. The names of
 // all the events of a Sequence View come with --event-names.
 import { readFileSync, writeFileSync } from "node:fs";
-import { buildGrid, buildSequence, createMeasurer, createDefaultRegistry, drawSequence, gridToCsv, gridToSvg, parseViewInput, renderView, TOKENS, type ThemeName } from "./index.ts";
+import { buildGrid, buildSequence, createMeasurer, createDefaultRegistry, DEFAULT_SEQUENCE_OPTIONS, drawSequence, gridToCsv, gridToSvg, parseViewInput, renderView, TOKENS, type ThemeName } from "./index.ts";
 import { fontFaceCss, loadFontBuffers } from "./fonts-node.ts";
 
 const args = process.argv.slice(2);
@@ -35,8 +35,8 @@ if (input.product.projection.kind === "grid-view") {
   const grid = buildGrid(input);
   write(args.includes("--csv") ? gridToCsv(grid) : gridToSvg(grid, { measure, theme, fontFaceCss: embedded }));
 } else if (input.product.projection.kind === "sequence-view") {
-  const view = { names: args.includes("--event-names") ? "all" : "telling" } as const;
-  write(drawSequence(buildSequence(input), { measure, theme, fontFaceCss: embedded, view }).svg);
+  const view = { ...DEFAULT_SEQUENCE_OPTIONS, names: args.includes("--event-names") ? "all" : "telling" } as const;
+  write(drawSequence(buildSequence(input), { measure, theme, fontFaceCss: embedded, view, repeatNames: true }).svg);
 } else {
   write((await renderView(input, { registry: createDefaultRegistry(), measure, theme, orientation, fontFaceCss: embedded })).svg);
 }

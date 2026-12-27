@@ -10,7 +10,8 @@ import type { TextLine } from "../scene.ts";
 import { run } from "../scene.ts";
 import type { TextMeasurer } from "../text.ts";
 import { themeTokens, TOKENS, type Palette, type ThemeName, type Tokens } from "../tokens.ts";
-import { bendOf, DEFAULT_SEQUENCE_OPTIONS, labelSpan, layoutSequence, portLine, type EventLabel, type LifelineHead, type PhaseBar, type SequenceLayout, type SequenceOptions } from "./layout.ts";
+import { focusSequence } from "./focus.ts";
+import { bendOf, DEFAULT_SEQUENCE_OPTIONS, labelSpan, layoutSequence, phaseTitle, portLine, type EventLabel, type LifelineHead, type PhaseBar, type SequenceLayout, type SequenceOptions } from "./layout.ts";
 import type { SequenceModel } from "./model.ts";
 
 interface Pen {
@@ -35,6 +36,14 @@ function halo(text: string, ground: string, pen: Pen): string {
 
 function group(kind: string, node: number | null, parts: readonly string[], extra: Record<string, string | number | undefined> = {}): string {
   return `<g ${attrs({ class: kind, "data-node": node ?? undefined, ...extra })}>${parts.filter(Boolean).join("")}</g>`;
+}
+
+/**
+ * What may move along its line, between `low` and `high`, to stay in sight when the reader scrolls
+ * sideways.
+ */
+function slides(parts: readonly string[], left: number, right: number, low: number, high: number): string {
+  return group("vr-slides", null, parts, { "data-span": [left, right, low, high].map(n).join(" ") });
 }
 
 /** Text that starts, ends or is centred at `x`. The measured width keeps it there in any viewer. */
@@ -91,22 +100,35 @@ function drawHead(pen: Pen, head: LifelineHead): string {
   return parts.join("");
 }
 
-function phaseSides(pen: Pen, bar: PhaseBar): { x: number; width: number } {
-  const x = pen.layout.rail + pen.s.phaseInset * (bar.depth - 1);
-  return { x, width: pen.layout.width - 8 - pen.s.phaseInset * bar.depth - x };
-}
-
 function phaseArea(pen: Pen, bar: PhaseBar): string {
-  return `<rect ${attrs({ ...phaseSides(pen, bar), y: bar.top, height: bar.bottom - bar.top, rx: pen.s.phaseRadius, fill: pen.colors.phaseFill, stroke: pen.colors.phaseStroke })}/>`;
+  if (pen.model.phases[bar.phase].closed) return "";
+  return `<rect ${attrs({ x: bar.left, y: bar.top, width: bar.right - bar.left, height: bar.bottom - bar.top, rx: pen.s.phaseRadius, fill: pen.colors.phaseFill, stroke: pen.colors.phaseStroke })}/>`;
 }
 
-function phaseTitle(pen: Pen, bar: PhaseBar): string {
-  const { node, name } = pen.model.phases[bar.phase];
-  const sides = phaseSides(pen, bar);
-  return group("vr-node vr-phase", node, [
-    `<rect ${attrs({ ...sides, y: bar.top, height: pen.s.phaseTitleH, rx: pen.s.phaseRadius, fill: pen.colors.phaseTitleFill, stroke: pen.colors.phaseStroke })}/>`,
-    textAt([run("«timeslice» ", "keyword"), run(name, "phase")], sides.x + 10, bar.top + 15, pen),
-  ]);
+/** The title opens and closes the phase, and the name in it opens its declaration. */
+function drawPhaseTitle(pen: Pen, bar: PhaseBar): string {
+  const { s, colors, layout, model } = pen;
+  const { node, key, closed } = model.phases[bar.phase];
+  const usage = pen.context.theme.usage;
+  const height = closed ? s.phaseClosedH : bar.namesLifelines ? s.phaseTitleWithNamesH : s.phaseTitleH;
+  const middle = bar.top + (closed ? height / 2 : s.phaseTitleH / 2);
+  const colours = closed ? { fill: usage.fill, stroke: usage.stroke } : { fill: colors.phaseTitleFill, stroke: colors.phaseStroke };
+  const [keyword, name, ...held] = phaseTitle(model.phases[bar.phase]);
+  const start = bar.left + 26;
+  const widthOf = (line: TextLine) => pen.context.measure.lineWidth(line);
+  const nameAt = start + widthOf([keyword]);
+  const baseline = middle + 4;
+  const again = layout.lanes.map((lane, index) => textAt([run(model.lifelines[index].name, "event")], lane, bar.top + 28, pen, "middle", { event: colors.orderText }));
+  return group("vr-phase", null, [
+    `<rect ${attrs({ x: bar.left, y: bar.top, width: bar.right - bar.left, height, rx: s.phaseRadius, ...colours })}/>`,
+    slides([
+      path({ d: closed ? "M0,-4 L5,0 L0,4" : "M-1.5,-2.5 L2.5,2.5 L6.5,-2.5", transform: `translate(${n(bar.left + 11)} ${n(middle)})`, stroke: usage.keyword, "stroke-width": s.chevronStroke, "stroke-linecap": "round", "stroke-linejoin": "round" }),
+      textAt([keyword], start, baseline, pen),
+      group("vr-node", node, [textAt([name], nameAt, baseline, pen)]),
+      held.length > 0 ? textAt(held, nameAt + widthOf([name]) + 8, baseline, pen, "start", { event: colors.orderText }) : "",
+    ], bar.left + 8, start + widthOf([keyword, name, ...held]) + 8, bar.left + 8, bar.right - 10),
+    ...(bar.namesLifelines ? again : []),
+  ], { "data-phase": key });
 }
 
 /** The column on the left: what the model orders, and what it leaves open. */
@@ -124,7 +146,7 @@ function orderColumn(pen: Pen): string[] {
       "stroke-linecap": open ? "round" : undefined,
     });
   });
-  parts.push(...layout.rows.map((y) => `<circle ${attrs({ cx: x, cy: y, r: s.tick, fill: colors.order })}/>`));
+  parts.push(...layout.rows.map((y, row) => `<circle ${attrs({ class: "vr-tick", "data-row": row, cx: x, cy: y, r: s.tick, fill: colors.order })}/>`));
   for (const { first, last, unordered } of model.stretches) {
     const [top, bottom] = [layout.rows[first], layout.rows[last]];
     parts.push(path({ class: "vr-order-brace", d: `M${n(x - 8)},${n(top - 5)} h-5 V${n(bottom + 5)} h5`, stroke: colors.orderText }));
@@ -144,7 +166,7 @@ function drawSuccession(pen: Pen, index: number): string {
   const { ends, source } = model.successions[index];
   const [from, to] = ends.map((event) => pointOf(pen, event));
   if (!from || !to) return "";
-  const conflict = model.contradictions.find(({ closing }) => closing.kind === "succession" && closing.succession === index);
+  const conflict = model.contradictions.find(({ closing }) => closing?.kind === "succession" && closing.succession === index);
   let line: string;
   let arrow: Arrow;
   if (from.x !== to.x) {
@@ -222,7 +244,9 @@ function drawLabel(pen: Pen, index: number, from: Point, to: Point, contradicted
   })();
   const x = anchor === "start" ? left : anchor === "end" ? right : (left + right) / 2;
   const palette = contradicted ? { ...pen.palette, message: pen.colors.contradiction } : pen.palette;
-  return label.lines.map((line, position) => textAt(line, x, base - (label.lines.length - 1 - position) * 13, pen, anchor, palette)).join("");
+  const text = label.lines.map((line, position) => textAt(line, x, base - (label.lines.length - 1 - position) * 13, pen, anchor, palette));
+  if (text.length === 0 || label.place === "beside-loop") return text.join("");
+  return slides(text, left, right, Math.min(from.x, to.x) + 14, Math.max(from.x, to.x) - 14);
 }
 
 function drawEvent(pen: Pen, label: EventLabel): string {
@@ -257,7 +281,7 @@ export function paintSequence(model: SequenceModel, layout: SequenceLayout, cont
     body: [
       ...layout.bars.map((bar) => phaseArea(pen, bar)),
       ...lines,
-      ...layout.bars.map((bar) => phaseTitle(pen, bar)),
+      ...layout.bars.map((bar) => drawPhaseTitle(pen, bar)),
       ...orderColumn(pen),
       ...model.successions.map((_, index) => drawSuccession(pen, index)),
       ...model.messages.map((_, index) => drawMessage(pen, index)),
@@ -275,17 +299,25 @@ export interface SequenceSvgOptions {
   /** Leave the canvas unpainted, for an image placed on a slide or page of another colour. */
   transparent?: boolean;
   view?: SequenceOptions;
+  /** For a page, where the heads do not follow the reader down. */
+  repeatNames?: boolean;
 }
 
 export interface SequenceDrawing {
   width: number;
   height: number;
   svg: string;
+  /** What is drawn: the model without what the reader closed or left out. */
+  model: SequenceModel;
+  /** Where the content starts in the drawing, and the height of the heads over it. */
+  content: { left: number; top: number; heads: number };
 }
 
 /** The view inside its «view» frame. */
-export function drawSequence(model: SequenceModel, options: SequenceSvgOptions): SequenceDrawing {
+export function drawSequence(whole: SequenceModel, options: SequenceSvgOptions): SequenceDrawing {
   const tokens = options.tokens ?? TOKENS;
+  const view = options.view ?? DEFAULT_SEQUENCE_OPTIONS;
+  const model = focusSequence(whole, view);
   const { measure } = options;
   const theme = themeTokens(tokens, options.theme);
   const context: PaintContext = { tokens, measure, theme, idPrefix: "vr-" };
@@ -297,7 +329,7 @@ export function drawSequence(model: SequenceModel, options: SequenceSvgOptions):
   const top = s.frameInset + header + s.framePad;
 
   const nothing = [run("No part or port with a lifeline in the exposed elements.", "frame")];
-  const layout = model.lifelines.length > 0 ? layoutSequence(model, measure, tokens, options.view ?? DEFAULT_SEQUENCE_OPTIONS) : undefined;
+  const layout = model.lifelines.length > 0 ? layoutSequence(model, measure, tokens, view, options.repeatNames) : undefined;
   const content = layout
     ? { width: layout.width, height: layout.height, ...paintSequence(model, layout, context) }
     : { width: measure.lineWidth(nothing), height: measure.lineHeightOf(nothing), heads: textLine(nothing, 0, tokens.text.frame.size, context, { frame: theme.frame.muted }), body: "" };
@@ -313,10 +345,10 @@ export function drawSequence(model: SequenceModel, options: SequenceSvgOptions):
     paintFrame(frame, placed, context),
     `<g transform="translate(${n(left)} ${n(top)})">`,
     content.body,
-    content.heads,
+    group("vr-heads", null, [content.heads]),
     "</g>",
     "</svg>",
     "",
   ].filter((part, index, parts) => part || index === parts.length - 1).join("\n");
-  return { width, height, svg };
+  return { width, height, svg, model, content: { left, top, heads: layout?.top ?? 0 } };
 }

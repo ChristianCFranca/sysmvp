@@ -1,18 +1,20 @@
 // Where everything of a Sequence View stands. Time runs down the page (9.2.20.2.7), so a row's
 // height follows from the product's order, and a column is as wide as the names and labels beside
 // it need. There is no graph to lay out, so this view does not go through ELK.
-import type { SequenceModel, SequenceMessageLine } from "./model.ts";
+import type { SequenceFocus } from "./focus.ts";
+import type { SequenceMessageLine, SequenceModel, SequencePhaseBand } from "./model.ts";
 import type { TextMeasurer } from "../text.ts";
 import type { TextLine } from "../scene.ts";
 import { run } from "../scene.ts";
 import type { Tokens } from "../tokens.ts";
 
-export interface SequenceOptions {
+/** What the reader chooses to see. */
+export interface SequenceOptions extends SequenceFocus {
   /** Which events are named: those whose name tells something, or all of them. */
   names: "telling" | "all";
 }
 
-export const DEFAULT_SEQUENCE_OPTIONS: SequenceOptions = { names: "telling" };
+export const DEFAULT_SEQUENCE_OPTIONS: SequenceOptions = { names: "telling", closed: [], isolated: null };
 
 /** `level`: both ends at one height. `loop`: from a lifeline to itself. */
 export type MessageShape = "level" | "slanted" | "loop";
@@ -56,14 +58,20 @@ export interface LifelineHead {
 export interface PhaseBar {
   phase: number;
   depth: number;
+  left: number;
+  right: number;
   top: number;
   bottom: number;
+  /** Whether its title repeats the names of the lifelines. */
+  namesLifelines: boolean;
 }
 
 export interface SequenceLayout {
   width: number;
   height: number;
   headHeight: number;
+  /** Where the heads, with the names of their ports, make room for the first row. */
+  top: number;
   /** The width of the column on the left that shows the order. */
   rail: number;
   /** The horizontal place of each lifeline. */
@@ -91,7 +99,15 @@ export function portLine(model: SequenceModel, lifeline: number): TextLine {
   return type ? [run(name, "port"), run(` ${type}`, "portType")] : [run(name, "port")];
 }
 
-export function layoutSequence(model: SequenceModel, measure: TextMeasurer, tokens: Tokens, options: SequenceOptions = DEFAULT_SEQUENCE_OPTIONS): SequenceLayout {
+/** The title of a phase. That of a closed one says what it holds. */
+export function phaseTitle({ name, closed }: SequencePhaseBand): TextLine {
+  const count = (many: number, what: string) => `${many} ${what}${many === 1 ? "" : "s"}`;
+  const held = closed && `${count(closed.messages, "message")}, ${count(closed.lifelines, "lifeline")}`;
+  return [run("«timeslice» ", "keyword"), run(name, "phase"), ...(held ? [run(held, "event")] : [])];
+}
+
+/** `repeatNames` is for a page, where the heads do not follow the reader down. */
+export function layoutSequence(model: SequenceModel, measure: TextMeasurer, tokens: Tokens, options: Pick<SequenceOptions, "names"> = DEFAULT_SEQUENCE_OPTIONS, repeatNames = false): SequenceLayout {
   const s = tokens.sequence;
   const laneOf = (event: number) => model.events[event].lifeline;
   const rowOf: (number | undefined)[] = model.events.map(() => undefined);
@@ -106,11 +122,14 @@ export function layoutSequence(model: SequenceModel, measure: TextMeasurer, toke
   const headHeight = hasPorts ? s.headWithPortsH : s.headH;
   const rail = model.stretches.some((stretch) => stretch.last > stretch.first) ? s.railWithWordsW : s.railW;
 
-  const { lanes, width } = columns(model, shapes, labels, names, heads, rail, measure, tokens);
+  const { lanes, width: used } = columns(model, shapes, labels, names, heads, rail, measure, tokens);
+  const titles = model.phases.map((phase) => measure.lineWidth(phaseTitle(phase)) + s.phaseTitlePadX);
+  const width = Math.max(used, ...titles.map((title) => rail + title + 2 * s.phaseInset + 8));
   liftLabels(model, lanes, rowOf, labels, tokens);
   const top = headHeight + 10 + (hasPorts ? s.portNamesH : 0);
-  const { rows, bars, bottom } = heights(model, top, shapes, labels, names, rowOf, tokens);
-  return { width, height: bottom + 14, headHeight, rail, lanes, rows, rowOf, shapes, labels, names, heads, bars, contradicted };
+  const sides = (phase: number, depth: number) => phaseSides(model.phases[phase], depth, titles[phase], lanes, { left: rail, right: width - 8 }, tokens);
+  const { rows, bars, bottom } = heights(model, top, shapes, labels, names, rowOf, tokens, repeatNames, sides);
+  return { width, height: bottom + 14, headHeight, top, rail, lanes, rows, rowOf, shapes, labels, names, heads, bars, contradicted };
 }
 
 function messageLabels(model: SequenceModel, shapes: readonly MessageShape[], rowOf: readonly (number | undefined)[], measure: TextMeasurer): MessageLabel[] {
@@ -160,7 +179,7 @@ function messageLabels(model: SequenceModel, shapes: readonly MessageShape[], ro
  * that is not level or of a succession between lifelines, on an event without a message, with a
  * multiplicity, and in a contradiction.
  */
-function eventLabels(model: SequenceModel, shapes: readonly MessageShape[], rowOf: readonly (number | undefined)[], contradicted: ReadonlySet<number>, measure: TextMeasurer, options: SequenceOptions): Map<number, EventLabel> {
+function eventLabels(model: SequenceModel, shapes: readonly MessageShape[], rowOf: readonly (number | undefined)[], contradicted: ReadonlySet<number>, measure: TextMeasurer, options: Pick<SequenceOptions, "names">): Map<number, EventLabel> {
   const laneOf = (event: number) => model.events[event].lifeline;
   const between = model.successions.map(({ ends }) => ends).filter(([source, target]) => laneOf(source) !== laneOf(target));
   const labels = new Map<number, EventLabel>();
@@ -243,7 +262,7 @@ function columns(model: SequenceModel, shapes: readonly MessageShape[], labels: 
   };
   for (const name of names.values()) beside(laneOf(name.event), name.side, name.width);
   for (const { closing, events } of model.contradictions) {
-    if (closing.kind !== "succession") continue;
+    if (closing?.kind !== "succession") continue;
     const [source, target] = model.successions[closing.succession].ends;
     if (laneOf(source) !== laneOf(target)) continue;
     const bend = bendOf(model, names, events, source);
@@ -309,8 +328,21 @@ function liftLabels(model: SequenceModel, lanes: readonly number[], rowOf: reado
   });
 }
 
+/**
+ * An open phase is as wide as the page. A closed one covers the lifelines it uses, or the whole
+ * page when some of them are not drawn.
+ */
+function phaseSides({ closed }: SequencePhaseBand, depth: number, title: number, lanes: readonly number[], page: { left: number; right: number }, tokens: Tokens): { left: number; right: number } {
+  const s = tokens.sequence;
+  const whole = { left: page.left + s.phaseInset * (depth - 1), right: page.right - s.phaseInset * depth };
+  if (!closed || closed.visible.length === 0 || closed.visible.length < closed.lifelines) return whole;
+  const least = lanes[closed.visible[0]] - s.phaseReach;
+  const right = Math.min(whole.right, Math.max(lanes[closed.visible[closed.visible.length - 1]] + s.phaseReach, least + title));
+  return { left: Math.max(whole.left, Math.min(least, right - title)), right };
+}
+
 /** The height of each row, the phases around them, and where the last one ends. */
-function heights(model: SequenceModel, top: number, shapes: readonly MessageShape[], labels: readonly MessageLabel[], names: ReadonlyMap<number, EventLabel>, rowOf: readonly (number | undefined)[], tokens: Tokens): { rows: number[]; bars: PhaseBar[]; bottom: number } {
+function heights(model: SequenceModel, top: number, shapes: readonly MessageShape[], labels: readonly MessageLabel[], names: ReadonlyMap<number, EventLabel>, rowOf: readonly (number | undefined)[], tokens: Tokens, repeatNames: boolean, sides: (phase: number, depth: number) => { left: number; right: number }): { rows: number[]; bars: PhaseBar[]; bottom: number } {
   const s = tokens.sequence;
   const laneOf = (event: number) => model.events[event].lifeline;
   const rows: number[] = [];
@@ -333,10 +365,18 @@ function heights(model: SequenceModel, top: number, shapes: readonly MessageShap
     while (same < open.length && same < path.length && open[same].phase === path[same]) same += 1;
     close(same);
     for (const phase of path.slice(same)) {
-      const bar = { phase, depth: open.length, top: cursor, bottom: cursor };
+      const depth = open.length;
+      // The first phase is right under the heads.
+      const namesLifelines = repeatNames && depth === 0 && bars.length > 0 && !model.phases[phase].closed;
+      const bar = { phase, depth, ...sides(phase, depth), top: cursor, bottom: cursor, namesLifelines };
       open.push(bar);
       bars.push(bar);
-      cursor += s.phaseTitleH + 4;
+      if (!model.phases[phase].closed) cursor += (namesLifelines ? s.phaseTitleWithNamesH : s.phaseTitleH) + 4;
+    }
+    if (row.phase !== null && model.phases[row.phase].closed) {
+      rows.push(cursor + s.phaseClosedH / 2);
+      cursor += s.phaseClosedH - 2;
+      return;
     }
 
     let above = 13;

@@ -400,6 +400,8 @@ export class ForkViewHost implements vscode.Disposable {
   <button id="fv-actual" title="Actual size">1:1</button>
   <button id="fv-orientation" class="fv-icon" title="Switch layout direction" aria-label="Switch layout direction"></button>
   <button id="fv-event-names" title="Show the names of all the events" aria-pressed="false" hidden>Event names</button>
+  <button id="fv-phases" title="Close or open all the phases" hidden>Collapse all</button>
+  <button id="fv-isolate" title="Show only the messages of the selected lifeline" hidden>Isolate lifeline</button>
   <button id="fv-theme" class="fv-icon" title="Switch theme" aria-label="Switch theme"></button>
   <button id="fv-csv" title="Export the table as CSV" hidden>CSV</button>
   <button id="fv-export" title="Export SVG with embedded fonts">SVG</button>
@@ -407,6 +409,7 @@ export class ForkViewHost implements vscode.Disposable {
 </header>
 <div id="fv-status" class="fv-status" role="status"></div>
 <main id="fv-canvas" class="fv-canvas" tabindex="0"><div id="fv-stage" class="fv-stage"></div></main>
+<div id="fv-about" class="fv-about" aria-live="polite" hidden></div>
 <main id="fv-grid" hidden></main>
 <div id="fv-popover" class="fv-popover" role="dialog" aria-label="Go to view" hidden>
   <input id="fv-search" class="fv-search" type="search" placeholder="Search views by name, package or kind" aria-controls="fv-list" autocomplete="off" spellcheck="false">

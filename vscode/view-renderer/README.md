@@ -47,7 +47,9 @@ ViewInput ─► buildSequence ─► SequenceModel ─► layoutSequence ─►
 
 The rows, their order and the contradictions come from the product (`sequence` in the projection);
 the layout only gives them heights and gives the lifelines columns. `SequenceOptions` holds what the
-reader chooses, such as the names of all the events. An element carries its product node in
+reader chooses: the names of all the events, the closed phases and the isolated lifeline, both by the
+`presentationKey` of their product node. `focusSequence` makes a smaller model of what is left, so the
+layout knows nothing of what is hidden. An element carries its product node in
 `data-node`, as in the other views, and a succession carries the source of its declaration in
 `data-declared`.
 
