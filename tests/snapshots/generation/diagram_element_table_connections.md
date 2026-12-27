@@ -977,6 +977,7 @@ package Kettle {
     "metadata": {
       "cells": [],
       "columns": [],
+      "complete": false,
       "layout": "element-table",
       "rows": [
         3,

@@ -1,0 +1,413 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     19,
+     13,
+     19,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     22,
+     19,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     13,
+     23,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     21,
+     23,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     13,
+     45,
+     22
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Context::Station"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Design::chosen"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Design::spare"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::TableViews::decisionColumns"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::TableViews::decisionColumns::issue"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::TableViews::decisionColumns::rationale"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::TableViews::decisions"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "typing",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 0
+   }
+  ],
+  "selectedView": {
+   "reference": 6,
+   "kind": "grid-view",
+   "name": "decisions",
+   "source": 4
+  },
+  "rendering": {
+   "status": "supported",
+   "target": 3,
+   "kind": "element-table"
+  },
+  "elementTable": {
+   "columns": [
+    {
+     "kind": "identifier"
+    },
+    {
+     "kind": "name"
+    },
+    {
+     "kind": "view",
+     "reference": 5,
+     "name": "rationale"
+    },
+    {
+     "kind": "view",
+     "reference": 4,
+     "name": "issue"
+    }
+   ],
+   "rows": [
+    {
+     "reference": 1,
+     "source": 0,
+     "cells": [
+      null,
+      "chosen",
+      "The certified sensor keeps the review short, and its price fits the budget of the airfield.",
+      null
+     ]
+    },
+    {
+     "reference": 2,
+     "source": 2,
+     "cells": [
+      null,
+      "spare",
+      null,
+      "Its supplier has not confirmed the delivery."
+     ]
+    }
+   ]
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "grid-view",
+   "exposedRoots": [
+    0,
+    1
+   ],
+   "nodes": [
+    {
+     "reference": 2,
+     "presentationKey": "p:cfedbbbbb9ba237eae3c8bd2ef7d544bc575f714587df66b06db90d0cc0d7b4d",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "spare",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Station"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:300aa3c8043007c39d7443c3e50f29468e39cd5d5dc92c46f67afccf4a5c25ea",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "chosen",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Station"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 8,
+     "source": 0,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 7,
+     "source": 1,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 1
+    }
+   ],
+   "edges": [],
+   "metadata": {
+    "complete": false,
+    "layout": "element-table",
+    "rows": [
+     1,
+     0
+    ],
+    "columns": [],
+    "cells": []
+   },
+   "scene": {
+    "kind": "grid"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "decisions",
+   "shortName": null,
+   "qualifiedName": "StationTables::TableViews::decisions",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+    "range": [
+     45,
+     13,
+     45,
+     22
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GridView",
+    "shortName": "grv",
+    "qualifiedName": "StandardViewDefinitions::GridView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      102,
+      19,
+      102,
+      27
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "resolved",
+   "rendering": {
+    "name": "decisionColumns",
+    "shortName": null,
+    "qualifiedName": "StationTables::TableViews::decisionColumns",
+    "source": {
+     "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+     "range": [
+      41,
+      18,
+      41,
+      33
+     ]
+    }
+   },
+   "path": "decisionColumns"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Design",
+      "shortName": null,
+      "qualifiedName": "StationTables::Design",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+       "range": [
+        18,
+        12,
+        18,
+        18
+       ]
+      }
+     },
+     "path": "Design"
+    },
+    "wildcard": true,
+    "recursive": false,
+    "candidates": 2,
+    "selected": 2,
+    "exposed": 2,
+    "filters": [
+     {
+      "owner": {
+       "name": null,
+       "shortName": null,
+       "qualifiedName": "StationTables::TableViews::decisions::",
+       "source": {
+        "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+        "range": [
+         46,
+         12,
+         46,
+         51
+        ]
+       }
+      },
+      "origin": "expose",
+      "predicate": {
+       "kind": "or",
+       "left": {
+        "kind": "metadata",
+        "target": {
+         "status": "resolved",
+         "element": {
+          "name": "Rationale",
+          "shortName": null,
+          "qualifiedName": "ModelingMetadata::Rationale",
+          "source": {
+           "uri": "file:///stdlib/2026-04/ModelingMetadata.sysml",
+           "range": [
+            94,
+            14,
+            94,
+            23
+           ]
+          }
+         },
+         "spelling": "Rationale"
+        }
+       },
+       "right": {
+        "kind": "metadata",
+        "target": {
+         "status": "resolved",
+         "element": {
+          "name": "Issue",
+          "shortName": null,
+          "qualifiedName": "ModelingMetadata::Issue",
+          "source": {
+           "uri": "file:///stdlib/2026-04/ModelingMetadata.sysml",
+           "range": [
+            117,
+            14,
+            117,
+            19
+           ]
+          }
+         },
+         "spelling": "Issue"
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 2,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 2
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

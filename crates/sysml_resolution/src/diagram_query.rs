@@ -1,5 +1,7 @@
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 
+mod tables;
+
 use sysml_contract::{CASE_ACTOR_EDGE, CASE_SUBJECT_EDGE, FRAME_EDGE, INCLUDE_USE_CASE_EDGE};
 
 use crate::{
@@ -3385,38 +3387,29 @@ impl PublishedResolution {
                         .chain(children.get(element).into_iter().flatten().copied())
                         .collect::<BTreeSet<_>>();
                     for (column, exposure) in &column_exposures {
-                        let selected = candidates
-                            .iter()
-                            .filter(|candidate| {
-                                exposure
-                                    .as_ref()
-                                    .is_none_or(|exposed| exposed.contains(candidate))
-                            })
-                            .filter(|candidate| {
-                                self.diagram_candidate_selected(*column, **candidate, reasons)
-                            })
-                            .copied()
-                            .collect::<Vec<_>>();
-                        if let [feature] = selected.as_slice() {
-                            cell_features.insert(cells.len(), *feature);
+                        let cell = match exposure {
+                            Some(exposed) => {
+                                self.exposing_column_cell(*element, &candidates, exposed, entries)
+                            }
+                            None => {
+                                let selected = candidates
+                                    .iter()
+                                    .filter(|candidate| {
+                                        self.diagram_candidate_selected(
+                                            *column,
+                                            **candidate,
+                                            reasons,
+                                        )
+                                    })
+                                    .copied()
+                                    .collect::<Vec<_>>();
+                                self.filtering_column_cell(*element, &selected)
+                            }
+                        };
+                        if let Some(feature) = cell.feature {
+                            cell_features.insert(cells.len(), feature);
                         }
-                        // The value shown is the feature's value for this row, whether or not
-                        // the cell can edit it: an inherited value or a computed one shows too.
-                        let text = selected
-                            .iter()
-                            .filter_map(|candidate| {
-                                let value = self
-                                    .table_cell_value(*element, *candidate)
-                                    .map(|value| value.display_text());
-                                match (self.symbol_name(*candidate), value) {
-                                    (Some(name), Some(value)) => Some(format!("{name} = {value}")),
-                                    (Some(name), None) => Some(name.to_owned()),
-                                    (None, value) => value,
-                                }
-                            })
-                            .collect::<Vec<_>>()
-                            .join(", ");
-                        cells.push((!text.is_empty()).then(|| text.into_boxed_str()));
+                        cells.push(cell.text);
                     }
                 }
                 Some(DiagramTableRow {

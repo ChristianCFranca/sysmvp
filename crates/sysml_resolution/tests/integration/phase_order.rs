@@ -34,7 +34,7 @@ use std::path::{Path, PathBuf};
 ///
 /// Sourced from `design.md`, which declares the coordinator's call order. Only modules that own a
 /// construction phase appear; `model`, `pipeline`, and `publication` are boundary/coordinator
-/// modules rather than additional writers.
+/// modules rather than additional writers, and `diagram_query` reads the sealed publication.
 const PHASES: &[(&str, &str)] = &[
     (
         "syntax",
@@ -222,8 +222,10 @@ fn every_phase_directory_is_declared_in_the_phase_order() {
     }
 
     // A directory under src/ holding a phase's code but absent from PHASES. The non-phase module
-    // directories are named so the rule addresses exactly one question.
-    const NOT_PHASES: &[&str] = &["model", "pipeline", "publication"];
+    // directories are named so the rule addresses exactly one question. `diagram_query` holds the
+    // table columns of the diagram query, which answers from the sealed publication and builds no
+    // part of the model.
+    const NOT_PHASES: &[&str] = &["diagram_query", "model", "pipeline", "publication"];
     let declared: BTreeSet<&str> = PHASES
         .iter()
         .map(|(name, _)| *name)

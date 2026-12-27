@@ -46,9 +46,9 @@ describe("state transition view", () => {
     expect(running.children.map((child) => child.shape)).toEqual([STATE_SHAPES.initial, STATE_SHAPES.state, STATE_SHAPES.state]);
   });
 
-  it("marks a parallel state and keeps its regions as children", () => {
+  it("marks a parallel state and keeps its substates as children", () => {
     const monitoring = named(scene.nodes, "monitoring")!;
-    expect(monitoring.shape).toBe(STATE_SHAPES.parallelState);
+    expect(monitoring.shape).toBe(STATE_SHAPES.state);
     expect(monitoring.header.map(text)).toEqual(["«state»", "monitoring", "«parallel»"]);
     expect(monitoring.children).toHaveLength(2);
     expect(named(scene.nodes, "running")!.header.map(text)).not.toContain("«parallel»");
@@ -79,11 +79,12 @@ describe("state transition view", () => {
     expect(text(transitionLabel({ ...base, trigger: { status: "absent" }, guard: { status: "supported", label: "x > 0", navigation: 0 }, effect: { status: "absent" } }))).toBe("[x > 0]");
   });
 
-  it("separates the regions of a parallel state with dashed lines", async () => {
+  // Table 17 (State with Graphical Compartment, parallel states) and 8.2.3.18 draw the substates
+  // of a parallel state as boxes alone: the only dashed box there is a reference to a state.
+  it("draws nothing between the substates of a parallel state", async () => {
     const { svg } = await renderView(input, { registry, measure: measurer, theme: "light" });
-    const regions = /<g class="vr-regions">(.*?)<\/g>/.exec(svg);
-    expect(regions).not.toBeNull();
-    expect(regions![1].match(/<line /g)).toHaveLength(1);
+    expect(svg).toContain(">«parallel»<");
+    expect(svg).not.toContain("stroke-dasharray");
   });
 
   it("replaces the generic transition and succession edges of the webshop machine", () => {

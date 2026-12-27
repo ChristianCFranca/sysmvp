@@ -505,6 +505,7 @@ package Kettle {
         2,
         4
       ],
+      "complete": true,
       "layout": "relationship-matrix",
       "rows": [
         3,

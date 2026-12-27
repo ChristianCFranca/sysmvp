@@ -8922,6 +8922,7 @@ package TimerGrid {
     "metadata": {
       "cells": [],
       "columns": [],
+      "complete": false,
       "layout": "element-table",
       "rows": [
         0

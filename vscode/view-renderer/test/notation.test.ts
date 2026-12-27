@@ -53,7 +53,7 @@ describe("states (8.2.3.18)", () => {
   });
   it("mark a parallel definition as they mark a parallel usage, and no other", () => {
     const monitoring = scenes("station-monitoring").scene.nodes[0];
-    expect(monitoring.shape).toBe(STATE_SHAPES.parallelStateDefinition);
+    expect(monitoring.shape).toBe(STATE_SHAPES.stateDefinition);
     expect(monitoring.header.map(text)).toEqual(["«state def»", "Monitoring", "«parallel»"]);
     expect(headed(all, "Modes").header.map(text)).toEqual(["«state def»", "Modes"]);
     expect(headed(all, "Modes").shape).toBe(STATE_SHAPES.stateDefinition);

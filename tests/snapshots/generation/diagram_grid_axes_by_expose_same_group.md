@@ -1176,6 +1176,7 @@ package Trace {
         4,
         6
       ],
+      "complete": false,
       "layout": "relationship-matrix",
       "rows": [
         5,

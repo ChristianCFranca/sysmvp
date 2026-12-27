@@ -1054,6 +1054,7 @@ package Trace {
         9,
         10
       ],
+      "complete": true,
       "layout": "relationship-matrix",
       "rows": [
         2,

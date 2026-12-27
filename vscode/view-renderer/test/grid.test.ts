@@ -7,7 +7,7 @@ import { countRelationships } from "../src/grid/model.ts";
 import { defaultSelection, isContradicted, markText, markFace, visibleMarks } from "../src/grid/export.ts";
 import { fixture, GOLDEN_DIR, measurer } from "./support.ts";
 
-const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table", "drone-verdicts", "kettle-overview", "kettle-exclusions", "kettle-conflicts", "kettle-conflicts-derivation", "kettle-conflicts-table", "kettle-concerns", "kettle-no-columns", "kettle-frames", "kettle-frames-usages"];
+const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table", "drone-verdicts", "kettle-overview", "kettle-exclusions", "kettle-conflicts", "kettle-conflicts-derivation", "kettle-conflicts-table", "kettle-concerns", "kettle-no-columns", "kettle-frames", "kettle-frames-usages", "station-figures", "station-decisions"];
 const grid = (name: string) => buildGrid(fixture(`grid/${name}`));
 const matrix = (name: string) => {
   const content = grid(name).content;
@@ -316,6 +316,30 @@ describe("Grid View as an element table", () => {
       ["C-01", "speedSafetyPrice", "fastBoiling, childSafety, lowPrice", "A hotter surface needs insulation, which costs money."],
       ["C-02", "speedNoise", "fastBoiling, quietMorning", "Fast boiling is loud."],
       ["", "plain", "longLife, lowPrice", ""],
+    ]);
+  });
+});
+
+describe("Grid View with columns its rendering declares (9.2.19.2.1)", () => {
+  const table = (name: string) => {
+    const content = grid(name).content;
+    if (content.layout !== "table") throw new Error(`${name} is not a table`);
+    return [content.columns.map((column) => column.title), ...content.rows.map((row) => row.cells)];
+  };
+
+  it("shows the value the attribute of each column has in each element", () => {
+    expect(table("station-figures")).toEqual([
+      ["ID", "Name", "mass", "power", "reports"],
+      ["", "chosen", "2.5", "130", "96"],
+      ["", "spare", "3", "150", "96"],
+    ]);
+  });
+
+  it("shows the text of the annotations by the metadata definition of each column", () => {
+    expect(table("station-decisions")).toEqual([
+      ["ID", "Name", "rationale", "issue"],
+      ["", "chosen", "The certified sensor keeps the review short, and its price fits the budget of the airfield.", ""],
+      ["", "spare", "", "Its supplier has not confirmed the delivery."],
     ]);
   });
 });

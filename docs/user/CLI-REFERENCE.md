@@ -162,6 +162,10 @@ state-transition-view  Views::timerStateMachine
 $ spec42 diagram model --view Views::timerStateMachine -o timer.svg
 ```
 
+A traceability matrix is drawn as the Views panel shows it under **All**: IDs, `✓`, `✗` and `?` on each
+`satisfy`, `not sat` as an outline, untraced rows and columns in yellow, and the trace counts. A
+legend above it spells out the abbreviations it uses.
+
 A selected view with no exposed roots produces a `warning[empty_diagram]` on standard error. See
 [Diagram views](DIAGRAM-VIEW.md) for the view kinds.
 

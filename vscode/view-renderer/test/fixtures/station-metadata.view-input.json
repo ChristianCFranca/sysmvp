@@ -1,0 +1,1188 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ModelingMetadata.sysml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     12,
+     22,
+     12,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     14,
+     22,
+     14,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     13,
+     19,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     22,
+     19,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     12,
+     20,
+     128
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     13,
+     20,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     25,
+     20,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     12,
+     21,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     26,
+     21,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     13,
+     23,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     21,
+     23,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     12,
+     24,
+     77
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     13,
+     24,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     21,
+     24,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     12,
+     25,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     13,
+     25,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     26,
+     12,
+     26,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     26,
+     26,
+     26,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     12,
+     27,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     26,
+     27,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     49,
+     13,
+     49,
+     18
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Context::Station"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Context::Station::dailyReports"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Context::Station::mass"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Context::Station::power"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Design::chosen"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Design::chosen::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Design::chosen::::text"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Design::spare"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Design::spare::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Design::spare::::text"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::Marker"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "StationTables::TableViews::cards"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ModelingMetadata::Issue"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ModelingMetadata::Issue::text"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ModelingMetadata::Rationale"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ModelingMetadata::Rationale::text"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 7,
+    "ownerQualifiedName": "StationTables::Design::chosen",
+    "metaclass": "AttributeUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 4,
+    "ownerQualifiedName": "StationTables::Design::chosen",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 16,
+    "ownerQualifiedName": "StationTables::Design::spare",
+    "metaclass": "AttributeUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 18,
+    "ownerQualifiedName": "StationTables::Design::spare",
+    "metaclass": "AttributeUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 11,
+    "ownerQualifiedName": "StationTables::Design::spare",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 14,
+    "ownerQualifiedName": "StationTables::Design::spare",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "typing",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "redefinition",
+    "ordinal": 26
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "redefinition",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "redefinition",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "redefinition",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "redefinition",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "redefinition",
+    "ordinal": 5
+   }
+  ],
+  "selectedView": {
+   "reference": 11,
+   "kind": "general-view",
+   "name": "cards",
+   "source": 20
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    7
+   ],
+   "nodes": [
+    {
+     "reference": 7,
+     "presentationKey": "p:cfedbbbbb9ba237eae3c8bd2ef7d544bc575f714587df66b06db90d0cc0d7b4d",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "spare",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Station"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 9,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        4,
+        5
+       ]
+      },
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        6
+       ]
+      },
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        1,
+        3
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 20,
+     "presentationKey": "p:81910aa5987b4238e291b908a71c128ff4292e25ecc7e9ca904f2efcfe5bd29c",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 12,
+        "label": "Issue"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 11,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        2
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:bb77b7b3590a1bc03bbcc324ec7be2bf4b25587bdbe8c583082a137ce562cefb",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "text",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 1,
+     "source": 13,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "valuePart": "= \"Its supplier has not confirmed the delivery.\""
+    },
+    {
+     "reference": 21,
+     "presentationKey": "p:cb179ee65545002cf41e188f7aa1cbffb181e6306cf069ae74474c6bc6ae7869",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 10,
+        "label": "Marker"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:2ef2155e869a90fb658e991810ff999a54ef9dfc27913199a3f1e013848e54cb",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "power",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": "= 150"
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:545b98a704bc80baf93bd8686872d48e62f8f5f23ebc727fa42f18f04c83a1f0",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "mass",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 18,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": "= 3"
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:093d3050e58b9be1760ed3a02e3bb7c63d1fb9c63bcedf9adb5135f760b6afcc",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "dailyReports",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "valuePart": "= 24 * 4"
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:300aa3c8043007c39d7443c3e50f29468e39cd5d5dc92c46f67afccf4a5c25ea",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "chosen",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Station"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        10
+       ]
+      },
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        12,
+        11
+       ]
+      },
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        8
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:f732e62ecf8995fe4021ce4057403028a3a16a63a48b3a8e5ba6ead514a9190c",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 14,
+        "label": "Rationale"
+       }
+      ]
+     },
+     "owner": 7,
+     "source": 4,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        9
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:d7e26447f8d3a276d463c4acbb344873edd7b6fa9b1a65d25abcf4b10ce88b22",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "text",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 8,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "valuePart": "= \"The certified sensor keeps the review short, and its price fits the budget of the airfield.\""
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:84fd544db22ea3bfb55147beac60535bddd2b084aadc14b5489737aec72c2842",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "power",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "valuePart": "= 130"
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:b26997884b7e053d28631101ad07ab2c962f81f15efec53f12c9018d073e0da8",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "dailyReports",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "valuePart": "= 24 * 4"
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:84b14098aa14b6d1952f4529be692ed50795b688ddabc6b3ba16a69755d8b25e",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "mass",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "valuePart": "default = 2.5"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 37,
+     "source": 0,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 44,
+     "source": 1,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 12
+     },
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 38,
+     "source": 1,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 12
+     },
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 46,
+     "source": 2,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 13
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 45,
+     "source": 3,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 10
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 39,
+     "source": 3,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 10
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 42,
+     "source": 4,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 43,
+     "source": 5,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 26,
+     "source": 7,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 30,
+     "source": 8,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 14
+     },
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 27,
+     "source": 8,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 14
+     },
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 31,
+     "source": 9,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 29,
+     "source": 10,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 8
+    }
+   ],
+   "edges": [
+    {
+     "reference": 32,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 40,
+     "source": 1,
+     "target": 2,
+     "origin": 2,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 33,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 34,
+     "source": 0,
+     "target": 4,
+     "origin": 4,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 35,
+     "source": 0,
+     "target": 5,
+     "origin": 5,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 41,
+     "source": 5,
+     "target": 12,
+     "origin": 5,
+     "kind": "redefinition",
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 36,
+     "source": 0,
+     "target": 6,
+     "origin": 6,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 1
+    },
+    {
+     "reference": 22,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 28,
+     "source": 8,
+     "target": 9,
+     "origin": 9,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 23,
+     "source": 7,
+     "target": 10,
+     "origin": 10,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 24,
+     "source": 7,
+     "target": 12,
+     "origin": 12,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 25,
+     "source": 7,
+     "target": 11,
+     "origin": 11,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 1
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     7
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "cards",
+   "shortName": null,
+   "qualifiedName": "StationTables::TableViews::cards",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+    "range": [
+     49,
+     13,
+     49,
+     18
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Design",
+      "shortName": null,
+      "qualifiedName": "StationTables::Design",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+       "range": [
+        18,
+        12,
+        18,
+        18
+       ]
+      }
+     },
+     "path": "Design"
+    },
+    "wildcard": true,
+    "recursive": false,
+    "candidates": 2,
+    "selected": 2,
+    "exposed": 2,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 2,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 2
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

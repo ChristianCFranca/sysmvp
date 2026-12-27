@@ -48,6 +48,7 @@ const FIXTURES = [
   ["requirement-frames", "vscode/view-renderer/test/models/frames", "KettleFrames::frameArrows"],
   ["requirement-framers", "vscode/view-renderer/test/models/frames", "KettleFrames::framers"],
   ["requirement-frame-into-package", "vscode/view-renderer/test/models/frames", "KettleFrames::intoPackage"],
+  ["station-metadata", "vscode/view-renderer/test/models/tables", "StationTables::TableViews::cards"],
   // Grid Views are tables, not drawings: their fixtures live apart from the drawn ones.
   ["grid/kettle-needs", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::needsToRequirements"],
   ["grid/kettle-design", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementsToDesign"],
@@ -64,6 +65,8 @@ const FIXTURES = [
   ["grid/kettle-frames", "vscode/view-renderer/test/models/frames", "KettleFrames::needsToConcerns"],
   ["grid/kettle-frames-usages", "vscode/view-renderer/test/models/frames", "KettleFrames::needsToConcernUsages"],
   ["grid/kettle-table", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementTable"],
+  ["grid/station-figures", "vscode/view-renderer/test/models/tables", "StationTables::TableViews::figures"],
+  ["grid/station-decisions", "vscode/view-renderer/test/models/tables", "StationTables::TableViews::decisions"],
 ];
 
 const repositoryUri = pathToFileURL(root).href;

@@ -639,6 +639,9 @@ pub struct GridMetadata {
     /// Node indexes, in exposure order; empty for an element table.
     pub columns: Vec<usize>,
     pub cells: Vec<GridCell>,
+    /// Whether a matrix lists every element its two exposures give an axis, related or not: an
+    /// empty row or column is then an element without a trace.
+    pub complete: bool,
 }
 
 /// One cell of a relationship matrix: the relationship edge from the `row` node to the `column`

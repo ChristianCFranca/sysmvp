@@ -14,12 +14,12 @@
 // - 8.2.3.21 `satisfy-edge` (dashed, open arrowhead at the requirement, `«satisfy»`), 8.2.3.24
 //   verify (`«verify»`), and 9.6 RequirementDerivation: a `#derivation` connection drawn as a
 //   line from the `#original` end to each `#derive` end, its arrowhead on the derived end.
-// - Table 26: a metadata compartment line names the metadata definition.
+// - Table 26: the metadata compartment names each metadata definition and lists its values.
 //
 // Every fact comes from the product: `shortName`, `documentation`, `requirementConstraintKind`,
 // `requiredConstraintText` / `assumedConstraintText`, `prefixKeyword` and the `frames`
 // compartment. Nothing here reads a name to decide what an element is.
-import { childrenOf, compartmentsOf, documentationLines, edgeElementNodes, keywordLine, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels } from "../generic.ts";
+import { childrenOf, compartmentsOf, documentationLines, edgeElementNodes, keywordLine, keywordOf, memberLine, metadataLines, nameLine, prefixKeywords } from "../generic.ts";
 
 export { keywordLine, prefixKeywords };
 import type { ProductNode, Projection } from "../input.ts";
@@ -63,14 +63,6 @@ function constraintLine(context: BuildContext, index: number, inherited: boolean
   return [...(inherited ? [run("^", "memberType")] : []), run(expression, "constraintText")];
 }
 
-/** A metadata compartment line names the metadata definition (Table 26). */
-function metadataLine(context: BuildContext, index: number, inherited: boolean): TextLine {
-  const node = context.projection.nodes[index];
-  const types = typeLabels(node);
-  if (node.name || types.length === 0) return memberLine(context, index, inherited);
-  return [...(inherited ? [run("^", "memberType")] : []), run(types.join(", "), "member")];
-}
-
 function constraintTitle(node: ProductNode): string {
   switch (node.requirementConstraintKind) {
     case "requirement":
@@ -93,9 +85,9 @@ export function requirementCompartments(draft: SceneNode, node: ProductNode, con
     ...edgeElementNodes(context.projection.edges),
   ]);
   const byTitle = new Map<string, TextLine[]>();
-  const add = (title: string, line: TextLine) => {
+  const add = (title: string, ...added: TextLine[]) => {
     const lines = byTitle.get(title) ?? [];
-    lines.push(line);
+    lines.push(...added);
     byTitle.set(title, lines);
   };
   const docs = documentationLines(node.documentation ?? []);
@@ -107,7 +99,7 @@ export function requirementCompartments(draft: SceneNode, node: ProductNode, con
       // The doc compartment shows the documentation; the keyword line shows prefix metadata.
       if (member.metaclass === "Documentation" || member.prefixKeyword !== undefined) continue;
       if (kind === "constraints") add(constraintTitle(member), constraintLine(context, index, inherited));
-      else if (kind === "metadata") add("metadata", metadataLine(context, index, inherited));
+      else if (kind === "metadata") add("metadata", ...metadataLines(context, index, inherited));
       else add(kind, memberLine(context, index, inherited));
     }
   }

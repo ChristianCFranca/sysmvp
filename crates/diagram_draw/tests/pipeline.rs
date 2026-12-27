@@ -195,8 +195,12 @@ fn relationship_matrix_transposes_cells_without_reversing_edges() {
     for label in ["systemNeed", "componentNeed", "vehicle"] {
         assert!(svg.contains(label));
     }
-    // The legend names the ends as the matrix places them.
-    assert!(svg.contains("rows: target · columns: source"), "{svg}");
+    // Each relationship still points at its own target, which is now the row.
+    assert!(svg.contains("systemNeed × vehicle: ← satisfy<"), "{svg}");
+    assert!(
+        svg.contains("componentNeed × vehicle: ← not satisfy<"),
+        "{svg}"
+    );
 
     let unresolved = generated_diagram(include_str!(
         "../../../tests/snapshots/generation/diagram_rendering_matrix_unsupported.md"
@@ -1863,6 +1867,81 @@ fn a_grid_view_draws_its_relationship_matrix() {
         .filter(|cell| cell.attrs.contains_key("data-edge-ids"))
         .count();
     assert_eq!(filled, 4, "{svg}");
+}
+
+/// The drawing says what the editor's panel says: the IDs, whether the values back each claim, the
+/// elements nothing traces and how many relationships each one has.
+#[test]
+fn a_traceability_matrix_says_which_claims_hold_and_what_is_missing() {
+    let payload = generated_diagram(include_str!(
+        "../../../tests/snapshots/generation/diagram_grid_satisfaction_verdicts.md"
+    ));
+    let svg = render_svg_from_payload(&payload, 1280.0, 900.0).expect("draw the matrix");
+    let tree = diagram_draw::xml::parse(&svg);
+    let texts = |class: &str| {
+        let mut found = Vec::new();
+        with_class(&tree, class, &mut found);
+        found
+            .iter()
+            .map(|node| node.text.as_str())
+            .collect::<Vec<_>>()
+            .join(" ")
+    };
+    assert_eq!(texts("grid-relationship-matrix-id"), "R-01 R-02 R-03");
+    assert_eq!(
+        texts("grid-relationship-matrix-row"),
+        "maxMass maxPower quiet"
+    );
+    let claims = svg
+        .split("<title>")
+        .skip(1)
+        .map(|rest| &rest[..rest.find('<').unwrap()])
+        .filter(|title| title.contains(" × "))
+        .collect::<Vec<_>>();
+    assert_eq!(
+        claims,
+        [
+            "R-01 maxMass × light: ← satisfy (holds)",
+            "R-01 maxMass × heavy: ← satisfy (does not hold)",
+            "R-01 maxMass × sketch: ← satisfy (not decided)",
+            "R-02 maxPower × heavy: ← not satisfy (holds)",
+        ]
+    );
+    for label in [">sat ✓<", ">sat ✗<", ">sat ?<", ">not sat ✓<"] {
+        assert_eq!(svg.matches(label).count(), 1, "{label}");
+    }
+    // Only a contradicted claim is solid, and a negated one is an outline.
+    assert_eq!(svg.matches("matrix-mark contradicted\"").count(), 1);
+    assert_eq!(svg.matches("matrix-mark negated\"").count(), 1);
+    // Three requirements; the part definition, the mast and `quiet` have no relationship.
+    let mut gaps = Vec::new();
+    with_class(&tree, "grid-relationship-matrix-gap", &mut gaps);
+    assert_eq!(gaps.len(), 3, "{svg}");
+    assert_eq!(
+        texts("grid-relationship-matrix-count"),
+        "3 1 0 0 1 2 1 0",
+        "the rows, then the columns by element type"
+    );
+}
+
+#[test]
+fn a_matrix_lists_gaps_only_where_its_axes_are_complete() {
+    let payload = generated_diagram(include_str!(
+        "../../../tests/snapshots/generation/diagram_grid_relationship_matrix.md"
+    ));
+    let svg = render_svg_from_payload(&payload, 1280.0, 900.0).expect("draw grid view");
+    assert!(!svg.contains("grid-relationship-matrix-gap"), "{svg}");
+}
+
+#[test]
+fn a_table_draws_the_value_of_each_declared_column() {
+    let payload = generated_diagram(include_str!(
+        "../../../tests/snapshots/generation/diagram_element_table_column_values.md"
+    ));
+    let svg = render_svg_from_payload(&payload, 800.0, 600.0).expect("table of values");
+    for label in ["chosen", "spare", "power", "130", "150", "North Wind"] {
+        assert!(svg.contains(&format!(">{label}<")), "{label} is missing");
+    }
 }
 
 #[test]

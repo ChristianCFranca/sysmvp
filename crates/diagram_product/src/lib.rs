@@ -729,7 +729,9 @@ impl NormalizedProduct {
                 rows,
                 columns,
                 cells,
+                complete,
             } => json!({
+                "complete": complete,
                 "layout": match layout {
                     model::DiagramGridLayout::RelationshipMatrix => "relationship-matrix",
                     model::DiagramGridLayout::ElementTable => "element-table",
