@@ -124,6 +124,7 @@ authored view that already shows it that way:
 | Part definition or usage | `PartInterconnection`, `PartStructure` | Interconnection View, `expose X`; General View, `expose X::**` |
 | State definition or usage | `StateMachine` | State Transition View, `expose S` |
 | Action definition or usage | `ActionFlow` | Action Flow View, `expose A` |
+| Occurrence or use case, definition or usage, that owns or inherits a lifeline and a message (its own, or in a `timeslice`) | `Interaction` | Sequence View, `expose O` |
 
 A view is equivalent when it is typed by the same standard view definition, renders the same
 rendering (or none), and has an `expose` of the subject in the same form. Only standard SysML is

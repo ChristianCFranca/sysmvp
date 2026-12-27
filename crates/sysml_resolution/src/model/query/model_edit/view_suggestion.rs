@@ -28,6 +28,8 @@ pub enum SuggestedView {
     StateMachine,
     /// An action's steps and flows, in an Action Flow View.
     ActionFlow,
+    /// The messages of an occurrence or a use case between its parts, in a Sequence View.
+    Interaction,
 }
 
 /// How a view exposes its subject.
@@ -53,6 +55,7 @@ impl SuggestedView {
             Self::PartInterconnection => DiagramViewKind::Interconnection,
             Self::StateMachine => DiagramViewKind::StateTransition,
             Self::ActionFlow => DiagramViewKind::ActionFlow,
+            Self::Interaction => DiagramViewKind::Sequence,
         }
     }
 
@@ -67,6 +70,7 @@ impl SuggestedView {
             Self::PartInterconnection => "Interconnection View",
             Self::StateMachine => "State Transition View",
             Self::ActionFlow => "Action Flow View",
+            Self::Interaction => "Sequence View",
         }
     }
 
@@ -81,6 +85,7 @@ impl SuggestedView {
             Self::PartInterconnection => "Connections",
             Self::StateMachine => "States",
             Self::ActionFlow => "Flow",
+            Self::Interaction => "Sequence",
         }
     }
 
@@ -109,7 +114,10 @@ impl SuggestedView {
         match self {
             Self::PackageContents | Self::RequirementsTable => Exposure::Members,
             Self::SatisfactionMatrix | Self::UseCase | Self::PartStructure => Exposure::Recursive,
-            Self::PartInterconnection | Self::StateMachine | Self::ActionFlow => Exposure::Element,
+            Self::PartInterconnection
+            | Self::StateMachine
+            | Self::ActionFlow
+            | Self::Interaction => Exposure::Element,
         }
     }
 
@@ -124,7 +132,12 @@ impl SuggestedView {
                 Self::SatisfactionMatrix,
                 Self::PackageContents,
             ],
-            ElementKind::UseCaseDefinition | ElementKind::UseCaseUsage => &[Self::UseCase],
+            ElementKind::UseCaseDefinition | ElementKind::UseCaseUsage => {
+                &[Self::UseCase, Self::Interaction]
+            }
+            ElementKind::OccurrenceDefinition | ElementKind::OccurrenceUsage => {
+                &[Self::Interaction]
+            }
             ElementKind::PartDefinition | ElementKind::PartUsage => {
                 &[Self::PartInterconnection, Self::PartStructure]
             }
@@ -326,7 +339,8 @@ impl<D> SemanticModel<D> {
     }
 
     /// Whether `view` has something to show of `subject` here: a requirements view needs
-    /// requirements in the package, a matrix also its rendering library.
+    /// requirements in the package, a matrix also its rendering library, and a sequence view
+    /// messages.
     fn view_fits(&self, subject: DeclarationId, view: SuggestedView) -> bool {
         let holds_requirements = || {
             self.child_declarations(subject).iter().any(|member| {
@@ -341,9 +355,50 @@ impl<D> SemanticModel<D> {
             SuggestedView::RequirementsTable | SuggestedView::SatisfactionMatrix => {
                 holds_requirements()
             }
+            SuggestedView::Interaction => self.is_interaction(subject),
             _ => true,
         };
         shows_something && library(view.definition()) && view.rendering().is_none_or(library)
+    }
+
+    /// Whether a sequence view of `subject` has messages and lifelines to draw, of its own or
+    /// inherited. The messages can be in its timeslices, but the lifelines are its own members: a
+    /// timeslice between the parts of the occurrence around it is not an interaction by itself.
+    fn is_interaction(&self, subject: DeclarationId) -> bool {
+        let members = |owner: DeclarationId| {
+            let mut members = self.owned_feature_members(owner);
+            members.extend(
+                self.inherited_feature_queries_outside_standard_library()
+                    .members(owner),
+            );
+            members
+        };
+        let own = members(subject);
+        if !own
+            .iter()
+            .filter_map(|member| self.symbol_id(*member))
+            .any(|member| self.has_lifeline(member))
+        {
+            return false;
+        }
+        let mut visited = std::collections::BTreeSet::from([subject]);
+        let mut pending = own;
+        while let Some(member) = pending.pop() {
+            let Some(kind) = self.view_subject_kind(member) else {
+                continue;
+            };
+            if kind.conforms_to(ElementKind::FlowConnectionUsage) {
+                return true;
+            }
+            let timeslice = kind == ElementKind::OccurrenceUsage
+                && self
+                    .symbol_id(member)
+                    .is_some_and(|symbol| self.is_timeslice(symbol));
+            if timeslice && visited.insert(member) {
+                pending.extend(members(member));
+            }
+        }
+        false
     }
 
     /// The one element a fully qualified name names from the root namespace, as a library

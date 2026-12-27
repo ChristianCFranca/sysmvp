@@ -419,6 +419,117 @@ fn behaviour_and_use_case_views_show_their_subject() {
     }
 }
 
+const INTERACTIONS: &str = "\
+package Building {
+    part def Detector;
+    part def Panel;
+    item def Smoke;
+    occurrence def SmokeAtNight {
+        ref part detector : Detector {
+            event occurrence smokeFound;
+        }
+        ref part panel : Panel {
+            event occurrence smokeNoted;
+        }
+        message smoke of Smoke from detector.smokeFound to panel.smokeNoted;
+    }
+    occurrence lastNight : SmokeAtNight;
+    occurrence def NightWatch {
+        ref part detector : Detector;
+        ref part panel : Panel;
+        timeslice alarm {
+            message warning of Smoke from detector to panel;
+        }
+    }
+    occurrence def QuietNight {
+        ref part detector : Detector;
+    }
+    use case def Evacuate {
+        subject panel : Panel {
+            event occurrence leaveShown;
+        }
+        actor guard : Detector;
+        message leave of Smoke from guard to panel.leaveShown;
+    }
+}
+";
+
+/// How many lifelines and messages `view` draws.
+fn sequence(model: &mut Model, view: &str) -> (usize, usize) {
+    let product = model.product(view);
+    let count = |name: &str| {
+        product["projection"]["scene"][name]
+            .as_array()
+            .unwrap_or_else(|| panic!("{name} of a sequence scene: {product}"))
+            .len()
+    };
+    (count("lifelines"), count("messages"))
+}
+
+#[test]
+fn an_interaction_gets_a_sequence_view_of_its_messages() {
+    let (mut model, _stdlib, _root) = Model::open(INTERACTIONS, json!([]));
+    let (inserted, view) =
+        model.create("SmokeAtNight", "Create View of SmokeAtNight: Sequence View");
+    assert_eq!(
+        inserted,
+        concat!(
+            "    view smokeAtNightSequence : StandardViewDefinitions::SequenceView {\n",
+            "        expose SmokeAtNight;\n",
+            "    }\n",
+        )
+    );
+    assert_eq!(sequence(&mut model, &view), (2, 1));
+    // Now that it exists, it is opened instead of created again.
+    assert_eq!(
+        model.titles("SmokeAtNight"),
+        ["Open View: Building::smokeAtNightSequence"]
+    );
+}
+
+#[test]
+fn a_sequence_view_is_offered_only_where_messages_are_drawn() {
+    let (mut model, _stdlib, _root) = Model::open(INTERACTIONS, json!([]));
+    // The messages an occurrence inherits, and those in its timeslices, count as its own.
+    assert_eq!(
+        model.titles("lastNight"),
+        ["Create View of lastNight: Sequence View"]
+    );
+    assert_eq!(
+        model.titles("NightWatch"),
+        ["Create View of NightWatch: Sequence View"]
+    );
+    // A message, or a timeslice between the parts around it, is part of that interaction.
+    assert_eq!(
+        model.titles("smoke of"),
+        ["Create View of SmokeAtNight: Sequence View"]
+    );
+    assert_eq!(
+        model.titles("alarm"),
+        ["Create View of NightWatch: Sequence View"]
+    );
+    // No message, no sequence.
+    assert_eq!(
+        model.titles("QuietNight"),
+        ["Create View of Building: General View of its contents"]
+    );
+    assert_eq!(
+        model.titles("Evacuate"),
+        [
+            "Create View of Evacuate: General View of the use case",
+            "Create View of Evacuate: Sequence View"
+        ]
+    );
+    for (name, title) in [
+        ("lastNight", "Create View of lastNight: Sequence View"),
+        ("NightWatch", "Create View of NightWatch: Sequence View"),
+        ("Evacuate", "Create View of Evacuate: Sequence View"),
+    ] {
+        let (_, view) = model.create(name, title);
+        assert_eq!(sequence(&mut model, &view), (2, 1), "{name}");
+    }
+}
+
 #[test]
 fn a_taken_name_is_numbered_and_the_matrix_renders_from_its_library() {
     let text = MODEL.replace(

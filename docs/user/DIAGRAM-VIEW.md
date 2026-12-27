@@ -30,10 +30,11 @@ A model that declares no view the panel can draw says so. Declare one in the tex
 
 ### Creating a view of an element
 
-Put the cursor in a package, part, state, action or use case and choose **Create View...** from
-the editor's context menu. The cursor can be on the element's name, keyword or type, or anywhere
-inside its body: SysMVP picks the innermost element a view fits, and the menu names it. The light
-bulb offers the same on the line that declares the element. SysMVP offers the views that fit:
+Put the cursor in a package, part, state, action or use case, or in an occurrence with messages,
+and choose **Create View...** from the editor's context menu. The cursor can be on the element's
+name, keyword or type, or anywhere inside its body: SysMVP picks the innermost element a view fits,
+and the menu names it. The light bulb offers the same on the line that declares the element. SysMVP
+offers the views that fit:
 
 | Element | Views |
 | --- | --- |
@@ -42,7 +43,8 @@ bulb offers the same on the line that declares the element. SysMVP offers the vi
 | Part definition or usage | Interconnection View; General View of its structure |
 | State definition or usage, including `exhibit state` | State Transition View |
 | Action definition or usage, including `perform action` | Action Flow View |
-| Use case | General View of the use case with its actors and subject |
+| Use case | General View of the use case with its actors and subject; Sequence View, if it has messages |
+| Occurrence definition or usage with messages between its parts or ports | Sequence View |
 
 The new view is declared right after the element, named after it (`carConnections`,
 `requirementsTable`), and opens in the Views panel. A view is a package member, so the view of an

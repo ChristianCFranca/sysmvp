@@ -869,6 +869,39 @@ impl<D> SemanticModel<D> {
             })
     }
 
+    /// Whether a sequence view gives `symbol` a lifeline: `sq-head-node = sq-part | sq-port`
+    /// (8.2.3.9). The subject of a case and a `ref` usage are reference usages, so what they refer
+    /// to decides.
+    pub(crate) fn has_lifeline(&self, symbol: SymbolId) -> bool {
+        use crate::ElementKind;
+        let Some(declaration) = self.declaration_of(symbol) else {
+            return false;
+        };
+        let kind = |id| {
+            self.storage
+                .declaration(id)
+                .map(|declaration| crate::model::element_kind::element_kind(declaration.kind))
+        };
+        match kind(declaration) {
+            Some(ElementKind::PartUsage | ElementKind::PortUsage) => true,
+            Some(ElementKind::ReferenceUsage) => self
+                .types
+                .effective_types(declaration)
+                .iter()
+                .any(|(type_, _)| {
+                    matches!(
+                        kind(*type_),
+                        Some(
+                            ElementKind::PartDefinition
+                                | ElementKind::PortDefinition
+                                | ElementKind::ConjugatedPortDefinition
+                        )
+                    )
+                }),
+            _ => false,
+        }
+    }
+
     /// The accepting feature carried by a transition's canonical trigger action.
     pub(crate) fn owned_transition_trigger(
         &self,
