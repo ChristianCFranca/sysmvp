@@ -160,6 +160,30 @@ errors. Writing `ref item` or `ref part` is valid in both versions.
 | [B1-027](../tests/snapshots/validation/spec_rules/b1_027.md) | The satisfying feature must conform to the requirement's subject type. | `part def Veiculo; part def Barco; requirement def R { subject v : Veiculo; } requirement r1 : R; part b : Barco; satisfy r1 by b;` | SysML 2.0 7.21.1, p. 129: "A requirement usage can only be satisfied by an entity that conforms to the definition of its subject." | warning | warning (`satisfy_subject_type_mismatch`) | No constraint; the mechanism is binding type conformance, which the pilot only warns about. SysMVP already warns. |
 | [B1-034](../tests/snapshots/validation/spec_rules/b1_034.md) | `satisfy r;` without `by` is allowed only inside a definition or usage; at package level it is an error. | `package P { requirement r1; satisfy r1; }   // ok: part def Carro { satisfy r1; }` | SysML 2.0 7.21.4, p. 136: "A satisfy requirement usage can be declared without an explicit satisfying feature if it is nested in definition or usage." | **error** | nothing | "Can be declared without an explicit satisfying feature if it is nested in a definition or usage" (7.21.4) states the condition for the shorthand. 8.4.17.3 gives meaning only to the nested case: the subject is bound to Base::things::that, the containing instance. A package has no containing instance, so the implicit binding would assert that everything satisfies the requirement. OMG corpus: 4 uses, all nested. Diagnostic should suggest `satisfy r by x;` or moving the satisfy into the definition that satisfies it. |
 
+### The type of a port at an interface end
+
+```sysml
+interface def FuelLink { end port tank : FuelPort; end port engine : ~FuelPort; }
+interface link : FuelLink connect tank.oil to engine.inlet;     // tank.oil : OilPort
+```
+
+An end of `link` redefines the end of `FuelLink` at its position and reference-subsets the port it
+names (SysML 2.0 8.4.10.2), so it has the types of both. No constraint compares the two types, and
+two port definitions are not disjoint by default, so a port may have both.
+
+Decision (2026-12-27), `port_type_mismatch`, only when no type of one side specializes a type of
+the other:
+
+- an **error** when the two port definitions declare a feature of the same name. The end inherits
+  both, and `validateNamespaceDistinguishibility` (KerML 1.0 8.3.2.4.5) forbids two memberships
+  that cannot be told apart. The pilot warns about the duplicate name;
+- a **warning** otherwise. The model is valid, but the flows of the interface name items the port
+  does not have.
+
+An end that is a port of the right type with its items the other way round keeps its warning,
+`interface_end_direction_reversed`, whether the ends are named or only listed. Fixture:
+[interface_end_ports](../tests/snapshots/conformance/interface_end_ports.md).
+
 ## Variations, enumerations, views and metadata
 
 | Id | Rule | Example of a violation | Source | Decision | SysMVP before | Reason |
@@ -169,6 +193,17 @@ errors. Writing `ref item` or `ref part` is valid in both versions.
 | [S7-013](../tests/snapshots/validation/spec_rules/s7_013.md) | `render x;` must reference a rendering usage; referencing anything else is an error. | `part p; view def VD { render p; }   // error. Fine: view def VD { render Views::asTreeDiagram; }` | SysML 2.0 8.3.26.10, p. 390: "The referencedRendering of a ViewRenderingMembership is the the featureTarget of the referencedFeature of the ownedReferenceSubsetting (which must be a RenderingUsage) of the ownedRendering, if there is one, and, othe..." | **error** | warning (`view_rendering_invalid_target`) | "Must" with a single reading, repeated in 7.26.3 p. 152 ("the keyword render may be followed by just a qualified name or feature chain identifying a rendering usage"). The OCL derivation returning null does not make it optional: /referencedRendering : RenderingUsage has the default multiplicity [1], so a null result also violates the metamodel. SysMVP already reports `view_rendering_invalid_target` as a warning; only the severity changes. |
 | [S7-031](../tests/snapshots/validation/spec_rules/s7_031.md) | A metadata usage must bind every required feature of its definition (lower multiplicity >= 1 and no default value); leaving one unbound is an error. | `metadata def MD { attribute approved : Boolean; } metadata m : MD about X;   // error. Fine: @Risk { technicalRisk = medium; } (other features are [0..1])` | SysML 2.0 7.27.1, p. 157: "If the definition does have features, then the metadata usage must provide value bindings for all of them, specifying metadata for the annotated element." | **error** | nothing | "Must provide value bindings for all of them" (7.27.1; KerML 7.4.13 says the same). Taken literally it would reject the spec's own Annex A, which binds only some optional features of @Risk and @StatusInfo (all [0..1]). The reading that fits both texts and the examples: optional features ([0..1], [0..*]) and features with a default value in the definition may be omitted; a required feature without default leaves the metadata with no value where multiplicity demands one, so it is an error. |
 | S7-042 | A `#Name` prefix keyword carries only the typing; a body is a syntax error. | `#MD { a = true; } part def Y;` | SysML 2.0 8.2.2.27, p. 192: "PrefixMetadataUsage : MetadataUsage = ownedRelationship += OwnedFeatureTyping" | not checked | warning (`unsupported_package_member`) | The example is valid text. `PrefixMetadataUsage` has no body, but `#MD { a = true; }` also matches `ExtendedUsage` (8.2.2.6 and 8.2.2.27: `UnextendedUsagePrefix UsageExtensionKeyword+ Usage`, every part of the prefix and the name optional), a member of `NonOccurrenceUsageElement`: an anonymous usage tagged `#MD` with a body of its own, followed by a separate `part def Y`. The pilot accepts it. The note restricting `UsageExtensionKeyword` to `SemanticMetadata` belongs to the graphical notation (8.2.3), not to the text. SysMVP does not model this usage yet, hence its warning. |
+
+### Comparing enumerated values
+
+`enum def Mode { enum normal; enum degraded; }` gives its values no expression. An enumeration
+definition has EnumerationUsages "that have distinct, fixed values" (SysML 2.0 8.3.8.2), so without
+a value to read, `==` and `!=` still have an answer: a value equals itself and differs from the
+other values of its definition.
+
+Decision (2026-12-27): SysMVP evaluates `==` and `!=` between enumerated values by identity.
+`<`, `>` and the other operators stay undecided, because the definition gives no order. Fixture:
+[enumerated_value_comparison](../tests/snapshots/resolution/enumerated_value_comparison.md).
 
 ### Which metadata a filter condition sees
 
@@ -197,9 +232,12 @@ validation "should generate an error" for a false assertion, but Annex A is info
 Decision (2026-12-24): a **warning**, `requirement_not_satisfied`. While a design is being refined,
 a requirement it does not meet yet is an ordinary state, and it must not fail `spec42 check` or
 anything built on it; the warning says the model is inconsistent. A false `assert constraint` keeps
-its warning, `analysis_constraint_failed`, for the same reason. A claim the values do not decide
-is not reported. Fixture:
-[requirement_satisfaction_claim](../tests/snapshots/conformance/requirement_satisfaction_claim.md).
+its warning, `analysis_constraint_failed`, for the same reason, also when its constraint comes from
+a constraint definition and its parameters are bound in the usage. `assert not constraint` asserts
+that the constraint is false (SysML 2.0 7.20.3), so there the warning is for a constraint that is
+true. A claim the values do not decide is not reported. Fixtures:
+[requirement_satisfaction_claim](../tests/snapshots/conformance/requirement_satisfaction_claim.md) and
+[asserted_constraint_with_parameters](../tests/snapshots/conformance/asserted_constraint_with_parameters.md).
 
 ### A satisfy whose `by` names its own subject
 

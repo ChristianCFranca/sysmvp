@@ -21,9 +21,9 @@ package Branches {
     (diagnostics
       (diagnostic
         (severity error)
-        (code "unexpected_keyword_in_scope")
+        (code "conditional_succession_declares_target")
         (source "parser")
-        (range (start 3 21) (end 4 8))
+        (range (start 3 26) (end 3 32))
       )
     )
   )
@@ -36,9 +36,9 @@ package Branches {
     (diagnostics
       (diagnostic
         (severity error)
-        (code "unexpected_keyword_in_scope")
+        (code "conditional_succession_declares_target")
         (source "parser")
-        (range (start 3 21) (end 4 8))
+        (range (start 3 26) (end 3 32))
       )
     )
   )

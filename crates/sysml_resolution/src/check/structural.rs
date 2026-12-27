@@ -20,6 +20,7 @@
 //! comment naming what is missing.
 
 use crate::check::conformance;
+use crate::check::conformance::RELATED_DECLARED;
 use crate::index::expressions::conforms;
 use crate::lower::facts::DeclarationFacts;
 use crate::lower::facts::ParameterDirection;
@@ -722,8 +723,11 @@ impl<D> SemanticModel<D> {
             self.collect_owner_rules(id, declaration.kind, declaration.owner, diagnostics)?;
 
             // An abstract declaration is deliberately incomplete, so its end count states nothing.
+            // The exception is an allocation definition with too many ends: it is "always binary,
+            // having exactly two end features, even if abstract" (SysML 7.15.2).
+            let incomplete = facts.modifiers.effectively_abstract(declaration.kind);
             if !is_connection_like(declaration.kind)
-                || facts.modifiers.effectively_abstract(declaration.kind)
+                || (incomplete && declaration.kind != DeclarationKind::AllocationDefinition)
             {
                 continue;
             }
@@ -747,7 +751,7 @@ impl<D> SemanticModel<D> {
             // KerML 8.3.4.4.2 `validateAssociationRelatedTypes`: a concrete association (every
             // connection-like definition is an AssociationStructure) relates at least two types.
             // The Pilot reports this as an error.
-            if ends == 1 {
+            if ends == 1 && !incomplete {
                 diagnostics.push(self.declaration_diagnostic(
                     id,
                     DiagnosticCode::IncompleteConnectionLikeEndPair,

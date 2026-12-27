@@ -47,7 +47,7 @@ package Conn {
     (diagnostics
       (diagnostic
         (severity warning)
-        (code "flow_direction_incompatible")
+        (code "port_type_mismatch")
         (source "semantic")
         (range (start 20 8) (end 20 32))
         (related-information
