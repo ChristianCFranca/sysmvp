@@ -2458,6 +2458,7 @@ package Flow {
         }
       },
       {
+        "actionText": "receipt : Paid",
         "compartments": [
           {
             "kind": "attributes",
@@ -2504,6 +2505,7 @@ package Flow {
         }
       },
       {
+        "actionText": "payment : Paid",
         "compartments": [
           {
             "kind": "attributes",

@@ -1,0 +1,680 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     53,
+     27,
+     53,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     53,
+     38,
+     53,
+     49
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     75,
+     13,
+     75,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     76,
+     13,
+     76,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     76,
+     24,
+     76,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     77,
+     13,
+     77,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     77,
+     23,
+     77,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     78,
+     13,
+     78,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     78,
+     22,
+     78,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     79,
+     8,
+     79,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     79,
+     13,
+     79,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     79,
+     24,
+     79,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     87,
+     9,
+     87,
+     17
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::ReadingPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::ReportPort"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Sensor"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Sensor::readings"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Station"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Station::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Station::readings"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Station::reports"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Station::sensor"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::interior"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 9,
+    "ownerQualifiedName": "WeatherStation::Station",
+    "metaclass": "BindingConnectorAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "typing",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "bindSource",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "bindTarget",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "connection",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "typing",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 5
+   }
+  ],
+  "selectedView": {
+   "reference": 9,
+   "kind": "interconnection-view",
+   "name": "interior",
+   "source": 12
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "interconnection-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 4,
+     "presentationKey": "p:13a985da3fb1b4ed24bbaf9f87d79ee25577450d4e0a0bbe73f4a8314e84f105",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "Station",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "direct",
+       "members": [
+        2
+       ]
+      },
+      {
+       "kind": "ports",
+       "provenance": "direct",
+       "members": [
+        5,
+        4
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:4b277387ce92da48a5beb36e2928674345d29fea9bf220b8f56badfd75232c07",
+     "metaclass": "BindingConnectorAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:fcc4b0af20f1f5a99ec1672e762a641eafdfce5be15fd09c334b810004f453ed",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "sensor",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 2,
+        "label": "Sensor"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 7,
+     "compartments": [
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        3
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:7bdbfdc3fc9de37545c35c81010f7f2eb70f023bef2f48c9e794bf522e240c32",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "readings",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "ReadingPort"
+       }
+      ]
+     },
+     "owner": 2,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:98f59a2363e5e32f9553ca3d3d2b7c6484a00e98c6bd3c11e08432409ac4a352",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "reports",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "ReportPort"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:ce2319be72d7a260e20821d4779e475d8bdb49ae09395df15f59e64ee57c7281",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "readings",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "ReadingPort"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 16,
+     "source": 1,
+     "kind": "bindSource",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 17,
+     "source": 1,
+     "kind": "bindTarget",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 22,
+     "source": 2,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 2
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 11,
+     "source": 3,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 20,
+     "source": 4,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 19,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 4
+    }
+   ],
+   "edges": [
+    {
+     "reference": 13,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 18,
+     "source": 5,
+     "target": 3,
+     "origin": 1,
+     "kind": "connector",
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 12,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 21,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 14,
+     "source": 0,
+     "target": 4,
+     "origin": 4,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 15,
+     "source": 0,
+     "target": 5,
+     "origin": 5,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 3
+    }
+   ],
+   "metadata": {
+    "parts": [
+     0,
+     2
+    ],
+    "ports": [
+     3,
+     4,
+     5
+    ],
+    "connectors": [],
+    "portFamilies": [
+     {
+      "general": [
+       {
+        "reference": 0,
+        "label": "ReadingPort"
+       }
+      ],
+      "types": [
+       {
+        "reference": 0,
+        "label": "ReadingPort"
+       }
+      ],
+      "connectors": [
+       1
+      ]
+     }
+    ]
+   },
+   "scene": {
+    "kind": "interconnection"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "interior",
+   "shortName": null,
+   "qualifiedName": "WeatherStation::interior",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "range": [
+     87,
+     9,
+     87,
+     17
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "InterconnectionView",
+    "shortName": "iv",
+    "qualifiedName": "StandardViewDefinitions::InterconnectionView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      23,
+      18,
+      23,
+      37
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Station",
+      "shortName": null,
+      "qualifiedName": "WeatherStation::Station",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+       "range": [
+        75,
+        13,
+        75,
+        20
+       ]
+      }
+     },
+     "path": "Station"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

@@ -147,8 +147,10 @@ pub struct DiagramElement {
     /// The effective short name (`<'SYS-01'>`), drawn before the name in a name compartment
     /// (`definition-name-with-alias`, `usage-name-with-alias`). A requirement's ID (SysML 7.21.2).
     pub short_name: Option<Box<str>>,
-    /// The texts of the element's own `doc` comments, in authored order, on a requirement or a
-    /// concern: its informal text (SysML 7.21.2), drawn in its `doc` compartment (8.2.3.4).
+    /// The texts of the element's own `doc` comments, in authored order, drawn in its `doc`
+    /// compartment (`documentation-compartment`, 8.2.3.4): on a requirement or a concern, whose
+    /// informal text it is (SysML 7.21.2), and on a state in a State Transition View. Empty on
+    /// every other element.
     pub documentation: Box<[Box<str>]>,
     /// On a constraint owned through a `RequirementConstraintMembership`: whether it is an
     /// `assume` or a `require` constraint, which picks its compartment (8.2.3.21).
@@ -163,7 +165,8 @@ pub struct DiagramElement {
     /// definition's short name, else its name.
     pub prefix_keyword: Option<Box<str>>,
     /// The language-defined prefix keywords the declaration was written with, in the order the
-    /// grammar fixes (`derived`, `abstract` or `variation`, `constant`, `ref`, `individual`): the
+    /// grammar fixes (`variant`, `derived`, `abstract` or `variation`, `constant`, `ref`,
+    /// `individual`): the `variant` of its membership (Table 4 `«variant part»`), then the
     /// `BasicUsagePrefix` / `BasicDefinitionPrefix` the name compartment repeats inside its
     /// `«...»` (8.2.3.6, e.g. `'«' OccurrenceUsagePrefix 'part' '»'`). A direction is published
     /// apart, as `direction`.
@@ -192,6 +195,16 @@ pub struct DiagramElement {
     /// action usages that only their membership tells apart, so it is carried here; `None` for
     /// every other element.
     pub state_subaction: Option<StateSubactionKind>,
+    /// Whether a state definition or usage is declared `parallel` (SysML 8.2.2.18): its name
+    /// compartment ends in `«parallel»` (`state-def-name-compartment`,
+    /// `state-name-compartment`, 8.2.3.18). `false` for every other element.
+    pub is_parallel: bool,
+    /// On an accept, send or assignment action: what is written after its keyword, on one line:
+    /// `scene : Scene via viewPort`, `after 60 [s]`, `new Ready() to controller`, `count := 0`.
+    /// The node repeats it (`accept-action-expression = AcceptParameterPart`, 8.2.3.17), and so
+    /// does the line of a state's entry, do or exit action (`state-subaction-declaration`,
+    /// 8.2.3.18). `None` for every other element.
+    pub action_node_text: Option<Box<str>>,
     /// On a conditional succession: when it is taken. `None` for every other element.
     pub succession_guard: Option<DiagramSuccessionGuard>,
     /// Effective direction in this occurrence. On a port this aggregates its directed
@@ -1857,7 +1870,10 @@ impl PublishedResolution {
                             | crate::EffectiveName::NonConverged => None,
                         }
                     }),
-                    documentation: if is_documented_requirement(entry.kind) {
+                    documentation: if is_documented_requirement(entry.kind)
+                        || (view_entry.kind() == DiagramViewKind::StateTransition
+                            && is_state(entry.kind))
+                    {
                         self.own_documentation(entry.identity)
                     } else {
                         Box::default()
@@ -1883,6 +1899,8 @@ impl PublishedResolution {
                     direction,
                     conjugated,
                     state_subaction: self.model.state_subaction_kind(entry.identity),
+                    is_parallel: self.model.is_parallel_state(entry.identity),
+                    action_node_text: self.model.action_node_text(entry.identity),
                     succession_guard: self.model.succession_guard(entry.identity),
                     feature_direction,
                     browser_row: (view_entry.kind() == DiagramViewKind::Browser).then(|| {
@@ -1908,12 +1926,16 @@ impl PublishedResolution {
         // SysML 8.2.3.11: an Interconnection View shows parts and ports as nodes and connection
         // usages as edges. Attributes, expressions, actions, states, and the rest are not peer
         // boxes here. Keep the connector usages (they are edge origins, filtered out of the node
-        // metadata downstream) and every container on a kept element's occurrence path.
+        // metadata downstream) and every container on a kept element's occurrence path. A
+        // connector inside an action that joins the action's own parameters is notation of the
+        // action flow view (8.2.3.17 `action-flow-relationship`): this view draws neither end.
         if view_entry.kind() == DiagramViewKind::Interconnection {
             let kept: BTreeSet<SymbolId> = elements
                 .iter()
                 .filter(|element| {
-                    is_interconnection_node(element.kind) || is_connector_edge_element(element.kind)
+                    is_interconnection_node(element.kind)
+                        || (is_connector_edge_element(element.kind)
+                            && !self.is_behavior_connector(element, &all))
                 })
                 .flat_map(|element| element.occurrence_id.semantic_path.iter().copied())
                 .collect();
@@ -3957,15 +3979,20 @@ impl PublishedResolution {
     /// The authored language-defined prefix keywords of a declaration, in grammar order (see
     /// [`DiagramElement::declaration_prefix`]).
     fn declaration_prefix(&self, symbol: SymbolId) -> Box<[&'static str]> {
-        let Some(facts) = self
-            .model
-            .declaration_of(symbol)
-            .and_then(|declaration| self.model.storage.declaration_facts(declaration))
-        else {
+        let Some(declaration) = self.model.declaration_of(symbol) else {
+            return Box::default();
+        };
+        let Some(facts) = self.model.storage.declaration_facts(declaration) else {
             return Box::default();
         };
         let modifiers = &facts.modifiers;
+        // An enumerated value is a variant too, but writes no `variant` keyword (7.8.2).
+        let variant = self.model.effective_membership_role(declaration)
+            == Some(crate::MembershipRole::Variant)
+            && self.model.storage.declarations[declaration.index()].kind
+                != crate::model::DeclarationKind::EnumerationLiteral;
         [
+            (variant, "variant"),
             (modifiers.derived, "derived"),
             (modifiers.is_abstract, "abstract"),
             (modifiers.variation, "variation"),
@@ -3976,6 +4003,50 @@ impl PublishedResolution {
         .into_iter()
         .filter_map(|(present, keyword)| present.then_some(keyword))
         .collect()
+    }
+
+    /// Whether a connector is declared inside a behavior (or any other element an
+    /// Interconnection View does not draw) and joins a feature that is neither a part or a port
+    /// nor a feature of one, such as a parameter of the action that owns it.
+    fn is_behavior_connector(
+        &self,
+        connector: &DiagramElement,
+        all: &BTreeMap<SymbolId, SymbolEntry>,
+    ) -> bool {
+        let is_drawn = |symbol: &SymbolId| {
+            all.get(symbol).is_some_and(|entry| {
+                is_interconnection_node(entry.kind) || is_connector_edge_element(entry.kind)
+            })
+        };
+        let path = &connector.occurrence_id.semantic_path;
+        if path.iter().all(is_drawn) {
+            return false;
+        }
+        let Some(inspection) = usable_value(self.inspect(connector.semantic_id)) else {
+            return false;
+        };
+        inspection.relationships.iter().any(|relationship| {
+            let is_end = relationship_kind_from_name(relationship.kind).is_some_and(|kind| {
+                matches!(
+                    kind,
+                    DiagramRelationshipKind::ConnectorEnd
+                        | DiagramRelationshipKind::MemberAccessOperand
+                        | DiagramRelationshipKind::BindSource
+                        | DiagramRelationshipKind::BindTarget
+                        | DiagramRelationshipKind::FlowSource
+                        | DiagramRelationshipKind::FlowTarget
+                )
+            });
+            let RelationshipTarget::Resolved(target) = &relationship.target else {
+                return false;
+            };
+            is_end
+                && !is_drawn(target)
+                && !all
+                    .get(target)
+                    .and_then(|entry| entry.owner)
+                    .is_some_and(|owner| is_drawn(&owner))
+        })
     }
 
     fn is_objective(&self, symbol: SymbolId) -> bool {
@@ -4133,6 +4204,13 @@ fn matrix_rendering(
             kind: Some(DiagramRenderingKind::RelationshipMatrix),
         },
     }
+}
+
+fn is_state(kind: ElementKind) -> bool {
+    matches!(
+        kind,
+        ElementKind::StateDefinition | ElementKind::StateUsage | ElementKind::ExhibitStateUsage
+    )
 }
 
 /// Elements whose `doc` comments are their informal text in a requirement notation: requirement

@@ -533,6 +533,18 @@ impl SemanticModelBuilder {
         let family = UnsupportedFamily::ActionUsageMember;
         if let Some(accept) = &node.value.accept {
             self.lower_accept_trigger(document, declaration, family, accept, node.span)?;
+        } else if node.value.send.is_some() || node.value.via.is_some() || node.value.to.is_some() {
+            let payload = node.value.send.as_ref().map(|send| match send {
+                SendPayload::Typed(clause) => self.payload_clause_text(document, clause),
+                SendPayload::Expression(expression) => self.expression_text(document, expression),
+            });
+            self.declaration_facts[declaration.index()].action_node_text =
+                Some(self.action_node_text(
+                    document,
+                    payload,
+                    node.value.via.as_ref(),
+                    node.value.to.as_ref(),
+                ));
         }
         if let Some(send) = &node.value.send {
             match send {
@@ -563,6 +575,64 @@ impl SemanticModelBuilder {
             )?;
         }
         Ok(())
+    }
+
+    /// `payload via sender to receiver`, each part only when it is written: the text of an
+    /// `AcceptParameterPart` or a `SendNodeDeclaration` (8.2.2.17.4) after its
+    /// keyword, which the graphical notation repeats (8.2.3.17 `accept-action-expression`).
+    pub(crate) fn action_node_text(
+        &self,
+        document: DocumentIdx,
+        payload: Option<Box<str>>,
+        via: Option<&Node<Expression>>,
+        to: Option<&Node<Expression>>,
+    ) -> Box<str> {
+        let clause = |keyword: &str, expression: Option<&Node<Expression>>| {
+            expression.map(|expression| {
+                format!("{keyword} {}", self.expression_text(document, expression))
+            })
+        };
+        [
+            payload.map(String::from),
+            clause("via", via),
+            clause("to", to),
+        ]
+        .into_iter()
+        .flatten()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .into()
+    }
+
+    /// `name : Type`, as a payload clause is written.
+    pub(crate) fn payload_clause_text(
+        &self,
+        document: DocumentIdx,
+        clause: &sysml_v2_parser::ast::PayloadClause,
+    ) -> Box<str> {
+        let name = self.documents[document.index()]
+            .parsed
+            .declaration_name(clause.name)
+            .unwrap_or_default();
+        self.typed_payload_text(document, name, clause.type_name)
+    }
+
+    /// `payload : Type`, or the payload alone when it writes no type.
+    pub(crate) fn typed_payload_text(
+        &self,
+        document: DocumentIdx,
+        payload: &str,
+        type_name: Option<sysml_v2_parser::QualifiedReferenceId>,
+    ) -> Box<str> {
+        let type_name = type_name.and_then(|id| {
+            self.documents[document.index()]
+                .parsed
+                .qualified_reference(id)
+        });
+        match type_name {
+            Some(type_name) => format!("{payload} : {}", type_name.authored_text()).into(),
+            None => payload.into(),
+        }
     }
 
     /// Resolves a `PayloadClause`'s optional `: Type` suffix (`accept name : Type`/`send name :
@@ -1612,6 +1682,14 @@ impl SemanticModelBuilder {
         lhs: &Node<Expression>,
         rhs: &Node<Expression>,
     ) -> Result<(), ConstructionError> {
+        self.declaration_facts[declaration.index()].action_node_text = Some(
+            format!(
+                "{} := {}",
+                self.expression_text(document, lhs),
+                self.expression_text(document, rhs)
+            )
+            .into(),
+        );
         let referent = self.lower_succession_end_reference(
             document,
             declaration,
@@ -2146,6 +2224,32 @@ impl SemanticModelBuilder {
         Ok(())
     }
 
+    /// `name after 10 [s]`: a payload parameter whose value is a trigger (8.2.2.17.4
+    /// `PayloadParameter`, `TriggerExpression`), as it is written.
+    fn trigger_text(
+        &self,
+        document: DocumentIdx,
+        name: Option<sysml_v2_parser::ast::DeclarationName>,
+        kind: sysml_v2_parser::ast::TriggerKind,
+        argument: &Node<Expression>,
+    ) -> Box<str> {
+        let kind = match kind {
+            sysml_v2_parser::ast::TriggerKind::When => "when",
+            sysml_v2_parser::ast::TriggerKind::At => "at",
+            sysml_v2_parser::ast::TriggerKind::After => "after",
+        };
+        let name = name.and_then(|name| {
+            self.documents[document.index()]
+                .parsed
+                .declaration_name(name)
+        });
+        let argument = self.expression_text(document, argument);
+        match name {
+            Some(name) => format!("{name} {kind} {argument}").into(),
+            None => format!("{kind} {argument}").into(),
+        }
+    }
+
     /// The `TransitionAccept` dispatch shared by `then accept ...;` (see `lower_then_accept`) and
     /// an `ActionUsage`'s own `accept` clause, which upstream now types as the same production so
     /// the pin-valid `accept Type via port` shorthand and its `via` target are retained.
@@ -2157,6 +2261,22 @@ impl SemanticModelBuilder {
         accept: &TransitionAccept,
         span: Span,
     ) -> Result<(), ConstructionError> {
+        let (payload, via) = match accept {
+            TransitionAccept::Shorthand(expr, via) => {
+                (self.expression_text(document, expr), via.as_ref())
+            }
+            TransitionAccept::Payload(clause, via) => {
+                (self.payload_clause_text(document, clause), via.as_ref())
+            }
+            TransitionAccept::TimeTrigger(kind, expr) => {
+                (self.trigger_text(document, None, *kind, expr), None)
+            }
+            TransitionAccept::NamedTimeTrigger(name, kind, expr) => {
+                (self.trigger_text(document, Some(*name), *kind, expr), None)
+            }
+        };
+        self.declaration_facts[owner.index()].action_node_text =
+            Some(self.action_node_text(document, Some(payload), via, None));
         match accept {
             TransitionAccept::Shorthand(expr, via) => {
                 self.lower_accept_payload_expression(document, owner, family, expr)?;

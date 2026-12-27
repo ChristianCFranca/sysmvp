@@ -109,9 +109,9 @@ A view's kind comes from the standard view definition that types it. The panel d
 | View kind | Shows |
 | --- | --- |
 | **General View** | Definitions, usages and the relationships between them, with compartments; packages as folders; use cases with actors and subjects; requirements with doc, subject, constraints, `satisfy`, `verify` and `frame`. |
-| **Interconnection View** | Parts, ports on the part boundary, connections, interfaces, flows with their items, and bindings. Flows that share their ends with a connection or interface are arrowheads on its line; a flow with no connection under it is a line of its own. |
-| **Action Flow View** | Actions, successions, control nodes, parameters and swimlanes. |
-| **State Transition View** | Nested and parallel states, with transitions labelled by their trigger, guard and effect. |
+| **Interconnection View** | Parts, ports on the part boundary, connections, interfaces, flows with their items, and bindings. What an action binds or passes between its own parameters is drawn in an Action Flow View. Flows that share their ends with a connection or interface are arrowheads on its line; a flow with no connection under it is a line of its own. |
+| **Action Flow View** | Actions, successions, control nodes, parameters and swimlanes. An `accept` action says what it waits for: a payload, `after 60 [s]`, `at noon`, `when level > limit`. |
+| **State Transition View** | Nested and parallel states, each with its `doc` text and its entry, do and exit actions, and transitions labelled by their trigger, guard and effect. |
 | **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. With `render asElementTable;`, a table of each element's ID, name and `doc` text; connections also list what they connect. |
 
 Other standard view kinds (Sequence, Browser, Geometry) are not drawn yet.

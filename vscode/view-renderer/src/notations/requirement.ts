@@ -19,15 +19,14 @@
 // Every fact comes from the product: `shortName`, `documentation`, `requirementConstraintKind`,
 // `requiredConstraintText` / `assumedConstraintText`, `prefixKeyword` and the `frames`
 // compartment. Nothing here reads a name to decide what an element is.
-import { childrenOf, compartmentsOf, edgeElementNodes, keywordLine, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels } from "../generic.ts";
+import { childrenOf, compartmentsOf, documentationLines, edgeElementNodes, keywordLine, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels } from "../generic.ts";
 
 export { keywordLine, prefixKeywords };
 import type { ProductNode, Projection } from "../input.ts";
 import type { BuildContext, EdgeNotation, ElementNotation, MeasureContext, RendererModule, ShapePainter } from "../registry.ts";
-import { run, type SceneCompartment, type SceneNode, type TextLine, type TextRun } from "../scene.ts";
-import { boxPainter } from "../paint/shapes.ts";
+import { run, type SceneCompartment, type SceneNode, type TextLine } from "../scene.ts";
+import { boxPainter, wrappingBox } from "../paint/shapes.ts";
 import { lineStyle } from "../paint/edges.ts";
-import type { TextMeasurer } from "../text.ts";
 
 /** Metaclasses this notation draws. */
 export const REQUIREMENT_METACLASSES: ReadonlySet<string> = new Set([
@@ -54,17 +53,6 @@ export function idNameLine(node: ProductNode): TextLine {
   const line = nameLine(node);
   if (!node.shortName) return line;
   return [run(`<${node.shortName}>`, "shortName"), run(" ", "name"), ...line];
-}
-
-/** A doc comment as compartment lines: one line per paragraph, wrapped by the shape painter. */
-export function documentationLines(texts: readonly string[]): TextLine[] {
-  return texts.flatMap((text) =>
-    text
-      .split(/\n\s*\n/)
-      .map((paragraph) => paragraph.split(/\s*\n\s*/).join(" ").trim())
-      .filter((paragraph) => paragraph.length > 0)
-      .map((paragraph) => [run(paragraph, "docText")]),
-  );
 }
 
 /** A constraint member: its expression when anonymous, else `name : Type`. */
@@ -190,75 +178,10 @@ const frameEdges: EdgeNotation = {
   decorate: (draft) => ({ ...draft, style: "requirement-frame", labels: [{ line: [run("«frame»", "edgeKeyword")] }] }),
 };
 
-/** Splits a line into words that keep their trailing space, each with its run's role. */
-function words(line: TextLine): TextRun[] {
-  return line.flatMap((part) => (part.text.match(/\S+\s*|\s+/g) ?? []).map((text) => ({ text, role: part.role })));
-}
-
-/** Joins consecutive words of one role into one run. */
-function merge(pieces: readonly TextRun[]): TextLine {
-  const line: TextLine = [];
-  for (const piece of pieces) {
-    const last = line[line.length - 1];
-    if (last && last.role === piece.role) line[line.length - 1] = { text: last.text + piece.text, role: last.role };
-    else line.push({ ...piece });
-  }
-  if (line.length > 0) {
-    const last = line[line.length - 1];
-    line[line.length - 1] = { ...last, text: last.text.trimEnd() };
-  }
-  return line;
-}
-
-/**
- * Wraps a line at word boundaries so no line is wider than `width`, measured with the drawing's
- * fonts. A single word wider than `width` keeps a line of its own.
- */
-export function wrapLine(line: TextLine, width: number, measure: TextMeasurer): TextLine[] {
-  if (measure.lineWidth(line) <= width) return [line];
-  const lines: TextLine[] = [];
-  let current: TextRun[] = [];
-  let used = 0;
-  for (const piece of words(line)) {
-    const trimmed = measure.width(piece.text.trimEnd(), piece.role);
-    if (current.length > 0 && used + trimmed > width) {
-      lines.push(merge(current));
-      current = [];
-      used = 0;
-    }
-    if (current.length === 0 && piece.text.trim() === "") continue;
-    current.push(piece);
-    used += measure.width(piece.text, piece.role);
-  }
-  if (current.length > 0) lines.push(merge(current));
-  return lines;
-}
-
-/** The node with its compartment lines wrapped to the requirement text width. */
-function wrapped(node: SceneNode, context: MeasureContext): SceneNode {
-  const width = context.tokens.space.requirementTextW;
-  return {
-    ...node,
-    compartments: node.compartments.map((compartment) => ({
-      ...compartment,
-      lines: compartment.lines.flatMap((line) => wrapLine(line, width, context.measure)),
-    })),
-  };
-}
-
-/** A core box shape whose compartment text wraps, so a requirement's text keeps a readable width. */
-function wrappingBox(base: ShapePainter, id: string): ShapePainter {
-  return {
-    id,
-    measure: (node, context) => base.measure(wrapped(node, context), context),
-    paint: (placed, context) => base.paint({ ...placed, node: wrapped(placed.node, context) }, context),
-  };
-}
-
 const requirementShapes: ShapePainter[] = [
-  wrappingBox(boxPainter({ id: "requirement-usage", palette: "usage", radius: (c) => c.tokens.radius.usage, stroke: (c) => c.tokens.stroke.usage, accent: true, shadow: true }), "requirement-usage"),
-  wrappingBox(boxPainter({ id: "requirement-definition", palette: "definition", radius: (c) => c.tokens.radius.definition, stroke: (c) => c.tokens.stroke.definition }), "requirement-definition"),
-  wrappingBox(boxPainter({ id: "requirement-reference", palette: "reference", radius: (c) => c.tokens.radius.usage, stroke: (c) => c.tokens.stroke.usage, dash: (c) => c.tokens.dash.reference }), "requirement-reference"),
+  wrappingBox(boxPainter({ id: "requirement-usage", palette: "usage", radius: (c) => c.tokens.radius.usage, stroke: (c) => c.tokens.stroke.usage, accent: true, shadow: true })),
+  wrappingBox(boxPainter({ id: "requirement-definition", palette: "definition", radius: (c) => c.tokens.radius.definition, stroke: (c) => c.tokens.stroke.definition })),
+  wrappingBox(boxPainter({ id: "requirement-reference", palette: "reference", radius: (c) => c.tokens.radius.usage, stroke: (c) => c.tokens.stroke.usage, dash: (c) => c.tokens.dash.reference })),
 ];
 
 export const requirementModule: RendererModule = {

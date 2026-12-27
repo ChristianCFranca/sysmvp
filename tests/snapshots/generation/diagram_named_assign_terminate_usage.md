@@ -1094,6 +1094,7 @@ package NamedUsage {
         }
       },
       {
+        "actionText": "count := count + 1",
         "compartments": [
           {
             "kind": "attributes",

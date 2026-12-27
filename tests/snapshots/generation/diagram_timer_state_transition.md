@@ -11424,6 +11424,9 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
         ],
         "conjugated": false,
         "direction": null,
+        "documentation": [
+          "Top-level: Idle, Running, Paused, Expired."
+        ],
         "featureDirection": null,
         "metaclass": "StateDefinition",
         "multiplicity": null,

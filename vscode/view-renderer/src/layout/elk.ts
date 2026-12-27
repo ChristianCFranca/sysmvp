@@ -3,6 +3,7 @@
 // result is returned in absolute coordinates.
 import ELK from "elkjs/lib/elk.bundled.js";
 import type { ElkExtendedEdge, ElkLabel, ElkNode, ElkPort, LayoutOptions } from "elkjs/lib/elk-api.js";
+import { headerCentre, widthWithRoom } from "./header.ts";
 import { sideOf, type Box, type PlacedEdge, type PlacedNode, type PlacedPort, type PlacedScene, type Point } from "../geometry.ts";
 import type { MeasureContext, Registry, ShapeMetrics } from "../registry.ts";
 import type { Scene, SceneEdgeLabel, SceneNode, ScenePort, Side, TextLine } from "../scene.ts";
@@ -78,6 +79,8 @@ function defaultSide(port: ScenePort): Side | undefined {
 }
 
 interface Built {
+  /** The width some boxes need beyond their own measure, by node id. */
+  widths: ReadonlyMap<string, number>;
   metrics: Map<string, ShapeMetrics>;
   ports: Map<string, ScenePort>;
   labels: Map<string, SceneEdgeLabel>;
@@ -132,7 +135,7 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
   const leaf = node.children.length === 0;
   const inset = metrics.childInset;
   // The size ELK starts from; it is also the size port ratios are measured against.
-  let width = Math.ceil(Math.max(metrics.width, node.minWidth ?? 0));
+  let width = Math.ceil(Math.max(metrics.width, node.minWidth ?? 0, built.widths.get(node.id) ?? 0));
   let height = Math.ceil(Math.max(leaf ? metrics.height : metrics.height + inset.top + inset.bottom, node.minHeight ?? 0));
   // FIXED_RATIO is honoured on leaf nodes only: elkjs 0.12 fails on a node with children and
   // FIXED_RATIO ports under INCLUDE_CHILDREN. A node with children ignores the ratios.
@@ -228,9 +231,20 @@ function frameMinWidth(scene: Scene, context: MeasureContext): number {
   return Math.max(tab, ...rows, 0);
 }
 
+/**
+ * The scene laid out. When the lines that cross the header of some box leave no room for its
+ * name, that box gets room for it and the scene is laid out once more.
+ */
 export async function layoutScene(scene: Scene, registry: Registry, context: MeasureContext): Promise<PlacedScene> {
+  const first = await layoutWith(scene, registry, context, new Map());
+  if (first.crowded.size === 0) return first.scene;
+  return (await layoutWith(scene, registry, context, first.crowded)).scene;
+}
+
+/** One layout, and the width each box needs whose name found no room between the lines. */
+async function layoutWith(scene: Scene, registry: Registry, context: MeasureContext, widths: ReadonlyMap<string, number>): Promise<{ scene: PlacedScene; crowded: Map<string, number> }> {
   const s = context.tokens.space;
-  const built: Built = { metrics: new Map(), ports: new Map(), labels: new Map() };
+  const built: Built = { widths, metrics: new Map(), ports: new Map(), labels: new Map() };
   const header = frameHeaderHeight(scene, context);
   const inset = s.frameInset + s.framePad;
   const edges: ElkExtendedEdge[] = scene.edges.map((edge) => ({
@@ -305,10 +319,22 @@ export async function layoutScene(scene: Scene, registry: Registry, context: Mea
     };
   });
 
+  const crowded = new Map<string, number>();
+  const placeHeaders = (placed: readonly PlacedNode[]) => {
+    for (const node of placed) {
+      const header = built.metrics.get(node.node.id)?.header;
+      const centre = headerCentre(node, header, placedEdges, context);
+      if (centre === "crowded") crowded.set(node.node.id, widthWithRoom(node, header!, context));
+      else node.headerCentre = centre;
+      placeHeaders(node.children);
+    }
+  };
+  placeHeaders(nodes);
+
   const width = Math.max(Math.ceil(result.width ?? 0), Math.ceil(frameMinWidth(scene, context) + 2 * s.frameInset));
   // An empty view still draws its frame, specification and warnings.
   const height = Math.max(Math.ceil(result.height ?? 0), Math.ceil(2 * s.frameInset + header + 2 * s.framePad));
-  return {
+  const laidOut: PlacedScene = {
     width,
     height,
     frame: { x: s.frameInset, y: s.frameInset, width: width - 2 * s.frameInset, height: height - 2 * s.frameInset },
@@ -316,6 +342,7 @@ export async function layoutScene(scene: Scene, registry: Registry, context: Mea
     nodes,
     edges: placedEdges.sort((a, b) => scene.edges.indexOf(a.edge) - scene.edges.indexOf(b.edge)),
   };
+  return { scene: laidOut, crowded };
 }
 
 function boxOf(shape: { x?: number; y?: number; width?: number; height?: number }): Box {

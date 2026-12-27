@@ -413,6 +413,10 @@ pub(crate) struct DeclarationFacts {
     pub(crate) trigger_kind: Option<sysml_contract::TriggerKind>,
     /// Authored trigger argument for diagram labels; captured from its expression span.
     pub(crate) trigger_argument_text: Option<Box<str>>,
+    /// On an accept, send or assignment action: what is written after its keyword, on one line
+    /// (`after 60 [s]`, `new Ready() to controller`, `count := 0`). See
+    /// [`crate::diagram_query::DiagramElement::action_node_text`].
+    pub(crate) action_node_text: Option<Box<str>>,
     /// Whether an `AcceptActionUsage`'s first input parameter owns an authored value expression.
     /// Typed payload declarations still synthesize the required payload parameter, but have no
     /// argument expression; shorthand/time triggers do.

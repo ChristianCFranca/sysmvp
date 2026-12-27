@@ -197,11 +197,11 @@ function qualifiedNameSegments(qualifiedName: string): string[] {
   return qualifiedName.match(/'(?:\\.|[^'\\])*'|[^:']+/g) ?? [];
 }
 
-/** The longest value a compartment line writes in full, in characters. */
+/** The longest value or expression a line writes in full, in characters. */
 const VALUE_MAX_LENGTH = 48;
 
 /** `= 600 [m]`, cut at a readable length: the declaration is one click away. */
-function valueText(valuePart: string): string {
+export function valueText(valuePart: string): string {
   const characters = [...valuePart];
   return characters.length <= VALUE_MAX_LENGTH ? valuePart : `${characters.slice(0, VALUE_MAX_LENGTH - 1).join("").trimEnd()}…`;
 }
@@ -235,6 +235,17 @@ export function memberLine(context: BuildContext, index: number, inherited: bool
   }
   if (node.valuePart) line.push(run(` ${valueText(node.valuePart)}`, "memberType"));
   return line;
+}
+
+/** A doc comment as compartment lines: one line per paragraph, wrapped by the shape painter (`wrappingBox`). */
+export function documentationLines(texts: readonly string[]): TextLine[] {
+  return texts.flatMap((text) =>
+    text
+      .split(/\n\s*\n/)
+      .map((paragraph) => paragraph.split(/\s*\n\s*/).join(" ").trim())
+      .filter((paragraph) => paragraph.length > 0)
+      .map((paragraph) => [run(paragraph, "docText")]),
+  );
 }
 
 /** A member of a compartment and whether its owner inherits it. */

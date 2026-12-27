@@ -299,8 +299,9 @@ pub struct DiagramNode {
     #[serde(default)]
     #[ts(optional)]
     pub short_name: Option<String>,
-    /// On a requirement or a concern: the texts of its own `doc` comments, in authored order,
-    /// for its `doc` compartment. Absent when it has none.
+    /// The texts of its own `doc` comments, in authored order, for its `doc` compartment: on a
+    /// requirement or a concern, and on a state in a State Transition View. Absent when it has
+    /// none.
     #[serde(default)]
     #[ts(optional)]
     pub documentation: Option<Vec<String>>,
@@ -344,6 +345,16 @@ pub struct DiagramNode {
     pub conjugated: bool,
     /// `"entry"`, `"do"` or `"exit"` for the action a state owns in that role.
     pub state_subaction: Option<String>,
+    /// Present and `true` on a state definition or usage declared `parallel`: its name
+    /// compartment ends in `«parallel»` (8.2.3.18).
+    #[serde(default)]
+    #[ts(optional)]
+    pub parallel: Option<bool>,
+    /// On an accept, send or assignment action: what is written after its keyword, on one line
+    /// (`"after 60 [s]"`, `"new Ready() to controller"`, `"count := 0"`).
+    #[serde(default)]
+    #[ts(optional)]
+    pub action_text: Option<String>,
     /// On a conditional succession: its guard expression as written, or `"else"`.
     pub succession_guard: Option<String>,
     /// On a port: the direction its directed features give it as a whole. Derived.

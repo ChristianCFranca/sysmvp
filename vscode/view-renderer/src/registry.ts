@@ -72,6 +72,8 @@ export interface ShapeMetrics {
   width: number;
   /** Height of the header and compartments; also the whole height of a node without children. */
   height: number;
+  /** The text block of a header that `paintHeader` centres: its top below the node's own. */
+  header?: { top: number; width: number; height: number };
   /** Space around the children area; `top` is added below `height`. */
   childInset: Insets;
 }

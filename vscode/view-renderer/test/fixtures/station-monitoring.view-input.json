@@ -1,0 +1,297 @@
+{
+ "product": {
+  "schemaVersion": 15,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     48,
+     14,
+     48,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     49,
+     14,
+     49,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     50,
+     14,
+     50,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     85,
+     9,
+     85,
+     19
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Monitoring"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Monitoring::rainWatch"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::Monitoring::windWatch"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "WeatherStation::monitoring"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 1
+   }
+  ],
+  "selectedView": {
+   "reference": 3,
+   "kind": "state-transition-view",
+   "name": "monitoring",
+   "source": 3
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "state-transition-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 0,
+     "presentationKey": "p:6fd61dd0d7525a22cae81d8acf0fd47f9d33b594b4b4d91ba5a84b0ab6b1c8c4",
+     "metaclass": "StateDefinition",
+     "notationRole": "definition",
+     "name": "Monitoring",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "states",
+       "provenance": "direct",
+       "members": [
+        2,
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "parallel": true
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:cf8b3a2dd35778fa03eba260114c5936ba84deefdf8fbb96e42daef123667268",
+     "metaclass": "StateUsage",
+     "notationRole": "usage",
+     "name": "rainWatch",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:aeadf02eab46ae57bbd439c42b16bc1da7816fcca299c2e92a9003f5f97fb2e2",
+     "metaclass": "StateUsage",
+     "notationRole": "usage",
+     "name": "windWatch",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [],
+   "edges": [
+    {
+     "reference": 4,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 5,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    }
+   ],
+   "metadata": {
+    "states": [
+     0,
+     1,
+     2
+    ],
+    "initialNodes": [],
+    "finalNodes": []
+   },
+   "scene": {
+    "kind": "state-transition",
+    "frame": {
+     "id": "state-machine",
+     "label": "Monitoring",
+     "navigation": 0
+    },
+    "vertices": [
+     {
+      "id": "state-0",
+      "label": "rainWatch",
+      "kind": "state",
+      "navigation": 2,
+      "node": 1
+     },
+     {
+      "id": "state-1",
+      "label": "windWatch",
+      "kind": "state",
+      "navigation": 1,
+      "node": 2
+     }
+    ],
+    "transitions": []
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "monitoring",
+   "shortName": null,
+   "qualifiedName": "WeatherStation::monitoring",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "range": [
+     85,
+     9,
+     85,
+     19
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "StateTransitionView",
+    "shortName": "stv",
+    "qualifiedName": "StandardViewDefinitions::StateTransitionView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      52,
+      19,
+      52,
+      38
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Monitoring",
+      "shortName": null,
+      "qualifiedName": "WeatherStation::Monitoring",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+       "range": [
+        48,
+        14,
+        48,
+        24
+       ]
+      }
+     },
+     "path": "Monitoring"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}
