@@ -243,6 +243,21 @@ fn emit_kerml_bare_declaration(
     Ok(())
 }
 
+pub(crate) fn emit_namespace_member(
+    w: &mut EmitWriter<'_>,
+    path: &str,
+    member: &crate::ast::NamespaceMember,
+) -> Result<(), EmitError> {
+    if let Some(succession) = member.succession() {
+        w.push_str("then ");
+        if let Some(multiplicity) = &succession.multiplicity {
+            super::structure::emit_multiplicity(w, &multiplicity.value)?;
+            w.push_char(' ');
+        }
+    }
+    emit_package_body_element(w, path, &member.member().value)
+}
+
 pub(crate) fn emit_package_body_element(
     w: &mut EmitWriter<'_>,
     path: &str,

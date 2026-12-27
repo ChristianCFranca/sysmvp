@@ -180,7 +180,7 @@ impl SemanticModelBuilder {
                 self.lower_use_case_usage(document, Some(owner), node)?;
             }
             ActionDefBodyElement::NamespaceMember(member) => {
-                self.lower_package_element(document, Some(owner), member.member())?;
+                self.lower_namespace_member(document, owner, member)?;
             }
             ActionDefBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
@@ -749,7 +749,7 @@ impl SemanticModelBuilder {
                 self.lower_use_case_usage(document, Some(owner), node)?;
             }
             ActionUsageBodyElement::NamespaceMember(member) => {
-                self.lower_package_element(document, Some(owner), member.member())?;
+                self.lower_namespace_member(document, owner, member)?;
             }
             ActionUsageBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
@@ -1385,15 +1385,37 @@ impl SemanticModelBuilder {
         family: UnsupportedFamily,
         node: &Node<ThenAction>,
     ) -> Result<Option<usize>, ConstructionError> {
+        self.lower_successor(owner, |this| {
+            this.lower_then_target(document, owner, family, node)
+        })
+    }
+
+    /// Lowers the member a `then` introduces into the body of `owner` and records where its
+    /// succession starts. Returns what it declared: the first member `lower` added to the body.
+    pub(crate) fn lower_successor(
+        &mut self,
+        owner: DeclarationId,
+        lower: impl FnOnce(&mut Self) -> Result<(), ConstructionError>,
+    ) -> Result<Option<usize>, ConstructionError> {
         let first_new = self.declarations.len();
         let source = self.then_source(owner, first_new);
-        self.lower_then_target(document, owner, family, node)?;
+        lower(self)?;
         let declared = (first_new..self.declarations.len())
             .find(|index| self.declarations[*index].owner == Some(owner));
         if let (Some(source), Some(declared)) = (source, declared) {
             self.declaration_facts[declared].then_source = Some(source);
         }
         Ok(declared)
+    }
+
+    /// The source of the `then` a usage keeps in its own node; see [`Self::then_source`].
+    pub(crate) fn own_then_source(
+        &self,
+        owner: Option<DeclarationId>,
+        then_span: Option<&Span>,
+    ) -> Option<ThenSource> {
+        then_span?;
+        self.then_source(owner?, self.declarations.len())
     }
 
     /// Owns a succession guard as its own boolean expression, the same shape a transition guard
@@ -2422,6 +2444,7 @@ impl SemanticModelBuilder {
             document,
             usage.and_then(|usage| usage.identification.short_name),
         )?;
+        let then_source = self.own_then_source(Some(owner), node.value.then_span.as_ref());
         let declaration = self.push_typed_declaration(
             document,
             Some(owner),
@@ -2432,6 +2455,7 @@ impl SemanticModelBuilder {
             name,
             node.span,
             DeclarationFacts {
+                then_source,
                 short_name,
                 modifiers: DeclarationModifiers {
                     ordered: usage.is_some_and(|usage| usage.multiplicity_modifiers.is_ordered()),

@@ -134,7 +134,7 @@ impl SemanticModelBuilder {
                         self.lower_calc_expression(document, declaration, family, expression)?;
                     }
                     ReturnRefBodyElement::NamespaceMember(member) => {
-                        self.lower_package_element(document, Some(owner), member.member())?;
+                        self.lower_namespace_member(document, owner, member)?;
                     }
                     ReturnRefBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
@@ -216,7 +216,7 @@ impl SemanticModelBuilder {
             ReferenceKind::Crosses,
             &node.value.crosses,
         )?;
-        Ok(())
+        self.lower_definition_body(document, declaration, &node.value.body)
     }
 
     /// Lowers the bare `subject;` (BNF `SubjectMember` with an empty `UsageDeclaration`): an
@@ -1171,7 +1171,7 @@ impl SemanticModelBuilder {
                 self.lower_default_reference_usage(document, Some(owner), unsupported, node)?
             }
             RequirementDefBodyElement::NamespaceMember(member) => {
-                self.lower_package_element(document, Some(owner), member.member())?;
+                self.lower_namespace_member(document, owner, member)?;
             }
             RequirementDefBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
@@ -1970,7 +1970,7 @@ impl SemanticModelBuilder {
                     self.lower_variant_usage(document, owner, unsupported, node)?;
                 }
                 UseCaseDefBodyElement::NamespaceMember(member) => {
-                    self.lower_package_element(document, Some(owner), member.member())?;
+                    self.lower_namespace_member(document, owner, member)?;
                 }
                 UseCaseDefBodyElement::Error(error) => {
                     self.push_recovery(document, error.span);

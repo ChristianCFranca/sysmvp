@@ -106,7 +106,7 @@ impl SemanticModelBuilder {
     ) -> Result<(), ConstructionError> {
         match &element.value {
             PartDefBodyElement::NamespaceMember(member) => {
-                self.lower_package_element(document, Some(declaration), member.member())?;
+                self.lower_namespace_member(document, declaration, member)?;
             }
             PartDefBodyElement::ExtendedDefinition(node) => {
                 self.lower_extended_definition(document, Some(declaration), node)?;
@@ -405,7 +405,9 @@ impl SemanticModelBuilder {
     ) -> Result<(), ConstructionError> {
         let name = self.intern_declaration_name(document, node.value.name)?;
         let short_name = self.intern_short_name(document, node.value.short_name)?;
+        let then_source = self.own_then_source(owner, node.value.then_span.as_ref());
         let facts = DeclarationFacts {
+            then_source,
             short_name,
             modifiers: DeclarationModifiers {
                 ordered: node.value.multiplicity_modifiers.is_ordered(),
@@ -531,7 +533,7 @@ impl SemanticModelBuilder {
                 self.lower_library_package(document, Some(owner), node)?
             }
             PartUsageBodyElement::NamespaceMember(member) => {
-                self.lower_package_element(document, Some(owner), member.member())?;
+                self.lower_namespace_member(document, owner, member)?;
             }
             PartUsageBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
@@ -1207,7 +1209,7 @@ impl SemanticModelBuilder {
                 self.lower_extended_usage(document, Some(owner), node)?;
             }
             AttributeBodyElement::NamespaceMember(member) => {
-                self.lower_package_element(document, Some(owner), member.member())?;
+                self.lower_namespace_member(document, owner, member)?;
             }
             AttributeBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
@@ -2133,7 +2135,7 @@ impl SemanticModelBuilder {
                 self.lower_port_usage(document, Some(owner), node)?
             }
             OccurrenceBodyElement::NamespaceMember(member) => {
-                self.lower_package_element(document, Some(owner), member.member())?;
+                self.lower_namespace_member(document, owner, member)?;
             }
             OccurrenceBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);
@@ -2237,10 +2239,7 @@ impl SemanticModelBuilder {
         owner: Option<DeclarationId>,
         node: &Node<ParserOccurrenceUsage>,
     ) -> Result<(), ConstructionError> {
-        let then_source = node
-            .value
-            .then_span
-            .and_then(|_| owner.and_then(|owner| self.then_source(owner, self.declarations.len())));
+        let then_source = self.own_then_source(owner, node.value.then_span.as_ref());
         let name = self.intern_declaration_name(document, node.value.name)?;
         let short_name = self.intern_short_name(document, node.value.short_name)?;
         let declaration = self.push_typed_declaration(

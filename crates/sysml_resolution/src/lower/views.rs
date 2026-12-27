@@ -203,15 +203,10 @@ impl SemanticModelBuilder {
         declaration: DeclarationId,
         succession: &sysml_v2_parser::ast::ViewSourceSuccession,
     ) -> Result<(), ConstructionError> {
-        let first_new = self.declarations.len();
-        let source = self.then_source(declaration, first_new);
-        self.lower_package_element(document, Some(declaration), succession.usage())?;
-        let declared = (first_new..self.declarations.len())
-            .find(|index| self.declarations[*index].owner == Some(declaration));
-        if let (Some(source), Some(declared)) = (source, declared) {
-            self.declaration_facts[declared].then_source = Some(source);
-        }
-        Ok(())
+        self.lower_successor(declaration, |this| {
+            this.lower_package_element(document, Some(declaration), succession.usage())
+        })
+        .map(|_| ())
     }
 
     /// Lowers a `view` feature member (BNF ViewUsage) at package level or nested in a view or view
@@ -569,7 +564,7 @@ impl SemanticModelBuilder {
                         self.lower_extended_usage(document, Some(declaration), node)?;
                     }
                     RenderingUsageBodyElement::NamespaceMember(member) => {
-                        self.lower_package_element(document, Some(declaration), member.member())?;
+                        self.lower_namespace_member(document, declaration, member)?;
                     }
                     RenderingUsageBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
@@ -645,7 +640,7 @@ impl SemanticModelBuilder {
                     self.lower_extended_usage(document, Some(declaration), node)?;
                 }
                 RenderingDefBodyElement::NamespaceMember(member) => {
-                    self.lower_package_element(document, Some(declaration), member.member())?;
+                    self.lower_namespace_member(document, declaration, member)?;
                 }
                 RenderingDefBodyElement::Error(error) => {
                     self.push_recovery(document, error.span);

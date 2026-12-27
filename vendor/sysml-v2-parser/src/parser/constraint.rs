@@ -2627,6 +2627,7 @@ fn named_return_missing_type(input: Input<'_>) -> bool {
 pub(crate) fn return_expression_stmt(input: Input<'_>) -> IResult<Input<'_>, Node<Expression>> {
     let (input, _) = preceded(ws_and_notes, tag(&b"return"[..])).parse(input)?;
     let (input, _) = ws1(input)?;
+    crate::parser::namespace_member::refuse_then(input)?;
     let (input, expr) = expression(input)?;
     let (input, _) = opt(preceded(ws_and_notes, tag(&b";"[..]))).parse(input)?;
     Ok((input, expr))
@@ -2710,6 +2711,7 @@ fn return_usage_member(input: Input<'_>) -> IResult<Input<'_>, Node<crate::ast::
     if visibility.is_some() {
         return Err(refused(input));
     }
+    crate::parser::namespace_member::refuse_then(usage_start)?;
     crate::parser::span::reference_transaction(usage_start, |usage_start| {
         let (rest, usage) = crate::parser::namespace_member::usage_member(usage_start)?;
         if !usage.is_usage() {

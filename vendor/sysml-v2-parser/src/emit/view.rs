@@ -107,7 +107,7 @@ pub(crate) fn emit_constraint_body_element(
 ) -> Result<(), EmitError> {
     match el {
         ConstraintDefBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         ConstraintDefBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         ConstraintDefBodyElement::Annotating(member) => {
@@ -271,7 +271,7 @@ pub(crate) fn emit_calc_body_element(
 ) -> Result<(), EmitError> {
     match el {
         CalcDefBodyElement::NamespaceMember(member) => {
-            super::root::emit_package_body_element(w, path, &member.member().value)
+            super::root::emit_namespace_member(w, path, member)
         }
         CalcDefBodyElement::Error(error) => w.push_recovery_span(path, &error.span),
         CalcDefBodyElement::Annotating(member) => {
@@ -1144,7 +1144,7 @@ pub(crate) fn emit_view_rendering(
                         super::structure::emit_extended_usage(w, path, &member.value)?;
                     }
                     crate::ast::RenderingUsageBodyElement::NamespaceMember(member) => {
-                        super::root::emit_package_body_element(w, path, &member.member().value)?;
+                        super::root::emit_namespace_member(w, path, member)?;
                     }
                     crate::ast::RenderingUsageBodyElement::Error(error) => {
                         w.push_recovery_span(&format!("{path}/render[{i}]"), &error.span)?
@@ -1275,7 +1275,7 @@ pub(crate) fn emit_rendering_def(
                         super::structure::emit_extended_usage(w, path, &member.value)?;
                     }
                     crate::ast::RenderingDefBodyElement::NamespaceMember(member) => {
-                        super::root::emit_package_body_element(w, path, &member.member().value)?;
+                        super::root::emit_namespace_member(w, path, member)?;
                     }
                     crate::ast::RenderingDefBodyElement::Error(error) => {
                         w.push_recovery_span(&format!("{path}/body[{i}]"), &error.span)?
@@ -1364,7 +1364,7 @@ pub(crate) fn emit_rendering_usage(
                         super::structure::emit_extended_usage(w, path, &member.value)?;
                     }
                     crate::ast::RenderingUsageBodyElement::NamespaceMember(member) => {
-                        super::root::emit_package_body_element(w, path, &member.member().value)?;
+                        super::root::emit_namespace_member(w, path, member)?;
                     }
                     crate::ast::RenderingUsageBodyElement::Error(error) => {
                         w.push_recovery_span(&format!("{path}/body[{i}]"), &error.span)?

@@ -42,6 +42,9 @@ const BODIES: &[&str] = &[
     "requirement def B { % }",
     "requirement b { % }",
     "requirement r { subject b { % } }",
+    "requirement r { actor b { % } }",
+    "use case u { subject b { % } }",
+    "use case u { actor b : T { % } }",
     "concern def B { % }",
     "case def B { % }",
     "case b { % }",
@@ -169,6 +172,73 @@ fn every_body_owns_every_namespace_member_and_emits_it() {
         failures.len(),
         failures.join("\n")
     );
+}
+
+/// `( SourceSuccessionMember )? OccurrenceUsageMember` (8.2.2.6.1, 8.2.2.14.1, 8.2.2.17.1): `then`
+/// may precede every structure and behavior usage, with the multiplicity of its source end, and
+/// nothing else.
+#[test]
+fn then_precedes_every_occurrence_usage_and_no_other_member() {
+    const NON_OCCURRENCE: &[&str] = &[
+        "attribute z;",
+        "derived attribute z;",
+        "enum z : E;",
+        "ref z;",
+        "bind p.x = q.y;",
+        "binding z bind p.x = q.y;",
+        "succession z first a then b;",
+    ];
+    // `MetadataBody` (8.2.2.27) lists no `SourceSuccessionMember`.
+    let bodies: Vec<_> = BODIES
+        .iter()
+        .filter(|body| !body.starts_with("metadata b"))
+        .copied()
+        .collect();
+    let then = |prefix: &str, member: &&str| format!("event occurrence y; {prefix} {member}");
+    let successors: Vec<_> = USAGES
+        .iter()
+        .filter(|member| !NON_OCCURRENCE.contains(member))
+        .flat_map(|member| [then("then", member), then("then [0..1]", member)])
+        .collect();
+    let mut failures = check(
+        &bodies,
+        &successors.iter().map(String::as_str).collect::<Vec<_>>(),
+    );
+    for body in &bodies {
+        for member in NON_OCCURRENCE
+            .iter()
+            .chain(&["then part z;", "part def Z;"])
+        {
+            let source = format!(
+                "package P {{ {} }}",
+                body.replace('%', &then("then", member))
+            );
+            if parse_with_diagnostics(&source).errors.is_empty() {
+                failures.push(format!("{source}\n    accepted"));
+            }
+        }
+    }
+    assert!(
+        failures.is_empty(),
+        "{} combinations fail:\n{}",
+        failures.len(),
+        failures.join("\n")
+    );
+}
+
+/// `ReturnParameterMember = MemberPrefix? 'return' UsageElement` (8.2.2.19) has no
+/// `SourceSuccessionMember`.
+#[test]
+fn a_returned_usage_has_no_then() {
+    for usage in ["action a;", "part p : P;", "calc d : D;"] {
+        let source = |then: &str| format!("package P {{ calc c {{ return {then}{usage} }} }}");
+        assert!(parse_with_diagnostics(&source("")).errors.is_empty());
+        let refused = source("then ");
+        assert!(
+            !parse_with_diagnostics(&refused).errors.is_empty(),
+            "{refused} accepted"
+        );
+    }
 }
 
 fn check(bodies: &[&str], members: &[&str]) -> Vec<String> {

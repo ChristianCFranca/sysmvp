@@ -99,6 +99,7 @@ fn view_source_succession(input: Input<'_>) -> IResult<Input<'_>, ViewSourceSucc
     let (input, then_span) = crate::parser::occurrence_prefix::keyword_token(input, b"then")?;
     crate::parser::span::reference_transaction(input, |input| {
         let (input, multiplicity) = opt(crate::parser::usage::multiplicity_node).parse(input)?;
+        crate::parser::namespace_member::refuse_then(input)?;
         let (input, usage) = crate::parser::package::package_body_element(input)?;
         match ViewSourceSuccession::new(then_span, multiplicity, usage) {
             Some(succession) => Ok((input, succession)),

@@ -2028,6 +2028,7 @@ fn collect_semantic_ranges_requirement_def_body_element(
 
         RDBE::SubjectDecl(subject) => {
             out.push((span_to_source_range(&subject.span), SyntaxRole::Property));
+            collect_semantic_ranges_definition_body(ctx, &subject.value.body, out);
         }
         RDBE::Stakeholder(stakeholder) => {
             out.push((
@@ -2106,6 +2107,7 @@ fn collect_semantic_ranges_requirement_def_body_element(
         }
         RDBE::ActorUsage(actor) => {
             out.push((span_to_source_range(&actor.span), SyntaxRole::Property));
+            collect_semantic_ranges_definition_body(ctx, &actor.value.body, out);
         }
         RDBE::RequirementUsage(requirement) => {
             push_view_typing_ranges(ctx, requirement.value.typing.as_deref(), out);

@@ -718,7 +718,7 @@ impl SemanticModelBuilder {
             for element in elements {
                 match &element.value {
                     ConstraintDefBodyElement::NamespaceMember(member) => {
-                        self.lower_package_element(document, Some(declaration), member.member())?;
+                        self.lower_namespace_member(document, declaration, member)?;
                     }
                     ConstraintDefBodyElement::Error(error) => {
                         self.push_recovery(document, error.span);
@@ -1368,7 +1368,7 @@ impl SemanticModelBuilder {
     ) -> Result<(), ConstructionError> {
         match &element.value {
             CalcDefBodyElement::NamespaceMember(member) => {
-                self.lower_package_element(document, Some(declaration), member.member())?;
+                self.lower_namespace_member(document, declaration, member)?;
             }
             CalcDefBodyElement::Error(error) => {
                 self.push_recovery(document, error.span);

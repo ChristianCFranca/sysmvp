@@ -76,11 +76,11 @@ use sysml_v2_parser::ast::{
     AliasBody, AliasDef, AnnotatingMember, CommentAnnotation, Dependency, DocComment, ExposeMember,
     Expression, ExtendedDefinition, FeatureValue, FeatureValueKind as ParserFeatureValueKind,
     Import, ImportShape, ImportVisibility, LibraryPackage, Membership,
-    MembershipKind as ParserMembershipKind, NamespaceDecl, Node, Package, PackageBody,
-    PackageBodyElement, QualifiedIdentification, QualifiedReferenceId, RelationshipBodyElement,
-    RootElement, SingleTargetSubsetting, Span, SubsettingKind, SubsettingRelationship,
-    TextualRepresentation, TypeCheckKind, VariantTypedUsage, VariantUsage, VariantUsageForm,
-    Visibility as ParserVisibility,
+    MembershipKind as ParserMembershipKind, NamespaceDecl, NamespaceMember, Node, Package,
+    PackageBody, PackageBodyElement, QualifiedIdentification, QualifiedReferenceId,
+    RelationshipBodyElement, RootElement, SingleTargetSubsetting, Span, SubsettingKind,
+    SubsettingRelationship, TextualRepresentation, TypeCheckKind, VariantTypedUsage, VariantUsage,
+    VariantUsageForm, Visibility as ParserVisibility,
 };
 use sysml_v2_parser::{ParseError, ParsedDocument};
 
@@ -2756,6 +2756,27 @@ impl SemanticModelBuilder {
             }
         }
         Ok(())
+    }
+
+    /// Lowers a body member that is read as the package-level production of the same name, and the
+    /// succession of a `then` written before it (`SourceSuccessionMember`, SysML 8.2.2.6.1).
+    pub(crate) fn lower_namespace_member(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        member: &NamespaceMember,
+    ) -> Result<(), ConstructionError> {
+        let lower = |this: &mut Self| match &member.member().value {
+            // A package owns no inclusion of its own; a definition or a usage does.
+            PackageBodyElement::IncludeUseCase(node) => {
+                this.lower_include_use_case(document, owner, node)
+            }
+            _ => this.lower_package_element(document, Some(owner), member.member()),
+        };
+        if member.succession().is_none() {
+            return lower(self);
+        }
+        self.lower_successor(owner, lower).map(|_| ())
     }
 
     pub(crate) fn lower_package_element(
