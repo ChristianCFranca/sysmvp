@@ -327,6 +327,12 @@ fn state_behavior_action_target(
 
 /// Entry action: `entry` (`;` or body) or `entry action` path body / `entry` path body.
 fn entry_action(input: Input<'_>) -> IResult<Input<'_>, Node<EntryAction>> {
+    crate::parser::body::behind_member_prefix(input, entry_action_member, |member| {
+        &mut member.membership
+    })
+}
+
+fn entry_action_member(input: Input<'_>) -> IResult<Input<'_>, Node<EntryAction>> {
     // Speculated at member starts it does not own; refuse unless one of this production's
     // leading words follows the trivia, before entering an arena transaction.
     {
@@ -349,12 +355,26 @@ fn entry_action_inner(input: Input<'_>) -> IResult<Input<'_>, Node<EntryAction>>
     let (input, body) = crate::parser::action::action_def_body(input)?;
     Ok((
         input,
-        node_from_to(start, input, EntryAction { action: head, body }),
+        node_from_to(
+            start,
+            input,
+            EntryAction {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
+                action: head,
+                body,
+            },
+        ),
     ))
 }
 
 /// Do action: `do` (`;` or body) or `do action` path body / `do` path body.
 fn do_action(input: Input<'_>) -> IResult<Input<'_>, Node<DoAction>> {
+    crate::parser::body::behind_member_prefix(input, do_action_member, |member| {
+        &mut member.membership
+    })
+}
+
+fn do_action_member(input: Input<'_>) -> IResult<Input<'_>, Node<DoAction>> {
     // Speculated at member starts it does not own; refuse unless one of this production's
     // leading words follows the trivia, before entering an arena transaction.
     {
@@ -377,12 +397,26 @@ fn do_action_inner(input: Input<'_>) -> IResult<Input<'_>, Node<DoAction>> {
     let (input, body) = crate::parser::action::action_def_body(input)?;
     Ok((
         input,
-        node_from_to(start, input, DoAction { action: head, body }),
+        node_from_to(
+            start,
+            input,
+            DoAction {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
+                action: head,
+                body,
+            },
+        ),
     ))
 }
 
 /// Exit action: `exit` (`;` or body) or `exit action` path body / `exit` path body.
 fn exit_action(input: Input<'_>) -> IResult<Input<'_>, Node<ExitAction>> {
+    crate::parser::body::behind_member_prefix(input, exit_action_member, |member| {
+        &mut member.membership
+    })
+}
+
+fn exit_action_member(input: Input<'_>) -> IResult<Input<'_>, Node<ExitAction>> {
     // Speculated at member starts it does not own; refuse unless one of this production's
     // leading words follows the trivia, before entering an arena transaction.
     {
@@ -405,7 +439,15 @@ fn exit_action_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ExitAction>> {
     let (input, body) = crate::parser::action::action_def_body(input)?;
     Ok((
         input,
-        node_from_to(start, input, ExitAction { action: head, body }),
+        node_from_to(
+            start,
+            input,
+            ExitAction {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
+                action: head,
+                body,
+            },
+        ),
     ))
 }
 

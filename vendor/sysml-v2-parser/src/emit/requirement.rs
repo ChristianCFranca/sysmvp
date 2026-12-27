@@ -197,7 +197,8 @@ fn emit_requirement_body_element(
             super::structure::emit_connection_usage(w, path, &c.value)
         }
         RequirementDefBodyElement::SubjectDecl(s) => emit_subject_decl(w, &s.value),
-        RequirementDefBodyElement::SubjectRef(_) => {
+        RequirementDefBodyElement::SubjectRef(subject) => {
+            emit_visibility(w, subject.value.membership.visibility);
             w.push_str("subject;");
             Ok(())
         }
@@ -209,6 +210,7 @@ fn emit_requirement_body_element(
             super::view::emit_constraint_usage(w, path, &c.value)
         }
         RequirementDefBodyElement::Stakeholder(s) => {
+            emit_visibility(w, s.value.membership.visibility);
             w.push_str("stakeholder ");
             if s.value.is_redefinition {
                 w.push_str(":>> ");
@@ -238,6 +240,7 @@ fn emit_requirement_body_element(
             Ok(())
         }
         RequirementDefBodyElement::Frame(f) => {
+            emit_visibility(w, f.value.membership.visibility);
             w.push_str("frame ");
             if f.value.has_concern_keyword {
                 w.push_str("concern ");
@@ -310,6 +313,7 @@ pub(crate) fn emit_verify_requirement(
     path: &str,
     v: &crate::ast::VerifyRequirementMember,
 ) -> Result<(), EmitError> {
+    emit_visibility(w, v.membership.visibility);
     w.push_str("verify ");
     if v.explicit_requirement_keyword {
         w.push_str("requirement ");
@@ -351,6 +355,7 @@ pub(crate) fn emit_verify_requirement(
 }
 
 fn emit_subject_decl(w: &mut EmitWriter<'_>, subject: &SubjectDecl) -> Result<(), EmitError> {
+    emit_visibility(w, subject.membership.visibility);
     w.push_str("subject");
     if subject.short_name.is_some() {
         w.push_char(' ');
@@ -401,6 +406,7 @@ pub(crate) fn emit_require_constraint(
     path: &str,
     req: &RequireConstraint,
 ) -> Result<(), EmitError> {
+    emit_visibility(w, req.membership.visibility);
     if req.is_assume {
         w.push_str("assume");
     } else {
@@ -868,7 +874,8 @@ fn emit_use_case_body_element(
             super::root::emit_annotating_member(w, path, member)
         }
         UseCaseDefBodyElement::SubjectDecl(s) => emit_subject_decl(w, &s.value),
-        UseCaseDefBodyElement::SubjectRef(_) => {
+        UseCaseDefBodyElement::SubjectRef(subject) => {
+            emit_visibility(w, subject.value.membership.visibility);
             w.push_str("subject;");
             Ok(())
         }
@@ -939,6 +946,7 @@ fn emit_use_case_body_element(
             super::structure::emit_default_reference_usage(w, path, &d.value)
         }
         UseCaseDefBodyElement::CaseReturnDecl(c) => emit_case_return_decl(w, &c.value),
+        UseCaseDefBodyElement::ReturnUsage(r) => super::view::emit_return_usage(w, path, &r.value),
         UseCaseDefBodyElement::ReturnRef(return_ref) => emit_return_ref(w, path, &return_ref.value),
         UseCaseDefBodyElement::RefRedefinition(r) => {
             w.push_str("ref :>> ");
@@ -963,6 +971,7 @@ fn emit_return_ref(
     path: &str,
     return_ref: &ReturnRef,
 ) -> Result<(), EmitError> {
+    emit_visibility(w, return_ref.membership.visibility);
     w.push_str("return ref ");
     w.push_short_name_prefix(&format!("{path}/short_name"), return_ref.short_name)?;
     if let Some(name) = return_ref.name {
@@ -1027,6 +1036,7 @@ fn emit_case_return_decl(
     w: &mut EmitWriter<'_>,
     decl: &crate::ast::CaseReturnDecl,
 ) -> Result<(), EmitError> {
+    emit_visibility(w, decl.membership.visibility);
     w.push_str("return ");
     if let Some(kind) = decl.feature_kind {
         match kind {
@@ -1204,6 +1214,5 @@ fn emit_actor_usage(
     if let Some(value) = &a.value {
         super::expr::emit_feature_value(w, value)?;
     }
-    w.push_char(';');
-    Ok(())
+    super::behavior::emit_definition_body(w, path, &a.body)
 }

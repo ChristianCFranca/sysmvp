@@ -143,6 +143,8 @@ pub enum ConstraintDefBodyElement {
     /// whose membership in a calculation body is its own question. Unifying them is follow-up
     /// work; this variant closes the member gap without deciding it.
     ReturnDecl(Box<Node<ReturnDecl>>),
+    /// A `return` whose usage has a kind keyword of its own; see [`ReturnUsage`].
+    ReturnUsage(Box<Node<ReturnUsage>>),
     /// An `ActionBodyItem`, the first alternative of `CalculationBodyItem = ActionBodyItem |
     /// ReturnParameterMember` (SysML BNF 1366-1368), dispatched exactly as
     /// [`CalcDefBodyElement::ActionMember`] is: the two enums model the one `CalculationBody`
@@ -326,6 +328,8 @@ pub enum CalcDefBodyElement {
     /// `VectorValues.kerml`).
     DefaultReferenceUsage(Box<Node<crate::ast::DefaultReferenceUsage>>),
     ReturnDecl(Box<Node<ReturnDecl>>),
+    /// A `return` whose usage has a kind keyword of its own; see [`ReturnUsage`].
+    ReturnUsage(Box<Node<ReturnUsage>>),
     /// Terminal ResultExpressionMember, without a semicolon.
     Expression(Node<Expression>),
     /// An explicitly introduced `return expression;` member.
@@ -339,10 +343,25 @@ pub enum CalcDefBodyElement {
     PartUsage(Box<Node<crate::ast::PartUsage>>),
 }
 
+/// A return parameter written as a complete usage: `return calc d : Double;`,
+/// `return action a { ... }`.
+///
+/// `ReturnParameterMember = MemberPrefix? 'return' UsageElement` (SysML 8.2.2.19) takes any usage.
+/// [`ReturnDecl`] holds the keyword-less one and the kinds that add nothing to it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+pub struct ReturnUsage {
+    /// The `MemberPrefix` of the `ReturnParameterMember`.
+    pub membership: crate::ast::Membership,
+    pub usage: crate::ast::NamespaceMember,
+}
+
 /// Return declaration: `return` kind? (`:>>`)? name? (`:`|`:>`) type (`=` expr)? `;`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct ReturnDecl {
+    /// The `MemberPrefix` of the `ReturnParameterMember` (SysML 8.2.2.19).
+    pub membership: crate::ast::Membership,
     /// Kind keyword between `return` and the declaration (`return attribute verdict :
     /// VerdictKind = ...;`, `return feature timeSignal : TimeSignal[1] = ...`, Kernel Semantic
     /// Library `Observation.kerml`/`Triggers.kerml`).

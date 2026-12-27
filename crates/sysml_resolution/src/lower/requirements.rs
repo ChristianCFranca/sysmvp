@@ -104,7 +104,10 @@ impl SemanticModelBuilder {
         self.push_role_membership(
             declaration,
             MembershipKind::Feature,
-            Visibility::Default,
+            self.member_visibility(
+                &node.value.membership,
+                ParserMembershipKind::FeatureMembership,
+            )?,
             crate::MembershipRole::ReturnParameter,
             node.span,
         )?;
@@ -171,7 +174,10 @@ impl SemanticModelBuilder {
         self.push_membership(
             declaration,
             MembershipKind::Feature,
-            Visibility::Default,
+            self.member_visibility(
+                &node.value.membership,
+                ParserMembershipKind::FeatureMembership,
+            )?,
             node.span,
         )?;
         if let Some(relationship) = &node.value.typing {
@@ -236,7 +242,10 @@ impl SemanticModelBuilder {
         self.push_membership(
             declaration,
             MembershipKind::Feature,
-            Visibility::Default,
+            self.member_visibility(
+                &node.value.membership,
+                ParserMembershipKind::FeatureMembership,
+            )?,
             node.span,
         )?;
         Ok(())
@@ -300,7 +309,10 @@ impl SemanticModelBuilder {
         self.push_membership(
             declaration,
             MembershipKind::Feature,
-            Visibility::Default,
+            self.member_visibility(
+                &node.value.membership,
+                ParserMembershipKind::FeatureMembership,
+            )?,
             node.span,
         )?;
         if let Some(type_name) = node.value.type_name {
@@ -375,8 +387,9 @@ impl SemanticModelBuilder {
     }
 
     /// Lowers an `actor` member (BNF `ActorUsage`, e.g. `actor driver : Person;`, `actor
-    /// passengers : Person[0..4];`, `actor #B a;`) found in a use-case-family body (`kind`
-    /// `CaseActor`) or a requirement-family body (`kind` `RequirementActor`): ownership, the
+    /// passengers : Person[0..4];`, `actor driver : Person { doc /* ... */ }`, `actor #B a;`)
+    /// found in a use-case-family body (`kind` `CaseActor`) or a requirement-family body (`kind`
+    /// `RequirementActor`): ownership, the
     /// `ActorMembership`'s visibility, a `FeatureTyping` reference to the declared type, and the
     /// `#Tag` extension keywords. The bare untyped form (`actor environment;`) authors no type,
     /// so it contributes the declaration and its membership and no typing reference.
@@ -434,7 +447,7 @@ impl SemanticModelBuilder {
             self.record_feature_value(document, declaration, value)?;
         }
         self.lower_usage_extension_keywords(document, declaration, &node.value.extension_keywords)?;
-        Ok(())
+        self.lower_definition_body(document, declaration, &node.value.body)
     }
 
     /// Lowers a named `frame` member found in a requirement def body (BNF `FrameMember`) as a
@@ -467,7 +480,10 @@ impl SemanticModelBuilder {
         self.push_membership(
             declaration,
             MembershipKind::Feature,
-            Visibility::Default,
+            self.member_visibility(
+                &node.value.membership,
+                ParserMembershipKind::FeatureMembership,
+            )?,
             node.span,
         )?;
         // `frame <path>;` without `concern`: the framed concern usage is the target of the
@@ -551,7 +567,10 @@ impl SemanticModelBuilder {
         self.push_membership(
             declaration,
             MembershipKind::Feature,
-            Visibility::Default,
+            self.member_visibility(
+                &node.value.membership,
+                ParserMembershipKind::FeatureMembership,
+            )?,
             node.span,
         )?;
         if let Some(target) = node.value.target {
@@ -2021,10 +2040,7 @@ impl SemanticModelBuilder {
                 // `objective { ... }`/`objective <name> [: Type] { ... }` wraps a fully typed
                 // `RequirementUsage` (`Objective::requirement`) -- lower it through the exact same
                 // `lower_requirement_usage` pipeline every other requirement-usage site uses.
-                // `Objective::visibility` (an outer `private`/`protected`/`public` prefix consumed
-                // separately by the parser, before the wrapped `RequirementUsage`'s own membership)
-                // is not threaded through; the nested node's own membership visibility is used as
-                // authored, mirroring other case-family wrapper nodes' out-of-scope facts.
+                // Its membership carries the visibility written before `objective`.
                 UseCaseDefBodyElement::Objective(node) => {
                     self.lower_requirement_usage_as_with_implicit_name(
                         document,
@@ -2033,6 +2049,9 @@ impl SemanticModelBuilder {
                         &node.value.requirement,
                         Some("objective"),
                     )?;
+                }
+                UseCaseDefBodyElement::ReturnUsage(node) => {
+                    self.lower_return_usage(document, owner, node)?;
                 }
                 UseCaseDefBodyElement::CaseReturnDecl(node) => {
                     self.lower_case_return_decl(document, owner, unsupported, node)?;

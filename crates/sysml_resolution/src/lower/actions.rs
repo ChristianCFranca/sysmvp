@@ -1053,7 +1053,7 @@ impl SemanticModelBuilder {
     /// grammar-owned member productions upstream, so neither is an expression), and whose guard
     /// is lowered through the same constraint-expression dispatch a `Transition`'s guard uses.
     /// The optional `succession` declaration contributes the succession feature's own
-    /// multiplicity; its own body is not lowered, matching `lower_first_stmt`.
+    /// multiplicity.
     pub(crate) fn lower_guarded_succession(
         &mut self,
         document: DocumentIdx,
@@ -1112,7 +1112,8 @@ impl SemanticModelBuilder {
             declaration,
             ReferenceKind::Succession,
             &node.value.target,
-        )
+        )?;
+        self.lower_definition_body(document, declaration, &node.value.body)
     }
 
     /// Lowers one succession end (the `first` or `then` operand of a `FirstStmt`, or -- reused
@@ -1607,7 +1608,7 @@ impl SemanticModelBuilder {
             ThenTarget::For(stmt) => {
                 self.lower_for_loop(document, owner, family, stmt.span, &stmt.value)?
             }
-            ThenTarget::Feature(expression) => {
+            ThenTarget::Feature(succession) => {
                 let declaration = self.push_typed_declaration(
                     document,
                     Some(owner),
@@ -1628,8 +1629,9 @@ impl SemanticModelBuilder {
                     declaration,
                     family,
                     ReferenceKind::ThenTarget,
-                    expression,
+                    &succession.target,
                 )?;
+                self.lower_definition_body(document, declaration, &succession.body)?;
             }
             ThenTarget::Accept(accept) => {
                 self.lower_then_accept(document, owner, family, accept)?;

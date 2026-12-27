@@ -1114,7 +1114,13 @@ pub(crate) fn recover_body_element<'a>(
             skip_to_next_body_element_or_end(rest, starters)?.0
         }
     };
-    let (skipped, _) = ws_and_notes(input)?;
+    let (mut skipped, _) = ws_and_notes(input)?;
+    for introducer in [&b"then"[..], b"else"] {
+        if starts_with_keyword(skipped.fragment(), introducer) {
+            skipped = preceded(tag(introducer), ws_and_notes).parse(skipped)?.0;
+            break;
+        }
+    }
     if starts_with_keyword(skipped.fragment(), b"if") {
         return skip_else_branches(next);
     }

@@ -732,6 +732,9 @@ impl SemanticModelBuilder {
                             node.span,
                         );
                     }
+                    ConstraintDefBodyElement::ReturnUsage(node) => {
+                        self.lower_return_usage(document, declaration, node)?;
+                    }
                     ConstraintDefBodyElement::ReturnDecl(node) => {
                         self.lower_return_decl(
                             document,
@@ -1039,7 +1042,10 @@ impl SemanticModelBuilder {
         self.push_membership(
             declaration,
             MembershipKind::Feature,
-            Visibility::Default,
+            self.member_visibility(
+                &node.value.membership,
+                ParserMembershipKind::FeatureMembership,
+            )?,
             node.span,
         )?;
         // `require constraint c : C;` -- `ConstraintUsageDeclaration` is an ordinary
@@ -1432,6 +1438,9 @@ impl SemanticModelBuilder {
                     UnsupportedFamily::CalcDefinitionMember,
                     expression,
                 )?
+            }
+            CalcDefBodyElement::ReturnUsage(node) => {
+                self.lower_return_usage(document, declaration, node)?;
             }
             CalcDefBodyElement::ReturnDecl(return_decl) => {
                 self.lower_return_decl(

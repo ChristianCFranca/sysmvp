@@ -1,8 +1,8 @@
 use crate::ast::{
     ActorDecl, ActorUsage, CaseReturnDecl, DeclarationName, IncludeUseCase, Membership, Node,
     Objective, ParseErrorNode, RefRedefinition, ReturnRef, ReturnRefBody, ReturnRefBodyElement,
-    SubjectRef, ThenIncludeUseCase, ThenUseCaseUsage, UseCaseDef, UseCaseDefBody,
-    UseCaseDefBodyElement, UseCaseUsage, Visibility,
+    ThenIncludeUseCase, ThenUseCaseUsage, UseCaseDef, UseCaseDefBody, UseCaseDefBodyElement,
+    UseCaseUsage,
 };
 use crate::parser::attribute::attribute_def;
 use crate::parser::body::parse_structured_brace_members;
@@ -13,7 +13,7 @@ use crate::parser::lex::{
     ws_and_notes, USE_CASE_BODY_STARTERS,
 };
 use crate::parser::node_from_to;
-use crate::parser::requirement::{parse_requirement_usage_payload, subject_decl};
+use crate::parser::requirement::{parse_requirement_usage_payload, subject_decl, subject_ref};
 use crate::parser::usage::multiplicity_node;
 use crate::parser::Input;
 use crate::parser::{build_recovery_error_node, build_recovery_error_node_from_span};
@@ -65,13 +65,6 @@ mod use_case_member_tests {
         assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
         assert!(matches!(node.value, UseCaseDefBodyElement::InOutDecl(_)));
     }
-}
-
-fn subject_ref(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectRef>> {
-    let start = input;
-    let (input, _) = preceded(ws_and_notes, tag(&b"subject"[..])).parse(input)?;
-    let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
-    Ok((input, node_from_to(start, input, SubjectRef {})))
 }
 
 pub(crate) fn include_use_case(input: Input<'_>) -> IResult<Input<'_>, Node<IncludeUseCase>> {
@@ -254,6 +247,12 @@ fn ref_redefinition_inner(input: Input<'_>) -> IResult<Input<'_>, Node<RefRedefi
 /// the output parameter (e.g. `return verdict : VerdictKind = ...`).
 /// This is tried before `return_ref` so that `return ref` forms still reach `return_ref`.
 fn case_return_decl(input: Input<'_>) -> IResult<Input<'_>, Node<CaseReturnDecl>> {
+    crate::parser::body::behind_member_prefix(input, case_return_decl_member, |member| {
+        &mut member.membership
+    })
+}
+
+fn case_return_decl_member(input: Input<'_>) -> IResult<Input<'_>, Node<CaseReturnDecl>> {
     crate::parser::span::reference_transaction(input, case_return_decl_inner)
 }
 
@@ -336,6 +335,7 @@ fn case_return_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<CaseRetur
             start,
             input,
             CaseReturnDecl {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
                 declaration_name,
                 target,
                 type_name,
@@ -441,6 +441,12 @@ fn return_ref_body(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnRefBody>> 
 }
 
 fn return_ref(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnRef>> {
+    crate::parser::body::behind_member_prefix(input, return_ref_member, |member| {
+        &mut member.membership
+    })
+}
+
+fn return_ref_member(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnRef>> {
     crate::parser::span::reference_transaction(input, return_ref_inner)
 }
 
@@ -472,6 +478,7 @@ fn return_ref_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnRef>> {
             start,
             input,
             ReturnRef {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
                 name: n,
                 short_name,
                 multiplicity: mult,
@@ -808,8 +815,16 @@ pub(crate) fn use_case_def_body_element(
                 crate::parser::occurrence_body::assert_constraint_member,
                 UseCaseDefBodyElement::AssertConstraint,
             ),
-            map(case_return_decl, UseCaseDefBodyElement::CaseReturnDecl),
-            map(return_ref, UseCaseDefBodyElement::ReturnRef),
+            nom::branch::alt((
+                map(crate::parser::constraint::return_usage, |usage| {
+                    UseCaseDefBodyElement::ReturnUsage(Box::new(usage))
+                }),
+                map(case_return_decl, UseCaseDefBodyElement::CaseReturnDecl),
+                map(return_ref, UseCaseDefBodyElement::ReturnRef),
+                map(crate::parser::constraint::return_any_usage, |usage| {
+                    UseCaseDefBodyElement::ReturnUsage(Box::new(usage))
+                }),
+            )),
             map(
                 crate::parser::action::assign_stmt,
                 UseCaseDefBodyElement::Assign,
@@ -989,7 +1004,7 @@ fn actor_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ActorUsage>> {
         crate::parser::feature_value::feature_value_part,
     ))
     .parse(input)?;
-    let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
+    let (input, body) = crate::parser::body::semicolon_or_structured_definition_body(input)?;
     Ok((
         input,
         node_from_to(
@@ -1003,6 +1018,7 @@ fn actor_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ActorUsage>> {
                 redefines,
                 multiplicity,
                 value: value.map(Box::new),
+                body,
                 membership: Membership::actor(visibility, visibility_span),
             },
         ),
@@ -1012,16 +1028,13 @@ fn actor_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ActorUsage>> {
 pub(crate) fn objective(input: Input<'_>) -> IResult<Input<'_>, Node<Objective>> {
     let start = input;
     let (input, _) = ws_and_notes(input)?;
-    let (input, visibility) = opt(alt((
-        map(preceded(tag(&b"private"[..]), ws1), |_| Visibility::Private),
-        map(preceded(tag(&b"protected"[..]), ws1), |_| {
-            Visibility::Protected
-        }),
-        map(preceded(tag(&b"public"[..]), ws1), |_| Visibility::Public),
-    )))
-    .parse(input)?;
+    let (input, (visibility_span, visibility)) = visibility_prefix(input)?;
     let (input, _) = tag(&b"objective"[..]).parse(input)?;
-    let (input, requirement) = parse_requirement_usage_payload(input)?;
+    let (input, mut requirement) = parse_requirement_usage_payload(input)?;
+    // The `ObjectiveMembership` owns the requirement usage, so its visibility is the usage's.
+    if visibility.is_some() {
+        requirement.membership = Membership::feature(visibility, visibility_span);
+    }
     let requirement = node_from_to(start, input, requirement);
     Ok((
         input,
