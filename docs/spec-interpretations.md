@@ -300,12 +300,15 @@ what the model leaves without an order. Our choices:
   where it does not, and a brace marks each stretch where the order is open.
 - **A message is level** when nothing else happens between its two ends. Messages that cross in
   transit are drawn slanted, since no level line can hold their order.
+- **A succession within one lifeline** has no line of its own: the places of its two events and the
+  rail already show it. One between two lifelines is a dashed line, as in the notation.
 - **Event names** appear where they tell something: at the ends of a slanted message, at the ends of
   a succession between lifelines, with a multiplicity, on an event without a message, and in a
   contradiction.
 - **Ports**: `sq-port` gives a port a lifeline. We draw it for a port that has an event of its own.
 - **Phases**: a `timeslice` that holds messages is a titled area around them. A succession between
-  two phases orders everything in them.
+  two phases orders everything in them. The panel closes a phase to one bar, which says how many
+  messages and lifelines it holds, and then leaves out the lifelines that nothing open uses.
 - **An event takes time**, as any occurrence does. So `first call then reply` holds when `call` ends
   in the event where `reply` starts.
 - **A contradiction** is drawn, not hidden: the succession that closes the cycle goes up the page, in

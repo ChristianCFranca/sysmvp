@@ -30,6 +30,8 @@ export interface SequenceModel {
 
 export interface Lifeline {
   node: number;
+  /** Names it across edits of the model, for what the reader chose to see. */
+  key: string;
   keyword: SequenceHead;
   name: string;
   /** `: Type [2]`, or nothing. */
@@ -50,6 +52,7 @@ export interface SequenceEventMark {
 
 export interface SequenceMessageLine {
   node: number;
+  key: string;
   name: string;
   /** `of Clearance`, or nothing. */
   item: string;
@@ -65,13 +68,17 @@ export interface SequenceSuccessionLine {
 
 export interface SequencePhaseBand {
   node: number;
+  key: string;
   name: string;
   owner: number | null;
+  /** On a phase the reader closed: what it holds, and which of its lifelines are drawn. */
+  closed: { messages: number; lifelines: number; visible: number[] } | null;
 }
 
 /** Statements that cannot all hold. */
 export interface SequenceConflict {
-  closing: SequenceClosing;
+  /** The statement that closes the cycle, unless what the reader chose to see leaves it out. */
+  closing: SequenceClosing | null;
   events: number[];
 }
 
@@ -99,7 +106,7 @@ export function buildSequence(input: ViewInput): SequenceModel {
   const lifelines = scene.lifelines.map(({ node, head, owner }): Lifeline => {
     const types = typeLabels(nodes[node]);
     const type = types.length > 0 ? `: ${nodes[node].conjugated ? "~" : ""}${types.join(", ")}` : "";
-    return { node, keyword: head, name: nodes[node].name ?? "", type: withMultiplicity(type, node), owner };
+    return { node, key: nodes[node].presentationKey, keyword: head, name: nodes[node].name ?? "", type: withMultiplicity(type, node), owner };
   });
   const events = scene.events.map(({ node, lifeline }): SequenceEventMark => ({
     node,
@@ -115,6 +122,7 @@ export function buildSequence(input: ViewInput): SequenceModel {
     const items = payloadLabels(input.product, message.node);
     return [{
       node: message.node,
+      key: nodes[message.node].presentationKey,
       name: withMultiplicity(message.label ?? "", message.node),
       item: items.length > 0 ? `of ${items.join(", ")}` : "",
       ends: [source, target],
@@ -127,7 +135,7 @@ export function buildSequence(input: ViewInput): SequenceModel {
     events,
     messages,
     successions: scene.successions.map(({ source, target, navigation }) => ({ ends: [source, target], source: navigation })),
-    phases: scene.phases.map(({ node, owner }) => ({ node, name: nodes[node].name ?? "", owner })),
+    phases: scene.phases.map(({ node, owner }) => ({ node, key: nodes[node].presentationKey, name: nodes[node].name ?? "", owner, closed: null })),
     rows: scene.rows,
     stretches: scene.stretches,
     contradictions,

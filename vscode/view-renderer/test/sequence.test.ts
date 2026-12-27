@@ -1,13 +1,14 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildSequence, drawSequence, layoutSequence, THEMES, TOKENS, type SequenceModel, type SequenceOptions } from "../src/index.ts";
+import { buildSequence, DEFAULT_SEQUENCE_OPTIONS, drawSequence, focusSequence, layoutSequence, THEMES, TOKENS, type SequenceModel, type SequenceOptions, unorderedWithMessage } from "../src/index.ts";
 import { labelSpan } from "../src/sequence/layout.ts";
 import { fixture, GOLDEN_DIR, measurer } from "./support.ts";
 
 const SEQUENCE_FIXTURES = ["alarm-call", "readings-in-any-order", "crossing-messages", "use-case-ports", "twelve-lifelines", "phases", "contradiction"];
 /** Fixtures whose dark rendering is also pinned. */
 const DARK_GOLDENS = new Set(["use-case-ports", "contradiction"]);
+const ALL_NAMES: SequenceOptions = { ...DEFAULT_SEQUENCE_OPTIONS, names: "all" };
 const sequence = (name: string) => buildSequence(fixture(`sequence/${name}`));
 const layout = (model: SequenceModel, view?: SequenceOptions) => layoutSequence(model, measurer, TOKENS, view);
 const draw = (name: string, theme: "light" | "dark" = "light", view?: SequenceOptions) => drawSequence(sequence(name), { measure: measurer, theme, view }).svg;
@@ -46,7 +47,7 @@ describe("Sequence View (9.2.20.2.7)", () => {
 
   it("names only the events whose name tells something, or all of them on request", () => {
     expect(named(sequence("alarm-call"))).toEqual([]);
-    expect(named(sequence("alarm-call"), { names: "all" })).toEqual(["smokeFound", "smokeNoted", "callOrdered", "orderTaken", "callPlaced", "callAnswered"]);
+    expect(named(sequence("alarm-call"), ALL_NAMES)).toEqual(["smokeFound", "smokeNoted", "callOrdered", "orderTaken", "callPlaced", "callAnswered"]);
     expect(named(sequence("use-case-ports"))).toEqual(expect.arrayContaining(["readingSent [0..*]", "readingStored [0..*]"]));
   });
 
@@ -75,7 +76,7 @@ describe("Sequence View (9.2.20.2.7)", () => {
     for (const name of SEQUENCE_FIXTURES) {
       for (const names of ["telling", "all"] as const) {
         const model = sequence(name);
-        const placed = layout(model, { names });
+        const placed = layout(model, { ...DEFAULT_SEQUENCE_OPTIONS, names });
         placed.heads.slice(1).forEach((head, index) => {
           const before = placed.heads[index];
           const end = placed.lanes[before.ports[before.ports.length - 1] ?? before.lifeline] + before.right;
@@ -107,23 +108,89 @@ describe("Sequence View (9.2.20.2.7)", () => {
     }
   });
 
+  it("closes a phase to one bar and keeps only the lifelines that what is open uses", () => {
+    const model = sequence("phases");
+    const closed = model.phases.filter(({ name }) => name !== "ignition").map(({ key }) => key);
+    const focused = focusSequence(model, { closed, isolated: null });
+    expect(focused.lifelines.map(({ name }) => name)).toEqual(["launchDirector", "groundSequencer", "umbilicals", "flightComputer", "inertialUnit", "firstStage", "telemetry", "trackingStation"]);
+    expect(focused.messages).toHaveLength(11);
+    const bars = layout(focused).bars.map(({ phase }) => focused.phases[phase]);
+    expect(bars.map(({ name, closed: held }) => [name, held && [held.messages, held.lifelines]])).toEqual([
+      ["finalPoll", [9, 6]],
+      ["automaticSequence", [14, 8]],
+      ["ignition", null],
+      ["firstStageFlight", [11, 7]],
+      ["stageSeparation", [9, 7]],
+      ["orbitInjection", [9, 8]],
+    ]);
+    // One row for each closed phase, and what the model orders stays so.
+    expect(focused.rows).toHaveLength(11 + 5);
+    expect(focused.stretches).toHaveLength(1);
+    expect(focused.rows[focused.stretches[0].first].unorderedWith).toEqual([]);
+
+    const none = focusSequence(model, { closed: model.phases.map(({ key }) => key), isolated: null });
+    expect([none.lifelines.length, none.messages.length, none.rows.length]).toEqual([16, 0, 6]);
+  });
+
+  it("isolates a lifeline with its ports and the order between what stays", () => {
+    const model = sequence("use-case-ports");
+    const isolate = (name: string) => focusSequence(model, { closed: [], isolated: model.lifelines.find((lifeline) => lifeline.name === name)!.key });
+    expect(isolate("station").messages.map(({ name }) => name)).toEqual(model.messages.map(({ name }) => name));
+    const port = isolate("network");
+    expect(port.messages.map(({ name }) => name)).toEqual(["request", "approval", "meter"]);
+    // The part stays with its port, since the port is on its box.
+    expect(port.lifelines.map(({ name, owner }) => [name, owner])).toEqual([["station", null], ["network", 0], ["operator", null]]);
+    // Other messages stood between these, and each still comes after the one above it.
+    expect(port.rows.map(({ unorderedWith }) => unorderedWith)).toEqual([[], [], []]);
+
+    const readings = sequence("readings-in-any-order");
+    const sensor = readings.lifelines[readings.events[readings.messages[2].ends[0]].lifeline];
+    expect(focusSequence(readings, { closed: [], isolated: sensor.key }).stretches).toEqual([]);
+  });
+
+  it("changes nothing for a phase or a lifeline the view does not have", () => {
+    const model = sequence("alarm-call");
+    expect(focusSequence(model, { closed: ["elsewhere"], isolated: "elsewhere" })).toBe(model);
+  });
+
+  it("tells what the model sets no order with", () => {
+    const model = sequence("crossing-messages");
+    const about = (name: string) => unorderedWithMessage(model, model.messages.findIndex((message) => message.name === name)).names;
+    expect(about("alarm")).toContain("resumeCommand");
+    expect(about("resumeCommand")).toContain("alarm");
+    const set = sequence("alarm-call");
+    set.messages.forEach((_, index) => expect(unorderedWithMessage(set, index)).toEqual({ rows: [], messages: [], names: [] }));
+  });
+
+  it("repeats the names of the lifelines at each phase of a page", () => {
+    const model = sequence("phases");
+    const times = (repeatNames: boolean) => count(drawSequence(model, { measure: measurer, theme: "light", repeatNames }).svg, ">trackingStation</tspan>");
+    // The first phase is right under the heads.
+    expect([times(false), times(true)]).toEqual([1, model.phases.length]);
+  });
+
   it("says so when the exposed elements have no lifeline", () => {
     const empty = { ...sequence("alarm-call"), lifelines: [], events: [], messages: [], successions: [], rows: [] };
     expect(drawSequence(empty, { measure: measurer, theme: "light" }).svg).toContain("No part or port with a lifeline");
   });
 
   it("matches the reviewed goldens", () => {
+    const matches = (name: string, svg: string) => {
+      const golden = path.join(GOLDEN_DIR, `sequence-${name}.svg`);
+      if (process.env.UPDATE_GOLDENS === "1" || !existsSync(golden)) {
+        if (process.env.CI === "true") throw new Error(`missing golden ${golden}`);
+        writeFileSync(golden, svg);
+      }
+      expect(svg, name).toBe(readFileSync(golden, "utf8"));
+    };
     for (const name of SEQUENCE_FIXTURES) {
       for (const theme of THEMES) {
-        if (theme === "dark" && !DARK_GOLDENS.has(name)) continue;
-        const svg = draw(name, theme);
-        const golden = path.join(GOLDEN_DIR, `sequence-${name}.${theme}.svg`);
-        if (process.env.UPDATE_GOLDENS === "1" || !existsSync(golden)) {
-          if (process.env.CI === "true") throw new Error(`missing golden ${golden}`);
-          writeFileSync(golden, svg);
-        }
-        expect(svg, `${name} ${theme}`).toBe(readFileSync(golden, "utf8"));
+        if (theme === "light" || DARK_GOLDENS.has(name)) matches(`${name}.${theme}`, draw(name, theme));
       }
     }
+    // One phase open, as a file: the names of the lifelines stand again at the phase.
+    const model = sequence("phases");
+    const closed = model.phases.filter(({ name }) => name !== "ignition").map(({ key }) => key);
+    matches("phases-one-open.light", drawSequence(model, { measure: measurer, theme: "light", view: { ...DEFAULT_SEQUENCE_OPTIONS, closed }, repeatNames: true }).svg);
   });
 });

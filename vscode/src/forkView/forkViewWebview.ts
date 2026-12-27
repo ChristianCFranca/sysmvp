@@ -3,11 +3,8 @@
 // typechecked with the renderer (vscode/view-renderer/tsconfig.json).
 import {
   buildGrid,
-  buildSequence,
   createDefaultRegistry,
   createMeasurer,
-  DEFAULT_SEQUENCE_OPTIONS,
-  drawSequence,
   fontFaceRules,
   gridToCsv,
   gridToSvg,
@@ -26,6 +23,7 @@ import {
   type ViewInput,
 } from "../../view-renderer/src/index.ts";
 import { GridTable } from "./gridTable.ts";
+import { SequencePane, type SequencePlace } from "./sequencePane.ts";
 import type { ForkViewCatalog, ForkViewHostMessage, ForkViewInput, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
 import { createViewPicker, type PickerState } from "./viewPickerUi";
 
@@ -47,7 +45,6 @@ const themeButton = document.getElementById("fv-theme") as HTMLButtonElement;
 const orientationButton = document.getElementById("fv-orientation") as HTMLButtonElement;
 const gridRoot = document.getElementById("fv-grid") as HTMLElement;
 const csvButton = document.getElementById("fv-csv") as HTMLButtonElement;
-const eventNamesButton = document.getElementById("fv-event-names") as HTMLButtonElement;
 /** Buttons that act on a drawing's canvas, hidden while a Grid View shows its table. */
 const canvasButtons = ["fv-fit", "fv-actual"].map((id) => document.getElementById(id)).filter((button): button is HTMLElement => !!button);
 /** Buttons that act on the view on screen, disabled while there is none. */
@@ -60,6 +57,8 @@ let grid: GridModel | undefined;
 const KEEP_VISIBLE = 64;
 const FIT_MARGIN = 16;
 const MIN_SCALE = 0.05;
+/** Text under this scale is too small to read. */
+const READABLE_SCALE = 0.6;
 const MAX_SCALE = 6;
 /** A press that moves less than this is a click (navigation), more is a drag (pan). */
 const DRAG_THRESHOLD = 4;
@@ -73,10 +72,28 @@ interface Drawing {
   width: number;
   height: number;
   orientation?: Orientation;
-  paint(options: { theme: ThemeName; fontFaceCss?: string; transparent?: boolean }): string;
+  /** Time runs down it, so it is as long as it needs to be and only its width has to fit. */
+  runsDown: boolean;
+  paint(options: PaintOptions): string;
 }
-/** What the reader asked a Sequence View to show. */
-let sequenceOptions: SequenceOptions = (vscode.getState() as { sequence?: SequenceOptions } | undefined)?.sequence ?? DEFAULT_SEQUENCE_OPTIONS;
+interface PaintOptions {
+  theme: ThemeName;
+  fontFaceCss?: string;
+  transparent?: boolean;
+  /** For a file, and not for the canvas. */
+  page?: boolean;
+}
+const sequence = new SequencePane({
+  stage,
+  names: document.getElementById("fv-event-names") as HTMLButtonElement,
+  phases: document.getElementById("fv-phases") as HTMLButtonElement,
+  isolate: document.getElementById("fv-isolate") as HTMLButtonElement,
+  about: document.getElementById("fv-about") as HTMLElement,
+}, {
+  load: () => (vscode.getState() as { sequence?: SequenceOptions } | undefined)?.sequence,
+  save: (options) => vscode.setState({ ...(vscode.getState() as object | undefined), sequence: options }),
+  redraw: (place) => void redraw(place),
+});
 let viewName = "view";
 let drawnHandle: string | undefined;
 /** The last input drawn, its handle and the direction the reader chose for it (`undefined`:
@@ -130,8 +147,7 @@ function showControls(shown: "table" | "sequence" | "scene"): void {
   csvButton.hidden = !table;
   for (const button of canvasButtons) button.hidden = table;
   orientationButton.hidden = shown !== "scene";
-  eventNamesButton.hidden = shown !== "sequence";
-  eventNamesButton.setAttribute("aria-pressed", String(sequenceOptions.names === "all"));
+  if (shown !== "sequence") sequence.hide();
 }
 
 /** Whether a view is on screen for the buttons to act on. */
@@ -145,6 +161,7 @@ function applyChromeTheme(): void {
   gridTable.setTheme(theme);
   document.body.dataset.drawingTheme = theme;
   canvas.style.backgroundColor = TOKENS.themes[theme].canvas;
+  canvas.style.setProperty("--fv-canvas", TOKENS.themes[theme].canvas);
   const next = theme === "dark" ? "light" : "dark";
   themeButton.innerHTML = theme === "dark" ? MOON : SUN;
   themeButton.title = `Switch to the ${next} theme`;
@@ -195,18 +212,21 @@ function applyTransform(): void {
   canvas.style.backgroundSize = `${step}px ${step}px`;
   canvas.style.backgroundPosition = `${view.x}px ${view.y}px`;
   canvas.classList.toggle("fv-grid-off", step < 6);
+  sequence.follow(view, canvas.getBoundingClientRect());
 }
 
-function fit(): void {
+/** `opening` a view that only fits too small to read shows it from its top at its own size. */
+function fit(opening = false): void {
   if (!rendered) return;
   const { width, height } = rendered;
   const bounds = canvas.getBoundingClientRect();
   if (bounds.width <= 0 || bounds.height <= 0) return;
-  const scale = Math.min(1, (bounds.width - 2 * FIT_MARGIN) / width, (bounds.height - 2 * FIT_MARGIN) / height);
-  view.scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
-  view.x = (bounds.width - width * view.scale) / 2;
+  const across = Math.min(1, (bounds.width - 2 * FIT_MARGIN) / width);
+  const scale = rendered.runsDown ? across : Math.min(across, (bounds.height - 2 * FIT_MARGIN) / height);
+  fitted = !(opening && rendered.runsDown && scale < READABLE_SCALE);
+  view.scale = fitted ? Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale)) : 1;
+  view.x = fitted ? (bounds.width - width * view.scale) / 2 : FIT_MARGIN;
   view.y = Math.max(FIT_MARGIN, (bounds.height - height * view.scale) / 2);
-  fitted = true;
   applyTransform();
 }
 
@@ -235,6 +255,21 @@ function paint(): void {
   stage.innerHTML = rendered.paint({ theme: drawingTheme() });
   addEdgeHitAreas();
   hovered = undefined;
+  sequence.painted();
+  sequence.follow(view, canvas.getBoundingClientRect());
+}
+
+/** The same view after the reader chose what to see of it. */
+async function redraw(place: SequencePlace): Promise<void> {
+  if (!lastRender) return;
+  const top = () => (typeof place === "object" ? stage.querySelector(place.keep)?.getBoundingClientRect().top : undefined);
+  const before = top();
+  await draw(lastRender);
+  if (place === "start") return fit(true);
+  const after = top();
+  if (fitted || before === undefined || after === undefined) return;
+  view.y += before - after;
+  applyTransform();
 }
 
 async function render(message: Extract<ForkViewHostMessage, { type: "render" }>): Promise<void> {
@@ -277,13 +312,11 @@ function clearDrawing(text: string): void {
 
 async function lay(input: ViewInput, orientation: Orientation | undefined, measure: TextMeasurer): Promise<Drawing> {
   if (input.product.projection.kind === "sequence-view") {
-    const model = buildSequence(input);
-    const view = sequenceOptions;
-    const { width, height } = drawSequence(model, { measure, theme: drawingTheme(), view });
-    return { width, height, paint: (options) => drawSequence(model, { measure, view, ...options }).svg };
+    const { width, height } = sequence.show(input, { measure, theme: drawingTheme() });
+    return { width, height, runsDown: true, paint: ({ page, ...options }) => sequence.draw({ measure, repeatNames: page, ...options }).svg };
   }
   const { scene, layout } = await renderView(input, { registry, measure, theme: drawingTheme(), orientation });
-  return { width: layout.width, height: layout.height, orientation: scene.orientation, paint: (options) => paintScene(scene, layout, { registry, measure, ...options }) };
+  return { width: layout.width, height: layout.height, orientation: scene.orientation, runsDown: false, paint: ({ page: _, ...options }) => paintScene(scene, layout, { registry, measure, ...options }) };
 }
 
 /** Lays out and paints one view input. A different view, or another direction, starts fitted;
@@ -308,6 +341,7 @@ async function draw(next: NonNullable<typeof lastRender>, refit = false): Promis
       return;
     }
     const measure = await loadMeasurer();
+    if (ticket !== generation) return;
     const drawing = await lay(input, next.orientation, measure);
     if (ticket !== generation) return;
     grid = undefined;
@@ -320,7 +354,7 @@ async function draw(next: NonNullable<typeof lastRender>, refit = false): Promis
     enableViewButtons(true);
     showStatus("", false);
     showOrientation();
-    if (newView || refit || fitted) fit();
+    if (newView || refit || fitted) fit(newView);
     else applyTransform();
   } catch (error) {
     if (ticket !== generation) return;
@@ -351,7 +385,7 @@ async function viewSvg(transparent: boolean): Promise<string | undefined> {
     return gridToSvg(grid, { measure: await loadMeasurer(), theme: drawingTheme(), fontFaceCss: await embeddedFontCss(), transparent }, gridTable.selection());
   }
   const drawing = rendered;
-  return drawing?.paint({ theme: drawingTheme(), fontFaceCss: await embeddedFontCss(), transparent });
+  return drawing?.paint({ theme: drawingTheme(), fontFaceCss: await embeddedFontCss(), transparent, page: true });
 }
 
 async function exportSvg(): Promise<void> {
@@ -420,14 +454,16 @@ function outline(target: Element, svg: SVGSVGElement, end = false): void {
   rect.setAttribute("width", String(box.width + 2 * pad));
   rect.setAttribute("height", String(box.height + 2 * pad));
   rect.setAttribute("rx", end ? "4" : "7");
-  // The box is in the element's own coordinates, and a Sequence View draws in moved groups.
+  // The box is in the element's own coordinates, and a Sequence View draws in moved groups, of
+  // which that of the heads moves again as the reader scrolls.
+  const over = target.closest<SVGGraphicsElement>(".vr-heads") ?? svg;
   const from = (target as SVGGraphicsElement).getScreenCTM();
-  const to = svg.getScreenCTM();
+  const to = over.getScreenCTM();
   if (from && to) {
     const { a, b, c, d, e, f } = to.inverse().multiply(from);
     rect.setAttribute("transform", `matrix(${a} ${b} ${c} ${d} ${e} ${f})`);
   }
-  svg.appendChild(rect);
+  over.appendChild(rect);
 }
 
 /** The port or box an edge end names (`data-source` / `data-target`). */
@@ -502,6 +538,7 @@ function endPress(event: PointerEvent, click: boolean): void {
   if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
   if (wasDrag || !click) return;
   const target = (event.target as Element).closest<SVGElement>("[data-node], [data-declared]");
+  if (sequence.click(event.target as Element)) return;
   const { node, declared } = target?.dataset ?? {};
   if (node !== undefined) vscode.postMessage({ type: "navigate", node: Number(node) });
   else if (declared !== undefined) vscode.postMessage({ type: "navigateSource", source: Number(declared) });
@@ -549,7 +586,7 @@ const picker = createViewPicker({
   loadState: () => (vscode.getState() as { picker?: PickerState } | undefined)?.picker,
   saveState: (state) => vscode.setState({ ...(vscode.getState() as object | undefined), picker: state }),
 });
-document.getElementById("fv-fit")?.addEventListener("click", fit);
+document.getElementById("fv-fit")?.addEventListener("click", () => fit());
 document.getElementById("fv-actual")?.addEventListener("click", () => {
   const bounds = canvas.getBoundingClientRect();
   zoomAt(bounds.width / 2, bounds.height / 2, 1);
@@ -564,11 +601,6 @@ document.getElementById("fv-export")?.addEventListener("click", () => void expor
 document.getElementById("fv-png")?.addEventListener("click", () => vscode.postMessage({ type: "choosePng" }));
 csvButton.addEventListener("click", () => {
   if (grid) vscode.postMessage({ type: "exportFile", content: gridToCsv(grid, gridTable.selection()), name: exportName(), format: "csv" });
-});
-eventNamesButton.addEventListener("click", () => {
-  sequenceOptions = { ...sequenceOptions, names: sequenceOptions.names === "all" ? "telling" : "all" };
-  vscode.setState({ ...(vscode.getState() as object | undefined), sequence: sequenceOptions });
-  if (lastRender) void draw(lastRender);
 });
 orientationButton.addEventListener("click", () => {
   const current = rendered?.orientation;
