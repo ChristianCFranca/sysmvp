@@ -96,6 +96,22 @@ impl<D> SemanticModel<D> {
         Ok(family)
     }
 
+    /// The two ends of a binding when one is typed by data types and the other by classes, which
+    /// KerML 7.4.6.1 makes disjoint: the data-type end first.
+    pub(crate) fn data_type_bound_to_class(
+        &self,
+        source: DeclarationId,
+        target: DeclarationId,
+    ) -> Result<Option<(DeclarationId, DeclarationId)>, ResolutionError> {
+        Ok(
+            match (self.type_family(source)?, self.type_family(target)?) {
+                (Some(TypeFamily::DataTypes), Some(TypeFamily::Classes)) => Some((source, target)),
+                (Some(TypeFamily::Classes), Some(TypeFamily::DataTypes)) => Some((target, source)),
+                _ => None,
+            },
+        )
+    }
+
     fn collect_binding_type_families(
         &self,
         id: DeclarationId,
@@ -107,10 +123,8 @@ impl<D> SemanticModel<D> {
         else {
             return Ok(());
         };
-        let (data, class) = match (self.type_family(source)?, self.type_family(target)?) {
-            (Some(TypeFamily::DataTypes), Some(TypeFamily::Classes)) => (source, target),
-            (Some(TypeFamily::Classes), Some(TypeFamily::DataTypes)) => (target, source),
-            _ => return Ok(()),
+        let Some((data, class)) = self.data_type_bound_to_class(source, target)? else {
+            return Ok(());
         };
         let mut diagnostic = self.declaration_message_diagnostic(
             id,

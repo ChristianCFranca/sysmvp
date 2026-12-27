@@ -123,6 +123,12 @@ package Structural {
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 63 8) (end 63 39))
+        (related-information
+          (related
+            (uri "memory://snapshot/structural_feature_conformance.md")
+            (range (start 59 8) (end 59 38))
+          )
+        )
       )
       (diagnostic
         (severity error)
@@ -186,6 +192,12 @@ package Structural {
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 63 8) (end 63 39))
+        (related-information
+          (related
+            (uri "memory://snapshot/structural_feature_conformance.md")
+            (range (start 59 8) (end 59 38))
+          )
+        )
       )
       (diagnostic
         (severity error)

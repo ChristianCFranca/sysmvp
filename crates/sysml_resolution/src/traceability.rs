@@ -227,11 +227,6 @@ pub enum SatisfactionObstacle {
     NotSingleValued {
         feature: Box<str>,
     },
-    /// An enumerated value without a value of its own stands for itself. The evaluator has no such
-    /// value yet, so it cannot compare one.
-    EnumeratedValue {
-        value: Box<str>,
-    },
     /// Several inherited features or values apply and none redefines the others.
     Ambiguous {
         feature: Box<str>,
@@ -262,12 +257,6 @@ impl std::fmt::Display for SatisfactionObstacle {
             Self::MissingValue { feature } => write!(formatter, "'{feature}' has no value"),
             Self::NotSingleValued { feature } => {
                 write!(formatter, "'{feature}' may have no value or more than one")
-            }
-            Self::EnumeratedValue { value } => {
-                write!(
-                    formatter,
-                    "comparing the enumerated value '{value}' is not supported"
-                )
             }
             Self::Ambiguous { feature } => {
                 write!(formatter, "'{feature}' inherits more than one value")

@@ -5538,6 +5538,18 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
     }
 
     fn write_annotating_member(&mut self, member: &super::AnnotatingMember) -> io::Result<()> {
+        let visibility = member.membership().visibility;
+        if visibility.is_none() {
+            return self.write_annotating_element(member);
+        }
+        self.writer.write_str("(prefixed-annotation (visibility ")?;
+        self.writer.write_str(visibility_name(visibility))?;
+        self.writer.write_str(") ")?;
+        self.write_annotating_element(member)?;
+        self.writer.write_char(')')
+    }
+
+    fn write_annotating_element(&mut self, member: &super::AnnotatingMember) -> io::Result<()> {
         match member {
             super::AnnotatingMember::Doc(doc) => {
                 self.writer.write_str("(doc (name ")?;
@@ -5885,10 +5897,6 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.write_connector_part(&connect.connector)?;
         self.writer.write_char(' ')?;
         self.write_ref_body(&connect.body)?;
-        self.writer.write_str(" ")?;
-        self.write_optional_subsetting("subsets", connect.subsets.as_ref())?;
-        self.writer.write_char(' ')?;
-        self.write_optional_subsetting("redefines", connect.redefines.as_ref())?;
         self.writer.write_char(')')
     }
 

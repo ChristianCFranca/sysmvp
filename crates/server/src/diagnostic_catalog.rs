@@ -570,8 +570,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "redefinition_direction_mismatch",
         severity: "error",
-        meaning: "A redefining feature has a different explicit direction from its redefined feature.",
-        typical_fix: "Align the declared feature direction with the redefined feature.",
+        meaning: "A feature has another direction than the feature it redefines. The parameters of a specialized action, calculation or other behavior redefine the inherited ones by position, whatever their names (SysML 7.17.2), so leaving out an `in` parameter shifts the ones after it.",
+        typical_fix: "Declare the same direction. For parameters, declare the ones that come before it too, in the order of the general definition.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
@@ -927,8 +927,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "port_type_mismatch",
         severity: "warning",
-        meaning: "Connected ports have incompatible port definitions or types.",
-        typical_fix: "Use compatible port types or an interface that connects them.",
+        meaning: "Two connected ports are typed by unrelated definitions, or an interface end takes a port of a type unrelated to the one its definition declares. At an interface end it is an error when both types declare a feature of the same name, because the end inherits the two and cannot tell them apart (KerML validateNamespaceDistinguishibility); otherwise the model is valid and this is modeling guidance.",
+        typical_fix: "Use a port of the declared type or of a specialization of it, or an interface definition made for these ports.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
@@ -969,8 +969,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "binding_connector_incompatible",
         severity: "warning",
-        meaning: "Binding connector ends have incompatible value or type semantics.",
-        typical_fix: "Bind features with compatible declared types.",
+        meaning: "A binding says that its two features are the same thing, and their types are unrelated. SysML allows it, because two definitions are not disjoint by default, but nothing in the model is both.",
+        typical_fix: "Bind features whose types are related. To join two different things, use a connection, an interface or a flow.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
@@ -1564,8 +1564,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "analysis_constraint_failed",
         severity: "warning",
-        meaning: "An analysis constraint evaluated to false.",
-        typical_fix: "Adjust the model or constraint expression so the analysis passes.",
+        meaning: "The model's own values contradict a constraint it requires or asserts: a required or asserted constraint is false, or the constraint of an `assert not` is true (SysML 7.20.3).",
+        typical_fix: "Compare the values in the message. Change the value or the limit that is wrong.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {

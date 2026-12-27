@@ -1,13 +1,15 @@
 //! Phase 5: constant folding over the authored expression shapes.
 
 use sysml_v2_parser::{
-    ast::{BinaryOperator, Expression, SequenceExpressionList, UnaryOperator},
+    ast::{
+        BinaryOperator, Expression, QualifiedReferenceId, SequenceExpressionList, UnaryOperator,
+    },
     ParsedDocument,
 };
 
 use super::repetition::Repetition;
-use super::units::UnitShape;
-use crate::model::{EvaluatedValue, QuantityUnit, QuantityUnitBinding};
+use super::units::{UnitPowers, UnitShape};
+use crate::model::{DeclarationId, EvaluatedValue, QuantityUnit, QuantityUnitBinding};
 
 /// Authored occurrence keys join the classifier to canonical resolved reference facts.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -22,12 +24,20 @@ pub(crate) enum NumericalFunction {
     Sum,
     Max,
     Min,
+    SquareRoot,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum CallTarget {
     AuthoredEnd(usize),
     Numerical(NumericalFunction),
+    /// A calculation the model itself defines, called at the authored occurrence that ends at
+    /// `end`. Its value depends on the arguments bound there, so only an evaluator with places
+    /// can apply it.
+    Calculation {
+        calculation: DeclarationId,
+        end: usize,
+    },
     Unresolved,
     Unsupported,
 }
@@ -87,7 +97,7 @@ pub(crate) enum EvalNode {
     /// A sequence can be consumed by `sum`, while scalar evaluation remains nonconstant.
     Sequence(Vec<EvalNode>),
     /// An ordinary function call; phase 5 binds its occurrence to a settled callee.
-    Call(CallTarget, Vec<EvalNode>),
+    Call(CallTarget, Vec<CallArgument>),
     /// A unary prefix `UnaryOp` (`-x` negation or `not x` logical negation, see
     /// `UnaryOperator::Minus`/`UnaryOperator::Not`) wrapping a single classified operand, built by
     /// both `classify_constraint_node` and `classify_calc_node` using the exact same recursive
@@ -95,6 +105,37 @@ pub(crate) enum EvalNode {
     /// `Plus`/`BitNot`/`Other` unary operators are deliberately out of scope (unsupported), mirroring
     /// `is_arithmetic_operator`'s narrow-slice precedent: only `-`/`not` are folded (`fold_unary`).
     Unary(UnaryOperator, Box<EvalNode>),
+}
+
+/// One argument of a call: `Twice(2)` by position, `Twice(x = 2)` by the parameter's name.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct CallArgument {
+    pub(crate) parameter: Option<Box<str>>,
+    pub(crate) value: EvalNode,
+}
+
+/// What an expression reads outside itself while it is folded.
+///
+/// Either answer may be `None`: not settled yet, which says nothing about the eventual outcome.
+pub(crate) trait Surroundings {
+    fn operand(&mut self, operand: EvalOperand) -> Option<OperandValue>;
+
+    /// The result of a calculation of the model. An evaluator without a place to bind the
+    /// arguments in has no answer of its own.
+    fn call(
+        &mut self,
+        _calculation: DeclarationId,
+        _end: usize,
+        _arguments: &[CallArgument],
+    ) -> Option<EvaluatedValue> {
+        Some(EvaluatedValue::NonConstant)
+    }
+}
+
+impl<F: FnMut(EvalOperand) -> Option<OperandValue>> Surroundings for F {
+    fn operand(&mut self, operand: EvalOperand) -> Option<OperandValue> {
+        self(operand)
+    }
 }
 
 /// What an operand names: a value, and how many times over it names it.
@@ -114,20 +155,9 @@ impl From<EvaluatedValue> for OperandValue {
 }
 
 impl OperandValue {
-    fn is_constant(&self) -> bool {
-        matches!(
-            self.value,
-            EvaluatedValue::Boolean(_)
-                | EvaluatedValue::Integer(_)
-                | EvaluatedValue::Real(_)
-                | EvaluatedValue::String(_)
-                | EvaluatedValue::Quantity(..)
-        )
-    }
-
     /// The value where exactly one is read.
     fn single(self) -> EvaluatedValue {
-        if self.repetition == Repetition::ONCE || !self.is_constant() {
+        if self.repetition == Repetition::ONCE || !self.value.is_constant() {
             self.value
         } else {
             EvaluatedValue::NonConstant
@@ -138,11 +168,13 @@ impl OperandValue {
     fn total(self) -> Option<EvaluatedValue> {
         match self.repetition {
             Repetition::Times(0) => None,
-            Repetition::Times(count) if count != 1 && self.is_constant() => Some(fold_arithmetic(
-                BinaryOperator::Mul,
-                self.value,
-                EvaluatedValue::Integer(count),
-            )),
+            Repetition::Times(count) if count != 1 && self.value.is_constant() => {
+                Some(fold_arithmetic(
+                    BinaryOperator::Mul,
+                    self.value,
+                    EvaluatedValue::Integer(count),
+                ))
+            }
             _ => Some(self.single()),
         }
     }
@@ -152,7 +184,12 @@ impl EvalNode {
     pub(crate) fn visit_mut(&mut self, visit: &mut impl FnMut(&mut Self)) {
         visit(self);
         match self {
-            Self::Call(_, children) | Self::Invocation(children) | Self::Sequence(children) => {
+            Self::Call(_, arguments) => {
+                for argument in arguments {
+                    argument.value.visit_mut(visit);
+                }
+            }
+            Self::Invocation(children) | Self::Sequence(children) => {
                 for child in children {
                     child.visit_mut(visit);
                 }
@@ -223,6 +260,13 @@ pub(crate) fn fold_literal_comparison(
             _ => None,
         },
         (EvaluatedValue::String(left), EvaluatedValue::String(right)) => match op {
+            BinaryOperator::Eq | BinaryOperator::StrictEq => Some(left == right),
+            BinaryOperator::Ne | BinaryOperator::StrictNe => Some(left != right),
+            _ => None,
+        },
+        // The enumerated values of an enumeration are distinct (SysML 7.8.1, 8.3.8.2), so two of
+        // them are equal exactly when they are the same one. They have no order.
+        (EvaluatedValue::Enumerated(left), EvaluatedValue::Enumerated(right)) => match op {
             BinaryOperator::Eq | BinaryOperator::StrictEq => Some(left == right),
             BinaryOperator::Ne | BinaryOperator::StrictNe => Some(left != right),
             _ => None,
@@ -341,16 +385,19 @@ pub(crate) fn fold_arithmetic(
             };
             quantity_result(fold_arithmetic(op, *left, right), left_unit)
         }
-        (EvaluatedValue::Quantity(magnitude, unit), EvaluatedValue::Integer(exponent))
-            if matches!(op, BinaryOperator::Pow | BinaryOperator::Exp) =>
-        {
-            let Some(unit) = unit.raised(exponent).filter(|_| exponent != 0) else {
+        (
+            EvaluatedValue::Quantity(magnitude, unit),
+            exponent @ (EvaluatedValue::Integer(_) | EvaluatedValue::Real(_)),
+        ) if matches!(op, BinaryOperator::Pow | BinaryOperator::Exp) => {
+            let power = match exponent {
+                EvaluatedValue::Integer(exponent) => exponent as f64,
+                EvaluatedValue::Real(exponent) => exponent,
+                _ => return EvaluatedValue::NonConstant,
+            };
+            let Some(unit) = unit.raised(power).filter(|_| power != 0.0) else {
                 return EvaluatedValue::UnsupportedUnitOperation;
             };
-            quantity_result(
-                fold_arithmetic(op, *magnitude, EvaluatedValue::Integer(exponent)),
-                unit,
-            )
+            quantity_result(fold_arithmetic(op, *magnitude, exponent), unit)
         }
         (
             EvaluatedValue::Quantity(magnitude, unit),
@@ -367,7 +414,7 @@ pub(crate) fn fold_arithmetic(
         ) => {
             let unit = match op {
                 BinaryOperator::Mul => Some(unit),
-                BinaryOperator::Div => unit.raised(-1),
+                BinaryOperator::Div => unit.raised(-1.0),
                 _ => None,
             };
             let Some(unit) = unit else {
@@ -447,7 +494,15 @@ pub(crate) fn fold_arithmetic(
                         EvaluatedValue::Real(left % right)
                     }
                 }
-                BinaryOperator::Pow | BinaryOperator::Exp => EvaluatedValue::Real(left.powf(right)),
+                // A root of a negative number is no `Real`.
+                BinaryOperator::Pow | BinaryOperator::Exp => {
+                    let power = left.powf(right);
+                    if power.is_nan() {
+                        EvaluatedValue::NonConstant
+                    } else {
+                        EvaluatedValue::Real(power)
+                    }
+                }
                 _ => EvaluatedValue::NonConstant,
             }
         }
@@ -568,6 +623,7 @@ pub(crate) fn literal_expression_value(
                         shape: unit_shape(parsed, &operands.value)?,
                     },
                     scale: None,
+                    powers: UnitPowers::default(),
                 },
             ))
         }
@@ -601,7 +657,15 @@ pub(crate) fn quantity_unit_text(
             .slice(&element.expression.span)
             .map(str::to_owned);
     };
-    let reference = parsed.qualified_reference(*target)?;
+    decoded_reference(parsed, *target)
+}
+
+/// A reference as its decoded segments: `SI::'m/s'` is `SI::m/s`.
+pub(crate) fn decoded_reference(
+    parsed: &ParsedDocument,
+    target: QualifiedReferenceId,
+) -> Option<String> {
+    let reference = parsed.qualified_reference(target)?;
     let mut text = String::new();
     for index in 0..reference.segments.len() {
         if index > 0 {
@@ -632,6 +696,7 @@ fn unit_shape(parsed: &ParsedDocument, operands: &SequenceExpressionList) -> Opt
                 UnitShape::Unit {
                     offset: span.offset,
                     len: span.len,
+                    name: decoded_reference(parsed, *target)?,
                 }
             }
             Expression::BinaryOp { op, left, right } => {
@@ -687,25 +752,27 @@ pub(crate) fn fold_eval_node(
     node: &EvalNode,
     resolve_operand: &mut impl FnMut(EvalOperand) -> OperandValue,
 ) -> EvaluatedValue {
-    fold_eval_node_pending(node, &mut |ordinal| Some(resolve_operand(ordinal)))
-        .expect("resolve_operand never returns None")
+    fold_eval_node_pending(node, &mut |operand: EvalOperand| {
+        Some(resolve_operand(operand))
+    })
+    .expect("resolve_operand never returns None")
 }
 
-/// Same fold as `fold_eval_node`, but `resolve_operand` may report an operand as not-yet-settled
+/// Same fold as `fold_eval_node`, but the surroundings may report an operand as not-yet-settled
 /// (`None`) -- used by `compute_evaluation`'s bounded constant-propagation fixed point (slice 3):
 /// a `None` anywhere in the tree means the whole expression cannot be folded *this pass*, without
 /// asserting anything about its eventual outcome (unlike a settled `EvaluatedValue`, which is
 /// final once produced).
 pub(crate) fn fold_eval_node_pending(
     node: &EvalNode,
-    resolve_operand: &mut impl FnMut(EvalOperand) -> Option<OperandValue>,
+    surroundings: &mut impl Surroundings,
 ) -> Option<EvaluatedValue> {
     match node {
         EvalNode::Literal(value) => Some(value.clone()),
-        EvalNode::Operand(ordinal) => resolve_operand(*ordinal).map(OperandValue::single),
+        EvalNode::Operand(operand) => surroundings.operand(*operand).map(OperandValue::single),
         EvalNode::Comparison(op, left, right) => {
-            let left = fold_eval_node_pending(left, resolve_operand)?;
-            let right = fold_eval_node_pending(right, resolve_operand)?;
+            let left = fold_eval_node_pending(left, surroundings)?;
+            let right = fold_eval_node_pending(right, surroundings)?;
             Some(match (left, right) {
                 (EvaluatedValue::NonConverged, _) | (_, EvaluatedValue::NonConverged) => {
                     EvaluatedValue::NonConverged
@@ -720,19 +787,22 @@ pub(crate) fn fold_eval_node_pending(
             })
         }
         EvalNode::Arithmetic(op, left, right) => {
-            let left = fold_eval_node_pending(left, resolve_operand)?;
-            let right = fold_eval_node_pending(right, resolve_operand)?;
+            let left = fold_eval_node_pending(left, surroundings)?;
+            let right = fold_eval_node_pending(right, surroundings)?;
             Some(fold_arithmetic(op.clone(), left, right))
         }
         EvalNode::Logical(op, left, right) => {
-            let left = fold_eval_node_pending(left, resolve_operand)?;
-            let right = fold_eval_node_pending(right, resolve_operand)?;
+            let left = fold_eval_node_pending(left, surroundings)?;
+            let right = fold_eval_node_pending(right, surroundings)?;
             Some(fold_logical(op.clone(), left, right))
         }
         EvalNode::Invocation(_) | EvalNode::Sequence(_) => Some(EvaluatedValue::NonConstant),
         EvalNode::Call(target, arguments) => {
             let function = match target {
                 CallTarget::Numerical(function) => *function,
+                CallTarget::Calculation { calculation, end } => {
+                    return surroundings.call(*calculation, *end, arguments)
+                }
                 CallTarget::Unresolved => return Some(EvaluatedValue::UnresolvedOperand),
                 CallTarget::Unsupported | CallTarget::AuthoredEnd(_) => {
                     return Some(EvaluatedValue::NonConstant)
@@ -741,37 +811,37 @@ pub(crate) fn fold_eval_node_pending(
             fn collect(
                 argument: &EvalNode,
                 flatten: bool,
-                resolver: &mut impl FnMut(EvalOperand) -> Option<OperandValue>,
+                surroundings: &mut impl Surroundings,
                 values: &mut Vec<EvaluatedValue>,
             ) -> Option<()> {
                 if let EvalNode::Sequence(elements) = argument {
                     if flatten {
                         for element in elements {
-                            collect(element, true, resolver, values)?;
+                            collect(element, true, surroundings, values)?;
                         }
                         return Some(());
                     }
                 }
                 if let (EvalNode::Operand(operand), true) = (argument, flatten) {
-                    values.extend(resolver(*operand)?.total());
+                    values.extend(surroundings.operand(*operand)?.total());
                     return Some(());
                 }
-                values.push(fold_eval_node_pending(argument, resolver)?);
+                values.push(fold_eval_node_pending(argument, surroundings)?);
                 Some(())
             }
             let mut values = Vec::new();
             for argument in arguments {
                 collect(
-                    argument,
+                    &argument.value,
                     matches!(function, NumericalFunction::Sum),
-                    resolve_operand,
+                    surroundings,
                     &mut values,
                 )?;
             }
             Some(fold_numerical(function, values))
         }
         EvalNode::Unary(op, operand) => {
-            let operand = fold_eval_node_pending(operand, resolve_operand)?;
+            let operand = fold_eval_node_pending(operand, surroundings)?;
             Some(fold_unary(op, operand))
         }
     }
@@ -803,16 +873,25 @@ fn fold_numerical(function: NumericalFunction, values: Vec<EvaluatedValue>) -> E
     if values.iter().any(|value| !numeric(value)) {
         return EvaluatedValue::TypeMismatch;
     }
-    if !matches!(function, NumericalFunction::Sum) && values.len() != 2 {
+    let arity = match function {
+        NumericalFunction::Sum => None,
+        NumericalFunction::Max | NumericalFunction::Min => Some(2),
+        NumericalFunction::SquareRoot => Some(1),
+    };
+    if arity.is_some_and(|arity| values.len() != arity) {
         return EvaluatedValue::TypeMismatch;
     }
     let mut values = values.into_iter();
     let Some(mut result) = values.next() else {
         return EvaluatedValue::NonConstant;
     };
+    if matches!(function, NumericalFunction::SquareRoot) {
+        return fold_arithmetic(BinaryOperator::Exp, result, EvaluatedValue::Real(0.5));
+    }
     for value in values {
         result = match function {
             NumericalFunction::Sum => fold_arithmetic(BinaryOperator::Add, result, value),
+            NumericalFunction::SquareRoot => return EvaluatedValue::TypeMismatch,
             NumericalFunction::Max | NumericalFunction::Min => {
                 if let Some(outcome) = absorbing_outcome(&result, &value) {
                     outcome

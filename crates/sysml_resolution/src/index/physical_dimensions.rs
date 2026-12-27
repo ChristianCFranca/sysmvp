@@ -80,8 +80,8 @@ pub(crate) enum BareNumber {
 #[derive(Debug, Default)]
 pub(crate) struct PhysicalDimensions {
     measurement_types: BTreeMap<DeclarationId, Dimension>,
-    /// The dimension of each workspace expression that measures by a unit, when its operands
-    /// decide it.
+    /// The dimension of each workspace expression whose value is a quantity, written with a unit
+    /// or read from features that are quantities, when its operands decide it.
     measured_values: BTreeMap<DeclarationId, Dimension>,
     pub(crate) mismatches: BTreeMap<DocumentIdx, Vec<DimensionMismatch>>,
 }
@@ -252,11 +252,9 @@ pub(crate) fn settle<D>(model: &SemanticModel<D>) -> PhysicalDimensions {
         let mut mismatches = Vec::new();
         let result = expression_dimensions(model, &dimensions, declaration, row, &mut mismatches);
         if let Some(result) = result.filter(|result| result.measured) {
-            if !model.expressions.units(declaration).is_empty() {
-                dimensions
-                    .measured_values
-                    .insert(declaration, result.dimension);
-            }
+            dimensions
+                .measured_values
+                .insert(declaration, result.dimension);
         }
         if !mismatches.is_empty() {
             dimensions

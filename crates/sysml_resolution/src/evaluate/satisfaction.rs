@@ -1,10 +1,13 @@
-//! Whether each authored `satisfy` is true for the element it names.
+//! What an expression is worth for the element it is read on, and what follows from that: the value
+//! of a feature, whether an asserted constraint holds, and whether each authored `satisfy` is true
+//! for the element it names.
 //!
 //! A satisfy usage asserts that the requirement is true when its subject is the `by` element
 //! (SysML 7.21.4). Authored and contextual evaluation answer what an expression is worth where it
 //! is written; this phase answers it for that one subject. It follows feature paths through
 //! *places*: a declaration seen from its owning place, so `drone.mass` read with `drone` bound to
-//! `heavy` finds the redefinition of `mass` that `heavy` owns.
+//! `heavy` finds the redefinition of `mass` that `heavy` owns. A call is a place too: the
+//! calculation, with its parameters bound to the arguments written there.
 //!
 //! Nothing is guessed. Anything the model leaves open (no value, several values, an expression
 //! outside the evaluated slice) ends as an obstacle the reader can act on, never as a verdict.
@@ -15,15 +18,18 @@ use std::rc::Rc;
 use sysml_contract::{MembershipRole, RequirementConstraintKind};
 
 use super::classify::{classify_authored, ExpressionEvalShape};
-use super::fold::{fold_eval_node_pending, EvalNode, EvalOperand, OperandValue};
+use super::fold::{
+    fold_eval_node_pending, CallArgument, EvalNode, EvalOperand, OperandValue, Surroundings,
+};
 use super::repetition::{Repetition, Repetitions};
 use super::UnitBindings;
 use crate::index::types::ScopeBits;
-use crate::lower::facts::PendingEvaluationFact;
+use crate::lower::facts::{ParameterDirection, PendingEvaluationFact};
 use crate::lower::storage::ParsedSources;
 use crate::model::resolver::SemanticModel;
 use crate::model::{
-    AuthoredReferenceId, DeclarationId, DeclarationKind, EvaluatedValue, ReferenceKind,
+    AuthoredReferenceId, DeclarationId, DeclarationKind, EvaluatedValue, QuantityUnit,
+    ReferenceKind,
 };
 use crate::resolve::results::{ResolutionStatus, SolverStatus};
 use crate::traceability::{
@@ -40,11 +46,37 @@ pub(crate) type SatisfactionIndex = BTreeMap<DeclarationId, RequirementSatisfact
 /// requirements is followed. Authored models stay far below it; a cycle always reaches it.
 const MAX_DEPTH: usize = 64;
 
+/// A constraint usage that takes its expression from the constraint definition it is typed by, and
+/// that the values of `context` contradict.
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct ContradictedAssertion {
+    pub(crate) assertion: DeclarationId,
+    /// The type that owns the assertion, or the one that inherits it where its values break it.
+    pub(crate) context: DeclarationId,
+    pub(crate) check: ConstraintCheck,
+}
+
+/// A value an expression has where it is written, once every feature path is followed.
+pub(crate) type PlacedValues = BTreeMap<DeclarationId, (EvaluationState, Option<QuantityUnit>)>;
+
+/// The value a feature has in one of its contexts, by context and authored element.
+pub(crate) type ContextualValues =
+    BTreeMap<(DeclarationId, DeclarationId), (EvaluationState, Option<QuantityUnit>)>;
+
+/// Everything this phase settles.
+#[derive(Default)]
+pub(crate) struct Settlement {
+    pub(crate) satisfaction: SatisfactionIndex,
+    pub(crate) contradicted_assertions: Vec<ContradictedAssertion>,
+    pub(crate) values: PlacedValues,
+    pub(crate) contextual_values: ContextualValues,
+}
+
 pub(crate) fn settle<D>(
     model: &SemanticModel<D>,
     sources: &ParsedSources,
     units: &UnitBindings,
-) -> SatisfactionIndex {
+) -> Settlement {
     let satisfies = model
         .storage
         .declarations
@@ -59,9 +91,6 @@ pub(crate) fn settle<D>(
         })
         .filter_map(|(index, _)| DeclarationId::from_index(index).ok())
         .collect::<Vec<_>>();
-    if satisfies.is_empty() {
-        return SatisfactionIndex::new();
-    }
     let ran = model.metadata.has_evaluation
         && model.resolution.solver_status == SolverStatus::Converged
         && !model
@@ -69,10 +98,13 @@ pub(crate) fn settle<D>(
             .iter()
             .any(|fact| matches!(fact.state, EvaluationState::NotRun));
     if !ran {
-        return satisfies
-            .into_iter()
-            .map(|satisfy| (satisfy, RequirementSatisfaction::without(Verdict::NotRun)))
-            .collect();
+        return Settlement {
+            satisfaction: satisfies
+                .into_iter()
+                .map(|satisfy| (satisfy, RequirementSatisfaction::without(Verdict::NotRun)))
+                .collect(),
+            ..Settlement::default()
+        };
     }
     let mut evaluator = Evaluator {
         model,
@@ -91,12 +123,19 @@ pub(crate) fn settle<D>(
         effective: BTreeMap::new(),
         programs: BTreeMap::new(),
         settled: BTreeMap::new(),
+        calls: Vec::new(),
+        interned_calls: BTreeMap::new(),
         depth: 0,
     };
-    satisfies
-        .into_iter()
-        .map(|satisfy| (satisfy, evaluator.satisfaction(satisfy)))
-        .collect()
+    Settlement {
+        satisfaction: satisfies
+            .into_iter()
+            .map(|satisfy| (satisfy, evaluator.satisfaction(satisfy)))
+            .collect(),
+        contradicted_assertions: evaluator.contradicted_assertions(),
+        values: evaluator.placed_values(),
+        contextual_values: evaluator.contextual_values(),
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -112,6 +151,27 @@ struct Place {
     context: Option<PlaceId>,
     /// The element bound to the subject of this requirement by a satisfy usage.
     subject: Option<PlaceId>,
+    /// The call that binds the parameters of this calculation.
+    call: Option<CallId>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+struct CallId(u32);
+
+/// One authored call, seen from the place it is evaluated at.
+struct Call {
+    calculation: DeclarationId,
+    /// The call whose calculation this one is written in.
+    within: Option<CallId>,
+    arguments: BTreeMap<DeclarationId, Argument>,
+}
+
+/// What a parameter is bound to by a call.
+enum Argument {
+    /// A feature named by the argument, so that the calculation can read its features too.
+    Feature(PlaceId),
+    /// The value of any other argument, settled under the parameter itself.
+    Value,
 }
 
 /// The one member a feature stands for within a type, once redefinitions are applied.
@@ -136,7 +196,8 @@ enum Naming {
     Values,
 }
 
-/// An expression and the place its names are read from.
+/// An expression and the place its names are read from. An enumerated value and an argument have a
+/// value without an expression of their own, and stand here for themselves.
 type Site = (DeclarationId, PlaceId);
 
 /// Where an authored path leads.
@@ -179,6 +240,9 @@ struct Evaluator<'a, D> {
     effective: BTreeMap<(DeclarationId, DeclarationId), EffectiveMember>,
     programs: BTreeMap<DeclarationId, Rc<Program>>,
     settled: BTreeMap<Site, Settled>,
+    calls: Vec<Call>,
+    /// Each call by the expression it is written in and where its callee ends there.
+    interned_calls: BTreeMap<(Site, usize), CallId>,
     depth: usize,
 }
 
@@ -198,6 +262,180 @@ fn is_requirement_kind(kind: DeclarationKind) -> bool {
             | DeclarationKind::ConcernUsage
             | DeclarationKind::Satisfy
     )
+}
+
+/// One expression while it is folded at its place: what it reads, and what kept it from settling.
+struct Reading<'e, 'a, D> {
+    evaluator: &'e mut Evaluator<'a, D>,
+    program: &'e Program,
+    site: Site,
+    /// The expressions waiting for this one.
+    stack: &'e [Site],
+    /// The expression that has to settle before this one can.
+    needed: Option<Site>,
+    obstacles: BTreeSet<Obstacle>,
+}
+
+impl<D> Reading<'_, '_, D> {
+    fn blocked(&mut self, obstacle: Obstacle) -> EvaluatedValue {
+        let value = match obstacle {
+            Obstacle::Unresolved { .. } => EvaluatedValue::UnresolvedOperand,
+            Obstacle::Cyclic => EvaluatedValue::NonConverged,
+            _ => EvaluatedValue::NonConstant,
+        };
+        self.obstacles.insert(obstacle);
+        value
+    }
+
+    fn unsupported(&mut self) -> EvaluatedValue {
+        let expression = self.evaluator.text(self.site.0);
+        self.blocked(Obstacle::Unsupported { expression })
+    }
+
+    fn read(&mut self, site: Site) -> Option<EvaluatedValue> {
+        if let Some(settled) = self.evaluator.settled.get(&site) {
+            self.obstacles.extend(settled.obstacles.iter().cloned());
+            return Some(settled.value.clone());
+        }
+        if self.stack.contains(&site) {
+            return Some(self.blocked(Obstacle::Cyclic));
+        }
+        self.needed = Some(site);
+        None
+    }
+
+    fn reference(&self, operand: EvalOperand) -> Result<AuthoredReferenceId, Obstacle> {
+        self.program
+            .operands
+            .iter()
+            .find(|(own, _)| *own == operand)
+            .and_then(|(_, reference)| *reference)
+            .ok_or_else(|| Obstacle::Unresolved {
+                name: self.evaluator.text(self.site.0),
+            })
+    }
+
+    /// Binds the arguments of one call to the parameters of its calculation. `Err` carries the
+    /// outcome of a call that cannot be applied, which is `None` while an argument is pending.
+    fn bind(
+        &mut self,
+        calculation: DeclarationId,
+        end: usize,
+        arguments: &[CallArgument],
+    ) -> Result<CallId, Option<EvaluatedValue>> {
+        let key = (self.site, end);
+        if let Some(call) = self.evaluator.interned_calls.get(&key) {
+            return Ok(*call);
+        }
+        let within = self.evaluator.enclosing_call(self.site.1);
+        if self.evaluator.is_applied_in(within, calculation) {
+            return Err(Some(self.blocked(Obstacle::Cyclic)));
+        }
+        let parameters = self.evaluator.input_parameters(calculation);
+        let mut bound = BTreeMap::new();
+        let mut values = Vec::new();
+        for (position, argument) in arguments.iter().enumerate() {
+            let parameter = match &argument.parameter {
+                None => parameters.get(position).copied(),
+                Some(name) => {
+                    let name = name.rsplit("::").next().unwrap_or_default();
+                    parameters
+                        .iter()
+                        .copied()
+                        .find(|parameter| *self.evaluator.label(*parameter) == *name)
+                }
+            };
+            let Some(parameter) = parameter.filter(|parameter| !bound.contains_key(parameter))
+            else {
+                return Err(Some(self.unsupported()));
+            };
+            if let EvalNode::Operand(operand) = &argument.value {
+                let feature = self
+                    .reference(*operand)
+                    .and_then(|reference| self.evaluator.follow_path(self.site.1, reference));
+                match feature {
+                    Ok(feature) => bound.insert(parameter, Argument::Feature(feature)),
+                    Err(obstacle) => return Err(Some(self.blocked(obstacle))),
+                };
+                continue;
+            }
+            let value = fold_eval_node_pending(&argument.value, self).ok_or(None)?;
+            if !value.is_constant() {
+                return Err(Some(value));
+            }
+            bound.insert(parameter, Argument::Value);
+            values.push((parameter, value));
+        }
+        let evaluator = &mut *self.evaluator;
+        let call = CallId(evaluator.calls.len() as u32);
+        evaluator.calls.push(Call {
+            calculation,
+            within,
+            arguments: bound,
+        });
+        evaluator.interned_calls.insert(key, call);
+        let place = match evaluator.call_place(self.site.1, calculation, call) {
+            Ok(place) => place,
+            Err(obstacle) => return Err(Some(self.blocked(obstacle))),
+        };
+        for (parameter, value) in values {
+            self.evaluator.settled.insert(
+                (parameter, place),
+                Settled {
+                    value,
+                    obstacles: BTreeSet::new(),
+                },
+            );
+        }
+        Ok(call)
+    }
+}
+
+impl<D> Surroundings for Reading<'_, '_, D> {
+    fn operand(&mut self, operand: EvalOperand) -> Option<OperandValue> {
+        let target = self
+            .reference(operand)
+            .and_then(|reference| self.evaluator.operand_site(self.site.1, reference));
+        let target = match target {
+            Ok(target) => target,
+            Err(obstacle) => return Some(self.blocked(obstacle).into()),
+        };
+        let value = self.read(target.site)?;
+        // Only the reason when the expression needs one value: a `sum` that takes them all
+        // settles, which clears the obstacles.
+        self.obstacles.extend(
+            target
+                .repeated
+                .map(|feature| Obstacle::NotSingleValued { feature }),
+        );
+        Some(OperandValue {
+            value,
+            repetition: target.repetition,
+        })
+    }
+
+    /// KerML 8.3.4.8.8 `InvocationExpression`: the result of the function, with each argument the
+    /// value of the parameter it redefines.
+    fn call(
+        &mut self,
+        calculation: DeclarationId,
+        end: usize,
+        arguments: &[CallArgument],
+    ) -> Option<EvaluatedValue> {
+        let call = match self.bind(calculation, end, arguments) {
+            Ok(call) => call,
+            Err(outcome) => return outcome,
+        };
+        let result = self
+            .evaluator
+            .call_place(self.site.1, calculation, call)
+            .and_then(|place| self.evaluator.site(place));
+        match result {
+            Ok(Some(site)) => self.read(site),
+            Ok(None) => Some(self.unsupported()),
+            Err(obstacle) => Some(self.blocked(obstacle)),
+        }
+    }
 }
 
 /// Constraints that turned out not to decide the verdict they were evaluated for.
@@ -258,6 +496,191 @@ impl<'a, D> Evaluator<'a, D> {
             },
             Err(obstacle) => undetermined(obstacle),
         }
+    }
+
+    // --------------------------------------------------------------------------------------------
+    // Values and assertions
+    // --------------------------------------------------------------------------------------------
+
+    fn is_workspace(&self, declaration: DeclarationId) -> bool {
+        self.model
+            .storage
+            .declaration(declaration)
+            .and_then(|declaration| self.model.storage.document(declaration.document))
+            .is_some_and(|document| document.role == SourceRole::Workspace)
+    }
+
+    /// The value of every workspace expression that names other features, read where it is written.
+    /// Authored evaluation takes the value `Design::total` has in `Design`; here
+    /// `designA.total` is what the values of `designA` make of it.
+    fn placed_values(&mut self) -> PlacedValues {
+        let expressions = self.pending.keys().copied().collect::<Vec<_>>();
+        let mut values = PlacedValues::new();
+        for expression in expressions {
+            if !self.is_workspace(expression)
+                || !matches!(
+                    self.program(expression).shape,
+                    ExpressionEvalShape::HasOperand(_)
+                )
+            {
+                continue;
+            }
+            // The declaration this is the value or the result of. Only a constraint without a
+            // result expression of its own is the source of its expression itself.
+            let owner = self
+                .model
+                .storage
+                .declaration(expression)
+                .and_then(|declaration| declaration.owner)
+                .filter(|owner| self.model.value_expression(*owner) == Some(expression));
+            self.depth = 0;
+            let Some(place) = owner.and_then(|owner| self.static_place(owner)) else {
+                continue;
+            };
+            let Ok(Some(site)) = self.site(place) else {
+                continue;
+            };
+            if let Some(value) = self.published_value(site) {
+                values.insert(expression, value);
+            }
+        }
+        values
+    }
+
+    /// The value each workspace feature has in the elements that inherit it: `stationDesign.cost`
+    /// follows the parts of `stationDesign`, through the variant chosen for each.
+    fn contextual_values(&mut self) -> ContextualValues {
+        let model = self.model;
+        let mut values = ContextualValues::new();
+        for (key, contextual) in &model.resolved_expressions.contextual {
+            if !self.is_workspace(contextual.authored) {
+                continue;
+            }
+            self.depth = 0;
+            let Some(context) = self.static_place(key.0) else {
+                continue;
+            };
+            let Ok(Some(feature)) = self.member(context, contextual.effective) else {
+                continue;
+            };
+            let Ok(Some(site)) = self.site(feature) else {
+                continue;
+            };
+            if let Some(value) = self.published_value(site) {
+                values.insert(*key, value);
+            }
+        }
+        values
+    }
+
+    /// The value of an expression as the publication states it, or `None` when nothing decides it.
+    fn published_value(&mut self, site: Site) -> Option<(EvaluationState, Option<QuantityUnit>)> {
+        let value = self.evaluate(site).value;
+        let state = crate::model::evaluation::evaluation_state(&value, &self.program(site.0).shape);
+        state.value()?;
+        let unit = match value {
+            EvaluatedValue::Quantity(_, unit) => Some(unit),
+            _ => None,
+        };
+        Some((state, unit))
+    }
+
+    /// Every `assert constraint : AtMost { in value = v; }` its values contradict, where it is
+    /// written and in each type that inherits it. Asserting a constraint claims it is true, or
+    /// false with `not` (SysML 7.20.3).
+    fn contradicted_assertions(&mut self) -> Vec<ContradictedAssertion> {
+        let workspace = self
+            .model
+            .storage
+            .declarations
+            .iter()
+            .enumerate()
+            .filter_map(|(index, _)| DeclarationId::from_index(index).ok())
+            .filter(|id| self.is_workspace(*id))
+            .collect::<Vec<_>>();
+        let assertions = workspace
+            .iter()
+            .copied()
+            .filter(|id| self.takes_its_expression_from_a_definition(*id))
+            .collect::<Vec<_>>();
+        let mut contradicted = Vec::new();
+        for assertion in assertions {
+            let record = self.model.storage.declaration(assertion);
+            let Some(owner) = record.and_then(|record| record.owner) else {
+                continue;
+            };
+            let denied = self
+                .model
+                .storage
+                .declaration_facts(assertion)
+                .is_some_and(|facts| facts.negated == Some(true));
+            let contradiction = if denied {
+                ConstraintOutcome::True
+            } else {
+                ConstraintOutcome::False
+            };
+            let inheriting = workspace.iter().copied().filter(|context| {
+                *context != owner
+                    && self.model.types.specialization().reaches(
+                        *context,
+                        owner,
+                        ScopeBits::AnySpecialization,
+                    )
+            });
+            let contexts = std::iter::once(owner).chain(inheriting).collect::<Vec<_>>();
+            let mut found = Vec::<ContradictedAssertion>::new();
+            for context in contexts {
+                if !matches!(
+                    self.effective_member(context, assertion),
+                    EffectiveMember::One(member) if member == assertion
+                ) {
+                    continue;
+                }
+                self.depth = 0;
+                let within = self.static_place(context);
+                let place = self.intern(assertion, within, None, None);
+                let check = self.constraint(place, RequirementConstraintKind::Requirement);
+                if check.outcome == contradiction {
+                    found.push(ContradictedAssertion {
+                        assertion,
+                        context,
+                        check,
+                    });
+                }
+            }
+            // What is already wrong in a type is reported there, not again wherever it is used.
+            let contexts = found.iter().map(|found| found.context).collect::<Vec<_>>();
+            found.retain(|found| {
+                !contexts.iter().any(|general| {
+                    *general != found.context
+                        && self.model.types.specialization().reaches(
+                            found.context,
+                            *general,
+                            ScopeBits::AnySpecialization,
+                        )
+                })
+            });
+            contradicted.extend(found);
+        }
+        contradicted
+    }
+
+    /// An asserted constraint with an expression of its own, or with one it redefines, is settled
+    /// by authored and contextual evaluation; one that names another constraint usage is that
+    /// usage's.
+    fn takes_its_expression_from_a_definition(&self, id: DeclarationId) -> bool {
+        let model = self.model;
+        model
+            .storage
+            .declaration(id)
+            .is_some_and(|record| record.kind == DeclarationKind::AssertConstraintUsage)
+            && model.value_expression(id).is_none()
+            && self.reference_of(id, ReferenceKind::References).is_none()
+            && !model
+                .types
+                .specialization()
+                .ancestors_in_scope(id, ScopeBits::Redefinition)
+                .any(|general| model.value_expression(general).is_some())
     }
 
     // --------------------------------------------------------------------------------------------
@@ -482,8 +905,13 @@ impl<'a, D> Evaluator<'a, D> {
             let value = self
                 .operand_site(site.1, reference)
                 .ok()
-                .map(|operand| (self.evaluate(operand.site), operand.repetition))
-                .and_then(|(settled, repetition)| {
+                .map(|operand| (operand.site, operand.repetition))
+                .and_then(|(operand, repetition)| {
+                    let settled = self.evaluate(operand);
+                    // `p.mode` is worth reporting as `normal`; `Mode::normal` already says so.
+                    if let EvaluatedValue::Enumerated(value) = settled.value {
+                        return (operand.0 != value).then(|| self.label(value));
+                    }
                     let state = crate::model::evaluation::evaluation_state(
                         &settled.value,
                         &ExpressionEvalShape::Literal(settled.value.clone()),
@@ -518,61 +946,25 @@ impl<'a, D> Evaluator<'a, D> {
                 continue;
             }
             let program = self.program(site.0);
-            let operands = program
-                .operands
-                .iter()
-                .map(|(operand, reference)| {
-                    let target = match reference {
-                        Some(reference) => self.operand_site(site.1, *reference),
-                        None => Err(Obstacle::Unresolved {
-                            name: self.text(site.0),
-                        }),
-                    };
-                    (*operand, target)
-                })
-                .collect::<BTreeMap<_, _>>();
-            let mut needed = None;
-            let mut obstacles = BTreeSet::new();
+            let mut reading = Reading {
+                evaluator: self,
+                program: &program,
+                site,
+                stack: &stack,
+                needed: None,
+                obstacles: BTreeSet::new(),
+            };
             let value = match &program.shape {
                 ExpressionEvalShape::Literal(value)
                 | ExpressionEvalShape::ConstantFolded(value) => Some(value.clone()),
                 ExpressionEvalShape::Unsupported => Some(EvaluatedValue::NonConstant),
-                ExpressionEvalShape::HasOperand(tree) => {
-                    fold_eval_node_pending(tree, &mut |operand| match operands.get(&operand) {
-                        None => Some(EvaluatedValue::UnresolvedOperand.into()),
-                        Some(Err(obstacle)) => {
-                            obstacles.insert(obstacle.clone());
-                            Some(OperandValue::from(match obstacle {
-                                Obstacle::Unresolved { .. } => EvaluatedValue::UnresolvedOperand,
-                                Obstacle::Cyclic => EvaluatedValue::NonConverged,
-                                _ => EvaluatedValue::NonConstant,
-                            }))
-                        }
-                        Some(Ok(target)) => {
-                            if let Some(settled) = self.settled.get(&target.site) {
-                                obstacles.extend(settled.obstacles.iter().cloned());
-                                // Only the reason when the expression needs one value: a `sum`
-                                // that takes them all settles, which clears the obstacles.
-                                obstacles.extend(target.repeated.as_ref().map(|feature| {
-                                    Obstacle::NotSingleValued {
-                                        feature: feature.clone(),
-                                    }
-                                }));
-                                return Some(OperandValue {
-                                    value: settled.value.clone(),
-                                    repetition: target.repetition,
-                                });
-                            }
-                            if stack.contains(&target.site) {
-                                obstacles.insert(Obstacle::Cyclic);
-                                return Some(EvaluatedValue::NonConverged.into());
-                            }
-                            needed = Some(target.site);
-                            None
-                        }
-                    })
-                }
+                ExpressionEvalShape::HasOperand(tree) => fold_eval_node_pending(tree, &mut reading),
             };
+            let Reading {
+                needed,
+                mut obstacles,
+                ..
+            } = reading;
             let Some(value) = value else {
                 match needed {
                     Some(needed) => stack.push(needed),
@@ -587,6 +979,7 @@ impl<'a, D> Evaluator<'a, D> {
                 | EvaluatedValue::Integer(_)
                 | EvaluatedValue::Real(_)
                 | EvaluatedValue::String(_)
+                | EvaluatedValue::Enumerated(_)
                 | EvaluatedValue::Quantity(..) => {
                     obstacles.clear();
                     None
@@ -695,13 +1088,86 @@ impl<'a, D> Evaluator<'a, D> {
                 repetition: walked.repetition,
                 repeated: walked.repeated,
             }),
-            None if self.is_enumerated_value(place) => Err(Obstacle::EnumeratedValue {
-                value: self.spelling(reference),
-            }),
+            None if self.is_enumerated_value(place) => {
+                let value = self.place(place).declaration;
+                let site = (value, place);
+                self.settled.entry(site).or_insert_with(|| Settled {
+                    value: EvaluatedValue::Enumerated(value),
+                    obstacles: BTreeSet::new(),
+                });
+                Ok(OperandSite {
+                    site,
+                    repetition: walked.repetition,
+                    repeated: walked.repeated,
+                })
+            }
             None => Err(Obstacle::MissingValue {
                 feature: self.spelling(reference),
             }),
         }
+    }
+
+    // --------------------------------------------------------------------------------------------
+    // Calls
+    // --------------------------------------------------------------------------------------------
+
+    /// The input parameters of a calculation in the order an argument list binds them (KerML
+    /// 8.3.4.8.8 through `Type::input`): its own, which redefine the first inherited ones, and
+    /// then the inherited ones that are left.
+    fn input_parameters(&self, calculation: DeclarationId) -> Vec<DeclarationId> {
+        self.model
+            .feature_members(calculation)
+            .into_iter()
+            .filter(|member| {
+                matches!(
+                    crate::model::element_kind::effective_direction(
+                        self.model.effective_membership_role(*member),
+                        self.model
+                            .storage
+                            .declaration_facts(*member)
+                            .and_then(|facts| facts.direction),
+                    ),
+                    Some(ParameterDirection::In | ParameterDirection::InOut)
+                )
+            })
+            .collect()
+    }
+
+    fn is_argument_value(&self, place: PlaceId, parameter: DeclarationId) -> bool {
+        self.place(place).call.is_some_and(|call| {
+            matches!(
+                self.calls[call.0 as usize].arguments.get(&parameter),
+                Some(Argument::Value)
+            )
+        })
+    }
+
+    /// The call an expression read at `place` is part of.
+    fn enclosing_call(&self, place: PlaceId) -> Option<CallId> {
+        std::iter::successors(Some(place), |place| self.place(*place).owner)
+            .find_map(|place| self.place(place).call)
+    }
+
+    /// The calculation as this call applies it, where the calculation is found from `from`.
+    fn call_place(
+        &mut self,
+        from: PlaceId,
+        calculation: DeclarationId,
+        call: CallId,
+    ) -> Result<PlaceId, Obstacle> {
+        let found = self.locate(from, calculation)?;
+        let place = self.place(found);
+        Ok(self.intern_place(Place {
+            call: Some(call),
+            ..place
+        }))
+    }
+
+    /// Whether `calculation` is already being applied in `call`. A calculation that calls itself
+    /// ends only through a conditional, and an expression with one is not evaluated.
+    fn is_applied_in(&self, call: Option<CallId>, calculation: DeclarationId) -> bool {
+        std::iter::successors(call, |call| self.calls[call.0 as usize].within)
+            .any(|call| self.calls[call.0 as usize].calculation == calculation)
     }
 
     fn is_enumerated_value(&self, place: PlaceId) -> bool {
@@ -715,11 +1181,15 @@ impl<'a, D> Evaluator<'a, D> {
     /// The expression that gives a place its value, and where that expression's names are read.
     ///
     /// A redefinition without a value keeps the value it redefines; subsetting does not. A
-    /// constraint or calculation keeps the result expression of whatever it specializes.
+    /// constraint or calculation keeps the result expression of whatever it specializes, or the
+    /// value of its return parameter (`return : Real = 2 * x;`).
     fn site(&mut self, place: PlaceId) -> Result<Option<Site>, Obstacle> {
         let Place {
             declaration, owner, ..
         } = self.place(place);
+        if let Some(call) = owner.filter(|call| self.is_argument_value(*call, declaration)) {
+            return Ok(Some((declaration, call)));
+        }
         let computes = self
             .model
             .storage
@@ -732,6 +1202,8 @@ impl<'a, D> Evaluator<'a, D> {
                         | DeclarationKind::AssumeConstraintUsage
                         | DeclarationKind::RequireConstraintUsage
                         | DeclarationKind::CalcUsage
+                        | DeclarationKind::CalcDefinition
+                        | DeclarationKind::KermlFunction
                 )
             });
         let valued = |general: DeclarationId| {
@@ -768,6 +1240,23 @@ impl<'a, D> Evaluator<'a, D> {
                 .collect()
         };
         match found.as_slice() {
+            [] if computes => {
+                let result = self
+                    .model
+                    .feature_members(declaration)
+                    .into_iter()
+                    .find(|member| {
+                        self.model.effective_membership_role(*member)
+                            == Some(MembershipRole::ReturnParameter)
+                    });
+                match result {
+                    Some(result) if !self.is_standard_library(result) => {
+                        let result = self.intern(result, Some(place), None, None);
+                        self.site(result)
+                    }
+                    _ => Ok(None),
+                }
+            }
             [] => Ok(None),
             [valued] => {
                 let expression = self.model.value_expression(*valued);
@@ -918,6 +1407,12 @@ impl<'a, D> Evaluator<'a, D> {
             }
             EffectiveMember::One(member) => member,
         };
+        if let Some(call) = self.place(place).call {
+            match self.calls[call.0 as usize].arguments.get(&member) {
+                Some(Argument::Feature(argument)) => return Ok(Some(*argument)),
+                Some(Argument::Value) | None => {}
+            }
+        }
         if self.model.effective_membership_role(member) == Some(MembershipRole::Subject) {
             if let Some(subject) = self.subject(place)? {
                 return Ok(Some(subject));
@@ -1155,12 +1650,16 @@ impl<'a, D> Evaluator<'a, D> {
         context: Option<PlaceId>,
         subject: Option<PlaceId>,
     ) -> PlaceId {
-        let place = Place {
+        self.intern_place(Place {
             declaration,
             owner,
             context,
             subject,
-        };
+            call: None,
+        })
+    }
+
+    fn intern_place(&mut self, place: Place) -> PlaceId {
         *self.interned.entry(place).or_insert_with(|| {
             self.places.push(place);
             PlaceId(self.places.len() as u32 - 1)

@@ -1107,13 +1107,34 @@ pub(crate) fn recover_body_element<'a>(
     input: Input<'a>,
     starters: &[&[u8]],
 ) -> IResult<Input<'a>, ()> {
-    if let Some(next) = local_recovery_line_boundary(input, starters) {
-        if next.location_offset() != input.location_offset() {
-            return Ok((next, ()));
+    let next = match local_recovery_line_boundary(input, starters) {
+        Some(next) if next.location_offset() != input.location_offset() => next,
+        _ => {
+            let (rest, _) = skip_statement_or_block(input)?;
+            skip_to_next_body_element_or_end(rest, starters)?.0
         }
+    };
+    let (skipped, _) = ws_and_notes(input)?;
+    if starts_with_keyword(skipped.fragment(), b"if") {
+        return skip_else_branches(next);
     }
-    let (input, _) = skip_statement_or_block(input)?;
-    skip_to_next_body_element_or_end(input, starters)
+    Ok((next, ()))
+}
+
+/// The `else` branches of a conditional that recovery skipped. They have no meaning without it, so
+/// reporting them too would give one fault two errors.
+fn skip_else_branches(mut input: Input<'_>) -> IResult<Input<'_>, ()> {
+    loop {
+        let (next, _) = ws_and_notes(input)?;
+        if !starts_with_keyword(next.fragment(), b"else") {
+            return Ok((input, ()));
+        }
+        let (rest, _) = skip_statement_or_block(next)?;
+        if rest.location_offset() == next.location_offset() {
+            return Ok((input, ()));
+        }
+        input = rest;
+    }
 }
 
 /// Whether an authored name token is an UNRESTRICTED_NAME (`'...'`) with a `\` that does not

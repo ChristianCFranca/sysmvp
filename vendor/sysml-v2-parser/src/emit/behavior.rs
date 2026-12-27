@@ -1238,23 +1238,17 @@ pub(crate) fn emit_allocation_usage(
     usage: &crate::ast::AllocationUsage,
 ) -> Result<(), EmitError> {
     emit_visibility(w, usage.membership.visibility);
-    // Bare `allocate src to dst` (package-level `allocate_usage`) must not be rewritten as
-    // `allocation allocate …` — that spelling is malformed (validation `12b`).
+    // Bare `allocate src to dst` / `allocate (src, dst)` (package-level `allocate_usage`) must not
+    // be rewritten as `allocation allocate …` — that spelling is malformed (validation `12b`).
     let shorthand = usage.name.is_none()
         && usage.short_name.is_none()
         && usage.typing.is_none()
         && usage.subsets.is_none()
         && usage.redefines.is_none()
         && usage.references.is_empty()
-        && (usage.source.is_some() || usage.target.is_some());
+        && (usage.source.is_some() || usage.target.is_some() || !usage.nary_ends.is_empty());
     if shorthand {
-        w.push_str("allocate ");
-        let (Some(source), Some(target)) = (&usage.source, &usage.target) else {
-            return w.unsupported(path, "allocate shorthand without ends");
-        };
-        super::view::emit_kerml_connector_end(w, path, &source.value)?;
-        w.push_str(" to ");
-        super::view::emit_kerml_connector_end(w, path, &target.value)?;
+        emit_allocate_connector_part(w, path, usage)?;
         return emit_definition_body(w, path, &usage.body);
     }
     w.push_str("allocation ");
@@ -1273,14 +1267,22 @@ pub(crate) fn emit_allocation_usage(
         crate::ast::SubsettingKind::References,
         &usage.references,
     )?;
-    if let (Some(source), Some(target)) = (&usage.source, &usage.target) {
-        w.push_str(" allocate ");
-        super::view::emit_kerml_connector_end(w, path, &source.value)?;
-        w.push_str(" to ");
-        super::view::emit_kerml_connector_end(w, path, &target.value)?;
+    if usage.source.is_some() || usage.target.is_some() || !usage.nary_ends.is_empty() {
+        w.push_char(' ');
+        emit_allocate_connector_part(w, path, usage)?;
     }
+    emit_definition_body(w, path, &usage.body)
+}
+
+/// `'allocate' ConnectorPart`: `allocate a to b`, or `allocate (a, b)` for a parenthesized list.
+fn emit_allocate_connector_part(
+    w: &mut EmitWriter<'_>,
+    path: &str,
+    usage: &crate::ast::AllocationUsage,
+) -> Result<(), EmitError> {
+    w.push_str("allocate ");
     if !usage.nary_ends.is_empty() {
-        w.push_str(" allocate (");
+        w.push_char('(');
         for (index, end) in usage.nary_ends.iter().enumerate() {
             if index > 0 {
                 w.push_str(", ");
@@ -1288,8 +1290,14 @@ pub(crate) fn emit_allocation_usage(
             super::view::emit_kerml_connector_end(w, path, &end.value)?;
         }
         w.push_char(')');
+        return Ok(());
     }
-    emit_definition_body(w, path, &usage.body)
+    let (Some(source), Some(target)) = (&usage.source, &usage.target) else {
+        return w.unsupported(path, "allocate clause without both ends");
+    };
+    super::view::emit_kerml_connector_end(w, path, &source.value)?;
+    w.push_str(" to ");
+    super::view::emit_kerml_connector_end(w, path, &target.value)
 }
 
 pub(crate) fn emit_transition_effect(

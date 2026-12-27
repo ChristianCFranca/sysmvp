@@ -1,5 +1,6 @@
 //! `Import`, `AliasMember`, `DefinitionMember` and the usage members, which every definition and
-//! usage body owns.
+//! usage body owns. An `AnnotatingElement` is a `DefinitionMember` too: each body reads the bare
+//! ones itself, and the ones behind a visibility (`private doc /* ... */`) come from here.
 //!
 //! `DefinitionBodyItem` (SysML 8.2.2.6.1), `InterfaceBodyItem` (8.2.2.14.1), `NonBehaviorBodyItem`
 //! (8.2.2.17.1, reached by action, state, calculation and case bodies) and `MetadataBody`
@@ -64,6 +65,15 @@ pub(crate) fn namespace_member<'a, T>(
 ) -> IResult<Input<'a>, Node<T>> {
     let start = input;
     let (at, _) = ws_and_notes(input)?;
+    if let Ok((rest, annotating)) = crate::parser::body::visible_annotating_member(at) {
+        let member = Node::new(
+            annotating.span,
+            PackageBodyElement::Annotating(annotating.value),
+        );
+        let member =
+            NamespaceMember::from_package_member(Box::new(member)).ok_or_else(|| refusal(at))?;
+        return Ok((rest, node_from_to(start, rest, variant(member))));
+    }
     match leading_keyword(at) {
         Some(keyword) if !owned.contains(&keyword) => {}
         _ => return Err(refusal(input)),

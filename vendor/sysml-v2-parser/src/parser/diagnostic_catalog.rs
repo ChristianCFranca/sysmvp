@@ -38,6 +38,9 @@ pub const REDUNDANT_SEMICOLON_AFTER_BODY: &str = "redundant_semicolon_after_body
 /// `import A as B;`: SysML imports have no renaming clause. An alias membership
 /// (`alias B for A;`, SysML 7.5.2) is the construct that names an element differently.
 pub const IMPORT_ALIAS_CLAUSE: &str = "import_alias_clause";
+/// `if ready then action store;`: the target of a conditional succession is a name, never a
+/// declaration (SysML 7.17.5).
+pub const CONDITIONAL_SUCCESSION_DECLARES_TARGET: &str = "conditional_succession_declares_target";
 pub const MISSING_REP_LANGUAGE: &str = "missing_rep_language";
 pub const INVALID_REP_LANGUAGE: &str = "invalid_rep_language";
 pub const NESTING_TOO_DEEP: &str = "nesting_too_deep";
@@ -72,6 +75,7 @@ pub const DOCUMENTED_CODES: &[&str] = &[
     MISSING_BODY_OR_SEMICOLON,
     REDUNDANT_SEMICOLON_AFTER_BODY,
     IMPORT_ALIAS_CLAUSE,
+    CONDITIONAL_SUCCESSION_DECLARES_TARGET,
     MISSING_REP_LANGUAGE,
     INVALID_REP_LANGUAGE,
     NESTING_TOO_DEEP,

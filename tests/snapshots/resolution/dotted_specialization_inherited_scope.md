@@ -55,6 +55,12 @@ package P {
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 15 16) (end 15 61))
+        (related-information
+          (related
+            (uri "memory://snapshot/dotted_specialization_inherited_scope.md")
+            (range (start 2 32) (end 2 43))
+          )
+        )
       )
       (diagnostic
         (severity error)
@@ -88,6 +94,12 @@ package P {
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 15 16) (end 15 61))
+        (related-information
+          (related
+            (uri "memory://snapshot/dotted_specialization_inherited_scope.md")
+            (range (start 2 32) (end 2 43))
+          )
+        )
       )
       (diagnostic
         (severity error)

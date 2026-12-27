@@ -1545,6 +1545,8 @@ pub(crate) struct QuantityUnit {
     /// What the unit is worth over base units, when its definition says. A compound unit
     /// (`[km/h]`) and a computed one (`kg*m/s^2`) have a scale and no single declaration.
     pub(crate) scale: Option<std::sync::Arc<crate::evaluate::units::UnitScale>>,
+    /// The units it is written with, once they are bound to declarations.
+    pub(crate) powers: crate::evaluate::units::UnitPowers,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -1588,41 +1590,35 @@ impl QuantityUnit {
 
     /// `self * other^power` for `power` 1 or -1, spelled as SysML would write it.
     pub(crate) fn combined(&self, other: &Self, power: i64) -> Option<Self> {
-        let scale = self
-            .scale
-            .as_ref()?
-            .product(other.scale.as_ref()?.as_ref(), power)?;
-        let text = if power < 0 {
-            format!("{}/{}", self.text, unit_factor_text(&other.text))
-        } else {
-            format!("{}*{}", self.text, other.text)
-        };
-        Some(Self::computed(text, scale))
+        Some(Self::computed(
+            self.powers.product(&other.powers, power)?,
+            self.scale
+                .as_ref()?
+                .product(other.scale.as_ref()?.as_ref(), power)?,
+        ))
     }
 
-    pub(crate) fn raised(&self, power: i64) -> Option<Self> {
-        let scale = self.scale.as_ref()?.power(power)?;
-        let text = match power {
-            1 => self.text.clone(),
-            _ => format!("{}^{power}", unit_factor_text(&self.text)),
-        };
-        Some(Self::computed(text, scale))
+    /// `self^power`, or `None` when the result is no product of whole powers of units.
+    pub(crate) fn raised(&self, power: f64) -> Option<Self> {
+        Some(Self::computed(
+            self.powers.power(power)?,
+            self.scale.as_ref()?.power(power)?,
+        ))
     }
 
-    fn computed(text: String, scale: crate::evaluate::units::UnitScale) -> Self {
+    fn computed(
+        powers: crate::evaluate::units::UnitPowers,
+        scale: crate::evaluate::units::UnitScale,
+    ) -> Self {
         Self {
-            text,
-            binding: QuantityUnitBinding::Unsupported,
+            text: powers.text(),
+            binding: powers.sole_unit().map_or(
+                QuantityUnitBinding::Unsupported,
+                QuantityUnitBinding::Resolved,
+            ),
             scale: Some(std::sync::Arc::new(scale)),
+            powers,
         }
-    }
-}
-
-fn unit_factor_text(text: &str) -> String {
-    if text.contains(['*', '/', '^']) {
-        format!("({text})")
-    } else {
-        text.to_owned()
     }
 }
 
@@ -1647,6 +1643,9 @@ pub(crate) enum EvaluatedValue {
     String(String),
     /// A numeric magnitude with its measurement unit and display spelling.
     Quantity(Box<EvaluatedValue>, QuantityUnit),
+    /// An enumerated value without a value of its own (`enum def Mode { normal; degraded; }`):
+    /// it stands for itself, so it can be told apart from the others and nothing more.
+    Enumerated(DeclarationId),
     /// A constant quantity operation needs unsupported conversion or dimensional algebra.
     UnsupportedUnitOperation,
     /// Evaluation did not run for this expression. Reserved for a future evaluation-policy gate;
@@ -1689,6 +1688,21 @@ pub(crate) enum EvaluatedValue {
     /// `fold_arithmetic` handles it defensively rather than panicking, mirroring
     /// `fold_literal_comparison`'s own defensive `NonConstant` fallback for a mistyped pairing.
     TypeMismatch,
+}
+
+impl EvaluatedValue {
+    /// Whether this is a value, rather than the reason there is none.
+    pub(crate) fn is_constant(&self) -> bool {
+        matches!(
+            self,
+            Self::Boolean(_)
+                | Self::Integer(_)
+                | Self::Real(_)
+                | Self::String(_)
+                | Self::Enumerated(_)
+                | Self::Quantity(..)
+        )
+    }
 }
 
 pub(crate) mod element_kind;

@@ -639,6 +639,7 @@ impl SemanticModelBuilder {
         owner: DeclarationId,
         kind: DeclarationKind,
         identification: Option<&sysml_v2_parser::ast::Identification>,
+        membership: &Membership,
         span: Span,
     ) -> Result<DeclarationId, ConstructionError> {
         let (name, short_name) = match identification {
@@ -659,7 +660,12 @@ impl SemanticModelBuilder {
                 ..DeclarationFacts::none()
             },
         )?;
-        self.push_membership(element, MembershipKind::Owning, Visibility::Default, span)?;
+        self.push_membership(
+            element,
+            MembershipKind::Owning,
+            self.member_visibility(membership, ParserMembershipKind::OwningMembership)?,
+            span,
+        )?;
         Ok(element)
     }
 
@@ -677,6 +683,7 @@ impl SemanticModelBuilder {
             declaration,
             DeclarationKind::Documentation,
             node.value.identification.as_ref(),
+            &node.value.membership,
             node.span,
         )?;
         self.push_documentation(
@@ -705,6 +712,7 @@ impl SemanticModelBuilder {
             declaration,
             DeclarationKind::Comment,
             node.value.identification.as_ref(),
+            &node.value.membership,
             node.span,
         )?;
         self.push_documentation(
@@ -750,6 +758,7 @@ impl SemanticModelBuilder {
             declaration,
             DeclarationKind::TextualRepresentation,
             node.value.rep_identification.as_ref(),
+            &node.value.membership,
             node.span,
         )?;
         self.push_documentation(

@@ -7,7 +7,8 @@ use sysml_v2_parser::{
 
 use crate::evaluate::fold::CallTarget;
 use crate::evaluate::fold::{
-    eval_node_is_pure_literal, fold_eval_node, literal_expression_value, EvalNode, EvalOperand,
+    decoded_reference, eval_node_is_pure_literal, fold_eval_node, literal_expression_value,
+    CallArgument, EvalNode, EvalOperand,
 };
 use crate::evaluate::UnitBindings;
 use crate::lower::facts::{
@@ -127,13 +128,19 @@ pub(crate) fn classify_constraint_node(
             ))
         }
         Expression::Invocation { callee, args } => {
-            let mut children = Vec::with_capacity(args.len());
+            let mut arguments = Vec::with_capacity(args.len());
             for arg in args {
-                children.push(classify_constraint_node(parsed, &arg.value, ordinal)?);
+                arguments.push(CallArgument {
+                    parameter: match arg.parameter {
+                        Some(parameter) => Some(decoded_reference(parsed, parameter)?.into()),
+                        None => None,
+                    },
+                    value: classify_constraint_node(parsed, &arg.value, ordinal)?,
+                });
             }
             Some(EvalNode::Call(
                 CallTarget::AuthoredEnd(callee.span.offset.checked_add(callee.span.len)?),
-                children,
+                arguments,
             ))
         }
         Expression::Constructor { args, .. } => {
@@ -388,13 +395,19 @@ pub(crate) fn classify_calc_node(
             }
         }
         Expression::Invocation { callee, args } => {
-            let mut children = Vec::with_capacity(args.len());
+            let mut arguments = Vec::with_capacity(args.len());
             for arg in args {
-                children.push(classify_calc_node(parsed, &arg.value, ordinal)?);
+                arguments.push(CallArgument {
+                    parameter: match arg.parameter {
+                        Some(parameter) => Some(decoded_reference(parsed, parameter)?.into()),
+                        None => None,
+                    },
+                    value: classify_calc_node(parsed, &arg.value, ordinal)?,
+                });
             }
             Some(EvalNode::Call(
                 CallTarget::AuthoredEnd(callee.span.offset.checked_add(callee.span.len)?),
-                children,
+                arguments,
             ))
         }
         Expression::Constructor { args, .. } => {

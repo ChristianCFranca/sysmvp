@@ -26,6 +26,9 @@ Use [model-export](CLI-REFERENCE.md#model-export) to read each candidate's resul
 an input attribute has no value binding, the export can name it by its authored path,
 such as `supply.mass`.
 
+The same holds when you read the roll-up through a part: `candidateA.totalMass` is the total of
+`candidateA`, with its own designs, and not the total of the general architecture.
+
 ## Quantities and units
 
 The unit in square brackets is a reference. Spec42 resolves it through imports and scopes like
@@ -48,7 +51,12 @@ any other name, and calculates with the unit it resolves to, not with its text:
 Values in different units of one dimension are converted before they are added or compared, with
 the conversion factors the unit declarations give. `12000 [g] <= 10 [kg]` is false, and
 `1 [kg] + 500 [g]` is `1.5 [kg]`: a sum keeps the unit of its first operand. Products, quotients
-and integer powers combine units, so `2 [kg] * 3 [m/s^2] <= 6 [N]` is true.
+and powers combine units, so `2 [kg] * 3 [m/s^2] <= 6 [N]` is true, and the result is written in the
+simplest product of the units it came from: `10 [W*h] / 2 [W]` is `5 [h]`. The quotient of two
+quantities of one kind, such as `20 [kg] / 1200 [kg]`, is a plain number.
+
+`x ^ 0.5` and the `sqrt` of `QuantityCalculations` give a root its unit when there is one: the root
+of `25 [m^2]` is `5.0 [m]`. The root of `2 [m]` stays unevaluated.
 
 Some conversions have no usable factor and stay unevaluated: temperatures in different scales (no
 offset is applied), logarithmic units such as the decibel, `[bit]` with `[byte]`, and `[tonne]` or
@@ -70,6 +78,27 @@ the values:
   `part spare :> wheels { :>> mass = 6 [kg]; }`.
 
 `wheels.mass + 1 [kg]` is unevaluated too, because it needs one mass and there are four.
+
+## Calls to your own calculations
+
+A call to a `calc def` of the model has the value of its result expression with the arguments in
+place of the parameters:
+
+```sysml
+calc def Payload { in capacity : Integer; in fuel : Integer default 10; return : Integer; capacity - fuel }
+attribute left : Integer = Payload(100);                            // 90
+attribute less : Integer = Payload(fuel = 30, capacity = 100);      // 70
+```
+
+Arguments go by position or by name. A parameter without an argument takes its default, and a
+specialized calculation may add, redefine or inherit parameters. A call stays unevaluated when a
+parameter it needs has neither argument nor value, or when the calculation calls itself.
+
+## Enumerated values
+
+`==` and `!=` compare two enumerated values: with `enum def Mode { enum normal; enum degraded; }`
+and `mode = Mode::normal`, the condition `mode == Mode::degraded` is false. An enumeration gives its
+values no order, so `<` and `>` between them stay unevaluated.
 
 ## Collection callbacks
 

@@ -28,8 +28,10 @@
 use crate::lower::facts::AnnotationForm;
 use crate::lower::facts::AuthoredReference;
 use crate::lower::facts::MultiplicityBound;
+use crate::lower::facts::OwnedEndFeature;
 use crate::lower::facts::ParameterDirection;
 use crate::lower::facts::TransitionFeatureRole;
+use crate::model::query::ends::ConnectorEndSource;
 use crate::model::render as writer;
 use crate::model::resolver::SemanticModel;
 use crate::model::span::document_range;
@@ -72,6 +74,25 @@ pub(crate) const RELATED_INTERFACE_END: &str = "Interface definition end declare
 pub(crate) const RELATED_FLOW_END: &str = "Item at this flow end declared here.";
 /// The note attached to the standard library package a workspace package hides.
 pub(crate) const RELATED_HIDDEN_LIBRARY_PACKAGE: &str = "Standard library package hidden here.";
+
+/// One end of a typed interface usage that names a port.
+struct InterfaceEndPort {
+    definition: DeclarationId,
+    /// The end of the interface definition at this position.
+    end: DeclarationId,
+    /// The usage's own end feature, when the end is written with a name.
+    declared: Option<DeclarationId>,
+    reference: AuthoredReferenceId,
+    port: DeclarationId,
+}
+
+/// The authored types of an interface end and of the port it names, none related to another.
+struct UnrelatedInterfaceEnd {
+    expected: BTreeSet<DeclarationId>,
+    actual: BTreeSet<DeclarationId>,
+    /// A name that a feature of each side has, which the end inherits twice.
+    shared_name: Option<Box<str>>,
+}
 
 /// The SysML v2 standard view definitions (§9.2.20 Table 34).
 ///
@@ -591,16 +612,10 @@ impl<D> SemanticModel<D> {
         // specializations (a succession's ends, `self`, `that`) whose redefinitions this
         // publication does not all derive, so two library features with one name are not
         // evidence of a modeling error.
-        let in_workspace = |member: &DeclarationId| {
-            self.storage
-                .declaration(*member)
-                .and_then(|declaration| self.storage.documents.get(declaration.document.index()))
-                .is_some_and(|document| document.role == source_identity::SourceRole::Workspace)
-        };
         let inherited = members
             .iter()
             .copied()
-            .filter(|member| !owned.contains(member) && in_workspace(member))
+            .filter(|member| !owned.contains(member) && self.is_workspace_declaration(*member))
             // Connector ends are matched by position: the ends of `connect a to b` redefine the
             // same-position end of every type of the connector, so same-named ends of two
             // interface definitions are one end, not two (OMG Xpect InterfaceUsage_Invalid).
@@ -624,6 +639,22 @@ impl<D> SemanticModel<D> {
                 return Ok(());
             }
         }
+        // An interface end that names a port of another type inherits the features of both types.
+        // The port is what is wrong there, and `port_type_mismatch` says so.
+        if declaration
+            .owner
+            .filter(|interface| self.kind_of(*interface) == Some(DeclarationKind::InterfaceUsage))
+            .is_some_and(|interface| {
+                self.interface_end_ports(interface).iter().any(|connected| {
+                    connected.declared == Some(owner)
+                        && self
+                            .unrelated_interface_end_types(connected)
+                            .is_some_and(|types| types.shared_name.is_some())
+                })
+            })
+        {
+            return Ok(());
+        }
         let mut diagnostic = self.declaration_message_diagnostic(
             owner,
             DiagnosticCode::DuplicateNamespaceMember,
@@ -639,6 +670,14 @@ impl<D> SemanticModel<D> {
         ]);
         diagnostics.push(diagnostic);
         Ok(())
+    }
+
+    /// Whether the workspace authors a declaration, rather than a library.
+    fn is_workspace_declaration(&self, id: DeclarationId) -> bool {
+        self.storage
+            .declaration(id)
+            .and_then(|declaration| self.storage.document(declaration.document))
+            .is_some_and(|document| document.role == SourceRole::Workspace)
     }
 
     /// The first pair, in `members` order, of an owned member and an earlier member it cannot be
@@ -1039,7 +1078,7 @@ impl<D> SemanticModel<D> {
             }
         }
 
-        self.collect_reversed_interface_ends(declared, diagnostics)?;
+        self.collect_interface_end_ports(declared, diagnostics)?;
         self.collect_interface_ends(declared, diagnostics)?;
         self.collect_binding_connectors(declared, diagnostics)?;
         self.collect_flow_payloads(declared, diagnostics)?;
@@ -1202,25 +1241,7 @@ impl<D> SemanticModel<D> {
         if payload_is_both {
             return Ok(());
         }
-        // The most specific types are enough to tell the reader what each end holds.
-        let names = |types: &BTreeSet<DeclarationId>| {
-            let mut names = types
-                .iter()
-                .filter(|general| {
-                    !types.iter().any(|specific| {
-                        specific != *general
-                            && self.conformance(
-                                *specific,
-                                **general,
-                                SpecializationScope::AnySpecialization,
-                            ) == Conformance::Conforms
-                    })
-                })
-                .map(|id| format!("'{}'", self.display_name(*id)))
-                .collect::<Vec<_>>();
-            names.sort_unstable();
-            names.join(", ")
-        };
+        let names = |types| self.most_specific_type_names(types, "");
         let mut diagnostic = self.reference_message_diagnostic(
             target_reference,
             DiagnosticCode::FlowItemTypeIncompatible,
@@ -1240,6 +1261,18 @@ impl<D> SemanticModel<D> {
         ]);
         diagnostics.push(diagnostic);
         Ok(())
+    }
+
+    /// The names of the most specific of `types`, quoted and each behind `mark`: enough to tell the
+    /// reader what a feature holds.
+    fn most_specific_type_names(&self, types: &BTreeSet<DeclarationId>, mark: &str) -> String {
+        let mut names = self
+            .most_specific_types(types)
+            .iter()
+            .map(|id| format!("'{mark}{}'", self.display_name(*id)))
+            .collect::<Vec<_>>();
+        names.sort_unstable();
+        names.join(", ")
     }
 
     /// Whether a feature at a flow's end holds the payload, so that its type says what flows.
@@ -1386,18 +1419,25 @@ impl<D> SemanticModel<D> {
         Ok(())
     }
 
-    /// Reports an end of a typed interface usage that references a port whose directed items go
-    /// the other way from the definition's end at the same position (`end in1 : ~P` referencing
-    /// a port typed `P`).
+    /// Reports an end of a typed interface usage whose port does not fit the definition's end at
+    /// the same position.
     ///
-    /// Modeling guidance, not a SysML constraint: the end only reference-subsets the port
-    /// (SysML 8.4.10.2) and port definitions are not disjoint from their conjugates, so the model
-    /// is legal. But SysML 7.12.1 says a transfer goes from the `out` features of one port to the
-    /// matching `in` features of the other, and the flows the definition declares at this end
-    /// then run against the port's own directions. An end that names a port of the connector's
-    /// own context (one segment, a delegation from the boundary inward) is not compared: seen
-    /// from inside, a boundary port's directions are reversed.
-    pub(crate) fn collect_reversed_interface_ends(
+    /// The end redefines the definition's end and reference-subsets the port (SysML 8.4.10.2), so
+    /// it has the types of both, whether it is written with a name (`connect s ::> a.p to ...`) or
+    /// bare (`connect a.p to ...`). Two faults follow, and at most one is reported per end:
+    ///
+    /// - The port definitions are unrelated ([`Self::unrelated_interface_end_types`]). When both
+    ///   declare a feature of one name, the end inherits two memberships it cannot tell apart,
+    ///   which KerML 8.3.2.4.5 `validateNamespaceDistinguishibility` forbids: an error. Otherwise
+    ///   the model is legal, because port definitions are not disjoint by default: a warning.
+    /// - The port's directed items go the other way (`end in1 : ~P` referencing a port typed `P`).
+    ///   Modeling guidance, not a SysML constraint: port definitions are not disjoint from their
+    ///   conjugates. But SysML 7.12.1 says a transfer goes from the `out` features of one port to
+    ///   the matching `in` features of the other, and the flows the definition declares at this
+    ///   end then run against the port's own directions. An end that names a port of the
+    ///   connector's own context (one segment, a delegation from the boundary inward) is not
+    ///   compared: seen from inside, a boundary port's directions are reversed.
+    pub(crate) fn collect_interface_end_ports(
         &self,
         declared: &[DeclarationId],
         diagnostics: &mut Vec<Diagnostic>,
@@ -1406,73 +1446,57 @@ impl<D> SemanticModel<D> {
             if self.kind_of(id) != Some(DeclarationKind::InterfaceUsage) {
                 continue;
             }
-            let [definition] = self.settled_targets(id, &[ReferenceKind::FeatureTyping])[..] else {
-                continue;
-            };
-            // `connect in1 ::> a.p to out1 ::> b.q` owns one end feature per position, each
-            // referencing its port; the end redefines the definition's end at that position.
-            for usage_end in self.child_declarations(id).iter().copied() {
-                let Some(position) = self
+            for connected in self.interface_end_ports(id) {
+                let reference = self
                     .storage
-                    .declaration_facts(usage_end)
-                    .and_then(|facts| facts.positional_end)
-                else {
-                    continue;
-                };
-                let Some((reference_id, reference)) = self
-                    .authored_references(usage_end, &[ReferenceKind::References])
-                    .into_iter()
-                    .next()
-                else {
-                    continue;
-                };
-                let Some(port) = self.settled_target(reference_id) else {
-                    continue;
-                };
-                let segments = self
-                    .storage
-                    .paths
-                    .get(reference.path)
-                    .map_or(0, |(segments, _)| segments.len());
-                if segments < 2 || !matches!(self.declaration_family(port), Some((Family::Port, _)))
+                    .references
+                    .get(connected.reference.index())
+                    .ok_or(ResolutionError::InvalidStorage)?;
+                let (end, port) = (connected.end, connected.port);
+                let (code, severity, message) = if let Some(types) =
+                    self.unrelated_interface_end_types(&connected)
                 {
-                    continue;
-                }
-                let Some(end) = self
-                    .child_declarations(definition)
-                    .iter()
-                    .copied()
-                    .find(|child| {
-                        self.storage
-                            .declaration_facts(*child)
-                            .is_some_and(|facts| facts.positional_end == Some(position))
-                    })
-                else {
+                    let consequence = match &types.shared_name {
+                            Some(name) => format!(
+                                "both declare '{name}', so the end inherits two features it cannot tell apart"
+                            ),
+                            None => "modeling guidance: SysML allows it".to_owned(),
+                        };
+                    (
+                            DiagnosticCode::PortTypeMismatch,
+                            if types.shared_name.is_some() {
+                                DiagnosticSeverity::Error
+                            } else {
+                                DiagnosticSeverity::Warning
+                            },
+                            format!(
+                                "Interface end '{}' takes a port typed {}, but '{}' is typed {}, and neither type specializes the other ({consequence}).",
+                                self.display_name(end),
+                                self.authored_type_names(end, &types.expected),
+                                self.display_name(port),
+                                self.authored_type_names(port, &types.actual),
+                            ),
+                        )
+                } else if let Some(item) = self.reversed_interface_item(reference, end, port) {
+                    (
+                            DiagnosticCode::InterfaceEndDirectionReversed,
+                            DiagnosticSeverity::Warning,
+                            format!(
+                                "Interface end '{}' references '{}', whose '{}' goes the other way: the flows '{}' declares at this end run against the port's direction (modeling guidance: SysML allows it).",
+                                self.display_name(end),
+                                self.display_name(port),
+                                self.storage.symbol(item).unwrap_or("<anonymous>"),
+                                self.display_name(connected.definition)
+                            ),
+                        )
+                } else {
                     continue;
                 };
-                let port_features = self.port_directed_features(port);
-                let reversed = self.port_directed_features(end).into_iter().find_map(
-                    |(name, direction)| match (direction, port_features.get(&name)?) {
-                        (ParameterDirection::In, ParameterDirection::Out)
-                        | (ParameterDirection::Out, ParameterDirection::In) => Some(name),
-                        _ => None,
-                    },
-                );
-                let Some(item) = reversed else {
-                    continue;
-                };
-                let item = self.storage.symbol(item).unwrap_or("<anonymous>");
                 let mut diagnostic = self.reference_message_diagnostic(
                     reference,
-                    DiagnosticCode::InterfaceEndDirectionReversed,
-                    DiagnosticSeverity::Warning,
-                    format!(
-                        "Interface end '{}' references '{}', whose '{}' goes the other way: the flows '{}' declares at this end run against the port's direction (modeling guidance: SysML allows it).",
-                        self.display_name(end),
-                        self.display_name(port),
-                        item,
-                        self.display_name(definition)
-                    ),
+                    code,
+                    severity,
+                    message,
                     Some((end, RELATED_INTERFACE_END)),
                 )?;
                 diagnostic.related = Box::from([
@@ -1485,7 +1509,130 @@ impl<D> SemanticModel<D> {
         Ok(())
     }
 
-    /// Reports a binding connector whose two ends have unrelated effective types.
+    /// Each end of a typed interface usage that names a port, with the end of the interface
+    /// definition it redefines: the one at the same position, owned or inherited.
+    ///
+    /// Empty for an interface with no definition or with several, and for an end that names
+    /// something other than a port, which `interface_usage_end_not_port` reports.
+    fn interface_end_ports(&self, interface: DeclarationId) -> Vec<InterfaceEndPort> {
+        let [definition] = self.settled_targets(interface, &[ReferenceKind::FeatureTyping])[..]
+        else {
+            return Vec::new();
+        };
+        let expected = self.types.end_features(definition).collect::<Vec<_>>();
+        self.connector_end_sources(interface)
+            .into_iter()
+            .enumerate()
+            .filter_map(|(index, source)| {
+                let (declared, reference) = match source {
+                    ConnectorEndSource::Bare(reference) => (None, reference),
+                    ConnectorEndSource::Declared {
+                        declaration,
+                        reference,
+                    } => (Some(declaration), reference?),
+                };
+                let position = declared
+                    .and_then(|end| self.storage.declaration_facts(end)?.positional_end)
+                    .and_then(|position| usize::try_from(position).ok())
+                    .unwrap_or(index);
+                let Some(OwnedEndFeature::Declared(end)) = expected.get(position) else {
+                    return None;
+                };
+                let port = self.settled_target(reference)?;
+                matches!(self.declaration_family(port), Some((Family::Port, _))).then_some(
+                    InterfaceEndPort {
+                        definition,
+                        end: *end,
+                        declared,
+                        reference,
+                        port,
+                    },
+                )
+            })
+            .collect()
+    }
+
+    /// The types of an interface end and of the port it names, when no type of one is related to
+    /// a type of the other. An end or a port without an authored type states nothing to compare.
+    fn unrelated_interface_end_types(
+        &self,
+        connected: &InterfaceEndPort,
+    ) -> Option<UnrelatedInterfaceEnd> {
+        let (expected, actual) = self.unrelated_authored_types(connected.end, connected.port)?;
+        let mut queries = self.inherited_feature_queries();
+        let mut features = |types: &BTreeSet<DeclarationId>| {
+            types
+                .iter()
+                .flat_map(|ty| {
+                    let mut members = self.owned_feature_members(*ty);
+                    members.extend(queries.members(*ty));
+                    members
+                })
+                .filter(|member| self.is_workspace_declaration(*member))
+                .collect::<BTreeSet<_>>()
+        };
+        let (expected_features, actual_features) = (features(&expected), features(&actual));
+        let shared_name = expected_features
+            .iter()
+            .filter(|feature| !actual_features.contains(feature))
+            .filter_map(|feature| Some((*feature, self.effective_name(*feature)?)))
+            .find(|(feature, name)| {
+                actual_features.iter().any(|other| {
+                    !expected_features.contains(other)
+                        && self.effective_name(*other) == Some(*name)
+                        && self.first_collision(&[*feature, *other]).is_some()
+                })
+            })
+            .map(|(_, name)| name.into());
+        Some(UnrelatedInterfaceEnd {
+            expected,
+            actual,
+            shared_name,
+        })
+    }
+
+    /// The first directed item of `end` that `port` declares in the opposite direction.
+    fn reversed_interface_item(
+        &self,
+        reference: &AuthoredReference,
+        end: DeclarationId,
+        port: DeclarationId,
+    ) -> Option<crate::model::NameId> {
+        let segments = self
+            .storage
+            .paths
+            .get(reference.path)
+            .map_or(0, |(segments, _)| segments.len());
+        if segments < 2 {
+            return None;
+        }
+        let port_features = self.port_directed_features(port);
+        self.port_directed_features(end)
+            .into_iter()
+            .find_map(
+                |(name, direction)| match (direction, port_features.get(&name)?) {
+                    (ParameterDirection::In, ParameterDirection::Out)
+                    | (ParameterDirection::Out, ParameterDirection::In) => Some(name),
+                    _ => None,
+                },
+            )
+    }
+
+    /// The names of the types a feature is authored with, behind the `~` of a conjugated port typing.
+    fn authored_type_names(
+        &self,
+        feature: DeclarationId,
+        types: &BTreeSet<DeclarationId>,
+    ) -> String {
+        let mark = if self.port_is_conjugated(feature) {
+            "~"
+        } else {
+            ""
+        };
+        self.most_specific_type_names(types, mark)
+    }
+
+    /// Reports a binding connector whose two ends have unrelated types.
     pub(crate) fn collect_binding_connectors(
         &self,
         declared: &[DeclarationId],
@@ -1517,7 +1664,16 @@ impl<D> SemanticModel<D> {
             let (Some(source), Some(target)) = (source.first(), target.first()) else {
                 continue;
             };
-            if !self.types_are_unrelated(*source, *target) {
+            // SysML 8.2.3.13, note: "The usage-nodes at the ends of a binding-connection must be of
+            // compatible types." No validation constraint says so, and two definitions that do not
+            // specialize each other can still classify one thing, so it stays a warning.
+            let Some((source_types, target_types)) =
+                self.unrelated_authored_types(*source, *target)
+            else {
+                continue;
+            };
+            // `binding_data_type_to_class` already rejects this one.
+            if self.data_type_bound_to_class(*source, *target)?.is_some() {
                 continue;
             }
             let mut diagnostic = self.declaration_message_diagnostic(
@@ -1525,9 +1681,11 @@ impl<D> SemanticModel<D> {
                 DiagnosticCode::BindingConnectorIncompatible,
                 DiagnosticSeverity::Warning,
                 Some(format!(
-                    "Binding connector binds '{}' to '{}', whose types are unrelated.",
+                    "This binding makes '{}' and '{}' the same thing, but one is typed {} and the other {}, and neither type specializes the other.",
                     self.display_name(*source),
-                    self.display_name(*target)
+                    self.display_name(*target),
+                    self.authored_type_names(*source, &source_types),
+                    self.authored_type_names(*target, &target_types),
                 )),
             )?;
             diagnostic.related = Box::from([
@@ -1806,6 +1964,44 @@ impl<D> SemanticModel<D> {
                         == Conformance::Conforms
             })
         })
+    }
+
+    /// The authored types of two features, when both have some and no pair of them is comparable.
+    ///
+    /// Only the most specific types of each are compared. An end `end port s : ImagePort` also
+    /// redefines `Interfaces::BinaryInterface::source : Port`, and every port definition
+    /// specializes `Port`, so comparing that general too would relate any two ports.
+    fn unrelated_authored_types(
+        &self,
+        left: DeclarationId,
+        right: DeclarationId,
+    ) -> Option<(BTreeSet<DeclarationId>, BTreeSet<DeclarationId>)> {
+        let left = self.most_specific_types(&self.authored_feature_types(left)?);
+        let right = self.most_specific_types(&self.authored_feature_types(right)?);
+        let related = left.iter().any(|left| {
+            right
+                .iter()
+                .any(|right| self.types_may_be_related(*left, *right))
+        });
+        (!left.is_empty() && !right.is_empty() && !related).then_some((left, right))
+    }
+
+    /// `types` without those another of them specializes.
+    fn most_specific_types(&self, types: &BTreeSet<DeclarationId>) -> BTreeSet<DeclarationId> {
+        types
+            .iter()
+            .copied()
+            .filter(|general| {
+                !types.iter().any(|specific| {
+                    specific != general
+                        && self.conformance(
+                            *specific,
+                            *general,
+                            SpecializationScope::AnySpecialization,
+                        ) == Conformance::Conforms
+                })
+            })
+            .collect()
     }
 
     // ------------------------------------------------------------------------------------------
@@ -3087,9 +3283,22 @@ impl<D> SemanticModel<D> {
             }
 
             if kind == DeclarationKind::Allocate {
-                let source = self.authored_references(id, &[ReferenceKind::AllocateSource]);
-                let target = self.authored_references(id, &[ReferenceKind::AllocateTarget]);
-                if source.is_empty() != target.is_empty() {
+                // A named end (`function ::> logic.sensing`, SysML 8.2.2.13.1 `ConnectorEnd`) is a
+                // feature of its own that carries the reference; a bare end leaves it on the
+                // allocation.
+                let relates =
+                    |kind| {
+                        std::iter::once(id)
+                            .chain(self.storage.owned_end_features(id).iter().filter_map(
+                                |record| match record.end {
+                                    OwnedEndFeature::Declared(end) => Some(end),
+                                    _ => None,
+                                },
+                            ))
+                            .any(|owner| !self.authored_references(owner, &[kind]).is_empty())
+                    };
+                if relates(ReferenceKind::AllocateSource) != relates(ReferenceKind::AllocateTarget)
+                {
                     diagnostics.push(self.declaration_diagnostic(
                         id,
                         DiagnosticCode::InvalidAllocationEndpoints,
@@ -3363,6 +3572,20 @@ impl<D> SemanticModel<D> {
         Some(label)
     }
 
+    /// `Constraint 'massLimit'`, or the definition of one without a name: `Constraint 'AtMost'`.
+    fn asserted_constraint_label(&self, id: DeclarationId) -> String {
+        let named = self
+            .storage
+            .declaration(id)
+            .is_some_and(|declaration| declaration.name.resolved().is_some());
+        let definition = self
+            .authored_references(id, &[ReferenceKind::FeatureTyping])
+            .first()
+            .and_then(|(reference, _)| self.settled_target(*reference));
+        let shown = definition.filter(|_| !named).unwrap_or(id);
+        format!("Constraint '{}'", self.display_name(shown))
+    }
+
     /// Reports the settled verdict of an authored analysis, and the analyses that could not settle.
     ///
     /// Authored failures are reported at their declaration. A concrete false verdict after
@@ -3386,6 +3609,22 @@ impl<D> SemanticModel<D> {
             .filter(|check| check.outcome != crate::ConstraintOutcome::Undetermined)
             .filter_map(|check| check.constraint)
             .collect::<std::collections::BTreeSet<_>>();
+        // `assert not constraint` claims that its expression is false (SysML 7.20.3).
+        let denied = |id: DeclarationId| {
+            self.storage
+                .declaration_facts(id)
+                .is_some_and(|facts| facts.negated == Some(true))
+        };
+        let contradicts = |id: DeclarationId, state: &EvaluationState| {
+            state.value() == Some(&EvaluatedScalar::Boolean(denied(id)))
+        };
+        let outcome = |id: DeclarationId| {
+            if denied(id) {
+                "true, which this `assert not` denies"
+            } else {
+                "false"
+            }
+        };
         for id in declared.iter().copied() {
             if !self.authors_an_analysis(id)
                 || self
@@ -3395,8 +3634,7 @@ impl<D> SemanticModel<D> {
                 continue;
             }
             match self.evaluation_for(id) {
-                EvaluationState::Literal(EvaluatedScalar::Boolean(false))
-                | EvaluationState::Evaluated(EvaluatedScalar::Boolean(false)) => {
+                state if contradicts(id, &state) => {
                     let label = self.required_constraint_label(id).unwrap_or_else(|| {
                         format!("Analysis constraint on '{}'", self.display_name(id))
                     });
@@ -3404,7 +3642,7 @@ impl<D> SemanticModel<D> {
                         id,
                         DiagnosticCode::AnalysisConstraintFailed,
                         DiagnosticSeverity::Warning,
-                        Some(format!("{label} evaluated to false.")),
+                        Some(format!("{label} evaluated to {}.", outcome(id))),
                     )?);
                 }
                 EvaluationState::Failed(failure) => {
@@ -3422,6 +3660,42 @@ impl<D> SemanticModel<D> {
                 _ => {}
             }
         }
+        for found in &self.contradicted_assertions {
+            let inherited = self
+                .storage
+                .declaration(found.assertion)
+                .is_none_or(|assertion| assertion.owner != Some(found.context));
+            let reported = if inherited {
+                found.context
+            } else {
+                found.assertion
+            };
+            if !declared.contains(&reported) {
+                continue;
+            }
+            let mut diagnostic = self.declaration_message_diagnostic(
+                reported,
+                DiagnosticCode::AnalysisConstraintFailed,
+                DiagnosticSeverity::Warning,
+                Some(format!(
+                    "{} is asserted {}in '{}', but {}.",
+                    self.asserted_constraint_label(found.assertion),
+                    if denied(found.assertion) {
+                        "to be false "
+                    } else {
+                        ""
+                    },
+                    self.display_name(found.context),
+                    found.check,
+                )),
+            )?;
+            if inherited {
+                diagnostic.related = Box::from([
+                    self.related_declaration(found.assertion, "Constraint asserted here.")?
+                ]);
+            }
+            diagnostics.push(diagnostic);
+        }
         let mut reported = std::collections::BTreeSet::new();
         for context in declared.iter().copied() {
             let satisfy = self.kind_of(context) == Some(DeclarationKind::Satisfy);
@@ -3430,19 +3704,15 @@ impl<D> SemanticModel<D> {
                 .contextual
                 .range((context, DeclarationId(0))..=(context, DeclarationId(u32::MAX)))
             {
-                if !matches!(
-                    contextual.evaluation,
-                    EvaluationState::Literal(EvaluatedScalar::Boolean(false))
-                        | EvaluationState::Evaluated(EvaluatedScalar::Boolean(false))
-                ) || !self.authors_an_analysis(contextual.authored)
+                if !contradicts(contextual.authored, &contextual.evaluation)
+                    || !self.authors_an_analysis(contextual.authored)
                     || (satisfy
                         && self
                             .required_constraint_label(contextual.authored)
                             .is_some())
-                    || matches!(
-                        self.evaluation_for(contextual.authored),
-                        EvaluationState::Literal(EvaluatedScalar::Boolean(false))
-                            | EvaluationState::Evaluated(EvaluatedScalar::Boolean(false))
+                    || contradicts(
+                        contextual.authored,
+                        &self.evaluation_for(contextual.authored),
                     )
                     || !reported.insert((context, contextual.effective))
                 {
@@ -3458,7 +3728,8 @@ impl<D> SemanticModel<D> {
                     DiagnosticCode::AnalysisConstraintFailed,
                     DiagnosticSeverity::Warning,
                     Some(format!(
-                        "{label} evaluated to false in '{}'.",
+                        "{label} evaluated to {} in '{}'.",
+                        outcome(contextual.authored),
                         self.display_name(context)
                     )),
                 )?;

@@ -37,6 +37,12 @@ package Redefinitions {
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 11 8) (end 11 34))
+        (related-information
+          (related
+            (uri "memory://snapshot/kerml_redefinition_direction_conformance.md")
+            (range (start 3 8) (end 3 33))
+          )
+        )
       )
     )
   )
@@ -52,6 +58,12 @@ package Redefinitions {
         (code "redefinition_direction_mismatch")
         (source "semantic")
         (range (start 11 8) (end 11 34))
+        (related-information
+          (related
+            (uri "memory://snapshot/kerml_redefinition_direction_conformance.md")
+            (range (start 3 8) (end 3 33))
+          )
+        )
       )
     )
   )

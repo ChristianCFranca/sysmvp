@@ -653,6 +653,9 @@ pub type PartUsageBody = Body<PartUsageBodyElement>;
 #[derive(Debug, Clone, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct MetadataAnnotation {
+    /// The `MemberPrefix` of the `OwningMembership` (SysML 8.2.2.6.1 `DefinitionMember`, KerML
+    /// 8.2.3.4.1 `NonFeatureMember`): `private doc /* ... */`.
+    pub membership: crate::ast::Membership,
     /// Prefix metadata applied to this metadata feature, in authored order.
     pub prefixes: Vec<Node<MetadataKeywordUsage>>,
     /// Authored `MetadataFeature` introducer. KerML and SysML both allow `@` or `metadata`.
@@ -728,7 +731,8 @@ pub struct MetadataBodyUsage {
 
 impl PartialEq for MetadataAnnotation {
     fn eq(&self, other: &Self) -> bool {
-        self.prefixes == other.prefixes
+        self.membership == other.membership
+            && self.prefixes == other.prefixes
             && self.introducer == other.introducer
             && self.declared_name == other.declared_name
             && self.type_reference == other.type_reference
@@ -2504,8 +2508,6 @@ pub struct Connect {
     /// `ConnectBody` marker (`Semicolon | Brace`, no delimiter spans) whose brace form was parsed
     /// by `advance_to_closing_brace` and kept nothing at all.
     pub body: PartUsageBody,
-    pub subsets: Option<Node<SubsettingRelationship>>,
-    pub redefines: Option<Node<SubsettingRelationship>>,
 }
 
 /// `ConnectorPart`: either two ends separated by `to`, or a parenthesized list of at

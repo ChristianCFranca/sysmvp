@@ -77,6 +77,22 @@ package IssueMetadataExample {
         (source "semantic")
         (range (start 22 4) (end 24 5))
       )
+      (diagnostic
+        (severity warning)
+        (code "port_type_mismatch")
+        (source "semantic")
+        (range (start 27 39) (end 27 62))
+        (related-information
+          (related
+            (uri "memory://snapshot/issue_metadata_example.md")
+            (range (start 14 8) (end 14 26))
+          )
+          (related
+            (uri "memory://snapshot/issue_metadata_example.md")
+            (range (start 23 8) (end 23 38))
+          )
+        )
+      )
     )
   )
 )

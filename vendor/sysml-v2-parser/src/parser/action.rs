@@ -2069,6 +2069,104 @@ fn declared_action_branch(input: Input<'_>) -> IResult<Input<'_>, ActionBodyPara
     action_body_parameter(input)
 }
 
+/// The error for a conditional succession that declares its target instead of naming it:
+/// `if isValid then action store;`, `else action store;` or
+/// `first check if isValid then action store;`.
+///
+/// Its target is a `TransitionSuccessionMember`, which owns a `ConnectorEndMember` only
+/// (SysML 8.2.2.17.8): "the target of a conditional succession must be specified as a qualified
+/// name or feature chain and cannot be a full action usage declaration, even when the shorthand
+/// notation is used" (SysML 7.17.5). An unconditional `then action store;` is the
+/// `SourceSuccessionMember` of the declaration and stays valid.
+pub(crate) fn declared_succession_target_error(
+    input: Input<'_>,
+) -> Option<crate::ast::ParseErrorNode> {
+    crate::parser::span::reference_probe(input, declared_succession_target_probe)
+}
+
+fn declared_succession_target_probe(input: Input<'_>) -> Option<crate::ast::ParseErrorNode> {
+    const DECLARATION_KEYWORDS: &[&[u8]] = &[
+        b"action",
+        b"perform",
+        b"send",
+        b"accept",
+        b"assign",
+        b"terminate",
+        b"merge",
+        b"decide",
+        b"fork",
+        b"join",
+        b"if",
+        b"while",
+        b"loop",
+        b"for",
+    ];
+    let (cursor, _) = ws_and_notes(input).ok()?;
+    let mut cursor = after_member_visibility(cursor);
+    let mut introduced_by = "then";
+    if starts_with_keyword(cursor.fragment(), b"first") {
+        let (rest, _) = tag::<_, _, nom::error::Error<_>>(&b"first"[..])
+            .parse(cursor)
+            .ok()?;
+        let (rest, _) = preceded(ws1, crate::parser::lex::reference_path)
+            .parse(rest)
+            .ok()?;
+        cursor = ws_and_notes(rest).ok()?.0;
+    } else if starts_with_keyword(cursor.fragment(), b"else") {
+        let (rest, _) = tag::<_, _, nom::error::Error<_>>(&b"else"[..])
+            .parse(cursor)
+            .ok()?;
+        cursor = ws_and_notes(rest).ok()?.0;
+        introduced_by = "else";
+    }
+    if starts_with_keyword(cursor.fragment(), b"if") {
+        let (rest, _) = tag::<_, _, nom::error::Error<_>>(&b"if"[..])
+            .parse(cursor)
+            .ok()?;
+        let (rest, _) = preceded(ws1, expression).parse(rest).ok()?;
+        let (rest, _) = preceded(ws_and_notes, tag(&b"then"[..])).parse(rest).ok()?;
+        cursor = ws_and_notes(rest).ok()?.0;
+        introduced_by = "then";
+    } else if introduced_by == "then" {
+        return None;
+    }
+    let keyword = DECLARATION_KEYWORDS
+        .iter()
+        .find(|keyword| starts_with_keyword(cursor.fragment(), keyword))?;
+    let (after_keyword, (keyword_span, _)) = with_span(tag::<_, _, nom::error::Error<_>>(*keyword))
+        .parse(cursor)
+        .ok()?;
+    let keyword = String::from_utf8_lossy(keyword);
+    let name_start = ws_and_notes(after_keyword).ok()?.0;
+    let name = (keyword == "action")
+        .then(|| crate::parser::lex::name(name_start).ok())
+        .flatten()
+        .map(|(_, name)| {
+            String::from_utf8_lossy(crate::parser::lex::name_bytes(name_start, name)).into_owned()
+        });
+    let suggestion = match name {
+        Some(name) => format!(
+            "Declare the action as a member of its own (`action {name};`) and name it here: \
+             `{introduced_by} {name};`."
+        ),
+        None => format!(
+            "Declare the action as a member of its own and name it here: `{introduced_by} <name>;`."
+        ),
+    };
+    Some(crate::ast::ParseErrorNode {
+        diagnostic_span: Some(keyword_span),
+        message: format!(
+            "a conditional succession names its target: `{introduced_by}` takes the name of an \
+             action, not a declaration (`{keyword}`)"
+        ),
+        code: crate::parser::diagnostic_catalog::CONDITIONAL_SUCCESSION_DECLARES_TARGET.to_owned(),
+        expected: Some("a qualified name or feature chain".to_owned()),
+        found: Some(keyword.into_owned()),
+        suggestion: Some(suggestion),
+        category: Some(crate::error::DiagnosticCategory::ParseError),
+    })
+}
+
 /// If control node: `if` condition (`{` thenBody `}` | `then` target `;`) (`else` (`{` elseBody
 /// `}` | `if` ... | target `;`))?
 ///
@@ -2091,7 +2189,12 @@ fn if_stmt(input: Input<'_>) -> IResult<Input<'_>, Node<IfStmt>> {
             map(declared_action_branch, |parameter| {
                 crate::ast::ActionBranchBody::Declared(Box::new(parameter))
             }),
-            map(then_action, then_action_branch),
+            map(
+                nom::combinator::verify(then_action, |node: &Node<ThenAction>| {
+                    matches!(node.value.target, ThenTarget::Feature(_))
+                }),
+                then_action_branch,
+            ),
         )),
     )
     .parse(input)?;
@@ -2100,10 +2203,10 @@ fn if_stmt(input: Input<'_>) -> IResult<Input<'_>, Node<IfStmt>> {
     // belongs to the guarded-succession shorthand `if g then a; else b;`, so it follows only a
     // `then` shorthand branch: `if x > 0 { } else action e;` is not an `IfNode`.
     let shorthand_then = matches!(then_body, crate::ast::ActionBranchBody::Shorthand(_));
-    // After a `then` shorthand the `else` is SysML `DefaultTargetSuccession`
-    // (`'else' TransitionSuccessionMember`, 8.2.2.17.8): its target is a connector end, a
-    // reference only. `else action e;` declares an action there and is a syntax error, as in the
-    // Pilot.
+    // The two shorthands are SysML `GuardedTargetSuccession` and `DefaultTargetSuccession`
+    // (`'then'`/`'else' TransitionSuccessionMember`, 8.2.2.17.8): their target is a connector end,
+    // a reference only. `then action e;` and `else action e;` declare an action there, which
+    // [`declared_succession_target_error`] reports.
     let (input, else_body) = if shorthand_then {
         opt(preceded(
             preceded(ws_and_notes, tag(&b"else"[..])),

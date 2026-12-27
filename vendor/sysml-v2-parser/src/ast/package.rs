@@ -106,7 +106,8 @@ pub struct LibraryPackage {
     pub body: PackageBody,
 }
 /// An `Import`, `AliasMember`, `DefinitionMember` or usage member owned by a definition or usage
-/// body.
+/// body. The definition members include an annotating element written behind a visibility
+/// (`private doc /* ... */`).
 ///
 /// Every such body admits them, as a package does, so they are one wrapper over the package
 /// member rather than a variant per kind in each body. A body that has a variant of its own for a
@@ -131,7 +132,15 @@ impl NamespaceMember {
         // `InitialNodeMember`, which only `ActionBodyItem` admits.
         let is_succession =
             matches!(&member.value, Succession(first) if first.value.then.is_some());
+        // Every body reads its bare annotating members and `metadata` usages into variants of its
+        // own; one behind a visibility is a `DefinitionMember` like the rest.
+        let is_prefixed_annotation = match &member.value {
+            Annotating(annotating) => annotating.membership().visibility.is_some(),
+            MetadataUsage(usage) => usage.value.membership.visibility.is_some(),
+            _ => false,
+        };
         (is_succession
+            || is_prefixed_annotation
             || matches!(
                 member.value,
                 Import(_)

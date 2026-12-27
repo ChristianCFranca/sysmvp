@@ -111,6 +111,10 @@ fn view_source_succession(input: Input<'_>) -> IResult<Input<'_>, ViewSourceSucc
 }
 
 fn view_def_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<ViewDefBodyElement>> {
+    if let Ok((next, member)) = crate::parser::body::visible_annotating_member(input) {
+        let elem = ViewDefBodyElement::Annotating(member.value);
+        return Ok((next, Node::new(member.span, elem)));
+    }
     if let Ok((next, member)) = crate::parser::metadata_annotation::extended_definition(input) {
         return Ok((
             next,
@@ -589,6 +593,10 @@ pub(crate) fn rendering_def(input: Input<'_>) -> IResult<Input<'_>, Node<Renderi
 }
 
 fn view_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<ViewBodyElement>> {
+    if let Ok((next, member)) = crate::parser::body::visible_annotating_member(input) {
+        let elem = ViewBodyElement::Annotating(member.value);
+        return Ok((next, Node::new(member.span, elem)));
+    }
     if let Ok((next, member)) = crate::parser::metadata_annotation::extended_definition(input) {
         return Ok((
             next,

@@ -90,7 +90,25 @@ Spec42 does not convert with these factors, so a comparison with another unit st
 
 When the requirement's subject and the part have the same name, `satisfy heaterPower by heater;` names the subject itself, because the name is looked up inside the `satisfy` first (KerML 8.2.3.5). No element satisfies the requirement then, and the error `satisfy_by_own_subject` gives the name to write: `by Design::heater`. A chain, `by kettle.heater`, also reaches the part.
 
-A claim the values do not decide is not reported. Hover over the `satisfy` to see its verdict and what is missing: a feature without a value, a feature that may have several values, an expression Spec42 does not evaluate (a comparison of enumerated values, for example), or a requirement written only in words. A [Grid View](DIAGRAM-VIEW.md#reading-a-satisfaction-matrix) shows the verdict of every `satisfy` in its cell.
+A claim the values do not decide is not reported. Hover over the `satisfy` to see its verdict and what is missing: a feature without a value, a feature that may have several values, an expression Spec42 does not evaluate (a collection callback, for example), or a requirement written only in words. A [Grid View](DIAGRAM-VIEW.md#reading-a-satisfaction-matrix) shows the verdict of every `satisfy` in its cell.
+
+## Asserted constraints
+
+`assert constraint` claims that a constraint is true, and `assert not constraint` that it is false (SysML 7.20.3). When the model's own values contradict the claim, Spec42 reports the warning `analysis_constraint_failed`. The constraint may be written in place or come from a definition, with its parameters bound in the usage:
+
+```sysml
+constraint def AtMost { in value : Real; in limit : Real; value <= limit }
+part pump {
+    attribute load : Real = 4;
+    assert constraint withinLimit : AtMost { in value = load; in limit = 3; }
+}
+```
+
+```text
+Constraint 'withinLimit' is asserted in 'pump', but `value <= limit` is false (value = 4, limit = 3).
+```
+
+The parts and usages that inherit the assertion are checked with their own values. As with `satisfy`, a claim the values do not decide is not reported.
 
 ## How follow-on diagnostics are reported
 
@@ -108,7 +126,7 @@ SysML v2 allows logical **part-to-part** `connect` statements (for example `conn
 
 Port compatibility checks apply when endpoints are ports:
 
-- `port_type_mismatch` compares port features and definitions. If two ports share a simple type name (for example `FillState`) but resolve to different `port def` elements in different packages, the message names the qualified definitions so you can align imports or reuse one port definition.
+- `port_type_mismatch` compares port features and definitions. If two ports share a simple type name (for example `FillState`) but resolve to different `port def` elements in different packages, the message names the qualified definitions so you can align imports or reuse one port definition. At an end of a typed `interface`, the port is compared with the type the interface definition gives that end, whether you write `connect tank.outlet to engine.inlet` or name the ends. It is an error there when the two port definitions declare a feature of the same name, because the end inherits both, and a warning otherwise.
 - Conjugation and direction mismatches are reported separately when feature lists are unavailable.
 
 ### Flows between unrelated items

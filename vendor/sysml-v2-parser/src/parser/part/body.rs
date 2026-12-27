@@ -136,25 +136,6 @@ fn exhibit_state_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ExhibitState
     let (input, body_modifier) = crate::parser::state::state_body_modifier(input)?;
     let (input, _) = ws_and_notes(input)?;
     let (input, body) = crate::parser::state::state_def_body(input)?;
-    // `:>>` may also come *after* the body -- this predates the before-body support above (via
-    // `specialization_clauses`) and stays supported; when present it wins over a before-body one.
-    let before_post_body_redefines = input;
-    let (input, post_body_redefines) = opt(preceded(
-        preceded(ws_and_notes, tag(&b":>>"[..])),
-        preceded(ws_and_notes, qualified_reference),
-    ))
-    .parse(input)?;
-    let post_body_redefines = post_body_redefines.map(|target| {
-        let span = crate::parser::span_from_to(before_post_body_redefines, input);
-        single_target_subsetting(span, crate::ast::SubsettingKind::Redefines, target)
-    });
-    let input = if post_body_redefines.is_some() {
-        let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
-        input
-    } else {
-        input
-    };
-    let redefines = post_body_redefines.or(header.redefines);
     Ok((
         input,
         node_from_to(
@@ -173,7 +154,7 @@ fn exhibit_state_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ExhibitState
                 typing: header.typing,
                 multiplicity: header.multiplicity,
                 subsets: header.subsets,
-                redefines,
+                redefines: header.redefines,
                 references: header.references,
                 body,
                 membership: Membership::feature(visibility, visibility_span),
@@ -560,7 +541,7 @@ fn connection_usage_member_inner(
     let typing = header.typing;
     let multiplicity = header.multiplicity;
     let modifiers = header.multiplicity_modifiers;
-    let mut clauses = crate::parser::usage::SpecializationClauses {
+    let clauses = crate::parser::usage::SpecializationClauses {
         subsets: header
             .subsets
             .map(|relationship| (relationship, header.subsetting_value)),
@@ -582,51 +563,6 @@ fn connection_usage_member_inner(
     ))
     .parse(input)?;
     let (input, body) = connection_member_body(input)?;
-    // Retained compatibility, not BNF: a `:>`/`:>>` clause *after* the body, terminated by `;`
-    // (`connection : CapabilityToGoalDerivation { … } :> capabilityToGoals;` in the Apollo 11
-    // model, `tests/apollo_regressions.rs`). It fills the same slot the header clause would, and
-    // only when the header did not already author it.
-    let before_subsets = input;
-    let (input, trailing_subsets) = if clauses.subsets.is_none() {
-        opt(preceded(
-            preceded(ws_and_notes, tag(&b":>"[..])),
-            preceded(ws_and_notes, qualified_reference),
-        ))
-        .parse(input)?
-    } else {
-        (input, None)
-    };
-    if let Some(target) = trailing_subsets {
-        let span = crate::parser::span_from_to(before_subsets, input);
-        clauses.subsets = Some((
-            single_target_subsetting(span, crate::ast::SubsettingKind::Subsets, target),
-            None,
-        ));
-    }
-    let before_redefines = input;
-    let (input, trailing_redefines) = if clauses.redefines.is_none() {
-        opt(preceded(
-            preceded(ws_and_notes, tag(&b":>>"[..])),
-            preceded(ws_and_notes, qualified_reference),
-        ))
-        .parse(input)?
-    } else {
-        (input, None)
-    };
-    if let Some(target) = trailing_redefines {
-        let span = crate::parser::span_from_to(before_redefines, input);
-        clauses.redefines = Some(single_target_subsetting(
-            span,
-            crate::ast::SubsettingKind::Redefines,
-            target,
-        ));
-    }
-    let input = if trailing_subsets.is_some() || trailing_redefines.is_some() {
-        let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
-        input
-    } else {
-        input
-    };
     Ok((
         input,
         node_from_to(

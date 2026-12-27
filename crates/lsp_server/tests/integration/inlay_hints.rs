@@ -85,6 +85,37 @@ fn inlay_hints_show_only_resolved_results_and_follow_settings() {
 }
 
 #[test]
+fn an_inherited_roll_up_read_through_a_part_shows_the_value_that_part_gives_it() {
+    let mut session =
+        TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
+    let uri = "file:///c:/spec42-lsp-tests/inlay-hints-roll-up.sysml";
+    let model = "package Rollup {
+        part def Sensor { attribute cost; }
+        part def Design {
+            part sensor : Sensor;
+            attribute total = sensor.cost + 100;
+        }
+        part cheap : Design { part :>> sensor { attribute :>> cost = 500; } }
+        part dear : Design { part :>> sensor { attribute :>> cost = 900; } }
+        part comparison {
+            attribute cheapTotal = cheap.total;
+            attribute dearTotal = dear.total;
+        }
+    }";
+    session.initialize_with_options(
+        "inlay_hint_roll_up",
+        Some(json!({ "performanceLogging": { "enabled": true } })),
+    );
+    session.did_open(uri, model, 1);
+    session.wait_for_publication_version(uri, 1);
+    let labels = hints(&mut session, uri, 8, 12)
+        .into_iter()
+        .map(|hint| hint["label"].clone())
+        .collect::<Vec<_>>();
+    assert_eq!(labels, [json!("⇒ 600"), json!("⇒ 1000")]);
+}
+
+#[test]
 fn inlay_hints_render_resolved_units_and_omit_unresolved_units() {
     let stdlib = tempfile::tempdir().expect("standard-library fixture");
     let systems = stdlib.path().join("SysML_Systems_Library-2.0.0");

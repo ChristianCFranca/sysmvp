@@ -2653,30 +2653,38 @@ pub(crate) fn return_decl(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnDec
     crate::parser::span::reference_transaction(input, return_decl_inner)
 }
 
+/// The keyword of the usage a `return` declares: `return attribute verdict : VerdictKind = ...;`,
+/// `return feature timeSignal : TimeSignal[1] = ...` (`Observation.kerml`, `Triggers.kerml`),
+/// `return part selected : Engine;`.
+fn return_kind_keyword(input: Input<'_>) -> IResult<Input<'_>, crate::ast::ReturnKindKeyword> {
+    for kind in crate::ast::ReturnKindKeyword::ALL {
+        let keyword = kind.as_str().as_bytes();
+        if starts_with_keyword(input.fragment(), keyword) {
+            let (input, _) = tag(keyword).parse(input)?;
+            let (input, _) = ws_and_notes(input)?;
+            return Ok((input, *kind));
+        }
+    }
+    Err(nom::Err::Error(nom::error::Error::new(
+        input,
+        nom::error::ErrorKind::Tag,
+    )))
+}
+
 fn return_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnDecl>> {
     let start = input;
     let (input, _) = tag(&b"return"[..]).parse(input)?;
     let (input, _) = ws_and_notes(input)?;
-    // `return :>> name : Type = expr;`
-    let (input, is_redefine) = if input.fragment().starts_with(b":>>") {
-        let (input, _) = tag(&b":>>"[..]).parse(input)?;
-        let (input, _) = ws_and_notes(input)?;
-        (input, true)
-    } else {
-        (input, false)
-    };
-    // Kind keyword: `return attribute verdict : VerdictKind = ...;` / `return feature
-    // timeSignal : TimeSignal[1] = ...` (`Observation.kerml`, `Triggers.kerml`).
-    let (input, kind_keyword) = opt(alt((
-        map(preceded(tag(&b"attribute"[..]), ws1), |_| {
-            crate::ast::ReturnKindKeyword::Attribute
-        }),
-        map(preceded(tag(&b"feature"[..]), ws1), |_| {
-            crate::ast::ReturnKindKeyword::Feature
-        }),
-    )))
-    .parse(input)?;
+    // `ReturnParameterMember = MemberPrefix? 'return' UsageElement` (SysML 8.2.2.19): the kind
+    // keyword opens the usage, so its specializations follow it (`return attribute :>> r = ...;`).
+    let (input, kind_keyword) = opt(return_kind_keyword).parse(input)?;
     let (input, short_name) = crate::parser::lex::short_name_prefix(input)?;
+    let (input, _) = ws_and_notes(input)?;
+    // `return :>> name : Type = expr;`
+    let (input, is_redefine) = match crate::parser::lex::spelled_redefine_operator(input) {
+        Ok((input, _)) => (input, true),
+        Err(_) => (input, false),
+    };
     let (input, _) = ws_and_notes(input)?;
     // A leading `return :>> <target> ...` names a semantic redefinition target -- which may be
     // `::`-qualified (`return :>> ISQ::power = ...;`, Apollo 11) -- not a new declaration, so it
@@ -2684,13 +2692,13 @@ fn return_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnDecl>> {
     // `name()` (a single identifier) previously truncated `ISQ::power` to `ISQ` and then failed.
     let redefine_target_start = input;
     let (input, n, leading_redefines) = if is_redefine {
-        let (input, target) = qualified_reference(input)?;
+        let (input, targets) = crate::parser::usage::specialization_targets(input)?;
         let span = crate::parser::span_from_to(redefine_target_start, input);
         (
             input,
             None,
             Some(crate::parser::usage::subsetting_relationship_node(
-                vec![target],
+                targets,
                 crate::ast::SubsettingKind::Redefines,
                 span,
             )),

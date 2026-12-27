@@ -10,6 +10,7 @@
   "OWN": {
    "ambiguous_imported_name": 1,
    "duplicate_root_package": 3,
+   "port_type_mismatch": 1,
    "subsetting_not_ordered": 10
   },
   "SEV": {},
@@ -52,6 +53,13 @@
   }
  ],
  "own_findings": [
+  {
+   "code": "port_type_mismatch",
+   "file": "examples/Metadata Examples/IssueMetadataExample.sysml",
+   "kind": "OWN",
+   "line": 28,
+   "message": "Interface end 'p2' takes a port typed 'ClutchPort', but 'clutchPort' is typed '~DrivePwrPort', and neither type specializes the other (modeling guidance: SysML allows it)."
+  },
   {
    "code": "duplicate_root_package",
    "file": "training/14. Action Definitions/Action Succession Example-2.sysml",
@@ -263,7 +271,7 @@
   "FN": 0,
   "FP_ERROR": 0,
   "FP_WARNING": 4,
-  "OWN": 14,
+  "OWN": 15,
   "SEV": 0,
   "SPEC": 15,
   "caught": 0,

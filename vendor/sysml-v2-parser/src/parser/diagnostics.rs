@@ -1070,6 +1070,24 @@ pub(crate) fn unexpected_keyword_in_scope_diagnostic(
         return None;
     }
     let keyword_text = String::from_utf8_lossy(keyword);
+    if keyword == b"verify" && is_reserved_in(language, keyword) {
+        // SysML 8.3.24.2 `validateRequirementVerificationMembershipOwningType`: the owner of a
+        // `verify` is the objective of a case, so the body it was written in is not the cause.
+        let verified = trim_ascii_start(&fragment[keyword_end..]);
+        let verified = verified
+            .iter()
+            .position(|b| matches!(*b, b';' | b'{' | b'\n'))
+            .map(|end| trim_ascii_end(&verified[..end]))
+            .filter(|verified| !verified.is_empty())
+            .map_or("<requirement>".into(), String::from_utf8_lossy);
+        return Some((
+            "unexpected_keyword_in_scope",
+            "`verify` belongs in the `objective` of a verification case, not directly in this body"
+                .to_string(),
+            format!("valid {scope_label} element"),
+            format!("Write it inside the objective: `objective {{ verify {verified}; }}`."),
+        ));
+    }
     if is_reserved_in(language, keyword) {
         // A real keyword of the document's language used somewhere it isn't valid in this scope -- a grammar-context
         // mismatch, so "unexpected keyword" is accurate.

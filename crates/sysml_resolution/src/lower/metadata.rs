@@ -340,7 +340,10 @@ impl SemanticModelBuilder {
         self.push_membership(
             annotation,
             MembershipKind::Owning,
-            Visibility::Default,
+            self.member_visibility(
+                &node.value.membership,
+                ParserMembershipKind::OwningMembership,
+            )?,
             node.span,
         )?;
         self.metadata_annotations.push(MetadataAnnotationRecord {

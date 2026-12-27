@@ -498,6 +498,7 @@ pub(crate) fn emit_doc(w: &mut EmitWriter<'_>, doc: &DocComment) -> Result<(), E
     if !w.emit_comments() {
         return Ok(());
     }
+    emit_visibility(w, doc.membership.visibility);
     w.push_str("doc");
     if let Some(id) = &doc.identification {
         w.push_char(' ');
@@ -518,6 +519,7 @@ pub(crate) fn emit_comment(
     if !w.emit_comments() {
         return Ok(());
     }
+    emit_visibility(w, comment.membership.visibility);
     // The `comment` keyword is optional in the grammar, but a member that omits it emits as a bare
     // block comment, which reparses as trivia rather than as a member. Reproduce what was authored.
     let has_keyword = comment.keyword_span.is_some();
@@ -559,6 +561,7 @@ fn emit_textual_rep(w: &mut EmitWriter<'_>, rep: &TextualRepresentation) -> Resu
     if !w.emit_comments() {
         return Ok(());
     }
+    emit_visibility(w, rep.membership.visibility);
     if let Some(id) = &rep.rep_identification {
         w.push_str("rep ");
         emit_identification(w, id)?;

@@ -18,6 +18,7 @@
 use crate::check::access::FlowEndForm;
 use crate::lower::facts::OwnedEndFeature;
 use crate::model::element_kind::element_kind;
+use crate::model::query::ends::ConnectorEndSource;
 use crate::model::resolver::SemanticModel;
 use crate::model::DeclarationId;
 use crate::model::DeclarationKind;
@@ -80,6 +81,9 @@ impl<D> SemanticModel<D> {
             {
                 self.collect_connection_usage_related_features(id, diagnostics)?;
             }
+            if declaration.kind == DeclarationKind::Allocate && !self.is_end_feature(id) {
+                self.collect_allocation_is_binary(id, diagnostics)?;
+            }
             // SysML 8.2.2.13.1 `ConnectorEnd`: an end owns a ReferenceSubsetting, whose
             // `referencedFeature` is a Feature (KerML 8.3.3.3.9), so `connect A to b` cannot name
             // a definition. An interface end is judged by the stricter port rule below, a binding
@@ -141,10 +145,7 @@ impl<D> SemanticModel<D> {
                 _ => None,
             };
             if let Some(code) = code {
-                if self.is_end_feature(id)
-                    && is_usage_declaration(declaration.kind)
-                    && !element_kind(declaration.kind).conforms_to(ElementKind::PortUsage)
-                {
+                if self.is_end_other_than_port(id) {
                     diagnostics.push(self.declaration_diagnostic(
                         id,
                         code,
@@ -152,6 +153,44 @@ impl<D> SemanticModel<D> {
                     )?);
                 }
             }
+        }
+        Ok(())
+    }
+
+    /// Whether this is an end declared as a usage of a kind that is not a port: `end part x ::> y;`.
+    fn is_end_other_than_port(&self, id: DeclarationId) -> bool {
+        self.is_end_feature(id)
+            && self.kind_of(id).is_some_and(|kind| {
+                is_usage_declaration(kind)
+                    && !element_kind(kind).conforms_to(ElementKind::PortUsage)
+            })
+    }
+
+    /// KerML 8.3.4.5.3 `validateConnectorBinarySpecialization` for an allocation usage: "an
+    /// allocation is always binary, having exactly two end features" (SysML 7.15.2), because every
+    /// one specializes `Allocations::allocations`, a `BinaryConnection`. `allocate (a, b);` fits
+    /// the n-ary notation, `allocate (a, b, c);` does not fit the rule.
+    fn collect_allocation_is_binary(
+        &self,
+        allocation: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        let bare = self
+            .authored_references(
+                allocation,
+                &[ReferenceKind::AllocateSource, ReferenceKind::AllocateTarget],
+            )
+            .len();
+        let ends = bare.saturating_add(self.storage.owned_end_features(allocation).len());
+        if ends > 2 {
+            diagnostics.push(self.declaration_message_diagnostic(
+                allocation,
+                DiagnosticCode::InvalidBinaryConnectionLikeEndCount,
+                DiagnosticSeverity::Error,
+                Some(format!(
+                    "An allocation relates exactly two features, and this one relates {ends}."
+                )),
+            )?);
         }
         Ok(())
     }
@@ -353,14 +392,26 @@ impl<D> SemanticModel<D> {
         // `interface i connect a to b;` connects ports. A connected feature that is not a port
         // makes the end a port usage typed by a non-port (the Pilot's validatePortUsageType).
         if kind == DeclarationKind::InterfaceUsage {
-            for (reference, authored) in
-                self.authored_references(usage, CONNECTION_USAGE_END_REFERENCE_KINDS)
-            {
+            for source in self.connector_end_sources(usage) {
+                let reference = match source {
+                    ConnectorEndSource::Bare(reference) => reference,
+                    // `end part x ::> y;` is reported by its own kind.
+                    ConnectorEndSource::Declared {
+                        declaration,
+                        reference: Some(reference),
+                    } if !self.is_end_other_than_port(declaration) => reference,
+                    ConnectorEndSource::Declared { .. } => continue,
+                };
                 if self
                     .settled_target(reference)
                     .and_then(|target| self.kind_of(target))
                     .is_some_and(|target| target != DeclarationKind::PortUsage)
                 {
+                    let authored = self
+                        .storage
+                        .references
+                        .get(reference.index())
+                        .ok_or(ResolutionError::InvalidStorage)?;
                     diagnostics.push(self.reference_diagnostic(
                         authored,
                         DiagnosticCode::InterfaceUsageEndNotPort,

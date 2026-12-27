@@ -67,8 +67,17 @@ impl UnitScale {
         Some(result)
     }
 
-    pub(crate) fn power(&self, power: i64) -> Option<Self> {
-        Self::number(1.0)?.product(self, power)
+    /// `self^power`, or `None` when a base would keep a fractional exponent: the square root of
+    /// `m^2` is `m`, and the square root of `m` is no product of units.
+    pub(crate) fn power(&self, power: f64) -> Option<Self> {
+        let mut result = Self::number(self.factor.powf(power))?;
+        for (&base, &exponent) in &self.bases {
+            result
+                .bases
+                .insert(base, multiplied_exponent(exponent, power)?);
+        }
+        result.bases.retain(|_, exponent| *exponent != 0);
+        Some(result)
     }
 
     /// How many `other` one of this unit is, when both measure over the same bases.
@@ -82,11 +91,129 @@ impl UnitScale {
     }
 }
 
+/// `exponent * power` where that is a whole number, as the exponent of a unit has to be. `power`
+/// may be the nearest `f64` of a third, so a result this close to a whole number is one.
+fn multiplied_exponent(exponent: i64, power: f64) -> Option<i64> {
+    let product = exponent as f64 * power;
+    let whole = product.round();
+    ((product - whole).abs() < 1e-9 && whole.abs() <= f64::from(i32::MAX)).then_some(whole as i64)
+}
+
+/// A unit as it is written: powers of the units it was computed from, in the order they came in.
+///
+/// This is the display counterpart of [`UnitScale`]. `W*h/W` is `h` because `W` cancels out, while
+/// `kg*m/g` stays: writing it as `m` would change the number in front of it.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(crate) struct UnitPowers(Vec<UnitPower>);
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct UnitPower {
+    unit: Option<DeclarationId>,
+    name: String,
+    exponent: i64,
+}
+
+impl UnitPowers {
+    pub(crate) fn of(unit: Option<DeclarationId>, name: &str) -> Self {
+        Self(vec![UnitPower {
+            unit,
+            name: name.to_owned(),
+            exponent: 1,
+        }])
+    }
+
+    /// `self * other^power`.
+    pub(crate) fn product(&self, other: &Self, power: i64) -> Option<Self> {
+        let mut result = self.clone();
+        for added in &other.0 {
+            let exponent = added.exponent.checked_mul(power)?;
+            let same = result.0.iter_mut().find(|own| {
+                if own.unit.is_some() && added.unit.is_some() {
+                    own.unit == added.unit
+                } else {
+                    own.name == added.name
+                }
+            });
+            match same {
+                Some(own) => own.exponent = own.exponent.checked_add(exponent)?,
+                None => result.0.push(UnitPower {
+                    exponent,
+                    ..added.clone()
+                }),
+            }
+        }
+        result.0.retain(|unit| unit.exponent != 0);
+        Some(result)
+    }
+
+    pub(crate) fn power(&self, power: f64) -> Option<Self> {
+        self.0
+            .iter()
+            .map(|unit| {
+                Some(UnitPower {
+                    exponent: multiplied_exponent(unit.exponent, power)?,
+                    ..unit.clone()
+                })
+            })
+            .collect::<Option<_>>()
+            .map(Self)
+    }
+
+    /// The one declared unit this is, when nothing else is left.
+    pub(crate) fn sole_unit(&self) -> Option<DeclarationId> {
+        match self.0.as_slice() {
+            [only] if only.exponent == 1 => only.unit,
+            _ => None,
+        }
+    }
+
+    /// The unit spelled as SysML would write it: `kg*m/s^2`, `W/(m^2*K)`, `s^-1`.
+    pub(crate) fn text(&self) -> String {
+        if let [only] = self.0.as_slice() {
+            if only.exponent == 1 {
+                return only.name.clone();
+            }
+        }
+        let spelled = |unit: &UnitPower, exponent: i64| {
+            let name = if unit.name.contains(['*', '/', '^']) {
+                format!("({})", unit.name)
+            } else {
+                unit.name.clone()
+            };
+            match exponent {
+                1 => name,
+                _ => format!("{name}^{exponent}"),
+            }
+        };
+        let (over, under) = self
+            .0
+            .iter()
+            .partition::<Vec<_>, _>(|unit| unit.exponent > 0);
+        let join = |units: &[&UnitPower], sign: i64| {
+            units
+                .iter()
+                .map(|unit| spelled(unit, sign * unit.exponent))
+                .collect::<Vec<_>>()
+                .join("*")
+        };
+        match (over.is_empty(), under.len()) {
+            (true, _) => join(&under, 1),
+            (false, 0) => join(&over, 1),
+            (false, 1) => format!("{}/{}", join(&over, 1), join(&under, -1)),
+            (false, _) => format!("{}/({})", join(&over, 1), join(&under, -1)),
+        }
+    }
+}
+
 /// The operators of one authored unit expression (`km/h`, `kg*m/s^2`), whose names are the
 /// source ranges of their `QuantityUnit` references.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum UnitShape {
-    Unit { offset: usize, len: usize },
+    Unit {
+        offset: usize,
+        len: usize,
+        name: String,
+    },
     Product(Box<UnitShape>, Box<UnitShape>),
     Quotient(Box<UnitShape>, Box<UnitShape>),
     Power(Box<UnitShape>, i64),
@@ -98,15 +225,25 @@ impl UnitShape {
         unit: &impl Fn(usize, usize) -> Option<Arc<UnitScale>>,
     ) -> Option<Arc<UnitScale>> {
         Some(match self {
-            Self::Unit { offset, len } => unit(*offset, *len)?,
+            Self::Unit { offset, len, .. } => unit(*offset, *len)?,
             Self::Product(left, right) => {
                 Arc::new(left.scale(unit)?.product(right.scale(unit)?.as_ref(), 1)?)
             }
             Self::Quotient(left, right) => {
                 Arc::new(left.scale(unit)?.product(right.scale(unit)?.as_ref(), -1)?)
             }
-            Self::Power(base, exponent) => Arc::new(base.scale(unit)?.power(*exponent)?),
+            Self::Power(base, exponent) => Arc::new(base.scale(unit)?.power(*exponent as f64)?),
         })
+    }
+
+    /// The same unit as powers of the names it is written with.
+    fn powers(&self, unit: &impl Fn(usize, usize) -> Option<DeclarationId>) -> Option<UnitPowers> {
+        match self {
+            Self::Unit { offset, len, name } => Some(UnitPowers::of(unit(*offset, *len), name)),
+            Self::Product(left, right) => left.powers(unit)?.product(&right.powers(unit)?, 1),
+            Self::Quotient(left, right) => left.powers(unit)?.product(&right.powers(unit)?, -1),
+            Self::Power(base, exponent) => base.powers(unit)?.power(*exponent as f64),
+        }
     }
 }
 
@@ -353,7 +490,7 @@ impl<'a> ScaleDerivation<'a> {
                     let EvaluatedValue::Integer(exponent) = exponent else {
                         return None;
                     };
-                    self.node_scale(expression, left)?.power(exponent)
+                    self.node_scale(expression, left)?.power(exponent as f64)
                 }
                 _ => None,
             },
@@ -468,15 +605,18 @@ impl UnitBindings {
             match self.by_site.get(&(document, *offset, *len)) {
                 Some(UnitBinding::Resolved(id)) => {
                     unit.scale = self.scales.get(id).cloned();
+                    unit.powers = UnitPowers::of(Some(*id), &unit.text);
                     unit.binding = QuantityUnitBinding::Resolved(*id);
                 }
                 Some(UnitBinding::Invalid) => *value = EvaluatedValue::UnresolvedOperand,
                 Some(UnitBinding::Unsupported) | None => {
-                    unit.scale = shape.scale(&|offset, len| {
-                        self.scales
-                            .get(self.compound_names.get(&(document, offset, len))?)
-                            .cloned()
-                    });
+                    let named =
+                        |offset, len| self.compound_names.get(&(document, offset, len)).copied();
+                    unit.scale =
+                        shape.scale(&|offset, len| self.scales.get(&named(offset, len)?).cloned());
+                    unit.powers = shape
+                        .powers(&named)
+                        .unwrap_or_else(|| UnitPowers::of(None, &unit.text));
                     unit.binding = QuantityUnitBinding::Unsupported;
                 }
             }

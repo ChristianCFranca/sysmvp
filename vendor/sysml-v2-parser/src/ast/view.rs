@@ -339,7 +339,7 @@ pub enum CalcDefBodyElement {
     PartUsage(Box<Node<crate::ast::PartUsage>>),
 }
 
-/// Return declaration: `return` (`:>>`)? name? (`:`|`:>`) type (`=` expr)? `;`.
+/// Return declaration: `return` kind? (`:>>`)? name? (`:`|`:>`) type (`=` expr)? `;`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct ReturnDecl {
@@ -353,7 +353,8 @@ pub struct ReturnDecl {
     /// `None` for the untyped named forms `return result [1..1];` / `return sampling = ...;`
     /// (Domain Libraries `SampledFunctions.sysml`).
     pub type_name: Option<QualifiedReferenceId>,
-    /// True for `return :>> name : Type = …` (validation `10b`).
+    /// True when a redefinition stands where the name would: `return :>> name : Type = …`
+    /// (validation `10b`), `return attribute :>> name = …`.
     pub is_redefine: bool,
     /// True when the type is introduced with `:>` rather than `:` (validation `10b` rollups).
     pub is_subsetting: bool,
@@ -389,14 +390,36 @@ pub enum ReturnKindKeyword {
     Attribute,
     /// `feature`.
     Feature,
+    /// `enum`.
+    Enumeration,
+    /// `item`.
+    Item,
+    /// `part`.
+    Part,
+    /// `ref`.
+    Reference,
 }
 
 impl ReturnKindKeyword {
+    /// Every kind keyword a return declaration is read with.
+    pub const ALL: &'static [Self] = &[
+        Self::Attribute,
+        Self::Feature,
+        Self::Enumeration,
+        Self::Item,
+        Self::Part,
+        Self::Reference,
+    ];
+
     /// The authored keyword spelling.
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Attribute => "attribute",
             Self::Feature => "feature",
+            Self::Enumeration => "enum",
+            Self::Item => "item",
+            Self::Part => "part",
+            Self::Reference => "ref",
         }
     }
 }
