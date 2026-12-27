@@ -113,6 +113,14 @@ describe("the general view", () => {
     }
   });
 
+  it("says in a `metadata` compartment what the annotations of a part say (7.27.1, Table 26)", () => {
+    const { byName } = sceneOf("station-metadata");
+    const metadata = (name: string) => byName(name).compartments.find((compartment) => compartment.title === "metadata")?.lines.map(text);
+    expect(metadata("chosen")).toEqual(["Rationale", '  text = "The certified sensor keeps the review short, and its price fits the budget of the airfield."']);
+    // A marker has only its name to say.
+    expect(metadata("spare")).toEqual(["Issue", '  text = "Its supplier has not confirmed the delivery."', "Marker"]);
+  });
+
   it("nests package members in a package with its name in the tab, without import boxes", () => {
     const { byName, scene, nodes } = sceneOf("general-packages");
     const fleet = byName("Fleet");

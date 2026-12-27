@@ -79,10 +79,17 @@ function merge(pieces: readonly TextRun[]): TextLine {
 
 /**
  * Wraps a line at word boundaries so no line is wider than `width`, measured with the drawing's
- * fonts. A single word wider than `width` keeps a line of its own.
+ * fonts. A single word wider than `width` keeps a line of its own. Every line keeps the
+ * indentation of the first.
  */
 export function wrapLine(line: TextLine, width: number, measure: TextMeasurer): TextLine[] {
   if (measure.lineWidth(line) <= width) return [line];
+  const [first, ...rest] = line;
+  const indent = /^\s*/.exec(first.text)![0];
+  if (indent) {
+    const text = [{ ...first, text: first.text.slice(indent.length) }, ...rest];
+    return wrapLine(text, width - measure.width(indent, first.role), measure).map((wrapped) => [{ text: indent, role: first.role }, ...wrapped]);
+  }
   const lines: TextLine[] = [];
   let current: TextRun[] = [];
   let used = 0;

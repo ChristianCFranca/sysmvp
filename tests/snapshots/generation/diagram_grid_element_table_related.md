@@ -444,6 +444,7 @@ package Related {
     "metadata": {
       "cells": [],
       "columns": [],
+      "complete": false,
       "layout": "element-table",
       "rows": [
         3,

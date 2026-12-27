@@ -13,6 +13,7 @@ pub mod draw_input;
 pub mod edge_kind;
 mod edges;
 mod graph_normalization;
+mod grid_matrix;
 mod hit_target;
 mod ibd_edges;
 mod ibd_node;

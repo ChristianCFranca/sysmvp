@@ -10,6 +10,7 @@
 
 use std::collections::BTreeSet;
 
+use crate::index::types::ScopeBits;
 use crate::lower::facts::OwnedEndFeature;
 use crate::model::resolver::SemanticModel;
 use crate::model::DeclarationId;
@@ -105,6 +106,18 @@ impl<D> SemanticModel<D> {
             RedefinitionCheckKind::RenderingUsage => self.library_role_check(kind),
         };
         self.resolved_outcome(outcome)
+    }
+
+    /// Every feature `symbol` redefines, directly or through other redefinitions.
+    pub(crate) fn redefined_transitively(&self, symbol: crate::SymbolId) -> Vec<crate::SymbolId> {
+        let Some(declaration) = self.declaration_of(symbol) else {
+            return Vec::new();
+        };
+        self.types
+            .specialization()
+            .ancestors_in_scope(declaration, ScopeBits::Redefinition)
+            .filter_map(|redefined| self.symbol_id(redefined))
+            .collect()
     }
 
     /// Whether `source` directly redefines `target` in this publication, authored or implied.

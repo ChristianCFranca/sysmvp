@@ -986,6 +986,7 @@ package Kettle {
         3,
         2
       ],
+      "complete": true,
       "layout": "relationship-matrix",
       "rows": [
         1,

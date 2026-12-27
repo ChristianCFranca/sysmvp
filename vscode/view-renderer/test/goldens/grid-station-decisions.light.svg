@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="259" viewBox="0 0 828 259" data-theme="light" data-view-kind="grid-view">
+
+<rect class="vr-canvas" width="828" height="259" fill="#EEEEF1"/>
+<g class="vr-frame"><rect x="8" y="8" width="812" height="243" rx="6" fill="none" stroke="#C9C8D6" stroke-width="1"/><path d="M14,8 H184.01 V26 L176.01,34 H8 V14 Q8,8 14,8 Z" fill="#E3E3EA" stroke="#C9C8D6" stroke-width="1"/><text x="20" y="24.45" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F">«view» </tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#040316">decisions</tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F"> : GridView</tspan></text><text x="20" y="51.29" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Design::*[@Rationale or @Issue];</tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="400" fill="#7A7990">  2 of 2</tspan></text><text x="20" y="67.56" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">render decisionColumns;</tspan></text><text x="20" y="83.84" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="10.5" font-weight="400" fill="#7A7990">2 exposed</tspan></text></g>
+<rect x="28" y="124.83" width="771.15" height="105.55" fill="#FFFFFF" stroke="#B5B4C6"/>
+<rect x="28" y="124.83" width="771.15" height="31.53" fill="#E6E6EE"/>
+<text x="38" y="144.04" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">ID</text>
+<text x="70.6" y="144.04" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">Name</text>
+<text x="127.81" y="144.04" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">rationale</text>
+<text x="567.81" y="144.04" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">issue</text>
+<line x1="28" y1="156.35" x2="799.15" y2="156.35" stroke="#DCDCE4"/>
+<text x="70.6" y="174.14" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">chosen</text>
+<text x="127.81" y="174.14" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#1E1D33" xml:space="preserve">The certified sensor keeps the review short, and its price fits the budget of the</text>
+<text x="127.81" y="190.81" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#1E1D33" xml:space="preserve">airfield.</text>
+<rect x="28" y="201.7" width="771.15" height="28.68" fill="#F7F7F9"/>
+<line x1="28" y1="201.7" x2="799.15" y2="201.7" stroke="#DCDCE4"/>
+<text x="70.6" y="219.49" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">spare</text>
+<text x="567.81" y="219.49" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#1E1D33" xml:space="preserve">Its supplier has not confirmed the delivery.</text>
+<line x1="60.6" y1="124.83" x2="60.6" y2="230.38" stroke="#DCDCE4"/>
+<line x1="117.81" y1="124.83" x2="117.81" y2="230.38" stroke="#DCDCE4"/>
+<line x1="557.81" y1="124.83" x2="557.81" y2="230.38" stroke="#DCDCE4"/>
+</svg>

@@ -178,7 +178,7 @@ function entryOf(projection: Projection, index: number): GridEntry {
   return { node: index, id, name, keyword: `${keywords}${type}`, type, text: id ? `${id} ${name}` : name };
 }
 
-function matrix(input: ViewInput, projection: Extract<Projection, { kind: "grid-view" }>): RelationshipMatrix {
+function matrix(projection: Extract<Projection, { kind: "grid-view" }>): RelationshipMatrix {
   const { metadata } = projection;
   const rows = metadata.rows.map((index) => entryOf(projection, index));
   const columns = metadata.columns.map((index) => entryOf(projection, index));
@@ -206,9 +206,7 @@ function matrix(input: ViewInput, projection: Extract<Projection, { kind: "grid-
   const kinds = [...counts.entries()]
     .map(([key, relationships]) => ({ ...markKindOf(key), count: relationships.size }))
     .sort((a, b) => rank(a.key) - rank(b.key) || a.key.localeCompare(b.key));
-  const specification = input.specification;
-  const complete = !!specification && specification.rendering.status === "none" && specification.exposures.length === 2;
-  return { layout: "matrix", rows, columns, cells, kinds, complete };
+  return { layout: "matrix", rows, columns, cells, kinds, complete: metadata.complete };
 }
 
 function rank(key: string): number {
@@ -266,7 +264,7 @@ export function buildGrid(input: ViewInput): GridModel {
   const notices: string[] = [];
   let content: RelationshipMatrix | ElementTable;
   if (projection.metadata.layout === "relationship-matrix") {
-    const built = matrix(input, projection);
+    const built = matrix(projection);
     if (!built.complete && input.specification?.rendering.status === "none") {
       notices.push("Rows and columns list only elements with a relationship. Expose two groups, rows first, to see untraced elements.");
     }

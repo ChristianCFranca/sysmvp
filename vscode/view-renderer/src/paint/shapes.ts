@@ -149,6 +149,9 @@ function wrapped(node: SceneNode, context: MeasureContext, wraps: (line: TextLin
   };
 }
 
+/** Whether a compartment line is a text to read, a documentation or a metadata value, which wraps. */
+export const isProse = (line: TextLine) => line[0]?.role === "docText";
+
 /**
  * A box shape whose compartment text wraps, so a requirement's text or a documentation keeps a
  * readable width. `wraps` says which lines may; every line does when it is left out.
@@ -208,9 +211,9 @@ const notePainter: ShapePainter = {
 };
 
 export const CORE_SHAPES: ShapePainter[] = [
-  boxPainter({ id: "definition", palette: "definition", radius: (c) => c.tokens.radius.definition, stroke: (c) => c.tokens.stroke.definition }),
-  boxPainter({ id: "usage", palette: "usage", radius: (c) => c.tokens.radius.usage, stroke: (c) => c.tokens.stroke.usage, accent: true, shadow: true }),
-  boxPainter({ id: "reference", palette: "reference", radius: (c) => c.tokens.radius.usage, stroke: (c) => c.tokens.stroke.usage, dash: (c) => c.tokens.dash.reference }),
+  wrappingBox(boxPainter({ id: "definition", palette: "definition", radius: (c) => c.tokens.radius.definition, stroke: (c) => c.tokens.stroke.definition }), isProse),
+  wrappingBox(boxPainter({ id: "usage", palette: "usage", radius: (c) => c.tokens.radius.usage, stroke: (c) => c.tokens.stroke.usage, accent: true, shadow: true }), isProse),
+  wrappingBox(boxPainter({ id: "reference", palette: "reference", radius: (c) => c.tokens.radius.usage, stroke: (c) => c.tokens.stroke.usage, dash: (c) => c.tokens.dash.reference }), isProse),
   boxPainter({ id: "unsupported", palette: "unsupported", radius: (c) => c.tokens.radius.usage, stroke: (c) => c.tokens.stroke.usage, dash: (c) => c.tokens.dash.unsupported }),
   packagePainter,
   notePainter,

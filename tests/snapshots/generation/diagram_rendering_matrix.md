@@ -824,6 +824,7 @@ package Trace {
         4,
         2
       ],
+      "complete": false,
       "layout": "relationship-matrix",
       "rows": [
         0,

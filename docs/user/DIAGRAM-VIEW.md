@@ -108,11 +108,11 @@ A view's kind comes from the standard view definition that types it. The panel d
 
 | View kind | Shows |
 | --- | --- |
-| **General View** | Definitions, usages and the relationships between them, with compartments; packages as folders; use cases with actors and subjects; requirements with doc, subject, constraints, `satisfy`, `verify` and `frame`. |
+| **General View** | Definitions, usages and the relationships between them, with compartments; packages as folders; use cases with actors and subjects; requirements with doc, subject, constraints, `satisfy`, `verify` and `frame`; what each annotation says, in a `metadata` compartment. |
 | **Interconnection View** | Parts, ports on the part boundary, connections, interfaces, flows with their items, and bindings. What an action binds or passes between its own parameters is drawn in an Action Flow View. Flows that share their ends with a connection or interface are arrowheads on its line; a flow with no connection under it is a line of its own. |
 | **Action Flow View** | Actions, successions, control nodes, parameters and swimlanes. An `accept` action says what it waits for: a payload, `after 60 [s]`, `at noon`, `when level > limit`. |
 | **State Transition View** | Nested and parallel states, each with its `doc` text and its entry, do and exit actions, and transitions labelled by their trigger, guard and effect. |
-| **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. With `render asElementTable;`, a table of each element's ID, name and `doc` text; connections also list what they connect. |
+| **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. With `render asElementTable;`, a table of each element's ID, name and `doc` text; connections also list what they connect. A rendering can declare [more columns](#columns-of-a-table). |
 
 Other standard view kinds (Sequence, Browser, Geometry) are not drawn yet.
 
@@ -208,6 +208,43 @@ view requirementsToParts : GridView {
     expose Design::*[@SysML::PartUsage];
 }
 ```
+
+### Columns of a table
+
+A rendering that specializes `asElementTable` declares the columns to add, one `columnView` each, and
+the view renders it:
+
+```sysml
+private import Views::*;
+private import ModelingMetadata::*;
+
+rendering designColumns :> asElementTable {
+    view powerDemand ordered :> columnView { expose Station::powerDemand; }
+    view yearlyCost ordered :> columnView { expose Station::yearlyCost; }
+    view rationale ordered :> columnView { expose Rationale::text; }
+}
+view designFigures : GridView {
+    expose Design::*[@SysML::PartUsage];
+    render designColumns;
+}
+```
+
+The columns come in the order they are declared, each under its name. `ordered` is there because
+`columnView` is ordered, and a feature that subsets an ordered one must be ordered too.
+
+- **An attribute.** Each cell is the value the attribute has in the element of the row, whether the
+  element writes it, inherits it or redefines it. A formula is evaluated with the values of that
+  element; where a value is missing, the cell shows the formula. The cell is empty when the
+  attribute has no value or the element does not have the attribute.
+- **A feature of a metadata definition.** Each cell is what the annotations of the element say:
+  `Rationale::text` and `Issue::text` give the text of each `@Rationale` and `@Issue`, one line for
+  each annotation. `Risk::totalRisk` gives its `probability` and `impact`.
+- **Several features.** A column that exposes features of different names lists them,
+  `mass = 2.5, power = 130`. A column without an `expose` lists the features of the element that its
+  `filter` selects.
+
+A General View needs no column for metadata: it writes what the annotations say in the element's
+`metadata` compartment.
 
 ### Which requirement frames which concern
 

@@ -650,6 +650,7 @@ package Station {
         5,
         4
       ],
+      "complete": true,
       "layout": "relationship-matrix",
       "rows": [
         2,

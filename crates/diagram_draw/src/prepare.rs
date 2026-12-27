@@ -2412,53 +2412,9 @@ fn prepare_browser(visualization: &Value) -> Value {
     })
 }
 
-fn build_relationship_matrix(node_ids: &[String], graph_edges: &[Value]) -> Vec<Value> {
-    let mut edge_by_pair: HashMap<String, Vec<String>> = HashMap::new();
-    for edge in graph_edges {
-        let source = as_string(field(edge, "source"), "");
-        let target = as_string(field(edge, "target"), "");
-        if source.is_empty() || target.is_empty() {
-            continue;
-        }
-        let label = as_string(
-            first_present([
-                field(edge, "name"),
-                field(edge, "label"),
-                field(edge, "type"),
-                field(edge, "rel_type"),
-            ]),
-            "",
-        );
-        if label.is_empty() {
-            continue;
-        }
-        edge_by_pair
-            .entry(format!("{source}::{target}"))
-            .or_default()
-            .push(label);
-    }
-    let mut cells = Vec::new();
-    for source in node_ids {
-        for target in node_ids {
-            let labels = edge_by_pair
-                .get(&format!("{source}::{target}"))
-                .cloned()
-                .unwrap_or_default();
-            cells.push(json!({
-                "source": source,
-                "target": target,
-                "present": !labels.is_empty(),
-                "labels": labels,
-            }));
-        }
-    }
-    cells
-}
-
 fn prepare_grid(visualization: &Value) -> Value {
     let graph = graph_for_standard_view(visualization);
     let hints = projection_hints(visualization);
-    let relationship_matrix = as_string(field(hints, "gridSubtype"), "") == "relationship_matrix";
     let mut cells: Vec<Value> = as_array(field(graph, "nodes"))
         .iter()
         .map(|node| {
@@ -2490,16 +2446,6 @@ fn prepare_grid(visualization: &Value) -> Value {
         as_string(field(left, "qualifiedName"), "")
             .cmp(&as_string(field(right, "qualifiedName"), ""))
     });
-    let node_ids: Vec<String> = cells
-        .iter()
-        .map(|cell| as_string(field(cell, "id"), ""))
-        .filter(|id| !id.is_empty())
-        .collect();
-    let matrix_cells = if relationship_matrix {
-        build_relationship_matrix(&node_ids, as_array(field(graph, "edges")))
-    } else {
-        Vec::new()
-    };
     let column_views: Vec<Value> = as_array(field(hints, "columnViews"))
         .iter()
         .map(|entry| {
@@ -2550,10 +2496,6 @@ fn prepare_grid(visualization: &Value) -> Value {
         .collect();
     let mut meta = json!({
         "cells": cells,
-        "relationshipMatrix": relationship_matrix,
-        "matrixRowIds": if relationship_matrix { json!(node_ids) } else { json!([]) },
-        "matrixColIds": if relationship_matrix { json!(node_ids) } else { json!([]) },
-        "matrixCells": matrix_cells,
         "provisional": column_views.iter().any(|column| field(column, "supported") != &json!(true)),
     });
     if !columns.is_null() {
@@ -2731,7 +2673,6 @@ fn enrich_typed_catalog_product(selected_kind: &str, product: &mut Value) {
         }
         "grid-view" => {
             let nodes = as_array(field(product, "nodes")).to_vec();
-            let edges = as_array(field(product, "edges")).to_vec();
             let metadata = field(field(product, "meta"), "viewMetadata");
             let indexes = |key: &str| -> Vec<usize> {
                 as_array(field(metadata, key))
@@ -2740,36 +2681,8 @@ fn enrich_typed_catalog_product(selected_kind: &str, product: &mut Value) {
                     .filter(|index| *index < nodes.len())
                     .collect()
             };
-            let header = |index: &usize| json!({ "id": field(&nodes[*index], "id"), "label": field(&nodes[*index], "label") });
             let mut meta = as_object(field(product, "meta"));
-            if as_string(field(metadata, "layout"), "") == "relationship-matrix" {
-                // SysML v2 9.2.20.2.5: a relationship matrix. Each cell is a projected edge; its
-                // kind is the edge's.
-                let cells: Vec<Value> = as_array(field(metadata, "cells"))
-                    .iter()
-                    .filter_map(|cell| {
-                        let row = field(cell, "row").as_u64()? as usize;
-                        let column = field(cell, "column").as_u64()? as usize;
-                        let edge = edges.get(field(cell, "edge").as_u64()? as usize)?;
-                        Some(json!({
-                            "source": field(nodes.get(row)?, "id"),
-                            "target": field(nodes.get(column)?, "id"),
-                            "edgeId": field(edge, "id"),
-                            "kind": field(edge, "edgeKind"),
-                        }))
-                    })
-                    .collect();
-                meta.insert("relationshipMatrix".into(), json!(true));
-                meta.insert(
-                    "matrixRows".into(),
-                    json!(indexes("rows").iter().map(header).collect::<Vec<_>>()),
-                );
-                meta.insert(
-                    "matrixColumns".into(),
-                    json!(indexes("columns").iter().map(header).collect::<Vec<_>>()),
-                );
-                meta.insert("matrixCells".into(), Value::Array(cells));
-            } else {
+            if !meta.contains_key("matrix") {
                 // A table with one row for each exposed element.
                 let cells: Vec<Value> = indexes("rows")
                     .iter()
@@ -3143,7 +3056,7 @@ fn prepare_typed_diagram_product(input: &Value) -> Option<Result<Value, String>>
             },
         })
     });
-    if field(field(input, "rendering"), "kind").as_str() == Some("element-table") {
+    if rendering_kind == Some("element-table") {
         return Some(
             serde_json::from_value(field(input, "elementTable").clone())
                 .map_err(|error| format!("invalid element table: {error}"))
@@ -3589,9 +3502,10 @@ fn prepare_typed_diagram_product(input: &Value) -> Option<Result<Value, String>>
             .collect::<Vec<_>>(),
         "viewMetadata": metadata,
         "projectionLimitations": field(field(input, "completeness"), "reasons"),
-        // Which end of a matrix's relationships its rows hold: `source` or `target`.
-        "matrixRowEnd": field(field(field(input, "rendering"), "matrix"), "rows"),
     });
+    if let Some(matrix) = crate::grid_matrix::matrix(projection) {
+        meta["matrix"] = json!(matrix);
+    }
     if let Some(sequence_diagram) = sequence_diagram {
         meta["sequenceDiagram"] = sequence_diagram;
     }
@@ -3731,38 +3645,5 @@ mod tests {
         );
         assert_eq!(field(&rows[0], "hasChildren"), true);
         assert_eq!(field(&rows[1], "parentId"), "zRoot");
-    }
-
-    #[test]
-    fn grid_relationship_matrix_keeps_every_kind_between_a_pair() {
-        let prepared = prepare_view_data(&json!({
-            "view": "grid-view",
-            "projectionHints": { "gridSubtype": "relationship_matrix" },
-            "generalViewGraph": {
-                "nodes": [
-                    { "id": "a", "name": "a", "type": "part" },
-                    { "id": "b", "name": "b", "type": "part" }
-                ],
-                "edges": [
-                    { "source": "a", "target": "b", "type": "Dependency" },
-                    { "source": "a", "target": "b", "type": "Satisfy" }
-                ]
-            }
-        }))
-        .expect("prepare");
-        assert_eq!(field(field(&prepared, "meta"), "relationshipMatrix"), true);
-        let cells = as_array(field(field(&prepared, "meta"), "matrixCells"));
-        let cell = cells
-            .iter()
-            .find(|entry| {
-                as_string(field(entry, "source"), "") == "a"
-                    && as_string(field(entry, "target"), "") == "b"
-            })
-            .expect("a→b cell");
-        assert_eq!(field(cell, "present"), true);
-        assert_eq!(
-            field(cell, "labels").clone(),
-            json!(["Dependency", "Satisfy"])
-        );
     }
 }

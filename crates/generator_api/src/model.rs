@@ -1344,6 +1344,7 @@ impl GeneratorModelView {
             rows,
             columns,
             cells,
+            ..
         } = &projection.metadata
         else {
             return Err(unsupported());
@@ -3411,6 +3412,7 @@ fn grid_trace_matrix(
         rows,
         columns,
         cells,
+        complete: true,
     }
 }
 
@@ -3456,6 +3458,7 @@ fn grid_table(
             .collect(),
         columns: Vec::new(),
         cells: Vec::new(),
+        complete: false,
     }
 }
 
@@ -3615,6 +3618,7 @@ fn grid_metadata(
             rows,
             columns,
             cells,
+            complete: false,
         };
     }
     DiagramViewMetadata::Grid {
@@ -3629,6 +3633,7 @@ fn grid_metadata(
                 edge: *edge_index as u32,
             })
             .collect(),
+        complete: false,
     }
 }
 

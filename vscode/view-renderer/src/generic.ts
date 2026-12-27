@@ -248,6 +248,29 @@ export function documentationLines(texts: readonly string[]): TextLine[] {
   );
 }
 
+/**
+ * A metadata usage as lines of a `metadata` compartment: the name of its definition, then one
+ * indented `name = value` line for each feature it gives a value, as in Table 26. The values wrap
+ * like documentation (`wrappingBox`): a rationale is a text, and it is read here.
+ */
+export function metadataLines(context: BuildContext, index: number, inherited: boolean): TextLine[] {
+  const { projection } = context;
+  const node = projection.nodes[index];
+  const types = typeLabels(node);
+  const name = node.name || types.length === 0
+    ? memberLine(context, index, inherited)
+    : [...(inherited ? [run("^", "memberType")] : []), run(types.join(", "), "member")];
+  const values = (owner: number, indent: string): TextLine[] =>
+    childrenOf(projection, owner).flatMap((child) => {
+      const feature = projection.nodes[child];
+      if (feature.notationRole === "annotation") return [];
+      const nested = values(child, `${indent}  `);
+      if (!feature.valuePart && nested.length === 0) return [];
+      return [[run(`${indent}${feature.name ?? keywordOf(feature.metaclass)}${feature.valuePart ? ` ${feature.valuePart}` : ""}`, "docText")], ...nested];
+    });
+  return [name, ...values(index, "  ")];
+}
+
 /** A member of a compartment and whether its owner inherits it. */
 export interface CompartmentMember {
   index: number;

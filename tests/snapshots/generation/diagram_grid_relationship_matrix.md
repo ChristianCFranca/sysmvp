@@ -992,6 +992,7 @@ package Trace {
         1,
         2
       ],
+      "complete": false,
       "layout": "relationship-matrix",
       "rows": [
         6,

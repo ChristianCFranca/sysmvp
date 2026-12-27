@@ -12,7 +12,7 @@
 //   feature is in the view, and its value (`= 600 [m]`). Members inherited from a type that is
 //   itself drawn in the view are shown on that type, not repeated (`^` marks the inherited
 //   members of a node whose general type is not drawn, first in their compartment).
-//   Annotations (doc, comment, metadata) are not listed as features.
+//   Metadata has a compartment with its values (Table 26); a doc or a comment is not listed.
 // - Decomposition (8.2.3.6 composite-feature-membership and noncomposite-feature-membership): a
 //   part, item or occurrence usage owned by a drawn definition or usage is drawn as its own node
 //   below its owner, joined by a filled diamond (composite) or a hollow diamond (reference) at
@@ -32,7 +32,7 @@
 //
 // Everything here is read from typed product facts: exposed roots, ownership, compartments,
 // notation roles, membership edges and relationship edges. Nothing is inferred from names.
-import { MEMBERSHIP_EDGE_KINDS, compartmentsOf, declaredRelationships, draftNode, edgeElementNodes, edgeId, isPrefixAnnotation, memberLine, nodeId, prefixKeywords, withoutBoxesDrawnAsEdges } from "../generic.ts";
+import { MEMBERSHIP_EDGE_KINDS, compartmentsOf, declaredRelationships, draftNode, edgeElementNodes, edgeId, isPrefixAnnotation, memberLine, metadataLines, nodeId, prefixKeywords, withoutBoxesDrawnAsEdges } from "../generic.ts";
 import type { Point } from "../geometry.ts";
 import type { ProductEdge, ProductNode } from "../input.ts";
 import type { BuildContext, EdgeNotation, EdgePainter, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
@@ -195,12 +195,13 @@ export function generalContent(context: BuildContext): SceneContent {
     draft.children = item.children.map(emit);
     draft.compartments = compartmentsOf(context.projection, node)
       .map(({ kind, members }): SceneCompartment => {
+        const isMetadata = kind === "metadata";
         const shown = members.filter(
-          ({ index, inherited }) => !(hideInherited && inherited) && listed(index) && !drawn.has(index) && !isPrefixAnnotation(nodes[index]),
+          ({ index, inherited }) => !(hideInherited && inherited) && (isMetadata || listed(index)) && !drawn.has(index) && !isPrefixAnnotation(nodes[index]),
         );
         return {
           title: compartmentTitle(node, kind, shown.map(({ index }) => index)),
-          lines: shown.map(({ index, inherited }) => memberLine(context, index, inherited)),
+          lines: shown.flatMap(({ index, inherited }) => (isMetadata ? metadataLines(context, index, inherited) : [memberLine(context, index, inherited)])),
         };
       })
       .filter((compartment) => compartment.lines.length > 0);

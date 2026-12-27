@@ -15,15 +15,15 @@
 // - Each transition as one arrow, from the scene's transitions rather than the generic graph
 //   (which carries the transition and its own succession as two edges), labelled with the
 //   transition-label production `trigger [guard] / effect`.
-// - A parallel state's substates as concurrent regions, separated by dashed lines.
+// - The substates of a parallel state as any others: «parallel» is all that tells them apart
+//   (Table 17, 8.2.3.18). A dashed divider between them is UML, not SysML.
 //
 // The product names each vertex's node (`StateVertex.node`) and each transition's origin node
 // (`StateTransition.origin`); this module places by those indexes and never matches by name.
 import type { ProductNode, Projection } from "../input.ts";
 import { compartmentsOf, documentationLines, draftNode, isPrefixAnnotation, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels, valueText } from "../generic.ts";
-import type { PlacedNode } from "../geometry.ts";
-import type { BuildContext, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
-import { boxPainter, nodeGroup, wrappingBox, type BoxStyle } from "../paint/shapes.ts";
+import type { BuildContext, RendererModule, ShapePainter } from "../registry.ts";
+import { boxPainter, isProse, nodeGroup, wrappingBox, type BoxStyle } from "../paint/shapes.ts";
 import { attrs } from "../paint/svg.ts";
 import { run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneNode, type TextLine } from "../scene.ts";
 
@@ -36,8 +36,6 @@ type StateTransition = StateScene["transitions"][number];
 export const STATE_SHAPES = {
   state: "state",
   stateDefinition: "state-def",
-  parallelState: "parallel-state",
-  parallelStateDefinition: "parallel-state-def",
   initial: "initial-pseudostate",
   final: "final-pseudostate",
 } as const;
@@ -167,10 +165,8 @@ export function stateTransitionContent(context: BuildContext): SceneContent {
     if (isState) {
       const keyword = node.metaclass === "StateDefinition" ? "state def" : node.metaclass === "ExhibitStateUsage" ? "exhibit state" : "state";
       draft.header = [[run(`«${keyword}»`, "keyword")], nameLine(node)];
-      const parallel = node.parallel === true;
-      if (parallel) draft.header.push([run("«parallel»", "keyword")]);
-      if (node.metaclass === "StateDefinition") draft.shape = parallel ? STATE_SHAPES.parallelStateDefinition : STATE_SHAPES.stateDefinition;
-      else draft.shape = parallel ? STATE_SHAPES.parallelState : STATE_SHAPES.state;
+      if (node.parallel === true) draft.header.push([run("«parallel»", "keyword")]);
+      draft.shape = node.metaclass === "StateDefinition" ? STATE_SHAPES.stateDefinition : STATE_SHAPES.state;
     }
 
     const listed = new Set<number>();
@@ -294,53 +290,8 @@ export function stateTransitionContent(context: BuildContext): SceneContent {
 // ---------------------------------------------------------------------------------------------
 // Painters
 
-/** A parallel state's box: its substates (concurrent regions) separated by dashed lines. */
-function parallelStatePainter(style: BoxStyle): ShapePainter {
-  const base = boxPainter(style);
-  return {
-    id: style.id,
-    measure: base.measure,
-    paint(placed, context) {
-      const body = base.paint(placed, context);
-      if (placed.children.length < 2) return body;
-      return body.replace(/<\/g>$/, `${regionDividers(placed, context)}</g>`);
-    },
-  };
-}
-
-/** The text of a `doc` compartment wraps; the other lines of a state keep to one line each. */
-const isDocumentation = (line: TextLine) => line[0]?.role === "docText";
-
 const stateStyle = (id: string): BoxStyle => ({ id, palette: "usage", radius: (c) => c.tokens.radius.usage, stroke: (c) => c.tokens.stroke.usage, accent: true, shadow: true });
 const stateDefinitionStyle = (id: string): BoxStyle => ({ id, palette: "definition", radius: (c) => c.tokens.radius.definition, stroke: (c) => c.tokens.stroke.definition });
-
-/** Dashed dividers between the concurrent regions of a parallel state. */
-export function regionDividers(placed: PlacedNode, context: PaintContext): string {
-  const regions = placed.children.map((child) => child.box);
-  const top = placed.box.y + placed.contentHeight;
-  const bottom = placed.box.y + placed.box.height;
-  const left = placed.box.x;
-  const right = placed.box.x + placed.box.width;
-  const stroke = { stroke: context.theme.state.region, "stroke-width": context.tokens.stroke.rule, "stroke-dasharray": context.tokens.dash.region };
-  // Regions side by side get vertical dividers; regions stacked get horizontal ones.
-  const byX = [...regions].sort((a, b) => a.x - b.x);
-  const sideBySide = byX.every((box, i) => i === 0 || box.x >= byX[i - 1].x + byX[i - 1].width);
-  const lines: string[] = [];
-  if (sideBySide) {
-    for (let i = 1; i < byX.length; i += 1) {
-      const x = (byX[i - 1].x + byX[i - 1].width + byX[i].x) / 2;
-      lines.push(`<line ${attrs({ x1: x, y1: top, x2: x, y2: bottom, ...stroke })}/>`);
-    }
-  } else {
-    const byY = [...regions].sort((a, b) => a.y - b.y);
-    for (let i = 1; i < byY.length; i += 1) {
-      if (byY[i].y < byY[i - 1].y + byY[i - 1].height) continue;
-      const y = (byY[i - 1].y + byY[i - 1].height + byY[i].y) / 2;
-      lines.push(`<line ${attrs({ x1: left, y1: y, x2: right, y2: y, ...stroke })}/>`);
-    }
-  }
-  return `<g class="vr-regions">${lines.join("")}</g>`;
-}
 
 /** start-node: a filled circle. */
 const initialPainter: ShapePainter = {
@@ -382,10 +333,8 @@ export const stateTransitionModule: RendererModule = {
   id: "state-transition",
   kinds: [{ kind: "state-transition-view", build: stateTransitionContent }],
   shapes: [
-    wrappingBox(boxPainter(stateStyle(STATE_SHAPES.state)), isDocumentation),
-    wrappingBox(boxPainter(stateDefinitionStyle(STATE_SHAPES.stateDefinition)), isDocumentation),
-    wrappingBox(parallelStatePainter(stateStyle(STATE_SHAPES.parallelState)), isDocumentation),
-    wrappingBox(parallelStatePainter(stateDefinitionStyle(STATE_SHAPES.parallelStateDefinition)), isDocumentation),
+    wrappingBox(boxPainter(stateStyle(STATE_SHAPES.state)), isProse),
+    wrappingBox(boxPainter(stateDefinitionStyle(STATE_SHAPES.stateDefinition)), isProse),
     initialPainter,
     finalPainter,
   ],

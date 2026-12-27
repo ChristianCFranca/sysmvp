@@ -199,6 +199,7 @@ package GridNegative {
     "metadata": {
       "cells": [],
       "columns": [],
+      "complete": false,
       "layout": "element-table",
       "rows": []
     },

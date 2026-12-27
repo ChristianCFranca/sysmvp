@@ -2290,6 +2290,7 @@ package Kettle {
         17,
         20
       ],
+      "complete": true,
       "layout": "relationship-matrix",
       "rows": [
         8,

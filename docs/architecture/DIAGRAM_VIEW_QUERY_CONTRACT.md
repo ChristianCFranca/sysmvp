@@ -66,7 +66,7 @@ negation preserves unresolved, ambiguous and unsupported predicate outcomes.
 | State transition | Exposed state definitions; states and the states they own; final nodes; initial/succession and transition endpoints; trigger/guard/effect facts; the entry, do and exit action of a state with its role (`stateSubaction`); provenance | State/control nodes, a state's nested states inside it, its state actions, and transition edges with typed trigger, guard, effect, source, and completeness |
 | Sequence | Exposed participants/lifelines; authored sends/messages and resolved ends; authoritative ordering; activations/fragments only when published | Lifeline columns and message edges. No activation, fragment, or message order is fabricated |
 | Browser | Resolved exposure plus canonical membership facts (owned and inherited) and source identities | Collapsible membership tree rooted at the exposed scope (SysML 9.2.20.2.2): each row's owned members and, for a usage, the members it inherits from its types, siblings in declaration order. The exposed roots' members are projected; deeper branches are projected when the client names them by row key (`spec42/diagram` `expanded`). Each row records its membership (`owned`/`inherited`) and whether its members are `loaded`, `unloaded` or `none`; inherited rows are drawn with the `^` prefix (8.2.3.6). Lowering structure (flow ends and their descendants, value expressions) is not a member to browse. Authored anonymous features remain members; an absent name does not identify lowering structure |
-| Grid | Explicit exposed elements; authored relationships between two exposed elements (allocation, dependency, binding, and the General View's specialization family), including relationship usages owned outside the exposed scope | SysML 9.2.20.2.5: a relationship matrix. Rows are the exposed elements at the source ends of those relationships, columns those at the target ends, both in declaration order, and each relationship is a cell naming its edge; an exposed element with no such relationship is neither. The members of exposed elements are not rows. Without any such relationship the grid is an element table with one row per exposed element. Labels never create a cell or column |
+| Grid | Explicit exposed elements; authored relationships between two exposed elements (allocation, dependency, binding, and the General View's specialization family), including relationship usages owned outside the exposed scope | SysML 9.2.20.2.5: a relationship matrix. Rows are the exposed elements at the source ends of those relationships, columns those at the target ends, both in declaration order, and each relationship is a cell naming its edge; an exposed element with no such relationship is neither. The members of exposed elements are not rows. Without any such relationship the grid is an element table with one row per exposed element. With two exposures and no rendering, the exposures are the two axes: the matrix lists every element of each, related or not (`complete`). Labels never create a cell or column |
 | Geometry | Authored or evaluated geometry facts and their source/provenance | Provisional 2D primitives only for authoritative coordinates. Otherwise the exposed elements remain present with typed geometry incompleteness |
 
 ## Explicit degraded states
@@ -142,8 +142,11 @@ that passes the view's filters gets one row. The original projection retains the
 its content. Spec42 supplies Identifier (short name) and Name as leading columns and includes
 Documentation when the table contains requirements. A rendering's views that specialize the
 standard `columnView` contribute the remaining columns in semantic membership order. Spec42 applies
-each column view's exposure and filter to the row's members and displays the selected member names.
-A cell without a value is null. Each row retains the exposed element's semantic reference and
+a column view that exposes features to what each of them is in the row's element: the feature, one
+that redefines it, or, for a feature of a metadata definition, the entries that redefine it in the
+element's annotations. The cell gives the value alone, or `name = value` when the column exposes
+features of different names. A column view without an exposure applies its filter to the row's members
+and gives `name = value` for each. A cell without a value is null. Each row retains the exposed element's semantic reference and
 source location.
 
 General and Grid views consume the semantic requirement traceability facts. Satisfaction
@@ -230,7 +233,9 @@ by specialization within the view form one family, listed in family-name order w
 common port type. The renderer colours connectors by family and draws a legend; it does not derive
 port types itself. Schema 10 adds a node's authored `multiplicity` as it is written in a label
 (`[6]`, `[0..*]`), or `null` when none was authored or a bound is an expression; a multiplicity, its
-bounds and any KerML expression that is not a SysML usage are never nodes of a view. The generated schema constant is derived from the Rust owner and imported by
+bounds and any KerML expression that is not a SysML usage are never nodes of a view. The grid
+metadata's `complete` says that a matrix's axes list every element their exposures give, so an empty
+row or column is an untraced element. The generated schema constant is derived from the Rust owner and imported by
 TypeScript consumers. A product of an earlier schema is not accepted. The renderer's legacy pre-schema-5 adapters
 remain boundary-only compatibility code. A future incompatible wire change must increment `schemaVersion`, regenerate
 the bindings, update the checked-in product corpus, and migrate consumers in the same change.

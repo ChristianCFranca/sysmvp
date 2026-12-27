@@ -10,4 +10,9 @@ rows: Array<number>,
 /**
  * Node indexes, in exposure order; empty for an element table.
  */
-columns: Array<number>, cells: Array<GridCell>, };
+columns: Array<number>, cells: Array<GridCell>,
+/**
+ * Whether a matrix lists every element its two exposures give an axis, related or not: an
+ * empty row or column is then an element without a trace.
+ */
+complete: boolean, };

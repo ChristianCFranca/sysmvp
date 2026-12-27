@@ -251,6 +251,32 @@ Two sets that the OCL includes are left out, because a view of them says nothing
 Fixture:
 [sysml_view_exposes_inherited_members](../tests/snapshots/validation/sysml_view_exposes_inherited_members.md).
 
+### What a column view shows
+
+`asElementTable` "renders a View as a table, with one row for each exposed Element and columns rendered
+by applying the columnViews in order to the Element in each row" (SysML 2.0 9.2.19.2.1, p. 507).
+Neither that clause nor the library says what applying a view to an element gives: "there are no
+specific constructs provided in SysML for specifying that" (7.26.4, p. 154). The OMG examples only
+render a column with `asTextualNotation`.
+
+Decision (2026-12-27): a column view that exposes a feature shows what that feature is in the element
+of the row, which is the feature itself, inherited or owned, or the one that redefines it. The same
+reading gives the text of a rationale. The features in the body of a metadata usage "redefine each of
+the features of the definition and binds them" (7.27.2, p. 159), so a column that exposes
+`ModelingMetadata::Rationale::text` shows the `text` of each `@Rationale` that annotates the element.
+A column exists only where the rendering declares it: a filter such as `[@Rationale]` selects rows and
+adds no column. Fixtures:
+[diagram_element_table_column_values](../tests/snapshots/generation/diagram_element_table_column_values.md),
+[diagram_element_table_metadata](../tests/snapshots/generation/diagram_element_table_metadata.md) and
+[diagram_element_table_metadata_undeclared](../tests/snapshots/generation/diagram_element_table_metadata_undeclared.md).
+
+### The substates of a parallel state
+
+A parallel state is marked with «parallel» under its name and nothing else: its substates are boxes
+like any others (SysML 2.0 Table 17, p. 115; `state-name-compartment` and `state-def-name-compartment`,
+8.2.3.18). The dashed line that UML draws between concurrent regions is not in the notation, where a
+dashed box is a reference to a state (`state-ref`), so SysMVP draws none.
+
 ### Connectors inside an action, in an Interconnection View
 
 The graphical notation lists what an interconnection view holds as alternatives of

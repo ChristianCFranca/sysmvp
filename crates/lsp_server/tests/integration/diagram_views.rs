@@ -262,11 +262,16 @@ fn requirement_table_value_edit_replaces_one_authored_expression() {
     let threshold = column("threshold");
     let enabled = column("enabled");
     let limit = row("Limit 🧪");
-    assert_eq!(rows[limit]["cells"][threshold], "threshold = 21");
-    assert_eq!(rows[limit]["cells"][enabled], "enabled = true");
+    // A column of one feature shows its value; a column of several names them.
+    assert_eq!(rows[limit]["cells"][threshold], "21");
+    assert_eq!(rows[limit]["cells"][enabled], "true");
+    assert_eq!(
+        rows[limit]["cells"][column("both")],
+        "threshold = 21, enabled = true"
+    );
     // An inherited value shows, though only a value authored on the row's element is editable.
-    assert_eq!(rows[row("Derived")]["cells"][threshold], "threshold = 21");
-    assert_eq!(rows[row("Calculated")]["cells"][threshold], "threshold = 3");
+    assert_eq!(rows[row("Derived")]["cells"][threshold], "21");
+    assert_eq!(rows[row("Calculated")]["cells"][threshold], "3");
 
     let affordances = session.request(
         "spec42/modelEditAffordances",
@@ -338,7 +343,7 @@ fn requirement_table_value_edit_replaces_one_authored_expression() {
     session.wait_for_publications(&[&uri]);
     let (_, new_digest, table) = read_table(&mut session, &uri);
     assert_ne!(new_digest, digest);
-    assert_eq!(table["rows"][limit]["cells"][threshold], "threshold = 24");
+    assert_eq!(table["rows"][limit]["cells"][threshold], "24");
     let (response, edit) = session.request_with_workspace_edit(method, params);
     assert_eq!(response["error"]["code"], -32801);
     assert!(edit.is_none());

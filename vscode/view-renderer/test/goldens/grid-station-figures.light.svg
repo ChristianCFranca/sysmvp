@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="306" height="226" viewBox="0 0 306 226" data-theme="light" data-view-kind="grid-view">
+
+<rect class="vr-canvas" width="306" height="226" fill="#EEEEF1"/>
+<g class="vr-frame"><rect x="8" y="8" width="290" height="210" rx="6" fill="none" stroke="#C9C8D6" stroke-width="1"/><path d="M14,8 H170.65 V26 L162.65,34 H8 V14 Q8,8 14,8 Z" fill="#E3E3EA" stroke="#C9C8D6" stroke-width="1"/><text x="20" y="24.45" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F">«view» </tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#040316">figures</tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#4A495F"> : GridView</tspan></text><text x="20" y="51.29" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">expose Design::*;</tspan></text><text x="20" y="67.56" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2E2D45">render figureColumns;</tspan></text></g>
+<rect x="28" y="108.55" width="249.21" height="88.88" fill="#FFFFFF" stroke="#B5B4C6"/>
+<rect x="28" y="108.55" width="249.21" height="31.53" fill="#E6E6EE"/>
+<text x="38" y="127.76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">ID</text>
+<text x="70.6" y="127.76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">Name</text>
+<text x="127.81" y="127.76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">mass</text>
+<text x="175.63" y="127.76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">power</text>
+<text x="228.87" y="127.76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">reports</text>
+<line x1="28" y1="140.08" x2="277.21" y2="140.08" stroke="#DCDCE4"/>
+<text x="70.6" y="157.86" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">chosen</text>
+<text x="127.81" y="157.86" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#1E1D33" xml:space="preserve">2.5</text>
+<text x="175.63" y="157.86" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#1E1D33" xml:space="preserve">130</text>
+<text x="228.87" y="157.86" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#1E1D33" xml:space="preserve">96</text>
+<rect x="28" y="168.75" width="249.21" height="28.68" fill="#F7F7F9"/>
+<line x1="28" y1="168.75" x2="277.21" y2="168.75" stroke="#DCDCE4"/>
+<text x="70.6" y="186.54" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">spare</text>
+<text x="127.81" y="186.54" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#1E1D33" xml:space="preserve">3</text>
+<text x="175.63" y="186.54" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#1E1D33" xml:space="preserve">150</text>
+<text x="228.87" y="186.54" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#1E1D33" xml:space="preserve">96</text>
+<line x1="60.6" y1="108.55" x2="60.6" y2="197.43" stroke="#DCDCE4"/>
+<line x1="117.81" y1="108.55" x2="117.81" y2="197.43" stroke="#DCDCE4"/>
+<line x1="165.63" y1="108.55" x2="165.63" y2="197.43" stroke="#DCDCE4"/>
+<line x1="218.87" y1="108.55" x2="218.87" y2="197.43" stroke="#DCDCE4"/>
+</svg>

@@ -6,9 +6,11 @@
 
 use std::collections::HashSet;
 
+use serde::Deserialize;
 use serde_json::Value;
 
 use crate::behavior_common::{truncate_label, PreparedNode, PreparedView};
+use crate::grid_matrix::{self, Matrix};
 use crate::json_util::{as_array, as_string, field};
 use crate::svg::{format_number as n, Element};
 use crate::sysml_node::format_stereotype;
@@ -160,8 +162,12 @@ pub fn render_grid_view(
     _width: f64,
     _height: f64,
 ) -> (Element, (f64, f64, f64, f64)) {
-    if field(&prepared.meta, "relationshipMatrix") == &Value::Bool(true) {
-        return render_relationship_matrix(prepared, theme);
+    if let Some(matrix) = prepared
+        .meta
+        .get("matrix")
+        .and_then(|matrix| Matrix::deserialize(matrix).ok())
+    {
+        return grid_matrix::render(&matrix, &prepared.title, theme);
     }
 
     let cells = source_cells(prepared);
@@ -296,247 +302,6 @@ pub fn render_grid_view(
             left + table_width + 80.0,
             top + row_top + row_height + 80.0,
         ),
-    )
-}
-
-/// A row or column of a relationship matrix: the node it is and the name it is headed with.
-struct MatrixHeader {
-    id: String,
-    label: String,
-}
-
-fn matrix_headers(meta: &Value, key: &str, legacy_key: &str) -> Vec<MatrixHeader> {
-    let typed = as_array(field(meta, key));
-    if !typed.is_empty() {
-        return typed
-            .iter()
-            .map(|entry| MatrixHeader {
-                id: as_string(field(entry, "id"), ""),
-                label: as_string(field(entry, "label"), ""),
-            })
-            .filter(|header| !header.id.is_empty())
-            .collect();
-    }
-    as_array(field(meta, legacy_key))
-        .iter()
-        .map(|value| as_string(value, ""))
-        .filter(|id| !id.is_empty())
-        .map(|id| MatrixHeader {
-            label: short_matrix_label(&id),
-            id,
-        })
-        .collect()
-}
-
-/// The keyword a relationship kind is shown with, as on its edge in a General View.
-fn matrix_kind_keyword(kind: &str) -> String {
-    match kind {
-        "" => String::new(),
-        "specializes" | "specialization" => "specializes".into(),
-        other => format!("«{other}»"),
-    }
-}
-
-/// A relationship matrix (SysML v2 9.2.20.2.5): rows are the elements at the source end of the
-/// relationships, columns those at the target end, and a cell holds one dot for each relationship
-/// from its row to its column, with the relationship kinds as its tooltip. A legend under the
-/// title names the kinds the matrix shows.
-fn render_relationship_matrix(
-    prepared: &PreparedView,
-    theme: &Theme,
-) -> (Element, (f64, f64, f64, f64)) {
-    let rows = matrix_headers(&prepared.meta, "matrixRows", "matrixRowIds");
-    let columns = matrix_headers(&prepared.meta, "matrixColumns", "matrixColIds");
-    let matrix_cells = as_array(field(&prepared.meta, "matrixCells"));
-    // The relationships from each row to each column: their kinds and their edges.
-    let relationships = |row: &str, column: &str| -> Vec<(String, String)> {
-        matrix_cells
-            .iter()
-            .filter(|entry| {
-                as_string(field(entry, "source"), "") == row
-                    && as_string(field(entry, "target"), "") == column
-            })
-            .flat_map(|entry| {
-                let edge = as_string(field(entry, "edgeId"), "");
-                let labels = as_array(field(entry, "labels"));
-                if labels.is_empty() {
-                    vec![(as_string(field(entry, "kind"), ""), edge)]
-                } else {
-                    labels
-                        .iter()
-                        .map(|label| (as_string(label, ""), edge.clone()))
-                        .collect()
-                }
-            })
-            .collect()
-    };
-    const CHARACTER: f64 = 6.2;
-    const LABEL_LIMIT: usize = 48;
-    let label_width =
-        |header: &MatrixHeader| header.label.chars().count().min(LABEL_LIMIT) as f64 * CHARACTER;
-    let cell_size = 36.0;
-    // Room for the longest row name, and for the longest column name written upwards at 45°.
-    let row_header = rows.iter().map(label_width).fold(60.0_f64, f64::max) + 16.0;
-    let column_header = columns.iter().map(label_width).fold(40.0_f64, f64::max)
-        * std::f64::consts::FRAC_1_SQRT_2
-        + 24.0;
-    let left = 40.0;
-    let mut kinds: Vec<String> = matrix_cells
-        .iter()
-        .flat_map(|entry| {
-            let labels = as_array(field(entry, "labels"));
-            if labels.is_empty() {
-                vec![as_string(field(entry, "kind"), "")]
-            } else {
-                labels.iter().map(|label| as_string(label, "")).collect()
-            }
-        })
-        .filter(|kind| !kind.is_empty())
-        .collect();
-    kinds.sort();
-    kinds.dedup();
-    let legend_top = 76.0;
-    let top = legend_top + 24.0;
-
-    let mut root = Element::new("g").attr("class", "viz-root");
-    root = root.child(title_text(
-        prepared.title.as_str(),
-        "Relationship Matrix",
-        theme,
-    ));
-    if !kinds.is_empty() {
-        root = root.child(
-            Element::new("text")
-                .attr("class", "grid-relationship-matrix-legend")
-                .attr_f("x", left)
-                .attr_f("y", legend_top)
-                .style("font-size", "11px")
-                .style("fill", theme.text_secondary)
-                .text(format!(
-                    "{} · ● {}",
-                    // A satisfaction matrix lists the requirements, the relationships' targets,
-                    // as its rows.
-                    if field(&prepared.meta, "matrixRowEnd").as_str() == Some("target") {
-                        "rows: target · columns: source"
-                    } else {
-                        "rows: source · columns: target"
-                    },
-                    kinds
-                        .iter()
-                        .map(|kind| matrix_kind_keyword(kind))
-                        .collect::<Vec<_>>()
-                        .join(", ")
-                )),
-        );
-    }
-
-    let mut layer = Element::new("g")
-        .attr("class", "grid-relationship-matrix")
-        .attr("transform", format!("translate({},{})", n(left), n(top)));
-    for (index, column) in columns.iter().enumerate() {
-        let x = row_header + index as f64 * cell_size + cell_size / 2.0;
-        let y = column_header - 6.0;
-        layer = layer.child(
-            Element::new("text")
-                .attr("class", "grid-relationship-matrix-column")
-                .attr("data-node-id", column.id.clone())
-                .attr_f("x", x)
-                .attr_f("y", y)
-                .attr("transform", format!("rotate(-45, {}, {})", n(x), n(y)))
-                .style("font-size", "10px")
-                .style("fill", theme.text_primary)
-                .text(truncate_label(&column.label, LABEL_LIMIT)),
-        );
-    }
-    for (row_index, row) in rows.iter().enumerate() {
-        let y = column_header + row_index as f64 * cell_size;
-        layer = layer.child(
-            Element::new("text")
-                .attr("class", "grid-relationship-matrix-row")
-                .attr("data-node-id", row.id.clone())
-                .attr_f("x", row_header - 8.0)
-                .attr_f("y", y + cell_size / 2.0 + 4.0)
-                .attr("text-anchor", "end")
-                .style("font-size", "10px")
-                .style("fill", theme.text_primary)
-                .text(truncate_label(&row.label, LABEL_LIMIT)),
-        );
-        for (column_index, column) in columns.iter().enumerate() {
-            let entries = relationships(&row.id, &column.id);
-            let present = !entries.is_empty();
-            let x = row_header + column_index as f64 * cell_size;
-            let mut cell_group = Element::new("g")
-                .attr("class", "grid-relationship-matrix-cell")
-                .attr("data-row-id", row.id.clone())
-                .attr("data-col-id", column.id.clone())
-                // The cell's place in the product's grid, which is how an edit addresses it.
-                .attr("data-row-index", row_index.to_string())
-                .attr("data-column-index", column_index.to_string())
-                .child(
-                    Element::new("rect")
-                        .attr_f("x", x)
-                        .attr_f("y", y)
-                        .attr_f("width", cell_size - 2.0)
-                        .attr_f("height", cell_size - 2.0)
-                        .style(
-                            "fill",
-                            if present {
-                                theme.node_fill
-                            } else {
-                                theme.canvas_background
-                            },
-                        )
-                        .style("stroke", theme.node_border)
-                        .style("stroke-width", "1px"),
-                );
-            if present {
-                let edges: Vec<&str> = entries
-                    .iter()
-                    .map(|(_, edge)| edge.as_str())
-                    .filter(|edge| !edge.is_empty())
-                    .collect();
-                if !edges.is_empty() {
-                    cell_group = cell_group.attr("data-edge-ids", edges.join(" "));
-                }
-                let dot_spacing = 10.0;
-                let dots_width = (entries.len().saturating_sub(1)) as f64 * dot_spacing;
-                let start_x = x + (cell_size - 2.0) / 2.0 - dots_width / 2.0;
-                for index in 0..entries.len() {
-                    cell_group = cell_group.child(
-                        Element::new("text")
-                            .attr_f("x", start_x + index as f64 * dot_spacing)
-                            .attr_f("y", y + (cell_size - 2.0) / 2.0 + 4.0)
-                            .attr("text-anchor", "middle")
-                            .style("font-size", "12px")
-                            .style("font-weight", "700")
-                            .style("fill", theme.edge_default)
-                            .text("●"),
-                    );
-                }
-                let tooltip = entries
-                    .iter()
-                    .map(|(kind, _)| matrix_kind_keyword(kind))
-                    .collect::<Vec<_>>()
-                    .join(", ");
-                cell_group = cell_group.child(
-                    Element::new("title")
-                        .text(format!("{} → {}: {tooltip}", row.label, column.label)),
-                );
-            }
-            layer = layer.child(cell_group);
-        }
-    }
-    root = root.child(layer);
-    // The last column's name, written upwards at 45°, reaches beyond the last cell.
-    let overhang = columns.last().map_or(0.0, |column| {
-        label_width(column) * std::f64::consts::FRAC_1_SQRT_2
-    });
-    let width = row_header + columns.len() as f64 * cell_size + overhang + 40.0;
-    let height = column_header + rows.len() as f64 * cell_size + 40.0;
-    let legend_width = 300.0;
-    (
-        root,
-        (0.0, 0.0, left + width.max(legend_width), top + height),
     )
 }
 
@@ -685,11 +450,6 @@ fn visibility_glyph(visibility: &str) -> &'static str {
         "Protected" => "# ",
         _ => "",
     }
-}
-
-fn short_matrix_label(id: &str) -> String {
-    let last = id.split("::").filter(|part| !part.is_empty()).last();
-    truncate_label(last.unwrap_or(id), 10)
 }
 
 fn first_row_label(row: &Value) -> &Value {

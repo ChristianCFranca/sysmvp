@@ -1661,6 +1661,9 @@ pub enum DiagramViewMetadata {
         rows: Vec<DiagramOccurrenceIdentity>,
         columns: Vec<DiagramOccurrenceIdentity>,
         cells: Vec<DiagramGridCell>,
+        /// Whether a matrix lists every element its two exposures give an axis, related or not:
+        /// an empty row or column is then an element without a trace.
+        complete: bool,
     },
     Geometry {
         elements: Vec<DiagramOccurrenceIdentity>,
@@ -1971,7 +1974,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0x087256a0d2a0c82a,
+            SCHEMA_FINGERPRINT, 0xfb7962eb6c10b188,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -1979,7 +1982,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0xb446ed2257832c5e,
+            COMPATIBILITY_TOKEN, 0xeb77d13c0acbf230,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }
