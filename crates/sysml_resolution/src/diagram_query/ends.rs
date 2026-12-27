@@ -178,11 +178,7 @@ impl<'a> ViewEnds<'a> {
     fn declaring_type(&self, feature: SymbolId) -> Option<SymbolId> {
         let owner = self.entries.get(&feature)?.owner?;
         let kind = self.entries.get(&owner)?.kind;
-        (!matches!(
-            kind,
-            ElementKind::Package | ElementKind::LibraryPackage | ElementKind::Namespace
-        ))
-        .then_some(owner)
+        (!is_package(kind)).then_some(owner)
     }
 
     /// The nearest element around `relationship` that has `feature`, its own or inherited: the
@@ -223,7 +219,7 @@ impl<'a> ViewEnds<'a> {
         };
         let outside = &named[..named.len() - shown.len()];
         let leads_there = |through: &[SymbolId]| {
-            let mut through = through.iter().rev();
+            let mut through = self.told_by(through).iter().rev();
             outside
                 .iter()
                 .rev()
@@ -240,6 +236,22 @@ impl<'a> ViewEnds<'a> {
             None => self
                 .declaring_type(*root)
                 .is_some_and(|declaring| leads_there(&[declaring])),
+        }
+    }
+
+    /// The part of a way of naming a feature that tells whose it is: the features around it, out to
+    /// the definition that declares the first of them. A definition's features belong to every
+    /// usage of it, so nothing around the definition tells more, and a package never does:
+    /// `Lib::Kettle::jug` and `Kettle::jug` are the same `jug`.
+    fn told_by<'t>(&self, through: &'t [SymbolId]) -> &'t [SymbolId] {
+        let kind = |element: &SymbolId| self.entries.get(element).map(|entry| entry.kind);
+        let namespace = through.iter().rposition(|element| {
+            kind(element).is_some_and(|kind| !kind.conforms_to(ElementKind::Feature))
+        });
+        match namespace {
+            Some(index) if kind(&through[index]).is_some_and(is_package) => &through[index + 1..],
+            Some(index) => &through[index..],
+            None => through,
         }
     }
 
@@ -386,6 +398,14 @@ impl<'a> ViewEnds<'a> {
             by_feature,
         }
     }
+}
+
+/// Whether an element of this kind only holds others: what it holds is the same in every context.
+fn is_package(kind: ElementKind) -> bool {
+    matches!(
+        kind,
+        ElementKind::Package | ElementKind::LibraryPackage | ElementKind::Namespace
+    )
 }
 
 /// One outcome for each hop of an end's path.

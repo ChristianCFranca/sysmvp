@@ -270,10 +270,13 @@ A view that exposes a feature by itself draws nothing around it, so nothing in t
 it is. SysMVP then reads how the `expose` names it: `expose prototype.jug` and `expose prototype::*`
 show the `jug` of `prototype`, without what `wired` declares. The specification does not define this
 case. A feature exposed through its definition, `expose Kettle::jug`, belongs to every kettle, and
-shows what the exposed definition or a usage of it declares about it. Fixtures:
+shows what the exposed definition or a usage of it declares about it. The package or the definition
+that the definition is in changes nothing: `expose Kettle::*` and `expose Lib::Kettle::*` are the same
+features. Fixtures:
 [diagram_general_relationships_of_another_usage](../tests/snapshots/generation/diagram_general_relationships_of_another_usage.md),
-[diagram_general_redefined_ends](../tests/snapshots/generation/diagram_general_redefined_ends.md) and
-[diagram_grid_relationships_of_another_usage](../tests/snapshots/generation/diagram_grid_relationships_of_another_usage.md).
+[diagram_general_redefined_ends](../tests/snapshots/generation/diagram_general_redefined_ends.md),
+[diagram_grid_relationships_of_another_usage](../tests/snapshots/generation/diagram_grid_relationships_of_another_usage.md) and
+[diagram_grid_path_end_exposed_through_definition](../tests/snapshots/generation/diagram_grid_path_end_exposed_through_definition.md).
 
 ### What a column view shows
 
