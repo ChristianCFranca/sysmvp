@@ -780,12 +780,18 @@ impl TreeBuilder<'_> {
             }
             Expression::UnaryOp { op, operand } if is_unary_operator(op) => {
                 let child = self.walk(&operand.value, operand.span)?;
+                // A root expression has no span of its own, and its operand is the nearest one.
+                let span = if outer_span == Span::dummy() {
+                    operand.span
+                } else {
+                    operand.span.covering(&outer_span)
+                };
                 Some(self.push(
                     RawExpressionNodeKind::Operator {
                         operator: unary_operator(op),
                         operands: Box::from([child]),
                     },
-                    operand.span.covering(&outer_span),
+                    span,
                 ))
             }
             Expression::BinaryOp { op, left, right }

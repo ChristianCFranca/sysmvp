@@ -252,7 +252,16 @@ pub enum ThenTarget {
     /// `then for n in seq { ... }` — an inline `ForLoopNode`.
     For(Box<Node<ForLoop>>),
     /// `then continue;` — a reference to an already-declared node.
-    Feature(Node<Expression>),
+    Feature(TargetSuccession),
+}
+
+/// An `ActionTargetSuccession` (SysML 8.2.2.17.8) from its connector end on: the action it names
+/// and the `UsageBody` of the succession, as in `then go { doc /* The normal path. */ }`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+pub struct TargetSuccession {
+    pub target: Node<Expression>,
+    pub body: DefinitionBody,
 }
 
 /// Direction-prefixed parameter declaration (BNF `FeatureDirection` + keyword-less `Usage`),
@@ -302,7 +311,7 @@ pub struct InOutDecl {
     pub body: ActionDefBody,
     /// `MemberPrefix` visibility: `private in x : Real;`. Every body member may carry one; without
     /// this slot the keyword had nowhere to go and the member was rejected or shredded (#178).
-    pub membership: crate::ast::Membership,
+    pub membership: Membership,
 }
 
 /// Usage kind explicitly authored on a direction-prefixed parameter declaration.
@@ -745,7 +754,7 @@ pub struct FirstStmt {
     /// `MemberPrefix` visibility, e.g. `private first A3;` (DecisionTest.sysml). Recorded with
     /// [`MembershipKind::FeatureMembership`](crate::ast::MembershipKind); the initial-node
     /// marker's plain `Membership` has no distinct kind yet.
-    pub membership: crate::ast::Membership,
+    pub membership: Membership,
     /// Name of the succession itself, e.g. `succession s first a then b;`. `None` when the
     /// bare `first ... then ...` form is used (no `succession` keyword) or the `succession`
     /// prefix is unnamed.
@@ -790,7 +799,7 @@ pub struct GuardedSuccessionDeclaration {
 pub struct GuardedSuccession {
     /// `GuardedSuccessionMember : FeatureMembership = MemberPrefix GuardedSuccession`, e.g.
     /// `public succession S first A1 if x == 0 then A2;` (DecisionTest.sysml).
-    pub membership: crate::ast::Membership,
+    pub membership: Membership,
     pub succession: Option<GuardedSuccessionDeclaration>,
     pub first: QualifiedReferenceId,
     pub if_span: Span,
@@ -820,7 +829,7 @@ pub enum ControlNodeDeclaration {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct MergeStmt {
     /// The enclosing ActionNodeMember's authored MemberPrefix.
-    pub membership: crate::ast::Membership,
+    pub membership: Membership,
     /// `ControlNodePrefix`, authored before the node keyword.
     pub prefix: crate::ast::ControlNodePrefix,
     pub declaration: ControlNodeDeclaration,
@@ -832,7 +841,7 @@ pub struct MergeStmt {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct DecisionStmt {
     /// The enclosing ActionNodeMember's authored MemberPrefix.
-    pub membership: crate::ast::Membership,
+    pub membership: Membership,
     /// `ControlNodePrefix`, authored before the node keyword.
     pub prefix: crate::ast::ControlNodePrefix,
     pub declaration: ControlNodeDeclaration,
@@ -844,7 +853,7 @@ pub struct DecisionStmt {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct JoinStmt {
     /// The enclosing ActionNodeMember's authored MemberPrefix.
-    pub membership: crate::ast::Membership,
+    pub membership: Membership,
     /// `ControlNodePrefix`, authored before the node keyword.
     pub prefix: crate::ast::ControlNodePrefix,
     pub declaration: ControlNodeDeclaration,
@@ -856,7 +865,7 @@ pub struct JoinStmt {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct ForkStmt {
     /// The enclosing ActionNodeMember's authored MemberPrefix.
-    pub membership: crate::ast::Membership,
+    pub membership: Membership,
     /// `ControlNodePrefix`, authored before the node keyword.
     pub prefix: crate::ast::ControlNodePrefix,
     pub declaration: ControlNodeDeclaration,
@@ -1282,6 +1291,8 @@ pub enum StateActionUsage {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct EntryAction {
+    /// The `MemberPrefix` of the `EntryActionMember` (SysML 8.2.2.18.1).
+    pub membership: Membership,
     pub action: StateActionUsage,
     pub body: ActionDefBody,
 }
@@ -1290,6 +1301,8 @@ pub struct EntryAction {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct DoAction {
+    /// The `MemberPrefix` of the `DoActionMember` (SysML 8.2.2.18.1).
+    pub membership: Membership,
     pub action: StateActionUsage,
     pub body: ActionDefBody,
 }
@@ -1298,6 +1311,8 @@ pub struct DoAction {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct ExitAction {
+    /// The `MemberPrefix` of the `ExitActionMember` (SysML 8.2.2.18.1).
+    pub membership: Membership,
     pub action: StateActionUsage,
     pub body: ActionDefBody,
 }

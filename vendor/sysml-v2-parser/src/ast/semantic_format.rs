@@ -305,6 +305,26 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         write!(self.writer, "({kind})")
     }
 
+    /// [`Self::write_marker`] for a member that may be written behind a visibility.
+    fn write_prefixed_marker(
+        &mut self,
+        first: &mut bool,
+        kind: &str,
+        membership: &super::Membership,
+    ) -> io::Result<()> {
+        let Some(visibility) = membership.visibility else {
+            return self.write_marker(first, kind);
+        };
+        self.write_item_prefix(first)?;
+        write!(
+            self.writer,
+            "({kind} (visibility {} ",
+            visibility_name(Some(visibility))
+        )?;
+        write_span(self.writer, &membership.span)?;
+        self.writer.write_str("))")
+    }
+
     /// Project the Identification owned by a usage even where its remaining syntax is a marker.
     fn write_identified_usage_marker(
         &mut self,
@@ -989,8 +1009,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_item_prefix(&mut first)?;
                             self.write_subject_decl(&subject.value)?;
                         }
-                        RequirementDefBodyElement::SubjectRef(_subject) => {
-                            self.write_marker(&mut first, "subject-ref")?;
+                        RequirementDefBodyElement::SubjectRef(subject) => {
+                            self.write_prefixed_marker(
+                                &mut first,
+                                "subject-ref",
+                                &subject.value.membership,
+                            )?;
                         }
                         RequirementDefBodyElement::ActorUsage(actor) => {
                             self.write_item_prefix(&mut first)?;
@@ -1002,7 +1026,9 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         }
                         RequirementDefBodyElement::Stakeholder(stakeholder) => {
                             self.write_item_prefix(&mut first)?;
-                            self.writer.write_str("(stakeholder (declaration ")?;
+                            self.writer.write_str("(stakeholder ")?;
+                            self.write_authored_visibility(&stakeholder.value.membership)?;
+                            self.writer.write_str("(declaration ")?;
                             self.write_optional_name(stakeholder.value.declaration_name)?;
                             self.writer.write_str(") (short-name ")?;
                             self.write_optional_name(stakeholder.value.short_name)?;
@@ -1054,7 +1080,9 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         }
                         RequirementDefBodyElement::Frame(frame) => {
                             self.write_item_prefix(&mut first)?;
-                            self.writer.write_str("(frame (concern-keyword ")?;
+                            self.writer.write_str("(frame ")?;
+                            self.write_authored_visibility(&frame.value.membership)?;
+                            self.writer.write_str("(concern-keyword ")?;
                             write!(self.writer, "{}", frame.value.has_concern_keyword)?;
                             self.writer.write_str(") (reference ")?;
                             if let Some(reference) = frame.value.reference {
@@ -1290,8 +1318,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_item_prefix(&mut first)?;
                             self.write_subject_decl(&subject.value)?;
                         }
-                        UseCaseDefBodyElement::SubjectRef(_subject) => {
-                            self.write_marker(&mut first, "subject-ref")?;
+                        UseCaseDefBodyElement::SubjectRef(subject) => {
+                            self.write_prefixed_marker(
+                                &mut first,
+                                "subject-ref",
+                                &subject.value.membership,
+                            )?;
                         }
                         UseCaseDefBodyElement::ActorUsage(actor) => {
                             self.write_item_prefix(&mut first)?;
@@ -1354,7 +1386,9 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         }
                         UseCaseDefBodyElement::ReturnRef(return_ref) => {
                             self.write_item_prefix(&mut first)?;
-                            self.writer.write_str("(return-ref (name ")?;
+                            self.writer.write_str("(return-ref ")?;
+                            self.write_authored_visibility(&return_ref.value.membership)?;
+                            self.writer.write_str("(name ")?;
                             self.write_optional_name(return_ref.value.name)?;
                             self.writer.write_str(") (short-name ")?;
                             self.write_optional_name(return_ref.value.short_name)?;
@@ -1411,6 +1445,10 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         UseCaseDefBodyElement::CaseReturnDecl(return_decl) => {
                             self.write_item_prefix(&mut first)?;
                             self.write_case_return(&return_decl.value)?;
+                        }
+                        UseCaseDefBodyElement::ReturnUsage(member) => {
+                            self.write_item_prefix(&mut first)?;
+                            self.write_return_usage(&member.value)?;
                         }
                         UseCaseDefBodyElement::Assign(_assign) => {
                             self.write_marker(&mut first, "assign")?;
@@ -1518,6 +1556,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_item_prefix(&mut first)?;
                             self.write_state_behavior_action(
                                 "entry",
+                                &entry.value.membership,
                                 &entry.value.action,
                                 &entry.value.body,
                             )?;
@@ -1526,6 +1565,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_item_prefix(&mut first)?;
                             self.write_state_behavior_action(
                                 "do",
+                                &action.value.membership,
                                 &action.value.action,
                                 &action.value.body,
                             )?;
@@ -1534,6 +1574,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_item_prefix(&mut first)?;
                             self.write_state_behavior_action(
                                 "exit",
+                                &exit.value.membership,
                                 &exit.value.action,
                                 &exit.value.body,
                             )?;
@@ -1627,10 +1668,13 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
     fn write_state_behavior_action(
         &mut self,
         kind: &str,
+        membership: &super::Membership,
         action: &super::StateActionUsage,
         body: &super::ActionDefBody,
     ) -> io::Result<()> {
-        write!(self.writer, "({kind} (action ")?;
+        write!(self.writer, "({kind} ")?;
+        self.write_authored_visibility(membership)?;
+        self.writer.write_str("(action ")?;
         match action {
             super::StateActionUsage::Empty => self.writer.write_str("empty")?,
             super::StateActionUsage::Perform { target, value } => {
@@ -2451,8 +2495,17 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             }
             super::ThenTarget::Perform(_)
             | super::ThenTarget::Accept(_)
-            | super::ThenTarget::Send(_)
-            | super::ThenTarget::Feature(_) => self.writer.write_str("(then-action)"),
+            | super::ThenTarget::Send(_) => self.writer.write_str("(then-action)"),
+            // Written only when it has members, so a succession that ends in `;` keeps its
+            // projection.
+            super::ThenTarget::Feature(succession) => match &succession.body {
+                super::DefinitionBody::Semicolon { .. } => self.writer.write_str("(then-action)"),
+                body @ super::DefinitionBody::Brace { .. } => {
+                    self.writer.write_str("(then-action ")?;
+                    self.write_definition_body(body)?;
+                    self.writer.write_char(')')
+                }
+            },
         }
     }
 
@@ -3203,6 +3256,10 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.write_item_prefix(&mut first)?;
                             self.write_return_declaration(&member.value)?;
                         }
+                        super::ConstraintDefBodyElement::ReturnUsage(member) => {
+                            self.write_item_prefix(&mut first)?;
+                            self.write_return_usage(&member.value)?;
+                        }
                         super::ConstraintDefBodyElement::ActionMember(member) => {
                             self.write_item_prefix(&mut first)?;
                             self.write_first_merge_member(&member.value, &member.span)?;
@@ -3218,7 +3275,9 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         &mut self,
         constraint: &super::RequireConstraint,
     ) -> io::Result<()> {
-        self.writer.write_str("(require-constraint (kind ")?;
+        self.writer.write_str("(require-constraint ")?;
+        self.write_authored_visibility(&constraint.membership)?;
+        self.writer.write_str("(kind ")?;
         self.writer.write_str(if constraint.is_assume {
             "assume"
         } else {
@@ -3453,6 +3512,10 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 super::CalcDefBodyElement::ReturnDecl(member) => {
                     self.write_item_prefix(&mut first)?;
                     self.write_return_declaration(&member.value)?;
+                }
+                super::CalcDefBodyElement::ReturnUsage(member) => {
+                    self.write_item_prefix(&mut first)?;
+                    self.write_return_usage(&member.value)?;
                 }
                 super::CalcDefBodyElement::Expression(expression) => {
                     self.write_item_prefix(&mut first)?;
@@ -5674,8 +5737,17 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_char(')')
     }
 
+    fn write_return_usage(&mut self, member: &super::ReturnUsage) -> io::Result<()> {
+        self.writer.write_str("(return-usage ")?;
+        self.write_authored_visibility(&member.membership)?;
+        self.write_package_element(member.usage.member(), &mut true)?;
+        self.writer.write_char(')')
+    }
+
     fn write_return_declaration(&mut self, declaration: &super::ReturnDecl) -> io::Result<()> {
-        self.writer.write_str("(return-declaration (name ")?;
+        self.writer.write_str("(return-declaration ")?;
+        self.write_authored_visibility(&declaration.membership)?;
+        self.writer.write_str("(name ")?;
         self.write_optional_name(declaration.name)?;
         self.writer.write_str(") (short-name ")?;
         self.write_optional_name(declaration.short_name)?;
@@ -5683,7 +5755,9 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
     }
 
     fn write_case_return(&mut self, declaration: &super::CaseReturnDecl) -> io::Result<()> {
-        self.writer.write_str("(case-return (declaration ")?;
+        self.writer.write_str("(case-return ")?;
+        self.write_authored_visibility(&declaration.membership)?;
+        self.writer.write_str("(declaration ")?;
         self.write_optional_name(declaration.declaration_name)?;
         self.writer.write_str(") (target ")?;
         if let Some(reference) = declaration.target {
@@ -6521,7 +6595,9 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
     }
 
     fn write_subject_decl(&mut self, subject: &super::SubjectDecl) -> io::Result<()> {
-        self.writer.write_str("(subject (name ")?;
+        self.writer.write_str("(subject ")?;
+        self.write_authored_visibility(&subject.membership)?;
+        self.writer.write_str("(name ")?;
         self.write_optional_name(subject.name)?;
         self.writer.write_str(") (short-name ")?;
         self.write_optional_name(subject.short_name)?;
@@ -7138,9 +7214,11 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         &mut self,
         member: &super::VerifyRequirementMember,
     ) -> io::Result<()> {
+        self.writer.write_str("(verify ")?;
+        self.write_authored_visibility(&member.membership)?;
         write!(
             self.writer,
-            "(verify (explicit-requirement {}) (requirement ",
+            "(explicit-requirement {}) (requirement ",
             member.explicit_requirement_keyword
         )?;
         if let Some(requirement) = &member.requirement {
@@ -7726,7 +7804,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         if !actor.extension_keywords.is_empty() {
             self.write_extension_keywords(&actor.extension_keywords)?;
         }
-        // Written only for a braced body, so actors that end in `;` keep their projection.
+        // Likewise for the members of a braced body.
         if matches!(actor.body, super::DefinitionBody::Brace { .. }) {
             self.writer.write_char(' ')?;
             self.write_definition_body(&actor.body)?;

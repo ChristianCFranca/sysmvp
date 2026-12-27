@@ -22,7 +22,7 @@ use crate::MembershipRole;
 use crate::StateSubactionKind;
 use sysml_v2_parser::ast::{
     ActionDefBody, DoAction, EntryAction, ExhibitState as ParserExhibitState, ExitAction,
-    Expression, MembershipKind as ParserMembershipKind, Node, PerformActionTarget,
+    Expression, Membership, MembershipKind as ParserMembershipKind, Node, PerformActionTarget,
     QualifiedReferenceId, Span, StateActionUsage, StateBodyModifier, StateDef, StateDefBody,
     StateDefBodyElement, StateUsage as ParserStateUsage, ThenStmt, Transition, TransitionAccept,
     TransitionEffect,
@@ -255,6 +255,7 @@ impl SemanticModelBuilder {
             document,
             owner,
             StateSubactionKind::Entry,
+            &node.value.membership,
             &node.value.action,
             &node.value.body,
             node.span,
@@ -271,6 +272,7 @@ impl SemanticModelBuilder {
             document,
             owner,
             StateSubactionKind::Do,
+            &node.value.membership,
             &node.value.action,
             &node.value.body,
             node.span,
@@ -287,6 +289,7 @@ impl SemanticModelBuilder {
             document,
             owner,
             StateSubactionKind::Exit,
+            &node.value.membership,
             &node.value.action,
             &node.value.body,
             node.span,
@@ -307,11 +310,13 @@ impl SemanticModelBuilder {
     ///
     /// Every form publishes its occupant of the StateSubactionMembership, which
     /// `checkActionUsageStateActionRedefinition` enumerates.
+    #[allow(clippy::too_many_arguments)]
     fn lower_state_subaction(
         &mut self,
         document: DocumentIdx,
         owner: DeclarationId,
         kind: StateSubactionKind,
+        membership: &Membership,
         action: &StateActionUsage,
         body: &ActionDefBody,
         span: Span,
@@ -380,7 +385,7 @@ impl SemanticModelBuilder {
         self.push_role_membership(
             declaration,
             MembershipKind::Feature,
-            Visibility::Default,
+            self.member_visibility(membership, ParserMembershipKind::FeatureMembership)?,
             MembershipRole::StateSubaction(kind),
             span,
         )?;

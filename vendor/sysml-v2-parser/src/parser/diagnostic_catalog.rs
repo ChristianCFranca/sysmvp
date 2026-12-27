@@ -41,6 +41,9 @@ pub const IMPORT_ALIAS_CLAUSE: &str = "import_alias_clause";
 /// `if ready then action store;`: the target of a conditional succession is a name, never a
 /// declaration (SysML 7.17.5).
 pub const CONDITIONAL_SUCCESSION_DECLARES_TARGET: &str = "conditional_succession_declares_target";
+/// `then if ready then store;`: after `then` or `else` the grammar takes an `if` action, whose
+/// branch is a body in braces, and not a conditional succession (SysML 8.2.2.17.7).
+pub const IF_ACTION_WITHOUT_BODY: &str = "if_action_without_body";
 pub const MISSING_REP_LANGUAGE: &str = "missing_rep_language";
 pub const INVALID_REP_LANGUAGE: &str = "invalid_rep_language";
 pub const NESTING_TOO_DEEP: &str = "nesting_too_deep";
@@ -76,6 +79,7 @@ pub const DOCUMENTED_CODES: &[&str] = &[
     REDUNDANT_SEMICOLON_AFTER_BODY,
     IMPORT_ALIAS_CLAUSE,
     CONDITIONAL_SUCCESSION_DECLARES_TARGET,
+    IF_ACTION_WITHOUT_BODY,
     MISSING_REP_LANGUAGE,
     INVALID_REP_LANGUAGE,
     NESTING_TOO_DEEP,

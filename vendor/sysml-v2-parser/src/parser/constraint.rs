@@ -350,20 +350,24 @@ fn own_constraint_def_body_element(
             ConstraintDefBodyElement::RequireConstraint(Box::new(n))
         })
         .parse(input)?
-    } else if starts_with_keyword(input.fragment(), b"return") {
+    } else if starts_with_keyword(after_visibility.fragment(), b"return") {
         // `ConstraintDefinition`/`ConstraintUsage` end in `CalculationBody`, whose
         // `CalculationBodyItem = ActionBodyItem | ReturnParameterMember` (SysML BNF 1378, 1382,
         // 1359, 1366, 1370). Ahead of the terminal expression arm, which read `return` as a
         // name. The same three parsers the calculation scope dispatches, in the same order and
         // behind the same guard -- the two scopes are the one production.
-        if named_return_missing_type(input) {
+        if named_return_missing_type(after_visibility) {
             return Err(nom::Err::Error(nom::error::Error::new(
                 input,
                 nom::error::ErrorKind::Tag,
             )));
         }
-        if let Ok((next, decl)) = return_decl(input) {
+        if let Ok((next, usage)) = return_usage(input) {
+            (next, ConstraintDefBodyElement::ReturnUsage(Box::new(usage)))
+        } else if let Ok((next, decl)) = return_decl(input) {
             (next, ConstraintDefBodyElement::ReturnDecl(Box::new(decl)))
+        } else if let Ok((next, usage)) = return_any_usage(input) {
+            (next, ConstraintDefBodyElement::ReturnUsage(Box::new(usage)))
         } else if let Ok((next, expr)) = return_expression_stmt(input) {
             (next, ConstraintDefBodyElement::ReturnExpression(expr))
         } else {
@@ -2357,15 +2361,19 @@ fn body_element(
     } else if starts_with_keyword(input.fragment(), b"calc") || calc_usage_follows_visibility(input)
     {
         map(calc_usage, |n| CalcDefBodyElement::CalcUsage(Box::new(n))).parse(input)?
-    } else if starts_with_keyword(input.fragment(), b"return") {
-        if named_return_missing_type(input) {
+    } else if starts_with_keyword(after_visibility, b"return") {
+        if named_return_missing_type(after_visibility_input) {
             return Err(nom::Err::Error(nom::error::Error::new(
                 input,
                 nom::error::ErrorKind::Tag,
             )));
         }
-        if let Ok((input, decl)) = return_decl(input) {
+        if let Ok((input, usage)) = return_usage(input) {
+            (input, CalcDefBodyElement::ReturnUsage(Box::new(usage)))
+        } else if let Ok((input, decl)) = return_decl(input) {
             (input, CalcDefBodyElement::ReturnDecl(Box::new(decl)))
+        } else if let Ok((input, usage)) = return_any_usage(input) {
+            (input, CalcDefBodyElement::ReturnUsage(Box::new(usage)))
         } else if let Ok((input, expr)) = return_expression_stmt(input) {
             (input, CalcDefBodyElement::ReturnExpression(expr))
         } else {
@@ -2619,6 +2627,7 @@ fn named_return_missing_type(input: Input<'_>) -> bool {
 pub(crate) fn return_expression_stmt(input: Input<'_>) -> IResult<Input<'_>, Node<Expression>> {
     let (input, _) = preceded(ws_and_notes, tag(&b"return"[..])).parse(input)?;
     let (input, _) = ws1(input)?;
+    crate::parser::namespace_member::refuse_then(input)?;
     let (input, expr) = expression(input)?;
     let (input, _) = opt(preceded(ws_and_notes, tag(&b";"[..]))).parse(input)?;
     Ok((input, expr))
@@ -2650,8 +2659,113 @@ fn other_return_recovery<'a>(
 }
 
 pub(crate) fn return_decl(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnDecl>> {
+    crate::parser::body::behind_member_prefix(input, return_decl_member, |member| {
+        &mut member.membership
+    })
+}
+
+fn return_decl_member(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnDecl>> {
     crate::parser::span::reference_transaction(input, return_decl_inner)
 }
+
+/// A `return` whose usage opens with a word that [`return_decl`] does not hold:
+/// `return calc d : Double;`, `return action a { ... }` (see [`crate::ast::ReturnUsage`]).
+pub(crate) fn return_usage(input: Input<'_>) -> IResult<Input<'_>, Node<crate::ast::ReturnUsage>> {
+    let (keyword, _) = ws_and_notes(input)?;
+    let (keyword, _) = crate::parser::lex::visibility_prefix(keyword)?;
+    let usage_start = keyword.fragment().strip_prefix(b"return");
+    let leads_usage = usage_start.is_some_and(|rest| {
+        starts_with_any_keyword(rest.trim_ascii_start(), RETURN_USAGE_STARTERS)
+    });
+    if !leads_usage {
+        return Err(nom::Err::Error(nom::error::Error::new(
+            input,
+            nom::error::ErrorKind::Tag,
+        )));
+    }
+    return_any_usage(input)
+}
+
+/// The complete `ReturnParameterMember = MemberPrefix? 'return' UsageElement` (SysML 8.2.2.19).
+/// Tried after [`return_decl`], it reads the usages whose declaration has more than that node
+/// holds (`return ref part p : P;`).
+pub(crate) fn return_any_usage(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Node<crate::ast::ReturnUsage>> {
+    crate::parser::body::behind_member_prefix(input, return_usage_member, |member| {
+        &mut member.membership
+    })
+}
+
+fn return_usage_member(input: Input<'_>) -> IResult<Input<'_>, Node<crate::ast::ReturnUsage>> {
+    let refused =
+        |input| nom::Err::Error(nom::error::Error::new(input, nom::error::ErrorKind::Tag));
+    let (start, _) = ws_and_notes(input)?;
+    if !starts_with_keyword(start.fragment(), b"return") {
+        return Err(refused(input));
+    }
+    let (rest, _) = tag(&b"return"[..]).parse(start)?;
+    let (usage_start, _) = ws_and_notes(rest)?;
+    // The visibility stands before `return`, and the usage has none of its own.
+    let (_, (_, visibility)) = crate::parser::lex::visibility_prefix(usage_start)?;
+    if visibility.is_some() {
+        return Err(refused(input));
+    }
+    crate::parser::namespace_member::refuse_then(usage_start)?;
+    crate::parser::span::reference_transaction(usage_start, |usage_start| {
+        let (rest, usage) = crate::parser::namespace_member::usage_member(usage_start)?;
+        if !usage.is_usage() {
+            return Err(refused(usage_start));
+        }
+        let membership = crate::parser::body::unprefixed_feature_membership(start);
+        Ok((
+            rest,
+            node_from_to(start, rest, crate::ast::ReturnUsage { membership, usage }),
+        ))
+    })
+}
+
+/// The words that open a `UsageElement` (SysML 8.2.2.6.4) other than the kinds of
+/// [`crate::ast::ReturnKindKeyword`], which [`return_decl`] reads.
+const RETURN_USAGE_STARTERS: &[&[u8]] = &[
+    b"abstract",
+    b"action",
+    b"allocate",
+    b"allocation",
+    b"analysis",
+    b"assert",
+    b"binding",
+    b"calc",
+    b"case",
+    b"concern",
+    b"connect",
+    b"connection",
+    b"constant",
+    b"constraint",
+    b"derived",
+    b"event",
+    b"exhibit",
+    b"flow",
+    b"include",
+    b"individual",
+    b"interface",
+    b"message",
+    b"occurrence",
+    b"perform",
+    b"port",
+    b"rendering",
+    b"requirement",
+    b"satisfy",
+    b"snapshot",
+    b"state",
+    b"succession",
+    b"timeslice",
+    b"use",
+    b"variation",
+    b"verification",
+    b"view",
+    b"viewpoint",
+];
 
 /// The keyword of the usage a `return` declares: `return attribute verdict : VerdictKind = ...;`,
 /// `return feature timeSignal : TimeSignal[1] = ...` (`Observation.kerml`, `Triggers.kerml`),
@@ -2773,6 +2887,7 @@ fn return_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ReturnDecl>> {
             start,
             input,
             ReturnDecl {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
                 short_name,
                 kind_keyword,
                 name: n,

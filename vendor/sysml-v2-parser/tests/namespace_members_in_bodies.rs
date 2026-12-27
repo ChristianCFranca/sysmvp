@@ -226,6 +226,21 @@ fn then_precedes_every_occurrence_usage_and_no_other_member() {
     );
 }
 
+/// `ReturnParameterMember = MemberPrefix? 'return' UsageElement` (8.2.2.19) has no
+/// `SourceSuccessionMember`.
+#[test]
+fn a_returned_usage_has_no_then() {
+    for usage in ["action a;", "part p : P;", "calc d : D;"] {
+        let source = |then: &str| format!("package P {{ calc c {{ return {then}{usage} }} }}");
+        assert!(parse_with_diagnostics(&source("")).errors.is_empty());
+        let refused = source("then ");
+        assert!(
+            !parse_with_diagnostics(&refused).errors.is_empty(),
+            "{refused} accepted"
+        );
+    }
+}
+
 fn check(bodies: &[&str], members: &[&str]) -> Vec<String> {
     let mut failures = Vec::new();
     for body in bodies {

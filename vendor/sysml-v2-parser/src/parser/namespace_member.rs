@@ -168,7 +168,7 @@ fn successor_member(
     crate::parser::span::reference_transaction(input, |input| {
         let (at, multiplicity) =
             nom::combinator::opt(crate::parser::usage::multiplicity_node).parse(input)?;
-        refuse_second_then(at)?;
+        refuse_then(at)?;
         let (rest, member) = crate::parser::package::package_body_element(at)?;
         let succession = SourceSuccession {
             then_span,
@@ -180,8 +180,9 @@ fn successor_member(
     })
 }
 
-/// A usage with a `then` of its own would read the second one of `then then part p;`.
-pub(crate) fn refuse_second_then(
+/// Refuses a `then` where the grammar has none. The usages that keep a `then` of their own would
+/// read the second one of `then then part p;`, and the one of `return then part p;`.
+pub(crate) fn refuse_then(
     input: Input<'_>,
 ) -> Result<(), nom::Err<nom::error::Error<Input<'_>>>> {
     match crate::parser::occurrence_prefix::keyword_token(input, b"then") {

@@ -140,6 +140,7 @@ pub(crate) fn emit_constraint_body_element(
         // The same `ReturnParameterMember` emitter the calculation scope uses; both scopes end
         // in the one `CalculationBody`.
         ConstraintDefBodyElement::ReturnDecl(r) => emit_return_decl(w, &r.value),
+        ConstraintDefBodyElement::ReturnUsage(r) => emit_return_usage(w, path, &r.value),
         ConstraintDefBodyElement::ActionMember(n) => {
             super::behavior::emit_action_def_body_element(w, path, &n.value)
         }
@@ -292,6 +293,7 @@ pub(crate) fn emit_calc_body_element(
             super::root::emit_kerml_relationship_decl(w, path, &n.value)
         }
         CalcDefBodyElement::ReturnDecl(r) => emit_return_decl(w, &r.value),
+        CalcDefBodyElement::ReturnUsage(r) => emit_return_usage(w, path, &r.value),
         CalcDefBodyElement::KermlFeature(f) => emit_kerml_feature(w, path, &f.value),
         CalcDefBodyElement::Invariant(i) => emit_kerml_invariant_member(w, path, &i.value),
         CalcDefBodyElement::Connector(c) => emit_kerml_connector_member(w, path, &c.value),
@@ -729,7 +731,18 @@ pub(crate) fn emit_kerml_succession_member(
     emit_calc_body(w, path, &succession.body)
 }
 
+pub(crate) fn emit_return_usage(
+    w: &mut EmitWriter<'_>,
+    path: &str,
+    ret: &crate::ast::ReturnUsage,
+) -> Result<(), EmitError> {
+    emit_visibility(w, ret.membership.visibility);
+    w.push_str("return ");
+    super::root::emit_package_body_element(w, path, &ret.usage.member().value)
+}
+
 pub(crate) fn emit_return_decl(w: &mut EmitWriter<'_>, ret: &ReturnDecl) -> Result<(), EmitError> {
+    emit_visibility(w, ret.membership.visibility);
     w.push_str("return ");
     if let Some(kind) = ret.kind_keyword {
         w.push_str(kind.as_str());

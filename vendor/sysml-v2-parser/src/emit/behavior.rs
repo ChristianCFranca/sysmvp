@@ -395,6 +395,24 @@ pub(crate) fn emit_action_branch_body(
     }
 }
 
+/// The branch after `else`, whose shorthand names its target with no `then`
+/// (`DefaultTargetSuccession`, SysML 8.2.2.17.8).
+fn emit_action_else_branch(
+    w: &mut EmitWriter<'_>,
+    path: &str,
+    branch: &crate::ast::ActionBranchBody,
+) -> Result<(), EmitError> {
+    if let crate::ast::ActionBranchBody::Shorthand(member) = branch {
+        if let ActionDefBodyElement::ThenAction(then) = &member.value {
+            if let ThenTarget::Feature(succession) = &then.value.target {
+                w.push_char(' ');
+                return emit_target_succession(w, path, succession);
+            }
+        }
+    }
+    emit_action_branch_body(w, path, branch)
+}
+
 pub(crate) fn emit_action_def_body(
     w: &mut EmitWriter<'_>,
     path: &str,
@@ -527,7 +545,7 @@ pub(crate) fn emit_action_def_body_element(
             emit_action_branch_body(w, path, &i.value.then_body)?;
             if let Some(else_body) = &i.value.else_body {
                 w.push_str(" else");
-                emit_action_branch_body(w, path, else_body)?;
+                emit_action_else_branch(w, path, else_body)?;
             }
             Ok(())
         }
@@ -679,7 +697,7 @@ pub(crate) fn emit_action_usage_body_element(
             emit_action_branch_body(w, path, &i.value.then_body)?;
             if let Some(else_body) = &i.value.else_body {
                 w.push_str(" else");
-                emit_action_branch_body(w, path, else_body)?;
+                emit_action_else_branch(w, path, else_body)?;
             }
             Ok(())
         }
@@ -777,7 +795,7 @@ pub(crate) fn emit_then_action_pub(
             emit_action_branch_body(w, path, &i.value.then_body)?;
             if let Some(else_body) = &i.value.else_body {
                 w.push_str(" else");
-                emit_action_branch_body(w, path, else_body)?;
+                emit_action_else_branch(w, path, else_body)?;
             }
             Ok(())
         }
@@ -795,12 +813,17 @@ pub(crate) fn emit_then_action_pub(
             emit_until_parameter(w, l.value.until.as_ref())
         }
         ThenTarget::For(f) => emit_for_loop(w, path, &f.value),
-        ThenTarget::Feature(f) => {
-            emit_expression(w, &f.value)?;
-            w.push_char(';');
-            Ok(())
-        }
+        ThenTarget::Feature(succession) => emit_target_succession(w, path, succession),
     }
+}
+
+fn emit_target_succession(
+    w: &mut EmitWriter<'_>,
+    path: &str,
+    succession: &crate::ast::TargetSuccession,
+) -> Result<(), EmitError> {
+    emit_expression(w, &succession.target.value)?;
+    emit_definition_body(w, path, &succession.body)
 }
 
 pub(crate) fn emit_perform(
@@ -1117,16 +1140,19 @@ fn emit_state_def_body_element(
             super::root::emit_annotating_member(w, path, member)
         }
         StateDefBodyElement::Entry(action) => {
+            emit_visibility(w, action.value.membership.visibility);
             w.push_str("entry");
             emit_state_action_usage(w, path, &action.value.action)?;
             emit_action_def_body(w, path, &action.value.body)
         }
         StateDefBodyElement::Do(action) => {
+            emit_visibility(w, action.value.membership.visibility);
             w.push_str("do");
             emit_state_action_usage(w, path, &action.value.action)?;
             emit_action_def_body(w, path, &action.value.body)
         }
         StateDefBodyElement::Exit(action) => {
+            emit_visibility(w, action.value.membership.visibility);
             w.push_str("exit");
             emit_state_action_usage(w, path, &action.value.action)?;
             emit_action_def_body(w, path, &action.value.body)

@@ -128,6 +128,31 @@ pub(crate) fn annotating_member(input: Input<'_>) -> IResult<Input<'_>, Annotati
     map(textual_representation, AnnotatingMember::TextualRep).parse(input)
 }
 
+/// The member `read` parses, behind the visibility its `MemberPrefix` writes: `private subject v;`.
+///
+/// `read` knows the member from its keyword on. A visibility in front of it lands on the
+/// membership that `membership` finds, and the node's span covers both.
+pub(crate) fn behind_member_prefix<'a, T>(
+    input: Input<'a>,
+    read: impl FnOnce(Input<'a>) -> IResult<Input<'a>, Node<T>>,
+    membership: impl FnOnce(&mut T) -> &mut crate::ast::Membership,
+) -> IResult<Input<'a>, Node<T>> {
+    let (start, _) = ws_and_notes(input)?;
+    let (member, (span, visibility)) = crate::parser::lex::visibility_prefix(start)?;
+    if visibility.is_none() {
+        return read(input);
+    }
+    let (rest, mut node) = read(member)?;
+    node.span = crate::parser::span::span_from_to(start, rest);
+    *membership(&mut node.value) = crate::ast::Membership::feature(visibility, span);
+    Ok((rest, node))
+}
+
+/// The feature membership of a member at `start` that wrote no `MemberPrefix`.
+pub(crate) fn unprefixed_feature_membership(start: Input<'_>) -> crate::ast::Membership {
+    crate::ast::Membership::feature(None, crate::parser::span::span_from_to(start, start))
+}
+
 /// The membership of a member at `start` that wrote no `MemberPrefix`.
 pub(crate) fn unprefixed_membership(start: Input<'_>) -> crate::ast::Membership {
     crate::ast::Membership::owning(None, crate::parser::span::span_from_to(start, start))

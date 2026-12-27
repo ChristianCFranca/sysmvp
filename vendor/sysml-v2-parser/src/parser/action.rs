@@ -856,9 +856,24 @@ fn then_or_else_target(input: Input<'_>) -> IResult<Input<'_>, ThenTarget> {
         // `IfNode` is itself an `ActionNode`, including its mandatory action-body parameter.
         // It must precede the feature fallback so `then if ...` retains its condition and branch
         // structure instead of being recovered as an unrecognized succession target.
-        map(if_stmt, ThenTarget::If),
+        map(if_node, ThenTarget::If),
         map(
-            nom::sequence::terminated(path_expression, preceded(ws_and_notes, tag(&b";"[..]))),
+            |input| {
+                crate::parser::span::reference_transaction(input, |input| {
+                    // A reserved word names no action (8.2.2.1.2). Read as one, the `if` of
+                    // `then if { ... }` would hide its missing condition.
+                    let (input, _) = ws_and_notes(input)?;
+                    if crate::parser::lex::segment_is_reserved_keyword(input) {
+                        return Err(nom::Err::Error(nom::error::Error::new(
+                            input,
+                            nom::error::ErrorKind::Tag,
+                        )));
+                    }
+                    let (input, target) = path_expression(input)?;
+                    let (input, body) = semicolon_or_structured_definition_body(input)?;
+                    Ok((input, crate::ast::TargetSuccession { target, body }))
+                })
+            },
             ThenTarget::Feature,
         ),
     ))
@@ -2167,6 +2182,60 @@ fn declared_succession_target_probe(input: Input<'_>) -> Option<crate::ast::Pars
     })
 }
 
+/// The error for a conditional succession written where the grammar takes something else:
+/// `then if g then b;` and `else if g then b;`.
+///
+/// After `then` (`SourceSuccessionMember`) comes the action itself, and an `IfNode` runs an
+/// `ActionBodyParameter`, whose braces are not optional (SysML 8.2.2.17.1, 8.2.2.17.7). The same
+/// holds after the `else` of an `IfNode`, while the `else` of a conditional succession takes the
+/// name of an action (8.2.2.17.8).
+pub(crate) fn if_action_without_body_error(input: Input<'_>) -> Option<crate::ast::ParseErrorNode> {
+    crate::parser::span::reference_probe(input, if_action_without_body_probe)
+}
+
+fn if_action_without_body_probe(input: Input<'_>) -> Option<crate::ast::ParseErrorNode> {
+    let keyword = |input, word: &'static [u8]| {
+        let (input, _) = ws_and_notes(input).ok()?;
+        if !starts_with_keyword(input.fragment(), word) {
+            return None;
+        }
+        with_span(tag::<_, _, nom::error::Error<_>>(word))
+            .parse(input)
+            .ok()
+    };
+    let (rest, after_then) = match keyword(input, b"then") {
+        Some((rest, _)) => (rest, true),
+        None => (keyword(input, b"else")?.0, false),
+    };
+    let (rest, (if_span, _)) = keyword(rest, b"if")?;
+    let (rest, _) = preceded(ws1, expression).parse(rest).ok()?;
+    keyword(rest, b"then")?;
+    let (message, suggestion) = if after_then {
+        (
+            "`then` takes an action, and `if ... then ...;` is a conditional succession, not an \
+             action",
+            "Remove the `then` before `if`: a conditional succession already leaves the action \
+             written before it. To run an action under a condition instead, give the `if` a \
+             body: `then if ... { ... }`.",
+        )
+    } else {
+        (
+            "`else` does not take the conditional succession `if ... then ...;`",
+            "After `if ... { ... }`, give this `if` a body too: `else if ... { ... }`. After \
+             `if ... then ...;`, name the action: `else <name>;`.",
+        )
+    };
+    Some(crate::ast::ParseErrorNode {
+        diagnostic_span: Some(if_span),
+        message: message.to_owned(),
+        code: crate::parser::diagnostic_catalog::IF_ACTION_WITHOUT_BODY.to_owned(),
+        expected: Some("an action body in braces after the condition".to_owned()),
+        found: Some("then".to_owned()),
+        suggestion: Some(suggestion.to_owned()),
+        category: Some(crate::error::DiagnosticCategory::ParseError),
+    })
+}
+
 /// If control node: `if` condition (`{` thenBody `}` | `then` target `;`) (`else` (`{` elseBody
 /// `}` | `if` ... | target `;`))?
 ///
@@ -2231,7 +2300,7 @@ fn if_stmt(input: Input<'_>) -> IResult<Input<'_>, Node<IfStmt>> {
                     map(declared_action_branch, |parameter| {
                         crate::ast::ActionBranchBody::Declared(Box::new(parameter))
                     }),
-                    map(if_stmt, if_stmt_branch),
+                    map(if_node, if_stmt_branch),
                 )),
             ),
         ))
@@ -2249,6 +2318,21 @@ fn if_stmt(input: Input<'_>) -> IResult<Input<'_>, Node<IfStmt>> {
             },
         ),
     ))
+}
+
+/// An `IfNode` (SysML 8.2.2.17.7) and nothing else. Where the grammar asks for the node, after a
+/// `then` or an `else`, `if g then b;` does not fit: it is a pair of conditional successions
+/// (8.2.2.17.8), and the node's first branch is an action body.
+fn if_node(input: Input<'_>) -> IResult<Input<'_>, Node<IfStmt>> {
+    crate::parser::span::reference_transaction(input, |input| {
+        nom::combinator::verify(if_stmt, |node: &Node<IfStmt>| {
+            !matches!(
+                node.value.then_body,
+                crate::ast::ActionBranchBody::Shorthand(_)
+            )
+        })
+        .parse(input)
+    })
 }
 
 /// Action usage body: `;`, `{` … `}`, or no body at all when the next token starts another
