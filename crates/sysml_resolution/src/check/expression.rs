@@ -860,13 +860,7 @@ impl<D> SemanticModel<D> {
                     unit: resolved_unit,
                     dimensions,
                 } => {
-                    let owner = self
-                        .storage
-                        .declaration_facts(unit.declaration)
-                        .filter(|facts| facts.expression_result.is_some())
-                        .and_then(|_| self.storage.declaration(unit.declaration))
-                        .and_then(|declaration| declaration.owner)
-                        .unwrap_or(unit.declaration);
+                    let owner = self.value_owner(unit.declaration);
                     let receiver = assigned.get(&owner).copied().unwrap_or(owner);
                     let RequiredMeasurement::Required(expected) =
                         self.expressions.required_measurement(receiver)
@@ -926,17 +920,7 @@ impl<D> SemanticModel<D> {
                         Some((actual, expected)) => (
                             DiagnosticCode::IncompatibleUnitDimension,
                             DiagnosticSeverity::Error,
-                            format!(
-                                "This value has quantity dimension {}, but {} has quantity \
-                                 dimension {}.",
-                                self.dimension_text(actual),
-                                self.effective_name(receiver)
-                                    .or_else(|| self.effective_short_name(receiver))
-                                    .map(|name| format!("feature '{name}'"))
-                                    .unwrap_or_else(|| "the receiving feature".into()),
-                                self.dimension_text(expected),
-                            )
-                            .into(),
+                            self.value_dimension_message(actual, receiver, expected),
                         ),
                         None => (
                             DiagnosticCode::UnitOfAnotherQuantity,
@@ -964,7 +948,105 @@ impl<D> SemanticModel<D> {
                 }
             }
         }
+        // A value written without a unit has the dimension of the quantities it is read from
+        // (`mass = length`), or dimension 1 when it is read from numbers (`mass = count`). The
+        // same sentence of the specification compares it.
+        let number = Dimension::default();
+        let values = self.physical_dimensions.measured_values().chain(
+            self.physical_dimensions
+                .number_values()
+                .map(|value| (value, &number)),
+        );
+        for (value, actual) in values {
+            let Some(row) = self
+                .resolved_expressions
+                .body(value)
+                .filter(|row| row.document == document)
+            else {
+                continue;
+            };
+            if !self.expressions.units(value).is_empty() {
+                continue;
+            }
+            let owner = self.value_owner(value);
+            let receiver = assigned.get(&owner).copied().unwrap_or(owner);
+            let RequiredMeasurement::Required(expected_types) =
+                self.expressions.required_measurement(receiver)
+            else {
+                continue;
+            };
+            let Some(expected) = self
+                .physical_dimensions
+                .for_measurement_types(expected_types)
+                .filter(|expected| *expected != actual)
+            else {
+                continue;
+            };
+            let Some(root) = row.root.and_then(|root| row.nodes.get(root as usize)) else {
+                continue;
+            };
+            let mut related = Vec::with_capacity(expected_types.len());
+            for want in expected_types.iter() {
+                related.push(self.related_declaration(*want, RELATED_EXPECTED_DIMENSION)?);
+            }
+            diagnostics.push(Diagnostic {
+                payload: None,
+                message: if std::ptr::eq(actual, &number) {
+                    format!(
+                        "This value is a number that has no unit, but {} has quantity dimension \
+                         {}. Give the number a unit, as in `count [kg]` for a mass.",
+                        self.receiver_text(receiver),
+                        self.dimension_text(expected),
+                    )
+                    .into()
+                } else {
+                    self.value_dimension_message(actual, receiver, expected)
+                },
+                code: DiagnosticCode::IncompatibleUnitDimension,
+                severity: DiagnosticSeverity::Error,
+                origin: DiagnosticOrigin::Semantic,
+                subject: self.symbol_id(owner),
+                location: DiagnosticLocation {
+                    document: writer::document_identity(self, document).into(),
+                    range: document_range(&self.storage, document, &root.span)?,
+                },
+                related: related.into_boxed_slice(),
+            });
+        }
         Ok(())
+    }
+
+    /// The feature an expression gives a value to: the owner of the result expression of a body,
+    /// or the declaration that holds the expression itself.
+    fn value_owner(&self, expression: DeclarationId) -> DeclarationId {
+        self.storage
+            .declaration_facts(expression)
+            .filter(|facts| facts.expression_result.is_some())
+            .and_then(|_| self.storage.declaration(expression))
+            .and_then(|declaration| declaration.owner)
+            .unwrap_or(expression)
+    }
+
+    fn value_dimension_message(
+        &self,
+        actual: &Dimension,
+        receiver: DeclarationId,
+        expected: &Dimension,
+    ) -> Box<str> {
+        format!(
+            "This value has quantity dimension {}, but {} has quantity dimension {}.",
+            self.dimension_text(actual),
+            self.receiver_text(receiver),
+            self.dimension_text(expected),
+        )
+        .into()
+    }
+
+    fn receiver_text(&self, receiver: DeclarationId) -> String {
+        self.effective_name(receiver)
+            .or_else(|| self.effective_short_name(receiver))
+            .map(|name| format!("feature '{name}'"))
+            .unwrap_or_else(|| "the receiving feature".into())
     }
 
     /// Reports each expression that measures by a unit the library declares with a wrong factor,

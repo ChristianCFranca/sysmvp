@@ -379,6 +379,7 @@ silent.
 | Case | Example | Decision | Reason |
 |---|---|---|---|
 | A value of another dimension than its attribute | `velocity : SpeedValue = 0 [m]` | **error**, `incompatible_unit_dimension` | "must have a quantity dimension that is the same". Another unit of the same dimension (`[mm]`, `['in']`) is valid, and `5 [kW] * 3 [h]` is judged by the dimension of the whole product. |
+| A value of another dimension with no unit written | `mass : MassValue = length`, `mass : MassValue = count * 2` | **error**, `incompatible_unit_dimension` (decided 2026-12-27) | The same sentence: the unit comes with the quantity that is read. Rules 1 to 4 of p. 628 give the dimension of the result of each operator, and a number has dimension 1. The pilot warns on the direct form only. |
 | Operands of different dimensions in `+`, `-` or a comparison | `length > 3 [s]` | **error**, `incompatible_quantity_dimensions` | "must all have the same quantity dimension". |
 | A quantity with a number that has no unit | `vehicle.mass <= 2000` | **error**, `incompatible_quantity_dimensions` | The number has dimension 1. A number next to a quantity of dimension 1 is accepted. |
 | A quantity compared with a bare `0` | `vehicle.mass > 0` | **warning**, `incompatible_quantity_dimensions` | The normative Geometry library does it (`xoffset > 0`, ShapeItems.sysml, lines 461 and 510), so the specification contradicts itself. |
@@ -386,10 +387,11 @@ silent.
 | A measured value for a number | `hubDiameter : Real = 18 ['in']` | **error**, `attribute_value_type_mismatch` | No value is both a "mathematical (extended) real number" (KerML 1.0 9.3.2.2.9, p. 372), of dimension 1, and a length; "the declared co-domains of the related features of a binding connector must at least overlap" (KerML 1.0 7.4.6.1, p. 47). |
 | A measured value of dimension 1 for a number | `ratio : Real = 5 [rad]` | **warning**, `attribute_value_type_mismatch` | The dimensions agree, so the argument above does not hold; the value is still not a number. |
 
-An operand or unit whose dimension the model does not decide is not an error. Six lines of the OMG
-examples break the first three rows, `velocity=0 [m]` in the Annex A model among them. They are
+An operand or unit whose dimension the model does not decide is not an error. Seven lines of the OMG
+examples break the first four rows, `velocity=0 [m]` in the Annex A model among them. They are
 listed in `conformance/spec_rules.json`. Fixtures:
 [quantity_dimension_of_value](../tests/snapshots/conformance/quantity_dimension_of_value.md),
+[quantity_dimension_without_unit](../tests/snapshots/conformance/quantity_dimension_without_unit.md),
 [quantity_compared_with_number](../tests/snapshots/conformance/quantity_compared_with_number.md) and
 [quantity_scalar_bindings](../tests/snapshots/resolution/quantity_scalar_bindings.md).
 

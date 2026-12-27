@@ -83,6 +83,7 @@ pub(crate) struct PhysicalDimensions {
     /// The dimension of each workspace expression whose value is a quantity, written with a unit
     /// or read from features that are quantities, when its operands decide it.
     measured_values: BTreeMap<DeclarationId, Dimension>,
+    number_values: BTreeSet<DeclarationId>,
     pub(crate) mismatches: BTreeMap<DocumentIdx, Vec<DimensionMismatch>>,
 }
 
@@ -91,6 +92,19 @@ impl PhysicalDimensions {
     /// each of its units measures alone.
     pub(crate) fn for_measured_value(&self, expression: DeclarationId) -> Option<&Dimension> {
         self.measured_values.get(&expression)
+    }
+
+    /// Every workspace expression whose value is a quantity of a decided dimension.
+    pub(crate) fn measured_values(&self) -> impl Iterator<Item = (DeclarationId, &Dimension)> {
+        self.measured_values
+            .iter()
+            .map(|(expression, dimension)| (*expression, dimension))
+    }
+
+    /// Every workspace expression whose value is a number read from the features of the model,
+    /// so it has dimension 1. The type check judges a value of literals only (`= 5`).
+    pub(crate) fn number_values(&self) -> impl Iterator<Item = DeclarationId> + '_ {
+        self.number_values.iter().copied()
     }
 
     /// A dimension is known only when every possible measurement type states the same powers.
@@ -236,6 +250,7 @@ pub(crate) fn settle<D>(model: &SemanticModel<D>) -> PhysicalDimensions {
             .filter_map(|id| Some((id, anchors.measurement_dimension(model, id)?)))
             .collect(),
         measured_values: BTreeMap::new(),
+        number_values: BTreeSet::new(),
         mismatches: BTreeMap::new(),
     };
     for (index, row) in model.resolved_expressions.rows.iter().enumerate() {
@@ -251,10 +266,16 @@ pub(crate) fn settle<D>(model: &SemanticModel<D>) -> PhysicalDimensions {
         }
         let mut mismatches = Vec::new();
         let result = expression_dimensions(model, &dimensions, declaration, row, &mut mismatches);
-        if let Some(result) = result.filter(|result| result.measured) {
-            dimensions
-                .measured_values
-                .insert(declaration, result.dimension);
+        match result {
+            Some(result) if result.measured => {
+                dimensions
+                    .measured_values
+                    .insert(declaration, result.dimension);
+            }
+            Some(result) if result.number_feature => {
+                dimensions.number_values.insert(declaration);
+            }
+            _ => {}
         }
         if !mismatches.is_empty() {
             dimensions
@@ -271,6 +292,8 @@ pub(crate) fn settle<D>(model: &SemanticModel<D>) -> PhysicalDimensions {
 struct OperandDimension {
     dimension: Dimension,
     measured: bool,
+    /// Some operand is a number read from a feature.
+    number_feature: bool,
     zero: bool,
     integer: Option<i64>,
 }
@@ -280,6 +303,7 @@ impl OperandDimension {
         Self {
             dimension: Dimension::default(),
             measured: false,
+            number_feature: false,
             zero: integer == Some(0),
             integer,
         }
@@ -289,6 +313,7 @@ impl OperandDimension {
         Self {
             dimension: dimension.clone(),
             measured: true,
+            number_feature: false,
             zero: false,
             integer: None,
         }
@@ -357,7 +382,10 @@ fn expression_dimensions<D>(
                                 .flatten()
                                 .any(|scalar| conforms(&model.types, *ty, scalar))
                         })
-                        .then(|| OperandDimension::scalar(None))
+                        .then(|| OperandDimension {
+                            number_feature: true,
+                            ..OperandDimension::scalar(None)
+                        })
                 }
                 RequiredMeasurement::Indeterminate => None,
             },
@@ -401,6 +429,7 @@ fn expression_dimensions<D>(
                         return (!comparison).then(|| OperandDimension {
                             dimension: left.dimension.clone(),
                             measured: left.measured || right.measured,
+                            number_feature: left.number_feature || right.number_feature,
                             zero: false,
                             integer: None,
                         });
@@ -416,6 +445,7 @@ fn expression_dimensions<D>(
                     Some(OperandDimension {
                         dimension,
                         measured: left.measured || right.measured,
+                        number_feature: left.number_feature || right.number_feature,
                         zero: false,
                         integer: None,
                     })

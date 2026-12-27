@@ -57,6 +57,8 @@ A value must have the quantity dimension of its attribute (SysML 9.8.9.1), and s
 | Written | Reported | Write instead |
 |---|---|---|
 | `velocity : SpeedValue = 0 [m]` | error `incompatible_unit_dimension` | `0 [m/s]` |
+| `mass : MassValue = length` | error `incompatible_unit_dimension` | a value computed as a mass |
+| `mass : MassValue = count` | error `incompatible_unit_dimension` | `count [kg]` |
 | `length > 3 [s]` | error `incompatible_quantity_dimensions` | a length on both sides |
 | `vehicle.mass <= 2000` | error `incompatible_quantity_dimensions`: a number has no unit | `vehicle.mass <= 2000 [kg]` |
 | `vehicle.mass > 0` | warning `incompatible_quantity_dimensions`, because the OMG library writes it too | `vehicle.mass > 0 [kg]` |
