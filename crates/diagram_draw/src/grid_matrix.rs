@@ -61,6 +61,15 @@ struct Mark {
     claim: Option<Claim>,
 }
 
+/// The edges of the product whose relationship is declared by an element of its own, which a keyword
+/// of the model can prefix (`#refinement dependency`, `#conflict connection`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+enum PrefixedEdge {
+    Dependency,
+    Connection,
+}
+
 /// The end of its relationship a mark points at.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
@@ -279,17 +288,16 @@ pub(crate) fn matrix(projection: &Value) -> Option<Matrix> {
             let edge = edges.get(edge_index)?;
             let origin = index(field(edge, "origin"));
             let edge_kind = field(edge, "kind").as_str()?;
-            let connection = edge_kind == "connection";
+            let prefixed = PrefixedEdge::deserialize(field(edge, "kind")).ok();
+            let connection = prefixed == Some(PrefixedEdge::Connection);
             Some(Mark {
                 row: rows.iter().position(|node| *node == row)?,
                 column: columns.iter().position(|node| *node == column)?,
                 edge: format!("e:{edge_index}"),
-                kind: match edge_kind {
-                    "dependency" | "connection" => prefix_keyword(nodes, origin),
-                    _ => None,
-                }
-                .unwrap_or(edge_kind)
-                .to_owned(),
+                kind: prefixed
+                    .and_then(|_| prefix_keyword(nodes, origin))
+                    .unwrap_or(edge_kind)
+                    .to_owned(),
                 relationship: if connection {
                     *connections.entry(origin).or_insert(edge_index)
                 } else {
