@@ -33,7 +33,7 @@ use sysml_v2_parser::ast::{
     OccurrenceBodyElement, OccurrenceDef, OccurrenceUsage as ParserOccurrenceUsage,
     OccurrenceUsageBody, OccurrenceUsagePrefix, OwnedCrossUsage, PartDef, PartDefBody,
     PartDefBodyElement, PartUsage, PartUsageBody, PartUsageBodyElement, RefDecl, RefDeclKind,
-    ReturnDecl, ReturnKindKeyword, UnextendedUsagePrefix,
+    ReturnDecl, ReturnKindKeyword, ReturnUsage, UnextendedUsagePrefix,
 };
 
 impl SemanticModelBuilder {
@@ -1841,7 +1841,10 @@ impl SemanticModelBuilder {
         self.push_role_membership(
             declaration,
             MembershipKind::Feature,
-            Visibility::Default,
+            self.member_visibility(
+                &node.value.membership,
+                ParserMembershipKind::FeatureMembership,
+            )?,
             crate::MembershipRole::ReturnParameter,
             node.span,
         )?;
@@ -1890,6 +1893,37 @@ impl SemanticModelBuilder {
         Ok(())
     }
 
+    /// Lowers a `return` parameter written as a complete usage (`return calc d : Double;`, SysML
+    /// 8.2.2.19 `ReturnParameterMember`): the usage's own lowering, owned through a
+    /// `ReturnParameterMembership`.
+    pub(crate) fn lower_return_usage(
+        &mut self,
+        document: DocumentIdx,
+        owner: DeclarationId,
+        node: &Node<ReturnUsage>,
+    ) -> Result<(), ConstructionError> {
+        let membership = &node.value.membership;
+        let visibility =
+            self.member_visibility(membership, ParserMembershipKind::FeatureMembership)?;
+        if self
+            .next_membership_override
+            .replace((
+                MembershipKind::Feature,
+                visibility,
+                crate::MembershipRole::ReturnParameter,
+                node.span,
+            ))
+            .is_some()
+        {
+            return Err(ConstructionError::InvalidMembership);
+        }
+        self.lower_package_element(document, Some(owner), node.value.usage.member())?;
+        // A usage this layer does not model (`return include u;`) reports that and declares
+        // nothing, so its membership must not reach the next declaration.
+        self.next_membership_override = None;
+        Ok(())
+    }
+
     /// Lowers a case-family `return` declaration (BNF `CaseReturnDecl`) found in an analysis/
     /// verification/use-case/case def or usage body, e.g. `return calculatedFuelEconomy :
     /// DistancePerVolumeValue;`, `return part :>> selectedAlternative : Engine;`, `return
@@ -1927,7 +1961,10 @@ impl SemanticModelBuilder {
         self.push_role_membership(
             declaration,
             MembershipKind::Feature,
-            Visibility::Default,
+            self.member_visibility(
+                &node.value.membership,
+                ParserMembershipKind::FeatureMembership,
+            )?,
             crate::MembershipRole::ReturnParameter,
             node.span,
         )?;

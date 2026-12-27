@@ -221,6 +221,7 @@ payloads!(
     RequirementDefBodyElement,
     RequirementUsage,
     ReturnDecl,
+    ReturnUsage,
     ReturnRef,
     ReturnRefBody,
     ReturnRefBodyElement,

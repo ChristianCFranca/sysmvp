@@ -124,6 +124,46 @@ impl NamespaceMember {
         &self.member
     }
 
+    /// Whether the member is a `UsageElement` (SysML 8.2.2.6.4), and not an import, an alias, a
+    /// definition, a package, a dependency or an annotation.
+    pub(crate) fn is_usage(&self) -> bool {
+        use PackageBodyElement::*;
+        !matches!(
+            &self.member.value,
+            Annotating(_)
+                | MetadataUsage(_)
+                | Import(_)
+                | AliasDef(_)
+                | Package(_)
+                | LibraryPackage(_)
+                | Dependency(_)
+                | AttributeDef(_)
+                | EnumDef(_)
+                | MetadataDef(_)
+                | OccurrenceDef(_)
+                | IndividualDef(_)
+                | ItemDef(_)
+                | PartDef(_)
+                | ConnectionDef(_)
+                | FlowDef(_)
+                | InterfaceDef(_)
+                | AllocationDef(_)
+                | PortDef(_)
+                | ActionDef(_)
+                | CalcDef(_)
+                | StateDef(_)
+                | ConstraintDef(_)
+                | RequirementDef(_)
+                | CaseDef(_)
+                | AnalysisCaseDef(_)
+                | VerificationCaseDef(_)
+                | UseCaseDef(_)
+                | ViewDef(_)
+                | ViewpointDef(_)
+                | RenderingDef(_)
+        )
+    }
+
     /// `None` for a package member outside those productions. `ExtendedUsage` is outside too:
     /// `InterfaceBodyItem` does not admit it, and every other body has a variant for it.
     pub(crate) fn from_package_member(member: Box<Node<PackageBodyElement>>) -> Option<Self> {

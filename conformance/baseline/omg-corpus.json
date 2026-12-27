@@ -19,7 +19,7 @@
    "attribute_value_type_mismatch": 1,
    "control_node_body_not_annotation": 3,
    "incompatible_quantity_dimensions": 3,
-   "incompatible_unit_dimension": 3
+   "incompatible_unit_dimension": 4
   }
  },
  "divergences": [
@@ -168,6 +168,13 @@
    "message": "Operator '-' combines incompatible quantity dimensions L^2·M·T^-3 and L·T^-1."
   },
   {
+   "code": "incompatible_unit_dimension",
+   "file": "examples/Analysis Examples/Dynamics.sysml",
+   "kind": "SPEC",
+   "line": 13,
+   "message": "This value has quantity dimension L^4·M^2·T^-5, but feature 'a' has quantity dimension L·T^-2."
+  },
+  {
    "code": "incompatible_quantity_dimensions",
    "file": "examples/Analysis Examples/Turbojet Stage Analysis.sysml",
    "kind": "SPEC",
@@ -273,7 +280,7 @@
   "FP_WARNING": 4,
   "OWN": 15,
   "SEV": 0,
-  "SPEC": 15,
+  "SPEC": 16,
   "caught": 0,
   "caught_as_error": 0,
   "files": 255,

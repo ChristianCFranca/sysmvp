@@ -159,6 +159,8 @@ pub enum RequirementDefBodyElement {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct StakeholderMember {
+    /// The `MemberPrefix` of the `StakeholderMember` (SysML 8.2.2.21.1).
+    pub membership: Membership,
     /// Declaration label for `stakeholder name : Type;`; empty for reference forms.
     pub declaration_name: Option<DeclarationName>,
     /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
@@ -194,6 +196,8 @@ impl PartialEq for PurposeMember {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct SubjectDecl {
+    /// The `MemberPrefix` of the `SubjectMember`, as in `private subject v : V;` (SysML 8.2.2.21.1).
+    pub membership: Membership,
     pub name: Option<DeclarationName>,
     /// `Identification`'s `( '<' declaredShortName '>' )?`, reached through `UsageDeclaration`
     /// (SysML BNF 42/308). See `crate::ast::AttributeUsage::short_name`.
@@ -226,6 +230,8 @@ pub struct SubjectDecl {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct RequireConstraint {
+    /// The `MemberPrefix` of the `RequirementConstraintMember` (SysML 8.2.2.21.1).
+    pub membership: Membership,
     /// True when spelled `assume` rather than `require`.
     pub is_assume: bool,
     /// True when the `constraint` keyword follows `require`/`assume`.
@@ -274,6 +280,8 @@ pub struct RequireConstraint {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct VerifyRequirementMember {
+    /// The `MemberPrefix` of the `RequirementVerificationMember` (SysML 8.2.2.24).
+    pub membership: Membership,
     /// True for `verify requirement ...`; false for shorthand `verify ...;`.
     pub explicit_requirement_keyword: bool,
     /// Parsed requirement usage when explicit form is used.
@@ -559,6 +567,8 @@ pub struct Dependency {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct FrameMember {
+    /// The `MemberPrefix` of the `FramedConcernMember` (SysML 8.2.2.21.1).
+    pub membership: Membership,
     pub has_concern_keyword: bool,
     /// Without `concern`, the `OwnedReferenceSubsetting` to the framed concern usage
     /// (`frame 'system breakdown';`); the member then declares no name of its own.
@@ -870,7 +880,10 @@ pub struct ThenUseCaseUsage {
 /// `subject;` shorthand used in SysML v2 release fixtures (subject of an enclosing case/use case).
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-pub struct SubjectRef {}
+pub struct SubjectRef {
+    /// The `MemberPrefix` of the `SubjectMember` (SysML 8.2.2.21.1).
+    pub membership: Membership,
+}
 
 /// `ref :>> <name> { ... }` redefinition used in SysML v2 release fixtures.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -894,6 +907,8 @@ pub enum CaseReturnFeatureKind {
 #[derive(Debug, Clone, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct CaseReturnDecl {
+    /// The `MemberPrefix` of the `ReturnParameterMember` (SysML 8.2.2.19).
+    pub membership: Membership,
     /// Declaration name for an ordinary return parameter. Empty for the `:>> target` shorthand.
     pub declaration_name: Option<DeclarationName>,
     /// Redefinition target for `return :>> target` / `return part :>> target`.
@@ -917,7 +932,8 @@ pub struct CaseReturnDecl {
 
 impl PartialEq for CaseReturnDecl {
     fn eq(&self, other: &Self) -> bool {
-        self.declaration_name == other.declaration_name
+        self.membership == other.membership
+            && self.declaration_name == other.declaration_name
             && self.target == other.target
             && self.type_name == other.type_name
             && self.value == other.value
@@ -931,6 +947,8 @@ impl PartialEq for CaseReturnDecl {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct ReturnRef {
+    /// The `MemberPrefix` of the `ReturnParameterMember` (SysML 8.2.2.19).
+    pub membership: Membership,
     pub name: Option<DeclarationName>,
     /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
     pub short_name: Option<DeclarationName>,
@@ -1001,6 +1019,8 @@ pub enum UseCaseDefBodyElement {
     AssertConstraint(Node<crate::ast::AssertConstraintMember>),
     ReturnRef(Node<ReturnRef>),
     CaseReturnDecl(Node<CaseReturnDecl>),
+    /// A `return` whose usage has a kind keyword of its own; see [`crate::ast::ReturnUsage`].
+    ReturnUsage(Box<Node<crate::ast::ReturnUsage>>),
     Assign(Node<AssignStmt>),
     ForLoop(Node<ForLoop>),
     ThenAction(Node<ThenAction>),
@@ -1071,6 +1091,8 @@ pub struct ActorUsage {
     /// `ValuePart` of the `Usage` an actor is (`ActorUsage : PartUsage = 'actor' Usage`), e.g.
     /// `actor user = UseSystem::user;` (Simple Tests/UseCaseTest.sysml).
     pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
+    /// The `UsageBody` that completes the `Usage`: `actor driver : Driver { doc /* ... */ }`.
+    pub body: DefinitionBody,
     /// Ownership/visibility/kind wrapper (parser work item 4b final sweep), `kind` always
     /// [`crate::ast::MembershipKind::ActorMembership`] -- confirmed against
     /// `SysML-textual-bnf.kebnf`'s `ActorMember : ActorMembership = MemberPrefix

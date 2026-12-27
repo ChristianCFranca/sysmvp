@@ -363,6 +363,7 @@ pub(crate) fn build_recovery_error_node_from_span(
 ) -> ParseErrorNode {
     if let Some(error) = super::import::missing_visibility_error(input)
         .or_else(|| super::import::alias_clause_error(input))
+        .or_else(|| super::action::if_action_without_body_error(input))
         .or_else(|| super::action::declared_succession_target_error(input))
         .or_else(|| super::expr::unary_operand_error(input, recovery_end))
     {

@@ -449,6 +449,20 @@ pub(crate) fn parse_requirement_usage_payload_with_abstract(
 pub(crate) fn verify_requirement(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<VerifyRequirementMember>> {
+    let (input, mut verify) =
+        crate::parser::body::behind_member_prefix(input, verify_requirement_member, |member| {
+            &mut member.membership
+        })?;
+    // `verify requirement r : R;` declares the usage this membership owns.
+    if let Some(requirement) = &mut verify.value.requirement {
+        requirement.value.membership = verify.value.membership.clone();
+    }
+    Ok((input, verify))
+}
+
+fn verify_requirement_member(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Node<VerifyRequirementMember>> {
     // Speculated at member starts it does not own; refuse unless one of this production's
     // leading words follows the trivia, before entering an arena transaction.
     {
@@ -474,6 +488,7 @@ fn verify_requirement_inner(input: Input<'_>) -> IResult<Input<'_>, Node<VerifyR
         (
             input,
             VerifyRequirementMember {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
                 explicit_requirement_keyword: true,
                 requirement: Some(node_from_to(start, input, requirement)),
                 target: None,
@@ -493,6 +508,7 @@ fn verify_requirement_inner(input: Input<'_>) -> IResult<Input<'_>, Node<VerifyR
         (
             input,
             VerifyRequirementMember {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
                 explicit_requirement_keyword: false,
                 requirement: None,
                 target: Some(target),
@@ -513,6 +529,7 @@ fn stakeholder_typed_member(input: Input<'_>) -> IResult<Input<'_>, Node<Stakeho
             start,
             input,
             StakeholderMember {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
                 declaration_name: decl.name,
                 short_name: decl.short_name,
                 target: None,
@@ -552,6 +569,7 @@ fn stakeholder_shorthand_member_inner(
             start,
             input,
             StakeholderMember {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
                 declaration_name: None,
                 short_name: None,
                 target: Some(target),
@@ -594,6 +612,7 @@ fn stakeholder_redefinition_member_inner(
             start,
             input,
             StakeholderMember {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
                 declaration_name: None,
                 short_name: None,
                 target: Some(target),
@@ -605,6 +624,12 @@ fn stakeholder_redefinition_member_inner(
 }
 
 fn stakeholder_member(input: Input<'_>) -> IResult<Input<'_>, Node<StakeholderMember>> {
+    crate::parser::body::behind_member_prefix(input, unprefixed_stakeholder_member, |member| {
+        &mut member.membership
+    })
+}
+
+fn unprefixed_stakeholder_member(input: Input<'_>) -> IResult<Input<'_>, Node<StakeholderMember>> {
     alt((
         stakeholder_redefinition_member,
         stakeholder_typed_member,
@@ -613,11 +638,18 @@ fn stakeholder_member(input: Input<'_>) -> IResult<Input<'_>, Node<StakeholderMe
     .parse(input)
 }
 
-fn subject_ref(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectRef>> {
+pub(crate) fn subject_ref(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectRef>> {
+    crate::parser::body::behind_member_prefix(input, subject_ref_member, |member| {
+        &mut member.membership
+    })
+}
+
+fn subject_ref_member(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectRef>> {
     let start = input;
     let (input, _) = preceded(ws_and_notes, tag(&b"subject"[..])).parse(input)?;
     let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
-    Ok((input, node_from_to(start, input, SubjectRef {})))
+    let membership = crate::parser::body::unprefixed_feature_membership(start);
+    Ok((input, node_from_to(start, input, SubjectRef { membership })))
 }
 
 fn purpose_member(input: Input<'_>) -> IResult<Input<'_>, Node<PurposeMember>> {
@@ -645,6 +677,12 @@ fn purpose_member_inner(input: Input<'_>) -> IResult<Input<'_>, Node<PurposeMemb
 }
 
 fn frame_member(input: Input<'_>) -> IResult<Input<'_>, Node<FrameMember>> {
+    crate::parser::body::behind_member_prefix(input, unprefixed_frame_member, |member| {
+        &mut member.membership
+    })
+}
+
+fn unprefixed_frame_member(input: Input<'_>) -> IResult<Input<'_>, Node<FrameMember>> {
     crate::parser::span::reference_transaction(input, frame_member_inner)
 }
 
@@ -673,6 +711,7 @@ fn frame_member_inner(input: Input<'_>) -> IResult<Input<'_>, Node<FrameMember>>
             start,
             input,
             FrameMember {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
                 has_concern_keyword: concern_keyword.is_some(),
                 reference,
                 name,
@@ -689,6 +728,12 @@ fn frame_member_inner(input: Input<'_>) -> IResult<Input<'_>, Node<FrameMember>>
 }
 
 pub(crate) fn subject_decl(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectDecl>> {
+    crate::parser::body::behind_member_prefix(input, subject_decl_member, |member| {
+        &mut member.membership
+    })
+}
+
+fn subject_decl_member(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectDecl>> {
     // Speculated at member starts it does not own; refuse unless one of this production's
     // leading words follows the trivia, before entering an arena transaction.
     {
@@ -776,6 +821,7 @@ fn subject_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectDecl>>
             start,
             input,
             SubjectDecl {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
                 name: n,
                 short_name,
                 typing: header.typing,
@@ -836,6 +882,12 @@ fn requirement_parameter_decl<'a>(
 }
 
 pub(crate) fn require_constraint(input: Input<'_>) -> IResult<Input<'_>, Node<RequireConstraint>> {
+    crate::parser::body::behind_member_prefix(input, require_constraint_member, |member| {
+        &mut member.membership
+    })
+}
+
+fn require_constraint_member(input: Input<'_>) -> IResult<Input<'_>, Node<RequireConstraint>> {
     let start = input;
     let (input, assume_kw) = preceded(
         ws_and_notes,
@@ -922,6 +974,7 @@ pub(crate) fn require_constraint(input: Input<'_>) -> IResult<Input<'_>, Node<Re
             start,
             input,
             RequireConstraint {
+                membership: crate::parser::body::unprefixed_feature_membership(start),
                 is_assume: assume_kw,
                 has_constraint_keyword,
                 name,

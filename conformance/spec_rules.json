@@ -139,10 +139,16 @@
   {
    "code": "incompatible_unit_dimension",
    "rule_id": "sysml-2.0:9.8.9.1:quantity-dimension-of-value",
-   "basis": "SysML 9.8.9.1, p. 626: \"The provided ScalarMeasurementReference must have a quantity dimension that is the same as the quantity dimension of the scalar quantity attribute being bound, assigned, defaulted or compared.\"",
+   "basis": "SysML 9.8.9.1, p. 626: \"The provided ScalarMeasurementReference must have a quantity dimension that is the same as the quantity dimension of the scalar quantity attribute being bound, assigned, defaulted or compared.\" The dimension of a product or a quotient is given by rules 2 and 3 of p. 628.",
    "fixture": "tests/snapshots/conformance/quantity_dimension_of_value.md",
-   "rewrite": "Write the value in a unit of the attribute's dimension: `velocity = 0 [m/s]`, `fuelEconomy = 35 [mi/gal]`.",
+   "rewrite": "Write the value in a unit of the attribute's dimension: `velocity = 0 [m/s]`, `fuelEconomy = 35 [mi/gal]`. For the acceleration, compute a quantity of its dimension: `return a : AccelerationValue = tp / (tm * v);`, with `in v : SpeedValue;`. Clean in SysMVP and in the pilot 0.64.0.",
    "occurrences": [
+    {
+     "suite": "omg-corpus",
+     "file": "examples/Analysis Examples/Dynamics.sysml",
+     "line": 13,
+     "review": "`return a : AccelerationValue = tp * dt * tp;`: a power squared times a time (L^4·M^2·T^-5) for an acceleration (L·T^-2). The mass `tm` is an input that the formula never uses."
+    },
     {
      "suite": "omg-corpus",
      "file": "examples/Individuals Examples/AnalysisIndividualExample.sysml",
