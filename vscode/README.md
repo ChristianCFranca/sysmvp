@@ -17,35 +17,104 @@ system you mean. Each underlined line comes with why it is wrong and the usual f
   <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/validation-light.png" alt="A pump station model with seven errors underlined and listed in the Problems panel" width="880" />
 </p>
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of a solar pump station, read top to bottom" width="700" />
-</p>
-
 ## Views
 
 A view is part of the model. Declare one, for example
-`view structure : StandardViewDefinitions::GeneralView { expose MyPackage::**; }`, and run
-**SysMVP: Open Views**.
+`view wiring : InterconnectionView { expose Design::kettle; }`, and run **SysMVP: Open Views**. Turn
+any view to read top to bottom or left to right, click an element to open its declaration, and export
+the view as SVG or PNG for your slides and reports. Press `/` to search every view by name, package or
+kind, pin the ones you use, or let the panel follow the cursor.
 
-| View | Shows |
-| --- | --- |
-| General View | Definitions, usages and relationships with compartments; use cases with actors and subjects; requirements with doc, subject, constraints, `satisfy` and `verify`. |
-| Interconnection View | Parts, ports, connections, interfaces, flows with their items, and bindings. |
-| Action Flow View | Actions, successions, control nodes, parameters and swimlanes. |
-| State Transition View | Nested and parallel states, transitions with triggers, guards and effects. |
-| Grid View | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type, gaps left visible. One click isolates `satisfy`, `verify` or `#derivation`. Exports CSV. |
+Every picture in this section comes from one model, [an electric kettle](https://github.com/ChristianCFranca/sysmvp/blob/main/docs/pictures/ElectricKettle.sysml).
+The lines at the top of each picture are the view as the model declares it.
 
-Press `/` in the Views panel to search views by name, package or kind; pin the ones you use, or
-let the panel follow the cursor. Turn a view to read top to bottom or left to right, click an element
-to open its declaration, and export any view as SVG or PNG for your slides and reports.
+### General View
+
+What the system is made of: definitions, usages, and what relates them, from specialization and
+composition to typing, with attributes, ports and values in compartments.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/state-transition-view-light.png" alt="Order lifecycle state machine" width="565" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/general-view-light.png" alt="General View of an electric kettle: Kettle is made of a control panel, a power base and a jug, the jug of a thermostat, a heater and a sensor, each typed by its definition, and GlassKettle specializes Kettle" width="740" />
 </p>
 
+The same kind of view shows **requirements**. The need `N-01` frames a concern and leads to the
+requirement `SYS-01`; a test verifies it, and the prototype satisfies it. SysMVP checks that last claim
+against the values in the model: 150 s is within the limit of 180 s, so it `holds`.
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png" alt="Traceability matrix of a kettle with only #derivation shown: which need each requirement comes from, with the requirement and the need that have no derivation in yellow" width="750" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/requirements-view-light.png" alt="Requirements of the kettle: the need N-01 frames the concern of waiting and leads to the requirement SYS-01, a boiling time of at most 180 s, which boilTest verifies and the prototype satisfies, marked as holds" width="640" />
 </p>
+
+It also draws use cases, with their actors, subjects, objectives and `include`.
+
+### Interconnection View
+
+How the parts are wired: ports, connections, interfaces and the items that flow through them, nested
+as in the model. An arrowhead on a line says what goes through it and which way.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/interconnection-view-light.png" alt="Interconnection View of the kettle, read top to bottom: the panel and the base exchange commands and status over an interface, power goes from the mains through the base and the thermostat to the heater, and the temperature comes back from the sensor" width="680" />
+</p>
+
+### Action Flow View
+
+What the system does, and in which order: actions with their parameters, forks and joins, guarded
+decisions, and what each action passes to the next.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/action-flow-view-light.png" alt="Action Flow View of boiling water: an accept action, a fork into measuring and heating, a join, a decision on keeping the water warm, a merge and a send action, with the water and the temperature passed between parameters" width="680" />
+</p>
+
+### State Transition View
+
+The modes of the system: nested and parallel states, entry and exit actions, and transitions with
+their trigger, guard and effect. A trigger can also be time, as in `after 30 [min]`.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/state-transition-view-light.png" alt="State Transition View of the kettle: off and on, with a guard and an effect on Start, a parallel state inside on, and a transition after 30 minutes" width="650" />
+</p>
+
+### Sequence View
+
+Who sends what to whom, and when. Each part has a lifeline, and so does each port with events of its
+own; messages carry their items, and time runs down the page. The order comes from the model alone. On
+the rail at the left, a solid line means that the model sets the order and a dotted one that it leaves
+it open: here, `heating` may reach the panel before or after the water boils. Click a message to
+read what it has no order with. When a scenario gets long, close a phase or isolate a lifeline.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/sequence-view-light.png" alt="Sequence View of one boil: the user presses start, the panel commands the base, the base powers the jug and reports, the jug reports that the water boils and the panel rings" width="860" />
+</p>
+
+### Grid View: the traceability matrix
+
+Two `expose` statements make a matrix: the first gives the rows, the second the columns. The gaps are
+the point, so they are in yellow. When a matrix mixes relationships, one click on `satisfy`, `verify`
+or `#derivation` leaves a single question. These are the same five requirements, asked three.
+
+**Where does each requirement come from?** No need asks for `SYS-05`, and no requirement answers
+`N-04` yet.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-light.png" alt="Matrix of five requirements against four needs with only #derivation shown: the requirement SYS-05 and the need N-04 are yellow because nothing relates them" width="420" />
+</p>
+
+**Who satisfies it, and do the numbers agree?** `✓` when the values in the model back the claim, `?`
+when they do not decide it, and `✗` in red when they contradict it: the jug weighs 1.15 kg and the limit
+is 1 kg.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-satisfy-light.png" alt="Matrix of the same requirements against the prototype and its parts with only satisfy shown: two claims hold, one cannot be decided, the mass of the jug fails in red, and SYS-05 is yellow" width="420" />
+</p>
+
+**What verifies it?** `SYS-03` and `SYS-05` have no test.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-verify-light.png" alt="Matrix of the same requirements against the tests with only verify shown: SYS-03 and SYS-05 are yellow because no test verifies them" width="390" />
+</p>
+
+A Grid View is also a table when you ask for one, with columns you declare. A matrix or a table exports
+as CSV too. [The guide](https://github.com/ChristianCFranca/sysmvp/blob/main/docs/user/DIAGRAM-VIEW.md) covers every view in detail.
 
 ## Traceability Map
 
