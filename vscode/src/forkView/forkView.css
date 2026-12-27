@@ -11,8 +11,9 @@ body[data-drawing-theme="dark"] { --fv-dot: rgba(235, 235, 235, 0.12); --fv-high
 .fv-toolbar button:hover { background: var(--vscode-button-secondaryHoverBackground); }
 .fv-toolbar button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 1px; }
 .fv-toolbar button.fv-icon { display: inline-flex; align-items: center; justify-content: center; padding: 3px 6px; }
+.fv-toolbar button[hidden] { display: none; }
 .fv-spacer { flex: 0 0 0; }
-.fv-toolbar button.fv-icon.fv-on { background: var(--vscode-button-background, #0e639c); color: var(--vscode-button-foreground, #fff); }
+.fv-toolbar button.fv-icon.fv-on, .fv-toolbar button[aria-pressed="true"]:not(.fv-icon) { background: var(--vscode-button-background, #0e639c); color: var(--vscode-button-foreground, #fff); }
 
 /* The view picker: a button naming the open view, and a search popover over the canvas. */
 body { position: relative; }
@@ -79,7 +80,7 @@ body { position: relative; }
 .fv-stage svg { display: block; overflow: visible; }
 /* The drawing's own background rectangle would show as a box over the grid; the canvas paints it. */
 .fv-stage .vr-canvas { fill: transparent; }
-.fv-stage [data-node] { cursor: pointer; }
+.fv-stage [data-node], .fv-stage [data-declared] { cursor: pointer; }
 
 /* Hover. Boxes and ports get an outline drawn around them; edges recolour their lines. */
 .fv-stage .fv-hit { stroke: transparent; stroke-width: 12px; fill: none; pointer-events: stroke; }

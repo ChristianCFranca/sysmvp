@@ -1,0 +1,3090 @@
+{
+ "product": {
+  "schemaVersion": 16,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/BedsideRound.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     14,
+     19,
+     14,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     8,
+     16,
+     56
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     17,
+     17,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     30,
+     17,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     29,
+     18,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     17,
+     20,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     31,
+     20,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     29,
+     21,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     17,
+     23,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     36,
+     23,
+     52
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     29,
+     24,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     26,
+     17,
+     26,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     26,
+     27,
+     26,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     29,
+     27,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     29,
+     28,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     29,
+     29,
+     29,
+     46
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     29,
+     30,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     12,
+     31,
+     47
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     18,
+     31,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     35,
+     31,
+     46
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     12,
+     32,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     18,
+     32,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     36,
+     32,
+     47
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     12,
+     33,
+     53
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     18,
+     33,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     41,
+     33,
+     52
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     35,
+     17,
+     35,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     35,
+     29,
+     35,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     36,
+     29,
+     36,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     34,
+     37,
+     45
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     39,
+     16,
+     39,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     39,
+     25,
+     39,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     17,
+     40,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     40,
+     45,
+     40,
+     64
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     16,
+     41,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     41,
+     26,
+     41,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     17,
+     42,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     42,
+     47,
+     42,
+     67
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     43,
+     16,
+     43,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     43,
+     31,
+     43,
+     49
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     17,
+     44,
+     53
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     57,
+     44,
+     82
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     16,
+     45,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     45,
+     27,
+     45,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     46,
+     17,
+     46,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     46,
+     40,
+     46,
+     65
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     49,
+     9,
+     49,
+     24
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::BedsideMonitor"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::monitor"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::monitor::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::monitor::oxygenStored"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::monitor::pulseStored"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::monitor::summarySent"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::monitor::temperatureStored"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::nurseDesk"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::nurseDesk::summaryRead"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::nurseDesk::summaryReceived"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::oxygen"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::oxygen::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::oxygenProbe"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::oxygenProbe::oxygenMeasured"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::pulse"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::pulse::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::pulseProbe"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::pulseProbe::pulseMeasured"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::summary"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::summary::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::temperature"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::temperature::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::temperatureProbe"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::HourlyRound::temperatureProbe::temperatureMeasured"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::NurseDesk"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::OxygenProbe"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::OxygenReading"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::PulseProbe"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::PulseReading"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::TemperatureProbe"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::TemperatureReading"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::VitalSigns"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "BedsideRound::hourlyRoundView"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 1,
+    "ownerQualifiedName": "BedsideRound::HourlyRound",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 17,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::monitor",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 20,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::monitor",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 23,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::monitor",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 36,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::oxygen",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 37,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::oxygen",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 36,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::oxygen::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 37,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::oxygen::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 32,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::pulse",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 33,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::pulse",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 32,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::pulse::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 33,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::pulse::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 44,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::summary",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 45,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::summary",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 44,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::summary::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 45,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::summary::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 40,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::temperature",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 41,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::temperature",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 40,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::temperature::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 41,
+    "ownerQualifiedName": "BedsideRound::HourlyRound::temperature::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 29
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 30
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 34
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 36
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 42
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 44
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 23
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 26
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 27
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 52
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 56
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 57
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 60
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 61
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 64
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 65
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "succession",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "succession",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "flow",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "succession",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "containment",
+    "ordinal": 31
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "containment",
+    "ordinal": 33
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 75
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "succession",
+    "ordinal": 32
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "containment",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "containment",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowSource",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "flowTarget",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "containment",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "containment",
+    "ordinal": 43
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "typing",
+    "ordinal": 105
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "flow",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "flowSource",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "flowTarget",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "containment",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "containment",
+    "ordinal": 35
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "typing",
+    "ordinal": 83
+   },
+   {
+    "kind": "relationship",
+    "source": 18,
+    "relationshipKind": "flow",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "containment",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "containment",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 35
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowSource",
+    "ordinal": 36
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowTarget",
+    "ordinal": 37
+   },
+   {
+    "kind": "relationship",
+    "source": 20,
+    "relationshipKind": "containment",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 20,
+    "relationshipKind": "containment",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "containment",
+    "ordinal": 38
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "containment",
+    "ordinal": 40
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 88
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "flowSource",
+    "ordinal": 89
+   },
+   {
+    "kind": "relationship",
+    "source": 21,
+    "relationshipKind": "flowTarget",
+    "ordinal": 90
+   },
+   {
+    "kind": "relationship",
+    "source": 22,
+    "relationshipKind": "containment",
+    "ordinal": 39
+   },
+   {
+    "kind": "relationship",
+    "source": 22,
+    "relationshipKind": "containment",
+    "ordinal": 41
+   },
+   {
+    "kind": "relationship",
+    "source": 23,
+    "relationshipKind": "containment",
+    "ordinal": 45
+   },
+   {
+    "kind": "relationship",
+    "source": 23,
+    "relationshipKind": "typing",
+    "ordinal": 110
+   },
+   {
+    "kind": "relationship",
+    "source": 24,
+    "relationshipKind": "flow",
+    "ordinal": 37
+   }
+  ],
+  "selectedView": {
+   "reference": 33,
+   "kind": "sequence-view",
+   "name": "hourlyRoundView",
+   "source": 46
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "sequence-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 1,
+     "presentationKey": "p:dfceb9f7bb79b9cda0b48cf4d3aed90bf5de51d90a391400d79f2f205440984f",
+     "metaclass": "OccurrenceDefinition",
+     "notationRole": "definition",
+     "name": "HourlyRound",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "direct",
+       "members": [
+        22,
+        24,
+        26,
+        28,
+        36
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "direct",
+       "members": [
+        7,
+        12,
+        2,
+        17
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 34,
+     "presentationKey": "p:82fa8acca5fb9fe5d85b84c5ecb5a65e71811dbdfa44efafe8343fe680aa4db4",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 21,
+     "presentationKey": "p:8c796c0d00b79420af22b16c9bb188a30625911662a99db94e72c4cd23bbd42b",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": "temperature",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 38,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        3,
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 50,
+     "presentationKey": "p:e23c064596a6c235f66651507be644297db0f190763e4d663ee9225ab623174e",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 40,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 52,
+     "presentationKey": "p:47f580b897e56e9aca9ac9259d4eb0df65936aab05fa64d456691f5403846f98",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 3,
+     "source": 40,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 51,
+     "presentationKey": "p:82936e033e3456a8cd2a724c120e8a171a1768b38c60bad4ec5c62e0c2fd3b53",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 41,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 53,
+     "presentationKey": "p:171ebb3b8dfa34dbbd67e70f5de1c62485cf12e16033c8def7e93bcddf6b91af",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 41,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 15,
+     "presentationKey": "p:6a12fd2aef071435b5fc8fe94e5696bc5b797a271c1292de353ccc789316473e",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": "pulse",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 30,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        8,
+        10
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 42,
+     "presentationKey": "p:eaa4a5678ad344abee69979bcb7a42b48445c7dfad40f5cdd1bb9b1e97bffd92",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 32,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        9
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 44,
+     "presentationKey": "p:da9e54078fed33ebc8f29b956d3048f8ca5ee1c579fcc1492ed626aa92ddd615",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 8,
+     "source": 32,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 43,
+     "presentationKey": "p:4d4d54998c4a4779fc0c0373df0466717f8a4feb785f05a04446022246ad4020",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 33,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        11
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 45,
+     "presentationKey": "p:6c87d7cc569e48641235b504c4962804623dd56f3e9b3f44f0b3da24d5ccb026",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 10,
+     "source": 33,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:3333fbe5c3bceca4b3c938024c24eb0ad5d8e3b6c24c6be5ddefaab10bbd4fdf",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": "oxygen",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 34,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        13,
+        15
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 38,
+     "presentationKey": "p:2e9d7d96a84214a5ac4573c9ace2accc8e57e5a9853227d1a0eac5f9ce78c9ee",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 12,
+     "source": 36,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        14
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 40,
+     "presentationKey": "p:9d81766bcc0933b5349df9ebf1ec15a677021abab098ceb2efbe023e13851b69",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 13,
+     "source": 36,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 39,
+     "presentationKey": "p:b96e7b02109e49a566a7a4355e4041dd46f972f9f12f4712e34c5eaeeda739ad",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 12,
+     "source": 37,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        16
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 41,
+     "presentationKey": "p:1716e3757058abc7cbedc462317aebca2d653ebecbcb3a4c199e7859e38640e6",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 15,
+     "source": 37,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:d8cd95243d3224adf747534792c949da260515bf8932b8e428a3adcf821823da",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": "summary",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 42,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        18,
+        20
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 46,
+     "presentationKey": "p:6d8173ac6543ed22135b7ad7c8c718043fd9f66fdfacf9afd8fac8d261e86ea6",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 44,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        19
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 48,
+     "presentationKey": "p:45dc49808ce58db13427f3b5fdedf64f4ed5d9281a1e0b8516863c917423cd68",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 18,
+     "source": 44,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 47,
+     "presentationKey": "p:32aa0f0c36b8385e444e95a5aa52431b09b04dc205ae482551383b34ee3b87c5",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 45,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        21
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 49,
+     "presentationKey": "p:cf7fdc26020f0113848812dface68e67e8674fc1956576e8e27a9dfa93142a69",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 20,
+     "source": 45,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:14764e92ea16ded17896ede9bf22a228bbe36317ba1c7d22dbaef54b4c858a23",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pulseProbe",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 28,
+        "label": "PulseProbe"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        23
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:a6c4a43382942b8f06754ee0fdb7eedaa582372968eada30e630339efb7da8d5",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "pulseMeasured",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 22,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:02f34c9a06235c10601bfdca60faa46623eb1fc1adabeead4275d66e8d78585e",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "oxygenProbe",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 26,
+        "label": "OxygenProbe"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 5,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        25
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:49c5bddac6a7fbbdd785ae821c541e2f71392a3a66905f5e3e3aefa97934c4aa",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "oxygenMeasured",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 24,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 23,
+     "presentationKey": "p:dad978d6e1f86b5d437c3a3a14ca28dc5e013c9b75fbfd21fb51cdf9bc76ab6d",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "temperatureProbe",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 30,
+        "label": "TemperatureProbe"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 8,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        27
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 24,
+     "presentationKey": "p:c161a216df03683ee2bed624857417cb8a329e0750e02c30d22ff25f77ce9dad",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "temperatureMeasured",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 26,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:ce88df008e594e10605a0c1e5d83d950fb2fa68dcc701ee34d5281163d578190",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "monitor",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "BedsideMonitor"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 11,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        29,
+        31,
+        32,
+        30
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:87cf482ba241a539681caa9d7053d1c87bbcaac87e2eb212ec0567fb42eea378",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "pulseStored",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 28,
+     "source": 13,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:d0fbf55940d94c5d020f8962d1086d1c498563dec19573d66dcd60387478b33b",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "summarySent",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 28,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:da5bef61ca17794a951bbbaa4c9b6ee8ce0962c30da1a521d2746a9152afb073",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "oxygenStored",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 28,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:1254c318cbb76ba0f1f1331441e1e1c91c390b4c1e59c65a6f9c0a8a527bb8f6",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "temperatureStored",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 28,
+     "source": 15,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 35,
+     "presentationKey": "p:96ad1ecb02c15dcc918252b5b5e61522fe51e417c471c2e34dbeddd1435ef63e",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 28,
+     "source": 17,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 36,
+     "presentationKey": "p:1cf20d8737495b5ddb3639600cdc6df0017e5a7a8604ca5ba47d7bb9dd5b3ea1",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 28,
+     "source": 20,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 37,
+     "presentationKey": "p:69033bd49491b2c223cd7c0f3f1fb20187909d9155007c7e8f232e680974892d",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 28,
+     "source": 23,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:1e1794321c49b8dfc70f2f7fb1eedaf04d9746fc322e71af7df1419f30a75a8f",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "nurseDesk",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 25,
+        "label": "NurseDesk"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 26,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        38,
+        37
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:fdf7c197b8d9a7c4e580d81191f4b6ec9415dc8c98c1e2dd6d80bd370cdecb0f",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "summaryRead",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 36,
+     "source": 29,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:1b1fa43f75a5f867502fe494f4230bf64d8de3f5b9e39d14ec255415315fa732",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "summaryReceived",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 36,
+     "source": 28,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 98,
+     "source": 7,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 29
+     },
+     "provenance": "authored",
+     "navigation": 31
+    },
+    {
+     "reference": 99,
+     "source": 7,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "node": 23
+     },
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 100,
+     "source": 7,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "node": 29
+     },
+     "provenance": "authored",
+     "navigation": 33
+    },
+    {
+     "reference": 88,
+     "source": 12,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 27
+     },
+     "provenance": "authored",
+     "navigation": 35
+    },
+    {
+     "reference": 89,
+     "source": 12,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "node": 25
+     },
+     "provenance": "authored",
+     "navigation": 36
+    },
+    {
+     "reference": 90,
+     "source": 12,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "node": 31
+     },
+     "provenance": "authored",
+     "navigation": 37
+    },
+    {
+     "reference": 108,
+     "source": 17,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 32
+     },
+     "provenance": "authored",
+     "navigation": 43
+    },
+    {
+     "reference": 109,
+     "source": 17,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "node": 30
+     },
+     "provenance": "authored",
+     "navigation": 44
+    },
+    {
+     "reference": 110,
+     "source": 17,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "node": 38
+     },
+     "provenance": "authored",
+     "navigation": 45
+    },
+    {
+     "reference": 71,
+     "source": 28,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 72,
+     "source": 33,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 29
+     },
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 73,
+     "source": 33,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 30
+     },
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 74,
+     "source": 34,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 31
+     },
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 75,
+     "source": 34,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 30
+     },
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 76,
+     "source": 35,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 32
+     },
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 77,
+     "source": 35,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 30
+     },
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 84,
+     "source": 36,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 25
+     },
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 104,
+     "source": 22,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 28
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 115,
+     "source": 2,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 31
+     },
+     "provenance": "authored",
+     "navigation": 39
+    },
+    {
+     "reference": 116,
+     "source": 2,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "node": 27
+     },
+     "provenance": "authored",
+     "navigation": 40
+    },
+    {
+     "reference": 117,
+     "source": 2,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "node": 32
+     },
+     "provenance": "authored",
+     "navigation": 41
+    },
+    {
+     "reference": 94,
+     "source": 24,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 26
+     },
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 121,
+     "source": 26,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 30
+     },
+     "provenance": "authored",
+     "navigation": 9
+    }
+   ],
+   "edges": [
+    {
+     "reference": 54,
+     "source": 0,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 30
+    },
+    {
+     "reference": 105,
+     "source": 23,
+     "target": 29,
+     "origin": 7,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 31
+    },
+    {
+     "reference": 96,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 101,
+     "source": 8,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 97,
+     "source": 7,
+     "target": 10,
+     "origin": 10,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 33
+    },
+    {
+     "reference": 102,
+     "source": 10,
+     "target": 11,
+     "origin": 11,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 33
+    },
+    {
+     "reference": 55,
+     "source": 0,
+     "target": 12,
+     "origin": 12,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 34
+    },
+    {
+     "reference": 95,
+     "source": 25,
+     "target": 31,
+     "origin": 12,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 35
+    },
+    {
+     "reference": 86,
+     "source": 12,
+     "target": 13,
+     "origin": 13,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 36
+    },
+    {
+     "reference": 91,
+     "source": 13,
+     "target": 14,
+     "origin": 14,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 36
+    },
+    {
+     "reference": 87,
+     "source": 12,
+     "target": 15,
+     "origin": 15,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 37
+    },
+    {
+     "reference": 92,
+     "source": 15,
+     "target": 16,
+     "origin": 16,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 37
+    },
+    {
+     "reference": 56,
+     "source": 0,
+     "target": 17,
+     "origin": 17,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 42
+    },
+    {
+     "reference": 80,
+     "source": 30,
+     "target": 38,
+     "origin": 17,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 43
+    },
+    {
+     "reference": 106,
+     "source": 17,
+     "target": 18,
+     "origin": 18,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 44
+    },
+    {
+     "reference": 111,
+     "source": 18,
+     "target": 19,
+     "origin": 19,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 44
+    },
+    {
+     "reference": 107,
+     "source": 17,
+     "target": 20,
+     "origin": 20,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 45
+    },
+    {
+     "reference": 112,
+     "source": 20,
+     "target": 21,
+     "origin": 21,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 45
+    },
+    {
+     "reference": 57,
+     "source": 0,
+     "target": 28,
+     "origin": 28,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 64,
+     "source": 28,
+     "target": 33,
+     "origin": 33,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 79,
+     "source": 29,
+     "target": 30,
+     "origin": 33,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 18
+    },
+    {
+     "reference": 65,
+     "source": 28,
+     "target": 34,
+     "origin": 34,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 78,
+     "source": 31,
+     "target": 30,
+     "origin": 34,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 21
+    },
+    {
+     "reference": 66,
+     "source": 28,
+     "target": 35,
+     "origin": 35,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 81,
+     "source": 32,
+     "target": 30,
+     "origin": 35,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 24
+    },
+    {
+     "reference": 67,
+     "source": 28,
+     "target": 29,
+     "origin": 29,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 68,
+     "source": 28,
+     "target": 30,
+     "origin": 30,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 69,
+     "source": 28,
+     "target": 31,
+     "origin": 31,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 70,
+     "source": 28,
+     "target": 32,
+     "origin": 32,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 58,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 59,
+     "source": 0,
+     "target": 36,
+     "origin": 36,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 82,
+     "source": 36,
+     "target": 37,
+     "origin": 37,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 85,
+     "source": 38,
+     "target": 37,
+     "origin": 37,
+     "kind": "succession",
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 83,
+     "source": 36,
+     "target": 38,
+     "origin": 38,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 60,
+     "source": 0,
+     "target": 22,
+     "origin": 22,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 103,
+     "source": 22,
+     "target": 23,
+     "origin": 23,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 61,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 38
+    },
+    {
+     "reference": 122,
+     "source": 27,
+     "target": 32,
+     "origin": 2,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 39
+    },
+    {
+     "reference": 113,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 40
+    },
+    {
+     "reference": 118,
+     "source": 3,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 40
+    },
+    {
+     "reference": 114,
+     "source": 2,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 41
+    },
+    {
+     "reference": 119,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 41
+    },
+    {
+     "reference": 62,
+     "source": 0,
+     "target": 24,
+     "origin": 24,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 93,
+     "source": 24,
+     "target": 25,
+     "origin": 25,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 63,
+     "source": 0,
+     "target": 26,
+     "origin": 26,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 120,
+     "source": 26,
+     "target": 27,
+     "origin": 27,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 10
+    }
+   ],
+   "metadata": {
+    "participants": [
+     22,
+     24,
+     26,
+     28,
+     36
+    ],
+    "messages": [
+     7,
+     12,
+     2,
+     17
+    ]
+   },
+   "scene": {
+    "kind": "sequence",
+    "lifelines": [
+     {
+      "node": 22,
+      "head": "part",
+      "owner": null
+     },
+     {
+      "node": 24,
+      "head": "part",
+      "owner": null
+     },
+     {
+      "node": 26,
+      "head": "part",
+      "owner": null
+     },
+     {
+      "node": 28,
+      "head": "part",
+      "owner": null
+     },
+     {
+      "node": 36,
+      "head": "part",
+      "owner": null
+     }
+    ],
+    "events": [
+     {
+      "node": 23,
+      "lifeline": 0
+     },
+     {
+      "node": 29,
+      "lifeline": 3
+     },
+     {
+      "node": 25,
+      "lifeline": 1
+     },
+     {
+      "node": 31,
+      "lifeline": 3
+     },
+     {
+      "node": 27,
+      "lifeline": 2
+     },
+     {
+      "node": 32,
+      "lifeline": 3
+     },
+     {
+      "node": 30,
+      "lifeline": 3
+     },
+     {
+      "node": 38,
+      "lifeline": 4
+     }
+    ],
+    "messages": [
+     {
+      "node": 7,
+      "label": "pulse",
+      "source": {
+       "status": "resolved",
+       "event": 0
+      },
+      "target": {
+       "status": "resolved",
+       "event": 1
+      },
+      "phase": null,
+      "provenance": "authored",
+      "navigation": 30
+     },
+     {
+      "node": 12,
+      "label": "oxygen",
+      "source": {
+       "status": "resolved",
+       "event": 2
+      },
+      "target": {
+       "status": "resolved",
+       "event": 3
+      },
+      "phase": null,
+      "provenance": "authored",
+      "navigation": 34
+     },
+     {
+      "node": 2,
+      "label": "temperature",
+      "source": {
+       "status": "resolved",
+       "event": 4
+      },
+      "target": {
+       "status": "resolved",
+       "event": 5
+      },
+      "phase": null,
+      "provenance": "authored",
+      "navigation": 38
+     },
+     {
+      "node": 17,
+      "label": "summary",
+      "source": {
+       "status": "resolved",
+       "event": 6
+      },
+      "target": {
+       "status": "resolved",
+       "event": 7
+      },
+      "phase": null,
+      "provenance": "authored",
+      "navigation": 42
+     }
+    ],
+    "successions": [
+     {
+      "source": 1,
+      "target": 6,
+      "navigation": 18
+     },
+     {
+      "source": 3,
+      "target": 6,
+      "navigation": 21
+     },
+     {
+      "source": 5,
+      "target": 6,
+      "navigation": 24
+     }
+    ],
+    "phases": [],
+    "rows": [
+     {
+      "events": [
+       0,
+       1
+      ],
+      "phase": null,
+      "unorderedWith": []
+     },
+     {
+      "events": [
+       2,
+       3
+      ],
+      "phase": null,
+      "unorderedWith": [
+       0
+      ]
+     },
+     {
+      "events": [
+       4,
+       5
+      ],
+      "phase": null,
+      "unorderedWith": [
+       0,
+       1
+      ]
+     },
+     {
+      "events": [
+       6,
+       7
+      ],
+      "phase": null,
+      "unorderedWith": []
+     }
+    ],
+    "stretches": [
+     {
+      "first": 0,
+      "last": 2,
+      "unordered": true
+     }
+    ],
+    "contradictions": []
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "hourlyRoundView",
+   "shortName": null,
+   "qualifiedName": "BedsideRound::hourlyRoundView",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/BedsideRound.sysml",
+    "range": [
+     49,
+     9,
+     49,
+     24
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "SequenceView",
+    "shortName": "sv",
+    "qualifiedName": "StandardViewDefinitions::SequenceView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      63,
+      18,
+      63,
+      30
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "HourlyRound",
+      "shortName": null,
+      "qualifiedName": "BedsideRound::HourlyRound",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/BedsideRound.sysml",
+       "range": [
+        14,
+        19,
+        14,
+        30
+       ]
+      }
+     },
+     "path": "HourlyRound"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

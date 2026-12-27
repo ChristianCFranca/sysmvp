@@ -19,7 +19,7 @@
 // directed ports fix their sides, a port without a direction sits on the side its connections
 // leave or enter. Every fact (ends, payload, conjugation, direction) is read from the product;
 // a payload is labelled with the last segment of its qualified name, as types are.
-import { drawnEdgeKind, genericContent, keywordOf, typeLabels } from "../generic.ts";
+import { drawnEdgeKind, genericContent, keywordOf, payloadLabels, typeLabels } from "../generic.ts";
 import type { Box, PlacedEdge, PlacedLabel, Point } from "../geometry.ts";
 import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, PaintContext, RendererModule } from "../registry.ts";
@@ -78,31 +78,6 @@ const BINDING_METACLASSES: ReadonlySet<string> = new Set(["BindingConnectorAsUsa
 /** Spaces between two flow labels in the group's measured line. */
 const FLOW_GAP = "        ";
 
-/** The last segment of a qualified name, the way a type is labelled in the product. */
-function simpleName(qualifiedName: string): string {
-  const segments = qualifiedName.split("::");
-  return segments[segments.length - 1] ?? qualifiedName;
-}
-
-/** The labels of the flow's payload types, from its `flowPayloadType` relationships. */
-function payloadLabels(context: BuildContext, flow: number): string[] {
-  const labels: string[] = [];
-  for (const relationship of context.projection.relationships) {
-    if (relationship.source !== flow || relationship.kind !== "flowPayloadType") continue;
-    const target = relationship.target;
-    if ("node" in target) {
-      const node = context.projection.nodes[target.node];
-      if (node?.name) labels.push(node.name);
-    } else if ("reference" in target) {
-      const reference = context.product.references[target.reference];
-      if (reference?.kind === "qualified-name") labels.push(simpleName(reference.qualifiedName));
-    } else {
-      labels.push(`(${target.status} payload)`);
-    }
-  }
-  return labels;
-}
-
 /** `name : FlowType of Payload`, `name of Payload`, or `Payload` (8.2.3.16 `flow-label`). */
 export function flowLabel(context: BuildContext, flow: number): TextLine {
   const node = context.projection.nodes[flow];
@@ -110,7 +85,7 @@ export function flowLabel(context: BuildContext, flow: number): TextLine {
   const types = node ? typeLabels(node) : [];
   if (node?.name) line.push(run(node.name, "edgeLabel"));
   if (types.length > 0) line.push(run(`${node?.name ? " : " : ": "}${types.join(", ")}`, "edgeLabel"));
-  const payload = payloadLabels(context, flow);
+  const payload = payloadLabels(context.product, flow);
   if (payload.length > 0) {
     if (line.length > 0) line.push(run(" of ", "edgeKeyword"));
     line.push(run(payload.join(", "), "edgeLabel"));

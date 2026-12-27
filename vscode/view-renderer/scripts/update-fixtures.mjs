@@ -49,7 +49,15 @@ const FIXTURES = [
   ["requirement-framers", "vscode/view-renderer/test/models/frames", "KettleFrames::framers"],
   ["requirement-frame-into-package", "vscode/view-renderer/test/models/frames", "KettleFrames::intoPackage"],
   ["station-metadata", "vscode/view-renderer/test/models/tables", "StationTables::TableViews::cards"],
-  // Grid Views are tables, not drawings: their fixtures live apart from the drawn ones.
+  // A Sequence View has a layout of its own, and a Grid View is a table: their fixtures live apart
+  // from those of the views that share the scene.
+  ["sequence/alarm-call", "vscode/view-renderer/test/models/sequence", "AlarmCall::alarmCallView"],
+  ["sequence/readings-in-any-order", "vscode/view-renderer/test/models/sequence", "BedsideRound::hourlyRoundView"],
+  ["sequence/crossing-messages", "vscode/view-renderer/test/models/sequence", "SatellitePass::crossingView"],
+  ["sequence/use-case-ports", "vscode/view-renderer/test/models/sequence", "CarCharging::chargeCarView"],
+  ["sequence/twelve-lifelines", "vscode/view-renderer/test/models/sequence", "AutolandApproach::automaticLandingView"],
+  ["sequence/phases", "vscode/view-renderer/test/models/sequence", "SatelliteLaunch::launchToOrbitView"],
+  ["sequence/contradiction", "vscode/view-renderer/test/models/sequence", "TrainDoors::departureView"],
   ["grid/kettle-needs", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::needsToRequirements"],
   ["grid/kettle-design", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementsToDesign"],
   ["grid/drone-verdicts", "vscode/view-renderer/test/models/verdicts", "DroneVerdicts::matrix"],

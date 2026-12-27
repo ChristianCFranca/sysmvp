@@ -1,0 +1,2106 @@
+{
+ "product": {
+  "schemaVersion": 16,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     11,
+     19,
+     11,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     8,
+     12,
+     92
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     13,
+     17,
+     13,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     13,
+     28,
+     13,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     14,
+     29,
+     14,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     16,
+     17,
+     16,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     16,
+     25,
+     16,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     29,
+     17,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     34,
+     18,
+     45
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     17,
+     20,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     27,
+     20,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     29,
+     21,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     22,
+     34,
+     22,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     17,
+     24,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     31,
+     24,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     29,
+     25,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     16,
+     27,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     25,
+     27,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     17,
+     28,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     40,
+     28,
+     56
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     29,
+     16,
+     29,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     29,
+     29,
+     29,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     17,
+     30,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     38,
+     30,
+     56
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     16,
+     31,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     24,
+     31,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     17,
+     32,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     39,
+     32,
+     63
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     35,
+     9,
+     35,
+     22
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::AlarmPanel"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::EmergencyCall"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::FireStation"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::PhoneDialler"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::call"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::call::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::callOrder"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::callOrder::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::detector"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::detector::smokeFound"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::dialler"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::dialler::callPlaced"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::dialler::orderTaken"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::fireStation"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::fireStation::callAnswered"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::panel"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::panel::callOrdered"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::panel::smokeNoted"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::smoke"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeAtNight::smoke::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeDetector"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::SmokeSignal"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "AlarmCall::alarmCallView"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 1,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 26,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight::call",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 27,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight::call",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 26,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight::call::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 27,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight::call::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 22,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight::callOrder",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 23,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight::callOrder",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 22,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight::callOrder::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 23,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight::callOrder::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 18,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight::smoke",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 19,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight::smoke",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 18,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight::smoke::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 19,
+    "ownerQualifiedName": "AlarmCall::SmokeAtNight::smoke::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 23
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 29
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "flowSource",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "flowTarget",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "containment",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "containment",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "containment",
+    "ordinal": 27
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 56
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "flowSource",
+    "ordinal": 57
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "flowTarget",
+    "ordinal": 58
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "containment",
+    "ordinal": 26
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "containment",
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "containment",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "typing",
+    "ordinal": 51
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "flow",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "containment",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "containment",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "typing",
+    "ordinal": 43
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "flow",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "succession",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "containment",
+    "ordinal": 30
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "typing",
+    "ordinal": 73
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "containment",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "containment",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "typing",
+    "ordinal": 35
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "flow",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 18,
+    "relationshipKind": "succession",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "containment",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "containment",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowSource",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 19,
+    "relationshipKind": "flowTarget",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 20,
+    "relationshipKind": "containment",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 20,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   }
+  ],
+  "selectedView": {
+   "reference": 23,
+   "kind": "sequence-view",
+   "name": "alarmCallView",
+   "source": 28
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "sequence-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 4,
+     "presentationKey": "p:b1af37b012c3b719f9d20633b7a83e292a826c89a7b179b3651020ccc25aeea8",
+     "metaclass": "OccurrenceDefinition",
+     "notationRole": "definition",
+     "name": "SmokeAtNight",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "direct",
+       "members": [
+        25,
+        19,
+        22,
+        17
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "direct",
+       "members": [
+        7,
+        12,
+        2
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 24,
+     "presentationKey": "p:325c21cd4189fd7e435861d81dd4fcbfb349a0a882ae6f3fe55f82f4ac65bd05",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:899a4f451b163aca9aa761d98480b8da75ef97ac4db25368c3d39cfd8197dafa",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": "call",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 24,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        3,
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 25,
+     "presentationKey": "p:c950012391b5df03d06e9584f132671dc0a8285b76eca6aea465b7bb9e7e4a42",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 26,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 27,
+     "presentationKey": "p:fad96811a6a63b6268b913fb80efed730ec12f303c81f1e1fb032a09b2fd4be9",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 3,
+     "source": 26,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 26,
+     "presentationKey": "p:d2a9333c4d5cc66fc4ca9f66798e26c92f0b04992cb2b8a2d0b85ee7815dc360",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 27,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 28,
+     "presentationKey": "p:3f2bacd018ac50e199a61d0d5b894db67a174aefa9a9bfe629758686e9ad8045",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 27,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:bc8474758072734da2e9b3d7f6e6d12c43602c002b52214cc64bb0983401f99a",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": "smoke",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 16,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        8,
+        10
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 33,
+     "presentationKey": "p:9585a53cd3854015f83a24c1be51998f4672de367d357fe0dd52373ec0e60031",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 18,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        9
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 35,
+     "presentationKey": "p:9257b7837b2a16377b3a1bac76f637931c19eda7070ab77aff15de10759301f3",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 8,
+     "source": 18,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 34,
+     "presentationKey": "p:a757cd2d1a9f9c1e2c4ac175464d636573fac6682b0ad1c02ac975cb9ebfbdea",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 19,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        11
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 36,
+     "presentationKey": "p:3e779072b218a81f99605d800a41d6db9020abe171def11cfdb9f03f524c5c03",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 10,
+     "source": 19,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:20d883ab371482ce7ad99bc801bafcf87233760d7b393deefd802c39e1efbe40",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": "callOrder",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 20,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        13,
+        15
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 29,
+     "presentationKey": "p:46401cf19284183477b0a72956597bd9c7b5118387b33d2bac5141794b422cab",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 12,
+     "source": 22,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        14
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 31,
+     "presentationKey": "p:8721064be87ae37bf799d16b7ec3f7cc30e981de949a95c27602b86f1533a998",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 13,
+     "source": 22,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 30,
+     "presentationKey": "p:94a0e4692446e79734bfa5cc9d81dd71dd5e206adc96d888a2eb047a62fcf366",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 12,
+     "source": 23,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        16
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 32,
+     "presentationKey": "p:7f71bcc6ba264502b6c999bec884fe5fdc538ca05f59fa8fe9cd41d6eaf973a0",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 15,
+     "source": 23,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:cab019aa63650f4c999da73ab78dbf39ed329b3a56d5fa7ad528319bb69c836c",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "fireStation",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 2,
+        "label": "FireStation"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 13,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        18
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 15,
+     "presentationKey": "p:87d5205cb37375bb523a36c35c8cda9c87e06c847d231c7190dc055148ffd2dc",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "callAnswered",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 15,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:0fd0d109c0f671bb1dc19a74572f1f0219f7d0193e4b7b966df8f2b58608c011",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "panel",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "AlarmPanel"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 5,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        20,
+        21
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:b86a6ab645bad8684d0944b80229755fd9c9aa0cf4d7bf409922793a8a7e57c9",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "smokeNoted",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 19,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:99d39f854750ce237f9c9bfff425bdc17fbac87f20140980c61a3ddec25fd061",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "callOrdered",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 19,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:c03d5374f5fd464f8b8c5812fdef56dc55bcbe520c3b27addd3cf775a79ee3b1",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "dialler",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 3,
+        "label": "PhoneDialler"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 9,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        24,
+        23
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:223f538cebb35ff2508cacd92bd998627459194bcbd4e24fddf6a63ec2164c8c",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "callPlaced",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 22,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:35514fa6d068da5bea48b0b5ae6e3357daf137dc3e656370ed7ebefb3e1da194",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "orderTaken",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 22,
+     "source": 11,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:9294d4b37686d0ba508173a5c7189a599a7b65fa5dc2ba13d381adabffbb828f",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "detector",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 21,
+        "label": "SmokeDetector"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        26
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:82e672c4d0ce61759c9be2dd4d3a81efa9028480d3ceb46f43adf2a8d64b9b8f",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "smokeFound",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 25,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 47,
+     "source": 2,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 48,
+     "source": 2,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "node": 23
+     },
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 49,
+     "source": 2,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "node": 18
+     },
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 76,
+     "source": 7,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 22
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 77,
+     "source": 7,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "node": 26
+     },
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 78,
+     "source": 7,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "node": 20
+     },
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 71,
+     "source": 19,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 64,
+     "source": 22,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 60,
+     "source": 25,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 21
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 54,
+     "source": 12,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 55,
+     "source": 12,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "node": 21
+     },
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 56,
+     "source": 12,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "node": 24
+     },
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 68,
+     "source": 17,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 2
+     },
+     "provenance": "authored",
+     "navigation": 14
+    }
+   ],
+   "edges": [
+    {
+     "reference": 37,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 65,
+     "source": 23,
+     "target": 18,
+     "origin": 2,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 25
+    },
+    {
+     "reference": 45,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 50,
+     "source": 3,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 46,
+     "source": 2,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 51,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 38,
+     "source": 0,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 61,
+     "source": 26,
+     "target": 20,
+     "origin": 7,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 17
+    },
+    {
+     "reference": 74,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 79,
+     "source": 8,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 75,
+     "source": 7,
+     "target": 10,
+     "origin": 10,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 80,
+     "source": 10,
+     "target": 11,
+     "origin": 11,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 39,
+     "source": 0,
+     "target": 19,
+     "origin": 19,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 69,
+     "source": 19,
+     "target": 20,
+     "origin": 20,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 70,
+     "source": 19,
+     "target": 21,
+     "origin": 21,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 73,
+     "source": 20,
+     "target": 21,
+     "origin": 21,
+     "kind": "succession",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 40,
+     "source": 0,
+     "target": 22,
+     "origin": 22,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 62,
+     "source": 22,
+     "target": 23,
+     "origin": 23,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 66,
+     "source": 24,
+     "target": 23,
+     "origin": 23,
+     "kind": "succession",
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 63,
+     "source": 22,
+     "target": 24,
+     "origin": 24,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 41,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 42,
+     "source": 0,
+     "target": 25,
+     "origin": 25,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 59,
+     "source": 25,
+     "target": 26,
+     "origin": 26,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 43,
+     "source": 0,
+     "target": 12,
+     "origin": 12,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 72,
+     "source": 21,
+     "target": 24,
+     "origin": 12,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 21
+    },
+    {
+     "reference": 52,
+     "source": 12,
+     "target": 13,
+     "origin": 13,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 57,
+     "source": 13,
+     "target": 14,
+     "origin": 14,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 53,
+     "source": 12,
+     "target": 15,
+     "origin": 15,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 58,
+     "source": 15,
+     "target": 16,
+     "origin": 16,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 44,
+     "source": 0,
+     "target": 17,
+     "origin": 17,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 67,
+     "source": 17,
+     "target": 18,
+     "origin": 18,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 15
+    }
+   ],
+   "metadata": {
+    "participants": [
+     25,
+     19,
+     22,
+     17
+    ],
+    "messages": [
+     7,
+     12,
+     2
+    ]
+   },
+   "scene": {
+    "kind": "sequence",
+    "lifelines": [
+     {
+      "node": 25,
+      "head": "part",
+      "owner": null
+     },
+     {
+      "node": 19,
+      "head": "part",
+      "owner": null
+     },
+     {
+      "node": 22,
+      "head": "part",
+      "owner": null
+     },
+     {
+      "node": 17,
+      "head": "part",
+      "owner": null
+     }
+    ],
+    "events": [
+     {
+      "node": 26,
+      "lifeline": 0
+     },
+     {
+      "node": 20,
+      "lifeline": 1
+     },
+     {
+      "node": 21,
+      "lifeline": 1
+     },
+     {
+      "node": 24,
+      "lifeline": 2
+     },
+     {
+      "node": 23,
+      "lifeline": 2
+     },
+     {
+      "node": 18,
+      "lifeline": 3
+     }
+    ],
+    "messages": [
+     {
+      "node": 7,
+      "label": "smoke",
+      "source": {
+       "status": "resolved",
+       "event": 0
+      },
+      "target": {
+       "status": "resolved",
+       "event": 1
+      },
+      "phase": null,
+      "provenance": "authored",
+      "navigation": 16
+     },
+     {
+      "node": 12,
+      "label": "callOrder",
+      "source": {
+       "status": "resolved",
+       "event": 2
+      },
+      "target": {
+       "status": "resolved",
+       "event": 3
+      },
+      "phase": null,
+      "provenance": "authored",
+      "navigation": 20
+     },
+     {
+      "node": 2,
+      "label": "call",
+      "source": {
+       "status": "resolved",
+       "event": 4
+      },
+      "target": {
+       "status": "resolved",
+       "event": 5
+      },
+      "phase": null,
+      "provenance": "authored",
+      "navigation": 24
+     }
+    ],
+    "successions": [
+     {
+      "source": 1,
+      "target": 2,
+      "navigation": 8
+     },
+     {
+      "source": 3,
+      "target": 4,
+      "navigation": 12
+     }
+    ],
+    "phases": [],
+    "rows": [
+     {
+      "events": [
+       0,
+       1
+      ],
+      "phase": null,
+      "unorderedWith": []
+     },
+     {
+      "events": [
+       2,
+       3
+      ],
+      "phase": null,
+      "unorderedWith": []
+     },
+     {
+      "events": [
+       4,
+       5
+      ],
+      "phase": null,
+      "unorderedWith": []
+     }
+    ],
+    "stretches": [],
+    "contradictions": []
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "alarmCallView",
+   "shortName": null,
+   "qualifiedName": "AlarmCall::alarmCallView",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
+    "range": [
+     35,
+     9,
+     35,
+     22
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "SequenceView",
+    "shortName": "sv",
+    "qualifiedName": "StandardViewDefinitions::SequenceView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      63,
+      18,
+      63,
+      30
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "SmokeAtNight",
+      "shortName": null,
+      "qualifiedName": "AlarmCall::SmokeAtNight",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
+       "range": [
+        11,
+        19,
+        11,
+        31
+       ]
+      }
+     },
+     "path": "SmokeAtNight"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

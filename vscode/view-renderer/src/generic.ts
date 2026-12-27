@@ -5,7 +5,7 @@
 // It reads only typed product facts: exposed roots, node ownership, compartments, metaclass,
 // notation role, typing labels and edges. It decides presentation (what is a box, what is a
 // compartment line, where an edge attaches when its end is not drawn), never model meaning.
-import type { ProductEdge, ProductNode, Projection } from "./input.ts";
+import type { DiagramProduct, ProductEdge, ProductNode, Projection } from "./input.ts";
 import type { BuildContext } from "./registry.ts";
 import { run, walkNodes, type SceneCompartment, type SceneContent, type SceneEdge, type SceneNode, type ScenePort, type TextLine } from "./scene.ts";
 
@@ -131,6 +131,31 @@ export function typeLabels(node: ProductNode): string[] {
     default:
       return [`(${node.typing.status} type)`];
   }
+}
+
+/** The last segment of a qualified name, the way a type is labelled in the product. */
+function simpleName(qualifiedName: string): string {
+  const segments = qualifiedName.split("::");
+  return segments[segments.length - 1] ?? qualifiedName;
+}
+
+/** The labels of the flow's payload types, from its `flowPayloadType` relationships. */
+export function payloadLabels(product: DiagramProduct, flow: number): string[] {
+  const labels: string[] = [];
+  for (const relationship of product.projection.relationships) {
+    if (relationship.source !== flow || relationship.kind !== "flowPayloadType") continue;
+    const target = relationship.target;
+    if ("node" in target) {
+      const node = product.projection.nodes[target.node];
+      if (node?.name) labels.push(node.name);
+    } else if ("reference" in target) {
+      const reference = product.references[target.reference];
+      if (reference?.kind === "qualified-name") labels.push(simpleName(reference.qualifiedName));
+    } else {
+      labels.push(`(${target.status} payload)`);
+    }
+  }
+  return labels;
 }
 
 /** `name : Type [m]`, the name line of a box. */

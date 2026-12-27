@@ -59,7 +59,12 @@ function optionOf(view: DiagramViewChoice): ForkViewOption {
 /** Where a product node is declared, for navigation; `undefined` when the product names no source. */
 export function productNodeSource(product: DiagramProduct, node: number): { uri: string; range: [number, number, number, number] } | undefined {
   const entry = product.projection.nodes[node];
-  const source = entry ? product.sources[entry.source] : undefined;
+  return entry && productSource(product, entry.source);
+}
+
+/** The place `source`, an index into the product's sources, names. */
+export function productSource(product: DiagramProduct, index: number): { uri: string; range: [number, number, number, number] } | undefined {
+  const source = product.sources[index];
   const document = source ? product.documents[source.document] : undefined;
   return source && document ? { uri: document.uri, range: source.range } : undefined;
 }
@@ -168,7 +173,9 @@ export class ForkViewHost implements vscode.Disposable {
         return this.refresh();
       }
       case "navigate":
-        return this.navigate(message.node);
+        return this.open(this.product && productNodeSource(this.product, message.node));
+      case "navigateSource":
+        return this.open(this.product && productSource(this.product, message.source));
       case "exportFile":
         return this.saveFile(message.content, message.name, message.format);
       case "choosePng":
@@ -331,8 +338,7 @@ export class ForkViewHost implements vscode.Disposable {
     this.post({ type: "empty", text });
   }
 
-  private async navigate(node: number): Promise<void> {
-    const source = this.product ? productNodeSource(this.product, node) : undefined;
+  private async open(source: ReturnType<typeof productSource>): Promise<void> {
     if (!source) return;
     const [startLine, startCharacter, endLine, endCharacter] = source.range;
     const document = await vscode.workspace.openTextDocument(vscode.Uri.parse(source.uri));
@@ -393,6 +399,7 @@ export class ForkViewHost implements vscode.Disposable {
   <button id="fv-fit" title="Fit the view to the window">Fit</button>
   <button id="fv-actual" title="Actual size">1:1</button>
   <button id="fv-orientation" class="fv-icon" title="Switch layout direction" aria-label="Switch layout direction"></button>
+  <button id="fv-event-names" title="Show the names of all the events" aria-pressed="false" hidden>Event names</button>
   <button id="fv-theme" class="fv-icon" title="Switch theme" aria-label="Switch theme"></button>
   <button id="fv-csv" title="Export the table as CSV" hidden>CSV</button>
   <button id="fv-export" title="Export SVG with embedded fonts">SVG</button>

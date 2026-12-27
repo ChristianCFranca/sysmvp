@@ -94,9 +94,9 @@ describe("the registry", () => {
     expect(() => new Registry().shape("usage")).toThrow(/No shape painter/);
   });
 
-  it("covers every view kind with a module or the core's generic drawing", () => {
+  it("covers every view kind of the scene with a module or the core's generic drawing", () => {
     const registry = createDefaultRegistry();
-    for (const kind of ["general-view", "interconnection-view", "action-flow-view", "state-transition-view", "sequence-view", "browser-view", "grid-view", "geometry-view"] as const) {
+    for (const kind of ["general-view", "interconnection-view", "action-flow-view", "state-transition-view", "browser-view", "grid-view", "geometry-view"] as const) {
       expect(registry.kind(kind), kind).toBeDefined();
     }
   });
