@@ -9,21 +9,108 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Validation
+## [0.11.0] - 2026-12-27
 
-An existing model can get new errors here: the first two cases used to be warnings, and the third
-passed without a word. SysML 9.8.9.1 rules them out
-([decision](docs/spec-interpretations.md#quantity-dimensions)).
+SysMVP draws Sequence Views. An existing model can get new errors: a quantity of the wrong dimension
+used to be a warning or pass without a word, and some interfaces, allocations and successions that
+the specification rules out are now reported.
+
+### Sequence View
+
+- The Views panel draws an `occurrence` or a use case as an exchange of messages: lifelines, ports,
+  events, successions, phases, and messages that cross. Where the model sets no order between two
+  messages, the view marks it. The [guide](https://github.com/ChristianCFranca/sysmvp/blob/v0.11.0/docs/user/DIAGRAM-VIEW.md#order-in-a-sequence-view)
+  says how to read it.
+- Large views stay readable: the lifeline names stay in sight, a phase closes to one bar, a lifeline
+  can be isolated, and a click on a message tells which messages the model does not order it with.
+- **Create View...** offers a Sequence View for an occurrence or a use case with messages, and
+  `spec42 diagram` exports it.
+- `then` is read before any occurrence usage in every body, such as `then perform action selfTest;`
+  in a part, and the messages of a use case can start and end at events in the body of its `subject`.
+
+### Quantities
+
+SysML 9.8.9.1 rules out the first three cases
+([decision](https://github.com/ChristianCFranca/sysmvp/blob/v0.11.0/docs/spec-interpretations.md#quantity-dimensions)).
 
 - A value of another dimension than its attribute, such as `velocity : SpeedValue = 0 [m]`, is an
-  error. The message gives both dimensions. `assign` is checked too.
+  error. The message gives both dimensions. `assign` is checked too, and so is a value that writes no
+  unit, such as `mass : MassValue = length`.
 - Adding, subtracting or comparing quantities of different dimensions is an error.
 - `vehicle.mass <= 2000` is an error: a number without a unit is not a mass. Write `2000 [kg]`. A
   comparison with a bare `0` is a warning.
 - A unit of another quantity with the same dimension, such as joules for a torque, keeps a warning,
   with its own code `unit_of_another_quantity`.
-- **Fixed:** `energy : EnergyValue = 5 [kW] * 3 [h]` was reported, although the product is an energy.
 - A value of dimension 1 for a number, such as `ratio : Real = 5 [rad]`, is a warning, not an error.
+- **Fixed:** `energy : EnergyValue = 5 [kW] * 3 [h]` was reported, although the product is an energy,
+  and so was a ratio of two quantities given to a number.
+
+### Validation
+
+- Now reported: an interface that joins parts or ports of the wrong type in the short form
+  (`connect a.p to b.q`), an allocation with three ends, `if ... then` followed by a declaration
+  instead of a name, and `then if ready then store;`, which needs a body in braces.
+- **Fixed:** valid models no longer get errors for
+  - `private` before `subject`, `require`, `assume`, `frame`, `verify`, `stakeholder`, `entry`, `do`,
+    `exit`, `return` or `doc`;
+  - `return item ...`, `return calc d : D;` and the other usage keywords after `return`;
+  - a body after `actor` or after the target of a succession (`if ready then store { doc ... }`), and
+    a `:>>` right after a body;
+  - `allocate (a, b);`, named allocation ends, and a named interface end that hides an inherited
+    feature;
+  - a path in `frame`, `require`, `assume` or `verify`, and a subject typed by its bound value.
+- **Fixed:** `assert not constraint` is read as a claim that the constraint is false. It used to warn
+  when the claim held.
+- The messages for a wrong port, a binding between unrelated types, an action parameter with the wrong
+  direction and `verify` outside an `objective` say what is wrong and what to change.
+
+### Calculation
+
+- Now evaluated: calls to your own `calc def`, comparisons of enumerated values, square roots of
+  quantities, asserted constraints with parameters, and inherited formulas read through a part, such
+  as `designA.total`. A computed unit is simplified, as in `5 [h]`.
+
+### Traceability matrix and tables
+
+- `expose T::*` shows the members `T` inherits, and its private and protected ones, so a relationship
+  of an inherited part has its place in the matrix.
+- The matrix marks what a `verification` verifies through the objective of its definition.
+- A table column declared with `view power ordered :> columnView { expose Station::power; }` shows the
+  value the attribute has in each element, also when the element redefines it. A column that exposes a
+  feature of a metadata definition, such as `Rationale::text`, shows what the annotations say.
+- `render asElementTable` is a table also when its elements are related to each other.
+- `spec42 diagram` draws a matrix as the Views panel does, with IDs, verdicts, untraced rows and
+  columns, and counts.
+
+### Views
+
+- **Fixed:** connections, flows, bindings, allocations, `satisfy`, successions, transitions and
+  messages are drawn on the redefined part they name, and what one part declares no longer shows up in
+  another part of the same type.
+- A view filter can test a property of the element, such as `not (as SysML::PartUsage).isReference`. A
+  filter SysMVP cannot evaluate is reported instead of being ignored.
+- An `accept` action in an Action Flow View says what it waits for, such as `after 60 [s]`.
+- A State Transition View shows `entry`, `do` and `exit` actions written as `assign`, `send` or
+  `accept`, the `doc` of a state, and «parallel» on a `state def`. It no longer draws a dashed line
+  between the substates of a parallel state, which SysML does not have.
+- A General View writes what each annotation says, such as the text of a `@Rationale`.
+- A `variant` is labelled «variant part», or the matching kind, instead of «part».
+- The name of a part stays readable when a connection crosses the top of its box, and an
+  Interconnection View no longer reports a relationship it cannot resolve when an action of a part has
+  a `bind` or a `flow` between its own parameters.
+- The `expose`, `filter` and `render` lines above a view can be copied back into the model as they are.
+
+### Generator plugins and tools
+
+- **Breaking:** the ABI compatibility token changed, so generator plugins must be rebuilt. Diagram
+  elements gain `is_parallel` and `action_node_text`, and the grid metadata gains `complete`.
+- **Breaking:** the diagram product is schema 16. The sequence scene has `lifelines`, `events`,
+  `messages`, `successions`, `phases`, `rows`, `stretches` and `contradictions` instead of message
+  ordinals and cycle witnesses.
+- **Breaking:** the view specification document (`spec42/viewSpecification`) is schema 2: `path` and
+  `spelling` carry the written name of each resolved target.
+- **Breaking:** in the parser's syntax tree, `NamespaceMember` gains `succession`, and
+  `PARSE_AST_VERSION` goes from 322 to 323.
 
 ## [0.10.0] - 2026-12-26
 
