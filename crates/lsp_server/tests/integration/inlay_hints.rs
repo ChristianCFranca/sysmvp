@@ -102,7 +102,10 @@ fn an_inherited_roll_up_read_through_a_part_shows_the_value_that_part_gives_it()
             attribute dearTotal = dear.total;
         }
     }";
-    session.initialize_with_options("inlay_hint_roll_up", None);
+    session.initialize_with_options(
+        "inlay_hint_roll_up",
+        Some(json!({ "performanceLogging": { "enabled": true } })),
+    );
     session.did_open(uri, model, 1);
     session.wait_for_publication_version(uri, 1);
     let labels = hints(&mut session, uri, 8, 12)
