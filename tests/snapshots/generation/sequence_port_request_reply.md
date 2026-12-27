@@ -411,7 +411,7 @@ package Repro {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:f9cf748126d35d2695001264c869976161e621161b996ac3a15e43e20127796e",
   "documents": [
     {
@@ -925,7 +925,9 @@ package Repro {
       ],
       "participants": [
         11,
-        13
+        12,
+        13,
+        14
       ]
     },
     "nodes": [
@@ -1345,27 +1347,61 @@ package Repro {
       }
     ],
     "scene": {
+      "contradictions": [],
+      "events": [
+        {
+          "lifeline": 1,
+          "node": null
+        },
+        {
+          "lifeline": 3,
+          "node": null
+        },
+        {
+          "lifeline": 3,
+          "node": null
+        },
+        {
+          "lifeline": 1,
+          "node": null
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        11,
-        13
+        {
+          "head": "part",
+          "node": 11,
+          "owner": null
+        },
+        {
+          "head": "port",
+          "node": 12,
+          "owner": 0
+        },
+        {
+          "head": "part",
+          "node": 13,
+          "owner": null
+        },
+        {
+          "head": "port",
+          "node": 14,
+          "owner": 2
+        }
       ],
       "messages": [
         {
           "label": "Req",
           "navigation": 5,
           "node": 1,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 11,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 13,
+            "event": 1,
             "status": "resolved"
           }
         },
@@ -1373,21 +1409,47 @@ package Repro {
           "label": "Resp",
           "navigation": 8,
           "node": 6,
-          "order": {
-            "status": "resolved",
-            "value": 2
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 13,
+            "event": 2,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 11,
+            "event": 3,
             "status": "resolved"
           }
         }
-      ]
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            2,
+            3
+          ],
+          "phase": null,
+          "unorderedWith": [
+            0
+          ]
+        }
+      ],
+      "stretches": [
+        {
+          "first": 0,
+          "last": 1,
+          "unordered": true
+        }
+      ],
+      "successions": []
     }
   }
 }

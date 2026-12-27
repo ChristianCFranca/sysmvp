@@ -709,7 +709,7 @@ package Seq {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:2ef1300cb4328b4de47c2d9f3b196b1c9fcd3342727211139d3cb63db697d7eb",
   "documents": [
     {
@@ -1480,32 +1480,9 @@ package Seq {
     "reasons": [
       {
         "code": "sequence-ordering-cycle",
-        "witness": [
-          {
-            "events": [
-              22,
-              21,
-              22
-            ],
-            "provenance": "implied",
-            "source": 2,
-            "target": 2
-          }
-        ]
-      },
-      {
-        "code": "sequence-ordering-cycle",
-        "witness": [
-          {
-            "events": [
-              21,
-              22,
-              21
-            ],
-            "provenance": "implied",
-            "source": 12,
-            "target": 12
-          }
+        "elements": [
+          21,
+          22
         ]
       }
     ]
@@ -1807,9 +1784,9 @@ package Seq {
     "kind": "sequence-view",
     "metadata": {
       "messages": [
-        2,
         7,
-        12
+        12,
+        2
       ],
       "participants": [
         17,
@@ -2609,44 +2586,75 @@ package Seq {
       }
     ],
     "scene": {
+      "contradictions": [
+        {
+          "closing": {
+            "kind": "succession",
+            "succession": 3
+          },
+          "events": [
+            3,
+            4
+          ]
+        }
+      ],
+      "events": [
+        {
+          "lifeline": 1,
+          "node": 23
+        },
+        {
+          "lifeline": 0,
+          "node": 18
+        },
+        {
+          "lifeline": 0,
+          "node": 19
+        },
+        {
+          "lifeline": 1,
+          "node": 21
+        },
+        {
+          "lifeline": 1,
+          "node": 22
+        },
+        {
+          "lifeline": 2,
+          "node": 25
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        17,
-        20,
-        24
+        {
+          "head": "part",
+          "node": 17,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 20,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 24,
+          "owner": null
+        }
       ],
       "messages": [
-        {
-          "label": "telemetryMsg",
-          "navigation": 21,
-          "node": 2,
-          "order": {
-            "status": "cyclic"
-          },
-          "provenance": "authored",
-          "source": {
-            "lifeline": 20,
-            "status": "resolved"
-          },
-          "target": {
-            "lifeline": 24,
-            "status": "resolved"
-          }
-        },
         {
           "label": "ackMsg",
           "navigation": 13,
           "node": 7,
-          "order": {
-            "status": "blocked-by-cycle"
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 20,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 17,
+            "event": 1,
             "status": "resolved"
           }
         },
@@ -2654,18 +2662,81 @@ package Seq {
           "label": "pressMsg",
           "navigation": 17,
           "node": 12,
-          "order": {
-            "status": "cyclic"
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 17,
+            "event": 2,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 20,
+            "event": 3,
             "status": "resolved"
           }
+        },
+        {
+          "label": "telemetryMsg",
+          "navigation": 21,
+          "node": 2,
+          "phase": null,
+          "provenance": "authored",
+          "source": {
+            "event": 4,
+            "status": "resolved"
+          },
+          "target": {
+            "event": 5,
+            "status": "resolved"
+          }
+        }
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            2,
+            3
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            4,
+            5
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        }
+      ],
+      "stretches": [],
+      "successions": [
+        {
+          "navigation": 4,
+          "source": 2,
+          "target": 1
+        },
+        {
+          "navigation": 8,
+          "source": 3,
+          "target": 4
+        },
+        {
+          "navigation": 9,
+          "source": 4,
+          "target": 0
+        },
+        {
+          "navigation": 26,
+          "source": 4,
+          "target": 3
         }
       ]
     }

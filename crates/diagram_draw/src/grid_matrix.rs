@@ -15,7 +15,9 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::json_util::{as_array, as_string, field};
-use crate::svg::{estimated_text_width, format_number as n, Element};
+use crate::svg::{
+    estimated_text_width, format_number as n, regular_text_width as text_width, Element,
+};
 use crate::sysml_node::notation_keyword;
 use crate::theme::Theme;
 use crate::view_frame::view_frame;
@@ -492,12 +494,6 @@ fn text(content: &str, x: f64, y: f64, size: f64, fill: &str) -> Element {
 /// The baseline that centres text of `size` in a box.
 fn baseline(y: f64, height: f64, size: f64) -> f64 {
     y + (height - size) / 2.0 + size * 0.8
-}
-
-/// The room `content` needs. The shared estimate is one for bold text; a table of regular text
-/// measured with it is mostly empty.
-fn text_width(content: &str, size: f64) -> f64 {
-    estimated_text_width(content, size) * 0.85
 }
 
 /// `content` cut to `width` with an ellipsis.

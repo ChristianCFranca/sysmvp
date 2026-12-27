@@ -521,7 +521,7 @@ package SequenceExample {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:bb8a429de2ca11c7ab3d68842fcc7d1e905338b611e221765747b667320e8e86",
   "documents": [
     {
@@ -1735,27 +1735,47 @@ package SequenceExample {
       }
     ],
     "scene": {
+      "contradictions": [],
+      "events": [
+        {
+          "lifeline": 0,
+          "node": 14
+        },
+        {
+          "lifeline": 1,
+          "node": 16
+        },
+        {
+          "lifeline": 0,
+          "node": 13
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        12,
-        15
+        {
+          "head": "part",
+          "node": 12,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 15,
+          "owner": null
+        }
       ],
       "messages": [
         {
           "label": "call",
           "navigation": 8,
           "node": 2,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 12,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 15,
+            "event": 1,
             "status": "resolved"
           }
         },
@@ -1763,19 +1783,42 @@ package SequenceExample {
           "label": "result",
           "navigation": 11,
           "node": 7,
-          "order": {
-            "status": "resolved",
-            "value": 2
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 15,
+            "event": 1,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 12,
+            "event": 2,
             "status": "resolved"
           }
+        }
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            2
+          ],
+          "phase": null,
+          "unorderedWith": []
+        }
+      ],
+      "stretches": [],
+      "successions": [
+        {
+          "navigation": 4,
+          "source": 0,
+          "target": 2
         }
       ]
     }

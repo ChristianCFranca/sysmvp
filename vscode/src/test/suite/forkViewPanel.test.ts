@@ -1,8 +1,9 @@
 import * as assert from "assert";
 import * as vscode from "vscode";
 import type { LspClientHandles } from "../../activation/lspClient";
-import { ForkViewHost, type ForkViewSurface } from "../../forkView/forkViewPanel";
+import { ForkViewHost, productNodeSource, productSource, type ForkViewSurface } from "../../forkView/forkViewPanel";
 import type { ForkViewHostMessage, ForkViewWebviewMessage } from "../../forkView/forkViewProtocol";
+import type { DiagramProduct } from "../../generated/diagram-product/DiagramProduct";
 import type { DiagramPresentationParams, DiagramPresentationResult, DiagramViewChoice } from "../../generated/diagram-presentation";
 import { DIAGRAM_PRESENTATION_METHOD } from "../../generated/diagram-presentation";
 
@@ -158,5 +159,17 @@ describe("ForkViewHost", () => {
     assert.strictEqual((await panel.analysed()).type, "render");
     assert.deepStrictEqual(panel.requests.at(-1)?.selection?.reference, broken.reference);
     panel.host.dispose();
+  });
+
+  it("finds the declaration of a box and of a succession, which has no box", () => {
+    const product = {
+      documents: [{ uri: URI }],
+      sources: [{ document: 0, range: [1, 0, 1, 9] }, { document: 0, range: [4, 4, 4, 30] }],
+      projection: { nodes: [{ source: 1 }] },
+    } as unknown as DiagramProduct;
+    assert.deepStrictEqual(productNodeSource(product, 0), { uri: URI, range: [4, 4, 4, 30] });
+    assert.deepStrictEqual(productSource(product, 0), { uri: URI, range: [1, 0, 1, 9] });
+    assert.strictEqual(productNodeSource(product, 7), undefined);
+    assert.strictEqual(productSource(product, 7), undefined);
   });
 });

@@ -478,7 +478,7 @@ package Repro {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:5b6a0d5a2f1633229817bee71fd3acc57a6e661d5a482588c272cb7fa5af868d",
   "documents": [
     {
@@ -938,16 +938,8 @@ package Repro {
     "reasons": [
       {
         "code": "sequence-ordering-cycle",
-        "witness": [
-          {
-            "events": [
-              15,
-              15
-            ],
-            "provenance": "implied",
-            "source": 2,
-            "target": 2
-          }
+        "elements": [
+          15
         ]
       }
     ]
@@ -1649,28 +1641,71 @@ package Repro {
       }
     ],
     "scene": {
+      "contradictions": [
+        {
+          "closing": {
+            "kind": "succession",
+            "succession": 0
+          },
+          "events": [
+            1
+          ]
+        }
+      ],
+      "events": [
+        {
+          "lifeline": 0,
+          "node": 13
+        },
+        {
+          "lifeline": 1,
+          "node": 15
+        },
+        {
+          "lifeline": 2,
+          "node": null
+        },
+        {
+          "lifeline": 3,
+          "node": null
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        12,
-        14,
-        16,
-        17
+        {
+          "head": "part",
+          "node": 12,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 14,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 16,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 17,
+          "owner": null
+        }
       ],
       "messages": [
         {
           "label": "Contradictory",
           "navigation": 7,
           "node": 2,
-          "order": {
-            "status": "cyclic"
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 12,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 14,
+            "event": 1,
             "status": "resolved"
           }
         },
@@ -1678,19 +1713,51 @@ package Repro {
           "label": "Unrelated",
           "navigation": 13,
           "node": 7,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 16,
+            "event": 2,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 17,
+            "event": 3,
             "status": "resolved"
           }
+        }
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            2,
+            3
+          ],
+          "phase": null,
+          "unorderedWith": [
+            0
+          ]
+        }
+      ],
+      "stretches": [
+        {
+          "first": 0,
+          "last": 1,
+          "unordered": true
+        }
+      ],
+      "successions": [
+        {
+          "navigation": 11,
+          "source": 1,
+          "target": 1
         }
       ]
     }

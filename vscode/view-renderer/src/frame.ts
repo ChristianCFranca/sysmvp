@@ -147,6 +147,8 @@ const INCOMPLETE_TEXT: Record<string, string> = {
   "view-rendering-ambiguous": "The view's rendering is ambiguous.",
   "view-rendering-unsupported": "The view's rendering is not supported.",
   "geometry-facts-unavailable": "Geometry facts are not available.",
+  "sequence-content-omitted": "The interaction has messages in a nested behavior, which the view does not draw.",
+  "sequence-message-endpoint-outside-lifeline": "A message has an end on no lifeline of the interaction, so the view does not draw it.",
 };
 
 /** The frame of `input`. Notices are the module's words about content it could not draw. */
@@ -193,7 +195,7 @@ export function buildFrame(input: ViewInput, notices: readonly string[]): SceneF
       seen.add(text);
       warnings.push([run(text, "frameMuted")]);
     }
-    if (warnings.length === 0) warnings.push([run("The drawing may be incomplete.", "frameMuted")]);
+    if (warnings.length === 0 && notices.length === 0) warnings.push([run("The drawing may be incomplete.", "frameMuted")]);
   }
   for (const notice of notices) warnings.push([run(notice, "frameMuted")]);
   return { title, specification: lines, warnings };

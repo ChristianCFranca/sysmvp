@@ -931,7 +931,7 @@ package Airfield {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:84aa67606d870031c5e72586c4787fd726a08ce534ec811eef1206f598d2e608",
   "documents": [
     {

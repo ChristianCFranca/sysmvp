@@ -57,11 +57,13 @@ export type ForkViewHostMessage =
   /** The reader chose a PNG export; `transparent` leaves the canvas unpainted. */
   | { type: "exportPng"; transparent: boolean };
 
-/** What the webview asks of the panel. `node` is an index into the product's nodes. */
+/** What the webview asks of the panel. `node` is an index into the product's nodes, `source` into
+ * its sources: what a line without a node of its own is declared with. */
 export type ForkViewWebviewMessage =
   | { type: "ready" }
   | { type: "select"; handle: string }
   | { type: "navigate"; node: number }
+  | { type: "navigateSource"; source: number }
   /** An exported file: CSV (a Grid View's table) and SVG as text, PNG as base64. */
   | { type: "exportFile"; content: string; name: string; format: "csv" | "svg" | "png" }
   /** The PNG button: the panel asks about the background, then sends `exportPng`. */

@@ -710,7 +710,7 @@ package Performing {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:177624be6d3283b49af04e90f7553464104d4a5e4eb62dedb56260b8f48eaa8c",
   "documents": [
     {

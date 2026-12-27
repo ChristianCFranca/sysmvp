@@ -4,97 +4,354 @@
   "nodes": [
     {
       "id": "buyer",
-      "label": "Buyer",
+      "label": "buyer",
       "kind": "sequence-view",
       "sourcePath": null,
       "uri": null,
       "range": null,
-      "attributes": {
-        "qualifiedName": "buyer"
-      }
+      "attributes": {}
     },
     {
       "id": "store",
-      "label": "Store",
+      "label": "store",
       "kind": "sequence-view",
       "sourcePath": null,
       "uri": null,
       "range": null,
-      "attributes": {
-        "qualifiedName": "store"
-      }
+      "attributes": {}
+    },
+    {
+      "id": "desk",
+      "label": "desk",
+      "kind": "sequence-view",
+      "sourcePath": null,
+      "uri": null,
+      "range": null,
+      "attributes": {}
+    },
+    {
+      "id": "stock",
+      "label": "warehouse",
+      "kind": "sequence-view",
+      "sourcePath": null,
+      "uri": null,
+      "range": null,
+      "attributes": {}
     }
   ],
   "edges": [],
   "meta": {
-    "selectedDiagramName": "Checkout",
     "sequenceDiagram": {
-      "name": "Checkout",
-      "nodes": [
-        {
-          "id": "buyer",
-          "name": "Buyer"
-        },
-        {
-          "id": "store",
-          "name": "Store"
-        }
-      ],
       "lifelines": [
         {
-          "id": "buyer",
-          "name": "Buyer"
+          "node": "buyer",
+          "keyword": "actor",
+          "name": "buyer",
+          "typeName": "Buyer",
+          "owner": null
         },
         {
-          "id": "store",
-          "name": "Store"
+          "node": "store",
+          "keyword": "subject",
+          "name": "store",
+          "typeName": "Store",
+          "owner": null
+        },
+        {
+          "node": "desk",
+          "keyword": "port",
+          "name": "desk",
+          "typeName": "OrderDesk",
+          "owner": 1
+        },
+        {
+          "node": "stock",
+          "keyword": "part",
+          "name": "warehouse",
+          "typeName": "Warehouse",
+          "owner": null
+        }
+      ],
+      "events": [
+        {
+          "node": "placed",
+          "lifeline": 0,
+          "name": "placed",
+          "multiplicity": null,
+          "performed": false
+        },
+        {
+          "node": "taken",
+          "lifeline": 2,
+          "name": "taken",
+          "multiplicity": null,
+          "performed": false
+        },
+        {
+          "node": "start",
+          "lifeline": 1,
+          "name": "start",
+          "multiplicity": null,
+          "performed": false
+        },
+        {
+          "node": "done",
+          "lifeline": 1,
+          "name": "done",
+          "multiplicity": null,
+          "performed": false
+        },
+        {
+          "node": "asked",
+          "lifeline": 1,
+          "name": "asked",
+          "multiplicity": null,
+          "performed": false
+        },
+        {
+          "node": "reserved",
+          "lifeline": 3,
+          "name": "reserved",
+          "multiplicity": null,
+          "performed": false
+        },
+        {
+          "node": "confirmed",
+          "lifeline": 0,
+          "name": "confirmed",
+          "multiplicity": null,
+          "performed": false
+        },
+        {
+          "node": "pack",
+          "lifeline": 3,
+          "name": "pack",
+          "multiplicity": null,
+          "performed": true
+        },
+        {
+          "node": "sent",
+          "lifeline": 3,
+          "name": "sent",
+          "multiplicity": "[1..*]",
+          "performed": false
+        },
+        {
+          "node": "got",
+          "lifeline": 0,
+          "name": "got",
+          "multiplicity": "[1..*]",
+          "performed": false
+        },
+        {
+          "node": null,
+          "lifeline": 0,
+          "name": "",
+          "multiplicity": null,
+          "performed": false
+        },
+        {
+          "node": null,
+          "lifeline": 1,
+          "name": "",
+          "multiplicity": null,
+          "performed": false
         }
       ],
       "messages": [
         {
-          "id": "m1",
-          "source": "buyer",
-          "target": "store",
-          "name": "placeOrder",
-          "order": 1
+          "node": "order",
+          "name": "order",
+          "item": "Order",
+          "multiplicity": null,
+          "ends": [
+            0,
+            1
+          ]
         },
         {
-          "id": "m2",
-          "source": "store",
-          "target": "store",
+          "node": "validate",
           "name": "validate",
-          "order": 2
+          "item": "Check",
+          "multiplicity": null,
+          "ends": [
+            2,
+            3
+          ]
         },
         {
-          "id": "m3",
-          "source": "store",
-          "target": "buyer",
-          "name": "confirmed",
-          "kind": "reply",
-          "order": 3
+          "node": "reserve",
+          "name": "reserve",
+          "item": "StockRequest",
+          "multiplicity": null,
+          "ends": [
+            4,
+            5
+          ]
+        },
+        {
+          "node": "confirmation",
+          "name": "confirmation",
+          "item": "Receipt",
+          "multiplicity": null,
+          "ends": [
+            4,
+            6
+          ]
+        },
+        {
+          "node": "parcel",
+          "name": "parcel",
+          "item": "Parcel",
+          "multiplicity": "[1..*]",
+          "ends": [
+            8,
+            9
+          ]
+        },
+        {
+          "node": "",
+          "name": "",
+          "item": null,
+          "multiplicity": null,
+          "ends": [
+            10,
+            11
+          ]
         }
       ],
-      "activations": [
+      "successions": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          5
+        ]
+      ],
+      "phases": [
         {
-          "on_lifeline": "store",
-          "start_message": "m1",
-          "finish_message": "m3"
+          "node": "sale",
+          "name": "sale",
+          "owner": null
+        },
+        {
+          "node": "payment",
+          "name": "payment",
+          "owner": 0
+        },
+        {
+          "node": "delivery",
+          "name": "delivery",
+          "owner": null
         }
       ],
-      "fragments": [
+      "rows": [
         {
-          "kind": "alt",
-          "operands": [
-            {
-              "guard": "success",
-              "message_ids": [
-                "m1"
-              ]
-            }
+          "events": [
+            0,
+            1
+          ],
+          "phase": 0,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            2
+          ],
+          "phase": 1,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            3
+          ],
+          "phase": 1,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            4,
+            5
+          ],
+          "phase": 0,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            6
+          ],
+          "phase": 0,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            7
+          ],
+          "phase": 2,
+          "unorderedWith": [
+            4
+          ]
+        },
+        {
+          "events": [
+            8,
+            9
+          ],
+          "phase": 2,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            10,
+            11
+          ],
+          "phase": null,
+          "unorderedWith": [
+            6
+          ]
+        }
+      ],
+      "stretches": [
+        {
+          "first": 4,
+          "last": 5,
+          "unordered": true
+        },
+        {
+          "first": 6,
+          "last": 7,
+          "unordered": false
+        }
+      ],
+      "contradictions": [
+        {
+          "succession": 4,
+          "events": [
+            5,
+            7,
+            8
           ]
         }
       ]
     },
-    "parentContext": "Checkout"
+    "projectionLimitations": [
+      {
+        "code": "sequence-ordering-cycle"
+      }
+    ]
   }
 }

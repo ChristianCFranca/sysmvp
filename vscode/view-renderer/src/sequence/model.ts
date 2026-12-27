@@ -1,0 +1,143 @@
+// Sequence View (SysML v2 9.2.20.2.7): "time ordering of event occurrences on lifelines of exposed
+// features", with the messages between them.
+//
+// This module turns the product's sequence scene into names to draw and decides nothing semantic:
+// which events exist, the lifeline each one is on, their order from top to bottom, what the model
+// leaves unordered and where it contradicts itself all come from the product.
+import type { SequenceClosing } from "../../../src/generated/diagram-product/SequenceClosing.ts";
+import type { SequenceEndpoint } from "../../../src/generated/diagram-product/SequenceEndpoint.ts";
+import type { SequenceHead } from "../../../src/generated/diagram-product/SequenceHead.ts";
+import type { SequenceRow } from "../../../src/generated/diagram-product/SequenceRow.ts";
+import type { SequenceStretch } from "../../../src/generated/diagram-product/SequenceStretch.ts";
+import { buildFrame } from "../frame.ts";
+import { payloadLabels, typeLabels } from "../generic.ts";
+import type { Projection, ViewInput } from "../input.ts";
+import type { SceneFrame } from "../scene.ts";
+
+/** Indexes named `node` are into the product's nodes; every other index is into a list of the model. */
+export interface SequenceModel {
+  frame: SceneFrame;
+  lifelines: Lifeline[];
+  events: SequenceEventMark[];
+  /** The messages whose two ends the model resolves. The frame says when there are others. */
+  messages: SequenceMessageLine[];
+  successions: SequenceSuccessionLine[];
+  phases: SequencePhaseBand[];
+  rows: SequenceRow[];
+  stretches: SequenceStretch[];
+  contradictions: SequenceConflict[];
+}
+
+export interface Lifeline {
+  node: number;
+  /** Names it across edits of the model, for what the reader chose to see. */
+  key: string;
+  keyword: SequenceHead;
+  name: string;
+  /** `: Type [2]`, or nothing. */
+  type: string;
+  /** On the lifeline of a port, that of the part that has it. */
+  owner: number | null;
+}
+
+export interface SequenceEventMark {
+  node: number | null;
+  lifeline: number;
+  /** The name and the multiplicity: `readingSent [0..*]`. Empty when the model declares no event. */
+  name: string;
+  hasMultiplicity: boolean;
+  /** Declared by a `perform`, which is a kind of event (7.17.6). */
+  performed: boolean;
+}
+
+export interface SequenceMessageLine {
+  node: number;
+  key: string;
+  name: string;
+  /** `of Clearance`, or nothing. */
+  item: string;
+  /** The source event and the target event. */
+  ends: readonly [number, number];
+}
+
+export interface SequenceSuccessionLine {
+  ends: readonly [number, number];
+  /** The source range that declares it, when it has one of its own. */
+  source: number | null;
+}
+
+export interface SequencePhaseBand {
+  node: number;
+  key: string;
+  name: string;
+  owner: number | null;
+  /** On a phase the reader closed: what it holds, and which of its lifelines are drawn. */
+  closed: { messages: number; lifelines: number; visible: number[] } | null;
+}
+
+/** Statements that cannot all hold. */
+export interface SequenceConflict {
+  /** The statement that closes the cycle, unless what the reader chose to see leaves it out. */
+  closing: SequenceClosing | null;
+  events: number[];
+}
+
+type SequenceProjection = Extract<Projection, { kind: "sequence-view" }>;
+
+function resolvedEvent(end: SequenceEndpoint): number | undefined {
+  return end.status === "resolved" ? end.event : undefined;
+}
+
+/** `The order contradicts itself: released → ordered → released.` */
+function conflictNotice(conflict: SequenceConflict, events: readonly SequenceEventMark[], lifelines: readonly Lifeline[]): string {
+  const names = conflict.events.map((event) => events[event].name || lifelines[events[event].lifeline].name);
+  // A cycle through the two unnamed ends of one message would say each name twice.
+  const steps = names.filter((name, index) => index === 0 || name !== names[index - 1]);
+  if (steps.length > 1 && steps[0] === steps[steps.length - 1]) steps.pop();
+  return `The order contradicts itself: ${[...steps, steps[0]].join(" → ")}.`;
+}
+
+export function buildSequence(input: ViewInput): SequenceModel {
+  const projection = input.product.projection;
+  if (projection.kind !== "sequence-view") throw new Error(`${projection.kind} is not a sequence-view.`);
+  const { scene, nodes }: SequenceProjection = projection;
+  const withMultiplicity = (name: string, node: number | null) => [name, node === null ? null : nodes[node].multiplicity].filter(Boolean).join(" ");
+
+  const lifelines = scene.lifelines.map(({ node, head, owner }): Lifeline => {
+    const types = typeLabels(nodes[node]);
+    const type = types.length > 0 ? `: ${nodes[node].conjugated ? "~" : ""}${types.join(", ")}` : "";
+    return { node, key: nodes[node].presentationKey, keyword: head, name: nodes[node].name ?? "", type: withMultiplicity(type, node), owner };
+  });
+  const events = scene.events.map(({ node, lifeline }): SequenceEventMark => ({
+    node,
+    lifeline,
+    name: withMultiplicity(node === null ? "" : (nodes[node].name ?? ""), node),
+    hasMultiplicity: node !== null && nodes[node].multiplicity !== null,
+    performed: node !== null && nodes[node].metaclass === "PerformActionUsage",
+  }));
+  const messages = scene.messages.flatMap((message): SequenceMessageLine[] => {
+    const source = resolvedEvent(message.source);
+    const target = resolvedEvent(message.target);
+    if (source === undefined || target === undefined) return [];
+    const items = payloadLabels(input.product, message.node);
+    return [{
+      node: message.node,
+      key: nodes[message.node].presentationKey,
+      name: withMultiplicity(message.label ?? "", message.node),
+      item: items.length > 0 ? `of ${items.join(", ")}` : "",
+      ends: [source, target],
+    }];
+  });
+  const contradictions = scene.contradictions.map(({ closing, events: cycle }): SequenceConflict => ({ closing, events: cycle }));
+  return {
+    frame: buildFrame(input, contradictions.map((conflict) => conflictNotice(conflict, events, lifelines))),
+    lifelines,
+    events,
+    messages,
+    successions: scene.successions.map(({ source, target, navigation }) => ({ ends: [source, target], source: navigation })),
+    phases: scene.phases.map(({ node, owner }) => ({ node, key: nodes[node].presentationKey, name: nodes[node].name ?? "", owner, closed: null })),
+    rows: scene.rows,
+    stretches: scene.stretches,
+    contradictions,
+  };
+}

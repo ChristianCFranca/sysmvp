@@ -358,7 +358,7 @@ package Checks {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:0a376acb5d358c5a9869c961d129cef0a347e5199d42009048f9bec7098ddf5f",
   "documents": [
     {

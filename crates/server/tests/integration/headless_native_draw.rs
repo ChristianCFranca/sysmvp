@@ -60,16 +60,25 @@ fn schema6_sequence_payload() -> String {
             "metadata": { "participants": [1, 2], "messages": [3] },
             "scene": {
                 "kind": "sequence",
-                "lifelines": [1, 2],
+                "lifelines": [
+                    { "node": 1, "head": "part", "owner": null },
+                    { "node": 2, "head": "part", "owner": null }
+                ],
+                "events": [{ "node": null, "lifeline": 0 }, { "node": null, "lifeline": 1 }],
                 "messages": [{
                     "node": 3,
                     "label": "request",
-                    "source": { "status": "resolved", "lifeline": 1 },
-                    "target": { "status": "resolved", "lifeline": 2 },
-                    "order": { "status": "resolved", "value": 1 },
+                    "source": { "status": "resolved", "event": 0 },
+                    "target": { "status": "resolved", "event": 1 },
+                    "phase": null,
                     "provenance": "authored",
                     "navigation": 0
-                }]
+                }],
+                "successions": [],
+                "phases": [],
+                "rows": [{ "events": [0, 1], "phase": null, "unorderedWith": [] }],
+                "stretches": [],
+                "contradictions": []
             }
         }
     })

@@ -30,7 +30,7 @@ mod ortho_route;
 pub mod pipeline;
 mod port_legend;
 mod prepare;
-pub mod sequence;
+mod sequence;
 pub mod state_transition;
 pub mod svg;
 pub mod svg_markers;
@@ -248,31 +248,16 @@ pub fn render_general_view_svg(
     )
 }
 
-/// Port of `renderSequenceView`'s call site in `renderer.ts` (`addSequenceMarkers` +
-/// `renderSequenceView`, then `contentBoundsFromExtents` feeding `exportSvg`'s `viewBox`).
+/// A Sequence View: lifelines, events, messages and the rail that shows what the model orders.
 pub fn render_sequence_view_svg(
     prepared: &PreparedView,
     theme: &Theme,
     width: f64,
     height: f64,
 ) -> String {
-    let (root, (min_x, min_y, max_x, max_y)) =
-        sequence::render_sequence_view(prepared, theme, width, height);
-    let bounds = (
-        min_x,
-        min_y,
-        (max_x - min_x).max(1.0),
-        (max_y - min_y).max(1.0),
-    );
-    render_svg_document(
-        theme,
-        width,
-        height,
-        &prepared.title,
-        bounds,
-        Some(sequence::sequence_marker(theme)),
-        root,
-    )
+    let (root, (min_x, min_y, max_x, max_y)) = sequence::render(prepared, theme);
+    let bounds = (min_x, min_y, max_x - min_x, max_y - min_y);
+    render_svg_document(theme, width, height, &prepared.title, bounds, None, root)
 }
 
 /// Port of `renderBrowserView` in `views/standard-views-render.ts`.

@@ -479,7 +479,7 @@ package Repro {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 15,
+  "schemaVersion": 16,
   "modelDigest": "blake3:54e6c31770751c47fe02d0eb35488e648227be8c63d8910fae48d78dbf9dcdd9",
   "documents": [
     {
@@ -1117,9 +1117,9 @@ package Repro {
     "kind": "sequence-view",
     "metadata": {
       "messages": [
-        1,
+        11,
         6,
-        11
+        1
       ],
       "participants": [
         16,
@@ -1643,27 +1643,59 @@ package Repro {
       }
     ],
     "scene": {
+      "contradictions": [],
+      "events": [
+        {
+          "lifeline": 0,
+          "node": null
+        },
+        {
+          "lifeline": 1,
+          "node": null
+        },
+        {
+          "lifeline": 1,
+          "node": null
+        },
+        {
+          "lifeline": 0,
+          "node": null
+        },
+        {
+          "lifeline": 0,
+          "node": null
+        },
+        {
+          "lifeline": 0,
+          "node": null
+        }
+      ],
       "kind": "sequence",
       "lifelines": [
-        16,
-        17
+        {
+          "head": "part",
+          "node": 16,
+          "owner": null
+        },
+        {
+          "head": "part",
+          "node": 17,
+          "owner": null
+        }
       ],
       "messages": [
         {
-          "label": "Self",
-          "navigation": 10,
-          "node": 1,
-          "order": {
-            "status": "resolved",
-            "value": 1
-          },
+          "label": "Request",
+          "navigation": 3,
+          "node": 11,
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 16,
+            "event": 0,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 16,
+            "event": 1,
             "status": "resolved"
           }
         },
@@ -1671,39 +1703,82 @@ package Repro {
           "label": "Reply",
           "navigation": 7,
           "node": 6,
-          "order": {
-            "status": "resolved",
-            "value": 2
-          },
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 17,
+            "event": 2,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 16,
+            "event": 3,
             "status": "resolved"
           }
         },
         {
-          "label": "Request",
-          "navigation": 3,
-          "node": 11,
-          "order": {
-            "status": "resolved",
-            "value": 3
-          },
+          "label": "Self",
+          "navigation": 10,
+          "node": 1,
+          "phase": null,
           "provenance": "authored",
           "source": {
-            "lifeline": 16,
+            "event": 4,
             "status": "resolved"
           },
           "target": {
-            "lifeline": 17,
+            "event": 5,
             "status": "resolved"
           }
         }
-      ]
+      ],
+      "phases": [],
+      "rows": [
+        {
+          "events": [
+            0,
+            1
+          ],
+          "phase": null,
+          "unorderedWith": []
+        },
+        {
+          "events": [
+            2,
+            3
+          ],
+          "phase": null,
+          "unorderedWith": [
+            0
+          ]
+        },
+        {
+          "events": [
+            4
+          ],
+          "phase": null,
+          "unorderedWith": [
+            0,
+            1
+          ]
+        },
+        {
+          "events": [
+            5
+          ],
+          "phase": null,
+          "unorderedWith": [
+            0,
+            1
+          ]
+        }
+      ],
+      "stretches": [
+        {
+          "first": 0,
+          "last": 3,
+          "unordered": false
+        }
+      ],
+      "successions": []
     }
   }
 }

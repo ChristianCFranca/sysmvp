@@ -28,12 +28,30 @@ ViewInput ─► buildScene ─► Scene ─► layoutScene (elkjs) ─► Place
 | `src/scene.ts` | the scene: nodes (header, compartments, children, ports), edges, frame |
 | `src/registry.ts` | **the extension points** (below) |
 | `src/generic.ts` | the generic scene every kind starts from: roots, nesting to a depth, ports, compartments, edges re-attached to the nearest drawn owner |
+| `src/sequence/*` | the Sequence View, with a model, a layout and a painter of its own (below) |
 | `src/frame.ts` | the `«view»` frame: title, `expose`/`filter`/`render` lines, selection summary, warnings |
 | `src/layout/elk.ts` | ELK options and the conversion to absolute geometry |
 | `src/paint/*` | SVG painters: core shapes, ports, edge styles, the frame |
 | `src/tokens.json` | design tokens: fonts, text roles, spacing, strokes, light and dark palettes |
 | `src/core.ts` | core module: generic kinds and the default edge notation |
 | `src/modules.ts` | `createDefaultRegistry()`: core first, then the six diagram modules |
+
+### Sequence View
+
+A Sequence View (SysML v2 8.2.3.9) is not a graph to lay out: a column is a lifeline and a row is
+a moment. So it does not go through the scene and ELK:
+
+```
+ViewInput ─► buildSequence ─► SequenceModel ─► layoutSequence ─► SequenceLayout ─► drawSequence ─► SVG
+```
+
+The rows, their order and the contradictions come from the product (`sequence` in the projection);
+the layout only gives them heights and gives the lifelines columns. `SequenceOptions` holds what the
+reader chooses: the names of all the events, the closed phases and the isolated lifeline, both by the
+`presentationKey` of their product node. `focusSequence` makes a smaller model of what is left, so the
+layout knows nothing of what is hidden. An element carries its product node in
+`data-node`, as in the other views, and a succession carries the source of its declaration in
+`data-declared`.
 
 ## Extension points for the diagram work streams
 

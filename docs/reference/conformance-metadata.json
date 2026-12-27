@@ -20,7 +20,7 @@
     { "id": "Interconnection View", "renderer": "WASM generator + diagram renderer", "status": "supported", "notes": "Nested parts, ports on the node boundary, connection usages as edges (SysML 8.2.3.11); unresolved connector ends stay typed incomplete reasons." },
     { "id": "Action Flow View", "renderer": "WASM generator + diagram renderer", "status": "supported", "notes": "Action and control nodes with ordered flow edges; unsupported control-node forms are explicit reasons." },
     { "id": "State Transition View", "renderer": "WASM generator + diagram renderer", "status": "supported", "notes": "State and control nodes; transition edges with typed trigger, guard, effect, and completeness." },
-    { "id": "Sequence View", "renderer": "WASM generator + diagram renderer", "status": "supported", "notes": "Lifeline columns and message edges from authored sends and resolved ends; authoritative ordering only." },
+    { "id": "Sequence View", "renderer": "WASM generator + diagram renderer", "status": "supported", "notes": "Lifelines of parts, ports, subjects and actors; messages, events and successions; phases; what the model orders and what it leaves open." },
     { "id": "Browser View", "renderer": "WASM generator + diagram renderer", "status": "supported", "notes": "Collapsible ownership tree rooted at exposed scope." },
     { "id": "Grid View", "renderer": "WASM generator + diagram renderer", "status": "supported", "notes": "Typed rows, columns, and cells from exposed elements and published relationships." },
     { "id": "Geometry View", "renderer": "WASM generator + diagram renderer", "status": "partial", "notes": "Provisional 2D primitives only for authoritative coordinates; otherwise exposed elements carry typed geometry incompleteness." }

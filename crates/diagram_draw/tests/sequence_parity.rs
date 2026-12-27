@@ -9,16 +9,33 @@ use diagram_draw::theme::LIGHT;
 use diagram_draw::xml;
 use serde_json::json;
 
+/// A sequence with one lifeline, which sends itself one message.
+fn one_lifeline(title: &str, name: &str, type_name: &str) -> PreparedView {
+    serde_json::from_value(json!({
+        "title": title, "view": "sequence-view", "nodes": [], "edges": [],
+        "meta": {"sequenceDiagram": {
+            "lifelines": [{"node": "n:0", "keyword": "part", "name": name, "typeName": type_name,
+                "owner": null}],
+            "events": [
+                {"node": null, "lifeline": 0, "name": "", "multiplicity": null, "performed": false},
+                {"node": null, "lifeline": 0, "name": "", "multiplicity": null, "performed": false}],
+            "messages": [{"node": "n:1", "name": "load", "item": null, "multiplicity": null,
+                "ends": [0, 1]}],
+            "successions": [], "phases": [],
+            "rows": [
+                {"events": [0], "phase": null, "unorderedWith": []},
+                {"events": [1], "phase": null, "unorderedWith": []}],
+            "stretches": [], "contradictions": []
+        }}
+    }))
+    .unwrap()
+}
+
 #[test]
 fn lifeline_headers_preserve_full_occurrence_and_type_labels() {
     let name = "supervisoryControllerForCarrierLoading";
     let type_name = "SussMapperApplication";
-    let prepared: PreparedView = serde_json::from_value(json!({
-        "title":"Loading", "view":"sequence-view", "nodes":[], "edges":[],
-        "meta":{"sequenceDiagram":{"lifelines":[{"id":"scs", "name":name, "typeName":type_name}],
-            "messages":[{"id":"load", "name":"load", "source":"scs", "target":"scs", "order":1}]}}
-    }))
-    .unwrap();
+    let prepared = one_lifeline("Loading", name, type_name);
     let svg = render_sequence_view_svg(&prepared, &LIGHT, 800.0, 600.0);
     let tree = xml::parse(&svg);
     let mut pending = vec![&tree];
@@ -49,15 +66,7 @@ fn a_single_lifeline_export_keeps_long_titles_inside_the_view_box() {
         ("MotorControllerInitializationSequence", 246.0),
         ("WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW", 520.0),
     ] {
-        let prepared: PreparedView = serde_json::from_value(json!({
-            "title": title, "view": "sequence-view", "nodes": [], "edges": [],
-            "meta": {"sequenceDiagram": {
-                "lifelines": [{"id": "controller", "name": "Controller"}],
-                "messages": [{"id": "init", "name": "initialize", "source": "controller",
-                    "target": "controller", "order": 1}]
-            }}
-        }))
-        .unwrap();
+        let prepared = one_lifeline(title, "controller", "Controller");
         for canvas_width in [0.0, 1280.0] {
             let svg = render_sequence_view_svg(&prepared, &LIGHT, canvas_width, 900.0);
             let tree = xml::parse(&svg);

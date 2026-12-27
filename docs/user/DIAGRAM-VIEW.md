@@ -72,9 +72,12 @@ restart, or a stalled webview all recover with no user action.
 | --- | --- |
 | View name, or `/` | Search and open a view. |
 | **Follow** | Open the views that show the element at the editor's cursor. |
-| **Fit** | Fit the whole view to the panel. |
+| **Fit** | Fit the whole view to the panel; the width of a Sequence View. |
 | **1:1** | Show the view at its actual size. |
 | Direction | Read the view left to right or top to bottom; remembered per view. |
+| **Event names** | On a Sequence View: show the names of all the events, or only those that tell something. |
+| **Collapse all**, **Expand all** | On a Sequence View with phases: close or open all of them. |
+| **Isolate lifeline** | On a Sequence View: show only the messages of the lifeline you clicked. |
 | Theme | Draw the view light or dark (`spec42.views.theme`: `auto` follows the editor). |
 | **CSV** | A Grid View's table or matrix as CSV, as you see it. |
 | **SVG** | The view as a standalone SVG with its fonts embedded. |
@@ -112,9 +115,53 @@ A view's kind comes from the standard view definition that types it. The panel d
 | **Interconnection View** | Parts, ports on the part boundary, connections, interfaces, flows with their items, and bindings. What an action binds or passes between its own parameters is drawn in an Action Flow View. Flows that share their ends with a connection or interface are arrowheads on its line; a flow with no connection under it is a line of its own. |
 | **Action Flow View** | Actions, successions, control nodes, parameters and swimlanes. An `accept` action says what it waits for: a payload, `after 60 [s]`, `at noon`, `when level > limit`. |
 | **State Transition View** | Nested and parallel states, each with its `doc` text and its entry, do and exit actions, and transitions labelled by their trigger, guard and effect. |
+| **Sequence View** | An `occurrence` or a use case as an exchange of messages: a lifeline for each part, and for each port that has events of its own; messages with their items; events, successions and `perform` actions; a titled area for each `timeslice`. See [below](#order-in-a-sequence-view). |
 | **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. With `render asElementTable;`, a table of each element's ID, name and `doc` text; connections also list what they connect. A rendering can declare [more columns](#columns-of-a-table). |
 
-Other standard view kinds (Sequence, Browser, Geometry) are not drawn yet.
+Other standard view kinds (Browser, Geometry) are not drawn yet.
+
+### Order in a Sequence View
+
+Time runs down the page. Two things in the model set the order: a succession (`then`,
+`first a then b`) and each message, which is sent before it is received. Where the model says
+nothing, the messages stand in the order you wrote them, and the view does not pretend that this
+order means something:
+
+- The rail to the left of the lifelines is solid where the model sets the order and dotted where it
+  does not. A brace marks each stretch where the order is open: `any order` when nothing in it is
+  ordered, `order partly set` when only some of it is.
+- A message is slanted when something else happens between its two ends, as when two messages cross in
+  transit.
+- A succession between two lifelines is a dashed line. One within a lifeline has no line, since the
+  rail and the places of its events already show it.
+- When the successions contradict each other, the view still draws every message. It marks in red the
+  `then` that closes the cycle, and a notice names the events.
+
+An event is named where its name tells something, such as an event without a message or with a
+multiplicity. **Event names** in the toolbar shows all of them.
+
+Click a message to see its order: the line under the drawing names what the model sets no order
+with, and the drawing marks it.
+
+These marks are SysMVP's own; the [interpretations of the specification](../spec-interpretations.md#what-a-sequence-view-shows-beside-its-notation)
+say why.
+
+### Large Sequence Views
+
+A view with many lifelines opens at its own size when it would be too small to read. As you drag it,
+the boxes of the lifelines stay at the top, and the name of a message moves along its line to stay in
+sight. Three things make it smaller:
+
+- **Phases.** Click the title of a `timeslice` to close it to one bar, which says how many messages and
+  lifelines it holds, and again to open it. **Collapse all** and **Expand all** do it for every phase.
+  The lifelines that no open phase uses are left out while some phase is open. To open the declaration
+  of a phase, click its name.
+- **Isolate lifeline.** Click the box of a lifeline to see its messages stand out, then **Isolate
+  lifeline** to hide the others. **Show all lifelines** brings them back.
+- **Fit** fits the width, since time runs down the page.
+
+An exported SVG or PNG shows what you see: closed phases stay closed. It repeats the names of the
+lifelines at the start of each open phase, since a page has no boxes that follow you down.
 
 ### Use cases in a General View
 

@@ -14,5 +14,5 @@
     "resolveJsonModule": true,
     "isolatedModules": true
   },
-  "include": ["src/**/*.ts", "test/**/*.ts", "../src/generated/view-specification/*.ts", "../src/generated/diagram-product/*.ts", "../src/forkView/forkViewWebview.ts", "../src/forkView/gridTable.ts", "../src/forkView/forkViewProtocol.ts", "../src/forkView/viewPicker.ts", "../src/forkView/viewPickerUi.ts", "../src/generated/diagram-presentation.ts"]
+  "include": ["src/**/*.ts", "test/**/*.ts", "../src/generated/view-specification/*.ts", "../src/generated/diagram-product/*.ts", "../src/forkView/forkViewWebview.ts", "../src/forkView/gridTable.ts", "../src/forkView/sequencePane.ts", "../src/forkView/forkViewProtocol.ts", "../src/forkView/viewPicker.ts", "../src/forkView/viewPickerUi.ts", "../src/generated/diagram-presentation.ts"]
 }
