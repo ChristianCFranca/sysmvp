@@ -30,6 +30,7 @@ use crate::index::physical_dimensions::BareNumber;
 use crate::index::physical_dimensions::Dimension;
 use crate::index::types::TypeIndex;
 use crate::lower::facts::ExpressionOperandRole;
+use crate::lower::facts::FeatureValueKind;
 use crate::lower::facts::FilterForm;
 use crate::lower::facts::ParameterDirection;
 use crate::model::element_kind::element_kind;
@@ -352,8 +353,19 @@ impl<D> SemanticModel<D> {
                 let structural = row
                     .root
                     .and_then(|root| self.reference_expression_conflict(row, root, receiver));
+                // `structural` already judges a value that only names a feature, with what the
+                // feature is bound to; its declared types alone would say less.
+                let names_feature = row
+                    .root
+                    .and_then(|root| row.nodes.get(root as usize))
+                    .is_some_and(|node| {
+                        matches!(
+                            node.kind,
+                            crate::expression::RawExpressionNodeKind::FeatureReference { .. }
+                        )
+                    });
                 let typed = match &row.result_typing {
-                    crate::expression::RawResultTyping::Resolved(actual) => {
+                    crate::expression::RawResultTyping::Resolved(actual) if !names_feature => {
                         self.static_value_type_conflict(actual, receiver)
                     }
                     _ => None,
@@ -455,6 +467,25 @@ impl<D> SemanticModel<D> {
                         });
                     }
                 }
+            }
+        }
+        // The magnitude a quantity of dimension 1 evaluates to is a plain number, but its type is
+        // the one its operator gives it: `mtbf / mdt` is `QuantityCalculations::'/'`, whose result
+        // is a ScalarQuantityValue (KerML 8.2.5.8.1, Table 5), never `Real`.
+        if let RequiredMeasurement::Required(expected) =
+            self.expressions.required_measurement(receiver)
+        {
+            let measured = self
+                .physical_dimensions
+                .for_measured_value(expression)
+                .or_else(|| {
+                    self.physical_dimensions
+                        .for_measured_value(value_expression)
+                });
+            if measured.is_some()
+                && measured == self.physical_dimensions.for_measurement_types(expected)
+            {
+                return None;
             }
         }
         let value = self.evaluated_value(expression)?;
@@ -594,7 +625,33 @@ impl<D> SemanticModel<D> {
         let types = crate::index::expression_typing::reference_result_types(
             self, context, actual, reference,
         );
+        let conflict = self.static_value_type_conflict(&types, receiver)?;
+        // `part :>> w = w::u;` keeps the declared type of `w`, but binds it to the variant `u`:
+        // both have the same values (KerML 7.4.11), so the types of `u` hold for `w` too.
+        let Some(bound) = self.bound_value_types(actual) else {
+            return Some(conflict);
+        };
+        let types = types.iter().chain(bound).copied().collect::<Vec<_>>();
         self.static_value_type_conflict(&types, receiver)
+    }
+
+    /// The types of the value a feature is bound to for as long as it exists. A default can be
+    /// overridden and an initial value (`:=`) can change, so neither says what the feature holds.
+    fn bound_value_types(&self, feature: DeclarationId) -> Option<&[DeclarationId]> {
+        let value = self.storage.feature_values.iter().find(|value| {
+            value.declaration == feature
+                && value.kind == FeatureValueKind::Bind
+                && !value.is_default
+                && !value.is_expression_body
+        })?;
+        let row = self
+            .resolved_expressions
+            .body(feature)
+            .or_else(|| self.resolved_expressions.body(value.value))?;
+        match &row.result_typing {
+            crate::expression::RawResultTyping::Resolved(types) => Some(types),
+            _ => None,
+        }
     }
 
     fn reference_expression_conflict(

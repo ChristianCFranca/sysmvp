@@ -731,29 +731,30 @@ pub(crate) fn emit_kerml_succession_member(
 
 pub(crate) fn emit_return_decl(w: &mut EmitWriter<'_>, ret: &ReturnDecl) -> Result<(), EmitError> {
     w.push_str("return ");
-    if ret.is_redefine {
-        w.push_str(":>> ");
-    }
     if let Some(kind) = ret.kind_keyword {
         w.push_str(kind.as_str());
         w.push_char(' ');
     }
     w.push_short_name_prefix("calc-return/short_name", ret.short_name)?;
+    if ret.is_redefine {
+        w.push_str(":>> ");
+    }
     let mut wrote_head = ret.short_name.is_some();
     if let Some(name) = ret.name {
         w.push_declaration_name("calc-return/name", name)?;
         wrote_head = true;
     }
-    // The leading `return :>> <target>` form carries its redefinition target on `redefines`
-    // (no declaration name); emit it in the same slot the name would occupy. Only the first
-    // target belongs to the `:>>` head -- any further ones came from a trailing `redefines`
-    // clause the caller merged in, and `return :>> a, b` is not valid syntax; matching the
-    // pre-existing behaviour, extra trailing redefinition targets are not re-emitted.
-    if ret.is_redefine {
-        if let Some(target) = ret.redefines.as_ref().and_then(|r| r.value.target.first()) {
+    // The leading `return :>> <target>` form carries its redefinition targets on `redefines`
+    // (no declaration name); emit them in the slot the name would occupy. A target a trailing
+    // clause added is one more of the same list.
+    if let Some(redefines) = ret.redefines.as_ref().filter(|_| ret.is_redefine) {
+        for (index, target) in redefines.value.target.iter().enumerate() {
+            if index > 0 {
+                w.push_str(", ");
+            }
             w.push_qualified_reference("calc-return/redefines", *target)?;
-            wrote_head = true;
         }
+        wrote_head = true;
     }
     if let Some(type_name) = ret.type_name {
         if ret.is_subsetting {
@@ -767,6 +768,9 @@ pub(crate) fn emit_return_decl(w: &mut EmitWriter<'_>, ret: &ReturnDecl) -> Resu
         emit_multiplicity(w, &multiplicity.value)?;
     }
     emit_multiplicity_modifiers(w, &ret.multiplicity_modifiers);
+    if let Some(redefines) = ret.redefines.as_ref().filter(|_| !ret.is_redefine) {
+        super::structure::emit_subsetting_clause(w, &redefines.value)?;
+    }
     if let Some(value) = &ret.value {
         emit_feature_value(w, value)?;
     }

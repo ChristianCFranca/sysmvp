@@ -128,6 +128,46 @@ pub(crate) fn annotating_member(input: Input<'_>) -> IResult<Input<'_>, Annotati
     map(textual_representation, AnnotatingMember::TextualRep).parse(input)
 }
 
+/// The membership of a member at `start` that wrote no `MemberPrefix`.
+pub(crate) fn unprefixed_membership(start: Input<'_>) -> crate::ast::Membership {
+    crate::ast::Membership::owning(None, crate::parser::span::span_from_to(start, start))
+}
+
+/// An [`annotating_member`] behind the visibility its `MemberPrefix` writes: `private doc /* ... */`.
+///
+/// Only a namespace body owns it. `DefinitionMember` and `NonFeatureMember` put `MemberPrefix`
+/// before the `AnnotatingElement` (SysML 8.2.2.6.1, KerML 8.2.3.4.1), while an `EnumerationBody`'s
+/// `AnnotatingMember` and a `RelationshipBody`'s `OwnedAnnotation` have no prefix, so those bodies
+/// call [`annotating_member`] alone. `metadata` is left out: its keyword spelling is the
+/// `MetadataUsage` production, which reads its own prefix.
+pub(crate) fn visible_annotating_member(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Node<AnnotatingMember>> {
+    let (start, _) = ws_and_notes(input)?;
+    let (input, (span, visibility)) = crate::parser::lex::visibility_prefix(start)?;
+    let fragment = input.fragment();
+    let opens_annotating_element = starts_bare_comment(input)
+        || fragment.starts_with(b"@")
+        || [&b"doc"[..], b"comment", b"rep", b"language"]
+            .iter()
+            .any(|keyword| starts_with_keyword(fragment, keyword));
+    if visibility.is_none() || !opens_annotating_element {
+        return Err(nom::Err::Error(nom::error::Error::new(
+            start,
+            nom::error::ErrorKind::Tag,
+        )));
+    }
+    crate::parser::span::reference_transaction(input, |input| {
+        let (rest, member) = annotating_member(input)?;
+        let whole = crate::parser::span::span_from_to(start, rest);
+        let membership = crate::ast::Membership::owning(visibility, span);
+        Ok((
+            rest,
+            Node::new(whole, member.behind_prefix(membership, whole)),
+        ))
+    })
+}
+
 pub(crate) fn relationship_body_element(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Node<RelationshipBodyElement>> {

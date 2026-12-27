@@ -339,7 +339,7 @@ fn test_parse_require_constraint_keeps_inner_members() {
 #[test]
 fn test_requirement_usage_accepts_subsets_keyword_alias() {
     let input = r#"package P {
-requirement VehicleReq; subsets BaseReq;
+requirement VehicleReq subsets BaseReq;
 }"#;
     let result = parse(input).expect("parse should succeed");
     let pkg = match &result.elements[0].value {
@@ -367,7 +367,7 @@ requirement VehicleReq; subsets BaseReq;
 #[test]
 fn test_requirement_usage_accepts_multiple_subsets_clauses() {
     let input = r#"package P {
-requirement VehicleReq; subsets BaseReq :> LatestReq;
+requirement VehicleReq subsets BaseReq :> LatestReq;
 }"#;
     let result = parse(input).expect("parse should succeed");
     let pkg = match &result.elements[0].value {

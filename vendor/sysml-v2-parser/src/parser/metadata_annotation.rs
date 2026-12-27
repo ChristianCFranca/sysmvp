@@ -155,6 +155,7 @@ fn metadata_annotation_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Metada
             start,
             input,
             MetadataAnnotation {
+                membership: crate::parser::body::unprefixed_membership(start),
                 prefixes,
                 introducer,
                 declared_name,

@@ -18,6 +18,55 @@ fn allocation_end_expr(
     crate::parser::constraint::kerml_connector_end(input)
 }
 
+/// The ends of an `allocate` clause: the two of a `BinaryConnectorPart`, or all those of a
+/// `NaryConnectorPart`.
+#[derive(Default)]
+struct AllocationEnds {
+    source: Option<Node<crate::ast::KermlConnectorEnd>>,
+    target: Option<Node<crate::ast::KermlConnectorEnd>>,
+    nary_ends: Vec<Node<crate::ast::KermlConnectorEnd>>,
+}
+
+/// `'allocate' ConnectorPart`, with `ConnectorPart = BinaryConnectorPart | NaryConnectorPart`
+/// (SysML 8.2.2.13.1, 8.2.2.15): `allocate logical ::> torqueGenerator to physical ::> powerTrain`
+/// or `allocate ( logical ::> torqueGenerator, physical ::> powerTrain )`. Both alternatives of
+/// `AllocationUsageDeclaration` read it, so the anonymous usage takes the same ends the named one
+/// does.
+fn allocate_connector_part(input: Input<'_>) -> IResult<Input<'_>, AllocationEnds> {
+    let (input, _) = preceded(ws_and_notes, tag(&b"allocate"[..])).parse(input)?;
+    let (open, _) = ws_and_notes(input)?;
+    if open.fragment().starts_with(b"(") {
+        let (input, _) = tag(&b"("[..]).parse(open)?;
+        let (input, first) = preceded(ws_and_notes, allocation_end_expr).parse(input)?;
+        let (input, more) = nom::multi::many1(preceded(
+            preceded(ws_and_notes, tag(&b","[..])),
+            preceded(ws_and_notes, allocation_end_expr),
+        ))
+        .parse(input)?;
+        let (input, _) = preceded(ws_and_notes, tag(&b")"[..])).parse(input)?;
+        let mut nary_ends = vec![first];
+        nary_ends.extend(more);
+        return Ok((
+            input,
+            AllocationEnds {
+                nary_ends,
+                ..AllocationEnds::default()
+            },
+        ));
+    }
+    let (input, source) = preceded(ws1, allocation_end_expr).parse(input)?;
+    let (input, _) = preceded(ws_and_notes, tag(&b"to"[..])).parse(input)?;
+    let (input, target) = preceded(ws1, allocation_end_expr).parse(input)?;
+    Ok((
+        input,
+        AllocationEnds {
+            source: Some(source),
+            target: Some(target),
+            nary_ends: Vec::new(),
+        },
+    ))
+}
+
 pub(crate) fn allocation_def(input: Input<'_>) -> IResult<Input<'_>, Node<AllocationDef>> {
     let start = input;
     let (input, prefix) = parse_definition_prefix(
@@ -65,51 +114,12 @@ pub(crate) fn allocation_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Allo
 
     let (input, header) = feature_usage_header(input)?;
     let typing = header.typing;
-    // `ConnectorPart = BinaryConnectorPart | NaryConnectorPart`: `allocate ( logical ::> l,
-    // physical ::> p )` names two or more ends in parentheses (SysML 8.2.2.14).
-    let (input, nary_ends) = {
-        let (peek, _) = ws_and_notes(input)?;
-        if crate::parser::lex::starts_with_keyword(peek.fragment(), b"allocate") {
-            let (after, _) = tag(&b"allocate"[..]).parse(peek)?;
-            let (open, _) = ws_and_notes(after)?;
-            if open.fragment().starts_with(b"(") {
-                let (rest, _) = tag(&b"("[..]).parse(open)?;
-                let (rest, first) = preceded(ws_and_notes, allocation_end_expr).parse(rest)?;
-                let (rest, more) = nom::multi::many1(preceded(
-                    preceded(ws_and_notes, tag(&b","[..])),
-                    preceded(ws_and_notes, allocation_end_expr),
-                ))
-                .parse(rest)?;
-                let (rest, _) = preceded(ws_and_notes, tag(&b")"[..])).parse(rest)?;
-                let mut ends = vec![first];
-                ends.extend(more);
-                (rest, ends)
-            } else {
-                (input, Vec::new())
-            }
-        } else {
-            (input, Vec::new())
-        }
-    };
-    // `#73`: `allocate logical ::> torqueGenerator to physical ::> powerTrain` — optional
-    // end-name + `::>` before each allocate expression (same shape as connect ends).
-    let (input, source) = if nary_ends.is_empty() {
-        opt(preceded(
-            preceded(ws_and_notes, tag(&b"allocate"[..])),
-            preceded(ws1, allocation_end_expr),
-        ))
-        .parse(input)?
-    } else {
-        (input, None)
-    };
-    let (input, target) = match source {
-        Some(_) => {
-            let (input, _) = preceded(ws_and_notes, tag(&b"to"[..])).parse(input)?;
-            let (input, target) = preceded(ws1, allocation_end_expr).parse(input)?;
-            (input, Some(target))
-        }
-        None => (input, None),
-    };
+    let (input, ends) = opt(allocate_connector_part).parse(input)?;
+    let AllocationEnds {
+        source,
+        target,
+        nary_ends,
+    } = ends.unwrap_or_default();
     let (input, _) = ws_and_notes(input)?;
     let (input, body) = semicolon_or_structured_definition_body(input)?;
     Ok((
@@ -137,11 +147,7 @@ pub(crate) fn allocation_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Allo
 pub(crate) fn allocate_usage(input: Input<'_>) -> IResult<Input<'_>, Node<AllocationUsage>> {
     let start = input;
     let (input, (visibility_span, visibility)) = visibility_prefix(input)?;
-    let (input, _) = preceded(ws_and_notes, tag(&b"allocate"[..])).parse(input)?;
-    let (input, _) = ws1(input)?;
-    let (input, source) = allocation_end_expr(input)?;
-    let (input, _) = preceded(ws_and_notes, tag(&b"to"[..])).parse(input)?;
-    let (input, target) = preceded(ws1, allocation_end_expr).parse(input)?;
+    let (input, ends) = allocate_connector_part(input)?;
     let (input, body) = semicolon_or_structured_definition_body(input)?;
     Ok((
         input,
@@ -149,16 +155,16 @@ pub(crate) fn allocate_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Alloca
             start,
             input,
             AllocationUsage {
-                // `allocate a to b` is anonymous; there is no `Identification` to carry one.
+                // The `'allocate' ConnectorPart` alternative is anonymous; there is no `Identification` to carry one.
                 short_name: None,
                 name: None,
                 typing: None,
                 subsets: None,
                 redefines: None,
                 references: Vec::new(),
-                source: Some(source),
-                target: Some(target),
-                nary_ends: Vec::new(),
+                source: ends.source,
+                target: ends.target,
+                nary_ends: ends.nary_ends,
                 body,
                 membership: Membership::feature(visibility, visibility_span),
             },

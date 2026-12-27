@@ -718,8 +718,6 @@ impl SemanticModelBuilder {
                 connector: &node.value.connector,
                 membership: &node.value.membership,
                 body: &node.value.body,
-                subsets: None,
-                redefines: None,
             },
         )
     }
@@ -1819,14 +1817,12 @@ impl SemanticModelBuilder {
         Ok(())
     }
 
-    /// Lowers a keyword-less bare `connect <from> to <to> [:> <subsets>] [:>> <redefines>]
-    /// { ... }` connector member (BNF `Connect`, `structure.rs` struct `Connect`, distinct from
+    /// Lowers a keyword-less bare `connect <from> to <to> { ... }` connector member (BNF `Connect`, `structure.rs` struct `Connect`, distinct from
     /// the `connect ... to ...;` sub-clause of an already-dispatched connector production modeled
     /// by `ConnectStmt`/`lower_connect_stmt`), e.g. a top-level `connect a to b;` package member.
     /// Sourced directly at the enclosing `owner` declaration (no separate declaration is
     /// synthesized), mirroring `lower_connect_stmt`'s anonymous shape: `from`/`to` resolve
-    /// through the shared `lower_connector_end` walker, and an optional `:>`/`:>>` `subsets`/
-    /// `redefines` clause resolves through the shared `lower_subsetting_relationship` helper.
+    /// through the shared `lower_connector_end` walker.
     pub(crate) fn lower_bare_connect(
         &mut self,
         document: DocumentIdx,
@@ -1844,8 +1840,6 @@ impl SemanticModelBuilder {
                 connector: &node.value.connector,
                 membership: &node.value.membership,
                 body: &node.value.body,
-                subsets: node.value.subsets.as_ref(),
-                redefines: node.value.redefines.as_ref(),
             },
         )
     }
@@ -1887,12 +1881,6 @@ impl SemanticModelBuilder {
         for end in connector_part_ends(parts.connector) {
             self.lower_connector_end(document, declaration, end)?;
         }
-        if let Some(relationship) = parts.subsets {
-            self.lower_subsetting_relationship(document, declaration, relationship)?;
-        }
-        if let Some(relationship) = parts.redefines {
-            self.lower_subsetting_relationship(document, declaration, relationship)?;
-        }
         for element in parts.body.members() {
             self.lower_part_usage_body_element(document, declaration, family, element)?;
         }
@@ -1906,8 +1894,6 @@ struct ConnectUsageParts<'a> {
     connector: &'a sysml_v2_parser::ast::ConnectorPart,
     membership: &'a sysml_v2_parser::ast::Membership,
     body: &'a sysml_v2_parser::ast::PartUsageBody,
-    subsets: Option<&'a Node<sysml_v2_parser::ast::SubsettingRelationship>>,
-    redefines: Option<&'a Node<sysml_v2_parser::ast::SubsettingRelationship>>,
 }
 
 /// The ends of a binary (`a to b`) or parenthesized (`(a, b, c)`) connector, in authored order.

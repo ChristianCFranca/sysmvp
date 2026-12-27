@@ -43,9 +43,7 @@ pub(crate) use crate::parser::port::{port_def, port_usage};
 pub(crate) use crate::parser::requirement::{requirement_def, requirement_usage, satisfy};
 pub(crate) use crate::parser::specialization::parse_optional_definition_specialization;
 pub(crate) use crate::parser::state::{state_def, state_usage};
-pub(crate) use crate::parser::usage::{
-    multiplicity_node, single_target_subsetting, specialization_clauses,
-};
+pub(crate) use crate::parser::usage::multiplicity_node;
 pub(crate) use crate::parser::usecase::{use_case_def, use_case_usage};
 pub(crate) use crate::parser::view::{
     rendering_def, rendering_usage, view_def, view_usage, viewpoint_def, viewpoint_usage,

@@ -20,7 +20,7 @@ use crate::parser::node_from_to;
 use crate::parser::occurrence_prefix::{
     keyword_token, next_word_is_reserved, occurrence_usage_prefix, optional_keyword_token,
 };
-use crate::parser::usage::{feature_usage_header, specialization_clauses};
+use crate::parser::usage::feature_usage_header;
 use crate::parser::Input;
 use crate::parser::{build_recovery_error_node, build_recovery_error_node_from_span};
 use nom::branch::alt;
@@ -419,13 +419,6 @@ pub(crate) fn parse_requirement_usage_payload_with_abstract(
     ))
     .parse(input)?;
     let (input, body) = requirement_def_body(input)?;
-    let (input, post_body_specialization) = specialization_clauses(input)?;
-    let input = if post_body_specialization.had_any {
-        let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
-        input
-    } else {
-        input
-    };
     Ok((
         input,
         RequirementUsage {
@@ -433,15 +426,9 @@ pub(crate) fn parse_requirement_usage_payload_with_abstract(
             short_name,
             typing: header.typing,
             multiplicity: multiplicity.or(header.multiplicity),
-            subsets: post_body_specialization
-                .subsets
-                .map(|(target, _)| target)
-                .or(header.subsets),
-            redefines: post_body_specialization.redefines.or(header.redefines),
-            references: crate::parser::usage::append_single_target_subsettings(
-                header.references,
-                post_body_specialization.references,
-            ),
+            subsets: header.subsets,
+            redefines: header.redefines,
+            references: header.references,
             is_abstract,
             // `variation` is only spelled at the member-position `requirement_usage` parser, which
             // sets this after the fact (this shared payload is also reached from
@@ -663,7 +650,8 @@ fn frame_member(input: Input<'_>) -> IResult<Input<'_>, Node<FrameMember>> {
 
 /// `FramedConcernUsage` (SysML textual BNF): with `concern` the member declares a concern usage
 /// (`frame concern c : C;`); without it, the leading name is an `OwnedReferenceSubsetting` to an
-/// existing concern usage (`frame 'system breakdown';`), not the name of a new one.
+/// existing concern usage (`frame 'system breakdown';`), not the name of a new one. Like every
+/// `OwnedReferenceSubsetting`, it is a qualified name or a feature chain (`frame group.landing;`).
 fn frame_member_inner(input: Input<'_>) -> IResult<Input<'_>, Node<FrameMember>> {
     let start = input;
     let (input, _) = preceded(ws_and_notes, tag(&b"frame"[..])).parse(input)?;
@@ -673,7 +661,7 @@ fn frame_member_inner(input: Input<'_>) -> IResult<Input<'_>, Node<FrameMember>>
         let (input, ident) = identification(input)?;
         (input, None, ident.name, ident.short_name)
     } else {
-        let (input, target) = qualified_reference(input)?;
+        let (input, target) = crate::parser::lex::reference_path(input)?;
         (input, Some(target), None, None)
     };
     let (input, header) = crate::parser::usage::feature_usage_header(input)?;
@@ -1033,6 +1021,7 @@ pub(crate) fn doc_comment(input: Input<'_>) -> IResult<Input<'_>, Node<DocCommen
             start,
             input,
             DocComment {
+                membership: crate::parser::body::unprefixed_membership(start),
                 identification: ident,
                 locale,
                 body,
@@ -1074,6 +1063,7 @@ pub(crate) fn bare_locale_comment(input: Input<'_>) -> IResult<Input<'_>, Node<C
             start,
             input,
             CommentAnnotation {
+                membership: crate::parser::body::unprefixed_membership(start),
                 keyword_span: None,
                 identification: None,
                 about_targets: Vec::new(),
@@ -1156,6 +1146,7 @@ fn comment_annotation_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Comment
             start,
             input,
             CommentAnnotation {
+                membership: crate::parser::body::unprefixed_membership(start),
                 keyword_span: Some(keyword_span),
                 identification: ident,
                 about_targets,
@@ -1186,6 +1177,7 @@ pub(crate) fn bare_comment(input: Input<'_>) -> IResult<Input<'_>, Node<CommentA
             start,
             input,
             CommentAnnotation {
+                membership: crate::parser::body::unprefixed_membership(start),
                 keyword_span: None,
                 identification: None,
                 about_targets: Vec::new(),
@@ -1254,6 +1246,7 @@ pub(crate) fn textual_representation(
             start,
             input,
             TextualRepresentation {
+                membership: crate::parser::body::unprefixed_membership(start),
                 rep_identification,
                 language,
                 body,

@@ -2438,6 +2438,51 @@ pub(crate) fn is_usage_declaration(kind: DeclarationKind) -> bool {
     )
 }
 
+/// The local Namespace of the ReferenceSubsetting of a connector end, or `None` when `source` and
+/// `kind` are not a connector end's.
+///
+/// KerML 8.2.3.5.2: when the referencing Feature is an end Feature of a Connector, the local
+/// Namespace is the *owningNamespace of the Connector*. Neither the end nor the Connector takes
+/// part in the lookup, so what the Connector inherits never shadows the sibling it connects: in
+/// `interface def Link { end port source : P; end port target : ~P; flow from source.item to
+/// target.item; }` the flow names the two ports, not `Transfer::source` and `Transfer::target`,
+/// and in `allocation bc : BC allocate b to c;` it names the sibling parts `b` and `c`, not the
+/// ends `BC::b` and `BC::c`.
+///
+/// An end has two lowered shapes. A bare end is a reference sourced at the Connector itself. A
+/// named end (`sender ::> a.b`) is a declaration the Connector owns, which sources the reference;
+/// starting inside the Connector would then also let the end shadow the feature it names, as in
+/// `from [0..*] separateSpaceToo references separateSpaceToo.spaceSlices`.
+fn connector_end_scope(
+    declarations: &[Declaration],
+    kind: ReferenceKind,
+    source: &Declaration,
+) -> Option<Option<DeclarationId>> {
+    let names_an_end = match kind {
+        ReferenceKind::ConnectorEnd
+        | ReferenceKind::MemberAccessOperand
+        | ReferenceKind::AllocateSource
+        | ReferenceKind::AllocateTarget
+        | ReferenceKind::BindSource
+        | ReferenceKind::BindTarget
+        | ReferenceKind::FlowSource
+        | ReferenceKind::FlowTarget => true,
+        // A Connector's own `::>` is not one of its ends.
+        ReferenceKind::References => false,
+        _ => return None,
+    };
+    if names_an_end
+        && (is_connector_declaration(source.kind) || source.kind == DeclarationKind::BareConnect)
+    {
+        return Some(source.owner);
+    }
+    source
+        .owner
+        .and_then(|owner| declarations.get(owner.index()))
+        .filter(|owner| is_connector_declaration(owner.kind))
+        .map(|connector| connector.owner)
+}
+
 /// Whether a declaration is a Connector: its metaclass conforms to KerML `Connector`, which
 /// takes in SysML connection, interface, allocation, flow and binding usages as well as KerML
 /// connectors, bindings and successions. End-feature `references` and `ConnectorEnd` targets
@@ -2855,25 +2900,8 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
             // Its names resolve in the package, so `filter @A;` and `filter (as A).z;` see a
             // metadata def `A` declared beside them.
             Some(reference.source())
-        } else if (reference.kind() == ReferenceKind::ConnectorEnd
-            || reference.kind() == ReferenceKind::References)
-            && source.owner.is_some_and(|owner| {
-                declarations
-                    .get(owner.index())
-                    .is_some_and(|declaration| is_connector_declaration(declaration.kind))
-            })
-        {
-            // KerML 8.2.3.5.2 resolves the ReferenceSubsetting of an end Feature in the
-            // owningNamespace of its Connector. The end itself is the semantic relationship
-            // source, but neither it nor the Connector's owned end names form the lookup scope.
-            // Starting at the Connector's owner also prevents `from self references self` from
-            // resolving the target back to the newly declared end Feature, and stops an inherited
-            // `BinaryLink::source` on `sourceOutputLink` from shadowing `Transfer::source` for
-            // `end feature transferSource references source`.
-            source
-                .owner
-                .and_then(|connector| declarations.get(connector.index()))
-                .and_then(|connector| connector.owner)
+        } else if let Some(scope) = connector_end_scope(declarations, reference.kind(), source) {
+            scope
         } else if reference.kind() == ReferenceKind::Succession
             && source.kind == DeclarationKind::Succession
             && source.owner.is_some_and(|owner| {
@@ -3060,90 +3088,42 @@ pub(crate) fn resolve_member_access_reference_with_path<R: ResolutionReferenceFa
     } else {
         1
     };
-    // `interface lesConnection : LESInterface connect commandServiceModule.commandModule.
-    // lesInterfacePort to launchEscapeSystem.cmInterfacePort;`: a dotted `ConnectorEnd` endpoint
-    // is authored directly against the named interface/connection usage (`reference.source()` is
-    // `lesConnection` itself, not the enclosing part), the same shape `push_reference` gives a
-    // single-segment `connect a to b;` end. KerML 8.2.3.5.2 resolves a connector end's target in
-    // the owningNamespace of its Connector, never the Connector's own scope -- mirroring
-    // `resolve_reference`'s identically-motivated `ConnectorEnd` special case (which handles an
-    // end *declaration*'s own `references` target; this handles the usage-level endpoint itself).
-    // Without this, `LESInterface`'s own `end launchEscapeSystem : ...;` -- inherited through
-    // `lesConnection`'s typing, and named to match the part it is meant to connect, an ordinary
-    // interface-authoring idiom -- shadows the sibling part `launchEscapeSystem` the endpoint
-    // actually names, and the chain's root segment resolves to the wrong declaration.
-    let lexical_scope = if matches!(
-        reference.kind(),
-        ReferenceKind::ConnectorEnd
-            | ReferenceKind::MemberAccessOperand
-            | ReferenceKind::AllocateSource
-            | ReferenceKind::AllocateTarget
-            | ReferenceKind::BindSource
-            | ReferenceKind::BindTarget
-    ) && (is_connector_declaration(source.kind)
-        || source.kind == DeclarationKind::BareConnect)
-    {
-        // `allocate b to c` and `bind b = c` are the two ends of the allocation's or binding's
-        // own Connector, sourced at it like a `connect` end: inside `allocation bc : BC allocate
-        // b to c;` the ends `BC::b`/`BC::c` the allocation inherits must not shadow the sibling
-        // parts `b` and `c` it connects.
-        // A dotted endpoint of a `connect` clause is lowered as a `MemberAccessOperand` sourced
-        // at the connector, and a bare `connect a.b to c.d;` in a part body is a `BareConnect`.
-        // Both resolve in the connector's owning namespace like the `ConnectorEnd` form: starting
-        // inside the connector would let its inherited `BinaryLink::source` shadow a sibling
-        // part named `source` in `connect source.feed to load.feed;`.
-        source.owner
-    } else if matches!(
-        reference.kind(),
-        ReferenceKind::ConnectorEnd
-            | ReferenceKind::References
-            | ReferenceKind::MemberAccessOperand
-    ) && source.owner.is_some_and(|owner| {
-        declarations
-            .get(owner.index())
-            .is_some_and(|declaration| is_connector_declaration(declaration.kind))
-    }) {
-        // The dotted form of `resolve_reference`'s connector-end case: an end Feature's
-        // ReferenceSubsetting resolves in the owningNamespace of its Connector (KerML 8.2.3.5.2).
-        // Starting at the Connector would let the end itself shadow the feature it names, as in
-        // the library's `from [0..*] separateSpaceToo references separateSpaceToo.spaceSlices`.
-        source
-            .owner
-            .and_then(|connector| declarations.get(connector.index()))
-            .and_then(|connector| connector.owner)
-    } else if matches!(
-        reference.kind(),
-        ReferenceKind::Subsetting
-            | ReferenceKind::References
-            | ReferenceKind::Crosses
-            | ReferenceKind::Redefinition
-            | ReferenceKind::FeatureInverting
-            | ReferenceKind::FeatureChaining
-    ) {
-        // The relationship is owned by `source`; its target is resolved in that Feature's owning
-        // scope. Starting at the Feature itself lets members of its effective type shadow a
-        // sibling root, e.g. a typed redefining `vertices` can hide the sibling `that` intended
-        // by `subsets that.vertices`.
-        source.owner
-    } else if reference.kind() == ReferenceKind::Succession {
-        // A succession's end is resolved like a connector end, in the owning namespace of the
-        // Succession (KerML 8.2.3.5.2), never inside the Succession, whose own inherited
-        // `HappensBefore` features (`self`, `earlierOccurrence`, ...) would otherwise shadow the
-        // root of a chain such as `then self.endShot`. A TransitionUsage's succession resolves in
-        // the transition's owning namespace, as its undotted ends do.
-        source
-            .owner
-            .and_then(|owner| match declarations.get(owner.index()) {
-                Some(owner_declaration)
-                    if owner_declaration.kind == DeclarationKind::Transition =>
-                {
-                    owner_declaration.owner
-                }
-                _ => Some(owner),
-            })
-    } else {
-        Some(reference.source())
-    };
+    let lexical_scope =
+        if let Some(scope) = connector_end_scope(declarations, reference.kind(), source) {
+            scope
+        } else if matches!(
+            reference.kind(),
+            ReferenceKind::Subsetting
+                | ReferenceKind::References
+                | ReferenceKind::Crosses
+                | ReferenceKind::Redefinition
+                | ReferenceKind::FeatureInverting
+                | ReferenceKind::FeatureChaining
+        ) {
+            // The relationship is owned by `source`; its target is resolved in that Feature's owning
+            // scope. Starting at the Feature itself lets members of its effective type shadow a
+            // sibling root, e.g. a typed redefining `vertices` can hide the sibling `that` intended
+            // by `subsets that.vertices`.
+            source.owner
+        } else if reference.kind() == ReferenceKind::Succession {
+            // A succession's end is resolved like a connector end, in the owning namespace of the
+            // Succession (KerML 8.2.3.5.2), never inside the Succession, whose own inherited
+            // `HappensBefore` features (`self`, `earlierOccurrence`, ...) would otherwise shadow the
+            // root of a chain such as `then self.endShot`. A TransitionUsage's succession resolves in
+            // the transition's owning namespace, as its undotted ends do.
+            source
+                .owner
+                .and_then(|owner| match declarations.get(owner.index()) {
+                    Some(owner_declaration)
+                        if owner_declaration.kind == DeclarationKind::Transition =>
+                    {
+                        owner_declaration.owner
+                    }
+                    _ => Some(owner),
+                })
+        } else {
+            Some(reference.source())
+        };
     if first_member_segment == 1 {
         lookup_lexical_into(
             declarations,

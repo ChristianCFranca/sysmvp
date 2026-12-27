@@ -57,8 +57,10 @@ fn individual_part_definition_and_usage_parse_as_parts() {
     }
 }
 
+/// The closing brace ends a usage (SysML 8.2.2.6.2: `UsageCompletion` closes every usage), so
+/// `:> x;` after it is the next member of the enclosing body: a shorthand usage of its own.
 #[test]
-fn requirement_usage_supports_trailing_subsets_after_body() {
+fn a_shorthand_usage_after_a_requirement_body_is_a_member_of_its_own() {
     let input = "package P {\npart def Mission {\nrequirement goals[1..*] : Goal;\n}\npart def ApolloMission :> Mission {\nrequirement goToMoon : Goal {\ndoc /* Perform a crewed lunar landing and return to Earth. */\n} :> goals;\n}\n}";
     let result = parse_with_diagnostics(input);
     assert!(
@@ -93,12 +95,17 @@ fn requirement_usage_supports_trailing_subsets_after_body() {
     let PartDefBody::Brace { elements, .. } = &part.body else {
         panic!("expected part body");
     };
-    let req = elements.iter().find_map(|e| match &e.value {
-        PartDefBodyElement::RequirementUsage(req) => Some(&req.value),
-        _ => None,
-    });
-    let req = req.expect("requirement usage should parse in part body");
-    assert!(req.subsets.is_some());
+    let [requirement, shorthand] = elements.as_slice() else {
+        panic!("expected two members, got {elements:?}");
+    };
+    let PartDefBodyElement::RequirementUsage(requirement) = &requirement.value else {
+        panic!("expected a requirement usage, got {requirement:?}");
+    };
+    assert!(requirement.value.subsets.is_none());
+    let PartDefBodyElement::DefaultReferenceUsage(shorthand) = &shorthand.value else {
+        panic!("expected a shorthand usage, got {shorthand:?}");
+    };
+    assert!(shorthand.value.subsets.is_some());
 }
 
 #[test]
@@ -353,8 +360,8 @@ fn then_timeslice_and_specialized_snapshot_parse_inside_individual_part() {
 }
 
 #[test]
-fn anonymous_individual_parts_and_body_trailing_subsets_parse() {
-    let input = "package P {\npart def Mission {\npart crew;\n}\npart apolloProgram {\npart apollo1 : Mission {\nindividual part : 'Gus Grissom' :> crew;\nindividual part : 'Ed White' :> crew;\n} :> missions;\n}\n}";
+fn anonymous_individual_parts_parse() {
+    let input = "package P {\npart def Mission {\npart crew;\n}\npart apolloProgram {\npart apollo1 : Mission :> missions {\nindividual part : 'Gus Grissom' :> crew;\nindividual part : 'Ed White' :> crew;\n}\n}\n}";
     let result = parse_with_diagnostics(input);
     assert!(
         result.errors.is_empty(),
@@ -413,8 +420,10 @@ fn anonymous_individual_parts_and_body_trailing_subsets_parse() {
     assert!(crew_members[0].subsets.is_some());
 }
 
+/// The closing brace ends a usage (SysML 8.2.2.6.2: `UsageCompletion` closes every usage), so
+/// `:> x;` after it is the next member of the enclosing body: a shorthand usage of its own.
 #[test]
-fn exhibit_state_supports_trailing_redefinition_after_body() {
+fn a_shorthand_usage_after_an_exhibited_state_body_is_a_member_of_its_own() {
     let input = "package P {\npart def Mission {\nexhibit state phases {\nstate initial : Initial;\ntransition first initial then initial;\n} :>> missionPhases;\n}\n}";
     let result = parse_with_diagnostics(input);
     assert!(
@@ -449,14 +458,17 @@ fn exhibit_state_supports_trailing_redefinition_after_body() {
     let PartDefBody::Brace { elements, .. } = &mission.body else {
         panic!("expected part body");
     };
-    let exhibit = elements
-        .iter()
-        .find_map(|e| match &e.value {
-            PartDefBodyElement::ExhibitState(exhibit) => Some(&exhibit.value),
-            _ => None,
-        })
-        .expect("exhibit state should be present");
-    assert!(exhibit.redefines.is_some());
+    let [exhibit, shorthand] = elements.as_slice() else {
+        panic!("expected two members, got {elements:?}");
+    };
+    let PartDefBodyElement::ExhibitState(exhibit) = &exhibit.value else {
+        panic!("expected an exhibited state, got {exhibit:?}");
+    };
+    assert!(exhibit.value.redefines.is_none());
+    let PartDefBodyElement::DefaultReferenceUsage(shorthand) = &shorthand.value else {
+        panic!("expected a shorthand usage, got {shorthand:?}");
+    };
+    assert!(shorthand.value.redefines.is_some());
 }
 
 #[test]
@@ -1271,8 +1283,8 @@ fn quoted_requirement_identifier_parses() {
 }
 
 #[test]
-fn mission_capability_connections_with_trailing_subsets_parse() {
-    let input = "package P {\npart def Mission {\nconnection : CapabilityToGoalDerivation {\nend capa ::> toolDevelopment;\nend goal ::> deploy;\n} :> capabilityToGoals;\n}\n}";
+fn mission_capability_connections_parse() {
+    let input = "package P {\npart def Mission {\nconnection : CapabilityToGoalDerivation :> capabilityToGoals {\nend capa ::> toolDevelopment;\nend goal ::> deploy;\n}\n}\n}";
     let result = parse_with_diagnostics(input);
     assert!(
         result.errors.is_empty(),
@@ -1613,13 +1625,10 @@ fn part_usage_default_null_without_equals_parses() {
     );
 }
 
-/// spec42 #128 (`Purpose/StakeholderPackage.sysml`, 40 occurrences): `:>` trailing an item
-/// usage's brace body is that usage's own subsetting clause, not a separate anonymous member.
-/// Before this fix the whole package failed to parse as one document -- `item_usage` stopped at
-/// the closing `}` and left `:> concerns;` for the enclosing part body to read as an unrelated
-/// bare member, which is exactly the two-member split this regression guards against.
+/// The closing brace ends a usage (SysML 8.2.2.6.2: `UsageCompletion` closes every usage), so
+/// `:> x;` after it is the next member of the enclosing body: a shorthand usage of its own.
 #[test]
-fn item_usage_subsets_a_trailing_specialization_after_its_brace_body() {
+fn a_shorthand_usage_after_an_item_body_is_a_member_of_its_own() {
     let input = "package P {\npart def Stakeholder {\nitem concerns[*]: Concern;\n}\npart NASA : Stakeholder {\nitem concern1 : Concern {\ndoc /* Mission success. */\n} :> concerns;\n}\n}";
     let result = parse_with_diagnostics(input);
     assert!(
@@ -1638,26 +1647,25 @@ fn item_usage_subsets_a_trailing_specialization_after_its_brace_body() {
     let PartUsageBody::Brace { elements, .. } = &nasa.body else {
         panic!("expected brace body");
     };
-    // Exactly one member: the two-member split this regresses against would leave a second,
-    // anonymous body element here instead of folding into concern1's own clause.
-    assert_eq!(
-        elements.len(),
-        1,
-        "NASA's body should own exactly one member (concern1), not a synthetic sibling: {:?}",
-        elements
-    );
-    let concern1 = match &elements[0].value {
-        PartUsageBodyElement::ItemUsage(item) => &item.value,
-        other => panic!("expected an item usage, got {other:?}"),
+    let [concern1, shorthand] = elements.as_slice() else {
+        panic!("expected two members, got {elements:?}");
+    };
+    let PartUsageBodyElement::ItemUsage(concern1) = &concern1.value else {
+        panic!("expected an item usage, got {concern1:?}");
     };
     assert_eq!(
-        concern1.name.and_then(|n| doc.declaration_name(n)),
+        concern1.value.name.and_then(|n| doc.declaration_name(n)),
         Some("concern1")
     );
-    let subsets = concern1
+    assert!(concern1.value.subsets.is_none());
+    let PartUsageBodyElement::AttributeUsage(shorthand) = &shorthand.value else {
+        panic!("expected a shorthand usage, got {shorthand:?}");
+    };
+    let subsets = shorthand
+        .value
         .subsets
         .as_ref()
-        .expect("concern1 should carry the trailing `:> concerns` clause");
+        .expect("the shorthand usage subsets `concerns`");
     let target = doc
         .qualified_reference(subsets.value.target[0])
         .expect("subsetting target reference");

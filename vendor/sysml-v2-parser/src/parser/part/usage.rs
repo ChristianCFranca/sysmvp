@@ -80,40 +80,11 @@ fn part_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<PartUsage>> {
             b"default",
         ],
     )?;
-    let (input, mut header) = crate::parser::usage::feature_usage_header(input)?;
+    let (input, header) = crate::parser::usage::feature_usage_header(input)?;
     let (input, value) = opt(preceded(ws_and_notes, usage_value_part)).parse(input)?;
+    // `UsageCompletion = ValuePart? UsageBody` (SysML 8.2.2.6.3) ends the usage: a `:>>` or `:>`
+    // after its closing brace begins the next member, a `DefaultReferenceUsage`.
     let (input, body) = part_usage_body(input)?;
-    // The Apollo compatibility spelling follows a brace body. A semicolon ends this
-    // declaration, so a following `:>>` or `:>` begins a sibling.
-    let (input, trailing) = if matches!(body, crate::ast::Body::Brace { .. }) {
-        specialization_clauses(input)?
-    } else {
-        (
-            input,
-            crate::parser::usage::SpecializationClauses::default(),
-        )
-    };
-    let input = if trailing.had_any {
-        let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
-        if let Some((relationship, value)) = trailing.subsets {
-            header.subsets = crate::parser::usage::merge_groups(header.subsets, Some(relationship));
-            header.subsetting_value = header.subsetting_value.or(value);
-        }
-        header.redefines = crate::parser::usage::merge_groups(header.redefines, trailing.redefines);
-        header.references = crate::parser::usage::append_single_target_subsettings(
-            header.references,
-            trailing.references,
-        );
-        header.crosses = crate::parser::usage::append_single_target_subsettings(
-            header.crosses,
-            trailing.crosses,
-        );
-        header.intersects =
-            crate::parser::usage::merge_groups(header.intersects, trailing.intersects);
-        input
-    } else {
-        input
-    };
     let type_ref_span = header.typing.as_ref().map(|typing| typing.span);
     Ok((
         input,
@@ -574,32 +545,6 @@ fn connect_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Connect>> {
         membership,
         body,
     } = statement.value;
-    let before_subsets = input;
-    let (input, trailing_subsets) = opt(preceded(
-        preceded(ws_and_notes, tag(&b":>"[..])),
-        preceded(ws_and_notes, qualified_reference),
-    ))
-    .parse(input)?;
-    let subsets = trailing_subsets.map(|target| {
-        let span = crate::parser::span_from_to(before_subsets, input);
-        single_target_subsetting(span, crate::ast::SubsettingKind::Subsets, target)
-    });
-    let before_redefines = input;
-    let (input, trailing_redefines) = opt(preceded(
-        preceded(ws_and_notes, tag(&b":>>"[..])),
-        preceded(ws_and_notes, qualified_reference),
-    ))
-    .parse(input)?;
-    let redefines = trailing_redefines.map(|target| {
-        let span = crate::parser::span_from_to(before_redefines, input);
-        single_target_subsetting(span, crate::ast::SubsettingKind::Redefines, target)
-    });
-    let input = if subsets.is_some() || redefines.is_some() {
-        let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
-        input
-    } else {
-        input
-    };
     Ok((
         input,
         node_from_to(
@@ -610,8 +555,6 @@ fn connect_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Connect>> {
                 connector,
                 membership,
                 body,
-                subsets,
-                redefines,
             },
         ),
     ))
@@ -1943,22 +1886,10 @@ mod par_002_nested_def_tests {
     }
 
     #[test]
-    fn connect_trailing_relationships_retain_arena_targets() {
-        let source = input("connect a to b; :> Network::links :>> Legacy::links;");
-        let (rest, node) = connect_(source).expect("connect with trailing relationships");
-        assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
-        let subsets = node.value.subsets.expect("subsets relationship");
-        let redefines = node.value.redefines.expect("redefines relationship");
-        assert_eq!(subsets.value.target.len(), 1);
-        assert_eq!(redefines.value.target.len(), 1);
-        assert_eq!(
-            crate::parser::usage::reference_text(source, subsets.value.target[0]).as_deref(),
-            Some("Network::links")
-        );
-        assert_eq!(
-            crate::parser::usage::reference_text(source, redefines.value.target[0]).as_deref(),
-            Some("Legacy::links")
-        );
+    fn connect_ends_at_its_semicolon() {
+        // SysML 8.2.2.6.2: `;` completes the usage, so what follows is the next member.
+        let (rest, _) = connect_(input("connect a to b; :> Network::links;")).expect("connect");
+        assert_eq!(rest.fragment().trim_ascii_start(), b":> Network::links;");
     }
 
     #[test]

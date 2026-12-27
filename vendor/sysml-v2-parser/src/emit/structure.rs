@@ -969,17 +969,7 @@ pub(crate) fn emit_connect(
     emit_connector_part(w, &connect.connector)?;
     // The brace form used to abort emission with `OpacityKind::OpaqueConnectBrace`, because the
     // body kept no members to write. It is a `UsageBody` now, so it writes like any other.
-    emit_part_usage_body(w, path, &connect.body)?;
-    if let Some(subsets) = &connect.subsets {
-        emit_subsetting_clause(w, &subsets.value)?;
-    }
-    if let Some(redefines) = &connect.redefines {
-        emit_subsetting_clause(w, &redefines.value)?;
-    }
-    if connect.subsets.is_some() || connect.redefines.is_some() {
-        w.push_char(';');
-    }
-    Ok(())
+    emit_part_usage_body(w, path, &connect.body)
 }
 
 fn emit_connection_end(w: &mut EmitWriter<'_>, end: &ConnectionEnd) -> Result<(), EmitError> {
@@ -2400,6 +2390,7 @@ pub(crate) fn emit_metadata_annotation(
     path: &str,
     ann: &crate::ast::MetadataAnnotation,
 ) -> Result<(), EmitError> {
+    emit_visibility(w, ann.membership.visibility);
     for prefix in &ann.prefixes {
         emit_metadata_keyword_usage(w, path, &prefix.value)?;
         w.push_char(' ');

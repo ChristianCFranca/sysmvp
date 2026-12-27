@@ -570,6 +570,9 @@ impl CommentBody {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct DocComment {
+    /// The `MemberPrefix` of the `OwningMembership` (SysML 8.2.2.6.1 `DefinitionMember`, KerML
+    /// 8.2.3.4.1 `NonFeatureMember`): `private doc /* ... */`.
+    pub membership: crate::ast::Membership,
     /// Optional identification after 'doc'.
     pub identification: Option<Identification>,
     /// The authored `locale` string literal, e.g. `"en"`, if present.
@@ -583,6 +586,9 @@ pub struct DocComment {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct CommentAnnotation {
+    /// The `MemberPrefix` of the `OwningMembership` (SysML 8.2.2.6.1 `DefinitionMember`, KerML
+    /// 8.2.3.4.1 `NonFeatureMember`): `private doc /* ... */`.
+    pub membership: crate::ast::Membership,
     /// Span of the authored `comment` keyword, or `None` for the keyword-less spelling.
     ///
     /// The grammar makes the keyword optional, so whether it was written is a grammatical fact
@@ -668,6 +674,9 @@ fn normalize_comment_body_owned(raw: &str) -> String {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct TextualRepresentation {
+    /// The `MemberPrefix` of the `OwningMembership` (SysML 8.2.2.6.1 `DefinitionMember`, KerML
+    /// 8.2.3.4.1 `NonFeatureMember`): `private doc /* ... */`.
+    pub membership: crate::ast::Membership,
     pub rep_identification: Option<Identification>,
     /// The authored `language` string literal. The grammar requires it; the parser is resilient
     /// and records `None` when it is missing, which the diagnostic collector reports.
@@ -703,4 +712,30 @@ pub enum AnnotatingMember {
     /// The `@Name [about ...]` spelling, or AttributeBody's literal `metadata Name [about ...]`
     /// spelling, of a metadata feature.
     MetadataAnnotation(Node<crate::ast::MetadataAnnotation>),
+}
+
+impl AnnotatingMember {
+    /// The membership that owns the annotating element, with the visibility it was written with.
+    pub fn membership(&self) -> &crate::ast::Membership {
+        match self {
+            Self::Doc(node) => &node.value.membership,
+            Self::Comment(node) => &node.value.membership,
+            Self::TextualRep(node) => &node.value.membership,
+            Self::MetadataAnnotation(node) => &node.value.membership,
+        }
+    }
+
+    /// The same member behind a `MemberPrefix`: `membership` records the prefix and `span` covers
+    /// it together with the element.
+    pub(crate) fn behind_prefix(mut self, membership: crate::ast::Membership, span: Span) -> Self {
+        let (owned, authored) = match &mut self {
+            Self::Doc(node) => (&mut node.value.membership, &mut node.span),
+            Self::Comment(node) => (&mut node.value.membership, &mut node.span),
+            Self::TextualRep(node) => (&mut node.value.membership, &mut node.span),
+            Self::MetadataAnnotation(node) => (&mut node.value.membership, &mut node.span),
+        };
+        *owned = membership;
+        *authored = span;
+        self
+    }
 }

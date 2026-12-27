@@ -2109,7 +2109,8 @@ macro_rules! ast_traversal {
         pub fn walk_doc_comment<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<DocComment>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let DocComment { identification, locale, body } = &$($mutability)? node.value;
+            let DocComment { membership, identification, locale, body } = &$($mutability)? node.value;
+            visitor.visit_membership(membership);
             if let Some(inner) = identification {
                 visitor.visit_identification(inner);
             }
@@ -2123,7 +2124,8 @@ macro_rules! ast_traversal {
         pub fn walk_comment_annotation<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<CommentAnnotation>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let CommentAnnotation { keyword_span, identification, about_targets, locale, body } = &$($mutability)? node.value;
+            let CommentAnnotation { membership, keyword_span, identification, about_targets, locale, body } = &$($mutability)? node.value;
+            visitor.visit_membership(membership);
             if let Some(inner) = keyword_span {
                 visitor.visit_span(inner);
             }
@@ -2143,7 +2145,8 @@ macro_rules! ast_traversal {
         pub fn walk_textual_representation<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<TextualRepresentation>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let TextualRepresentation { rep_identification, language, body } = &$($mutability)? node.value;
+            let TextualRepresentation { membership, rep_identification, language, body } = &$($mutability)? node.value;
+            visitor.visit_membership(membership);
             if let Some(inner) = rep_identification {
                 visitor.visit_identification(inner);
             }
@@ -3224,7 +3227,8 @@ macro_rules! ast_traversal {
         pub fn walk_metadata_annotation<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<MetadataAnnotation>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let MetadataAnnotation { prefixes, introducer, declared_name, type_reference, type_span, about_targets, body } = &$($mutability)? node.value;
+            let MetadataAnnotation { membership, prefixes, introducer, declared_name, type_reference, type_span, about_targets, body } = &$($mutability)? node.value;
+            visitor.visit_membership(membership);
             for inner in prefixes {
                 visitor.visit_metadata_keyword_usage(inner);
             }
@@ -5148,17 +5152,11 @@ macro_rules! ast_traversal {
         pub fn walk_connect<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<Connect>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let Connect { prefix, connector, membership, body, subsets, redefines } = &$($mutability)? node.value;
+            let Connect { prefix, connector, membership, body } = &$($mutability)? node.value;
             visitor.visit_membership(membership);
             visitor.visit_occurrence_usage_prefix(prefix);
             walk_connector_part(visitor, connector);
             walk_part_usage_body(visitor, body);
-            if let Some(inner) = subsets {
-                visitor.visit_subsetting_relationship(inner);
-            }
-            if let Some(inner) = redefines {
-                visitor.visit_subsetting_relationship(inner);
-            }
             visitor.leave_node(&$($mutability)? node.span);
         }
 
@@ -7958,6 +7956,10 @@ macro_rules! ast_traversal {
             match node {
                 ReturnKindKeyword::Attribute => {}
                 ReturnKindKeyword::Feature => {}
+                ReturnKindKeyword::Enumeration => {}
+                ReturnKindKeyword::Item => {}
+                ReturnKindKeyword::Part => {}
+                ReturnKindKeyword::Reference => {}
             }
         }
 

@@ -2042,6 +2042,15 @@ pub(crate) fn package_body_element(
         }
     }
     let start = input;
+    if let Ok((rest, member)) = crate::parser::body::visible_annotating_member(input) {
+        return Ok((
+            rest,
+            Box::new(Node::new(
+                member.span,
+                PackageBodyElement::Annotating(member.value),
+            )),
+        ));
+    }
     if crate::parser::attribute::is_pilot_end_default_reference(input) {
         return Err(nom::Err::Failure(nom::error::Error::new(
             input,

@@ -33,7 +33,7 @@ use sysml_v2_parser::ast::{
     OccurrenceBodyElement, OccurrenceDef, OccurrenceUsage as ParserOccurrenceUsage,
     OccurrenceUsageBody, OccurrenceUsagePrefix, OwnedCrossUsage, PartDef, PartDefBody,
     PartDefBodyElement, PartUsage, PartUsageBody, PartUsageBodyElement, RefDecl, RefDeclKind,
-    ReturnDecl, UnextendedUsagePrefix,
+    ReturnDecl, ReturnKindKeyword, UnextendedUsagePrefix,
 };
 
 impl SemanticModelBuilder {
@@ -1819,7 +1819,12 @@ impl SemanticModelBuilder {
         let declaration = self.push_typed_declaration(
             document,
             owner,
-            DeclarationKind::ParameterUsage,
+            // As with `in part x`, the keyword decides what may type the parameter.
+            match node.value.kind_keyword {
+                Some(ReturnKindKeyword::Part) => DeclarationKind::PartUsage,
+                Some(ReturnKindKeyword::Item) => DeclarationKind::ItemUsage,
+                _ => DeclarationKind::ParameterUsage,
+            },
             name,
             node.span,
             DeclarationFacts {

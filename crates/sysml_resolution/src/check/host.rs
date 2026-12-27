@@ -28,6 +28,7 @@
 use crate::lower::facts::AnnotationForm;
 use crate::lower::facts::AuthoredReference;
 use crate::lower::facts::MultiplicityBound;
+use crate::lower::facts::OwnedEndFeature;
 use crate::lower::facts::ParameterDirection;
 use crate::lower::facts::TransitionFeatureRole;
 use crate::model::render as writer;
@@ -3087,9 +3088,22 @@ impl<D> SemanticModel<D> {
             }
 
             if kind == DeclarationKind::Allocate {
-                let source = self.authored_references(id, &[ReferenceKind::AllocateSource]);
-                let target = self.authored_references(id, &[ReferenceKind::AllocateTarget]);
-                if source.is_empty() != target.is_empty() {
+                // A named end (`function ::> logic.sensing`, SysML 8.2.2.13.1 `ConnectorEnd`) is a
+                // feature of its own that carries the reference; a bare end leaves it on the
+                // allocation.
+                let relates =
+                    |kind| {
+                        std::iter::once(id)
+                            .chain(self.storage.owned_end_features(id).iter().filter_map(
+                                |record| match record.end {
+                                    OwnedEndFeature::Declared(end) => Some(end),
+                                    _ => None,
+                                },
+                            ))
+                            .any(|owner| !self.authored_references(owner, &[kind]).is_empty())
+                    };
+                if relates(ReferenceKind::AllocateSource) != relates(ReferenceKind::AllocateTarget)
+                {
                     diagnostics.push(self.declaration_diagnostic(
                         id,
                         DiagnosticCode::InvalidAllocationEndpoints,
