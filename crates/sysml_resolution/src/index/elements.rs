@@ -1305,19 +1305,26 @@ impl<D> SemanticModel<D> {
             .into_iter()
             .chain(self.inherited_feature_members(declaration))
             .collect::<std::collections::BTreeSet<_>>();
-        // A usage's effective feature set starts with the types it has: those it is typed by and
-        // those it inherits through the features it subsets (KerML 8.3.3.3.3). An untyped nested
-        // `action a { ... }` subsets `Actions::Action::subactions` and so is an `Action`, with
-        // its own `start` and `done`. Keeping the usage itself first also preserves any direct
-        // nested features it authors.
+        // A usage has the features of the usages it subsets or redefines (SysML 7.6.1: `vehicle1`
+        // inherits "the features and structure" of `vehicle`), and then those of its types: the
+        // ones it is typed by and the ones it inherits through the features it subsets (KerML
+        // 8.3.3.3.3). An untyped nested `action a { ... }` subsets `Actions::Action::subactions`
+        // and so is an `Action`, with its own `start` and `done`. Keeping the usage itself first
+        // also preserves any direct nested features it authors.
         let mut feature_types = self.types.feature_types(declaration);
         feature_types.sort_by_key(|target| self.symbol_id(*target));
-        queue.extend(feature_types);
 
         let mut visited = std::collections::BTreeSet::new();
         let mut names = std::collections::BTreeSet::<ShadowKey>::new();
         let mut result = Vec::new();
-        while let Some(owner) = queue.pop_front() {
+        loop {
+            let Some(owner) = queue.pop_front() else {
+                if feature_types.is_empty() {
+                    break;
+                }
+                queue.extend(std::mem::take(&mut feature_types));
+                continue;
+            };
             if !visited.insert(owner) {
                 continue;
             }
@@ -1361,8 +1368,13 @@ impl<D> SemanticModel<D> {
                 .supertypes(owner)
                 .iter()
                 .filter(|(_, scopes)| {
-                    types::scopes_of(*scopes)
-                        .any(|scope| scope == types::ScopeBits::Subclassification)
+                    types::scopes_of(*scopes).any(|scope| {
+                        matches!(
+                            scope,
+                            types::ScopeBits::Subclassification
+                                | types::ScopeBits::FeatureSpecialization
+                        )
+                    })
                 })
                 .map(|(target, _)| *target)
                 .collect::<Vec<_>>();

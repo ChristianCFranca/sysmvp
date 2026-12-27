@@ -1375,6 +1375,23 @@ impl PublishedResolution {
                     .flatten()
                     .filter_map(|identity| all.get(identity).cloned()),
             );
+            // The end of a connection stands for the feature it references, which is drawn with its
+            // contents in its own place. The contents at every end too would repeat a whole system
+            // for each of its connections.
+            if self
+                .model
+                .declaration_of(owner)
+                .is_some_and(|end| self.model.is_end_feature(end))
+            {
+                children.retain(|child| {
+                    child.owner.is_none_or(|declarer| {
+                        declarer == owner
+                            || all
+                                .get(&declarer)
+                                .is_none_or(|entry| !entry.kind.conforms_to(ElementKind::Feature))
+                    })
+                });
+            }
             children.sort_by_key(|left| left.identity);
             children.dedup_by(|left, right| left.identity == right.identity);
             // An action flow names nodes its action inherits from the library, the `start`
