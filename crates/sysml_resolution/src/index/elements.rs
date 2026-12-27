@@ -888,6 +888,42 @@ impl<D> SemanticModel<D> {
             })
     }
 
+    /// Whether `interaction`, or a more general one it inherits from, declares `member`, in itself or
+    /// in one of its participants. What the definition of a participant declares is not its own.
+    pub(crate) fn is_declared_in_interaction(
+        &self,
+        member: SymbolId,
+        interaction: SymbolId,
+    ) -> bool {
+        let Some(interaction) = self.declaration_of(interaction) else {
+            return false;
+        };
+        let mut owner = self
+            .declaration_of(member)
+            .and_then(|member| self.storage.declaration(member)?.owner);
+        while let Some(current) = owner {
+            if current == interaction
+                || self.types.specialization().reaches(
+                    interaction,
+                    current,
+                    crate::index::types::ScopeBits::AnySpecialization,
+                )
+            {
+                return true;
+            }
+            let Some(declaration) = self.storage.declaration(current) else {
+                return false;
+            };
+            if crate::model::element_kind::element_kind(declaration.kind)
+                .conforms_to(crate::ElementKind::Definition)
+            {
+                return false;
+            }
+            owner = declaration.owner;
+        }
+        false
+    }
+
     /// Whether a sequence view gives `symbol` a lifeline: `sq-head-node = sq-part | sq-port`
     /// (8.2.3.9). The subject of a case and a `ref` usage are reference usages, so what they refer
     /// to decides.

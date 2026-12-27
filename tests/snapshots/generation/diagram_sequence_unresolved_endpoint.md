@@ -911,6 +911,10 @@ package SequenceUnresolved {
         {
           "lifeline": 0,
           "node": 7
+        },
+        {
+          "lifeline": 1,
+          "node": 9
         }
       ],
       "kind": "sequence",
@@ -950,9 +954,24 @@ package SequenceUnresolved {
           ],
           "phase": null,
           "unorderedWith": []
+        },
+        {
+          "events": [
+            1
+          ],
+          "phase": null,
+          "unorderedWith": [
+            0
+          ]
         }
       ],
-      "stretches": [],
+      "stretches": [
+        {
+          "first": 0,
+          "last": 1,
+          "unordered": true
+        }
+      ],
       "successions": []
     }
   }

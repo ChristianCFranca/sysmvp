@@ -12,9 +12,7 @@ use super::{
     DiagramIncompleteReason, DiagramOccurrenceIdentity, DiagramRelationship,
     DiagramRelationshipKind, DiagramRelationshipTarget,
 };
-use crate::{
-    ElementKind, PublishedResolution, RelationshipProvenance, SourceLocation, SymbolEntry, SymbolId,
-};
+use crate::{ElementKind, PublishedResolution, RelationshipProvenance, SourceLocation, SymbolId};
 
 /// An interaction, as a sequence view draws it. Every index is into a list of this scene, except
 /// `origin`, which is into the projection's `elements`.
@@ -139,7 +137,6 @@ pub(super) fn sequence_scene(
     elements: &[DiagramElement],
     relationships: &[DiagramRelationship],
     edges: &[DiagramEdge],
-    entries: &BTreeMap<SymbolId, SymbolEntry>,
     reasons: &mut BTreeSet<DiagramIncompleteReason>,
 ) -> DiagramSequenceScene {
     let by_occurrence = elements
@@ -217,24 +214,30 @@ pub(super) fn sequence_scene(
         });
     }
     let ends = events.found.len();
-    // An event that the interaction declares is drawn without a message too. One that a
-    // participant has from its type is not, but it still orders the events around it.
+    // An event that the interaction declares, or inherits from a more general one, is drawn without
+    // a message too, and so is one that a succession of the interaction orders. Any other event
+    // that a participant has from its type is not drawn, but it still orders the events around it.
     let declared_here = |element: &DiagramElement| {
-        roots
-            .iter()
-            .filter_map(|root| entries.get(root))
-            .any(|root| {
-                root.location.document == element.source.document
-                    && root.declaration_range.start <= element.source.range.start
-                    && element.source.range.end <= root.declaration_range.end
-            })
+        roots.iter().any(|root| {
+            resolution
+                .model
+                .is_declared_in_interaction(element.semantic_id, *root)
+        })
     };
+    let ordered_here = edges
+        .iter()
+        .filter(|edge| {
+            edge.kind == DiagramEdgeKind::Succession
+                && declared_here(&elements[edge.origin as usize])
+        })
+        .flat_map(|edge| [&edge.source, &edge.target])
+        .collect::<BTreeSet<_>>();
     let mut drawn = vec![true; ends];
     for (_, element) in found(&|element| is_event(resolution, element)) {
         let known = events.found.len();
         if let Some(event) = events.of_occurrence(&element.occurrence_id) {
             if event as usize == known {
-                drawn.push(declared_here(element));
+                drawn.push(declared_here(element) || ordered_here.contains(&element.occurrence_id));
             }
         }
     }

@@ -58,6 +58,7 @@ const FIXTURES = [
   ["sequence/twelve-lifelines", "vscode/view-renderer/test/models/sequence", "AutolandApproach::automaticLandingView"],
   ["sequence/phases", "vscode/view-renderer/test/models/sequence", "SatelliteLaunch::launchToOrbitView"],
   ["sequence/contradiction", "vscode/view-renderer/test/models/sequence", "TrainDoors::departureView"],
+  ["sequence/events-without-message", "vscode/view-renderer/test/models/sequence-events", "LibraryLoan::borrowView"],
   ["grid/kettle-needs", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::needsToRequirements"],
   ["grid/kettle-design", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementsToDesign"],
   ["grid/drone-verdicts", "vscode/view-renderer/test/models/verdicts", "DroneVerdicts::matrix"],

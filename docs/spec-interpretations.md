@@ -332,6 +332,13 @@ what the model leaves without an order. Our choices:
 - **Event names** appear where they tell something: at the ends of a slanted message, at the ends of
   a succession between lifelines, with a multiplicity, on an event without a message, and in a
   contradiction.
+- **An event without a message** is a point on its lifeline, as `sq-proxy` (p. 207) draws one. The
+  grammar allows any number of them, and does not say which. We draw those that the interaction
+  declares in its parts, or inherits from a more general interaction, `perform` actions included, and
+  those that one of its successions orders. What a part only has from its definition is left out,
+  since the definition serves other interactions too. An event with no name of its own, as in
+  `event braking;`, has the name of what it stands for. Where the order is open, the event stands
+  next to one it is ordered with.
 - **Ports**: `sq-port` gives a port a lifeline. We draw it for a port that has an event of its own.
 - **Phases**: a `timeslice` that holds messages is a titled area around them. A succession between
   two phases orders everything in them. The panel closes a phase to one bar, which says how many
@@ -344,6 +351,7 @@ what the model leaves without an order. Our choices:
 
 Fixtures: [crossing messages](../tests/snapshots/generation/sequence_crossing_messages.md),
 [no order](../tests/snapshots/generation/sequence_readings_in_any_order.md),
+[events without a message](../tests/snapshots/generation/sequence_events_without_message.md),
 [ports](../tests/snapshots/generation/sequence_use_case_ports.md),
 [phases](../tests/snapshots/generation/sequence_phases.md),
 [a contradiction](../tests/snapshots/generation/sequence_contradiction.md) and

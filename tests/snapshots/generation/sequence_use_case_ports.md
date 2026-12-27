@@ -8019,6 +8019,10 @@ package CarCharging {
         {
           "lifeline": 3,
           "node": 6
+        },
+        {
+          "lifeline": 0,
+          "node": 55
         }
       ],
       "kind": "sequence",
@@ -8238,6 +8242,19 @@ package CarCharging {
         },
         {
           "events": [
+            16
+          ],
+          "phase": null,
+          "unorderedWith": [
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "events": [
             14,
             15
           ],
@@ -8249,8 +8266,8 @@ package CarCharging {
       ],
       "stretches": [
         {
-          "first": 5,
-          "last": 7,
+          "first": 2,
+          "last": 8,
           "unordered": false
         }
       ],
@@ -8274,6 +8291,16 @@ package CarCharging {
           "navigation": 12,
           "source": 7,
           "target": 10
+        },
+        {
+          "navigation": 14,
+          "source": 3,
+          "target": 16
+        },
+        {
+          "navigation": 15,
+          "source": 16,
+          "target": 14
         },
         {
           "navigation": 17,

@@ -184,7 +184,7 @@ function eventLabels(model: SequenceModel, shapes: readonly MessageShape[], rowO
   const between = model.successions.map(({ ends }) => ends).filter(([source, target]) => laneOf(source) !== laneOf(target));
   const labels = new Map<number, EventLabel>();
   model.events.forEach((event, index) => {
-    if (rowOf[index] === undefined || !event.name) return;
+    if (rowOf[index] === undefined) return;
     const lane = event.lifeline;
     // The sides its messages leave or arrive on.
     const taken = new Set<-1 | 1>();
@@ -196,6 +196,7 @@ function eventLabels(model: SequenceModel, shapes: readonly MessageShape[], rowO
         slanted ||= shapes[message] !== "level";
       }
     });
+    if (!event.name && taken.size > 0) return;
     const telling = taken.size === 0 || slanted || event.hasMultiplicity || contradicted.has(index) || between.some((ends) => ends.includes(index));
     if (!telling && options.names === "telling") return;
 

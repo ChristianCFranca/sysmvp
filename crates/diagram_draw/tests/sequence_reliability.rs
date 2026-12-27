@@ -98,8 +98,8 @@ fn partial_sequences_preserve_useful_messages_and_show_the_limitation() {
 fn an_open_order_is_drawn_as_open() {
     for (name, set, open, braces) in [
         ("sequence_alarm_call", 2, 0, 0),
-        ("sequence_readings_in_any_order", 1, 2, 1),
-        ("sequence_crossing_messages", 3, 3, 2),
+        ("sequence_readings_in_any_order", 2, 2, 1),
+        ("sequence_crossing_messages", 2, 5, 1),
     ] {
         let svg = render_svg_from_payload(&product(name), 1000.0, 700.0).unwrap();
         let count = |class: &str| svg.matches(&format!("class=\"{class}\"")).count();
@@ -113,6 +113,25 @@ fn an_open_order_is_drawn_as_open() {
             "{name}: {svg}"
         );
     }
+}
+
+/// `event closingBell;` has no name of its own, so the drawing gives that of what it stands for.
+#[test]
+fn an_event_that_no_message_reaches_is_drawn_with_a_name() {
+    let product = product("sequence_events_without_message");
+    let svg = render_svg_from_payload(&product, 1000.0, 700.0).unwrap();
+    let names = [
+        "openedForTheDay",
+        "bookChosen",
+        "stampBook",
+        "returnPlanned",
+        "closingBell",
+    ];
+    assert_eq!(svg.matches("class=\"sequence-event\"").count(), names.len());
+    for name in names {
+        assert!(svg.contains(&format!(">{name}</tspan>")), "{name}: {svg}");
+    }
+    assert!(!svg.contains("countVisitors"), "{svg}");
 }
 
 #[test]

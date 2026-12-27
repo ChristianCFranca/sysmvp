@@ -382,7 +382,7 @@ fn event_names(
                 || ends_succession
                 || events[event].multiplicity.is_some()
                 || contradicted.contains(&event);
-            if !told || events[event].name.is_empty() {
+            if !told || (events[event].name.is_empty() && !taken.is_empty()) {
                 return None;
             }
             let side = if taken.contains(&1.0) && !taken.contains(&-1.0) {

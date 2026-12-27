@@ -5,7 +5,7 @@ import { buildSequence, DEFAULT_SEQUENCE_OPTIONS, drawSequence, focusSequence, l
 import { labelSpan } from "../src/sequence/layout.ts";
 import { fixture, GOLDEN_DIR, measurer } from "./support.ts";
 
-const SEQUENCE_FIXTURES = ["alarm-call", "readings-in-any-order", "crossing-messages", "use-case-ports", "twelve-lifelines", "phases", "contradiction"];
+const SEQUENCE_FIXTURES = ["alarm-call", "readings-in-any-order", "crossing-messages", "use-case-ports", "twelve-lifelines", "phases", "contradiction", "events-without-message"];
 /** Fixtures whose dark rendering is also pinned. */
 const DARK_GOLDENS = new Set(["use-case-ports", "contradiction"]);
 const ALL_NAMES: SequenceOptions = { ...DEFAULT_SEQUENCE_OPTIONS, names: "all" };
@@ -39,7 +39,7 @@ describe("Sequence View (9.2.20.2.7)", () => {
 
   it("says which part of the order the model leaves open", () => {
     const open = draw("readings-in-any-order");
-    expect([count(open, "vr-order-set"), count(open, "vr-order-open"), count(open, "vr-order-brace")]).toEqual([1, 2, 1]);
+    expect([count(open, "vr-order-set"), count(open, "vr-order-open"), count(open, "vr-order-brace")]).toEqual([2, 2, 1]);
     expect(open).toContain(">any</tspan>");
     const set = draw("alarm-call");
     expect([count(set, "vr-order-set"), count(set, "vr-order-open"), count(set, "vr-order-brace")]).toEqual([2, 0, 0]);
@@ -49,6 +49,20 @@ describe("Sequence View (9.2.20.2.7)", () => {
     expect(named(sequence("alarm-call"))).toEqual([]);
     expect(named(sequence("alarm-call"), ALL_NAMES)).toEqual(["smokeFound", "smokeNoted", "callOrdered", "orderTaken", "callPlaced", "callAnswered"]);
     expect(named(sequence("use-case-ports"))).toEqual(expect.arrayContaining(["readingSent [0..*]", "readingStored [0..*]"]));
+  });
+
+  it("draws an event that no message reaches, with its name and in its place", () => {
+    const model = sequence("events-without-message");
+    const { rows, rowOf, names } = layout(model);
+    const alone = model.events.flatMap((event, index) => model.messages.some(({ ends }) => ends.includes(index)) ? [] : [index]);
+    // Of what the desk has from its definition, the interaction orders `openedForTheDay` and says
+    // nothing of `countVisitors`. `event closingBell;` has only the name of what it stands for.
+    expect(alone.map((event) => [model.events[event].name, model.events[event].performed]).sort()).toEqual([["bookChosen", false], ["closingBell", false], ["openedForTheDay", false], ["returnPlanned", false], ["stampBook", true]]);
+    for (const event of alone) expect(names.has(event)).toBe(true);
+    const height = (name: string) => rows[rowOf[model.events.findIndex((event) => event.name === name)]!];
+    const down = ["openedForTheDay", "requestTaken", "stampBook", "bookHanded", "closingBell"].map(height);
+    expect(down).toEqual([...down].sort((a, b) => a - b));
+    expect(new Set(down).size).toBe(down.length);
   });
 
   it("draws a contradiction whole, and marks the statement that closes it", () => {

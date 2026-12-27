@@ -1500,9 +1500,12 @@ fn select_root(scene: &Value) -> Option<String> {
     root_ids.into_iter().next()
 }
 
-/// The name of the item a flow or message carries (SysML 8.2.3.13, 8.2.3.25): the target of its
-/// authored `flowPayloadType` relationship, as a projected node or a library/model reference.
-fn flow_payload_name(
+/// The name at the end of the first relationship of a kind that an element has, as a projected node
+/// or a library/model reference. The `flowPayloadType` of a flow or message is the item it carries
+/// (SysML 8.2.3.13, 8.2.3.25), and the `referenceSubsetting` of an event the occurrence it stands
+/// for (8.3.9.2).
+fn related_name(
+    kind: &str,
     origin: u64,
     relationships: &[Value],
     raw_nodes: &[Value],
@@ -1512,7 +1515,7 @@ fn flow_payload_name(
         .iter()
         .find(|relationship| {
             field(relationship, "source").as_u64() == Some(origin)
-                && field(relationship, "kind") == "flowPayloadType"
+                && field(relationship, "kind") == kind
         })
         .and_then(|relationship| {
             let target = field(relationship, "target");
@@ -1948,7 +1951,13 @@ fn interconnection_scene_from_typed_projection(
                     .and_then(|origin| field(origin, "name").as_str())
                     .filter(|name| !name.trim().is_empty());
                 let item = origin.and_then(|origin| {
-                    flow_payload_name(origin, relationships, raw_nodes, references)
+                    related_name(
+                        "flowPayloadType",
+                        origin,
+                        relationships,
+                        raw_nodes,
+                        references,
+                    )
                 });
                 match (name, item) {
                     (Some(name), Some(item)) => Some(format!("{name} : {item}")),
@@ -3305,9 +3314,10 @@ fn prepare_typed_diagram_product(input: &Value) -> Option<Result<Value, String>>
         field(projection, "scene"),
         &nodes,
         projection_nodes,
-        |message| {
-            flow_payload_name(
-                message as u64,
+        |kind, node| {
+            related_name(
+                kind,
+                node as u64,
                 as_array(field(projection, "relationships")),
                 projection_nodes,
                 &references,

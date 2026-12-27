@@ -142,6 +142,11 @@ order means something:
 An event is named where its name tells something, such as an event without a message or with a
 multiplicity. **Event names** in the toolbar shows all of them.
 
+An `event occurrence` or a `perform` action that no message reaches is a point on the lifeline when
+the occurrence or use case itself declares it, in one of its parts, or orders it with a succession.
+What a part only has from its definition is left out, since the definition also serves other
+scenarios. An event outside every part has no lifeline to stand on, and is not drawn.
+
 Click a message to see its order: the line under the drawing names what the model sets no order
 with, and the drawing marks it.
 
