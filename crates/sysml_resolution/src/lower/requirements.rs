@@ -10,6 +10,7 @@ use crate::lower::facts::PendingReference;
 use crate::lower::facts::RelationshipFlags;
 use crate::lower::facts::UnsupportedFamily;
 use crate::lower::SemanticModelBuilder;
+use crate::model::AuthoredReferenceId;
 use crate::model::ConstructionError;
 use crate::model::DeclarationId;
 use crate::model::DeclarationKind;
@@ -724,7 +725,7 @@ impl SemanticModelBuilder {
         declaration: DeclarationId,
         kind: ReferenceKind,
         reference: QualifiedReferenceId,
-    ) -> Result<(), ConstructionError> {
+    ) -> Result<AuthoredReferenceId, ConstructionError> {
         let parsed = Arc::clone(&self.documents[document.index()].parsed);
         let parsed_reference = parsed
             .qualified_reference(reference)
@@ -735,7 +736,7 @@ impl SemanticModelBuilder {
             .iter()
             .any(|segment| segment.separator_before == Some(ReferenceSeparator::Dot))
         {
-            if matches!(
+            let id = if matches!(
                 kind,
                 ReferenceKind::AllocateSource | ReferenceKind::AllocateTarget
             ) {
@@ -745,7 +746,7 @@ impl SemanticModelBuilder {
                     kind,
                     &[reference],
                     span,
-                )?;
+                )?
             } else if matches!(
                 kind,
                 ReferenceKind::SatisfySource | ReferenceKind::SatisfyTarget
@@ -764,10 +765,11 @@ impl SemanticModelBuilder {
                     span,
                 )?;
                 self.references[id.index()].flags.dotted = true;
+                id
             } else {
-                self.push_member_access_reference(declaration, document, &[reference], span)?;
-            }
-            return Ok(());
+                self.push_member_access_reference(declaration, document, &[reference], span)?
+            };
+            return Ok(id);
         }
         self.push_reference(PendingReference {
             source: declaration,
@@ -777,8 +779,7 @@ impl SemanticModelBuilder {
             flags: RelationshipFlags::default(),
             span,
             import: None,
-        })?;
-        Ok(())
+        })
     }
 
     /// Lowers one `Satisfy` operand (`source`/`target`), mirroring `lower_transition_end`: its

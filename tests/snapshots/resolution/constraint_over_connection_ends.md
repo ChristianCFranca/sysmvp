@@ -59,7 +59,7 @@ package FlangedJoints {
     }
     part redrilled : Pump {
         part :>> outlet { :>> pattern = 8; }
-        abstract interface :>> joint;
+        interface :>> joint;
     }
     part def Tank { attribute mass : Integer; }
     part light : Tank { :>> mass = 1; }
@@ -135,7 +135,7 @@ package FlangedJoints {
         (code "analysis_constraint_failed")
         (source "semantic")
         (message "Constraint 'sameHoles' evaluated to false in '<anonymous>'.")
-        (range (start 49 8) (end 49 37))
+        (range (start 49 8) (end 49 28))
         (related-information
           (related
             (uri "memory://snapshot/model.sysml")
@@ -242,7 +242,7 @@ package FlangedJoints {
         (code "analysis_constraint_failed")
         (source "semantic")
         (message "Constraint 'sameHoles' evaluated to false in '<anonymous>'.")
-        (range (start 49 8) (end 49 37))
+        (range (start 49 8) (end 49 28))
         (related-information
           (related
             (uri "memory://snapshot/model.sysml")
@@ -296,7 +296,7 @@ package FlangedJoints {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2ffe7411795f46da4e6e045bf8256fbcf6a19be2a799e8b89aa9868866c832b8") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d17c73f4bb79da21276abe4e480ce049f5bf180139fd0c08027adab306e80ad3") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "FlangedJoints"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "FlangedJoints")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Integer") (import (shape membership) (recursive false))))))
@@ -397,7 +397,7 @@ package FlangedJoints {
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "FlangedJoints::overloaded"))) (kind connection) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Support")) (connectorEnd (reference "heavy")) (connectorEnd (reference "heavy")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "FlangedJoints::redrilled"))) (kind part) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Pump")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "FlangedJoints")) (named (kind part) (name "redrilled")) (anonymous (kind part) (ordinal 0))))) (kind part) (membership (kind feature) (visibility default)) (effective-identification (name "outlet") (short-name absent) (provenance first-redefinition)) (authored (membership (kind feature) (visibility default)) (relationships (redefinition (reference "outlet")))))
-    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "FlangedJoints")) (named (kind part) (name "redrilled")) (anonymous (kind interface) (ordinal 0))))) (kind interface) (membership (kind feature) (visibility default)) (facts (modifiers abstract)) (effective-identification (name "joint") (short-name absent) (provenance first-redefinition)) (authored (membership (kind feature) (visibility default)) (relationships (redefinition (reference "joint")))))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "FlangedJoints")) (named (kind part) (name "redrilled")) (anonymous (kind interface) (ordinal 0))))) (kind interface) (membership (kind feature) (visibility default)) (effective-identification (name "joint") (short-name absent) (provenance first-redefinition)) (authored (membership (kind feature) (visibility default)) (relationships (redefinition (reference "joint")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "FlangedJoints")) (named (kind part) (name "redrilled")) (anonymous (kind part) (ordinal 0)) (anonymous (kind default-reference) (ordinal 0))))) (kind default-reference) (membership (kind feature) (visibility default)) (effective-identification (name "pattern") (short-name absent) (provenance first-redefinition)) (feature-value (kind bind) (value (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "FlangedJoints")) (named (kind part) (name "redrilled")) (anonymous (kind part) (ordinal 0)) (anonymous (kind default-reference) (ordinal 0)) (anonymous (kind kerml-literal-integer) (ordinal 0))))) (result (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "FlangedJoints")) (named (kind part) (name "redrilled")) (anonymous (kind part) (ordinal 0)) (anonymous (kind default-reference) (ordinal 0)) (anonymous (kind kerml-literal-integer) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))) (authored (membership (kind feature) (visibility default)) (relationships (redefinition (reference "pattern")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "FlangedJoints")) (named (kind part) (name "redrilled")) (anonymous (kind part) (ordinal 0)) (anonymous (kind default-reference) (ordinal 0)) (anonymous (kind kerml-literal-integer) (ordinal 0))))) (kind kerml-literal-integer) (membership (kind owning) (visibility default)) (facts (expression-result (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "FlangedJoints")) (named (kind part) (name "redrilled")) (anonymous (kind part) (ordinal 0)) (anonymous (kind default-reference) (ordinal 0)) (anonymous (kind kerml-literal-integer) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "FlangedJoints")) (named (kind part) (name "redrilled")) (anonymous (kind part) (ordinal 0)) (anonymous (kind default-reference) (ordinal 0)) (anonymous (kind kerml-literal-integer) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (kind kerml-feature) (membership (kind feature) (visibility default)) (facts (direction out)))
@@ -5413,7 +5413,7 @@ package FlangedJoints {
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "FlangedJoints::Pump::outlet")))))
     )
   )
-  (query (document "memory://snapshot/model.sysml") (range (start 49 31) (end 49 36)) (probe (position 49 31))
+  (query (document "memory://snapshot/model.sysml") (range (start 49 22) (end 49 27)) (probe (position 49 22))
     (reference (id (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "FlangedJoints")) (named (kind part) (name "redrilled")) (anonymous (kind interface) (ordinal 0))))) (kind redefinition) (ordinal 0) (authored-target "joint")
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "FlangedJoints::Pump::joint")))))
     )

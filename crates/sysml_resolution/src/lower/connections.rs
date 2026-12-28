@@ -8,10 +8,13 @@ use crate::lower::facts::occurrence_prefix_modifiers;
 use crate::lower::facts::portion_kind_node_fact;
 use crate::lower::facts::DeclarationFacts;
 use crate::lower::facts::DeclarationModifiers;
+use crate::lower::facts::OwnedEndFeature;
+use crate::lower::facts::OwnedEndRecord;
 use crate::lower::facts::PendingReference;
 use crate::lower::facts::RelationshipFlags;
 use crate::lower::facts::UnsupportedFamily;
 use crate::lower::SemanticModelBuilder;
+use crate::model::AuthoredReferenceId;
 use crate::model::ConstructionError;
 use crate::model::DeclarationId;
 use crate::model::DeclarationKind;
@@ -743,6 +746,22 @@ impl SemanticModelBuilder {
         Ok(())
     }
 
+    /// Records a connector end written without a name: it mints no end Feature declaration, so its
+    /// `reference` is the end. It takes its place among the owner's ends all the same, since a
+    /// named end beside it redefines the end at its own position (KerML 8.3.3.3.4).
+    pub(crate) fn push_bare_connector_end(
+        &mut self,
+        owner: DeclarationId,
+        reference: AuthoredReferenceId,
+    ) -> Result<(), ConstructionError> {
+        self.next_positional_end_ordinal(owner)?;
+        self.owned_end_features.push(OwnedEndRecord {
+            owner,
+            end: OwnedEndFeature::Bare(reference),
+        });
+        Ok(())
+    }
+
     /// Lowers one connector end (`ConnectionEnd`, used by both `ConnectStmt` and
     /// `ConnectionUsageMember`'s inline `connect` clause): its path expression is a structured
     /// `Expression` (not a flattened string), so a simple/qualified name (`Expression::FeatureRef`)
@@ -782,7 +801,7 @@ impl SemanticModelBuilder {
             );
         }
         self.note_owned_end_feature(owner)?;
-        match &node.value.expression.value {
+        let reference = match &node.value.expression.value {
             Expression::FeatureRef(target) => {
                 let span = self.documents[document.index()]
                     .parsed
@@ -790,7 +809,7 @@ impl SemanticModelBuilder {
                     .ok_or(ConstructionError::InvalidParserReference)?
                     .metadata
                     .span;
-                self.push_reference(PendingReference {
+                Some(self.push_reference(PendingReference {
                     source: owner,
                     kind: ReferenceKind::ConnectorEnd,
                     document,
@@ -798,27 +817,24 @@ impl SemanticModelBuilder {
                     flags: RelationshipFlags::default(),
                     span,
                     import: None,
-                })?;
+                })?)
             }
             Expression::MemberAccess { .. } | Expression::FeatureChainRef(_) => {
-                if self
-                    .push_member_access_expression(owner, document, &node.value.expression)?
-                    .is_none()
-                {
-                    self.push_unsupported(
-                        document,
-                        UnsupportedFamily::ConnectionDefinitionMember,
-                        node.span,
-                    );
-                }
+                self.push_member_access_expression(owner, document, &node.value.expression)?
             }
-            _ => self.push_unsupported(
-                document,
-                UnsupportedFamily::ConnectionDefinitionMember,
-                node.span,
-            ),
+            _ => None,
+        };
+        match reference {
+            Some(reference) => self.push_bare_connector_end(owner, reference),
+            None => {
+                self.push_unsupported(
+                    document,
+                    UnsupportedFamily::ConnectionDefinitionMember,
+                    node.span,
+                );
+                Ok(())
+            }
         }
-        Ok(())
     }
 
     /// Mints the end feature a named connector end (`e ::> target`) declares: a positional end of
@@ -1394,7 +1410,7 @@ impl SemanticModelBuilder {
             .ok_or(ConstructionError::InvalidParserReference)?
             .metadata
             .span;
-        self.push_reference(PendingReference {
+        let reference = self.push_reference(PendingReference {
             source: owner,
             kind: ReferenceKind::ConnectorEnd,
             document,
@@ -1403,7 +1419,7 @@ impl SemanticModelBuilder {
             span,
             import: None,
         })?;
-        Ok(())
+        self.push_bare_connector_end(owner, reference)
     }
 
     /// Lowers one `from`/`to` interface-connect endpoint expression as a `ConnectorEnd`

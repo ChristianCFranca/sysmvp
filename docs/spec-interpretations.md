@@ -427,6 +427,37 @@ interfaces are alike. An end that connects a feature of several parts (`pumps : 
 nothing. Fixture:
 [constraint_over_connection_ends](../tests/snapshots/resolution/constraint_over_connection_ends.md).
 
+### The ends a connector has
+
+```sysml
+part def Pump {
+    interface joint : Joint connect outlet.face to b ::> pipe.face;   // one end has a name
+}
+part red : Pump {
+    interface :>> joint { doc /* Sealed with paste. */ }              // no ends of its own
+}
+```
+
+A connector's ends "may either be owned by the connector or inherited from the associations that type
+it or other connectors that it subsets" (KerML 1.0 7.4.6.2, p. 47), and an end redefines the one at
+its position (8.3.3.3.4). A concrete connector must relate at least two features
+(`validateConnectorRelatedFeatures`, 8.3.4.5.3), so that count includes the ends it inherits:
+`interface :>> joint;` connects what `joint` connects. An Interconnection View draws it as that line,
+in the place of `joint` (SysML 2.0 7.6.1). An inherited end that relates nothing, as those of an
+interface definition usually do, does not count.
+
+Each end may have a name or not (SysML 2.0 8.2.2.13.1 and 8.2.2.14.2). A named end keeps the place it
+is written in, so `b` above is the second end. `connect outlet.face to a ::> pipe.face` is an error,
+because `a` is the first end of `Joint` (A1-019, above).
+
+Between parentheses the specification contradicts itself. The text of KerML 1.0 7.4.6.2 (p. 48) lets
+the names come in any order, and 8.3.3.3.4 still pairs the ends by position, which would join each
+name to the wrong end. Decision (2026-12-28): a name out of its place is the error
+`connect_end_name_out_of_order` there too, so that no value is read at the wrong end. Fixtures:
+[connector_ends_inherited](../tests/snapshots/resolution/connector_ends_inherited.md),
+[connect_with_some_ends_named](../tests/snapshots/resolution/connect_with_some_ends_named.md) and
+[diagram_interconnection_connector_inherited_ends](../tests/snapshots/generation/diagram_interconnection_connector_inherited_ends.md).
+
 ### Where a satisfy without `by` is shown
 
 `part casing { satisfy light; }` has as its satisfying feature the "containing definition or usage"

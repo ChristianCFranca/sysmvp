@@ -12,7 +12,7 @@ pub use sequence::{
     DiagramSequenceSuccession,
 };
 
-use ends::{EndReading, ExposureContexts, ViewEnds};
+use ends::{DrawnEnds, EndReading, ExposureContexts, ViewEnds};
 use sysml_contract::{CASE_ACTOR_EDGE, CASE_SUBJECT_EDGE, FRAME_EDGE, INCLUDE_USE_CASE_EDGE};
 
 use crate::{
@@ -1634,19 +1634,45 @@ impl PublishedResolution {
             };
             let connectors = self.model.all_connectors();
             let flows = self.model.all_flows();
+            // In the context of a usage, a connector that redefines another replaces it (7.6.1):
+            // the one it replaces has no line of its own between the same two occurrences.
+            let mut replacing = BTreeMap::<SymbolId, Vec<&DiagramOccurrenceIdentity>>::new();
+            for (occurrence, (identity, _)) in &occurrences {
+                if all.get(identity).is_some_and(|entry| {
+                    matches!(
+                        entry.kind,
+                        ElementKind::ConnectionUsage | ElementKind::InterfaceUsage
+                    )
+                }) {
+                    for redefined in ends.redefined(*identity).iter() {
+                        replacing.entry(*redefined).or_default().push(occurrence);
+                    }
+                }
+            }
+            let replaced = |origin: &DiagramOccurrenceIdentity, named: &[Vec<SymbolId>]| {
+                let joined = |source: &DiagramOccurrenceIdentity| {
+                    named
+                        .iter()
+                        .map(|named| represented.occurrence(source, named, EndReading::Feature))
+                        .collect::<Vec<_>>()
+                };
+                replacing.get(&origin.semantic_id()).is_some_and(|others| {
+                    others.iter().any(|other| joined(other) == joined(origin))
+                })
+            };
             let incident = connectors
                 .iter()
                 .filter(|connector| not_drawn(connector.identity) && connector.ends.len() >= 2)
                 .filter_map(|connector| {
                     let origin = root(connector.identity)?;
-                    connector
+                    let named = connector
                         .ends
                         .iter()
-                        .all(|end| {
-                            ends.path(&end.endpoint)
-                                .is_some_and(|named| shows_end(&origin, &named))
-                        })
-                        .then_some(origin)
+                        .map(|end| ends.path(&end.endpoint))
+                        .collect::<Option<Vec<_>>>()?;
+                    (named.iter().all(|named| shows_end(&origin, named))
+                        && !replaced(&origin, &named))
+                    .then_some(origin)
                 })
                 .chain(
                     flows
@@ -2483,14 +2509,31 @@ impl PublishedResolution {
                             _ => {}
                         }
                     }
-                    // Named ends (`connect e ::> a.b to f ::> c.d`, `connect e references a.b to
-                    // ...`) publish no `connectorEnd` on the connector: each end is its own end
-                    // feature whose ReferenceSubsetting names the related feature (KerML
-                    // `Connector::relatedFeature`). Compose the edge from those end features, in
-                    // the connector's published end order.
-                    [] if dotted_ends => {
-                        if let Some(edge) =
-                            self.named_end_edge(origin as u32, element, &elements, &outgoing_of)
+                    // A named end (`connect e ::> a.b to c.d`, `connect e references a.b to ...`)
+                    // publishes no `connectorEnd` on the connector: it is its own end feature,
+                    // whose ReferenceSubsetting names the related feature (KerML
+                    // `Connector::relatedFeature`). Compose the edge from the connector's
+                    // published ends, in their order, whether both ends are named or only one.
+                    [] | [_] if dotted_ends => {
+                        let bare = ends.first().copied();
+                        if let Some(edge) = self.named_end_edge(
+                            origin as u32,
+                            element,
+                            bare,
+                            &elements,
+                            &outgoing_of,
+                        ) {
+                            edges.push(edge);
+                        } else if let Some(bare) = bare {
+                            reasons.insert(if resolved_target(&bare.target).is_none() {
+                                connector_end_incomplete_reason(&bare.target)
+                            } else {
+                                DiagramIncompleteReason::RelationshipUnresolved {
+                                    relationship: DiagramRelationshipKind::ConnectorEnd,
+                                }
+                            });
+                        } else if let Some(edge) =
+                            self.inherited_end_edge(origin as u32, element, &drawn)
                         {
                             edges.push(edge);
                         }
@@ -3758,13 +3801,15 @@ impl PublishedResolution {
         ends
     }
 
-    /// The edge of a connector whose two ends are named end features (`e ::> a.b`): from the
-    /// ReferenceSubsetting target of its first end feature to that of its second. `None` when the
+    /// The edge of a connector with a named end feature (`e ::> a.b`): from what its first end
+    /// relates to what its second does. A named end relates its ReferenceSubsetting target, and
+    /// `bare` is the relationship of the one end without a name, if there is one. `None` when the
     /// connector is not binary or an end feature, or its target, is not in the projection.
     fn named_end_edge(
         &self,
         origin: u32,
         element: &DiagramElement,
+        bare: Option<&DiagramRelationship>,
         elements: &[DiagramElement],
         outgoing_of: &HashMap<&DiagramOccurrenceIdentity, Vec<&DiagramRelationship>>,
     ) -> Option<DiagramEdge> {
@@ -3773,8 +3818,10 @@ impl PublishedResolution {
             return None;
         };
         let parent = &element.occurrence_id.semantic_path;
-        let subsetting = |end: &crate::PublishedConnectorEnd| {
-            let declaration = end.declaration?;
+        let relation = |end: &crate::PublishedConnectorEnd| {
+            let Some(declaration) = end.declaration else {
+                return bare;
+            };
             let child = elements.iter().find(|candidate| {
                 candidate.semantic_id == declaration
                     && candidate.occurrence_id.semantic_path.len() == parent.len() + 1
@@ -3788,8 +3835,8 @@ impl PublishedResolution {
                     relationship.kind == DiagramRelationshipKind::ReferenceSubsetting
                 })
         };
-        let source = subsetting(first)?;
-        let target = subsetting(second)?;
+        let source = relation(first)?;
+        let target = relation(second)?;
         let ends = [source, target];
         Some(edge_from_relationships(
             origin,
@@ -3798,6 +3845,35 @@ impl PublishedResolution {
             DiagramEdgeKind::Connector,
             &ends,
         ))
+    }
+
+    /// The edge of a connector that connects nothing itself (`interface :>> joint;`): between the
+    /// ends it inherits, read where it is drawn. `None` when it inherits none, or an end is not in
+    /// the projection.
+    fn inherited_end_edge(
+        &self,
+        origin: u32,
+        element: &DiagramElement,
+        drawn: &DrawnEnds<'_, '_>,
+    ) -> Option<DiagramEdge> {
+        let connector = self
+            .model
+            .connector_with_inherited_ends(element.semantic_id)?;
+        let [source, target] = connector.ends.as_ref() else {
+            return None;
+        };
+        let source = drawn.connected(&element.occurrence_id, &source.endpoint)?;
+        let target = drawn.connected(&element.occurrence_id, &target.endpoint)?;
+        Some(DiagramEdge {
+            origin,
+            source_semantic_id: source.semantic_id(),
+            source,
+            target_semantic_id: target.semantic_id(),
+            target,
+            kind: DiagramEdgeKind::Connector,
+            provenance: RelationshipProvenance::Implied,
+            source_location: Some(element.source),
+        })
     }
 
     /// The type a flow without an authored payload type carries: the one authored type of the item
@@ -3848,9 +3924,8 @@ impl PublishedResolution {
     /// own ends is drawn on the connection line, between the features the connector connects.
     /// The flow is projected as an edge between the connector's end features (inherited from the
     /// definition for `interface i : I connect a to b`, or the usage's own for `connect e ::> a`);
-    /// retarget it to the connector edge's ends so it rides that line. The connector's end order
-    /// maps each end feature: the usage's named end, or the definition's end at the same position
-    /// for a bare positional end.
+    /// retarget it to the connector edge's ends so it rides that line. An end feature redefines the
+    /// one at its position (KerML 8.3.3.3.4), so its position tells which end of the line it is.
     fn ride_connector_owned_flows(&self, edges: &mut [DiagramEdge], elements: &[DiagramElement]) {
         let connectors = edges
             .iter()
@@ -3859,38 +3934,18 @@ impl PublishedResolution {
             .collect::<Vec<_>>();
         for (origin, connected_source, connected_target) in connectors {
             let element = &elements[origin as usize];
-            let Some(Some(connector)) = usable_value(self.model.connector(element.semantic_id))
-            else {
-                continue;
-            };
-            if connector.ends.len() != 2 {
-                continue;
-            }
-            let definition_ends = match connector.declared_type {
-                RelationshipTarget::Resolved(definition) => {
-                    usable_value(self.model.connector(definition))
-                        .flatten()
-                        .map(|definition| definition.ends)
-                }
-                _ => None,
-            };
             let parent = &element.occurrence_id.semantic_path;
             let is_child = |candidate: &DiagramElement| {
                 candidate.occurrence_id.semantic_path.len() == parent.len() + 1
                     && candidate.occurrence_id.semantic_path.starts_with(parent)
             };
             let end_feature = |position: usize| {
-                let declarations = [
-                    connector.ends[position].declaration,
-                    definition_ends
-                        .as_ref()
-                        .and_then(|ends| ends.get(position))
-                        .and_then(|end| end.declaration),
-                ];
                 elements
                     .iter()
                     .find(|candidate| {
-                        is_child(candidate) && declarations.contains(&Some(candidate.semantic_id))
+                        is_child(candidate)
+                            && self.model.connector_end_position(candidate.semantic_id)
+                                == Some(position)
                     })
                     .map(|candidate| candidate.occurrence_id.clone())
             };

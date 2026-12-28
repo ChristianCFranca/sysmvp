@@ -68,9 +68,10 @@ pub(crate) struct SemanticModelStorage {
     /// consumer reads it through [`Self::owned_end_features`]. Declared ends of every form are
     /// recorded for every owner. Bare ends are recorded for every connector whose ends lower
     /// through the KerML connector-end shape (KerML `connector` / `binding` / `succession` and
-    /// `flow ... from ... to`). The SysML `connect` / `bind` / `first ... then` / transition /
-    /// `allocate` forms keep their bare ends as references only, so a consumer must scope itself
-    /// to the metaclasses whose collection is complete.
+    /// `flow ... from ... to`), and for a SysML `connect` or `allocate` that names another of its
+    /// ends, whose position they settle. A `connect` or `allocate` that names none, and the
+    /// `bind` / `first ... then` / transition forms, keep their bare ends as references only, so a
+    /// consumer must scope itself to the metaclasses whose collection is complete.
     pub(crate) owned_end_features: Box<[OwnedEndRecord]>,
 }
 

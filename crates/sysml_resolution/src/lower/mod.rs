@@ -2338,9 +2338,17 @@ impl SemanticModelBuilder {
             });
             documents.push(document);
         }
+        let declarations = self.declarations.into_boxed_slice();
+        let owned_end_features = {
+            let mut ends = self.owned_end_features;
+            // Lowering walks each owner's body once in source order, so a stable sort by
+            // owner keeps the authored order of every owner's ends.
+            ends.sort_by_key(|record| record.owner);
+            settled_owned_ends(&declarations, &ends)
+        };
         let storage = SemanticModelStorage {
             documents: canonical.into_boxed_slice(),
-            declarations: self.declarations.into_boxed_slice(),
+            declarations,
             declaration_facts: self.declaration_facts.into_boxed_slice(),
             memberships: self.memberships.into_boxed_slice(),
             references: self.references.into_boxed_slice(),
@@ -2369,13 +2377,7 @@ impl SemanticModelBuilder {
                 sites.dedup();
                 sites.into_boxed_slice()
             },
-            owned_end_features: {
-                let mut ends = self.owned_end_features;
-                // Lowering walks each owner's body once in source order, so a stable sort by
-                // owner keeps the authored order of every owner's ends.
-                ends.sort_by_key(|record| record.owner);
-                ends.into_boxed_slice()
-            },
+            owned_end_features,
         };
         (storage, ParsedSources::new(documents))
     }
@@ -4104,6 +4106,39 @@ impl SemanticModelBuilder {
             ParserVisibility::Protected => Visibility::Protected,
         }
     }
+}
+
+/// The owned end collection of every Type, from its ends sorted by owner.
+///
+/// A SysML `connect` or `allocate` that names none of its ends keeps them as references of its own
+/// only: no end Feature is declared, so nothing pairs with one. Beside a named end, the bare ones
+/// stay in the collection, because they are what puts the named one in second place in
+/// `connect a to e ::> b`.
+fn settled_owned_ends(
+    declarations: &[Declaration],
+    ends: &[OwnedEndRecord],
+) -> Box<[OwnedEndRecord]> {
+    ends.chunk_by(|first, second| first.owner == second.owner)
+        .filter(|ends| {
+            let keeps_bare_ends = ends.first().is_some_and(|end| {
+                declarations.get(end.owner.index()).is_some_and(|owner| {
+                    !matches!(
+                        owner.kind,
+                        DeclarationKind::ConnectionUsage
+                            | DeclarationKind::InterfaceUsage
+                            | DeclarationKind::BareConnect
+                            | DeclarationKind::Allocate
+                    )
+                })
+            });
+            keeps_bare_ends
+                || ends
+                    .iter()
+                    .any(|record| !matches!(record.end, OwnedEndFeature::Bare(_)))
+        })
+        .flatten()
+        .copied()
+        .collect()
 }
 
 /// `text` on one line, as a label shows it: notes (`// ...`, `//* ... */`) are left out and white
