@@ -1,6 +1,6 @@
 # Model export reference
 
-Notes for tools that read the JSON written by `spec42 model-export` and `spec42 diagram`. For how to
+Notes for tools that read the JSON written by `sysmvp model-export` and `sysmvp diagram`. For how to
 run the commands, see [AI assistants](../user/AI-ASSISTANTS.md).
 
 ## Export contents and schema
@@ -65,9 +65,9 @@ unsupported. Generator ABI v7 does not expose these additional static/contextual
 | `constraints` | Each assumed or required constraint, nested requirements included, with its `kind`, authored `expression`, `outcome`, whether it `fails_requirement`, and the `operands` it read with their values. |
 | `obstacles` | What keeps the verdict undetermined, in words. |
 
-## `spec42 diagram`
+## `sysmvp diagram`
 
-`spec42 diagram` emits `warning[empty_diagram]` on stderr when a selected view has no
+`sysmvp diagram` emits `warning[empty_diagram]` on stderr when a selected view has no
 exposed roots. Check its expose and filter declarations: `filter @SysML::PartUsage;`, for
 example, excludes an exposed part definition. A fully resolved empty selection still reports
 completeness `complete`; the warning does not alter the JSON written to stdout.

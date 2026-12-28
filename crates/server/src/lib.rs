@@ -36,7 +36,7 @@ use workspace::{
     validate_and_publish_paths, HostValidationReport, HostValidationSummary, ValidationRequest,
 };
 
-/// Run validation for the given CLI environment and [`CheckArgs`] (same logic as `spec42 check`).
+/// Run validation for the given CLI environment and [`CheckArgs`] (same logic as `sysmvp check`).
 ///
 /// The report — including its advice — is `workspace::validate_paths`'s answer. This crate adds
 /// nothing to it: a workspace that needs library roots says so through the diagnostics the
@@ -66,7 +66,7 @@ pub fn perform_check_with_publication(
     )
 }
 
-/// Environment report (same as `spec42 doctor`).
+/// Environment report (same as `sysmvp doctor`).
 pub fn perform_doctor(cli: &Cli) -> Result<DoctorReport, String> {
     let environment = resolve_environment(cli)?;
     build_doctor_report("doctor", &environment)
@@ -132,7 +132,7 @@ fn run_bundle(args: &BundleArgs) -> Result<ExitCode, String> {
     let project_bytes = std::fs::read(&project_path).map_err(|error| {
         if error.kind() == std::io::ErrorKind::NotFound {
             format!(
-                "bundle requires {} as the project metadata authority: {error}. Run `spec42 init {}` to create it",
+                "bundle requires {} as the project metadata authority: {error}. Run `sysmvp init {}` to create it",
                 project_path.display(),
                 args.directory.display()
             )
@@ -242,7 +242,7 @@ async fn run_lsp(cli: &Cli) -> Result<ExitCode, String> {
                 environment.kpar_libraries.clone(),
             )),
     );
-    lsp_server::run_lsp(config, "spec42").await;
+    lsp_server::run_lsp(config, "sysmvp").await;
     Ok(ExitCode::SUCCESS)
 }
 
@@ -476,7 +476,7 @@ fn run_libraries(cli: &Cli, command: &LibrariesCommand) -> Result<ExitCode, Stri
                 if kpar_libraries::remove_kpar_library(&library.paths)? {
                     cleared += 1;
                     println!(
-                        "Cleared materialized {} data from the spec42 data directory.",
+                        "Cleared materialized {} data from the SysMVP data directory.",
                         library.display_name
                     );
                 }
@@ -535,7 +535,7 @@ fn run_stdlib(cli: &Cli, command: &StdlibCommand) -> Result<ExitCode, String> {
             let removed = remove_standard_library(&environment.standard_library_paths)?;
             if removed {
                 println!(
-                    "Cleared materialized standard library data from the spec42 data directory."
+                    "Cleared materialized standard library data from the SysMVP data directory."
                 );
             } else {
                 println!("No materialized standard library data was found.");
@@ -546,7 +546,7 @@ fn run_stdlib(cli: &Cli, command: &StdlibCommand) -> Result<ExitCode, String> {
 }
 
 fn print_doctor_report(report: &environment::DoctorReport) {
-    println!("spec42 {}", report.version);
+    println!("sysmvp {}", report.version);
     println!("mode: {}", report.mode);
     println!(
         "config file: {}",

@@ -307,7 +307,7 @@ pub fn resolve_project_dependency_admission(
         let states = serde_json::to_string(&failures)
             .map_err(|error| format!("Could not serialize project dependency states: {error}"))?;
         return Err(format!(
-            "Project dependencies from {} were not satisfied: {states}. Spec42 does not fetch dependency resources implicitly.",
+            "Project dependencies from {} were not satisfied: {states}. SysMVP does not fetch dependency resources implicitly.",
             manifest_path.display()
         ));
     }

@@ -669,7 +669,7 @@ probe model.sysml 11 16 hover
   )
   (probe (document "memory://snapshot/model.sysml") (position 5 17) (status available)
     (hover
-      (resolution (state "unresolved") (subject "type reference") (token "Missing") (explanation "Spec42 could not resolve this name in the current scope and admitted imports."))
+      (resolution (state "unresolved") (subject "type reference") (token "Missing") (explanation "SysMVP could not resolve this name in the current scope and admitted imports."))
     )
   )
   (probe (document "memory://snapshot/model.sysml") (position 6 21) (status available)
@@ -739,7 +739,7 @@ Defined in memory://snapshot/domain.sysml:2
 ~~~markdown
 **Unresolved type reference** `Missing`
 
-Spec42 could not resolve this name in the current scope and admitted imports.
+SysMVP could not resolve this name in the current scope and admitted imports.
 ~~~
 ## model.sysml:6:21
 ~~~markdown

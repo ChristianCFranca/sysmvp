@@ -58,7 +58,7 @@ A view is drawn as the standard view definition that types it, directly or throu
 specialization. A view typed only by a view definition of your own that specializes none of
 them, such as `view def TreeView;`, has no view kind to draw it. Type it by a standard view
 definition, or make your definition specialize one (`view def PartsTreeView :> GeneralView;`).
-`spec42 diagram` lists such views as `not-drawable` with the reason.
+`sysmvp diagram` lists such views as `not-drawable` with the reason.
 
 ## Staying in sync
 
@@ -347,7 +347,7 @@ compartment of the requirement.
 
 ## Requirement traceability matrices
 
-The matrix renderings ship with Spec42 in the `Spec42ViewRenderings` library, so no library
+The matrix renderings ship with SysMVP in the `Spec42ViewRenderings` library, so no library
 path or import is needed. In a Grid view, expose the requirements and the related elements,
 then select a rendering from `Spec42ViewRenderings`, or let **Create View** on a package of
 requirements write the satisfaction matrix for you.

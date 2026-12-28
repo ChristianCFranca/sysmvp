@@ -23,7 +23,10 @@ permissions:
   contents: read
 
 env:
+  # The Cargo target keeps upstream's name; what ships is COMMAND_NAME. The archives also carry the
+  # old name as an alias.
   BINARY_NAME: spec42
+  COMMAND_NAME: sysmvp
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
 jobs:
@@ -294,22 +297,26 @@ jobs:
         if: matrix.binary_ext == ''
         run: |
           VERSION="${{ steps.version.outputs.version }}"
-          BIN="${{ env.BINARY_NAME }}${{ matrix.binary_ext }}"
-          ARCHIVE="${{ env.BINARY_NAME }}-${VERSION}-${{ matrix.package_dir }}.${{ matrix.archive_ext }}"
+          ARCHIVE="$COMMAND_NAME-cli-${VERSION}-${{ matrix.package_dir }}.${{ matrix.archive_ext }}"
           mkdir -p staging
-          cp "target/${{ matrix.target }}/release/${{ env.BINARY_NAME }}" "staging/$BIN"
-          tar czf "$ARCHIVE" -C staging "$BIN"
+          cp "target/${{ matrix.target }}/release/$BINARY_NAME" "staging/$COMMAND_NAME"
+          ln -s "$COMMAND_NAME" "staging/$BINARY_NAME"
+          test -x "staging/$BINARY_NAME"
+          tar czf "$ARCHIVE" -C staging "$COMMAND_NAME" "$BINARY_NAME"
           echo "ARCHIVE_NAME=$ARCHIVE" >> $GITHUB_ENV
 
       - name: Prepare archive (Windows)
         if: matrix.binary_ext == '.exe'
         run: |
           $version = "${{ steps.version.outputs.version }}"
-          $archive = "${{ env.BINARY_NAME }}-$version-${{ matrix.package_dir }}.zip"
+          $archive = "$env:COMMAND_NAME-cli-$version-${{ matrix.package_dir }}.zip"
           $releaseDir = "target/${{ matrix.target }}/release"
           New-Item -ItemType Directory -Force -Path staging | Out-Null
-          Copy-Item "$releaseDir/${{ env.BINARY_NAME }}.exe" "staging/${{ env.BINARY_NAME }}.exe"
-          Compress-Archive -Path "staging/${{ env.BINARY_NAME }}.exe" -DestinationPath $archive
+          Copy-Item "$releaseDir/$env:BINARY_NAME.exe" "staging/$env:COMMAND_NAME.exe"
+          Set-Content -Encoding ascii "staging/$env:BINARY_NAME.cmd" "@`"%~dp0$env:COMMAND_NAME.exe`" %*"
+          & "staging/$env:BINARY_NAME.cmd" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Compress-Archive -Path "staging/*" -DestinationPath $archive
           echo "ARCHIVE_NAME=$archive" >> $env:GITHUB_ENV
         shell: pwsh
 
@@ -317,7 +324,7 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: server-${{ matrix.package_dir }}
-          path: ${{ env.BINARY_NAME }}-${{ steps.version.outputs.version }}-${{ matrix.package_dir }}.${{ matrix.archive_ext }}
+          path: ${{ env.COMMAND_NAME }}-cli-${{ steps.version.outputs.version }}-${{ matrix.package_dir }}.${{ matrix.archive_ext }}
 
   package-extension-with-server:
     name: Package extension with server (all platforms)
@@ -347,13 +354,13 @@ jobs:
       - name: Unpack server binaries
         run: |
           VERSION="${{ steps.version.outputs.version }}"
-          BIN="${{ env.BINARY_NAME }}"
+          BIN="$COMMAND_NAME"
           for target in linux-x64 darwin-arm64 darwin-x64; do
             mkdir -p "bins/$target"
-            tar -xzf "artifacts/server/server-$target/${BIN}-${VERSION}-$target.tar.gz" -C "bins/$target" "$BIN"
+            tar -xzf "artifacts/server/server-$target/${BIN}-cli-${VERSION}-$target.tar.gz" -C "bins/$target" "$BIN"
           done
           mkdir -p bins/win32-x64
-          unzip -o -j "artifacts/server/server-win32-x64/${BIN}-${VERSION}-win32-x64.zip" "${BIN}.exe" -d bins/win32-x64
+          unzip -o -j "artifacts/server/server-win32-x64/${BIN}-cli-${VERSION}-win32-x64.zip" "${BIN}.exe" -d bins/win32-x64
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -485,7 +492,7 @@ jobs:
           ## Included Artifacts
 
           - One VSIX per platform, each with its language server inside.
-          - The command line on its own (\`spec42\`, archives per platform) for CI and scripts.
+          - The command line on its own (\`sysmvp-cli-${VERSION}-<platform>\`, command \`sysmvp\`) for CI and scripts.
           - \`SHA256SUMS.txt\` contains checksums for all attached artifacts.
 
           ## Documentation

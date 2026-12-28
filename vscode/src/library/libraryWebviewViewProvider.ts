@@ -301,7 +301,7 @@ export class LibraryWebviewViewProvider implements vscode.WebviewViewProvider {
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="${csp}" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spec42 Libraries</title>
+  <title>SysMVP Libraries</title>
   <style>
     :root {
       color-scheme: light dark;

@@ -418,7 +418,7 @@ fn unit_markdown(
                     .map(|candidate| format!("- {}", linked_code(candidate, links, used))),
             );
         }
-        HoverUnitOutcome::UnsupportedExpression => lines.push("This is a unit expression rather than a single unit symbol, which Spec42 does not decompose.".into()),
+        HoverUnitOutcome::UnsupportedExpression => lines.push("This is a unit expression rather than a single unit symbol, which SysMVP does not decompose.".into()),
         HoverUnitOutcome::CatalogUnavailable => lines.push("No measurement catalog is admitted to this workspace, so unit symbols cannot be resolved.".into()),
     }
     lines.join("\n")

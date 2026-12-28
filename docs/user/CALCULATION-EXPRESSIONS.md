@@ -1,10 +1,10 @@
 # Calculation expressions
 
-Spec42 distinguishes parsing, semantic resolution and evaluation. A parsed expression can
+SysMVP distinguishes parsing, semantic resolution and evaluation. A parsed expression can
 resolve its references without being executable by the model-level evaluator. A clean
 validation result therefore does not guarantee a computed value.
 
-In VS Code, Spec42 shows computed feature values next to their expressions. It also shows types
+In VS Code, SysMVP shows computed feature values next to their expressions. It also shows types
 inherited through redefinition or subsetting. Both are on by default. Use
 `spec42.inlayHints.evaluatedValues` and `spec42.inlayHints.implicitTypes` to control them
 independently.
@@ -18,7 +18,7 @@ The editor shows `⇒ 4500` and `⇒ 12000` respectively.
 
 Define a roll-up such as `attribute totalMass : MassValue = chassis.mass + supply.mass;`
 on the architecture. A usage of a specialized architecture can supply different part
-designs through redefinition. Spec42 evaluates the inherited roll-up using the effective
+designs through redefinition. SysMVP evaluates the inherited roll-up using the effective
 attribute values of that usage, so candidates can produce different totals from the
 same expression.
 
@@ -31,7 +31,7 @@ The same holds when you read the roll-up through a part: `candidateA.totalMass` 
 
 ## Quantities and units
 
-The unit in square brackets is a reference. Spec42 resolves it through imports and scopes like
+The unit in square brackets is a reference. SysMVP resolves it through imports and scopes like
 any other name, and calculates with the unit it resolves to, not with its text:
 
 - Different names for the same unit, such as `[SI::kg]` and `[SI::kilogram]`, are the same unit
@@ -117,7 +117,7 @@ package Calculations {
 }
 ```
 
-Spec42 resolves the callback parameter type and the references inside the body. Callback names
+SysMVP resolves the callback parameter type and the references inside the body. Callback names
 shadow enclosing names and do not become members of the enclosing calculation. The same scope
 rules apply to `->collect`, `->forAll` and the braced dot shorthand forms.
 
@@ -137,7 +137,7 @@ These forms are rejected when a calculation is analysed:
 
 Some supported forms have restricted operands or only partial semantic representation. Indexed
 member access (such as `edges#(i).vertices`) resolves members through the index result, including
-nested indices, casts and conditional index operands, but Spec42 does not evaluate an indexed
+nested indices, casts and conditional index operands, but SysMVP does not evaluate an indexed
 occurrence. The type in an extent expression (`all Type`) resolves too, but its instances are not listed. Do not infer that an invocation, constructor or higher-order call executes from the
 fact that its references resolve. The [conformance matrix](../reference/CONFORMANCE-MATRIX.md)
 marks expressions and units as partial.

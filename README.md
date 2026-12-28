@@ -262,15 +262,15 @@ How well that works is measured, not claimed: see [the numbers](#the-numbers) at
 
 ## Command line
 
-The same engine runs outside the editor, for CI or scripts. The binary keeps upstream's name,
-`spec42`:
+The same engine runs outside the editor, for CI or scripts, as the command `sysmvp`:
 
 ```sh
-spec42 check path/to/model        # diagnostics for a folder, exit code 1 on errors
-spec42 diagram path/to/model --view Package::structureView -o structure.svg
+sysmvp check path/to/model        # diagnostics for a folder, exit code 1 on errors
+sysmvp diagram path/to/model --view Package::structureView -o structure.svg
 ```
 
-Each release also ships the binary on its own for every platform.
+Each release ships it on its own for every platform (`sysmvp-cli-<version>-<platform>`). Up to 0.11.2
+the command was called `spec42`, and that name still works as an alias.
 
 ## The numbers
 

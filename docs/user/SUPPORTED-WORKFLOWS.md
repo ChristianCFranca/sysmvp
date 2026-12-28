@@ -1,6 +1,6 @@
 # Features and support
 
-What Spec42 supports well, what works with caveats, and what it does not support yet.
+What SysMVP supports well, what works with caveats, and what it does not support yet.
 
 ## Supported
 
@@ -41,15 +41,15 @@ These workflows are useful today but have known limits:
   coverage and the files available.
 - **Geometry views.** Only 2D shapes with authored coordinates are drawn; other exposed elements
   are reported as incomplete.
-- **Diagram rendering outside VS Code.** SVG produced by `spec42 diagram` does not yet match the
+- **Diagram rendering outside VS Code.** SVG produced by `sysmvp diagram` does not yet match the
   VS Code viewer's rendering in every detail.
 
 ## Not supported yet
 
-- Full OMG SysML v2 specification coverage; Spec42 supports a well-tested subset
+- Full OMG SysML v2 specification coverage; SysMVP supports a well-tested subset
 - Deep semantic validation beyond the published typed rules
 - Editable table and matrix views
 - Python automation APIs and ReqIF, DOORS or Polarion bridges
 - Production-grade performance for very large repositories without tuning
 
-Spec42 does not replace Sysand: Sysand is treated as optional package infrastructure.
+SysMVP does not replace Sysand: Sysand is treated as optional package infrastructure.

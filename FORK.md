@@ -99,7 +99,8 @@ resolve sempre com `git rm <caminho>`; se o upstream mexer em algo que os usa (p
 | `vscode/src/diagram/` (menos `createView.ts`, que foi para `src/forkView/`), a view `spec42DiagramView`, os comandos `spec42.diagram.*` (menos `open` e `showView`, que abrem o painel do SysMVP), a opção `spec42.views.showOriginal`, `scripts/build-diagram-webview.js` e os testes `diagramViewerCore`/`diagramViewProvider`/`viewRefresh` | o painel de vistas do upstream; o do SysMVP cobre Create View e exporta SVG, PNG e CSV (0.9.1). `vscode/diagram-renderer/` fica: os testes de paridade do `diagram_draw` (o SVG do `spec42 diagram`) leem os gabaritos dele |
 
 Também são do fork, e o sync deve manter: o nome SysMVP em tudo o que o usuário vê
-(`displayName`, títulos, categoria `SysMVP` dos comandos, walkthrough; os ids `spec42.*` ficam),
+(`displayName`, títulos, categoria `SysMVP` dos comandos, walkthrough, mensagens, `docs/user/`; os ids
+`spec42.*` ficam), o comando `sysmvp` (seção "Nome do comando" abaixo),
 `brand/`, `README.md`, `vscode/README.md`, as imagens em `vscode/media/marketplace/` e
 `vscode/media/walkthrough/`, o `CHANGELOG.md` (só o SysMVP; o histórico do upstream até 0.65.1 está em
 `docs/history/SPEC42-CHANGELOG.md`), a identidade `ChristianCFranca.sysmvp` no `vscode/package.json`
@@ -109,6 +110,17 @@ OMG ficam numa lista só, `conformance/baseline/omg-corpus.json`, verificada em 
 sync, revise as mudanças e regrave com `python3 conformance/conformance.py baseline`
 (`docs/testing/OMG-CORPUS.md`). A lista do upstream, `config/omg-corpus-baseline.json`, e o
 `scripts/omg-corpus-baseline.mjs` saíram do fork: não os traga de volta.
+
+## Nome do comando
+
+O usuário recebe o comando `sysmvp`: é o binário dentro de cada VSIX e dos arquivos
+`sysmvp-cli-<versão>-<alvo>` da release, e o nome na ajuda (`crates/server/src/cli.rs`). O alvo do
+Cargo continua `spec42`, para não conflitar com o upstream no CI, nos testes e nos scripts: num build
+local o arquivo é `target/*/spec42`, e quem o renomeia é o `release.yml`. Os arquivos da release levam
+também `spec42` como apelido (link no Linux e no macOS, `spec42.cmd` no Windows).
+
+No sync, comando citado num texto novo do upstream que o usuário lê vira `sysmvp`; em comentário de
+código, deixe como veio.
 
 ## Parser vendorizado
 

@@ -104,7 +104,7 @@ async function showServerIssue(
 function getBundledServerCommand(extensionPath: string): string {
   const platform = process.platform;
   const arch = process.arch;
-  const binaryName = platform === "win32" ? "spec42.exe" : "spec42";
+  const binaryName = platform === "win32" ? "sysmvp.exe" : "sysmvp";
   const bundledPath = path.join(
     extensionPath,
     "server",
@@ -114,7 +114,7 @@ function getBundledServerCommand(extensionPath: string): string {
   if (fs.existsSync(bundledPath)) {
     return bundledPath;
   }
-  return "spec42";
+  return "sysmvp";
 }
 
 function getDevelopmentServerSource(

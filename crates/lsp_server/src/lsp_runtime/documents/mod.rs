@@ -318,7 +318,7 @@ async fn report_publication_failure(client: &Client, handle: &WorkspaceHandle) {
 fn publication_failure_message(
     failure: &sysml_query::publication::PublicationBuildFailure,
 ) -> String {
-    format!("Spec42 could not analyze the current project; the previous analysis remains visible. {failure}")
+    format!("SysMVP could not analyze the current project; the previous analysis remains visible. {failure}")
 }
 
 mod startup;
@@ -339,7 +339,7 @@ mod tests {
             "worker panicked",
         );
         assert_eq!(publication_failure_message(&failure),
-            "Spec42 could not analyze the current project; the previous analysis remains visible. ConstructionWorker: worker panicked");
+            "SysMVP could not analyze the current project; the previous analysis remains visible. ConstructionWorker: worker panicked");
     }
 
     #[test]

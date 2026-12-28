@@ -207,13 +207,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         code: "unresolved_reference",
         severity: "error",
         meaning: "This reference does not resolve.",
-        typical_fix: "Follow the diagnostic message; use spec42 check for the exact range and related locations.",
+        typical_fix: "Follow the diagnostic message; use sysmvp check for the exact range and related locations.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
         code: "unresolved_member_of_untyped_feature",
         severity: "warning",
-        meaning: "A feature chain names a member of a feature that declares no type and is typed only by its value expression, which Spec42 could not type; the member may exist, so this stays a warning instead of an unresolved_reference error.",
+        meaning: "A feature chain names a member of a feature that declares no type and is typed only by its value expression, which SysMVP could not type; the member may exist, so this stays a warning instead of an unresolved_reference error.",
         typical_fix: "Declare the feature's type (`attribute f : Frame = ...;`) so the chain resolves against it, or correct the member name.",
         editor_quick_fixes: None,
     },
@@ -235,7 +235,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         code: "non_converged_resolution",
         severity: "warning",
         meaning: "Resolution did not converge, so this reference has no settled outcome.",
-        typical_fix: "Follow the diagnostic message; use spec42 check for the exact range and related locations.",
+        typical_fix: "Follow the diagnostic message; use sysmvp check for the exact range and related locations.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
@@ -249,7 +249,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         code: "ambiguous_reference",
         severity: "error",
         meaning: "This reference names several elements, so it identifies none of them.",
-        typical_fix: "Follow the diagnostic message; use spec42 check for the exact range and related locations.",
+        typical_fix: "Follow the diagnostic message; use sysmvp check for the exact range and related locations.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
@@ -1579,7 +1579,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         code: "analysis_evaluation_unresolved",
         severity: "warning",
         meaning: "An analysis expression could not be evaluated.",
-        typical_fix: "Check referenced values, operators, and expression syntax supported by Spec42.",
+        typical_fix: "Check referenced values, operators, and expression syntax supported by SysMVP.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {

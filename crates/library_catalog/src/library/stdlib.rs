@@ -106,7 +106,7 @@ pub struct StandardLibraryPaths {
 
 pub fn project_dirs() -> Result<ProjectDirs, String> {
     ProjectDirs::from("io", "Elan8", "spec42")
-        .ok_or_else(|| "Could not determine a user config directory for spec42.".to_string())
+        .ok_or_else(|| "Could not determine a user config directory for SysMVP.".to_string())
 }
 
 pub fn standard_library_paths_from_data_dir(data_dir: PathBuf) -> StandardLibraryPaths {
@@ -277,7 +277,7 @@ pub fn install_embedded_standard_library(
     #[allow(clippy::const_is_empty)]
     if EMBEDDED_STDLIB_ARCHIVE.is_empty() {
         return Err(
-            "This spec42 binary was built without an embedded SysML standard library.".to_string(),
+            "This SysMVP binary was built without an embedded SysML standard library.".to_string(),
         );
     }
     let mut cfg = config.clone();

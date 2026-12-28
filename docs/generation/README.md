@@ -4,7 +4,7 @@ Spec42 can run a language-neutral core WebAssembly module against the same immut
 snapshot used by its normal workspace engine:
 
 ```sh
-spec42 generate generator.wasm model.sysml
+sysmvp generate generator.wasm model.sysml
 ```
 
 Generated paths are written beneath `./generated` by default. Use `--output <DIR>` to select a

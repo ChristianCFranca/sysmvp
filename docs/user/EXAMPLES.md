@@ -11,7 +11,7 @@ A kitchen timer modeled as a SysML v2 state machine. This is the recommended fir
 
 ## drone — Architecture + views
 
-A surveillance quadrotor drone, the broadest example and a walkthrough of modelling in Spec42:
+A surveillance quadrotor drone, the broadest example and a walkthrough of modelling in SysMVP:
 subsystems and their port connections, a take-off mass rolled up from each subsystem, the
 flight-mode state machine, the missions as use cases, and the requirements with what satisfies
 them.
