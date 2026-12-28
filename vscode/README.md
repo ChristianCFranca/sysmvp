@@ -243,10 +243,10 @@ full table in the
 
 | Setting | What it does |
 | --- | --- |
-| `spec42.views.theme` | `auto` (follow the editor), `light` or `dark`. |
-| `spec42.sidebar.showOriginal` | Show the original Help and Library panels in the side bar. |
+| `sysmvp.views.theme` | `auto` (follow the editor), `light` or `dark`. |
+| `sysmvp.sidebar.showOriginal` | Show the original Help and Library panels in the side bar. |
 
-Settings and commands keep the `spec42.` prefix of the project SysMVP is built on.
+Settings written with the former `spec42.` prefix still work.
 
 ## Thanks, source and licence
 

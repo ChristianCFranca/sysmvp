@@ -80,7 +80,7 @@ restart, or a stalled webview all recover with no user action.
 | **Event names** | On a Sequence View: show the names of all the events, or only those that tell something. |
 | **Collapse all**, **Expand all** | On a Sequence View with phases: close or open all of them. |
 | **Isolate lifeline** | On a Sequence View: show only the messages of the lifeline you clicked. |
-| Theme | Draw the view light or dark (`spec42.views.theme`: `auto` follows the editor). |
+| Theme | Draw the view light or dark (`sysmvp.views.theme`: `auto` follows the editor). |
 | **CSV** | A Grid View's table or matrix as CSV, as you see it. |
 | **SVG** | The view as a standalone SVG with its fonts embedded. |
 | **PNG** | The view at twice its size, with its background or with a transparent one; element fills and frames are kept. |

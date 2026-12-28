@@ -84,13 +84,13 @@ What to do:
 
 Common causes:
 
-- `spec42.serverPath` points to a file that does not exist
+- `sysmvp.serverPath` points to a file that does not exist
 - the bundled server binary is missing from the extension package
 - the configured binary is not executable
 
 What to do:
 
-1. Check `spec42.serverPath`.
+1. Check `sysmvp.serverPath`.
 2. Use an absolute path if you are pointing at a custom build.
 3. Open `SysML: Show SysML Output (Logs)`.
 4. Restart the server after fixing the path.
@@ -101,20 +101,16 @@ Common causes:
 
 - the server is still indexing
 - the file contains invalid intermediate syntax
-- the required library roots are not included in `spec42.libraryPaths`
+- the required library roots are not included in `sysmvp.libraryPaths`
 
 What to do:
 
 1. Wait until the status bar no longer shows `Indexing`.
 2. Check diagnostics in the current document.
-3. Validate `spec42.libraryPaths` and remove broken paths.
+3. Validate `sysmvp.libraryPaths` and remove broken paths.
 4. Restart the server if the document was already open during a crash.
 
-## Workspace results are incomplete
+## Workspace indexing is slow
 
-Workspace indexing uses `spec42.workspace.maxFilesPerPattern`.
-
-What to do:
-
-1. Increase `spec42.workspace.maxFilesPerPattern` for larger repositories.
-2. Use smaller focused workspaces if indexing becomes too slow.
+Every `.sysml` and `.kerml` file of the open folders is indexed. Open a smaller folder, or leave
+files out with `exclude` in `sysmvp.toml` (see [Projects and libraries](LIBRARIES.md)).

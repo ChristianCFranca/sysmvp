@@ -91,12 +91,12 @@ From the repository root:
 cargo build --release
 ```
 
-The binary is at `target/release/spec42` (Windows: `target/release/spec42.exe`). Put it on your `PATH` or set the extension setting `spec42.serverPath` to its path. Legacy `sysml-language-server.*` settings are still read for compatibility.
+The binary is at `target/release/spec42` (Windows: `target/release/spec42.exe`). Put it on your `PATH` or set the extension setting `sysmvp.serverPath` to its path. Legacy `sysml-language-server.*` settings are still read for compatibility.
 
-**F5 performance:** Launch Extension uses `target/debug/spec42.exe` by default, which is 3–5× slower on visualization and IBD work. For day-to-day extension development on large workspaces (e.g. power systems), point `spec42.serverPath` at the release binary after `cargo build --release`:
+**F5 performance:** Launch Extension uses `target/debug/spec42.exe` by default, which is 3–5× slower on visualization and IBD work. For day-to-day extension development on large workspaces (e.g. power systems), point `sysmvp.serverPath` at the release binary after `cargo build --release`:
 
 ```json
-"spec42.serverPath": "c:\\Git\\spec42\\target\\release\\spec42.exe"
+"sysmvp.serverPath": "c:\\Git\\spec42\\target\\release\\spec42.exe"
 ```
 
 Performance measurements are local review evidence; shared CI runners are not used as benchmark
@@ -368,7 +368,7 @@ Default `npm test` (`.vscode-test.mjs`) runs the extension smoke and editor inte
 
 - **`Server process exited with code 0` in the SysML output channel** is normal during an intentional `sysml.restartServer` stop. It does not by itself indicate failure.
 - Look instead for **`restartServer failed`**, **`extension server crashed`**, or a **`waitFor` timeout** in the test host console (`[spec42-test][...]` lines when `SPEC42_TEST_DEBUG=1`).
-- CI sets `SPEC42_SERVER_PATH` for smoke runs; test fixtures should not hardcode machine-specific `spec42.serverPath` values.
+- CI sets `SPEC42_SERVER_PATH` for smoke runs; test fixtures should not hardcode machine-specific `sysmvp.serverPath` values.
 
 ### Packaging Checks
 
@@ -384,7 +384,7 @@ checked into source control.
 
 ## Performance Checks
 
-Spec42 emits structured performance logs when `spec42.performanceLogging.enabled` is true.
+Spec42 emits structured performance logs when `sysmvp.performanceLogging.enabled` is true.
 Performance measurements are gathered locally on controlled hardware and reviewed with the change;
 they are not CI gates.
 

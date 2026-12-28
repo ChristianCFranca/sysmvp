@@ -100,7 +100,7 @@ resolve sempre com `git rm <caminho>`; se o upstream mexer em algo que os usa (p
 
 Também são do fork, e o sync deve manter: o nome SysMVP em tudo o que o usuário vê
 (`displayName`, títulos, categoria `SysMVP` dos comandos, walkthrough, mensagens, `docs/user/`; os ids
-`spec42.*` ficam), o comando `sysmvp` (seção "Nome do comando" abaixo),
+de comandos e vistas `spec42.*` ficam), o comando `sysmvp` (seção "Nome do comando" abaixo),
 `brand/`, `README.md`, `vscode/README.md`, as imagens em `vscode/media/marketplace/` e
 `vscode/media/walkthrough/`, o `CHANGELOG.md` (só o SysMVP; o histórico do upstream até 0.65.1 está em
 `docs/history/SPEC42-CHANGELOG.md`), a identidade `ChristianCFranca.sysmvp` no `vscode/package.json`
@@ -121,6 +121,17 @@ também `spec42` como apelido (link no Linux e no macOS, `spec42.cmd` no Windows
 
 No sync, comando citado num texto novo do upstream que o usuário lê vira `sysmvp`; em comentário de
 código, deixe como veio.
+
+## Configurações e arquivo do projeto
+
+As configurações do VS Code são `sysmvp.*` e o arquivo do projeto é `sysmvp.toml`. Os nomes antigos
+(`spec42.*`, `sysml-language-server.*` e `spec42.toml`) continuam valendo quando o novo não está
+definido. Quem decide isso: `vscode/src/settings.ts` (configurações), `project_scope.rs` do crate
+`sysml_source` (arquivo) e `client_settings` do `lsp_server` (o que o cliente envia). No sync, uma
+configuração nova do upstream entra como `sysmvp.*` no `vscode/package.json`, lida por `getSetting`.
+
+Continuam com o nome `spec42`: ids de comandos e vistas, variáveis `SPEC42_*`, métodos do protocolo,
+a pasta de dados e a biblioteca `Spec42ViewRenderings`.
 
 ## Parser vendorizado
 

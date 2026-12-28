@@ -47,8 +47,9 @@ resource identities and optional `versionConstraint` values. Nested manifest pro
 analysis scopes. The configured KerML/SysML standard-library baseline is always preserved; an
 explicit standard-library usage constrains that baseline instead of selecting another copy.
 
-Put project settings in `spec42.toml` at the project root (the editor workspace folder for a
-manifestless project). SysMVP does not read `syside.toml`.
+Put project settings in `sysmvp.toml` at the project root (the editor workspace folder for a
+manifestless project). A project that still has `spec42.toml`, the former name, and no `sysmvp.toml`
+uses it. SysMVP does not read `syside.toml`.
 
 ```toml
 include = ["model/**", "library/**"]
@@ -67,7 +68,7 @@ files allowed by the existing filesystem ignore policy; `include = []` admits no
 and `.kerml` files are model sources. The installed environment is excluded from workspace sources.
 
 `library_paths` entries must be existing directories. The CLI and the language server both admit
-them as library roots, in addition to `--library-path` and `spec42.libraryPaths`. A root already
+them as library roots, in addition to `--library-path` and `sysmvp.libraryPaths`. A root already
 admitted is not loaded twice. Files under a library root keep library provenance when that root
 also sits inside the workspace.
 

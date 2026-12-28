@@ -10,7 +10,10 @@
 //! which re-exports these types for the query facade.
 
 mod project_scope;
-pub use project_scope::{workspace_source_selected, ProjectSourceScope, PROJECT_CONFIG_FILE};
+pub use project_scope::{
+    is_project_config_file, project_config_file, workspace_source_selected, ProjectSourceScope,
+    FORMER_PROJECT_CONFIG_FILE, PROJECT_CONFIG_FILE,
+};
 
 use std::fmt;
 use std::fs;
@@ -33,7 +36,7 @@ pub fn discover_enclosing_project_root(source: &Path) -> Option<PathBuf> {
     };
     for directory in directory.ancestors() {
         if directory.join(PROJECT_MANIFEST_FILE).is_file()
-            || directory.join(PROJECT_CONFIG_FILE).is_file()
+            || project_config_file(directory).is_some()
         {
             return Some(directory.to_path_buf());
         }

@@ -1593,7 +1593,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         code: "missing_library_context",
         severity: "information",
         meaning: "The document imports library symbols but no SysML library paths are configured.",
-        typical_fix: "Configure spec42.libraryPaths / --library-path or install the standard library.",
+        typical_fix: "Configure sysmvp.libraryPaths / --library-path or install the standard library.",
         editor_quick_fixes: Some(&[
             "manage_custom_libraries",
             "show_standard_library_info",

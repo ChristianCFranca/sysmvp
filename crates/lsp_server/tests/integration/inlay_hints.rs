@@ -38,7 +38,7 @@ fn hints(session: &mut TestSession, uri: &str, start: u32, end: u32) -> Vec<Valu
 fn settings(session: &mut TestSession, evaluated_values: bool, implicit_types: bool) {
     session.notify(
         "workspace/didChangeConfiguration",
-        json!({ "settings": { "spec42": { "inlayHints": {
+        json!({ "settings": { "sysmvp": { "inlayHints": {
             "evaluatedValues": evaluated_values,
             "implicitTypes": implicit_types
         } } } }),

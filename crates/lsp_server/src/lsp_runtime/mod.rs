@@ -176,7 +176,7 @@ impl LanguageServer for Backend {
                 .and_then(|path| {
                     path.file_name().map(|name| {
                         name == sysml_query::source::PROJECT_MANIFEST_FILE
-                            || name == sysml_query::source::PROJECT_CONFIG_FILE
+                            || sysml_query::source::is_project_config_file(name)
                             || name == library_catalog::sysand::SYSAND_LOCK_FILE
                             || name == library_catalog::sysand::SYSAND_ENV_FILE
                     })
@@ -247,7 +247,7 @@ impl LanguageServer for Backend {
     }
 
     async fn did_change_configuration(&self, params: DidChangeConfigurationParams) {
-        let settings = params.settings.get("spec42").unwrap_or(&params.settings);
+        let settings = documents::client_settings(&params.settings).unwrap_or(&params.settings);
         if let Some(hints) = settings.get("inlayHints") {
             if let (Some(runtime), Ok(hints)) = (
                 self.runtime_config.get(),
@@ -261,7 +261,7 @@ impl LanguageServer for Backend {
                     documents::refresh_inlay_hints(&self.client, &self.runtime_config).await;
                 }
             }
-            // VS Code pushes the `spec42.inlayHints` section alone; that payload says nothing
+            // VS Code pushes the `sysmvp.inlayHints` section alone; that payload says nothing
             // about libraries. A client that pushes more is reconfigured as before.
             if settings
                 .as_object()

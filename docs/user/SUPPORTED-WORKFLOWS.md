@@ -34,9 +34,6 @@ project's metadata in the [conformance matrix](../reference/CONFORMANCE-MATRIX.m
 
 These workflows are useful today but have known limits:
 
-- **Workspace indexing in larger repositories.** The extension can truncate discovery per workspace
-  folder and file type based on `spec42.workspace.maxFilesPerPattern` (the legacy
-  `sysml-language-server.workspace.maxFilesPerPattern` is still supported).
 - **Library path indexing.** Useful for hover, definition and completion, but dependent on parser
   coverage and the files available.
 - **Geometry views.** Only 2D shapes with authored coordinates are drawn; other exposed elements

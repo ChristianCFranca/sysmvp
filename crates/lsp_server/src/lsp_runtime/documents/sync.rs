@@ -505,6 +505,11 @@ pub(crate) async fn did_change_configuration(
     start_source_discovery(client, handle, runtime_config, readiness_token);
 }
 
+/// The server's section of the settings a client pushes: `sysmvp`, or `spec42`, its former name.
+pub(crate) fn client_settings(settings: &serde_json::Value) -> Option<&serde_json::Value> {
+    settings.get("sysmvp").or_else(|| settings.get("spec42"))
+}
+
 pub(crate) fn configured_library_paths(
     config: &Spec42Config,
     runtime_config: &Arc<std::sync::OnceLock<RuntimeConfig>>,
@@ -513,9 +518,7 @@ pub(crate) fn configured_library_paths(
     let library_path_base = runtime_config
         .get()
         .and_then(|config| config.library_path_base.as_deref());
-    let client_library_paths = params
-        .settings
-        .get("spec42")
+    let client_library_paths = client_settings(&params.settings)
         .map(|value| util::parse_library_paths_with_base(Some(value), library_path_base))
         .unwrap_or_else(|| {
             util::parse_library_paths_with_base(Some(&params.settings), library_path_base)

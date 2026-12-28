@@ -1,9 +1,7 @@
 import * as vscode from "vscode";
 import { kparLibraryDefaults } from "../generated/kparLibrariesDefaults";
 import { STANDARD_LIBRARY_DEFAULTS } from "../generated/standardLibraryDefaults";
-
-const CONFIG_SECTION = "spec42";
-const LEGACY_CONFIG_SECTION = "sysml-language-server";
+import { getSetting } from "../settings";
 
 export type StandardLibraryConfig = {
   version: string;
@@ -17,31 +15,20 @@ export type DomainLibrariesConfig = {
   contentPath: string;
 };
 
-function getConfig() {
-  return {
-    primary: vscode.workspace.getConfiguration(CONFIG_SECTION),
-    legacy: vscode.workspace.getConfiguration(LEGACY_CONFIG_SECTION),
-  };
-}
-
 export function getConfigString(key: string): string | undefined {
-  const { primary, legacy } = getConfig();
-  return primary.get<string>(key) ?? legacy.get<string>(key) ?? undefined;
+  return getSetting<string>(key);
 }
 
 export function getConfigStringArray(key: string): string[] | undefined {
-  const { primary, legacy } = getConfig();
-  return primary.get<string[]>(key) ?? legacy.get<string[]>(key) ?? undefined;
+  return getSetting<string[]>(key);
 }
 
 export function getConfigBoolean(key: string, defaultValue: boolean): boolean {
-  const { primary, legacy } = getConfig();
-  return primary.get<boolean>(key) ?? legacy.get<boolean>(key) ?? defaultValue;
+  return getSetting<boolean>(key) ?? defaultValue;
 }
 
 export function getConfigNumber(key: string, defaultValue: number): number {
-  const { primary, legacy } = getConfig();
-  return primary.get<number>(key) ?? legacy.get<number>(key) ?? defaultValue;
+  return getSetting<number>(key) ?? defaultValue;
 }
 
 export function getStandardLibraryConfig(): StandardLibraryConfig {
@@ -57,11 +44,7 @@ export function getDisabledLibraries(): string[] {
 }
 
 export function getKparLibraryPathOverrides(): Record<string, string> {
-  const { primary, legacy } = getConfig();
-  const value =
-    primary.get<Record<string, string>>("kparLibraryPaths") ??
-    legacy.get<Record<string, string>>("kparLibraryPaths");
-  return value ?? {};
+  return getSetting<Record<string, string>>("kparLibraryPaths") ?? {};
 }
 
 export function getDomainLibrariesConfig(): DomainLibrariesConfig {
