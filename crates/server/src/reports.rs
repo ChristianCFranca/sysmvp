@@ -47,7 +47,7 @@ pub fn emit_validation_report(
 
 // -- JSON projection ---------------------------------------------------------------------
 //
-// `spec42 check --format json` has always published the LSP diagnostic shape, and baselines on
+// `sysmvp check --format json` has always published the LSP diagnostic shape, and baselines on
 // disk are keyed by it. The report crossed the graph as `tower-lsp` values before; now it
 // crosses as neutral ones and the transport spelling is applied here, where the other three
 // output formats are also produced.
@@ -368,8 +368,8 @@ fn sarif_report(report: &HostValidationReport) -> serde_json::Value {
         "runs": [{
             "tool": {
                 "driver": {
-                    "name": "spec42",
-                    "informationUri": "https://github.com/elan8/spec42",
+                    "name": "SysMVP",
+                    "informationUri": "https://github.com/ChristianCFranca/sysmvp",
                     "rules": rules
                 }
             },
@@ -406,13 +406,13 @@ fn junit_report(report: &HostValidationReport) -> String {
         .sum::<usize>();
     let failures = report.summary.error_count + report.summary.warning_count;
     let mut out = format!(
-        r#"<?xml version="1.0" encoding="UTF-8"?><testsuite name="spec42" tests="{}" failures="{}">"#,
+        r#"<?xml version="1.0" encoding="UTF-8"?><testsuite name="sysmvp" tests="{}" failures="{}">"#,
         tests, failures
     );
     for document in &report.documents {
         if document.diagnostics.is_empty() {
             out.push_str(&format!(
-                r#"<testcase classname="spec42" name="{}"/>"#,
+                r#"<testcase classname="sysmvp" name="{}"/>"#,
                 xml_escape(&document.uri)
             ));
             continue;
@@ -426,7 +426,7 @@ fn junit_report(report: &HostValidationReport) -> String {
             );
             let severity = sysml_diagnostics::severity_label(diagnostic.severity);
             out.push_str(&format!(
-                r#"<testcase classname="spec42" name="{}"><failure type="{}" message="{}">{}</failure></testcase>"#,
+                r#"<testcase classname="sysmvp" name="{}"><failure type="{}" message="{}">{}</failure></testcase>"#,
                 xml_escape(&name),
                 xml_escape(severity),
                 xml_escape(&diagnostic.message),

@@ -23,7 +23,7 @@ export function integrationTestLog(phase: string, payload: Record<string, unknow
 }
 
 function normalizeServerPathForComparison(serverPath: string): string {
-  if (!serverPath || serverPath === "spec42") {
+  if (!serverPath || serverPath === "sysmvp") {
     return serverPath;
   }
   try {
@@ -128,11 +128,12 @@ function tryResolveServerBinary(extensionPath: string): string {
   if (fs.existsSync(releasePath)) return releasePath;
 
   // Bundled server inside the extension (packaged layout).
-  const bundledPath = path.join(extensionPath, "server", `${platform}-${arch}`, binaryName);
+  const bundledName = platform === "win32" ? "sysmvp.exe" : "sysmvp";
+  const bundledPath = path.join(extensionPath, "server", `${platform}-${arch}`, bundledName);
   if (fs.existsSync(bundledPath)) return bundledPath;
 
   // Fallback: rely on PATH.
-  return "spec42";
+  return "sysmvp";
 }
 
 export async function waitFor<T>(
@@ -217,7 +218,7 @@ export async function configureServerForTests(options?: {
 
   const serverPath = tryResolveServerBinary(extension.extensionPath);
   const envServerPath = (process.env.SPEC42_SERVER_PATH || "").trim();
-  if (serverPath !== "spec42") {
+  if (serverPath !== "sysmvp") {
     assert.ok(
       fs.existsSync(serverPath),
       `Expected SysML server binary for tests at ${serverPath}.`

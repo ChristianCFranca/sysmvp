@@ -1065,7 +1065,7 @@ fn library_label_under(roots: &[Url], document: &str) -> String {
     {
         return match segments.get(at + 1).copied() {
             Some("domain") => "Elan8 domain".to_owned(),
-            Some("renderings") => "Spec42 renderings".to_owned(),
+            Some("renderings") => "SysMVP renderings".to_owned(),
             Some(id) => id.to_owned(),
             None => "library".to_owned(),
         };
@@ -1356,7 +1356,7 @@ mod library_label_tests {
         );
         assert_eq!(
             label("file:///data/spec42/kpar-libraries/renderings/versions/1.0.0/Spec42ViewRenderings.sysml"),
-            "Spec42 renderings"
+            "SysMVP renderings"
         );
         assert_eq!(
             label("file:///work/libs/My%20Parts/Gears.sysml"),

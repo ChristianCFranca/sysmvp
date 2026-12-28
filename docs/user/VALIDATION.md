@@ -1,19 +1,19 @@
 # Validation and diagnostics
 
-Run the same Spec42 analysis in your editor and in automation. `spec42 check` validates a SysML/KerML file or a workspace directory and can emit reports for people and CI systems. All commands and options are listed in the [CLI reference](CLI-REFERENCE.md).
+Run the same SysMVP analysis in your editor and in automation. `sysmvp check` validates a SysML/KerML file or a workspace directory and can emit reports for people and CI systems. All commands and options are listed in the [CLI reference](CLI-REFERENCE.md).
 
 ## Check a workspace
 
 Run validation from the repository root, passing the model directory and an explicit workspace root when useful:
 
 ```bash
-spec42 check model --workspace-root .
+sysmvp check model --workspace-root .
 ```
 
 The command exits successfully when there are no errors. By default, warnings and information diagnostics are reported but do not fail the command. Make warnings blocking in a quality gate with:
 
 ```bash
-spec42 check model --warnings-as-errors
+sysmvp check model --warnings-as-errors
 ```
 
 ## Choose a report format
@@ -21,7 +21,7 @@ spec42 check model --warnings-as-errors
 `check` supports `text`, `json`, `sarif`, and `junit` output. For example, write a SARIF report for a CI integration:
 
 ```bash
-spec42 check model --format sarif > spec42.sarif
+sysmvp check model --format sarif > sysmvp.sarif
 ```
 
 Reports identify the affected document, location, severity, and message. The text, JSON, and SARIF formats also carry the diagnostic code; use that code as the stable starting point for investigation rather than parsing display text.
@@ -29,7 +29,7 @@ Reports identify the affected document, location, severity, and message. The tex
 For a known, intentionally accepted diagnostic set, pass a prior JSON validation report as a baseline:
 
 ```bash
-spec42 check model --baseline known-diagnostics.json
+sysmvp check model --baseline known-diagnostics.json
 ```
 
 The baseline filters matching diagnostics from the current report; it is a migration aid, not a substitute for fixing newly introduced problems.
@@ -39,14 +39,14 @@ The baseline filters matching diagnostics from the current report; it is a migra
 Ask the CLI for the meaning and typical fix of a code, optionally including a model path to list matching instances:
 
 ```bash
-spec42 explain-diagnostic --code unresolved_type_reference --path model
+sysmvp explain-diagnostic --code unresolved_type_reference --path model
 ```
 
 Common next checks are to correct a type or package path, include the defining file in the workspace, or configure the library that owns an external type. The editor can also offer a relevant quick fix when one is available.
 
-A name that does not resolve is an error: `unresolved_type_reference`, `unresolved_import_target` and `unresolved_reference` identify no element, so the relationship they author cannot exist (KerML 8.2.3.5 name resolution; the OMG pilot reports these as errors too). Spec42 still analyses the parts of the model that resolve. If the cause is a missing defining file or library, add it to the workspace or configure the library rather than suppressing the error. Ambiguous references are errors because several candidates are visible and resolution cannot choose one. `unresolved_specializes_reference` and `view_expose_unresolved` remain warnings.
+A name that does not resolve is an error: `unresolved_type_reference`, `unresolved_import_target` and `unresolved_reference` identify no element, so the relationship they author cannot exist (KerML 8.2.3.5 name resolution; the OMG pilot reports these as errors too). SysMVP still analyses the parts of the model that resolve. If the cause is a missing defining file or library, add it to the workspace or configure the library rather than suppressing the error. Ambiguous references are errors because several candidates are visible and resolution cannot choose one. `unresolved_specializes_reference` and `view_expose_unresolved` remain warnings.
 
-One unresolved form stays a warning on purpose: `unresolved_member_of_untyped_feature`. It is reported when a feature chain such as `f.transformation` stops at a member of a feature that declares no type and is bound to a value (`attribute f = bolts#(i).frame;`). Such a feature takes its types only from the result of its value expression (KerML 8.3.3.3.4 `checkFeatureValuationSpecialization`), and Spec42 does not type every expression, so it cannot tell a missing member from an unknown type. Declare the feature's type to get a definite answer.
+One unresolved form stays a warning on purpose: `unresolved_member_of_untyped_feature`. It is reported when a feature chain such as `f.transformation` stops at a member of a feature that declares no type and is bound to a value (`attribute f = bolts#(i).frame;`). Such a feature takes its types only from the result of its value expression (KerML 8.3.3.3.4 `checkFeatureValuationSpecialization`), and SysMVP does not type every expression, so it cannot tell a missing member from an unknown type. Declare the feature's type to get a definite answer.
 
 A global qualification `$::A::b` starts in the global namespace, which holds every root namespace, the model libraries included (SysML 7.5.5). When a workspace package has the name of a library package (`package Parts`), both are global members: `$::Parts::b` resolves when exactly one of them has `b` and is an ambiguous reference when both do. The bare `$::Parts`, like the simple name `Parts`, names the workspace package. Reference messages include the target as written. Value type mismatch messages identify the receiving feature and include the value and expected types when available.
 
@@ -64,9 +64,9 @@ A value must have the quantity dimension of its attribute (SysML 9.8.9.1), and s
 | `vehicle.mass > 0` | warning `incompatible_quantity_dimensions`, because the OMG library writes it too | `vehicle.mass > 0 [kg]` |
 | `torque : TorqueValue = 3 [J]` | warning `unit_of_another_quantity`: the dimension is the same, the quantity is not | `3 ['N⋅m']` |
 
-Another unit of the same dimension, such as `250 [mm]` for a length, is valid. Spec42 uses the declared types and resolved units to derive dimensions through multiplication, division, unary minus, and integer powers. An unresolved operand can leave its expression's dimension unknown.
+Another unit of the same dimension, such as `250 [mm]` for a length, is valid. SysMVP uses the declared types and resolved units to derive dimensions through multiplication, division, unary minus, and integer powers. An unresolved operand can leave its expression's dimension unknown.
 
-With the pinned OMG library, use `20 [SI::'°C']` for a temperature difference or a `CelsiusTemperatureValue`, which measures the difference from the ice point. Use `293.15 [SI::K]` for a `ThermodynamicTemperatureValue`. The library also defines `SI::'°C_abs'` as an absolute interval scale. Spec42 resolves that scale and leaves scale expressions unevaluated. The dimension check does not apply temperature offsets.
+With the pinned OMG library, use `20 [SI::'°C']` for a temperature difference or a `CelsiusTemperatureValue`, which measures the difference from the ice point. Use `293.15 [SI::K]` for a `ThermodynamicTemperatureValue`. The library also defines `SI::'°C_abs'` as an absolute interval scale. SysMVP resolves that scale and leaves scale expressions unevaluated. The dimension check does not apply temperature offsets.
 
 The pinned library declares two units with a wrong conversion factor, and `library_unit_wrong_factor` marks each use of them:
 
@@ -75,11 +75,11 @@ The pinned library declares two units with a wrong conversion factor, and `libra
 | `SI::tonne` (also `'metric ton'`) | 0.001 kg | 1000 kg | `2000 [kg]` |
 | `SI::'astronomical unit'` (also `ua`) | 1.49597870691e22 m | 149597870700 m | `299195741.4 [km]` |
 
-Spec42 does not convert with these factors, so a comparison with another unit stays undecided. The error is in the OMG library, up to at least its 2026-10 release; Spec42 ships the library as published.
+SysMVP does not convert with these factors, so a comparison with another unit stays undecided. The error is in the OMG library, up to at least its 2026-10 release; SysMVP ships the library as published.
 
 ## Requirement satisfaction
 
-`satisfy maxMass by heavy;` asserts that `maxMass` is true with `heavy` as its subject (SysML 7.21.1). Spec42 evaluates the requirement for that element and reports `requirement_not_satisfied` when the model's own values contradict the claim:
+`satisfy maxMass by heavy;` asserts that `maxMass` is true with `heavy` as its subject (SysML 7.21.1). SysMVP evaluates the requirement for that element and reports `requirement_not_satisfied` when the model's own values contradict the claim:
 
 ```text
 'heavy' does not satisfy 'maxMass': `drone.mass <= limit` is false (drone.mass = 12 [kg], limit = 10 [kg]).
@@ -92,11 +92,11 @@ Spec42 does not convert with these factors, so a comparison with another unit st
 
 When the requirement's subject and the part have the same name, `satisfy heaterPower by heater;` names the subject itself, because the name is looked up inside the `satisfy` first (KerML 8.2.3.5). No element satisfies the requirement then, and the error `satisfy_by_own_subject` gives the name to write: `by Design::heater`. A chain, `by kettle.heater`, also reaches the part.
 
-A claim the values do not decide is not reported. Hover over the `satisfy` to see its verdict and what is missing: a feature without a value, a feature that may have several values, an expression Spec42 does not evaluate (a collection callback, for example), or a requirement written only in words. A [Grid View](DIAGRAM-VIEW.md#reading-a-satisfaction-matrix) shows the verdict of every `satisfy` in its cell.
+A claim the values do not decide is not reported. Hover over the `satisfy` to see its verdict and what is missing: a feature without a value, a feature that may have several values, an expression SysMVP does not evaluate (a collection callback, for example), or a requirement written only in words. A [Grid View](DIAGRAM-VIEW.md#reading-a-satisfaction-matrix) shows the verdict of every `satisfy` in its cell.
 
 ## Asserted constraints
 
-`assert constraint` claims that a constraint is true, and `assert not constraint` that it is false (SysML 7.20.3). When the model's own values contradict the claim, Spec42 reports the warning `analysis_constraint_failed`. The constraint may be written in place or come from a definition, with its parameters bound in the usage:
+`assert constraint` claims that a constraint is true, and `assert not constraint` that it is false (SysML 7.20.3). When the model's own values contradict the claim, SysMVP reports the warning `analysis_constraint_failed`. The constraint may be written in place or come from a definition, with its parameters bound in the usage:
 
 ```sysml
 constraint def AtMost { in value : Real; in limit : Real; value <= limit }
@@ -114,17 +114,17 @@ The parts and usages that inherit the assertion are checked with their own value
 
 ## How follow-on diagnostics are reported
 
-One mistake can make later analysis fail too. Spec42 reports such cascades by these rules, identically in the editor and in `spec42 check` unless a rule says otherwise:
+One mistake can make later analysis fail too. SysMVP reports such cascades by these rules, identically in the editor and in `sysmvp check` unless a rule says otherwise:
 
 - **Parse errors are reported where recovery starts.** Each carries source `parser` and severity error. The parser keeps every declaration it can recover, so a document with a parse error is still analysed and its semantic diagnostics are still reported. The exception today is an unclosed body (`{` without its `}`): that document publishes no declarations, and only the missing-brace error is reported for it.
-- **Nothing is dropped by default.** Apart from exact duplicates (same range, severity, code and message), the editor and `spec42 check` show every diagnostic the analysis produced, so both surfaces show the same set for the same files.
-- **`--strict-diagnostics` hides reference cascades.** With this flag, `spec42 check` drops `unresolved_type_reference`, `unresolved_import_target`, `unresolved_specializes_reference`, `unresolved_reference`, `ambiguous_reference` and `ambiguous_import_target` diagnostics that start on a line before the document's first parse error. The editor never applies this rule.
+- **Nothing is dropped by default.** Apart from exact duplicates (same range, severity, code and message), the editor and `sysmvp check` show every diagnostic the analysis produced, so both surfaces show the same set for the same files.
+- **`--strict-diagnostics` hides reference cascades.** With this flag, `sysmvp check` drops `unresolved_type_reference`, `unresolved_import_target`, `unresolved_specializes_reference`, `unresolved_reference`, `ambiguous_reference` and `ambiguous_import_target` diagnostics that start on a line before the document's first parse error. The editor never applies this rule.
 - **Each participant in a cycle is reported.** Every declaration in a specialization cycle gets its own `specialization_cycle` error, so the cycle can be broken at any of them.
-- **Fix the earliest error first when recovery dominates.** When a document's report is mostly parser recovery, `spec42 check` adds advice to fix the earliest error in each file first; that usually removes the rest.
+- **Fix the earliest error first when recovery dominates.** When a document's report is mostly parser recovery, `sysmvp check` adds advice to fix the earliest error in each file first; that usually removes the rest.
 
 ## Connection and port diagnostics
 
-SysML v2 allows logical **part-to-part** `connect` statements (for example `connect navigation to system` between part usages). Spec42 does **not** emit `connection_endpoint_not_port` when both endpoints are part-like.
+SysML v2 allows logical **part-to-part** `connect` statements (for example `connect navigation to system` between part usages). SysMVP does **not** emit `connection_endpoint_not_port` when both endpoints are part-like.
 
 Port compatibility checks apply when endpoints are ports:
 
@@ -145,7 +145,7 @@ There are three usual causes:
 - The item changes on the way, as fuel becomes exhaust gas. Model an `action` that takes one and produces the other.
 - Both types mean the same thing. Declare it: `item def Coolant :> Water;`.
 
-It is a warning because SysML accepts the model: two definitions are not disjoint unless the model says so. Spec42 does not report an end without a type, a `message`, a flow between ports, ends where any two types are related, a flow whose `of` type specializes both ends, or ends that both redefine standard library features, whose types the library chose (`output` and `input` in `StateSpaceRepresentation`).
+It is a warning because SysML accepts the model: two definitions are not disjoint unless the model says so. SysMVP does not report an end without a type, a `message`, a flow between ports, ends where any two types are related, a flow whose `of` type specializes both ends, or ends that both redefine standard library features, whose types the library chose (`output` and `input` in `StateSpaceRepresentation`).
 
 ## Frames that miss their concern def
 
@@ -159,6 +159,6 @@ It is a warning because SysML accepts the model. If you do mean a separate conce
 
 ## Running in CI
 
-In CI, install the release archive and run `spec42 check` with `--format sarif` to upload SARIF to GitHub Code Scanning.
+In CI, install the release archive and run `sysmvp check` with `--format sarif` to upload SARIF to GitHub Code Scanning.
 
 Keep one validation command authoritative for both local and CI use. A directory-level check is usually the right command for a multi-file model because it catches broken cross-file imports and relationships that an isolated file cannot resolve.

@@ -1,13 +1,13 @@
 # Projects and libraries
 
-Spec42 bundles the SysML v2 standard library, the Elan8 domain libraries, and its own view
+SysMVP bundles the SysML v2 standard library, the Elan8 domain libraries, and its own view
 renderings for relationship matrices. For exact release pins, see [What's included](../reference/WHATS-INCLUDED.md).
 
 ## Standard library
 
-The SysML v2 standard library is bundled with Spec42 — no separate installation needed. It provides base definitions like `Part`, `AttributeValue`, `ScalarValue`, SI units, and more.
+The SysML v2 standard library is bundled with SysMVP — no separate installation needed. It provides base definitions like `Part`, `AttributeValue`, `ScalarValue`, SI units, and more.
 
-The **Library** view in the Spec42 sidebar shows a dashboard for bundled libraries, configured custom paths, and Sysand dependency status.
+The **Library** view in the SysMVP sidebar shows a dashboard for bundled libraries, configured custom paths, and Sysand dependency status.
 
 You can:
 
@@ -25,9 +25,9 @@ See the [Domain libraries](../reference/DOMAIN-LIBRARIES.md) reference for the b
 
 ## View renderings
 
-`Spec42ViewRenderings` holds the renderings Spec42 draws as relationship matrices, such as
-`asSatisfactionMatrix`. Standard SysML has no matrix rendering, so these are a Spec42 extension:
-they are bundled with Spec42, versioned with it, and always available, like
+`Spec42ViewRenderings` holds the renderings SysMVP draws as relationship matrices, such as
+`asSatisfactionMatrix`. Standard SysML has no matrix rendering, so these are a SysMVP extension:
+they are bundled with SysMVP, versioned with it, and always available, like
 `StandardViewDefinitions`. See [requirement traceability matrices](DIAGRAM-VIEW.md#requirement-traceability-matrices).
 
 ## Custom libraries
@@ -48,7 +48,7 @@ analysis scopes. The configured KerML/SysML standard-library baseline is always 
 explicit standard-library usage constrains that baseline instead of selecting another copy.
 
 Put project settings in `spec42.toml` at the project root (the editor workspace folder for a
-manifestless project). Spec42 does not read `syside.toml`.
+manifestless project). SysMVP does not read `syside.toml`.
 
 ```toml
 include = ["model/**", "library/**"]
@@ -81,7 +81,7 @@ diagnostics.
 library paths.
 
 [Sysand](https://github.com/sensmetry/sysand) can install the dependencies declared by a project.
-Run dependency installation explicitly (for example, `sysand sync`) before analysis. Spec42 reads
+Run dependency installation explicitly (for example, `sysand sync`) before analysis. SysMVP reads
 `sysand-lock.toml` and the installed environment's `env.toml`; it never downloads packages or
 invokes installation during analysis. No Sysand executable is required to read an existing install.
 

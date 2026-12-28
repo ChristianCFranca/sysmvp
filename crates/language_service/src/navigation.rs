@@ -58,7 +58,7 @@ fn hover_report_and_range(
                 HoverResolutionState::Loading,
                 "workspace semantics",
                 token.simple_name(),
-                Some("Spec42 is indexing this workspace; semantic hover will be available after the first publication is ready."),
+                Some("SysMVP is indexing this workspace; semantic hover will be available after the first publication is ready."),
             ),
             range,
         ));
@@ -92,7 +92,7 @@ fn hover_report_and_range(
             range,
         ));
     }
-    Some((state_report(HoverResolutionState::Unresolved, "reference", token.simple_name(), Some("Spec42 could not resolve this name in the current scope, imports, or indexed workspace symbols.")), range))
+    Some((state_report(HoverResolutionState::Unresolved, "reference", token.simple_name(), Some("SysMVP could not resolve this name in the current scope, imports, or indexed workspace symbols.")), range))
 }
 
 fn contextual_hover_report(
@@ -106,7 +106,7 @@ fn contextual_hover_report(
         QueryAnswer::Unresolved => return None,
         QueryAnswer::Ambiguous(_) => return Some(state_report(HoverResolutionState::Ambiguous, "semantic result", token, None)),
         QueryAnswer::Unsupported => return Some(state_report(HoverResolutionState::Unsupported, "semantic result", token, None)),
-        QueryAnswer::Recovery => return Some(state_report(HoverResolutionState::Recovery, "semantic result", token, Some("Spec42 recovered this occurrence from incomplete or invalid syntax; no settled semantic target is available."))),
+        QueryAnswer::Recovery => return Some(state_report(HoverResolutionState::Recovery, "semantic result", token, Some("SysMVP recovered this occurrence from incomplete or invalid syntax; no settled semantic target is available."))),
         QueryAnswer::Incomplete => return Some(state_report(HoverResolutionState::Incomplete, "semantic result", token, Some("Model analysis did not converge, so no settled semantic target is available."))),
     };
 
@@ -157,13 +157,13 @@ fn contextual_hover_report(
             HoverResolutionState::Unresolved,
             reference_subject,
             token,
-            Some("Spec42 could not resolve this name in the current scope and admitted imports."),
+            Some("SysMVP could not resolve this name in the current scope and admitted imports."),
         )),
         ReferencedDetails::Unsupported => Some(state_report(
             HoverResolutionState::Unsupported,
             reference_subject,
             token,
-            Some("Spec42 recognizes this reference, but does not yet resolve this form."),
+            Some("SysMVP recognizes this reference, but does not yet resolve this form."),
         )),
         ReferencedDetails::Incomplete => Some(state_report(
             HoverResolutionState::Incomplete,

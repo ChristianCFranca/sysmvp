@@ -523,10 +523,10 @@
     "languageModelTools": [
       {
         "name": "spec42_check",
-        "toolReferenceName": "spec42Check",
+        "toolReferenceName": "sysmvpCheck",
         "displayName": "SysMVP check",
-        "modelDescription": "Run the same validation pipeline as `spec42 check`. Returns error and warning counts plus diagnostic codes. Use when validating SysML v2 or KerML models before edits or CI.",
-        "userDescription": "Validate SysML/KerML with SysMVP (same as spec42 check).",
+        "modelDescription": "Run the same validation pipeline as `sysmvp check`. Returns error and warning counts plus diagnostic codes. Use when validating SysML v2 or KerML models before edits or CI.",
+        "userDescription": "Validate SysML/KerML with SysMVP (same as sysmvp check).",
         "canBeReferencedInPrompt": true,
         "icon": "$(checklist)",
         "when": "resourceExtname == .sysml || resourceExtname == .kerml || workspaceFolderCount > 0",
@@ -546,9 +546,9 @@
       },
       {
         "name": "spec42_doctor",
-        "toolReferenceName": "spec42Doctor",
+        "toolReferenceName": "sysmvpDoctor",
         "displayName": "SysMVP doctor",
-        "modelDescription": "Report the SysMVP environment: standard library, config/data dirs, library paths, and Sysand detection (same as `spec42 doctor`). Run before blaming unresolved imports on model text.",
+        "modelDescription": "Report the SysMVP environment: standard library, config/data dirs, library paths, and Sysand detection (same as `sysmvp doctor`). Run before blaming unresolved imports on model text.",
         "userDescription": "Check the SysMVP environment and library setup.",
         "canBeReferencedInPrompt": true,
         "icon": "$(heart)",
@@ -560,7 +560,7 @@
       },
       {
         "name": "spec42_model_export",
-        "toolReferenceName": "spec42ModelExport",
+        "toolReferenceName": "sysmvpModelExport",
         "displayName": "SysMVP model export",
         "modelDescription": "Validate the path and return error and warning counts plus a read-only, schema-versioned JSON export of the model's resolved structure: workspace elements with their relationship families, resolved expression trees and metadata annotations, connectors, and a publication envelope. Bounded by max-nodes.",
         "userDescription": "Validation summary and structural JSON export for a SysML model.",
@@ -587,7 +587,7 @@
       },
       {
         "name": "spec42_explain_diagnostic",
-        "toolReferenceName": "spec42ExplainDiagnostic",
+        "toolReferenceName": "sysmvpExplainDiagnostic",
         "displayName": "SysMVP explain diagnostic",
         "modelDescription": "Catalog entry for a SysMVP diagnostic code (severity, meaning, typical fix). Optionally pass path and line to list matching instances from a check run.",
         "userDescription": "Explain a SysMVP diagnostic code and list instances.",
@@ -635,8 +635,8 @@
       "properties": {
         "spec42.serverPath": {
           "type": "string",
-          "default": "spec42",
-          "description": "Path to the language server binary (or 'spec42' if on PATH)."
+          "default": "sysmvp",
+          "description": "Path to the language server binary. The default uses the one inside the extension."
         },
         "spec42.libraryPaths": {
           "type": "array",

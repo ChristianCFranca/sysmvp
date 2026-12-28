@@ -392,7 +392,7 @@ without a level. No `validate*` constraint covers it. The FuelTank example of An
 validation "should generate an error" for a false assertion, but Annex A is informative.
 
 Decision (2026-12-24): a **warning**, `requirement_not_satisfied`. While a design is being refined,
-a requirement it does not meet yet is an ordinary state, and it must not fail `spec42 check` or
+a requirement it does not meet yet is an ordinary state, and it must not fail `sysmvp check` or
 anything built on it; the warning says the model is inconsistent. A false `assert constraint` keeps
 its warning, `analysis_constraint_failed`, for the same reason, also when its constraint comes from
 a constraint definition and its parameters are bound in the usage. `assert not constraint` asserts

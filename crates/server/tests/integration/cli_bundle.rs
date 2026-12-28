@@ -144,5 +144,5 @@ fn bundle_rejects_a_directory_without_project_metadata() {
     assert!(!result.status.success());
     let stderr = String::from_utf8_lossy(&result.stderr);
     assert!(stderr.contains(".project.json"), "{stderr}");
-    assert!(stderr.contains("spec42 init"), "{stderr}");
+    assert!(stderr.contains("sysmvp init"), "{stderr}");
 }

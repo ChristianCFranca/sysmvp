@@ -3,7 +3,12 @@ use std::path::PathBuf;
 use clap::{Args, Parser, Subcommand, ValueEnum};
 
 #[derive(Debug, Clone, Parser)]
-#[command(name = "spec42", version, about = "SysML v2 language server and CLI")]
+#[command(
+    name = "sysmvp",
+    bin_name = "sysmvp",
+    version,
+    about = "SysML v2 language server and CLI"
+)]
 pub struct Cli {
     #[arg(long = "config", global = true)]
     pub config_path: Option<PathBuf>,
@@ -336,13 +341,13 @@ mod tests {
 
     #[test]
     fn bare_invocation_keeps_lsp_compatibility() {
-        let cli = Cli::parse_from(["spec42"]);
+        let cli = Cli::parse_from(["sysmvp"]);
         assert!(cli.command.is_none());
     }
 
     #[test]
     fn stdio_flag_parses_for_legacy_editor_compatibility() {
-        let cli = Cli::parse_from(["spec42", "--stdio"]);
+        let cli = Cli::parse_from(["sysmvp", "--stdio"]);
         assert!(cli.stdio);
         assert!(cli.command.is_none());
     }
@@ -350,7 +355,7 @@ mod tests {
     #[test]
     fn check_command_parses_workspace_root_and_format() {
         let cli = Cli::parse_from([
-            "spec42",
+            "sysmvp",
             "check",
             "models",
             "--workspace-root",
@@ -373,7 +378,7 @@ mod tests {
     #[test]
     fn check_command_parses_ci_flags() {
         let cli = Cli::parse_from([
-            "spec42",
+            "sysmvp",
             "check",
             "models",
             "--format",
@@ -394,7 +399,7 @@ mod tests {
 
     #[test]
     fn init_command_requires_a_target_directory() {
-        let cli = Cli::parse_from(["spec42", "init", "starter-model"]);
+        let cli = Cli::parse_from(["sysmvp", "init", "starter-model"]);
         match cli.command {
             Some(Command::Init(args)) => assert_eq!(args.path, PathBuf::from("starter-model")),
             other => panic!("expected init command, got {other:?}"),
@@ -404,7 +409,7 @@ mod tests {
     #[test]
     fn bundle_and_unbundle_commands_parse_local_archive_arguments() {
         let bundle = Cli::parse_from([
-            "spec42",
+            "sysmvp",
             "bundle",
             "models",
             "-o",
@@ -422,7 +427,7 @@ mod tests {
             other => panic!("expected bundle command, got {other:?}"),
         }
 
-        let unbundle = Cli::parse_from(["spec42", "unbundle", "models.kpar", "-d", "out"]);
+        let unbundle = Cli::parse_from(["sysmvp", "unbundle", "models.kpar", "-d", "out"]);
         match unbundle.command {
             Some(Command::Unbundle(args)) => {
                 assert_eq!(args.archive, PathBuf::from("models.kpar"));
@@ -435,7 +440,7 @@ mod tests {
     #[test]
     fn generate_command_parses_output_modes_limits_and_guest_args() {
         let cli = Cli::parse_from([
-            "spec42",
+            "sysmvp",
             "generate",
             "generator.wasm",
             "models",
@@ -466,7 +471,7 @@ mod tests {
     #[test]
     fn diagram_command_parses() {
         let cli = Cli::parse_from([
-            "spec42",
+            "sysmvp",
             "diagram",
             "model",
             "--view",
@@ -492,10 +497,10 @@ mod tests {
             other => panic!("expected diagram command, got {other:?}"),
         }
         assert!(
-            Cli::try_parse_from(["spec42", "diagram", "model", "--kind", "general-view"]).is_err(),
+            Cli::try_parse_from(["sysmvp", "diagram", "model", "--kind", "general-view"]).is_err(),
             "--kind selects among the views named by --view"
         );
-        match Cli::parse_from(["spec42", "diagram", "model"]).command {
+        match Cli::parse_from(["sysmvp", "diagram", "model"]).command {
             Some(Command::Diagram(args)) => {
                 assert_eq!(args.view, None);
                 assert_eq!(args.format, DiagramFormat::Svg);
@@ -506,7 +511,7 @@ mod tests {
 
     #[test]
     fn generate_command_defaults_output_to_generated_directory() {
-        let cli = Cli::parse_from(["spec42", "generate", "generator.wasm", "model.sysml"]);
+        let cli = Cli::parse_from(["sysmvp", "generate", "generator.wasm", "model.sysml"]);
         match cli.command {
             Some(Command::Generate(args)) => {
                 assert_eq!(args.output, PathBuf::from("generated"));
@@ -517,7 +522,7 @@ mod tests {
 
     #[test]
     fn sysand_status_command_parses() {
-        let cli = Cli::parse_from(["spec42", "sysand", "status", "--format", "json"]);
+        let cli = Cli::parse_from(["sysmvp", "sysand", "status", "--format", "json"]);
         match cli.command {
             Some(Command::Sysand {
                 command: SysandCommand::Status(args),
@@ -529,7 +534,7 @@ mod tests {
     #[test]
     fn explain_diagnostic_command_parses() {
         let cli = Cli::parse_from([
-            "spec42",
+            "sysmvp",
             "explain-diagnostic",
             "--code",
             "unresolved_type_reference",
@@ -551,7 +556,7 @@ mod tests {
     #[test]
     fn model_export_command_parses() {
         let cli = Cli::parse_from([
-            "spec42",
+            "sysmvp",
             "model-export",
             "models",
             "--workspace-root",
@@ -575,7 +580,7 @@ mod tests {
 
     #[test]
     fn model_export_max_nodes_defaults_to_unbounded() {
-        let cli = Cli::parse_from(["spec42", "model-export", "models"]);
+        let cli = Cli::parse_from(["sysmvp", "model-export", "models"]);
         match cli.command {
             Some(Command::ModelExport(args)) => {
                 assert_eq!(args.max_nodes, usize::MAX);
@@ -588,7 +593,7 @@ mod tests {
     #[test]
     fn kpar_library_path_flag_parses_repeatable_id_equals_path() {
         let cli = Cli::parse_from([
-            "spec42",
+            "sysmvp",
             "--kpar-library-path",
             "domain=C:/libs/domain",
             "--kpar-library-path",
@@ -606,7 +611,7 @@ mod tests {
     #[test]
     fn project_library_flag_preserves_authored_resource_mapping() {
         let cli = Cli::parse_from([
-            "spec42",
+            "sysmvp",
             "--project-library",
             "https://example.test/stdlib=/opt/libs/stdlib-9.kpar",
         ]);
@@ -619,7 +624,7 @@ mod tests {
     #[test]
     fn disable_kpar_library_flag_parses_repeatable_id() {
         let cli = Cli::parse_from([
-            "spec42",
+            "sysmvp",
             "--disable-kpar-library",
             "domain",
             "--disable-kpar-library",
@@ -633,7 +638,7 @@ mod tests {
 
     #[test]
     fn libraries_status_command_parses_optional_id() {
-        let cli = Cli::parse_from(["spec42", "libraries", "status", "--id", "domain"]);
+        let cli = Cli::parse_from(["sysmvp", "libraries", "status", "--id", "domain"]);
         match cli.command {
             Some(Command::Libraries {
                 command: LibrariesCommand::Status(args),
@@ -644,7 +649,7 @@ mod tests {
 
     #[test]
     fn libraries_path_command_parses_without_id() {
-        let cli = Cli::parse_from(["spec42", "libraries", "path"]);
+        let cli = Cli::parse_from(["sysmvp", "libraries", "path"]);
         match cli.command {
             Some(Command::Libraries {
                 command: LibrariesCommand::Path(args),
@@ -655,7 +660,7 @@ mod tests {
 
     #[test]
     fn libraries_clear_cache_command_parses_with_id() {
-        let cli = Cli::parse_from(["spec42", "libraries", "clear-cache", "--id", "method"]);
+        let cli = Cli::parse_from(["sysmvp", "libraries", "clear-cache", "--id", "method"]);
         match cli.command {
             Some(Command::Libraries {
                 command: LibrariesCommand::ClearCache(args),

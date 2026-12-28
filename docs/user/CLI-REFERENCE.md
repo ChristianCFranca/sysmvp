@@ -1,8 +1,8 @@
 # CLI reference
 
-Everything the editor analyses is also available from the `spec42` command, with the same analysis
-engine. This page describes each command. Run `spec42 --help` for the command list and
-`spec42 <command> --help` for every option of one command. To install the tool, see
+Everything the editor analyses is also available from the `sysmvp` command, with the same analysis
+engine. This page describes each command. Run `sysmvp --help` for the command list and
+`sysmvp <command> --help` for every option of one command. To install the tool, see
 [Getting started](GETTING-STARTED.md#install-the-command-line-tool).
 
 ## Commands
@@ -11,7 +11,7 @@ engine. This page describes each command. Run `spec42 --help` for the command li
 | --- | --- |
 | [`check`](#check) | Validate a model file or workspace and write a report. |
 | [`explain-diagnostic`](#explain-diagnostic) | Explain a diagnostic code and list matching instances. |
-| [`doctor`](#doctor) | Show the configuration, standard library and Sysand status Spec42 resolved. |
+| [`doctor`](#doctor) | Show the configuration, standard library and Sysand status SysMVP resolved. |
 | [`init`](#init) | Create a validated starter workspace. |
 | [`diagram`](#diagram) | List a model's diagram views, or render one as SVG or JSON. |
 | [`model-export`](#model-export) | Export the validation summary and the resolved structure as JSON. |
@@ -45,12 +45,12 @@ engine. This page describes each command. Run `spec42 --help` for the command li
 
 The `SPEC42_CONFIG_DIR`, `SPEC42_DATA_DIR` and `SPEC42_STDLIB_PATH` environment variables relocate
 the user configuration directory, the data directory and the standard library. See
-[Troubleshooting](TROUBLESHOOTING.md) for how Spec42 resolves the standard library.
+[Troubleshooting](TROUBLESHOOTING.md) for how SysMVP resolves the standard library.
 
 ## check
 
 ```text
-spec42 check <PATH> [options]
+sysmvp check <PATH> [options]
 ```
 
 Validates a `.sysml` or `.kerml` file or a workspace directory.
@@ -64,8 +64,8 @@ Validates a `.sysml` or `.kerml` file or a workspace directory.
 | `--strict-diagnostics` | Legacy mode that skips semantic diagnostics after parse errors and suppresses shadowed unresolved warnings. |
 
 ```bash
-spec42 check model --workspace-root .
-spec42 check model --format sarif > spec42.sarif
+sysmvp check model --workspace-root .
+sysmvp check model --format sarif > sysmvp.sarif
 ```
 
 A clean run ends with a summary line and exits with `0`:
@@ -80,7 +80,7 @@ diagnostics are reported.
 ## explain-diagnostic
 
 ```text
-spec42 explain-diagnostic --code <CODE> [options]
+sysmvp explain-diagnostic --code <CODE> [options]
 ```
 
 Explains a diagnostic code: what it means and the usual fix.
@@ -94,7 +94,7 @@ Explains a diagnostic code: what it means and the usual fix.
 | `--format <FORMAT>` | `json` (default) or `text`. |
 
 ```text
-$ spec42 explain-diagnostic --code unresolved_type_reference --format text
+$ sysmvp explain-diagnostic --code unresolved_type_reference --format text
 code: unresolved_type_reference
 severity: warning
 alignment: spec_constraint
@@ -105,15 +105,15 @@ typical fix: Add or import the missing definition, fix the qualified name, or co
 ## doctor
 
 ```text
-spec42 doctor [options]
+sysmvp doctor [options]
 ```
 
-Shows what Spec42 resolved on this machine: the configuration file and directories, the standard
+Shows what SysMVP resolved on this machine: the configuration file and directories, the standard
 library it will use and its roots, the managed libraries and Sysand detection. Run it first when
 results differ from what you expect. `--format json` gives the same information for scripts.
 
 ```text
-spec42 <version>
+sysmvp <version>
 mode: doctor
 config file: (none)
 config dir: <user configuration directory>
@@ -126,21 +126,21 @@ stdlib library roots (10):
 ## init
 
 ```text
-spec42 init <PATH>
+sysmvp init <PATH>
 ```
 
 Creates a starter workspace in a new or empty directory and runs a semantic check before reporting
 success. It never overwrites existing files.
 
 ```text
-$ spec42 init my-model
+$ sysmvp init my-model
 Created starter SysML v2 workspace at my-model (6 files; validation passed).
 ```
 
 ## diagram
 
 ```text
-spec42 diagram <PATH> [--view <NAME>] [options]
+sysmvp diagram <PATH> [--view <NAME>] [options]
 ```
 
 Without `--view`, lists the model's authored diagram views as `<view kind>  <qualified name>`.
@@ -157,9 +157,9 @@ With `--view`, renders that view.
 | `--stats` | Report the size of the view's diagram product instead of rendering it. |
 
 ```text
-$ spec42 diagram model
+$ sysmvp diagram model
 state-transition-view  Views::timerStateMachine
-$ spec42 diagram model --view Views::timerStateMachine -o timer.svg
+$ sysmvp diagram model --view Views::timerStateMachine -o timer.svg
 ```
 
 A traceability matrix is drawn as the Views panel shows it under **All**: IDs, `✓`, `✗` and `?` on each
@@ -172,7 +172,7 @@ A selected view with no exposed roots produces a `warning[empty_diagram]` on sta
 ## model-export
 
 ```text
-spec42 model-export <PATH> [options]
+sysmvp model-export <PATH> [options]
 ```
 
 Writes the validation summary and a read-only, schema-versioned JSON export of the resolved
@@ -185,7 +185,7 @@ structure. The top-level keys are `workspace_root`, `summary` and `projection`.
 | `--format <FORMAT>` | `json` (default). |
 
 ```bash
-spec42 model-export model --max-nodes 500 --format json
+sysmvp model-export model --max-nodes 500 --format json
 ```
 
 For an inherited roll-up, look up the candidate usage in `projection.elements` and
@@ -198,10 +198,10 @@ describes the fields.
 ## generate
 
 ```text
-spec42 generate <GENERATOR> <PATH> [options] [-- <GENERATOR_ARGS>...]
+sysmvp generate <GENERATOR> <PATH> [options] [-- <GENERATOR_ARGS>...]
 ```
 
-Runs a sandboxed WebAssembly generator, a core module implementing the Spec42 generator ABI, against
+Runs a sandboxed WebAssembly generator, a core module implementing the SysMVP generator ABI, against
 the resolved model and writes the files it produces. For Spec42 0.63.0, rebuild existing
 plugins against the matching [generator contract](../generation/ABI.md) to pick up the
 new compatibility token. Arguments after `--` are passed to the
@@ -241,8 +241,8 @@ Exit codes:
 ## bundle and unbundle
 
 ```text
-spec42 bundle [DIRECTORY] [options]
-spec42 unbundle <ARCHIVE> [options]
+sysmvp bundle [DIRECTORY] [options]
+sysmvp unbundle <ARCHIVE> [options]
 ```
 
 `bundle` creates a validated local KPAR archive from a model directory (the current directory by
@@ -257,15 +257,15 @@ default). `unbundle` validates an archive and unpacks it atomically.
 | `-d`, `--directory <DIR>` | `unbundle` | The destination directory. |
 
 ```text
-$ spec42 bundle my-model -o my-model.kpar
+$ sysmvp bundle my-model -o my-model.kpar
 Bundled my-model into my-model.kpar
-$ spec42 unbundle my-model.kpar -d unpacked
+$ sysmvp unbundle my-model.kpar -d unpacked
 Unbundled 4 source file(s) into unpacked
 ```
 
 ## stdlib, libraries and sysand
 
-Each of these reports on the libraries Spec42 resolved. `stdlib` and `libraries` have the same three
+Each of these reports on the libraries SysMVP resolved. `stdlib` and `libraries` have the same three
 subcommands:
 
 | Subcommand | Effect |
@@ -278,7 +278,7 @@ subcommands:
 the Elan8 domain libraries.
 
 ```text
-$ spec42 stdlib status
+$ sysmvp stdlib status
 pinned version: 2026-04
 installed version: 2026-04
 install path: <data dir>/standard-library/versions/2026-04/kpar
@@ -286,5 +286,5 @@ ready: yes
 source: bundled
 ```
 
-`spec42 sysand status` reports whether the optional Sysand package manager is installed and the
-project root it detected. See [Projects and libraries](LIBRARIES.md) for how Spec42 uses Sysand.
+`sysmvp sysand status` reports whether the optional Sysand package manager is installed and the
+project root it detected. See [Projects and libraries](LIBRARIES.md) for how SysMVP uses Sysand.

@@ -233,7 +233,7 @@ pub fn install_embedded_kpar_library(
         .filter(|bytes| !bytes.is_empty())
         .ok_or_else(|| {
             format!(
-                "This spec42 binary was built without embedded {} (id={}).",
+                "This SysMVP binary was built without embedded {} (id={}).",
                 config.display_name, config.id
             )
         })?;
