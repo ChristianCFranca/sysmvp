@@ -9,6 +9,52 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-28
+
+An existing model can get new messages. A name written at the wrong end of a connector is now an
+error, and an `assert constraint` over the ends of a connector, which was never checked, now warns
+when the values contradict it.
+
+### Validation
+
+- A connector that redefines or subsets another, as in `interface :>> joint;`, has the ends of that
+  one: it is no longer an error, and an Interconnection View draws it as a line.
+- `connect a.f to b ::> c.f`, with a name on only one of the ends, is no longer an error and is drawn
+  as a line; a name written at the wrong end, as in `connect a.f to a ::> c.f`, now is one.
+- An `assert constraint` over the ends of an interface, connection or allocation definition is
+  checked at each usage, with the values of what it connects.
+
+### Calculation
+
+- A part bound to a variant that names a usage declared elsewhere, as in `variant heavy;`, has the
+  values of that usage.
+
+### Sequence View
+
+- A Sequence View draws the events and `perform` actions that no message reaches, each with its name.
+
+### General View
+
+- The lines between packages that refer to each other are straight, without a slanted line across
+  the drawing.
+- The arrow of a redefinition is drawn also when other parts in the view inherit the redefined
+  feature, and no longer to the copy of another part.
+- A derivation is labelled `«#derivation»` also when the view does not expose the connection.
+- The arrow of a `not satisfy` says «not satisfy», without the hyphen.
+
+### Interconnection View
+
+- The line of a connector that the exposed part redefines is no longer drawn beside the line of the
+  new one.
+
+### Traceability
+
+- A `satisfy` without `by` has its cell in a matrix and its arrow in a General View, from the element
+  it is written in; when the requirement is not in the view, a `satisfy requirements` compartment
+  names it.
+- The Traceability Map names what an element specializes, subsets or redefines, with a click to get
+  there, and lists the definitions that specialize a definition under How.
+
 ## [0.11.1] - 2026-12-27
 
 ### Views
