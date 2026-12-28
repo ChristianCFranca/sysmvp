@@ -41,7 +41,7 @@ function open(graph: Graph, focus = "a") {
     requests.push(elements.map(({ token, within }) => [...within, token].join(".")));
     return Promise.resolve(elements.map(({ token }) => level(graph, token)));
   };
-  const document: TraceFocusDocument = { element: element(focus), relation: null, why: level(graph, focus), how: level({}, focus), related: [] };
+  const document: TraceFocusDocument = { element: element(focus), relation: null, why: level(graph, focus), how: level({}, focus), related: [], generals: [] };
   return { tree: new TraceTree("1", document, read), requests, read, document };
 }
 

@@ -65,18 +65,18 @@ pub use sysml_resolution::{
     SatisfyEndpoint, SatisfyPolarity, SatisfyRelationship, SourceLocation, SpecializationCheckKind,
     SpecializationCheckOutcome, SpecializationCheckPrerequisite, SpecializationScope,
     StateSubactionKind, SubsettingConformance, SuggestedView, SymbolEntry, SymbolId, SymbolToken,
-    TextId, TextPosition, TextRange, TraceElement, TraceFocus, TraceGap, TraceKind, TraceLateral,
-    TraceLateralRole, TraceLevel, TraceNeighbour, TraceRelation, TraceSide, TraceTarget, TraceType,
-    TriggerKind, TypeDerivedElementCollection, TypeDerivedFactCollection, TypeDerivedFactKind,
-    TypeDerivedFactOutcome, TypeDerivedFactPrerequisite, TypeDerivedFactValue,
-    TypeDerivedRelationshipCollection, TypeFeaturingCheckKind, TypeFeaturingCheckOutcome,
-    TypeFeaturingCheckPrerequisite, TypeReference, UnitResolution, UnsupportedConstruct,
-    UnsupportedConstructId, UsageKind, ValueKind, VerificationOutcome, VerificationRequirement,
-    ViewExposedElements, ViewExposure, ViewExposureObstacle, ViewExposureTarget,
-    ViewFilterComparison, ViewFilterCondition, ViewFilterOperand, ViewFilterPredicate,
-    ViewFilterSource, ViewFilterTarget, ViewRendering, ViewSelection, ViewSelectionObstacle,
-    ViewSelectionOutcome, ViewSpecification, ViewSuggestion, Visibility, VisibilityProvenance,
-    VisibleMemberRef, VisibleMembers,
+    TextId, TextPosition, TextRange, TraceElement, TraceFocus, TraceGap, TraceGeneral,
+    TraceGeneralKind, TraceKind, TraceLateral, TraceLateralRole, TraceLevel, TraceNeighbour,
+    TraceRelation, TraceSide, TraceTarget, TraceType, TriggerKind, TypeDerivedElementCollection,
+    TypeDerivedFactCollection, TypeDerivedFactKind, TypeDerivedFactOutcome,
+    TypeDerivedFactPrerequisite, TypeDerivedFactValue, TypeDerivedRelationshipCollection,
+    TypeFeaturingCheckKind, TypeFeaturingCheckOutcome, TypeFeaturingCheckPrerequisite,
+    TypeReference, UnitResolution, UnsupportedConstruct, UnsupportedConstructId, UsageKind,
+    ValueKind, VerificationOutcome, VerificationRequirement, ViewExposedElements, ViewExposure,
+    ViewExposureObstacle, ViewExposureTarget, ViewFilterComparison, ViewFilterCondition,
+    ViewFilterOperand, ViewFilterPredicate, ViewFilterSource, ViewFilterTarget, ViewRendering,
+    ViewSelection, ViewSelectionObstacle, ViewSelectionOutcome, ViewSpecification, ViewSuggestion,
+    Visibility, VisibilityProvenance, VisibleMemberRef, VisibleMembers,
 };
 
 pub use sysml_resolution::source::RootDigest;
@@ -296,6 +296,12 @@ impl TraceQueries<'_> {
     /// How a trace presents one element.
     pub fn element(&self, symbol: SymbolId) -> Option<TraceElement> {
         self.model.trace_element(symbol)
+    }
+
+    /// What the author wrote that `symbol` specializes: definitions, or subsetted, redefined and
+    /// referenced usages.
+    pub fn generals(&self, symbol: SymbolId) -> Box<[TraceGeneral]> {
+        self.model.trace_generals(symbol)
     }
 
     /// The name of an element as the source writes it: in quotes unless it is a basic name.

@@ -27,6 +27,7 @@ async function openPanel(answer?: (params: TraceFocusParams) => TraceFocusResult
       why: { rows: [], omitted: 0, gaps: [] },
       how: { rows: [], omitted: 0, gaps: [] },
       related: [],
+      generals: [],
     },
   });
   const names = ["", "first", "second", "third"];

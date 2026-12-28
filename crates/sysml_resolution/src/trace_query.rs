@@ -187,6 +187,29 @@ pub struct TraceType {
     pub location: SourceLocation,
 }
 
+/// How the notation relates an element to one it specializes (SysML 7.6.3).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum TraceGeneralKind {
+    /// `:>` of a definition.
+    Specializes,
+    /// `:>` of a usage.
+    Subsets,
+    /// `:>>`.
+    Redefines,
+    /// `::>`.
+    References,
+}
+
+/// An element that another one specializes by what its author wrote.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TraceGeneral {
+    pub kind: TraceGeneralKind,
+    pub identity: SymbolId,
+    /// Its owner, when both elements have the same name and only the owner tells them apart.
+    pub owner: Option<SymbolId>,
+    pub location: SourceLocation,
+}
+
 /// How a trace presents one element: what identifies it to a reader.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TraceElement {

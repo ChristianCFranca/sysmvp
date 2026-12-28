@@ -4,14 +4,15 @@ use std::collections::BTreeMap;
 
 use sysml_query::resolved_slice::{
     ElementKind, PublishedModel, QueryAnswer, QueryOutcome, SourceLocation, SymbolId, SymbolToken,
-    TextPosition, TraceElement, TraceFocus, TraceGap, TraceKind, TraceLateralRole, TraceLevel,
-    TraceNeighbour, TraceRelation, TraceSide, TraceTarget,
+    TextPosition, TraceElement, TraceFocus, TraceGap, TraceGeneral, TraceGeneralKind, TraceKind,
+    TraceLateralRole, TraceLevel, TraceNeighbour, TraceRelation, TraceSide, TraceTarget,
 };
 
 use crate::trace_wire::{
-    TraceAt, TraceElementLabel, TraceFocusDocument, TraceFocusResult, TraceGapName, TraceKindName,
-    TraceLevelDocument, TraceLevelsResult, TracePlace, TraceRelatedRow, TraceRelationLabel,
-    TraceRole, TraceRow, TraceSideName, TraceTargetLabel, TraceTypeLabel,
+    TraceAt, TraceElementLabel, TraceFocusDocument, TraceFocusResult, TraceGapName,
+    TraceGeneralLabel, TraceGeneralName, TraceKindName, TraceLevelDocument, TraceLevelsResult,
+    TracePlace, TraceRelatedRow, TraceRelationLabel, TraceRole, TraceRow, TraceSideName,
+    TraceTargetLabel, TraceTypeLabel,
 };
 use crate::wire::SourceRef;
 
@@ -95,6 +96,12 @@ fn focus_document(model: &PublishedModel, focus: &TraceFocus) -> Option<TraceFoc
     Some(TraceFocusDocument {
         element: element(model, symbol)?,
         relation: relation.map(|relation| relation_label(model, relation)),
+        generals: model
+            .trace()
+            .generals(symbol)
+            .iter()
+            .filter_map(|general| general_label(model, general))
+            .collect(),
         why: level(model, symbol, &[], TraceSide::Why),
         how: level(model, symbol, &[], TraceSide::How),
         related: related
@@ -115,6 +122,26 @@ fn focus_document(model: &PublishedModel, focus: &TraceFocus) -> Option<TraceFoc
                 })
             })
             .collect(),
+    })
+}
+
+fn general_label(model: &PublishedModel, general: &TraceGeneral) -> Option<TraceGeneralLabel> {
+    let trace = model.trace();
+    let name = trace.spelling(general.identity)?;
+    let owner = general.owner.and_then(|owner| trace.spelling(owner));
+    Some(TraceGeneralLabel {
+        relation: match general.kind {
+            TraceGeneralKind::Specializes => TraceGeneralName::Specializes,
+            TraceGeneralKind::Subsets => TraceGeneralName::Subsets,
+            TraceGeneralKind::Redefines => TraceGeneralName::Redefines,
+            TraceGeneralKind::References => TraceGeneralName::References,
+        },
+        token: model.symbol_token(general.identity)?.into_string(),
+        name: match owner {
+            Some(owner) => format!("{owner}::{name}"),
+            None => name.into_owned(),
+        },
+        source: source(model, general.location),
     })
 }
 

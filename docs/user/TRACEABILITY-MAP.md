@@ -19,6 +19,11 @@ Each side keeps its direction at every level. A row says the relationship, the e
 has one, its `doc` text. The relationship has the colour it has in the traceability matrix of a
 [Grid View](DIAGRAM-VIEW.md#view-kinds).
 
+Below the name of the element, the map says what the element specializes: `specializes` for a
+definition, `subsets`, `redefines` or `references` for a usage. It is not under **Why**, because
+specializing says what kind of thing the element is, not why it exists. What the element inherits is
+declared there.
+
 | Note | Meaning |
 | --- | --- |
 | `via BrakeController` | The definition, or the more general element, states the relationship. The element inherits it. |
@@ -37,6 +42,7 @@ has one, its `doc` text. The relationship has the colour it has in the traceabil
 | Click a row | Its declaration opens. The map stays. |
 | Click the type, as `Pump` in `pump : Pump` | The definition opens. A usage with no `doc` of its own shows the text of its definition. |
 | Click the relationship, as **satisfies** | The statement that declares it opens. |
+| Click what the element specializes | Its declaration opens. Double-click it, or press `Shift+Enter`, to trace from it. |
 | Double-click a row, or click its target icon | The map traces from that element. |
 | **Back**, **Forward** | The elements traced before, with the rows you had open. `Alt+Left`, `Alt+Right`. |
 | **Filter** | Keeps the rows that match a name, a type, an ID or a text, and the ones that lead to them. |
@@ -71,7 +77,7 @@ where the side is SysMVP's reading of the specification (SysML 2.0).
 | A `viewpoint` in a view | the viewpoint | the view | 7.26.3 |
 | An action in an action, a case in a case, a requirement in a requirement | the outer one | the inner one | 7.17.2, 7.21.2; the side is SysMVP's reading |
 | A usage of a definition | | the usages of the definition | 7.6 |
-| A usage that subsets or redefines another | | the more specific one | 7.6.3 |
+| A definition that specializes another, a usage that subsets or redefines another | | the more specific one, with its own usages below it | 7.6.3 |
 
 The objective of a case stands for the case: a concern it frames is framed by the case. The branches
 of an `if` and the body of a loop stand for the action around them.

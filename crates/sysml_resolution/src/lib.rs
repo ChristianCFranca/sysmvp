@@ -171,8 +171,8 @@ pub use state_query::{
 };
 pub use sysml_contract::EffectiveNameProvenance;
 pub use trace_query::{
-    TraceElement, TraceFocus, TraceGap, TraceKind, TraceLateral, TraceLateralRole, TraceLevel,
-    TraceNeighbour, TraceRelation, TraceSide, TraceTarget, TraceType,
+    TraceElement, TraceFocus, TraceGap, TraceGeneral, TraceGeneralKind, TraceKind, TraceLateral,
+    TraceLateralRole, TraceLevel, TraceNeighbour, TraceRelation, TraceSide, TraceTarget, TraceType,
 };
 pub use traceability::{
     BindingConnector, BindingConnectorCheckKind, BindingConnectorValidationOutcome,
@@ -1373,6 +1373,12 @@ impl PublishedResolution {
     /// How a trace presents one element.
     pub fn trace_element(&self, symbol: SymbolId) -> Option<TraceElement> {
         self.model.trace_element(symbol)
+    }
+
+    /// What the author wrote that `symbol` specializes: definitions, or subsetted, redefined and
+    /// referenced usages.
+    pub fn trace_generals(&self, symbol: SymbolId) -> Box<[TraceGeneral]> {
+        self.model.trace_authored_generals(symbol)
     }
 
     /// The name of an element as the source writes it: in quotes unless it is a basic name.
