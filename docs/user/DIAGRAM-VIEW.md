@@ -101,6 +101,10 @@ A compartment lists members in the order of the model text, each written as it w
 | `strip :>> designator` | A redefinition that gives the feature a new name. |
 | `^width : LengthValue` | An inherited feature. Inherited features come first, and only when the general type is not in the view. |
 
+A `satisfy` whose requirement is not in the view is a line under `satisfy requirements`: `maxMass`,
+`not maxMass` for a `not satisfy`, or `maxMass by rotor` when it names another element. With the
+requirement in the view, it is an arrow from the element that satisfies it, with or without `by`.
+
 A `port def` does not list the conjugate (`~FuelPort`) that it declares implicitly; `~` appears where a
 port uses it, as in `inlet : ~FuelPort`.
 

@@ -110,7 +110,7 @@ part pump {
 Constraint 'withinLimit' is asserted in 'pump', but `value <= limit` is false (value = 4, limit = 3).
 ```
 
-The parts and usages that inherit the assertion are checked with their own values. As with `satisfy`, a claim the values do not decide is not reported.
+The parts and usages that inherit the assertion are checked with their own values. An assertion over the ends of a `connection def`, `interface def` or `allocation def` is checked at each usage, with the values of what it connects. As with `satisfy`, a claim the values do not decide is not reported.
 
 ## How follow-on diagnostics are reported
 

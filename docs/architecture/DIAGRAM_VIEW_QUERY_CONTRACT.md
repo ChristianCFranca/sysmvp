@@ -150,8 +150,9 @@ and gives `name = value` for each. A cell without a value is null. Each row reta
 source location.
 
 General and Grid views consume the semantic requirement traceability facts. Satisfaction
-edges point from the satisfying feature to the requirement. Negative claims have kind
-`not-satisfy`. Verification edges point from the enclosing verification case to the
+edges point from the satisfying feature to the requirement. Without `by`, that is the definition or
+usage the satisfy is written in, and an element that only inherits the satisfy has no edge for it.
+Negative claims have kind `not-satisfy`, and their node ends its `declarationPrefix` with `not`. Verification edges point from the enclosing verification case to the
 verified requirement. Derivation edges point from the original requirement to each derived
 requirement, and the connection carries its prefix keywords (`#derivation`) whether or not the
 view exposes it. The view's filters apply to the relationship and its endpoints. Grid views use

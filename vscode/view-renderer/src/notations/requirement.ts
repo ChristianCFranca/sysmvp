@@ -125,7 +125,7 @@ const requirementElements: ElementNotation = {
 /** `«satisfy»`, `«not satisfy»`, `«verify»`: dashed, open arrowhead at the requirement. */
 const TRACE_KEYWORDS: Record<string, string> = {
   satisfy: "satisfy",
-  notSatisfy: "not satisfy",
+  "not-satisfy": "not satisfy",
   verify: "verify",
 };
 

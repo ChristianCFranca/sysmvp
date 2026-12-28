@@ -28,7 +28,10 @@ use crate::expression::{
     ExpressionNode, ExpressionNodeKind, ExpressionOperator, ExpressionOutcome, PublishedExpression,
 };
 use crate::index::types::{ScopeBits, TypeIndex};
-use crate::lower::facts::{AuthoredExpression, PendingEvaluationFact};
+use crate::lower::facts::{
+    AuthoredExpression, AuthoredReference, MemberAccessNarrowing, MemberAccessTarget,
+    PendingEvaluationFact,
+};
 use crate::lower::storage::{ParsedSources, SemanticModelStorage};
 use crate::model::evaluation::evaluated_scalar;
 use crate::model::resolver::SemanticModel;
@@ -335,11 +338,17 @@ impl ResolvedExpressionIndex {
                             .member_access_paths
                             .get(reference_id)
                             .and_then(|path| path.first());
-                        if matches!(root, Some(ResolutionStatus::Resolved(root)) if substitutions.contains_key(root))
-                        {
+                        let root = match root {
+                            Some(ResolutionStatus::Resolved(root)) => substitutions.get(root),
+                            _ => None,
+                        };
+                        if let Some(root) = root {
                             let mut contextual_reference =
                                 inputs.storage.references[reference_id.index()].clone();
                             contextual_reference.source = context;
+                            if let [root] = root.as_slice() {
+                                start_chain_at(&mut contextual_reference, *root);
+                            }
                             let mut candidates = Vec::new();
                             let mut next_candidates = Vec::new();
                             let mut ambiguous_candidates =
@@ -462,6 +471,28 @@ impl ResolvedExpressionIndex {
         self.row(declaration)
             .or_else(|| self.row(self.bodies.get(declaration.index()).copied().flatten()?))
     }
+}
+
+/// Roots a chain at the feature its first name stands for in a context. That feature is settled by
+/// identity, and its name may not lead back to it: a redefinition can be named otherwise, and what
+/// a connector writes is looked up outside the connector, where its own ends have no name.
+fn start_chain_at(reference: &mut AuthoredReference, root: DeclarationId) {
+    let mut narrowings = reference.member_access_narrowings.to_vec();
+    if narrowings
+        .iter()
+        .any(|narrowing| narrowing.segment_count == 0)
+    {
+        return;
+    }
+    // First, so that a cast written on the first name still applies.
+    narrowings.insert(
+        0,
+        MemberAccessNarrowing {
+            segment_count: 1,
+            target: MemberAccessTarget::ExpressionResult(root),
+        },
+    );
+    reference.member_access_narrowings = narrowings.into_boxed_slice();
 }
 
 /// Identity-based effective substitutions: only canonical feature-specialization edges can

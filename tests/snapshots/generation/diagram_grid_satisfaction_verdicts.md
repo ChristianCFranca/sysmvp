@@ -1962,6 +1962,9 @@ package Verdicts {
       {
         "compartments": [],
         "conjugated": false,
+        "declarationPrefix": [
+          "not"
+        ],
         "direction": null,
         "featureDirection": null,
         "metaclass": "SatisfyRequirementUsage",

@@ -49,6 +49,8 @@ const FIXTURES = [
   ["lighting-structure", "vscode/view-renderer/test/models/lighting", "Lighting::structure"],
   ["lighting-wiring", "vscode/view-renderer/test/models/lighting", "Lighting::wiring"],
   ["satisfy-verdicts", "vscode/view-renderer/test/models/verdicts", "DroneVerdicts::requirements"],
+  ["satisfy-arrows", "vscode/view-renderer/test/models/satisfies", "PumpSatisfies::arrows"],
+  ["satisfy-compartments", "vscode/view-renderer/test/models/satisfies", "PumpSatisfies::compartments"],
   ["requirement-frames", "vscode/view-renderer/test/models/frames", "KettleFrames::frameArrows"],
   ["requirement-framers", "vscode/view-renderer/test/models/frames", "KettleFrames::framers"],
   ["requirement-frame-into-package", "vscode/view-renderer/test/models/frames", "KettleFrames::intoPackage"],

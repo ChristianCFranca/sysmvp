@@ -1313,7 +1313,8 @@ pub(crate) struct MemberAccessNarrowing {
     pub(crate) target: MemberAccessTarget,
 }
 
-/// Lookup starts from a resolved reference (casts/callees) or an owned expression's result.
+/// Lookup starts from a resolved reference (casts/callees) or a feature already settled: an owned
+/// expression's result, or what the first name of a chain stands for in a context.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum MemberAccessTarget {
     Reference(AuthoredReferenceId),

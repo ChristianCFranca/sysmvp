@@ -58,7 +58,7 @@ unsupported. Generator ABI v7 does not expose these additional static/contextual
 | Field | Meaning |
 | --- | --- |
 | `token`, `location` | The satisfy usage. |
-| `requirement`, `satisfying_element` | The two ends, as resolved. |
+| `requirement`, `satisfying_element` | The two ends, as resolved. Without `by`, the satisfying element is the definition or usage the satisfy is written in. |
 | `negated` | `true` for `not satisfy`. |
 | `verdict` | About the requirement: `met`, `assumption-not-met` (an assumed constraint is false, so the requirement is true), `not-met`, `undetermined`, `no-constraint` (only text) or `not-run`. |
 | `claim_holds` | About the claim, polarity included: `true`, `false`, or `null` when undecided. |

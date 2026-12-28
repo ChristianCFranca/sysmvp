@@ -183,6 +183,16 @@ export function generalContent(context: BuildContext): SceneContent {
   });
   const drawnDots = new Set(segments.keys());
 
+  // A satisfy is an arrow only between two boxes. One whose requirement is drawn inside the element
+  // that satisfies it is a line of that element's compartments instead.
+  const isDrawnSatisfy = (edge: ProductEdge) => {
+    const [from, to] = [attach(edge.source), attach(edge.target)];
+    return from !== undefined && to !== undefined && from !== to;
+  };
+  const satisfyEdges = projection.edges.filter((edge) => edge.kind === "satisfy" || edge.kind === "not-satisfy");
+  const satisfyArrows = new Set(satisfyEdges.filter(isDrawnSatisfy).map((edge) => edge.origin));
+  const satisfyLines = new Set(satisfyEdges.map((edge) => edge.origin).filter((origin) => !satisfyArrows.has(origin)));
+
   // Pass 2: scene nodes.
   const emit = (item: Planned): SceneNode => {
     const node = nodes[item.index];
@@ -197,7 +207,7 @@ export function generalContent(context: BuildContext): SceneContent {
       .map(({ kind, members }): SceneCompartment => {
         const isMetadata = kind === "metadata";
         const shown = members.filter(
-          ({ index, inherited }) => !(hideInherited && inherited) && (isMetadata || listed(index)) && !drawn.has(index) && !isPrefixAnnotation(nodes[index]),
+          ({ index, inherited }) => !(hideInherited && inherited) && (isMetadata || listed(index) || satisfyLines.has(index)) && !drawn.has(index) && !isPrefixAnnotation(nodes[index]),
         );
         return {
           title: compartmentTitle(node, kind, shown.map(({ index }) => index)),

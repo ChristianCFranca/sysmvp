@@ -194,6 +194,22 @@ An end that is a port of the right type with its items the other way round keeps
 | [S7-031](../tests/snapshots/validation/spec_rules/s7_031.md) | A metadata usage must bind every required feature of its definition (lower multiplicity >= 1 and no default value); leaving one unbound is an error. | `metadata def MD { attribute approved : Boolean; } metadata m : MD about X;   // error. Fine: @Risk { technicalRisk = medium; } (other features are [0..1])` | SysML 2.0 7.27.1, p. 157: "If the definition does have features, then the metadata usage must provide value bindings for all of them, specifying metadata for the annotated element." | **error** | nothing | "Must provide value bindings for all of them" (7.27.1; KerML 7.4.13 says the same). Taken literally it would reject the spec's own Annex A, which binds only some optional features of @Risk and @StatusInfo (all [0..1]). The reading that fits both texts and the examples: optional features ([0..1], [0..*]) and features with a default value in the definition may be omitted; a required feature without default leaves the metadata with no value where multiplicity demands one, so it is an error. |
 | S7-042 | A `#Name` prefix keyword carries only the typing; a body is a syntax error. | `#MD { a = true; } part def Y;` | SysML 2.0 8.2.2.27, p. 192: "PrefixMetadataUsage : MetadataUsage = ownedRelationship += OwnedFeatureTyping" | not checked | warning (`unsupported_package_member`) | The example is valid text. `PrefixMetadataUsage` has no body, but `#MD { a = true; }` also matches `ExtendedUsage` (8.2.2.6 and 8.2.2.27: `UnextendedUsagePrefix UsageExtensionKeyword+ Usage`, every part of the prefix and the name optional), a member of `NonOccurrenceUsageElement`: an anonymous usage tagged `#MD` with a body of its own, followed by a separate `part def Y`. The pilot accepts it. The note restricting `UsageExtensionKeyword` to `SemanticMetadata` belongs to the graphical notation (8.2.3), not to the text. SysMVP does not model this usage yet, hence its warning. |
 
+### The values of a variant that names another usage
+
+```sysml
+part heavy : Motor { :>> mass = 9; }
+part def Drill { variation part motor : Motor { variant heavy; } }
+part drill : Drill { part :>> motor = motor::heavy; }
+```
+
+`variant heavy;` declares a variant that reference-subsets `heavy` (SysML 2.0 7.6.7, p. 43), so it has
+no default multiplicity: 7.6.3 gives `1..1` only to a usage without a subsetting. The binding does
+decide it. Both sides of a binding have the same values (KerML 1.0 7.4.6.1), and `drill.motor` has
+exactly one. Decision (2026-12-28): what a feature with one value is bound to is read as one value,
+so `drill.motor.mass` is 9. A variation that declares another multiplicity (`motors : Motor[2]`) is
+still not decided. Fixture:
+[value_through_variant_of_usage](../tests/snapshots/resolution/value_through_variant_of_usage.md).
+
 ### Comparing enumerated values
 
 `enum def Mode { enum normal; enum degraded; }` gives its values no expression. An enumeration
@@ -384,6 +400,47 @@ that the constraint is false (SysML 2.0 7.20.3), so there the warning is for a c
 true. A claim the values do not decide is not reported. Fixtures:
 [requirement_satisfaction_claim](../tests/snapshots/conformance/requirement_satisfaction_claim.md) and
 [asserted_constraint_with_parameters](../tests/snapshots/conformance/asserted_constraint_with_parameters.md).
+
+### An assertion over the ends of a connector
+
+```sysml
+interface def Joint {
+    end port a : Face;
+    end port b : Face;
+    assert constraint { a.holes == b.holes }
+}
+interface flanges : Joint connect pump.face to pipe.face;
+```
+
+"An interface definition or usage can contain constraints (see 7.20) to constrain the values of the
+features of the ports on its ends" (SysML 2.0 7.14.1, p. 74), and an asserted constraint must be true
+at all times (7.20.3, p. 128). The specification does not oblige a tool to evaluate it, only allows
+it to flag the inconsistency (7.20.1, p. 126). SysMVP does so for the same assertion in a part, so
+silence at an interface would read as a pass.
+
+Each end of `flanges` redefines the end of `Joint` at its position and reference-subsets the port it
+connects (8.4.10.2). It has exactly one value (7.13.2, p. 68), which is a value of that port
+(KerML 1.0 8.4.4.6.1). Decision (2026-12-28): `a.holes` in `flanges` is read from `pump.face`, as
+`pump` has it where `flanges` is declared, and a false assertion is the warning
+`analysis_constraint_failed` at the usage. Named ends, unnamed ends and connections, allocations and
+interfaces are alike. An end that connects a feature of several parts (`pumps : Pump[2]`) decides
+nothing. Fixture:
+[constraint_over_connection_ends](../tests/snapshots/resolution/constraint_over_connection_ends.md).
+
+### Where a satisfy without `by` is shown
+
+`part casing { satisfy light; }` has as its satisfying feature the "containing definition or usage"
+(SysML 2.0 7.21.4, p. 136), and Table 20 (p. 132) gives it the same drawing as `satisfy light by
+casing;`: an arrow from `casing` to `light`. Where the requirement is not in the view, or is in the
+same box, there is no arrow, and the `satisfy requirements` compartment of Table 20 names it. The
+grammar leaves the text of that compartment open (`text-block`, 8.2.3.21); a line there is what the
+satisfy says after its keyword: `light`, `not strong`, `short by rotor`.
+
+Decision (2026-12-28): the arrow, and the cell of a matrix, belong to the element the satisfy is
+written in. A usage that inherits the satisfy lists it with `^` in its compartment and has no arrow
+of its own, because the verdict on the arrow is about the values of the declaring element. Fixtures:
+[diagram_general_satisfy_without_by](../tests/snapshots/generation/diagram_general_satisfy_without_by.md)
+and [diagram_grid_satisfy_without_by](../tests/snapshots/generation/diagram_grid_satisfy_without_by.md).
 
 ### A satisfy whose `by` names its own subject
 

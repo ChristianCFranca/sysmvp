@@ -22,7 +22,7 @@ const EDGE_STYLES: Record<string, string> = {
 /** Relationship kinds drawn as a dashed dependency with their keyword (8.2.3.x). */
 const DEPENDENCY_KEYWORDS: Record<string, string> = {
   satisfy: "satisfy",
-  notSatisfy: "not satisfy",
+  "not-satisfy": "not satisfy",
   verify: "verify",
   derivation: "derive",
   allocate: "allocate",

@@ -1257,7 +1257,10 @@ impl<'a, D> Evaluator<'a, D> {
                     _ => Ok(None),
                 }
             }
-            [] => Ok(None),
+            [] => match self.related_feature(place)? {
+                Some(related) => self.descend(|this| this.site(related)),
+                None => Ok(None),
+            },
             [valued] => {
                 let expression = self.model.value_expression(*valued);
                 let from = if self.model.feature_value_record(*valued).is_some() {
@@ -1316,7 +1319,7 @@ impl<'a, D> Evaluator<'a, D> {
                 repetition = repetition.times(count);
                 repeated.get_or_insert_with(|| walked.as_str().into());
             }
-            let within = self.referent(place)?;
+            let within = self.holder(place, target)?;
             place = self
                 .member(within, target)?
                 .ok_or_else(|| unresolved(self))?;
@@ -1496,9 +1499,68 @@ impl<'a, D> Evaluator<'a, D> {
                     .ok_or_else(|| Obstacle::Unsupported {
                         expression: this.text(expression),
                     })?;
-            let bound = this.follow_path(from, reference)?;
+            // A binding gives both sides the same values (KerML 7.4.6.1), so what a feature with one
+            // value is bound to has one too, unless its own multiplicity says otherwise.
+            let naming = if this.declares_one(place) {
+                Naming::Subject
+            } else {
+                Naming::Value
+            };
+            let bound = this.walk(from, reference, naming)?.place;
             this.referent(bound)
         })
+    }
+
+    /// Where the feature `target` of what a path reached is read: in the element `place` is bound
+    /// to and, when that is the end of a connector, in the feature the end connects, unless the end
+    /// declares `target` itself.
+    fn holder(&mut self, place: PlaceId, target: DeclarationId) -> Result<PlaceId, Obstacle> {
+        self.descend(|this| {
+            let place = this.referent(place)?;
+            let end = this.place(place).declaration;
+            let declares = |general: DeclarationId| {
+                this.model
+                    .child_declarations(general)
+                    .iter()
+                    .any(|member| *member == target || this.redefines(*member, target))
+            };
+            if declares(end)
+                || this
+                    .model
+                    .types
+                    .specialization()
+                    .ancestors_in_scope(end, ScopeBits::Redefinition)
+                    .any(declares)
+            {
+                return Ok(place);
+            }
+            match this.related_feature(place)? {
+                Some(related) => this.holder(related, target),
+                None => Ok(place),
+            }
+        })
+    }
+
+    /// The feature connected at the end of a connector, seen from where the connector is: the
+    /// participant of a connection at that end is a value of it (KerML 8.4.4.6.1). `None` for
+    /// anything but an end, and for an end that connects nothing, as in a definition.
+    fn related_feature(&mut self, end: PlaceId) -> Result<Option<PlaceId>, Obstacle> {
+        let Place {
+            declaration, owner, ..
+        } = self.place(end);
+        let Some(connector) = owner else {
+            return Ok(None);
+        };
+        let Some(reference) = self
+            .model
+            .connected_feature_reference(self.place(connector).declaration, declaration)
+        else {
+            return Ok(None);
+        };
+        // An end has exactly one participant (SysML 7.13.2), as a subject has one value.
+        let from = self.place(connector).owner.unwrap_or(connector);
+        self.descend(|this| this.walk(from, reference, Naming::Subject))
+            .map(|walked| Some(walked.place))
     }
 
     /// The reference an expression consists of, when it is nothing but one (`heavy`, `d.engine`).
@@ -1558,10 +1620,12 @@ impl<'a, D> Evaluator<'a, D> {
     /// Whether a feature has exactly one value per value of its owner, so that a path through it
     /// names one thing (KerML 7.3.4.2; the SysML default multiplicity is 7.6.3).
     fn single_valued(&mut self, place: PlaceId) -> bool {
+        matches!(self.site(place), Ok(Some(_))) || self.declares_one(place)
+    }
+
+    /// Whether the multiplicity of a feature, written or by default, is exactly one.
+    fn declares_one(&self, place: PlaceId) -> bool {
         let declaration = self.place(place).declaration;
-        if matches!(self.site(place), Ok(Some(_))) {
-            return true;
-        }
         let Some(record) = self.model.storage.declaration(declaration) else {
             return false;
         };
