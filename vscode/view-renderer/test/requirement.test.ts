@@ -22,6 +22,35 @@ describe("the verdict of a satisfy (7.21.4)", () => {
   });
 });
 
+describe("a satisfy without `by` (7.21.4, Table 20)", () => {
+  it("is an arrow from the element it is written in, and only from that one", () => {
+    const { nodes, edges } = buildScene(fixture("satisfy-arrows"), createDefaultRegistry());
+    const names = new Map([...walkNodes(nodes)].map((node) => [node.id, node.header.flat().find((part) => part.role === "name")?.text]));
+    const satisfies = edges
+      .filter((edge) => edge.style === "dependency")
+      .map((edge) => [names.get(edge.source), edge.labels.map((label) => text(label.line)).join(), names.get(edge.target)].join(" "));
+    expect(satisfies.sort()).toEqual([
+      "Flange «not satisfy» strong",
+      "Flange «satisfy» light",
+      "casing «satisfy» light",
+      "rotor «satisfy» light",
+      "rotor «satisfy» short",
+    ]);
+    // A requirement of its own is in the same box, so there is no arrow to draw.
+    expect(compartments(byName(nodes, "gasket"))).toMatchObject({ requirements: ["thin : MaxMass"], "satisfy requirements": ["thin", "soft : MaxMass"] });
+    expect(compartments(byName(nodes, "Flange"))["satisfy requirements"]).toBeUndefined();
+  });
+
+  it("names its requirement in the satisfy requirements compartment when that is not in the view", () => {
+    const { nodes } = buildScene(fixture("satisfy-compartments"), createDefaultRegistry());
+    const lines = (name: string) => compartments(byName(nodes, name))["satisfy requirements"];
+    expect(lines("Flange")).toEqual(["light", "not strong"]);
+    expect(lines("casing")).toEqual(["light", "short by rotor"]);
+    expect(lines("rotor")).toEqual(["light"]);
+    expect(lines("spareGasket")).toEqual(["^thin", "^soft : MaxMass"]);
+  });
+});
+
 describe("requirement notation (8.2.3.21)", () => {
   it("names a requirement with its prefix keywords, short name and type", () => {
     const node = byName(scene().nodes, "boilTimeLimit");

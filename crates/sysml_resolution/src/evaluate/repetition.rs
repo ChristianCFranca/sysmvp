@@ -143,7 +143,16 @@ impl Repetitions {
         let mut scope = scope.to_vec();
         let mut repetition = Repetition::ONCE;
         for hop in hops.into_iter().take(before_last).flatten() {
-            repetition = repetition.times(self.of_feature(storage, &scope, hop));
+            // An end of a connector stands for one value of the feature connected there, which
+            // this path does not name: how many values that has, and which, is not known here.
+            let is_end = storage
+                .declaration_facts(hop)
+                .is_some_and(|facts| facts.modifiers.end || facts.positional_end.is_some());
+            repetition = repetition.times(if is_end {
+                Repetition::Unknown
+            } else {
+                self.of_feature(storage, &scope, hop)
+            });
             scope.push(hop);
         }
         repetition

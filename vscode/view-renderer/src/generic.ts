@@ -149,6 +149,13 @@ export function referencedLabel(product: DiagramProduct, event: number): string 
   return relatedLabels(product, event, "referenceSubsetting", "event")[0] ?? "";
 }
 
+const SATISFY_METACLASS = "SatisfyRequirementUsage";
+
+/** What an unnamed satisfy names: `satisfy leve;` says `leve` (Table 20, satisfy requirements compartment). */
+function satisfiedLabel(product: DiagramProduct, satisfy: number): string | undefined {
+  return relatedLabels(product, satisfy, "satisfySource", "requirement")[0];
+}
+
 function relatedLabels(product: DiagramProduct, source: number, kind: Projection["relationships"][number]["kind"], what: string): string[] {
   const labels: string[] = [];
   for (const relationship of product.projection.relationships) {
@@ -252,6 +259,7 @@ export function memberLine(context: BuildContext, index: number, inherited: bool
   const node = context.projection.nodes[index];
   const types = typeLabels(node);
   const relationships = declaredRelationships(context, index);
+  const satisfies = node.metaclass === SATISFY_METACLASS;
   const line: TextLine = [];
   if (inherited) line.push(run("^", "memberType"));
   if (node.direction) line.push(run(`${node.direction} `, "memberType"));
@@ -260,7 +268,7 @@ export function memberLine(context: BuildContext, index: number, inherited: bool
   // The name an unnamed redefinition takes is the one its `:>>` says, so that comes first.
   const naming = node.nameIsImplied ? relationships.find(({ symbol }) => symbol === ":>>") : undefined;
   if (naming) line.push(run(`${naming.symbol} `, "memberType"), run(naming.label, "member"));
-  else line.push(run(node.name ?? keywordOf(node.metaclass), "member"));
+  else line.push(run(node.name ?? (satisfies ? satisfiedLabel(context.product, index) : undefined) ?? keywordOf(node.metaclass), "member"));
   // A conjugated port is typed `~P` (8.2.3.12).
   if (types.length > 0) line.push(run(" : ", "memberType"), run(`${node.conjugated ? "~" : ""}${types.join(", ")}`, "memberType"));
   if (node.multiplicity) line.push(run(` ${node.multiplicity}`, "memberType"));
@@ -268,6 +276,9 @@ export function memberLine(context: BuildContext, index: number, inherited: bool
     if (relationship !== naming) line.push(run(` ${relationship.symbol} ${relationship.label}`, "memberType"));
   }
   if (node.valuePart) line.push(run(` ${valueText(node.valuePart)}`, "memberType"));
+  // Without `by`, the element whose compartment this is satisfies the requirement (7.21.4).
+  const by = satisfies ? relatedLabels(context.product, index, "satisfyTarget", "element") : [];
+  if (by.length > 0) line.push(run(` by ${by.join(", ")}`, "memberType"));
   return line;
 }
 
@@ -315,7 +326,8 @@ export interface CompartmentMember {
  * The compartments of a node, one of each kind: a compartment lists the inherited members (`^`)
  * and then the node's own (Tables 4 and 5), each in the order of the model text. The conjugated
  * port definition (`~P`) that every port definition declares implicitly (7.12.3) is left out: it
- * says nothing the port definition does not.
+ * says nothing the port definition does not. The requirements an element declares and the ones it
+ * satisfies are in the same product compartment, and in two here (Table 20).
  */
 export function compartmentsOf(projection: Projection, node: ProductNode): { kind: string; members: CompartmentMember[] }[] {
   const byKind = new Map<string, CompartmentMember[]>();
@@ -327,7 +339,14 @@ export function compartmentsOf(projection: Projection, node: ProductNode): { kin
     const known = byKind.get(kind) ?? [];
     byKind.set(kind, inherited ? [...listed, ...known] : [...known, ...listed]);
   }
-  return [...byKind].map(([kind, members]) => ({ kind, members }));
+  return [...byKind].flatMap(([kind, members]) => {
+    if (kind !== "requirements") return [{ kind, members }];
+    const satisfies = ({ index }: CompartmentMember) => projection.nodes[index].metaclass === SATISFY_METACLASS;
+    return [
+      { kind, members: members.filter((member) => !satisfies(member)) },
+      { kind: "satisfy requirements", members: members.filter(satisfies) },
+    ].filter((compartment) => compartment.members.length > 0);
+  });
 }
 
 /** The shape painter a notation role is drawn with by default. */

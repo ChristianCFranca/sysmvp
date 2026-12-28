@@ -174,8 +174,8 @@ pub struct DiagramElement {
     /// grammar fixes (`variant`, `derived`, `abstract` or `variation`, `constant`, `ref`,
     /// `individual`): the `variant` of its membership (Table 4 `«variant part»`), then the
     /// `BasicUsagePrefix` / `BasicDefinitionPrefix` the name compartment repeats inside its
-    /// `«...»` (8.2.3.6, e.g. `'«' OccurrenceUsagePrefix 'part' '»'`). A direction is published
-    /// apart, as `direction`.
+    /// `«...»` (8.2.3.6, e.g. `'«' OccurrenceUsagePrefix 'part' '»'`). A `not satisfy` ends them
+    /// with `not` (8.2.2.21.2). A direction is published apart, as `direction`.
     pub declaration_prefix: Box<[&'static str]>,
     /// Authored FeatureTyping for compact labels; not the effective-type closure.
     pub typing: DiagramElementTyping,
@@ -390,6 +390,11 @@ pub enum DiagramEdgeKind {
 impl DiagramEdgeKind {
     fn is_frame(&self) -> bool {
         matches!(self, Self::Relationship(kind) if kind.as_ref() == FRAME_EDGE)
+    }
+
+    fn is_satisfy(&self) -> bool {
+        use DiagramTraceabilityKind as T;
+        matches!(self, Self::Traceability(T::Satisfy | T::NotSatisfy))
     }
 }
 
@@ -2838,9 +2843,17 @@ impl PublishedResolution {
                 .filter(|occurrence| occurrence.semantic_id() == identity)
                 .cloned()
                 .collect::<Vec<_>>();
-            if kind.is_frame() {
+            let declared_in_source = || {
+                self.model
+                    .declaration_of(identity)
+                    .and_then(|declaration| self.model.storage.declaration(declaration)?.owner)
+                    .and_then(|owner| self.model.symbol_id(owner))
+                    .is_some_and(|owner| source == [owner])
+            };
+            if kind.is_frame() || (kind.is_satisfy() && declared_in_source()) {
                 // A requirement typed by the one that declares the frame shows it too, as an
-                // inherited member; the edge belongs to the declaring one alone.
+                // inherited member; the edge belongs to the declaring one alone. So does that of
+                // a satisfy without `by`, whose verdict is about the element it is written in.
                 origins.retain(|origin| match origin.semantic_path.as_ref() {
                     [.., owner, _] => source.last() == Some(owner),
                     _ => true,
@@ -3923,10 +3936,11 @@ impl PublishedResolution {
         };
         let modifiers = &facts.modifiers;
         // An enumerated value is a variant too, but writes no `variant` keyword (7.8.2).
+        let kind = self.model.storage.declarations[declaration.index()].kind;
         let variant = self.model.effective_membership_role(declaration)
             == Some(crate::MembershipRole::Variant)
-            && self.model.storage.declarations[declaration.index()].kind
-                != crate::model::DeclarationKind::EnumerationLiteral;
+            && kind != crate::model::DeclarationKind::EnumerationLiteral;
+        let denied = kind == crate::model::DeclarationKind::Satisfy && facts.negated == Some(true);
         [
             (variant, "variant"),
             (modifiers.derived, "derived"),
@@ -3935,6 +3949,7 @@ impl PublishedResolution {
             (modifiers.constant, "constant"),
             (modifiers.reference, "ref"),
             (modifiers.individual, "individual"),
+            (denied, "not"),
         ]
         .into_iter()
         .filter_map(|(present, keyword)| present.then_some(keyword))

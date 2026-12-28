@@ -5269,7 +5269,14 @@ impl<D> SemanticModel<D> {
                         Some(_) => endpoint(requirement),
                         None => SatisfyEndpoint::Resolved(identity),
                     },
-                    satisfying_element: endpoint(satisfying),
+                    // Without `by`, the satisfying feature is given by the definition or usage that
+                    // contains the satisfy usage (SysML 7.21.4). A package gives none.
+                    satisfying_element: match satisfying {
+                        Some(_) => endpoint(satisfying),
+                        None => crate::index::types::TypeIndex::owning_type(&self.storage, id)
+                            .and_then(|owner| self.symbol_id(owner))
+                            .map_or(SatisfyEndpoint::Unsupported, SatisfyEndpoint::Resolved),
+                    },
                     polarity: if facts.negated.unwrap_or(false) {
                         SatisfyPolarity::NotSatisfied
                     } else {
