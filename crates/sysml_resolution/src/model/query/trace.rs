@@ -22,8 +22,8 @@ use crate::model::{
 };
 use crate::resolve::results::ResolutionStatus;
 use crate::trace_query::{
-    TraceElement, TraceFocus, TraceGap, TraceKind, TraceLateral, TraceLateralRole, TraceLevel,
-    TraceNeighbour, TraceRelation, TraceSide, TraceTarget, TraceType,
+    TraceElement, TraceFocus, TraceGap, TraceGeneral, TraceGeneralKind, TraceKind, TraceLateral,
+    TraceLateralRole, TraceLevel, TraceNeighbour, TraceRelation, TraceSide, TraceTarget, TraceType,
 };
 use crate::type_query::{Conformance, SpecializationScope};
 use crate::{
@@ -1447,22 +1447,31 @@ impl<D> SemanticModel<D> {
             }
         }
         if side == TraceSide::How {
-            for (usage, definition) in self.trace_usages(index, id) {
+            // The usages of a more specific definition are below that one.
+            for (usage, _) in self
+                .trace_usages(index, id)
+                .into_iter()
+                .filter(|(_, definition)| *definition == id)
+            {
                 links.push(Link {
                     kind: TraceKind::Usage,
                     statement: None,
                     end: End::element(usage),
                     own_path: None,
-                    via: (definition != id).then_some(definition),
+                    via: None,
                 });
             }
             // `car.engine` is one engine, and not the ones that specialize it elsewhere.
-            let specific = index.specializations.get(&id).filter(|_| within.is_empty());
-            for usage in specific.into_iter().flatten() {
+            let specific = index
+                .specializations
+                .get(&id)
+                .or_else(|| index.subclassifiers.get(&id))
+                .filter(|_| within.is_empty());
+            for specific in specific.into_iter().flatten() {
                 links.push(Link {
                     kind: TraceKind::Specialization,
                     statement: None,
-                    end: End::element(*usage),
+                    end: End::element(*specific),
                     own_path: None,
                     via: None,
                 });
@@ -1988,6 +1997,45 @@ impl<D> SemanticModel<D> {
             && self
                 .declaration_identifier_range(id)
                 .is_some_and(|range| super::range_contains(range, position))
+    }
+
+    /// What the author wrote that `symbol` specializes, in the order of the notation.
+    pub(crate) fn trace_authored_generals(&self, symbol: SymbolId) -> Box<[TraceGeneral]> {
+        let Some(id) = self.declaration_of(symbol) else {
+            return Box::default();
+        };
+        let mut seen = BTreeSet::from([id]);
+        [
+            (
+                ReferenceKind::Subclassification,
+                TraceGeneralKind::Specializes,
+            ),
+            (ReferenceKind::Subsetting, TraceGeneralKind::Subsets),
+            (ReferenceKind::Redefinition, TraceGeneralKind::Redefines),
+            (ReferenceKind::References, TraceGeneralKind::References),
+        ]
+        .into_iter()
+        .flat_map(|(reference, kind)| {
+            self.settled_targets(id, &[reference])
+                .into_iter()
+                .map(move |general| (kind, general))
+        })
+        .filter(|(_, general)| seen.insert(*general))
+        .filter_map(|(kind, general)| {
+            let same_name = self.effective_name(general) == self.effective_name(id);
+            Some(TraceGeneral {
+                kind,
+                identity: self.symbol_id(general)?,
+                owner: self
+                    .storage
+                    .declaration(general)?
+                    .owner
+                    .filter(|_| same_name)
+                    .and_then(|owner| self.symbol_id(owner)),
+                location: self.source_location(general)?,
+            })
+        })
+        .collect()
     }
 
     /// The name of an element as the source writes it: in quotes unless it is a basic name.

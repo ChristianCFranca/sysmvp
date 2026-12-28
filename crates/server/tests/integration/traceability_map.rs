@@ -138,6 +138,22 @@ impl Model {
         self.side(element, TraceSide::How)
     }
 
+    fn generals(&self, element: &str) -> Vec<String> {
+        let trace = self.model.trace();
+        trace
+            .generals(self.element(element))
+            .iter()
+            .map(|general| {
+                let owner = general.owner.and_then(|owner| trace.spelling(owner));
+                let name = trace.spelling(general.identity).expect("name");
+                match owner {
+                    Some(owner) => format!("{:?} {owner}::{name}", general.kind),
+                    None => format!("{:?} {name}", general.kind),
+                }
+            })
+            .collect()
+    }
+
     fn gaps(&self, element: &str, side: TraceSide) -> Vec<TraceGap> {
         self.read(self.element(element), &[], side).gaps.to_vec()
     }
@@ -763,4 +779,44 @@ fn an_element_linked_to_itself_is_shown() {
         assert_eq!(model.how("L::p"), ["allocation p"]);
         assert!(model.gaps("L::p", TraceSide::Why).is_empty());
     });
+}
+
+/// SysML 7.6.3: specializing states no reason, so it is not on the Why side. The element names what
+/// its author wrote that it specializes, and How goes down to the more specific ones, definitions
+/// too, each with its own usages.
+#[test]
+fn an_element_names_what_it_specializes() {
+    let model = Model::load(
+        r#"package S {
+    requirement def Limit; requirement def Tested;
+    requirement def VehicleLimit :> Limit;
+    requirement def TruckLimit :> VehicleLimit, Tested;
+    requirement limit : VehicleLimit;
+    requirement strict :> limit;
+    requirement group { requirement member; }
+    requirement special :> group { requirement :>> member; }
+    part car; part mine ::> car;
+}
+"#,
+    );
+    for (element, generals) in [
+        ("S::Limit", vec![]),
+        ("S::VehicleLimit", vec!["Specializes Limit"]),
+        (
+            "S::TruckLimit",
+            vec!["Specializes VehicleLimit", "Specializes Tested"],
+        ),
+        ("S::limit", vec![]),
+        ("S::strict", vec!["Subsets limit"]),
+        ("S::special::member", vec!["Redefines group::member"]),
+        ("S::mine", vec!["References car"]),
+    ] {
+        assert_eq!(model.generals(element), generals, "{element}");
+    }
+    assert!(model.why("S::VehicleLimit").is_empty());
+    assert_eq!(model.how("S::Limit"), ["specialization VehicleLimit"]);
+    assert_eq!(
+        model.how("S::VehicleLimit"),
+        ["usage limit", "specialization TruckLimit"]
+    );
 }

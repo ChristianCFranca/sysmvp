@@ -3,6 +3,7 @@
 import type { SourceRef } from "../generated/traceability-map/SourceRef";
 import type { TraceElementLabel } from "../generated/traceability-map/TraceElementLabel";
 import type { TraceGapName } from "../generated/traceability-map/TraceGapName";
+import type { TraceGeneralLabel } from "../generated/traceability-map/TraceGeneralLabel";
 import type { TraceKindName } from "../generated/traceability-map/TraceKindName";
 import type { TraceLevelDocument } from "../generated/traceability-map/TraceLevelDocument";
 import type { TracePlace } from "../generated/traceability-map/TracePlace";
@@ -494,7 +495,8 @@ function lineNodes(side: TraceSideName, lines: TreeLine[]): HTMLElement[] {
         path: row.path,
         ownPath: row.ownPath,
         via: row.via,
-        owner: row.relation.kind === "specialization" || (shared.get(parentOf(line.key))?.has(row.target.status === "resolved" ? nameOf(row.target.element) : "") ?? false),
+        // A redefinition often keeps the name of what it redefines, and its owner tells them apart.
+        owner: (row.relation.kind === "specialization" && row.target.status === "resolved" && !row.target.element.kind.endsWith(" def")) || (shared.get(parentOf(line.key))?.has(row.target.status === "resolved" ? nameOf(row.target.element) : "") ?? false),
       },
       found ? "leaf" : state,
       notes,
@@ -553,8 +555,8 @@ function sectionNodes({ name, title, hint: subtitle }: (typeof SECTIONS)[number]
         const above = focus.element.isOrigin
           ? "Top of the chain"
           : focus.how.rows.some((row) => row.relation.kind === "usage")
-            ? "Nothing above the definition. See its usages under How."
-            : "Nothing above";
+            ? "No reason stated for the definition. See its usages under How."
+            : "No reason stated";
         notes.push(make("div", "tm-hint", name === "how" ? "Nothing below" : above));
       }
       if (stopped.has(name)) notes.push(make("div", "tm-hint", `Stopped at ${ROW_LIMIT} rows. Open a row to go further.`));
@@ -578,6 +580,21 @@ function sectionNodes({ name, title, hint: subtitle }: (typeof SECTIONS)[number]
   return [head, ...rows, ...notes];
 }
 
+/** What the element specializes, a line for each way the notation has to say it. */
+function generalNodes({ generals }: TraceTree["focus"]): HTMLElement[] {
+  const lines = new Map<string, HTMLElement>();
+  generals.forEach(({ relation, name }, index) => {
+    const line = lines.get(relation) ?? make("span", "tm-general", relation);
+    const general = make("button", "tm-type", name);
+    general.title = `Show ${name} in the code. Double-click to trace from it.`;
+    general.dataset.general = String(index);
+    general.dataset.key = `centre-general-${index}`;
+    line.append(lines.has(relation) ? ", " : " ", general);
+    lines.set(relation, line);
+  });
+  return [...lines.values()];
+}
+
 /** The element at the centre. Its click shows its declaration, and the click of its type the
  * definition. */
 function centreNode({ focus }: TraceTree): HTMLElement {
@@ -598,7 +615,7 @@ function centreNode({ focus }: TraceTree): HTMLElement {
   line.append(spaced(names));
   if (element.types.length) line.append(typesNode(element));
   line.querySelectorAll<HTMLElement>(".tm-type").forEach((type, index) => (type.dataset.key = `centre-type-${index}`));
-  centre.append(spaced(line));
+  centre.append(spaced(line), ...generalNodes(focus));
   if (element.doc) centre.append(make("span", "tm-doc", element.doc));
   return centre;
 }
@@ -709,6 +726,11 @@ function typeAt(target: HTMLElement): number {
   return Number(target.closest<HTMLElement>("[data-type]")?.dataset.type ?? -1);
 }
 
+/** What the element at the centre specializes, where a click is on it. */
+function generalAt(target: HTMLElement): TraceGeneralLabel | undefined {
+  return tree?.focus.generals[Number(target.closest<HTMLElement>("[data-general]")?.dataset.general ?? -1)];
+}
+
 function openType(key: string, index: number): void {
   const type = rowsByKey.get(key)?.element?.types[index];
   if (type) select(key, type.source, true);
@@ -798,6 +820,13 @@ map.addEventListener("click", (event) => {
   if (target.closest(".tm-centre")) {
     const focus = tree?.focus;
     if (!focus || gone) return;
+    const general = generalAt(target);
+    if (general) {
+      if (event.shiftKey) traceFrom(general.token);
+      // The second click of a double click is the trace's.
+      else if (event.detail < 2) post({ type: "open", source: general.source, name: true });
+      return;
+    }
     const type = focus.element.types[typeAt(target)];
     if (type) post({ type: "open", source: type.source, name: true });
     else post({ type: "open", source: focus.relation?.source ?? focus.element.source, name: focus.element.name !== null });
@@ -819,6 +848,8 @@ map.addEventListener("click", (event) => {
 });
 map.addEventListener("dblclick", (event) => {
   const target = event.target as HTMLElement;
+  const general = generalAt(target);
+  if (general && !gone) return traceFrom(general.token);
   const item = target.closest<HTMLElement>(".tm-row");
   const token = item && rowsByKey.get(item.dataset.key as string)?.token;
   if (token && !target.closest("[data-act], .tm-twist")) traceFrom(token);

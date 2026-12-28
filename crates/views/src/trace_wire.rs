@@ -51,6 +51,8 @@ pub struct TraceFocusDocument {
     pub element: TraceElementLabel,
     /// Set when the focus is a statement such as `satisfy a by b`; `why` and `how` are its ends.
     pub relation: Option<TraceRelationLabel>,
+    /// What the author wrote that the element specializes.
+    pub generals: Vec<TraceGeneralLabel>,
     pub why: TraceLevelDocument,
     pub how: TraceLevelDocument,
     pub related: Vec<TraceRelatedRow>,
@@ -154,6 +156,27 @@ pub enum TraceTargetLabel {
     Unresolved {
         authored: String,
     },
+}
+
+/// How the notation relates an element to a general one: `:>`, `:>>` or `::>`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "kebab-case")]
+pub enum TraceGeneralName {
+    Specializes,
+    Subsets,
+    Redefines,
+    References,
+}
+
+/// An element that another one specializes.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceGeneralLabel {
+    pub relation: TraceGeneralName,
+    pub token: String,
+    /// Its name as the source writes it, after its owner's when the specific one has the same.
+    pub name: String,
+    pub source: SourceRef,
 }
 
 /// A definition that types an element.
