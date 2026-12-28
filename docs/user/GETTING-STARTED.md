@@ -65,7 +65,7 @@ sysmvp init my-model
 ## Exploring your model
 
 The **SysMVP** sidebar holds the fork's own space. Upstream's **Help** and **Library** panels come
-back with the `spec42.sidebar.showOriginal` setting, and their commands stay in the Command
+back with the `sysmvp.sidebar.showOriginal` setting, and their commands stay in the Command
 Palette under **SysMVP**.
 
 ## Opening the Views panel

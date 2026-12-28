@@ -56,7 +56,7 @@ fn an_include_that_excludes_every_requested_file_fails_the_load() {
     std::fs::write(temp.path().join("spec42.toml"), "include = ['missing/**']").unwrap();
     let error = load(temp.path()).expect_err("empty admission must not succeed");
     let message = error.to_string();
-    assert!(message.contains("spec42.toml"), "{message}");
+    assert!(message.contains("sysmvp.toml"), "{message}");
     assert!(message.contains("library_paths"), "{message}");
 }
 

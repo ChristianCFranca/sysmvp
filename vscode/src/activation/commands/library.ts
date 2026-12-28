@@ -8,8 +8,7 @@ import {
   getStandardLibraryConfig,
 } from "../configBridge";
 import type { LspClientHandles } from "../lspClient";
-
-const CONFIG_SECTION = "spec42";
+import { SETTINGS_SECTION } from "../../settings";
 
 function configurationTarget(): vscode.ConfigurationTarget {
   return (vscode.workspace.workspaceFolders?.length ?? 0) > 0
@@ -19,13 +18,13 @@ function configurationTarget(): vscode.ConfigurationTarget {
 
 async function updateDisabledLibraries(ids: string[]): Promise<void> {
   await vscode.workspace
-    .getConfiguration(CONFIG_SECTION)
+    .getConfiguration(SETTINGS_SECTION)
     .update("disabledLibraries", ids, configurationTarget());
 }
 
 async function updateKparLibraryPaths(paths: Record<string, string>): Promise<void> {
   await vscode.workspace
-    .getConfiguration(CONFIG_SECTION)
+    .getConfiguration(SETTINGS_SECTION)
     .update("kparLibraryPaths", paths, configurationTarget());
 }
 
@@ -54,7 +53,7 @@ export function registerLibraryCommands(
     vscode.commands.registerCommand("sysml.library.managePaths", async () => {
       await vscode.commands.executeCommand(
         "workbench.action.openSettings",
-        "spec42.libraryPaths"
+        "sysmvp.libraryPaths"
       );
     })
   );
@@ -69,7 +68,7 @@ export function registerLibraryCommands(
     vscode.commands.registerCommand("sysml.library.showStdLibStatus", async () => {
       const cfg = getStandardLibraryConfig();
       void vscode.window.showInformationMessage(
-        `The SysML standard library is bundled with the language server as ${cfg.format.toUpperCase()} (release ${cfg.version}). Add extra library roots with spec42.libraryPaths if needed.`
+        `The SysML standard library is bundled with the language server as ${cfg.format.toUpperCase()} (release ${cfg.version}). Add extra library roots with sysmvp.libraryPaths if needed.`
       );
     })
   );
@@ -105,7 +104,7 @@ export function registerLibraryCommands(
             : library.pinnedVersion;
           if (library.sourceKind === "disabled") {
             void vscode.window.showInformationMessage(
-              `${library.displayName} is disabled (spec42.disabledLibraries). Enable it to resume indexing.`
+              `${library.displayName} is disabled (sysmvp.disabledLibraries). Enable it to resume indexing.`
             );
             return;
           }

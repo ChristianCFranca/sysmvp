@@ -340,7 +340,7 @@ export function buildLibraryDashboardStatus(params: {
   );
   const headingIds = new Set(params.kparHeadings.map((heading) => heading.id));
   // Runtime-only ids (not part of the build-time heading list) are custom/ad-hoc
-  // libraries the user added via `spec42.kparLibraryPaths` — synthesize a heading
+  // libraries the user added via `sysmvp.kparLibraryPaths` — synthesize a heading
   // from the runtime status itself so they still render in the dashboard.
   const adHocHeadings: KparLibraryHeading[] = params.kparStatuses
     .filter((status) => !headingIds.has(status.id))

@@ -36,7 +36,7 @@ export type ForkViewInput = {
   specificationError: string | null;
 };
 
-/** `spec42.views.theme`: follow the editor, or draw in one theme whatever the editor uses. */
+/** `sysmvp.views.theme`: follow the editor, or draw in one theme whatever the editor uses. */
 export type ForkViewThemePreference = "auto" | "light" | "dark";
 
 /** The reading direction a reader chose for a view; `null` keeps the view kind's own. */

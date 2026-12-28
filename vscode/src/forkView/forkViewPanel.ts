@@ -18,6 +18,7 @@ import type { DiagramProduct } from "../generated/diagram-product/DiagramProduct
 import type { ViewSpecificationParams } from "../generated/view-specification/ViewSpecificationParams";
 import type { ViewSpecificationResult } from "../generated/view-specification/ViewSpecificationResult";
 import { VIEW_SPECIFICATION_METHOD } from "../generated/view-specification/schemaVersion";
+import { SETTINGS_SECTION, getSetting, settingChanged } from "../settings";
 import { createViewInEditor } from "./createView";
 import { ViewFollower } from "./forkViewFollow";
 import type {
@@ -32,9 +33,8 @@ import type {
 const PANEL_TYPE = "spec42.forkView";
 /** The fork's "Views" entry in the Spec42 side bar (package.json `views`). */
 export const FORK_VIEW_ID = "spec42ForkView";
-/** `spec42.views.theme`: the drawing's theme, `auto` following the editor. */
-const THEME_SECTION = "spec42.views";
-const THEME_KEY = "theme";
+/** `sysmvp.views.theme`: the drawing's theme, `auto` following the editor. */
+const THEME_KEY = "views.theme";
 /** Workspace state: the reading direction chosen for each view, by `viewKey`. */
 const ORIENTATION_STATE = "spec42.forkView.orientation";
 /** Workspace state: the views the reader pinned and those opened last, by `viewKey`. */
@@ -76,7 +76,7 @@ function viewKey(view: DiagramViewChoice): string {
 }
 
 function themePreference(): ForkViewThemePreference {
-  const value = vscode.workspace.getConfiguration(THEME_SECTION).get<string>(THEME_KEY);
+  const value = getSetting<string>(THEME_KEY);
   return value === "light" || value === "dark" ? value : "auto";
 }
 
@@ -126,7 +126,7 @@ export class ForkViewHost implements vscode.Disposable {
       vscode.workspace.onDidDeleteFiles(() => this.scheduleRefresh()),
       vscode.workspace.onDidRenameFiles(() => this.scheduleRefresh()),
       vscode.workspace.onDidChangeConfiguration((event) => {
-        if (event.affectsConfiguration(`${THEME_SECTION}.${THEME_KEY}`)) this.post({ type: "theme", theme: themePreference() });
+        if (settingChanged(event, THEME_KEY)) this.post({ type: "theme", theme: themePreference() });
       }),
     );
   }
@@ -197,7 +197,7 @@ export class ForkViewHost implements vscode.Disposable {
         this.follower.setEnabled(message.enabled);
         return;
       case "setTheme":
-        await vscode.workspace.getConfiguration(THEME_SECTION).update(THEME_KEY, message.theme, vscode.ConfigurationTarget.Global);
+        await vscode.workspace.getConfiguration(SETTINGS_SECTION).update(THEME_KEY, message.theme, vscode.ConfigurationTarget.Global);
         return;
       case "error":
         void vscode.window.showErrorMessage(`SysMVP view: ${message.text}`);

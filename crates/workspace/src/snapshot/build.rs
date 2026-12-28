@@ -248,7 +248,7 @@ pub(crate) fn build_workspace_snapshot(
         let requested = target_files.len();
         let message = if excluded_by_scope > 0 {
             format!(
-                "None of the {requested} requested source(s) were admitted. {excluded_by_scope} were excluded by spec42.toml include/exclude. include selects files inside the project; add an external folder with library_paths."
+                "None of the {requested} requested source(s) were admitted. {excluded_by_scope} were excluded by the include/exclude of sysmvp.toml (formerly spec42.toml). include selects files inside the project; add an external folder with library_paths."
             )
         } else {
             format!(

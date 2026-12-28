@@ -18,7 +18,7 @@ This repository uses **SysMVP** for SysML v2 and KerML. Follow these rules when 
 
 - Models that import `ScalarValues`, `ISQ`, or other standard packages need the SysMVP **bundled standard library** or explicit `--stdlib-path`.
 - Multi-file workspaces: pass **`--workspace-root`** to `sysmvp check` when validating a single file.
-- Configure extra libraries via `spec42.libraryPaths` (VS Code) or CLI `--library-path`.
+- Configure extra libraries via `sysmvp.libraryPaths` (VS Code) or CLI `--library-path`.
 
 ## What not to do
 

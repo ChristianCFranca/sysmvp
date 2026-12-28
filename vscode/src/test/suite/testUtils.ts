@@ -226,7 +226,7 @@ export async function configureServerForTests(options?: {
   }
 
   const currentServerPath = vscode.workspace
-    .getConfiguration("spec42")
+    .getConfiguration("sysmvp")
     .get<string>("serverPath")
     ?.trim();
   const normalizedCurrent = currentServerPath
@@ -246,7 +246,7 @@ export async function configureServerForTests(options?: {
 
   if (!envServerPath && serverPathChanged) {
     await vscode.workspace
-      .getConfiguration("spec42")
+      .getConfiguration("sysmvp")
       .update("serverPath", serverPath, vscode.ConfigurationTarget.Workspace);
   }
 

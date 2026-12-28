@@ -6,7 +6,7 @@ validation result therefore does not guarantee a computed value.
 
 In VS Code, SysMVP shows computed feature values next to their expressions. It also shows types
 inherited through redefinition or subsetting. Both are on by default. Use
-`spec42.inlayHints.evaluatedValues` and `spec42.inlayHints.implicitTypes` to control them
+`sysmvp.inlayHints.evaluatedValues` and `sysmvp.inlayHints.implicitTypes` to control them
 independently.
 
 To try a computed hint with the bundled models, add

@@ -9,7 +9,7 @@ import {
 
 /** Files the server follows on disk: models, and the files that delimit or configure a project. */
 export const MODEL_FILES_GLOB = "**/*.{sysml,kerml}";
-export const PROJECT_FILES_GLOB = "**/{.project.json,spec42.toml,sysand-lock.toml,env.toml}";
+export const PROJECT_FILES_GLOB = "**/{.project.json,sysmvp.toml,spec42.toml,sysand-lock.toml,env.toml}";
 
 /**
  * Tells the server about the contents of folders that move or disappear outside VS Code.

@@ -66,7 +66,7 @@ export class LibraryViewProvider
       ),
       new LibraryTreeItem(
         "Custom Libraries",
-        "Manage spec42.libraryPaths setting",
+        "Manage sysmvp.libraryPaths setting",
         "sysml.library.managePaths"
       ),
       new LibraryTreeItem(

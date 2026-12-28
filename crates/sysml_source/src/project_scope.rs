@@ -13,7 +13,24 @@ fn normalized_path(path: &Path) -> PathBuf {
         .unwrap_or_else(|| path.to_path_buf())
 }
 
-pub const PROJECT_CONFIG_FILE: &str = "spec42.toml";
+pub const PROJECT_CONFIG_FILE: &str = "sysmvp.toml";
+
+/// The name [`PROJECT_CONFIG_FILE`] had before. A project that has only this file still uses it.
+pub const FORMER_PROJECT_CONFIG_FILE: &str = "spec42.toml";
+
+/// Whether a file name is one of the names a project's configuration can have.
+pub fn is_project_config_file(name: &std::ffi::OsStr) -> bool {
+    name == PROJECT_CONFIG_FILE || name == FORMER_PROJECT_CONFIG_FILE
+}
+
+/// The configuration file of the project rooted at `root`, or `None` when it has none. With both
+/// names present, the current one is the project's configuration and the former one is not read.
+pub fn project_config_file(root: &Path) -> Option<PathBuf> {
+    [PROJECT_CONFIG_FILE, FORMER_PROJECT_CONFIG_FILE]
+        .into_iter()
+        .map(|name| root.join(name))
+        .find(|path| path.is_file())
+}
 
 /// Project source admission inside an editor discovery ceiling. Installed projects may own
 /// `.project.json` manifests, but do not become workspace projects when their files are opened.
@@ -59,11 +76,11 @@ struct SourceConfig {
     library_paths: Vec<PathBuf>,
 }
 
-/// Project source selection and extra library roots from `spec42.toml`.
+/// Project source selection and extra library roots from `sysmvp.toml`.
 ///
 /// Paths are relative to the project configuration directory. `include` and `exclude` select
 /// files inside that directory. `library_paths` adds directories, including siblings, as library
-/// roots. Spec42 does not read `syside.toml`.
+/// roots. SysMVP does not read `syside.toml`.
 #[derive(Debug, Clone)]
 pub struct ProjectSourceScope {
     root: PathBuf,
@@ -76,7 +93,7 @@ pub struct ProjectSourceScope {
 impl ProjectSourceScope {
     pub fn load(root: &Path) -> Result<Self, SourceError> {
         let root = normalized_path(root);
-        let path = root.join(PROJECT_CONFIG_FILE);
+        let path = project_config_file(&root).unwrap_or_else(|| root.join(PROJECT_CONFIG_FILE));
         let config: SourceConfig = match std::fs::read_to_string(&path) {
             Ok(text) => toml::from_str(&text).map_err(|error| {
                 SourceError::Provider(format!(
@@ -216,6 +233,29 @@ fn resolve_library_path(root: &Path, raw: &Path, config: &Path) -> Result<PathBu
 mod tests {
     use super::*;
     use crate::{FilesystemProvider, SourceAuthority, SourceKind, SourceProvider};
+
+    #[test]
+    fn a_project_with_only_the_former_config_file_uses_it() {
+        let temp = tempfile::tempdir().unwrap();
+        let model = temp.path().join("Model.sysml");
+        std::fs::write(
+            temp.path().join(FORMER_PROJECT_CONFIG_FILE),
+            "exclude = ['Model.sysml']",
+        )
+        .unwrap();
+        assert!(!ProjectSourceScope::load(temp.path())
+            .unwrap()
+            .includes(&model));
+        assert_eq!(
+            crate::discover_enclosing_project_root(&model),
+            Some(std::fs::canonicalize(temp.path()).unwrap())
+        );
+
+        std::fs::write(temp.path().join(PROJECT_CONFIG_FILE), "").unwrap();
+        assert!(ProjectSourceScope::load(temp.path())
+            .unwrap()
+            .includes(&model));
+    }
 
     #[test]
     fn includes_are_relative_and_exclusions_win_for_both_languages() {

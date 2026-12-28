@@ -19,6 +19,7 @@ import {
 import { getOutputChannel, log, logError, logStartupEvent, showChannel } from "../logger";
 import { registerSpec42LmTools } from "../lmTools/spec42LmTools";
 import { runSpec42Json } from "../lmTools/spec42Cli";
+import { SETTINGS_SECTION, settingChanged } from "../settings";
 import type { SysandStatusViewModel } from "../library/libraryStatusViewModel";
 import { LspModelProvider } from "../providers/lspModelProvider";
 import { notifyWorkspaceLifecycleChanged } from "./workspaceLifecycle";
@@ -99,6 +100,15 @@ async function showServerIssue(
   } else if (selection === "Restart Server") {
     await vscode.commands.executeCommand("sysml.restartServer");
   }
+}
+
+/** The inline hints as the server takes them. The extension resolves each value and sends it
+ * itself, because the client's own configuration sync knows one section only. */
+function inlayHintSettings(): { evaluatedValues: boolean; implicitTypes: boolean } {
+  return {
+    evaluatedValues: getConfigBoolean("inlayHints.evaluatedValues", true),
+    implicitTypes: getConfigBoolean("inlayHints.implicitTypes", true),
+  };
 }
 
 function getBundledServerCommand(extensionPath: string): string {
@@ -293,7 +303,7 @@ export function startLanguageClient(
   );
   if (missingKparLibraryPaths.length > 0) {
     void showServerIssue(
-      `Some spec42.kparLibraryPaths entries do not exist and will be ignored: ${missingKparLibraryPaths
+      `Some sysmvp.kparLibraryPaths entries do not exist and will be ignored: ${missingKparLibraryPaths
         .map(([id, resolvedPath]) => `${id}=${resolvedPath}`)
         .join(", ")}`,
       "warning"
@@ -385,7 +395,6 @@ export function startLanguageClient(
     middleware: analysisRequestMiddleware,
     documentSelector: MODEL_DOCUMENT_SELECTOR,
     synchronize: {
-      configurationSection: ["spec42.inlayHints"],
       fileEvents: [
         vscode.workspace.createFileSystemWatcher(MODEL_FILES_GLOB),
         vscode.workspace.createFileSystemWatcher(PROJECT_FILES_GLOB),
@@ -394,10 +403,7 @@ export function startLanguageClient(
     initializationOptions: {
       libraryPaths,
       startupTraceId,
-      inlayHints: {
-        evaluatedValues: getConfigBoolean("inlayHints.evaluatedValues", true),
-        implicitTypes: getConfigBoolean("inlayHints.implicitTypes", true),
-      },
+      inlayHints: inlayHintSettings(),
       codeLens: {
         enabled: false,
       },
@@ -673,16 +679,20 @@ export function registerServerConfigChangeHandler(
   context.subscriptions.push(
     vscode.workspace.onDidChangeConfiguration((event) => {
       const verboseLoggingChanged =
-        event.affectsConfiguration("spec42.logging.verbose") ||
-        event.affectsConfiguration("spec42.debug") ||
-        event.affectsConfiguration("sysml-language-server.debug");
-      const performanceLoggingConfigChanged =
-        event.affectsConfiguration("spec42.performanceLogging.enabled") ||
-        event.affectsConfiguration("sysml-language-server.performanceLogging.enabled") ||
-        event.affectsConfiguration("spec42.semanticTokens.debug") ||
-        event.affectsConfiguration("spec42.disabledLibraries") ||
-        event.affectsConfiguration("spec42.kparLibraryPaths") ||
-        event.affectsConfiguration("spec42.development.diagnoseLibraryPaths");
+        settingChanged(event, "logging.verbose") || settingChanged(event, "debug");
+      const performanceLoggingConfigChanged = [
+        "performanceLogging.enabled",
+        "semanticTokens.debug",
+        "disabledLibraries",
+        "kparLibraryPaths",
+        "development.diagnoseLibraryPaths",
+      ].some((key) => settingChanged(event, key));
+
+      if (settingChanged(event, "inlayHints") && languageClientReady) {
+        void client?.sendNotification("workspace/didChangeConfiguration", {
+          settings: { [SETTINGS_SECTION]: { inlayHints: inlayHintSettings() } },
+        });
+      }
 
       if (performanceLoggingConfigChanged) {
         void vscode.window

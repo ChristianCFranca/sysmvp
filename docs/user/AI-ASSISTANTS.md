@@ -19,7 +19,7 @@ With VS Code **1.99+** and the [SysMVP extension](../../vscode/README.md), Copil
 Requirements:
 
 - Open a workspace folder (or a `.sysml` / `.kerml` file) so tool `when` clauses match.
-- Optional: set `spec42.libraryPaths` like for the language server.
+- Optional: set `sysmvp.libraryPaths` like for the language server.
 
 ### Other hosts (Cursor, Copilot without VS Code LM Tools, …)
 

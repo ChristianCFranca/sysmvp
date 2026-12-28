@@ -491,19 +491,19 @@
         {
           "id": "spec42ForkHome",
           "name": "Get Started",
-          "when": "!config.spec42.sidebar.showOriginal"
+          "when": "!config.sysmvp.sidebar.showOriginal && !config.spec42.sidebar.showOriginal"
         },
         {
           "id": "spec42Help",
           "name": "Help",
-          "when": "config.spec42.sidebar.showOriginal"
+          "when": "config.sysmvp.sidebar.showOriginal || config.spec42.sidebar.showOriginal"
         },
         {
           "id": "spec42Library",
           "name": "Library",
           "type": "webview",
           "contextualTitle": "SysML Library",
-          "when": "config.spec42.sidebar.showOriginal"
+          "when": "config.sysmvp.sidebar.showOriginal || config.spec42.sidebar.showOriginal"
         }
       ],
       "sysmlInspectorContainer": [
@@ -623,7 +623,7 @@
     "viewsWelcome": [
       {
         "view": "spec42ForkHome",
-        "contents": "SysMVP checks SysML v2 and KerML as you type and draws the views your model declares.\n[Open Views](command:spec42.diagram.open)\n[Validate Model](command:sysml.validateModel)\n[Get Started Walkthrough](command:workbench.action.openWalkthrough?%22ChristianCFranca.sysmvp%23sysmvp.gettingStarted%22)\nLibrary and help commands are in the Command Palette under SysMVP. To show the original Help and Library panels here, turn on [spec42.sidebar.showOriginal](command:workbench.action.openSettings?%22spec42.sidebar.showOriginal%22)."
+        "contents": "SysMVP checks SysML v2 and KerML as you type and draws the views your model declares.\n[Open Views](command:spec42.diagram.open)\n[Validate Model](command:sysml.validateModel)\n[Get Started Walkthrough](command:workbench.action.openWalkthrough?%22ChristianCFranca.sysmvp%23sysmvp.gettingStarted%22)\nLibrary and help commands are in the Command Palette under SysMVP. To show the original Help and Library panels here, turn on [sysmvp.sidebar.showOriginal](command:workbench.action.openSettings?%22sysmvp.sidebar.showOriginal%22)."
       },
       {
         "view": "spec42Library",
@@ -633,12 +633,12 @@
     "configuration": {
       "title": "SysMVP",
       "properties": {
-        "spec42.serverPath": {
+        "sysmvp.serverPath": {
           "type": "string",
           "default": "sysmvp",
           "description": "Path to the language server binary. The default uses the one inside the extension."
         },
-        "spec42.libraryPaths": {
+        "sysmvp.libraryPaths": {
           "type": "array",
           "items": {
             "type": "string"
@@ -646,7 +646,7 @@
           "default": [],
           "description": "Custom paths to additional SysML library roots. Files under these paths are indexed for hover, go-to-definition, and completion."
         },
-        "spec42.disabledLibraries": {
+        "sysmvp.disabledLibraries": {
           "type": "array",
           "items": {
             "type": "string"
@@ -654,7 +654,7 @@
           "default": [],
           "description": "KPAR library ids to disable (for example \"domain\" or \"method\"). Disabled libraries are not indexed even though they are bundled."
         },
-        "spec42.kparLibraryPaths": {
+        "sysmvp.kparLibraryPaths": {
           "type": "object",
           "additionalProperties": {
             "type": "string"
@@ -662,12 +662,12 @@
           "default": {},
           "description": "Map of KPAR library id to a local directory or .kpar file. Use a built-in id (domain, method) to override it with a local checkout for development, or any other id to add a custom KPAR library."
         },
-        "spec42.development.diagnoseLibraryPaths": {
+        "sysmvp.development.diagnoseLibraryPaths": {
           "type": "boolean",
           "default": false,
-          "description": "⚠️ Development only, significant performance impact. Include configured library paths (spec42.libraryPaths, spec42.kparLibraryPaths) in the background workspace-wide diagnostics sweep that runs on a debounce after every edit, instead of only the currently open file. Every edit anywhere then revalidates the entire library corpus, which can be much slower on large libraries. Enable this only while actively developing or debugging a library through a local override; leave disabled otherwise."
+          "description": "⚠️ Development only, significant performance impact. Include configured library paths (sysmvp.libraryPaths, sysmvp.kparLibraryPaths) in the background workspace-wide diagnostics sweep that runs on a debounce after every edit, instead of only the currently open file. Every edit anywhere then revalidates the entire library corpus, which can be much slower on large libraries. Enable this only while actively developing or debugging a library through a local override; leave disabled otherwise."
         },
-        "spec42.views.theme": {
+        "sysmvp.views.theme": {
           "type": "string",
           "enum": [
             "auto",
@@ -682,51 +682,105 @@
           "default": "auto",
           "description": "Theme of the views drawn by the fork's renderer. The theme button in the Views toolbar switches between light and dark."
         },
-        "spec42.sidebar.showOriginal": {
+        "sysmvp.sidebar.showOriginal": {
           "type": "boolean",
           "default": false,
           "description": "Show the original Help and Library panels in the SysMVP side bar. Off: the side bar shows Get Started."
         },
-        "spec42.statusBar.enabled": {
+        "sysmvp.statusBar.enabled": {
           "type": "boolean",
           "default": true,
           "description": "Show a SysML status bar item with error/warning counts for the active SysML/KerML file."
         },
-        "spec42.performanceLogging.enabled": {
+        "sysmvp.performanceLogging.enabled": {
           "type": "boolean",
           "default": false,
           "description": "Enable structured performance and startup logging for troubleshooting. Leave this off during normal use."
         },
-        "spec42.semanticTokens.debug": {
+        "sysmvp.semanticTokens.debug": {
           "type": "boolean",
           "default": false,
           "description": "Log semantic-token AST ranges and merge overrides to the SysML output channel. Requires a language server restart. Leave this off during normal use."
         },
-        "spec42.inlayHints.evaluatedValues": {
+        "sysmvp.inlayHints.evaluatedValues": {
           "type": "boolean",
           "default": true,
           "description": "Show computed feature values and inherited roll-up results inline."
         },
-        "spec42.inlayHints.implicitTypes": {
+        "sysmvp.inlayHints.implicitTypes": {
           "type": "boolean",
           "default": true,
           "description": "Show types inherited through redefinition or subsetting inline."
         },
-        "spec42.workspace.maxFilesPerPattern": {
-          "type": "number",
-          "default": 500,
-          "minimum": 50,
-          "description": "Maximum number of .sysml or .kerml files to discover per workspace folder and file type during workspace indexing. Increase for larger repositories at the cost of slower loading."
-        },
-        "spec42.debug": {
+        "sysmvp.debug": {
           "type": "boolean",
           "default": false,
           "description": "Enable debug logging to the SysML output channel (View → Output → SysML)."
         },
-        "spec42.logging.verbose": {
+        "sysmvp.logging.verbose": {
           "type": "boolean",
           "default": false,
           "description": "Enable verbose runtime logging for troubleshooting in production installs."
+        },
+        "spec42.serverPath": {
+          "type": "string",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.serverPath#`. The old name still works."
+        },
+        "spec42.libraryPaths": {
+          "type": "array",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.libraryPaths#`. The old name still works."
+        },
+        "spec42.disabledLibraries": {
+          "type": "array",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.disabledLibraries#`. The old name still works."
+        },
+        "spec42.kparLibraryPaths": {
+          "type": "object",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.kparLibraryPaths#`. The old name still works."
+        },
+        "spec42.development.diagnoseLibraryPaths": {
+          "type": "boolean",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.development.diagnoseLibraryPaths#`. The old name still works."
+        },
+        "spec42.views.theme": {
+          "type": "string",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.views.theme#`. The old name still works."
+        },
+        "spec42.sidebar.showOriginal": {
+          "type": "boolean",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.sidebar.showOriginal#`. The old name still works."
+        },
+        "spec42.statusBar.enabled": {
+          "type": "boolean",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.statusBar.enabled#`. The old name still works."
+        },
+        "spec42.performanceLogging.enabled": {
+          "type": "boolean",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.performanceLogging.enabled#`. The old name still works."
+        },
+        "spec42.semanticTokens.debug": {
+          "type": "boolean",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.semanticTokens.debug#`. The old name still works."
+        },
+        "spec42.inlayHints.evaluatedValues": {
+          "type": "boolean",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.inlayHints.evaluatedValues#`. The old name still works."
+        },
+        "spec42.inlayHints.implicitTypes": {
+          "type": "boolean",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.inlayHints.implicitTypes#`. The old name still works."
+        },
+        "spec42.workspace.maxFilesPerPattern": {
+          "type": "number",
+          "markdownDeprecationMessage": "This setting has no effect."
+        },
+        "spec42.debug": {
+          "type": "boolean",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.debug#`. The old name still works."
+        },
+        "spec42.logging.verbose": {
+          "type": "boolean",
+          "markdownDeprecationMessage": "Renamed to `#sysmvp.logging.verbose#`. The old name still works."
         }
       }
     },
@@ -827,7 +881,7 @@
           {
             "id": "sysmvp.theme",
             "title": "Pick the view theme",
-            "description": "Views follow the editor theme. Set them to always light or always dark, for example to export for a document.\n[Open View Settings](command:workbench.action.openSettings?%22spec42.views%22)",
+            "description": "Views follow the editor theme. Set them to always light or always dark, for example to export for a document.\n[Open View Settings](command:workbench.action.openSettings?%22sysmvp.views%22)",
             "media": {
               "image": {
                 "light": "media/walkthrough/views-light.png",
@@ -838,7 +892,7 @@
               "altText": "The same view in the light and dark themes"
             },
             "completionEvents": [
-              "onSettingChanged:spec42.views.theme"
+              "onSettingChanged:sysmvp.views.theme"
             ]
           }
         ]

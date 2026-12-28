@@ -1,4 +1,5 @@
 import * as vscode from "vscode";
+import { getSetting } from "./settings";
 
 let outputChannel: vscode.OutputChannel | undefined;
 
@@ -10,26 +11,15 @@ function getChannel(): vscode.OutputChannel {
 }
 
 function isDebugEnabled(): boolean {
-  return (
-    vscode.workspace.getConfiguration("spec42").get<boolean>("debug") ??
-    vscode.workspace.getConfiguration("sysml-language-server").get<boolean>("debug") ??
-    false
-  );
+  return getSetting<boolean>("debug") ?? false;
 }
 
 export function isVerboseLoggingEnabled(): boolean {
-  return (
-    isDebugEnabled() ||
-    vscode.workspace.getConfiguration("spec42").get<boolean>("logging.verbose") === true
-  );
+  return isDebugEnabled() || getSetting<boolean>("logging.verbose") === true;
 }
 
 export function isPerformanceLoggingEnabled(): boolean {
-  return (
-    vscode.workspace.getConfiguration("spec42").get<boolean>("performanceLogging.enabled") ??
-    vscode.workspace.getConfiguration("sysml-language-server").get<boolean>("performanceLogging.enabled") ??
-    false
-  );
+  return getSetting<boolean>("performanceLogging.enabled") ?? false;
 }
 
 function timestamp(): string {

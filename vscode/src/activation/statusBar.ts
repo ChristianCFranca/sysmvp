@@ -1,3 +1,4 @@
+import { settingChanged } from "../settings";
 import * as path from "path";
 import * as vscode from "vscode";
 import {
@@ -182,10 +183,7 @@ export function registerStatusBar(context: vscode.ExtensionContext): void {
   );
   context.subscriptions.push(
     vscode.workspace.onDidChangeConfiguration((event) => {
-      if (
-        event.affectsConfiguration("spec42.statusBar.enabled") ||
-        event.affectsConfiguration("sysml-language-server.statusBar.enabled")
-      ) {
+      if (settingChanged(event, "statusBar.enabled")) {
         updateStatusBar(context);
       }
     })

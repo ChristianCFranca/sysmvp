@@ -219,4 +219,34 @@ describe("Multi-file VS Code Flows", () => {
     }
   });
 
+  it("applies the inline hint setting under its current and its former name", async function () {
+    this.timeout(60000);
+    const uri = vscode.Uri.joinPath(getTestWorkspaceFolder().uri, "inlay-hints.sysml");
+    await vscode.workspace.fs.writeFile(
+      uri, Buffer.from("package HintClient {\n    attribute answer = 2 + 3;\n}\n"));
+    const doc = await vscode.workspace.openTextDocument(uri);
+    await vscode.window.showTextDocument(doc);
+    const key = "inlayHints.evaluatedValues";
+    const set = (section: string, value: boolean | undefined) =>
+      vscode.workspace.getConfiguration(section).update(key, value, vscode.ConfigurationTarget.Global);
+    const hintsShown = (label: string, shown: boolean) =>
+      waitFor(label, () =>
+        vscode.commands.executeCommand<vscode.InlayHint[]>(
+          "vscode.executeInlayHintProvider", uri, new vscode.Range(0, 0, doc.lineCount, 0)
+        ), hints => Array.isArray(hints) && (hints.length > 0) === shown);
+    try {
+      await waitForLanguageServerReady(doc);
+      await hintsShown("hint shown by default", true);
+      await set("spec42", false);
+      await hintsShown("hint hidden by the former name", false);
+      await set("sysmvp", true);
+      await hintsShown("hint shown by the current name", true);
+    } finally {
+      await set("spec42", undefined);
+      await set("sysmvp", undefined);
+      await vscode.commands.executeCommand("workbench.action.revertAndCloseActiveEditor");
+      await vscode.workspace.fs.delete(uri);
+    }
+  });
+
 });
