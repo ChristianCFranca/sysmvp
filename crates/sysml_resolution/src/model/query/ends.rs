@@ -2,12 +2,15 @@
 
 use std::collections::BTreeSet;
 
+use super::connector_kind;
+use crate::connection_query::{ConnectorEndpoint, PublishedConnector};
 use crate::index::types::ScopeBits;
 use crate::lower::facts::OwnedEndFeature;
 use crate::model::resolver::SemanticModel;
 use crate::model::{AuthoredReferenceId, DeclarationId, ReferenceKind};
 use crate::resolve::end_features::end_reference;
 pub(crate) use crate::resolve::end_features::EndRelatedFeature;
+use crate::SymbolId;
 
 pub(crate) enum ConnectorEndSource {
     Bare(AuthoredReferenceId),
@@ -127,6 +130,57 @@ impl<D> SemanticModel<D> {
                 _ => None,
             }
         })
+    }
+
+    /// The connector whose ends `symbol` has when it connects nothing itself (`interface :>> joint;`):
+    /// the nearest one it specializes that does (KerML 7.4.6.2). `None` when several do.
+    pub(crate) fn connector_with_inherited_ends(
+        &self,
+        symbol: SymbolId,
+    ) -> Option<PublishedConnector> {
+        let connected = |declaration: DeclarationId| {
+            let record = self.storage.declaration(declaration)?;
+            let connector =
+                self.project_connector(declaration, record, connector_kind(record.kind)?)?;
+            connector
+                .ends
+                .iter()
+                .any(|end| end.endpoint != ConnectorEndpoint::Unconnected)
+                .then_some(connector)
+        };
+        let declaration = self.declaration_of(symbol)?;
+        if connected(declaration).is_some() {
+            return None;
+        }
+        let specialization = self.types.specialization();
+        let generals = specialization
+            .ancestors_in_scope(declaration, ScopeBits::AnySpecialization)
+            .filter_map(|general| Some((general, connected(general)?)))
+            .collect::<Vec<_>>();
+        let mut nearest = generals.iter().filter(|(general, _)| {
+            !generals.iter().any(|(other, _)| {
+                specialization
+                    .ancestors_in_scope(*other, ScopeBits::AnySpecialization)
+                    .any(|above| above == *general)
+            })
+        });
+        match (nearest.next(), nearest.next()) {
+            (Some((_, connector)), None) => Some(connector.clone()),
+            _ => None,
+        }
+    }
+
+    /// The position of an end feature among the ends of the type that owns it.
+    pub(crate) fn end_position(&self, end: DeclarationId) -> Option<usize> {
+        let owner = self.storage.declaration(end)?.owner?;
+        self.types
+            .end_features(owner)
+            .position(|other| other == OwnedEndFeature::Declared(end))
+    }
+
+    /// [`Self::end_position`] of a published symbol, or `None` for one that is no end.
+    pub(crate) fn connector_end_position(&self, end: SymbolId) -> Option<usize> {
+        self.end_position(self.declaration_of(end)?)
     }
 
     /// What `owner`, an allocation or one of its named ends, allocates: `allocate a to b` has

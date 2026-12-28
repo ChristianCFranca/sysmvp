@@ -134,7 +134,7 @@ impl<'a> ViewEnds<'a> {
     }
 
     /// The features that `shown` redefines, directly or through others.
-    fn redefined(&self, shown: SymbolId) -> Rc<[SymbolId]> {
+    pub(super) fn redefined(&self, shown: SymbolId) -> Rc<[SymbolId]> {
         self.redefined
             .borrow_mut()
             .entry(shown)
@@ -486,6 +486,18 @@ impl<'o> DrawnEnds<'o, '_> {
     ) -> DiagramEndpointOccurrence {
         self.ends
             .occurrence_among(source, self.of_feature(named), named, reading)
+    }
+
+    /// The occurrence that a connector drawn at `source` connects at `endpoint`.
+    pub(super) fn connected(
+        &self,
+        source: &DiagramOccurrenceIdentity,
+        endpoint: &ConnectorEndpoint,
+    ) -> Option<DiagramOccurrenceIdentity> {
+        match self.occurrence(source, &self.ends.path(endpoint)?, EndReading::Feature) {
+            DiagramEndpointOccurrence::Resolved(occurrence) => Some(occurrence),
+            _ => None,
+        }
     }
 
     /// As [`Self::occurrence`], for the end that the relationship publishes as `target`.

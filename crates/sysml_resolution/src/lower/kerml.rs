@@ -11,7 +11,6 @@ use crate::lower::facts::DeclarationFacts;
 use crate::lower::facts::DeclarationModifiers;
 use crate::lower::facts::MultiplicityRecord;
 use crate::lower::facts::OwnedEndFeature;
-use crate::lower::facts::OwnedEndRecord;
 use crate::lower::facts::ParameterDirection;
 use crate::lower::facts::PendingReference;
 use crate::lower::facts::RelationshipFlags;
@@ -674,7 +673,12 @@ impl SemanticModelBuilder {
             kind,
             ReferenceKind::AllocateSource | ReferenceKind::AllocateTarget
         ) {
-            return self.push_satisfy_reference(document, source, kind, target);
+            let reference = self.push_satisfy_reference(document, source, kind, target)?;
+            return if source == owner {
+                self.push_bare_connector_end(owner, reference)
+            } else {
+                Ok(())
+            };
         }
         let span = self.documents[document.index()]
             .parsed
@@ -695,11 +699,7 @@ impl SemanticModelBuilder {
         {
             self.mint_flow_end(document, owner, reference, end.span)?;
         } else if source == owner {
-            // A bare end mints no end Feature declaration; its reference is the end.
-            self.owned_end_features.push(OwnedEndRecord {
-                owner,
-                end: OwnedEndFeature::Bare(reference),
-            });
+            self.push_bare_connector_end(owner, reference)?;
         }
         Ok(())
     }

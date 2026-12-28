@@ -28,6 +28,7 @@ use crate::resolve::results::ResolutionError;
 use crate::Diagnostic;
 use crate::DiagnosticCode;
 use crate::DiagnosticSeverity;
+use std::collections::BTreeSet;
 use sysml_contract::ElementKind;
 
 /// The references a SysML connection end names its connected feature with: a bare or `end ::>`
@@ -181,7 +182,13 @@ impl<D> SemanticModel<D> {
                 &[ReferenceKind::AllocateSource, ReferenceKind::AllocateTarget],
             )
             .len();
-        let ends = bare.saturating_add(self.storage.owned_end_features(allocation).len());
+        let named = self
+            .storage
+            .owned_end_features(allocation)
+            .iter()
+            .filter(|record| !matches!(record.end, OwnedEndFeature::Bare(_)))
+            .count();
+        let ends = bare.saturating_add(named);
         if ends > 2 {
             diagnostics.push(self.declaration_message_diagnostic(
                 allocation,
@@ -347,8 +354,9 @@ impl<D> SemanticModel<D> {
 
     /// `validateConnectorRelatedFeatures` for a SysML connection or interface usage: a concrete
     /// one relates at least two features, through `connect` or through ends that name a feature
-    /// (`connection { end ::> a; end ::> b; }`). A usage that names none -- `connection c;`,
-    /// `connection c : Link;`, or ends bound with `=` -- relates none, and the Pilot reports it.
+    /// (`connection { end ::> a; end ::> b; }`), of its own or of a connector it specializes. A
+    /// usage that names none -- `connection c;`, `connection c : Link;`, or ends bound with `=` --
+    /// relates none, and the Pilot reports it.
     fn collect_connection_usage_related_features(
         &self,
         usage: DeclarationId,
@@ -362,29 +370,7 @@ impl<D> SemanticModel<D> {
         if facts.modifiers.effectively_abstract(kind) || self.contains_recovery(usage)? {
             return Ok(());
         }
-        // Every authored end reference, bare or on a declared end, and whether each settled. A
-        // `References` reference on the usage itself is its own reference subsetting
-        // (`connection c references base;`), not an end.
-        let mut ends: Vec<Option<bool>> = self
-            .authored_references(usage, CONNECTION_USAGE_END_REFERENCE_KINDS)
-            .into_iter()
-            .map(|(reference, _)| Some(self.settled_target(reference).is_some()))
-            .collect();
-        for record in self.storage.owned_end_features(usage) {
-            let OwnedEndFeature::Declared(end) = record.end else {
-                continue;
-            };
-            let references = self.authored_references(end, CONNECTION_END_REFERENCE_KINDS);
-            if references.is_empty() {
-                // An end that names no feature relates none, but it is still an authored end.
-                ends.push(None);
-            }
-            ends.extend(
-                references
-                    .into_iter()
-                    .map(|(reference, _)| Some(self.settled_target(reference).is_some())),
-            );
-        }
+        let ends = self.owned_connection_ends(usage);
         if ends.contains(&Some(false)) {
             return Ok(());
         }
@@ -433,6 +419,14 @@ impl<D> SemanticModel<D> {
                 DiagnosticSeverity::Error,
             )?);
         }
+        // `connectorEnd` is every end of the connector, owned or inherited (KerML 7.4.6.2), so
+        // `interface :>> joint;` relates what `joint` connects.
+        let Some(ends) = self.connection_ends(usage, &mut BTreeSet::new())? else {
+            return Ok(());
+        };
+        if ends.contains(&Some(false)) {
+            return Ok(());
+        }
         let related = ends.iter().filter(|end| **end == Some(true)).count();
         if related < 2 {
             diagnostics.push(self.declaration_diagnostic(
@@ -442,5 +436,78 @@ impl<D> SemanticModel<D> {
             )?);
         }
         Ok(())
+    }
+
+    /// The ends `connector` authors, in position order: whether the feature each one names
+    /// settled, or `None` for an end that names no feature, which relates none but is still an end.
+    fn owned_connection_ends(&self, connector: DeclarationId) -> Vec<Option<bool>> {
+        // Bare ends are references of the connector itself. A `References` reference there is the
+        // connector's own reference subsetting (`connection c references base;`), not an end.
+        let mut ends = self
+            .authored_references(connector, CONNECTION_USAGE_END_REFERENCE_KINDS)
+            .into_iter()
+            .map(|(reference, _)| Some(self.settled_target(reference).is_some()))
+            .collect::<Vec<_>>();
+        for record in self.storage.owned_end_features(connector) {
+            let OwnedEndFeature::Declared(end) = record.end else {
+                continue;
+            };
+            let references = self.authored_references(end, CONNECTION_END_REFERENCE_KINDS);
+            if references.is_empty() {
+                ends.push(None);
+            }
+            ends.extend(
+                references
+                    .into_iter()
+                    .map(|(reference, _)| Some(self.settled_target(reference).is_some())),
+            );
+        }
+        ends
+    }
+
+    /// [`Self::owned_connection_ends`] of `connector` with the ones it inherits, or `None` when
+    /// recovery or an unsettled specialization hides some.
+    ///
+    /// An owned end redefines the inherited end at its own position (KerML 8.3.3.3.4) and any other
+    /// it names (`end :>> b ::> x;`), and a redefined end is not inherited.
+    fn connection_ends(
+        &self,
+        connector: DeclarationId,
+        visited: &mut BTreeSet<DeclarationId>,
+    ) -> Result<Option<Vec<Option<bool>>>, ResolutionError> {
+        if !visited.insert(connector) {
+            return Ok(Some(Vec::new()));
+        }
+        if self.contains_recovery(connector)?
+            || self.specialization_hierarchy_is_unsettled(connector)
+        {
+            return Ok(None);
+        }
+        let mut ends = self.owned_connection_ends(connector);
+        let owned = ends.len();
+        let redefined = self
+            .storage
+            .owned_end_features(connector)
+            .iter()
+            .filter_map(|record| match record.end {
+                OwnedEndFeature::Declared(end) => Some(end),
+                OwnedEndFeature::Bare(_) | OwnedEndFeature::Flow { .. } => None,
+            })
+            .flat_map(|end| self.settled_targets(end, &[ReferenceKind::Redefinition]))
+            .filter_map(|target| self.end_position(target))
+            .collect::<BTreeSet<_>>();
+        for general in self.types.ordered_generals(connector) {
+            let Some(inherited) = self.connection_ends(*general, visited)? else {
+                return Ok(None);
+            };
+            ends.extend(
+                inherited
+                    .into_iter()
+                    .enumerate()
+                    .filter(|(position, _)| *position >= owned && !redefined.contains(position))
+                    .map(|(_, end)| end),
+            );
+        }
+        Ok(Some(ends))
     }
 }
