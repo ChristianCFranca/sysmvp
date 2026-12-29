@@ -25,6 +25,10 @@ Views are grouped by the packages that own them. Pin the ones you use with the s
 ones you opened are listed first. **Follow** opens the views that show the element at the
 editor's cursor.
 
+To read or change a view's text, use the **Go to declaration** button in the toolbar, or press `F12`:
+the editor opens where the view is declared, with its name selected. Each view in the list has the
+same button, and `F12` works on the highlighted one. The view on screen stays.
+
 A model that declares no view the panel can draw says so. Declare one in the text, or use
 **Create View...** below.
 
@@ -74,6 +78,7 @@ restart, or a stalled webview all recover with no user action.
 | --- | --- |
 | View name, or `/` | Search and open a view. |
 | **Follow** | Open the views that show the element at the editor's cursor. |
+| **Go to declaration**, or `F12` | Open the text where the view is declared. |
 | **Fit** | Fit the whole view to the panel; the width of a Sequence View. |
 | **1:1** | Show the view at its actual size. |
 | Direction | Read the view left to right or top to bottom; remembered per view. |

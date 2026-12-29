@@ -89,7 +89,8 @@ function openPanel(answer: () => DiagramPresentationResult) {
       });
       act();
     });
-  return { host, messages, requests, names, open: () => shown(() => received.fire({ type: "ready" })), analysed: () => shown(() => analysis.fire()) };
+  const send = (message: ForkViewWebviewMessage) => received.fire(message);
+  return { host, messages, requests, names, send, open: () => shown(() => received.fire({ type: "ready" })), analysed: () => shown(() => analysis.fire()) };
 }
 
 describe("ForkViewHost", () => {
@@ -159,6 +160,59 @@ describe("ForkViewHost", () => {
     assert.strictEqual((await panel.analysed()).type, "render");
     assert.deepStrictEqual(panel.requests.at(-1)?.selection?.reference, broken.reference);
     panel.host.dispose();
+  });
+
+  it("goes to the name of a view's declaration and keeps the view on screen", async () => {
+    const document = await vscode.workspace.openTextDocument({
+      language: "sysml",
+      content: "package P {\n  view shown : GeneralView;\n  view other : GeneralView {\n  }\n  view : GeneralView;\n}",
+    });
+    const at = (name: string, startLine: number, endLine: number, endCharacter: number): DiagramViewChoice => ({
+      ...view(name),
+      source: { uri: document.uri.toString(), range: { startLine, startCharacter: 2, endLine, endCharacter } },
+    });
+    const symbol = (name: string, range: vscode.Range, selection = range, children: vscode.DocumentSymbol[] = []) => {
+      const made = new vscode.DocumentSymbol(name, "", vscode.SymbolKind.Class, range, selection);
+      made.children = children;
+      return made;
+    };
+    const outline = vscode.languages.registerDocumentSymbolProvider({ language: "sysml" }, {
+      provideDocumentSymbols: () => [
+        symbol("P", new vscode.Range(0, 0, 5, 1), new vscode.Range(0, 8, 0, 9), [
+          symbol("shown", new vscode.Range(1, 2, 1, 27), new vscode.Range(1, 7, 1, 12)),
+          symbol("other", new vscode.Range(2, 2, 3, 3), new vscode.Range(2, 7, 2, 12)),
+          symbol("", new vscode.Range(4, 2, 4, 21)),
+        ]),
+      ],
+    });
+    const views = [at("shown", 1, 1, 27), at("other", 2, 3, 3), at("", 4, 4, 21), at("edited", 1, 1, 20)];
+    const panel = openPanel(() => ready("one", views[0], views));
+    await panel.open();
+    const drawn = panel.requests.length;
+    const goesTo = async (target: DiagramViewChoice, expected: number[]) => {
+      panel.send({ type: "goToDeclaration", handle: target.handle });
+      let selected: number[] | undefined;
+      for (let wait = 0; wait < 100 && String(selected) !== String(expected); wait += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        const editor = vscode.window.activeTextEditor;
+        if (editor?.document !== document) continue;
+        const { start, end } = editor.selection;
+        selected = [start.line, start.character, end.line, end.character];
+      }
+      assert.deepStrictEqual(selected, expected);
+    };
+    try {
+      await goesTo(views[1], [2, 7, 2, 12]);
+      await goesTo(views[0], [1, 7, 1, 12]);
+      // Without a name, or once the text has moved on, the start of the declaration.
+      await goesTo(views[2], [4, 2, 4, 2]);
+      await goesTo(views[3], [1, 2, 1, 2]);
+      assert.strictEqual(panel.requests.length, drawn);
+      assert.strictEqual(panel.names.at(-1), "shown");
+    } finally {
+      outline.dispose();
+      panel.host.dispose();
+    }
   });
 
   it("finds the declaration of a box and of a succession, which has no box", () => {

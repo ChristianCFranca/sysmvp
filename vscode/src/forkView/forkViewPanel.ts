@@ -69,6 +69,18 @@ export function productSource(product: DiagramProduct, index: number): { uri: st
   return source && document ? { uri: document.uri, range: source.range } : undefined;
 }
 
+/** The span of the name of the declaration that spans `declaration`, by the editor's outline. */
+function declaredName(symbols: ReadonlyArray<vscode.DocumentSymbol | vscode.SymbolInformation>, declaration: vscode.Range): vscode.Range | undefined {
+  for (const symbol of symbols) {
+    if (!("children" in symbol) || !symbol.range.contains(declaration)) continue;
+    // A view without a name has its whole declaration for a name.
+    if (symbol.range.isEqual(declaration)) return symbol.selectionRange.isEqual(declaration) ? undefined : symbol.selectionRange;
+    const nested = declaredName(symbol.children, declaration);
+    if (nested) return nested;
+  }
+  return undefined;
+}
+
 /** Where a view's chosen direction is kept: its qualified name when it has one, so the choice
  * survives a reload; the session's handle otherwise. */
 function viewKey(view: DiagramViewChoice): string {
@@ -176,6 +188,10 @@ export class ForkViewHost implements vscode.Disposable {
         return this.open(this.product && productNodeSource(this.product, message.node));
       case "navigateSource":
         return this.open(this.product && productSource(this.product, message.source));
+      case "goToDeclaration": {
+        const view = this.views.find((candidate) => candidate.handle === message.handle);
+        return view && this.openView(view);
+      }
       case "exportFile":
         return this.saveFile(message.content, message.name, message.format);
       case "choosePng":
@@ -346,6 +362,21 @@ export class ForkViewHost implements vscode.Disposable {
     await vscode.window.showTextDocument(document, { viewColumn: vscode.ViewColumn.One, selection: range, preserveFocus: false });
   }
 
+  /** Shows where a view is declared, its name selected as a clicked element's is. */
+  private async openView(view: DiagramViewChoice): Promise<void> {
+    const { startLine, startCharacter, endLine, endCharacter } = view.source.range;
+    const uri = vscode.Uri.parse(view.source.uri);
+    const document = await vscode.workspace.openTextDocument(uri);
+    const symbols = await vscode.commands.executeCommand<Array<vscode.DocumentSymbol | vscode.SymbolInformation> | undefined>(
+      "vscode.executeDocumentSymbolProvider",
+      uri,
+    );
+    const declaration = new vscode.Range(startLine, startCharacter, endLine, endCharacter);
+    // The text can have changed since the view was drawn: then no declaration has this span.
+    const selection = declaredName(symbols ?? [], declaration) ?? new vscode.Range(declaration.start, declaration.start);
+    await vscode.window.showTextDocument(document, { viewColumn: vscode.ViewColumn.One, selection, preserveFocus: false });
+  }
+
   /** PNG: keep the view's background, or leave it transparent for a slide or page of another colour. */
   private async choosePng(): Promise<void> {
     const choice = await vscode.window.showQuickPick(
@@ -395,6 +426,7 @@ export class ForkViewHost implements vscode.Disposable {
 <header class="fv-toolbar">
   <button id="fv-picker" class="fv-picker" title="Go to view (/)" aria-haspopup="dialog" aria-expanded="false"></button>
   <button id="fv-follow" class="fv-icon" aria-pressed="false"></button>
+  <button id="fv-declaration" class="fv-icon"></button>
   <span class="fv-spacer"></span>
   <button id="fv-fit" title="Fit the view to the window">Fit</button>
   <button id="fv-actual" title="Actual size">1:1</button>
