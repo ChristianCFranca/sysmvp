@@ -9,6 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-29
+
+What you read or type now says `sysmvp`: the command, the settings and the project file. A project or
+a settings file with the former names keeps working. A script that downloads the command line from a
+release, or that looks for the name of the tool in a report, needs a change: see
+Scripts and CI below.
+
+### Names
+
+- The command line is now called `sysmvp`, in its help, the messages and the documentation; `spec42`
+  still works as an alias in the archives of a release.
+- The settings are now `sysmvp.*` and the project file is `sysmvp.toml`; `spec42.*` settings and
+  `spec42.toml` still work where the new name is not used.
+- The tools for Copilot chat are now `#sysmvpCheck`, `#sysmvpDoctor`, `#sysmvpModelExport` and
+  `#sysmvpExplainDiagnostic`.
+- The setting `spec42.workspace.maxFilesPerPattern`, which had no effect, is marked as such.
+
+### Scripts and CI
+
+- **Breaking:** the command-line archives of a release are named `sysmvp-cli-<version>-<platform>`; a
+  script that downloads `spec42-<version>-<platform>` needs the new name.
+- **Breaking:** SARIF reports name the tool `SysMVP` and JUnit reports `sysmvp`, instead of `spec42`.
+
 ## [0.11.2] - 2026-12-28
 
 An existing model can get new messages. A name written at the wrong end of a connector is now an
