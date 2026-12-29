@@ -791,6 +791,10 @@ semantic_diagnostic_codes! {
     /// from its definition's end. Modeling guidance of this fork: SysML allows it.
     InterfaceEndDirectionReversed => "interface_end_direction_reversed",
         "This interface end references a port whose items go the other way from the definition's end (modeling guidance: SysML allows it).";
+    /// A flow leaves an `in` feature or arrives at an `out` one. Modeling guidance of this fork:
+    /// SysML describes flows the other way but has no validation constraint for it.
+    FlowEndDirectionReversed => "flow_end_direction_reversed",
+        "This flow leaves an `in` feature or arrives at an `out` one (modeling guidance: SysML allows it).";
     /// A flow's payload type is unrelated to the type of the item feature at one of its ends, or
     /// the types of its two ends are unrelated to each other. Modeling guidance of this fork.
     FlowItemTypeIncompatible => "flow_item_type_incompatible",

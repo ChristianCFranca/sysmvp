@@ -184,6 +184,38 @@ An end that is a port of the right type with its items the other way round keeps
 `interface_end_direction_reversed`, whether the ends are named or only listed. Fixture:
 [interface_end_ports](../tests/snapshots/conformance/interface_end_ports.md).
 
+### The direction of a flow
+
+```sysml
+port def FuelPort { out item supply : Fuel; }
+part tank { port p : FuelPort; }
+part engine { port q : ~FuelPort; }
+flow engine.q.supply to tank.p.supply;     // leaves an `in`, arrives at an `out`
+```
+
+SysML 2.0 describes a streaming flow by "the source output feature" and "the target input feature"
+(7.16.1, p. 81), and says that a transfer "can occur from the out features of one port usage to the
+matching in features of connected port usages" (7.12.1, p. 61). No constraint requires it.
+`validateRedefinitionDirectionConformance` does not either: the feature of a flow end gets the
+direction of the feature it redefines, whichever that is (8.2.2.16, note 1, p. 179), and
+`Transfers::Transfer::source::sourceOutput` has none. The pilot accepts the flow.
+
+Decision (2026-12-29): a **warning**, `flow_end_direction_reversed`, once per flow. Directions are
+read from the port or action that has the feature, so `~` reverses them. Not reported:
+
+- a feature without a direction, or `inout`, and a flow between whole ports;
+- the outer end of a flow between a part or action and something inside it. A direction says how a
+  feature looks from outside, so from inside the `in` features are what there is to take from;
+- a flow between a part and an action that is not inside it, because the part may perform that
+  action;
+- a port nested in a conjugated port. 7.12.3 reverses the directed features of the port definition
+  and says nothing about those of its nested ports, while the OMG Arrowhead example relies on their
+  being reversed too;
+- a flow with one wrong end whose connection already has `flow_direction_incompatible` or
+  `interface_end_direction_reversed`, or whose items already have `flow_item_type_incompatible`.
+
+Fixture: [flow_directions](../tests/snapshots/conformance/flow_directions.md).
+
 ## Variations, enumerations, views and metadata
 
 | Id | Rule | Example of a violation | Source | Decision | SysMVP before | Reason |

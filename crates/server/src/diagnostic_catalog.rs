@@ -946,6 +946,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "flow_end_direction_reversed",
+        severity: "warning",
+        meaning: "Modeling guidance: a flow leaves an `in` feature or arrives at an `out` one, each direction read through the port it belongs to (`~P` reverses the directions of `P`). SysML 7.16.1 describes a flow as going from an output feature of the source to an input feature of the target, but has no validation constraint for it. A feature without a direction or with `inout` is not reported. Neither is the outer end of a flow between a part or action and something inside it, where taking from its `in` or delivering to its `out` is right.",
+        typical_fix: "Swap the ends when both are the wrong way round. Otherwise name the feature with the right direction, or add or remove the `~` of the port.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "flow_item_type_incompatible",
         severity: "warning",
         meaning: "Modeling guidance: a flow would have to carry two unrelated item types at once. Either its payload type (`flow of T ...`) neither specializes nor generalizes the type of the item feature at one of its ends, or the item types of its two ends are unrelated to each other (`flow tank.fuelSupply to engine.fuelReturn` with `Fuel` and `NotFuel`). SysML has no validation constraint for it, because item definitions are not disjoint by default, but a flow transfers its payload without changing it, so what leaves the source is what reaches the target. An end without a type, and ends of which any two types are related, are not reported.",
@@ -1620,6 +1627,7 @@ const MODELING_GUIDANCE_CODES: &[&str] = &[
     "ambiguous_imported_name",
     "duplicate_root_package",
     "flow_direction_incompatible",
+    "flow_end_direction_reversed",
     "flow_item_type_incompatible",
     "framed_concern_hides_definition",
     "interface_end_direction_reversed",

@@ -147,6 +147,25 @@ There are three usual causes:
 
 It is a warning because SysML accepts the model: two definitions are not disjoint unless the model says so. SysMVP does not report an end without a type, a `message`, a flow between ports, ends where any two types are related, a flow whose `of` type specializes both ends, or ends that both redefine standard library features, whose types the library chose (`output` and `input` in `StateSpaceRepresentation`).
 
+### Flows that run backwards
+
+A flow goes from an output to an input. `flow_end_direction_reversed` marks a flow that leaves an `in` feature or arrives at an `out` one:
+
+```text
+This flow runs backwards: it leaves 'engine.q.supply', which is `in` (the `~` of its port reverses it), and arrives at 'tank.p.supply', which is `out`. Swap its ends (modeling guidance: SysML allows it).
+```
+
+When only one end is wrong, the message names that one:
+
+```text
+This flow arrives at 'amplify.torqueOut', which is `out`, but a flow delivers what it carries to an `in` feature (modeling guidance: SysML allows it).
+```
+
+- Both ends are wrong: swap `from` and `to`.
+- One end is wrong: name the feature with the right direction, or add or remove the `~` of the port.
+
+It is a warning because SysML describes flows this way but has no rule that forbids the opposite. SysMVP does not report features without a direction or with `inout`, a `message`, or the outer end of a flow between a part or action and something inside it: there, taking from the outer `in` and delivering to the outer `out` is right.
+
 ## Frames that miss their concern def
 
 `frame concern C;` is a complete declaration: it creates a concern named `C`, without a type, and frames that one. When a `concern def C` is visible there, `framed_concern_hides_definition` points it out:

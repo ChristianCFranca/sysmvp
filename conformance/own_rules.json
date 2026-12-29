@@ -50,6 +50,12 @@
    "evidence": "No instance in omg-corpus or xpect. The local guide suite has one case, checked by hand: a controller output port typed by the same unconjugated port definition as the receiving port, so both ends declare the item as `in`."
   },
   {
+   "code": "flow_end_direction_reversed",
+   "basis": "Modeling guidance (SysML 7.16.1: a streaming flow identifies the source output feature and the target input feature; 7.12.1: a transfer can occur from the out features of one port to the matching in features of the other). A flow that leaves an `in` feature or arrives at an `out` one, each read through the port's own conjugation, says the opposite. SysML has no validation constraint for it: 8.2.2.16 (note 1) gives a flow end's feature whichever direction its redefined feature has, so the flow is legal. Decision in docs/spec-interpretations.md, \"The direction of a flow\".",
+   "fixture": "tests/snapshots/conformance/flow_directions.md",
+   "evidence": "No instance in omg-corpus or xpect. The Arrowhead example (AHFSequences.sysml, six flows) goes through ports nested in a conjugated port, whose direction the specification leaves open, and is not reported. The pilot accepts every flow of the fixture."
+  },
+  {
    "code": "interface_end_direction_reversed",
    "basis": "Modeling guidance (SysML 7.12.1: a transfer goes from the out features of one port to the matching in features of the other; 8.4.10.2: an interface usage end redefines the definition's end and only reference-subsets the port it names). An end typed `~P` that names a port typed `P` makes the definition's flows at that end run from an `in` item to an `out` one. SysML has no validation constraint for it; the interface is legal.",
    "fixture": "tests/snapshots/conformance/interface_end_direction.md",

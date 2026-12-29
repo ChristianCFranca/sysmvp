@@ -59,6 +59,7 @@ cada ocorrência no corpus antes.
 | `port_type_mismatch` | numa ponta de `interface x : I connect ...`, uma porta de tipo sem relação com o que `I` declara; a spec não tem regra porque port defs não são disjuntos (vira erro quando os dois tipos têm uma feature com o mesmo nome, KerML 8.3.2.4.5) |
 | `requirement_not_satisfied` | um `satisfy` que os valores do próprio modelo contradizem (SysML 7.21.1); a spec chama isso de inconsistência que a ferramenta pode apontar (7.20), e o pilot não avalia |
 | `library_unit_wrong_factor` | uso de `tonne` ou `'astronomical unit'`, que a biblioteca da OMG declara com o fator de conversão errado |
+| `flow_end_direction_reversed` | um `flow` que sai de uma feature `in` ou chega a uma `out`, com a direção lida através do `~` da porta; a spec descreve o flow de uma saída para uma entrada (7.16.1), mas não tem regra que proíba o contrário |
 | `interface_end_direction_reversed` | ponta de uma interface tipada (`end a : ~P`) que aponta para uma porta tipada `P`: os flows da definição naquela ponta saem de um item `in` e chegam a um `out`; a interface é válida, mas contradiz as portas |
 
 ## Violações da spec no corpus (`spec_rules.json`)
