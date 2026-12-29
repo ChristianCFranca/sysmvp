@@ -570,8 +570,8 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "redefinition_direction_mismatch",
         severity: "error",
-        meaning: "A feature has another direction than the feature it redefines. The parameters of a specialized action, calculation or other behavior redefine the inherited ones by position, whatever their names (SysML 7.17.2), so leaving out an `in` parameter shifts the ones after it.",
-        typical_fix: "Declare the same direction. For parameters, declare the ones that come before it too, in the order of the general definition.",
+        meaning: "A feature has another direction than the feature it redefines, or none: a redefinition does not inherit the direction, so it must be written again (KerML 8.3.3.3.8). A port's `~` reverses the direction to write. The parameters of a specialized action, calculation or other behavior redefine the inherited ones by position, whatever their names (SysML 7.17.2), so leaving out an `in` parameter shifts the ones after it.",
+        typical_fix: "Declare the same direction (`in item :>> fuel;`). For parameters, declare the ones that come before it too, in the order of the general definition.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {

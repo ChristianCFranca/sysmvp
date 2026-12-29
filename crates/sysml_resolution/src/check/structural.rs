@@ -24,6 +24,7 @@ use crate::check::conformance::RELATED_DECLARED;
 use crate::index::expressions::conforms;
 use crate::lower::facts::DeclarationFacts;
 use crate::lower::facts::ParameterDirection;
+use crate::model::element_kind::effective_direction;
 use crate::model::render as writer;
 use crate::model::resolver::SemanticModel;
 use crate::model::span::document_range;
@@ -1061,6 +1062,16 @@ impl<D> SemanticModel<D> {
                             Some(target),
                         )?);
                     }
+                    if let Some(message) = self.missing_direction_message(reference.source, target)
+                    {
+                        diagnostics.push(self.reference_message_diagnostic(
+                            reference,
+                            DiagnosticCode::RedefinitionDirectionMismatch,
+                            DiagnosticSeverity::Error,
+                            message,
+                            Some((target, RELATED_DECLARED)),
+                        )?);
+                    }
                     if let Some(code) = self.featuring_structure(reference.source, target) {
                         diagnostics.push(self.reference_diagnostic(
                             reference,
@@ -1344,6 +1355,89 @@ impl<D> SemanticModel<D> {
         Some(message)
     }
 
+    /// The direction a feature declares, or its membership fixes (`in` for a subject, `out` for a
+    /// result).
+    fn declared_direction(&self, feature: DeclarationId) -> Option<ParameterDirection> {
+        effective_direction(
+            self.effective_membership_role(feature),
+            self.storage.declaration_facts(feature)?.direction,
+        )
+    }
+
+    /// The direction `target`, declared `declared`, has where `source` redefines it.
+    ///
+    /// KerML 8.3.3.3.8 `validateRedefinitionDirectionConformance` compares against
+    /// `featuringType.directionOf(redefinedFeature)`, and `directionOf` reverses `in` and `out`
+    /// through a conjugation (KerML 8.3.3.1.10, SysML 8.3.12.2). So a port typed `~PD` that
+    /// redefines a feature `PD` declares `out` must redefine it as `in`.
+    fn seen_from_redefinition(
+        &self,
+        source: DeclarationId,
+        target: DeclarationId,
+        declared: ParameterDirection,
+    ) -> ParameterDirection {
+        match declared {
+            ParameterDirection::In if self.redefines_through_conjugation(source, target) => {
+                ParameterDirection::Out
+            }
+            ParameterDirection::Out if self.redefines_through_conjugation(source, target) => {
+                ParameterDirection::In
+            }
+            declared => declared,
+        }
+    }
+
+    /// Whether the owner of `source` has `target` by way of a conjugated port typing.
+    fn redefines_through_conjugation(&self, source: DeclarationId, target: DeclarationId) -> bool {
+        let owner = |declaration: DeclarationId| self.storage.declaration(declaration)?.owner;
+        let (Some(redefining_owner), Some(definition)) = (owner(source), owner(target)) else {
+            return false;
+        };
+        self.kind_of(definition) == Some(DeclarationKind::PortDefinition)
+            && self.typed_through_conjugation(redefining_owner, definition)
+    }
+
+    /// Why an authored redefinition without a direction is wrong, when it redefines a feature with
+    /// one, and which direction it has to repeat.
+    ///
+    /// KerML 8.3.3.3.8 `validateRedefinitionDirectionConformance`: the redefining feature "must
+    /// have the same direction", or "a non-null direction" where the redefined one is `inout`.
+    fn missing_direction_message(
+        &self,
+        source: DeclarationId,
+        target: DeclarationId,
+    ) -> Option<String> {
+        if self.declared_direction(source).is_some() {
+            return None;
+        }
+        let expected =
+            self.seen_from_redefinition(source, target, self.declared_direction(target)?);
+        let name = self.known_name(target);
+        let direction = writer::parameter_direction(expected);
+        Some(if expected == ParameterDirection::InOut {
+            format!(
+                "This redefines '{name}', which is `inout`, but declares no direction, and a redefinition does not inherit it. Declare it with `inout`, or with `in` or `out` to narrow it."
+            )
+        } else {
+            let conjugated = if self.redefines_through_conjugation(source, target) {
+                " here (the `~` of its port reverses it)"
+            } else {
+                ""
+            };
+            // A membership that fixes the direction has its own keyword instead of `in` or `out`.
+            let keyword = match self.effective_membership_role(target) {
+                Some(MembershipRole::Subject) => "subject",
+                Some(MembershipRole::Actor) => "actor",
+                Some(MembershipRole::Stakeholder) => "stakeholder",
+                Some(MembershipRole::ReturnParameter) => "return",
+                _ => direction,
+            };
+            format!(
+                "This redefines '{name}', which is `{direction}`{conjugated}, but declares no direction, and a redefinition does not inherit it. Declare it with `{keyword}`."
+            )
+        })
+    }
+
     /// The end and direction rules of one redefinition.
     pub(crate) fn redefinition_structure(
         &self,
@@ -1379,38 +1473,16 @@ impl<D> SemanticModel<D> {
                 DiagnosticSeverity::Error,
             ));
         }
-        // Only authored directions are compared, so a feature that inherits its direction rather
-        // than declaring one leaves this question unanswered rather than answered from a missing
-        // operand.
-        let direction = |declaration: DeclarationId| {
+        // Only authored directions are compared here. A redefining feature without one is judged by
+        // `missing_direction_message`, and only where the author wrote the redefinition: the
+        // features an expression or a binding implies have none to write.
+        let authored = |declaration: DeclarationId| {
             self.storage
                 .declaration_facts(declaration)
                 .and_then(|facts| facts.direction)
         };
-        // KerML 8.3.3.3.8 `validateRedefinitionDirectionConformance` compares against
-        // `featuringType.directionOf(redefinedFeature)`, and `directionOf` reverses `in` and `out`
-        // through a conjugation (KerML 8.3.3.1.10, SysML 8.3.12.2). So a port typed `~PD` that
-        // redefines a feature `PD` declares `out` must redefine it as `in`.
-        let seen_through_conjugation = || {
-            let owner = |declaration: DeclarationId| {
-                self.storage
-                    .declaration(declaration)
-                    .and_then(|declaration| declaration.owner)
-            };
-            let (Some(redefining_owner), Some(definition)) = (owner(source), owner(target)) else {
-                return false;
-            };
-            self.kind_of(definition) == Some(DeclarationKind::PortDefinition)
-                && self.typed_through_conjugation(redefining_owner, definition)
-        };
-        let expected_direction = |declaration: DeclarationId| {
-            direction(declaration).map(|expected| match expected {
-                ParameterDirection::In if seen_through_conjugation() => ParameterDirection::Out,
-                ParameterDirection::Out if seen_through_conjugation() => ParameterDirection::In,
-                other => other,
-            })
-        };
-        if let (Some(actual), Some(expected)) = (direction(source), expected_direction(target)) {
+        if let (Some(actual), Some(expected)) = (authored(source), authored(target)) {
+            let expected = self.seen_from_redefinition(source, target, expected);
             if !direction_conforms(actual, expected) {
                 codes.push((
                     DiagnosticCode::RedefinitionDirectionMismatch,
