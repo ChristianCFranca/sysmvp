@@ -181,7 +181,7 @@ describe("ForkViewHost", () => {
         symbol("P", new vscode.Range(0, 0, 5, 1), new vscode.Range(0, 8, 0, 9), [
           symbol("shown", new vscode.Range(1, 2, 1, 27), new vscode.Range(1, 7, 1, 12)),
           symbol("other", new vscode.Range(2, 2, 3, 3), new vscode.Range(2, 7, 2, 12)),
-          symbol("", new vscode.Range(4, 2, 4, 21)),
+          symbol("(anonymous view)", new vscode.Range(4, 2, 4, 21)),
         ]),
       ],
     });
