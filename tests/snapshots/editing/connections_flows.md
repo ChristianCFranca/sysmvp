@@ -68,6 +68,18 @@ package Conn {
         (range (start 21 16) (end 21 22))
       )
       (diagnostic
+        (severity warning)
+        (code "flow_end_direction_reversed")
+        (source "semantic")
+        (range (start 23 26) (end 23 36))
+        (related-information
+          (related
+            (uri "memory://snapshot/connections_flows.md")
+            (range (start 4 8) (end 4 29))
+          )
+        )
+      )
+      (diagnostic
         (severity error)
         (code "unresolved_reference")
         (source "semantic")

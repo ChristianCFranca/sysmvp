@@ -9,6 +9,7 @@ pub(crate) mod ends;
 pub(crate) mod expression;
 pub(crate) mod features;
 pub(crate) mod filtered_imports;
+pub(crate) mod flow_directions;
 pub(crate) mod host;
 pub(crate) mod owners;
 pub(crate) mod redefinitions;

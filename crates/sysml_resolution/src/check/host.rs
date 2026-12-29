@@ -54,6 +54,7 @@ use crate::TextRange;
 use std::collections::{BTreeMap, BTreeSet};
 
 use crate::check::conformance::Family;
+use crate::check::flow_directions::{port_pair, PortPair};
 use crate::evaluation::{EvaluatedScalar, EvaluationState};
 use crate::index::types::ScopeBits;
 use source_identity::SourceRole;
@@ -945,6 +946,7 @@ impl<D> SemanticModel<D> {
         declared: &[DeclarationId],
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
+        let mut reversed_ports = BTreeSet::new();
         for id in declared.iter().copied() {
             let declaration = self
                 .storage
@@ -1053,6 +1055,7 @@ impl<D> SemanticModel<D> {
                 {
                     Some(DiagnosticCode::PortTypeMismatch)
                 } else if !delegates && self.ports_mirror_direction(left, right) {
+                    reversed_ports.insert(port_pair(left, right));
                     Some(DiagnosticCode::FlowDirectionIncompatible)
                 } else {
                     None
@@ -1078,10 +1081,11 @@ impl<D> SemanticModel<D> {
             }
         }
 
-        self.collect_interface_end_ports(declared, diagnostics)?;
+        self.collect_interface_end_ports(declared, &mut reversed_ports, diagnostics)?;
         self.collect_interface_ends(declared, diagnostics)?;
         self.collect_binding_connectors(declared, diagnostics)?;
-        self.collect_flow_payloads(declared, diagnostics)?;
+        let mismatched = self.collect_flow_payloads(declared, diagnostics)?;
+        self.collect_flow_directions(declared, &reversed_ports, &mismatched, diagnostics)?;
         Ok(())
     }
 
@@ -1095,11 +1099,14 @@ impl<D> SemanticModel<D> {
     /// is reported when it neither specializes nor generalizes some settled type of the end.
     /// Only the ends that hold the payload are compared: a port, a part or an event occurrence
     /// at an end names where the payload goes, not what it is.
+    ///
+    /// Returns the flows it reported.
     pub(crate) fn collect_flow_payloads(
         &self,
         declared: &[DeclarationId],
         diagnostics: &mut Vec<Diagnostic>,
-    ) -> Result<(), ResolutionError> {
+    ) -> Result<BTreeSet<DeclarationId>, ResolutionError> {
+        let mut reported = BTreeSet::new();
         for id in declared.iter().copied() {
             if !matches!(
                 self.kind_of(id),
@@ -1108,7 +1115,7 @@ impl<D> SemanticModel<D> {
                 continue;
             }
             let payloads = self.authored_references(id, &[ReferenceKind::FlowPayloadType]);
-            let mut payload_reported = false;
+            let before = diagnostics.len();
             for (payload_reference_id, payload_reference) in payloads.iter().copied() {
                 let Some(payload) = self.settled_target(payload_reference_id) else {
                     continue;
@@ -1137,7 +1144,6 @@ impl<D> SemanticModel<D> {
                 let Some(first) = unrelated_ends.first().copied() else {
                     continue;
                 };
-                payload_reported = true;
                 let mut diagnostic = self.reference_message_diagnostic(
                     payload_reference,
                     DiagnosticCode::FlowItemTypeIncompatible,
@@ -1156,11 +1162,14 @@ impl<D> SemanticModel<D> {
                     .into_boxed_slice();
                 diagnostics.push(diagnostic);
             }
-            if !payload_reported {
+            if diagnostics.len() == before {
                 self.collect_unrelated_flow_ends(id, &payloads, diagnostics)?;
             }
+            if diagnostics.len() > before {
+                reported.insert(id);
+            }
         }
-        Ok(())
+        Ok(reported)
     }
 
     /// Reports a streaming or succession flow whose source and target items have unrelated types.
@@ -1437,16 +1446,20 @@ impl<D> SemanticModel<D> {
     ///   end then run against the port's own directions. An end that names a port of the
     ///   connector's own context (one segment, a delegation from the boundary inward) is not
     ///   compared: seen from inside, a boundary port's directions are reversed.
+    ///
+    /// Adds the ports of an interface with a reversed end to `reversed_ports`.
     pub(crate) fn collect_interface_end_ports(
         &self,
         declared: &[DeclarationId],
+        reversed_ports: &mut BTreeSet<PortPair>,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
         for id in declared.iter().copied() {
             if self.kind_of(id) != Some(DeclarationKind::InterfaceUsage) {
                 continue;
             }
-            for connected in self.interface_end_ports(id) {
+            let ends = self.interface_end_ports(id);
+            for connected in &ends {
                 let reference = self
                     .storage
                     .references
@@ -1454,7 +1467,7 @@ impl<D> SemanticModel<D> {
                     .ok_or(ResolutionError::InvalidStorage)?;
                 let (end, port) = (connected.end, connected.port);
                 let (code, severity, message) = if let Some(types) =
-                    self.unrelated_interface_end_types(&connected)
+                    self.unrelated_interface_end_types(connected)
                 {
                     let consequence = match &types.shared_name {
                             Some(name) => format!(
@@ -1478,6 +1491,9 @@ impl<D> SemanticModel<D> {
                             ),
                         )
                 } else if let Some(item) = self.reversed_interface_item(reference, end, port) {
+                    if let [left, right] = &ends[..] {
+                        reversed_ports.insert(port_pair(left.port, right.port));
+                    }
                     (
                             DiagnosticCode::InterfaceEndDirectionReversed,
                             DiagnosticSeverity::Warning,
