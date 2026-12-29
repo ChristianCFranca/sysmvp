@@ -581,6 +581,7 @@ new ResizeObserver(() => (fitted ? fit() : applyTransform())).observe(canvas);
 
 const picker = createViewPicker({
   select: (handle) => vscode.postMessage({ type: "select", handle }),
+  goToDeclaration: (handle) => vscode.postMessage({ type: "goToDeclaration", handle }),
   pin: (key, pinned) => vscode.postMessage({ type: "pin", key, pinned }),
   setFollow: (enabled) => vscode.postMessage({ type: "setFollow", enabled }),
   loadState: () => (vscode.getState() as { picker?: PickerState } | undefined)?.picker,

@@ -28,11 +28,14 @@ const STAR = ICON('<path d="M8 1.8l1.9 3.9 4.3.6-3.1 3 .7 4.3L8 11.6l-3.8 2 .7-4
 const STAR_FILLED = STAR.replace('fill="none"', 'fill="currentColor"');
 export const FOLLOW_ICON = ICON('<circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.6" fill="currentColor"/><path d="M8 .8v2.4M8 12.8v2.4M.8 8h2.4M12.8 8h2.4"/>');
 
+const DECLARATION_ICON = ICON('<path d="M4 5V1.5h5.5L13 5v9.5H4V12"/><path d="M9.5 1.5V5H13"/><path d="M1 8.5h7M5.8 6.3 8 8.5l-2.2 2.2"/>');
+
 /** What the picker keeps across reloads of the webview: the groups the reader opened or closed. */
 export type PickerState = { groups: Record<string, boolean> };
 
 export interface ViewPickerHost {
   select(handle: string): void;
+  goToDeclaration(handle: string): void;
   pin(key: string, pinned: boolean): void;
   setFollow(enabled: boolean): void;
   loadState(): PickerState | undefined;
@@ -48,6 +51,7 @@ type Row =
 export function createViewPicker(host: ViewPickerHost) {
   const button = document.getElementById("fv-picker") as HTMLButtonElement;
   const followButton = document.getElementById("fv-follow") as HTMLButtonElement;
+  const declarationButton = document.getElementById("fv-declaration") as HTMLButtonElement;
   const popover = document.getElementById("fv-popover") as HTMLDivElement;
   const search = document.getElementById("fv-search") as HTMLInputElement;
   const note = document.getElementById("fv-follow-note") as HTMLDivElement;
@@ -97,6 +101,9 @@ export function createViewPicker(host: ViewPickerHost) {
     followButton.setAttribute("aria-pressed", String(follow.enabled));
     followButton.title = follow.enabled ? "Stop following the cursor" : "Follow the cursor: list only the views that show the element at the cursor";
     followButton.setAttribute("aria-label", followButton.title);
+    declarationButton.disabled = !current;
+    declarationButton.title = current ? `Go to the declaration of ${current.name} (F12)` : "Go to declaration";
+    declarationButton.setAttribute("aria-label", declarationButton.title);
   }
 
   /** The rows to show: search results for a query; else the views following the cursor; else
@@ -234,7 +241,17 @@ export function createViewPicker(host: ViewPickerHost) {
           event.stopPropagation();
           host.pin(view.key, !isPinned);
         });
-        element.append(star);
+        const declaration = document.createElement("button");
+        declaration.className = "fv-declaration";
+        declaration.tabIndex = -1;
+        declaration.innerHTML = DECLARATION_ICON;
+        declaration.title = "Go to declaration (F12)";
+        declaration.setAttribute("aria-label", `Go to the declaration of ${view.name}`);
+        declaration.addEventListener("click", (event) => {
+          event.stopPropagation();
+          goToDeclaration(view.handle);
+        });
+        element.append(declaration, star);
         element.addEventListener("click", () => choose(view.handle));
       }
       element.addEventListener("mousemove", () => setActive(interactive.indexOf(element)));
@@ -291,6 +308,12 @@ export function createViewPicker(host: ViewPickerHost) {
     if (handle !== selected) host.select(handle);
   }
 
+  /** Leaves for the text; the view on screen stays the one it was. */
+  function goToDeclaration(handle: string | undefined): void {
+    close();
+    if (handle) host.goToDeclaration(handle);
+  }
+
   function open(): void {
     if (!popover.hidden) return;
     popover.hidden = false;
@@ -310,6 +333,8 @@ export function createViewPicker(host: ViewPickerHost) {
 
   button.addEventListener("click", () => (popover.hidden ? open() : close()));
   followButton.addEventListener("click", () => host.setFollow(!follow.enabled));
+  declarationButton.innerHTML = DECLARATION_ICON;
+  declarationButton.addEventListener("click", () => goToDeclaration(selectedView()?.handle));
   search.addEventListener("input", () => renderList());
   search.addEventListener("keydown", (event) => {
     const element = interactive[active];
@@ -352,6 +377,13 @@ export function createViewPicker(host: ViewPickerHost) {
     if (!popover.hidden && !popover.contains(target) && !button.contains(target)) close();
   });
   document.addEventListener("keydown", (event) => {
+    // In the list, F12 acts on the row the keyboard is on; elsewhere, on the view on screen.
+    if (event.key === "F12") {
+      const handle = popover.hidden ? selectedView()?.handle : interactive[active]?.dataset.handle;
+      if (!handle) return;
+      event.preventDefault();
+      goToDeclaration(handle);
+    }
     if (event.key === "/" && popover.hidden && !(event.target instanceof HTMLInputElement)) {
       event.preventDefault();
       open();

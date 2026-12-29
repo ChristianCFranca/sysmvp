@@ -64,6 +64,8 @@ export type ForkViewWebviewMessage =
   | { type: "select"; handle: string }
   | { type: "navigate"; node: number }
   | { type: "navigateSource"; source: number }
+  /** Shows where the view is declared; the drawing stays. */
+  | { type: "goToDeclaration"; handle: string }
   /** An exported file: CSV (a Grid View's table) and SVG as text, PNG as base64. */
   | { type: "exportFile"; content: string; name: string; format: "csv" | "svg" | "png" }
   /** The PNG button: the panel asks about the background, then sends `exportPng`. */
