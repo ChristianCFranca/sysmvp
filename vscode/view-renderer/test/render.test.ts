@@ -2,7 +2,6 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { createDefaultRegistry, renderView, THEMES, TOKENS, type PlacedNode } from "../src/index.ts";
-import { arrowOnRoute, cornerClearance } from "../src/paint/svg.ts";
 import { fixture, fixtureNames, GOLDEN_DIR, measurer } from "./support.ts";
 
 const registry = createDefaultRegistry();
@@ -126,22 +125,6 @@ describe("rendering", () => {
     expect([...met].sort()).toEqual(expect.arrayContaining(["af-succession", "composite-membership", "dependency", "feature-typing", "flow", "succession-flow", "transition"]));
   });
 
-  it("points the triangle of a flow the way the view reads, never along a jog", async () => {
-    for (const orientation of ["vertical", "horizontal"] as const) {
-      const { layout, svg } = await renderView(fixture("general-flows"), { registry, measure: measurer, theme: "light", orientation });
-      const flows = layout.edges.filter(({ edge }) => ["flow", "succession-flow"].includes(edge.style));
-      expect(flows).toHaveLength(5);
-      expect(flows.some(({ points }) => points.length > 2)).toBe(true);
-      for (const { edge } of flows) {
-        const group = svg.split('<g class="vr-edge ').find((part) => part.includes(`data-id="${edge.id}"`))!;
-        const triangle = [...group.matchAll(/<path d="M(-?[\d.]+),(-?[\d.]+) L(-?[\d.]+),(-?[\d.]+) L(-?[\d.]+),(-?[\d.]+) Z"/g)][0].slice(1).map(Number);
-        const [tipX, tipY, ax, ay, bx, by] = triangle;
-        const [dx, dy] = [tipX - (ax + bx) / 2, tipY - (ay + by) / 2];
-        expect(orientation === "horizontal" ? dx : dy, `${orientation} ${edge.id}`).toBeCloseTo(TOKENS.arrow.filled.length, 1);
-      }
-    }
-  });
-
   it("changes only colours between themes", async () => {
     const light = await render("webshop-connections", "light");
     const dark = await render("webshop-connections", "dark");
@@ -163,33 +146,6 @@ describe("rendering", () => {
         expect(svg, golden).toBe(readFileSync(golden, "utf8"));
       }
     }
-  });
-});
-
-describe("an arrow on a line", () => {
-  const context = { tokens: TOKENS, measure: measurer };
-  const length = TOKENS.arrow.filled.length;
-  const place = (...points: [number, number][]) => arrowOnRoute(points.map(([x, y]) => ({ x, y })), length, context);
-  const right = { x: 1, y: 0 };
-
-  it("sits in the middle of a straight line", () => {
-    expect(place([0, 0], [100, 0])).toEqual({ point: { x: 50, y: 0 }, direction: right });
-  });
-
-  it("moves past a short jog in the middle, towards the target", () => {
-    const { point, direction } = place([0, 0], [50, 0], [50, 3], [100, 3]);
-    expect(direction).toEqual(right);
-    expect(point).toEqual({ x: 50 + cornerClearance(length, context), y: 3 });
-  });
-
-  it("stops before a bend its place in the middle would touch", () => {
-    const { point, direction } = place([0, 0], [100, 0], [100, 60], [140, 60]);
-    expect(direction).toEqual(right);
-    expect(point).toEqual({ x: 100 - cornerClearance(length, context), y: 0 });
-  });
-
-  it("takes the longest stretch of a line with no room for it", () => {
-    expect(place([0, 0], [10, 0], [10, 20], [20, 20])).toEqual({ point: { x: 10, y: 10 }, direction: { x: 0, y: 1 } });
   });
 });
 

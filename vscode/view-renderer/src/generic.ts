@@ -144,6 +144,22 @@ export function payloadLabels(product: DiagramProduct, flow: number): string[] {
   return relatedLabels(product, flow, "flowPayloadType", "payload");
 }
 
+/** `name : FlowType of Payload`, `name of Payload`, or `Payload` (8.2.3.16 `flow-label`). */
+export function flowLabel(context: BuildContext, flow: number): TextLine {
+  const node = context.projection.nodes[flow];
+  const line: TextLine = [];
+  const types = node ? typeLabels(node) : [];
+  if (node?.name) line.push(run(node.name, "edgeLabel"));
+  if (types.length > 0) line.push(run(`${node?.name ? " : " : ": "}${types.join(", ")}`, "edgeLabel"));
+  const payload = payloadLabels(context.product, flow);
+  if (payload.length > 0) {
+    if (line.length > 0) line.push(run(" of ", "edgeKeyword"));
+    line.push(run(payload.join(", "), "edgeLabel"));
+  }
+  if (line.length === 0) line.push(run(`«${keywordOf(node?.metaclass ?? "FlowUsage")}»`, "edgeKeyword"));
+  return line;
+}
+
 /** What an event that has no name of its own stands for: `event braking;` (8.3.9.2). */
 export function referencedLabel(product: DiagramProduct, event: number): string {
   return relatedLabels(product, event, "referenceSubsetting", "event")[0] ?? "";

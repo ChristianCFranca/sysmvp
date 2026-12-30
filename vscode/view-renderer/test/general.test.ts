@@ -165,6 +165,27 @@ describe("the general view", () => {
     expect(outside.scene.edges.some((edge) => edge.style === "redefinition")).toBe(false);
   });
 
+  it("draws one labelled line per flow, however many run between the same two boxes (8.2.3.16)", async () => {
+    const { byName, edgesBetween, scene } = sceneOf("general-flows");
+    const between = (source: string, target: string) => edgesBetween(byName(source), byName(target)).map((edge) => [edge.style, ...edge.labels.map((label) => text(label.line))]);
+    expect(between("controller", "gardener")).toEqual([["flow", "Reading"], ["flow", "Warning"]]);
+    expect(between("controller", "siren")).toEqual([["succession-flow", "alarm of Warning"]]);
+    expect(between("sky", "controller")).toEqual([["flow", "Light"]]);
+    expect(scene.edges.filter((edge) => ["flow", "succession-flow"].includes(edge.style))).toHaveLength(6);
+  });
+
+  it("ends every flow in a filled head at the box it goes to", async () => {
+    for (const orientation of ["vertical", "horizontal"] as const) {
+      const { layout, svg } = await renderView(fixture("general-flows"), { registry, measure: measurer, theme: "light", orientation });
+      for (const { edge, points } of layout.edges.filter((placed) => ["flow", "succession-flow"].includes(placed.edge.style))) {
+        const group = svg.split('<g class="vr-edge ').find((part) => part.includes(`data-id="${edge.id}"`))!;
+        const [, x, y] = group.match(/<path d="M(-?[\d.]+),(-?[\d.]+) [^"]*Z"/)!;
+        const end = points[points.length - 1];
+        expect(Math.hypot(Number(x) - end.x, Number(y) - end.y), `${orientation} ${edge.id}`).toBeLessThan(2);
+      }
+    }
+  });
+
   it("stops decomposing below the depth limit", () => {
     const { byName, edgesBetween } = sceneOf("general-structure");
     expect(DECOMPOSITION_DEPTH).toBe(2);

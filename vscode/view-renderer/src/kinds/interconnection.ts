@@ -19,7 +19,7 @@
 // directed ports fix their sides, a port without a direction sits on the side its connections
 // leave or enter. Every fact (ends, payload, conjugation, direction) is read from the product;
 // a payload is labelled with the last segment of its qualified name, as types are.
-import { drawnEdgeKind, genericContent, keywordOf, payloadLabels, typeLabels } from "../generic.ts";
+import { drawnEdgeKind, flowLabel, genericContent, typeLabels } from "../generic.ts";
 import type { Box, PlacedEdge, PlacedLabel, Point } from "../geometry.ts";
 import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, PaintContext, RendererModule } from "../registry.ts";
@@ -77,22 +77,6 @@ const BINDING_METACLASSES: ReadonlySet<string> = new Set(["BindingConnectorAsUsa
 
 /** Spaces between two flow labels in the group's measured line. */
 const FLOW_GAP = "        ";
-
-/** `name : FlowType of Payload`, `name of Payload`, or `Payload` (8.2.3.16 `flow-label`). */
-export function flowLabel(context: BuildContext, flow: number): TextLine {
-  const node = context.projection.nodes[flow];
-  const line: TextLine = [];
-  const types = node ? typeLabels(node) : [];
-  if (node?.name) line.push(run(node.name, "edgeLabel"));
-  if (types.length > 0) line.push(run(`${node?.name ? " : " : ": "}${types.join(", ")}`, "edgeLabel"));
-  const payload = payloadLabels(context.product, flow);
-  if (payload.length > 0) {
-    if (line.length > 0) line.push(run(" of ", "edgeKeyword"));
-    line.push(run(payload.join(", "), "edgeLabel"));
-  }
-  if (line.length === 0) line.push(run(`«${keywordOf(node?.metaclass ?? "FlowUsage")}»`, "edgeKeyword"));
-  return line;
-}
 
 /**
  * The label of a connection or interface (8.2.3.13 `connection-label`, 8.2.3.14

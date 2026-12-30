@@ -2120,9 +2120,10 @@ impl PublishedResolution {
                 }
                 // SysML 8.2.3.16 `flow-label`: a flow on a connection is labelled by its payload
                 // type. A flow that writes no `of` still carries values of its source end
-                // (Transfers::sourceOutput), so the interconnection view publishes the source
-                // item's own type as the implied payload type.
-                if interconnection_presentation {
+                // (Transfers::sourceOutput), so the views that draw a flow with its label (the
+                // interconnection view, and the general view, 8.2.3.11 `general-view =|
+                // interconnection-view`) publish the source item's own type as the implied payload.
+                if interconnection_presentation || view_entry.kind() == DiagramViewKind::General {
                     if let Some(payload) = self.implied_flow_payload_type(&inspection.relationships)
                     {
                         relationships.push(DiagramRelationship {
