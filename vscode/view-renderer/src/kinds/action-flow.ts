@@ -30,7 +30,7 @@ import { run, type SceneCompartment, type SceneContent, type SceneEdge, type Sce
 import type { PlacedNode } from "../geometry.ts";
 import { boxPainter, nodeGroup } from "../paint/shapes.ts";
 import { edgeGroup, paintLabels } from "../paint/edges.ts";
-import { arrowHead, attrs, baselineOf, esc, n, roundedPath, shorten, textLine } from "../paint/svg.ts";
+import { arrowHead, attrs, baselineOf, esc, n, roundedPath, shorten, textLine, tipClearance } from "../paint/svg.ts";
 import { TOKENS, type Palette } from "../tokens.ts";
 
 /** The qualified names of the library features a flow starts and ends at (Actions::Action). */
@@ -517,10 +517,11 @@ const pinPainter: PortPainter = {
   },
 };
 
-/** Where successions meet an action: a layout anchor with nothing drawn. */
+/** Where successions meet an action: a layout anchor with nothing drawn, just outside its border. */
+const CONTROL_PORT_SIZE = 1;
 const controlPortPainter: PortPainter = {
   id: "af-control",
-  size: () => ({ width: 1, height: 1 }),
+  size: () => ({ width: CONTROL_PORT_SIZE, height: CONTROL_PORT_SIZE }),
   paint: () => "",
 };
 
@@ -533,7 +534,9 @@ function flowLine(id: string, options: { dashed: boolean; head: "open" | "filled
       const theme = context.theme;
       const isFlow = options.head === "filled";
       const headColour = isFlow ? theme.flow.arrow : theme.edge.stroke;
-      const head = arrowHead(placed.points, true, options.head, context, headColour, headColour);
+      // A succession already ends short of the border, by the size of its anchor.
+      const clearance = tipClearance(context) - (isFlow ? 0 : CONTROL_PORT_SIZE);
+      const head = arrowHead(placed.points, true, options.head, context, headColour, headColour, clearance);
       const route = shorten(placed.points, true, head.inset);
       const dash = options.dashed ? context.tokens.actionFlow.successionDash : undefined;
       const line = `<path ${attrs({ d: roundedPath(route, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-dasharray": dash, "stroke-linejoin": "round" })}/>`;

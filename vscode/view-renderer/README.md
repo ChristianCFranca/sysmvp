@@ -98,6 +98,8 @@ Rules:
 
 - Colours, fonts and sizes come from `tokens.json`. Add a token (to both themes; a test checks
   that they have the same keys) rather than a literal in a painter.
+- A route ends on the middle of the border it meets. Pull a glyph's tip back by `tipClearance`
+  (`src/paint/svg.ts`), or its stroke is painted over the border and into the box.
 - Text is measured with `context.measure`; never estimate widths from character counts.
 - Keep the output deterministic: no `Math.random`, dates or iteration over unordered sets.
 - Cite the SysML v2 clause (8.2.3.x, 9.2.20.x) for each notation you add, in the module header.

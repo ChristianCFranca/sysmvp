@@ -88,13 +88,24 @@ export function endDirection(points: readonly Point[], atEnd: boolean): Point {
 export type ArrowKind = "open" | "filled" | "hollow";
 
 /**
- * An arrowhead at one end of a route, pointing out of the route. Returns the path and how far
- * the route should be shortened so the line does not run through a closed head.
+ * How far a glyph's tip stays back from the end of its route. A route ends on the middle of the
+ * border it meets, and the stroke around the tip reaches half its width further: without this the
+ * glyph would be painted across the border and into the box. With it, the two strokes touch.
  */
-export function arrowHead(points: readonly Point[], atEnd: boolean, kind: ArrowKind, context: PaintContext, stroke: string, fill: string): { svg: string; inset: number } {
+export function tipClearance(context: PaintContext): number {
+  return (context.tokens.stroke.edge + context.tokens.stroke.usage) / 2;
+}
+
+/**
+ * An arrowhead at one end of a route, pointing out of the route, `clearance` before its end.
+ * Returns the path and how far the route should be shortened so that the line stops at the tip of
+ * an open head and does not run through a closed one.
+ */
+export function arrowHead(points: readonly Point[], atEnd: boolean, kind: ArrowKind, context: PaintContext, stroke: string, fill: string, clearance = tipClearance(context)): { svg: string; inset: number } {
   if (points.length < 2) return { svg: "", inset: 0 };
-  const tip = atEnd ? points[points.length - 1] : points[0];
+  const end = atEnd ? points[points.length - 1] : points[0];
   const dir = endDirection(points, atEnd);
+  const tip = { x: end.x - dir.x * clearance, y: end.y - dir.y * clearance };
   const size = context.tokens.arrow[kind];
   const base = { x: tip.x - dir.x * size.length, y: tip.y - dir.y * size.length };
   const normal = { x: -dir.y * (size.width / 2), y: dir.x * (size.width / 2) };
@@ -104,16 +115,16 @@ export function arrowHead(points: readonly Point[], atEnd: boolean, kind: ArrowK
   if (kind === "open") {
     return {
       svg: `<path d="M${n(left.x)},${n(left.y)} L${n(tip.x)},${n(tip.y)} L${n(right.x)},${n(right.y)}" ${attrs({ fill: "none", stroke, "stroke-width": width, "stroke-linejoin": "round", "stroke-linecap": "round" })}/>`,
-      inset: 0,
+      inset: clearance,
     };
   }
   return {
     svg: `<path d="M${n(tip.x)},${n(tip.y)} L${n(left.x)},${n(left.y)} L${n(right.x)},${n(right.y)} Z" ${attrs({ fill: kind === "filled" ? stroke : fill, stroke, "stroke-width": width, "stroke-linejoin": "round" })}/>`,
-    inset: size.length,
+    inset: clearance + size.length,
   };
 }
 
-/** The route with one end pulled back by `inset`, so a closed arrowhead is not crossed. */
+/** The route with one end pulled back by `inset`, so the glyph drawn there is not crossed. */
 export function shorten(points: readonly Point[], atEnd: boolean, inset: number): Point[] {
   if (inset <= 0 || points.length < 2) return [...points];
   const copy = points.map((point) => ({ ...point }));

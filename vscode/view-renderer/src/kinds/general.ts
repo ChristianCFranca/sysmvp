@@ -40,7 +40,7 @@ import { boxesAround, run, type SceneCompartment, type SceneContent, type SceneE
 import { connectionDot, connectionDots, connectionLabelLines, SEGMENT_EDGE_KIND, segmentEnds, segmentPlaces } from "../notations/connection.ts";
 import { edgeGroup, paintLabels } from "../paint/edges.ts";
 import { compartmentExtent, nodeGroup, paintCompartments } from "../paint/shapes.ts";
-import { arrowHead, attrs, baselineOf, endDirection, n, roundedPath, shorten, textLine } from "../paint/svg.ts";
+import { arrowHead, attrs, baselineOf, endDirection, n, roundedPath, shorten, textLine, tipClearance } from "../paint/svg.ts";
 import type { Palette } from "../tokens.ts";
 
 /** Usages drawn as nodes of their own under a drawn owner (decomposition). */
@@ -393,16 +393,17 @@ function membershipDiamond(id: string, filled: boolean): EdgePainter {
       const { theme, tokens } = context;
       const stroke = theme.edge.stroke;
       const size = tokens.glyph.diamond;
-      const tip = placed.points[0];
       const out = endDirection(placed.points, false);
       const inward = { x: -out.x, y: -out.y };
+      const clearance = tipClearance(context);
+      const tip = along(placed.points[0], inward, clearance);
       const normal = { x: -inward.y, y: inward.x };
       const middle = along(tip, inward, size.length / 2);
       const far = along(tip, inward, size.length);
       const left = along(middle, normal, size.width / 2);
       const right = along(middle, normal, -size.width / 2);
       const diamond = `<path ${attrs({ d: `M${n(tip.x)},${n(tip.y)} L${n(left.x)},${n(left.y)} L${n(far.x)},${n(far.y)} L${n(right.x)},${n(right.y)} Z`, fill: filled ? stroke : theme.canvas, stroke, "stroke-width": tokens.stroke.edge, "stroke-linejoin": "round" })}/>`;
-      const route = shorten(placed.points, false, size.length);
+      const route = shorten(placed.points, false, clearance + size.length);
       return edgeGroup(placed, line(route, context) + diamond + labels(placed, context));
     },
   };
@@ -416,9 +417,10 @@ const ownedMembership: EdgePainter = {
     const { theme, tokens } = context;
     const stroke = theme.edge.stroke;
     const r = tokens.glyph.membership.radius;
-    const tip = placed.points[0];
     const out = endDirection(placed.points, false);
     const inward = { x: -out.x, y: -out.y };
+    const clearance = tipClearance(context);
+    const tip = along(placed.points[0], inward, clearance);
     const normal = { x: -inward.y, y: inward.x };
     const centre = along(tip, inward, r);
     const a = along(centre, normal, r);
@@ -427,7 +429,7 @@ const ownedMembership: EdgePainter = {
     const glyph =
       `<circle ${attrs({ cx: centre.x, cy: centre.y, r, fill: theme.canvas, stroke, "stroke-width": tokens.stroke.edge })}/>` +
       `<path ${attrs({ d: `M${n(a.x)},${n(a.y)} L${n(b.x)},${n(b.y)} M${n(tip.x)},${n(tip.y)} L${n(far.x)},${n(far.y)}`, stroke, "stroke-width": tokens.stroke.edge })}/>`;
-    const route = shorten(placed.points, false, 2 * r);
+    const route = shorten(placed.points, false, clearance + 2 * r);
     return edgeGroup(placed, line(route, context) + glyph + labels(placed, context));
   },
 };
