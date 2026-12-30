@@ -34,6 +34,8 @@ struct Model {
     uri: String,
     text: String,
     version: i32,
+    /// The code action kinds the server tells the client it answers with.
+    offered_kinds: Vec<String>,
 }
 
 impl Model {
@@ -49,11 +51,18 @@ impl Model {
         let uri = url::Url::from_file_path(&path).unwrap().to_string();
         let root_uri = url::Url::from_directory_path(root.path()).unwrap();
         let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
-        session.request("initialize", json!({
+        let initialized = session.request("initialize", json!({
             "processId": null, "rootUri": root_uri,
             "initializationOptions": { "libraryPaths": library_paths },
             "capabilities": { "workspace": { "applyEdit": true, "workspaceEdit": { "documentChanges": true } } }
         }));
+        let offered_kinds = initialized["result"]["capabilities"]["codeActionProvider"]
+            ["codeActionKinds"]
+            .as_array()
+            .unwrap_or_else(|| panic!("code action kinds: {initialized}"))
+            .iter()
+            .map(|kind| kind.as_str().unwrap().to_owned())
+            .collect();
         session.notify("initialized", json!({}));
         session.did_open(&uri, text, 1);
         session.wait_for_publications(&[&uri]);
@@ -63,6 +72,7 @@ impl Model {
                 uri,
                 text: text.to_owned(),
                 version: 1,
+                offered_kinds,
             },
             stdlib,
             root,
@@ -279,6 +289,19 @@ fn each_kind_of_element_offers_the_views_that_fit_it() {
             "Create View of Engine: Interconnection View",
             "Create View of Engine: General View of its structure"
         ]
+    );
+}
+
+/// VS Code asks only the servers that list a kind for the actions of that kind: unlisted,
+/// **Create View...** finds nothing on any element.
+#[test]
+fn the_server_lists_create_view_among_the_kinds_it_answers_with() {
+    let (mut model, _stdlib, _root) = Model::open(MODEL, json!([]));
+    assert!(!model.actions("Shop").is_empty());
+    assert!(
+        model.offered_kinds.iter().any(|kind| kind == KIND),
+        "{:?}",
+        model.offered_kinds
     );
 }
 
