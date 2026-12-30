@@ -486,11 +486,14 @@ fn member_statement(member: &NewMember, name: &str) -> String {
         } => format!("interface : {interface} connect {from} to {to};"),
         NewMember::View {
             definition,
-            expose,
+            exposes,
             rendering,
             ..
         } => {
-            let mut statement = format!("view {name} : {definition} {{\n    expose {expose};\n");
+            let mut statement = format!("view {name} : {definition} {{\n");
+            for expose in exposes {
+                statement.push_str(&format!("    expose {expose};\n"));
+            }
             if let Some(rendering) = rendering {
                 statement.push_str(&format!("    render {rendering};\n"));
             }

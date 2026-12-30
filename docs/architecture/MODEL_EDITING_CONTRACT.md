@@ -119,7 +119,11 @@ authored view that already shows it that way:
 |---|---|---|
 | Package holding requirements | `RequirementsTable` | General View, `expose P::*`, `render Views::asElementTable` |
 | Package holding requirements (`Spec42ViewRenderings` is bundled and admitted by default) | `SatisfactionMatrix` | Grid View, `expose P::**`, `render Spec42ViewRenderings::asSatisfactionMatrix` |
+| Package holding definitions or usages, none a requirement | `ContentsTable` | General View, `expose P::*`, `render Views::asElementTable` |
+| Package `P` with an element that a matrix relationship relates to one in package `Q` (`Q` may be `P`) | `TraceabilityMatrix { with: Q }` | Grid View, `expose P::*`, `expose Q::*`; `::**` for a package where a relationship ends below its members |
 | Package | `PackageContents` | General View, `expose P::*` |
+| Requirement definition or usage, not an objective or a `verify` | `Requirement` | General View, `expose R::**` |
+| Concern definition or usage, not a `frame` | `Concern` | General View, `expose C::**` |
 | Use case definition or usage | `UseCase` | General View, `expose U::**` |
 | Part definition or usage | `PartInterconnection`, `PartStructure` | Interconnection View, `expose X`; General View, `expose X::**` |
 | State definition or usage | `StateMachine` | State Transition View, `expose S` |
@@ -127,8 +131,9 @@ authored view that already shows it that way:
 | Occurrence or use case, definition or usage, that owns or inherits a lifeline and a message (its own, or in a `timeslice`) | `Interaction` | Sequence View, `expose O` |
 
 A view is equivalent when it is typed by the same standard view definition, renders the same
-rendering (or none), and has an `expose` of the subject in the same form. Only standard SysML is
-written; a definition or rendering the libraries do not declare is not suggested. A view of a
+rendering (or none), and has an `expose` of the subject in the same form. A traceability matrix is
+equivalent when it exposes the same two packages, in either order and by `::*` or `::**`. Only
+standard SysML is written; a definition or rendering the libraries do not declare is not suggested. A view of a
 package goes beside the package, not into it: inside, `expose P::*` would make the view one of the
 members it shows.
 

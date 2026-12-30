@@ -6,7 +6,8 @@
 //! satisfaction matrix is suggested only where its rendering library is already in use.
 
 use super::{EditRefusal, NewMember, SemanticModel};
-use crate::model::DeclarationId;
+use crate::model::query::trace::TraceIndex;
+use crate::model::{DeclarationId, DeclarationKind};
 use crate::{DiagramViewKind, ElementKind, SymbolId};
 
 /// A view that fits an element of some kind.
@@ -16,8 +17,17 @@ pub enum SuggestedView {
     PackageContents,
     /// The requirements a package holds, as a General View rendered as an element table.
     RequirementsTable,
+    /// The members of a package without requirements, in the same table.
+    ContentsTable,
     /// Which features satisfy the requirements in a package, as a satisfaction matrix.
     SatisfactionMatrix,
+    /// How the elements of a package trace to those of the package `with`, which may be itself, as
+    /// the relationship matrix of a Grid View with two `expose`.
+    TraceabilityMatrix { with: SymbolId },
+    /// A requirement with its text, its subject and what it holds, in a General View.
+    Requirement,
+    /// A concern with its text, its subject and its stakeholders, in a General View.
+    Concern,
     /// A use case with its actors, subject and included cases, in a General View.
     UseCase,
     /// A part and everything it holds, in a General View.
@@ -49,9 +59,12 @@ impl SuggestedView {
         match self {
             Self::PackageContents
             | Self::RequirementsTable
+            | Self::ContentsTable
+            | Self::Requirement
+            | Self::Concern
             | Self::UseCase
             | Self::PartStructure => DiagramViewKind::General,
-            Self::SatisfactionMatrix => DiagramViewKind::Grid,
+            Self::SatisfactionMatrix | Self::TraceabilityMatrix { .. } => DiagramViewKind::Grid,
             Self::PartInterconnection => DiagramViewKind::Interconnection,
             Self::StateMachine => DiagramViewKind::StateTransition,
             Self::ActionFlow => DiagramViewKind::ActionFlow,
@@ -64,7 +77,11 @@ impl SuggestedView {
         match self {
             Self::PackageContents => "General View of its contents",
             Self::RequirementsTable => "Requirements table",
+            Self::ContentsTable => "Table of its contents",
             Self::SatisfactionMatrix => "Satisfaction matrix",
+            Self::TraceabilityMatrix { .. } => "Traceability matrix",
+            Self::Requirement => "General View of the requirement",
+            Self::Concern => "General View of the concern",
             Self::UseCase => "General View of the use case",
             Self::PartStructure => "General View of its structure",
             Self::PartInterconnection => "Interconnection View",
@@ -78,9 +95,10 @@ impl SuggestedView {
     fn suffix(self) -> &'static str {
         match self {
             Self::PackageContents => "Contents",
-            Self::RequirementsTable => "Table",
+            Self::RequirementsTable | Self::ContentsTable => "Table",
             Self::SatisfactionMatrix => "Matrix",
-            Self::UseCase => "View",
+            Self::TraceabilityMatrix { .. } => "Trace",
+            Self::Requirement | Self::Concern | Self::UseCase => "View",
             Self::PartStructure => "Structure",
             Self::PartInterconnection => "Connections",
             Self::StateMachine => "States",
@@ -104,7 +122,7 @@ impl SuggestedView {
 
     fn rendering(self) -> Option<&'static str> {
         match self {
-            Self::RequirementsTable => Some("Views::asElementTable"),
+            Self::RequirementsTable | Self::ContentsTable => Some("Views::asElementTable"),
             Self::SatisfactionMatrix => Some("Spec42ViewRenderings::asSatisfactionMatrix"),
             _ => None,
         }
@@ -112,8 +130,15 @@ impl SuggestedView {
 
     fn exposure(self) -> Exposure {
         match self {
-            Self::PackageContents | Self::RequirementsTable => Exposure::Members,
-            Self::SatisfactionMatrix | Self::UseCase | Self::PartStructure => Exposure::Recursive,
+            Self::PackageContents
+            | Self::RequirementsTable
+            | Self::ContentsTable
+            | Self::TraceabilityMatrix { .. } => Exposure::Members,
+            Self::SatisfactionMatrix
+            | Self::Requirement
+            | Self::Concern
+            | Self::UseCase
+            | Self::PartStructure => Exposure::Recursive,
             Self::PartInterconnection
             | Self::StateMachine
             | Self::ActionFlow
@@ -124,14 +149,19 @@ impl SuggestedView {
     /// The views that fit an element of `kind`, in the order a menu offers them. Kinds are
     /// matched exactly, not by conformance: views, renderings and connections are parts too in
     /// SysML, and a calculation is an action. An `exhibit state` is a state and a `perform`
-    /// action an action.
+    /// action an action. A package also has the traceability matrices its model gives it.
     fn fitting(kind: ElementKind) -> &'static [Self] {
         match kind {
             ElementKind::Package => &[
                 Self::RequirementsTable,
+                Self::ContentsTable,
                 Self::SatisfactionMatrix,
                 Self::PackageContents,
             ],
+            ElementKind::RequirementDefinition | ElementKind::RequirementUsage => {
+                &[Self::Requirement]
+            }
+            ElementKind::ConcernDefinition | ElementKind::ConcernUsage => &[Self::Concern],
             ElementKind::UseCaseDefinition | ElementKind::UseCaseUsage => {
                 &[Self::UseCase, Self::Interaction]
             }
@@ -162,17 +192,16 @@ pub struct ViewSuggestion {
 impl<D> SemanticModel<D> {
     /// The views that fit `subject`, a workspace element: none for a library element or a kind
     /// no standard view shows on its own.
-    pub(crate) fn view_suggestions(&self, subject: SymbolId) -> Box<[ViewSuggestion]> {
+    pub(crate) fn view_suggestions<'t>(
+        &self,
+        subject: SymbolId,
+        trace: impl Fn() -> &'t TraceIndex,
+    ) -> Box<[ViewSuggestion]> {
         let Ok(declaration) = self.editable_declaration(subject) else {
             return Box::default();
         };
-        let Some(kind) = self.view_subject_kind(declaration) else {
-            return Box::default();
-        };
-        SuggestedView::fitting(kind)
-            .iter()
-            .copied()
-            .filter(|view| self.view_fits(declaration, *view))
+        self.fitting_views(declaration, trace)
+            .into_iter()
             .map(|view| ViewSuggestion {
                 view,
                 existing: self.existing_view(declaration, view),
@@ -180,19 +209,46 @@ impl<D> SemanticModel<D> {
             .collect()
     }
 
+    /// The views that fit `subject` and have something to show of it, in the order a menu offers
+    /// them.
+    fn fitting_views<'t>(
+        &self,
+        subject: DeclarationId,
+        trace: impl Fn() -> &'t TraceIndex,
+    ) -> Vec<SuggestedView> {
+        let Some(kind) = self.view_subject_kind(subject) else {
+            return Vec::new();
+        };
+        let mut views = SuggestedView::fitting(kind)
+            .iter()
+            .copied()
+            .filter(|view| self.view_fits(subject, *view))
+            .collect::<Vec<_>>();
+        if kind == ElementKind::Package {
+            let matrices = self
+                .traced_packages(trace(), subject)
+                .into_iter()
+                .filter_map(|traced| self.symbol_id(traced.package))
+                .map(|with| SuggestedView::TraceabilityMatrix { with })
+                .filter(|view| self.library_element(view.definition()).is_some());
+            // The General View of the package stays last: it is the one every package has.
+            let last = views.len().saturating_sub(1);
+            views.splice(last..last, matrices);
+        }
+        views
+    }
+
     /// Plan the `view` that shows `subject` as `view`, right after it. Named by `value`, or else
     /// after its subject.
-    pub(super) fn plan_add_view(
+    pub(super) fn plan_add_view<'t>(
         &self,
         subject: SymbolId,
         view: SuggestedView,
         value: Option<&str>,
+        trace: impl Fn() -> &'t TraceIndex,
     ) -> Result<super::EditPlan, EditRefusal> {
         let declaration = self.editable_declaration(subject)?;
-        let kind = self
-            .view_subject_kind(declaration)
-            .ok_or(EditRefusal::Unresolved)?;
-        if !SuggestedView::fitting(kind).contains(&view) || !self.view_fits(declaration, view) {
+        if !self.fitting_views(declaration, &trace).contains(&view) {
             return Err(EditRefusal::NotSuggested);
         }
         if self.existing_view(declaration, view).is_some() {
@@ -244,16 +300,38 @@ impl<D> SemanticModel<D> {
                     .and_then(spell)
             })
             .transpose()?;
-        let subject = spell(declaration)?;
-        let expose = match view.exposure() {
-            Exposure::Element => subject,
-            Exposure::Members => format!("{subject}::*").into_boxed_str(),
-            Exposure::Recursive => format!("{subject}::**").into_boxed_str(),
+        let expose = |element: DeclarationId, exposure| -> Result<Box<str>, EditRefusal> {
+            let element = spell(element)?;
+            Ok(match exposure {
+                Exposure::Element => element,
+                Exposure::Members => format!("{element}::*").into_boxed_str(),
+                Exposure::Recursive => format!("{element}::**").into_boxed_str(),
+            })
+        };
+        let exposes = if let SuggestedView::TraceabilityMatrix { with } = view {
+            let with = self.declaration_of(with).ok_or(EditRefusal::Unresolved)?;
+            let traced = self
+                .traced_packages(trace(), declaration)
+                .into_iter()
+                .find(|traced| traced.package == with)
+                .ok_or(EditRefusal::NotSuggested)?;
+            let exposure = |nested| match nested {
+                true => Exposure::Recursive,
+                false => view.exposure(),
+            };
+            // The first `expose` gives the rows and the second the columns.
+            [
+                expose(declaration, exposure(traced.nested))?,
+                expose(with, exposure(traced.with_nested))?,
+            ]
+            .into()
+        } else {
+            [expose(declaration, view.exposure())?].into()
         };
         let member = NewMember::View {
             name: name.clone().into_boxed_str(),
             definition: spell(definition)?,
-            expose,
+            exposes,
             rendering,
         };
         let created = match owner {
@@ -273,11 +351,11 @@ impl<D> SemanticModel<D> {
     /// of its workspace documents and the members of top-level packages, those that some view
     /// fits and none shows yet, in source order, at most `limit`. Each with where its name is
     /// declared.
-    pub(crate) fn suggested_view_subjects(
+    pub(crate) fn suggested_view_subjects<'t>(
         &self,
         limit: usize,
+        trace: impl Fn() -> &'t TraceIndex + Copy,
     ) -> Box<[(SymbolId, crate::SourceLocation)]> {
-        use crate::model::DeclarationKind;
         let top_level = |id: DeclarationId| {
             self.storage.declaration(id).is_some_and(|declaration| {
                 declaration.owner.is_none_or(|owner| {
@@ -324,7 +402,7 @@ impl<D> SemanticModel<D> {
         candidates
             .into_iter()
             .filter(|(symbol, _)| {
-                self.view_suggestions(*symbol)
+                self.view_suggestions(*symbol, trace)
                     .iter()
                     .any(|suggestion| suggestion.existing.is_none())
             })
@@ -339,8 +417,8 @@ impl<D> SemanticModel<D> {
     }
 
     /// Whether `view` has something to show of `subject` here: a requirements view needs
-    /// requirements in the package, a matrix also its rendering library, and a sequence view
-    /// messages.
+    /// requirements in the package, a satisfaction matrix also its rendering library, a table
+    /// members to list, and a sequence view messages.
     fn view_fits(&self, subject: DeclarationId, view: SuggestedView) -> bool {
         let holds_requirements = || {
             self.child_declarations(subject).iter().any(|member| {
@@ -350,8 +428,32 @@ impl<D> SemanticModel<D> {
                 )
             })
         };
+        let holds_elements = || {
+            self.child_declarations(subject).iter().any(|member| {
+                self.view_subject_kind(*member).is_some_and(|kind| {
+                    (kind.conforms_to(ElementKind::Definition)
+                        || kind.conforms_to(ElementKind::Usage))
+                        && !kind.conforms_to(ElementKind::ViewUsage)
+                        && !kind.conforms_to(ElementKind::ViewDefinition)
+                })
+            })
+        };
         let library = |name: &str| self.library_element(name).is_some();
         let shows_something = match view {
+            SuggestedView::ContentsTable => holds_elements() && !holds_requirements(),
+            // The objective of a case, and a requirement it verifies or a concern a requirement
+            // frames, are shown with the element they belong to.
+            SuggestedView::Requirement | SuggestedView::Concern => matches!(
+                self.storage
+                    .declaration(subject)
+                    .map(|declaration| declaration.kind),
+                Some(
+                    DeclarationKind::RequirementDefinition
+                        | DeclarationKind::RequirementUsage
+                        | DeclarationKind::ConcernDefinition
+                        | DeclarationKind::ConcernUsage
+                )
+            ),
             SuggestedView::RequirementsTable | SuggestedView::SatisfactionMatrix => {
                 holds_requirements()
             }
@@ -421,7 +523,7 @@ impl<D> SemanticModel<D> {
     /// subject, never the size of the model: an `expose` names the subject, and the view owns the
     /// `expose`.
     fn existing_view(&self, subject: DeclarationId, view: SuggestedView) -> Option<SymbolId> {
-        use crate::model::{DeclarationKind, ReferenceKind};
+        use crate::model::ReferenceKind;
         let definition = self.symbol_id(self.library_element(view.definition())?)?;
         let rendering = view
             .rendering()
@@ -438,11 +540,25 @@ impl<D> SemanticModel<D> {
                     (false, true) => Exposure::Recursive,
                     (true, true) => return None,
                 };
+                // A matrix exposes the members of a package, or all it holds where some are nested.
+                let same_form = form == exposure
+                    || (matches!(view, SuggestedView::TraceabilityMatrix { .. })
+                        && form == Exposure::Recursive);
                 let expose = self.storage.declaration(reference.source)?;
                 (reference.kind == ReferenceKind::ViewExpose
-                    && form == exposure
+                    && same_form
                     && expose.kind == DeclarationKind::Expose)
                     .then_some(expose.owner?)
+            })
+            .filter(|owner| match view {
+                SuggestedView::TraceabilityMatrix { with } => {
+                    self.declaration_of(with).is_some_and(|with| {
+                        let exposed = self.exposed_by(*owner);
+                        // Either package may be on the rows.
+                        exposed == [subject, with] || exposed == [with, subject]
+                    })
+                }
+                _ => true,
             })
             .filter(|owner| {
                 self.storage
@@ -459,6 +575,22 @@ impl<D> SemanticModel<D> {
                             if found.as_ref().map(|found| found.referenced_rendering) == rendering
                     )
             })
+    }
+
+    /// What each `expose` of `view` names, in the order they are written.
+    fn exposed_by(&self, view: DeclarationId) -> Vec<DeclarationId> {
+        self.child_declarations(view)
+            .iter()
+            .filter(|member| {
+                self.storage
+                    .declaration(**member)
+                    .is_some_and(|member| member.kind == DeclarationKind::Expose)
+            })
+            .flat_map(|expose| {
+                self.authored_references(*expose, &[crate::model::ReferenceKind::ViewExpose])
+            })
+            .filter_map(|(reference, _)| self.settled_target(reference))
+            .collect()
     }
 
     /// Whether `view` is typed by `definition`, directly or through a definition that
@@ -496,11 +628,18 @@ impl<D> SemanticModel<D> {
             .effective_name(subject)
             .filter(|name| crate::diagnose::valid_identifier(name))
             .unwrap_or("element");
-        let mut base = String::new();
-        let mut characters = subject_name.chars();
-        if let Some(first) = characters.next() {
-            base.extend(first.to_lowercase());
-            base.push_str(characters.as_str());
+        let mut base = lower_camel_case(subject_name);
+        if let SuggestedView::TraceabilityMatrix { with } = view {
+            // A package may trace to several others: `needsToConcernsTrace`.
+            let other = self
+                .declaration_of(with)
+                .filter(|with| *with != subject)
+                .and_then(|with| self.effective_name(with))
+                .filter(|name| crate::diagnose::valid_identifier(name));
+            if let Some(other) = other {
+                base.push_str("To");
+                base.push_str(other);
+            }
         }
         base.push_str(view.suffix());
         (1..)
@@ -511,5 +650,52 @@ impl<D> SemanticModel<D> {
             .take(100)
             .find(|name| self.check_name_in(owner, name, None).is_ok())
             .ok_or(EditRefusal::InvalidName)
+    }
+}
+
+/// `name` as a usage's name starts: `PumpUnit` gives `pumpUnit`, and an acronym goes to lower
+/// case as a whole, `HTTPServer` to `httpServer` and `ABC_Uses` to `abc_Uses`.
+fn lower_camel_case(name: &str) -> String {
+    let characters = name.chars().collect::<Vec<_>>();
+    let capitals = characters
+        .iter()
+        .take_while(|character| character.is_uppercase())
+        .count();
+    let next_is_lower = characters
+        .get(capitals)
+        .is_some_and(|character| character.is_lowercase());
+    // The last capital of `HTTPServer` starts the next word.
+    let lowered = if capitals > 1 && next_is_lower {
+        capitals - 1
+    } else {
+        capitals
+    };
+    let mut result = String::with_capacity(name.len());
+    for (position, character) in characters.into_iter().enumerate() {
+        if position < lowered {
+            result.extend(character.to_lowercase());
+        } else {
+            result.push(character);
+        }
+    }
+    result
+}
+
+#[cfg(test)]
+mod tests {
+    use super::lower_camel_case;
+
+    #[test]
+    fn a_view_name_starts_lower_case_and_keeps_an_acronym_readable() {
+        for (name, expected) in [
+            ("PumpUnit", "pumpUnit"),
+            ("pump", "pump"),
+            ("HTTPServer", "httpServer"),
+            ("ABC_Uses", "abc_Uses"),
+            ("SRR", "srr"),
+            ("P2", "p2"),
+        ] {
+            assert_eq!(lower_camel_case(name), expected);
+        }
     }
 }

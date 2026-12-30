@@ -545,6 +545,22 @@ of its own, because the verdict on the arrow is about the values of the declarin
 [diagram_general_satisfy_without_by](../tests/snapshots/generation/diagram_general_satisfy_without_by.md)
 and [diagram_grid_satisfy_without_by](../tests/snapshots/generation/diagram_grid_satisfy_without_by.md).
 
+### Which row a concern framed by an objective marks
+
+```sysml
+use case def Refill {
+    objective { frame concern dryness : Dryness; }
+}
+```
+
+The objective of a case is a requirement usage (SysML 2.0 8.3.22.4), so it is the objective that
+frames the concern. The specification does not say how a matrix shows it.
+
+Decision (2026-12-30): in a matrix, the case stands for its objective, own or inherited, as it does
+for what the objective verifies: the mark goes to the row of `Refill`. A row for each objective would
+repeat the name `objective` and leave every use case yellow, as if it addressed nothing. Where the
+view shows the objective and not its case, the objective has the row.
+
 ### A satisfy whose `by` names its own subject
 
 ```sysml
