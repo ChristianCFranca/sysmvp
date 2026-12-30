@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildGrid, cellKey, gridToCsv, gridToSvg, THEMES, type RelationshipMatrix } from "../src/index.ts";
+import { buildGrid, cellKey, gridToCsv, gridToSvg, isTable, THEMES, type RelationshipMatrix } from "../src/index.ts";
 import { filteredKinds, gridFilters, groupByType, nothingUntraced, participants, untracedAxes, type GridAxes } from "../src/grid/layout.ts";
 import { countRelationships } from "../src/grid/model.ts";
 import { defaultSelection, isContradicted, markText, markFace, visibleMarks } from "../src/grid/export.ts";
@@ -299,6 +299,16 @@ describe("the face of a mark", () => {
 });
 
 describe("Grid View as an element table", () => {
+  it("reads any view that asElementTable renders as a table, whatever its view definition", () => {
+    const input = fixture("grid/kettle-table");
+    const general = { ...input, product: { ...input.product, projection: { ...input.product.projection, kind: "general-view" } } } as typeof input;
+    expect(isTable(general)).toBe(true);
+    expect(buildGrid(general).content).toEqual(buildGrid(input).content);
+    const drawn = { ...general, product: { ...general.product, elementTable: undefined } } as typeof input;
+    expect(isTable(drawn)).toBe(false);
+    expect(() => buildGrid(drawn)).toThrow("is not a table");
+  });
+
   it("lists the product's element table: ID, name and text", () => {
     const content = grid("kettle-table").content;
     expect(content.layout).toBe("table");

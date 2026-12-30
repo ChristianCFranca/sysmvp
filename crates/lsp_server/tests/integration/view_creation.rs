@@ -318,7 +318,7 @@ fn a_requirements_table_goes_after_its_package_and_lists_the_requirements() {
     assert_eq!(
         inserted,
         concat!(
-            "    view requirementsTable : StandardViewDefinitions::GeneralView {\n",
+            "    view requirementsTable : StandardViewDefinitions::GridView {\n",
             "        expose Requirements::*;\n",
             "        render Views::asElementTable;\n",
             "    }\n",
@@ -330,6 +330,7 @@ fn a_requirements_table_goes_after_its_package_and_lists_the_requirements() {
         .contains("        requirement cheap;\n    }\n    view requirementsTable"));
     assert_eq!(view, "Shop::requirementsTable");
     let product = model.product(&view);
+    assert_eq!(product["projection"]["kind"], "grid-view");
     let rows = product["elementTable"]["rows"]
         .as_array()
         .unwrap_or_else(|| panic!("an element table: {product}"))
@@ -344,6 +345,23 @@ fn a_requirements_table_goes_after_its_package_and_lists_the_requirements() {
         "{titles:?}"
     );
     assert!(!titles.contains(&"Create View of Requirements: Requirements table".to_owned()));
+}
+
+#[test]
+fn a_table_that_an_earlier_version_declared_as_a_general_view_is_opened() {
+    let text = MODEL.replacen(
+        "package Shop {",
+        "package Shop {
+    view needsTable : StandardViewDefinitions::GeneralView {
+        expose Requirements::*;
+        render Views::asElementTable;
+    }",
+        1,
+    );
+    let (mut model, _stdlib, _root) = Model::open(&text, json!([]));
+    assert!(model
+        .titles("Requirements {")
+        .contains(&"Open View: Shop::needsTable".to_owned()));
 }
 
 #[test]
@@ -470,6 +488,11 @@ package Building {
     occurrence def QuietNight {
         ref part detector : Detector;
     }
+    occurrence def Storm;
+    use case def Inspect {
+        subject panel : Panel;
+        actor guard : Detector;
+    }
     use case def Evacuate {
         subject panel : Panel {
             event occurrence leaveShown;
@@ -514,7 +537,7 @@ fn an_interaction_gets_a_sequence_view_of_its_messages() {
 }
 
 #[test]
-fn a_sequence_view_is_offered_only_where_messages_are_drawn() {
+fn a_sequence_view_is_offered_where_it_has_something_to_draw() {
     let (mut model, _stdlib, _root) = Model::open(INTERACTIONS, json!([]));
     // The messages an occurrence inherits, and those in its timeslices, count as its own.
     assert_eq!(
@@ -534,9 +557,19 @@ fn a_sequence_view_is_offered_only_where_messages_are_drawn() {
         model.titles("alarm"),
         ["Create View of NightWatch: Sequence View"]
     );
-    // No message, no sequence.
+    // An occurrence is an interaction from its first part on, before any message is written.
     assert_eq!(
         model.titles("QuietNight"),
+        ["Create View of QuietNight: Sequence View"]
+    );
+    // A use case has lifelines by its subject and actors alone: it takes a message.
+    assert_eq!(
+        model.titles("Inspect"),
+        ["Create View of Inspect: General View of the use case"]
+    );
+    // No lifeline, no sequence.
+    assert_eq!(
+        model.titles("Storm"),
         [
             "Create View of Building: Table of its contents",
             "Create View of Building: General View of its contents"
@@ -557,6 +590,8 @@ fn a_sequence_view_is_offered_only_where_messages_are_drawn() {
         let (_, view) = model.create(name, title);
         assert_eq!(sequence(&mut model, &view), (2, 1), "{name}");
     }
+    let (_, view) = model.create("QuietNight", "Create View of QuietNight: Sequence View");
+    assert_eq!(sequence(&mut model, &view), (1, 0));
 }
 
 #[test]
@@ -564,6 +599,12 @@ fn a_taken_name_is_numbered_and_the_matrix_renders_from_its_library() {
     let text = MODEL.replace(
         "    part def Engine {",
         "    part carConnections;\n    part def Engine {",
+    );
+    // The package holds a part that satisfies one of its requirements.
+    let text = text.replacen(
+        "        requirement cheap;\n",
+        "        requirement cheap;\n        part motor { satisfy fast; }\n",
+        1,
     );
     // The harness has no managed libraries; this path stands in for the bundled renderings.
     let renderings = Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -581,6 +622,7 @@ fn a_taken_name_is_numbered_and_the_matrix_renders_from_its_library() {
         [
             "Create View of Requirements: Requirements table",
             "Create View of Requirements: Satisfaction matrix",
+            "Create View of Requirements: Traceability matrix of its contents",
             "Create View of Requirements: General View of its contents"
         ]
     );
@@ -618,6 +660,24 @@ fn a_taken_name_is_numbered_and_the_matrix_renders_from_its_library() {
         .map(|row| nodes[row.as_u64().unwrap() as usize]["name"].clone())
         .collect::<Vec<_>>();
     assert_eq!(rows, [json!("fast"), json!("cheap")]);
+    assert_eq!(
+        product["projection"]["metadata"]["cells"]
+            .as_array()
+            .map(Vec::len),
+        Some(1)
+    );
+    // Satisfied by a part of another package, the matrix of this one alone would be empty.
+    let (mut model, _stdlib, _root) = Model::open(TRACED, json!([renderings]));
+    let titles = model.titles("Specification {");
+    assert!(
+        titles
+            .contains(&"Create View of Specification: Traceability matrix with Design".to_owned()),
+        "{titles:?}"
+    );
+    assert!(
+        !titles.iter().any(|title| title.contains("Satisfaction")),
+        "{titles:?}"
+    );
 }
 
 #[test]
