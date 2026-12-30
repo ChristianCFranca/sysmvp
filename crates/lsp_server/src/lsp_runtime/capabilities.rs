@@ -1,4 +1,4 @@
-use super::features::ADD_DEFAULT_VIEW_KIND;
+use super::features::{ADD_DEFAULT_VIEW_KIND, CREATE_VIEW_KIND};
 use crate::host::config::Spec42Config;
 use tower_lsp::lsp_types::*;
 
@@ -35,10 +35,13 @@ pub(crate) fn server_capabilities(
         }),
         workspace_symbol_provider: Some(OneOf::Left(true)),
         code_action_provider: Some(CodeActionProviderCapability::Options(CodeActionOptions {
+            // Every kind the server answers with: a client that asks by kind, as Create View...
+            // does, skips a server that does not list that kind.
             code_action_kinds: Some(vec![
                 CodeActionKind::QUICKFIX,
                 CodeActionKind::new("source.fixAll.spec42.imports"),
                 CodeActionKind::new(ADD_DEFAULT_VIEW_KIND),
+                CodeActionKind::new(CREATE_VIEW_KIND),
             ]),
             resolve_provider: None,
             work_done_progress_options: WorkDoneProgressOptions::default(),
