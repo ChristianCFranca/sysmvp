@@ -551,3 +551,192 @@ fn a_message_to_oneself_goes_round_the_ones_during_it() {
     // Each name stands beside its own line, so the outer line is past the inner name.
     assert!(text("wholeCheck") - text("quickCheck") > 60.0);
 }
+
+/// Messages that share their events: a message to oneself starts or ends where another one does.
+fn shared(roll: &mut impl FnMut(usize) -> usize) -> Value {
+    let lanes = 2 + roll(2);
+    let (mut lane_of, mut rows, mut messages) = (Vec::new(), Vec::new(), Vec::new());
+    for _ in 0..4 + roll(5) {
+        let first = lane_of.len();
+        let mut loops = Vec::new();
+        for lane in 0..lanes {
+            // Mostly from the event right before, and now and then from one further up.
+            let before = (0..first)
+                .filter(|event| lane_of[*event] == lane)
+                .collect::<Vec<usize>>();
+            if before.is_empty() || roll(2) == 0 {
+                continue;
+            }
+            let last = before.len() - 1;
+            let source = before[if roll(3) == 0 {
+                roll(before.len())
+            } else {
+                last
+            }];
+            loops.push([source, lane_of.len()]);
+            lane_of.push(lane);
+        }
+        let lane = roll(lanes - 1);
+        let mut ends = [lane, lane + 1].map(|lane| {
+            let found = (first..lane_of.len()).find(|event| lane_of[*event] == lane);
+            found.unwrap_or_else(|| {
+                lane_of.push(lane);
+                lane_of.len() - 1
+            })
+        });
+        if roll(2) == 0 {
+            ends.reverse();
+        }
+        messages.push(ends);
+        messages.extend(loops);
+        rows.push((first..lane_of.len()).collect::<Vec<_>>());
+    }
+    json!({
+        "lifelines": (0..lanes).map(|lane| json!({"node": format!("n:{lane}"), "keyword": "part",
+            "name": format!("lane{lane}"), "typeName": null, "owner": null})).collect::<Vec<_>>(),
+        "events": lane_of.iter().enumerate().map(|(event, lane)| json!({"node": null,
+            "lifeline": lane, "name": format!("event{event}"), "multiplicity": null,
+            "performed": false, "follows": messages.iter().filter(|ends| ends[1] == event)
+                .map(|ends| ends[0]).collect::<Vec<_>>()})).collect::<Vec<_>>(),
+        "messages": messages.iter().map(|ends| json!({"node": "n:0",
+            "name": format!("message{}", "x".repeat(roll(30))), "item": null,
+            "multiplicity": null, "ends": ends})).collect::<Vec<_>>(),
+        "successions": [], "phases": [], "contradictions": [],
+        "rows": rows.iter().map(|events| json!({"events": events, "phase": null}))
+            .collect::<Vec<_>>(),
+    })
+}
+
+/// The points of a line, a pixel from one another.
+fn dotted(line: &[Point]) -> Vec<Point> {
+    line.windows(2)
+        .flat_map(|part| {
+            let (from, to) = (part[0], part[1]);
+            let steps = distance(from, to).round().max(1.0);
+            (0..steps as usize).map(move |step| {
+                let at = step as f64 / steps;
+                (from.0 + (to.0 - from.0) * at, from.1 + (to.1 - from.1) * at)
+            })
+        })
+        .collect()
+}
+
+/// A message as it is drawn.
+struct Arrow {
+    line: Vec<Point>,
+    /// The two sides of its head, from the tip.
+    head: Vec<Point>,
+    start: Point,
+    tip: Point,
+    is_loop: bool,
+}
+
+#[test]
+fn a_message_to_oneself_stays_off_the_others_at_its_events() {
+    let mut state = 0x2545_F491_4F6C_DD1D_u64;
+    let mut roll = |sides: usize| {
+        state ^= state << 13;
+        state ^= state >> 7;
+        state ^= state << 17;
+        (state % sides as u64) as usize
+    };
+    let mut meets = 0;
+    for model in 0..150 {
+        let prepared: PreparedView = serde_json::from_value(json!({
+            "title": "shared", "view": "sequence-view", "nodes": [], "edges": [],
+            "meta": {"sequenceDiagram": shared(&mut roll)},
+        }))
+        .unwrap();
+        let svg = render_sequence_view_svg(&prepared, &LIGHT, 0.0, 0.0);
+        read(&svg);
+        let tree = xml::parse(&svg);
+        let arrows = layer(&tree, "sequence-messages")
+            .unwrap()
+            .children
+            .iter()
+            .map(|arrow| {
+                let line = &pieces(&arrow.children[0])[0];
+                let [x, y, angle] = numbers(&arrow.children[1].attrs["transform"])[..] else {
+                    panic!("a head without a place");
+                };
+                let (sin, cos) = angle.to_radians().sin_cos();
+                let head = [-5.5, 5.5]
+                    .iter()
+                    .flat_map(|half| (1..=13).map(move |step| (f64::from(step) / 13.0, half)))
+                    .map(|(at, half)| {
+                        let (back, across) = (-13.0 * at, half * at);
+                        (x + back * cos - across * sin, y + back * sin + across * cos)
+                    })
+                    .collect();
+                Arrow {
+                    line: dotted(line),
+                    head,
+                    start: line[0],
+                    tip: (x, y),
+                    is_loop: line.len() > 2,
+                }
+            })
+            .collect::<Vec<_>>();
+        // Two lines that start or end at one event do so within the size of a dot.
+        let same = |one: Point, other: Point| distance(one, other) < 14.0;
+        let near = |points: &[Point], line: &[Point], within: f64| {
+            points
+                .iter()
+                .filter(|point| line.iter().any(|place| distance(**point, *place) < within))
+                .count()
+        };
+        for (index, one) in arrows.iter().enumerate().filter(|(_, one)| one.is_loop) {
+            for (at, other) in arrows.iter().enumerate().filter(|(at, _)| *at != index) {
+                let (starts, ends) = (same(one.start, other.start), same(one.tip, other.tip));
+                if other.is_loop && (starts || ends) {
+                    continue;
+                }
+                if starts || ends || same(one.start, other.tip) || same(one.tip, other.start) {
+                    meets += 1;
+                }
+                let along = near(&one.line, &other.line, 2.0);
+                assert!(
+                    along <= 8,
+                    "model {model}: message {index} lies on message {at} for {along} px"
+                );
+                assert!(
+                    near(&one.head, &other.line, 1.2) == 0
+                        && near(&other.head, &one.line, 1.2) == 0,
+                    "model {model}: a head of message {index} or {at} is on the other line"
+                );
+            }
+        }
+        // No line of a loop cuts a label. A letter is wider than this.
+        let mut texts = Vec::new();
+        for label in &layer(&tree, "sequence-message-labels").unwrap().children {
+            for text in label.children.iter().filter(|child| child.tag == "text") {
+                let [x, y] = ["x", "y"].map(|key| text.attrs[key].parse::<f64>().unwrap());
+                let words = text.children.iter().map(|span| span.text.len());
+                let width = 5.2 * (words.sum::<usize>() + text.text.len()) as f64;
+                assert!(width > 0.0, "a message has a name");
+                let left = match text.attrs["text-anchor"].as_str() {
+                    "middle" => x - width / 2.0,
+                    "end" => x - width,
+                    _ => x,
+                };
+                texts.push((left, left + width, y - 4.0));
+            }
+        }
+        for one in arrows.iter().filter(|one| one.is_loop) {
+            for (left, right, middle) in &texts {
+                let cuts = one
+                    .line
+                    .iter()
+                    .any(|(x, y)| x > left && x < right && (y - middle).abs() < 3.0);
+                assert!(!cuts, "model {model}: a loop cuts a label");
+            }
+        }
+        for (index, one) in texts.iter().enumerate() {
+            for other in &texts[..index] {
+                let covers = one.0 < other.1 && other.0 < one.1 && (one.2 - other.2).abs() < 9.0;
+                assert!(!covers, "model {model}: two labels cover each other");
+            }
+        }
+    }
+    assert!(meets > 200, "{meets}");
+}

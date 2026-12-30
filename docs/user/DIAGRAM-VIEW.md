@@ -177,13 +177,13 @@ the occurrence or use case itself declares it, in one of its parts, or orders it
 What a part only has from its definition is left out, since the definition also serves other
 scenarios. An event outside every part has no lifeline to stand on, and is not drawn.
 
-Click a message to see its order: the line under the drawing names what the model sets no order
-with, and the drawing marks it.
-
-Click an event to compare all the others with it. A triangle that points up marks what always comes
-before it, one that points down what always comes after it, and a hollow circle what is free. The
-exported SVG and PNG keep the marks and their legend, for a slide about that one event. Click the
-event again, or an empty place, to clear them. When the model contradicts itself, the marks leave
+Click an event to compare all the others with it. It gets a ring. A triangle that points up marks
+what always comes before it, one that points down what always comes after it, and a hollow circle
+what is free. Click a message to compare the events with it in the same way: its line is thicker, and
+its two events have the ring. An event is free when the model leaves its order open with the sending
+or with the receipt, and the line under the drawing names the messages this concerns. The exported
+SVG and PNG keep the marks and their legend, for a slide about that one event or message. Click it
+again, or an empty place, to clear them. When the model contradicts itself, the marks leave
 out the `then` that closes the circle. The same event on two lifelines (`event bell;` in two parts)
 is marked as free, although it is one moment.
 

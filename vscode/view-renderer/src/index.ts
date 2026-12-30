@@ -13,7 +13,7 @@ export { buildGrid, cellKey, countRelationships, isTable, markKindOf, type GridE
 export { filteredKinds, gridFilters, groupByType, nothingUntraced, participants, untracedAxes, type GridAxes, type GridFilter, type GridGroup } from "./grid/layout.ts";
 export { defaultSelection, gridToCsv, gridToSvg, isContradicted, markText, markFace, shownRelationships, visibleMarks, type GridSelection, type MarkFace } from "./grid/export.ts";
 export { buildSequence, type SequenceModel } from "./sequence/model.ts";
-export { focusSequence, orderAround, unorderedWithMessage, type SequenceFocus } from "./sequence/focus.ts";
+export { focusSequence, orderAround, orderAroundMessage, unorderedWithMessage, type SequenceFocus } from "./sequence/focus.ts";
 export { layoutSequence, DEFAULT_SEQUENCE_OPTIONS, type SequenceOptions, type SequenceLayout } from "./sequence/layout.ts";
 export { orderOf, type EventOrder } from "./sequence/order.ts";
 export { drawSequence, type SequenceDrawing, type SequenceSvgOptions } from "./sequence/paint.ts";
