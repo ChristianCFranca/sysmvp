@@ -35,15 +35,15 @@ A model that declares no view the panel can draw says so. Declare one in the tex
 ### Creating a view of an element
 
 Put the cursor in a package, requirement, concern, part, state, action or use case, or in an
-occurrence with messages, and choose **Create View...** from the editor's context menu. The cursor can be on the element's
-name, keyword or type, or anywhere inside its body: SysMVP picks the innermost element a view fits,
+occurrence with parts or ports, and choose **Create View...** from the editor's context menu. The
+cursor can be on the element's name, keyword or type, or anywhere inside its body: SysMVP picks the innermost element a view fits,
 and the list names it. The list opens even when one view alone fits, and nothing is written until you
 choose. The light bulb offers the same on the line that declares the element. SysMVP offers the views
 that fit:
 
 | Element | Views |
 | --- | --- |
-| Package that holds requirements | Requirements table; satisfaction matrix |
+| Package that holds requirements | Requirements table; satisfaction matrix, if elements of the package itself satisfy them |
 | Package without requirements | Table of its contents |
 | Package whose elements trace to others | Traceability matrix with each package they trace to |
 | Package | General View of its contents |
@@ -53,7 +53,7 @@ that fit:
 | State definition or usage, including `exhibit state` | State Transition View |
 | Action definition or usage, including `perform action` | Action Flow View |
 | Use case | General View of the use case with its actors and subject; Sequence View, if it has messages |
-| Occurrence definition or usage with messages between its parts or ports | Sequence View |
+| Occurrence definition or usage with parts or ports, also before it has messages | Sequence View |
 
 A traceability matrix has the package you are in on the rows and the other one on the columns. SysMVP
 offers one for each package that a `frame`, `#derivation`, `satisfy`, `verify`, `allocate`,
@@ -140,7 +140,7 @@ A view's kind comes from the standard view definition that types it. The panel d
 | **Action Flow View** | Actions, successions, control nodes, parameters and swimlanes. An `accept` action says what it waits for: a payload, `after 60 [s]`, `at noon`, `when level > limit`. |
 | **State Transition View** | Nested and parallel states, each with its `doc` text and its entry, do and exit actions, and transitions labelled by their trigger, guard and effect. |
 | **Sequence View** | An `occurrence` or a use case as an exchange of messages: a lifeline for each part, and for each port that has events of its own; messages with their items; events, successions and `perform` actions; a titled area for each `timeslice`. See [below](#order-in-a-sequence-view). |
-| **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. With `render asElementTable;`, a table of each element's ID, name and `doc` text; connections also list what they connect. A rendering can declare [more columns](#columns-of-a-table). |
+| **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. With `render asElementTable;`, a table of each element's ID, name and `doc` text; connections also list what they connect. A view of another kind with that rendering is a table too. A rendering can declare [more columns](#columns-of-a-table). |
 
 Other standard view kinds (Browser, Geometry) are not drawn yet.
 
@@ -385,8 +385,9 @@ compartment of the requirement.
 
 The matrix renderings ship with SysMVP in the `Spec42ViewRenderings` library, so no library
 path or import is needed. In a Grid view, expose the requirements and the related elements,
-then select a rendering from `Spec42ViewRenderings`, or let **Create View** on a package of
-requirements write the satisfaction matrix for you.
+then select a rendering from `Spec42ViewRenderings`, or let **Create View** write the satisfaction
+matrix of a package that holds both. Where another package satisfies the requirements, **Create
+View** offers the traceability matrix with it.
 
 | Rendering | Rows | Columns |
 | --- | --- | --- |

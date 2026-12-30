@@ -3,6 +3,7 @@
 // typechecked with the renderer (vscode/view-renderer/tsconfig.json).
 import {
   buildGrid,
+  isTable,
   createDefaultRegistry,
   createMeasurer,
   fontFaceRules,
@@ -344,7 +345,7 @@ async function draw(next: NonNullable<typeof lastRender>, refit = false): Promis
   const ticket = ++generation;
   try {
     const input = parseViewInput(next.input);
-    if (input.product.projection.kind === "grid-view") {
+    if (isTable(input)) {
       const model = buildGrid(input);
       if (ticket !== generation) return;
       drawnHandle = next.handle;

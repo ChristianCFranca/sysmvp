@@ -257,13 +257,21 @@ function plainTable(projection: Extract<Projection, { kind: "grid-view" }>): Ele
   };
 }
 
-/** The table a Grid View's product describes. Throws for a view of another kind. */
+/** Whether a view is read as a table: a Grid View, and a view of any kind that `asElementTable`
+ * renders, since that rendering "renders a View as a table" (SysML v2 9.2.19.2.1). */
+export function isTable(input: ViewInput): boolean {
+  return input.product.projection.kind === "grid-view" || input.product.elementTable !== undefined;
+}
+
+/** The table a view's product describes. Throws for a view that is not a table. */
 export function buildGrid(input: ViewInput): GridModel {
   const projection = input.product.projection;
-  if (projection.kind !== "grid-view") throw new Error(`A ${projection.kind} is not a grid.`);
   const notices: string[] = [];
   let content: RelationshipMatrix | ElementTable;
-  if (projection.metadata.layout === "relationship-matrix") {
+  if (projection.kind !== "grid-view") {
+    if (!input.product.elementTable) throw new Error(`A ${projection.kind} is not a table.`);
+    content = elementTable(input, projection);
+  } else if (projection.metadata.layout === "relationship-matrix") {
     const built = matrix(projection);
     if (!built.complete && input.specification?.rendering.status === "none") {
       notices.push("Rows and columns list only elements with a relationship. Expose two groups, rows first, to see untraced elements.");

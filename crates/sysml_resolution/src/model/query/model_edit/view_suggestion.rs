@@ -15,11 +15,12 @@ use crate::{DiagramViewKind, ElementKind, SymbolId};
 pub enum SuggestedView {
     /// A package's members, in a General View.
     PackageContents,
-    /// The requirements a package holds, as a General View rendered as an element table.
+    /// The requirements a package holds, as a Grid View rendered as an element table: the tabular
+    /// view is one of those a Grid View generalizes (SysML 9.2.20.2.5).
     RequirementsTable,
     /// The members of a package without requirements, in the same table.
     ContentsTable,
-    /// Which features satisfy the requirements in a package, as a satisfaction matrix.
+    /// Which features of a package satisfy the requirements in it, as a satisfaction matrix.
     SatisfactionMatrix,
     /// How the elements of a package trace to those of the package `with`, which may be itself, as
     /// the relationship matrix of a Grid View with two `expose`.
@@ -38,7 +39,8 @@ pub enum SuggestedView {
     StateMachine,
     /// An action's steps and flows, in an Action Flow View.
     ActionFlow,
-    /// The messages of an occurrence or a use case between its parts, in a Sequence View.
+    /// The lifelines of an occurrence or a use case and the messages between them, in a Sequence
+    /// View.
     Interaction,
 }
 
@@ -58,13 +60,14 @@ impl SuggestedView {
     pub fn kind(self) -> DiagramViewKind {
         match self {
             Self::PackageContents
-            | Self::RequirementsTable
-            | Self::ContentsTable
             | Self::Requirement
             | Self::Concern
             | Self::UseCase
             | Self::PartStructure => DiagramViewKind::General,
-            Self::SatisfactionMatrix | Self::TraceabilityMatrix { .. } => DiagramViewKind::Grid,
+            Self::RequirementsTable
+            | Self::ContentsTable
+            | Self::SatisfactionMatrix
+            | Self::TraceabilityMatrix { .. } => DiagramViewKind::Grid,
             Self::PartInterconnection => DiagramViewKind::Interconnection,
             Self::StateMachine => DiagramViewKind::StateTransition,
             Self::ActionFlow => DiagramViewKind::ActionFlow,
@@ -222,7 +225,11 @@ impl<D> SemanticModel<D> {
         let mut views = SuggestedView::fitting(kind)
             .iter()
             .copied()
-            .filter(|view| self.view_fits(subject, *view))
+            .filter(|view| {
+                self.view_fits(subject, *view)
+                    && (*view != SuggestedView::SatisfactionMatrix
+                        || self.holds_satisfaction(trace(), subject))
+            })
             .collect::<Vec<_>>();
         if kind == ElementKind::Package {
             let matrices = self
@@ -418,7 +425,7 @@ impl<D> SemanticModel<D> {
 
     /// Whether `view` has something to show of `subject` here: a requirements view needs
     /// requirements in the package, a satisfaction matrix also its rendering library, a table
-    /// members to list, and a sequence view messages.
+    /// members to list, and a sequence view lifelines, with messages if they are of a use case.
     fn view_fits(&self, subject: DeclarationId, view: SuggestedView) -> bool {
         let holds_requirements = || {
             self.child_declarations(subject).iter().any(|member| {
@@ -463,9 +470,13 @@ impl<D> SemanticModel<D> {
         shows_something && library(view.definition()) && view.rendering().is_none_or(library)
     }
 
-    /// Whether a sequence view of `subject` has messages and lifelines to draw, of its own or
-    /// inherited. The messages can be in its timeslices, but the lifelines are its own members: a
-    /// timeslice between the parts of the occurrence around it is not an interaction by itself.
+    /// Whether a sequence view of `subject` has lifelines to draw, of its own or inherited. A
+    /// timeslice between the parts of the occurrence around it has none, and is not an interaction
+    /// by itself.
+    ///
+    /// An occurrence with lifelines is an interaction from its first part on: its messages may be
+    /// still to write. The subject and the actors of a use case are lifelines too, so a use case is
+    /// one only when it has messages, of its own or in its timeslices.
     fn is_interaction(&self, subject: DeclarationId) -> bool {
         let members = |owner: DeclarationId| {
             let mut members = self.owned_feature_members(owner);
@@ -482,6 +493,12 @@ impl<D> SemanticModel<D> {
             .any(|member| self.has_lifeline(member))
         {
             return false;
+        }
+        if matches!(
+            self.view_subject_kind(subject),
+            Some(ElementKind::OccurrenceDefinition | ElementKind::OccurrenceUsage)
+        ) {
+            return true;
         }
         let mut visited = std::collections::BTreeSet::from([subject]);
         let mut pending = own;
@@ -568,7 +585,11 @@ impl<D> SemanticModel<D> {
             })
             .filter_map(|owner| self.symbol_id(owner))
             .find(|candidate| {
-                self.typed_by_definition(*candidate, definition)
+                // `asElementTable` "renders a View as a table" (SysML 9.2.19.2.1), whatever its type.
+                (matches!(
+                    view,
+                    SuggestedView::RequirementsTable | SuggestedView::ContentsTable
+                ) || self.typed_by_definition(*candidate, definition))
                     && matches!(
                         self.view_rendering(*candidate).answer,
                         crate::QueryAnswer::Resolved(found)

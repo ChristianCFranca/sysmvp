@@ -1367,6 +1367,24 @@ impl<D> SemanticModel<D> {
         })
     }
 
+    /// Whether `package` holds, at any depth, both ends of a `satisfy`: what a satisfaction matrix
+    /// that exposes the package alone has a cell for.
+    pub(crate) fn holds_satisfaction(&self, index: &TraceIndex, package: DeclarationId) -> bool {
+        let is_inside = |ends: &[End], statement: &Statement| {
+            self.matrix_ends(statement, ends).iter().any(|end| {
+                std::iter::successors(Some(end.package), |current| {
+                    self.storage.declaration(*current)?.owner
+                })
+                .any(|holder| holder == package)
+            })
+        };
+        index.statements.iter().any(|statement| {
+            matches!(statement.kind, TraceKind::Satisfy | TraceKind::NotSatisfy)
+                && is_inside(&statement.lower, statement)
+                && is_inside(&statement.upper, statement)
+        })
+    }
+
     /// The elements that `ends` lead to in a matrix.
     fn matrix_ends(&self, statement: &Statement, ends: &[End]) -> Vec<MatrixEnd> {
         let mut elements = Vec::new();
