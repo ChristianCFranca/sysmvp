@@ -1,5 +1,5 @@
 // Regenerates test/fixtures/*.view-input.json with the spec42 CLI:
-//   node scripts/update-fixtures.mjs [path/to/spec42]   (default: ../../target/debug/spec42)
+//   node scripts/update-fixtures.mjs [path/to/spec42] [name prefix]   (default: ../../target/debug/spec42, all)
 // Absolute document URIs are rewritten to stable placeholders so fixtures are reproducible.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -66,6 +66,7 @@ const FIXTURES = [
   ["sequence/phases", "vscode/view-renderer/test/models/sequence", "SatelliteLaunch::launchToOrbitView"],
   ["sequence/contradiction", "vscode/view-renderer/test/models/sequence", "TrainDoors::departureView"],
   ["sequence/events-without-message", "vscode/view-renderer/test/models/sequence-events", "LibraryLoan::borrowView"],
+  ["sequence/free-event-between", "vscode/view-renderer/test/models/sequence-order", "TankFilling::fillTankView"],
   ["grid/kettle-needs", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::needsToRequirements"],
   ["grid/kettle-design", "vscode/view-renderer/test/models/grid", "KettleTrace::TraceViews::requirementsToDesign"],
   ["grid/drone-verdicts", "vscode/view-renderer/test/models/verdicts", "DroneVerdicts::matrix"],
@@ -95,7 +96,7 @@ function normalize(text) {
 
 const out = path.join(here, "../test/fixtures");
 mkdirSync(out, { recursive: true });
-for (const [name, model, view] of FIXTURES) {
+for (const [name, model, view] of FIXTURES.filter(([name]) => name.startsWith(process.argv[3] ?? ""))) {
   const json = execFileSync(binary, ["diagram", path.join(root, model), "--view", view, "--format", "view-input"], { encoding: "utf8", maxBuffer: 64 << 20 });
   const input = JSON.parse(normalize(json));
   // The digest commits to the machine's absolute paths; the renderer never reads it.

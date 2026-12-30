@@ -752,7 +752,7 @@ package LibraryLoan {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:1d6c4aeb47634a5ca77d2f02d1a192f60e879cf897b10f719f6459c3010b900d",
   "documents": [
     {
@@ -2523,38 +2523,62 @@ package LibraryLoan {
       "contradictions": [],
       "events": [
         {
+          "follows": [
+            5
+          ],
           "lifeline": 0,
           "node": 21
         },
         {
+          "follows": [
+            0,
+            4
+          ],
           "lifeline": 1,
           "node": 14
         },
         {
+          "follows": [
+            7
+          ],
           "lifeline": 1,
           "node": 13
         },
         {
+          "follows": [
+            2
+          ],
           "lifeline": 0,
           "node": 22
         },
         {
+          "follows": [],
           "lifeline": 1,
           "node": 17
         },
         {
+          "follows": [],
           "lifeline": 0,
           "node": 20
         },
         {
+          "follows": [
+            3
+          ],
           "lifeline": 0,
           "node": 23
         },
         {
+          "follows": [
+            1
+          ],
           "lifeline": 1,
           "node": 16
         },
         {
+          "follows": [
+            2
+          ],
           "lifeline": 1,
           "node": 12
         }
@@ -2610,68 +2634,45 @@ package LibraryLoan {
           "events": [
             4
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             5
           ],
-          "phase": null,
-          "unorderedWith": [
-            0
-          ]
+          "phase": null
         },
         {
           "events": [
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             7
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             2,
             3
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             6
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             8
           ],
-          "phase": null,
-          "unorderedWith": [
-            5
-          ]
-        }
-      ],
-      "stretches": [
-        {
-          "first": 0,
-          "last": 1,
-          "unordered": true
-        },
-        {
-          "first": 5,
-          "last": 6,
-          "unordered": true
+          "phase": null
         }
       ],
       "successions": [

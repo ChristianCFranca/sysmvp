@@ -1056,7 +1056,7 @@ package BedsideRound {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:c4289c34d4204f466ad5807c01d263b2c1c61b381cd0ce738677513d2eb56a1c",
   "documents": [
     {
@@ -3881,38 +3881,61 @@ package BedsideRound {
       "contradictions": [],
       "events": [
         {
+          "follows": [],
           "lifeline": 0,
           "node": 23
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 3,
           "node": 29
         },
         {
+          "follows": [],
           "lifeline": 1,
           "node": 25
         },
         {
+          "follows": [
+            2
+          ],
           "lifeline": 3,
           "node": 31
         },
         {
+          "follows": [],
           "lifeline": 2,
           "node": 27
         },
         {
+          "follows": [
+            4
+          ],
           "lifeline": 3,
           "node": 32
         },
         {
+          "follows": [
+            1,
+            3,
+            5
+          ],
           "lifeline": 3,
           "node": 30
         },
         {
+          "follows": [
+            6
+          ],
           "lifeline": 4,
           "node": 38
         },
         {
+          "follows": [
+            7
+          ],
           "lifeline": 4,
           "node": 37
         }
@@ -4014,51 +4037,34 @@ package BedsideRound {
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             2,
             3
           ],
-          "phase": null,
-          "unorderedWith": [
-            0
-          ]
+          "phase": null
         },
         {
           "events": [
             4,
             5
           ],
-          "phase": null,
-          "unorderedWith": [
-            0,
-            1
-          ]
+          "phase": null
         },
         {
           "events": [
             6,
             7
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             8
           ],
-          "phase": null,
-          "unorderedWith": []
-        }
-      ],
-      "stretches": [
-        {
-          "first": 0,
-          "last": 2,
-          "unordered": true
+          "phase": null
         }
       ],
       "successions": [

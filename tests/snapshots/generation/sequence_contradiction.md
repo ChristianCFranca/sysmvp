@@ -873,7 +873,7 @@ package TrainDoors {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:225dbf1c6b753f8dac9d5d0de53fa36296f6cd33776e1c3686271d60b1b69c4b",
   "documents": [
     {
@@ -3245,34 +3245,56 @@ package TrainDoors {
       ],
       "events": [
         {
+          "follows": [],
           "lifeline": 0,
           "node": 25
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 1,
           "node": 30
         },
         {
+          "follows": [
+            6
+          ],
           "lifeline": 1,
           "node": 29
         },
         {
+          "follows": [
+            2
+          ],
           "lifeline": 2,
           "node": 22
         },
         {
+          "follows": [
+            3
+          ],
           "lifeline": 2,
           "node": 23
         },
         {
+          "follows": [
+            4
+          ],
           "lifeline": 1,
           "node": 28
         },
         {
+          "follows": [
+            1
+          ],
           "lifeline": 1,
           "node": 31
         },
         {
+          "follows": [
+            6
+          ],
           "lifeline": 0,
           "node": 26
         }
@@ -3364,35 +3386,30 @@ package TrainDoors {
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             6,
             7
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             2,
             3
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             4,
             5
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         }
       ],
-      "stretches": [],
       "successions": [
         {
           "navigation": 4,

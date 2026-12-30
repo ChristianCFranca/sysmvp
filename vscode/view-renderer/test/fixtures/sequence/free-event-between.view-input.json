@@ -1,0 +1,2514 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     12,
+     19,
+     12,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     13,
+     8,
+     14,
+     89
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     17,
+     15,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     30,
+     15,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     16,
+     29,
+     16,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     29,
+     17,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     29,
+     18,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     29,
+     19,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     12,
+     20,
+     47
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     18,
+     20,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     35,
+     20,
+     46
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     12,
+     21,
+     49
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     18,
+     21,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     35,
+     21,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     22,
+     12,
+     22,
+     50
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     22,
+     18,
+     22,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     22,
+     36,
+     22,
+     49
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     17,
+     24,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     25,
+     24,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     29,
+     25,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     17,
+     27,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     29,
+     27,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     28,
+     29,
+     28,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     17,
+     30,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     30,
+     34,
+     30,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     29,
+     31,
+     45
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     16,
+     33,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     24,
+     33,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     41,
+     33,
+     63
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     67,
+     33,
+     85
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     16,
+     34,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     28,
+     34,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     49,
+     34,
+     80
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     84,
+     34,
+     107
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     35,
+     16,
+     35,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     35,
+     28,
+     35,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     35,
+     45,
+     35,
+     67
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     35,
+     71,
+     35,
+     93
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     38,
+     9,
+     38,
+     21
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::Controller"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::controller"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::controller::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::controller::fillingLogged"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::controller::flowSettled"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::controller::pressureRead"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::controller::valveOpened"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::flowMeter"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::flowMeter::flowMeasured"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::flowRate"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::flowRate::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::open"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::open::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::pressure"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::pressure::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::pressureSensor"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::pressureSensor::pressureMeasured"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::valve"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FillTank::valve::openReceived"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FlowMeter"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::FlowReading"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::OpenCommand"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::PressureReading"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::PressureSensor"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::Valve"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "TankFilling::fillTankView"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 1,
+    "ownerQualifiedName": "TankFilling::FillTank",
+    "metaclass": "Documentation",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 8,
+    "ownerQualifiedName": "TankFilling::FillTank::controller",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 11,
+    "ownerQualifiedName": "TankFilling::FillTank::controller",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 14,
+    "ownerQualifiedName": "TankFilling::FillTank::controller",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 36,
+    "ownerQualifiedName": "TankFilling::FillTank::flowRate",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 37,
+    "ownerQualifiedName": "TankFilling::FillTank::flowRate",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 36,
+    "ownerQualifiedName": "TankFilling::FillTank::flowRate::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 37,
+    "ownerQualifiedName": "TankFilling::FillTank::flowRate::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 28,
+    "ownerQualifiedName": "TankFilling::FillTank::open",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 29,
+    "ownerQualifiedName": "TankFilling::FillTank::open",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 28,
+    "ownerQualifiedName": "TankFilling::FillTank::open::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 29,
+    "ownerQualifiedName": "TankFilling::FillTank::open::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 32,
+    "ownerQualifiedName": "TankFilling::FillTank::pressure",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 33,
+    "ownerQualifiedName": "TankFilling::FillTank::pressure",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 32,
+    "ownerQualifiedName": "TankFilling::FillTank::pressure::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 33,
+    "ownerQualifiedName": "TankFilling::FillTank::pressure::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 23
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 34
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 26
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 30
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 31
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 32
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 33
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 62
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 66
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 67
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 70
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 71
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 74
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 75
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "succession",
+    "ordinal": 27
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "succession",
+    "ordinal": 29
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "flow",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "succession",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "containment",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 57
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "flow",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 23
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "flowSource",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "flowTarget",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "containment",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "containment",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "flowSource",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "flowTarget",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "containment",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "containment",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "containment",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "flowPayloadType",
+    "ordinal": 40
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "flowSource",
+    "ordinal": 41
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "flowTarget",
+    "ordinal": 42
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "containment",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "containment",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "containment",
+    "ordinal": 35
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "typing",
+    "ordinal": 85
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "flow",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 18,
+    "relationshipKind": "containment",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 18,
+    "relationshipKind": "typing",
+    "ordinal": 18
+   }
+  ],
+  "selectedView": {
+   "reference": 26,
+   "kind": "sequence-view",
+   "name": "fillTankView",
+   "source": 38
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "sequence-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 1,
+     "presentationKey": "p:25300924dc9801806284de414e35e837c84bb94cbfca5cb48677e3b4699cc51e",
+     "metaclass": "OccurrenceDefinition",
+     "notationRole": "definition",
+     "name": "FillTank",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "direct",
+       "members": [
+        17,
+        27,
+        29,
+        25
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "direct",
+       "members": [
+        2,
+        12,
+        7
+       ]
+      },
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 27,
+     "presentationKey": "p:8cd2f9b734444eba8dd1cc112c52bca3f1f838e80eb1fd3780505140d1fdaf49",
+     "metaclass": "Documentation",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:ddf4dd033fe697fa2bd06019da2a3772067473f4f1a43f3271c4e71c1463a392",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": "open",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 26,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        3,
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 35,
+     "presentationKey": "p:8f495915eff39a216bfd4e37248b84f82d6baf930c56e4a60098a7a29d9d8fd9",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 28,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 37,
+     "presentationKey": "p:9729fc7be9f502b36d25864795460ec700239fbe363393fa05195dd730b22503",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 3,
+     "source": 28,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 36,
+     "presentationKey": "p:6683f5fc39ee8e8c7f2295252f8fa14b991568611f333c9ea8daeaaaf5bbbb11",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 29,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 38,
+     "presentationKey": "p:5ed3d68186b96856260a621f78ce0e08b7e484acdd5afa29361b68f85301f717",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 29,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:dcebee7aedf7aa2d56b8f9defb74d2eb6a1d2cd405843513b8058559096ca8c0",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": "flowRate",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 34,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        8,
+        10
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 31,
+     "presentationKey": "p:a31deb222dc6bb8be4193fa2566104aab642e4afb8baf87fb09d33e33b34b5d5",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 36,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        9
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 33,
+     "presentationKey": "p:3ded8fbd90333f68acfd94d1f5ef84b1fb6ddc1bb017fce013e7430d0390c5f5",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 8,
+     "source": 36,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 32,
+     "presentationKey": "p:60552b308b308dbc8da5468f57137ddbc007c6639f860d8ed6919fc5503f630e",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 37,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        11
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 34,
+     "presentationKey": "p:b91fdb3c9742ebb3a8e8058e2bc665e69843351ff6872acf81912f81fac2dc10",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 10,
+     "source": 37,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:dae3e8239a1942251d87efc25ae858c64f5c5f304e1efefe3aaa2383a4fb9487",
+     "metaclass": "FlowUsage",
+     "notationRole": "usage",
+     "name": "pressure",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 30,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        13,
+        15
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 39,
+     "presentationKey": "p:c91ca36ef0318e3bf3abe92587cf44c54c34b3627ec3ef30893cd0947f0d7c68",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 12,
+     "source": 32,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        14
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 41,
+     "presentationKey": "p:7df9b08ace4bb623cd9dcfde3ab909c1d07ce04f42d6866c07f4a2640330c751",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 13,
+     "source": 32,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 40,
+     "presentationKey": "p:ebfbb9751cfbdbde21d71fb36a10c8fc474ed96cdafd3a4ec8526ea42dfa32a3",
+     "metaclass": "FlowEnd",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 12,
+     "source": 33,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        16
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 42,
+     "presentationKey": "p:14e10b3f8ef6f846ce7043e4a282e3db473f52c19319590c9560b82403453964",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 15,
+     "source": 33,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:766da85fe84ee1be887c6d20eb95912afa476e1526496c5dc706fc19322d00f5",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "controller",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Controller"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        19,
+        20,
+        18,
+        21
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:d9c9227be591a18fc9e1115305de83b2dbf9e995ca705cf9f0b46c49f129c9af",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "flowSettled",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:ce68c491e8c3a78a375080821e650caeba73e5e2c4dca998d38deb1441aa5aeb",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "valveOpened",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:e32723b53f565b148d45e8453cb3326ee3b3879570513f93877be292e94dd386",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "pressureRead",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:808c75d7e54779079282d43a35fba8d2918df0c2f7804f0f2216b55a576c8e92",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "fillingLogged",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 28,
+     "presentationKey": "p:6a1f134608f0a2069c361f585c48e695ee361587c0c0df8d67e56ae3c7383365",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 29,
+     "presentationKey": "p:4ceaa1a55d2b25cf0f659beb448da02ba58239d140275b4460b68adb6bfa22e7",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 11,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 30,
+     "presentationKey": "p:6c513a8cd286cf0dd89de801e23b466e07733e338e53bb4cc2715510a37f7b2c",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:4b51a813b0b4645d4fad839c1fd1540733d072503a4c7499aa31d9df7ecacff2",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "pressureSensor",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 24,
+        "label": "PressureSensor"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 23,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        26
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:cc8146751c96135d2a76e465f37feb82bfea1b31bc3e19f3f4de7a18e1720f84",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "pressureMeasured",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 25,
+     "source": 25,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:60c4e32743f55955831319334d76c81d35538371d1c3bbcf6794cc722aeaa095",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "valve",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 25,
+        "label": "Valve"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 17,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        28
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:875ea477c2958e7ad88b2fb95d9685e96c6653661a3316e7318f8d28d05168ad",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "openReceived",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 27,
+     "source": 19,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:3d268f51ebd6447dc8dffb4f7368d9f0c94fcf9895427d8bd9c7cce1fcad4beb",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "flowMeter",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 20,
+        "label": "FlowMeter"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 20,
+     "compartments": [
+      {
+       "kind": "occurrences",
+       "provenance": "direct",
+       "members": [
+        30
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "declarationPrefix": [
+      "ref"
+     ]
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:0181868344419e7e308248839ca9ddd9e182bf7a282d2a7177270fa3b1c0fcc0",
+     "metaclass": "OccurrenceUsage",
+     "notationRole": "usage",
+     "name": "flowMeasured",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 29,
+     "source": 22,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 81,
+     "source": 2,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 22
+     },
+     "provenance": "authored",
+     "navigation": 27
+    },
+    {
+     "reference": 82,
+     "source": 2,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "node": 19
+     },
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 83,
+     "source": 2,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "node": 28
+     },
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 97,
+     "source": 27,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 25
+     },
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 74,
+     "source": 7,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 21
+     },
+     "provenance": "authored",
+     "navigation": 35
+    },
+    {
+     "reference": 75,
+     "source": 7,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "node": 30
+     },
+     "provenance": "authored",
+     "navigation": 36
+    },
+    {
+     "reference": 76,
+     "source": 7,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "node": 18
+     },
+     "provenance": "authored",
+     "navigation": 37
+    },
+    {
+     "reference": 88,
+     "source": 12,
+     "kind": "flowPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 23
+     },
+     "provenance": "authored",
+     "navigation": 31
+    },
+    {
+     "reference": 89,
+     "source": 12,
+     "kind": "flowSource",
+     "target": {
+      "status": "resolved",
+      "node": 26
+     },
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 90,
+     "source": 12,
+     "kind": "flowTarget",
+     "target": {
+      "status": "resolved",
+      "node": 20
+     },
+     "provenance": "authored",
+     "navigation": 33
+    },
+    {
+     "reference": 70,
+     "source": 29,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 20
+     },
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 58,
+     "source": 17,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 59,
+     "source": 22,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 19
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 60,
+     "source": 22,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 18
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 61,
+     "source": 23,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 18
+     },
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 62,
+     "source": 23,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 21
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 63,
+     "source": 24,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 20
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 64,
+     "source": 24,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 21
+     },
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 94,
+     "source": 25,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 24
+     },
+     "provenance": "authored",
+     "navigation": 24
+    }
+   ],
+   "edges": [
+    {
+     "reference": 43,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 67,
+     "source": 19,
+     "target": 28,
+     "origin": 2,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 27
+    },
+    {
+     "reference": 79,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 84,
+     "source": 3,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 80,
+     "source": 2,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 85,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 44,
+     "source": 0,
+     "target": 27,
+     "origin": 27,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 96,
+     "source": 27,
+     "target": 28,
+     "origin": 28,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 45,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 46,
+     "source": 0,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 34
+    },
+    {
+     "reference": 71,
+     "source": 30,
+     "target": 18,
+     "origin": 7,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 35
+    },
+    {
+     "reference": 72,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 36
+    },
+    {
+     "reference": 77,
+     "source": 8,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 36
+    },
+    {
+     "reference": 73,
+     "source": 7,
+     "target": 10,
+     "origin": 10,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 37
+    },
+    {
+     "reference": 78,
+     "source": 10,
+     "target": 11,
+     "origin": 11,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 37
+    },
+    {
+     "reference": 47,
+     "source": 0,
+     "target": 12,
+     "origin": 12,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 30
+    },
+    {
+     "reference": 95,
+     "source": 26,
+     "target": 20,
+     "origin": 12,
+     "kind": "flow",
+     "provenance": "implied",
+     "navigation": 31
+    },
+    {
+     "reference": 86,
+     "source": 12,
+     "target": 13,
+     "origin": 13,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 91,
+     "source": 13,
+     "target": 14,
+     "origin": 14,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 87,
+     "source": 12,
+     "target": 15,
+     "origin": 15,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 33
+    },
+    {
+     "reference": 92,
+     "source": 15,
+     "target": 16,
+     "origin": 16,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 33
+    },
+    {
+     "reference": 48,
+     "source": 0,
+     "target": 29,
+     "origin": 29,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 69,
+     "source": 29,
+     "target": 30,
+     "origin": 30,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 49,
+     "source": 0,
+     "target": 17,
+     "origin": 17,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 51,
+     "source": 17,
+     "target": 22,
+     "origin": 22,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 68,
+     "source": 19,
+     "target": 18,
+     "origin": 22,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 9
+    },
+    {
+     "reference": 52,
+     "source": 17,
+     "target": 23,
+     "origin": 23,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 65,
+     "source": 18,
+     "target": 21,
+     "origin": 23,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 12
+    },
+    {
+     "reference": 53,
+     "source": 17,
+     "target": 24,
+     "origin": 24,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 66,
+     "source": 20,
+     "target": 21,
+     "origin": 24,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 15
+    },
+    {
+     "reference": 54,
+     "source": 17,
+     "target": 18,
+     "origin": 18,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 55,
+     "source": 17,
+     "target": 19,
+     "origin": 19,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 56,
+     "source": 17,
+     "target": 20,
+     "origin": 20,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 57,
+     "source": 17,
+     "target": 21,
+     "origin": 21,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 50,
+     "source": 0,
+     "target": 25,
+     "origin": 25,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 93,
+     "source": 25,
+     "target": 26,
+     "origin": 26,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 25
+    }
+   ],
+   "metadata": {
+    "participants": [
+     17,
+     27,
+     29,
+     25
+    ],
+    "messages": [
+     2,
+     12,
+     7
+    ]
+   },
+   "scene": {
+    "kind": "sequence",
+    "lifelines": [
+     {
+      "node": 17,
+      "head": "part",
+      "owner": null
+     },
+     {
+      "node": 27,
+      "head": "part",
+      "owner": null
+     },
+     {
+      "node": 29,
+      "head": "part",
+      "owner": null
+     },
+     {
+      "node": 25,
+      "head": "part",
+      "owner": null
+     }
+    ],
+    "events": [
+     {
+      "node": 19,
+      "lifeline": 0,
+      "follows": []
+     },
+     {
+      "node": 28,
+      "lifeline": 1,
+      "follows": [
+       0
+      ]
+     },
+     {
+      "node": 26,
+      "lifeline": 3,
+      "follows": []
+     },
+     {
+      "node": 20,
+      "lifeline": 0,
+      "follows": [
+       2
+      ]
+     },
+     {
+      "node": 30,
+      "lifeline": 2,
+      "follows": []
+     },
+     {
+      "node": 18,
+      "lifeline": 0,
+      "follows": [
+       0,
+       4
+      ]
+     },
+     {
+      "node": 21,
+      "lifeline": 0,
+      "follows": [
+       3,
+       5
+      ]
+     }
+    ],
+    "messages": [
+     {
+      "node": 2,
+      "label": "open",
+      "source": {
+       "status": "resolved",
+       "event": 0
+      },
+      "target": {
+       "status": "resolved",
+       "event": 1
+      },
+      "phase": null,
+      "provenance": "authored",
+      "navigation": 26
+     },
+     {
+      "node": 12,
+      "label": "pressure",
+      "source": {
+       "status": "resolved",
+       "event": 2
+      },
+      "target": {
+       "status": "resolved",
+       "event": 3
+      },
+      "phase": null,
+      "provenance": "authored",
+      "navigation": 30
+     },
+     {
+      "node": 7,
+      "label": "flowRate",
+      "source": {
+       "status": "resolved",
+       "event": 4
+      },
+      "target": {
+       "status": "resolved",
+       "event": 5
+      },
+      "phase": null,
+      "provenance": "authored",
+      "navigation": 34
+     }
+    ],
+    "successions": [
+     {
+      "source": 0,
+      "target": 5,
+      "navigation": 9
+     },
+     {
+      "source": 5,
+      "target": 6,
+      "navigation": 12
+     },
+     {
+      "source": 3,
+      "target": 6,
+      "navigation": 15
+     }
+    ],
+    "phases": [],
+    "rows": [
+     {
+      "events": [
+       0,
+       1
+      ],
+      "phase": null
+     },
+     {
+      "events": [
+       2,
+       3
+      ],
+      "phase": null
+     },
+     {
+      "events": [
+       4,
+       5
+      ],
+      "phase": null
+     },
+     {
+      "events": [
+       6
+      ],
+      "phase": null
+     }
+    ],
+    "contradictions": []
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "fillTankView",
+   "shortName": null,
+   "qualifiedName": "TankFilling::fillTankView",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
+    "range": [
+     38,
+     9,
+     38,
+     21
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "SequenceView",
+    "shortName": "sv",
+    "qualifiedName": "StandardViewDefinitions::SequenceView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      63,
+      18,
+      63,
+      30
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "FillTank",
+      "shortName": null,
+      "qualifiedName": "TankFilling::FillTank",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
+       "range": [
+        12,
+        19,
+        12,
+        27
+       ]
+      }
+     },
+     "path": "FillTank"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

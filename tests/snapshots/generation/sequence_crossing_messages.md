@@ -1393,7 +1393,7 @@ package SatellitePass {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:bb58ae3a7452b77892cd4f25ff478f4030e0ef1a6717c33f3dc3cfcaf67a9773",
   "documents": [
     {
@@ -5435,62 +5435,107 @@ package SatellitePass {
       "contradictions": [],
       "events": [
         {
+          "follows": [],
           "lifeline": 0,
           "node": 39
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 1,
           "node": 43
         },
         {
+          "follows": [],
           "lifeline": 3,
           "node": 49
         },
         {
+          "follows": [
+            2
+          ],
           "lifeline": 2,
           "node": 51
         },
         {
+          "follows": [
+            1
+          ],
           "lifeline": 1,
           "node": 44
         },
         {
+          "follows": [
+            4,
+            14
+          ],
           "lifeline": 2,
           "node": 52
         },
         {
+          "follows": [
+            3
+          ],
           "lifeline": 2,
           "node": 54
         },
         {
+          "follows": [
+            4,
+            6
+          ],
           "lifeline": 1,
           "node": 45
         },
         {
+          "follows": [
+            7
+          ],
           "lifeline": 1,
           "node": 42
         },
         {
+          "follows": [
+            8
+          ],
           "lifeline": 0,
           "node": 40
         },
         {
+          "follows": [
+            5
+          ],
           "lifeline": 2,
           "node": 53
         },
         {
+          "follows": [
+            8,
+            10
+          ],
           "lifeline": 1,
           "node": 47
         },
         {
+          "follows": [
+            11
+          ],
           "lifeline": 1,
           "node": 46
         },
         {
+          "follows": [
+            9,
+            12
+          ],
           "lifeline": 0,
           "node": 38
         },
         {
+          "follows": [
+            6
+          ],
           "lifeline": 2,
           "node": 57
         }
@@ -5632,83 +5677,55 @@ package SatellitePass {
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             2,
             3
           ],
-          "phase": null,
-          "unorderedWith": [
-            0
-          ]
+          "phase": null
         },
         {
           "events": [
             4,
             6
           ],
-          "phase": null,
-          "unorderedWith": [
-            0,
-            1
-          ]
+          "phase": null
         },
         {
           "events": [
             14
           ],
-          "phase": null,
-          "unorderedWith": [
-            0,
-            2
-          ]
+          "phase": null
         },
         {
           "events": [
             5,
             7
           ],
-          "phase": null,
-          "unorderedWith": [
-            3
-          ]
+          "phase": null
         },
         {
           "events": [
             8,
             9
           ],
-          "phase": null,
-          "unorderedWith": [
-            3,
-            4
-          ]
+          "phase": null
         },
         {
           "events": [
             10,
             11
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             12,
             13
           ],
-          "phase": null,
-          "unorderedWith": []
-        }
-      ],
-      "stretches": [
-        {
-          "first": 0,
-          "last": 5,
-          "unordered": false
+          "phase": null
         }
       ],
       "successions": [

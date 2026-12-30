@@ -525,7 +525,7 @@ package RequirementsTable {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:08c19fc97578523a60bd302c049e792d0d1bd8d0c6e04a9459f63a16bf6a8903",
   "documents": [
     {

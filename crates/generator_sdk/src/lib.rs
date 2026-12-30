@@ -149,9 +149,9 @@ pub mod model {
         RelationshipTarget, RequirementUsageTyping, RequirementVerification, SatisfyEndpoint,
         SatisfyPolarity, SatisfyRelationship, SequenceClosing, SequenceContradiction,
         SequenceEndpoint, SequenceEvent, SequenceHead, SequenceLifeline, SequenceMessage,
-        SequencePhase, SequenceRow, SequenceScene, SequenceStretch, SequenceSuccession,
-        SourceRange, SourceReference, StateMachineIdentity, StateMachineSummary,
-        StateTransitionEdge, StateTransitionNode, StateTransitionNodeKind, StateTransitionScene,
+        SequencePhase, SequenceRow, SequenceScene, SequenceSuccession, SourceRange,
+        SourceReference, StateMachineIdentity, StateMachineSummary, StateTransitionEdge,
+        StateTransitionNode, StateTransitionNodeKind, StateTransitionScene,
         StateTransitionViewProjection, StateTransitionViewSummary, TransitionTrigger,
         TypingProvenance, UnsupportedReason, VerificationOutcome, VerificationRequirement,
     };

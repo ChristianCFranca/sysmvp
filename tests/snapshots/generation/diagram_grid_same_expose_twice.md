@@ -278,7 +278,7 @@ package Kettle {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:cc87672f23bdb598e466c04746c2d6538b61bac2a10d612f5df7960171eaaf02",
   "documents": [
     {

@@ -1,6 +1,6 @@
 {
  "product": {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "fixture",
   "documents": [
    {
@@ -4065,63 +4065,108 @@
     "events": [
      {
       "node": 39,
-      "lifeline": 0
+      "lifeline": 0,
+      "follows": []
      },
      {
       "node": 43,
-      "lifeline": 1
+      "lifeline": 1,
+      "follows": [
+       0
+      ]
      },
      {
       "node": 49,
-      "lifeline": 3
+      "lifeline": 3,
+      "follows": []
      },
      {
       "node": 51,
-      "lifeline": 2
+      "lifeline": 2,
+      "follows": [
+       2
+      ]
      },
      {
       "node": 44,
-      "lifeline": 1
+      "lifeline": 1,
+      "follows": [
+       1
+      ]
      },
      {
       "node": 52,
-      "lifeline": 2
+      "lifeline": 2,
+      "follows": [
+       4,
+       14
+      ]
      },
      {
       "node": 54,
-      "lifeline": 2
+      "lifeline": 2,
+      "follows": [
+       3
+      ]
      },
      {
       "node": 45,
-      "lifeline": 1
+      "lifeline": 1,
+      "follows": [
+       4,
+       6
+      ]
      },
      {
       "node": 42,
-      "lifeline": 1
+      "lifeline": 1,
+      "follows": [
+       7
+      ]
      },
      {
       "node": 40,
-      "lifeline": 0
+      "lifeline": 0,
+      "follows": [
+       8
+      ]
      },
      {
       "node": 53,
-      "lifeline": 2
+      "lifeline": 2,
+      "follows": [
+       5
+      ]
      },
      {
       "node": 47,
-      "lifeline": 1
+      "lifeline": 1,
+      "follows": [
+       8,
+       10
+      ]
      },
      {
       "node": 46,
-      "lifeline": 1
+      "lifeline": 1,
+      "follows": [
+       11
+      ]
      },
      {
       "node": 38,
-      "lifeline": 0
+      "lifeline": 0,
+      "follows": [
+       9,
+       12
+      ]
      },
      {
       "node": 57,
-      "lifeline": 2
+      "lifeline": 2,
+      "follows": [
+       6
+      ]
      }
     ],
     "messages": [
@@ -4295,83 +4340,55 @@
        0,
        1
       ],
-      "phase": null,
-      "unorderedWith": []
+      "phase": null
      },
      {
       "events": [
        2,
        3
       ],
-      "phase": null,
-      "unorderedWith": [
-       0
-      ]
+      "phase": null
      },
      {
       "events": [
        4,
        6
       ],
-      "phase": null,
-      "unorderedWith": [
-       0,
-       1
-      ]
+      "phase": null
      },
      {
       "events": [
        14
       ],
-      "phase": null,
-      "unorderedWith": [
-       0,
-       2
-      ]
+      "phase": null
      },
      {
       "events": [
        5,
        7
       ],
-      "phase": null,
-      "unorderedWith": [
-       3
-      ]
+      "phase": null
      },
      {
       "events": [
        8,
        9
       ],
-      "phase": null,
-      "unorderedWith": [
-       3,
-       4
-      ]
+      "phase": null
      },
      {
       "events": [
        10,
        11
       ],
-      "phase": null,
-      "unorderedWith": []
+      "phase": null
      },
      {
       "events": [
        12,
        13
       ],
-      "phase": null,
-      "unorderedWith": []
-     }
-    ],
-    "stretches": [
-     {
-      "first": 0,
-      "last": 5,
-      "unordered": false
+      "phase": null
      }
     ],
     "contradictions": []

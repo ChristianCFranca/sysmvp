@@ -14174,7 +14174,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:8f0e2472171cf2f81fe3207d45e03ba86c351471cb2bceaa0689c130cb05b398",
   "documents": [
     {
@@ -21966,74 +21966,126 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
       "contradictions": [],
       "events": [
         {
+          "follows": [],
           "lifeline": 0,
           "node": 67
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 1,
           "node": 57
         },
         {
+          "follows": [
+            1
+          ],
           "lifeline": 1,
           "node": 56
         },
         {
+          "follows": [
+            2
+          ],
           "lifeline": 2,
           "node": 76
         },
         {
+          "follows": [
+            3
+          ],
           "lifeline": 2,
           "node": 75
         },
         {
+          "follows": [
+            4
+          ],
           "lifeline": 3,
           "node": 89
         },
         {
+          "follows": [
+            5
+          ],
           "lifeline": 3,
           "node": 88
         },
         {
+          "follows": [
+            6
+          ],
           "lifeline": 2,
           "node": 79
         },
         {
+          "follows": [
+            7
+          ],
           "lifeline": 2,
           "node": 74
         },
         {
+          "follows": [
+            8
+          ],
           "lifeline": 4,
           "node": 97
         },
         {
+          "follows": [
+            9
+          ],
           "lifeline": 4,
           "node": 96
         },
         {
+          "follows": [
+            10
+          ],
           "lifeline": 2,
           "node": 77
         },
         {
+          "follows": [
+            11
+          ],
           "lifeline": 2,
           "node": 78
         },
         {
+          "follows": [
+            12
+          ],
           "lifeline": 5,
           "node": 105
         },
         {
+          "follows": [
+            13
+          ],
           "lifeline": 2,
           "node": 73
         },
         {
+          "follows": [
+            14
+          ],
           "lifeline": 1,
           "node": 58
         },
         {
+          "follows": [
+            15
+          ],
           "lifeline": 1,
           "node": 59
         },
         {
+          "follows": [
+            16
+          ],
           "lifeline": 0,
           "node": 68
         }
@@ -22215,75 +22267,65 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             2,
             3
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             4,
             5
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             6,
             7
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             8,
             9
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             10,
             11
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             12,
             13
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             14,
             15
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             16,
             17
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         }
       ],
-      "stretches": [],
       "successions": [
         {
           "navigation": 44,

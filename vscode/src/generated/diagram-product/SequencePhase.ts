@@ -4,4 +4,9 @@ export type SequencePhase = { node: number,
 /**
  * The phase that contains this one, which comes before it in the list.
  */
-owner: number | null, };
+owner: number | null,
+/**
+ * The phases with the same owner that it comes right after: all their events are before all of
+ * its own.
+ */
+follows: Array<number>, };

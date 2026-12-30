@@ -1,11 +1,11 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildSequence, DEFAULT_SEQUENCE_OPTIONS, drawSequence, focusSequence, layoutSequence, THEMES, TOKENS, type SequenceModel, type SequenceOptions, unorderedWithMessage } from "../src/index.ts";
+import { buildSequence, DEFAULT_SEQUENCE_OPTIONS, drawSequence, focusSequence, layoutSequence, orderOf, THEMES, TOKENS, type SequenceModel, type SequenceOptions, unorderedWithMessage } from "../src/index.ts";
 import { labelSpan } from "../src/sequence/layout.ts";
 import { fixture, GOLDEN_DIR, measurer } from "./support.ts";
 
-const SEQUENCE_FIXTURES = ["alarm-call", "readings-in-any-order", "crossing-messages", "use-case-ports", "twelve-lifelines", "phases", "contradiction", "events-without-message"];
+const SEQUENCE_FIXTURES = ["alarm-call", "readings-in-any-order", "crossing-messages", "use-case-ports", "twelve-lifelines", "phases", "contradiction", "events-without-message", "free-event-between"];
 /** Fixtures whose dark rendering is also pinned. */
 const DARK_GOLDENS = new Set(["use-case-ports", "contradiction"]);
 const ALL_NAMES: SequenceOptions = { ...DEFAULT_SEQUENCE_OPTIONS, names: "all" };
@@ -37,12 +37,16 @@ describe("Sequence View (9.2.20.2.7)", () => {
     for (const { ends: [source, target] } of slanted) expect(rows[rowOf[target]!]).toBeGreaterThan(rows[rowOf[source]!]);
   });
 
-  it("says which part of the order the model leaves open", () => {
-    const open = draw("readings-in-any-order");
-    expect([count(open, "vr-order-set"), count(open, "vr-order-open"), count(open, "vr-order-brace")]).toEqual([2, 2, 1]);
-    expect(open).toContain(">any</tspan>");
-    const set = draw("alarm-call");
-    expect([count(set, "vr-order-set"), count(set, "vr-order-open"), count(set, "vr-order-brace")]).toEqual([2, 0, 0]);
+  // What the lines say is in sequence-order.test.ts, which reads the order back from them.
+  it("makes a lifeline solid only where the model sets the order, with a line round what is free", () => {
+    const lines = (name: string) => {
+      const { straight, bypasses } = layout(sequence(name)).lines;
+      return [straight.length, bypasses.length];
+    };
+    expect(lines("alarm-call")).toEqual([2, 0]);
+    // The three readings are free, and the summary waits for all of them.
+    expect(lines("readings-in-any-order")).toEqual([2, 1]);
+    expect(count(draw("readings-in-any-order"), 'class="vr-order')).toBe(3);
   });
 
   it("names only the events whose name tells something, or all of them on request", () => {
@@ -68,7 +72,7 @@ describe("Sequence View (9.2.20.2.7)", () => {
   it("draws a contradiction whole, and marks the statement that closes it", () => {
     const model = sequence("contradiction");
     const svg = draw("contradiction");
-    expect(count(svg, "vr-message")).toBe(model.messages.length);
+    expect(count(svg, "vr-message-label")).toBe(model.messages.length);
     expect(count(svg, "vr-succession vr-contradicted")).toBe(1);
     expect(svg).toMatch(/class="vr-edge vr-succession vr-contradicted" data-declared="\d+"/);
     expect(model.frame.warnings.map((line) => line.map(({ text }) => text).join(""))).toEqual(["The order contradicts itself: tractionReleased → closeOrdered → closedNoted → tractionReleased."]);
@@ -139,8 +143,14 @@ describe("Sequence View (9.2.20.2.7)", () => {
     ]);
     // One row for each closed phase, and what the model orders stays so.
     expect(focused.rows).toHaveLength(11 + 5);
-    expect(focused.stretches).toHaveLength(1);
-    expect(focused.rows[focused.stretches[0].first].unorderedWith).toEqual([]);
+    expect(focused.phases.map(({ name, follows }) => [name, follows.map((phase) => focused.phases[phase].name)])).toEqual([
+      ["ignition", ["automaticSequence"]],
+      ["finalPoll", []],
+      ["automaticSequence", ["finalPoll"]],
+      ["firstStageFlight", ["ignition"]],
+      ["stageSeparation", ["firstStageFlight"]],
+      ["orbitInjection", ["stageSeparation"]],
+    ]);
 
     const none = focusSequence(model, { closed: model.phases.map(({ key }) => key), isolated: null });
     expect([none.lifelines.length, none.messages.length, none.rows.length]).toEqual([16, 0, 6]);
@@ -155,11 +165,12 @@ describe("Sequence View (9.2.20.2.7)", () => {
     // The part stays with its port, since the port is on its box.
     expect(port.lifelines.map(({ name, owner }) => [name, owner])).toEqual([["station", null], ["network", 0], ["operator", null]]);
     // Other messages stood between these, and each still comes after the one above it.
-    expect(port.rows.map(({ unorderedWith }) => unorderedWith)).toEqual([[], [], []]);
+    const order = orderOf(port);
+    port.messages.slice(1).forEach(({ ends }, index) => expect(order.precedes(port.messages[index].ends[1], ends[0])).toBe(true));
 
     const readings = sequence("readings-in-any-order");
     const sensor = readings.lifelines[readings.events[readings.messages[2].ends[0]].lifeline];
-    expect(focusSequence(readings, { closed: [], isolated: sensor.key }).stretches).toEqual([]);
+    expect(focusSequence(readings, { closed: [], isolated: sensor.key }).events.map(({ follows }) => follows)).toEqual([[], [0]]);
   });
 
   it("changes nothing for a phase or a lifeline the view does not have", () => {
@@ -173,7 +184,7 @@ describe("Sequence View (9.2.20.2.7)", () => {
     expect(about("alarm")).toContain("resumeCommand");
     expect(about("resumeCommand")).toContain("alarm");
     const set = sequence("alarm-call");
-    set.messages.forEach((_, index) => expect(unorderedWithMessage(set, index)).toEqual({ rows: [], messages: [], names: [] }));
+    set.messages.forEach((_, index) => expect(unorderedWithMessage(set, index)).toEqual({ events: [], messages: [], names: [] }));
   });
 
   it("repeats the names of the lifelines at each phase of a page", () => {

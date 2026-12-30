@@ -12,9 +12,9 @@ use spec42_generator_protocol::{
     DiagramViewKind, DiagramViewMetadata, DiagramViewProjection, DiagramViewSummary,
     ElementIdentity, ProjectionCompleteness, ProjectionFeature, SequenceClosing,
     SequenceContradiction, SequenceEndpoint, SequenceEvent, SequenceHead, SequenceLifeline,
-    SequenceMessage, SequencePhase, SequenceRow, SequenceScene, SequenceStretch,
-    SequenceSuccession, SourceReference, StateMachineIdentity, StateMachineSummary,
-    StateTransitionEdge, StateTransitionNode, StateTransitionNodeKind, StateTransitionScene,
+    SequenceMessage, SequencePhase, SequenceRow, SequenceScene, SequenceSuccession,
+    SourceReference, StateMachineIdentity, StateMachineSummary, StateTransitionEdge,
+    StateTransitionNode, StateTransitionNodeKind, StateTransitionScene,
     StateTransitionViewProjection, StateTransitionViewSummary, TransitionTrigger,
 };
 use spec42_generator_protocol::{Metaclass, RelationshipKind as ApiRelationshipKind};
@@ -2942,6 +2942,7 @@ impl GeneratorModelView {
                     Ok(SequenceEvent {
                         occurrence: occurrence(&event.occurrence)?,
                         lifeline: event.lifeline,
+                        follows: event.follows.to_vec(),
                     })
                 })
                 .collect::<Result<Vec<_>, ModelQueryError>>()?,
@@ -2980,6 +2981,7 @@ impl GeneratorModelView {
                     Ok(SequencePhase {
                         occurrence: self.diagram_occurrence(&phase.occurrence)?,
                         owner: phase.owner,
+                        follows: phase.follows.to_vec(),
                     })
                 })
                 .collect::<Result<Vec<_>, ModelQueryError>>()?,
@@ -2989,16 +2991,6 @@ impl GeneratorModelView {
                 .map(|row| SequenceRow {
                     events: row.events.to_vec(),
                     phase: row.phase,
-                    unordered_with: row.unordered_with.to_vec(),
-                })
-                .collect(),
-            stretches: sequence
-                .stretches
-                .iter()
-                .map(|stretch| SequenceStretch {
-                    first: stretch.first,
-                    last: stretch.last,
-                    unordered: stretch.unordered,
                 })
                 .collect(),
             contradictions: sequence

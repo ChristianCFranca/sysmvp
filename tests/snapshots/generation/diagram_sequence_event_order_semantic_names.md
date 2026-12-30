@@ -670,7 +670,7 @@ package Seq {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:92045f5ec04d78bcbe7c9b0cd9592ad24ac95b055bb5512144e271144cbdfbaa",
   "documents": [
     {
@@ -2420,26 +2420,42 @@ package Seq {
       "contradictions": [],
       "events": [
         {
+          "follows": [
+            4
+          ],
           "lifeline": 1,
           "node": 22
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 0,
           "node": 17
         },
         {
+          "follows": [],
           "lifeline": 0,
           "node": 18
         },
         {
+          "follows": [
+            2
+          ],
           "lifeline": 1,
           "node": 20
         },
         {
+          "follows": [
+            3
+          ],
           "lifeline": 1,
           "node": 21
         },
         {
+          "follows": [
+            4
+          ],
           "lifeline": 2,
           "node": 24
         }
@@ -2516,27 +2532,23 @@ package Seq {
             2,
             3
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             4,
             5
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         }
       ],
-      "stretches": [],
       "successions": [
         {
           "navigation": 4,

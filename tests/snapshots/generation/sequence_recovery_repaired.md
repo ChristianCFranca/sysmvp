@@ -373,7 +373,7 @@ package Repro {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:bfde5cdf45227613c8c84ac9233dc4c69515459dfdf041591bd7a0ddb7e584af",
   "documents": [
     {
@@ -1198,18 +1198,26 @@ package Repro {
       "contradictions": [],
       "events": [
         {
+          "follows": [],
           "lifeline": 0,
           "node": null
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 1,
           "node": null
         },
         {
+          "follows": [],
           "lifeline": 0,
           "node": null
         },
         {
+          "follows": [
+            2
+          ],
           "lifeline": 1,
           "node": null
         }
@@ -1266,25 +1274,14 @@ package Repro {
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             2,
             3
           ],
-          "phase": null,
-          "unorderedWith": [
-            0
-          ]
-        }
-      ],
-      "stretches": [
-        {
-          "first": 0,
-          "last": 1,
-          "unordered": true
+          "phase": null
         }
       ],
       "successions": []

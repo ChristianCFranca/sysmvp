@@ -2844,7 +2844,7 @@ package CarCharging {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:d83c8b7c87bbcd39316c3837c4b2c6e2bef8505f044906fbe8087d0203a22d77",
   "documents": [
     {
@@ -7957,70 +7957,119 @@ package CarCharging {
       "contradictions": [],
       "events": [
         {
+          "follows": [],
           "lifeline": 4,
           "node": 4
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 1,
           "node": 64
         },
         {
+          "follows": [],
           "lifeline": 3,
           "node": 7
         },
         {
+          "follows": [
+            1,
+            2
+          ],
           "lifeline": 0,
           "node": 57
         },
         {
+          "follows": [
+            3
+          ],
           "lifeline": 2,
           "node": 69
         },
         {
+          "follows": [
+            4
+          ],
           "lifeline": 5,
           "node": 11
         },
         {
+          "follows": [
+            5
+          ],
           "lifeline": 5,
           "node": 10
         },
         {
+          "follows": [
+            6
+          ],
           "lifeline": 2,
           "node": 70
         },
         {
+          "follows": [
+            7
+          ],
           "lifeline": 1,
           "node": 66
         },
         {
+          "follows": [
+            8
+          ],
           "lifeline": 4,
           "node": 3
         },
         {
+          "follows": [
+            8
+          ],
           "lifeline": 2,
           "node": 68
         },
         {
+          "follows": [
+            10
+          ],
           "lifeline": 5,
           "node": 9
         },
         {
+          "follows": [
+            9
+          ],
           "lifeline": 4,
           "node": 2
         },
         {
+          "follows": [
+            12
+          ],
           "lifeline": 1,
           "node": 65
         },
         {
+          "follows": [
+            13,
+            16
+          ],
           "lifeline": 0,
           "node": 56
         },
         {
+          "follows": [
+            14
+          ],
           "lifeline": 3,
           "node": 6
         },
         {
+          "follows": [
+            3
+          ],
           "lifeline": 0,
           "node": 55
         }
@@ -8187,88 +8236,62 @@ package CarCharging {
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             2,
             3
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             4,
             5
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             6,
             7
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             8,
             9
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             10,
             11
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             12,
             13
           ],
-          "phase": null,
-          "unorderedWith": [
-            5
-          ]
+          "phase": null
         },
         {
           "events": [
             16
           ],
-          "phase": null,
-          "unorderedWith": [
-            2,
-            3,
-            4,
-            5,
-            6
-          ]
+          "phase": null
         },
         {
           "events": [
             14,
             15
           ],
-          "phase": null,
-          "unorderedWith": [
-            5
-          ]
-        }
-      ],
-      "stretches": [
-        {
-          "first": 2,
-          "last": 8,
-          "unordered": false
+          "phase": null
         }
       ],
       "successions": [

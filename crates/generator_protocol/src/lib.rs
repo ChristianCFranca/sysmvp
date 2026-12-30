@@ -1696,8 +1696,6 @@ pub struct SequenceScene {
     pub phases: Vec<SequencePhase>,
     /// The events from top to bottom.
     pub rows: Vec<SequenceRow>,
-    /// Consecutive rows whose order the model leaves open.
-    pub stretches: Vec<SequenceStretch>,
     /// Statements that cannot all hold.
     pub contradictions: Vec<SequenceContradiction>,
 }
@@ -1727,6 +1725,9 @@ pub struct SequenceEvent {
     /// event.
     pub occurrence: Option<DiagramOccurrenceIdentity>,
     pub lifeline: u32,
+    /// The events it comes right after. Two events have an order exactly when these, with those of
+    /// the phases around them, lead from one to the other.
+    pub follows: Vec<u32>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
@@ -1762,24 +1763,18 @@ pub struct SequencePhase {
     pub occurrence: DiagramOccurrenceIdentity,
     /// The phase that contains this one, which comes before it in the list.
     pub owner: Option<u32>,
+    /// The phases with the same owner that it comes right after: all their events are before all of
+    /// its own.
+    pub follows: Vec<u32>,
 }
 
-/// One height of the drawing. Rows that the model does not order stand in declaration order.
+/// One height of the drawing. Its position asserts nothing: rows that the model does not order
+/// stand in declaration order.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
 pub struct SequenceRow {
     /// Both ends of a message, one event, or the ends of messages that cross in transit.
     pub events: Vec<u32>,
     pub phase: Option<u32>,
-    /// The rows above it that the model does not put before it.
-    pub unordered_with: Vec<u32>,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Schema)]
-pub struct SequenceStretch {
-    pub first: u32,
-    pub last: u32,
-    /// Whether no two of the rows are ordered, and not only some.
-    pub unordered: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
@@ -2050,7 +2045,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0x3042cc8669a9f80e,
+            SCHEMA_FINGERPRINT, 0xe9a61d30240a4865,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -2058,7 +2053,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0xa9e180a026100f56,
+            COMPATIBILITY_TOKEN, 0x047708ea29f400eb,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }

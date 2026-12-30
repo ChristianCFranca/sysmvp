@@ -247,7 +247,7 @@ package Filters {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:63adb1df333de88734eb52d9ca91120c9e66f2d1bfa8ca89c2e4480a6031b4c5",
   "documents": [
     {

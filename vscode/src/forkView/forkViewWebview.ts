@@ -277,13 +277,17 @@ function paint(): void {
 /** The same view after the reader chose what to see of it. */
 async function redraw(place: SequencePlace): Promise<void> {
   if (!lastRender) return;
-  const top = () => (typeof place === "object" ? stage.querySelector(place.keep)?.getBoundingClientRect().top : undefined);
-  const before = top();
+  const where = () => {
+    const box = typeof place === "object" ? stage.querySelector(place.keep)?.getBoundingClientRect() : undefined;
+    return box && { x: box.left + box.width / 2, y: typeof place === "object" && place.by === "top" ? box.top : box.top + box.height / 2 };
+  };
+  const before = where();
   await draw(lastRender);
   if (place === "start") return fit(true);
-  const after = top();
-  if (fitted || before === undefined || after === undefined) return;
-  view.y += before - after;
+  const after = where();
+  if (fitted || !before || !after) return;
+  if (typeof place === "object" && place.by === "centre") view.x += before.x - after.x;
+  view.y += before.y - after.y;
   applyTransform();
 }
 
@@ -454,7 +458,7 @@ const HOVERABLE = ".vr-node, .vr-port, .vr-edge, .vr-flow-node";
 let hovered: Element | undefined;
 
 function clearHover(): void {
-  hovered?.classList.remove("fv-hot");
+  stage.querySelectorAll(".fv-hot").forEach((element) => element.classList.remove("fv-hot"));
   stage.querySelectorAll(".fv-outline").forEach((outline) => outline.remove());
   hovered = undefined;
 }
@@ -493,6 +497,10 @@ function setHover(target: Element | undefined): void {
   if (!target) return;
   hovered = target;
   target.classList.add("fv-hot");
+  // A message of a Sequence View is drawn in two groups: its line and, over the lifelines, its label.
+  if (target.classList.contains("vr-message")) {
+    stage.querySelectorAll(`.vr-message[data-node="${target.getAttribute("data-node")}"]`).forEach((part) => part.classList.add("fv-hot"));
+  }
   const svg = stage.querySelector("svg");
   if (!svg) return;
   if (target.classList.contains("vr-edge")) {

@@ -488,7 +488,7 @@ package SequenceCycle {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:4d381cc9f655f5607efec4d80c0bb1bd1f8497ae36b63337f940de68d621bd17",
   "documents": [
     {
@@ -1785,18 +1785,28 @@ package SequenceCycle {
       ],
       "events": [
         {
+          "follows": [],
           "lifeline": 0,
           "node": 14
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 1,
           "node": 18
         },
         {
+          "follows": [
+            1
+          ],
           "lifeline": 1,
           "node": 17
         },
         {
+          "follows": [
+            2
+          ],
           "lifeline": 0,
           "node": 15
         }
@@ -1853,19 +1863,16 @@ package SequenceCycle {
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             2,
             3
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         }
       ],
-      "stretches": [],
       "successions": [
         {
           "navigation": 14,

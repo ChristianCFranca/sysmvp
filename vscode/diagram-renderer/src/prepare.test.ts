@@ -994,18 +994,17 @@ describe("shared prepareViewData", () => {
             { node: 4, head: "part", owner: null },
           ],
           events: [
-            { node: 2, lifeline: 0 },
-            { node: 5, lifeline: 1 },
-            { node: 6, lifeline: 1 },
-            { node: 3, lifeline: 0 },
+            { node: 2, lifeline: 0, follows: [] },
+            { node: 5, lifeline: 1, follows: [0] },
+            { node: 6, lifeline: 1, follows: [1] },
+            { node: 3, lifeline: 0, follows: [2] },
           ],
           successions: [{ source: 1, target: 2, navigation: null }],
           phases: [],
           rows: [
-            { events: [0, 1], phase: null, ordered: false },
-            { events: [2, 3], phase: null, ordered: true },
+            { events: [0, 1], phase: null },
+            { events: [2, 3], phase: null },
           ],
-          stretches: [],
           contradictions: [],
           messages: [
             {

@@ -177,9 +177,13 @@ fn a_sequence_view_projects_lifelines_messages_and_their_order() {
             4,
             "every message has a height of its own: {scene}"
         );
-        assert!(
-            rows.iter()
-                .all(|row| row["unorderedWith"] == serde_json::json!([])),
+        let events = scene["events"].as_array().expect("sequence events");
+        let follow_nothing = events
+            .iter()
+            .filter(|event| event["follows"] == serde_json::json!([]))
+            .count();
+        assert_eq!(
+            follow_nothing, 1,
             "the model orders each message after the one before it: {scene}"
         );
 

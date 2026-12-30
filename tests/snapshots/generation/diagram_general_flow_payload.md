@@ -587,7 +587,7 @@ package Watering {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:e743391df1e34f960665745cf7aa55532600f4ff222144f4502581498680021e",
   "documents": [
     {

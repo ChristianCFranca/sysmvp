@@ -549,7 +549,7 @@ package NamedUsage {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:3a267f2ca9e22e8bb1f5afa0c9c29058c1e88cc5fba4aaee45c273051f6765bd",
   "documents": [
     {

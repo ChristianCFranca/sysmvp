@@ -900,7 +900,7 @@ package Model {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:26f933c45227e77132dbc396d241d819eed3e5ab10f8dc96ab84701de869ef72",
   "documents": [
     {
