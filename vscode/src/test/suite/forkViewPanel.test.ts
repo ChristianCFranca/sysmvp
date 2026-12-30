@@ -90,7 +90,7 @@ function openPanel(answer: () => DiagramPresentationResult) {
       act();
     });
   const send = (message: ForkViewWebviewMessage) => received.fire(message);
-  return { host, messages, requests, names, send, open: () => shown(() => received.fire({ type: "ready" })), analysed: () => shown(() => analysis.fire()) };
+  return { host, messages, requests, names, send, html: () => surface.webview.html, open: () => shown(() => received.fire({ type: "ready" })), analysed: () => shown(() => analysis.fire()) };
 }
 
 describe("ForkViewHost", () => {
@@ -212,6 +212,34 @@ describe("ForkViewHost", () => {
     } finally {
       outline.dispose();
       panel.host.dispose();
+    }
+  });
+
+  it("keeps the reader's choice to hide the background grid and tells every panel", async () => {
+    const setting = () => vscode.workspace.getConfiguration("sysmvp");
+    const [first, second] = [openPanel(() => ready("one", view("only"))), openPanel(() => ready("one", view("only")))];
+    const told = async (shown: boolean) => {
+      const last = () => [first, second].map((panel) => panel.messages.filter((message) => message.type === "backgroundGrid").at(-1));
+      const expected = [{ type: "backgroundGrid", shown }, { type: "backgroundGrid", shown }];
+      for (let wait = 0; wait < 100 && JSON.stringify(last()) !== JSON.stringify(expected); wait += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      assert.deepStrictEqual(last(), expected);
+    };
+    try {
+      assert.match(first.html(), /data-background-grid="on"/);
+      first.send({ type: "setBackgroundGrid", shown: false });
+      await told(false);
+      assert.strictEqual(setting().get("views.backgroundGrid"), false);
+      const reopened = openPanel(() => ready("one", view("only")));
+      assert.match(reopened.html(), /data-background-grid="off"/);
+      reopened.host.dispose();
+      first.send({ type: "setBackgroundGrid", shown: true });
+      await told(true);
+    } finally {
+      await setting().update("views.backgroundGrid", undefined, vscode.ConfigurationTarget.Global);
+      first.host.dispose();
+      second.host.dispose();
     }
   });
 

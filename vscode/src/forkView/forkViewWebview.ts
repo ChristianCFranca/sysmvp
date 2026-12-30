@@ -41,12 +41,13 @@ const fontUrl = (key: FontKey, extension: "woff" | "woff2") => `${fontBase}/${FO
 const status = document.getElementById("fv-status") as HTMLDivElement;
 const canvas = document.getElementById("fv-canvas") as HTMLElement;
 const stage = document.getElementById("fv-stage") as HTMLDivElement;
+const backgroundGridButton = document.getElementById("fv-background-grid") as HTMLButtonElement;
 const themeButton = document.getElementById("fv-theme") as HTMLButtonElement;
 const orientationButton = document.getElementById("fv-orientation") as HTMLButtonElement;
 const gridRoot = document.getElementById("fv-grid") as HTMLElement;
 const csvButton = document.getElementById("fv-csv") as HTMLButtonElement;
 /** Buttons that act on a drawing's canvas, hidden while a Grid View shows its table. */
-const canvasButtons = ["fv-fit", "fv-actual"].map((id) => document.getElementById(id)).filter((button): button is HTMLElement => !!button);
+const canvasButtons = ["fv-fit", "fv-actual", "fv-background-grid"].map((id) => document.getElementById(id)).filter((button): button is HTMLElement => !!button);
 /** Buttons that act on the view on screen, disabled while there is none. */
 const viewButtons = ["fv-fit", "fv-actual", "fv-export", "fv-png"].map((id) => document.getElementById(id) as HTMLButtonElement);
 const gridTable = new GridTable(gridRoot, (node) => vscode.postMessage({ type: "navigate", node }));
@@ -127,6 +128,20 @@ const MOON = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"
 
 const HORIZONTAL = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M1.5 8h13M4.5 5 1.5 8l3 3M11.5 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const VERTICAL = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5v13M5 4.5l3-3 3 3M5 11.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const DOTS = '<path d="M3 3h.01M8 3h.01M13 3h.01M3 8h.01M8 8h.01M13 8h.01M3 13h.01M8 13h.01M13 13h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+const GRID_ON = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">${DOTS}</svg>`;
+const GRID_OFF = `<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><g opacity="0.55">${DOTS}</g><path d="M2 14 14 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+
+const backgroundGridShown = () => document.body.dataset.backgroundGrid !== "off";
+
+/** Shows or hides the dots behind a drawing. Only the panel has them: an export never does. */
+function showBackgroundGrid(shown: boolean): void {
+  document.body.dataset.backgroundGrid = shown ? "on" : "off";
+  backgroundGridButton.innerHTML = shown ? GRID_ON : GRID_OFF;
+  backgroundGridButton.title = shown ? "Hide the background grid" : "Show the background grid";
+  backgroundGridButton.setAttribute("aria-label", backgroundGridButton.title);
+}
 
 /** The direction button shows the direction the view reads in now. */
 function showOrientation(): void {
@@ -597,6 +612,10 @@ themeButton.addEventListener("click", () => {
   paint();
   vscode.postMessage({ type: "setTheme", theme: themePreference });
 });
+backgroundGridButton.addEventListener("click", () => {
+  showBackgroundGrid(!backgroundGridShown());
+  vscode.postMessage({ type: "setBackgroundGrid", shown: backgroundGridShown() });
+});
 document.getElementById("fv-export")?.addEventListener("click", () => void exportSvg());
 // The panel asks whether the background stays, then answers with `exportPng`.
 document.getElementById("fv-png")?.addEventListener("click", () => vscode.postMessage({ type: "choosePng" }));
@@ -624,6 +643,7 @@ window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) =>
   else if (message.type === "catalog") picker.setCatalog(message.catalog);
   else if (message.type === "follow") picker.setFollow(message.follow);
   else if (message.type === "exportPng") void exportPng(message.transparent);
+  else if (message.type === "backgroundGrid") showBackgroundGrid(message.shown);
   else if (message.type === "theme") {
     if (message.theme === themePreference) return;
     themePreference = message.theme;
@@ -635,6 +655,7 @@ installFontFaces();
 showControls("scene");
 enableViewButtons(false);
 applyChromeTheme();
+showBackgroundGrid(backgroundGridShown());
 showOrientation();
 showStatus("Loading view…", true);
 vscode.postMessage({ type: "ready" });
