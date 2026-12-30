@@ -156,9 +156,22 @@ impl OrderLines {
             })
             .filter(|ends| !told.contains(ends))
             .partition::<Vec<_>, _>(|[earlier, later]| lane_of(*earlier) == lane_of(*later));
+        let arrows = diagram
+            .messages
+            .iter()
+            .map(|message| message.ends)
+            .chain(
+                diagram
+                    .successions
+                    .iter()
+                    .copied()
+                    .filter(|[source, target]| lane_of(*source) != lane_of(*target)),
+            )
+            .chain(across.iter().copied())
+            .collect::<Vec<_>>();
         Self {
             straight,
-            bypasses: bypasses(diagram, row_of, &drawn, &beside),
+            bypasses: bypasses(diagram, row_of, &drawn, &arrows, &beside),
             across,
             phases: phase_arrows(diagram, &by_phases),
         }
@@ -189,11 +202,13 @@ impl OrderLines {
     }
 }
 
-/// Events that wait for the same ones share a line. Lines that would overlap run side by side.
+/// Events that wait for the same ones share a line. Lines that would overlap run side by side, on
+/// the side where fewer arrows leave or arrive.
 fn bypasses(
     diagram: &Diagram,
     row_of: &[Option<usize>],
     drawn: &[usize],
+    arrows: &[[usize; 2]],
     pairs: &[[usize; 2]],
 ) -> Vec<Bypass> {
     struct Placed {
@@ -240,8 +255,7 @@ fn bypasses(
         let choices = [-1.0, 1.0].map(|side| {
             let mut ends = 0;
             let mut has_heads = false;
-            for message in &diagram.messages {
-                let [source, target] = message.ends;
+            for [source, target] in arrows.iter().copied() {
                 let touches = |event: usize, other: usize| {
                     is_inside(event) && (lane_of(other) < lifeline) == (side < 0.0)
                 };

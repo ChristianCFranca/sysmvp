@@ -1,6 +1,6 @@
 // The order of a sequence: what the product says of it (`follows`), ready to ask about any two
 // events, and how it is drawn on the lifelines.
-import type { SequenceEventMark, SequenceMessageLine, SequenceModel, SequencePhaseBand } from "./model.ts";
+import type { SequenceEventMark, SequenceModel, SequencePhaseBand } from "./model.ts";
 
 type Ordered = {
   events: readonly Pick<SequenceEventMark, "follows">[];
@@ -64,7 +64,17 @@ export function orderOf({ events, phases, rows }: Ordered): EventOrder {
 export function rightAfter(count: number, precedes: (earlier: number, later: number) => boolean): number[][] {
   const all = Array.from({ length: count }, (_, index) => index);
   const before = all.map((later) => all.filter((earlier) => precedes(earlier, later)));
-  return before.map((earliers) => earliers.filter((earlier) => !earliers.some((between) => precedes(earlier, between))));
+  // One bit for each thing: a large view has thousands of events.
+  const bits = before.map((earliers) => {
+    const set = new Uint32Array(Math.ceil(count / 32));
+    for (const earlier of earliers) set[earlier >>> 5] |= 1 << (earlier & 31);
+    return set;
+  });
+  return before.map((earliers) => {
+    const further = new Uint32Array(Math.ceil(count / 32));
+    for (const between of earliers) bits[between].forEach((word, at) => (further[at] |= word));
+    return earliers.filter((earlier) => (further[earlier >>> 5] & (1 << (earlier & 31))) === 0);
+  });
 }
 
 /** The line beside a lifeline that takes an order round the events it does not include. */
@@ -124,16 +134,19 @@ export function orderLines(model: SequenceModel, rowOf: readonly (number | undef
   straight.forEach((ends) => told.add(pair(ends)));
 
   const left = drawn.flatMap((later) => events[later].follows.map((earlier) => [earlier, later] as [number, number])).filter((ends) => !told.has(pair(ends)));
+  const across = left.filter(([earlier, later]) => laneOf(earlier) !== laneOf(later));
+  const arrows = [...messages.map(({ ends }) => ends), ...successions.map(({ ends }) => ends).filter(([source, target]) => laneOf(source) !== laneOf(target)), ...across];
   return {
     straight,
-    bypasses: bypasses(messages, laneOf, row, drawn, left.filter(([earlier, later]) => laneOf(earlier) === laneOf(later))),
-    across: left.filter(([earlier, later]) => laneOf(earlier) !== laneOf(later)),
+    bypasses: bypasses(arrows, laneOf, row, drawn, left.filter(([earlier, later]) => laneOf(earlier) === laneOf(later))),
+    across,
     phases: phaseArrows(model, byPhases),
   };
 }
 
-/** Events that wait for the same ones share a line. Lines that would overlap run side by side. */
-function bypasses(messages: readonly SequenceMessageLine[], laneOf: (event: number) => number, row: (event: number) => number, drawn: readonly number[], pairs: readonly [number, number][]): Bypass[] {
+/** Events that wait for the same ones share a line. Lines that would overlap run side by side, on
+ * the side where fewer arrows leave or arrive. */
+function bypasses(arrows: readonly (readonly number[])[], laneOf: (event: number) => number, row: (event: number) => number, drawn: readonly number[], pairs: readonly [number, number][]): Bypass[] {
   const groups = new Map<string, { sources: number[]; targets: number[] }>();
   for (const target of new Set(pairs.map(([, later]) => later))) {
     const sources = pairs.filter(([, later]) => later === target).map(([earlier]) => earlier).sort((one, other) => row(one) - row(other));
@@ -148,7 +161,7 @@ function bypasses(messages: readonly SequenceMessageLine[], laneOf: (event: numb
   const placed: (Bypass & { from: number; to: number; track: number; heads: boolean })[] = [];
   for (const { sources, targets, lifeline, from, to } of sorted) {
     const inside = new Set(drawn.filter((event) => laneOf(event) === lifeline && row(event) >= from && row(event) <= to));
-    const on = (side: number) => messages.flatMap(({ ends: [source, target] }) => {
+    const on = (side: number) => arrows.flatMap(([source, target]) => {
       const touches = (event: number, other: number) => inside.has(event) && (laneOf(other) < lifeline ? -1 : 1) === side;
       return touches(source, target) || touches(target, source) ? [touches(target, source)] : [];
     });

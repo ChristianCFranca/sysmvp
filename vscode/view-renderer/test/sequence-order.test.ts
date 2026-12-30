@@ -3,6 +3,7 @@
 // along the arrows. The model is asked only afterwards.
 import { describe, expect, it } from "vitest";
 import { buildSequence, DEFAULT_SEQUENCE_OPTIONS, drawSequence, focusSequence, orderAround, orderOf, type SequenceModel, type SequenceOptions, TOKENS } from "../src/index.ts";
+import { layoutSequence } from "../src/sequence/layout.ts";
 import { rightAfter } from "../src/sequence/order.ts";
 import { fixture, measurer } from "./support.ts";
 
@@ -46,7 +47,7 @@ function trace(d: string): Point[][] {
 }
 
 /** From each dot, the dots that solid lines and arrows lead to. The keys are those of the events. */
-function readOrder(svg: string): { dots: Map<string, Point>; leads: (earlier: string, later: string) => boolean } {
+function readOrder(svg: string): { dots: Map<string, Point>; leads: (earlier: string, later: string) => boolean; crossed: number } {
   const dots = new Map(groups(svg, "vr-event").map((group) => {
     const circle = group.match(/<circle [^>]*cx="([^"]+)" cy="([^"]+)"/);
     if (!circle) throw new Error(`An event without a dot: ${group}`);
@@ -100,13 +101,30 @@ function readOrder(svg: string): { dots: Map<string, Point>; leads: (earlier: st
     }
   }
 
-  // Arrows, except those in the red of a contradiction.
+  // Two solid lines that cross do not meet: one of them goes over the other.
+  const passes = groups(svg, "vr-pass").map((group) => trace(group.match(/ d="([^"]+)"/)![1])[0]);
+  const lines = solid.concat(groups(svg, "vr-phase-order").map((group) => group.match(/<path [^>]*>/)![0]))
+    .map((element) => trace(element.match(/ d="([^"]+)"/)![1]).flatMap((points) => points.slice(1).map((to, index) => [points[index], to] as const)));
+  let crossed = 0;
+  lines.forEach((one, index) => {
+    for (const other of lines.slice(index + 1)) for (const [a, b] of one) for (const [c, d] of other) {
+      const side = (from: Point, to: Point, point: Point) => (to.x - from.x) * (point.y - from.y) - (to.y - from.y) * (point.x - from.x);
+      const [start, end] = [side(c, d, a), side(c, d, b)];
+      if (start * end >= -1e-6 || side(a, b, c) * side(a, b, d) >= -1e-6) continue;
+      const at = { x: a.x + ((b.x - a.x) * start) / (start - end), y: a.y + ((b.y - a.y) * start) / (start - end) };
+      if ([...dots.values()].some((dot) => Math.hypot(dot.x - at.x, dot.y - at.y) < 3)) continue;
+      crossed += 1;
+      expect(passes.some((points) => points.some((point) => Math.hypot(point.x - at.x, point.y - at.y) < 2)), `two lines seem to meet at ${at.x}, ${at.y}`).toBe(true);
+    }
+  });
+
+  // Arrows, with those in the red of a contradiction.
   for (const group of [...groups(svg, "vr-message"), ...groups(svg, "vr-succession"), ...groups(svg, "vr-order-across")]) {
-    if (group.includes("vr-message-label") || /class="[^"]*vr-contradicted/.test(group)) continue;
+    if (group.includes("vr-message-label")) continue;
     const [points] = trace(group.match(/ d="([^"]+)"/)![1]);
     const [x, y] = numbers(group.match(/translate\(([^)]+)\)/)![1]);
-    const ends = [dotAt(points[0], 7), dotAt({ x, y }, 7)];
-    if (!group.includes("vr-message")) expect(passesOver(points, ends), "an arrow passes over an event").toEqual([]);
+    const ends = [dotAt(points[0], 8), dotAt({ x, y }, 8)];
+    expect(passesOver(points, ends), "an arrow passes over an event").toEqual([]);
     next.get(ends[0])!.add(ends[1]);
   }
 
@@ -144,19 +162,32 @@ function readOrder(svg: string): { dots: Map<string, Point>; leads: (earlier: st
     while (pending.length > 0) for (const key of next.get(pending.pop()!)!) if (!seen.has(key)) pending.push(key), seen.add(key);
     return seen.has(later);
   };
-  return { dots, leads };
+  return { dots, leads, crossed };
 }
 
 const draw = (model: SequenceModel, view: Partial<SequenceOptions> = {}) =>
   drawSequence(model, { measure: measurer, theme: "light", view: { ...DEFAULT_SEQUENCE_OPTIONS, ...view }, repeatNames: true });
 
+/** The order with what contradicts it, which the product leaves out and the drawing shows in red. */
+function withContradictions(model: SequenceModel): SequenceModel {
+  const events = model.events.map((event) => ({ ...event, follows: [...event.follows] }));
+  for (const { closing } of model.contradictions) {
+    if (closing?.kind === "succession" || closing?.kind === "message") {
+      const [source, target] = closing.kind === "succession" ? model.successions[closing.succession].ends : model.messages[closing.message].ends;
+      events[target].follows.push(source);
+    }
+  }
+  return { ...model, events };
+}
+
 /** Every pair of events of the drawing against the whole model. Returns how many of each it saw. */
-function compare(whole: SequenceModel, view: Partial<SequenceOptions> = {}): { ordered: number; free: number } {
-  const { svg } = draw(whole, view);
-  const { dots, leads } = readOrder(svg);
-  const order = orderOf(whole);
+function compare(whole: SequenceModel, view: Partial<SequenceOptions> = {}): { ordered: number; free: number; crossed: number } {
+  const { svg, model: part } = draw(whole, view);
+  const { dots, leads, crossed } = readOrder(svg);
+  const isWhole = part.events.length === whole.events.length;
+  const order = orderOf(isWhole ? withContradictions(whole) : whole);
   const indexOf = new Map(whole.events.map(({ key }, index) => [key, index]));
-  const seen = { ordered: 0, free: 0 };
+  const seen = { ordered: 0, free: 0, crossed };
   for (const earlier of dots.keys()) {
     for (const later of dots.keys()) {
       if (earlier === later) continue;
@@ -168,6 +199,20 @@ function compare(whole: SequenceModel, view: Partial<SequenceOptions> = {}): { o
     }
   }
   return seen;
+}
+
+/** No name of an event stands on a solid line beside a lifeline. */
+function expectClearNames(model: SequenceModel, view: Partial<SequenceOptions>): void {
+  const { lanes, rowOf, names, lines } = layoutSequence(model, measurer, TOKENS, { ...DEFAULT_SEQUENCE_OPTIONS, ...view }, true);
+  for (const { event, side, away, line } of names.values()) {
+    const start = lanes[model.events[event].lifeline] + side * (9 + away);
+    const [left, right] = [start, start + side * measurer.lineWidth(line)].sort((one, other) => one - other);
+    for (const { lifeline, side: beside, offset, sources, targets } of lines.bypasses) {
+      const x = lanes[lifeline] + beside * offset;
+      const passes = rowOf[sources[0]]! <= rowOf[event]! && rowOf[targets[targets.length - 1]]! >= rowOf[event]!;
+      if (passes && x > left && x < right) throw new Error(`the name of ${model.events[event].key} cuts a line`);
+    }
+  }
 }
 
 /** Numbers that look random and are the same on every run. */
@@ -197,7 +242,7 @@ function tangled(seed: number): SequenceModel {
   const event = (lifeline: number, phase: number | null) => {
     const index = model.events.length;
     phaseOf.push(phase);
-    model.events.push({ ...base.events[0], node: 200 + index, key: `e${index}`, name: `event${index}`, lifeline, hasMultiplicity: false, performed: false, follows: [] });
+    model.events.push({ ...base.events[0], node: 200 + index, key: `e${index}`, name: `event${index}${"x".repeat((index * 7 + seed) % 40)}`, lifeline, hasMultiplicity: false, performed: false, follows: [] });
     return index;
   };
   const leads: [number, number][] = [];
@@ -257,13 +302,14 @@ describe("The order that a Sequence View says", () => {
   });
 
   it("is that of the model in tangled ones, whole or in part", () => {
-    const seen = { ordered: 0, free: 0 };
+    const seen = { ordered: 0, free: 0, crossed: 0 };
     for (let seed = 1; seed <= 150; seed += 1) {
       const model = tangled(seed);
       const roll = dice(seed + 1000);
       try {
         for (const view of [{}, { closed: model.phases.filter(() => roll(2) === 0).map(({ key }) => key) }, { isolated: `l${roll(model.lifelines.length)}` }]) {
-          const { ordered, free } = compare(model, view);
+          const { ordered, free, crossed } = compare(model, view);
+          seen.crossed += crossed;
           seen.ordered += ordered;
           seen.free += free;
         }
@@ -274,6 +320,11 @@ describe("The order that a Sequence View says", () => {
     // Enough of both, so that neither "always" nor "never" passes.
     expect(seen.ordered).toBeGreaterThan(5000);
     expect(seen.free).toBeGreaterThan(5000);
+    expect(seen.crossed).toBeGreaterThan(100);
+  });
+
+  it("keeps the names off the solid lines", () => {
+    for (let seed = 1; seed <= 400; seed += 1) for (const names of ["telling", "all"] as const) expectClearNames(tangled(seed), { names });
   });
 
   it("shows two events in order with a free one between them", () => {
@@ -291,6 +342,8 @@ describe("The order that a Sequence View says", () => {
     const { svg } = draw(buildSequence(fixture("sequence/alarm-call")));
     expect(svg).toContain("The order is set when solid lines and arrows lead from one event to the other");
     expect(svg).toContain("When none do, either may come first");
+    expect(svg).not.toContain("Red:");
+    expect(draw(buildSequence(fixture("sequence/contradiction"))).svg).toContain("Red: the model orders these events in a circle");
   });
 
   it("marks every event against a chosen one, with a legend and all the names", () => {
@@ -321,6 +374,23 @@ describe("The order that a Sequence View says", () => {
       const { before, after, free } = orderAround(part, event);
       expect([before, after, free].map((events) => keys(part, events))).toEqual([whole.before, whole.after, whole.free].map((events) => keys(model, events)));
     });
+  });
+
+  it("is worked out in a moment for a thousand events with a phase closed", () => {
+    const small = buildSequence(fixture("sequence/phases"));
+    const count = 1200;
+    const base = small.events[0];
+    const model: SequenceModel = {
+      ...small,
+      messages: [], successions: [], contradictions: [],
+      events: Array.from({ length: count }, (_, index) => ({ ...base, key: `e${index}`, follows: index === 0 ? [] : [index - 1] })),
+      phases: [0, 1].map((index) => ({ ...small.phases[0], key: `p${index}`, owner: null, follows: [], closed: null })),
+      rows: Array.from({ length: count }, (_, index) => ({ events: [index], phase: index < 10 ? 0 : 1 })),
+    };
+    const start = performance.now();
+    const part = focusSequence(model, { closed: ["p0"], isolated: null });
+    expect(part.events.slice(1).every(({ follows }, index) => follows.length === 1 && follows[0] === index)).toBe(true);
+    expect(performance.now() - start).toBeLessThan(5000);
   });
 
   it("draws nothing about an event the view does not have", () => {

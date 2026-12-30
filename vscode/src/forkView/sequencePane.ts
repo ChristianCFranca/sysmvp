@@ -31,8 +31,9 @@ export interface SequenceHost {
 }
 
 /** Where a new layout stands on the canvas: from its start, as a view that opens; where the last
- * one was; or with the element this selector finds at the height it had. */
-export type SequencePlace = "start" | "same" | { keep: string };
+ * one was; or with the element this selector finds where it was: its top at the same height, or its
+ * centre at the same place. */
+export type SequencePlace = "start" | "same" | { keep: string; by: "top" | "centre" };
 
 /** What the reader follows, by the key of its declaration. An event is in the options instead: it
  * is drawn, and so an exported image has it too. */
@@ -141,18 +142,19 @@ export class SequencePane {
    */
   click(target: Element): boolean {
     if (!this.drawing) return false;
-    const element = target.closest("[data-node], [data-phase]");
+    const element = target.closest("[data-node], [data-phase], [data-event]");
     const phase = element?.getAttribute("data-phase");
     if (phase) {
       const { closed } = this.options;
       const next = closed.includes(phase) ? closed.filter((key) => key !== phase) : [...closed, phase];
-      this.choose({ closed: next }, { keep: `[data-phase="${CSS.escape(phase)}"]` });
+      this.choose({ closed: next }, { keep: `[data-phase="${CSS.escape(phase)}"]`, by: "top" });
       return true;
     }
     const event = element?.getAttribute("data-event") ?? null;
-    if (event !== null || this.options.event !== null) {
+    const marked = event ?? this.options.event;
+    if (marked !== null) {
       this.selection = undefined;
-      this.choose({ event: event === this.options.event ? null : event }, "same");
+      this.choose({ event: event === this.options.event ? null : event }, { keep: `[data-event="${CSS.escape(marked)}"] > :first-child`, by: "centre" });
       if (event !== null) return false;
     }
     const node = Number(element?.getAttribute("data-node") ?? Number.NaN);

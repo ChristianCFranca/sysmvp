@@ -880,6 +880,24 @@ impl<D> SemanticModel<D> {
             .is_some_and(|facts| facts.modifiers.event)
     }
 
+    /// Whether both ends of a succession may be without the other (`first [0..1] a then [0..1] b`,
+    /// SysML 7.13.5), so that it does not say that one comes before the other.
+    pub(crate) fn is_optional_succession(&self, symbol: SymbolId) -> bool {
+        use crate::lower::facts::MultiplicityBound;
+        self.declaration_of(symbol)
+            .and_then(|id| self.storage.declaration_facts(id))
+            .and_then(|facts| facts.succession_end_multiplicities.as_ref())
+            .is_some_and(|ends| {
+                [&ends.source, &ends.target].into_iter().all(|end| {
+                    end.as_ref().is_some_and(|end| {
+                        end.lower == MultiplicityBound::Literal(0)
+                            || (end.lower == MultiplicityBound::Unbounded
+                                && end.upper == MultiplicityBound::Unbounded)
+                    })
+                })
+            })
+    }
+
     pub(crate) fn is_timeslice(&self, symbol: SymbolId) -> bool {
         self.declaration_of(symbol)
             .and_then(|id| self.storage.declaration_facts(id))

@@ -6,11 +6,13 @@
 
 use std::collections::{BTreeMap, BTreeSet, VecDeque};
 
-/// An end of a succession: an event, or a phase of the interaction (a `timeslice`).
+/// An end of a succession: an event, a phase of the interaction (a `timeslice`), or an occurrence
+/// that the drawing leaves out, which still orders what comes before it with what comes after.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(super) enum OrderPoint {
     Event(u32),
     Phase(u32),
+    Hidden(u32),
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -36,6 +38,11 @@ pub(super) struct OrderInput {
     pub successions: Vec<(OrderPoint, OrderPoint)>,
     /// The phase that contains each phase. A phase follows the one that contains it.
     pub phases: Vec<Option<u32>>,
+    /// How many occurrences are left out of the drawing.
+    pub hidden: u32,
+    /// What happens during a phase or a hidden occurrence, besides the messages: first the one
+    /// inside, then the one around it.
+    pub during: Vec<(OrderPoint, OrderPoint)>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -70,6 +77,7 @@ pub(super) struct Order {
 
 pub(super) fn order(input: &OrderInput) -> Order {
     let (graph, contradictions) = precedence(input);
+    let graph = without_hidden(graph, hidden_start(input, 0));
     let events = Reach::of(&graph);
     let mut level = levels(input, &graph, &events);
     let crossings = crossings(input, &graph, &level);
@@ -114,8 +122,41 @@ fn phase_end(input: &OrderInput, phase: u32) -> usize {
     phase_start(input, phase) + 1
 }
 
+fn hidden_start(input: &OrderInput, hidden: u32) -> usize {
+    phase_start(input, input.phases.len() as u32) + 2 * hidden as usize
+}
+
+/// Where a point starts and where it ends. An event is one node.
+fn bounds(input: &OrderInput, point: OrderPoint) -> (usize, usize) {
+    match point {
+        OrderPoint::Event(event) => (event as usize, event as usize),
+        OrderPoint::Phase(phase) => (phase_start(input, phase), phase_end(input, phase)),
+        OrderPoint::Hidden(hidden) => {
+            let start = hidden_start(input, hidden);
+            (start, start + 1)
+        }
+    }
+}
+
+/// The same order between the nodes before `first_hidden`, without the others.
+fn without_hidden(mut graph: Graph, first_hidden: usize) -> Graph {
+    if graph.len() == first_hidden {
+        return graph;
+    }
+    let sorted = topological(&graph, |node| node).expect("cycles are cut before this");
+    for node in sorted.into_iter().rev() {
+        for hidden in graph[node].split_off(&first_hidden) {
+            // What a hidden node leads to is settled: it comes later in the order.
+            let beyond = graph[hidden].clone();
+            graph[node].extend(beyond);
+        }
+    }
+    graph.truncate(first_hidden);
+    graph
+}
+
 fn precedence(input: &OrderInput) -> (Graph, Vec<OrderContradiction>) {
-    let nodes = input.events.len() + 2 * input.phases.len();
+    let nodes = hidden_start(input, input.hidden);
     let mut structure = Vec::new();
     let mut statements = Vec::new();
     for (index, message) in input.messages.iter().enumerate() {
@@ -141,15 +182,17 @@ fn precedence(input: &OrderInput) -> (Graph, Vec<OrderContradiction>) {
             structure.push((phase_end(input, phase), phase_end(input, *owner)));
         }
     }
+    for hidden in 0..input.hidden {
+        structure.push(bounds(input, OrderPoint::Hidden(hidden)));
+    }
+    for (inside, around) in &input.during {
+        let (inside, around) = (bounds(input, *inside), bounds(input, *around));
+        structure.push((around.0, inside.0));
+        structure.push((inside.1, around.1));
+    }
     for (index, (earlier, later)) in input.successions.iter().enumerate() {
-        let earlier = match *earlier {
-            OrderPoint::Event(event) => event as usize,
-            OrderPoint::Phase(phase) => phase_end(input, phase),
-        };
-        let later = match *later {
-            OrderPoint::Event(event) => event as usize,
-            OrderPoint::Phase(phase) => phase_start(input, phase),
-        };
+        let (_, earlier) = bounds(input, *earlier);
+        let (later, _) = bounds(input, *later);
         statements.push((earlier, later, OrderClosing::Succession(index as u32)));
     }
 
@@ -262,8 +305,21 @@ impl Reach {
     }
 }
 
-/// The messages whose two events can share a height: nothing happens between them, and no other
-/// message already holds one of them at its own height.
+/// The phases that an event is in: the order puts it after their start and before their end.
+fn phases_of<'a>(
+    input: &'a OrderInput,
+    reach: &'a Reach,
+    event: usize,
+) -> impl DoubleEndedIterator<Item = u32> + 'a {
+    (0..input.phases.len() as u32).filter(move |phase| {
+        reach.precedes(phase_start(input, *phase), event)
+            && reach.precedes(event, phase_end(input, *phase))
+    })
+}
+
+/// The messages whose two events can share a height: nothing happens between them, no other message
+/// already holds one of them at its own height, and they are in the same phases. An event of two
+/// messages can be in a phase that the other end of one of them is not in.
 fn levels(input: &OrderInput, graph: &Graph, reach: &Reach) -> Vec<bool> {
     let mut held = BTreeSet::new();
     input
@@ -280,7 +336,12 @@ fn levels(input: &OrderInput, graph: &Graph, reach: &Reach) -> Vec<bool> {
                     .iter()
                     .any(|between| reach.precedes(*between, target as usize))
                 && !held.contains(&source)
-                && !held.contains(&target);
+                && !held.contains(&target)
+                && phases_of(input, reach, source as usize).eq(phases_of(
+                    input,
+                    reach,
+                    target as usize,
+                ));
             if level {
                 held.extend([source, target]);
             }
@@ -391,15 +452,14 @@ fn units(input: &OrderInput, graph: &Graph, reach: &Reach, level: &[bool]) -> Un
     let mut events = Vec::<Vec<u32>>::new();
     let mut key = Vec::<Option<i64>>::new();
     let mut phase = Vec::<Option<u32>>::new();
-    let deepest = |first: Option<u32>, second: Option<u32>| first.max(second);
+    // A phase comes after the one that contains it, so the last one is the innermost.
+    let phase_of = |event: usize| phases_of(input, reach, event).next_back();
     for (index, message) in input.messages.iter().enumerate() {
         let rank = 4 * index as i64;
         let ends = [(message.source, rank), (message.target, rank + 2)];
         for (event, key_of_end) in ends {
             let Some(event) = event else { continue };
-            let known = unit_of[event as usize];
-            if known != usize::MAX {
-                phase[known] = deepest(phase[known], message.phase);
+            if unit_of[event as usize] != usize::MAX {
                 continue;
             }
             unit_of[event as usize] = events.len();
@@ -411,7 +471,7 @@ fn units(input: &OrderInput, graph: &Graph, reach: &Reach, level: &[bool]) -> Un
             }
             events.push(vec![event]);
             key.push(Some(key_of_end));
-            phase.push(message.phase);
+            phase.push(phase_of(event as usize));
         }
     }
     for (node, unit) in unit_of.iter_mut().enumerate() {
@@ -426,12 +486,7 @@ fn units(input: &OrderInput, graph: &Graph, reach: &Reach, level: &[bool]) -> Un
             continue;
         }
         events.push(vec![node as u32]);
-        // An event without a message is in a phase when the order puts it there: after the start
-        // of the phase and before its end.
-        phase.push((0..input.phases.len() as u32).rev().find(|phase| {
-            reach.precedes(phase_start(input, *phase), node)
-                && reach.precedes(node, phase_end(input, *phase))
-        }));
+        phase.push(phase_of(node));
     }
     let mut contracted: Graph = vec![BTreeSet::new(); events.len()];
     for (earlier, laters) in graph.iter().enumerate() {
@@ -595,8 +650,8 @@ fn arrange_split(units: &Units, members: &[usize], sequence: &mut Vec<usize>) {
     }
 }
 
-/// The units of each row: one for each unit that is drawn. Two messages that cross leave from one height and arrive
-/// at one height when the model does not say which comes first.
+/// The units of each row: one for each unit that is drawn. Two messages that cross leave from one
+/// height and arrive at one height when the model does not say which comes first.
 fn rows(
     input: &OrderInput,
     units: &Units,
@@ -743,7 +798,7 @@ mod tests {
                 .iter()
                 .map(|(earlier, later)| (OrderPoint::Event(*earlier), OrderPoint::Event(*later)))
                 .collect(),
-            phases: Vec::new(),
+            ..OrderInput::default()
         }
     }
 
@@ -908,7 +963,8 @@ mod tests {
         leads
     }
 
-    /// The steps that hold because an event or a phase is in a phase.
+    /// The steps that hold because an event or a phase is in a phase. The hidden occurrences are
+    /// numbered after the phases.
     fn containment(
         input: &OrderInput,
         inside: impl Iterator<Item = (u32, u32)>,
@@ -959,13 +1015,11 @@ mod tests {
                     .collect(),
                 ..OrderInput::default()
             };
+            // Two messages can have an event in common, also when they are in different phases.
             let mut has_message = vec![false; events];
             for _ in 0..below(events) {
                 let source = below(events - 1);
                 let target = source + 1 + below(events - source - 1);
-                if has_message[source] || has_message[target] {
-                    continue;
-                }
                 has_message[source] = true;
                 has_message[target] = true;
                 input.messages.push(OrderMessage {
@@ -973,6 +1027,26 @@ mod tests {
                     target: Some(target as u32),
                     phase: (phases > 0 && below(2) == 0).then(|| below(phases) as u32),
                 });
+            }
+            input.hidden = below(4) as u32;
+            for hidden in 0..input.hidden {
+                let cut = 1 + below(events - 1);
+                let point = OrderPoint::Hidden(hidden);
+                for _ in 0..below(3) {
+                    let (earlier, later) = (below(cut), cut + below(events - cut));
+                    input.successions.extend([
+                        (OrderPoint::Event(earlier as u32), point),
+                        (point, OrderPoint::Event(later as u32)),
+                    ]);
+                }
+                if below(3) == 0 {
+                    let inside = OrderPoint::Event(below(events) as u32);
+                    input.during.push((inside, point));
+                }
+                if phases > 0 && below(3) == 0 {
+                    let phase = OrderPoint::Phase(below(phases) as u32);
+                    input.during.push((point, phase));
+                }
             }
             for _ in 0..below(2 * events) {
                 let earlier = below(events - 1);
@@ -996,7 +1070,15 @@ mod tests {
             }
 
             let start = |phase: u32| events + 2 * phase as usize;
-            let nodes = events + 2 * phases;
+            let nodes = events + 2 * (phases + input.hidden as usize);
+            let bounds = |point: OrderPoint| match point {
+                OrderPoint::Event(event) => (event as usize, event as usize),
+                OrderPoint::Phase(phase) => (start(phase), start(phase) + 1),
+                OrderPoint::Hidden(hidden) => {
+                    let start = start(phases as u32 + hidden);
+                    (start, start + 1)
+                }
+            };
             let mut stated = containment(
                 &input,
                 input.messages.iter().flat_map(|message| {
@@ -1012,18 +1094,17 @@ mod tests {
                     Some((message.source? as usize, message.target? as usize))
                 }),
             );
-            stated.extend(input.successions.iter().map(|(earlier, later)| {
-                (
-                    match *earlier {
-                        OrderPoint::Event(event) => event as usize,
-                        OrderPoint::Phase(phase) => start(phase) + 1,
-                    },
-                    match *later {
-                        OrderPoint::Event(event) => event as usize,
-                        OrderPoint::Phase(phase) => start(phase),
-                    },
-                )
-            }));
+            stated.extend(
+                input
+                    .successions
+                    .iter()
+                    .map(|(earlier, later)| (bounds(*earlier).1, bounds(*later).0)),
+            );
+            stated.extend((0..input.hidden).map(|hidden| bounds(OrderPoint::Hidden(hidden))));
+            for (inside, around) in &input.during {
+                let (inside, around) = (bounds(*inside), bounds(*around));
+                stated.extend([(around.0, inside.0), (inside.1, around.1)]);
+            }
             let mut published = containment(
                 &input,
                 order.rows.iter().flat_map(|row| {

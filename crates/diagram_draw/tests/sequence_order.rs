@@ -125,7 +125,7 @@ fn tangled(roll: &mut impl FnMut(usize) -> usize) -> Model {
         "lifelines": (0..lanes).map(|lane| json!({"node": format!("n:{lane}"), "keyword": "part",
             "name": format!("lane{lane}"), "typeName": null, "owner": null})).collect::<Vec<_>>(),
         "events": (0..events).map(|event| json!({"node": null, "lifeline": lane_of[event],
-            "name": format!("event{event}"), "multiplicity": null, "performed": false,
+            "name": format!("event{event}{}", "x".repeat(event * 7 % 40)), "multiplicity": null, "performed": false,
             "follows": follows[event].iter().filter(|earlier| !by_phase(**earlier, event))
                 .collect::<Vec<_>>()})).collect::<Vec<_>>(),
         "messages": messages.iter().map(|ends| json!({"node": "n:0", "name": "message",
@@ -178,12 +178,52 @@ fn pieces(path: &XmlNode) -> Vec<Vec<Point>> {
     pieces
 }
 
+/// A stroke of a path as short segments, with its curves as they are drawn.
+fn traced(piece: &[Point]) -> Vec<Point> {
+    if piece.len() == 2 {
+        return piece.to_vec();
+    }
+    let on = |at: f64| {
+        let mut points = piece.to_vec();
+        while points.len() > 1 {
+            points = points
+                .windows(2)
+                .map(|pair| {
+                    let mix = |from: f64, to: f64| from + (to - from) * at;
+                    (mix(pair[0].0, pair[1].0), mix(pair[0].1, pair[1].1))
+                })
+                .collect();
+        }
+        points[0]
+    };
+    (0..=40).map(|step| on(f64::from(step) / 40.0)).collect()
+}
+
+/// Where two strokes cross.
+fn crossings(one: &[Point], other: &[Point]) -> Vec<Point> {
+    let side = |from: Point, to: Point, point: Point| {
+        (to.0 - from.0) * (point.1 - from.1) - (to.1 - from.1) * (point.0 - from.0)
+    };
+    let mut found = Vec::new();
+    for first in one.windows(2) {
+        for second in other.windows(2) {
+            let (a, b, c, d) = (first[0], first[1], second[0], second[1]);
+            let (start, end) = (side(c, d, a), side(c, d, b));
+            if start * end < -1e-6 && side(a, b, c) * side(a, b, d) < -1e-6 {
+                let along = start / (start - end);
+                found.push((a.0 + (b.0 - a.0) * along, a.1 + (b.1 - a.1) * along));
+            }
+        }
+    }
+    found
+}
+
 fn distance(one: Point, other: Point) -> f64 {
     (one.0 - other.0).hypot(one.1 - other.1)
 }
 
-/// The order that the drawing says, by the index of the events.
-fn read(svg: &str) -> Leads {
+/// The order that the drawing says, by the index of the events, and how many solid lines cross.
+fn read(svg: &str) -> (Leads, usize) {
     let tree = xml::parse(svg);
     let part = |class: &str| layer(&tree, class).unwrap_or_else(|| panic!("no {class}"));
     let dots = part("sequence-events")
@@ -267,14 +307,90 @@ fn read(svg: &str) -> Leads {
         }
     }
 
+    // Two solid lines that cross do not meet: one of them goes over the other.
+    let mut passes = Vec::new();
+    let mut lines = Vec::new();
+    for line in part("sequence-order")
+        .children
+        .iter()
+        .chain(&part("sequence-phase-order").children)
+    {
+        match line.attrs.get("class").map(String::as_str) {
+            Some("sequence-order-pass") => passes.extend(pieces(&line.children[0]).concat()),
+            Some("sequence-phase-arrow") => lines.push(vec![pieces(&line.children[0])[0].clone()]),
+            Some(_) => lines.push(pieces(line).iter().map(|piece| traced(piece)).collect()),
+            None => {}
+        }
+    }
+    let mut crossed = 0;
+    for (index, one) in lines.iter().enumerate() {
+        for other in &lines[..index] {
+            for (one, other) in one
+                .iter()
+                .flat_map(|one| other.iter().map(move |other| (one, other)))
+            {
+                for at in crossings(one, other) {
+                    if dots.iter().any(|dot| distance(*dot, at) < 3.0) {
+                        continue;
+                    }
+                    crossed += 1;
+                    assert!(
+                        passes.iter().any(|pass| distance(*pass, at) < 2.0),
+                        "two lines seem to meet at {at:?}"
+                    );
+                }
+            }
+        }
+    }
+    // The names stand clear of the lines beside the lifelines. A letter is wider than this.
+    for event in &part("sequence-events").children {
+        for name in event.children.iter().filter(|child| child.tag == "text") {
+            let [x, y] = ["x", "y"].map(|key| name.attrs[key].parse::<f64>().unwrap());
+            let words = name.children.iter().map(|span| span.text.as_str());
+            let words = words.collect::<String>();
+            assert!(!words.is_empty(), "an event has a name");
+            let width = 5.2 * words.len() as f64;
+            let (left, right) = if name.attrs["text-anchor"] == "end" {
+                (x - width, x)
+            } else {
+                (x, x + width)
+            };
+            for (at, top, bottom) in &runs {
+                let cuts = *at > left && *at < right && y - 4.0 > *top && y - 4.0 < *bottom;
+                assert!(!cuts, "the name {words} cuts a line");
+            }
+        }
+    }
+
     for arrow in part("sequence-messages")
         .children
         .iter()
         .chain(&part("sequence-successions").children)
     {
-        let start = pieces(&arrow.children[0])[0][0];
+        let line = &pieces(&arrow.children[0])[0];
         let place = numbers(&arrow.children[1].attrs["transform"]);
-        leads[dot_at(start, 7.0)][dot_at((place[0], place[1]), 7.0)] = true;
+        let (from, to) = (dot_at(line[0], 7.0), dot_at((place[0], place[1]), 7.0));
+        leads[from][to] = true;
+        // A message to its own lifeline has corners, and the others a line or a curve.
+        if line.len() <= 3 {
+            let line = traced(line);
+            let passes = (0..dots.len())
+                .filter(|dot| *dot != from && *dot != to)
+                .any(|dot| {
+                    line.windows(2).any(|part| {
+                        let steps = distance(part[0], part[1]).ceil() as usize;
+                        (0..=steps).any(|step| {
+                            let at = step as f64 / steps.max(1) as f64;
+                            let mix = |from: f64, to: f64| from + (to - from) * at;
+                            distance(
+                                dots[dot],
+                                (mix(part[0].0, part[1].0), mix(part[0].1, part[1].1)),
+                            ) < 5.0
+                        })
+                    })
+                });
+            assert!(!passes, "an arrow passes over an event");
+        }
     }
 
     // From all that is inside one phase to all that is inside the other.
@@ -292,6 +408,9 @@ fn read(svg: &str) -> Leads {
             .collect::<Vec<_>>()
     };
     for arrow in &part("sequence-phase-order").children {
+        if arrow.attrs["class"] == "sequence-order-pass" {
+            continue;
+        }
         let piece = &pieces(&arrow.children[0])[0];
         let (first, last) = (piece[0], *piece.last().unwrap());
         let is_straight = piece.len() == 2;
@@ -315,12 +434,12 @@ fn read(svg: &str) -> Leads {
             }
         }
     }
-    closure(leads)
+    (closure(leads), crossed)
 }
 
 #[test]
 fn the_drawing_says_the_order_of_the_model_and_nothing_else() {
-    let (mut ordered, mut free) = (0, 0);
+    let (mut ordered, mut free, mut crossed) = (0, 0, 0);
     let mut state = 0x9E37_79B9_7F4A_7C15_u64;
     let mut roll = |sides: usize| {
         state ^= state << 13;
@@ -336,7 +455,8 @@ fn the_drawing_says_the_order_of_the_model_and_nothing_else() {
         }))
         .unwrap();
         let svg = render_sequence_view_svg(&prepared, &LIGHT, 0.0, 0.0);
-        let read = read(&svg);
+        let (read, crossings) = read(&svg);
+        crossed += crossings;
         assert_eq!(read.len(), precedes.len(), "every event is a dot");
         for earlier in 0..precedes.len() {
             for later in 0..precedes.len() {
@@ -356,5 +476,46 @@ fn the_drawing_says_the_order_of_the_model_and_nothing_else() {
         }
     }
     // Enough of both, so that neither "always" nor "never" passes.
-    assert!(ordered > 5000 && free > 5000, "{ordered} {free}");
+    assert!(
+        ordered > 5000 && free > 5000 && crossed > 100,
+        "{ordered} {free} {crossed}"
+    );
+}
+
+#[test]
+fn a_long_name_stays_clear_of_the_lines_beside_the_next_lifeline() {
+    let event = |lifeline: usize, name: &str, follows: &[usize]| {
+        json!({"node": null, "lifeline": lifeline, "name": name, "multiplicity": null,
+            "performed": false, "follows": follows})
+    };
+    let lifeline = |name: &str| json!({"node": "n:0", "keyword": "part", "name": name, "typeName": null, "owner": null});
+    let message = |ends: [usize; 2]| json!({"node": "n:0", "name": "go", "item": null, "multiplicity": null, "ends": ends});
+    let row = |events: &[usize]| json!({"events": events, "phase": null});
+    let prepared: PreparedView = serde_json::from_value(json!({
+        "title": "names", "view": "sequence-view", "nodes": [], "edges": [],
+        "meta": {"sequenceDiagram": {
+            "lifelines": [lifeline("pump"), lifeline("tank"), lifeline("valve")],
+            "events": [
+                event(1, "opened", &[]),
+                event(0, &"x".repeat(18), &[]),
+                event(1, "levelRead", &[4]),
+                event(1, "closed", &[0]),
+                event(0, "", &[]),
+                event(2, "", &[2]),
+                event(2, "", &[0]),
+                event(1, "asked", &[]),
+                event(1, "settled", &[7]),
+                event(2, "", &[7]),
+            ],
+            // The one from the pump keeps the lines further from the tank, and those to the valve
+            // keep them on the side of the pump.
+            "messages": [message([4, 2]), message([2, 5]), message([0, 6]), message([7, 9])],
+            "successions": [], "phases": [], "contradictions": [],
+            "rows": [row(&[7, 9]), row(&[0, 6]), row(&[1]), row(&[4, 2, 5]), row(&[3]), row(&[8])],
+        }},
+    }))
+    .unwrap();
+    // Reading it checks that no name cuts a line.
+    let (leads, _) = read(&render_sequence_view_svg(&prepared, &LIGHT, 0.0, 0.0));
+    assert!(leads[7][8] && leads[0][3] && !leads[0][1] && !leads[0][2]);
 }

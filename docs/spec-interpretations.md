@@ -383,11 +383,18 @@ what the model leaves without an order. Our choices:
   received (9.2.9.2.3, p. 473). Rows the model does not order stand in declaration order.
 - **The order is drawn on the lifelines**, so that an exported image says it too. Between two
   neighbours on a lifeline that the model orders, the lifeline is solid. Where the order passes over
-  an event that is free, a solid line goes round that event. An order between two
-  lifelines that follows from several statements, with no message or succession of its own, is a
-  dashed arrow, and an arrow joins two ordered phases. One event comes before another exactly when these lines and the messages lead from it to
-  the other; otherwise the model leaves the two free, whatever their height. A legend under the
-  drawing says so.
+  an event that is free, a solid line goes round that event. An order between two lifelines that
+  follows from several statements, with no message or succession of its own, is a dashed arrow, and
+  an arrow joins two ordered phases. Where two of these lines only cross, one goes over the other
+  with a gap. One event comes before another exactly when these lines and the messages lead from it
+  to the other; otherwise the model leaves the two free, whatever their height. The only exception is
+  the red of a contradiction. A legend under the drawing says all this.
+- **What sets no order**: a succession whose two ends are optional (`first [0..1] a then [0..1] b`,
+  7.13.5), since each may be without the other. The order that is drawn is of events that happen: one
+  with the multiplicity `[0..1]` may not.
+- **What is ordered through something that is not drawn stays ordered**: when `a` comes before a
+  snapshot, a `timeslice` inside a part or an occurrence outside every part, and `b` after it, `a`
+  comes before `b`. An event that refers to another one (`event a;`) stands for it.
 - **What the specification says about that**: `lifeline` (p. 207) is a dashed line, and nothing in the
   notation shows on it which events are ordered. The solid lines, the arrows of the order and the
   legend are SysMVP's own, not SysML notation. A conforming tool may provide "additional notational
@@ -418,12 +425,14 @@ what the model leaves without an order. Our choices:
 - **An event takes time**, as any occurrence does. So `first call then reply` holds when `call` ends
   in the event where `reply` starts.
 - **A contradiction** is drawn, not hidden: the succession that closes the cycle goes up the page, in
-  red, and the view is reported as incomplete. The specification makes such a model unsatisfiable,
+  red, and the view is reported as incomplete. The events of the cycle and the messages between them
+  are red too, since no run can follow all of it. The specification makes such a model unsatisfiable,
   not badly formed, so the model itself gets no error.
 
 Fixtures: [crossing messages](../tests/snapshots/generation/sequence_crossing_messages.md),
 [no order](../tests/snapshots/generation/sequence_readings_in_any_order.md),
 [an order past a free event](../tests/snapshots/generation/sequence_free_event_between.md),
+[an order past what is not drawn](../tests/snapshots/generation/sequence_order_past_undrawn.md),
 [events without a message](../tests/snapshots/generation/sequence_events_without_message.md),
 [ports](../tests/snapshots/generation/sequence_use_case_ports.md),
 [phases](../tests/snapshots/generation/sequence_phases.md),

@@ -248,7 +248,7 @@ pub fn render_general_view_svg(
     )
 }
 
-/// A Sequence View: lifelines, events, messages and the rail that shows what the model orders.
+/// A Sequence View: lifelines, solid where the model sets the order, with their events and messages.
 pub fn render_sequence_view_svg(
     prepared: &PreparedView,
     theme: &Theme,

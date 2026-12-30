@@ -24,17 +24,17 @@
 <path fill="none" d="M590.14,159 V183" stroke="#EEEEF1" stroke-width="8"/>
 <path fill="none" d="M590.14,183 V205" stroke="#EEEEF1" stroke-width="8"/>
 <path fill="none" d="M590.14,205 V290" stroke="#EEEEF1" stroke-width="8"/>
-<path fill="none" class="vr-order" d="M96.8,88 V261" stroke-linecap="round" stroke="#3B5BAB" stroke-width="2.6"/>
-<path fill="none" class="vr-order" d="M96.8,261 V319" stroke-linecap="round" stroke="#3B5BAB" stroke-width="2.6"/>
-<path fill="none" class="vr-order" d="M338.54,88 V159" stroke-linecap="round" stroke="#3B5BAB" stroke-width="2.6"/>
-<path fill="none" class="vr-order" d="M338.54,159 V205" stroke-linecap="round" stroke="#3B5BAB" stroke-width="2.6"/>
-<path fill="none" class="vr-order" d="M338.54,205 V261" stroke-linecap="round" stroke="#3B5BAB" stroke-width="2.6"/>
-<path fill="none" class="vr-order" d="M338.54,261 V290" stroke-linecap="round" stroke="#3B5BAB" stroke-width="2.6"/>
-<path fill="none" class="vr-order" d="M338.54,290 V319" stroke-linecap="round" stroke="#3B5BAB" stroke-width="2.6"/>
-<path fill="none" class="vr-order" d="M590.14,117 V159" stroke-linecap="round" stroke="#3B5BAB" stroke-width="2.6"/>
-<path fill="none" class="vr-order" d="M590.14,159 V183" stroke-linecap="round" stroke="#3B5BAB" stroke-width="2.6"/>
-<path fill="none" class="vr-order" d="M590.14,183 V205" stroke-linecap="round" stroke="#3B5BAB" stroke-width="2.6"/>
-<path fill="none" class="vr-order" d="M590.14,205 V290" stroke-linecap="round" stroke="#3B5BAB" stroke-width="2.6"/>
+<path fill="none" class="vr-order" d="M96.8,88 V261" stroke="#3B5BAB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="none" class="vr-order" d="M96.8,261 V319" stroke="#3B5BAB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="none" class="vr-order" d="M338.54,88 V159" stroke="#3B5BAB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="none" class="vr-order" d="M338.54,159 V205" stroke="#3B5BAB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="none" class="vr-order" d="M338.54,205 V261" stroke="#3B5BAB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="none" class="vr-order" d="M338.54,261 V290" stroke="#3B5BAB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="none" class="vr-order" d="M338.54,290 V319" stroke="#3B5BAB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="none" class="vr-order" d="M590.14,117 V159" stroke="#3B5BAB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="none" class="vr-order" d="M590.14,159 V183" stroke="#3B5BAB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="none" class="vr-order" d="M590.14,183 V205" stroke="#3B5BAB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill="none" class="vr-order" d="M590.14,205 V290" stroke="#3B5BAB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="vr-edge vr-message vr-message-label" data-node="2"><g paint-order="stroke" stroke="#EEEEF1" stroke-width="4" stroke-linejoin="round"><g class="vr-slides" data-span="128 301.35 110.8 324.54"><text x="128" y="82" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1E1D33">resumeOrder</tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1E1D33"> </tspan><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2C4789">of ResumeImaging</tspan></text></g></g></g>
 <g class="vr-edge vr-message vr-message-label" data-node="7"><g paint-order="stroke" stroke="#EEEEF1" stroke-width="4" stroke-linejoin="round"><g class="vr-slides" data-span="610.14 811.44 604.14 811.44"><text x="610.14" y="111" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1E1D33">temperature</tspan><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1E1D33"> </tspan><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2C4789">of TemperatureReading</tspan></text></g></g></g>
 <g class="vr-edge vr-message vr-message-label" data-node="17"><g paint-order="stroke" stroke="#EEEEF1" stroke-width="4" stroke-linejoin="round"><g class="vr-slides" data-span="354.54 455.34 352.54 576.14"><text x="354.54" y="140" xml:space="preserve"><tspan font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#1E1D33">resumeCommand</tspan></text><text x="354.54" y="153" xml:space="preserve"><tspan font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="400" fill="#2C4789">of ResumeImaging</tspan></text></g></g></g>

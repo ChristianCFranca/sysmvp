@@ -3,8 +3,8 @@
   "semanticApiVersion": "0.5.0",
   "namespace": "spec42:generator-abi/7",
   "importModule": "spec42",
-  "schemaFingerprint": "0x3042cc8669a9f80e",
-  "compatibilityToken": "0xa9e180a026100f56",
+  "schemaFingerprint": "0xe9a61d30240a4865",
+  "compatibilityToken": "0x047708ea29f400eb",
   "operations": [
     { "name": "Info", "code": 0, "request": "()", "response": "ModelInfo" },
     { "name": "Roots", "code": 1, "request": "()", "response": "Vec<ElementSummary>" },

@@ -277,13 +277,17 @@ function paint(): void {
 /** The same view after the reader chose what to see of it. */
 async function redraw(place: SequencePlace): Promise<void> {
   if (!lastRender) return;
-  const top = () => (typeof place === "object" ? stage.querySelector(place.keep)?.getBoundingClientRect().top : undefined);
-  const before = top();
+  const where = () => {
+    const box = typeof place === "object" ? stage.querySelector(place.keep)?.getBoundingClientRect() : undefined;
+    return box && { x: box.left + box.width / 2, y: typeof place === "object" && place.by === "top" ? box.top : box.top + box.height / 2 };
+  };
+  const before = where();
   await draw(lastRender);
   if (place === "start") return fit(true);
-  const after = top();
-  if (fitted || before === undefined || after === undefined) return;
-  view.y += before - after;
+  const after = where();
+  if (fitted || !before || !after) return;
+  if (typeof place === "object" && place.by === "centre") view.x += before.x - after.x;
+  view.y += before.y - after.y;
   applyTransform();
 }
 

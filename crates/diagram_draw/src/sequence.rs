@@ -12,6 +12,7 @@
 //!
 //! The order is the product's (`sysml_resolution`'s `diagram_query::sequence`); this only draws it.
 
+mod crossings;
 mod layout;
 mod order;
 
@@ -19,10 +20,11 @@ use diagram_product::wire::{SequenceClosing, SequenceEndpoint, SequenceHead, Seq
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use self::crossings::{crossings, SolidLine};
 use self::layout::{
     event_name, label_span, port_name, Bar, Head, LabelPlace, Layout, Shape, EVENT_SIZE, ITEM_SIZE,
-    KEYWORD_SIZE, LABEL_LINE, LOOP_WIDTH, MESSAGE_SIZE, NAME_SIZE, PHASE_ARROW_TRACK, PHASE_TITLE,
-    PORT_HALF, PORT_SIZE, TYPE_SIZE,
+    KEYWORD_SIZE, LABEL_LINE, LOOP_WIDTH, MESSAGE_SIZE, NAME_SIZE, PHASE_ARROW_REACH,
+    PHASE_ARROW_TRACK, PHASE_TITLE, PORT_HALF, PORT_SIZE, TYPE_SIZE,
 };
 use crate::behavior_common::PreparedView;
 use crate::json_util::{as_array_opt, field};
@@ -360,25 +362,27 @@ impl Drawing<'_> {
         let layer =
             |class: &str, parts: Vec<Element>| Element::new("g").attr("class", class).extend(parts);
         let layout = &self.layout;
+        let (order, phase_order) = self.order();
         vec![
             layer(
                 "sequence-phase-areas",
                 layout.bars.iter().map(|bar| self.phase_area(bar)).collect(),
             ),
             layer("sequence-lifelines", self.lifelines()),
-            layer("sequence-successions", self.successions()),
             layer(
                 "sequence-messages",
                 (0..self.diagram.messages.len())
                     .filter_map(|message| self.message(message))
                     .collect(),
             ),
-            layer("sequence-order", self.order()),
+            layer("sequence-order", order),
             layer(
                 "sequence-phases",
                 layout.bars.iter().map(|bar| self.phase(bar)).collect(),
             ),
-            layer("sequence-phase-order", self.phase_arrows()),
+            // Over the halos of the solid lines and the titles, which would hide a dash or a head.
+            layer("sequence-successions", self.successions()),
+            layer("sequence-phase-order", phase_order),
             layer(
                 "sequence-message-labels",
                 (0..self.diagram.messages.len())
@@ -549,7 +553,7 @@ impl Drawing<'_> {
     /// The order on the lifelines: solid between two neighbours where the model sets it, and with a
     /// line beside the lifeline round the events that it leaves out. Elsewhere the dashes of the
     /// lifeline stay (`sq-lifeline`, 8.2.3.9).
-    fn order(&self) -> Vec<Element> {
+    fn lifeline_order(&self) -> Vec<OrderStroke> {
         let (diagram, layout) = (self.diagram, &self.layout);
         let height_of = |event: usize| {
             layout
@@ -559,13 +563,19 @@ impl Drawing<'_> {
         let mut lines = Vec::new();
         for [earlier, later] in &layout.lines.straight {
             let x = layout.lanes[diagram.events[*earlier].lifeline];
-            let line = format!(
-                "M{} {}V{}",
-                n(x),
-                n(height_of(*earlier)),
-                n(height_of(*later))
-            );
-            lines.push(("sequence-order-set", *earlier, line.clone(), line));
+            let ends = vec![(x, height_of(*earlier)), (x, height_of(*later))];
+            let line = through(&ends);
+            lines.push(OrderStroke {
+                class: "sequence-order-set",
+                ground: self.ground(*earlier),
+                line: line.clone(),
+                upright: line,
+                shape: SolidLine {
+                    strokes: vec![ends.clone()],
+                    ends,
+                },
+                arrow: None,
+            });
         }
         for bypass in &layout.lines.bypasses {
             let (Some(first), Some(last)) = (bypass.sources.first(), bypass.targets.last()) else {
@@ -577,42 +587,112 @@ impl Drawing<'_> {
             // A bypass goes past one event at least, so what joins it has joined before anything
             // leaves.
             let turn = ((bottom - top) / 3.0).min(13.0);
-            let upright = format!("M{} {}V{}", n(x), n(top + turn), n(bottom - turn));
+            let joins = bypass.sources.iter().map(|event| {
+                let y = height_of(*event);
+                [(lane, y), (x, y + turn)]
+            });
+            let leaves = bypass.targets.iter().map(|event| {
+                let y = height_of(*event);
+                [(x, y - turn), (lane, y)]
+            });
+            let run = vec![(x, top + turn), (x, bottom - turn)];
+            let upright = through(&run);
             let mut line = upright.clone();
-            let mut curve = |from: (f64, f64), to: (f64, f64)| {
-                let step = to.1 - from.1;
+            let mut strokes = vec![run];
+            for (index, [from, to]) in joins.chain(leaves).enumerate() {
+                let one = (from.0, from.1 + turn * 0.7);
+                let other = (to.0, from.1 + turn * 0.3);
                 line += &format!(
                     "M{} {}C{} {} {} {} {} {}",
                     n(from.0),
                     n(from.1),
-                    n(from.0),
-                    n(from.1 + step * 0.7),
-                    n(to.0),
-                    n(from.1 + step * 0.3),
+                    n(one.0),
+                    n(one.1),
+                    n(other.0),
+                    n(other.1),
                     n(to.0),
                     n(to.1)
                 );
-            };
-            for y in bypass.sources.iter().copied().map(height_of) {
-                curve((lane, y), (x, y + turn));
+                // A little into the upright, which it runs on in.
+                let mut points = points_on([from, one, other, to]);
+                if index < bypass.sources.len() {
+                    points.push((x, to.1 + turn / 2.0));
+                } else {
+                    points.insert(0, (x, from.1 - turn / 2.0));
+                }
+                strokes.push(points);
             }
-            for y in bypass.targets.iter().copied().map(height_of) {
-                curve((x, y - turn), (lane, y));
-            }
-            lines.push(("sequence-order-bypass", *first, line, upright));
+            lines.push(OrderStroke {
+                class: "sequence-order-bypass",
+                ground: self.ground(*first),
+                line,
+                upright,
+                shape: SolidLine {
+                    strokes,
+                    ends: bypass
+                        .sources
+                        .iter()
+                        .chain(&bypass.targets)
+                        .map(|event| (lane, height_of(*event)))
+                        .collect(),
+                },
+                arrow: None,
+            });
         }
+        lines
+    }
+
+    /// The order as it is drawn, under the titles of the phases and over them.
+    fn order(&self) -> (Vec<Element>, Vec<Element>) {
+        let on_lifelines = self.lifeline_order();
+        let between_phases = self.phase_order();
+        let hide = |line: &str, ground: &'static str| {
+            path(line)
+                .style("stroke", ground)
+                .style("stroke-width", "8px")
+        };
         // The halo stops the messages that pass, so that the solid line reads as one. They pass only
         // the upright part: round a turn, the halo would cut the head of the message that arrives
         // there. Every halo is under every line: one bypass does not cut another.
-        let halos = lines.iter().map(|(_, event, _, upright)| {
-            path(upright)
-                .style("stroke", self.ground(*event))
-                .style("stroke-width", "8px")
-        });
-        let strokes = lines
+        let mut under = on_lifelines
             .iter()
-            .map(|(class, _, line, _)| self.solid(line).attr("class", *class));
-        halos.chain(strokes).collect()
+            .map(|line| hide(&line.upright, line.ground))
+            .collect::<Vec<_>>();
+        under.extend(
+            on_lifelines
+                .iter()
+                .map(|line| self.solid(&line.line).attr("class", line.class)),
+        );
+        let mut over = between_phases
+            .iter()
+            .map(|line| {
+                let head = line
+                    .arrow
+                    .map(|tip| self.solid("M-6 -5L0 0L-6 5").attr("transform", place(tip)));
+                Element::new("g")
+                    .attr("class", line.class)
+                    .child(self.solid(&line.line))
+                    .extend(head)
+            })
+            .collect::<Vec<_>>();
+        let lines = on_lifelines
+            .iter()
+            .chain(&between_phases)
+            .collect::<Vec<_>>();
+        let shapes = lines.iter().map(|line| &line.shape).collect::<Vec<_>>();
+        for crossing in crossings(&shapes) {
+            let part = through(&crossing.part);
+            let pass = Element::new("g")
+                .attr("class", "sequence-order-pass")
+                .child(hide(&part, lines[crossing.over].ground))
+                .child(self.solid(&part).style("stroke-linecap", "butt"));
+            if crossing.over.max(crossing.under) < on_lifelines.len() {
+                under.push(pass);
+            } else {
+                over.push(pass);
+            }
+        }
+        (under, over)
     }
 
     fn solid(&self, line: &str) -> Element {
@@ -624,7 +704,7 @@ impl Drawing<'_> {
     }
 
     /// From phase to phase, when everything in one comes before everything in the other.
-    fn phase_arrows(&self) -> Vec<Element> {
+    fn phase_order(&self) -> Vec<OrderStroke> {
         let layout = &self.layout;
         layout
             .lines
@@ -635,35 +715,38 @@ impl Drawing<'_> {
                 let to = layout.bars.iter().find(|bar| bar.phase == arrow.later)?;
                 let (from_left, _) = self.phase_sides(from);
                 let (to_left, _) = self.phase_sides(to);
-                let (line, tip) = match arrow.track {
+                let (points, angle) = match arrow.track {
                     None => {
-                        let tip = (to_left + 16.0, to.top - 2.0);
-                        (
-                            format!("M{} {}V{}", n(tip.0), n(from.bottom), n(tip.1)),
-                            (tip, 90.0),
-                        )
+                        let x = to_left + 16.0;
+                        (vec![(x, from.bottom), (x, to.top - 2.0)], 90.0)
                     }
                     Some(track) => {
                         let tip = (to_left - 2.0, to.top + PHASE_TITLE / 2.0);
-                        let x = layout.margin - 14.0 - PHASE_ARROW_TRACK * track as f64;
-                        (
-                            format!(
-                                "M{} {}H{}V{}H{}",
-                                n(from_left),
-                                n(from.bottom - 8.0),
-                                n(x),
-                                n(tip.1),
-                                n(tip.0)
-                            ),
-                            (tip, 0.0),
-                        )
+                        let x = layout.margin
+                            - 14.0
+                            - PHASE_ARROW_REACH
+                            - PHASE_ARROW_TRACK * track as f64;
+                        let start = from.bottom - 8.0;
+                        (vec![(from_left, start), (x, start), (x, tip.1), tip], 0.0)
                     }
                 };
-                Some(
-                    Element::new("g")
-                        .child(self.solid(&line))
-                        .child(self.solid("M-6 -5L0 0L-6 5").attr("transform", place(tip))),
-                )
+                let (first, tip) = (*points.first()?, *points.last()?);
+                let line = through(&points);
+                Some(OrderStroke {
+                    class: "sequence-phase-arrow",
+                    ground: if self.diagram.phases[arrow.earlier].owner.is_some() {
+                        self.palette.phase
+                    } else {
+                        self.canvas
+                    },
+                    line: line.clone(),
+                    upright: line,
+                    shape: SolidLine {
+                        strokes: vec![points],
+                        ends: vec![first, tip],
+                    },
+                    arrow: Some((tip, angle)),
+                })
             })
             .collect()
     }
@@ -711,7 +794,8 @@ impl Drawing<'_> {
         let words =
             |content: &str, y: f64| text(content, start, y + 3.5, EVENT_SIZE, palette.type_name);
         let sample = |x: f64, y: f64, end: f64| path(&format!("M{} {}H{}", n(x), n(y), n(end)));
-        let legend = Element::new("g")
+        let height = 14.0 + LINE + 8.0;
+        let mut legend = Element::new("g")
             .attr("class", "sequence-legend")
             .extend(arrow)
             .child(self.solid(&format!("M2 {}H20", n(y))))
@@ -729,11 +813,18 @@ impl Drawing<'_> {
                     .style("stroke-dasharray", "5 4"),
             )
             .child(words(free, y + LINE));
-        Some((
-            legend,
-            start + regular_text_width(set, EVENT_SIZE),
-            14.0 + LINE + 8.0,
-        ))
+        let width = start + regular_text_width(set, EVENT_SIZE);
+        if self.layout.contradicted.is_empty() {
+            return Some((legend, width, height));
+        }
+        let y = self.layout.height + height + 10.0;
+        legend = legend
+            .child(circle(start / 2.0 - 4.0, y, 4.0, palette.contradiction))
+            .child(words(
+                "Red: the model orders these events in a circle, so no run can follow all of it.",
+                y,
+            ));
+        Some((legend, width, height + LINE))
     }
 
     /// The hollow, notched head of a message.
@@ -753,30 +844,36 @@ impl Drawing<'_> {
 
     /// A dashed line with an open head from one event to another, clear of the dots of the others.
     fn dashed_arrow(&self, from: (f64, f64), to: (f64, f64), color: &'static str) -> Vec<Element> {
-        let (line, tip) = self.clear_of_events(from, to);
+        let (line, tip) = self.clear_of_events(from, to, [6.0, 6.0, 0.0]);
         dashed(&line, tip, color)
     }
 
     /// Straight, or bent as little as it takes: over the dot of another event, the line would seem
-    /// to stop there.
-    fn clear_of_events(&self, from: (f64, f64), to: (f64, f64)) -> (String, ((f64, f64), f64)) {
-        const GAP: f64 = 6.0;
+    /// to stop there. It leaves room free at the two dots, and then for what its head draws.
+    fn clear_of_events(
+        &self,
+        from: (f64, f64),
+        to: (f64, f64),
+        [at_start, at_end, head]: [f64; 3],
+    ) -> (String, ((f64, f64), f64)) {
         const CLEARANCE: f64 = 9.0;
         let others = (0..self.diagram.events.len())
             .filter_map(|event| self.layout.point(self.diagram, event))
             .filter(|point| *point != from && *point != to)
             .collect::<Vec<_>>();
         let (unit, _) = direction(from, to);
-        let start = (from.0 + unit.0 * GAP, from.1 + unit.1 * GAP);
+        let start = (from.0 + unit.0 * at_start, from.1 + unit.1 * at_start);
         let bend = |bulge: f64| {
             let pull = (
                 (from.0 + to.0) / 2.0 - unit.1 * bulge * 2.0,
                 (from.1 + to.1) / 2.0 + unit.0 * bulge * 2.0,
             );
             let (end, angle) = direction(pull, to);
-            let tip = (to.0 - end.0 * GAP, to.1 - end.1 * GAP);
+            let tip = (to.0 - end.0 * at_end, to.1 - end.1 * at_end);
+            let stop = (tip.0 - end.0 * head, tip.1 - end.1 * head);
+            let count = if bulge == 0.0 { 1 } else { 40 };
             let on = |step: i32| {
-                let at = f64::from(step) / 40.0;
+                let at = f64::from(step) / f64::from(count);
                 let mix = |start: f64, pull: f64, tip: f64| {
                     (1.0 - at).powi(2) * start + 2.0 * at * (1.0 - at) * pull + at.powi(2) * tip
                 };
@@ -784,10 +881,10 @@ impl Drawing<'_> {
             };
             let clearance = others
                 .iter()
-                .flat_map(|point| (0..40).map(|step| distance(*point, on(step), on(step + 1))))
+                .flat_map(|point| (0..count).map(|step| distance(*point, on(step), on(step + 1))))
                 .fold(f64::INFINITY, f64::min);
             let line = if bulge == 0.0 {
-                format!("M{} {}L{} {}", n(start.0), n(start.1), n(tip.0), n(tip.1))
+                format!("M{} {}L{} {}", n(start.0), n(start.1), n(stop.0), n(stop.1))
             } else {
                 format!(
                     "M{} {}Q{} {} {} {}",
@@ -795,8 +892,8 @@ impl Drawing<'_> {
                     n(start.1),
                     n(pull.0),
                     n(pull.1),
-                    n(tip.0),
-                    n(tip.1)
+                    n(stop.0),
+                    n(stop.1)
                 )
             };
             (clearance, line, (tip, angle))
@@ -917,18 +1014,7 @@ impl Drawing<'_> {
                 (tip, 180.0),
             )
         } else {
-            let (unit, angle) = direction(from, to);
-            let tip = (to.0 - unit.0 * end, to.1 - unit.1 * end);
-            (
-                format!(
-                    "M{} {}L{} {}",
-                    n(from.0 + unit.0 * start),
-                    n(from.1 + unit.1 * start),
-                    n(tip.0 - unit.0 * 9.0),
-                    n(tip.1 - unit.1 * 9.0)
-                ),
-                (tip, angle),
-            )
+            self.clear_of_events(from, to, [start, end, 9.0])
         };
         Some(
             Element::new("g")
@@ -1071,6 +1157,51 @@ impl Drawing<'_> {
             .style("stroke-width", "4px")
             .style("stroke-linejoin", "round")
     }
+}
+
+/// A line of the order.
+struct OrderStroke {
+    class: &'static str,
+    ground: &'static str,
+    line: String,
+    /// The part that hides the messages under it.
+    upright: String,
+    shape: SolidLine,
+    /// The head, on a line between two phases.
+    arrow: Option<((f64, f64), f64)>,
+}
+
+fn through(points: &[(f64, f64)]) -> String {
+    points
+        .iter()
+        .enumerate()
+        .map(|(index, (x, y))| {
+            let command = if index == 0 { 'M' } else { 'L' };
+            format!("{command}{} {}", n(*x), n(*y))
+        })
+        .collect()
+}
+
+/// Points on a cubic curve.
+fn points_on(controls: [(f64, f64); 4]) -> Vec<(f64, f64)> {
+    (0..=16)
+        .map(|step| {
+            let at = f64::from(step) / 16.0;
+            let rest = 1.0 - at;
+            let weights = [
+                rest.powi(3),
+                3.0 * rest.powi(2) * at,
+                3.0 * rest * at.powi(2),
+                at.powi(3),
+            ];
+            controls
+                .iter()
+                .zip(weights)
+                .fold((0.0, 0.0), |sum, (point, weight)| {
+                    (sum.0 + point.0 * weight, sum.1 + point.1 * weight)
+                })
+        })
+        .collect()
 }
 
 fn marked(class: &str, contradicted: bool) -> String {

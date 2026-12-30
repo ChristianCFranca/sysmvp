@@ -27,6 +27,8 @@ pub(super) const PORT_HALF: f64 = 7.0;
 /// Room left of everything, and what each arrow that goes past a phase adds to it.
 const MARGIN: f64 = 14.0;
 pub(super) const PHASE_ARROW_TRACK: f64 = 9.0;
+/// Room for the head of an arrow between its line in the margin and the phase.
+pub(super) const PHASE_ARROW_REACH: f64 = 5.0;
 /// Room for the arrow between two phases.
 const PHASE_ARROW: f64 = 12.0;
 /// How far the end of a message that takes time is drawn below its start.
@@ -253,7 +255,16 @@ pub(super) fn layout(diagram: &Diagram) -> Layout {
             1.0
         };
         label.room = if *shape == Shape::Loop {
-            [lines.room(&row_of, lane_of(source), 1.0, message.ends), 0.0]
+            // It goes round the names of the events between its ends.
+            let inside = names
+                .iter()
+                .filter(|name| name.side > 0.0 && lane_of(name.event) == lane_of(source))
+                .filter(|name| {
+                    row_of[name.event] > row_of[source] && row_of[name.event] < row_of[target]
+                })
+                .map(|name| event_name_width(diagram, name.event) + name.away - LOOP_WIDTH);
+            let room = lines.room(&row_of, lane_of(source), 1.0, message.ends);
+            [inside.fold(room, f64::max), 0.0]
         } else {
             [
                 lines.room(&row_of, lane_of(source), side, [source; 2]),
@@ -269,8 +280,11 @@ pub(super) fn layout(diagram: &Diagram) -> Layout {
             .iter()
             .filter_map(|arrow| arrow.track)
             .max()
-            .map_or(0.0, |track| PHASE_ARROW_TRACK * (track as f64 + 1.0));
-    let (lanes, width) = lanes(diagram, &shapes, &lines, &labels, &names, &heads, margin);
+            .map_or(0.0, |track| {
+                PHASE_ARROW_TRACK * (track as f64 + 1.0) + PHASE_ARROW_REACH
+            });
+    let taken = beside_lifelines(diagram, &shapes, &lines, &labels, &names, &row_of);
+    let (lanes, width) = lanes(diagram, &shapes, &labels, &taken, &heads, margin);
     lift_labels(diagram, &lanes, &row_of, &mut labels);
     // The names of the ports hang under the heads.
     let has_ports = heads.iter().any(|head| !head.ports.is_empty());
@@ -420,7 +434,17 @@ fn event_names(
             if !told || (events[event].name.is_empty() && !taken.is_empty()) {
                 return None;
             }
-            let side = if taken.contains(&1.0) && !taken.contains(&-1.0) {
+            // The sides on which a succession leaves and another arrives, one on each side of the
+            // height.
+            let crowded = |is_right: bool| {
+                [0, 1].iter().all(|end| {
+                    between_lifelines.iter().any(|ends| {
+                        ends[*end] == event && (events[ends[1 - end]].lifeline > lane) == is_right
+                    })
+                })
+            };
+            let goes_left = taken.contains(&1.0) || (crowded(true) && !crowded(false));
+            let side = if goes_left && !taken.contains(&-1.0) {
                 -1.0
             } else {
                 1.0
@@ -498,13 +522,75 @@ fn port_width(diagram: &Diagram, lifeline: usize) -> f64 {
     14.0 + regular_text_width(&format!("{name} {type_name}"), PORT_SIZE)
 }
 
-/// The horizontal place of each lifeline, and the width of the drawing.
-fn lanes(
+/// What stands beside a lifeline, between two rows.
+struct Taken {
+    lane: usize,
+    side: f64,
+    width: f64,
+    from: Option<usize>,
+    to: Option<usize>,
+}
+
+/// What stands beside the lifelines: names, lines of the order, and messages from a lifeline to
+/// itself.
+fn beside_lifelines(
     diagram: &Diagram,
     shapes: &[Shape],
     lines: &OrderLines,
     labels: &[Label],
     names: &[EventName],
+    row_of: &[Option<usize>],
+) -> Vec<Taken> {
+    let lane_of = |event: usize| diagram.events[event].lifeline;
+    let take = |lane: usize, side: f64, width: f64, events: &[usize]| {
+        let rows = || events.iter().filter_map(|event| row_of[*event]);
+        Taken {
+            lane,
+            side,
+            width,
+            from: rows().min(),
+            to: rows().max(),
+        }
+    };
+    let mut taken = Vec::new();
+    for name in names {
+        let width = event_name_width(diagram, name.event) + name.away;
+        taken.push(take(lane_of(name.event), name.side, width, &[name.event]));
+    }
+    for bypass in &lines.bypasses {
+        let events = [bypass.sources.as_slice(), &bypass.targets].concat();
+        taken.push(take(
+            bypass.lifeline,
+            bypass.side,
+            bypass.offset + 10.0,
+            &events,
+        ));
+    }
+    for (index, contradiction) in diagram.contradictions.iter().enumerate() {
+        let Some(succession) = contradiction.succession else {
+            continue;
+        };
+        let ends = diagram.successions[succession];
+        if lane_of(ends[0]) == lane_of(ends[1]) {
+            let bend = bend(diagram, names, lines, index);
+            taken.push(take(lane_of(ends[0]), bend, bend.abs() + 10.0, &ends));
+        }
+    }
+    for ((message, shape), label) in diagram.messages.iter().zip(shapes).zip(labels) {
+        if *shape == Shape::Loop {
+            let width = LOOP_WIDTH + label.width + label.room[0] + label.room[1] + 24.0;
+            taken.push(take(lane_of(message.ends[0]), 1.0, width, &message.ends));
+        }
+    }
+    taken
+}
+
+/// The horizontal place of each lifeline, and the width of the drawing.
+fn lanes(
+    diagram: &Diagram,
+    shapes: &[Shape],
+    labels: &[Label],
+    taken: &[Taken],
     heads: &[Head],
     margin: f64,
 ) -> (Vec<f64>, f64) {
@@ -533,35 +619,27 @@ fn lanes(
             before_first = f64::max(before_first, width);
         }
     };
-    for name in names {
-        let width = event_name_width(diagram, name.event) + name.away;
-        beside(&mut needs, lane_of(name.event), name.side, width);
+    for one in taken {
+        beside(&mut needs, one.lane, one.side, one.width);
     }
-    for bypass in &lines.bypasses {
-        beside(
-            &mut needs,
-            bypass.lifeline,
-            bypass.side,
-            bypass.offset + 10.0,
-        );
-    }
-    for (index, contradiction) in diagram.contradictions.iter().enumerate() {
-        let Some(succession) = contradiction.succession else {
-            continue;
-        };
-        let [source, target] = diagram.successions[succession];
-        if lane_of(source) == lane_of(target) {
-            let bend = bend(diagram, names, lines, index);
-            beside(&mut needs, lane_of(source), bend, bend.abs() + 10.0);
+    // At one height, what is on the right of a lifeline and what is on the left of the next both
+    // fit.
+    for right in taken.iter().filter(|one| one.side > 0.0) {
+        for left in taken.iter().filter(|one| one.side < 0.0) {
+            if left.lane == right.lane + 1 && left.from <= right.to && right.from <= left.to {
+                needs.push(Need {
+                    from: right.lane,
+                    to: left.lane,
+                    width: right.width + left.width,
+                });
+            }
         }
     }
     for ((message, shape), label) in diagram.messages.iter().zip(shapes).zip(labels) {
         let (source, target) = (lane_of(message.ends[0]), lane_of(message.ends[1]));
         let label_width = label.width + label.room[0] + label.room[1];
         match shape {
-            Shape::Loop => {
-                beside(&mut needs, source, 1.0, LOOP_WIDTH + label_width + 24.0);
-            }
+            Shape::Loop => {}
             // The line crosses its own height, so its label has half of it.
             Shape::Slanted => needs.push(Need {
                 from: source.min(target),

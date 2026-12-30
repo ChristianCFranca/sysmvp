@@ -98,6 +98,9 @@ export interface SequenceLayout {
   chosen: number | undefined;
 }
 
+/** Room for the head of an arrow between its line in the margin and the phase. */
+export const PHASE_ARROW_REACH = 5;
+
 const LINE_H = 13;
 const LABEL_ROOM = 15;
 
@@ -137,17 +140,19 @@ export function layoutSequence(model: SequenceModel, measure: TextMeasurer, toke
   }
   model.messages.forEach(({ ends: [source, target] }, index) => {
     const side = laneOf(target) < laneOf(source) ? -1 : 1;
+    // A loop goes round the names of the events between its ends.
+    const inside = [...names.values()].filter(({ event, side }) => side > 0 && laneOf(event) === laneOf(source) && rowOf[event]! > rowOf[source]! && rowOf[event]! < rowOf[target]!);
     labels[index].room = shapes[index] === "loop"
-      ? [bypassRoom(lines, rowOf, laneOf(source), 1, source, target), 0]
+      ? [Math.max(bypassRoom(lines, rowOf, laneOf(source), 1, source, target), ...inside.map(({ width }) => width - s.loopW)), 0]
       : [bypassRoom(lines, rowOf, laneOf(source), side, source), bypassRoom(lines, rowOf, laneOf(target), -side, target)];
   });
   const heads = lifelineHeads(model, measure, tokens);
   const hasPorts = heads.some((head) => head.ports.length > 0);
   const headHeight = hasPorts ? s.headWithPortsH : s.headH;
   const past = lines.phases.flatMap(({ track }) => (track === null ? [] : [track]));
-  const margin = s.marginW + (past.length > 0 ? s.phaseArrowTrackW * (Math.max(...past) + 1) : 0);
+  const margin = s.marginW + (past.length > 0 ? s.phaseArrowTrackW * (Math.max(...past) + 1) + PHASE_ARROW_REACH : 0);
 
-  const { lanes, width: used } = columns(model, shapes, lines, labels, names, heads, margin, measure, tokens);
+  const { lanes, width: used } = columns(model, shapes, lines, labels, names, rowOf, heads, margin, measure, tokens);
   const titles = model.phases.map((phase) => measure.lineWidth(phaseTitle(phase)) + s.phaseTitlePadX);
   const width = Math.max(used, ...titles.map((title) => margin + title + 2 * s.phaseInset + 8));
   liftLabels(model, lanes, rowOf, labels, tokens);
@@ -225,7 +230,10 @@ function eventLabels(model: SequenceModel, shapes: readonly MessageShape[], rowO
     const telling = taken.size === 0 || slanted || event.hasMultiplicity || contradicted.has(index) || between.some((ends) => ends.includes(index));
     if (!telling && which === "telling") return;
 
-    const side = taken.has(1) && !taken.has(-1) ? -1 : 1;
+    // The sides on which a succession leaves and another arrives, one on each side of the height.
+    const crowded = (side: number) => between.some(([source, target]) => source === index && Math.sign(laneOf(target) - lane) === side)
+      && between.some(([source, target]) => target === index && Math.sign(laneOf(source) - lane) === side);
+    const side = !taken.has(-1) && (taken.has(1) || (crowded(1) && !crowded(-1))) ? -1 : 1;
     let drop = taken.has(side) ? 12 : 0;
     // A succession that leaves on the side of the name goes down, one that arrives there comes
     // from above.
@@ -272,7 +280,7 @@ export function bendOf(model: SequenceModel, names: ReadonlyMap<number, EventLab
   return side * Math.max(widest, 34, bypasses + 14);
 }
 
-function columns(model: SequenceModel, shapes: readonly MessageShape[], lines: OrderLines, labels: readonly MessageLabel[], names: ReadonlyMap<number, EventLabel>, heads: readonly LifelineHead[], margin: number, measure: TextMeasurer, tokens: Tokens): { lanes: number[]; width: number } {
+function columns(model: SequenceModel, shapes: readonly MessageShape[], lines: OrderLines, labels: readonly MessageLabel[], names: ReadonlyMap<number, EventLabel>, rowOf: readonly (number | undefined)[], heads: readonly LifelineHead[], margin: number, measure: TextMeasurer, tokens: Tokens): { lanes: number[]; width: number } {
   const s = tokens.sequence;
   const laneOf = (event: number) => model.events[event].lifeline;
   const last = model.lifelines.length - 1;
@@ -287,20 +295,38 @@ function columns(model: SequenceModel, shapes: readonly MessageShape[], lines: O
     } else if (lane === last) afterLast = Math.max(afterLast, width);
     else needs.push({ from: lane, to: lane + 1, width });
   };
-  for (const name of names.values()) beside(laneOf(name.event), name.side, name.width);
-  for (const { lifeline, side, offset } of lines.bypasses) beside(lifeline, side, offset + 10);
+  /** What stands beside a lifeline, between the heights of two events. */
+  const taken: { lane: number; side: number; width: number; from: number; to: number }[] = [];
+  const take = (lane: number, side: number, width: number, events: readonly number[]) => {
+    const at = events.flatMap((event) => rowOf[event] ?? []);
+    taken.push({ lane, side: Math.sign(side), width, from: Math.min(...at), to: Math.max(...at) });
+  };
+  for (const name of names.values()) take(laneOf(name.event), name.side, name.width, [name.event]);
+  for (const { lifeline, side, offset, sources, targets } of lines.bypasses) take(lifeline, side, offset + 10, [...sources, ...targets]);
   for (const { closing, events } of model.contradictions) {
     if (closing?.kind !== "succession") continue;
-    const [source, target] = model.successions[closing.succession].ends;
-    if (laneOf(source) !== laneOf(target)) continue;
-    const bend = bendOf(model, names, lines, events, source);
-    beside(laneOf(source), bend, Math.abs(bend) + 10);
+    const { ends } = model.successions[closing.succession];
+    if (laneOf(ends[0]) !== laneOf(ends[1])) continue;
+    const bend = bendOf(model, names, lines, events, ends[0]);
+    take(laneOf(ends[0]), bend, Math.abs(bend) + 10, ends);
+  }
+  model.messages.forEach(({ ends }, index) => {
+    const { room, width } = labels[index];
+    if (shapes[index] === "loop") take(laneOf(ends[0]), 1, s.loopW + width + room[0] + room[1] + 24, ends);
+  });
+  for (const { lane, side, width } of taken) beside(lane, side, width);
+  // At one height, what is on the right of a lifeline and what is on the left of the next both fit.
+  for (const right of taken) {
+    if (right.side < 0) continue;
+    for (const left of taken) {
+      if (left.side < 0 && left.lane === right.lane + 1 && left.from <= right.to && right.from <= left.to) needs.push({ from: right.lane, to: left.lane, width: right.width + left.width });
+    }
   }
   model.messages.forEach(({ ends }, index) => {
     const [source, target] = ends.map(laneOf);
     const { room } = labels[index];
     const width = labels[index].width + room[0] + room[1];
-    if (shapes[index] === "loop") return beside(source, 1, s.loopW + width + 24);
+    if (shapes[index] === "loop") return;
     // A slanted line crosses its own height, so its label has half of it.
     needs.push({ from: Math.min(source, target), to: Math.max(source, target), width: shapes[index] === "slanted" ? 2 * width + 50 : width + 34 });
   });

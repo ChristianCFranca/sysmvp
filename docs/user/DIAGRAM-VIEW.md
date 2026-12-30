@@ -145,14 +145,17 @@ order means something. To compare two events, follow the solid lines and the arr
 A legend under the drawing says the same, so an exported image can be read without the panel.
 
 - A lifeline is solid between two events that the model orders, and dashed elsewhere. When the order
-  passes over an event that is free, a solid line goes round it.
+  passes over an event that is free, a solid line goes round it. A line that is cut by a gap goes
+  under the one that crosses it: the two do not meet.
 - A message is slanted when something else happens between its two ends, as when two messages cross in
   transit.
 - A succession between two lifelines is a dashed arrow. One within a lifeline is the solid line
   between its events. An arrow from one phase to the next says that everything in the first comes
   before everything in the second.
-- When the successions contradict each other, the view still draws every message. It marks in red the
-  `then` that closes the cycle, and a notice names the events.
+- When the successions contradict each other, the view still draws every message. The events that
+  the model orders in a circle are red, with the messages between them and the `then` that closes
+  the circle: no run can follow all of it. The legend says so, and in the panel a notice names the
+  events.
 
 An event is named where its name tells something, such as an event without a message or with a
 multiplicity. **Event names** in the toolbar shows all of them.
