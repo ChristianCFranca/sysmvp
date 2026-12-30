@@ -682,6 +682,11 @@
           "default": "auto",
           "description": "Theme of the views drawn by the fork's renderer. The theme button in the Views toolbar switches between light and dark."
         },
+        "sysmvp.views.backgroundGrid": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the grid of dots behind the views. The grid button in the Views toolbar switches it. Exported files never have the grid."
+        },
         "sysmvp.sidebar.showOriginal": {
           "type": "boolean",
           "default": false,

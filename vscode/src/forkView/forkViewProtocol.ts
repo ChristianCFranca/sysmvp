@@ -54,6 +54,8 @@ export type ForkViewHostMessage =
   | { type: "follow"; follow: ForkViewFollow }
   | { type: "status"; text: string; busy: boolean }
   | { type: "theme"; theme: ForkViewThemePreference }
+  /** `sysmvp.views.backgroundGrid`: whether the dots behind a drawing show. */
+  | { type: "backgroundGrid"; shown: boolean }
   /** The reader chose a PNG export; `transparent` leaves the canvas unpainted. */
   | { type: "exportPng"; transparent: boolean };
 
@@ -71,6 +73,7 @@ export type ForkViewWebviewMessage =
   /** The PNG button: the panel asks about the background, then sends `exportPng`. */
   | { type: "choosePng" }
   | { type: "setTheme"; theme: "light" | "dark" }
+  | { type: "setBackgroundGrid"; shown: boolean }
   | { type: "setOrientation"; handle: string; orientation: ForkViewOrientation }
   | { type: "pin"; key: string; pinned: boolean }
   | { type: "setFollow"; enabled: boolean }

@@ -35,6 +35,8 @@ const PANEL_TYPE = "spec42.forkView";
 export const FORK_VIEW_ID = "spec42ForkView";
 /** `sysmvp.views.theme`: the drawing's theme, `auto` following the editor. */
 const THEME_KEY = "views.theme";
+/** `sysmvp.views.backgroundGrid`: the dots behind a drawing. */
+const BACKGROUND_GRID_KEY = "views.backgroundGrid";
 /** Workspace state: the reading direction chosen for each view, by `viewKey`. */
 const ORIENTATION_STATE = "spec42.forkView.orientation";
 /** Workspace state: the views the reader pinned and those opened last, by `viewKey`. */
@@ -92,6 +94,10 @@ function themePreference(): ForkViewThemePreference {
   return value === "light" || value === "dark" ? value : "auto";
 }
 
+function backgroundGridShown(): boolean {
+  return getSetting<boolean>(BACKGROUND_GRID_KEY) !== false;
+}
+
 /** Where the fork's view is shown: a side bar view or an editor panel. */
 export interface ForkViewSurface {
   readonly webview: vscode.Webview;
@@ -139,6 +145,7 @@ export class ForkViewHost implements vscode.Disposable {
       vscode.workspace.onDidRenameFiles(() => this.scheduleRefresh()),
       vscode.workspace.onDidChangeConfiguration((event) => {
         if (settingChanged(event, THEME_KEY)) this.post({ type: "theme", theme: themePreference() });
+        if (settingChanged(event, BACKGROUND_GRID_KEY)) this.post({ type: "backgroundGrid", shown: backgroundGridShown() });
       }),
     );
   }
@@ -214,6 +221,9 @@ export class ForkViewHost implements vscode.Disposable {
         return;
       case "setTheme":
         await vscode.workspace.getConfiguration(SETTINGS_SECTION).update(THEME_KEY, message.theme, vscode.ConfigurationTarget.Global);
+        return;
+      case "setBackgroundGrid":
+        await vscode.workspace.getConfiguration(SETTINGS_SECTION).update(BACKGROUND_GRID_KEY, message.shown, vscode.ConfigurationTarget.Global);
         return;
       case "error":
         void vscode.window.showErrorMessage(`SysMVP view: ${message.text}`);
@@ -422,7 +432,7 @@ export class ForkViewHost implements vscode.Disposable {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="${style}">
 <title>View</title></head>
-<body data-fonts="${fonts}" data-theme-preference="${themePreference()}">
+<body data-fonts="${fonts}" data-theme-preference="${themePreference()}" data-background-grid="${backgroundGridShown() ? "on" : "off"}">
 <header class="fv-toolbar">
   <button id="fv-picker" class="fv-picker" title="Go to view (/)" aria-haspopup="dialog" aria-expanded="false"></button>
   <button id="fv-follow" class="fv-icon" aria-pressed="false"></button>
@@ -434,6 +444,7 @@ export class ForkViewHost implements vscode.Disposable {
   <button id="fv-event-names" title="Show the names of all the events" aria-pressed="false" hidden>Event names</button>
   <button id="fv-phases" title="Close or open all the phases" hidden>Collapse all</button>
   <button id="fv-isolate" title="Show only the messages of the selected lifeline" hidden>Isolate lifeline</button>
+  <button id="fv-background-grid" class="fv-icon"></button>
   <button id="fv-theme" class="fv-icon" title="Switch theme" aria-label="Switch theme"></button>
   <button id="fv-csv" title="Export the table as CSV" hidden>CSV</button>
   <button id="fv-export" title="Export SVG with embedded fonts">SVG</button>

@@ -75,7 +75,7 @@ body { position: relative; }
   background-image: radial-gradient(circle, var(--fv-dot) 1px, transparent 1.3px);
   cursor: grab; touch-action: none; user-select: none;
 }
-.fv-canvas.fv-grid-off { background-image: none; }
+.fv-canvas.fv-grid-off, body[data-background-grid="off"] .fv-canvas { background-image: none; }
 .fv-canvas:focus-visible { border-color: var(--vscode-focusBorder); }
 .fv-canvas.fv-dragging, .fv-canvas.fv-dragging * { cursor: grabbing !important; }
 .fv-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }

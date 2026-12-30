@@ -244,6 +244,7 @@ full table in the
 | Setting | What it does |
 | --- | --- |
 | `sysmvp.views.theme` | `auto` (follow the editor), `light` or `dark`. |
+| `sysmvp.views.backgroundGrid` | Show the grid of dots behind the views (on by default). |
 | `sysmvp.sidebar.showOriginal` | Show the original Help and Library panels in the side bar. |
 
 Settings written with the former `spec42.` prefix still work.
