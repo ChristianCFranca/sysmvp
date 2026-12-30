@@ -14,6 +14,7 @@
 
 mod crossings;
 mod layout;
+mod loops;
 mod order;
 
 use diagram_product::wire::{SequenceClosing, SequenceEndpoint, SequenceHead, SequenceScene};
@@ -23,9 +24,10 @@ use serde_json::Value;
 use self::crossings::{crossings, SolidLine};
 use self::layout::{
     event_name, label_span, port_name, Bar, Head, LabelPlace, Layout, Shape, EVENT_SIZE, ITEM_SIZE,
-    KEYWORD_SIZE, LABEL_LINE, LOOP_WIDTH, MESSAGE_SIZE, NAME_SIZE, PHASE_ARROW_REACH,
-    PHASE_ARROW_TRACK, PHASE_TITLE, PORT_HALF, PORT_SIZE, TYPE_SIZE,
+    KEYWORD_SIZE, LABEL_LINE, MESSAGE_SIZE, NAME_SIZE, PHASE_ARROW_REACH, PHASE_ARROW_TRACK,
+    PHASE_TITLE, PORT_HALF, PORT_SIZE, TYPE_SIZE,
 };
+use self::loops::loop_line;
 use crate::behavior_common::PreparedView;
 use crate::json_util::{as_array_opt, field};
 use crate::svg::{format_number as n, regular_text_width, Element};
@@ -1007,19 +1009,7 @@ impl Drawing<'_> {
         // The line stops short of the dots.
         let (start, end) = (5.0, 6.0);
         let (line, tip) = if layout.shapes[index] == Shape::Loop {
-            let far = from.0 + layout.labels[index].room[0] + LOOP_WIDTH;
-            let tip = (to.0 + end, to.1);
-            (
-                format!(
-                    "M{} {}H{}V{}H{}",
-                    n(from.0 + start),
-                    n(from.1),
-                    n(far),
-                    n(to.1),
-                    n(tip.0 + 9.0)
-                ),
-                (tip, 180.0),
-            )
+            loop_line(from, to, &layout.labels[index], [start, end, 9.0])
         } else {
             self.clear_of_events(from, to, [start, end, 9.0])
         };
@@ -1061,7 +1051,7 @@ impl Drawing<'_> {
                 from.1 + 16.0 + second_line + label.lift
             }
             LabelPlace::BelowTarget => to.1 + 16.0 + second_line + label.lift,
-            LabelPlace::BesideLoop => (from.1 + to.1) / 2.0 + 4.0 + second_line / 2.0,
+            LabelPlace::BesideLoop => label.middle + 4.0 + second_line / 2.0,
         };
         // From the end of the line it stands at, so that it keeps to it in any font.
         let (x, anchor) = match label.place {

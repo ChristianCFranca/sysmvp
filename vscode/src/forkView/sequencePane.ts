@@ -7,6 +7,7 @@ import {
   drawSequence,
   focusSequence,
   orderAround,
+  orderAroundMessage,
   unorderedWithMessage,
   type SequenceDrawing,
   type SequenceModel,
@@ -35,15 +36,16 @@ export interface SequenceHost {
  * centre at the same place. */
 export type SequencePlace = "start" | "same" | { keep: string; by: "top" | "centre" };
 
-/** What the reader follows, by the key of its declaration. An event is in the options instead: it
- * is drawn, and so an exported image has it too. */
-type Selection = { message: string } | { lifeline: string } | undefined;
+/** The lifeline that the reader follows, by the key of its declaration. An event or a message is in
+ * the options instead: it is drawn, and so an exported image has it too. */
+type Selection = { lifeline: string } | undefined;
 
 /** The room over the heads when they hold on to the top of the canvas, and beside a label that
  * moved into sight, in pixels. */
 const MARGIN = 8;
 /** At most this many names in the line under the canvas. */
 const NAMES_TOLD = 5;
+const EXPORTED = "An exported image shows the same marks.";
 
 const SVG = "http://www.w3.org/2000/svg";
 const clamp = (value: number, least: number, most: number) => Math.min(Math.max(value, least), Math.max(least, most));
@@ -60,7 +62,7 @@ export class SequencePane {
   constructor(controls: SequenceControls, host: SequenceHost) {
     this.controls = controls;
     this.host = host;
-    this.options = { ...DEFAULT_SEQUENCE_OPTIONS, ...host.load(), event: null };
+    this.options = { ...DEFAULT_SEQUENCE_OPTIONS, ...host.load(), event: null, message: null };
     controls.names.addEventListener("click", () => this.choose({ names: this.options.names === "all" ? "telling" : "all" }, "same"));
     controls.phases.addEventListener("click", () => {
       const keys = this.phaseKeys();
@@ -69,7 +71,7 @@ export class SequencePane {
     });
     controls.isolate.addEventListener("click", () => {
       if (this.isolated()) this.choose({ isolated: null }, "start");
-      else if (this.selection && "lifeline" in this.selection) this.choose({ isolated: this.selection.lifeline }, "start");
+      else if (this.selection) this.choose({ isolated: this.selection.lifeline }, "start");
     });
   }
 
@@ -150,20 +152,28 @@ export class SequencePane {
       this.choose({ closed: next }, { keep: `[data-phase="${CSS.escape(phase)}"]`, by: "top" });
       return true;
     }
-    const event = element?.getAttribute("data-event") ?? null;
-    const marked = event ?? this.options.event;
-    if (marked !== null) {
-      this.selection = undefined;
-      this.choose({ event: event === this.options.event ? null : event }, { keep: `[data-event="${CSS.escape(marked)}"] > :first-child`, by: "centre" });
-      if (event !== null) return false;
-    }
     const node = Number(element?.getAttribute("data-node") ?? Number.NaN);
     const { messages, lifelines } = this.drawing.model;
-    const message = messages.find((entry) => entry.node === node);
+    const event = element?.getAttribute("data-event") ?? null;
+    const message = event === null ? messages.find((entry) => entry.node === node)?.key ?? null : null;
+    const place = this.placeOf(event, message) ?? this.placeOf(this.options.event, this.options.message);
+    if (place) {
+      this.selection = undefined;
+      const isSame = event === this.options.event && message === this.options.message;
+      this.choose(isSame ? { event: null, message: null } : { event, message }, place);
+      if (event !== null || message !== null) return false;
+    }
     const lifeline = lifelines.find((entry) => entry.node === node);
-    this.selection = message ? { message: message.key } : lifeline ? { lifeline: lifeline.key } : undefined;
+    this.selection = lifeline && { lifeline: lifeline.key };
     this.refresh();
     return false;
+  }
+
+  /** Where an event or a message is in the drawing, to find it there again in the next one. */
+  private placeOf(event: string | null, message: string | null): SequencePlace | undefined {
+    const node = this.drawing?.model.messages.find(({ key }) => key === message)?.node;
+    const selector = event !== null ? `[data-event="${CSS.escape(event)}"]` : node !== undefined ? `.vr-message[data-node="${node}"]` : undefined;
+    return selector === undefined ? undefined : { keep: `${selector} > :first-child`, by: "centre" };
   }
 
   private choose(change: Partial<SequenceOptions>, place: SequencePlace): void {
@@ -184,25 +194,29 @@ export class SequencePane {
     return !!this.whole?.lifelines.some(({ key }) => key === this.options.isolated);
   }
 
-  private chosen(model: SequenceModel): number {
-    return this.options.event === null ? -1 : model.events.findIndex(({ key }) => key === this.options.event);
+  private chosen(model: SequenceModel): { event: number; message: number } {
+    return {
+      event: model.events.findIndex(({ key }) => key === this.options.event),
+      message: model.messages.findIndex(({ key }) => key === this.options.message),
+    };
   }
 
   private refresh(): void {
     const { stage, names, phases, isolate, about } = this.controls;
     const shown = !!this.whole;
     names.hidden = !shown;
-    // The events around a chosen one all have their names.
-    const chosen = this.drawing ? this.chosen(this.drawing.model) : -1;
-    names.setAttribute("aria-pressed", String(this.options.names === "all" || chosen >= 0));
-    names.disabled = chosen >= 0;
+    // The events around what is chosen all have their names.
+    const chosen = this.drawing && this.chosen(this.drawing.model);
+    const isChosen = !!chosen && (chosen.event >= 0 || chosen.message >= 0);
+    names.setAttribute("aria-pressed", String(this.options.names === "all" || isChosen));
+    names.disabled = isChosen;
     phases.hidden = this.phaseKeys().length === 0;
     phases.textContent = this.allClosed() ? "Expand all" : "Collapse all";
     isolate.hidden = !shown;
     isolate.textContent = this.isolated() ? "Show all lifelines" : "Isolate lifeline";
-    isolate.disabled = !this.isolated() && !(this.selection && "lifeline" in this.selection);
+    isolate.disabled = !this.isolated() && !this.selection;
     about.hidden = !shown;
-    stage.querySelectorAll(".fv-chosen, .fv-dim, .fv-open").forEach((marked) => marked.classList.remove("fv-chosen", "fv-dim", "fv-open"));
+    stage.querySelectorAll(".fv-chosen, .fv-dim").forEach((marked) => marked.classList.remove("fv-chosen", "fv-dim"));
     if (this.whole && this.drawing) about.replaceChildren(...this.mark(this.whole, this.drawing.model, this.selection));
   }
 
@@ -212,29 +226,25 @@ export class SequencePane {
     const strong = (text: string) => Object.assign(document.createElement("strong"), { textContent: text });
     const laneOf = (event: number) => model.lifelines[model.events[event].lifeline];
 
-    const chosen = this.chosen(model);
-    if (chosen >= 0) {
-      const { before, after, free } = orderAround(model, chosen);
+    const { event: chosen, message: index } = this.chosen(model);
+    const tell = ({ before, after, free }: ReturnType<typeof orderAround>) => {
       const count = (some: number[], what: string) => (some.length === 0 ? [] : [`${plural(some.length, "event")} ${what}`]);
       const told = [...count(before, "always before it"), ...count(after, "always after it"), ...count(free, "free, before or after it")];
-      return [strong(model.events[chosen].name || "This event"), `, on ${laneOf(chosen).name}: ${told.join(", ") || "the only event here"}. An exported image shows the same marks.`];
-    }
-    const index = selection && "message" in selection ? model.messages.findIndex(({ key }) => key === selection.message) : -1;
+      return `${told.join(", ") || "nothing else happens here"}.`;
+    };
+    if (chosen >= 0) return [strong(model.events[chosen].name || "This event"), `, on ${laneOf(chosen).name}: ${tell(orderAround(model, chosen))} ${EXPORTED}`];
     if (index >= 0) {
-      const { node, name, ends } = model.messages[index];
+      const { name, ends } = model.messages[index];
       const open = unorderedWithMessage(model, index);
-      mark(`.vr-message[data-node="${node}"]`, "fv-chosen");
-      for (const event of open.events) mark(`.vr-event[data-event="${CSS.escape(model.events[event].key)}"]`, "fv-open");
-      for (const other of open.messages) mark(`.vr-message[data-node="${model.messages[other].node}"]`, "fv-open");
       const more = open.names.length - NAMES_TOLD;
       const named = more > 0 ? [...open.names.slice(0, NAMES_TOLD), `${more} more`] : open.names;
-      const told = [named.slice(0, -1).join(", "), named[named.length - 1]].filter(Boolean).join(" or ") || "what is marked";
+      const told = [named.slice(0, -1).join(", "), named[named.length - 1]].filter(Boolean).join(" or ") || "the hollow events";
       const order = open.events.length === 0
-        ? "Its order with everything else in the view is set."
-        : `The model does not order it with ${told}.`;
-      return [strong(name || "This message"), `, from ${laneOf(ends[0]).name} to ${laneOf(ends[1]).name}. ${order}`];
+        ? ""
+        : ` The model does not order all of it with ${told}.`;
+      return [strong(name || "This message"), `, from ${laneOf(ends[0]).name} to ${laneOf(ends[1]).name}: ${tell(orderAroundMessage(model, index))}${order} ${EXPORTED}`];
     }
-    const lane = selection && "lifeline" in selection ? model.lifelines.findIndex(({ key }) => key === selection.lifeline) : -1;
+    const lane = selection ? model.lifelines.findIndex(({ key }) => key === selection.lifeline) : -1;
     if (lane >= 0) {
       const { node, name, key } = model.lifelines[lane];
       const own = new Set(focusSequence(whole, { closed: [], isolated: key }).messages.map((message) => message.key));

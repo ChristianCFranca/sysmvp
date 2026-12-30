@@ -2,8 +2,8 @@
    the toolbar follows the editor's theme variables, the canvas the drawing's theme. */
 html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
 body { display: flex; flex-direction: column; font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); color: var(--vscode-foreground); background: var(--vscode-sideBar-background, var(--vscode-editor-background)); }
-body[data-drawing-theme="light"] { --fv-dot: rgba(4, 3, 22, 0.16); --fv-highlight: #2563eb; --fv-highlight-fill: rgba(37, 99, 235, 0.06); --fv-open: #92400e; }
-body[data-drawing-theme="dark"] { --fv-dot: rgba(235, 235, 235, 0.12); --fv-highlight: #58a6ff; --fv-highlight-fill: rgba(88, 166, 255, 0.08); --fv-open: #fbbf24; }
+body[data-drawing-theme="light"] { --fv-dot: rgba(4, 3, 22, 0.16); --fv-highlight: #2563eb; --fv-highlight-fill: rgba(37, 99, 235, 0.06); }
+body[data-drawing-theme="dark"] { --fv-dot: rgba(235, 235, 235, 0.12); --fv-highlight: #58a6ff; --fv-highlight-fill: rgba(88, 166, 255, 0.08); }
 
 .fv-toolbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px 8px; }
 .fv-toolbar button { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border: none; border-radius: 2px; padding: 3px 9px; cursor: pointer; line-height: 16px; }
@@ -84,8 +84,8 @@ body { position: relative; }
 .fv-stage .vr-canvas { fill: transparent; }
 .fv-stage [data-node], .fv-stage [data-declared], .fv-stage [data-phase] { cursor: pointer; }
 
-/* Sequence View. The heads hold on to the top of the canvas over a ground of its colour; what is
-   selected stands out, and so does what the model sets no order with. */
+/* Sequence View. The heads hold on to the top of the canvas over a ground of its colour, and
+   the one that is selected stands out. */
 .fv-about { padding: 0 14px 8px; color: var(--vscode-descriptionForeground); line-height: 1.4; }
 .fv-about strong { color: var(--vscode-foreground); }
 .fv-stage .fv-heads-ground { visibility: hidden; fill: var(--fv-canvas); stroke: var(--fv-dot); }
@@ -93,9 +93,6 @@ body { position: relative; }
 .fv-stage .vr-phase:hover > rect { stroke: var(--fv-highlight); }
 .fv-stage .fv-dim { opacity: 0.16; }
 .fv-stage .vr-heads .fv-chosen rect { stroke: var(--fv-highlight); stroke-width: 2.25px; }
-.fv-stage .vr-edge.fv-chosen path:not(.fv-hit) { stroke: var(--fv-highlight); stroke-width: 2.25px; }
-.fv-stage .vr-edge.fv-open path:not(.fv-hit) { stroke: var(--fv-open); }
-.fv-stage .vr-event.fv-open circle { fill: var(--fv-open); }
 .fv-stage .vr-event { cursor: pointer; }
 
 /* Hover. Boxes and ports get an outline drawn around them; edges recolour their lines. */
