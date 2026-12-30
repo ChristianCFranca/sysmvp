@@ -76,6 +76,26 @@ describe("rendering", () => {
     }
   });
 
+  it("stops every arrowhead and diamond at the border it meets, without painting over it", async () => {
+    // A route ends on the middle of a border; a succession, on its anchor one pixel outside it.
+    const touching = (TOKENS.stroke.edge + TOKENS.stroke.usage) / 2;
+    const met = new Set<string>();
+    for (const name of fixtureNames()) {
+      const { layout, svg } = await render(name, "light");
+      for (const { edge, points } of layout.edges) {
+        const group = svg.split('<g class="vr-edge ').find((part) => part.includes(`data-id="${edge.id}"`)) ?? "";
+        const glyphs = [...group.split("</g>")[0].matchAll(/<path d="([^"]*)"/g)].slice(1);
+        const ends = [points[0], points[points.length - 1]];
+        const distances = glyphs.flatMap(([, d]) => [...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].flatMap(([, x, y]) => ends.map((end) => Math.hypot(Number(x) - end.x, Number(y) - end.y))));
+        if (distances.length === 0) continue;
+        const expected = edge.style === "af-succession" ? touching - 1 : touching;
+        expect(Math.min(...distances), `${name} ${edge.id}`).toBeGreaterThanOrEqual(expected - 0.02);
+        if (Math.min(...distances) <= expected + 0.02) met.add(edge.style);
+      }
+    }
+    expect([...met].sort()).toEqual(expect.arrayContaining(["af-flow", "af-succession", "composite-membership", "dependency", "feature-typing", "transition"]));
+  });
+
   it("changes only colours between themes", async () => {
     const light = await render("webshop-connections", "light");
     const dark = await render("webshop-connections", "dark");

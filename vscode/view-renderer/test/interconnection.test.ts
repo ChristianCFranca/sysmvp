@@ -188,9 +188,11 @@ describe("flows with no connection between the same two ports", () => {
       const boxes = new Map<string, { x: number; y: number; width: number; height: number }>();
       const visit = (list: typeof layout.nodes) => list.forEach((node) => { node.ports.forEach((placed) => boxes.set(placed.port.id, placed.box)); visit(node.children); });
       visit(layout.nodes);
-      const touches = (id: string, x: number, y: number) => {
+      // The stroke of a tip meets the outer side of the border, not the line in its middle.
+      const tipSlack = (TOKENS.stroke.edge + TOKENS.stroke.usage) / 2 + 0.02;
+      const touches = (id: string, x: number, y: number, slack = 0.5) => {
         const box = boxes.get(id)!;
-        return x >= box.x - 0.5 && x <= box.x + box.width + 0.5 && y >= box.y - 0.5 && y <= box.y + box.height + 0.5;
+        return x >= box.x - slack && x <= box.x + box.width + slack && y >= box.y - slack && y <= box.y + box.height + slack;
       };
       const starts = new Set<string>();
       for (const [source, target] of [["thermostat", "boiler"], ["boiler", "thermostat"]].map(([a, b]) => [port(a, "control"), port(b, "control")])) {
@@ -198,7 +200,7 @@ describe("flows with no connection between the same two ports", () => {
         expect(groups, orientation).toHaveLength(source === port("thermostat", "control") ? 2 : 1);
         for (const [, x, y, tipX, tipY] of groups) {
           expect(touches(source, Number(x), Number(y)), orientation).toBe(true);
-          expect(touches(target, Number(tipX), Number(tipY)), orientation).toBe(true);
+          expect(touches(target, Number(tipX), Number(tipY), tipSlack), orientation).toBe(true);
           starts.add(orientation === "horizontal" ? y : x);
         }
       }
