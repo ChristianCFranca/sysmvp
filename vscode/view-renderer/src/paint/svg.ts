@@ -1,6 +1,6 @@
 // SVG writing helpers shared by every painter.
 import type { Point } from "../geometry.ts";
-import type { PaintContext } from "../registry.ts";
+import type { MeasureContext, PaintContext } from "../registry.ts";
 import type { TextLine } from "../scene.ts";
 import type { Palette } from "../tokens.ts";
 
@@ -92,7 +92,7 @@ export type ArrowKind = "open" | "filled" | "hollow";
  * border it meets, and the stroke around the tip reaches half its width further: without this the
  * glyph would be painted across the border and into the box. With it, the two strokes touch.
  */
-export function tipClearance(context: PaintContext): number {
+export function tipClearance(context: MeasureContext): number {
   return (context.tokens.stroke.edge + context.tokens.stroke.usage) / 2;
 }
 
@@ -124,6 +124,11 @@ export function arrowHead(points: readonly Point[], atEnd: boolean, kind: ArrowK
   };
 }
 
+/** The straight line an arrowhead takes up at the end of its route. */
+export function headStretch(kind: ArrowKind, context: MeasureContext): number {
+  return tipClearance(context) + context.tokens.arrow[kind].length;
+}
+
 /** The route with one end pulled back by `inset`, so the glyph drawn there is not crossed. */
 export function shorten(points: readonly Point[], atEnd: boolean, inset: number): Point[] {
   if (inset <= 0 || points.length < 2) return [...points];
@@ -151,19 +156,46 @@ export function parallelRoute(points: readonly Point[], distance: number): Point
   });
 }
 
-/** The point at half the route's length and the direction of the segment it lies on. */
-export function midpoint(points: readonly Point[]): { point: Point; direction: Point } {
-  const lengths = points.slice(1).map((point, i) => Math.hypot(point.x - points[i].x, point.y - points[i].y));
-  let remaining = lengths.reduce((sum, length) => sum + length, 0) / 2;
-  for (let i = 0; i < lengths.length; i += 1) {
-    if (remaining <= lengths[i] || i === lengths.length - 1) {
-      const t = lengths[i] === 0 ? 0 : Math.min(1, remaining / lengths[i]);
-      const a = points[i];
-      const b = points[i + 1];
-      const length = lengths[i] || 1;
-      return { point: { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }, direction: { x: (b.x - a.x) / length, y: (b.y - a.y) / length } };
-    }
-    remaining -= lengths[i];
+/** How far the middle of a glyph `length` long stays from a corner of its route: clear of the
+ * rounded corner by `space.arrowBendGap`. */
+export function cornerClearance(length: number, context: MeasureContext): number {
+  return length / 2 + context.tokens.radius.edgeCorner + context.tokens.space.arrowBendGap;
+}
+
+/**
+ * Where an arrow `length` long sits on the line of a route, and the way it points there: the
+ * middle of the route, moved clear of its bends and ends. It lies on a stretch that runs the way
+ * the route leaves its box, which is the way the view reads, so an arrow never points across the
+ * view on a jog between two such stretches: with its middle on a jog, a route has its arrow on the
+ * next stretch towards the target. Without a stretch long enough, it is the middle of the longest.
+ */
+export function arrowOnRoute(points: readonly Point[], length: number, context: MeasureContext): { point: Point; direction: Point } {
+  const stretches: { from: Point; direction: Point; start: number; length: number; lo: number; hi: number }[] = [];
+  let total = 0;
+  const atEnd = length / 2 + context.tokens.space.arrowBendGap;
+  const atCorner = cornerClearance(length, context);
+  for (let i = 0; i + 1 < points.length; i += 1) {
+    const [a, b] = [points[i], points[i + 1]];
+    const size = Math.hypot(b.x - a.x, b.y - a.y);
+    if (size === 0) continue;
+    const lo = i === 0 ? atEnd : atCorner;
+    const hi = size - (i + 2 === points.length ? atEnd : atCorner);
+    stretches.push({ from: a, direction: { x: (b.x - a.x) / size, y: (b.y - a.y) / size }, start: total, length: size, lo, hi });
+    total += size;
   }
-  return { point: points[0], direction: { x: 1, y: 0 } };
+  if (stretches.length === 0) return { point: points[0], direction: { x: 1, y: 0 } };
+  const at = (stretch: (typeof stretches)[number], offset: number) => ({
+    point: { x: stretch.from.x + stretch.direction.x * offset, y: stretch.from.y + stretch.direction.y * offset },
+    direction: stretch.direction,
+  });
+  const first = stretches[0].direction;
+  const reads = ({ direction }: { direction: Point }) => Math.abs(direction.x * first.x + direction.y * first.y) > 0.5;
+  const clear = stretches.filter(({ lo, hi }) => lo <= hi);
+  const wanted = clear.some(reads) ? clear.filter(reads) : clear;
+  if (wanted.length === 0) {
+    const longest = stretches.reduce((best, each) => (each.length > best.length ? each : best));
+    return at(longest, longest.length / 2);
+  }
+  const best = wanted.find((stretch) => stretch.start + stretch.length >= total / 2) ?? wanted[wanted.length - 1];
+  return at(best, Math.min(best.hi, Math.max(best.lo, total / 2 - best.start)));
 }

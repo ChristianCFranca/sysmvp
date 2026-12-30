@@ -25,7 +25,7 @@ import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, PaintContext, RendererModule } from "../registry.ts";
 import { run, type SceneContent, type SceneEdge, type SceneEdgeLabel, type SceneNode, type ScenePort, type Side, type TextLine } from "../scene.ts";
 import { edgeGroup, paintLabels } from "../paint/edges.ts";
-import { arrowHead, attrs, baselineOf, n, parallelRoute, roundedPath, shorten, textLine } from "../paint/svg.ts";
+import { arrowHead, cornerClearance, headStretch, attrs, baselineOf, n, parallelRoute, roundedPath, shorten, textLine } from "../paint/svg.ts";
 import { TOKENS, type Palette } from "../tokens.ts";
 
 /** The edge style of a connection or interface drawn by this module. */
@@ -370,7 +370,7 @@ function flowNodes(placed: PlacedLabel, flows: FlowNode[], stretch: readonly [Po
   // colour. Every triangle of the group sits on the one stretch of the line the labels are beside:
   // next to each label when the stretch runs along the labels, or spread along it when it runs
   // across.
-  const margin = arrow.length + tokens.radius.edgeCorner;
+  const margin = cornerClearance(arrow.length, context);
   const groupAnchor = nearestOnRoute(stretch, { x: box.x + box.width / 2, y: box.y + box.height / 2 }, margin);
   let x = box.x;
   const anchors = flows.map((flow) => {
@@ -434,6 +434,7 @@ function readingStretch(points: readonly Point[], box: Box, turned: boolean): re
 function flowPainter(id: string): EdgePainter {
   return {
     id,
+    glyphStretch: (context) => headStretch("filled", context),
     labelSize(label, edge, context) {
       const s = context.tokens.space;
       const lines = ((label as Partial<FlowLanesLabel>).lanes ?? []).map((lane) => lane.line);

@@ -107,6 +107,9 @@ export interface EdgePainter {
   id: string;
   /** The room a label of this edge needs, when it is not just its lines of text. */
   labelSize?(label: SceneEdgeLabel, edge: SceneEdge, context: MeasureContext): { width: number; height: number };
+  /** How much of the route next to a box the glyph there takes up. The layout keeps the first bend
+   * past it, by `space.arrowBendGap`, so a glyph never sits on a curve. None without a glyph. */
+  glyphStretch?(context: MeasureContext): number;
   paint(edge: PlacedEdge, context: PaintContext): string;
 }
 

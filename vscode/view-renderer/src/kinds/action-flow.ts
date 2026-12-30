@@ -30,7 +30,7 @@ import { run, type SceneCompartment, type SceneContent, type SceneEdge, type Sce
 import type { PlacedNode } from "../geometry.ts";
 import { boxPainter, nodeGroup } from "../paint/shapes.ts";
 import { edgeGroup, paintLabels } from "../paint/edges.ts";
-import { arrowHead, attrs, baselineOf, esc, n, roundedPath, shorten, textLine, tipClearance } from "../paint/svg.ts";
+import { arrowHead, headStretch, attrs, baselineOf, esc, n, roundedPath, shorten, textLine, tipClearance } from "../paint/svg.ts";
 import { TOKENS, type Palette } from "../tokens.ts";
 
 /** The qualified names of the library features a flow starts and ends at (Actions::Action). */
@@ -529,6 +529,7 @@ const controlPortPainter: PortPainter = {
 function flowLine(id: string, options: { dashed: boolean; head: "open" | "filled" }): EdgePainter {
   return {
     id,
+    glyphStretch: (context) => headStretch(options.head, context),
     paint(placed, context) {
       if (placed.points.length < 2) return "";
       const theme = context.theme;

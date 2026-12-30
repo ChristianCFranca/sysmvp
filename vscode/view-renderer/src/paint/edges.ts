@@ -4,7 +4,7 @@
 import type { PlacedEdge, PlacedLabel } from "../geometry.ts";
 import type { EdgePainter, PaintContext, PortPainter } from "../registry.ts";
 import type { Palette } from "../tokens.ts";
-import { arrowHead, attrs, baselineOf, midpoint, n, roundedPath, shorten, textLine, type ArrowKind } from "./svg.ts";
+import { arrowHead, arrowOnRoute, attrs, baselineOf, headStretch, n, roundedPath, shorten, textLine, type ArrowKind } from "./svg.ts";
 
 export const corePort: PortPainter = {
   id: "port",
@@ -82,6 +82,7 @@ interface LineStyle {
 export function lineStyle(style: LineStyle): EdgePainter {
   return {
     id: style.id,
+    glyphStretch: (context) => Math.max(0, ...[style.head, style.tail].map((kind) => (kind ? headStretch(kind, context) : 0))),
     paint(placed, context) {
       if (placed.points.length < 2) return "";
       const theme = context.theme;
@@ -106,18 +107,21 @@ export function lineStyle(style: LineStyle): EdgePainter {
 }
 
 /**
- * A flow: one line, a filled triangle at its middle along the flow. A succession flow is the same
+ * A flow: one line, a filled triangle near its middle along the flow, on a straight stretch clear
+ * of the bends (`arrowOnRoute`). A succession flow is the same
  * with a dashed line (8.2.3.16 `flow`, `succession-flow`).
  */
 function flowPainter(id: string, dash?: (context: PaintContext) => string): EdgePainter {
   return {
     id,
+    // The triangle can sit on the stretch next to a box, as far from the box as from the bend.
+    glyphStretch: (context) => context.tokens.space.arrowBendGap + context.tokens.arrow.filled.length,
     paint(placed, context) {
       if (placed.points.length < 2) return "";
       const theme = context.theme;
       const line = `<path ${attrs({ d: roundedPath(placed.points, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-dasharray": dash?.(context), "stroke-linejoin": "round" })}/>`;
-      const { point, direction } = midpoint(placed.points);
       const size = context.tokens.arrow.filled;
+      const { point, direction } = arrowOnRoute(placed.points, size.length, context);
       const tip = { x: point.x + (direction.x * size.length) / 2, y: point.y + (direction.y * size.length) / 2 };
       const base = { x: point.x - (direction.x * size.length) / 2, y: point.y - (direction.y * size.length) / 2 };
       const nx = -direction.y * (size.width / 2);
