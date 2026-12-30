@@ -2,6 +2,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { createDefaultRegistry, renderView, THEMES, TOKENS, type PlacedNode } from "../src/index.ts";
+import { arrowOnRoute, cornerClearance } from "../src/paint/svg.ts";
 import { fixture, fixtureNames, GOLDEN_DIR, measurer } from "./support.ts";
 
 const registry = createDefaultRegistry();
@@ -96,6 +97,51 @@ describe("rendering", () => {
     expect([...met].sort()).toEqual(expect.arrayContaining(["af-flow", "af-succession", "composite-membership", "dependency", "feature-typing", "transition"]));
   });
 
+  it("keeps every arrowhead, triangle and diamond on a straight stretch, clear of the bends of its line", async () => {
+    const met = new Set<string>();
+    for (const name of fixtureNames()) {
+      for (const orientation of ["vertical", "horizontal"] as const) {
+        const { svg } = await renderView(fixture(name), { registry, measure: measurer, theme: "light", orientation });
+        for (const group of svg.split('<g class="vr-edge ').slice(1)) {
+          const paths = [...group.matchAll(/<path [^>]*?d="([^"]*)"/g)].map(([, d]) => d);
+          const line = paths.find((d) => d.includes("Q"));
+          if (!line) continue;
+          // Each rounded corner, by the two points where its curve starts and ends.
+          const curves = [...line.matchAll(/L(-?[\d.]+),(-?[\d.]+) Q\S+ (-?[\d.]+),(-?[\d.]+)/g)].map((match) => match.slice(1).map(Number));
+          for (const d of paths.filter((path) => !path.includes("Q"))) {
+            const points = [...d.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map(([, x, y]) => ({ x: Number(x), y: Number(y) }));
+            if (points.length < 3) continue;
+            const [xs, ys] = [points.map(({ x }) => x), points.map(({ y }) => y)];
+            for (const [ax, ay, bx, by] of curves) {
+              // The gap between the glyph's box and the curve's box.
+              const gapX = Math.max(0, Math.min(ax, bx) - Math.max(...xs), Math.min(...xs) - Math.max(ax, bx));
+              const gapY = Math.max(0, Math.min(ay, by) - Math.max(...ys), Math.min(...ys) - Math.max(ay, by));
+              expect(Math.max(gapX, gapY), `${name} ${orientation} ${group.slice(0, 80)}`).toBeGreaterThanOrEqual(TOKENS.space.arrowBendGap - 0.02);
+              met.add(group.slice("vr-edge-".length, group.indexOf('"')));
+            }
+          }
+        }
+      }
+    }
+    expect([...met].sort()).toEqual(expect.arrayContaining(["af-succession", "composite-membership", "dependency", "feature-typing", "flow", "succession-flow", "transition"]));
+  });
+
+  it("points the triangle of a flow the way the view reads, never along a jog", async () => {
+    for (const orientation of ["vertical", "horizontal"] as const) {
+      const { layout, svg } = await renderView(fixture("general-flows"), { registry, measure: measurer, theme: "light", orientation });
+      const flows = layout.edges.filter(({ edge }) => ["flow", "succession-flow"].includes(edge.style));
+      expect(flows).toHaveLength(5);
+      expect(flows.some(({ points }) => points.length > 2)).toBe(true);
+      for (const { edge } of flows) {
+        const group = svg.split('<g class="vr-edge ').find((part) => part.includes(`data-id="${edge.id}"`))!;
+        const triangle = [...group.matchAll(/<path d="M(-?[\d.]+),(-?[\d.]+) L(-?[\d.]+),(-?[\d.]+) L(-?[\d.]+),(-?[\d.]+) Z"/g)][0].slice(1).map(Number);
+        const [tipX, tipY, ax, ay, bx, by] = triangle;
+        const [dx, dy] = [tipX - (ax + bx) / 2, tipY - (ay + by) / 2];
+        expect(orientation === "horizontal" ? dx : dy, `${orientation} ${edge.id}`).toBeCloseTo(TOKENS.arrow.filled.length, 1);
+      }
+    }
+  });
+
   it("changes only colours between themes", async () => {
     const light = await render("webshop-connections", "light");
     const dark = await render("webshop-connections", "dark");
@@ -117,6 +163,33 @@ describe("rendering", () => {
         expect(svg, golden).toBe(readFileSync(golden, "utf8"));
       }
     }
+  });
+});
+
+describe("an arrow on a line", () => {
+  const context = { tokens: TOKENS, measure: measurer };
+  const length = TOKENS.arrow.filled.length;
+  const place = (...points: [number, number][]) => arrowOnRoute(points.map(([x, y]) => ({ x, y })), length, context);
+  const right = { x: 1, y: 0 };
+
+  it("sits in the middle of a straight line", () => {
+    expect(place([0, 0], [100, 0])).toEqual({ point: { x: 50, y: 0 }, direction: right });
+  });
+
+  it("moves past a short jog in the middle, towards the target", () => {
+    const { point, direction } = place([0, 0], [50, 0], [50, 3], [100, 3]);
+    expect(direction).toEqual(right);
+    expect(point).toEqual({ x: 50 + cornerClearance(length, context), y: 3 });
+  });
+
+  it("stops before a bend its place in the middle would touch", () => {
+    const { point, direction } = place([0, 0], [100, 0], [100, 60], [140, 60]);
+    expect(direction).toEqual(right);
+    expect(point).toEqual({ x: 100 - cornerClearance(length, context), y: 0 });
+  });
+
+  it("takes the longest stretch of a line with no room for it", () => {
+    expect(place([0, 0], [10, 0], [10, 20], [20, 20])).toEqual({ point: { x: 10, y: 10 }, direction: { x: 0, y: 1 } });
   });
 });
 

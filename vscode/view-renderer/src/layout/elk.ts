@@ -10,15 +10,25 @@ import { boxesAround, type Scene, type SceneEdgeLabel, type SceneNode, type Scen
 
 const ELK_SIDE: Record<Side, string> = { north: "NORTH", south: "SOUTH", east: "EAST", west: "WEST" };
 
+/**
+ * How far from a box the lines of a scene may first bend: past the longest glyph any of them has
+ * there, its gap and the rounded corner. A scene without glyphs keeps the plain gap.
+ */
+function firstBend(scene: Scene, registry: Registry, context: MeasureContext): number {
+  const { space, radius } = context.tokens;
+  const glyph = Math.max(0, ...scene.edges.map((edge) => registry.edgeStyle(edge.style).glyphStretch?.(context) ?? 0));
+  return glyph === 0 ? space.edgeNodeGap : Math.max(space.edgeNodeGap, Math.ceil(glyph + space.arrowBendGap + radius.edgeCorner));
+}
+
 /** Spacing options every graph level gets; ELK reads them on each parent. */
-function spacing(context: MeasureContext): LayoutOptions {
+function spacing(context: MeasureContext, bend: number): LayoutOptions {
   const s = context.tokens.space;
   return {
     "elk.spacing.nodeNode": String(s.nodeNodeGap),
     "elk.layered.spacing.nodeNodeBetweenLayers": String(s.layerGap),
     "elk.spacing.edgeNode": String(s.edgeNodeGap),
     "elk.spacing.edgeEdge": String(s.edgeEdgeGap),
-    "elk.layered.spacing.edgeNodeBetweenLayers": String(s.edgeNodeGap),
+    "elk.layered.spacing.edgeNodeBetweenLayers": String(bend),
     "elk.layered.spacing.edgeEdgeBetweenLayers": String(s.edgeEdgeGap),
     "elk.spacing.componentComponent": String(s.componentGap),
     "elk.spacing.portPort": String(s.portPortGap),
@@ -29,7 +39,7 @@ function spacing(context: MeasureContext): LayoutOptions {
 }
 
 /** The defaults a view-kind module's layout options are merged over. */
-export function defaultLayoutOptions(context: MeasureContext): LayoutOptions {
+export function defaultLayoutOptions(context: MeasureContext, bend = context.tokens.space.edgeNodeGap): LayoutOptions {
   return {
     "elk.algorithm": "layered",
     "elk.direction": "DOWN",
@@ -43,7 +53,7 @@ export function defaultLayoutOptions(context: MeasureContext): LayoutOptions {
     "elk.aspectRatio": "1.6",
     "elk.portLabels.placement": "OUTSIDE",
     "elk.edgeLabels.placement": "CENTER",
-    ...spacing(context),
+    ...spacing(context, bend),
   };
 }
 
@@ -89,6 +99,8 @@ interface Room {
 const NO_ROOM: Room = { widths: new Map(), indents: new Map() };
 
 interface Built {
+  /** The distance from a box to the first bend of its lines. */
+  bend: number;
   room: Room;
   /** The boxes that an edge crosses the border of, by node id. */
   crossed: ReadonlySet<string>;
@@ -233,7 +245,7 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
   return {
     ...base,
     layoutOptions: {
-      ...spacing(context),
+      ...spacing(context, built.bend),
       ...options,
       "elk.padding": `[top=${Math.ceil(metrics.height + inset.top)},left=${Math.max(inset.left, built.room.indents.get(node.id) ?? 0)},bottom=${inset.bottom},right=${inset.right}]`,
       "elk.nodeSize.constraints": "MINIMUM_SIZE",
@@ -271,7 +283,7 @@ export async function layoutScene(scene: Scene, registry: Registry, context: Mea
 /** One layout, and what the boxes need whose name found no room between the lines. */
 async function layoutWith(scene: Scene, registry: Registry, context: MeasureContext, room: Room): Promise<{ scene: PlacedScene; needed: Room }> {
   const s = context.tokens.space;
-  const built: Built = { room, crossed: crossedBoxes(scene), metrics: new Map(), ports: new Map(), labels: new Map() };
+  const built: Built = { bend: firstBend(scene, registry, context), room, crossed: crossedBoxes(scene), metrics: new Map(), ports: new Map(), labels: new Map() };
   const header = frameHeaderHeight(scene, context);
   const inset = s.frameInset + s.framePad;
   const edges: ElkExtendedEdge[] = scene.edges.map((edge) => ({
@@ -293,7 +305,7 @@ async function layoutWith(scene: Scene, registry: Registry, context: MeasureCont
   const graph: ElkNode = {
     id: "view",
     layoutOptions: {
-      ...defaultLayoutOptions(context),
+      ...defaultLayoutOptions(context, built.bend),
       ...scene.layoutOptions,
       "elk.padding": `[top=${Math.ceil(s.frameInset + header + s.framePad)},left=${inset},bottom=${inset},right=${inset}]`,
     },

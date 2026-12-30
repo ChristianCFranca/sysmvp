@@ -35,12 +35,12 @@
 import { MEMBERSHIP_EDGE_KINDS, compartmentsOf, declaredRelationships, draftNode, edgeElementNodes, edgeId, isPrefixAnnotation, memberLine, metadataLines, nodeId, prefixKeywords, withoutBoxesDrawnAsEdges } from "../generic.ts";
 import type { Point } from "../geometry.ts";
 import type { ProductEdge, ProductNode } from "../input.ts";
-import type { BuildContext, EdgeNotation, EdgePainter, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
+import type { BuildContext, EdgeNotation, EdgePainter, MeasureContext, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
 import { boxesAround, run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneNode, type TextLine } from "../scene.ts";
 import { connectionDot, connectionDots, connectionLabelLines, SEGMENT_EDGE_KIND, segmentEnds, segmentPlaces } from "../notations/connection.ts";
 import { edgeGroup, paintLabels } from "../paint/edges.ts";
 import { compartmentExtent, nodeGroup, paintCompartments } from "../paint/shapes.ts";
-import { arrowHead, attrs, baselineOf, endDirection, n, roundedPath, shorten, textLine, tipClearance } from "../paint/svg.ts";
+import { arrowHead, headStretch, attrs, baselineOf, endDirection, n, roundedPath, shorten, textLine, tipClearance } from "../paint/svg.ts";
 import type { Palette } from "../tokens.ts";
 
 /** Usages drawn as nodes of their own under a drawn owner (decomposition). */
@@ -340,6 +340,14 @@ const packageWithNameInTab: ShapePainter = {
 
 type Mark = "none" | "two-dots" | "four-dots" | "bar";
 
+/** How far each mark reaches behind the triangle it stands next to. */
+function markLength(mark: Mark, context: MeasureContext): number {
+  const g = context.tokens.glyph.mark;
+  if (mark === "two-dots") return g.gap + 2 * g.dot;
+  if (mark === "four-dots") return 2 * g.gap + 4 * g.dot;
+  return mark === "bar" ? g.gap : 0;
+}
+
 const along = (point: Point, direction: Point, distance: number): Point => ({ x: point.x + direction.x * distance, y: point.y + direction.y * distance });
 
 function line(points: readonly Point[], context: PaintContext): string {
@@ -355,6 +363,7 @@ function labels(placed: Parameters<EdgePainter["paint"]>[0], context: PaintConte
 function generalization(id: string, mark: Mark): EdgePainter {
   return {
     id,
+    glyphStretch: (context) => headStretch("hollow", context) + markLength(mark, context),
     paint(placed, context) {
       if (placed.points.length < 2) return "";
       const { theme, tokens } = context;
@@ -388,6 +397,7 @@ function generalization(id: string, mark: Mark): EdgePainter {
 function membershipDiamond(id: string, filled: boolean): EdgePainter {
   return {
     id,
+    glyphStretch: (context) => tipClearance(context) + context.tokens.glyph.diamond.length,
     paint(placed, context) {
       if (placed.points.length < 2) return "";
       const { theme, tokens } = context;
@@ -412,6 +422,7 @@ function membershipDiamond(id: string, filled: boolean): EdgePainter {
 /** A circle with a cross at the namespace (source) end: owned membership (8.2.3.5). */
 const ownedMembership: EdgePainter = {
   id: "owned-membership",
+  glyphStretch: (context) => tipClearance(context) + 2 * context.tokens.glyph.membership.radius,
   paint(placed, context) {
     if (placed.points.length < 2) return "";
     const { theme, tokens } = context;

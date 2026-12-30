@@ -26,6 +26,7 @@ const FIXTURES = [
   ["action-flow-fulfilment", "vscode/view-renderer/test/models/action-flow", "ActionFlow::fulfilment"],
   ["general-structure", "vscode/view-renderer/test/models/general", "General::structure"],
   ["general-packages", "vscode/view-renderer/test/models/general", "General::fleet"],
+  ["general-flows", "vscode/view-renderer/test/models/general-flows", "Greenhouse::exchanges"],
   ["packages-both-ways", "vscode/view-renderer/test/models/packages", "BikeWorkshop::bothWays"],
   ["packages-dot-elsewhere", "vscode/view-renderer/test/models/packages", "BikeWorkshop::dotElsewhere"],
   ["redefinition-drawn", "vscode/view-renderer/test/models/packages", "BikeWorkshop::redefinition"],
