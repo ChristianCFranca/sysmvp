@@ -1041,7 +1041,7 @@ package Model {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:8e43e50b3266d5ac3a2bf24e51c6ea4335aeb6a6fa84ee805333a5723bd2ba73",
   "documents": [
     {

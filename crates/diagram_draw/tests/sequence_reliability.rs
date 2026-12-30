@@ -93,23 +93,20 @@ fn partial_sequences_preserve_useful_messages_and_show_the_limitation() {
     }
 }
 
-/// The rail says which rows the model orders, and never that it orders one it does not.
+/// A lifeline is solid between two neighbours that the model orders, and a line beside it goes round
+/// those that are free. `tests/sequence_order.rs` reads what the two say.
 #[test]
-fn an_open_order_is_drawn_as_open() {
-    for (name, set, open, braces) in [
-        ("sequence_alarm_call", 2, 0, 0),
-        ("sequence_readings_in_any_order", 2, 2, 1),
-        ("sequence_crossing_messages", 2, 5, 1),
+fn a_lifeline_is_solid_only_where_the_model_sets_the_order() {
+    for (name, solid, bypasses) in [
+        ("sequence_alarm_call", 2, 0),
+        ("sequence_readings_in_any_order", 2, 1),
+        ("sequence_crossing_messages", 11, 0),
     ] {
         let svg = render_svg_from_payload(&product(name), 1000.0, 700.0).unwrap();
         let count = |class: &str| svg.matches(&format!("class=\"{class}\"")).count();
         assert_eq!(
-            [
-                count("sequence-order-set"),
-                count("sequence-order-open"),
-                count("sequence-order-brace")
-            ],
-            [set, open, braces],
+            [count("sequence-order-set"), count("sequence-order-bypass")],
+            [solid, bypasses],
             "{name}: {svg}"
         );
     }
@@ -127,7 +124,9 @@ fn an_event_that_no_message_reaches_is_drawn_with_a_name() {
         "returnPlanned",
         "closingBell",
     ];
-    assert_eq!(svg.matches("class=\"sequence-event\"").count(), names.len());
+    // These five, and the four that a message leaves from or arrives at.
+    let events = svg.matches("class=\"sequence-event\"").count();
+    assert_eq!(events, names.len() + 4);
     for name in names {
         assert!(svg.contains(&format!(">{name}</tspan>")), "{name}: {svg}");
     }

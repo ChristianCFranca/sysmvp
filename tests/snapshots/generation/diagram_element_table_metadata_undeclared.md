@@ -1593,7 +1593,7 @@ package Decisions {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:c542ad52df19c42f4b2d267dd4d889ad70fd0847de06bef17323e9a6123e95d6",
   "documents": [
     {

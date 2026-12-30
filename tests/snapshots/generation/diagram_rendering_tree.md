@@ -242,7 +242,7 @@ package Tree {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:76e254f58430c3d4f4f28befb01e1a9112ee6264636d7c3b519ef1a81c2a9fac",
   "documents": [
     {

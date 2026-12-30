@@ -137,15 +137,20 @@ Other standard view kinds (Browser, Geometry) are not drawn yet.
 Time runs down the page. Two things in the model set the order: a succession (`then`,
 `first a then b`) and each message, which is sent before it is received. Where the model says
 nothing, the messages stand in the order you wrote them, and the view does not pretend that this
-order means something:
+order means something. To compare two events, follow the solid lines and the arrows down the page:
 
-- The rail to the left of the lifelines is solid where the model sets the order and dotted where it
-  does not. A brace marks each stretch where the order is open: `any order` when nothing in it is
-  ordered, `order partly set` when only some of it is.
+- If they lead from one event to the other, on any lifeline, the first always comes before the second.
+- If they do not, either may come first, whatever their height in the drawing.
+
+A legend under the drawing says the same, so an exported image can be read without the panel.
+
+- A lifeline is solid between two events that the model orders, and dashed elsewhere. When the order
+  passes over an event that is free, a solid line goes round it.
 - A message is slanted when something else happens between its two ends, as when two messages cross in
   transit.
-- A succession between two lifelines is a dashed line. One within a lifeline has no line, since the
-  rail and the places of its events already show it.
+- A succession between two lifelines is a dashed arrow. One within a lifeline is the solid line
+  between its events. An arrow from one phase to the next says that everything in the first comes
+  before everything in the second.
 - When the successions contradict each other, the view still draws every message. It marks in red the
   `then` that closes the cycle, and a notice names the events.
 
@@ -160,8 +165,15 @@ scenarios. An event outside every part has no lifeline to stand on, and is not d
 Click a message to see its order: the line under the drawing names what the model sets no order
 with, and the drawing marks it.
 
-These marks are SysMVP's own; the [interpretations of the specification](../spec-interpretations.md#what-a-sequence-view-shows-beside-its-notation)
-say why.
+Click an event to compare all the others with it. A triangle that points up marks what always comes
+before it, one that points down what always comes after it, and a hollow circle what is free. The
+exported SVG and PNG keep the marks and their legend, for a slide about that one event. Click the
+event again, or an empty place, to clear them.
+
+The solid lines, the marks and the legend are SysMVP's own, not SysML notation: they show the order
+that the text of the model already sets, and add nothing to it. The [interpretations of the
+specification](../spec-interpretations.md#what-a-sequence-view-shows-beside-its-notation) say why,
+and what the specification allows.
 
 ### Large Sequence Views
 

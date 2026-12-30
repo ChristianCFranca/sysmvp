@@ -28,7 +28,6 @@ pub struct DiagramSequenceScene {
     pub phases: Box<[DiagramSequencePhase]>,
     /// The events from top to bottom.
     pub rows: Box<[DiagramSequenceRow]>,
-    pub stretches: Box<[DiagramSequenceStretch]>,
     pub contradictions: Box<[DiagramSequenceContradiction]>,
 }
 
@@ -57,6 +56,9 @@ pub struct DiagramSequenceEvent {
     /// model has no element for the event.
     pub occurrence: Option<DiagramOccurrenceIdentity>,
     pub lifeline: u32,
+    /// The events it comes right after. Two events have an order exactly when these, with those of
+    /// the phases around them, lead from one to the other.
+    pub follows: Box<[u32]>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -93,26 +95,18 @@ pub struct DiagramSequencePhase {
     pub occurrence: DiagramOccurrenceIdentity,
     /// The phase that contains this one, which comes before it in the list.
     pub owner: Option<u32>,
+    /// The phases with the same owner that it comes right after: all their events are before all of
+    /// its own.
+    pub follows: Box<[u32]>,
 }
 
-/// One height of the drawing. The position of a row says only what `unordered_with` and the
-/// scene's `stretches` say: rows that the model does not order stand in declaration order.
+/// One height of the drawing. Its position asserts nothing: what the model does not order stands
+/// in declaration order, and `follows` says what it does.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DiagramSequenceRow {
     /// Both ends of a message, one event, or the ends of messages that cross in transit.
     pub events: Box<[u32]>,
     pub phase: Option<u32>,
-    /// The rows above it that the model does not put before it.
-    pub unordered_with: Box<[u32]>,
-}
-
-/// Consecutive rows whose order the model leaves open.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct DiagramSequenceStretch {
-    pub first: u32,
-    pub last: u32,
-    /// Whether no two of the rows are ordered, and not only some.
-    pub unordered: bool,
 }
 
 /// Statements that cannot all hold: each of these events would happen before itself. The last
@@ -161,7 +155,7 @@ pub(super) fn sequence_scene(
             .is_some_and(|owner| roots.contains(&owner.semantic_id()))
     };
 
-    let phases = phases(resolution, &found, &is_direct_member);
+    let mut phases = phases(resolution, &found, &is_direct_member);
     let phase_of = phases
         .iter()
         .enumerate()
@@ -366,6 +360,9 @@ pub(super) fn sequence_scene(
         }
     }
     let (lifelines, lifeline_of) = events.lifelines(|event| drawn[event]);
+    for (phase, follows) in phases.iter_mut().zip(&order.phase_follows) {
+        phase.follows = follows.as_slice().into();
+    }
     let placed = |event: &u32| position[*event as usize];
     DiagramSequenceScene {
         lifelines: lifelines.into_boxed_slice(),
@@ -373,10 +370,12 @@ pub(super) fn sequence_scene(
             .found
             .iter()
             .zip(&drawn)
-            .filter(|(_, drawn)| **drawn)
-            .map(|(event, _)| DiagramSequenceEvent {
+            .zip(&order.event_follows)
+            .filter(|((_, drawn), _)| **drawn)
+            .map(|((event, _), follows)| DiagramSequenceEvent {
                 occurrence: event.occurrence.clone(),
                 lifeline: lifeline_of[events.line(event)],
+                follows: follows.iter().filter_map(placed).collect(),
             })
             .collect(),
         // The ends of messages come first and are always drawn, so their indexes stay.
@@ -389,16 +388,6 @@ pub(super) fn sequence_scene(
             .map(|row| DiagramSequenceRow {
                 events: row.events.iter().filter_map(placed).collect(),
                 phase: row.phase,
-                unordered_with: row.unordered_with.as_slice().into(),
-            })
-            .collect(),
-        stretches: order
-            .stretches
-            .iter()
-            .map(|stretch| DiagramSequenceStretch {
-                first: stretch.first,
-                last: stretch.last,
-                unordered: stretch.unordered,
             })
             .collect(),
         contradictions: order
@@ -442,6 +431,7 @@ fn phases<'a>(
             phases.push(DiagramSequencePhase {
                 occurrence: element.occurrence_id.clone(),
                 owner,
+                follows: Box::default(),
             });
         }
     }

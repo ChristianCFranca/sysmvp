@@ -34,6 +34,7 @@ const VIEWS: &[&str] = &[
     "sequence_contradiction",
     "sequence_crossing_messages",
     "sequence_events_without_message",
+    "sequence_free_event_between",
     "sequence_phases",
     "sequence_readings_in_any_order",
     "sequence_reply_and_self",

@@ -1076,7 +1076,7 @@ package Watching {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:90284e09803095c9a64d3aa8ce303a05151bf5ec6195e7d5681f5d8d178b72eb",
   "documents": [
     {

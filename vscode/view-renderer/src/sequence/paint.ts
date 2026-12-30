@@ -1,7 +1,8 @@
 // The drawing of a Sequence View. The notation is that of SysML v2 8.2.3.9 and Tables 14 and 34: a
 // part's box, its ports on the lower side, dashed lifelines, events as dots, messages as solid
-// lines with a hollow notched head and successions as dashed ones with an open head. The column on
-// the left, the phase bands and the red of a contradiction are SysMVP's own (docs/spec-interpretations.md).
+// lines with a hollow notched head and successions as dashed ones with an open head. The solid parts
+// of a lifeline, the lines beside it, the phase bands, the marks around a chosen event and the red
+// of a contradiction are SysMVP's own (docs/spec-interpretations.md).
 import type { PlacedScene, Point } from "../geometry.ts";
 import { paintFrame } from "../paint/frame.ts";
 import { attrs, n, textLine } from "../paint/svg.ts";
@@ -10,8 +11,8 @@ import type { TextLine } from "../scene.ts";
 import { run } from "../scene.ts";
 import type { TextMeasurer } from "../text.ts";
 import { themeTokens, TOKENS, type Palette, type ThemeName, type Tokens } from "../tokens.ts";
-import { focusSequence } from "./focus.ts";
-import { bendOf, DEFAULT_SEQUENCE_OPTIONS, labelSpan, layoutSequence, phaseTitle, portLine, type EventLabel, type LifelineHead, type PhaseBar, type SequenceLayout, type SequenceOptions } from "./layout.ts";
+import { focusSequence, orderAround } from "./focus.ts";
+import { bendOf, DEFAULT_SEQUENCE_OPTIONS, labelSpan, layoutSequence, phaseTitle, portLine, type LifelineHead, type PhaseBar, type SequenceLayout, type SequenceOptions } from "./layout.ts";
 import type { SequenceModel } from "./model.ts";
 
 interface Pen {
@@ -131,61 +132,132 @@ function drawPhaseTitle(pen: Pen, bar: PhaseBar): string {
   ], { "data-phase": key });
 }
 
-/** The column on the left: what the model orders, and what it leaves open. */
-function orderColumn(pen: Pen): string[] {
-  const { model, layout, s, colors } = pen;
-  const x = layout.rail - 22;
-  const parts = model.rows.slice(1).map((row, above) => {
-    const open = row.unorderedWith.includes(above);
-    return path({
-      class: open ? "vr-order-open" : "vr-order-set",
-      d: `M${n(x)},${n(layout.rows[above])} V${n(layout.rows[above + 1])}`,
-      stroke: colors.order,
-      "stroke-width": s.orderStroke,
-      "stroke-dasharray": open ? s.orderOpenDash : undefined,
-      "stroke-linecap": open ? "round" : undefined,
-    });
-  });
-  parts.push(...layout.rows.map((y, row) => `<circle ${attrs({ class: "vr-tick", "data-row": row, cx: x, cy: y, r: s.tick, fill: colors.order })}/>`));
-  for (const { first, last, unordered } of model.stretches) {
-    const [top, bottom] = [layout.rows[first], layout.rows[last]];
-    parts.push(path({ class: "vr-order-brace", d: `M${n(x - 8)},${n(top - 5)} h-5 V${n(bottom + 5)} h5`, stroke: colors.orderText }));
-    const middle = (top + bottom) / 2;
-    const words = unordered ? ["any", "order"] : ["order", "partly set"];
-    words.forEach((word, index) => parts.push(textAt([run(word, "event")], x - 19, middle - 2 + index * 13, pen, "end", { event: colors.orderText })));
+/** The order between neighbours on a lifeline: solid where the model sets it. Where it does not,
+ * the dashes of the lifeline stay (`sq-lifeline`, 8.2.3.9). */
+function solidLine(pen: Pen, className: string, ground: string, d: string, upright = d): string[] {
+  const { colors, s } = pen;
+  const line = { class: className, d, "stroke-linecap": "round" };
+  // The halo stops the messages that pass, so that the solid line reads as one. They pass only the
+  // upright part: round a turn, the halo would cut the head of the message that arrives there.
+  return [path({ d: upright, stroke: ground, "stroke-width": s.orderHalo }), path({ ...line, stroke: colors.order, "stroke-width": s.orderStroke })];
+}
+
+function orderLayer(pen: Pen): string[] {
+  const { layout } = pen;
+  const heightOf = (event: number) => layout.rows[layout.rowOf[event]!];
+  const parts = layout.lines.straight.map(([earlier, later]) =>
+    solidLine(pen, "vr-order", groundOf(pen, earlier), `M${n(layout.lanes[pen.model.events[earlier].lifeline])},${n(heightOf(earlier))} V${n(heightOf(later))}`));
+  for (const { lifeline, side, offset, sources, targets } of layout.lines.bypasses) {
+    const lane = layout.lanes[lifeline];
+    const x = lane + side * offset;
+    const first = heightOf(sources[0]);
+    const last = heightOf(targets[targets.length - 1]);
+    // A bypass goes past one event at least, so what joins it has joined before anything leaves.
+    const turn = Math.min(BYPASS_TURN, (last - first) / 3);
+    const joins = sources.map(heightOf).map((y) => `M${n(lane)},${n(y)} C${n(lane)},${n(y + turn * 0.7)} ${n(x)},${n(y + turn * 0.3)} ${n(x)},${n(y + turn)}`);
+    const leaves = targets.map(heightOf).map((y) => `M${n(x)},${n(y - turn)} C${n(x)},${n(y - turn * 0.3)} ${n(lane)},${n(y - turn * 0.7)} ${n(lane)},${n(y)}`);
+    const upright = `M${n(x)},${n(first + turn)} V${n(last - turn)}`;
+    parts.push(solidLine(pen, "vr-order vr-bypass", groundOf(pen, sources[0]), [upright, ...joins, ...leaves].join(" "), upright));
   }
-  return parts;
+  // Every halo is under every line: one bypass does not cut another.
+  return [...parts.map(([halo]) => halo), ...parts.map(([, line]) => line)];
+}
+
+const BYPASS_TURN = 13;
+
+/** From phase to phase, when everything in one comes before everything in the other. */
+function phaseArrows(pen: Pen): string[] {
+  const { layout, colors, s } = pen;
+  return layout.lines.phases.flatMap(({ earlier, later, track }) => {
+    const from = [...layout.bars].reverse().find(({ phase }) => phase === earlier);
+    const to = layout.bars.find(({ phase }) => phase === later);
+    if (!from || !to) return [];
+    const stroke = { stroke: colors.order, "stroke-width": s.orderStroke, "stroke-linecap": "round", "stroke-linejoin": "round" };
+    // Closed phases are only as wide as what they hold: one may start past the end of the other.
+    const shared = Math.max(from.left, to.left) + 16;
+    const start = shared < from.right - 8 ? shared : from.left + 16;
+    const tip = track === null ? { x: shared < to.right - 8 ? shared : to.left + 16, y: to.top - 2 } : { x: to.left - 2, y: to.top + s.phaseTitleH / 2 };
+    const between = start === tip.x ? "" : `V${n((from.bottom + to.top) / 2 - 3)} H${n(tip.x)} `;
+    const margin = layout.margin - s.phaseInset - 8 - s.phaseArrowTrackW * (track ?? 0);
+    const line = track === null
+      ? `M${n(start)},${n(from.bottom)} ${between}V${n(tip.y)}`
+      : `M${n(from.left)},${n(from.bottom - 8)} H${n(margin)} V${n(tip.y)} H${n(tip.x)}`;
+    return [group("vr-phase-order", null, [
+      path({ d: line, ...stroke }),
+      path({ d: "M-6,-5 L0,0 L-6,5", transform: at({ tip, angle: track === null ? 90 : 0 }), ...stroke }),
+    ])];
+  });
+}
+
+/** A dashed line with an open head from one event to another, clear of the dots of the others. */
+function dashedArrow(pen: Pen, from: Point, to: Point, color: string): string[] {
+  const { s } = pen;
+  const { line, arrow } = clearOfEvents(pen, from, to);
+  const stroke = { stroke: color, "stroke-width": s.successionStroke };
+  return [
+    path({ d: line, ...stroke, "stroke-dasharray": s.successionDash }),
+    path({ d: "M-8,-4.2 L0,0 L-8,4.2", transform: at(arrow), ...stroke }),
+  ];
+}
+
+/** Straight, or bent as little as it takes: over the dot of another event, the line would seem to
+ * stop there. */
+function clearOfEvents(pen: Pen, from: Point, to: Point): { line: string; arrow: Arrow } {
+  const gap = pen.s.eventGap;
+  const same = (one: Point, other: Point) => one.x === other.x && one.y === other.y;
+  const others = pen.model.events.flatMap((_, event) => pointOf(pen, event) ?? []).filter((point) => !same(point, from) && !same(point, to));
+  const unit = direction(from, to);
+  const start = { x: from.x + unit.x * gap, y: from.y + unit.y * gap };
+  const bend = (bulge: number) => {
+    const pull = { x: (from.x + to.x) / 2 - unit.y * bulge * 2, y: (from.y + to.y) / 2 + unit.x * bulge * 2 };
+    const end = direction(pull, to);
+    const tip = { x: to.x - end.x * gap, y: to.y - end.y * gap };
+    const on = (at: number, axis: "x" | "y") => (1 - at) ** 2 * start[axis] + 2 * at * (1 - at) * pull[axis] + at ** 2 * tip[axis];
+    const steps = Array.from({ length: 41 }, (_, step) => ({ x: on(step / 40, "x"), y: on(step / 40, "y") }));
+    const clearance = Math.min(Number.POSITIVE_INFINITY, ...others.flatMap((point) => steps.slice(1).map((step, index) => distance(point, steps[index], step))));
+    const line = `M${n(start.x)},${n(start.y)} ${bulge === 0 ? "L" : `Q${n(pull.x)},${n(pull.y)} `}${n(tip.x)},${n(tip.y)}`;
+    return { clearance, line, arrow: { tip, angle: end.angle } };
+  };
+  const tries = [0, 10, -10, 18, -18, 28, -28, 40, -40, 55, -55].map(bend);
+  return tries.find(({ clearance }) => clearance >= pen.s.eventClearance) ?? tries.reduce((best, next) => (next.clearance > best.clearance ? next : best));
+}
+
+/** From a point to the segment between two others. */
+function distance(point: Point, from: Point, to: Point): number {
+  const [x, y] = [to.x - from.x, to.y - from.y];
+  const along = Math.max(0, Math.min(1, ((point.x - from.x) * x + (point.y - from.y) * y) / (x * x + y * y || 1)));
+  return Math.hypot(from.x + along * x - point.x, from.y + along * y - point.y);
+}
+
+function contradictionOf(model: SequenceModel, index: number) {
+  return model.contradictions.find(({ closing }) => closing?.kind === "succession" && closing.succession === index);
 }
 
 /**
- * The successions that vertical order does not already show: those between two lifelines, and one
- * that contradicts the order of its own lifeline.
+ * The successions that the lifelines do not already show: those between two lifelines, and one that
+ * contradicts the order of its own lifeline.
  */
 function drawSuccession(pen: Pen, index: number): string {
   const { model, layout, s, colors } = pen;
   const { ends, source } = model.successions[index];
   const [from, to] = ends.map((event) => pointOf(pen, event));
   if (!from || !to) return "";
-  const conflict = model.contradictions.find(({ closing }) => closing?.kind === "succession" && closing.succession === index);
-  let line: string;
-  let arrow: Arrow;
-  if (from.x !== to.x) {
-    const unit = direction(from, to);
-    const tip = { x: to.x - unit.x * 6, y: to.y - unit.y * 6 };
-    line = `M${n(from.x + unit.x * 6)},${n(from.y + unit.y * 6)} L${n(tip.x)},${n(tip.y)}`;
-    arrow = { tip, angle: unit.angle };
-  } else if (conflict) {
-    const bend = bendOf(model, layout.names, conflict.events, ends[0]);
+  const conflict = contradictionOf(model, index);
+  const color = conflict ? colors.contradiction : colors.order;
+  const parts = (() => {
+    if (from.x !== to.x) return dashedArrow(pen, from, to, color);
+    if (!conflict) return [];
+    const bend = bendOf(model, layout.names, layout.lines, conflict.events, ends[0]);
     const far = from.x + bend / 0.75;
     const tip = { x: to.x + Math.sign(bend) * 5, y: to.y + 6 };
-    line = `M${n(from.x)},${n(from.y)} C${n(far)},${n(from.y)} ${n(far)},${n(to.y + 26)} ${n(tip.x)},${n(tip.y)}`;
-    arrow = { tip, angle: bend < 0 ? -38 : 218 };
-  } else return "";
-  const stroke = { stroke: conflict ? colors.contradiction : colors.order, "stroke-width": s.successionStroke };
-  return group(`vr-edge vr-succession${conflict ? " vr-contradicted" : ""}`, null, [
-    path({ d: line, ...stroke, "stroke-dasharray": s.successionDash }),
-    path({ d: "M-8,-4.2 L0,0 L-8,4.2", transform: at(arrow), ...stroke }),
-  ], { "data-declared": source ?? undefined });
+    const stroke = { stroke: color, "stroke-width": s.successionStroke };
+    return [
+      path({ d: `M${n(from.x)},${n(from.y)} C${n(far)},${n(from.y)} ${n(far)},${n(to.y + 26)} ${n(tip.x)},${n(tip.y)}`, ...stroke, "stroke-dasharray": s.successionDash }),
+      path({ d: "M-8,-4.2 L0,0 L-8,4.2", transform: at({ tip, angle: bend < 0 ? -38 : 218 }), ...stroke }),
+    ];
+  })();
+  if (parts.length === 0) return "";
+  return group(`vr-edge vr-succession${conflict ? " vr-contradicted" : ""}`, null, parts, { "data-declared": source ?? undefined });
 }
 
 function drawMessage(pen: Pen, index: number): string {
@@ -195,18 +267,17 @@ function drawMessage(pen: Pen, index: number): string {
   const from = pointOf(pen, source);
   const to = pointOf(pen, target);
   if (!from || !to) return "";
-  const contradicted = layout.contradicted.has(source) && layout.contradicted.has(target);
+  const contradicted = isContradicted(layout, message.ends);
   const color = contradicted ? colors.contradiction : colors.message;
   // The line stops short of a dot.
-  const start = layout.names.has(source) ? s.dot + 1 : 0;
-  const end = layout.names.has(target) ? s.dot + 2 : 0;
-  const { length, width, notch } = s.arrow;
-  const reach = length - notch;
+  const start = s.dot + 1;
+  const end = s.dot + 2;
+  const reach = s.arrow.length - s.arrow.notch;
   let line: string;
   let arrow: Arrow;
   if (layout.shapes[index] === "loop") {
     const tip = { x: to.x + end, y: to.y };
-    line = `M${n(from.x + start)},${n(from.y)} H${n(from.x + s.loopW)} V${n(to.y)} H${n(tip.x + reach)}`;
+    line = `M${n(from.x + start)},${n(from.y)} H${n(from.x + layout.labels[index].room[0] + s.loopW)} V${n(to.y)} H${n(tip.x + reach)}`;
     arrow = { tip, angle: 180 };
   } else {
     const unit = direction(from, to);
@@ -214,16 +285,25 @@ function drawMessage(pen: Pen, index: number): string {
     line = `M${n(from.x + unit.x * start)},${n(from.y + unit.y * start)} L${n(tip.x - unit.x * reach)},${n(tip.y - unit.y * reach)}`;
     arrow = { tip, angle: unit.angle };
   }
-  const ground = groundOf(pen, source);
   return group(`vr-edge vr-message${contradicted ? " vr-contradicted" : ""}`, message.node, [
     path({ d: line, stroke: color, "stroke-width": s.messageStroke }),
-    `<path ${attrs({ d: `M0,0 L${-length},${-width / 2} L${-reach},0 L${-length},${width / 2} Z`, transform: at(arrow), fill: ground, stroke: color, "stroke-width": s.successionStroke, "stroke-linejoin": "round" })}/>`,
-    halo(drawLabel(pen, index, from, to, contradicted), ground, pen),
+    messageHead(pen, arrow, color, groundOf(pen, source)),
   ]);
 }
 
-/** `name of Item`, on one line or on two. */
-function drawLabel(pen: Pen, index: number, from: Point, to: Point, contradicted: boolean): string {
+function messageHead({ s }: Pen, arrow: Arrow, color: string, ground: string): string {
+  const { length, width, notch } = s.arrow;
+  return `<path ${attrs({ d: `M0,0 L${-length},${-width / 2} L${notch - length},0 L${-length},${width / 2} Z`, transform: at(arrow), fill: ground, stroke: color, "stroke-width": s.successionStroke, "stroke-linejoin": "round" })}/>`;
+}
+
+const isContradicted = (layout: SequenceLayout, ends: readonly number[]) => ends.every((event) => layout.contradicted.has(event));
+
+/** `name of Item`, on one line or on two. It is over the lifelines, and its line under them. */
+function drawLabel(pen: Pen, index: number): string {
+  const { ends, node } = pen.model.messages[index];
+  const [from, to] = ends.map((event) => pointOf(pen, event));
+  if (!from || !to) return "";
+  const contradicted = isContradicted(pen.layout, ends);
   const label = pen.layout.labels[index];
   const { left, right, anchor } = labelSpan(pen.model, pen.layout.lanes, pen.context.tokens, pen.model.messages[index], label);
   const below = (label.lines.length - 1) * 13;
@@ -245,24 +325,97 @@ function drawLabel(pen: Pen, index: number, from: Point, to: Point, contradicted
   const x = anchor === "start" ? left : anchor === "end" ? right : (left + right) / 2;
   const palette = contradicted ? { ...pen.palette, message: pen.colors.contradiction } : pen.palette;
   const text = label.lines.map((line, position) => textAt(line, x, base - (label.lines.length - 1 - position) * 13, pen, anchor, palette));
-  if (text.length === 0 || label.place === "beside-loop") return text.join("");
-  return slides(text, left, right, Math.min(from.x, to.x) + 14, Math.max(from.x, to.x) - 14);
+  if (text.length === 0) return "";
+  const kept = label.place === "beside-loop" ? text.join("") : slides(text, left, right, Math.min(from.x, to.x) + 14, Math.max(from.x, to.x) - 14);
+  return group(`vr-edge vr-message vr-message-label${contradicted ? " vr-contradicted" : ""}`, node, [halo(kept, groundOf(pen, ends[0]), pen)]);
 }
 
-function drawEvent(pen: Pen, label: EventLabel): string {
-  const point = pointOf(pen, label.event);
+/** An event is a dot. Against a chosen one, its shape says where it stands. */
+function drawEvent(pen: Pen, event: number, standing: Standing | undefined): string {
+  const point = pointOf(pen, event);
   if (!point) return "";
-  const contradicted = pen.layout.contradicted.has(label.event);
+  const { node, key } = pen.model.events[event];
+  const contradicted = pen.layout.contradicted.has(event);
+  const label = pen.layout.names.get(event);
   const color = pen.colors.contradiction;
   const palette = contradicted ? { ...pen.palette, event: color } : pen.palette;
-  return group(`vr-node vr-event${contradicted ? " vr-contradicted" : ""}`, pen.model.events[label.event].node, [
-    `<circle ${attrs({ cx: point.x, cy: point.y, r: pen.s.dot, fill: contradicted ? color : pen.colors.dot })}/>`,
-    halo(textAt(label.line, point.x + label.side * 9, point.y + 3.6 + label.drop, pen, label.side < 0 ? "end" : "start", palette), groundOf(pen, label.event), pen),
-  ]);
+  return group(`vr-node vr-event${standing ? ` vr-${standing}` : ""}${contradicted ? " vr-contradicted" : ""}`, node, [
+    standing ? standingMark(pen, standing, point) : `<circle ${attrs({ cx: point.x, cy: point.y, r: pen.s.dot, fill: contradicted ? color : pen.colors.dot })}/>`,
+    label ? halo(textAt(label.line, point.x + label.side * (9 + label.away), point.y + 3.6 + label.drop, pen, label.side < 0 ? "end" : "start", palette), groundOf(pen, event), pen) : "",
+  ], { "data-event": key });
 }
 
+/** Where an event stands against the chosen one. */
+type Standing = "chosen" | "before" | "after" | "free";
+
+function standingMark(pen: Pen, standing: Standing, { x, y }: Point): string {
+  const { s, colors } = pen;
+  const canvas = pen.context.theme.canvas;
+  const circle = (r: number, fill: string, stroke?: string) => `<circle ${attrs({ cx: x, cy: y, r, fill, stroke, "stroke-width": stroke && s.successionStroke })}/>`;
+  if (standing === "chosen") return `<circle ${attrs({ cx: x, cy: y, r: s.chosenRing, fill: "none", stroke: colors.chosen, "stroke-width": 2 })}/>${circle(s.chosenDot, colors.chosen)}`;
+  if (standing === "free") return circle(s.freeDot, canvas, colors.event);
+  // Up is earlier, down is later.
+  const down = standing === "before" ? -1 : 1;
+  const r = s.orderMark;
+  return `<path ${attrs({ d: `M${n(x - r)},${n(y - down * r * 0.7)} H${n(x + r)} L${n(x)},${n(y + down * r)} Z`, fill: standing === "before" ? colors.order : colors.dot, stroke: canvas, "stroke-width": 1 })}/>`;
+}
+
+function standings(model: SequenceModel, chosen: number | undefined): (Standing | undefined)[] {
+  const marks: (Standing | undefined)[] = model.events.map(() => undefined);
+  if (chosen === undefined) return marks;
+  const { before, after, free } = orderAround(model, chosen);
+  marks[chosen] = "chosen";
+  for (const event of before) marks[event] = "before";
+  for (const event of after) marks[event] = "after";
+  for (const event of free) marks[event] = "free";
+  return marks;
+}
+
+/** How to read the order, inside the image. It stands under the lifelines. */
+function legend(pen: Pen): { width: number; height: number; svg: string } {
+  const { model, layout, colors, s, context } = pen;
+  if (model.rows.reduce((sum, { events }) => sum + events.length, 0) < 2) return { width: 0, height: 0, svg: "" };
+  const top = layout.height + 14;
+  const wide = (words: string) => context.measure.width(words, "event");
+  let width = 0;
+  const say = (words: string, x: number, y: number) => {
+    width = Math.max(width, x + wide(words));
+    return textAt([run(words, "event")], x, y + 3.5, pen);
+  };
+  const parts: string[] = [];
+  if (layout.chosen !== undefined) {
+    const { name, lifeline } = model.events[layout.chosen];
+    parts.push(standingMark(pen, "chosen", { x: 12, y: top }), say(name || model.lifelines[lifeline].name, 30, top));
+    let x = 12;
+    const next = top + LEGEND_LINE + 6;
+    for (const [standing, words] of [["before", "always before it"], ["after", "always after it"], ["free", "free: before or after it"]] as const) {
+      parts.push(standingMark(pen, standing, { x, y: next }), say(words, x + 12, next));
+      x += 12 + wide(words) + 26;
+    }
+  } else {
+    // An arrow with no message is dashed too, as a lifeline is: the legend shows which is which.
+    const dashed = layout.lines.across.length > 0 || model.successions.some(({ ends }, index) => {
+      const [from, to] = ends.map((event) => pointOf(pen, event));
+      return from && to && from.x !== to.x && !contradictionOf(model, index);
+    });
+    const words = dashed ? 88 : 56;
+    if (dashed) parts.push(...dashedArrow(pen, { x: 52, y: top }, { x: 86, y: top }, colors.order));
+    parts.push(
+      path({ d: `M2,${n(top)} H20`, stroke: colors.order, "stroke-width": s.orderStroke, "stroke-linecap": "round" }),
+      path({ d: `M27,${n(top)} H40`, stroke: colors.message, "stroke-width": s.messageStroke }),
+      messageHead(pen, { tip: { x: 49, y: top }, angle: 0 }, colors.message, context.theme.canvas),
+      say("The order is set when solid lines and arrows lead from one event to the other, on any lifeline.", words, top),
+      path({ d: `M2,${n(top + LEGEND_LINE)} H46`, stroke: colors.lifeline, "stroke-width": s.lifelineStroke, "stroke-dasharray": s.lifelineDash }),
+      say("When none do, either may come first, whatever their height.", words, top + LEGEND_LINE),
+    );
+  }
+  return { width, height: 14 + LEGEND_LINE + (layout.chosen === undefined ? 8 : 14), svg: group("vr-legend", null, parts) };
+}
+
+const LEGEND_LINE = 18;
+
 /** The content of the frame, from its own origin: the heads, and what hangs under them. */
-export function paintSequence(model: SequenceModel, layout: SequenceLayout, context: PaintContext): { heads: string; body: string } {
+export function paintSequence(model: SequenceModel, layout: SequenceLayout, context: PaintContext): { heads: string; body: string; width: number; height: number } {
   const { sequence: colors, usage, port } = context.theme;
   const pen: Pen = {
     model,
@@ -276,16 +429,24 @@ export function paintSequence(model: SequenceModel, layout: SequenceLayout, cont
     dashedLine(pen, head.lifeline, layout.headHeight, layout.height),
     ...head.ports.map((lifeline) => dashedLine(pen, lifeline, layout.headHeight + pen.s.portSize / 2, layout.height)),
   ]);
+  const marks = standings(model, layout.chosen);
+  const { width, height, svg } = legend(pen);
   return {
+    width: Math.max(layout.width, width),
+    height: layout.height + height,
     heads: layout.heads.map((head) => drawHead(pen, head)).join("\n"),
     body: [
       ...layout.bars.map((bar) => phaseArea(pen, bar)),
       ...lines,
-      ...layout.bars.map((bar) => drawPhaseTitle(pen, bar)),
-      ...orderColumn(pen),
       ...model.successions.map((_, index) => drawSuccession(pen, index)),
+      ...layout.lines.across.map(([earlier, later]) => group("vr-order-across", null, dashedArrow(pen, pointOf(pen, earlier)!, pointOf(pen, later)!, colors.order))),
       ...model.messages.map((_, index) => drawMessage(pen, index)),
-      ...[...layout.names.values()].map((label) => drawEvent(pen, label)),
+      ...orderLayer(pen),
+      ...layout.bars.map((bar) => drawPhaseTitle(pen, bar)),
+      ...phaseArrows(pen),
+      ...model.messages.map((_, index) => drawLabel(pen, index)),
+      ...model.events.map((_, event) => drawEvent(pen, event, marks[event])),
+      svg,
     ].filter(Boolean).join("\n"),
   };
 }
@@ -331,7 +492,7 @@ export function drawSequence(whole: SequenceModel, options: SequenceSvgOptions):
   const nothing = [run("No part or port with a lifeline in the exposed elements.", "frame")];
   const layout = model.lifelines.length > 0 ? layoutSequence(model, measure, tokens, view, options.repeatNames) : undefined;
   const content = layout
-    ? { width: layout.width, height: layout.height, ...paintSequence(model, layout, context) }
+    ? paintSequence(model, layout, context)
     : { width: measure.lineWidth(nothing), height: measure.lineHeightOf(nothing), heads: textLine(nothing, 0, tokens.text.frame.size, context, { frame: theme.frame.muted }), body: "" };
 
   const frameWidth = Math.max(content.width + 2 * s.framePad, measure.lineWidth(frame.title) + 2 * s.frameTabPadX + 8, ...rows.map((line) => measure.lineWidth(line) + 2 * s.frameTabPadX));

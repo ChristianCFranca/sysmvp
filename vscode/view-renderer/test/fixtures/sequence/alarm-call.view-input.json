@@ -1,6 +1,6 @@
 {
  "product": {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "fixture",
   "documents": [
    {
@@ -1916,27 +1916,43 @@
     "events": [
      {
       "node": 26,
-      "lifeline": 0
+      "lifeline": 0,
+      "follows": []
      },
      {
       "node": 20,
-      "lifeline": 1
+      "lifeline": 1,
+      "follows": [
+       0
+      ]
      },
      {
       "node": 21,
-      "lifeline": 1
+      "lifeline": 1,
+      "follows": [
+       1
+      ]
      },
      {
       "node": 24,
-      "lifeline": 2
+      "lifeline": 2,
+      "follows": [
+       2
+      ]
      },
      {
       "node": 23,
-      "lifeline": 2
+      "lifeline": 2,
+      "follows": [
+       3
+      ]
      },
      {
       "node": 18,
-      "lifeline": 3
+      "lifeline": 3,
+      "follows": [
+       4
+      ]
      }
     ],
     "messages": [
@@ -2005,27 +2021,23 @@
        0,
        1
       ],
-      "phase": null,
-      "unorderedWith": []
+      "phase": null
      },
      {
       "events": [
        2,
        3
       ],
-      "phase": null,
-      "unorderedWith": []
+      "phase": null
      },
      {
       "events": [
        4,
        5
       ],
-      "phase": null,
-      "unorderedWith": []
+      "phase": null
      }
     ],
-    "stretches": [],
     "contradictions": []
    }
   }

@@ -240,7 +240,7 @@ package Renderings {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:783f77af3dc3de97ead3de7d7e4389e355968412a0c043c28981fd237c40fbbd",
   "documents": [
     {

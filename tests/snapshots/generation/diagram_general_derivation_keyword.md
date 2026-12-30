@@ -481,7 +481,7 @@ package Greenhouse {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:e1592dc2abc7effa0814c0bbfef87e986dd6b393055bc14a05e1c2b252ebfc5b",
   "documents": [
     {

@@ -5,4 +5,9 @@ export type SequenceEvent = {
  * `null` when a message names the part or port itself, and the model has no element for the
  * event.
  */
-node: number | null, lifeline: number, };
+node: number | null, lifeline: number,
+/**
+ * The events it comes right after. Two events have an order exactly when these, with those of
+ * the phases around them, lead from one to the other.
+ */
+follows: Array<number>, };

@@ -454,7 +454,7 @@ const HOVERABLE = ".vr-node, .vr-port, .vr-edge, .vr-flow-node";
 let hovered: Element | undefined;
 
 function clearHover(): void {
-  hovered?.classList.remove("fv-hot");
+  stage.querySelectorAll(".fv-hot").forEach((element) => element.classList.remove("fv-hot"));
   stage.querySelectorAll(".fv-outline").forEach((outline) => outline.remove());
   hovered = undefined;
 }
@@ -493,6 +493,10 @@ function setHover(target: Element | undefined): void {
   if (!target) return;
   hovered = target;
   target.classList.add("fv-hot");
+  // A message of a Sequence View is drawn in two groups: its line and, over the lifelines, its label.
+  if (target.classList.contains("vr-message")) {
+    stage.querySelectorAll(`.vr-message[data-node="${target.getAttribute("data-node")}"]`).forEach((part) => part.classList.add("fv-hot"));
+  }
   const svg = stage.querySelector("svg");
   if (!svg) return;
   if (target.classList.contains("vr-edge")) {

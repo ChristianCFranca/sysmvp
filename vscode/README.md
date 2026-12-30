@@ -77,10 +77,11 @@ their trigger, guard and effect. A trigger can also be time, as in `after 30 [mi
 ### Sequence View
 
 Who sends what to whom, and when. Each part has a lifeline, and so does each port with events of its
-own; messages carry their items, and time runs down the page. The order comes from the model alone. On
-the rail at the left, a solid line means that the model sets the order and a dotted one that it leaves
-it open: here, `heating` may reach the panel before or after the water boils. Click a message to
-read what it has no order with. When a scenario gets long, close a phase or isolate a lifeline.
+own; messages carry their items, and time runs down the page. The order comes from the model alone, and
+an exported image says it too: follow the solid lines and the arrows from one event to another, and the
+order is set; if none lead there, either may come first. Here, `heating` may reach the panel before or
+after the water boils. Click an event to mark what always comes before it, what always comes after it
+and what is free. When a scenario gets long, close a phase or isolate a lifeline.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/sequence-view-light.png" alt="Sequence View of one boil: the user presses start, the panel commands the base, the base powers the jug and reports, the jug reports that the water boils, the base cuts the power and the panel rings" width="860" />

@@ -6,7 +6,6 @@ import type { SequenceMessage } from "./SequenceMessage";
 import type { SequencePhase } from "./SequencePhase";
 import type { SequenceRow } from "./SequenceRow";
 import type { SequenceSceneKind } from "./SequenceSceneKind";
-import type { SequenceStretch } from "./SequenceStretch";
 import type { SequenceSuccession } from "./SequenceSuccession";
 
 /**
@@ -30,10 +29,6 @@ phases: Array<SequencePhase>,
  * The events from top to bottom.
  */
 rows: Array<SequenceRow>,
-/**
- * Consecutive rows whose order the model leaves open.
- */
-stretches: Array<SequenceStretch>,
 /**
  * Statements that cannot all hold.
  */

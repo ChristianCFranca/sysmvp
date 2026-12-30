@@ -709,8 +709,6 @@ pub struct SequenceScene {
     pub phases: Vec<SequencePhase>,
     /// The events from top to bottom.
     pub rows: Vec<SequenceRow>,
-    /// Consecutive rows whose order the model leaves open.
-    pub stretches: Vec<SequenceStretch>,
     /// Statements that cannot all hold.
     pub contradictions: Vec<SequenceContradiction>,
 }
@@ -744,6 +742,9 @@ pub struct SequenceEvent {
     /// event.
     pub node: Option<usize>,
     pub lifeline: usize,
+    /// The events it comes right after. Two events have an order exactly when these, with those of
+    /// the phases around them, lead from one to the other.
+    pub follows: Vec<usize>,
 }
 
 #[derive(Deserialize, TS)]
@@ -782,26 +783,19 @@ pub struct SequencePhase {
     pub node: usize,
     /// The phase that contains this one, which comes before it in the list.
     pub owner: Option<usize>,
+    /// The phases with the same owner that it comes right after: all their events are before all of
+    /// its own.
+    pub follows: Vec<usize>,
 }
 
-/// One height of the drawing. Rows that the model does not order stand in declaration order.
+/// One height of the drawing. Its position asserts nothing: rows that the model does not order
+/// stand in declaration order.
 #[derive(Deserialize, TS)]
-#[serde(rename_all = "camelCase", deny_unknown_fields)]
+#[serde(deny_unknown_fields)]
 pub struct SequenceRow {
     /// Both ends of a message, one event, or the ends of messages that cross in transit.
     pub events: Vec<usize>,
     pub phase: Option<usize>,
-    /// The rows above it that the model does not put before it.
-    pub unordered_with: Vec<usize>,
-}
-
-#[derive(Deserialize, TS)]
-#[serde(deny_unknown_fields)]
-pub struct SequenceStretch {
-    pub first: usize,
-    pub last: usize,
-    /// Whether no two of the rows are ordered, and not only some.
-    pub unordered: bool,
 }
 
 #[derive(Deserialize, TS)]

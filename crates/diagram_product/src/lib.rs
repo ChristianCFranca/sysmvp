@@ -15,7 +15,7 @@ use serde_json::{json, Value};
 use spec42_generator_protocol as model;
 
 /// Version of the product format `diagram_draw` consumes.
-pub const SCHEMA_VERSION: u32 = 16;
+pub const SCHEMA_VERSION: u32 = 17;
 
 /// The file name under which generators publish the product.
 pub const ARTIFACT_PATH: &str = "diagram.json";
@@ -442,6 +442,7 @@ impl NormalizedProduct {
             "events": scene.events.iter().map(|event| Ok(json!({
                 "node": event.occurrence.as_ref().map(|occurrence| self.node(occurrence)).transpose()?,
                 "lifeline": event.lifeline,
+                "follows": event.follows,
             }))).collect::<Result<Vec<Value>, String>>()?,
             "messages": scene.messages.iter().map(|message| Ok(json!({
                 "node": self.node(&message.occurrence)?,
@@ -460,16 +461,11 @@ impl NormalizedProduct {
             "phases": scene.phases.iter().map(|phase| Ok(json!({
                 "node": self.node(&phase.occurrence)?,
                 "owner": phase.owner,
+                "follows": phase.follows,
             }))).collect::<Result<Vec<Value>, String>>()?,
             "rows": scene.rows.iter().map(|row| json!({
                 "events": row.events,
                 "phase": row.phase,
-                "unorderedWith": row.unordered_with,
-            })).collect::<Vec<_>>(),
-            "stretches": scene.stretches.iter().map(|stretch| json!({
-                "first": stretch.first,
-                "last": stretch.last,
-                "unordered": stretch.unordered,
             })).collect::<Vec<_>>(),
             "contradictions": scene.contradictions.iter().map(|contradiction| json!({
                 "closing": match contradiction.closing {

@@ -64,7 +64,10 @@ fn schema6_sequence_payload() -> String {
                     { "node": 1, "head": "part", "owner": null },
                     { "node": 2, "head": "part", "owner": null }
                 ],
-                "events": [{ "node": null, "lifeline": 0 }, { "node": null, "lifeline": 1 }],
+                "events": [
+                    { "node": null, "lifeline": 0, "follows": [] },
+                    { "node": null, "lifeline": 1, "follows": [0] }
+                ],
                 "messages": [{
                     "node": 3,
                     "label": "request",
@@ -76,8 +79,7 @@ fn schema6_sequence_payload() -> String {
                 }],
                 "successions": [],
                 "phases": [],
-                "rows": [{ "events": [0, 1], "phase": null, "unorderedWith": [] }],
-                "stretches": [],
+                "rows": [{ "events": [0, 1], "phase": null }],
                 "contradictions": []
             }
         }

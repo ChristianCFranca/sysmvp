@@ -201,7 +201,7 @@ package PartsTable {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:6fb962a414c639ca9fdb14bd74ad9a19c63691ddf5407597c622bbc1794ecb12",
   "documents": [
     {

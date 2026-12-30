@@ -2093,7 +2093,7 @@ package Pumps {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:7f2b780da1acfa14daf0ad948c4b09a97199cfb50418be44a814a66ce1cad3e8",
   "documents": [
     {

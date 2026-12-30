@@ -95,7 +95,8 @@ body { position: relative; }
 .fv-stage .vr-heads .fv-chosen rect { stroke: var(--fv-highlight); stroke-width: 2.25px; }
 .fv-stage .vr-edge.fv-chosen path:not(.fv-hit) { stroke: var(--fv-highlight); stroke-width: 2.25px; }
 .fv-stage .vr-edge.fv-open path:not(.fv-hit) { stroke: var(--fv-open); }
-.fv-stage .vr-tick.fv-open { fill: var(--fv-open); r: 4px; }
+.fv-stage .vr-event.fv-open circle { fill: var(--fv-open); }
+.fv-stage .vr-event { cursor: pointer; }
 
 /* Hover. Boxes and ports get an outline drawn around them; edges recolour their lines. */
 .fv-stage .fv-hit { stroke: transparent; stroke-width: 12px; fill: none; pointer-events: stroke; }

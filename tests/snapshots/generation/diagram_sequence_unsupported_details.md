@@ -521,7 +521,7 @@ package SequenceExample {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:bb8a429de2ca11c7ab3d68842fcc7d1e905338b611e221765747b667320e8e86",
   "documents": [
     {
@@ -1738,14 +1738,21 @@ package SequenceExample {
       "contradictions": [],
       "events": [
         {
+          "follows": [],
           "lifeline": 0,
           "node": 14
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 1,
           "node": 16
         },
         {
+          "follows": [
+            1
+          ],
           "lifeline": 0,
           "node": 13
         }
@@ -1802,18 +1809,15 @@ package SequenceExample {
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             2
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         }
       ],
-      "stretches": [],
       "successions": [
         {
           "navigation": 4,

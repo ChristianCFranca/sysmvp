@@ -235,7 +235,7 @@ package Text {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:add204a1d86aba8e7e2c488e820af483589bc17b6b78165e22b0253f8713b89c",
   "documents": [
     {

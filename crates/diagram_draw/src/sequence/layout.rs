@@ -5,6 +5,7 @@
 
 use std::collections::BTreeSet;
 
+use super::order::OrderLines;
 use super::{Diagram, Message};
 use crate::svg::{estimated_text_width, regular_text_width};
 
@@ -23,9 +24,11 @@ const HEAD_HEIGHT: f64 = 58.0;
 /// A head with ports holds their names under its own.
 const HEAD_HEIGHT_WITH_PORTS: f64 = 66.0;
 pub(super) const PORT_HALF: f64 = 7.0;
-/// Room left of the first lifeline for the order rail, without and with the words of a stretch.
-const RAIL: f64 = 40.0;
-const RAIL_WITH_WORDS: f64 = 108.0;
+/// Room left of everything, and what each arrow that goes past a phase adds to it.
+const MARGIN: f64 = 14.0;
+pub(super) const PHASE_ARROW_TRACK: f64 = 9.0;
+/// Room for the arrow between two phases.
+const PHASE_ARROW: f64 = 12.0;
 /// How far the end of a message that takes time is drawn below its start.
 const TRANSIT: f64 = 46.0;
 pub(super) const LOOP_WIDTH: f64 = 30.0;
@@ -73,6 +76,8 @@ pub(super) struct Label {
     pub place: LabelPlace,
     /// How far it moves away from the line for the labels already there.
     pub lift: f64,
+    /// What the bypasses take of the line, from its source and from its target.
+    pub room: [f64; 2],
 }
 
 impl Label {
@@ -92,6 +97,8 @@ pub(super) struct EventName {
     pub side: f64,
     /// Down from the height of the event, to stay clear of a line.
     pub drop: f64,
+    /// How far from its usual place it stands, on the other side of the bypasses.
+    pub away: f64,
 }
 
 /// The box a part's lifeline hangs from. It covers the lifelines of its ports.
@@ -115,6 +122,7 @@ pub(super) struct Layout {
     pub rows: Vec<f64>,
     pub row_of: Vec<Option<usize>>,
     pub shapes: Vec<Shape>,
+    pub lines: OrderLines,
     pub labels: Vec<Label>,
     pub names: Vec<EventName>,
     /// The events of a contradiction.
@@ -122,7 +130,7 @@ pub(super) struct Layout {
     pub heads: Vec<Head>,
     pub head_height: f64,
     pub bars: Vec<Bar>,
-    pub rail: f64,
+    pub margin: f64,
     pub width: f64,
     pub height: f64,
 }
@@ -133,13 +141,9 @@ impl Layout {
         Some((self.lanes[diagram.events[event].lifeline], self.rows[row]))
     }
 
-    pub(super) fn is_named(&self, event: usize) -> bool {
-        self.names.iter().any(|name| name.event == event)
-    }
-
-    /// How far a succession up its own lifeline bends to go round the names beside it.
+    /// How far a succession up its own lifeline bends to go round the names and the bypasses.
     pub(super) fn bend(&self, diagram: &Diagram, contradiction: usize) -> f64 {
-        bend(diagram, &self.names, contradiction)
+        bend(diagram, &self.names, &self.lines, contradiction)
     }
 }
 
@@ -181,23 +185,29 @@ fn event_name_width(diagram: &Diagram, event: usize) -> f64 {
     ) + 20.0
 }
 
-fn bend(diagram: &Diagram, names: &[EventName], contradiction: usize) -> f64 {
+fn bend(diagram: &Diagram, names: &[EventName], lines: &OrderLines, contradiction: usize) -> f64 {
     let contradiction = &diagram.contradictions[contradiction];
-    let side = |event: usize| {
-        names
-            .iter()
-            .find(|name| name.event == event)
-            .map_or(1.0, |name| name.side)
-    };
-    let start = contradiction
+    let name_of = |event: usize| names.iter().find(|name| name.event == event);
+    let side = |event: usize| name_of(event).map_or(1.0, |name| name.side);
+    let source = contradiction
         .succession
-        .map_or(1.0, |succession| side(diagram.successions[succession][0]));
+        .map(|succession| diagram.successions[succession][0]);
+    let start = source.map_or(1.0, side);
+    let lifeline = source.map(|source| diagram.events[source].lifeline);
+    let bypasses = lines
+        .bypasses
+        .iter()
+        .filter(|bypass| Some(bypass.lifeline) == lifeline && bypass.side == start)
+        .map(|bypass| bypass.offset + 14.0)
+        .fold(34.0, f64::max);
     let widest = contradiction
         .events
         .iter()
         .filter(|event| side(**event) == start)
-        .map(|event| event_name_width(diagram, *event) + 6.0)
-        .fold(34.0, f64::max);
+        .map(|event| {
+            event_name_width(diagram, *event) + name_of(*event).map_or(0.0, |name| name.away) + 6.0
+        })
+        .fold(bypasses, f64::max);
     start * widest
 }
 
@@ -229,32 +239,56 @@ pub(super) fn layout(diagram: &Diagram) -> Layout {
         .flat_map(|contradiction| contradiction.events.iter().copied())
         .collect::<BTreeSet<_>>();
     let mut labels = labels(diagram, &shapes, &row_of);
-    let names = event_names(diagram, &shapes, &contradicted);
+    let mut names = event_names(diagram, &shapes, &contradicted);
+    let lines = OrderLines::of(diagram, &row_of);
+    for name in &mut names {
+        let event = name.event;
+        name.away = lines.room(&row_of, lane_of(event), name.side, [event; 2]);
+    }
+    for ((message, shape), label) in diagram.messages.iter().zip(&shapes).zip(&mut labels) {
+        let [source, target] = message.ends;
+        let side = if lane_of(target) < lane_of(source) {
+            -1.0
+        } else {
+            1.0
+        };
+        label.room = if *shape == Shape::Loop {
+            [lines.room(&row_of, lane_of(source), 1.0, message.ends), 0.0]
+        } else {
+            [
+                lines.room(&row_of, lane_of(source), side, [source; 2]),
+                lines.room(&row_of, lane_of(target), -side, [target; 2]),
+            ]
+        };
+    }
     let (heads, head_height) = heads(diagram);
 
-    let has_words = diagram
-        .stretches
-        .iter()
-        .any(|stretch| stretch.last > stretch.first);
-    let rail = if has_words { RAIL_WITH_WORDS } else { RAIL };
-    let (lanes, width) = lanes(diagram, &shapes, &labels, &names, &heads, rail);
+    let margin = MARGIN
+        + lines
+            .phases
+            .iter()
+            .filter_map(|arrow| arrow.track)
+            .max()
+            .map_or(0.0, |track| PHASE_ARROW_TRACK * (track as f64 + 1.0));
+    let (lanes, width) = lanes(diagram, &shapes, &lines, &labels, &names, &heads, margin);
     lift_labels(diagram, &lanes, &row_of, &mut labels);
     // The names of the ports hang under the heads.
     let has_ports = heads.iter().any(|head| !head.ports.is_empty());
     let top = head_height + if has_ports { 20.0 } else { 10.0 };
-    let (rows, bars, bottom) = rows(diagram, top, &shapes, &labels, &names, &row_of);
+    let (rows, bars, bottom) = rows(diagram, top, &shapes, &lines, &labels, &names, &row_of);
     Layout {
         lanes,
         rows,
         row_of,
         shapes,
+        lines,
         labels,
         names,
         contradicted,
         heads,
         head_height,
         bars,
-        rail,
+        margin,
         width,
         height: bottom + 14.0,
     }
@@ -338,6 +372,7 @@ fn labels(diagram: &Diagram, shapes: &[Shape], row_of: &[Option<usize>]) -> Vec<
                 },
                 place,
                 lift: 0.0,
+                room: [0.0; 2],
             }
         })
         .collect()
@@ -408,7 +443,12 @@ fn event_names(
             } else if arrives && !leaves {
                 drop += 9.0;
             }
-            Some(EventName { event, side, drop })
+            Some(EventName {
+                event,
+                side,
+                drop,
+                away: 0.0,
+            })
         })
         .collect()
 }
@@ -462,10 +502,11 @@ fn port_width(diagram: &Diagram, lifeline: usize) -> f64 {
 fn lanes(
     diagram: &Diagram,
     shapes: &[Shape],
+    lines: &OrderLines,
     labels: &[Label],
     names: &[EventName],
     heads: &[Head],
-    rail: f64,
+    margin: f64,
 ) -> (Vec<f64>, f64) {
     let lane_of = |event: usize| diagram.events[event].lifeline;
     let last = diagram.lifelines.len().saturating_sub(1);
@@ -493,8 +534,16 @@ fn lanes(
         }
     };
     for name in names {
-        let width = event_name_width(diagram, name.event);
+        let width = event_name_width(diagram, name.event) + name.away;
         beside(&mut needs, lane_of(name.event), name.side, width);
+    }
+    for bypass in &lines.bypasses {
+        beside(
+            &mut needs,
+            bypass.lifeline,
+            bypass.side,
+            bypass.offset + 10.0,
+        );
     }
     for (index, contradiction) in diagram.contradictions.iter().enumerate() {
         let Some(succession) = contradiction.succession else {
@@ -502,26 +551,27 @@ fn lanes(
         };
         let [source, target] = diagram.successions[succession];
         if lane_of(source) == lane_of(target) {
-            let bend = bend(diagram, names, index);
+            let bend = bend(diagram, names, lines, index);
             beside(&mut needs, lane_of(source), bend, bend.abs() + 10.0);
         }
     }
     for ((message, shape), label) in diagram.messages.iter().zip(shapes).zip(labels) {
         let (source, target) = (lane_of(message.ends[0]), lane_of(message.ends[1]));
+        let label_width = label.width + label.room[0] + label.room[1];
         match shape {
             Shape::Loop => {
-                beside(&mut needs, source, 1.0, LOOP_WIDTH + label.width + 24.0);
+                beside(&mut needs, source, 1.0, LOOP_WIDTH + label_width + 24.0);
             }
             // The line crosses its own height, so its label has half of it.
             Shape::Slanted => needs.push(Need {
                 from: source.min(target),
                 to: source.max(target),
-                width: 2.0 * label.width + 50.0,
+                width: 2.0 * label_width + 50.0,
             }),
             Shape::Level => needs.push(Need {
                 from: source.min(target),
                 to: source.max(target),
-                width: label.width + 34.0,
+                width: label_width + 34.0,
             }),
         }
     }
@@ -549,7 +599,7 @@ fn lanes(
     for lane in 0..diagram.lifelines.len() {
         let least = match lanes.last() {
             Some(before) => before + LANE,
-            None => rail + before_first + 6.0,
+            None => margin + before_first + 6.0,
         };
         let place = needs
             .iter()
@@ -558,7 +608,7 @@ fn lanes(
             .fold(least, f64::max);
         lanes.push(place);
     }
-    let width = lanes.last().copied().unwrap_or(rail) + after_last + 22.0;
+    let width = lanes.last().copied().unwrap_or(margin) + after_last + 22.0;
     (lanes, width)
 }
 
@@ -601,15 +651,16 @@ pub(super) fn label_span(
     };
     match label.place {
         LabelPlace::Middle | LabelPlace::UnderMiddle => {
-            // Off the middle, away from the arrowhead.
-            let middle = (source + target) / 2.0 - direction * 3.0;
+            // Off the middle, away from the arrowhead and from what the bypasses take.
+            let middle =
+                (source + target) / 2.0 + direction * ((label.room[0] - label.room[1]) / 2.0 - 3.0);
             (middle - label.width / 2.0, middle + label.width / 2.0)
         }
         LabelPlace::AboveSource | LabelPlace::BelowSource => {
-            from(source + direction * 16.0, direction)
+            from(source + direction * (16.0 + label.room[0]), direction)
         }
-        LabelPlace::BelowTarget => from(target - direction * 16.0, -direction),
-        LabelPlace::BesideLoop => from(source + LOOP_WIDTH + 8.0, 1.0),
+        LabelPlace::BelowTarget => from(target - direction * (16.0 + label.room[1]), -direction),
+        LabelPlace::BesideLoop => from(source + label.room[0] + LOOP_WIDTH + 8.0, 1.0),
     }
 }
 
@@ -618,6 +669,7 @@ fn rows(
     diagram: &Diagram,
     top: f64,
     shapes: &[Shape],
+    lines: &OrderLines,
     labels: &[Label],
     names: &[EventName],
     row_of: &[Option<usize>],
@@ -651,6 +703,15 @@ fn rows(
             .count();
         close(&mut bars, &mut open, same, &mut cursor);
         for phase in &path[same..] {
+            // The first piece of a phase that comes right after another has the arrow over it.
+            let is_first = !bars.iter().any(|bar| bar.phase == *phase);
+            let has_arrow = lines
+                .phases
+                .iter()
+                .any(|arrow| arrow.later == *phase && arrow.track.is_none());
+            if is_first && has_arrow {
+                cursor += PHASE_ARROW;
+            }
             open.push(bars.len());
             bars.push(Bar {
                 phase: *phase,

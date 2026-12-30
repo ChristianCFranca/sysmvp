@@ -680,7 +680,7 @@ package Repro {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:321adb602ecc7a00bbd7b736abb9e8967029ae2bf15d7fc43cb18aca734a7e84",
   "documents": [
     {
@@ -2504,34 +2504,54 @@ package Repro {
       ],
       "events": [
         {
+          "follows": [],
           "lifeline": 0,
           "node": null
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 1,
           "node": null
         },
         {
+          "follows": [
+            1
+          ],
           "lifeline": 0,
           "node": null
         },
         {
+          "follows": [
+            2
+          ],
           "lifeline": 1,
           "node": null
         },
         {
+          "follows": [
+            3
+          ],
           "lifeline": 0,
           "node": null
         },
         {
+          "follows": [
+            4
+          ],
           "lifeline": 1,
           "node": null
         },
         {
+          "follows": [],
           "lifeline": 0,
           "node": null
         },
         {
+          "follows": [
+            6
+          ],
           "lifeline": 1,
           "node": null
         }
@@ -2618,43 +2638,28 @@ package Repro {
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             2,
             3
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             4,
             5
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             6,
             7
           ],
-          "phase": null,
-          "unorderedWith": [
-            0,
-            1,
-            2
-          ]
-        }
-      ],
-      "stretches": [
-        {
-          "first": 0,
-          "last": 3,
-          "unordered": false
+          "phase": null
         }
       ],
       "successions": [

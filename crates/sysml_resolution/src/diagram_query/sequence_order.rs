@@ -42,14 +42,6 @@ pub(super) struct OrderInput {
 pub(super) struct OrderRow {
     pub events: Vec<u32>,
     pub phase: Option<u32>,
-    pub unordered_with: Vec<u32>,
-}
-
-#[derive(Debug, PartialEq, Eq)]
-pub(super) struct OrderStretch {
-    pub first: u32,
-    pub last: u32,
-    pub unordered: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -69,7 +61,10 @@ pub(super) struct OrderContradiction {
 #[derive(Debug, Default, PartialEq, Eq)]
 pub(super) struct Order {
     pub rows: Vec<OrderRow>,
-    pub stretches: Vec<OrderStretch>,
+    /// The phases that each phase comes right after, among those of one owner.
+    pub phase_follows: Vec<Vec<u32>>,
+    /// The drawn events that each event comes right after, without what `phase_follows` says.
+    pub event_follows: Vec<Vec<u32>>,
     pub contradictions: Vec<OrderContradiction>,
 }
 
@@ -86,26 +81,22 @@ pub(super) fn order(input: &OrderInput) -> Order {
     let units = units(input, &graph, &events, &level);
     let reach = Reach::of(&units.graph);
     let sequence = arrange(input, &units);
-    let rows = rows(input, &units, &reach, &crossings, sequence);
+    let rows = rows(input, &units, &reach, &crossings, sequence)
+        .iter()
+        .map(|row| OrderRow {
+            events: row
+                .iter()
+                .flat_map(|unit| units.events[*unit].iter().copied())
+                .filter(|event| input.events[*event as usize].drawn)
+                .collect(),
+            phase: units.phase[row[0]],
+        })
+        .collect::<Vec<_>>();
+    let phase_follows = phase_follows(input, &events);
     Order {
-        stretches: stretches(&rows, &reach),
-        rows: rows
-            .iter()
-            .enumerate()
-            .map(|(index, row)| OrderRow {
-                events: row
-                    .units
-                    .iter()
-                    .flat_map(|unit| units.events[*unit].iter().copied())
-                    .filter(|event| input.events[*event as usize].drawn)
-                    .collect(),
-                phase: units.phase[row.units[0]],
-                unordered_with: (0..index)
-                    .filter(|above| !row_precedes(&reach, &rows[*above], row))
-                    .map(|above| above as u32)
-                    .collect(),
-            })
-            .collect(),
+        event_follows: event_follows(input, &events, &rows),
+        phase_follows,
+        rows,
         contradictions,
     }
 }
@@ -604,20 +595,7 @@ fn arrange_split(units: &Units, members: &[usize], sequence: &mut Vec<usize>) {
     }
 }
 
-struct Row {
-    units: Vec<usize>,
-}
-
-fn row_precedes(reach: &Reach, earlier: &Row, later: &Row) -> bool {
-    earlier.units.iter().all(|earlier| {
-        later
-            .units
-            .iter()
-            .all(|later| reach.precedes(*earlier, *later))
-    })
-}
-
-/// One row for each unit that is drawn. Two messages that cross leave from one height and arrive
+/// The units of each row: one for each unit that is drawn. Two messages that cross leave from one height and arrive
 /// at one height when the model does not say which comes first.
 fn rows(
     input: &OrderInput,
@@ -625,7 +603,7 @@ fn rows(
     reach: &Reach,
     crossings: &[Option<usize>],
     sequence: Vec<usize>,
-) -> Vec<Row> {
+) -> Vec<Vec<usize>> {
     let end_of_crossing = |unit: usize| {
         let [event] = units.events[unit][..] else {
             return None;
@@ -642,7 +620,7 @@ fn rows(
             })
     };
     let lifeline = |unit: usize| input.events[units.events[unit][0] as usize].lifeline;
-    let mut rows = Vec::<Row>::new();
+    let mut rows = Vec::<Vec<usize>>::new();
     for unit in sequence {
         if !units.events[unit]
             .iter()
@@ -653,52 +631,90 @@ fn rows(
         let end = end_of_crossing(unit);
         if let Some(row) = rows.last_mut().filter(|row| {
             end.is_some()
-                && row.units.iter().all(|other| {
+                && row.iter().all(|other| {
                     end_of_crossing(*other) == end
                         && lifeline(*other) != lifeline(unit)
                         && units.phase[*other] == units.phase[unit]
                         && !reach.precedes(*other, unit)
                 })
         }) {
-            row.units.push(unit);
+            row.push(unit);
         } else {
-            rows.push(Row { units: vec![unit] });
+            rows.push(vec![unit]);
         }
     }
     rows
 }
 
-/// The stretches of rows whose order the model leaves open, in whole or in part. Everything above
-/// a stretch comes before everything in it.
-fn stretches(rows: &[Row], reach: &Reach) -> Vec<OrderStretch> {
-    let mut stretches = Vec::new();
-    let mut first = 0;
-    let mut open_until = 0;
-    for index in 0..rows.len() {
-        if let Some(last) = (index + 1..rows.len())
-            .rev()
-            .find(|later| !row_precedes(reach, &rows[index], &rows[*later]))
-        {
-            open_until = open_until.max(last);
+/// Whether everything in one phase comes before everything in the other. Only phases with the same
+/// owner are compared: the order of the others shows between their events.
+fn phase_precedes(input: &OrderInput, reach: &Reach, earlier: u32, later: u32) -> bool {
+    input.phases[earlier as usize] == input.phases[later as usize]
+        && reach.precedes(phase_end(input, earlier), phase_start(input, later))
+}
+
+fn phase_follows(input: &OrderInput, reach: &Reach) -> Vec<Vec<u32>> {
+    let phases = 0..input.phases.len() as u32;
+    let precedes = |earlier, later| phase_precedes(input, reach, earlier, later);
+    phases
+        .clone()
+        .map(|later| {
+            phases
+                .clone()
+                .filter(|earlier| {
+                    precedes(*earlier, later)
+                        && !phases
+                            .clone()
+                            .any(|between| precedes(*earlier, between) && precedes(between, later))
+                })
+                .collect()
+        })
+        .collect()
+}
+
+/// The order between the drawn events with nothing said twice: an event follows only those with no
+/// other drawn event between the two, and none that the order of their phases already puts before
+/// it. What an event that is not drawn orders stays in the order of its neighbours.
+fn event_follows(input: &OrderInput, reach: &Reach, rows: &[OrderRow]) -> Vec<Vec<u32>> {
+    let mut phases_around = vec![Vec::new(); input.events.len()];
+    for row in rows {
+        let mut around = Vec::new();
+        let mut phase = row.phase;
+        while let Some(inner) = phase {
+            around.push(inner);
+            phase = input.phases[inner as usize];
         }
-        if open_until > index {
-            continue;
+        for event in &row.events {
+            phases_around[*event as usize].clone_from(&around);
         }
-        if index > first {
-            let unordered = (first..=index).all(|earlier| {
-                (earlier + 1..=index)
-                    .all(|later| !row_precedes(reach, &rows[earlier], &rows[later]))
-            });
-            stretches.push(OrderStretch {
-                first: first as u32,
-                last: index as u32,
-                unordered,
-            });
-        }
-        first = index + 1;
-        open_until = first;
     }
-    stretches
+    let told_by_phases = |earlier: usize, later: usize| {
+        phases_around[earlier].iter().any(|before| {
+            phases_around[later]
+                .iter()
+                .any(|after| phase_precedes(input, reach, *before, *after))
+        })
+    };
+    let drawn = (0..input.events.len())
+        .filter(|event| input.events[*event].drawn)
+        .collect::<Vec<_>>();
+    let mut follows = vec![Vec::new(); input.events.len()];
+    for earlier in &drawn {
+        let laters = drawn
+            .iter()
+            .copied()
+            .filter(|later| reach.precedes(*earlier, *later))
+            .collect::<Vec<_>>();
+        for later in &laters {
+            let has_between = laters
+                .iter()
+                .any(|between| reach.precedes(*between, *later));
+            if !has_between && !told_by_phases(*earlier, *later) {
+                follows[*later].push(*earlier as u32);
+            }
+        }
+    }
+    follows
 }
 
 #[cfg(test)]
@@ -731,55 +747,51 @@ mod tests {
         }
     }
 
-    /// The events of each row, and whether the model puts it after the row above.
-    fn heights(order: &Order) -> Vec<(Vec<u32>, bool)> {
-        let after =
-            |index: u32, row: &OrderRow| index > 0 && !row.unordered_with.contains(&(index - 1));
-        (0..)
-            .zip(&order.rows)
-            .map(|(index, row)| (row.events.clone(), after(index, row)))
-            .collect()
+    fn heights(order: &Order) -> Vec<Vec<u32>> {
+        order.rows.iter().map(|row| row.events.clone()).collect()
     }
 
     #[test]
     fn successions_order_messages_against_their_declaration() {
         // Lifelines A (0, 1) and B (2, 3): the reply is declared before the request.
         let order = order(&input(&[0, 0, 1, 1], &[(3, 1), (0, 2)], &[(0, 1), (2, 3)]));
-        assert_eq!(heights(&order), [(vec![0, 2], false), (vec![3, 1], true)]);
-        assert!(order.stretches.is_empty() && order.contradictions.is_empty());
+        assert_eq!(heights(&order), [vec![0, 2], vec![3, 1]]);
+        assert_eq!(order.event_follows, [vec![], vec![3], vec![0], vec![2]]);
+        assert!(order.contradictions.is_empty());
     }
 
     #[test]
     fn messages_that_nothing_relates_keep_their_declaration_order_and_say_so() {
         let order = order(&input(&[0, 1, 0, 2], &[(0, 1), (2, 3)], &[]));
-        assert_eq!(heights(&order), [(vec![0, 1], false), (vec![2, 3], false)]);
-        assert_eq!(
-            order.stretches,
-            [OrderStretch {
-                first: 0,
-                last: 1,
-                unordered: true
-            }]
-        );
+        assert_eq!(heights(&order), [vec![0, 1], vec![2, 3]]);
+        assert_eq!(order.event_follows, [vec![], vec![0], vec![], vec![2]]);
     }
 
     #[test]
-    fn a_row_lists_every_row_above_that_the_model_does_not_put_before_it() {
-        // Lifeline 0 receives twice, in order. The third message stands apart from both.
-        let order = order(&input(
-            &[0, 0, 1, 2, 3, 4],
-            &[(2, 0), (3, 1), (4, 5)],
-            &[(0, 1)],
-        ));
-        let open = order.rows.iter().map(|row| &row.unordered_with[..]);
-        assert_eq!(open.collect::<Vec<_>>(), [&[][..], &[], &[0, 1]]);
+    fn a_free_event_between_two_others_does_not_hide_their_order() {
+        // Lifeline 0 has events 0 and 2 in order; event 1 of the same lifeline is free.
+        let order = order(&input(&[0, 0, 0], &[], &[(0, 2)]));
+        assert_eq!(order.event_follows, [vec![], vec![], vec![0]]);
+    }
+
+    #[test]
+    fn an_event_follows_only_what_nothing_else_already_puts_before_it() {
+        let order = order(&input(&[0, 0, 0], &[], &[(0, 1), (1, 2), (0, 2)]));
+        assert_eq!(order.event_follows, [vec![], vec![0], vec![1]]);
+    }
+
+    #[test]
+    fn the_two_ends_of_a_level_message_keep_their_own_order() {
+        // Event 2 comes after the sending (0) and not after the arrival (1).
+        let order = order(&input(&[0, 1, 0], &[(0, 1)], &[(0, 2)]));
+        assert_eq!(order.event_follows, [vec![], vec![0], vec![0]]);
     }
 
     #[test]
     fn messages_that_cross_in_transit_are_not_a_contradiction() {
         // A sends (0) then receives (1); B sends (2) then receives (3).
         let order = order(&input(&[0, 0, 1, 1], &[(0, 3), (2, 1)], &[(0, 1), (2, 3)]));
-        assert_eq!(heights(&order), [(vec![0, 2], false), (vec![3, 1], true)]);
+        assert_eq!(heights(&order), [vec![0, 2], vec![3, 1]]);
         assert!(order.contradictions.is_empty());
     }
 
@@ -791,24 +803,13 @@ mod tests {
             &[(0, 5), (1, 2), (3, 4)],
             &[(0, 1), (2, 3), (4, 5)],
         ));
-        assert_eq!(
-            heights(&order),
-            [
-                (vec![0], false),
-                (vec![1, 2], true),
-                (vec![3, 4], true),
-                (vec![5], true)
-            ]
-        );
+        assert_eq!(heights(&order), [vec![0], vec![1, 2], vec![3, 4], vec![5]]);
     }
 
     #[test]
     fn the_last_declared_succession_of_a_cycle_is_left_out() {
         let order = order(&input(&[0, 0, 0], &[], &[(0, 1), (1, 2), (2, 0)]));
-        assert_eq!(
-            heights(&order),
-            [(vec![0], false), (vec![1], true), (vec![2], true)]
-        );
+        assert_eq!(heights(&order), [vec![0], vec![1], vec![2]]);
         assert_eq!(
             order.contradictions,
             [OrderContradiction {
@@ -821,7 +822,7 @@ mod tests {
     #[test]
     fn an_event_that_two_messages_share_has_one_height() {
         let order = order(&input(&[0, 1, 2], &[(0, 1), (0, 2)], &[]));
-        assert_eq!(heights(&order), [(vec![0, 1], false), (vec![2], true)]);
+        assert_eq!(heights(&order), [vec![0, 1], vec![2]]);
     }
 
     #[test]
@@ -832,10 +833,31 @@ mod tests {
         input.messages[1].phase = Some(0);
         input.successions = vec![(OrderPoint::Phase(0), OrderPoint::Phase(1))];
         let order = order(&input);
-        assert_eq!(heights(&order), [(vec![0, 1], false), (vec![2, 3], true)]);
+        assert_eq!(heights(&order), [vec![0, 1], vec![2, 3]]);
         assert_eq!(
             order.rows.iter().map(|row| row.phase).collect::<Vec<_>>(),
             [Some(0), Some(1)]
+        );
+        // The phases say it once, for all their events.
+        assert_eq!(order.phase_follows, [vec![], vec![0]]);
+        assert_eq!(order.event_follows, [vec![], vec![0], vec![], vec![2]]);
+    }
+
+    #[test]
+    fn an_event_between_two_phases_follows_the_last_events_of_the_first() {
+        let mut input = input(&[0, 1, 0, 0, 1], &[(0, 1), (3, 4)], &[]);
+        input.phases = vec![None, None];
+        input.messages[0].phase = Some(0);
+        input.messages[1].phase = Some(1);
+        input.successions = vec![
+            (OrderPoint::Phase(0), OrderPoint::Event(2)),
+            (OrderPoint::Event(2), OrderPoint::Phase(1)),
+        ];
+        let order = order(&input);
+        assert_eq!(order.phase_follows, [vec![], vec![0]]);
+        assert_eq!(
+            order.event_follows,
+            [vec![], vec![0], vec![1], vec![2], vec![3]]
         );
     }
 
@@ -866,9 +888,185 @@ mod tests {
     fn a_hidden_event_still_orders_its_neighbours() {
         let mut input = input(&[0, 1, 0, 0, 2], &[(3, 4), (0, 1)], &[(0, 2), (2, 3)]);
         input.events[2].drawn = false;
-        assert_eq!(
-            heights(&order(&input)),
-            [(vec![0, 1], false), (vec![3, 4], true)]
-        );
+        assert_eq!(order(&input).event_follows[3], [0]);
+        assert_eq!(heights(&order(&input)), [vec![0, 1], vec![3, 4]]);
+    }
+
+    /// Which node leads to which, node by node: slow, and nothing like how the order is worked out.
+    fn closure(nodes: usize, steps: &[(usize, usize)]) -> Vec<Vec<bool>> {
+        let mut leads = vec![vec![false; nodes]; nodes];
+        for (earlier, later) in steps {
+            leads[*earlier][*later] = true;
+        }
+        for between in 0..nodes {
+            for earlier in 0..nodes {
+                for later in 0..nodes {
+                    leads[earlier][later] |= leads[earlier][between] && leads[between][later];
+                }
+            }
+        }
+        leads
+    }
+
+    /// The steps that hold because an event or a phase is in a phase.
+    fn containment(
+        input: &OrderInput,
+        inside: impl Iterator<Item = (u32, u32)>,
+    ) -> Vec<(usize, usize)> {
+        let start = |phase: u32| input.events.len() + 2 * phase as usize;
+        let mut steps = Vec::new();
+        for (event, phase) in inside {
+            steps.extend([
+                (start(phase), event as usize),
+                (event as usize, start(phase) + 1),
+            ]);
+        }
+        for (phase, owner) in (0..).zip(&input.phases) {
+            steps.push((start(phase), start(phase) + 1));
+            if let Some(owner) = owner {
+                steps.extend([
+                    (start(*owner), start(phase)),
+                    (start(phase) + 1, start(*owner) + 1),
+                ]);
+            }
+        }
+        steps
+    }
+
+    #[test]
+    fn what_is_published_says_the_whole_order_and_nothing_else() {
+        let mut state = 0x9E37_79B9_7F4A_7C15_u64;
+        let mut below = |limit: usize| {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            (state % limit.max(1) as u64) as usize
+        };
+        let (mut ordered, mut free) = (0, 0);
+        for _ in 0..400 {
+            let events = 2 + below(14);
+            let phases = below(4);
+            // Every statement goes from a lower to a higher rank, so none contradicts another.
+            let mut input = OrderInput {
+                events: (0..events)
+                    .map(|_| OrderEvent {
+                        lifeline: below(4) as u32,
+                        drawn: true,
+                    })
+                    .collect(),
+                phases: (0..phases)
+                    .map(|phase| (phase > 0 && below(3) == 0).then(|| below(phase) as u32))
+                    .collect(),
+                ..OrderInput::default()
+            };
+            let mut has_message = vec![false; events];
+            for _ in 0..below(events) {
+                let source = below(events - 1);
+                let target = source + 1 + below(events - source - 1);
+                if has_message[source] || has_message[target] {
+                    continue;
+                }
+                has_message[source] = true;
+                has_message[target] = true;
+                input.messages.push(OrderMessage {
+                    source: Some(source as u32),
+                    target: Some(target as u32),
+                    phase: (phases > 0 && below(2) == 0).then(|| below(phases) as u32),
+                });
+            }
+            for _ in 0..below(2 * events) {
+                let earlier = below(events - 1);
+                let later = earlier + 1 + below(events - earlier - 1);
+                input.successions.push((
+                    OrderPoint::Event(earlier as u32),
+                    OrderPoint::Event(later as u32),
+                ));
+            }
+            if phases > 1 && below(2) == 0 {
+                input
+                    .successions
+                    .push((OrderPoint::Phase(0), OrderPoint::Phase(1)));
+            }
+            for (event, has_message) in has_message.iter().enumerate() {
+                input.events[event].drawn = *has_message || below(4) > 0;
+            }
+            let order = order(&input);
+            if !order.contradictions.is_empty() {
+                continue;
+            }
+
+            let start = |phase: u32| events + 2 * phase as usize;
+            let nodes = events + 2 * phases;
+            let mut stated = containment(
+                &input,
+                input.messages.iter().flat_map(|message| {
+                    [message.source, message.target]
+                        .into_iter()
+                        .flatten()
+                        .zip([message.phase; 2])
+                        .filter_map(|(event, phase)| Some((event, phase?)))
+                }),
+            );
+            stated.extend(
+                input.messages.iter().filter_map(|message| {
+                    Some((message.source? as usize, message.target? as usize))
+                }),
+            );
+            stated.extend(input.successions.iter().map(|(earlier, later)| {
+                (
+                    match *earlier {
+                        OrderPoint::Event(event) => event as usize,
+                        OrderPoint::Phase(phase) => start(phase) + 1,
+                    },
+                    match *later {
+                        OrderPoint::Event(event) => event as usize,
+                        OrderPoint::Phase(phase) => start(phase),
+                    },
+                )
+            }));
+            let mut published = containment(
+                &input,
+                order.rows.iter().flat_map(|row| {
+                    row.events
+                        .iter()
+                        .filter_map(|event| Some((*event, row.phase?)))
+                }),
+            );
+            for (later, follows) in order.event_follows.iter().enumerate() {
+                published.extend(follows.iter().map(|earlier| (*earlier as usize, later)));
+            }
+            for (later, follows) in (0..).zip(&order.phase_follows) {
+                published.extend(
+                    follows
+                        .iter()
+                        .map(|earlier| (start(*earlier) + 1, start(later))),
+                );
+            }
+            let (stated, published) = (closure(nodes, &stated), closure(nodes, &published));
+            let row_of = |event: usize| {
+                order
+                    .rows
+                    .iter()
+                    .position(|row| row.events.contains(&(event as u32)))
+            };
+            for earlier in 0..events {
+                for later in 0..events {
+                    if !input.events[earlier].drawn || !input.events[later].drawn {
+                        continue;
+                    }
+                    assert_eq!(
+                        published[earlier][later], stated[earlier][later],
+                        "{earlier} before {later} in {input:?}"
+                    );
+                    if stated[earlier][later] {
+                        ordered += 1;
+                        assert!(row_of(earlier) <= row_of(later), "time runs down");
+                    } else if !stated[later][earlier] {
+                        free += 1;
+                    }
+                }
+            }
+        }
+        assert!(ordered > 2000 && free > 2000, "{ordered} {free}");
     }
 }

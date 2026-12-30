@@ -3,6 +3,7 @@
 // it need. There is no graph to lay out, so this view does not go through ELK.
 import type { SequenceFocus } from "./focus.ts";
 import type { SequenceMessageLine, SequenceModel, SequencePhaseBand } from "./model.ts";
+import { bypassRoom, orderLines, type OrderLines } from "./order.ts";
 import type { TextMeasurer } from "../text.ts";
 import type { TextLine } from "../scene.ts";
 import { run } from "../scene.ts";
@@ -12,9 +13,12 @@ import type { Tokens } from "../tokens.ts";
 export interface SequenceOptions extends SequenceFocus {
   /** Which events are named: those whose name tells something, or all of them. */
   names: "telling" | "all";
+  /** The `key` of the event that the others are marked against: before it, after it or free. All
+   * the events are then named. A key the view does not have changes nothing. */
+  event: string | null;
 }
 
-export const DEFAULT_SEQUENCE_OPTIONS: SequenceOptions = { names: "telling", closed: [], isolated: null };
+export const DEFAULT_SEQUENCE_OPTIONS: SequenceOptions = { names: "telling", closed: [], isolated: null, event: null };
 
 /** `level`: both ends at one height. `loop`: from a lifeline to itself. */
 export type MessageShape = "level" | "slanted" | "loop";
@@ -33,6 +37,8 @@ export interface MessageLabel {
   place: LabelPlace;
   /** How far it moves away from the line for the labels already there. */
   lift: number;
+  /** What the bypasses take of the line, from its source and from its target. */
+  room: [number, number];
 }
 
 /** The name beside the dot of an event. */
@@ -44,6 +50,8 @@ export interface EventLabel {
   side: -1 | 1;
   /** How far under the height of the event the name stands, out of the way of a line. */
   drop: number;
+  /** How far from its usual place it stands, on the other side of the bypasses. */
+  away: number;
 }
 
 /** The box of a part and the ports on its lower side (8.2.3.9 `sq-head-node`). */
@@ -72,19 +80,22 @@ export interface SequenceLayout {
   headHeight: number;
   /** Where the heads, with the names of their ports, make room for the first row. */
   top: number;
-  /** The width of the column on the left that shows the order. */
-  rail: number;
+  /** The margin on the left, where an arrow goes past a phase. */
+  margin: number;
   /** The horizontal place of each lifeline. */
   lanes: number[];
   /** The height of each row. */
   rows: number[];
   rowOf: (number | undefined)[];
   shapes: MessageShape[];
+  lines: OrderLines;
   labels: MessageLabel[];
   names: Map<number, EventLabel>;
   heads: LifelineHead[];
   bars: PhaseBar[];
   contradicted: Set<number>;
+  /** The event of `SequenceOptions.event`, when it is drawn. */
+  chosen: number | undefined;
 }
 
 const LINE_H = 13;
@@ -107,7 +118,7 @@ export function phaseTitle({ name, closed }: SequencePhaseBand): TextLine {
 }
 
 /** `repeatNames` is for a page, where the heads do not follow the reader down. */
-export function layoutSequence(model: SequenceModel, measure: TextMeasurer, tokens: Tokens, options: Pick<SequenceOptions, "names"> = DEFAULT_SEQUENCE_OPTIONS, repeatNames = false): SequenceLayout {
+export function layoutSequence(model: SequenceModel, measure: TextMeasurer, tokens: Tokens, options: Pick<SequenceOptions, "names" | "event"> = DEFAULT_SEQUENCE_OPTIONS, repeatNames = false): SequenceLayout {
   const s = tokens.sequence;
   const laneOf = (event: number) => model.events[event].lifeline;
   const rowOf: (number | undefined)[] = model.events.map(() => undefined);
@@ -115,21 +126,35 @@ export function layoutSequence(model: SequenceModel, measure: TextMeasurer, toke
   const shapes = model.messages.map(({ ends: [source, target] }): MessageShape =>
     laneOf(source) === laneOf(target) ? "loop" : rowOf[source] === rowOf[target] ? "level" : "slanted");
   const contradicted = new Set(model.contradictions.flatMap((conflict) => conflict.events));
+  const found = options.event === null ? -1 : model.events.findIndex(({ key }, event) => key === options.event && rowOf[event] !== undefined);
+  const chosen = found < 0 ? undefined : found;
+  const lines = orderLines(model, rowOf);
   const labels = messageLabels(model, shapes, rowOf, measure);
-  const names = eventLabels(model, shapes, rowOf, contradicted, measure, options);
+  const names = eventLabels(model, shapes, rowOf, contradicted, measure, chosen === undefined ? options.names : "all");
+  for (const name of names.values()) {
+    name.away = bypassRoom(lines, rowOf, laneOf(name.event), name.side, name.event);
+    name.width += name.away;
+  }
+  model.messages.forEach(({ ends: [source, target] }, index) => {
+    const side = laneOf(target) < laneOf(source) ? -1 : 1;
+    labels[index].room = shapes[index] === "loop"
+      ? [bypassRoom(lines, rowOf, laneOf(source), 1, source, target), 0]
+      : [bypassRoom(lines, rowOf, laneOf(source), side, source), bypassRoom(lines, rowOf, laneOf(target), -side, target)];
+  });
   const heads = lifelineHeads(model, measure, tokens);
   const hasPorts = heads.some((head) => head.ports.length > 0);
   const headHeight = hasPorts ? s.headWithPortsH : s.headH;
-  const rail = model.stretches.some((stretch) => stretch.last > stretch.first) ? s.railWithWordsW : s.railW;
+  const past = lines.phases.flatMap(({ track }) => (track === null ? [] : [track]));
+  const margin = s.marginW + (past.length > 0 ? s.phaseArrowTrackW * (Math.max(...past) + 1) : 0);
 
-  const { lanes, width: used } = columns(model, shapes, labels, names, heads, rail, measure, tokens);
+  const { lanes, width: used } = columns(model, shapes, lines, labels, names, heads, margin, measure, tokens);
   const titles = model.phases.map((phase) => measure.lineWidth(phaseTitle(phase)) + s.phaseTitlePadX);
-  const width = Math.max(used, ...titles.map((title) => rail + title + 2 * s.phaseInset + 8));
+  const width = Math.max(used, ...titles.map((title) => margin + title + 2 * s.phaseInset + 8));
   liftLabels(model, lanes, rowOf, labels, tokens);
   const top = headHeight + 10 + (hasPorts ? s.portNamesH : 0);
-  const sides = (phase: number, depth: number) => phaseSides(model.phases[phase], depth, titles[phase], lanes, { left: rail, right: width - 8 }, tokens);
-  const { rows, bars, bottom } = heights(model, top, shapes, labels, names, rowOf, tokens, repeatNames, sides);
-  return { width, height: bottom + 14, headHeight, top, rail, lanes, rows, rowOf, shapes, labels, names, heads, bars, contradicted };
+  const sides = (phase: number, depth: number) => phaseSides(model.phases[phase], depth, titles[phase], lanes, { left: margin, right: width - 8 }, tokens);
+  const { rows, bars, bottom } = heights(model, top, shapes, lines, labels, names, rowOf, tokens, repeatNames, sides);
+  return { width, height: bottom + 14, headHeight, top, margin, lanes, rows, rowOf, shapes, lines, labels, names, heads, bars, contradicted, chosen };
 }
 
 function messageLabels(model: SequenceModel, shapes: readonly MessageShape[], rowOf: readonly (number | undefined)[], measure: TextMeasurer): MessageLabel[] {
@@ -170,7 +195,7 @@ function messageLabels(model: SequenceModel, shapes: readonly MessageShape[], ro
       if (rowOf[target]! < rowOf[source]!) return "below-source";
       return startsWithAnother() ? "below-target" : "above-source";
     })();
-    return { lines, width: Math.max(0, ...lines.map((line) => measure.lineWidth(line))), place, lift: 0 };
+    return { lines, width: Math.max(0, ...lines.map((line) => measure.lineWidth(line))), place, lift: 0, room: [0, 0] };
   });
 }
 
@@ -179,7 +204,7 @@ function messageLabels(model: SequenceModel, shapes: readonly MessageShape[], ro
  * that is not level or of a succession between lifelines, on an event without a message, with a
  * multiplicity, and in a contradiction.
  */
-function eventLabels(model: SequenceModel, shapes: readonly MessageShape[], rowOf: readonly (number | undefined)[], contradicted: ReadonlySet<number>, measure: TextMeasurer, options: Pick<SequenceOptions, "names">): Map<number, EventLabel> {
+function eventLabels(model: SequenceModel, shapes: readonly MessageShape[], rowOf: readonly (number | undefined)[], contradicted: ReadonlySet<number>, measure: TextMeasurer, which: SequenceOptions["names"]): Map<number, EventLabel> {
   const laneOf = (event: number) => model.events[event].lifeline;
   const between = model.successions.map(({ ends }) => ends).filter(([source, target]) => laneOf(source) !== laneOf(target));
   const labels = new Map<number, EventLabel>();
@@ -198,7 +223,7 @@ function eventLabels(model: SequenceModel, shapes: readonly MessageShape[], rowO
     });
     if (!event.name && taken.size > 0) return;
     const telling = taken.size === 0 || slanted || event.hasMultiplicity || contradicted.has(index) || between.some((ends) => ends.includes(index));
-    if (!telling && options.names === "telling") return;
+    if (!telling && which === "telling") return;
 
     const side = taken.has(1) && !taken.has(-1) ? -1 : 1;
     let drop = taken.has(side) ? 12 : 0;
@@ -210,7 +235,7 @@ function eventLabels(model: SequenceModel, shapes: readonly MessageShape[], rowO
     if (leaves && !arrives) drop -= 8;
     else if (arrives && !leaves) drop += 9;
     const line: TextLine = event.performed ? [run("«perform» ", "keyword"), run(event.name, "event")] : [run(event.name, "event")];
-    labels.set(index, { event: index, line, width: measure.lineWidth(line) + 20, side, drop });
+    labels.set(index, { event: index, line, width: measure.lineWidth(line) + 20, side, drop, away: 0 });
   });
   return labels;
 }
@@ -238,15 +263,16 @@ const portWidth = (model: SequenceModel, lifeline: number, measure: TextMeasurer
 
 /**
  * How far from its lifeline the line of a contradicting succession bends, past the names of the
- * events on the way. Negative on the left.
+ * events on the way and the bypasses. Negative on the left.
  */
-export function bendOf(model: SequenceModel, names: ReadonlyMap<number, EventLabel>, events: readonly number[], source: number): number {
+export function bendOf(model: SequenceModel, names: ReadonlyMap<number, EventLabel>, lines: OrderLines, events: readonly number[], source: number): number {
   const side = names.get(source)?.side ?? 1;
+  const bypasses = Math.max(0, ...lines.bypasses.map((bypass) => (bypass.lifeline === model.events[source].lifeline && bypass.side === side ? bypass.offset : 0)));
   const widest = Math.max(0, ...events.map((event) => names.get(event)).map((name) => (name?.side === side ? name.width + 6 : 0)));
-  return side * Math.max(widest, 34);
+  return side * Math.max(widest, 34, bypasses + 14);
 }
 
-function columns(model: SequenceModel, shapes: readonly MessageShape[], labels: readonly MessageLabel[], names: ReadonlyMap<number, EventLabel>, heads: readonly LifelineHead[], rail: number, measure: TextMeasurer, tokens: Tokens): { lanes: number[]; width: number } {
+function columns(model: SequenceModel, shapes: readonly MessageShape[], lines: OrderLines, labels: readonly MessageLabel[], names: ReadonlyMap<number, EventLabel>, heads: readonly LifelineHead[], margin: number, measure: TextMeasurer, tokens: Tokens): { lanes: number[]; width: number } {
   const s = tokens.sequence;
   const laneOf = (event: number) => model.events[event].lifeline;
   const last = model.lifelines.length - 1;
@@ -262,16 +288,18 @@ function columns(model: SequenceModel, shapes: readonly MessageShape[], labels: 
     else needs.push({ from: lane, to: lane + 1, width });
   };
   for (const name of names.values()) beside(laneOf(name.event), name.side, name.width);
+  for (const { lifeline, side, offset } of lines.bypasses) beside(lifeline, side, offset + 10);
   for (const { closing, events } of model.contradictions) {
     if (closing?.kind !== "succession") continue;
     const [source, target] = model.successions[closing.succession].ends;
     if (laneOf(source) !== laneOf(target)) continue;
-    const bend = bendOf(model, names, events, source);
+    const bend = bendOf(model, names, lines, events, source);
     beside(laneOf(source), bend, Math.abs(bend) + 10);
   }
   model.messages.forEach(({ ends }, index) => {
     const [source, target] = ends.map(laneOf);
-    const { width } = labels[index];
+    const { room } = labels[index];
+    const width = labels[index].width + room[0] + room[1];
     if (shapes[index] === "loop") return beside(source, 1, s.loopW + width + 24);
     // A slanted line crosses its own height, so its label has half of it.
     needs.push({ from: Math.min(source, target), to: Math.max(source, target), width: shapes[index] === "slanted" ? 2 * width + 50 : width + 34 });
@@ -283,10 +311,10 @@ function columns(model: SequenceModel, shapes: readonly MessageShape[], labels: 
   });
   const lanes: number[] = [];
   for (let lane = 0; lane <= last; lane += 1) {
-    const least = lane === 0 ? rail + beforeFirst + 6 : lanes[lane - 1] + s.laneW;
+    const least = lane === 0 ? margin + beforeFirst + 6 : lanes[lane - 1] + s.laneW;
     lanes.push(Math.max(least, ...needs.filter((need) => need.to === lane).map((need) => lanes[need.from] + need.width)));
   }
-  return { lanes, width: (lanes[last] ?? rail) + afterLast + 22 };
+  return { lanes, width: (lanes[last] ?? margin) + afterLast + 22 };
 }
 
 /** The left and right ends of the label of a message, and the side of its line it keeps to. */
@@ -301,17 +329,17 @@ export function labelSpan(model: SequenceModel, lanes: readonly number[], tokens
   switch (label.place) {
     case "middle":
     case "under-middle": {
-      // Off the middle, away from the arrowhead.
-      const middle = (source + target) / 2 - direction * 3;
+      // Off the middle, away from the arrowhead and from what the bypasses take.
+      const middle = (source + target) / 2 + direction * ((label.room[0] - label.room[1]) / 2 - 3);
       return { left: middle - label.width / 2, right: middle + label.width / 2, anchor: "middle" };
     }
     case "above-source":
     case "below-source":
-      return from(source + direction * 16, direction);
+      return from(source + direction * (16 + label.room[0]), direction);
     case "below-target":
-      return from(target - direction * 16, -direction);
+      return from(target - direction * (16 + label.room[1]), -direction);
     case "beside-loop":
-      return from(source + tokens.sequence.loopW + 8, 1);
+      return from(source + label.room[0] + tokens.sequence.loopW + 8, 1);
   }
 }
 
@@ -343,7 +371,7 @@ function phaseSides({ closed }: SequencePhaseBand, depth: number, title: number,
 }
 
 /** The height of each row, the phases around them, and where the last one ends. */
-function heights(model: SequenceModel, top: number, shapes: readonly MessageShape[], labels: readonly MessageLabel[], names: ReadonlyMap<number, EventLabel>, rowOf: readonly (number | undefined)[], tokens: Tokens, repeatNames: boolean, sides: (phase: number, depth: number) => { left: number; right: number }): { rows: number[]; bars: PhaseBar[]; bottom: number } {
+function heights(model: SequenceModel, top: number, shapes: readonly MessageShape[], lines: OrderLines, labels: readonly MessageLabel[], names: ReadonlyMap<number, EventLabel>, rowOf: readonly (number | undefined)[], tokens: Tokens, repeatNames: boolean, sides: (phase: number, depth: number) => { left: number; right: number }): { rows: number[]; bars: PhaseBar[]; bottom: number } {
   const s = tokens.sequence;
   const laneOf = (event: number) => model.events[event].lifeline;
   const rows: number[] = [];
@@ -358,6 +386,7 @@ function heights(model: SequenceModel, top: number, shapes: readonly MessageShap
     }
     cursor += 6;
   };
+  const follows = new Set(lines.phases.flatMap(({ later, track }) => (track === null ? [later] : [])));
   const reached = new Set(model.successions.filter(({ ends: [source, target] }) => laneOf(source) !== laneOf(target)).map(({ ends }) => ends[1]));
   model.rows.forEach((row, index) => {
     const path: number[] = [];
@@ -367,6 +396,7 @@ function heights(model: SequenceModel, top: number, shapes: readonly MessageShap
     close(same);
     for (const phase of path.slice(same)) {
       const depth = open.length;
+      if (follows.delete(phase)) cursor += s.phaseArrowH;
       // The first phase is right under the heads.
       const namesLifelines = repeatNames && depth === 0 && bars.length > 0 && !model.phases[phase].closed;
       const bar = { phase, depth, ...sides(phase, depth), top: cursor, bottom: cursor, namesLifelines };

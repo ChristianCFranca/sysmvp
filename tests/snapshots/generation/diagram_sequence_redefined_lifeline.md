@@ -1182,7 +1182,7 @@ package Model {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:9a015b0d7de77e64fc1fd78669273dc3e6c207e53ff5e4f1e9f82e4f43b13657",
   "documents": [
     {
@@ -3196,30 +3196,45 @@ package Model {
       "contradictions": [],
       "events": [
         {
+          "follows": [],
           "lifeline": 0,
           "node": null
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 1,
           "node": 9
         },
         {
+          "follows": [],
           "lifeline": 1,
           "node": null
         },
         {
+          "follows": [
+            2
+          ],
           "lifeline": 0,
           "node": null
         },
         {
+          "follows": [],
           "lifeline": 0,
           "node": null
         },
         {
+          "follows": [
+            4
+          ],
           "lifeline": 2,
           "node": null
         },
         {
+          "follows": [
+            1
+          ],
           "lifeline": 1,
           "node": 8
         }
@@ -3301,45 +3316,27 @@ package Model {
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             6
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             2,
             3
           ],
-          "phase": null,
-          "unorderedWith": [
-            0,
-            1
-          ]
+          "phase": null
         },
         {
           "events": [
             4,
             5
           ],
-          "phase": null,
-          "unorderedWith": [
-            0,
-            1,
-            2
-          ]
-        }
-      ],
-      "stretches": [
-        {
-          "first": 0,
-          "last": 3,
-          "unordered": false
+          "phase": null
         }
       ],
       "successions": [

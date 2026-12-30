@@ -225,23 +225,26 @@ Schema 6 kept the schema-5 field names and shapes and changed what `relationship
 above). Schema 7 adds the browser `metadata.rows` (row key, membership, member state) and changes
 the grid metadata: a `layout` (`relationship-matrix` or `element-table`), node-index `columns`, and
 cells naming their row and column nodes and the `edge` they show. Schema 8 adds sequence cycle
-witnesses and omitted-content reasons, distinguishes messages blocked downstream of a cycle,
-and makes an anonymous message's label null. Schema 9 adds the interconnection
-`metadata.portFamilies`: connectors grouped by the family of related port definitions their ends
-share. A connector's port type is the most specific port definition every end's typing specializes,
-reflexively and with conjugation ignored, excluding standard-library definitions; port types related
-by specialization within the view form one family, listed in family-name order with its most general
-(`general`) and all (`types`) port types and its connector nodes. A connector in no family has no
-common port type. The renderer colours connectors by family and draws a legend; it does not derive
-port types itself. Schema 10 adds a node's authored `multiplicity` as it is written in a label
-(`[6]`, `[0..*]`), or `null` when none was authored or a bound is an expression; a multiplicity, its
-bounds and any KerML expression that is not a SysML usage are never nodes of a view. The grid
-metadata's `complete` says that a matrix's axes list every element their exposures give, so an empty
-row or column is an untraced element. Schema 16 replaces the sequence scene's ordinals and cycle
-witnesses with the events, rows, phases and contradictions described below. The generated schema constant is derived from the Rust owner and imported by
-TypeScript consumers. A product of an earlier schema is not accepted. The renderer's legacy pre-schema-5 adapters
-remain boundary-only compatibility code. A future incompatible wire change must increment `schemaVersion`, regenerate
-the bindings, update the checked-in product corpus, and migrate consumers in the same change.
+witnesses and omitted-content reasons, distinguishes messages blocked downstream of a cycle, and
+makes an anonymous message's label null. Schema 9 adds the interconnection `metadata.portFamilies`:
+connectors grouped by the family of related port definitions their ends share. A connector's port
+type is the most specific port definition every end's typing specializes, reflexively and with
+conjugation ignored, excluding standard-library definitions; port types related by specialization
+within the view form one family, listed in family-name order with its most general (`general`) and
+all (`types`) port types and its connector nodes. A connector in no family has no common port type.
+The renderer colours connectors by family and draws a legend; it does not derive port types itself.
+Schema 10 adds a node's authored `multiplicity` as it is written in a label (`[6]`, `[0..*]`), or
+`null` when none was authored or a bound is an expression; a multiplicity, its bounds and any KerML
+expression that is not a SysML usage are never nodes of a view. The grid metadata's `complete` says
+that a matrix's axes list every element their exposures give, so an empty row or column is an
+untraced element. Schema 16 replaces the sequence scene's ordinals and cycle witnesses with the
+events, rows, phases and contradictions described below. Schema 17 gives each event and each phase
+of that scene what it `follows`, in place of the rows' `unorderedWith` and of `stretches`, which
+compared rows and not events. The generated schema constant is derived from the Rust owner and
+imported by TypeScript consumers. A product of an earlier schema is not accepted. The renderer's
+legacy pre-schema-5 adapters remain boundary-only compatibility code. A future incompatible wire
+change must increment `schemaVersion`, regenerate the bindings, update the checked-in product
+corpus, and migrate consumers in the same change.
 
 Element table rows are read-only projections. Which rows and cells can be edited is answered by
 the model edit planner, never by the product; see
@@ -263,21 +266,25 @@ into its own lists, except `node`, which is an index into the projection's nodes
   declaration order. `head` says which one it is. A port that has an event of its own gets a
   lifeline, right after the one of its part (`owner`).
 - `events`: what stands on a lifeline. An event has no `node` when a message names the part or port
-  itself.
+  itself. `follows` lists the events that it comes right after: the order with nothing that follows
+  from the rest, and without what the phases already say.
 - `messages` and `successions`: the authored statements. An end that is not `resolved` has no event.
 - `phases`: the `timeslice` usages of the exposed occurrence that hold messages, outermost first.
+  `follows` lists the phases of the same owner that it comes right after: everything in those comes
+  before everything in this one.
 - `rows`: the events from top to bottom. A row holds both ends of a message, the ends of messages
-  that cross in transit, or one event. `unorderedWith` lists the rows above that the model does
-  not put before this one. Rows it does not order stand in declaration order, which asserts nothing.
-- `stretches`: runs of consecutive rows that are not all ordered; `unordered` when no two are.
+  that cross in transit, or one event. Rows the model does not order stand in declaration order,
+  which asserts nothing.
 - `contradictions`: statements that cannot all hold.
 
-Precedence comes from the authored successions, from each message (its source event happens before
-its target event) and from successions between phases. A participant used directly as a message
-endpoint is a lifeline, not a shared event. Shared lifelines, fan-in, fan-out, reply messages, and
-self messages do not alone establish precedence or a cycle, and two messages that cross in transit
-are not a cycle: each then takes two rows. A succession between messages relates the end of the
-first to the start of the second. The two may be one event, which takes time as any occurrence.
+One event comes before another exactly when `follows`, of events and of phases, leads from the
+second back to the first. Everything else is free. Precedence comes from the authored successions,
+from each message (its source event happens before its target event) and from successions between
+phases. A participant used directly as a message endpoint is a lifeline, not a shared event. Shared
+lifelines, fan-in, fan-out, reply messages, and self messages do not alone establish precedence or a
+cycle, and two messages that cross in transit are not a cycle: each then takes two rows. A
+succession between messages relates the end of the first to the start of the second. The two may be
+one event, which takes time as any occurrence.
 
 When the statements form a cycle, the messages are read first and then the successions in
 declaration order, and each one that would close a cycle is left out of the order and listed in

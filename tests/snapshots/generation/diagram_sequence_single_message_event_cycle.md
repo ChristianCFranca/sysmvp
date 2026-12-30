@@ -356,7 +356,7 @@ package SingleCycle {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:14deec6c578c5c80e3ae218ea184f770c001652a5ad3bd4415c2c08124a5c430",
   "documents": [
     {
@@ -1192,10 +1192,14 @@ package SingleCycle {
       ],
       "events": [
         {
+          "follows": [],
           "lifeline": 0,
           "node": 8
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 1,
           "node": 10
         }
@@ -1237,11 +1241,9 @@ package SingleCycle {
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         }
       ],
-      "stretches": [],
       "successions": [
         {
           "navigation": 11,

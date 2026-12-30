@@ -1,6 +1,7 @@
 // What is left of a large Sequence View when the reader closes phases or isolates a lifeline. The
 // result is a smaller model that is laid out like any other. The order between what stays is that
-// of the product: rows that were not next to each other keep what the model says about them.
+// of the product: events that others stood between keep what the model says about them.
+import { orderOf, rightAfter, type EventOrder } from "./order.ts";
 import type { SequenceConflict, SequenceModel, SequencePhaseBand } from "./model.ts";
 
 /** Phases and lifelines are named by their `key`. A key the view does not have changes nothing. */
@@ -81,12 +82,15 @@ export function focusSequence(model: SequenceModel, focus: SequenceFocus): Seque
   const phaseAt = positions(phaseStays);
   const ownerAt = (owner: number | null) => (owner === null ? null : phaseAt(owner));
   const bands: SequencePhaseBand[] = phases.filter((_, phase) => phaseStays[phase]).map((phase) => ({ ...phase, owner: ownerAt(phase.owner) }));
+  /** The phase that each band is, and the events that a closed one stands for. */
+  const standsFor = phases.flatMap((_, phase): { phase: number; held: number[] | null }[] => (phaseStays[phase] ? [{ phase, held: null }] : []));
   const phaseOf = (group: RowGroup): number | null => {
     if (!group.closed) return ownerAt(group.phase);
     // A phase that something else splits is closed in two pieces, each with what it holds.
     const held = lanesIn(group);
     const used = [...new Set(held.flat())].sort((one, other) => one - other);
     const phase = phases[group.phase!];
+    standsFor.push({ phase: group.phase!, held: group.members.flatMap((row) => rows[row].events) });
     return bands.push({
       ...phase,
       owner: ownerAt(phase.owner),
@@ -94,8 +98,18 @@ export function focusSequence(model: SequenceModel, focus: SequenceFocus): Seque
     }) - 1;
   };
 
-  const without = rows.map(({ unorderedWith }) => new Set(unorderedWith));
-  const isUnordered = (above: number, below: number) => shown[above].members.some((one) => shown[below].members.some((other) => without[other].has(one)));
+  const order = orderOf(model);
+  const held = (band: number) => standsFor[band].held ?? rows.flatMap((row) => {
+    for (let at = row.phase; at !== null; at = phases[at].owner) if (at === standsFor[band].phase) return row.events;
+    return [];
+  });
+  // A closed phase has no event to follow a line to, so an arrow also says what only its events do.
+  const bandPrecedes = (earlier: number, later: number): boolean => {
+    if (earlier === later || bands[earlier].owner !== bands[later].owner) return false;
+    if (order.phasePrecedes(standsFor[earlier].phase, standsFor[later].phase)) return true;
+    return (bands[earlier].closed !== null || bands[later].closed !== null)
+      && held(earlier).every((one) => held(later).every((other) => order.precedes(one, other)));
+  };
   const successionStays = successions.map(({ ends }) => ends.every((event) => eventStays[event]));
   const successionAt = positions(successionStays);
   const messageAt = positions(messageStays);
@@ -104,23 +118,23 @@ export function focusSequence(model: SequenceModel, focus: SequenceFocus): Seque
     if (closing?.kind === "message") return messageStays[closing.message] ? { ...closing, message: messageAt(closing.message) } : null;
     return closing;
   };
+  const keptEvents = events.flatMap((_, event) => (eventStays[event] ? [event] : []));
+  const kept = {
+    events: keptEvents.map((event) => ({ ...events[event], lifeline: lifelineAt(events[event].lifeline), follows: [] as readonly number[] })),
+    rows: shown.map((group) => ({ events: group.events.map(eventAt), phase: phaseOf(group) })),
+    phases: bands,
+  };
+  const bandFollows = rightAfter(bands.length, bandPrecedes);
+  bands.forEach((band, index) => (band.follows = bandFollows[index]));
+  const byPhases = orderOf(kept);
+  const eventFollows = rightAfter(keptEvents.length, (earlier, later) => order.precedes(keptEvents[earlier], keptEvents[later]));
+  kept.events.forEach((event, later) => (event.follows = eventFollows[later].filter((earlier) => !byPhases.precedes(earlier, later))));
   return {
     frame: model.frame,
     lifelines: lifelines.filter((_, lane) => lifelineStays[lane]).map((lifeline) => ({ ...lifeline, owner: lifeline.owner === null ? null : lifelineAt(lifeline.owner) })),
-    events: events.filter((_, event) => eventStays[event]).map((event) => ({ ...event, lifeline: lifelineAt(event.lifeline) })),
     messages: messages.filter((_, index) => messageStays[index]).map((message) => ({ ...message, ends: [eventAt(message.ends[0]), eventAt(message.ends[1])] })),
     successions: successions.filter((_, index) => successionStays[index]).map((succession) => ({ ...succession, ends: [eventAt(succession.ends[0]), eventAt(succession.ends[1])] })),
-    rows: shown.map((group, below) => ({
-      events: group.events.map(eventAt),
-      phase: phaseOf(group),
-      unorderedWith: shown.slice(0, below).flatMap((_, above) => (isUnordered(above, below) ? [above] : [])),
-    })),
-    phases: bands,
-    stretches: model.stretches.flatMap(({ first, last }) => {
-      const inside = shown.flatMap(({ members }, index) => (members.some((row) => row >= first && row <= last) ? [index] : []));
-      const pairs = inside.flatMap((below, index) => inside.slice(0, index).map((above) => isUnordered(above, below)));
-      return pairs.includes(true) ? [{ first: inside[0], last: inside[inside.length - 1], unordered: !pairs.includes(false) }] : [];
-    }),
+    ...kept,
     contradictions: model.contradictions.map(({ closing, events: cycle }) => ({
       closing: closingAt(closing),
       events: cycle.filter((event) => eventStays[event]).map(eventAt),
@@ -128,18 +142,27 @@ export function focusSequence(model: SequenceModel, focus: SequenceFocus): Seque
   };
 }
 
-/** What the model sets no order with: the rows, the messages, and the names of what happens there. */
-export function unorderedWithMessage(model: SequenceModel, message: number): { rows: number[]; messages: number[]; names: string[] } {
-  const rowOf = (event: number) => model.rows.findIndex((row) => row.events.includes(event));
-  const own = model.messages[message].ends.map(rowOf);
-  const open = (one: number, other: number) => model.rows[Math.max(one, other)].unorderedWith.includes(Math.min(one, other));
-  const rows = model.rows.flatMap((_, row) => (!own.includes(row) && own.some((at) => open(row, at)) ? [row] : []));
-  const messages = model.messages.flatMap(({ ends }, index) => {
-    // Two messages that share a row without sharing an event cross in transit.
-    const crosses = ends.some((event) => own.includes(rowOf(event))) && !ends.some((event) => model.messages[message].ends.includes(event));
-    return crosses || ends.some((event) => rows.includes(rowOf(event))) ? [index] : [];
-  });
+/** What the model sets no order with: the events, their messages, and the names of the two. */
+export function unorderedWithMessage(model: SequenceModel, message: number): { events: number[]; messages: number[]; names: string[] } {
+  const order = orderOf(model);
+  const drawn = new Set(model.rows.flatMap(({ events }) => events));
+  const { ends } = model.messages[message];
+  const events = model.events.flatMap((_, event) => (drawn.has(event) && ends.some((end) => isFree(order, event, end)) ? [event] : []));
+  const messages = model.messages.flatMap((other, index) => (index !== message && other.ends.some((end) => events.includes(end)) ? [index] : []));
   const told = new Set(messages.flatMap((index) => model.messages[index].ends));
-  const alone = rows.flatMap((row) => model.rows[row].events.filter((event) => !told.has(event)).map((event) => model.events[event].name));
-  return { rows, messages, names: [...messages.map((index) => model.messages[index].name), ...alone].filter(Boolean) };
+  const alone = events.filter((event) => !told.has(event)).map((event) => model.events[event].name);
+  return { events, messages, names: [...messages.map((index) => model.messages[index].name), ...alone].filter(Boolean) };
+}
+
+const isFree = (order: EventOrder, one: number, other: number) => one !== other && !order.precedes(one, other) && !order.precedes(other, one);
+
+/** Where every other event stands against this one. */
+export function orderAround(model: SequenceModel, event: number): { before: number[]; after: number[]; free: number[] } {
+  const order = orderOf(model);
+  const others = model.rows.flatMap(({ events }) => events).filter((other) => other !== event);
+  return {
+    before: others.filter((other) => order.precedes(other, event)),
+    after: others.filter((other) => order.precedes(event, other)),
+    free: others.filter((other) => isFree(order, other, event)),
+  };
 }

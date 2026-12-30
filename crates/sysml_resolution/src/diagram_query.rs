@@ -8,8 +8,7 @@ mod tables;
 pub use sequence::{
     DiagramSequenceClosing, DiagramSequenceContradiction, DiagramSequenceEndpoint,
     DiagramSequenceEvent, DiagramSequenceHead, DiagramSequenceLifeline, DiagramSequenceMessage,
-    DiagramSequencePhase, DiagramSequenceRow, DiagramSequenceScene, DiagramSequenceStretch,
-    DiagramSequenceSuccession,
+    DiagramSequencePhase, DiagramSequenceRow, DiagramSequenceScene, DiagramSequenceSuccession,
 };
 
 use ends::{DrawnEnds, EndReading, ExposureContexts, ViewEnds};

@@ -609,7 +609,7 @@ package Workshop {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:63b1f08f266d9724c7c1b3d7076e8b358bea69644a2dc03605950f84dd9f0905",
   "documents": [
     {

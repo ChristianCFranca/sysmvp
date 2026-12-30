@@ -2,13 +2,12 @@
 // features", with the messages between them.
 //
 // This module turns the product's sequence scene into names to draw and decides nothing semantic:
-// which events exist, the lifeline each one is on, their order from top to bottom, what the model
-// leaves unordered and where it contradicts itself all come from the product.
+// which events exist, the lifeline each one is on, their order, their place from top to bottom and
+// where the model contradicts itself all come from the product.
 import type { SequenceClosing } from "../../../src/generated/diagram-product/SequenceClosing.ts";
 import type { SequenceEndpoint } from "../../../src/generated/diagram-product/SequenceEndpoint.ts";
 import type { SequenceHead } from "../../../src/generated/diagram-product/SequenceHead.ts";
 import type { SequenceRow } from "../../../src/generated/diagram-product/SequenceRow.ts";
-import type { SequenceStretch } from "../../../src/generated/diagram-product/SequenceStretch.ts";
 import { buildFrame } from "../frame.ts";
 import { payloadLabels, referencedLabel, typeLabels } from "../generic.ts";
 import type { Projection, ViewInput } from "../input.ts";
@@ -24,7 +23,6 @@ export interface SequenceModel {
   successions: SequenceSuccessionLine[];
   phases: SequencePhaseBand[];
   rows: SequenceRow[];
-  stretches: SequenceStretch[];
   contradictions: SequenceConflict[];
 }
 
@@ -42,12 +40,16 @@ export interface Lifeline {
 
 export interface SequenceEventMark {
   node: number | null;
+  /** Names it across edits of the model, for the one the reader follows. */
+  key: string;
   lifeline: number;
   /** The name and the multiplicity: `readingSent [0..*]`. Empty when the model declares no event. */
   name: string;
   hasMultiplicity: boolean;
   /** Declared by a `perform`, which is a kind of event (7.17.6). */
   performed: boolean;
+  /** The events it comes right after. `orderOf` tells the order of any two. */
+  follows: readonly number[];
 }
 
 export interface SequenceMessageLine {
@@ -71,6 +73,8 @@ export interface SequencePhaseBand {
   key: string;
   name: string;
   owner: number | null;
+  /** The phases it comes right after. */
+  follows: readonly number[];
   /** On a phase the reader closed: what it holds, and which of its lifelines are drawn. */
   closed: { messages: number; lifelines: number; visible: number[] } | null;
 }
@@ -108,12 +112,17 @@ export function buildSequence(input: ViewInput): SequenceModel {
     const type = types.length > 0 ? `: ${nodes[node].conjugated ? "~" : ""}${types.join(", ")}` : "";
     return { node, key: nodes[node].presentationKey, keyword: head, name: nodes[node].name ?? "", type: withMultiplicity(type, node), owner };
   });
-  const events = scene.events.map(({ node, lifeline }): SequenceEventMark => ({
+  // An event that the model does not declare is named by the message it is an end of.
+  const endOf = (event: number) => scene.messages.flatMap(({ node, source, target }) => [source, target].flatMap((end, position) =>
+    resolvedEvent(end) === event ? [`${nodes[node].presentationKey}#${position === 0 ? "source" : "target"}`] : []))[0];
+  const events = scene.events.map(({ node, lifeline, follows }, event): SequenceEventMark => ({
     node,
+    key: node === null ? (endOf(event) ?? "") : nodes[node].presentationKey,
     lifeline,
     name: withMultiplicity(node === null ? "" : (nodes[node].name ?? referencedLabel(input.product, node)), node),
     hasMultiplicity: node !== null && nodes[node].multiplicity !== null,
     performed: node !== null && nodes[node].metaclass === "PerformActionUsage",
+    follows,
   }));
   const messages = scene.messages.flatMap((message): SequenceMessageLine[] => {
     const source = resolvedEvent(message.source);
@@ -135,9 +144,8 @@ export function buildSequence(input: ViewInput): SequenceModel {
     events,
     messages,
     successions: scene.successions.map(({ source, target, navigation }) => ({ ends: [source, target], source: navigation })),
-    phases: scene.phases.map(({ node, owner }) => ({ node, key: nodes[node].presentationKey, name: nodes[node].name ?? "", owner, closed: null })),
+    phases: scene.phases.map(({ node, owner, follows }) => ({ node, key: nodes[node].presentationKey, name: nodes[node].name ?? "", owner, follows, closed: null })),
     rows: scene.rows,
-    stretches: scene.stretches,
     contradictions,
   };
 }

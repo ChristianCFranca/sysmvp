@@ -17,15 +17,17 @@ fn one_lifeline(title: &str, name: &str, type_name: &str) -> PreparedView {
             "lifelines": [{"node": "n:0", "keyword": "part", "name": name, "typeName": type_name,
                 "owner": null}],
             "events": [
-                {"node": null, "lifeline": 0, "name": "", "multiplicity": null, "performed": false},
-                {"node": null, "lifeline": 0, "name": "", "multiplicity": null, "performed": false}],
+                {"node": null, "lifeline": 0, "name": "", "multiplicity": null, "performed": false,
+                    "follows": []},
+                {"node": null, "lifeline": 0, "name": "", "multiplicity": null, "performed": false,
+                    "follows": [0]}],
             "messages": [{"node": "n:1", "name": "load", "item": null, "multiplicity": null,
                 "ends": [0, 1]}],
             "successions": [], "phases": [],
             "rows": [
-                {"events": [0], "phase": null, "unorderedWith": []},
-                {"events": [1], "phase": null, "unorderedWith": []}],
-            "stretches": [], "contradictions": []
+                {"events": [0], "phase": null},
+                {"events": [1], "phase": null}],
+            "contradictions": []
         }}
     }))
     .unwrap()

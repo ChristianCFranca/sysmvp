@@ -78,84 +78,116 @@
           "lifeline": 0,
           "name": "placed",
           "multiplicity": null,
-          "performed": false
+          "performed": false,
+          "follows": []
         },
         {
           "node": "taken",
           "lifeline": 2,
           "name": "taken",
           "multiplicity": null,
-          "performed": false
+          "performed": false,
+          "follows": [
+            0
+          ]
         },
         {
           "node": "start",
           "lifeline": 1,
           "name": "start",
           "multiplicity": null,
-          "performed": false
+          "performed": false,
+          "follows": [
+            1
+          ]
         },
         {
           "node": "done",
           "lifeline": 1,
           "name": "done",
           "multiplicity": null,
-          "performed": false
+          "performed": false,
+          "follows": [
+            2
+          ]
         },
         {
           "node": "asked",
           "lifeline": 1,
           "name": "asked",
           "multiplicity": null,
-          "performed": false
+          "performed": false,
+          "follows": [
+            3
+          ]
         },
         {
           "node": "reserved",
           "lifeline": 3,
           "name": "reserved",
           "multiplicity": null,
-          "performed": false
+          "performed": false,
+          "follows": [
+            4
+          ]
         },
         {
           "node": "confirmed",
           "lifeline": 0,
           "name": "confirmed",
           "multiplicity": null,
-          "performed": false
+          "performed": false,
+          "follows": [
+            4
+          ]
         },
         {
           "node": "pack",
           "lifeline": 3,
           "name": "pack",
           "multiplicity": null,
-          "performed": true
+          "performed": true,
+          "follows": [
+            5
+          ]
         },
         {
           "node": "sent",
           "lifeline": 3,
           "name": "sent",
           "multiplicity": "[1..*]",
-          "performed": false
+          "performed": false,
+          "follows": [
+            7
+          ]
         },
         {
           "node": "got",
           "lifeline": 0,
           "name": "got",
           "multiplicity": "[1..*]",
-          "performed": false
+          "performed": false,
+          "follows": [
+            8
+          ]
         },
         {
           "node": null,
           "lifeline": 0,
           "name": "",
           "multiplicity": null,
-          "performed": false
+          "performed": false,
+          "follows": []
         },
         {
           "node": null,
           "lifeline": 1,
           "name": "",
           "multiplicity": null,
-          "performed": false
+          "performed": false,
+          "follows": [
+            10
+          ]
         }
       ],
       "messages": [
@@ -246,17 +278,20 @@
         {
           "node": "sale",
           "name": "sale",
-          "owner": null
+          "owner": null,
+          "follows": []
         },
         {
           "node": "payment",
           "name": "payment",
-          "owner": 0
+          "owner": 0,
+          "follows": []
         },
         {
           "node": "delivery",
           "name": "delivery",
-          "owner": null
+          "owner": null,
+          "follows": []
         }
       ],
       "rows": [
@@ -265,76 +300,52 @@
             0,
             1
           ],
-          "phase": 0,
-          "unorderedWith": []
+          "phase": 0
         },
         {
           "events": [
             2
           ],
-          "phase": 1,
-          "unorderedWith": []
+          "phase": 1
         },
         {
           "events": [
             3
           ],
-          "phase": 1,
-          "unorderedWith": []
+          "phase": 1
         },
         {
           "events": [
             4,
             5
           ],
-          "phase": 0,
-          "unorderedWith": []
+          "phase": 0
         },
         {
           "events": [
             6
           ],
-          "phase": 0,
-          "unorderedWith": []
+          "phase": 0
         },
         {
           "events": [
             7
           ],
-          "phase": 2,
-          "unorderedWith": [
-            4
-          ]
+          "phase": 2
         },
         {
           "events": [
             8,
             9
           ],
-          "phase": 2,
-          "unorderedWith": []
+          "phase": 2
         },
         {
           "events": [
             10,
             11
           ],
-          "phase": null,
-          "unorderedWith": [
-            6
-          ]
-        }
-      ],
-      "stretches": [
-        {
-          "first": 4,
-          "last": 5,
-          "unordered": true
-        },
-        {
-          "first": 6,
-          "last": 7,
-          "unordered": false
+          "phase": null
         }
       ],
       "contradictions": [

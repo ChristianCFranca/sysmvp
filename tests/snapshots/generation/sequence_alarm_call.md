@@ -729,7 +729,7 @@ package AlarmCall {
 ## diagram.json
 ~~~json
 {
-  "schemaVersion": 16,
+  "schemaVersion": 17,
   "modelDigest": "blake3:57ff2710ca88935d0d0327775019620b8e7f5ca19095e481bdb2f5fc1e5ffa3b",
   "documents": [
     {
@@ -2622,26 +2622,42 @@ package AlarmCall {
       "contradictions": [],
       "events": [
         {
+          "follows": [],
           "lifeline": 0,
           "node": 26
         },
         {
+          "follows": [
+            0
+          ],
           "lifeline": 1,
           "node": 20
         },
         {
+          "follows": [
+            1
+          ],
           "lifeline": 1,
           "node": 21
         },
         {
+          "follows": [
+            2
+          ],
           "lifeline": 2,
           "node": 24
         },
         {
+          "follows": [
+            3
+          ],
           "lifeline": 2,
           "node": 23
         },
         {
+          "follows": [
+            4
+          ],
           "lifeline": 3,
           "node": 18
         }
@@ -2723,27 +2739,23 @@ package AlarmCall {
             0,
             1
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             2,
             3
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         },
         {
           "events": [
             4,
             5
           ],
-          "phase": null,
-          "unorderedWith": []
+          "phase": null
         }
       ],
-      "stretches": [],
       "successions": [
         {
           "navigation": 8,
