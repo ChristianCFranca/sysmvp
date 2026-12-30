@@ -500,11 +500,12 @@ pub enum NewMember {
         interface: Option<Box<str>>,
     },
     /// A `view` named `name` unless the value names it, typed by the spelled view definition,
-    /// with one `expose` and an optional `render`, each spelled from where it is declared.
+    /// with its `expose` members in order and an optional `render`, each spelled from where it is
+    /// declared.
     View {
         name: Box<str>,
         definition: Box<str>,
-        expose: Box<str>,
+        exposes: Box<[Box<str>]>,
         rendering: Option<Box<str>>,
     },
 }
@@ -512,10 +513,11 @@ pub enum NewMember {
 impl<D> SemanticModel<D> {
     /// Plan `target`. With `value`, also check that the value is acceptable where the model owns
     /// the rule (names); without one, only whether the target can be edited at all.
-    pub(crate) fn plan_edit(
+    pub(crate) fn plan_edit<'t>(
         &self,
         target: EditTarget,
         value: Option<&str>,
+        trace: impl Fn() -> &'t super::trace::TraceIndex,
     ) -> Result<EditPlan, EditRefusal> {
         // An edit makes facts authoritative in source, so it needs a complete publication.
         if !self.metadata.completeness.is_complete() {
@@ -854,7 +856,9 @@ impl<D> SemanticModel<D> {
                     body: block.body_source.ok_or(EditRefusal::Incomplete)?,
                 })
             }
-            EditTarget::AddView { subject, view } => self.plan_add_view(subject, view, value),
+            EditTarget::AddView { subject, view } => {
+                self.plan_add_view(subject, view, value, trace)
+            }
             EditTarget::FeatureValue { owner, feature } => {
                 let owner = self.editable_declaration(owner)?;
                 let declaration = self.editable_declaration(feature)?;

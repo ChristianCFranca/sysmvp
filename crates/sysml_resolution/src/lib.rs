@@ -1002,13 +1002,14 @@ impl PublishedResolution {
     /// The standard views that fit `subject`, each with the authored view that already shows it
     /// that way; see [`EditTarget::AddView`].
     pub fn view_suggestions(&self, subject: SymbolId) -> Box<[ViewSuggestion]> {
-        self.model.view_suggestions(subject)
+        self.model.view_suggestions(subject, || self.trace_index())
     }
 
     /// Up to `limit` elements to suggest views of in a model without them, each with where its
     /// name is declared.
     pub fn suggested_view_subjects(&self, limit: usize) -> Box<[(SymbolId, SourceLocation)]> {
-        self.model.suggested_view_subjects(limit)
+        self.model
+            .suggested_view_subjects(limit, || self.trace_index())
     }
 
     /// Plan a model edit requested from a view; see [`EditTarget`].
@@ -1017,7 +1018,7 @@ impl PublishedResolution {
         target: EditTarget,
         value: Option<&str>,
     ) -> Result<EditPlan, EditRefusal> {
-        self.model.plan_edit(target, value)
+        self.model.plan_edit(target, value, || self.trace_index())
     }
 
     pub fn visible_members(

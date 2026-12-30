@@ -261,7 +261,10 @@ fn each_kind_of_element_offers_the_views_that_fit_it() {
     );
     assert_eq!(
         model.titles("Shop"),
-        ["Create View of Shop: General View of its contents"]
+        [
+            "Create View of Shop: Table of its contents",
+            "Create View of Shop: General View of its contents"
+        ]
     );
     assert_eq!(
         model.titles("Car"),
@@ -534,7 +537,10 @@ fn a_sequence_view_is_offered_only_where_messages_are_drawn() {
     // No message, no sequence.
     assert_eq!(
         model.titles("QuietNight"),
-        ["Create View of Building: General View of its contents"]
+        [
+            "Create View of Building: Table of its contents",
+            "Create View of Building: General View of its contents"
+        ]
     );
     assert_eq!(
         model.titles("Evacuate"),
@@ -814,5 +820,261 @@ fn a_use_case_view_draws_its_objective_in_a_compartment_and_its_subject_unexpand
     assert!(
         named("engine").is_none(),
         "the subject is not expanded: {nodes:#?}"
+    );
+}
+
+const TRACED: &str = "package Kettle {
+    package Concerns {
+        part def User;
+        concern def Safety {
+            doc /* Children must not get burnt. */
+            stakeholder user : User;
+        }
+        concern price;
+        concern spare;
+    }
+    package Needs {
+        requirement cool {
+            frame concern safety : Concerns::Safety;
+        }
+        requirement cheap {
+            frame Concerns::price;
+        }
+        requirement unframed;
+    }
+    package Specification {
+        requirement surface;
+        requirement handle;
+        dependency from handle to surface;
+        dependency from surface to Needs::cool;
+    }
+    package Design {
+        part def Body {
+            part shell;
+        }
+        part body : Body {
+            satisfy Specification::surface;
+        }
+    }
+    package Tests {
+        verification def Touch {
+            objective {
+                verify Specification::surface;
+            }
+        }
+    }
+    package Notes {
+        attribute def Remark;
+    }
+    package Empty;
+}
+";
+
+/// The rows, the columns and the number of filled cells of a matrix.
+fn matrix(model: &mut Model, view: &str) -> (Vec<String>, Vec<String>, usize) {
+    let product = model.product(view);
+    let nodes = product["projection"]["nodes"].as_array().unwrap();
+    let metadata = &product["projection"]["metadata"];
+    assert_eq!(metadata["layout"], "relationship-matrix", "{metadata}");
+    let axis = |name: &str| {
+        metadata[name]
+            .as_array()
+            .unwrap_or_else(|| panic!("matrix {name}: {metadata}"))
+            .iter()
+            .map(|index| {
+                nodes[index.as_u64().unwrap() as usize]["name"]
+                    .as_str()
+                    .unwrap()
+                    .to_owned()
+            })
+            .collect::<Vec<_>>()
+    };
+    let cells = metadata["cells"].as_array().unwrap().len();
+    (axis("rows"), axis("columns"), cells)
+}
+
+#[test]
+fn a_package_gets_a_matrix_with_each_package_it_traces_to() {
+    let (mut model, _stdlib, _root) = Model::open(TRACED, json!([]));
+    for (package, views) in [
+        (
+            "Concerns {",
+            &[
+                "Table of its contents",
+                "Traceability matrix with Needs",
+                "General View of its contents",
+            ][..],
+        ),
+        (
+            "Needs {",
+            &[
+                "Requirements table",
+                "Traceability matrix with Concerns",
+                "Traceability matrix with Specification",
+                "General View of its contents",
+            ],
+        ),
+        (
+            "Specification {",
+            &[
+                "Requirements table",
+                "Traceability matrix of its contents",
+                "Traceability matrix with Needs",
+                "Traceability matrix with Design",
+                "Traceability matrix with Tests",
+                "General View of its contents",
+            ],
+        ),
+        // Nothing here traces to anything, so a matrix would be empty.
+        (
+            "Notes {",
+            &["Table of its contents", "General View of its contents"],
+        ),
+        // Neither do the packages in it: what relates their elements is theirs to show.
+        ("Kettle {", &["General View of its contents"]),
+        ("Empty;", &["General View of its contents"]),
+    ] {
+        let name = package.trim_end_matches([' ', '{', ';']);
+        let expected = views
+            .iter()
+            .map(|view| format!("Create View of {name}: {view}"))
+            .collect::<Vec<_>>();
+        assert_eq!(model.titles(package), expected);
+    }
+}
+
+#[test]
+fn a_traceability_matrix_has_the_package_on_its_rows_and_shows_the_gaps() {
+    let (mut model, _stdlib, _root) = Model::open(TRACED, json!([]));
+    let (inserted, view) = model.create(
+        "Needs {",
+        "Create View of Needs: Traceability matrix with Concerns",
+    );
+    assert_eq!(
+        inserted,
+        concat!(
+            "    view needsToConcernsTrace : StandardViewDefinitions::GridView {\n",
+            "        expose Needs::*;\n",
+            "        expose Concerns::*;\n",
+            "    }\n",
+        )
+    );
+    let (rows, columns, cells) = matrix(&mut model, &view);
+    assert_eq!(rows, ["cool", "cheap", "unframed"]);
+    assert_eq!(columns, ["User", "Safety", "price", "spare"]);
+    assert_eq!(cells, 2);
+    // The same two packages the other way around are the same matrix.
+    assert!(model
+        .titles("Concerns {")
+        .contains(&"Open View: Kettle::needsToConcernsTrace".to_owned()));
+
+    for (package, with, name) in [
+        ("Specification {", "of its contents", "specificationTrace"),
+        (
+            "Specification {",
+            "with Design",
+            "specificationToDesignTrace",
+        ),
+        ("Specification {", "with Tests", "specificationToTestsTrace"),
+        ("Specification {", "with Needs", "specificationToNeedsTrace"),
+    ] {
+        let title = format!("Create View of Specification: Traceability matrix {with}");
+        let (_, view) = model.create(package, &title);
+        assert_eq!(view, format!("Kettle::{name}"));
+        let (_, _, cells) = matrix(&mut model, &view);
+        assert!(cells > 0, "{name}");
+    }
+}
+
+#[test]
+fn a_requirement_and_a_concern_get_a_view_of_their_own() {
+    let (mut model, _stdlib, _root) = Model::open(TRACED, json!([]));
+    assert_eq!(
+        model.titles("cool"),
+        ["Create View of cool: General View of the requirement"]
+    );
+    // A framed concern is shown with the requirement that frames it.
+    assert_eq!(
+        model.titles("safety :"),
+        ["Create View of cool: General View of the requirement"]
+    );
+    let (inserted, view) = model.create(
+        "Safety",
+        "Create View of Safety: General View of the concern",
+    );
+    assert_eq!(
+        inserted,
+        concat!(
+            "        view safetyView : StandardViewDefinitions::GeneralView {\n",
+            "            expose Safety::**;\n",
+            "        }\n",
+        )
+    );
+    assert!(model.node_names(&view).contains(&"Safety".to_owned()));
+}
+
+/// A requirement in another one is not a member of its package: the matrix exposes all it holds.
+#[test]
+fn a_traceability_matrix_reaches_what_is_nested_in_a_member() {
+    let text = "package Pump {
+    package Needs {
+        requirement delivery;
+    }
+    package Specification {
+        requirement hydraulic {
+            requirement rate;
+        }
+        dependency from hydraulic::rate to Needs::delivery;
+    }
+}
+";
+    let (mut model, _stdlib, _root) = Model::open(text, json!([]));
+    let (inserted, view) = model.create(
+        "Specification {",
+        "Create View of Specification: Traceability matrix with Needs",
+    );
+    assert!(
+        inserted.contains("expose Specification::**;\n        expose Needs::*;"),
+        "{inserted}"
+    );
+    let (rows, columns, cells) = matrix(&mut model, &view);
+    assert_eq!(
+        (rows, columns),
+        (
+            vec!["hydraulic".to_owned(), "rate".to_owned()],
+            vec!["delivery".to_owned()]
+        )
+    );
+    assert_eq!(cells, 1);
+
+    // The objective of a use case frames a concern for it: the use case is the row, and not one
+    // `objective` for each use case.
+    let text = "package Pump {
+    package Concerns {
+        concern def Dryness;
+    }
+    package Uses {
+        use case def Refill {
+            objective {
+                frame concern dryness : Concerns::Dryness;
+            }
+        }
+        use case def Drain :> Refill;
+    }
+}
+";
+    let (mut model, _stdlib, _root) = Model::open(text, json!([]));
+    let (inserted, view) = model.create(
+        "Uses {",
+        "Create View of Uses: Traceability matrix with Concerns",
+    );
+    assert!(inserted.contains("expose Uses::*;"), "{inserted}");
+    assert_eq!(
+        matrix(&mut model, &view),
+        (
+            vec!["Refill".to_owned(), "Drain".to_owned()],
+            vec!["Dryness".to_owned()],
+            2
+        )
     );
 }

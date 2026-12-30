@@ -2896,8 +2896,9 @@ impl PublishedResolution {
                 .values()
                 .map(|(identity, _)| *identity)
                 .collect::<BTreeSet<_>>();
-            let mut frames = self.model.framed_concerns_among(&shown);
-            // The matrix asks which concern a requirement addresses. A General View draws the
+            let mut frames = self.model.framed_concerns_among(&shown, grid);
+            // The matrix asks which concern a requirement addresses, or a case by its objective. A
+            // General View draws the
             // specification's `frame-edge` (SysML 8.2.3.21), which ends at a concern usage: a
             // concern the requirement declares itself is a member, in its `frames` compartment.
             frames.retain(|frame| grid || frame.referenced);

@@ -143,6 +143,25 @@ pub(crate) struct TraceIndex {
     subclassifiers: BTreeMap<DeclarationId, Vec<DeclarationId>>,
 }
 
+/// A package that a relationship matrix relates to another one; see
+/// [`SemanticModel::traced_packages`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct TracedPackage {
+    pub(crate) package: DeclarationId,
+    /// Whether some of the relationships end below the members of the package asked about, such as
+    /// at a requirement in another one, so that exposing its members alone would leave them out.
+    pub(crate) nested: bool,
+    /// The same of `package`.
+    pub(crate) with_nested: bool,
+}
+
+/// Where one end of a relationship lands in a matrix.
+struct MatrixEnd {
+    /// The package that holds the element, or what the element is nested in.
+    package: DeclarationId,
+    nested: bool,
+}
+
 /// The kinds of the How neighbours of some elements, kept while one level is answered.
 type StatedKinds = BTreeMap<Meant, (BTreeSet<TraceKind>, Vec<Meant>)>;
 /// An element, and the features through which it is meant.
@@ -1260,6 +1279,135 @@ impl<D> SemanticModel<D> {
             })
             .find(|ends| !ends.is_empty())
             .unwrap_or_default()
+    }
+
+    // ------------------------------------------------------------------------------------------
+    // Packages
+    // ------------------------------------------------------------------------------------------
+
+    /// The packages whose elements a relationship matrix relates to those of `package`, itself
+    /// first when it relates elements of its own, then in source order.
+    ///
+    /// Only the statements a Grid View draws in its cells count: `perform`, `include` and the
+    /// like relate elements too, and are not in a matrix.
+    pub(crate) fn traced_packages(
+        &self,
+        index: &TraceIndex,
+        package: DeclarationId,
+    ) -> Vec<TracedPackage> {
+        let mut packages = BTreeMap::<DeclarationId, (bool, bool)>::new();
+        let mut relate = |end: &MatrixEnd, other: &MatrixEnd| {
+            if end.package == package {
+                let (nested, other_nested) = packages.entry(other.package).or_default();
+                *nested |= end.nested;
+                *other_nested |= other.nested;
+            }
+        };
+        for statement in &index.statements {
+            if !self.is_matrix_relation(statement) {
+                continue;
+            }
+            let lower = self.matrix_ends(statement, &statement.lower);
+            let upper = self.matrix_ends(statement, &statement.upper);
+            if statement.kind == TraceKind::Connection {
+                for (position, end) in upper.iter().enumerate() {
+                    for other in &upper[position + 1..] {
+                        relate(end, other);
+                        relate(other, end);
+                    }
+                }
+            } else {
+                for end in &lower {
+                    for other in &upper {
+                        relate(end, other);
+                        relate(other, end);
+                    }
+                }
+            }
+        }
+        let mut packages = packages
+            .into_iter()
+            .map(|(with, (nested, with_nested))| TracedPackage {
+                package: with,
+                // One `expose` of the package serves both axes of its own matrix.
+                nested: nested || (with == package && with_nested),
+                with_nested: with_nested || (with == package && nested),
+            })
+            .collect::<Vec<_>>();
+        packages.sort_by(|left, right| {
+            (left.package != package)
+                .cmp(&(right.package != package))
+                .then_with(|| {
+                    let location = |traced: &TracedPackage| self.source_location(traced.package);
+                    match (location(left), location(right)) {
+                        (Some(left), Some(right)) => self.source_order(&left, &right),
+                        _ => Ordering::Equal,
+                    }
+                })
+        });
+        packages
+    }
+
+    fn is_matrix_relation(&self, statement: &Statement) -> bool {
+        matches!(
+            statement.kind,
+            TraceKind::Allocation
+                | TraceKind::Refinement
+                | TraceKind::Satisfy
+                | TraceKind::NotSatisfy
+                | TraceKind::Derivation
+                | TraceKind::Frame
+                | TraceKind::Verification
+                | TraceKind::Dependency
+                | TraceKind::Connection
+        ) && !statement.identity.is_some_and(|identity| {
+            // A definition relates nothing yet, and a view has its viewpoints without a `satisfy`.
+            self.trace_kind(identity).is_some_and(is_definition)
+                || self.kind_of(identity) == Some(DeclarationKind::ViewpointUsage)
+        })
+    }
+
+    /// The elements that `ends` lead to in a matrix.
+    fn matrix_ends(&self, statement: &Statement, ends: &[End]) -> Vec<MatrixEnd> {
+        let mut elements = Vec::new();
+        for end in ends {
+            let Ok(target) = end.target else {
+                continue;
+            };
+            // `frame concern c : C;` declares `c` in the requirement; the matrix relates `C`.
+            if statement.kind == TraceKind::Frame {
+                elements.extend(
+                    self.trace_generals(target)
+                        .into_iter()
+                        .filter(|general| self.trace_kind(*general).is_some_and(is_concern)),
+                );
+                if statement.identity == Some(target) {
+                    continue;
+                }
+            }
+            // A matrix that shows `kettle` lists `kettle.heater` for a relationship to it.
+            elements.push(if end.path.is_some() {
+                let first = end.within.first().copied().unwrap_or(target);
+                self.containers(first).first().copied().unwrap_or(first)
+            } else {
+                target
+            });
+        }
+        elements
+            .into_iter()
+            // A package is not in a matrix, only what it holds.
+            .filter(|element| !self.trace_kind(*element).is_some_and(is_namespace))
+            .filter_map(|element| {
+                let holder = self.containers(element).first().copied().unwrap_or(element);
+                let package = self.storage.declaration(holder)?.owner?;
+                self.trace_kind(package)
+                    .is_some_and(|kind| kind.conforms_to(ElementKind::Package))
+                    .then_some(MatrixEnd {
+                        package,
+                        nested: holder != element,
+                    })
+            })
+            .collect()
     }
 
     // ------------------------------------------------------------------------------------------

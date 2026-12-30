@@ -5,7 +5,7 @@
 //! (`edits().view_suggestions`); creating one is an `AddView` model edit, so it is placed,
 //! named and refused exactly as from a diagram.
 
-use sysml_query::resolved_slice::{EditTarget, QueryAnswer, SymbolId, TextPosition};
+use sysml_query::resolved_slice::{EditTarget, QueryAnswer, SuggestedView, SymbolId, TextPosition};
 use url::Url;
 
 use crate::model_editing::{model_edit, ModelEdit};
@@ -116,8 +116,18 @@ pub fn subject_view_actions(
                     Some(""),
                 )
                 .ok()?;
+                // A package may trace to several others, and the menu tells their matrices apart.
+                let with = match suggestion.view {
+                    SuggestedView::TraceabilityMatrix { with } if with == subject => {
+                        " of its contents".to_owned()
+                    }
+                    SuggestedView::TraceabilityMatrix { with } => {
+                        format!(" with {}", model.symbol_name(with)?)
+                    }
+                    _ => String::new(),
+                };
                 Some(ViewAction::Create {
-                    title: format!("Create View of {name}: {}", suggestion.view.label()),
+                    title: format!("Create View of {name}: {}{with}", suggestion.view.label()),
                     edit: Box::new(edit),
                 })
             }

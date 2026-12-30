@@ -14,6 +14,7 @@ use crate::{MembershipRole, RelationshipProvenance, SourceLocation, SymbolId};
 pub(crate) struct FramedConcern {
     /// The framed concern usage, which may be inherited from a general requirement.
     pub(crate) identity: SymbolId,
+    /// The requirement, or the case whose objective it is.
     pub(crate) requirement: SymbolId,
     pub(crate) concern: SymbolId,
     /// Whether the requirement itself declares `frame c;` and `concern` is that `c`: the
@@ -31,16 +32,52 @@ impl ResolvedSemanticModel {
     /// specializes says which concern the author means: its definition in `frame concern c : C;`,
     /// the referenced usage in `frame c;`. Of those generalizations the nearest one in `elements`
     /// is related, so that `frame c;` still leads to `C` where `c : C` is not among them.
+    ///
+    /// With `by_case`, a case in `elements` stands for its objective, which is the requirement
+    /// that frames the concerns (SysML 8.3.21.5), as it does for what the objective verifies.
     pub(crate) fn framed_concerns_among(
         &self,
         elements: &BTreeSet<SymbolId>,
+        by_case: bool,
     ) -> Vec<FramedConcern> {
         let mut inherited = self.inherited_feature_queries();
         let mut values = Vec::new();
-        for requirement in elements {
-            let Some(declaration) = self.declaration_of(*requirement) else {
+        // What frames, the element that stands for it, and whether that element inherits it.
+        let mut requirements = Vec::new();
+        let mut represented = BTreeSet::new();
+        for element in elements {
+            let Some(declaration) = self.declaration_of(*element) else {
                 continue;
             };
+            requirements.push((declaration, *element, RelationshipProvenance::Authored));
+            if !by_case
+                || !self.kind_of(declaration).is_some_and(|kind| {
+                    let kind = element_kind(kind);
+                    kind.conforms_to(ElementKind::CaseDefinition)
+                        || kind.conforms_to(ElementKind::CaseUsage)
+                })
+            {
+                continue;
+            }
+            let owned = self
+                .owned_feature_members(declaration)
+                .into_iter()
+                .map(|member| (member, RelationshipProvenance::Authored));
+            let general = inherited
+                .members(declaration)
+                .into_iter()
+                .map(|member| (member, RelationshipProvenance::Implied));
+            for (objective, provenance) in owned.chain(general) {
+                if self.effective_membership_role(objective) == Some(MembershipRole::Objective) {
+                    represented.insert(objective);
+                    requirements.push((objective, *element, provenance));
+                }
+            }
+        }
+        requirements.retain(|(declaration, element, _)| {
+            self.symbol_id(*declaration) != Some(*element) || !represented.contains(declaration)
+        });
+        for (declaration, requirement, through) in requirements {
             if !self.kind_of(declaration).is_some_and(|kind| {
                 let kind = element_kind(kind);
                 kind.conforms_to(ElementKind::RequirementDefinition)
@@ -60,6 +97,11 @@ impl ResolvedSemanticModel {
                 if self.effective_membership_role(frame) != Some(MembershipRole::FramedConcern) {
                     continue;
                 }
+                let provenance = if through == RelationshipProvenance::Implied {
+                    through
+                } else {
+                    provenance
+                };
                 let (Some(identity), Some(location)) =
                     (self.symbol_id(frame), self.source_location(frame))
                 else {
@@ -75,7 +117,7 @@ impl ResolvedSemanticModel {
                         .into_iter()
                         .map(|concern| FramedConcern {
                             identity,
-                            requirement: *requirement,
+                            requirement,
                             concern,
                             referenced: provenance == RelationshipProvenance::Authored
                                 && reference == Some(concern),

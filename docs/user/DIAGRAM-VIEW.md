@@ -34,21 +34,33 @@ A model that declares no view the panel can draw says so. Declare one in the tex
 
 ### Creating a view of an element
 
-Put the cursor in a package, part, state, action or use case, or in an occurrence with messages,
-and choose **Create View...** from the editor's context menu. The cursor can be on the element's
+Put the cursor in a package, requirement, concern, part, state, action or use case, or in an
+occurrence with messages, and choose **Create View...** from the editor's context menu. The cursor can be on the element's
 name, keyword or type, or anywhere inside its body: SysMVP picks the innermost element a view fits,
-and the menu names it. The light bulb offers the same on the line that declares the element. SysMVP
-offers the views that fit:
+and the list names it. The list opens even when one view alone fits, and nothing is written until you
+choose. The light bulb offers the same on the line that declares the element. SysMVP offers the views
+that fit:
 
 | Element | Views |
 | --- | --- |
 | Package that holds requirements | Requirements table; satisfaction matrix |
+| Package without requirements | Table of its contents |
+| Package whose elements trace to others | Traceability matrix with each package they trace to |
 | Package | General View of its contents |
+| Requirement definition or usage | General View of the requirement |
+| Concern definition or usage | General View of the concern |
 | Part definition or usage | Interconnection View; General View of its structure |
 | State definition or usage, including `exhibit state` | State Transition View |
 | Action definition or usage, including `perform action` | Action Flow View |
 | Use case | General View of the use case with its actors and subject; Sequence View, if it has messages |
 | Occurrence definition or usage with messages between its parts or ports | Sequence View |
+
+A traceability matrix has the package you are in on the rows and the other one on the columns. SysMVP
+offers one for each package that a `frame`, `#derivation`, `satisfy`, `verify`, `allocate`,
+`dependency` or connection with a keyword leads to or comes from, and one of the package with itself
+where it relates its own elements. A package without such relationships has no matrix to offer: it
+would be empty. The matrix lists the members of each package, and also what they hold
+(`expose Needs::**`) where a relationship ends there, such as at a requirement inside another one.
 
 The new view is declared right after the element, named after it (`carConnections`,
 `requirementsTable`), and opens in the Views panel. A view is a package member, so the view of an
@@ -330,7 +342,8 @@ A General View needs no column for metadata: it writes what the annotations say 
 ### Which requirement frames which concern
 
 A `frame` relates a requirement to the concern it addresses. Put the requirements on the rows and the
-concerns on the columns: a yellow column is a concern that no requirement frames.
+concerns on the columns: a yellow column is a concern that no requirement frames. A use case frames
+concerns through its `objective`, so its row carries those marks.
 
 ```sysml
 package Needs {
