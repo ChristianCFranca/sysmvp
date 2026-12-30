@@ -27,12 +27,15 @@
 //   as boxes next to it, whatever their depth.
 // - Connections (8.2.3.13): a line between two ends, a dot with a line to each end for more
 //   (notations/connection.ts).
-// - Other relationships (dependencies, flows, satisfy...) keep the core rule: an end that is not
+// - Flows (8.2.3.16 `flow`, `succession-flow`; a General View draws what an Interconnection View
+//   does, 8.2.3.11 `general-view =| interconnection-view`): one line per flow, however many run
+//   between the same two boxes, each with its label and a filled head where it goes.
+// - Other relationships (dependencies, satisfy...) keep the core rule: an end that is not
 //   drawn attaches to its nearest drawn owner, and the notation modules pick their glyphs.
 //
 // Everything here is read from typed product facts: exposed roots, ownership, compartments,
 // notation roles, membership edges and relationship edges. Nothing is inferred from names.
-import { MEMBERSHIP_EDGE_KINDS, compartmentsOf, declaredRelationships, draftNode, edgeElementNodes, edgeId, isPrefixAnnotation, memberLine, metadataLines, nodeId, prefixKeywords, withoutBoxesDrawnAsEdges } from "../generic.ts";
+import { MEMBERSHIP_EDGE_KINDS, compartmentsOf, declaredRelationships, draftNode, drawnEdgeKind, edgeElementNodes, edgeId, flowLabel, isPrefixAnnotation, memberLine, metadataLines, nodeId, prefixKeywords, withoutBoxesDrawnAsEdges } from "../generic.ts";
 import type { Point } from "../geometry.ts";
 import type { ProductEdge, ProductNode } from "../input.ts";
 import type { BuildContext, EdgeNotation, EdgePainter, MeasureContext, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
@@ -269,8 +272,9 @@ export function generalContent(context: BuildContext): SceneContent {
     const draft: SceneEdge = { id: edgeId(index), source, target, style: "relationship", labels: [], ref: { edge: index, node: edge.origin } };
     const notation = registry.edge(edge, context);
     const decorated = notation ? notation.decorate(draft, edge, index, context) : draft;
-    // Two connections that say who they are stay two lines, even between the same elements.
-    const named = edge.kind === "connector" && decorated !== null && decorated.labels.length > 0;
+    // Two connections that say who they are stay two lines, even between the same elements, and
+    // each flow is a line of its own.
+    const named = edge.kind === "flow" || (edge.kind === "connector" && decorated !== null && decorated.labels.length > 0);
     const key = `${edge.kind}:${source}>${target}${named ? `:${edge.origin}` : ""}`;
     if (seen.has(key)) return;
     seen.add(key);
@@ -445,10 +449,21 @@ const ownedMembership: EdgePainter = {
   },
 };
 
+/** 8.2.3.16 `flow` and `succession-flow`, with their `flow-label`. */
+const flows: EdgeNotation = {
+  id: "general.flows",
+  appliesTo: (edge, context) => edge.kind === "flow" && context.projection.kind === "general-view",
+  decorate: (draft, edge, _index, context) => ({
+    ...draft,
+    style: drawnEdgeKind(edge, context.projection.nodes) === "successionFlow" ? "succession-flow" : "flow",
+    labels: [{ line: flowLabel(context, edge.origin) }],
+  }),
+};
+
 export const generalModule: RendererModule = {
   id: "general",
   kinds: [{ kind: "general-view", build: generalContent }],
-  edges: [typeRelationships],
+  edges: [typeRelationships, flows],
   shapes: [packageWithNameInTab],
   edgeStyles: [
     generalization("subclassification", "none"),

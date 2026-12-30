@@ -1,5 +1,5 @@
-// A General View whose parts exchange items: every flow line carries a triangle, and the boxes are
-// of different heights, so lines come out straight, with a short jog and with a long one.
+// A General View whose parts exchange items: the boxes are of different heights, so the flow lines
+// come out straight and with bends, and two flows go from the controller to the gardener.
 package Greenhouse {
     private import Views::*;
     private import StandardViewDefinitions::*;
@@ -14,7 +14,7 @@ package Greenhouse {
     part def Sky { out item light : Light; }
     part def Grid { out item power : Power; }
     part def Mains { out item water : Water; }
-    part def Gardener { in item reading : Reading; }
+    part def Gardener { in item reading : Reading; in item warning : Warning; }
     part def Siren { in item warning : Warning; }
     part def Controller {
         attribute setpoint : Real;
@@ -41,7 +41,8 @@ package Greenhouse {
         flow from grid.power to controller.power;
         flow from mains.water to controller.water;
         flow from controller.reading to gardener.reading;
-        succession flow from controller.warning to siren.warning;
+        flow from controller.warning to gardener.warning;
+        succession flow alarm of Warning from controller.warning to siren.warning;
     }
 
     view exchanges : GeneralView {

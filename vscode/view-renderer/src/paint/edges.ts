@@ -4,7 +4,7 @@
 import type { PlacedEdge, PlacedLabel } from "../geometry.ts";
 import type { EdgePainter, PaintContext, PortPainter } from "../registry.ts";
 import type { Palette } from "../tokens.ts";
-import { arrowHead, arrowOnRoute, attrs, baselineOf, headStretch, n, roundedPath, shorten, textLine, type ArrowKind } from "./svg.ts";
+import { arrowHead, attrs, baselineOf, headStretch, n, roundedPath, shorten, textLine, type ArrowKind } from "./svg.ts";
 
 export const corePort: PortPainter = {
   id: "port",
@@ -107,28 +107,22 @@ export function lineStyle(style: LineStyle): EdgePainter {
 }
 
 /**
- * A flow: one line, a filled triangle near its middle along the flow, on a straight stretch clear
- * of the bends (`arrowOnRoute`). A succession flow is the same
- * with a dashed line (8.2.3.16 `flow`, `succession-flow`).
+ * A flow: a line with a filled head where it goes. A succession flow is the same with a dashed
+ * line (8.2.3.16 `flow`, `succession-flow`). Its label is plain text in the flow colour, as on the
+ * lines of an interconnection view.
  */
 function flowPainter(id: string, dash?: (context: PaintContext) => string): EdgePainter {
   return {
     id,
-    // The triangle can sit on the stretch next to a box, as far from the box as from the bend.
-    glyphStretch: (context) => context.tokens.space.arrowBendGap + context.tokens.arrow.filled.length,
+    glyphStretch: (context) => headStretch("filled", context),
     paint(placed, context) {
       if (placed.points.length < 2) return "";
       const theme = context.theme;
-      const line = `<path ${attrs({ d: roundedPath(placed.points, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-dasharray": dash?.(context), "stroke-linejoin": "round" })}/>`;
-      const size = context.tokens.arrow.filled;
-      const { point, direction } = arrowOnRoute(placed.points, size.length, context);
-      const tip = { x: point.x + (direction.x * size.length) / 2, y: point.y + (direction.y * size.length) / 2 };
-      const base = { x: point.x - (direction.x * size.length) / 2, y: point.y - (direction.y * size.length) / 2 };
-      const nx = -direction.y * (size.width / 2);
-      const ny = direction.x * (size.width / 2);
-      const arrow = `<path ${attrs({ d: `M${n(tip.x)},${n(tip.y)} L${n(base.x + nx)},${n(base.y + ny)} L${n(base.x - nx)},${n(base.y - ny)} Z`, fill: theme.flow.arrow })}/>`;
+      const head = arrowHead(placed.points, true, "filled", context, theme.flow.arrow, theme.flow.arrow);
+      const route = shorten(placed.points, true, head.inset);
+      const line = `<path ${attrs({ d: roundedPath(route, context.tokens.radius.edgeCorner), fill: "none", stroke: theme.edge.stroke, "stroke-width": context.tokens.stroke.edge, "stroke-dasharray": dash?.(context), "stroke-linejoin": "round" })}/>`;
       const palette = { edgeLabel: theme.flow.label, edgeKeyword: theme.flow.label } as Palette;
-      return edgeGroup(placed, line + arrow + paintLabels(placed.labels, context, palette, theme.flow.pillFill));
+      return edgeGroup(placed, line + head.svg + paintLabels(placed.labels, context, palette, "none"));
     },
   };
 }
