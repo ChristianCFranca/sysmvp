@@ -880,20 +880,20 @@ impl<D> SemanticModel<D> {
             .is_some_and(|facts| facts.modifiers.event)
     }
 
-    /// Whether both ends of a succession may be without the other (`first [0..1] a then [0..1] b`,
-    /// SysML 7.13.5), so that it does not say that one comes before the other.
+    /// Whether a succession does not say that one end comes before the other (SysML 7.13.5): an end
+    /// may be without the other (`first [0..1] shoot then focus`, "can be focused after shooting"),
+    /// and neither has to have it, as in `first [1] focus then [0..1] shoot`, "must follow".
     pub(crate) fn is_optional_succession(&self, symbol: SymbolId) -> bool {
         use crate::lower::facts::MultiplicityBound;
         self.declaration_of(symbol)
             .and_then(|id| self.storage.declaration_facts(id))
             .and_then(|facts| facts.succession_end_multiplicities.as_ref())
             .is_some_and(|ends| {
-                [&ends.source, &ends.target].into_iter().all(|end| {
-                    end.as_ref().is_some_and(|end| {
-                        end.lower == MultiplicityBound::Literal(0)
-                            || (end.lower == MultiplicityBound::Unbounded
-                                && end.upper == MultiplicityBound::Unbounded)
-                    })
+                let mut authored = [&ends.source, &ends.target].into_iter().flatten();
+                authored.all(|end| {
+                    end.lower == MultiplicityBound::Literal(0)
+                        || (end.lower == MultiplicityBound::Unbounded
+                            && end.upper == MultiplicityBound::Unbounded)
                 })
             })
     }

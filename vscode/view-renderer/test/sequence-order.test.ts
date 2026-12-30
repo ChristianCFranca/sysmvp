@@ -2,7 +2,7 @@
 // back from the drawing alone, as a person with a pen would: from a dot, down the solid lines and
 // along the arrows. The model is asked only afterwards.
 import { describe, expect, it } from "vitest";
-import { buildSequence, DEFAULT_SEQUENCE_OPTIONS, drawSequence, focusSequence, orderAround, orderOf, type SequenceModel, type SequenceOptions, TOKENS } from "../src/index.ts";
+import { buildSequence, DEFAULT_SEQUENCE_OPTIONS, drawSequence, focusSequence, orderAround, orderOf, type SequenceModel, type SequenceOptions, TOKENS, type ViewInput } from "../src/index.ts";
 import { layoutSequence } from "../src/sequence/layout.ts";
 import { rightAfter } from "../src/sequence/order.ts";
 import { fixture, measurer } from "./support.ts";
@@ -215,6 +215,22 @@ function expectClearNames(model: SequenceModel, view: Partial<SequenceOptions>):
   }
 }
 
+/** Of two loops of one lifeline, neither has its line on the line or on the name of the other. */
+function expectClearLoops(model: SequenceModel, view: Partial<SequenceOptions>): number {
+  const { rowOf, labels, shapes } = layoutSequence(model, measurer, TOKENS, { ...DEFAULT_SEQUENCE_OPTIONS, ...view }, true);
+  const loops = model.messages.flatMap(({ ends: [source, target] }, index) => (shapes[index] === "loop" ? [{ lane: model.events[source].lifeline, from: rowOf[source]!, to: rowOf[target]!, line: labels[index].room[0] + TOKENS.sequence.loopW, width: labels[index].width }] : []));
+  let together = 0;
+  loops.forEach((one, index) => {
+    for (const other of loops.slice(index + 1)) {
+      if (one.lane !== other.lane || one.to <= other.from || other.to <= one.from) continue;
+      together += 1;
+      const [inner, outer] = [one, other].sort((a, b) => a.line - b.line);
+      if (outer.line <= inner.line + inner.width + 8) throw new Error(`two loops on lifeline ${one.lane} cover each other`);
+    }
+  });
+  return together;
+}
+
 /** Numbers that look random and are the same on every run. */
 function dice(seed: number): (sides: number) => number {
   let state = seed * 2654435761 + 1;
@@ -291,6 +307,19 @@ function tangled(seed: number): SequenceModel {
   return model;
 }
 
+/** Messages from one lifeline to itself, some of them during others. */
+function nested(seed: number): SequenceModel {
+  const roll = dice(seed);
+  const base = tangled(seed);
+  const rows = 4 + roll(6);
+  const events = Array.from({ length: rows }, (_, index) => ({ ...tangled(1).events[0], key: `e${index}`, name: `event${index}`, lifeline: 0, follows: [] }));
+  const messages = Array.from({ length: 2 + roll(3) }, (_, index) => {
+    const source = roll(rows - 1);
+    return { node: 300 + index, key: `m${index}`, name: `message${"x".repeat(roll(20))}`, item: "", ends: [source, source + 1 + roll(rows - source - 1)] as [number, number] };
+  });
+  return { ...base, events, messages, successions: [], phases: [], contradictions: [], rows: events.map((_, index) => ({ events: [index], phase: null })) };
+}
+
 describe("The order that a Sequence View says", () => {
   it.each(FIXTURES)("is that of the model: %s", (name) => {
     const model = buildSequence(fixture(`sequence/${name}`));
@@ -325,6 +354,22 @@ describe("The order that a Sequence View says", () => {
 
   it("keeps the names off the solid lines", () => {
     for (let seed = 1; seed <= 400; seed += 1) for (const names of ["telling", "all"] as const) expectClearNames(tangled(seed), { names });
+  });
+
+  it("draws a message to oneself inside another one beside it", () => {
+    let together = 0;
+    for (let seed = 1; seed <= 400; seed += 1) together += expectClearLoops(nested(seed), {});
+    expect(together).toBeGreaterThan(200);
+  });
+
+  it("names what a contradiction goes through, also when none of it is an event", () => {
+    const input = structuredClone(fixture("sequence/phases"));
+    const { nodes, scene } = input.product.projection as Extract<ViewInput["product"]["projection"], { kind: "sequence-view" }>;
+    const [first, second] = scene.phases.map(({ node }) => node);
+    input.product.completeness = { status: "incomplete", reasons: [{ code: "sequence-ordering-cycle", elements: [first, second] }] };
+    const [notice] = buildSequence(input).frame.warnings.map((line) => line.map(({ text }) => text).join(""));
+    const [one, other] = [first, second].map((node) => nodes[node].name);
+    expect(notice).toBe(`The order contradicts itself: ${one} → ${other} → ${one}.`);
   });
 
   it("shows two events in order with a free one between them", () => {

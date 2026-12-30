@@ -2016,6 +2016,8 @@ impl PublishedResolution {
             DiagramRelationshipKind,
             DiagramOccurrenceIdentity,
         )> = Vec::new();
+        // For a succession of a sequence view that ends at the `start` or the `done` of an action.
+        let mut snapshot_ends = BTreeMap::new();
         // The occurrences the view draws: the candidates a relationship end chooses among.
         let drawn = ends.drawn(elements.iter().map(|element| &element.occurrence_id));
         for element in &elements {
@@ -2065,6 +2067,26 @@ impl PublishedResolution {
                                         kind,
                                         carrier,
                                     ));
+                                }
+                            }
+                            if view_entry.kind() == DiagramViewKind::Sequence
+                                && matches!(
+                                    kind,
+                                    DiagramRelationshipKind::Succession
+                                        | DiagramRelationshipKind::ThenTarget
+                                )
+                            {
+                                let of = relationship.features.split_last().map(|(_, of)| {
+                                    drawn.occurrence(&element.occurrence_id, of, reading)
+                                });
+                                if let (Some(at), Some(DiagramEndpointOccurrence::Resolved(of))) =
+                                    (library_snapshot(*target, &all), of)
+                                {
+                                    let snapshot = of.child(*target, at.name());
+                                    snapshot_ends.insert(
+                                        (element.occurrence_id.clone(), index as u32),
+                                        sequence::SnapshotEnd { at, of, snapshot },
+                                    );
                                 }
                             }
                             DiagramRelationshipTarget::Resolved(endpoint)
@@ -2241,6 +2263,11 @@ impl PublishedResolution {
                 .or_default()
                 .push(relationship);
         }
+        // The successions of a sequence view that name an action's `start` or `done`.
+        let mut snapshots = sequence::Snapshots::default();
+        let snapshot_end = |relationship: &DiagramRelationship| {
+            snapshot_ends.get(&(relationship.source.clone(), relationship.ordinal))
+        };
         // A `then` shorthand declares a succession from the source the lowering settled for it (SysML
         // 7.17.4) to the feature it names, or to the node written after it.
         let then_edge = |origin: usize,
@@ -2569,6 +2596,56 @@ impl PublishedResolution {
             ) {
                 edges.extend(then_edge(origin, element, outgoing));
             }
+            if !snapshot_ends.is_empty() {
+                let authored_ends = outgoing
+                    .iter()
+                    .filter(|relationship| {
+                        matches!(
+                            relationship.kind,
+                            DiagramRelationshipKind::Succession
+                                | DiagramRelationshipKind::ThenTarget
+                        )
+                    })
+                    .map(|relationship| {
+                        snapshot_end(relationship)
+                            .map(sequence::SuccessionEnd::Snapshot)
+                            .or_else(|| {
+                                resolved_target(&relationship.target)
+                                    .map(sequence::SuccessionEnd::Occurrence)
+                            })
+                    })
+                    .collect::<Option<Vec<_>>>()
+                    .unwrap_or_default();
+                let then_source = self
+                    .model
+                    .then_source(element.semantic_id)
+                    .map(|source| {
+                        drawn.occurrence(&element.occurrence_id, &[source], EndReading::Feature)
+                    })
+                    .and_then(|source| match source {
+                        DiagramEndpointOccurrence::Resolved(source) => Some(source),
+                        _ => None,
+                    });
+                let named = match (authored_ends.as_slice(), &then_source) {
+                    ([source, target], _) => Some((*source, *target)),
+                    ([target], Some(source)) => {
+                        Some((sequence::SuccessionEnd::Occurrence(source), *target))
+                    }
+                    _ => None,
+                };
+                if let Some((source, target)) = named {
+                    let edge = |source: &_, target: &_| {
+                        edge_from_relationships(
+                            origin as u32,
+                            source,
+                            target,
+                            DiagramEdgeKind::Succession,
+                            outgoing,
+                        )
+                    };
+                    edges.extend(snapshots.succession(source, target, edge));
+                }
+            }
             // Local patch. SysML 7.13.4 and Table 15: a feature value that only names another
             // feature (`in item scene = trigger.scene;`) binds the two, and an action flow view
             // draws that binding as a line marked `=`, like an authored `bind`.
@@ -2682,6 +2759,7 @@ impl PublishedResolution {
             &elements,
             &relationships,
             &edges,
+            &snapshots,
             &all,
             &mut reasons,
         );
@@ -4425,6 +4503,7 @@ fn diagram_scene(
     elements: &[DiagramElement],
     relationships: &[DiagramRelationship],
     edges: &[DiagramEdge],
+    snapshots: &sequence::Snapshots,
     entries: &BTreeMap<SymbolId, SymbolEntry>,
     reasons: &mut BTreeSet<DiagramIncompleteReason>,
 ) -> DiagramScene {
@@ -4438,6 +4517,7 @@ fn diagram_scene(
             elements,
             relationships,
             edges,
+            snapshots,
             reasons,
         )),
         DiagramViewKind::Browser => DiagramScene::Browser,
@@ -4549,21 +4629,30 @@ fn diagram_scene(
 
 /// Whether `symbol` is the `done` that every state and action inherits from the library.
 fn is_library_done(symbol: SymbolId, entries: &BTreeMap<SymbolId, SymbolEntry>) -> bool {
+    library_snapshot(symbol, entries) == Some(sequence::Snapshot::Done)
+}
+
+/// Which snapshot `symbol` is, if it is the `start` or the `done` that every state and action
+/// inherits from the library (SysML 7.17.4).
+fn library_snapshot(
+    symbol: SymbolId,
+    entries: &BTreeMap<SymbolId, SymbolEntry>,
+) -> Option<sequence::Snapshot> {
     let owner_of = |entry: &SymbolEntry| entry.owner.and_then(|owner| entries.get(&owner));
-    let Some(done) = entries.get(&symbol) else {
-        return false;
-    };
-    let Some(owner) = owner_of(done) else {
-        return false;
-    };
-    let Some(package) = owner_of(owner) else {
-        return false;
-    };
-    done.name.as_deref() == Some("done")
-        && matches!(
-            (owner.name.as_deref(), package.name.as_deref()),
-            (Some("StateAction"), Some("States")) | (Some("Action"), Some("Actions"))
-        )
+    let snapshot = entries.get(&symbol)?;
+    let owner = owner_of(snapshot)?;
+    let package = owner_of(owner)?;
+    if !matches!(
+        (owner.name.as_deref(), package.name.as_deref()),
+        (Some("StateAction"), Some("States")) | (Some("Action"), Some("Actions"))
+    ) {
+        return None;
+    }
+    match snapshot.name.as_deref()? {
+        "start" => Some(sequence::Snapshot::Start),
+        "done" => Some(sequence::Snapshot::Done),
+        _ => None,
+    }
 }
 
 /// The effect of a transition whose `do action a : A` binds `A` from the owned effect action.

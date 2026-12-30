@@ -285,12 +285,14 @@ lifelines, fan-in, fan-out, reply messages, and self messages do not alone estab
 cycle, and two messages that cross in transit are not a cycle: each then takes two rows. A
 succession between messages relates the end of the first to the start of the second. The two may be
 one event, which takes time as any occurrence. An order through an occurrence that the scene does not
-list is kept, and a succession whose two ends are optional sets none.
+list is kept, unless that occurrence is optional. A succession with an optional end and no required
+one sets none. One that names the `start` or the `done` of an action sets the order of that moment.
 
 When the statements form a cycle, the messages are read first and then the successions in
 declaration order, and each one that would close a cycle is left out of the order and listed in
-`contradictions` with its events. `sequence-ordering-cycle` names the same `elements`: each happens
-before the next, and the last before the first. Everything is still drawn, and unrelated messages
+`contradictions` with its events. `sequence-ordering-cycle` names all the `elements` of the cycle,
+with the phases and the occurrences that the scene does not list: each happens before the next, and
+the last before the first. Everything is still drawn, and unrelated messages
 keep their order.
 
 Only messages directly owned by the exposed sequence occurrence or by one of its phases are

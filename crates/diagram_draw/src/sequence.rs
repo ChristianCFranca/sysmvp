@@ -666,13 +666,9 @@ impl Drawing<'_> {
         let mut over = between_phases
             .iter()
             .map(|line| {
-                let head = line
-                    .arrow
-                    .map(|tip| self.solid("M-6 -5L0 0L-6 5").attr("transform", place(tip)));
                 Element::new("g")
                     .attr("class", line.class)
                     .child(self.solid(&line.line))
-                    .extend(head)
             })
             .collect::<Vec<_>>();
         let lines = on_lifelines
@@ -692,6 +688,17 @@ impl Drawing<'_> {
                 over.push(pass);
             }
         }
+        // The gap where one line passes over another would cut a head that is near.
+        over.extend(
+            between_phases
+                .iter()
+                .filter_map(|line| line.arrow)
+                .map(|tip| {
+                    self.solid("M-6 -5L0 0L-6 5")
+                        .attr("class", "sequence-phase-head")
+                        .attr("transform", place(tip))
+                }),
+        );
         (under, over)
     }
 

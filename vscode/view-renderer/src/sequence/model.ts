@@ -4,6 +4,7 @@
 // This module turns the product's sequence scene into names to draw and decides nothing semantic:
 // which events exist, the lifeline each one is on, their order, their place from top to bottom and
 // where the model contradicts itself all come from the product.
+import type { DiagramProduct } from "../../../src/generated/diagram-product/DiagramProduct.ts";
 import type { SequenceClosing } from "../../../src/generated/diagram-product/SequenceClosing.ts";
 import type { SequenceEndpoint } from "../../../src/generated/diagram-product/SequenceEndpoint.ts";
 import type { SequenceHead } from "../../../src/generated/diagram-product/SequenceHead.ts";
@@ -92,13 +93,14 @@ function resolvedEvent(end: SequenceEndpoint): number | undefined {
   return end.status === "resolved" ? end.event : undefined;
 }
 
-/** `The order contradicts itself: released → ordered → released.` */
-function conflictNotice(conflict: SequenceConflict, events: readonly SequenceEventMark[], lifelines: readonly Lifeline[]): string {
-  const names = conflict.events.map((event) => events[event].name || lifelines[events[event].lifeline].name);
-  // A cycle through the two unnamed ends of one message would say each name twice.
-  const steps = names.filter((name, index) => index === 0 || name !== names[index - 1]);
-  if (steps.length > 1 && steps[0] === steps[steps.length - 1]) steps.pop();
-  return `The order contradicts itself: ${[...steps, steps[0]].join(" → ")}.`;
+/** `The order contradicts itself: released → ordered → released.` Each one happens before the next:
+ * an event, a phase, a message between two parts, or an occurrence that has no place in the view. */
+function conflictNotices({ completeness }: DiagramProduct, name: (node: number) => string): string[] {
+  return completeness.reasons.flatMap((reason) => {
+    if (reason.code !== "sequence-ordering-cycle") return [];
+    const steps = reason.elements.map(name);
+    return [`The order contradicts itself: ${[...steps, steps[0]].join(" → ")}.`];
+  });
 }
 
 export function buildSequence(input: ViewInput): SequenceModel {
@@ -115,11 +117,12 @@ export function buildSequence(input: ViewInput): SequenceModel {
   // An event that the model does not declare is named by the message it is an end of.
   const endOf = (event: number) => scene.messages.flatMap(({ node, source, target }) => [source, target].flatMap((end, position) =>
     resolvedEvent(end) === event ? [`${nodes[node].presentationKey}#${position === 0 ? "source" : "target"}`] : []))[0];
+  const nameOf = (node: number) => withMultiplicity(nodes[node].name ?? referencedLabel(input.product, node), node);
   const events = scene.events.map(({ node, lifeline, follows }, event): SequenceEventMark => ({
     node,
     key: node === null ? (endOf(event) ?? "") : nodes[node].presentationKey,
     lifeline,
-    name: withMultiplicity(node === null ? "" : (nodes[node].name ?? referencedLabel(input.product, node)), node),
+    name: node === null ? "" : nameOf(node),
     hasMultiplicity: node !== null && nodes[node].multiplicity !== null,
     performed: node !== null && nodes[node].metaclass === "PerformActionUsage",
     follows,
@@ -139,7 +142,7 @@ export function buildSequence(input: ViewInput): SequenceModel {
   });
   const contradictions = scene.contradictions.map(({ closing, events: cycle }): SequenceConflict => ({ closing, events: cycle }));
   return {
-    frame: buildFrame(input, contradictions.map((conflict) => conflictNotice(conflict, events, lifelines))),
+    frame: buildFrame(input, conflictNotices(input.product, nameOf)),
     lifelines,
     events,
     messages,

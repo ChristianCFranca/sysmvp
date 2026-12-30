@@ -380,7 +380,9 @@ successions, and 9.2.20.2.7 (p. 518) says that time runs down the page. Neither 
 what the model leaves without an order. Our choices:
 
 - **Order**: it comes from successions (7.13.5) and from each message, which is sent before it is
-  received (9.2.9.2.3, p. 473). Rows the model does not order stand in declaration order.
+  received (9.2.9.2.3, p. 473). Rows the model does not order stand in declaration order. An event
+  that several of them name is one moment to all of them: what comes before it in one statement comes
+  before what follows it in another.
 - **The order is drawn on the lifelines**, so that an exported image says it too. Between two
   neighbours on a lifeline that the model orders, the lifeline is solid. Where the order passes over
   an event that is free, a solid line goes round that event. An order between two lifelines that
@@ -389,12 +391,22 @@ what the model leaves without an order. Our choices:
   with a gap. One event comes before another exactly when these lines and the messages lead from it
   to the other; otherwise the model leaves the two free, whatever their height. The only exception is
   the red of a contradiction. A legend under the drawing says all this.
-- **What sets no order**: a succession whose two ends are optional (`first [0..1] a then [0..1] b`,
-  7.13.5), since each may be without the other. The order that is drawn is of events that happen: one
-  with the multiplicity `[0..1]` may not.
+- **What sets no order**: a succession with an optional end and no end that has to be there. The
+  example of 7.13.5 (p. 73) says of `first [0..1] shoot then focus` that the camera "can be focused
+  after shooting", and of `first [1] focus then [0..1] shoot` that each shoot "must follow a focus":
+  only the second one sets an order. A succession without multiplicities sets one, although the
+  specification gives its ends no default.
+- **The order is of events that happen**: the drawing shows an interaction in which every event it
+  draws happens, one with the multiplicity `[0..1]` too.
 - **What is ordered through something that is not drawn stays ordered**: when `a` comes before a
   snapshot, a `timeslice` inside a part or an occurrence outside every part, and `b` after it, `a`
-  comes before `b`. An event that refers to another one (`event a;`) stands for it.
+  comes before `b`. Not so when that occurrence is optional (`event occurrence pause [0..1];`), since
+  it may not happen. An event that refers to another one (`event a;`) stands for it.
+- **The `start` and the `done` of an action** (7.17.4) are the first and the last moment of it: what
+  comes before `heat.start` comes before everything in `heat`, and what comes after `heat.start` may
+  be anywhere in it.
+- **One event on several lifelines** (`event bell;` in two parts) is a point on each of them. The
+  drawing does not say that they are one moment: against a chosen one, the others show as free.
 - **What the specification says about that**: `lifeline` (p. 207) is a dashed line, and nothing in the
   notation shows on it which events are ordered. The solid lines, the arrows of the order and the
   legend are SysMVP's own, not SysML notation. A conforming tool may provide "additional notational
@@ -426,17 +438,21 @@ what the model leaves without an order. Our choices:
   in the event where `reply` starts.
 - **A contradiction** is drawn, not hidden: the succession that closes the cycle goes up the page, in
   red, and the view is reported as incomplete. The events of the cycle and the messages between them
-  are red too, since no run can follow all of it. The specification makes such a model unsatisfiable,
+  are red too, since no run can follow all of it. Of several cycles that one succession closes, one is
+  shown. A cycle can go through phases or through what is not drawn: a notice names all of it, and
+  nothing is red where there is no event. The specification makes such a model unsatisfiable,
   not badly formed, so the model itself gets no error.
 
 Fixtures: [crossing messages](../tests/snapshots/generation/sequence_crossing_messages.md),
 [no order](../tests/snapshots/generation/sequence_readings_in_any_order.md),
 [an order past a free event](../tests/snapshots/generation/sequence_free_event_between.md),
 [an order past what is not drawn](../tests/snapshots/generation/sequence_order_past_undrawn.md),
+[the start and the done of an action](../tests/snapshots/generation/sequence_start_and_done.md),
 [events without a message](../tests/snapshots/generation/sequence_events_without_message.md),
 [ports](../tests/snapshots/generation/sequence_use_case_ports.md),
 [phases](../tests/snapshots/generation/sequence_phases.md),
-[a contradiction](../tests/snapshots/generation/sequence_contradiction.md) and
+[a contradiction](../tests/snapshots/generation/sequence_contradiction.md),
+[one between phases](../tests/snapshots/generation/sequence_phases_contradiction.md) and
 [one event](../tests/snapshots/generation/diagram_sequence_complete.md).
 
 ### A satisfy the model's values contradict

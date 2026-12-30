@@ -101,6 +101,9 @@ export interface SequenceLayout {
 /** Room for the head of an arrow between its line in the margin and the phase. */
 export const PHASE_ARROW_REACH = 5;
 
+/** From the line of a loop to its label, and from there to the line of a loop around it. */
+const LOOP_GAP = 8;
+
 const LINE_H = 13;
 const LABEL_ROOM = 15;
 
@@ -146,6 +149,7 @@ export function layoutSequence(model: SequenceModel, measure: TextMeasurer, toke
       ? [Math.max(bypassRoom(lines, rowOf, laneOf(source), 1, source, target), ...inside.map(({ width }) => width - s.loopW)), 0]
       : [bypassRoom(lines, rowOf, laneOf(source), side, source), bypassRoom(lines, rowOf, laneOf(target), -side, target)];
   });
+  nestLoops(model, shapes, rowOf, labels);
   const heads = lifelineHeads(model, measure, tokens);
   const hasPorts = heads.some((head) => head.ports.length > 0);
   const headHeight = hasPorts ? s.headWithPortsH : s.headH;
@@ -160,6 +164,20 @@ export function layoutSequence(model: SequenceModel, measure: TextMeasurer, toke
   const sides = (phase: number, depth: number) => phaseSides(model.phases[phase], depth, titles[phase], lanes, { left: margin, right: width - 8 }, tokens);
   const { rows, bars, bottom } = heights(model, top, shapes, lines, labels, names, rowOf, tokens, repeatNames, sides);
   return { width, height: bottom + 14, headHeight, top, margin, lanes, rows, rowOf, shapes, lines, labels, names, heads, bars, contradicted, chosen };
+}
+
+/** Two loops of one lifeline at the same heights: the longer one goes round the other and its label. */
+function nestLoops(model: SequenceModel, shapes: readonly MessageShape[], rowOf: readonly (number | undefined)[], labels: readonly MessageLabel[]): void {
+  const loops = model.messages.flatMap(({ ends: [source, target] }, index) => {
+    const [from, to] = [rowOf[source], rowOf[target]];
+    return shapes[index] === "loop" && from !== undefined && to !== undefined ? [{ label: labels[index], lane: model.events[source].lifeline, from: Math.min(from, to), to: Math.max(from, to) }] : [];
+  }).sort((one, other) => one.to - one.from - (other.to - other.from));
+  loops.forEach((loop, index) => {
+    for (const inner of loops.slice(0, index)) {
+      if (inner.lane !== loop.lane || inner.to <= loop.from || loop.to <= inner.from) continue;
+      loop.label.room[0] = Math.max(loop.label.room[0], inner.label.room[0] + LOOP_GAP + inner.label.width + LOOP_GAP);
+    }
+  });
 }
 
 function messageLabels(model: SequenceModel, shapes: readonly MessageShape[], rowOf: readonly (number | undefined)[], measure: TextMeasurer): MessageLabel[] {
@@ -365,7 +383,7 @@ export function labelSpan(model: SequenceModel, lanes: readonly number[], tokens
     case "below-target":
       return from(target - direction * (16 + label.room[1]), -direction);
     case "beside-loop":
-      return from(source + label.room[0] + tokens.sequence.loopW + 8, 1);
+      return from(source + label.room[0] + tokens.sequence.loopW + LOOP_GAP, 1);
   }
 }
 

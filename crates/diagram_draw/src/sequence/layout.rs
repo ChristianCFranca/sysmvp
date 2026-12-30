@@ -34,6 +34,8 @@ const PHASE_ARROW: f64 = 12.0;
 /// How far the end of a message that takes time is drawn below its start.
 const TRANSIT: f64 = 46.0;
 pub(super) const LOOP_WIDTH: f64 = 30.0;
+/// From the line of a loop to its label, and from there to the line of a loop around it.
+const LOOP_GAP: f64 = 8.0;
 pub(super) const PHASE_TITLE: f64 = 22.0;
 /// The distance between a line of a two-line label and the next.
 pub(super) const LABEL_LINE: f64 = 13.0;
@@ -187,6 +189,34 @@ fn event_name_width(diagram: &Diagram, event: usize) -> f64 {
     ) + 20.0
 }
 
+/// Two loops of one lifeline at the same heights: the longer one goes round the other and its
+/// label.
+fn nest_loops(diagram: &Diagram, shapes: &[Shape], row_of: &[Option<usize>], labels: &mut [Label]) {
+    let mut loops = diagram
+        .messages
+        .iter()
+        .zip(shapes)
+        .enumerate()
+        .filter(|(_, (_, shape))| **shape == Shape::Loop)
+        .filter_map(|(index, (message, _))| {
+            let [source, target] = message.ends;
+            let (from, to) = (row_of[source]?, row_of[target]?);
+            let lane = diagram.events[source].lifeline;
+            Some((index, lane, from.min(to), from.max(to)))
+        })
+        .collect::<Vec<_>>();
+    loops.sort_by_key(|(_, _, from, to)| to - from);
+    for (position, (index, lane, from, to)) in loops.iter().enumerate() {
+        for (inner, inner_lane, inner_from, inner_to) in &loops[..position] {
+            if inner_lane == lane && inner_to > from && to > inner_from {
+                let inner = &labels[*inner];
+                let around = inner.room[0] + LOOP_GAP + inner.width + LOOP_GAP;
+                labels[*index].room[0] = labels[*index].room[0].max(around);
+            }
+        }
+    }
+}
+
 fn bend(diagram: &Diagram, names: &[EventName], lines: &OrderLines, contradiction: usize) -> f64 {
     let contradiction = &diagram.contradictions[contradiction];
     let name_of = |event: usize| names.iter().find(|name| name.event == event);
@@ -272,6 +302,7 @@ pub(super) fn layout(diagram: &Diagram) -> Layout {
             ]
         };
     }
+    nest_loops(diagram, &shapes, &row_of, &mut labels);
     let (heads, head_height) = heads(diagram);
 
     let margin = MARGIN
@@ -738,7 +769,7 @@ pub(super) fn label_span(
             from(source + direction * (16.0 + label.room[0]), direction)
         }
         LabelPlace::BelowTarget => from(target - direction * (16.0 + label.room[1]), -direction),
-        LabelPlace::BesideLoop => from(source + label.room[0] + LOOP_WIDTH + 8.0, 1.0),
+        LabelPlace::BesideLoop => from(source + label.room[0] + LOOP_WIDTH + LOOP_GAP, 1.0),
     }
 }
 

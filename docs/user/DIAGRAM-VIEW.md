@@ -154,8 +154,8 @@ A legend under the drawing says the same, so an exported image can be read witho
   before everything in the second.
 - When the successions contradict each other, the view still draws every message. The events that
   the model orders in a circle are red, with the messages between them and the `then` that closes
-  the circle: no run can follow all of it. The legend says so, and in the panel a notice names the
-  events.
+  the circle: no run can follow all of it. The legend says so, and in the panel a notice names what
+  the circle goes through, also when it is phases or occurrences that are not drawn.
 
 An event is named where its name tells something, such as an event without a message or with a
 multiplicity. **Event names** in the toolbar shows all of them.
@@ -171,7 +171,9 @@ with, and the drawing marks it.
 Click an event to compare all the others with it. A triangle that points up marks what always comes
 before it, one that points down what always comes after it, and a hollow circle what is free. The
 exported SVG and PNG keep the marks and their legend, for a slide about that one event. Click the
-event again, or an empty place, to clear them.
+event again, or an empty place, to clear them. When the model contradicts itself, the marks leave
+out the `then` that closes the circle. The same event on two lifelines (`event bell;` in two parts)
+is marked as free, although it is one moment.
 
 The solid lines, the marks and the legend are SysMVP's own, not SysML notation: they show the order
 that the text of the model already sets, and add nothing to it. The [interpretations of the

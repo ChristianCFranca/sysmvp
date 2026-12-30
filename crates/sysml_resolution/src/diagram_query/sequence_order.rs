@@ -38,8 +38,9 @@ pub(super) struct OrderInput {
     pub successions: Vec<(OrderPoint, OrderPoint)>,
     /// The phase that contains each phase. A phase follows the one that contains it.
     pub phases: Vec<Option<u32>>,
-    /// How many occurrences are left out of the drawing.
-    pub hidden: u32,
+    /// The occurrences left out of the drawing: whether each one happens. What comes before one
+    /// that may not happen is not before what comes after it.
+    pub hidden: Vec<bool>,
     /// What happens during a phase or a hidden occurrence, besides the messages: first the one
     /// inside, then the one around it.
     pub during: Vec<(OrderPoint, OrderPoint)>,
@@ -61,8 +62,8 @@ pub(super) enum OrderClosing {
 pub(super) struct OrderContradiction {
     /// The last declared statement of the cycle, which is left out of the order.
     pub closing: OrderClosing,
-    /// The events of the cycle, from the one the statement puts later to the one it puts earlier.
-    pub events: Vec<u32>,
+    /// What the cycle goes through, from what the statement puts later to what it puts earlier.
+    pub cycle: Vec<OrderPoint>,
 }
 
 #[derive(Debug, Default, PartialEq, Eq)]
@@ -138,6 +139,18 @@ fn bounds(input: &OrderInput, point: OrderPoint) -> (usize, usize) {
     }
 }
 
+/// What a node is an end of.
+fn point_at(input: &OrderInput, node: usize) -> OrderPoint {
+    let (phases, hidden) = (phase_start(input, 0), hidden_start(input, 0));
+    if node < phases {
+        OrderPoint::Event(node as u32)
+    } else if node < hidden {
+        OrderPoint::Phase(((node - phases) / 2) as u32)
+    } else {
+        OrderPoint::Hidden(((node - hidden) / 2) as u32)
+    }
+}
+
 /// The same order between the nodes before `first_hidden`, without the others.
 fn without_hidden(mut graph: Graph, first_hidden: usize) -> Graph {
     if graph.len() == first_hidden {
@@ -156,7 +169,7 @@ fn without_hidden(mut graph: Graph, first_hidden: usize) -> Graph {
 }
 
 fn precedence(input: &OrderInput) -> (Graph, Vec<OrderContradiction>) {
-    let nodes = hidden_start(input, input.hidden);
+    let nodes = hidden_start(input, input.hidden.len() as u32);
     let mut structure = Vec::new();
     let mut statements = Vec::new();
     for (index, message) in input.messages.iter().enumerate() {
@@ -182,8 +195,10 @@ fn precedence(input: &OrderInput) -> (Graph, Vec<OrderContradiction>) {
             structure.push((phase_end(input, phase), phase_end(input, *owner)));
         }
     }
-    for hidden in 0..input.hidden {
-        structure.push(bounds(input, OrderPoint::Hidden(hidden)));
+    for (hidden, happens) in input.hidden.iter().enumerate() {
+        if *happens {
+            structure.push(bounds(input, OrderPoint::Hidden(hidden as u32)));
+        }
     }
     for (inside, around) in &input.during {
         let (inside, around) = (bounds(input, *inside), bounds(input, *around));
@@ -213,14 +228,14 @@ fn precedence(input: &OrderInput) -> (Graph, Vec<OrderContradiction>) {
     let mut contradictions = Vec::new();
     for (earlier, later, closing) in statements {
         match path(&graph, later, earlier) {
-            Some(cycle) => contradictions.push(OrderContradiction {
-                closing,
-                events: cycle
+            Some(path) => {
+                let mut cycle = path
                     .into_iter()
-                    .filter(|node| *node < input.events.len())
-                    .map(|node| node as u32)
-                    .collect(),
-            }),
+                    .map(|node| point_at(input, node))
+                    .collect::<Vec<_>>();
+                cycle.dedup();
+                contradictions.push(OrderContradiction { closing, cycle });
+            }
             None => {
                 graph[earlier].insert(later);
             }
@@ -869,7 +884,7 @@ mod tests {
             order.contradictions,
             [OrderContradiction {
                 closing: OrderClosing::Succession(2),
-                events: vec![0, 1, 2],
+                cycle: [0, 1, 2].map(OrderPoint::Event).to_vec(),
             }]
         );
     }
@@ -1028,8 +1043,8 @@ mod tests {
                     phase: (phases > 0 && below(2) == 0).then(|| below(phases) as u32),
                 });
             }
-            input.hidden = below(4) as u32;
-            for hidden in 0..input.hidden {
+            input.hidden = (0..below(4)).map(|_| below(3) > 0).collect();
+            for hidden in 0..input.hidden.len() as u32 {
                 let cut = 1 + below(events - 1);
                 let point = OrderPoint::Hidden(hidden);
                 for _ in 0..below(3) {
@@ -1070,7 +1085,7 @@ mod tests {
             }
 
             let start = |phase: u32| events + 2 * phase as usize;
-            let nodes = events + 2 * (phases + input.hidden as usize);
+            let nodes = events + 2 * (phases + input.hidden.len());
             let bounds = |point: OrderPoint| match point {
                 OrderPoint::Event(event) => (event as usize, event as usize),
                 OrderPoint::Phase(phase) => (start(phase), start(phase) + 1),
@@ -1100,7 +1115,12 @@ mod tests {
                     .iter()
                     .map(|(earlier, later)| (bounds(*earlier).1, bounds(*later).0)),
             );
-            stated.extend((0..input.hidden).map(|hidden| bounds(OrderPoint::Hidden(hidden))));
+            stated.extend(
+                (0..)
+                    .zip(&input.hidden)
+                    .filter(|(_, happens)| **happens)
+                    .map(|(hidden, _)| bounds(OrderPoint::Hidden(hidden))),
+            );
             for (inside, around) in &input.during {
                 let (inside, around) = (bounds(*inside), bounds(*around));
                 stated.extend([(around.0, inside.0), (inside.1, around.1)]);

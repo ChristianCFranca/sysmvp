@@ -244,11 +244,10 @@ function orderLayers(pen: Pen): { under: string[]; over: string[] } {
       ...passes.filter(({ phases }) => !phases).map(({ drawing }) => drawing),
     ],
     over: [
-      ...lines.slice(onLifelines.length).map(({ d, arrow }) => group("vr-phase-order", null, [
-        path({ d, ...stroke }),
-        arrow ? path({ d: "M-6,-5 L0,0 L-6,5", transform: at(arrow), ...stroke }) : "",
-      ])),
+      ...lines.slice(onLifelines.length).map(({ d }) => group("vr-phase-order", null, [path({ d, ...stroke })])),
       ...passes.filter(({ phases }) => phases).map(({ drawing }) => drawing),
+      // The gap where one line passes over another would cut a head that is near.
+      ...lines.flatMap(({ arrow }) => (arrow ? [group("vr-phase-head", null, [path({ d: "M-6,-5 L0,0 L-6,5", transform: at(arrow), ...stroke })])] : [])),
     ],
   };
 }

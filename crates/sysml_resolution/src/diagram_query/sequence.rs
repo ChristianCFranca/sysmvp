@@ -12,7 +12,10 @@ use super::{
     DiagramIncompleteReason, DiagramOccurrenceIdentity, DiagramRelationship,
     DiagramRelationshipKind, DiagramRelationshipTarget,
 };
-use crate::{ElementKind, PublishedResolution, RelationshipProvenance, SourceLocation, SymbolId};
+use crate::{
+    ElementKind, MultiplicityBound, MultiplicityFacts, PublishedResolution, RelationshipProvenance,
+    SourceLocation, SymbolId,
+};
 
 /// An interaction, as a sequence view draws it. Every index is into a list of this scene, except
 /// `origin`, which is into the projection's `elements`.
@@ -125,12 +128,92 @@ pub enum DiagramSequenceClosing {
     Phases,
 }
 
+/// The snapshot that an action starts with, or the one it ends with (SysML 7.17.4).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Snapshot {
+    Start,
+    Done,
+}
+
+impl Snapshot {
+    pub(super) fn name(self) -> &'static str {
+        match self {
+            Self::Start => "start",
+            Self::Done => "done",
+        }
+    }
+}
+
+/// The end of a succession that names a snapshot of an action (`first warm then heat.start;`).
+#[derive(Debug, Clone)]
+pub(super) struct SnapshotEnd {
+    pub at: Snapshot,
+    /// The action.
+    pub of: DiagramOccurrenceIdentity,
+    pub snapshot: DiagramOccurrenceIdentity,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub(super) enum SuccessionEnd<'a> {
+    Occurrence(&'a DiagramOccurrenceIdentity),
+    Snapshot(&'a SnapshotEnd),
+}
+
+/// The successions that a snapshot in the middle of the order is an end of: something after the
+/// start of an action, or before its end. The snapshots are no elements of the view.
+#[derive(Debug, Default)]
+pub(super) struct Snapshots {
+    successions: Vec<DiagramEdge>,
+    /// The action that each snapshot is of.
+    of: BTreeMap<DiagramOccurrenceIdentity, DiagramOccurrenceIdentity>,
+}
+
+impl Snapshots {
+    /// The edge of a succession with a snapshot at one end at least, when it says no more than one
+    /// between the actions: before the start of an action is before the action, and after its end
+    /// is after it. Any other one is kept here.
+    pub(super) fn succession(
+        &mut self,
+        source: SuccessionEnd,
+        target: SuccessionEnd,
+        edge: impl Fn(&DiagramOccurrenceIdentity, &DiagramOccurrenceIdentity) -> DiagramEdge,
+    ) -> Option<DiagramEdge> {
+        let mut kept = false;
+        let mut whole = true;
+        let mut settle = |end, outer| match end {
+            SuccessionEnd::Occurrence(occurrence) => occurrence.clone(),
+            SuccessionEnd::Snapshot(end) => {
+                whole = false;
+                if end.at == outer {
+                    return end.of.clone();
+                }
+                kept = true;
+                self.of.insert(end.snapshot.clone(), end.of.clone());
+                end.snapshot.clone()
+            }
+        };
+        let edge = edge(
+            &settle(source, Snapshot::Done),
+            &settle(target, Snapshot::Start),
+        );
+        if whole {
+            return None;
+        }
+        if kept {
+            self.successions.push(edge);
+            return None;
+        }
+        Some(edge)
+    }
+}
+
 pub(super) fn sequence_scene(
     resolution: &PublishedResolution,
     roots: &BTreeSet<SymbolId>,
     elements: &[DiagramElement],
     relationships: &[DiagramRelationship],
     edges: &[DiagramEdge],
+    snapshots: &Snapshots,
     reasons: &mut BTreeSet<DiagramIncompleteReason>,
 ) -> DiagramSequenceScene {
     let by_occurrence = elements
@@ -180,6 +263,7 @@ pub(super) fn sequence_scene(
             .iter()
             .map(|(_, element)| element.occurrence_id.clone())
             .collect(),
+        snapshots: &snapshots.of,
         found: Vec::new(),
         index: BTreeMap::new(),
     };
@@ -259,10 +343,14 @@ pub(super) fn sequence_scene(
             })
             .map(OrderPoint::Event);
         }
-        events.index.get(occurrence).copied().map(OrderPoint::Event)
+        let event = events.index.get(occurrence).copied();
+        event
+            .filter(|event| drawn[*event as usize])
+            .map(OrderPoint::Event)
     };
     let mut succession_edges = edges
         .iter()
+        .chain(&snapshots.successions)
         .filter(|edge| {
             edge.kind == DiagramEdgeKind::Succession
                 && !resolution
@@ -321,8 +409,8 @@ pub(super) fn sequence_scene(
             .map(|(earlier, later, _)| (*earlier, *later))
             .collect(),
         phases: phases.iter().map(|phase| phase.owner).collect(),
-        hidden: hidden.occurrences.len() as u32,
-        during: hidden.during,
+        hidden: hidden.happens.clone(),
+        during: hidden.during.clone(),
     });
 
     report_omitted_messages(
@@ -342,20 +430,25 @@ pub(super) fn sequence_scene(
             })
         })
     };
+    // A cycle can go through phases and through occurrences that are not drawn.
+    let named_by = |point: &OrderPoint| match *point {
+        OrderPoint::Event(event) => element_of(event),
+        OrderPoint::Phase(phase) => Some(phases[phase as usize].occurrence.clone()),
+        OrderPoint::Hidden(index) => hidden
+            .occurrences
+            .iter()
+            .find(|(_, known)| **known == index)
+            .map(|(occurrence, _)| (*snapshots.of.get(occurrence).unwrap_or(occurrence)).clone()),
+    };
     for contradiction in &order.contradictions {
         let mut cycle = contradiction
-            .events
+            .cycle
             .iter()
-            .filter_map(|event| element_of(*event))
+            .filter_map(named_by)
             .collect::<Vec<_>>();
         cycle.dedup();
-        // A cycle can go through occurrences that are not drawn only.
-        if let (true, OrderClosing::Succession(succession)) =
-            (cycle.is_empty(), contradiction.closing)
-        {
-            let (_, _, edge) = stated[succession as usize];
-            cycle.extend([edge.target.clone(), edge.source.clone()]);
-            cycle.dedup();
+        if cycle.len() > 1 && cycle.first() == cycle.last() {
+            cycle.pop();
         }
         reasons.insert(DiagramIncompleteReason::SequenceOrderingCycle {
             elements: cycle.into_boxed_slice(),
@@ -435,7 +528,14 @@ pub(super) fn sequence_scene(
                             DiagramSequenceClosing::Succession(*succession)
                         }),
                 },
-                events: contradiction.events.iter().filter_map(placed).collect(),
+                events: contradiction
+                    .cycle
+                    .iter()
+                    .filter_map(|point| match point {
+                        OrderPoint::Event(event) => placed(event),
+                        _ => None,
+                    })
+                    .collect(),
             })
             .collect(),
     }
@@ -486,6 +586,9 @@ fn is_event(resolution: &PublishedResolution, element: &DiagramElement) -> bool 
 /// too when something happens during it, or when several usages stand for it (`event bell;`).
 struct Hidden<'a> {
     occurrences: BTreeMap<&'a DiagramOccurrenceIdentity, u32>,
+    /// Whether each of them happens: one that may not (`event occurrence pause [0..1];`) puts what
+    /// comes before it before nothing else.
+    happens: Vec<bool>,
     /// What each event usage stands for.
     stands_for: BTreeMap<&'a DiagramOccurrenceIdentity, &'a DiagramOccurrenceIdentity>,
     during: Vec<(OrderPoint, OrderPoint)>,
@@ -523,10 +626,11 @@ impl<'a> Hidden<'a> {
             .collect::<BTreeMap<_, _>>();
         let mut hidden = Self {
             occurrences: BTreeMap::new(),
+            happens: Vec::new(),
             stands_for,
             during: Vec::new(),
         };
-        let is_drawn = |occurrence| {
+        let is_drawn = |occurrence: &DiagramOccurrenceIdentity| {
             drawn_point(occurrence, false).is_some() && drawn_point(occurrence, true).is_some()
         };
         // What a succession names, and what several usages stand for.
@@ -536,11 +640,16 @@ impl<'a> Hidden<'a> {
             .map(|occurrence| hidden.root(occurrence))
             .collect::<BTreeSet<_>>();
         named.extend(hidden.stands_for.values().map(|target| hidden.root(target)));
+        named.extend(events.snapshots.values().map(|action| hidden.root(action)));
         named.retain(|occurrence| {
             !matches!(drawn_point(occurrence, true), Some(OrderPoint::Phase(_)))
         });
         // An event that nothing happens in needs no more than its own place.
-        let mut holds = BTreeSet::new();
+        let mut holds = events
+            .snapshots
+            .values()
+            .map(|action| hidden.root(action))
+            .collect::<BTreeSet<_>>();
         for occurrence in events.index.keys().chain(event_usages.iter().copied()) {
             let root = hidden.root(occurrence);
             if root != occurrence {
@@ -555,6 +664,9 @@ impl<'a> Hidden<'a> {
         named.retain(|occurrence| !is_drawn(occurrence) || holds.contains(occurrence));
         for (index, occurrence) in named.into_iter().enumerate() {
             hidden.occurrences.insert(occurrence, index as u32);
+            hidden
+                .happens
+                .push(!events.may_not_happen(occurrence, &is_drawn));
         }
 
         let around = |occurrence: &'a DiagramOccurrenceIdentity| {
@@ -630,6 +742,8 @@ struct Events<'a> {
     resolution: &'a PublishedResolution,
     by_occurrence: &'a BTreeMap<&'a DiagramOccurrenceIdentity, &'a DiagramElement>,
     participants: Vec<DiagramOccurrenceIdentity>,
+    /// The action of each snapshot that a succession names.
+    snapshots: &'a BTreeMap<DiagramOccurrenceIdentity, DiagramOccurrenceIdentity>,
     found: Vec<FoundEvent>,
     index: BTreeMap<DiagramOccurrenceIdentity, u32>,
 }
@@ -699,6 +813,9 @@ impl Events<'_> {
     /// The occurrence during which this one happens: the one that declares it, except for a
     /// participant and for what a `ref` usage takes from elsewhere.
     fn owner(&self, occurrence: &DiagramOccurrenceIdentity) -> Option<&DiagramOccurrenceIdentity> {
+        if let Some(action) = self.snapshots.get(occurrence) {
+            return Some(action);
+        }
         let element = self.by_occurrence.get(occurrence)?;
         let elsewhere =
             element.declaration_prefix.contains(&"ref") && !is_event(self.resolution, element);
@@ -706,6 +823,33 @@ impl Events<'_> {
             return None;
         }
         element.owner.as_ref()
+    }
+
+    /// Whether the model declares that this occurrence, or one that it happens in, is optional. The
+    /// drawing shows an interaction in which everything it draws happens.
+    fn may_not_happen(
+        &self,
+        occurrence: &DiagramOccurrenceIdentity,
+        is_drawn: &impl Fn(&DiagramOccurrenceIdentity) -> bool,
+    ) -> bool {
+        let optional = |occurrence: &DiagramOccurrenceIdentity| {
+            self.by_occurrence.get(occurrence).is_some_and(|element| {
+                matches!(
+                    element.multiplicity,
+                    MultiplicityFacts::Declared {
+                        lower: MultiplicityBound::Literal(0),
+                        ..
+                    } | MultiplicityFacts::Declared {
+                        lower: MultiplicityBound::Unbounded,
+                        upper: MultiplicityBound::Unbounded,
+                        ..
+                    }
+                )
+            })
+        };
+        std::iter::successors(Some(occurrence), |current| self.owner(current))
+            .take_while(|current| !is_drawn(current))
+            .any(optional)
     }
 
     fn is_structure(&self, occurrence: &DiagramOccurrenceIdentity) -> bool {

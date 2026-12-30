@@ -317,6 +317,7 @@ fn read(svg: &str) -> (Leads, usize) {
     {
         match line.attrs.get("class").map(String::as_str) {
             Some("sequence-order-pass") => passes.extend(pieces(&line.children[0]).concat()),
+            Some("sequence-phase-head") => {}
             Some("sequence-phase-arrow") => lines.push(vec![pieces(&line.children[0])[0].clone()]),
             Some(_) => lines.push(pieces(line).iter().map(|piece| traced(piece)).collect()),
             None => {}
@@ -408,7 +409,7 @@ fn read(svg: &str) -> (Leads, usize) {
             .collect::<Vec<_>>()
     };
     for arrow in &part("sequence-phase-order").children {
-        if arrow.attrs["class"] == "sequence-order-pass" {
+        if arrow.attrs["class"] != "sequence-phase-arrow" {
             continue;
         }
         let piece = &pieces(&arrow.children[0])[0];
@@ -518,4 +519,35 @@ fn a_long_name_stays_clear_of_the_lines_beside_the_next_lifeline() {
     // Reading it checks that no name cuts a line.
     let (leads, _) = read(&render_sequence_view_svg(&prepared, &LIGHT, 0.0, 0.0));
     assert!(leads[7][8] && leads[0][3] && !leads[0][1] && !leads[0][2]);
+}
+
+#[test]
+fn a_message_to_oneself_goes_round_the_ones_during_it() {
+    let event = |follows: &[usize]| {
+        json!({"node": null, "lifeline": 0, "name": "", "multiplicity": null,
+            "performed": false, "follows": follows})
+    };
+    let message = |name: &str, ends: [usize; 2]| json!({"node": "n:0", "name": name, "item": null, "multiplicity": null, "ends": ends});
+    let rows = [0, 1, 2, 3].map(|event| json!({"events": [event], "phase": null}));
+    let prepared: PreparedView = serde_json::from_value(json!({
+        "title": "loops", "view": "sequence-view", "nodes": [], "edges": [],
+        "meta": {"sequenceDiagram": {
+            "lifelines": [{"node": "n:0", "keyword": "part", "name": "pump", "typeName": null, "owner": null}],
+            "events": [event(&[]), event(&[0]), event(&[1]), event(&[2])],
+            "messages": [message("wholeCheck", [0, 3]), message("quickCheck", [1, 2])],
+            "successions": [], "phases": [], "contradictions": [],
+            "rows": rows,
+        }},
+    }))
+    .unwrap();
+    let svg = render_sequence_view_svg(&prepared, &LIGHT, 0.0, 0.0);
+    // Where the text that holds `name` starts.
+    let text = |name: &str| {
+        let before = &svg[..svg.find(name).expect("the name")];
+        let element = &before[before.rfind("<text").expect("its text")..];
+        let x = element.split_once(" x=\"").expect("a place").1;
+        x[..x.find('"').unwrap()].parse::<f64>().unwrap()
+    };
+    // Each name stands beside its own line, so the outer line is past the inner name.
+    assert!(text("wholeCheck") - text("quickCheck") > 60.0);
 }
