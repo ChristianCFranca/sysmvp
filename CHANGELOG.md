@@ -9,6 +9,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.1] - 2026-12-30
+
+An existing model can get new messages: an error where a redefinition leaves out a direction, and a
+warning where a flow runs backwards.
+
+### Views
+
+- **Create View...** works again from the editor's context menu and the Command Palette; it answered
+  that no view fits, on any element.
+- The Views panel goes to the text where a view is declared: a button in the toolbar and on each view
+  of the list, or `F12`.
+- Arrowheads, triangles and diamonds in the views stop at the border of the box they point to,
+  instead of being painted over it.
+
+### Validation
+
+- A redefinition that leaves out the direction of an `in`, `out` or `inout` feature
+  (`ref item :>> back;`) is now an error, as KerML 8.3.3.3.8 requires; write the direction again
+  (`in item :>> back;`).
+- New warning when a flow runs backwards, leaving an `in` feature or arriving at an `out` one, between
+  ports or between actions (modeling guidance; SysML allows it).
+
 ## [0.12.0] - 2026-12-29
 
 What you read or type now says `sysmvp`: the command, the settings and the project file. A project or
