@@ -9,6 +9,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-30
+
+A Sequence View now shows on its lifelines which events the model orders, and an exported image says
+it too. A generator plugin, or a program that reads the diagram product, needs a change: see
+Generator plugins and tools below.
+
+### Sequence View
+
+- The order of the events is drawn on the lifelines, in the panel, in exported images and on the
+  command line: follow solid lines and arrows from one event to another, and the order is set;
+  otherwise either may come first. A legend under the drawing says so. The rail at the left is gone.
+- Click an event to mark what always comes before it, what always comes after it and what is free;
+  an exported SVG or PNG keeps the marks.
+
+These solid lines, marks and legend are SysMVP's own, beside the notation of SysML. The
+[interpretations of the specification](docs/spec-interpretations.md#what-a-sequence-view-shows-beside-its-notation)
+say why, and what the specification allows.
+
+### Views
+
+- A General View draws one line for each flow, with what it carries and an arrowhead where it goes;
+  two flows between the same two parts are no longer drawn as one.
+- Arrows, triangles and diamonds keep a fixed distance from the bends of their lines, and the triangle
+  of a flow always points the way the view reads.
+- A button in the Views toolbar hides the grid of dots behind the views; the choice is kept
+  (`sysmvp.views.backgroundGrid`).
+
+### Generator plugins and tools
+
+- **Breaking:** the ABI compatibility token changed, so generator plugins (WASM) must be rebuilt.
+- **Breaking:** the diagram product is schema 17. In the scene of a Sequence View, read the order from
+  `follows` of `events` and `phases`; `unorderedWith` of `rows` and `stretches` are gone.
+
 ## [0.12.1] - 2026-12-30
 
 An existing model can get new messages: an error where a redefinition leaves out a direction, and a
