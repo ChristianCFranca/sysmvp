@@ -8,6 +8,8 @@ use serde_json::json;
 use super::harness::TestSession;
 
 const KIND: &str = "refactor.spec42.createView";
+/// How the title ends that offers a view of an element's trace.
+const TRACE: &str = ": General View of its traceability...";
 
 fn library(root: &Path) {
     let systems = root.join("SysML_Systems_Library-2.0.0");
@@ -24,7 +26,7 @@ fn library(root: &Path) {
     .expect("standard view definitions");
     std::fs::write(
         systems.join("Views.sysml"),
-        "standard library package Views { abstract rendering renderings; rendering asElementTable :> renderings; }",
+        "standard library package Views { abstract rendering renderings; rendering asElementTable :> renderings; rendering asTreeDiagram :> renderings; }",
     )
     .expect("table rendering definition");
 }
@@ -108,7 +110,7 @@ impl Model {
             .collect()
     }
 
-    /// The titles of the Create View actions where `text` starts on the line holding `line`:
+    /// The titles of the standard Create View actions, and not that of its trace, where `text` starts on the line holding `line`:
     /// asked for by kind as **Create View...** does, or, with `light_bulb`, as the light bulb does.
     fn titles_at(&mut self, line: &str, text: &str, light_bulb: bool) -> Vec<String> {
         let (line, character) = self
@@ -141,13 +143,23 @@ impl Model {
             .iter()
             .filter(|action| action["kind"] == KIND)
             .map(|action| action["title"].as_str().unwrap().to_owned())
+            .filter(|title| light_bulb || !title.ends_with(TRACE))
             .collect()
+    }
+
+    /// The element whose trace Create View offers a view of on `name`.
+    fn traced(&mut self, name: &str) -> Option<String> {
+        self.actions(name).iter().find_map(|action| {
+            let title = action["title"].as_str().unwrap().strip_suffix(TRACE)?;
+            Some(title.strip_prefix("Create View of ").unwrap().to_owned())
+        })
     }
 
     fn titles(&mut self, name: &str) -> Vec<String> {
         self.actions(name)
             .iter()
             .map(|action| action["title"].as_str().unwrap().to_owned())
+            .filter(|title| !title.ends_with(TRACE))
             .collect()
     }
 
@@ -1137,4 +1149,229 @@ fn a_traceability_matrix_reaches_what_is_nested_in_a_member() {
             2
         )
     );
+}
+
+const TRACE_MODEL: &str = "package Kettle {
+    concern def Safety;
+    requirement <'R-1'> shutOff {
+        doc /* The kettle shall switch off at 100 °C. */
+        frame concern safety : Safety;
+    }
+    action boil { action heat; }
+    part def Base { perform boil; }
+    part base : Base;
+    part spare;
+    part switch;
+    allocate base to switch;
+    satisfy shutOff by boil;
+    dependency from spare to boil;
+}
+";
+
+/// What `spec42/traceScope` says of the element named `name`, with the digest it says it for.
+fn trace_scope(model: &mut Model, name: &str) -> (serde_json::Value, serde_json::Value) {
+    let arguments = model
+        .actions(name)
+        .into_iter()
+        .find_map(|action| {
+            let title = action["title"].as_str()?;
+            title
+                .ends_with(TRACE)
+                .then(|| action["command"]["arguments"].clone())
+        })
+        .unwrap_or_else(|| panic!("a traceability view of {name}"));
+    let response = model.session.request(
+        "spec42/traceScope",
+        json!({ "modelUri": arguments[0], "at": { "by": "element", "token": arguments[1] } }),
+    );
+    let result = &response["result"];
+    (result["scope"].clone(), result["modelDigest"].clone())
+}
+
+fn trace_view(
+    model: &mut Model,
+    subject: &str,
+    choice: serde_json::Value,
+) -> (serde_json::Value, Option<String>) {
+    let (scope, digest) = trace_scope(model, subject);
+    let mut params = json!({
+        "modelUri": model.uri, "modelDigest": digest, "token": scope["element"]["token"],
+        "name": "", "why": { "show": "everything" }, "how": { "show": "everything" },
+        "related": false, "compartments": false,
+    });
+    for (key, value) in choice.as_object().unwrap() {
+        params[key] = value.clone();
+    }
+    let (response, edit) = model
+        .session
+        .request_with_workspace_edit("spec42/traceView", params);
+    let inserted = edit.map(|edit| {
+        edit["documentChanges"][0]["edits"][0]["newText"]
+            .as_str()
+            .unwrap()
+            .to_owned()
+    });
+    (response, inserted)
+}
+
+#[test]
+fn a_traceability_view_exposes_what_is_chosen_of_each_side() {
+    let (mut model, _stdlib, _root) = Model::open(TRACE_MODEL, json!([]));
+    let (scope, _) = trace_scope(&mut model, "boil");
+    assert_eq!(scope["viewName"], "boilTraceability");
+    let reach = scope["reach"].as_array().unwrap();
+    let mut levels = reach
+        .iter()
+        .map(|reach| {
+            (
+                reach["why"].as_u64(),
+                reach["how"].as_u64(),
+                reach["related"].as_bool().unwrap(),
+            )
+        })
+        .collect::<Vec<_>>();
+    levels.sort();
+    assert_eq!(
+        levels,
+        [
+            // `spare` depends on it.
+            (None, None, true),
+            // `heat` and `base`, which performs it by its definition.
+            (None, Some(1), false),
+            (None, Some(1), false),
+            // `switch`, which `base` is allocated to.
+            (None, Some(2), false),
+            // `shutOff`, then the concern it frames.
+            (Some(1), None, false),
+            (Some(2), None, false),
+        ]
+    );
+
+    let (response, inserted) = trace_view(
+        &mut model,
+        "boil",
+        json!({ "how": { "show": "levels", "count": 1 }, "related": true }),
+    );
+    assert_eq!(response["result"]["view"], "Kettle::boilTraceability");
+    let inserted = inserted.expect("an insertion");
+    assert_eq!(
+        inserted,
+        concat!(
+            "    view boilTraceability : StandardViewDefinitions::GeneralView {\n",
+            "        doc /* Traceability of boil. Why: everything. How: 1 level. Related: shown. */\n",
+            "        expose boil;\n",
+            "        expose shutOff;\n",
+            "        expose shutOff::safety;\n",
+            "        expose boil::heat;\n",
+            "        expose base;\n",
+            "        expose spare;\n",
+            "        render Views::asTreeDiagram {\n",
+            "            attribute showCompartments = false;\n",
+            "        }\n",
+            "    }\n",
+        )
+    );
+
+    let place = "    part def Base";
+    model.text = TRACE_MODEL.replace(place, &format!("{inserted}{place}"));
+    model.version += 1;
+    model
+        .session
+        .did_change_full(&model.uri, &model.text, model.version);
+    model.session.wait_for_publications(&[&model.uri]);
+    let names = model.node_names("Kettle::boilTraceability");
+    for name in ["boil", "shutOff", "safety", "heat", "base", "spare"] {
+        assert!(names.iter().any(|node| node == name), "{name} in {names:?}");
+    }
+    assert!(!names.iter().any(|node| node == "switch"), "{names:?}");
+    // The next view of it takes another name.
+    assert_eq!(
+        trace_scope(&mut model, "boil").0["viewName"],
+        "boilTraceability2"
+    );
+}
+
+#[test]
+fn a_view_of_a_trace_is_offered_where_there_is_one() {
+    let (mut model, _stdlib, _root) = Model::open(TRACE_MODEL, json!([]));
+    for (at, subject) in [
+        ("boil", Some("boil")),
+        ("heat", Some("heat")),
+        ("safety", Some("safety")),
+        ("spare", Some("spare")),
+        // The type of a usage is part of its declaration.
+        ("Base;", Some("base")),
+        ("Kettle", None),
+    ] {
+        assert_eq!(model.traced(at).as_deref(), subject, "on {at}");
+    }
+    // The light bulb asks on every cursor move, and following a trace is not for that.
+    let titles = model.titles_at("action boil", "boil", true);
+    assert_eq!(titles, ["Create View of boil: Action Flow View"]);
+}
+
+#[test]
+fn a_traceability_view_takes_any_name_that_is_free() {
+    let (mut model, _stdlib, _root) = Model::open(TRACE_MODEL, json!([]));
+    for (name, declared) in [
+        ("why boil", "view 'why boil' :"),
+        ("'why boil'", "view 'why boil' :"),
+        ("view", "view 'view' :"),
+        ("Boil's", "view 'Boil\\'s' :"),
+        ("trace_1", "view trace_1 :"),
+        // A basic name has only ASCII letters (KerML 8.2.2.3).
+        ("robô", "view 'robô' :"),
+    ] {
+        let (response, inserted) = trace_view(&mut model, "boil", json!({ "name": name }));
+        let inserted = inserted.unwrap_or_else(|| panic!("{name}: {response}"));
+        assert!(inserted.contains(declared), "{name}: {inserted}");
+    }
+    // `Kettle` is the package around it: the view would hide it from its own `expose`.
+    for name in ["spare", "Kettle"] {
+        let (taken, edit) = trace_view(&mut model, "boil", json!({ "name": name }));
+        assert!(edit.is_none(), "{name}");
+        assert!(
+            taken["error"]["message"]
+                .as_str()
+                .is_some_and(|message| message.contains("name")),
+            "{taken}"
+        );
+    }
+    // A view of the element alone shows no trace.
+    let nothing = json!({ "show": "nothing" });
+    let (empty, edit) = trace_view(
+        &mut model,
+        "boil",
+        json!({ "why": nothing, "how": nothing }),
+    );
+    assert!(edit.is_none());
+    assert!(empty["error"].is_object(), "{empty}");
+    // A choice made from an older model is not written.
+    let (stale, edit) = trace_view(&mut model, "boil", json!({ "modelDigest": "older" }));
+    assert!(edit.is_none());
+    assert_eq!(stale["error"]["code"], -32801, "{stale}");
+}
+
+#[test]
+fn a_traceability_view_names_its_elements_past_what_hides_them() {
+    let text = "package Shop {
+    package Views { part marker; }
+    package Needs { requirement fast; }
+    package Design {
+        part till;
+        package Needs { requirement other; }
+        package Shop { part other; }
+    }
+    satisfy Needs::fast by Design::till;
+}
+";
+    let (mut model, _stdlib, _root) = Model::open(text, json!([]));
+    let (response, inserted) = trace_view(&mut model, "till", json!({}));
+    let inserted = inserted.unwrap_or_else(|| panic!("{response}"));
+    for part in [
+        "expose $::Shop::Needs::fast;",
+        "render $::Views::asTreeDiagram {",
+    ] {
+        assert!(inserted.contains(part), "{part}: {inserted}");
+    }
 }

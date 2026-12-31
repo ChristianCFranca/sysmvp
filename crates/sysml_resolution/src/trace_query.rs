@@ -225,3 +225,56 @@ pub struct TraceElement {
     pub owners: Box<[Box<str>]>,
     pub location: SourceLocation,
 }
+
+/// How far a trace view goes on one side.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum TraceDepth {
+    /// To the end of every chain.
+    All,
+    /// This many levels away at most.
+    Levels(u32),
+}
+
+/// The part of an element's trace a view shows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct TraceScope {
+    pub why: Option<TraceDepth>,
+    pub how: Option<TraceDepth>,
+    /// The elements related to the element itself, without a trace of their own.
+    pub related: bool,
+}
+
+/// An element that the trace of another one reaches. It may be on more than one side.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TraceReach {
+    pub identity: SymbolId,
+    /// The fewest levels up to it.
+    pub why: Option<u32>,
+    /// The fewest levels down to it.
+    pub how: Option<u32>,
+    pub related: bool,
+    /// Whether a qualified name reaches it, so that a view can expose it.
+    pub named: bool,
+}
+
+impl TraceScope {
+    pub fn holds(&self, reach: &TraceReach) -> bool {
+        let within = |depth: Option<TraceDepth>, level: Option<u32>| match (depth, level) {
+            (Some(TraceDepth::All), Some(_)) => true,
+            (Some(TraceDepth::Levels(levels)), Some(level)) => level <= levels,
+            _ => false,
+        };
+        within(self.why, reach.why)
+            || within(self.how, reach.how)
+            || (self.related && reach.related)
+    }
+}
+
+/// A trace relationship between two elements of a set, with the reason in `upper`. The ends of a
+/// lateral one have no order.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+pub struct TraceTie {
+    pub lower: SymbolId,
+    pub upper: SymbolId,
+    pub kind: TraceKind,
+}

@@ -16,6 +16,7 @@ import type { TraceLevelsResult } from "../generated/traceability-map/TraceLevel
 import { TRACE_FOCUS_METHOD, TRACE_LEVELS_METHOD } from "../generated/traceability-map/schemaVersion";
 import { logError } from "../logger";
 import { isClientNotRunningError, isPendingAnalysisError } from "../providers/lspModelProvider";
+import { CREATE_TRACE_VIEW_COMMAND } from "../traceView/traceViewPanel";
 import type { TraceCause, TraceMapHostMessage, TraceMapWebviewMessage } from "./traceMapProtocol";
 
 /** The view's id in package.json. */
@@ -129,6 +130,8 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
         return this.trace(message.token);
       case "levels":
         return this.levels(message);
+      case "createView":
+        return this.createView(message.token);
     }
   }
 
@@ -292,6 +295,12 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
     }
   }
 
+  private async createView(token: string): Promise<void> {
+    if (!this.shown) return;
+    const { modelUri, projectUri } = this.shown.anchor;
+    await vscode.commands.executeCommand(CREATE_TRACE_VIEW_COMMAND, modelUri, token, projectUri);
+  }
+
   /** Shows a declaration and leaves the keyboard in the panel, as the Explorer does. */
   private async open(source: SourceRef, name: boolean): Promise<void> {
     const [startLine, startCharacter, endLine, endCharacter] = source.range;
@@ -351,6 +360,7 @@ function html(webview: vscode.Webview, media: vscode.Uri): string {
   ${button("tm-filter", "filter", "Filter")}
   ${button("tm-expand", "expand-all", "Expand all")}
   ${button("tm-collapse", "collapse-all", "Collapse all")}
+  ${button("tm-create-view", "type-hierarchy", "Create a view of this trace")}
   ${button("tm-pin", "pin", "Pin", "Pin: stop following the cursor")}
 </header>
 <input id="tm-search" class="tm-search" type="search" placeholder="Filter by name, ID or text" aria-label="Filter" autocomplete="off" spellcheck="false" hidden>

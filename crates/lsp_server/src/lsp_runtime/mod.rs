@@ -15,6 +15,7 @@ mod project_registry;
 mod references_resolver;
 mod symbols;
 mod table_columns;
+mod trace_view;
 mod view_layout;
 
 use std::sync::Arc;
@@ -1029,6 +1030,15 @@ impl Backend {
         model_uri: &str,
         project_uri: Option<&str>,
     ) -> Result<(Url, Arc<sysml_query::resolved_slice::PublishedModel>)> {
+        let (uri, state) = self.trace_state(model_uri, project_uri)?;
+        Ok((uri, Arc::clone(state.session.current())))
+    }
+
+    fn trace_state(
+        &self,
+        model_uri: &str,
+        project_uri: Option<&str>,
+    ) -> Result<(Url, Arc<ServerState>)> {
         let parse = |uri: &str| {
             Url::parse(uri).map_err(|error| {
                 tower_lsp::jsonrpc::Error::invalid_params(format!("invalid model URI: {error}"))
@@ -1042,7 +1052,7 @@ impl Backend {
             .map_err(tower_lsp::jsonrpc::Error::invalid_params)?
             .snapshot();
         require_current_analysis(&state)?;
-        Ok((uri, Arc::clone(state.session.current())))
+        Ok((uri, state))
     }
 
     async fn spec42_trace_focus(&self, params: TraceFocusParams) -> Result<TraceFocusResult> {
@@ -1251,6 +1261,14 @@ pub async fn run(config: Arc<Spec42Config>, server_name: &str) {
     .custom_method(
         ::views::trace::TRACE_LEVELS_METHOD,
         Backend::spec42_trace_levels,
+    )
+    .custom_method(
+        ::views::trace::TRACE_SCOPE_METHOD,
+        Backend::spec42_trace_scope,
+    )
+    .custom_method(
+        ::views::trace::TRACE_VIEW_METHOD,
+        Backend::spec42_trace_view,
     )
     .custom_method("spec42/modelEdit", Backend::spec42_model_edit)
     .custom_method(

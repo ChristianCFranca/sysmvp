@@ -30,6 +30,11 @@
 // - Flows (8.2.3.16 `flow`, `succession-flow`; a General View draws what an Interconnection View
 //   does, 8.2.3.11 `general-view =| interconnection-view`): one line per flow, however many run
 //   between the same two boxes, each with its label and a filled head where it goes.
+// - What a part performs or exhibits (8.2.3.17 `perform-edge`, 8.2.3.18 `exhibit-edge`) and what a
+//   requirement requires or assumes (8.2.3.21 `require-edge`, 8.2.3.20 `assume-edge`): when the action,
+//   state or requirement that `perform a;`, `exhibit s;` or `require r;` names is a box, an arrow
+//   to it with that keyword, instead of a line of the owner's compartments.
+// - A view rendered as a tree diagram: see general-tree.ts.
 // - Other relationships (dependencies, satisfy...) keep the core rule: an end that is not
 //   drawn attaches to its nearest drawn owner, and the notation modules pick their glyphs.
 //
@@ -45,6 +50,7 @@ import { edgeGroup, paintLabels } from "../paint/edges.ts";
 import { compartmentExtent, nodeGroup, paintCompartments } from "../paint/shapes.ts";
 import { arrowHead, headStretch, attrs, baselineOf, endDirection, n, roundedPath, shorten, textLine, tipClearance } from "../paint/svg.ts";
 import type { Palette } from "../tokens.ts";
+import { arrangeTree, isTraced, treeOf } from "./general-tree.ts";
 
 /** Usages drawn as nodes of their own under a drawn owner (decomposition). */
 const DECOMPOSED_METACLASSES: ReadonlySet<string> = new Set(["PartUsage", "ItemUsage", "OccurrenceUsage"]);
@@ -61,6 +67,23 @@ const TYPE_RELATIONSHIP_STYLES: Record<string, string> = {
   "reference-subsetting": "reference-subsetting",
   redefinition: "redefinition",
 };
+
+/**
+ * The keyword of the arrow from the owner of `member` to the element that `member` only names:
+ * `perform a;`, `exhibit s;`, `require r;`, `assume r;`. One with a name of its own is an element
+ * of its owner, and keeps its line there.
+ */
+function referenceKeyword(member: ProductNode, edge: ProductEdge, named: ProductNode): string | undefined {
+  if (edge.kind === "reference-subsetting") {
+    if (member.metaclass === "PerformActionUsage") return "perform";
+    if (member.metaclass === "ExhibitStateUsage") return "exhibit";
+  }
+  if (member.name || !(edge.kind === "reference-subsetting" || edge.kind === "subsetting")) return undefined;
+  const requirement = named.metaclass === "RequirementUsage";
+  if (requirement && member.requirementConstraintKind === "requirement") return "require";
+  const constraint = requirement || named.metaclass === "ConstraintUsage";
+  return constraint && member.requirementConstraintKind === "assumption" ? "assume" : undefined;
+}
 
 const isTypeNode = (node: ProductNode) =>
   node.notationRole === "definition" || node.notationRole === "usage" || node.notationRole === "reference-usage";
@@ -113,6 +136,9 @@ export function generalContent(context: BuildContext): SceneContent {
   const listed = (index: number) =>
     nodes[index].notationRole !== "annotation" && !edgeElements.has(index) && !IMPORT_METACLASSES.has(nodes[index].metaclass);
 
+  const tree = treeOf(context);
+  const apart = new Set(tree?.apart);
+
   // Pass 1: which product nodes are drawn, and where.
   const drawn = new Set<number>();
   const decompositionEdges: { owner: number; member: number; edge: number }[] = [];
@@ -124,6 +150,8 @@ export function generalContent(context: BuildContext): SceneContent {
       return [{ index, children }];
     }
     const placed: Planned[] = [{ index, children: [] }];
+    // In a tree, what is exposed by name stands for itself and nothing it holds.
+    if (apart.has(index)) return placed;
     // Members a notation places beside their owner (the actors and subject of a use case,
     // 8.2.3.25) are drawn next to it at every level, before the decomposition policy applies.
     for (const member of owned.get(index) ?? []) {
@@ -147,10 +175,17 @@ export function generalContent(context: BuildContext): SceneContent {
   const dots = connectionDots(projection.edges);
   // A connection with a keyword is in the view because its ends are, exposed or not.
   const roots = [...new Set([
+    ...apart,
     ...projection.exposedRoots.filter((root) => nodes[root].notationRole !== "annotation"),
     ...[...dots].filter((dot) => nodes[dot].owner === null),
   ])];
   const planned = roots.filter((root) => !drawn.has(root)).flatMap((root) => plan(root, 0));
+
+  for (const member of apart) {
+    const owner = nodes[member].owner;
+    const edge = owner === null ? undefined : membership.get(`${owner}>${member}`);
+    if (owner !== null && edge !== undefined && drawn.has(owner) && nodes[owner].notationRole !== "namespace") decompositionEdges.push({ owner, member, edge });
+  }
 
   // A node whose general type (typing, specialization, subsetting...) is drawn shows its
   // inherited members there.
@@ -168,11 +203,15 @@ export function generalContent(context: BuildContext): SceneContent {
   const attach = (index: number): string | undefined => {
     let current: number | null = index;
     while (current !== null) {
+      const box = tree?.boxOf(current);
+      if (box !== undefined) return nodeId(box);
       if (drawn.has(current)) return nodeId(current);
       current = nodes[current]?.owner ?? null;
     }
     return undefined;
   };
+
+  const indexOf = (id: string | undefined) => Number(id?.slice(1));
 
   // The segments of each connection drawn as a dot, one for each box its ends are drawn as.
   // Without one, the connection keeps its box.
@@ -196,6 +235,20 @@ export function generalContent(context: BuildContext): SceneContent {
   const satisfyArrows = new Set(satisfyEdges.filter(isDrawnSatisfy).map((edge) => edge.origin));
   const satisfyLines = new Set(satisfyEdges.map((edge) => edge.origin).filter((origin) => !satisfyArrows.has(origin)));
 
+  // The members that only name an element with a box, drawn as an arrow to it.
+  const references = new Map<number, { edge: number; owner: number; keyword: string }>();
+  projection.edges.forEach((edge, index) => {
+    const member = nodes[edge.source];
+    const { owner } = member;
+    if (owner === null || owner === edge.target || !drawn.has(owner) || !drawn.has(edge.target) || drawn.has(edge.source)) return;
+    const keyword = referenceKeyword(member, edge, nodes[edge.target]);
+    const direct = nodes[owner].compartments.some(({ provenance, members }) => provenance === "direct" && members.includes(edge.source));
+    if (keyword && direct && !references.has(edge.source)) references.set(edge.source, { edge: index, owner, keyword });
+  });
+  const shown = new Set([...drawn, ...references.keys()]);
+  const nodeContext: BuildContext = { ...context, shown };
+  const textOnly = context.input.specification?.tree?.compartments === false;
+
   // Pass 2: scene nodes.
   const emit = (item: Planned): SceneNode => {
     const node = nodes[item.index];
@@ -209,12 +262,12 @@ export function generalContent(context: BuildContext): SceneContent {
     draft.compartments = compartmentsOf(context.projection, node)
       .map(({ kind, members }): SceneCompartment => {
         const isMetadata = kind === "metadata";
-        const shown = members.filter(
-          ({ index, inherited }) => !(hideInherited && inherited) && (isMetadata || listed(index) || satisfyLines.has(index)) && !drawn.has(index) && !isPrefixAnnotation(nodes[index]),
+        const listedHere = members.filter(
+          ({ index, inherited }) => !(hideInherited && inherited) && (isMetadata || listed(index) || satisfyLines.has(index)) && !shown.has(index) && !isPrefixAnnotation(nodes[index]),
         );
         return {
-          title: compartmentTitle(node, kind, shown.map(({ index }) => index)),
-          lines: shown.flatMap(({ index, inherited }) => (isMetadata ? metadataLines(context, index, inherited) : [memberLine(context, index, inherited)])),
+          title: compartmentTitle(node, kind, listedHere.map(({ index }) => index)),
+          lines: listedHere.flatMap(({ index, inherited }) => (isMetadata ? metadataLines(context, index, inherited) : [memberLine(context, index, inherited)])),
         };
       })
       .filter((compartment) => compartment.lines.length > 0);
@@ -224,7 +277,8 @@ export function generalContent(context: BuildContext): SceneContent {
       draft.header = [node.metaclass === "Package" ? [run(node.name ?? "", "name")] : [...draft.header[0], run(" ", "keyword"), ...draft.header[1]]];
     }
     const notation = registry.element(node, context);
-    return notation ? notation.decorate(draft, node, item.index, context) : draft;
+    const decorated = notation ? notation.decorate(draft, node, item.index, nodeContext) : draft;
+    return textOnly ? { ...decorated, compartments: decorated.compartments.filter(({ title }) => title === "doc") } : decorated;
   };
   const sceneNodes = planned.map(emit);
 
@@ -239,6 +293,17 @@ export function generalContent(context: BuildContext): SceneContent {
       target: nodeId(member),
       style: membershipStyle(product),
       labels: [],
+      ref: { edge, node: member },
+    });
+  }
+
+  for (const [member, { edge, owner, keyword }] of references) {
+    sceneEdges.push({
+      id: edgeId(edge),
+      source: nodeId(owner),
+      target: nodeId(projection.edges[edge].target),
+      style: "relationship",
+      labels: [{ line: [run(`«${keyword}»`, "edgeKeyword")] }],
       ref: { edge, node: member },
     });
   }
@@ -267,6 +332,11 @@ export function generalContent(context: BuildContext): SceneContent {
     } else {
       source = attach(edge.source);
       target = attach(edge.target);
+      const climbed = [[edge.source, source], [edge.target, target]].some(([end, box]) => {
+        const own = tree?.boxOf(end as number);
+        return own === undefined || nodeId(own) !== box;
+      });
+      if (tree && climbed && !isTraced(tree, edge.kind, indexOf(source), indexOf(target))) return;
     }
     if (!source || !target || source === target) return;
     const draft: SceneEdge = { id: edgeId(index), source, target, style: "relationship", labels: [], ref: { edge: index, node: edge.origin } };
@@ -281,10 +351,16 @@ export function generalContent(context: BuildContext): SceneContent {
     if (decorated) sceneEdges.push(decorated);
   });
 
+  const kindOf = ({ ref }: SceneEdge) => {
+    if (ref?.edge === undefined) return undefined;
+    const { kind } = projection.edges[ref.edge];
+    return (ref.node === undefined ? undefined : references.get(ref.node)?.keyword) ?? (MEMBERSHIP_EDGE_KINDS.has(kind) ? "membership" : kind);
+  };
+  const arranged = tree ? arrangeTree(tree, sceneNodes, sceneEdges, kindOf) : { nodes: sceneNodes, edges: sceneEdges };
+
   const nested = sceneNodes.some((node) => node.children.length > 0);
   return withoutBoxesDrawnAsEdges({
-    nodes: sceneNodes,
-    edges: sceneEdges,
+    ...arranged,
     layoutOptions: {
       "elk.direction": "DOWN",
       // Without nesting, boxes are packed as separate components (ELK packs components only

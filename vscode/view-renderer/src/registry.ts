@@ -21,6 +21,9 @@ export interface BuildContext {
   product: DiagramProduct;
   projection: Projection;
   registry: Registry;
+  /** The elements that the scene shows as a box or a line of their own, by product node index. No
+   * compartment lists them again. */
+  shown?: ReadonlySet<number>;
 }
 
 /** Builds the content of one view kind from the canonical product. */

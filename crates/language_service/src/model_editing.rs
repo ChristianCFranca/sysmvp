@@ -10,10 +10,12 @@ use std::collections::BTreeMap;
 
 use sysml_query::resolved_slice::{
     EditPlan, EditTarget, NewMember, PublishedModel, SourceLocation, TextPosition, TextRange,
+    SHOW_COMPARTMENTS,
 };
 use url::Url;
 
 use crate::dto::TextEditDto;
+use crate::table_columns::written_name;
 use crate::workspace::WorkspaceSnapshot;
 
 /// A planned edit: the authored text it replaces, and the edits that apply a new value.
@@ -488,17 +490,27 @@ fn member_statement(member: &NewMember, name: &str) -> String {
             interface: Some(interface),
         } => format!("interface : {interface} connect {from} to {to};"),
         NewMember::View {
+            documentation,
             definition,
             exposes,
             rendering,
+            compartments,
             ..
         } => {
             let mut statement = format!("view {name} : {definition} {{\n");
+            if let Some(documentation) = documentation {
+                statement.push_str(&format!("    doc /* {documentation} */\n"));
+            }
             for expose in exposes {
                 statement.push_str(&format!("    expose {expose};\n"));
             }
             if let Some(rendering) = rendering {
-                statement.push_str(&format!("    render {rendering};\n"));
+                statement.push_str(&match compartments {
+                    None => format!("    render {rendering};\n"),
+                    Some(shown) => format!(
+                        "    render {rendering} {{\n        attribute {SHOW_COMPARTMENTS} = {shown};\n    }}\n"
+                    ),
+                });
             }
             statement.push('}');
             statement
@@ -517,10 +529,12 @@ fn insert(
     let Some(value) = value else {
         return Ok((Vec::new(), None));
     };
-    let name = match member {
-        NewMember::View { name, .. } if value.is_empty() => name.as_ref(),
-        _ => value,
+    // The plan settled a view's name: the value, or the default for an empty one.
+    let spelled = match member {
+        NewMember::View { name, .. } => written_name(name),
+        _ => value.to_owned(),
     };
+    let name = spelled.as_str();
     let (location, text) = place(&member_statement(member, name))?;
     // The new member starts at the first non-blank character of the inserted line that
     // declares it.

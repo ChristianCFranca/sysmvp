@@ -54,6 +54,7 @@ that fit:
 | Action definition or usage, including `perform action` | Action Flow View |
 | Use case | General View of the use case with its actors and subject; Sequence View, if it has messages |
 | Occurrence definition or usage with parts or ports, also before it has messages | Sequence View |
+| Any element with something above or below it, or related to it, in the [Traceability Tree](TRACEABILITY-TREE.md) | [General View of its traceability](#a-view-of-an-elements-traceability) |
 
 A traceability matrix has the package you are in on the rows and the other one on the columns. SysMVP
 offers one for each package that a `frame`, `#derivation`, `satisfy`, `verify`, `allocate`,
@@ -67,6 +68,51 @@ The new view is declared right after the element, named after it (`carConnection
 element nested in a definition, such as `part power : Power;` inside `part def Drone`, is declared
 after `Drone` in its package and exposes `Drone::power`. It is plain SysML that you can edit like any
 other view. Where a view already shows the element that way, **Open View** opens it instead.
+
+### A view of an element's traceability
+
+**General View of its traceability...**, in **Create View...**, draws the trace that the
+[Traceability Tree](TRACEABILITY-TREE.md) lists: where an element comes from and what realizes it, in
+one drawing. The tree has a button for the same. A window asks what the view shows:
+
+| Choice | Meaning | At first |
+| --- | --- | --- |
+| **Why** | Where the element comes from, above it | Everything |
+| **How** | What realizes and verifies it, below it | Exactly 2 levels |
+| **Related** | Its other direct links, such as a `dependency`, beside it. Not the Why or How of those elements | Off, unless it is all there is |
+| **Only names and requirement texts** | Leaves out attributes, ports, parts and the other compartments | On |
+
+**Everything** takes a side to its end, and **Exactly** takes the number of levels you give. The window
+counts the elements as you choose. It also estimates, from the shape of the trace, whether names are
+legible with the view at full screen (1920 × 1080). There is no limit: a view that needs zoom is
+created all the same. Where fewer levels of How would make it readable, a button offers that number.
+
+SysMVP writes the choice as plain SysML, in the package of the element:
+
+```sysml
+view shutOffTraceability : StandardViewDefinitions::GeneralView {
+    doc /* Traceability of shutOff. Why: everything. How: 2 levels. Related: none. */
+    expose shutOff;
+    expose boil;
+    expose base;
+    render Views::asTreeDiagram {
+        attribute showCompartments = false;
+    }
+}
+```
+
+- **The view does not follow the model.** It has one `expose` for each element, so an element you
+  add to the trace later is not in it. No `filter` of the language can say "all that leads to this
+  element". The `doc` keeps your choice, to create the view again. The tree is always current.
+- **An element without a name** cannot be exposed. The window says how many there are.
+- **A level is not always one row.** An element goes below everything it realizes, so one that is
+  linked to two levels goes below both. In a loop, some elements of Why can end up below.
+- **A related element** that has other links in the view is placed by those, above or below.
+
+The tree arrangement is of the views that declare `showCompartments` in `asTreeDiagram`, as above. With
+`true`, the boxes show every compartment. A view with a plain `render Views::asTreeDiagram;` is drawn
+as any other General View. The attribute is SysMVP's own; other tools read it as an attribute of your
+rendering.
 
 ### Views that cannot be drawn
 
@@ -135,7 +181,7 @@ A view's kind comes from the standard view definition that types it. The panel d
 
 | View kind | Shows |
 | --- | --- |
-| **General View** | Definitions, usages and the relationships between them, with compartments; packages as folders; use cases with actors and subjects; requirements with doc, subject, constraints, `satisfy`, `verify` and `frame`; what each annotation says, in a `metadata` compartment. |
+| **General View** | Definitions, usages and the relationships between them, with compartments; packages as folders; use cases with actors and subjects; requirements with doc, subject, constraints, `satisfy`, `verify` and `frame`; arrows for `perform`, `exhibit`, `require` and `assume` to an element that the view shows; what each annotation says, in a `metadata` compartment. |
 | **Interconnection View** | Parts, ports on the part boundary, connections, interfaces, flows with their items, and bindings. What an action binds or passes between its own parameters is drawn in an Action Flow View. Flows that share their ends with a connection or interface are arrowheads on its line; a flow with no connection under it is a line of its own. |
 | **Action Flow View** | Actions, successions, control nodes, parameters and swimlanes. An `accept` action says what it waits for: a payload, `after 60 [s]`, `at noon`, `when level > limit`. |
 | **State Transition View** | Nested and parallel states, each with its `doc` text and its entry, do and exit actions, and transitions labelled by their trigger, guard and effect. |

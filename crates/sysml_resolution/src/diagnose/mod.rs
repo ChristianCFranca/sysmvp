@@ -6,7 +6,6 @@ use crate::lower::storage::ParsedSources;
 use crate::model::resolver::SemanticModel;
 use crate::model::resolver::RELATED_AMBIGUOUS_CANDIDATE;
 use crate::model::span::document_range;
-use crate::model::span::identifier_character;
 use crate::model::AuthoredReferenceId;
 use crate::model::DocumentIdx;
 use crate::model::ReferenceKind;
@@ -712,6 +711,6 @@ pub(crate) fn valid_identifier(value: &str) -> bool {
     let mut characters = value.chars();
     characters
         .next()
-        .is_some_and(|first| first.is_alphabetic() || first == '_')
-        && characters.all(identifier_character)
+        .is_some_and(|first| first.is_ascii_alphabetic() || first == '_')
+        && characters.all(|character| character.is_ascii_alphanumeric() || character == '_')
 }

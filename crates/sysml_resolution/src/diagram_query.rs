@@ -19,10 +19,11 @@ pub use table_columns::{
 };
 
 use crate::{
-    ElementDetails, ElementKind, ElementSearch, ElementSource, FeatureDirection,
-    PublishedResolution, QueryAnswer, QueryOutcome, RelationshipOutcome, RelationshipProvenance,
-    RelationshipTarget, RequirementConstraintKind, SourceLocation, StateSubactionKind, SymbolEntry,
-    SymbolId, ViewExposureObstacle, ViewSelectionObstacle, ViewSelectionOutcome,
+    ElementDetails, ElementKind, ElementSearch, ElementSource, EvaluatedScalar, EvaluationState,
+    FeatureDirection, PublishedResolution, QueryAnswer, QueryOutcome, RelationshipOutcome,
+    RelationshipProvenance, RelationshipTarget, RequirementConstraintKind, SourceLocation,
+    StateSubactionKind, SymbolEntry, SymbolId, ViewExposureObstacle, ViewSelectionObstacle,
+    ViewSelectionOutcome,
 };
 
 pub use sysml_contract::{
@@ -232,6 +233,19 @@ pub struct DiagramElement {
 pub enum DiagramMembership {
     Owned,
     Inherited,
+}
+
+/// The attribute that asks for the tree of a trace: `render Views::asTreeDiagram { attribute
+/// showCompartments = false; }`. Its value says whether the boxes have compartments beside their
+/// text. The specification leaves what a rendering is drawn with to the tool (SysML 9.2.19); this
+/// is a name of SysMVP, which any other tool reads as an attribute.
+pub const SHOW_COMPARTMENTS: &str = "showCompartments";
+
+/// What the `render` of a view says of its tree diagram.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TreeRendering {
+    /// `false` where [`SHOW_COMPARTMENTS`] is: a box has its name and its text only.
+    pub compartments: bool,
 }
 
 /// Whether a browser row's own members are in the projection. A browser loads its exposed roots
@@ -1204,6 +1218,10 @@ impl PublishedResolution {
             None | Some(DiagramRendering::Supported { .. } | DiagramRendering::Matrix { .. }) => {}
         }
         let exposed_set = exposed.iter().copied().collect::<BTreeSet<_>>();
+        let is_tree = matches!(
+            &view_entry,
+            DiagramProjectedView::Authored(entry) if self.view_tree_rendering(entry.semantic_id).is_some()
+        );
         // A recursive expose also exposes everything nested in its target. Those elements are
         // drawn inside their exposed owner, so only an element with no exposed ancestor is a root.
         // A Grid View draws no owner around its members (SysML 9.2.20.2.5: it arranges the exposed
@@ -1440,13 +1458,19 @@ impl PublishedResolution {
             };
             let mut has_members = false;
             for child in &children {
-                // A use case's objective is drawn in its `objective` compartment, not as a node.
+                // A use case's objective is drawn in its `objective` compartment, not as a node,
+                // unless a tree has a box for what it holds, as for a concern it frames.
                 if view_entry.kind() == DiagramViewKind::General
                     && is_use_case(
                         all.get(&owner)
                             .map_or(ElementKind::Package, |entry| entry.kind),
                     )
                     && self.is_objective(child.identity)
+                    && !(is_tree
+                        && exposed_set.iter().any(|element| {
+                            all.get(element)
+                                .is_some_and(|entry| entry.owner == Some(child.identity))
+                        }))
                 {
                     continue;
                 }
@@ -3330,6 +3354,39 @@ impl PublishedResolution {
                 kind: DiagramRenderingKind::InterconnectionDiagram,
             },
             _ => DiagramRendering::Unsupported { target, kind },
+        })
+    }
+
+    /// How the tree diagram that `view` renders as draws its boxes, or `None` when the view has
+    /// another rendering or none, or does not declare [`SHOW_COMPARTMENTS`]: `asTreeDiagram` alone
+    /// says nothing of an arrangement, and such a view is drawn as any other of its kind.
+    pub fn view_tree_rendering(&self, view: SymbolId) -> Option<TreeRendering> {
+        let Some(DiagramRendering::Supported {
+            kind: DiagramRenderingKind::TreeDiagram,
+            ..
+        }) = self.diagram_rendering(view, DiagramViewKind::General)
+        else {
+            return None;
+        };
+        let QueryAnswer::Resolved(Some(rendering)) = self.view_rendering(view).answer else {
+            return None;
+        };
+        // What the view says in its own `render` counts before what the named rendering says.
+        let member = rendering
+            .owned_body_members
+            .iter()
+            .chain(&rendering.body_members)
+            .find(|member| self.symbol_name(**member) == Some(SHOW_COMPARTMENTS))?;
+        let hidden = matches!(
+            self.evaluate(*member).answer,
+            QueryAnswer::Resolved(crate::ElementEvaluation {
+                state: EvaluationState::Literal(EvaluatedScalar::Boolean(false))
+                    | EvaluationState::Evaluated(EvaluatedScalar::Boolean(false)),
+                ..
+            })
+        );
+        Some(TreeRendering {
+            compartments: !hidden,
         })
     }
 

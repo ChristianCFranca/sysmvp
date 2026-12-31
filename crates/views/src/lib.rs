@@ -16,7 +16,7 @@ pub mod trace;
 pub mod trace_wire;
 pub mod wire;
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use sysml_query::resolved_slice::{
     PublishedModel, QueryAnswer, SymbolId, ViewExposureObstacle, ViewExposureTarget,
@@ -27,7 +27,7 @@ use sysml_query::resolved_slice::{
 use wire::{
     ComparisonOperator, ElementLabel, ExposureObstacle, ExposureSpec, ExposureTarget,
     FilterOperand, FilterOrigin, FilterPredicate, FilterSpec, FilterTarget, RenderingSpec,
-    SelectionSummary, SourceRef, ViewSpecificationDocument,
+    SelectionSummary, SourceRef, TreeLink, TreeSpec, ViewSpecificationDocument,
 };
 
 /// Version of the [`wire::ViewSpecificationDocument`] contract. Bump it with any change a
@@ -103,6 +103,44 @@ pub fn view_specification(
         QueryAnswer::Unsupported => RenderingSpec::Unsupported,
         QueryAnswer::Recovery | QueryAnswer::Incomplete => RenderingSpec::Incomplete,
     };
+
+    let tree = inspection.tree_rendering(view).map(|rendering| {
+        let mut seen = BTreeSet::new();
+        // In the order of the exposes, which is the author's.
+        let (symbols, elements): (Vec<_>, Vec<_>) = specification
+            .exposures
+            .iter()
+            .filter(|exposure| !exposure.wildcard && !exposure.recursive)
+            .filter_map(|exposure| match exposure.target {
+                ViewExposureTarget::Resolved(target) => Some(target),
+                _ => None,
+            })
+            .filter(|target| exposed.elements.contains(target) && seen.insert(*target))
+            .filter_map(|symbol| Some((symbol, labels.of(symbol).source?)))
+            .unzip();
+        let place = symbols
+            .iter()
+            .enumerate()
+            .map(|(at, symbol)| (*symbol, at))
+            .collect::<BTreeMap<_, _>>();
+        let links = model
+            .trace()
+            .ties(&symbols)
+            .iter()
+            .filter_map(|tie| {
+                Some(TreeLink {
+                    upper: *place.get(&tie.upper)?,
+                    lower: *place.get(&tie.lower)?,
+                    kind: trace::kind_name(tie.kind),
+                })
+            })
+            .collect();
+        TreeSpec {
+            compartments: rendering.compartments,
+            elements,
+            links,
+        }
+    });
 
     let final_set = exposed.elements.iter().copied().collect::<BTreeSet<_>>();
     let groups = inspection.view_exposure_groups(view);
@@ -224,6 +262,7 @@ pub fn view_specification(
         view: labels.of(view),
         definitions,
         rendering,
+        tree,
         exposures,
         filters,
         selection,

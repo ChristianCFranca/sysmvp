@@ -37,7 +37,10 @@ pub(crate) fn inlay_hint(
     let range = to_core_range(range);
     for symbol in symbols.iter() {
         let anchor = symbol.location.range.end;
-        let usage = symbol.kind.conforms_to(ElementKind::Usage);
+        // A usage without a name, such as `render asTreeDiagram { … }`, is located by its whole
+        // declaration, and past its body there is nothing to type.
+        let named = symbol.location.range != symbol.declaration_range;
+        let usage = named && symbol.kind.conforms_to(ElementKind::Usage);
         if settings.implicit_types && usage && in_range(range, anchor) {
             if let Some(label) = implicit_type_label(model, symbol) {
                 hints.push(hint(anchor, label, Some(InlayHintKind::TYPE), false));

@@ -1,11 +1,17 @@
 //! The views an editor offers for the element declared at the cursor: create one that fits, or
 //! open the one that already shows the element that way.
 //!
+//! A view of an element's trace is different: how much of it to show is the modeller's to choose, so
+//! the offer opens that choice and declares nothing by itself.
+//!
 //! Which views fit, and whether one exists, is the model's answer
 //! (`edits().view_suggestions`); creating one is an `AddView` model edit, so it is placed,
 //! named and refused exactly as from a diagram.
 
-use sysml_query::resolved_slice::{EditTarget, QueryAnswer, SuggestedView, SymbolId, TextPosition};
+use sysml_query::resolved_slice::{
+    EditTarget, ElementKind, PublishedModel, QueryAnswer, SuggestedView, SymbolId, TextPosition,
+    TraceFocus,
+};
 use url::Url;
 
 use crate::model_editing::{model_edit, ModelEdit};
@@ -21,6 +27,12 @@ pub enum ViewAction {
         title: String,
         /// The view's qualified name, as the view catalog carries it.
         view: String,
+    },
+    /// Choose how much of the element's trace a General View shows, which declares it.
+    Trace {
+        title: String,
+        /// The element, for `spec42/traceScope`.
+        token: String,
     },
 }
 
@@ -49,6 +61,83 @@ pub fn view_actions(
     let Some(model) = workspace.published_model() else {
         return Vec::new();
     };
+    let subject = view_subject(model, &uri, position, at);
+    let mut actions = subject
+        .map(|subject| subject_view_actions(workspace, subject))
+        .unwrap_or_default();
+    // The trace is followed only when views are asked for, not on every cursor move.
+    if at == ViewSubjectAt::Inside {
+        let traced = traced_subject(model, &uri, position, subject)
+            .filter(|symbol| model.edits().trace_view_name(*symbol).is_some());
+        if let Some((symbol, token)) =
+            traced.and_then(|symbol| Some((symbol, model.symbol_token(symbol)?)))
+        {
+            let action = ViewAction::Trace {
+                title: format!(
+                    "Create View of {}: General View of its traceability...",
+                    model.symbol_name(symbol).unwrap_or("the element")
+                ),
+                token: token.into_string(),
+            };
+            // It goes before the views of an element around the one at the cursor.
+            let place = if subject == Some(symbol) {
+                actions.len()
+            } else {
+                0
+            };
+            actions.insert(place, action);
+        }
+    }
+    actions
+}
+
+/// The innermost element around `position` that has a trace: the one the other views are of, or one
+/// inside it that no other view fits, such as a port. Where only a package is around, as on the
+/// keyword of a requirement or on a name in a `satisfy`, the one the Traceability Tree shows.
+fn traced_subject(
+    model: &PublishedModel,
+    uri: &Url,
+    position: TextPosition,
+    subject: Option<SymbolId>,
+) -> Option<SymbolId> {
+    let around = declared_around(model, uri, position, ViewSubjectAt::Inside);
+    // The name under the cursor may be of an element declared elsewhere.
+    let last = subject.map(|subject| around.iter().position(|symbol| *symbol == subject));
+    let candidates = match last {
+        Some(None) => subject.into_iter().collect(),
+        Some(Some(last)) => around[..=last].to_vec(),
+        None => around,
+    };
+    let is_package = |symbol| {
+        matches!(
+            model.inspection().element_details(symbol).answer,
+            QueryAnswer::Resolved(details) if matches!(
+                details.inspection.kind,
+                ElementKind::Package | ElementKind::LibraryPackage
+            )
+        )
+    };
+    let shown = || match model.trace().focus_at(uri.as_str(), position).answer {
+        QueryAnswer::Resolved(Some(TraceFocus::Element(symbol))) => Some(symbol),
+        _ => None,
+    };
+    let has_trace = |symbol: &SymbolId| model.trace().has_trace(*symbol);
+    candidates.into_iter().find(has_trace).or_else(|| {
+        subject
+            .is_none_or(is_package)
+            .then(shown)
+            .flatten()
+            .filter(has_trace)
+    })
+}
+
+/// The element Create View is about at `position`.
+fn view_subject(
+    model: &PublishedModel,
+    uri: &Url,
+    position: TextPosition,
+    at: ViewSubjectAt,
+) -> Option<SymbolId> {
     let fits = |subject: SymbolId| !model.edits().view_suggestions(subject).is_empty();
     if let QueryAnswer::Resolved(target) =
         model.navigation().target_at(uri.as_str(), position).answer
@@ -57,9 +146,21 @@ pub fn view_actions(
             && target.location.range.start <= position
             && position <= target.location.range.end;
         if on_name && fits(target.symbol) {
-            return subject_view_actions(workspace, target.symbol);
+            return Some(target.symbol);
         }
     }
+    declared_around(model, uri, position, at)
+        .into_iter()
+        .find(|subject| fits(*subject))
+}
+
+/// The elements declared around `position`, innermost first.
+fn declared_around(
+    model: &PublishedModel,
+    uri: &Url,
+    position: TextPosition,
+    at: ViewSubjectAt,
+) -> Vec<SymbolId> {
     let QueryAnswer::Resolved(symbols) = model.inspection().document_symbols(uri.as_str()).answer
     else {
         return Vec::new();
@@ -80,19 +181,11 @@ pub fn view_actions(
             .cmp(&a.declaration_range.start)
             .then(a.declaration_range.end.cmp(&b.declaration_range.end))
     });
-    around
-        .into_iter()
-        .map(|symbol| symbol.identity)
-        .find(|subject| fits(*subject))
-        .map(|subject| subject_view_actions(workspace, subject))
-        .unwrap_or_default()
+    around.into_iter().map(|symbol| symbol.identity).collect()
 }
 
-/// The view actions for `subject`, as a diagram node's menu offers them.
-pub fn subject_view_actions(
-    workspace: &impl WorkspaceSnapshot,
-    subject: SymbolId,
-) -> Vec<ViewAction> {
+/// The standard views of `subject`.
+fn subject_view_actions(workspace: &impl WorkspaceSnapshot, subject: SymbolId) -> Vec<ViewAction> {
     let Some(model) = workspace.published_model() else {
         return Vec::new();
     };

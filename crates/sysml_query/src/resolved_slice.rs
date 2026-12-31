@@ -67,19 +67,19 @@ pub use sysml_resolution::{
     SpecializationCheckPrerequisite, SpecializationScope, StateSubactionKind,
     SubsettingConformance, SuggestedView, SymbolEntry, SymbolId, SymbolToken,
     TableColumnDeclaration, TableColumnKind, TableColumnOption, TableColumns, TableColumnsPlan,
-    TableRendering, TextId, TextPosition, TextRange, TraceElement, TraceFocus, TraceGap,
-    TraceGeneral, TraceGeneralKind, TraceKind, TraceLateral, TraceLateralRole, TraceLevel,
-    TraceNeighbour, TraceRelation, TraceSide, TraceTarget, TraceType, TriggerKind,
-    TypeDerivedElementCollection, TypeDerivedFactCollection, TypeDerivedFactKind,
-    TypeDerivedFactOutcome, TypeDerivedFactPrerequisite, TypeDerivedFactValue,
-    TypeDerivedRelationshipCollection, TypeFeaturingCheckKind, TypeFeaturingCheckOutcome,
-    TypeFeaturingCheckPrerequisite, TypeReference, UnitResolution, UnsupportedConstruct,
-    UnsupportedConstructId, UsageKind, ValueKind, VerificationOutcome, VerificationRequirement,
-    ViewExposedElements, ViewExposure, ViewExposureObstacle, ViewExposureTarget,
-    ViewFilterComparison, ViewFilterCondition, ViewFilterOperand, ViewFilterPredicate,
-    ViewFilterSource, ViewFilterTarget, ViewRendering, ViewSelection, ViewSelectionObstacle,
-    ViewSelectionOutcome, ViewSpecification, ViewSuggestion, Visibility, VisibilityProvenance,
-    VisibleMemberRef, VisibleMembers,
+    TableRendering, TextId, TextPosition, TextRange, TraceDepth, TraceElement, TraceFocus,
+    TraceGap, TraceGeneral, TraceGeneralKind, TraceKind, TraceLateral, TraceLateralRole,
+    TraceLevel, TraceNeighbour, TraceReach, TraceRelation, TraceScope, TraceSide, TraceTarget,
+    TraceTie, TraceType, TraceViewChoice, TreeRendering, TriggerKind, TypeDerivedElementCollection,
+    TypeDerivedFactCollection, TypeDerivedFactKind, TypeDerivedFactOutcome,
+    TypeDerivedFactPrerequisite, TypeDerivedFactValue, TypeDerivedRelationshipCollection,
+    TypeFeaturingCheckKind, TypeFeaturingCheckOutcome, TypeFeaturingCheckPrerequisite,
+    TypeReference, UnitResolution, UnsupportedConstruct, UnsupportedConstructId, UsageKind,
+    ValueKind, VerificationOutcome, VerificationRequirement, ViewExposedElements, ViewExposure,
+    ViewExposureObstacle, ViewExposureTarget, ViewFilterComparison, ViewFilterCondition,
+    ViewFilterOperand, ViewFilterPredicate, ViewFilterSource, ViewFilterTarget, ViewRendering,
+    ViewSelection, ViewSelectionObstacle, ViewSelectionOutcome, ViewSpecification, ViewSuggestion,
+    Visibility, VisibilityProvenance, VisibleMemberRef, VisibleMembers, SHOW_COMPARTMENTS,
 };
 
 pub use sysml_resolution::source::RootDigest;
@@ -294,6 +294,22 @@ impl TraceQueries<'_> {
     /// The elements related to `symbol` by a relationship that states no reason.
     pub fn laterals(&self, symbol: SymbolId) -> QueryOutcome<Box<[TraceLateral]>> {
         self.model.trace_laterals(symbol)
+    }
+
+    /// Every element the trace of `symbol` reaches, itself apart. Empty for a statement that only
+    /// relates others.
+    pub fn reach(&self, symbol: SymbolId) -> Box<[TraceReach]> {
+        self.model.trace_reach(symbol)
+    }
+
+    /// Whether a view of the trace of `symbol` would show anything beside it.
+    pub fn has_trace(&self, symbol: SymbolId) -> bool {
+        self.model.has_trace(symbol)
+    }
+
+    /// The trace relationships between the elements of `symbols`, each once.
+    pub fn ties(&self, symbols: &[SymbolId]) -> Box<[TraceTie]> {
+        self.model.trace_ties(symbols)
     }
 
     /// How a trace presents one element.
@@ -837,6 +853,11 @@ impl EditQueries<'_> {
         self.model.view_suggestions(subject)
     }
 
+    /// The name a view of the trace of `subject` takes, or `None` where none can be declared.
+    pub fn trace_view_name(&self, subject: SymbolId) -> Option<String> {
+        self.model.trace_view_name(subject)
+    }
+
     /// Up to `limit` elements to suggest views of in a model without them, each with where its
     /// name is declared.
     pub fn suggested_view_subjects(&self, limit: usize) -> Box<[(SymbolId, SourceLocation)]> {
@@ -1023,6 +1044,12 @@ impl InspectionQueries<'_> {
         candidate: SymbolId,
     ) -> QueryOutcome<ViewSelection> {
         self.model.view_selection(view, candidate)
+    }
+
+    /// How the tree diagram that `view` renders as draws its boxes. `None` for a view with another
+    /// rendering or none.
+    pub fn tree_rendering(&self, view: SymbolId) -> Option<TreeRendering> {
+        self.model.view_tree_rendering(view)
     }
 
     /// The rendering a view selects through a direct or inherited `render` membership.

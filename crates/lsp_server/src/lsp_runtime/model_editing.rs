@@ -49,7 +49,7 @@ pub(super) enum ViewEditTarget {
     DeleteNode { node: String },
     /// Offered on a node that can be one end of a connection; not an edit itself.
     ConnectFrom { node: String },
-    /// Offered on a node whose element standard views fit; not an edit itself: the views are the
+    /// Offered on a node whose element standard views fit, or that has a trace; not an edit itself: the views are the
     /// Create View refactorings at the element's declaration.
     CreateView { node: String },
     /// A `connect` between the features two diagram nodes show, in their shared context.
@@ -394,11 +394,9 @@ impl Backend {
                 .filter(|node| {
                     node.path.last().is_some_and(|element| {
                         *fits.entry(*element).or_insert_with(|| {
-                            !context
-                                .publication
-                                .edits()
-                                .view_suggestions(*element)
-                                .is_empty()
+                            let model = &context.publication;
+                            !model.edits().view_suggestions(*element).is_empty()
+                                || model.trace().has_trace(*element)
                         })
                     })
                 })

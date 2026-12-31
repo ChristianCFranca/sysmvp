@@ -478,6 +478,17 @@ Fixtures: [crossing messages](../tests/snapshots/generation/sequence_crossing_me
 [one between phases](../tests/snapshots/generation/sequence_phases_contradiction.md) and
 [one event](../tests/snapshots/generation/diagram_sequence_complete.md).
 
+### The arrangement of a traceability view
+
+The specification has a tree diagram rendering, `asTreeDiagram`, "a View as a tree diagram"
+(9.2.19.2.4), and does not say how the tree is arranged. For a view that says so with
+`attribute showCompartments` in the rendering, SysMVP reads it from the reasons down: what an element
+comes from is above it, and what realizes or verifies it below. The sides are those of the
+[Traceability Tree](user/TRACEABILITY-TREE.md#which-side-each-relationship-is-on), so the arrow of a
+`satisfy` points up and that of a derivation points down. The arrows are the specification's own. The
+attribute is ours: a rendering can own features, and the language gives none for this choice. Every
+other view with `asTreeDiagram` is drawn as before.
+
 ### A satisfy the model's values contradict
 
 `satisfy R by x` is a kind of assert constraint usage that asserts `R` is satisfied with `x` as its

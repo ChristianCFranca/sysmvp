@@ -8,10 +8,12 @@
 use crate::model::{DeclarationId, DeclarationKind};
 
 mod table_columns;
+mod trace_view;
 mod view_suggestion;
 use crate::{AnnotationForm, NavigationTarget, OccurrenceRole, SourceLocation, SymbolId};
 use source_identity::SourceRole;
 pub use table_columns::{TableColumnDeclaration, TableColumnsPlan, TableRendering};
+pub use trace_view::TraceViewChoice;
 pub use view_suggestion::{SuggestedView, ViewSuggestion};
 
 use crate::model::resolver::SemanticModel;
@@ -59,6 +61,9 @@ pub enum EditTarget {
         subject: SymbolId,
         view: SuggestedView,
     },
+    /// A General View of the trace of an element, named by the value or else after the element,
+    /// declared where [`Self::AddView`] would declare one.
+    AddTraceView(TraceViewChoice),
 }
 
 /// Why an edit cannot be written. Each refusal is final for the publication it was made against.
@@ -146,6 +151,9 @@ impl EditRefusal {
                 "More than one declaration could carry this change. Edit it in the source."
             }
             (Self::InvalidName, _) => "The new name is not a valid SysML name.",
+            (Self::Collision(_), EditTarget::AddTraceView(_)) => {
+                "That name already means another element here. Choose another one."
+            }
             (Self::Collision(_), _) => "Another member of the same namespace already has that name.",
             (Self::Absent, EditTarget::Documentation(_)) => {
                 "The element has no documentation block to edit."
@@ -196,8 +204,11 @@ impl EditRefusal {
             (Self::WrongEnd, _) => {
                 "A satisfy relationship relates a requirement to a feature that satisfies it."
             }
-            (Self::Absent, EditTarget::AddView { .. }) => {
+            (Self::Absent, EditTarget::AddView { .. } | EditTarget::AddTraceView(_)) => {
                 "The element has no declaration to place a view by."
+            }
+            (Self::NotSuggested, EditTarget::AddTraceView(_)) => {
+                "Nothing in the model traces to this element on the chosen sides."
             }
             (Self::NotSuggested, _) => "That view does not show this element.",
             (Self::ViewExists, _) => "A view already shows this element that way. Open it instead."
@@ -506,9 +517,13 @@ pub enum NewMember {
     /// declared.
     View {
         name: Box<str>,
+        /// The text of its `doc`.
+        documentation: Option<Box<str>>,
         definition: Box<str>,
         exposes: Box<[Box<str>]>,
         rendering: Option<Box<str>>,
+        /// The [`crate::SHOW_COMPARTMENTS`] that the `render` declares, if it does.
+        compartments: Option<bool>,
     },
 }
 
@@ -861,6 +876,7 @@ impl<D> SemanticModel<D> {
             EditTarget::AddView { subject, view } => {
                 self.plan_add_view(subject, view, value, trace)
             }
+            EditTarget::AddTraceView(choice) => self.plan_trace_view(choice, value, trace()),
             EditTarget::FeatureValue { owner, feature } => {
                 let owner = self.editable_declaration(owner)?;
                 let declaration = self.editable_declaration(feature)?;
@@ -999,7 +1015,8 @@ impl<D> SemanticModel<D> {
     /// How a reference written in the body of `at` spells `end`: its qualified name relative to
     /// the innermost namespace enclosing `at` that also owns `end`, provided name resolution from
     /// `at` (owned, inherited and imported names alike) finds `end` and nothing else by it; else
-    /// its full qualified name.
+    /// its full qualified name, from the root namespace on (`$::`, KerML 8.2.3.5) where another
+    /// element hides its first segment.
     pub(crate) fn reference_spelling(
         &self,
         at: DeclarationId,
@@ -1007,24 +1024,38 @@ impl<D> SemanticModel<D> {
     ) -> Option<Box<str>> {
         let owner_of = |id: DeclarationId| self.storage.declaration(id).and_then(|d| d.owner);
         let qualified = self.normative_qualified_name(end, 0)?;
-        let ancestors =
-            std::iter::successors(owner_of(end), |id| owner_of(*id)).collect::<Vec<_>>();
+        let chain = std::iter::successors(Some(end), |id| owner_of(*id)).collect::<Vec<_>>();
+        // A qualified name says what its first segment does: the others are owned names, each the
+        // only one of its namespace.
+        let found = |first: DeclarationId| {
+            self.effective_name_id(first)
+                .and_then(|name| self.lexical_candidates(Some(at), name).ok())
+                .unwrap_or_default()
+        };
         for scope in std::iter::successors(Some(at), |scope| owner_of(*scope)) {
-            if !ancestors.contains(&scope) {
+            let Some(member) = chain
+                .iter()
+                .position(|id| *id == scope)
+                .and_then(|place| chain[..place].last())
+            else {
                 continue;
-            }
+            };
             let prefix = self.normative_qualified_name(scope, 0)?;
             let Some(relative) = qualified.strip_prefix(&format!("{prefix}::")) else {
                 continue;
             };
-            if self
-                .resolve_qualifier_scopes(Some(at), relative)
-                .is_ok_and(|found| found == [end])
-            {
+            if found(*member) == [*member] {
                 return Some(relative.into());
             }
         }
-        Some(qualified.into_boxed_str())
+        let hidden = chain
+            .last()
+            .is_some_and(|top| found(*top).iter().any(|other| other != top));
+        Some(if hidden {
+            format!("$::{qualified}").into_boxed_str()
+        } else {
+            qualified.into_boxed_str()
+        })
     }
 
     /// Whether `id` may be called `name`: a valid identifier no other member of its namespace

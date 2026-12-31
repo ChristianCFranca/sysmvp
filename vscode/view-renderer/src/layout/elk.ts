@@ -3,6 +3,7 @@
 // result is returned in absolute coordinates.
 import ELK from "elkjs/lib/elk.bundled.js";
 import type { ElkExtendedEdge, ElkLabel, ElkNode, ElkPort, LayoutOptions } from "elkjs/lib/elk-api.js";
+import { besideExtent, placeBeside, type Beside } from "./beside.ts";
 import { headerCentre, isTabCrossed, widthWithRoom } from "./header.ts";
 import { sideOf, type Box, type PlacedEdge, type PlacedNode, type PlacedPort, type PlacedScene, type Point } from "../geometry.ts";
 import type { MeasureContext, Registry, ShapeMetrics } from "../registry.ts";
@@ -72,7 +73,7 @@ async function placed(graph: ElkNode): Promise<ElkNode> {
   }
 }
 
-function labelSize(line: TextLine, context: MeasureContext, below: readonly TextLine[] = []): { width: number; height: number } {
+export function labelSize(line: TextLine, context: MeasureContext, below: readonly TextLine[] = []): { width: number; height: number } {
   const s = context.tokens.space;
   const lines = [line, ...below];
   return {
@@ -107,6 +108,8 @@ interface Built {
   metrics: Map<string, ShapeMetrics>;
   ports: Map<string, ScenePort>;
   labels: Map<string, SceneEdgeLabel>;
+  /** What is drawn beside a node, by the id of that node. */
+  beside: ReadonlyMap<string, Beside>;
 }
 
 /** The boxes with an end of some edge inside them and its other end outside. */
@@ -119,6 +122,30 @@ function crossedBoxes(scene: Scene): Set<string> {
     for (const box of to) if (!from.includes(box)) crossed.add(box);
   }
   return crossed;
+}
+
+/** The nodes drawn beside another, measured, by the id of that other one. */
+function besideNodes(scene: Scene, registry: Registry, context: MeasureContext): Map<string, Beside> {
+  const hosts = new Map<string, Beside>();
+  for (const node of scene.nodes) {
+    if (!node.beside) continue;
+    const metrics = registry.shape(node.shape).measure(node, context);
+    const beside: Beside = hosts.get(node.beside) ?? { turned: node.turned === true, nodes: [] };
+    beside.nodes.push({
+      node,
+      width: Math.ceil(metrics.width),
+      height: Math.ceil(metrics.height),
+      edges: scene.edges
+        .filter((edge) => edge.source === node.id || edge.target === node.id)
+        .map((edge) => ({
+          edge,
+          label: edge.labels[0],
+          size: edge.labels[0] ? (registry.edgeStyle(edge.style).labelSize?.(edge.labels[0], edge, context) ?? labelSize(edge.labels[0].line, context, edge.labels[0].below)) : { width: 0, height: 0 },
+        })),
+    });
+    hosts.set(node.beside, beside);
+  }
+  return hosts;
 }
 
 /** Where ELK puts a port of `size` whose centre is at `ratio` of a `width` x `height` node: on
@@ -209,6 +236,17 @@ function elkNode(node: SceneNode, registry: Registry, context: MeasureContext, b
       layoutOptions: { "elk.nodeLabels.placement": node.turned ? "OUTSIDE V_BOTTOM H_CENTER" : "OUTSIDE V_CENTER H_RIGHT" },
     }];
   }
+  const beside = built.beside.get(node.id);
+  if (beside) {
+    // ELK keeps the room for what is beside a node as it does for a label there.
+    const extent = besideExtent(beside, context);
+    base.labels = [{
+      id: `${node.id}:beside`,
+      text: " ",
+      ...(node.turned ? { width: extent.along, height: extent.away } : { width: extent.away, height: extent.along }),
+      layoutOptions: { "elk.nodeLabels.placement": node.turned ? "OUTSIDE V_BOTTOM H_CENTER" : "OUTSIDE V_CENTER H_RIGHT" },
+    }];
+  }
   if (leaf && !ratios) {
     // Labels beside ports on the top or bottom run along that side: the node is made wide
     // enough for all of them side by side. In a turned scene ELK puts ports it may place freely
@@ -283,13 +321,16 @@ export async function layoutScene(scene: Scene, registry: Registry, context: Mea
 /** One layout, and what the boxes need whose name found no room between the lines. */
 async function layoutWith(scene: Scene, registry: Registry, context: MeasureContext, room: Room): Promise<{ scene: PlacedScene; needed: Room }> {
   const s = context.tokens.space;
-  const built: Built = { bend: firstBend(scene, registry, context), room, crossed: crossedBoxes(scene), metrics: new Map(), ports: new Map(), labels: new Map() };
+  const built: Built = { bend: firstBend(scene, registry, context), room, crossed: crossedBoxes(scene), metrics: new Map(), ports: new Map(), labels: new Map(), beside: besideNodes(scene, registry, context) };
+  const aside = new Set([...built.beside.values()].flatMap((beside) => beside.nodes.map(({ node }) => node.id)));
+  const asideEdges = new Set([...built.beside.values()].flatMap((beside) => beside.nodes.flatMap(({ edges }) => edges.map(({ edge }) => edge.id))));
+  const laid = { nodes: scene.nodes.filter((node) => !aside.has(node.id)), edges: scene.edges.filter((edge) => !asideEdges.has(edge.id)) };
   const header = frameHeaderHeight(scene, context);
   const inset = s.frameInset + s.framePad;
-  const edges: ElkExtendedEdge[] = scene.edges.map((edge) => ({
+  const edges: ElkExtendedEdge[] = laid.edges.map((edge) => ({
     id: edge.id,
-    sources: [edge.source],
-    targets: [edge.target],
+    sources: [edge.against ? edge.target : edge.source],
+    targets: [edge.against ? edge.source : edge.target],
     labels: edge.labels.map((label, index): ElkLabel => {
       const id = `${edge.id}:label:${index}`;
       built.labels.set(id, label);
@@ -309,7 +350,7 @@ async function layoutWith(scene: Scene, registry: Registry, context: MeasureCont
       ...scene.layoutOptions,
       "elk.padding": `[top=${Math.ceil(s.frameInset + header + s.framePad)},left=${inset},bottom=${inset},right=${inset}]`,
     },
-    children: scene.nodes.map((node) => elkNode(node, registry, context, built)),
+    children: laid.nodes.map((node) => elkNode(node, registry, context, built)),
     edges,
   };
   const result = await placed(graph);
@@ -338,7 +379,7 @@ async function layoutWith(scene: Scene, registry: Registry, context: MeasureCont
     };
   };
   const roots = new Map((result.children ?? []).map((child) => [child.id, child]));
-  const nodes = scene.nodes.map((node) => place(roots.get(node.id)!, node));
+  const nodes = laid.nodes.map((node) => place(roots.get(node.id)!, node));
 
   const byId = new Map(scene.edges.map((edge) => [edge.id, edge]));
   const placedEdges: PlacedEdge[] = (result.edges ?? []).map((elk) => {
@@ -351,12 +392,19 @@ async function layoutWith(scene: Scene, registry: Registry, context: MeasureCont
         if (!last || last.x !== point.x || last.y !== point.y) points.push({ x: point.x, y: point.y });
       }
     }
+    if (edge.against) points.reverse();
     return {
       edge,
       points,
       labels: (elk.labels ?? []).map((label) => ({ label: built.labels.get(label.id!)!, box: boxOf(label) })),
     };
   });
+
+  for (const [host, beside] of built.beside) {
+    const drawn = placeBeside(beside, boxOf(roots.get(host)!), boxOf(roots.get(host)!.labels![0]), context);
+    nodes.push(...drawn.nodes);
+    placedEdges.push(...drawn.edges);
+  }
 
   const needed: Room = { widths: new Map(), indents: new Map() };
   const placeHeaders = (placed: readonly PlacedNode[]) => {

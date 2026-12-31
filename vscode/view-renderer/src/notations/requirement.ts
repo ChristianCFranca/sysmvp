@@ -83,6 +83,7 @@ export function requirementCompartments(draft: SceneNode, node: ProductNode, con
     ...draft.children.map((child) => child.ref?.node).filter((index): index is number => index !== undefined),
     ...draft.ports.map((port) => port.ref?.node).filter((index): index is number => index !== undefined),
     ...edgeElementNodes(context.projection.edges),
+    ...(context.shown ?? []),
   ]);
   const byTitle = new Map<string, TextLine[]>();
   const add = (title: string, ...added: TextLine[]) => {

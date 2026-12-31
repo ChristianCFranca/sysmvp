@@ -29,6 +29,8 @@ const requiredEntries = new Set([
   "extension/media/fork-view/licenses/ibm-plex-sans-LICENSE",
   "extension/media/trace-map/trace-map.js",
   "extension/media/trace-map/trace-map.css",
+  "extension/media/trace-view/trace-view.js",
+  "extension/media/trace-view/trace-view.css",
 ]);
 
 yauzl.open(vsixPath, { lazyEntries: true }, (openError, archive) => {

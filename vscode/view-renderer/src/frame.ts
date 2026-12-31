@@ -136,6 +136,9 @@ function obstacleText(obstacle: ExposureObstacle): string {
   }
 }
 
+/** The most `expose` lines a tree diagram's frame spells out. */
+const MAX_NAMED_EXPOSES = 6;
+
 const INCOMPLETE_TEXT: Record<string, string> = {
   "parse-recovery": "A document the view draws from has syntax errors.",
   "unsupported-syntax": "A document the view draws from uses syntax SysMVP does not support.",
@@ -162,7 +165,13 @@ export function buildFrame(input: ViewInput, notices: readonly string[]): SceneF
   const warnings: TextLine[] = [];
   if (specification) {
     const view = specification.view;
+    // A tree of many elements, each exposed by name, would have a frame as tall as its drawing.
+    const byName = (exposure: ExposureSpec) => !exposure.wildcard && !exposure.recursive && exposure.filters.length === 0 && exposure.target.status === "resolved";
+    const named = specification.tree ? specification.exposures.filter(byName).length : 0;
+    const counted = named > MAX_NAMED_EXPOSES;
+    if (counted) lines.push([run(`${named} elements, each exposed by name`, "frameMuted")]);
     for (const exposure of specification.exposures) {
+      if (counted && byName(exposure)) continue;
       const line: TextLine = [run(exposureText(exposure, view), "frameCode")];
       if (exposure.exposed !== null && (exposure.filters.length > 0 || specification.filters.length > 0)) {
         line.push(run(`  ${exposure.exposed} of ${exposure.candidates}`, "frameMuted"));

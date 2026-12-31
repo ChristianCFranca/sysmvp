@@ -58,6 +58,12 @@ declaration, `F12` opens the definition that types it and `Shift+Enter` traces f
 The cursor on a word such as `satisfy` or `#derivation` traces the relationship itself: **Why** is
 its one end, **How** is the other.
 
+## Drawing the trace
+
+**Create a view of this trace**, in the toolbar of the tree, draws the trace as a
+[General View](DIAGRAM-VIEW.md#a-view-of-an-elements-traceability), for a document or a slide. You
+choose how much of Why, How and Related it shows.
+
 ## Which side each relationship is on
 
 SysML v2 gives each relationship a direction. It does not say "why" or "how". The last column says

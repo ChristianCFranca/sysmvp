@@ -8,6 +8,8 @@
 use serde::{Deserialize, Serialize};
 use ts_rs::TS;
 
+use crate::trace_wire::TraceKindName;
+
 /// What one view usage specifies, as the view renderer draws it in the view's frame.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
@@ -18,6 +20,10 @@ pub struct ViewSpecificationDocument {
     /// The view definitions that directly type the view usage, in declaration order.
     pub definitions: Vec<ElementLabel>,
     pub rendering: RenderingSpec,
+    /// Set for a General View rendered as a tree diagram that says whether to show compartments.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub tree: Option<TreeSpec>,
     /// The view's own `expose` members, in declaration order.
     pub exposures: Vec<ExposureSpec>,
     /// The `filter` conditions of the view and of the views and view definitions it specializes,
@@ -26,6 +32,30 @@ pub struct ViewSpecificationDocument {
     pub selection: SelectionSummary,
     /// Why the exposed set may be partial. Empty when every exposure and condition settled.
     pub obstacles: Vec<ExposureObstacle>,
+}
+
+/// What a tree diagram draws beside what every General View does.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TreeSpec {
+    /// Whether the boxes have compartments beside their text.
+    pub compartments: bool,
+    /// Where each element that an `expose` names by itself is declared. Each is a box of its own,
+    /// also when its owner is one.
+    pub elements: Vec<SourceRef>,
+    /// The trace relationships between `elements`.
+    pub links: Vec<TreeLink>,
+}
+
+/// A trace relationship, with the reason above. The ends of a `dependency` or a `connection` have
+/// no order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TreeLink {
+    /// Its place in the elements of the tree.
+    pub upper: usize,
+    pub lower: usize,
+    pub kind: TraceKindName,
 }
 
 /// An element as a person reads it, with where it is declared.

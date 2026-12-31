@@ -64,6 +64,10 @@ export interface SceneNode {
   /** Lines written beside the shape, outside its box: the label of a shape too small for one. */
   label?: TextLine[];
   ref?: SceneRef;
+  /** The id of the node this one is drawn beside, across the reading direction, with every line of
+   * its own going there: a box that is neither before nor after the other. Both are at the top of
+   * the scene and hold no others. */
+  beside?: string;
   /** Extra ELK options for this node (for example a fixed port order). */
   layoutOptions?: Record<string, string>;
   /** At least this tall or wide, beyond what its shape measures (rows of ports, for instance). */
@@ -92,6 +96,9 @@ export interface SceneEdge {
   style: string;
   labels: SceneEdgeLabel[];
   ref?: SceneRef;
+  /** The target goes before the source in the reading direction. A line otherwise reads from its
+   * source on. */
+  against?: boolean;
   /** The scene is turned to the other reading direction (see orientation.ts). */
   turned?: boolean;
 }

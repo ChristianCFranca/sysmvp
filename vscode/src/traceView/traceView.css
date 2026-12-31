@@ -1,0 +1,50 @@
+/* The window that creates a traceability view. It follows the editor's theme. */
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 20px 24px; font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); line-height: 1.45; color: var(--vscode-foreground); background: var(--vscode-editor-background); }
+form, #tv-reading { max-width: 540px; margin: 0 auto; }
+h1 { margin: 0 0 6px; font-size: 1.35em; font-weight: 600; }
+p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled, [aria-disabled="true"] { cursor: default; opacity: 0.45; }
+:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 1px; }
+label { display: inline-flex; align-items: center; gap: 7px; min-height: 26px; }
+input[type="checkbox"], input[type="radio"] { flex: none; width: 15px; height: 15px; margin: 0; accent-color: var(--vscode-button-background); }
+/* These themes paint buttons as the background, which would hide what is ticked. */
+.vscode-high-contrast input { accent-color: var(--vscode-focusBorder); }
+
+.tv-subject { overflow-wrap: anywhere; }
+#tv-keyword { color: var(--vscode-descriptionForeground); }
+#tv-element { font-weight: 600; }
+.tv-doc { margin-top: 2px; color: var(--vscode-descriptionForeground); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.tv-label { margin-top: 14px; }
+#tv-name { display: block; width: 100%; padding: 4px 7px; font-family: var(--vscode-editor-font-family); border-radius: 2px; color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, var(--vscode-widget-border, transparent)); }
+
+fieldset { min-width: 0; margin: 14px 0 0; padding: 10px 0 0; border: 0; border-top: 1px solid var(--vscode-widget-border, var(--vscode-panel-border)); }
+legend { float: left; display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; width: 100%; padding: 0; }
+.tv-hint { color: var(--vscode-descriptionForeground); }
+.tv-under { padding-left: 22px; }
+.tv-count { margin-left: auto; white-space: nowrap; }
+.tv-off .tv-count { color: var(--vscode-descriptionForeground); }
+.tv-options { clear: both; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 22px; padding-left: 22px; }
+.tv-off .tv-options { opacity: 0.5; }
+.tv-exact { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.tv-step { display: inline-flex; border: 1px solid var(--vscode-input-border, var(--vscode-widget-border, var(--vscode-descriptionForeground))); border-radius: 3px; }
+.tv-step button { width: 26px; height: 24px; padding: 0; border: 0; color: var(--vscode-input-foreground); background: var(--vscode-input-background); }
+.tv-step button:hover:not([aria-disabled="true"]) { background: var(--vscode-toolbar-hoverBackground); }
+.tv-step input { width: 34px; padding: 0; text-align: center; border: 0; color: var(--vscode-input-foreground); background: var(--vscode-input-background); }
+
+footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--vscode-widget-border, var(--vscode-panel-border)); }
+.tv-size { min-height: 4.4em; }
+#tv-total { font-size: 1.15em; }
+#tv-fit { margin-left: 6px; color: var(--vscode-descriptionForeground); }
+#tv-fit.tv-large { font-weight: 600; color: var(--vscode-foreground); }
+.tv-link { padding: 2px 0; border: 0; background: none; text-align: left; color: var(--vscode-textLink-foreground); }
+.tv-link:hover { text-decoration: underline; }
+#tv-error { margin: 0 0 10px; padding: 6px 9px; overflow-wrap: anywhere; color: var(--vscode-inputValidation-errorForeground, var(--vscode-foreground)); background: var(--vscode-inputValidation-errorBackground); border: 1px solid var(--vscode-inputValidation-errorBorder); }
+.tv-buttons { display: flex; gap: 8px; }
+.tv-buttons button { padding: 5px 14px; border-radius: 2px; border: 1px solid var(--vscode-contrastBorder, transparent); color: var(--vscode-button-secondaryForeground); background: var(--vscode-button-secondaryBackground); }
+.tv-buttons button:hover:not([aria-disabled="true"]) { background: var(--vscode-button-secondaryHoverBackground); }
+.tv-buttons .tv-primary { color: var(--vscode-button-foreground); background: var(--vscode-button-background); }
+.tv-buttons .tv-primary:hover:not([aria-disabled="true"]) { background: var(--vscode-button-hoverBackground); }

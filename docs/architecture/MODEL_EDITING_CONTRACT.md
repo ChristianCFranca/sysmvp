@@ -43,6 +43,7 @@ range, display text or a row index.
 | `AddSatisfy { requirement, by }` | `InsertMember { owner, member: Satisfy }` | `satisfy R by X;`, last in the nearest namespace that owns both ends, each spelled by its qualified name relative to that namespace; refused (`wrong-end`) unless `R` is a requirement and `X` a feature |
 | `FeatureValue { owner, feature }` | `Expression { expression }` | a value written on `owner` itself; an inherited value is refused |
 | `AddView { subject, view }` | `InsertAfter { sibling, member: View }` | a `view` of one `SuggestedView` right after the subject, in its namespace, named by the value or `<subject><Suffix>` (numbered when taken); refused as `not-suggested` when the view does not fit the subject's kind or has nothing to show, and `view-exists` when an equivalent view exists |
+| `AddTraceView { subject, why, how, related, compartments }` | `InsertAfter { sibling, member: View }` | a General View of the subject's trace, one `expose` for each named element the choice takes in; refused when nothing but the subject is left, and as a collision when the name already means an element where the view is declared |
 
 Further relationship edits (`verify`, `connect`, specialization) are added as further targets and
 plans, in the same layers.
@@ -55,7 +56,8 @@ also checks the value where the model owns the rule, such as a new name.
 A plan that writes a reference (a type, a `satisfy` end, an exposed element) spells it the way a
 reference written in the insertion owner's body resolves to it: relative to the innermost namespace
 enclosing the owner that also owns the target, unless a member of a namespace in between has the
-same first name and would capture the reference, else in full. The model owns this, since it is
+same first name and would capture the reference, else in full. Where something also hides the first
+name of the full one, it starts at the root namespace, `$::P::x` (KerML 8.2.3.5). The model owns this, since it is
 name resolution.
 
 `UsageKind::typed_by` is the one rule for which definitions type a usage of a kind; the candidate
@@ -137,6 +139,14 @@ equivalent whatever its view definition, because the rendering makes it a table.
 standard SysML is written; a definition or rendering the libraries do not declare is not suggested. A view of a
 package goes beside the package, not into it: inside, `expose P::*` would make the view one of the
 members it shows.
+
+A view of an element's traceability is a target of its own, `AddTraceView`, because the reader chooses
+its content first. The code action, and the button of the Traceability Tree, run
+`spec42.traceability.createView`, which opens the window. `spec42/traceScope` answers what the trace
+holds, as the levels of each element on each side and nothing else about it, so the window counts
+without asking again. `spec42/traceView` applies the edit for one `modelDigest`; a stale one is refused
+and the window reads the model again. The trace is the one the Traceability Tree follows
+(`trace_reach`, `crates/sysml_resolution/src/model/query/trace/scope.rs`).
 
 The editor offers each view as a `refactor.spec42.createView` code action on the subject's
 declared name: **Create View** applies the `AddView` edit, then runs `spec42.diagram.showView` with

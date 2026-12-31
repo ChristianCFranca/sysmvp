@@ -261,27 +261,7 @@ impl<D> SemanticModel<D> {
         if self.existing_view(declaration, view).is_some() {
             return Err(EditRefusal::ViewExists);
         }
-        // Declared beside its subject, never inside it: a view inside a package it exposes the
-        // members of would show itself. A view is a package member: one declared in a definition
-        // or usage would be a feature of every occurrence of it, so the view of a nested element
-        // goes after the outermost element holding it, in their package.
-        let mut sibling = declaration;
-        let mut owner = self.storage.declaration(declaration).and_then(|d| d.owner);
-        while let Some(current) = owner {
-            let Some(held_by) = self.storage.declaration(current) else {
-                break;
-            };
-            if matches!(
-                held_by.kind,
-                crate::model::DeclarationKind::Namespace
-                    | crate::model::DeclarationKind::Package
-                    | crate::model::DeclarationKind::LibraryPackage
-            ) {
-                break;
-            }
-            sibling = current;
-            owner = held_by.owner;
-        }
+        let (sibling, owner) = self.view_place(declaration);
         let name = match value.filter(|name| !name.is_empty()) {
             Some(name) => {
                 self.check_name_in(owner, name, None)?;
@@ -289,13 +269,7 @@ impl<D> SemanticModel<D> {
             }
             None => self.unused_view_name(owner, declaration, view)?,
         };
-        let spell = |target: DeclarationId| -> Result<Box<str>, EditRefusal> {
-            match owner {
-                Some(owner) => self.reference_spelling(owner, target),
-                None => self.normative_qualified_name(target, 0).map(Into::into),
-            }
-            .ok_or(EditRefusal::Ambiguous)
-        };
+        let spell = |target| self.spelled_at(owner, target);
         let definition = self
             .library_element(view.definition())
             .ok_or(EditRefusal::Unresolved)?;
@@ -337,9 +311,11 @@ impl<D> SemanticModel<D> {
         };
         let member = NewMember::View {
             name: name.clone().into_boxed_str(),
+            documentation: None,
             definition: spell(definition)?,
             exposes,
             rendering,
+            compartments: None,
         };
         let created = match owner {
             Some(owner) => self.created_name(owner, Some(&name)),
@@ -352,6 +328,49 @@ impl<D> SemanticModel<D> {
             member,
             created,
         })
+    }
+
+    /// The declaration a view of `subject` goes after, and the namespace it is declared in.
+    ///
+    /// Declared beside its subject, never inside it: a view inside a package it exposes the
+    /// members of would show itself. A view is a package member: one declared in a definition or
+    /// usage would be a feature of every occurrence of it, so the view of a nested element goes
+    /// after the outermost element holding it, in their package.
+    pub(super) fn view_place(
+        &self,
+        subject: DeclarationId,
+    ) -> (DeclarationId, Option<DeclarationId>) {
+        let mut sibling = subject;
+        let mut owner = self.storage.declaration(subject).and_then(|d| d.owner);
+        while let Some(current) = owner {
+            let Some(held_by) = self.storage.declaration(current) else {
+                break;
+            };
+            if matches!(
+                held_by.kind,
+                DeclarationKind::Namespace
+                    | DeclarationKind::Package
+                    | DeclarationKind::LibraryPackage
+            ) {
+                break;
+            }
+            sibling = current;
+            owner = held_by.owner;
+        }
+        (sibling, owner)
+    }
+
+    /// The name of `target` in the text of a member of `owner`, or of the root namespace.
+    pub(super) fn spelled_at(
+        &self,
+        owner: Option<DeclarationId>,
+        target: DeclarationId,
+    ) -> Result<Box<str>, EditRefusal> {
+        match owner {
+            Some(owner) => self.reference_spelling(owner, target),
+            None => self.normative_qualified_name(target, 0).map(Into::into),
+        }
+        .ok_or(EditRefusal::Ambiguous)
     }
 
     /// Elements of a model without authored views to suggest views of: the top-level elements
@@ -645,11 +664,7 @@ impl<D> SemanticModel<D> {
         subject: DeclarationId,
         view: SuggestedView,
     ) -> Result<String, EditRefusal> {
-        let subject_name = self
-            .effective_name(subject)
-            .filter(|name| crate::diagnose::valid_identifier(name))
-            .unwrap_or("element");
-        let mut base = lower_camel_case(subject_name);
+        let mut base = self.view_name_base(subject);
         if let SuggestedView::TraceabilityMatrix { with } = view {
             // A package may trace to several others: `needsToConcernsTrace`.
             let other = self
@@ -663,9 +678,27 @@ impl<D> SemanticModel<D> {
             }
         }
         base.push_str(view.suffix());
+        self.unused_name(owner, &base)
+    }
+
+    /// The name of `subject` as a view's name starts.
+    pub(super) fn view_name_base(&self, subject: DeclarationId) -> String {
+        lower_camel_case(
+            self.effective_name(subject)
+                .filter(|name| crate::diagnose::valid_identifier(name))
+                .unwrap_or("element"),
+        )
+    }
+
+    /// `base`, with a number added when another member of `owner` has that name.
+    pub(super) fn unused_name(
+        &self,
+        owner: Option<DeclarationId>,
+        base: &str,
+    ) -> Result<String, EditRefusal> {
         (1..)
             .map(|ordinal| match ordinal {
-                1 => base.clone(),
+                1 => base.to_owned(),
                 ordinal => format!("{base}{ordinal}"),
             })
             .take(100)

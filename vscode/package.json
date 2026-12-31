@@ -911,7 +911,7 @@
     "build:trace-map-webview": "node scripts/build-trace-map-webview.js",
     "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:fork-view-webview && npm run build:trace-map-webview",
     "test:lm-cli-unit": "tsc -p ./ && node --test out/test/suite/spec42Cli.test.js",
-    "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/forkViewPicker.test.js out/test/suite/columnsModel.test.js out/test/suite/traceTree.test.js",
+    "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/forkViewPicker.test.js out/test/suite/columnsModel.test.js out/test/suite/traceTree.test.js out/test/suite/traceViewChoice.test.js",
     "typecheck": "tsc -p ./ --noEmit",
     "watch": "tsc -watch -p ./",
     "test": "vscode-test",

@@ -31,6 +31,8 @@ use crate::{
     SymbolId, TextPosition,
 };
 
+mod scope;
+
 /// Which end of a statement declares it. A specialization inherits what its general declares, and
 /// replaces what it redefines; a statement written apart from its ends is nobody's member.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
