@@ -561,62 +561,62 @@ package Kiosks {
   ],
   "references": [
     {
-      "kind": "qualified-name",
       "document": 0,
+      "kind": "qualified-name",
       "qualifiedName": "Kiosks::BuyAtNight"
     },
     {
-      "kind": "qualified-name",
       "document": 0,
+      "kind": "qualified-name",
       "qualifiedName": "Kiosks::BuyTicket"
     },
     {
-      "kind": "qualified-name",
       "document": 0,
+      "kind": "qualified-name",
       "qualifiedName": "Kiosks::Refund"
     },
     {
-      "kind": "qualified-name",
       "document": 0,
+      "kind": "qualified-name",
       "qualifiedName": "Kiosks::buyTicket"
     },
     {
-      "kind": "qualified-name",
       "document": 0,
+      "kind": "qualified-name",
       "qualifiedName": "Kiosks::refund"
     },
     {
-      "kind": "qualified-name",
       "document": 0,
+      "kind": "qualified-name",
       "qualifiedName": "Kiosks::renewPass"
     },
     {
-      "kind": "qualified-name",
       "document": 0,
+      "kind": "qualified-name",
       "qualifiedName": "Kiosks::restart"
     },
     {
-      "kind": "qualified-name",
       "document": 0,
+      "kind": "qualified-name",
       "qualifiedName": "Kiosks::useCases"
     },
     {
       "kind": "relationship",
-      "source": 3,
+      "ordinal": 3,
       "relationshipKind": "typing",
-      "ordinal": 3
+      "source": 3
     },
     {
       "kind": "relationship",
-      "source": 4,
+      "ordinal": 0,
       "relationshipKind": "typing",
-      "ordinal": 0
+      "source": 4
     },
     {
       "kind": "relationship",
-      "source": 5,
+      "ordinal": 5,
       "relationshipKind": "typing",
-      "ordinal": 5
+      "source": 5
     }
   ],
   "selectedView": {
@@ -630,151 +630,14 @@ package Kiosks {
     "reasons": []
   },
   "projection": {
-    "kind": "general-view",
+    "edges": [],
     "exposedRoots": [
       0,
       1,
       2,
       3
     ],
-    "nodes": [
-      {
-        "reference": 4,
-        "presentationKey": "p:77fbd7b258aa01829d4d288c6b99ee3ea42b40d76f8ee21dc7fa8a05694275ab",
-        "metaclass": "UseCaseUsage",
-        "notationRole": "usage",
-        "name": "refund",
-        "typing": {
-          "status": "resolved",
-          "types": [
-            {
-              "reference": 2,
-              "label": "Refund"
-            }
-          ]
-        },
-        "owner": null,
-        "source": 4,
-        "compartments": [],
-        "multiplicity": null,
-        "direction": null,
-        "conjugated": false,
-        "stateSubaction": null,
-        "successionGuard": null,
-        "featureDirection": null,
-        "objective": "objective",
-        "objectiveIsName": true,
-        "objectiveIsInherited": true
-      },
-      {
-        "reference": 6,
-        "presentationKey": "p:661f9986127d09a696fadfa24636e2a17bd8714de75b2e15b036b4a3ddbb9892",
-        "metaclass": "UseCaseUsage",
-        "notationRole": "usage",
-        "name": "restart",
-        "typing": {
-          "status": "absent"
-        },
-        "owner": null,
-        "source": 6,
-        "compartments": [],
-        "multiplicity": null,
-        "direction": null,
-        "conjugated": false,
-        "stateSubaction": null,
-        "successionGuard": null,
-        "featureDirection": null
-      },
-      {
-        "reference": 3,
-        "presentationKey": "p:e93a19aac70556b7f4bea559a38c7c45b36149a49714d0fd24c9c78720af11c1",
-        "metaclass": "UseCaseUsage",
-        "notationRole": "usage",
-        "name": "buyTicket",
-        "typing": {
-          "status": "resolved",
-          "types": [
-            {
-              "reference": 0,
-              "label": "BuyAtNight"
-            }
-          ]
-        },
-        "owner": null,
-        "source": 0,
-        "compartments": [],
-        "multiplicity": null,
-        "direction": null,
-        "conjugated": false,
-        "stateSubaction": null,
-        "successionGuard": null,
-        "featureDirection": null,
-        "objective": "The buyer holds a valid ticket.",
-        "objectiveIsInherited": true
-      },
-      {
-        "reference": 5,
-        "presentationKey": "p:cc3e1791555cac4ee4f5e4aaee1ecafbb5e3bbd764d3d3a44665f919e3274e03",
-        "metaclass": "UseCaseUsage",
-        "notationRole": "usage",
-        "name": "renewPass",
-        "typing": {
-          "status": "resolved",
-          "types": [
-            {
-              "reference": 1,
-              "label": "BuyTicket"
-            }
-          ]
-        },
-        "owner": null,
-        "source": 2,
-        "compartments": [],
-        "multiplicity": null,
-        "direction": null,
-        "conjugated": false,
-        "stateSubaction": null,
-        "successionGuard": null,
-        "featureDirection": null,
-        "objective": "The buyer holds a renewed pass."
-      }
-    ],
-    "relationships": [
-      {
-        "reference": 9,
-        "source": 0,
-        "kind": "typing",
-        "target": {
-          "status": "resolved",
-          "reference": 2
-        },
-        "provenance": "authored",
-        "navigation": 5
-      },
-      {
-        "reference": 8,
-        "source": 2,
-        "kind": "typing",
-        "target": {
-          "status": "resolved",
-          "reference": 0
-        },
-        "provenance": "authored",
-        "navigation": 1
-      },
-      {
-        "reference": 10,
-        "source": 3,
-        "kind": "typing",
-        "target": {
-          "status": "resolved",
-          "reference": 1
-        },
-        "provenance": "authored",
-        "navigation": 3
-      }
-    ],
-    "edges": [],
+    "kind": "general-view",
     "metadata": {
       "roots": [
         0,
@@ -783,6 +646,143 @@ package Kiosks {
         3
       ]
     },
+    "nodes": [
+      {
+        "compartments": [],
+        "conjugated": false,
+        "direction": null,
+        "featureDirection": null,
+        "metaclass": "UseCaseUsage",
+        "multiplicity": null,
+        "name": "refund",
+        "notationRole": "usage",
+        "objective": "objective",
+        "objectiveIsInherited": true,
+        "objectiveIsName": true,
+        "owner": null,
+        "presentationKey": "p:77fbd7b258aa01829d4d288c6b99ee3ea42b40d76f8ee21dc7fa8a05694275ab",
+        "reference": 4,
+        "source": 4,
+        "stateSubaction": null,
+        "successionGuard": null,
+        "typing": {
+          "status": "resolved",
+          "types": [
+            {
+              "label": "Refund",
+              "reference": 2
+            }
+          ]
+        }
+      },
+      {
+        "compartments": [],
+        "conjugated": false,
+        "direction": null,
+        "featureDirection": null,
+        "metaclass": "UseCaseUsage",
+        "multiplicity": null,
+        "name": "restart",
+        "notationRole": "usage",
+        "owner": null,
+        "presentationKey": "p:661f9986127d09a696fadfa24636e2a17bd8714de75b2e15b036b4a3ddbb9892",
+        "reference": 6,
+        "source": 6,
+        "stateSubaction": null,
+        "successionGuard": null,
+        "typing": {
+          "status": "absent"
+        }
+      },
+      {
+        "compartments": [],
+        "conjugated": false,
+        "direction": null,
+        "featureDirection": null,
+        "metaclass": "UseCaseUsage",
+        "multiplicity": null,
+        "name": "buyTicket",
+        "notationRole": "usage",
+        "objective": "The buyer holds a valid ticket.",
+        "objectiveIsInherited": true,
+        "owner": null,
+        "presentationKey": "p:e93a19aac70556b7f4bea559a38c7c45b36149a49714d0fd24c9c78720af11c1",
+        "reference": 3,
+        "source": 0,
+        "stateSubaction": null,
+        "successionGuard": null,
+        "typing": {
+          "status": "resolved",
+          "types": [
+            {
+              "label": "BuyAtNight",
+              "reference": 0
+            }
+          ]
+        }
+      },
+      {
+        "compartments": [],
+        "conjugated": false,
+        "direction": null,
+        "featureDirection": null,
+        "metaclass": "UseCaseUsage",
+        "multiplicity": null,
+        "name": "renewPass",
+        "notationRole": "usage",
+        "objective": "The buyer holds a renewed pass.",
+        "owner": null,
+        "presentationKey": "p:cc3e1791555cac4ee4f5e4aaee1ecafbb5e3bbd764d3d3a44665f919e3274e03",
+        "reference": 5,
+        "source": 2,
+        "stateSubaction": null,
+        "successionGuard": null,
+        "typing": {
+          "status": "resolved",
+          "types": [
+            {
+              "label": "BuyTicket",
+              "reference": 1
+            }
+          ]
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "kind": "typing",
+        "navigation": 5,
+        "provenance": "authored",
+        "reference": 9,
+        "source": 0,
+        "target": {
+          "reference": 2,
+          "status": "resolved"
+        }
+      },
+      {
+        "kind": "typing",
+        "navigation": 1,
+        "provenance": "authored",
+        "reference": 8,
+        "source": 2,
+        "target": {
+          "reference": 0,
+          "status": "resolved"
+        }
+      },
+      {
+        "kind": "typing",
+        "navigation": 3,
+        "provenance": "authored",
+        "reference": 10,
+        "source": 3,
+        "target": {
+          "reference": 1,
+          "status": "resolved"
+        }
+      }
+    ],
     "scene": {
       "kind": "general"
     }
