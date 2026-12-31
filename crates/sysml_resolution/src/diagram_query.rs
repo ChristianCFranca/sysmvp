@@ -131,6 +131,18 @@ pub struct DiagramSatisfaction {
     pub reasons: Box<[String]>,
 }
 
+/// What the `objective` compartment of a use case says.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DiagramObjective {
+    pub identity: SymbolId,
+    /// The texts of its own `doc` comments that say something, in authored order. Without one, the
+    /// compartment shows its name.
+    pub documentation: Box<[crate::TextId]>,
+    /// Whether the use case declares no objective and this is the one of an element it
+    /// specializes, such as its definition.
+    pub is_inherited: bool,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DiagramElement {
     /// Identity of this element occurrence in the projected containment context.
@@ -152,8 +164,8 @@ pub struct DiagramElement {
     /// The authored result expression of an anonymous required constraint in a General View.
     pub required_constraint_text: Option<Box<str>>,
     /// A use case's objective, as its `objective` compartment shows it in a General View
-    /// (SysML Table 23): the objective's documentation, else its name.
-    pub objective_text: Option<Box<str>>,
+    /// (SysML Table 23).
+    pub objective: Option<DiagramObjective>,
     /// The effective short name (`<'SYS-01'>`), drawn before the name in a name compartment
     /// (`definition-name-with-alias`, `usage-name-with-alias`). A requirement's ID (SysML 7.21.2).
     pub short_name: Option<Box<str>>,
@@ -1864,10 +1876,10 @@ impl PublishedResolution {
                         && identification.as_ref().is_some_and(|identification| {
                             matches!(identification.name, crate::EffectiveName::Resolved(_))
                         }),
-                    objective_text: if view_entry.kind() == DiagramViewKind::General
+                    objective: if view_entry.kind() == DiagramViewKind::General
                         && is_use_case(entry.kind)
                     {
-                        self.use_case_objective_text(entry.identity)
+                        self.use_case_objective(entry.identity)
                     } else {
                         None
                     },
@@ -4290,31 +4302,37 @@ impl PublishedResolution {
             })
     }
 
-    /// The documentation of `case`'s objective, else the objective's name.
-    fn use_case_objective_text(&self, case: SymbolId) -> Option<Box<str>> {
+    /// The objective `case` declares, else the one it inherits from the model: every case also has
+    /// one from the library, which says nothing about it.
+    fn use_case_objective(&self, case: SymbolId) -> Option<DiagramObjective> {
         let declaration = self.model.declaration_of(case)?;
-        let objective = self
+        let own = self
             .model
             .child_declarations(declaration)
             .iter()
             .filter_map(|child| self.model.symbol_id(*child))
-            .find(|child| self.is_objective(*child))?;
+            .find(|child| self.is_objective(*child));
+        let objective = own.or_else(|| {
+            resolved_values(self.effective_features(case))
+                .iter()
+                .map(|feature| feature.identity)
+                .find(|feature| self.is_objective(*feature) && !self.is_library_element(*feature))
+        })?;
         let QueryAnswer::Resolved(inspection) = self.inspect(objective).answer else {
             return None;
         };
-        let text = inspection
+        let documentation = inspection
             .documentation
             .iter()
             .filter(|doc| doc.form == crate::AnnotationForm::Documentation)
-            .filter_map(|doc| self.text(doc.text))
-            .map(str::trim)
-            .collect::<Vec<_>>()
-            .join("\n");
-        if text.is_empty() {
-            inspection.name.or_else(|| Some("objective".into()))
-        } else {
-            Some(text.into_boxed_str())
-        }
+            .map(|doc| doc.text)
+            .filter(|text| self.text(*text).is_some_and(|text| !text.trim().is_empty()))
+            .collect();
+        Some(DiagramObjective {
+            identity: objective,
+            documentation,
+            is_inherited: own.is_none(),
+        })
     }
 
     fn parameter_compartment(&self, symbol: SymbolId) -> Option<DiagramCompartmentKind> {

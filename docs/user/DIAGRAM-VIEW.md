@@ -80,7 +80,7 @@ one drawing. The tree has a button for the same. A window asks what the view sho
 | **Why** | Where the element comes from, above it | Everything |
 | **How** | What realizes and verifies it, below it | Exactly 2 levels |
 | **Related** | Its other direct links, such as a `dependency`, beside it. Not the Why or How of those elements | Off, unless it is all there is |
-| **Only names and requirement texts** | Leaves out attributes, ports, parts and the other compartments | On |
+| **Only names and requirement texts** | Leaves out attributes, ports, parts and the other compartments. The objective of a use case is a requirement, so its text stays | On |
 
 **Everything** takes a side to its end, and **Exactly** takes the number of levels you give. The window
 counts the elements as you choose. It also estimates, from the shape of the trace, whether names are
@@ -259,7 +259,7 @@ lifelines at the start of each open phase, since a page has no boxes that follow
 
 ### Use cases in a General View
 
-SysMVP uses the shorthand notation in SysML v2 Table 23 and §8.2.3.25. Definitions use square-cornered boxes and usages use rounded boxes. An actor appears as a stick figure and a subject appears in a separate box labelled `subject`. Plain lines join the parameters to the case. A solid line with an open arrowhead labelled `«include»` points from the including case to the included case. A case can appear on its own when the view shows neither a subject nor actors.
+SysMVP uses the shorthand notation in SysML v2 Table 23 and §8.2.3.25. Definitions use square-cornered boxes and usages use rounded boxes. An actor appears as a stick figure and a subject appears in a separate box labelled `subject`. Plain lines join the parameters to the case. A solid line with an open arrowhead labelled `«include»` points from the including case to the included case. A case can appear on its own when the view shows neither a subject nor actors. A case shows the text of its objective. One that it takes from its definition starts with `^`, and is left to the definition when the view shows that too.
 
 The view's exposes and filters determine which nodes appear. A parameter line or include arrow appears only when the view shows both ends. The [ticket-machine model](https://github.com/elan8/spec42/blob/main/tests/fixtures/use_case_general_view.sysml) contains two General Views you can compare. [OMG SysML v2, Part 1](https://www.omg.org/spec/SysML/2.0/Language/PDF)
 

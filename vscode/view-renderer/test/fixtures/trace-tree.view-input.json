@@ -2052,57 +2052,156 @@
     {
      "upper": 2,
      "lower": 1,
-     "kind": "frame"
+     "kind": "frame",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       6,
+       22,
+       6,
+       28
+      ]
+     }
     },
     {
      "upper": 9,
      "lower": 0,
-     "kind": "connection"
+     "kind": "connection",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       29,
+       4,
+       29,
+       50
+      ]
+     }
     },
     {
      "upper": 1,
      "lower": 0,
-     "kind": "derivation"
+     "kind": "derivation",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       12,
+       4,
+       15,
+       5
+      ]
+     }
     },
     {
      "upper": 0,
      "lower": 3,
-     "kind": "subrequirement"
+     "kind": "subrequirement",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       10,
+       30,
+       10,
+       36
+      ]
+     }
     },
     {
      "upper": 0,
      "lower": 10,
-     "kind": "dependency"
+     "kind": "dependency",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       28,
+       4,
+       28,
+       37
+      ]
+     }
     },
     {
      "upper": 9,
      "lower": 5,
-     "kind": "satisfy"
+     "kind": "satisfy",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       26,
+       4,
+       26,
+       33
+      ]
+     }
     },
     {
      "upper": 4,
      "lower": 5,
-     "kind": "perform"
+     "kind": "perform",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       21,
+       20,
+       21,
+       33
+      ]
+     }
     },
     {
      "upper": 5,
      "lower": 8,
-     "kind": "allocation"
+     "kind": "allocation",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       27,
+       4,
+       27,
+       42
+      ]
+     }
     },
     {
      "upper": 0,
      "lower": 4,
-     "kind": "satisfy"
+     "kind": "satisfy",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       25,
+       4,
+       25,
+       28
+      ]
+     }
     },
     {
      "upper": 4,
      "lower": 6,
-     "kind": "step"
+     "kind": "step",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       18,
+       25,
+       18,
+       29
+      ]
+     }
     },
     {
      "upper": 4,
      "lower": 7,
-     "kind": "step"
+     "kind": "step",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       18,
+       38,
+       18,
+       42
+      ]
+     }
     }
    ]
   },

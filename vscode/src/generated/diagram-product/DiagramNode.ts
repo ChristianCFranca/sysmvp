@@ -26,6 +26,15 @@ requiredConstraintText?: string,
  */
 objective?: string,
 /**
+ * `true` when the objective has no documentation and `objective` is its name.
+ */
+objectiveIsName?: boolean,
+/**
+ * `true` when the use case takes its objective from an element it specializes, such as its
+ * definition.
+ */
+objectiveIsInherited?: boolean,
+/**
  * The short name (`<'SYS-01'>`) drawn before the name; a requirement's ID (SysML 7.21.2).
  */
 shortName?: string,

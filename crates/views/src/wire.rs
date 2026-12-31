@@ -49,13 +49,16 @@ pub struct TreeSpec {
 
 /// A trace relationship, with the reason above. The ends of a `dependency` or a `connection` have
 /// no order.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct TreeLink {
     /// Its place in the elements of the tree.
     pub upper: usize,
     pub lower: usize,
     pub kind: TraceKindName,
+    /// The declaration that states it, which may be inside a member of an end, as `frame c;` is in
+    /// the objective of a use case.
+    pub source: SourceRef,
 }
 
 /// An element as a person reads it, with where it is declared.

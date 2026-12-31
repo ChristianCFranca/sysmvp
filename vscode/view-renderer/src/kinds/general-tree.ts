@@ -21,7 +21,8 @@ import { run, type SceneEdge, type SceneNode } from "../scene.ts";
 export interface Tree {
   /** The product nodes the view exposes by name, in the order of the exposes. */
   apart: number[];
-  links: { upper: number; lower: number; kind: TraceKindName }[];
+  /** `link` is the place in the links of the specification. */
+  links: { upper: number; lower: number; kind: TraceKindName; link: number }[];
   /** The one of `apart` that a product node is an occurrence of: `sensor` for the end of
    * `satisfy accuracy by station.sensor`. */
   boxOf(index: number): number | undefined;
@@ -46,9 +47,9 @@ export function treeOf(context: BuildContext): Tree | undefined {
   const at = spec.elements.map((element) => places.get(key(element)));
   return {
     apart: [...new Set(at.filter((index) => index !== undefined))],
-    links: spec.links.flatMap(({ upper, lower, kind }) => {
+    links: spec.links.flatMap(({ upper, lower, kind }, link) => {
       const [above, below] = [at[upper], at[lower]];
-      return above === undefined || below === undefined || above === below ? [] : [{ upper: above, lower: below, kind }];
+      return above === undefined || below === undefined || above === below ? [] : [{ upper: above, lower: below, kind, link }];
     }),
     boxOf(index) {
       const source = nodeSource(context.product, index);
@@ -132,7 +133,7 @@ export function arrangeTree(tree: Tree, nodes: SceneNode[], edges: SceneEdge[], 
   const all = [...edges];
   const upperOf = new Map<string, string>();
   const lateral = new Set<string>();
-  tree.links.forEach(({ upper, lower, kind }, index) => {
+  tree.links.forEach(({ upper, lower, kind, link }) => {
     const [above, below] = [boxes.get(upper), boxes.get(lower)];
     if (!above || !below) return;
     const ends = pair(above, below);
@@ -146,11 +147,11 @@ export function arrangeTree(tree: Tree, nodes: SceneNode[], edges: SceneEdge[], 
     const line = LINES[kind];
     drawn.set(ends, new Set([...kinds, DRAWN_BY[kind][0]]));
     all.push({
-      id: `t${index}`,
+      id: `t${link}`,
       ...(line.to === "upper" ? { source: below, target: above } : { source: above, target: below }),
       style: line.style,
       labels: line.keyword ? [{ line: [run(`«${line.keyword}»`, "edgeKeyword")] }] : [],
-      ref: { node: lower },
+      ref: { link },
     });
   });
   const beside = besideOf(nodes, all, (a, b) => lateral.has(pair(a, b)) && !upperOf.has(pair(a, b)));

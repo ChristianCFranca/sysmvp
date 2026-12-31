@@ -306,7 +306,7 @@ fn name(model: &PublishedModel, symbol: SymbolId) -> Option<String> {
         .map(String::from)
 }
 
-fn source(model: &PublishedModel, location: SourceLocation) -> SourceRef {
+pub(crate) fn source(model: &PublishedModel, location: SourceLocation) -> SourceRef {
     let range = location.range;
     SourceRef {
         uri: model

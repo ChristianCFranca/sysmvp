@@ -114,7 +114,7 @@ impl<D> SemanticModel<D> {
             .iter()
             .filter_map(|symbol| Some((self.declaration_of(*symbol)?, *symbol)))
             .collect::<BTreeMap<_, _>>();
-        let mut ties = BTreeSet::new();
+        let mut ties = BTreeMap::new();
         for (&id, &symbol) in &elements {
             for side in [TraceSide::Why, TraceSide::How] {
                 for link in self.trace_links(index, id, &[], side) {
@@ -129,11 +129,16 @@ impl<D> SemanticModel<D> {
                         TraceSide::Why => (symbol, *other),
                         TraceSide::How => (*other, symbol),
                     };
-                    ties.insert(TraceTie {
-                        lower,
-                        upper,
-                        kind: link.kind,
-                    });
+                    let location = match link.statement {
+                        Some(statement) => Some(index.statements[statement].location),
+                        // A typing or a specialization is in the declaration of the lower one.
+                        None => self
+                            .declaration_of(lower)
+                            .and_then(|lower| self.source_location(lower)),
+                    };
+                    if let Some(location) = location {
+                        ties.entry((lower, upper, link.kind)).or_insert(location);
+                    }
                 }
             }
         }
@@ -160,17 +165,18 @@ impl<D> SemanticModel<D> {
                     .flat_map(|client| upper.iter().map(|supplier| (*client, *supplier)))
                     .collect(),
             };
-            ties.extend(
-                pairs
-                    .into_iter()
-                    .filter(|(lower, upper)| lower != upper)
-                    .map(|(lower, upper)| TraceTie {
-                        lower,
-                        upper,
-                        kind: statement.kind,
-                    }),
-            );
+            for (lower, upper) in pairs.into_iter().filter(|(lower, upper)| lower != upper) {
+                ties.entry((lower, upper, statement.kind))
+                    .or_insert(statement.location);
+            }
         }
-        ties.into_iter().collect()
+        ties.into_iter()
+            .map(|((lower, upper, kind), location)| TraceTie {
+                lower,
+                upper,
+                kind,
+                location,
+            })
+            .collect()
     }
 }

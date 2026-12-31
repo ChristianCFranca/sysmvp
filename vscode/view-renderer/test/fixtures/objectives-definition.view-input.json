@@ -1,0 +1,585 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     10,
+     17,
+     10,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     16,
+     11,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     26,
+     11,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     14,
+     12,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     26,
+     12,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     13,
+     23,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     25,
+     23,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     44,
+     9,
+     44,
+     23
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::BuyTicket"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::BuyTicket::machine"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::BuyTicket::traveller"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Machine"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Traveller"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::buyTicket"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::withDefinition"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "case-subject",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "case-subject",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "typing",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "typing",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "case-actor",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "case-actor",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 0
+   }
+  ],
+  "selectedView": {
+   "reference": 6,
+   "kind": "general-view",
+   "name": "withDefinition",
+   "source": 7
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    3
+   ],
+   "nodes": [
+    {
+     "reference": 0,
+     "presentationKey": "p:a52a3124020a22c7ff9129f2f4e4d856518d4cef2d66459abbd8a9a14a27b1af",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "BuyTicket",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        2
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "direct",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "The traveller leaves with a valid ticket."
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:9bf115ea7dd78a10ea79279619d5179638aeb087557ca5a30ddc4e2f9383fde1",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "traveller",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 4,
+        "label": "Traveller"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:7ca9f273d4736db61cba3a23338c8eed9ddde2232eb5fdb32da1d079bdeab2bd",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "machine",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 3,
+        "label": "Machine"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:769d803fec2e3568ce39605bba126944eee850353513a24172fa8f8abd91a515",
+     "metaclass": "UseCaseUsage",
+     "notationRole": "usage",
+     "name": "buyTicket",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "BuyTicket"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 5,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "inherited",
+       "members": [
+        5
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "inherited",
+       "members": [
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "The traveller leaves with a valid ticket.",
+     "objectiveIsInherited": true
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:64e9a69c06e5811db4ae052949195df4187041a0f1e8f2738ceeb1c0fa2931e5",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "traveller",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 4,
+        "label": "Traveller"
+       }
+      ]
+     },
+     "owner": 3,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:ba571c1464b54b74609693654ff10e166a7f31d9b1c9351911ab2d3fd5aaee3e",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "machine",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 3,
+        "label": "Machine"
+       }
+      ]
+     },
+     "owner": 3,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 15,
+     "source": 3,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 0
+     },
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 9,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 13,
+     "source": 4,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 10,
+     "source": 2,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 3
+     },
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 14,
+     "source": 1,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 4
+    }
+   ],
+   "edges": [
+    {
+     "reference": 15,
+     "source": 3,
+     "target": 0,
+     "origin": 3,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 7,
+     "source": 5,
+     "target": 3,
+     "origin": 5,
+     "kind": "case-subject",
+     "provenance": "implied",
+     "navigation": 1
+    },
+    {
+     "reference": 11,
+     "source": 4,
+     "target": 3,
+     "origin": 4,
+     "kind": "case-actor",
+     "provenance": "implied",
+     "navigation": 3
+    },
+    {
+     "reference": 8,
+     "source": 2,
+     "target": 0,
+     "origin": 2,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 12,
+     "source": 1,
+     "target": 0,
+     "origin": 1,
+     "kind": "case-actor",
+     "provenance": "authored",
+     "navigation": 3
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     3
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "withDefinition",
+   "shortName": null,
+   "qualifiedName": "Kiosk::withDefinition",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+    "range": [
+     44,
+     9,
+     44,
+     23
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "BuyTicket",
+      "shortName": null,
+      "qualifiedName": "Kiosk::BuyTicket",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "range": [
+        10,
+        17,
+        10,
+        26
+       ]
+      }
+     },
+     "path": "BuyTicket"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "buyTicket",
+      "shortName": null,
+      "qualifiedName": "Kiosk::buyTicket",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "range": [
+        23,
+        13,
+        23,
+        22
+       ]
+      }
+     },
+     "path": "buyTicket"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 2,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 2
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

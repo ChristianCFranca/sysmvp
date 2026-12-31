@@ -75,6 +75,9 @@ export type ForkViewWebviewMessage =
   | { type: "select"; handle: string }
   | { type: "navigate"; node: number }
   | { type: "navigateSource"; source: number }
+  /** Shows where a relationship is declared: `link` is an index into the links of the view
+   * specification's tree. */
+  | { type: "navigateLink"; link: number }
   /** Shows where the view is declared; the drawing stays. */
   | { type: "goToDeclaration"; handle: string }
   /** An exported file: CSV (a Grid View's table) and SVG as text, PNG as base64. */

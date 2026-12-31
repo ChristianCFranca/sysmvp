@@ -615,7 +615,8 @@
      "stateSubaction": null,
      "successionGuard": null,
      "featureDirection": null,
-     "objective": "objective"
+     "objective": "objective",
+     "objectiveIsName": true
     },
     {
      "reference": 19,
@@ -1172,6 +1173,9 @@
      "stateSubaction": null,
      "successionGuard": null,
      "featureDirection": null,
+     "objective": "objective",
+     "objectiveIsName": true,
+     "objectiveIsInherited": true,
      "shortName": "UC-1"
     }
    ],

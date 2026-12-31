@@ -385,6 +385,20 @@ like any others (SysML 2.0 Table 17, p. 115; `state-name-compartment` and `state
 8.2.3.18). The dashed line that UML draws between concurrent regions is not in the notation, where a
 dashed box is a reference to a state (`state-ref`), so SysMVP draws none.
 
+### The objective a use case inherits
+
+A use case usage without an `objective` has that of its definition, as it has every other feature of
+it (SysML 2.0 7.6.1). The elements of an `objective` compartment start with an optional
+`comp-prefix` (8.2.3.22), which no production defines. Every other compartment writes
+`el-prefix = '^' | '/'` in that place, with `^` for what is inherited.
+
+Decision (2026-12-31): we read `comp-prefix` as `el-prefix`, so a use case that inherits its objective
+shows the text after `^`. As with every inherited member, only the definition says it when the view
+shows the definition too. The text of an objective is that of a requirement (8.3.22.4), so it also stays
+in a view that asks for names and texts only (`showCompartments = false`). A `doc` is different: its
+compartment has no prefix at all (8.2.3.4), so a box shows only the `doc` written in the element itself.
+Fixture: [diagram_use_case_inherited_objective](../tests/snapshots/generation/diagram_use_case_inherited_objective.md).
+
 ### Connectors inside an action, in an Interconnection View
 
 The graphical notation lists what an interconnection view holds as alternatives of

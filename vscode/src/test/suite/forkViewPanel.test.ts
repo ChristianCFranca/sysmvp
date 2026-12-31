@@ -39,7 +39,7 @@ function ready(digest: string, selected: DiagramViewChoice, views = [selected]):
 }
 
 /** A panel whose server answers with `answer`; `analysed` tells it the model changed. */
-function openPanel(answer: () => DiagramPresentationResult, columns?: (method: string, params: unknown) => unknown) {
+function openPanel(answer: () => DiagramPresentationResult, columns?: (method: string, params: unknown) => unknown, specification: unknown = null) {
   const messages: ForkViewHostMessage[] = [];
   const requests: DiagramPresentationParams[] = [];
   const names: Array<string | undefined> = [];
@@ -71,7 +71,7 @@ function openPanel(answer: () => DiagramPresentationResult, columns?: (method: s
         if (columns && (method === TABLE_COLUMNS_METHOD || method === TABLE_COLUMNS_EDIT_METHOD)) return columns(method, params);
         const result = answer();
         if (method !== DIAGRAM_PRESENTATION_METHOD) {
-          return { modelDigest: result.state === "ready" ? result.modelDigest : "", specification: null, error: null };
+          return { modelDigest: result.state === "ready" ? result.modelDigest : "", specification, error: null };
         }
         requests.push(params);
         return result;
@@ -286,6 +286,27 @@ describe("ForkViewHost", () => {
       panel.send({ ...edit, ticket: 9 });
       const refused = await answered("columnsEdit", 2);
       assert.ok(refused?.type === "columnsEdit" && refused.ticket === 9 && "error" in refused.answer);
+    } finally {
+      panel.host.dispose();
+    }
+  });
+
+  it("opens the line that declares a relationship the view adds", async () => {
+    const document = await vscode.workspace.openTextDocument({ language: "sysml", content: "use case u {\n  objective { frame c; }\n}" });
+    const link = { upper: 0, lower: 1, kind: "frame", source: { uri: document.uri.toString(), range: [1, 14, 1, 22] } };
+    const panel = openPanel(() => ready("one", view("trace")), undefined, { tree: { compartments: false, elements: [], links: [link] } });
+    try {
+      await panel.open();
+      const opened = new Promise<vscode.TextEditor>((resolve) => {
+        const subscription = vscode.window.onDidChangeTextEditorSelection(({ textEditor }) => {
+          if (textEditor.document !== document || textEditor.selection.isEmpty) return;
+          subscription.dispose();
+          resolve(textEditor);
+        });
+      });
+      panel.send({ type: "navigateLink", link: 0 });
+      const editor = await opened;
+      assert.strictEqual(document.getText(editor.selection), "frame c;");
     } finally {
       panel.host.dispose();
     }

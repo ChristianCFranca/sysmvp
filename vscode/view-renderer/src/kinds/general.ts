@@ -277,8 +277,11 @@ export function generalContent(context: BuildContext): SceneContent {
       draft.header = [node.metaclass === "Package" ? identificationLine(node) : [...draft.header[0], run(" ", "keyword"), ...draft.header[1]]];
     }
     const notation = registry.element(node, context);
-    const decorated = notation ? notation.decorate(draft, node, item.index, nodeContext) : draft;
-    return textOnly ? { ...decorated, compartments: decorated.compartments.filter(({ title }) => title === "doc") } : decorated;
+    const content = hideInherited && node.objectiveIsInherited ? { ...node, objective: undefined } : node;
+    const decorated = notation ? notation.decorate(draft, content, item.index, nodeContext) : draft;
+    // The text of an objective is a requirement's (8.3.22.4), so it stays with the texts.
+    const isText = ({ title }: SceneCompartment) => title === "doc" || (title === "objective" && !node.objectiveIsName);
+    return textOnly ? { ...decorated, compartments: decorated.compartments.filter(isText) } : decorated;
   };
   const sceneNodes = planned.map(emit);
 

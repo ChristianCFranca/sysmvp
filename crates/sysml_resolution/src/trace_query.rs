@@ -272,9 +272,12 @@ impl TraceScope {
 
 /// A trace relationship between two elements of a set, with the reason in `upper`. The ends of a
 /// lateral one have no order.
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TraceTie {
     pub lower: SymbolId,
     pub upper: SymbolId,
     pub kind: TraceKind,
+    /// The declaration that states it: `frame c;` in the objective of a use case. The first one,
+    /// where several do.
+    pub location: SourceLocation,
 }

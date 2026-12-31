@@ -82,7 +82,7 @@ body { position: relative; }
 .fv-stage svg { display: block; overflow: visible; }
 /* The drawing's own background rectangle would show as a box over the grid; the canvas paints it. */
 .fv-stage .vr-canvas { fill: transparent; }
-.fv-stage [data-node], .fv-stage [data-declared], .fv-stage [data-phase] { cursor: pointer; }
+.fv-stage [data-node], .fv-stage [data-declared], .fv-stage [data-link], .fv-stage [data-phase] { cursor: pointer; }
 
 /* Sequence View. The heads hold on to the top of the canvas over a ground of its colour, and
    the one that is selected stands out. */
