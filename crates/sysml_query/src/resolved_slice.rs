@@ -13,25 +13,26 @@ pub use sysml_resolution::{
     ActionDerivedFactOutcome, ActionDerivedFactPrerequisite, AdmittedSourceCounts,
     AffectedDocument, AnalysisEvaluation, AnnotationForm, AnonymousElementReference, AuthoredUnit,
     AuthoredValue, BindingConnector, BindingConnectorCheckKind, BindingConnectorValidationOutcome,
-    BindingConnectorValidationPrerequisite, BindingEndpoint, BuildMeasurements, CompletionImports,
-    Conformance, ConformanceObstacle, ConnectedElement, ConnectorEndpoint, ConnectorKind,
-    ConstraintCheck, ConstraintOperand, ConstraintOutcome, ContextualEvaluationOutcome,
-    DefinitionUsageDerivedKind, DefinitionUsageDerivedOutcome, DefinitionUsageDerivedPrerequisite,
-    DerivationEndpoint, DerivationRelationship, DerivedElementOwner, Diagnostic,
-    DiagnosticCategory, DiagnosticCode, DiagnosticLocation, DiagnosticOrigin, DiagnosticSeverity,
-    DiagramBrowserMembers, DiagramBrowserRow, DiagramCompartment, DiagramCompartmentKind,
-    DiagramCompartmentProvenance, DiagramDefaultView, DiagramEdge, DiagramEdgeKind, DiagramElement,
-    DiagramElementTable, DiagramElementTyping, DiagramEndpointOccurrence, DiagramIncompleteReason,
-    DiagramMatrixLabels, DiagramMatrixRelationship, DiagramMatrixRows, DiagramMatrixSelection,
-    DiagramMembership, DiagramNonstandardView, DiagramOccurrenceIdentity, DiagramProjectedView,
-    DiagramRelationship, DiagramRelationshipEndpoint, DiagramRelationshipKind,
-    DiagramRelationshipTarget, DiagramRendering, DiagramRenderingKind, DiagramScene,
-    DiagramSemanticReference, DiagramSequenceClosing, DiagramSequenceContradiction,
-    DiagramSequenceEndpoint, DiagramSequenceEvent, DiagramSequenceHead, DiagramSequenceLifeline,
-    DiagramSequenceMessage, DiagramSequencePhase, DiagramSequenceRow, DiagramSequenceScene,
-    DiagramSequenceSuccession, DiagramStateTransition, DiagramStateTransitionScene,
-    DiagramStateVertex, DiagramStateVertexKind, DiagramSuccessionGuard, DiagramTableColumn,
-    DiagramTableRow, DiagramTextualFragment, DiagramTraceabilityKind, DiagramTransitionFeature,
+    BindingConnectorValidationPrerequisite, BindingEndpoint, BuildMeasurements, ChosenTableColumn,
+    CompletionImports, Conformance, ConformanceObstacle, ConnectedElement, ConnectorEndpoint,
+    ConnectorKind, ConstraintCheck, ConstraintOperand, ConstraintOutcome,
+    ContextualEvaluationOutcome, DeclaredTableColumn, DefinitionUsageDerivedKind,
+    DefinitionUsageDerivedOutcome, DefinitionUsageDerivedPrerequisite, DerivationEndpoint,
+    DerivationRelationship, DerivedElementOwner, Diagnostic, DiagnosticCategory, DiagnosticCode,
+    DiagnosticLocation, DiagnosticOrigin, DiagnosticSeverity, DiagramBrowserMembers,
+    DiagramBrowserRow, DiagramCompartment, DiagramCompartmentKind, DiagramCompartmentProvenance,
+    DiagramDefaultView, DiagramEdge, DiagramEdgeKind, DiagramElement, DiagramElementTable,
+    DiagramElementTyping, DiagramEndpointOccurrence, DiagramIncompleteReason, DiagramMatrixLabels,
+    DiagramMatrixRelationship, DiagramMatrixRows, DiagramMatrixSelection, DiagramMembership,
+    DiagramNonstandardView, DiagramOccurrenceIdentity, DiagramProjectedView, DiagramRelationship,
+    DiagramRelationshipEndpoint, DiagramRelationshipKind, DiagramRelationshipTarget,
+    DiagramRendering, DiagramRenderingKind, DiagramScene, DiagramSemanticReference,
+    DiagramSequenceClosing, DiagramSequenceContradiction, DiagramSequenceEndpoint,
+    DiagramSequenceEvent, DiagramSequenceHead, DiagramSequenceLifeline, DiagramSequenceMessage,
+    DiagramSequencePhase, DiagramSequenceRow, DiagramSequenceScene, DiagramSequenceSuccession,
+    DiagramStateTransition, DiagramStateTransitionScene, DiagramStateVertex,
+    DiagramStateVertexKind, DiagramSuccessionGuard, DiagramTableColumn, DiagramTableRow,
+    DiagramTextualFragment, DiagramTraceabilityKind, DiagramTransitionFeature,
     DiagramViewCatalogEntry, DiagramViewDeclaration, DiagramViewKind, DiagramViewProjection,
     DocumentId, DocumentToken, Documentation, EditPlan, EditRefusal, EditTarget, EffectiveType,
     EffectiveTypeEntry, EffectiveTypeOrigin, EffectiveTyping,
@@ -64,11 +65,13 @@ pub use sysml_resolution::{
     SatisfactionObstacle, SatisfactionVerdict, SatisfyEndpoint, SatisfyPolarity,
     SatisfyRelationship, SourceLocation, SpecializationCheckKind, SpecializationCheckOutcome,
     SpecializationCheckPrerequisite, SpecializationScope, StateSubactionKind,
-    SubsettingConformance, SuggestedView, SymbolEntry, SymbolId, SymbolToken, TextId, TextPosition,
-    TextRange, TraceElement, TraceFocus, TraceGap, TraceGeneral, TraceGeneralKind, TraceKind,
-    TraceLateral, TraceLateralRole, TraceLevel, TraceNeighbour, TraceRelation, TraceSide,
-    TraceTarget, TraceType, TriggerKind, TypeDerivedElementCollection, TypeDerivedFactCollection,
-    TypeDerivedFactKind, TypeDerivedFactOutcome, TypeDerivedFactPrerequisite, TypeDerivedFactValue,
+    SubsettingConformance, SuggestedView, SymbolEntry, SymbolId, SymbolToken,
+    TableColumnDeclaration, TableColumnKind, TableColumnOption, TableColumns, TableColumnsPlan,
+    TableRendering, TextId, TextPosition, TextRange, TraceElement, TraceFocus, TraceGap,
+    TraceGeneral, TraceGeneralKind, TraceKind, TraceLateral, TraceLateralRole, TraceLevel,
+    TraceNeighbour, TraceRelation, TraceSide, TraceTarget, TraceType, TriggerKind,
+    TypeDerivedElementCollection, TypeDerivedFactCollection, TypeDerivedFactKind,
+    TypeDerivedFactOutcome, TypeDerivedFactPrerequisite, TypeDerivedFactValue,
     TypeDerivedRelationshipCollection, TypeFeaturingCheckKind, TypeFeaturingCheckOutcome,
     TypeFeaturingCheckPrerequisite, TypeReference, UnitResolution, UnsupportedConstruct,
     UnsupportedConstructId, UsageKind, ValueKind, VerificationOutcome, VerificationRequirement,
@@ -843,6 +846,41 @@ impl EditQueries<'_> {
     /// Plan a model edit a view requested. Without `value`, whether the target can be edited.
     pub fn plan(&self, target: EditTarget, value: Option<&str>) -> Result<EditPlan, EditRefusal> {
         self.model.plan_edit(target, value)
+    }
+
+    /// The columns of the table `view` shows, whose rows show `rows`, and those it could have.
+    pub fn table_columns(&self, view: SymbolId, rows: &[SymbolId]) -> TableColumns {
+        self.model.table_columns(view, rows)
+    }
+
+    /// What the `Text` column that a table has of its own shows for each of `rows` beside the
+    /// columns `chosen`. `None` where the table has no such column.
+    pub fn automatic_text_column(
+        &self,
+        rows: &[SymbolId],
+        chosen: &[ChosenTableColumn],
+    ) -> Option<Box<[Option<Box<str>>]>> {
+        self.model.automatic_text_column(rows, chosen)
+    }
+
+    /// The titles of the columns of the table `view` shows, in order.
+    pub fn table_column_titles(&self, view: SymbolId) -> Box<[Box<str>]> {
+        self.model.table_column_titles(view)
+    }
+
+    /// How text inside `scope`, a view or a rendering, names the feature that a column exposes or
+    /// the library's table.
+    pub fn table_column_path(&self, scope: SymbolId, feature: SymbolId) -> Option<Box<str>> {
+        self.model.table_column_path(scope, feature)
+    }
+
+    /// Where the columns of the table `view` shows are declared, for an edit of them.
+    pub fn plan_table_columns(
+        &self,
+        view: SymbolId,
+        columns: &[SymbolId],
+    ) -> Result<TableColumnsPlan, EditRefusal> {
+        self.model.plan_table_columns(view, columns)
     }
 
     /// What an editor may offer to repair the unresolved or ambiguous reference at `position`.

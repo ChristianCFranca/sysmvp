@@ -192,6 +192,32 @@ planner without a value. The client offers only those.
   `"created": { "qualifiedName", "location" }`, with the qualified name in the form view products
   carry.
 
+### Columns of a table
+
+The columns of a table are a list, changed as a whole: one request says every column the table is to
+have, in order, and the answer is one workspace edit. Two requests serve the Columns window, both
+addressed like `modelEdit` by project, model digest and view handle, and refused as stale
+(`ContentModified`) once the model has moved.
+
+| Layer | Owner | Answers |
+|---|---|---|
+| What there is and could be | `sysml_resolution` (`edits().table_columns`, `automatic_text_column`) | the declared columns, the features the elements of the rows could show with their cells, and the cells of the default text column beside a given choice |
+| Plan | `sysml_resolution` (`edits().plan_table_columns`) | where the columns are declared: the view's `render`, the `rendering` it names, who else uses that one, whether a library owns it, which columns something else refers to |
+| Syntax | `sysml_resolution::syntax` (`rendering_starting_at`) | the body of a rendering, its members and the comments that belong to each |
+| Materialization | `language_service::table_columns` | the text, with every kept column byte for byte as it was, and the reasons a title cannot be written |
+| Host and wire | `lsp_server`, `views::table_columns_wire` | `spec42/tableColumns`, `spec42/tableColumnsEdit` |
+| Client | `vscode/src/forkView` (`columnsModel`, `columnsWindow`) | the choice a person has not applied yet, and its preview |
+
+- `spec42/tableColumns` answers `ready` with the document, or `syntax-error` with the place, since a
+  file that does not parse has columns the model cannot see.
+- `spec42/tableColumnsEdit` names each column by its place among the declared ones or by the `id` of
+  an option. Without `apply` it answers with the text before and after and writes nothing.
+- `scope: "rendering"` changes the rendering where it is declared. `scope: "view"` writes the columns
+  into the view's own `render` and leaves the rendering as it is; it is the only one for a rendering
+  of a library, or one that takes columns from another.
+- A rendering that loses every column keeps its declaration, so the views that name it still resolve.
+- A column that another element refers to can be moved, but not renamed or removed in place.
+
 ### Feedback after an edit
 
 Whether a new element appears in a view depends on the view's exposures and filters, which only

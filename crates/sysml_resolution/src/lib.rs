@@ -95,21 +95,22 @@ pub use diagnostics::{
     UnsupportedConstructId,
 };
 pub use diagram_query::{
-    DiagramBrowserMembers, DiagramBrowserRow, DiagramCompartment, DiagramCompartmentKind,
-    DiagramCompartmentProvenance, DiagramDefaultView, DiagramEdge, DiagramEdgeKind, DiagramElement,
-    DiagramElementTable, DiagramElementTyping, DiagramEndpointOccurrence, DiagramIncompleteReason,
-    DiagramMatrixLabels, DiagramMatrixRelationship, DiagramMatrixRows, DiagramMatrixSelection,
-    DiagramMembership, DiagramNonstandardView, DiagramOccurrenceIdentity, DiagramProjectedView,
-    DiagramRelationship, DiagramRelationshipEndpoint, DiagramRelationshipKind,
-    DiagramRelationshipTarget, DiagramRendering, DiagramRenderingKind, DiagramScene,
-    DiagramSemanticReference, DiagramSequenceClosing, DiagramSequenceContradiction,
-    DiagramSequenceEndpoint, DiagramSequenceEvent, DiagramSequenceHead, DiagramSequenceLifeline,
-    DiagramSequenceMessage, DiagramSequencePhase, DiagramSequenceRow, DiagramSequenceScene,
-    DiagramSequenceSuccession, DiagramStateTransition, DiagramStateTransitionScene,
-    DiagramStateVertex, DiagramStateVertexKind, DiagramSuccessionGuard, DiagramTableColumn,
-    DiagramTableRow, DiagramTextualFragment, DiagramTraceabilityKind, DiagramTransitionFeature,
+    ChosenTableColumn, DeclaredTableColumn, DiagramBrowserMembers, DiagramBrowserRow,
+    DiagramCompartment, DiagramCompartmentKind, DiagramCompartmentProvenance, DiagramDefaultView,
+    DiagramEdge, DiagramEdgeKind, DiagramElement, DiagramElementTable, DiagramElementTyping,
+    DiagramEndpointOccurrence, DiagramIncompleteReason, DiagramMatrixLabels,
+    DiagramMatrixRelationship, DiagramMatrixRows, DiagramMatrixSelection, DiagramMembership,
+    DiagramNonstandardView, DiagramOccurrenceIdentity, DiagramProjectedView, DiagramRelationship,
+    DiagramRelationshipEndpoint, DiagramRelationshipKind, DiagramRelationshipTarget,
+    DiagramRendering, DiagramRenderingKind, DiagramScene, DiagramSemanticReference,
+    DiagramSequenceClosing, DiagramSequenceContradiction, DiagramSequenceEndpoint,
+    DiagramSequenceEvent, DiagramSequenceHead, DiagramSequenceLifeline, DiagramSequenceMessage,
+    DiagramSequencePhase, DiagramSequenceRow, DiagramSequenceScene, DiagramSequenceSuccession,
+    DiagramStateTransition, DiagramStateTransitionScene, DiagramStateVertex,
+    DiagramStateVertexKind, DiagramSuccessionGuard, DiagramTableColumn, DiagramTableRow,
+    DiagramTextualFragment, DiagramTraceabilityKind, DiagramTransitionFeature,
     DiagramViewCatalogEntry, DiagramViewDeclaration, DiagramViewKind, DiagramViewName,
-    DiagramViewProjection,
+    DiagramViewProjection, TableColumnKind, TableColumnOption, TableColumns,
 };
 pub use evaluation::{
     AnalysisEvaluation, AuthoredUnit, ElementEvaluation, EvaluatedScalar, EvaluationFailure,
@@ -142,7 +143,8 @@ pub use model::query::{
     ReferenceRepairOutcome, RepairNamespace, RepairSlot,
 };
 pub use model::query::{
-    EditPlan, EditRefusal, EditTarget, NewMember, SuggestedView, UsageKind, ViewSuggestion,
+    EditPlan, EditRefusal, EditTarget, NewMember, SuggestedView, TableColumnDeclaration,
+    TableColumnsPlan, TableRendering, UsageKind, ViewSuggestion,
 };
 pub use namespace_query::{NamespaceDerivedElementCollection, NamespaceImportDerivedElement};
 pub use projection::{
@@ -1019,6 +1021,16 @@ impl PublishedResolution {
         value: Option<&str>,
     ) -> Result<EditPlan, EditRefusal> {
         self.model.plan_edit(target, value, || self.trace_index())
+    }
+
+    /// Where the columns of the table `view` shows are declared, for an edit of them; see
+    /// [`Self::table_columns`] for `columns`.
+    pub fn plan_table_columns(
+        &self,
+        view: SymbolId,
+        columns: &[SymbolId],
+    ) -> Result<TableColumnsPlan, EditRefusal> {
+        self.model.plan_table_columns(view, columns)
     }
 
     pub fn visible_members(

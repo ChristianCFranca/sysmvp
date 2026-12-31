@@ -18,6 +18,7 @@ pub mod rename;
 mod source_display;
 mod source_edit;
 pub mod symbol;
+pub mod table_columns;
 pub mod text;
 pub mod uri;
 pub mod view_actions;

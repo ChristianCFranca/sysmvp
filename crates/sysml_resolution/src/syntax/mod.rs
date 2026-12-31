@@ -16,10 +16,12 @@ use sysml_v2_parser::{ParsedDocument, RootElement};
 
 mod keywords;
 mod parsed;
+mod renderings;
 
 pub use keywords::{is_reserved_keyword, reserved_keywords, RESERVED_KEYWORDS};
 pub(crate) use parsed::parser_name_language;
 pub use parsed::{ParsedSource, PreparedSyntax, SyntaxAuthority};
+pub use renderings::{SyntaxRendering, SyntaxRenderingMember};
 
 fn top_level_package_names(document: &ParsedDocument) -> Vec<String> {
     document

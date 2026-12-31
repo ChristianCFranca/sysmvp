@@ -15,6 +15,13 @@ import {
   type DiagramViewChoice,
 } from "../generated/diagram-presentation";
 import type { DiagramProduct } from "../generated/diagram-product/DiagramProduct";
+import type { SourceRef } from "../generated/table-columns/SourceRef";
+import type { TableColumnsEditParams } from "../generated/table-columns/TableColumnsEditParams";
+import type { TableColumnsEditResult } from "../generated/table-columns/TableColumnsEditResult";
+import type { TableColumnsParams } from "../generated/table-columns/TableColumnsParams";
+import type { TableColumnsResult } from "../generated/table-columns/TableColumnsResult";
+import type { TableColumnsText } from "../generated/table-columns/TableColumnsText";
+import { TABLE_COLUMNS_EDIT_METHOD, TABLE_COLUMNS_METHOD } from "../generated/table-columns/schemaVersion";
 import type { ViewSpecificationParams } from "../generated/view-specification/ViewSpecificationParams";
 import type { ViewSpecificationResult } from "../generated/view-specification/ViewSpecificationResult";
 import { VIEW_SPECIFICATION_METHOD } from "../generated/view-specification/schemaVersion";
@@ -48,6 +55,8 @@ const RECENT_VIEWS = 6;
 const FOLLOW_STATE = "spec42.forkView.follow";
 /** Refreshes a requested view may wait to be listed, as after Create View declared it. */
 const PENDING_VIEW_REFRESHES = 4;
+/** The JSON-RPC code of an answer that a change of the model overtook (LSP ContentModified). */
+const CONTENT_MODIFIED = -32801;
 const MODEL_GLOB = "**/*.{sysml,kerml}";
 
 function isModelDocument(document: vscode.TextDocument | undefined): document is vscode.TextDocument {
@@ -98,6 +107,14 @@ function backgroundGridShown(): boolean {
   return getSetting<boolean>(BACKGROUND_GRID_KEY) !== false;
 }
 
+/** The first line that a change of columns wrote, or the first of the declaration. */
+export function changedLine(text: TableColumnsText): number {
+  const before = text.before.split("\n");
+  const after = text.after.split("\n");
+  const first = after.findIndex((line, index) => line !== before[index]);
+  return text.line + Math.max(0, first);
+}
+
 /** Where the fork's view is shown: a side bar view or an editor panel. */
 export interface ForkViewSurface {
   readonly webview: vscode.Webview;
@@ -113,6 +130,8 @@ export class ForkViewHost implements vscode.Disposable {
   private selection: DiagramSelection | null = null;
   private views: DiagramViewChoice[] = [];
   private product: DiagramProduct | undefined;
+  /** The view on screen, as a request about it names it. */
+  private address: TableColumnsParams | undefined;
   private ticket = 0;
   private refreshTimer: ReturnType<typeof setTimeout> | undefined;
   /** An analysis finished while the surface was hidden: refresh when it is shown again. */
@@ -225,9 +244,57 @@ export class ForkViewHost implements vscode.Disposable {
       case "setBackgroundGrid":
         await vscode.workspace.getConfiguration(SETTINGS_SECTION).update(BACKGROUND_GRID_KEY, message.shown, vscode.ConfigurationTarget.Global);
         return;
+      case "columns":
+        return this.sendColumns(message.handle);
+      case "columnsEdit":
+        return this.editColumns(message);
+      case "goToColumn": {
+        const answer = await this.requestColumns();
+        const column = "result" in answer && answer.result.state === "ready" ? answer.result.columns.declared[message.index] : undefined;
+        return column && this.open(column.source);
+      }
+      case "openSource":
+        return this.open(message.source);
       case "error":
         void vscode.window.showErrorMessage(`SysMVP view: ${message.text}`);
         return;
+    }
+  }
+
+  private async requestColumns(): Promise<{ result: TableColumnsResult } | { error: string } | { overtaken: true }> {
+    if (!this.address) return { overtaken: true };
+    return this.ask<TableColumnsResult>(TABLE_COLUMNS_METHOD, this.address);
+  }
+
+  /** An answer about the table on screen. One that a change of the model overtook is dropped: the
+   * table is drawn again from the new model, and the window asks again. */
+  private async ask<T>(method: string, params: object): Promise<{ result: T } | { error: string } | { overtaken: true }> {
+    try {
+      return { result: await this.handles.client.sendRequest<T>(method, params) };
+    } catch (error) {
+      if ((error as { code?: unknown } | undefined)?.code === CONTENT_MODIFIED) return { overtaken: true };
+      return { error: error instanceof Error ? error.message : String(error) };
+    }
+  }
+
+  private async sendColumns(handle: string): Promise<void> {
+    if (this.address?.viewHandle !== handle) return;
+    const answer = await this.requestColumns();
+    if (!("overtaken" in answer)) this.post({ type: "columns", handle, answer });
+  }
+
+  private async editColumns({ ticket, scope, columns, apply }: Extract<ForkViewWebviewMessage, { type: "columnsEdit" }>): Promise<void> {
+    const params: TableColumnsEditParams | undefined = this.address && { ...this.address, scope, columns, apply };
+    const answer = params ? await this.ask<TableColumnsEditResult>(TABLE_COLUMNS_EDIT_METHOD, params) : { overtaken: true as const };
+    if ("overtaken" in answer) {
+      if (apply) this.post({ type: "columnsEdit", ticket, answer: { error: "The model changed meanwhile. Check the columns and apply again." } });
+      return;
+    }
+    this.post({ type: "columnsEdit", ticket, answer });
+    if ("result" in answer && answer.result.edit.state === "applied") {
+      // The keyboard goes to the text, so that Ctrl+Z takes the change back.
+      const line = changedLine(answer.result.edit.text);
+      await this.open({ uri: answer.result.edit.text.uri, range: [line, 0, line, 0] });
     }
   }
 
@@ -315,6 +382,7 @@ export class ForkViewHost implements vscode.Disposable {
             this.views = result.views;
             this.selection = result.selection;
             this.product = undefined;
+            this.address = undefined;
             this.surface.setViewName(selected?.name);
             this.follower.update(projectUri, result.modelDigest, result.views);
             return this.post({
@@ -336,6 +404,7 @@ export class ForkViewHost implements vscode.Disposable {
           this.views = result.views;
           this.selection = result.selection;
           this.product = product;
+          this.address = { projectUri, modelDigest: result.modelDigest, viewHandle: result.selectedHandle };
           this.surface.setViewName(selected.name);
           this.follower.update(projectUri, result.modelDigest, result.views);
           await this.remember(selected);
@@ -359,12 +428,13 @@ export class ForkViewHost implements vscode.Disposable {
   private showEmpty(text: string): void {
     this.views = [];
     this.product = undefined;
+    this.address = undefined;
     this.surface.setViewName(undefined);
     this.follower.clear();
     this.post({ type: "empty", text });
   }
 
-  private async open(source: ReturnType<typeof productSource>): Promise<void> {
+  private async open(source: ReturnType<typeof productSource> | SourceRef): Promise<void> {
     if (!source) return;
     const [startLine, startCharacter, endLine, endCharacter] = source.range;
     const document = await vscode.workspace.openTextDocument(vscode.Uri.parse(source.uri));
@@ -446,6 +516,7 @@ export class ForkViewHost implements vscode.Disposable {
   <button id="fv-isolate" title="Show only the messages of the selected lifeline" hidden>Isolate lifeline</button>
   <button id="fv-background-grid" class="fv-icon"></button>
   <button id="fv-theme" class="fv-icon" title="Switch theme" aria-label="Switch theme"></button>
+  <button id="fv-columns" title="Choose the columns of the table" aria-expanded="false" aria-controls="fv-columns-window" hidden>Columns</button>
   <button id="fv-csv" title="Export the table as CSV" hidden>CSV</button>
   <button id="fv-export" title="Export SVG with embedded fonts">SVG</button>
   <button id="fv-png" title="Export PNG at twice the size">PNG</button>
@@ -454,6 +525,7 @@ export class ForkViewHost implements vscode.Disposable {
 <main id="fv-canvas" class="fv-canvas" tabindex="0"><div id="fv-stage" class="fv-stage"></div></main>
 <div id="fv-about" class="fv-about" aria-live="polite" hidden></div>
 <main id="fv-grid" hidden></main>
+<section id="fv-columns-window" class="fv-columns" role="dialog" aria-label="Columns" hidden></section>
 <div id="fv-popover" class="fv-popover" role="dialog" aria-label="Go to view" hidden>
   <input id="fv-search" class="fv-search" type="search" placeholder="Search views by name, package or kind" aria-controls="fv-list" autocomplete="off" spellcheck="false">
   <div id="fv-follow-note" class="fv-note" hidden></div>

@@ -674,7 +674,7 @@ impl<D> SemanticModel<D> {
     }
 
     /// Whether the workspace authors a declaration, rather than a library.
-    fn is_workspace_declaration(&self, id: DeclarationId) -> bool {
+    pub(crate) fn is_workspace_declaration(&self, id: DeclarationId) -> bool {
         self.storage
             .declaration(id)
             .and_then(|declaration| self.storage.document(declaration.document))

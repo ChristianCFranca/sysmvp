@@ -13,7 +13,7 @@ body[data-drawing-theme="dark"] { --fv-dot: rgba(235, 235, 235, 0.12); --fv-high
 .fv-toolbar button.fv-icon { display: inline-flex; align-items: center; justify-content: center; padding: 3px 6px; }
 .fv-toolbar button[hidden] { display: none; }
 .fv-spacer { flex: 0 0 0; }
-.fv-toolbar button.fv-icon.fv-on, .fv-toolbar button[aria-pressed="true"]:not(.fv-icon) { background: var(--vscode-button-background, #0e639c); color: var(--vscode-button-foreground, #fff); }
+.fv-toolbar button.fv-on, .fv-toolbar button[aria-pressed="true"]:not(.fv-icon) { background: var(--vscode-button-background, #0e639c); color: var(--vscode-button-foreground, #fff); }
 
 /* The view picker: a button naming the open view, and a search popover over the canvas. */
 body { position: relative; }
@@ -105,3 +105,80 @@ body { position: relative; }
 }
 .fv-stage .vr-edge.fv-hot text { font-weight: 600; }
 .fv-stage .vr-edge.fv-hot rect { stroke: var(--fv-highlight); stroke-width: 1.5px; }
+
+/* The Columns window, under the table it changes. */
+.fv-columns {
+  flex: 0 1 auto; height: 52%; min-height: 250px; box-sizing: border-box; margin: 0 6px 6px; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--vscode-editorWidget-background, var(--vscode-editor-background)); color: var(--vscode-editorWidget-foreground, var(--vscode-foreground));
+  border: 1px solid var(--vscode-editorWidget-border, var(--vscode-widget-border, var(--vscode-panel-border, transparent))); border-radius: 6px; line-height: 1.4;
+}
+.fv-columns[hidden], .fv-columns [hidden] { display: none; }
+.fv-columns button { font: inherit; color: inherit; cursor: pointer; }
+.fv-columns button:disabled { cursor: default; opacity: 0.4; }
+.fv-columns input { font: inherit; color: inherit; }
+.fv-columns :focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+.fc-header { display: flex; align-items: center; gap: 8px; padding: 5px 8px 5px 12px; border-bottom: 1px solid var(--vscode-panel-border, transparent); }
+.fc-header b { font-weight: 600; }
+.fc-of { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--vscode-descriptionForeground); }
+.fv-columns .fc-link { background: none; border: none; padding: 2px 4px; color: var(--vscode-textLink-foreground); white-space: nowrap; }
+.fv-columns .fc-link:hover:not(:disabled) { text-decoration: underline; }
+.fc-tabs { display: flex; flex: none; margin-left: auto; gap: 2px; }
+.fc-tabs button { background: none; border: none; border-radius: 3px; padding: 3px 9px; color: var(--vscode-descriptionForeground); }
+.fv-columns .fc-tabs button[aria-pressed="true"] { background: var(--vscode-toolbar-activeBackground, var(--vscode-button-secondaryBackground)); color: var(--vscode-foreground); }
+.fc-share { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 6px 12px; background: var(--vscode-inputValidation-warningBackground, transparent); color: var(--vscode-inputValidation-warningForeground, inherit); border-bottom: 1px solid var(--vscode-inputValidation-warningBorder, var(--vscode-panel-border, transparent)); }
+.fc-share label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.fc-share input { margin: 0; }
+.fc-lists { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+.fc-lists > div { display: flex; flex-direction: column; min-height: 0; }
+.fc-lists > div + div { border-left: 1px solid var(--vscode-panel-border, transparent); }
+.fc-lists h3 { display: flex; align-items: center; gap: 6px; margin: 0; padding: 4px 12px; min-height: 24px; font-size: inherit; font-weight: 600; }
+.fc-lists h3 > span { font-weight: 400; color: var(--vscode-descriptionForeground); }
+.fc-lists h3 .fc-link { margin-left: auto; font-weight: 400; }
+.fc-list { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 0 6px 8px; list-style: none; }
+.fc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; min-height: 28px; padding: 0 4px; border-top: 2px solid transparent; border-radius: 3px; }
+.fc-row[data-column]:hover { background: var(--vscode-list-hoverBackground); }
+.fc-row.fc-over { border-top-color: var(--vscode-focusBorder); }
+.fc-row.fc-dragged { opacity: 0.4; }
+.fc-grip { display: inline-flex; padding: 2px; color: var(--vscode-descriptionForeground); }
+.fc-move { cursor: grab; }
+.fc-fixed { flex: 1; min-width: 0; padding: 3px 7px; color: var(--vscode-descriptionForeground); }
+.fc-fixed .fc-note { margin-left: 8px; opacity: 0.8; }
+.fc-note { color: var(--vscode-descriptionForeground); }
+.fv-columns .fc-row input { flex: 1 1 6em; min-width: 0; box-sizing: border-box; padding: 2px 6px; background: transparent; border: 1px solid transparent; border-radius: 2px; }
+.fv-columns .fc-row input:hover:not(:disabled) { border-color: var(--vscode-input-border, var(--vscode-panel-border)); }
+.fv-columns .fc-row input:focus { background: var(--vscode-input-background); color: var(--vscode-input-foreground); border-color: var(--vscode-focusBorder); outline: none; }
+.fv-columns .fc-row.fc-bad input { border-color: var(--vscode-inputValidation-errorBorder, var(--vscode-errorForeground)); }
+.fv-columns .fc-icon { display: inline-flex; padding: 3px; background: none; border: none; border-radius: 3px; color: var(--vscode-descriptionForeground); }
+.fv-columns .fc-icon:hover:not(:disabled) { background: var(--vscode-toolbar-hoverBackground); color: var(--vscode-foreground); }
+.fc-problem { flex: 1 0 100%; padding: 0 6px 4px 26px; color: var(--vscode-descriptionForeground); }
+.fc-problem.fc-warning, .fc-count.fc-none { color: var(--vscode-editorWarning-foreground, #cca700); }
+.fc-bad .fc-problem, .fc-state.fc-bad { color: var(--vscode-errorForeground); }
+.fv-columns .fc-search { margin: 0 12px 4px; padding: 3px 6px; background: var(--vscode-input-background); color: var(--vscode-input-foreground); border: 1px solid var(--vscode-input-border, transparent); border-radius: 2px; }
+.fc-group { display: flex; justify-content: space-between; align-items: center; min-height: 24px; padding: 4px 6px 0; color: var(--vscode-descriptionForeground); }
+.fc-option { display: flex; align-items: baseline; gap: 7px; padding: 3px 6px; border-radius: 3px; }
+label.fc-option { cursor: pointer; }
+.fc-option:hover { background: var(--vscode-list-hoverBackground); }
+.fc-option input { align-self: center; margin: 0; flex: none; }
+.fc-about { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--vscode-descriptionForeground); }
+.fc-count { flex: none; color: var(--vscode-descriptionForeground); }
+.fc-diff { flex: 1; min-height: 0; overflow: auto; padding: 6px 0; font-family: var(--vscode-editor-font-family, monospace); font-size: var(--vscode-editor-font-size, 12px); }
+.fc-diff > div { width: max-content; min-width: 100%; box-sizing: border-box; padding: 0 12px; white-space: pre; }
+.fc-diff .fc-added { background: var(--vscode-diffEditor-insertedLineBackground, var(--vscode-diffEditor-insertedTextBackground, rgba(80, 160, 80, 0.25))); }
+.fc-diff .fc-removed { background: var(--vscode-diffEditor-removedLineBackground, var(--vscode-diffEditor-removedTextBackground, rgba(200, 70, 70, 0.25))); }
+.fc-diff .fc-sought { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+.fc-message { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 12px; }
+.fc-message p { margin: 0; max-width: 56ch; }
+.fc-footer { display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 12px; border-top: 1px solid var(--vscode-panel-border, transparent); }
+.fc-state { flex: 1; min-width: 0; color: var(--vscode-descriptionForeground); }
+.fv-columns .fc-button { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border: none; border-radius: 2px; padding: 4px 11px; white-space: nowrap; }
+.fv-columns .fc-button:hover:not(:disabled) { background: var(--vscode-button-secondaryHoverBackground); }
+.fv-columns .fc-button.fc-primary { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+.fv-columns .fc-button.fc-primary:hover:not(:disabled) { background: var(--vscode-button-hoverBackground); }
+/* In a narrow panel the lists go one under the other and scroll together. */
+@media (max-width: 460px) {
+  .fv-columns { height: 60%; }
+  .fc-lists { display: block; overflow: auto; }
+  .fc-lists > div + div { border-left: none; border-top: 1px solid var(--vscode-panel-border, transparent); }
+  .fc-lists .fc-list { overflow: visible; }
+  .fc-of { display: none; }
+}

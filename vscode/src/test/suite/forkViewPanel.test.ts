@@ -1,9 +1,10 @@
 import * as assert from "assert";
 import * as vscode from "vscode";
 import type { LspClientHandles } from "../../activation/lspClient";
-import { ForkViewHost, productNodeSource, productSource, type ForkViewSurface } from "../../forkView/forkViewPanel";
+import { changedLine, ForkViewHost, productNodeSource, productSource, type ForkViewSurface } from "../../forkView/forkViewPanel";
 import type { ForkViewHostMessage, ForkViewWebviewMessage } from "../../forkView/forkViewProtocol";
 import type { DiagramProduct } from "../../generated/diagram-product/DiagramProduct";
+import { TABLE_COLUMNS_EDIT_METHOD, TABLE_COLUMNS_METHOD } from "../../generated/table-columns/schemaVersion";
 import type { DiagramPresentationParams, DiagramPresentationResult, DiagramViewChoice } from "../../generated/diagram-presentation";
 import { DIAGRAM_PRESENTATION_METHOD } from "../../generated/diagram-presentation";
 
@@ -38,7 +39,7 @@ function ready(digest: string, selected: DiagramViewChoice, views = [selected]):
 }
 
 /** A panel whose server answers with `answer`; `analysed` tells it the model changed. */
-function openPanel(answer: () => DiagramPresentationResult) {
+function openPanel(answer: () => DiagramPresentationResult, columns?: (method: string, params: unknown) => unknown) {
   const messages: ForkViewHostMessage[] = [];
   const requests: DiagramPresentationParams[] = [];
   const names: Array<string | undefined> = [];
@@ -67,6 +68,7 @@ function openPanel(answer: () => DiagramPresentationResult) {
   const handles = {
     client: {
       sendRequest: async (method: string, params: DiagramPresentationParams) => {
+        if (columns && (method === TABLE_COLUMNS_METHOD || method === TABLE_COLUMNS_EDIT_METHOD)) return columns(method, params);
         const result = answer();
         if (method !== DIAGRAM_PRESENTATION_METHOD) {
           return { modelDigest: result.state === "ready" ? result.modelDigest : "", specification: null, error: null };
@@ -240,6 +242,52 @@ describe("ForkViewHost", () => {
       await setting().update("views.backgroundGrid", undefined, vscode.ConfigurationTarget.Global);
       first.host.dispose();
       second.host.dispose();
+    }
+  });
+
+  it("asks about the columns of the table on screen and goes to the text an Apply wrote", async () => {
+    const document = await vscode.workspace.openTextDocument({ language: "sysml", content: "package P {\n  view shown {\n    render a;\n    render b;\n  }\n}" });
+    const uri = document.uri.toString();
+    const text = { uri, line: 1, before: "view shown {\n  render a;\n}", after: "view shown {\n  render a;\n  render b;\n}", columnLines: [2] };
+    const asked: Array<[string, unknown]> = [];
+    let overtaken = false;
+    const panel = openPanel(() => ready("one", view("only")), (method, params) => {
+      asked.push([method, params]);
+      if (overtaken) throw Object.assign(new Error("content modified"), { code: -32801 });
+      return method === TABLE_COLUMNS_METHOD ? { state: "syntax-error", at: { uri, range: [2, 4, 2, 5] } } : { textCells: null, edit: { state: "applied", text } };
+    });
+    await panel.open();
+    const { handle } = view("only");
+    const answered = async (type: "columns" | "columnsEdit", count: number) => {
+      const found = () => panel.messages.filter((message) => message.type === type);
+      for (let wait = 0; wait < 100 && found().length < count; wait += 1) await new Promise((resolve) => setTimeout(resolve, 20));
+      assert.strictEqual(found().length, count);
+      return found().at(-1);
+    };
+    const edit = { type: "columnsEdit" as const, scope: "view" as const, columns: [], apply: true };
+    try {
+      panel.send({ type: "columns", handle });
+      const message = await answered("columns", 1);
+      assert.ok(message?.type === "columns" && "result" in message.answer && message.answer.result.state === "syntax-error");
+      // The address is that of the table on screen, so the server can tell a stale request.
+      assert.deepStrictEqual(Object.keys(asked[0][1] as object).sort(), ["modelDigest", "projectUri", "viewHandle"]);
+
+      panel.send({ ...edit, ticket: 7 });
+      const applied = await answered("columnsEdit", 1);
+      assert.ok(applied?.type === "columnsEdit" && applied.ticket === 7);
+      const line = () => (vscode.window.activeTextEditor?.document === document ? vscode.window.activeTextEditor.selection.start.line : undefined);
+      for (let wait = 0; wait < 100 && line() !== 3; wait += 1) await new Promise((resolve) => setTimeout(resolve, 50));
+      assert.strictEqual(line(), 3);
+      assert.strictEqual(changedLine({ ...text, after: text.before }), 1);
+
+      // Nothing was written: an Apply says so, and a preview waits for the new model.
+      overtaken = true;
+      panel.send({ ...edit, ticket: 8, apply: false });
+      panel.send({ ...edit, ticket: 9 });
+      const refused = await answered("columnsEdit", 2);
+      assert.ok(refused?.type === "columnsEdit" && refused.ticket === 9 && "error" in refused.answer);
+    } finally {
+      panel.host.dispose();
     }
   });
 

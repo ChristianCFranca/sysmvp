@@ -14,8 +14,8 @@ pub use sysml_resolution::syntax::{
     ParsedSource, PreparedSyntax, RecoveredShortName, SyntaxClosureFacts, SyntaxDiagnostic,
     SyntaxDiagnosticCategory, SyntaxDiagnosticSeverity, SyntaxFileImport, SyntaxFoldingKind,
     SyntaxFoldingRegion, SyntaxImport, SyntaxOutlineKind, SyntaxOutlineNode, SyntaxRange,
-    SyntaxRecoveryProvenance, SyntaxRole, SyntaxToken, SyntaxTypeRelation, SyntaxTypeSlot,
-    SyntaxUnitLiteral, RESERVED_KEYWORDS,
+    SyntaxRecoveryProvenance, SyntaxRendering, SyntaxRenderingMember, SyntaxRole, SyntaxToken,
+    SyntaxTypeRelation, SyntaxTypeSlot, SyntaxUnitLiteral, RESERVED_KEYWORDS,
 };
 
 use sysml_resolution::syntax::SyntaxAuthority;

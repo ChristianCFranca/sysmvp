@@ -5,6 +5,8 @@ import { buildGrid, cellKey, gridToCsv, gridToSvg, isTable, THEMES, type Relatio
 import { filteredKinds, gridFilters, groupByType, nothingUntraced, participants, untracedAxes, type GridAxes } from "../src/grid/layout.ts";
 import { countRelationships } from "../src/grid/model.ts";
 import { defaultSelection, isContradicted, markText, markFace, visibleMarks } from "../src/grid/export.ts";
+import { previewTable } from "../../src/forkView/columnsWindow.ts";
+import { openDraft } from "../../src/forkView/columnsModel.ts";
 import { fixture, GOLDEN_DIR, measurer } from "./support.ts";
 
 const GRID_FIXTURES = ["kettle-needs", "kettle-design", "kettle-tests", "kettle-refinement", "kettle-table", "drone-verdicts", "kettle-overview", "kettle-exclusions", "kettle-conflicts", "kettle-conflicts-derivation", "kettle-conflicts-table", "kettle-concerns", "kettle-no-columns", "kettle-frames", "kettle-frames-usages", "station-figures", "station-decisions"];
@@ -438,5 +440,32 @@ describe("a transparent export", () => {
     expect(painted).toContain('class="vr-canvas"');
     expect(transparent).not.toContain('class="vr-canvas"');
     expect(transparent.replace(/\n+/g, "\n")).toBe(painted.replace(/<rect class="vr-canvas"[^>]*\/>/, "").replace(/\n+/g, "\n"));
+  });
+});
+
+describe("the table while its columns are being chosen", () => {
+  it("shows the chosen columns, with the cells the model gives them, before they are written", () => {
+    const table = grid("station-figures").content;
+    if (table.layout !== "table") throw new Error("station-figures is not a table");
+    const declared = table.columns.filter((column) => column.declared);
+    const source = { uri: "", range: [0, 0, 0, 0] as [number, number, number, number] };
+    const draft = openDraft({
+      home: { rendering: "columns", source, library: null, sharedBy: [], scopes: ["rendering"] },
+      declared: declared.map(({ title }) => ({ title, source, option: null, notFound: [], named: true, referenced: false })),
+      options: [],
+    });
+    expect(declared.length).toBeGreaterThan(1);
+    // Nothing changed: the same table.
+    expect(previewTable(table, draft, undefined)).toEqual(table);
+
+    draft.document.options = [{ id: "new", kind: "attribute", feature: "new", of: null, cells: table.rows.map((_, row) => (row === 0 ? "first" : null)) }];
+    draft.columns = [{ key: "option:new", title: "New", declared: undefined, option: "new" }, { ...draft.columns[1], title: "Renamed" }];
+    const shown = previewTable(table, draft, table.rows.map(() => "text"));
+    const fixed = table.columns.filter((column) => !column.declared && column.key !== "documentation").map((column) => column.title);
+    expect(shown.columns.map((column) => column.title)).toEqual([...fixed, "Text", "New", "Renamed"]);
+    const second = table.columns.indexOf(declared[1]);
+    expect(shown.rows.map((row) => row.cells.slice(fixed.length))).toEqual(table.rows.map((row, index) => ["text", index === 0 ? "first" : "", row.cells[second]]));
+    // A column that shows the text takes the place of the table's own.
+    expect(previewTable(table, draft, null).columns.map((column) => column.title)).toEqual([...fixed, "New", "Renamed"]);
   });
 });

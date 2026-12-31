@@ -522,7 +522,7 @@ impl<D> SemanticModel<D> {
 
     /// The one element a fully qualified name names from the root namespace, as a library
     /// declares it.
-    fn library_element(&self, qualified: &str) -> Option<DeclarationId> {
+    pub(crate) fn library_element(&self, qualified: &str) -> Option<DeclarationId> {
         match self
             .resolve_qualifier_scopes(None, qualified)
             .ok()?

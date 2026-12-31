@@ -117,6 +117,8 @@ export interface ElementTableColumn {
   title: string;
   /** Identifier and name columns are set in the ID and name styles. */
   role: "id" | "name" | "text";
+  /** The model declares the column; the others are there in every table. */
+  declared?: boolean;
 }
 
 export interface ElementTableRow {
@@ -229,7 +231,7 @@ function elementTable(input: ViewInput, projection: Projection): ElementTable {
       case "documentation":
         return { key: column.kind, title: "Text", role: "text" };
       case "view":
-        return { key: `view:${column.name}`, title: column.name, role: "text" };
+        return { key: `view:${column.name}`, title: column.name, role: "text", declared: true };
     }
   });
   const nodeBySource = new Map<number, number>();

@@ -3,6 +3,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
 mod ends;
 mod sequence;
 mod sequence_order;
+mod table_columns;
 mod tables;
 
 pub use sequence::{
@@ -13,6 +14,9 @@ pub use sequence::{
 
 use ends::{DrawnEnds, EndReading, ExposureContexts, ViewEnds};
 use sysml_contract::{CASE_ACTOR_EDGE, CASE_SUBJECT_EDGE, FRAME_EDGE, INCLUDE_USE_CASE_EDGE};
+pub use table_columns::{
+    ChosenTableColumn, DeclaredTableColumn, TableColumnKind, TableColumnOption, TableColumns,
+};
 
 use crate::{
     ElementDetails, ElementKind, ElementSearch, ElementSource, FeatureDirection,
@@ -3338,66 +3342,39 @@ impl PublishedResolution {
         children: &BTreeMap<SymbolId, Vec<SymbolId>>,
         reasons: &mut BTreeSet<DiagramIncompleteReason>,
     ) -> DiagramElementTable {
-        let column_anchor = resolved_values(self.search_elements(ElementSearch {
-            kind: ElementKind::ViewUsage,
-            source: ElementSource::StandardLibrary,
-        }))
-        .iter()
-        .find(|entry| {
-            self.qualified_name(entry.identity) == Some("Views::asElementTable::columnView")
-        })
-        .map(|entry| entry.identity);
         let owned_rendering = match self.view_rendering(view).answer {
             QueryAnswer::Resolved(Some(rendering)) => rendering.owned_rendering,
             _ => target,
         };
-        let mut seen = BTreeSet::new();
         let mut declared_columns = Vec::new();
         let mut column_exposures = Vec::new();
-        for owner in [owned_rendering, target] {
-            for entry in resolved_values(self.effective_features(owner)) {
-                if entry.kind != ElementKind::ViewUsage || !seen.insert(entry.identity) {
-                    continue;
-                }
-                if !column_anchor.is_some_and(|anchor| {
-                    entry.identity != anchor
-                        && resolved_values(self.all_supertypes(
-                            entry.identity,
-                            crate::SpecializationScope::FeatureSpecialization,
-                        ))
-                        .contains(&anchor)
-                }) {
-                    continue;
-                }
-                let exposes = children
-                    .get(&entry.identity)
-                    .into_iter()
-                    .flatten()
-                    .any(|child| {
-                        entries
-                            .get(child)
-                            .is_some_and(|child| child.kind == ElementKind::Expose)
-                    });
-                let exposure =
-                    exposes.then(|| match self.view_exposed_elements(entry.identity).answer {
-                        QueryAnswer::Resolved(exposed) => {
-                            reasons.extend(exposed.obstacles.iter().map(diagram_exposure_reason));
-                            exposed.elements.iter().copied().collect::<BTreeSet<_>>()
-                        }
-                        _ => {
-                            reasons.insert(DiagramIncompleteReason::ViewFilterUnsupported);
-                            BTreeSet::new()
-                        }
-                    });
-                let ordinal = column_exposures.len() + 1;
-                declared_columns.push(DiagramTableColumn::View {
-                    view: entry.identity,
-                    name: entry
-                        .name
-                        .unwrap_or_else(|| format!("Column {ordinal}").into_boxed_str()),
+        for column in self.table_column_views(owned_rendering, target) {
+            let entry = column.entry;
+            let exposes = children
+                .get(&entry.identity)
+                .into_iter()
+                .flatten()
+                .any(|child| {
+                    entries
+                        .get(child)
+                        .is_some_and(|child| child.kind == ElementKind::Expose)
                 });
-                column_exposures.push((entry.identity, exposure));
-            }
+            let exposure =
+                exposes.then(|| match self.view_exposed_elements(entry.identity).answer {
+                    QueryAnswer::Resolved(exposed) => {
+                        reasons.extend(exposed.obstacles.iter().map(diagram_exposure_reason));
+                        exposed.elements.iter().copied().collect::<BTreeSet<_>>()
+                    }
+                    _ => {
+                        reasons.insert(DiagramIncompleteReason::ViewFilterUnsupported);
+                        BTreeSet::new()
+                    }
+                });
+            declared_columns.push(DiagramTableColumn::View {
+                view: entry.identity,
+                name: column.title,
+            });
+            column_exposures.push((entry.identity, exposure));
         }
 
         let column_features = column_exposures
@@ -3406,51 +3383,9 @@ impl PublishedResolution {
             .flatten()
             .copied()
             .collect::<BTreeSet<_>>();
-        let text_features = column_features
-            .iter()
-            .copied()
-            .filter(|feature| self.reflects_text(*feature))
-            .collect::<Vec<_>>();
-        // A case says what it is for in its objective, so that is its text when it has none of its
-        // own and no declared column says which of the two to show.
-        let objective_stands_in = text_features.is_empty()
-            && !column_features
-                .iter()
-                .any(|feature| self.is_objective(*feature));
-        // The text column is there for requirements, whose text is their content (an empty cell
-        // is a requirement without one), and for any other element that documents itself.
-        let texts = exposed
-            .iter()
-            .filter_map(|element| {
-                let entry = entries.get(element)?;
-                let text = if entry.kind.conforms_to(ElementKind::RequirementUsage) {
-                    self.requirement_text(*element)
-                } else {
-                    let own = self.own_documentation(*element).join("\n");
-                    if own.is_empty() && objective_stands_in && is_case(entry.kind) {
-                        self.case_objective_text(*element)
-                    } else {
-                        own
-                    }
-                };
-                (!text.is_empty()).then_some((*element, text))
-            })
-            .collect::<BTreeMap<_, _>>();
-        // A declared column that gives these texts under a name of its own takes the place of this
-        // one.
-        let is_replaced = !text_features.is_empty()
-            && texts.keys().all(|element| {
-                text_features
-                    .iter()
-                    .any(|feature| self.reflected_text(*element, *feature).is_some())
-            });
-        let documentation = !is_replaced
-            && (!texts.is_empty()
-                || exposed.iter().any(|id| {
-                    entries
-                        .get(id)
-                        .is_some_and(|entry| is_table_requirement(entry.kind))
-                }));
+        let automatic = self.automatic_table_texts(exposed, entries, &column_features);
+        let documentation = automatic.is_some();
+        let texts = automatic.unwrap_or_default();
         let connects = self.connected_elements(exposed);
         let mut columns = vec![DiagramTableColumn::Identifier, DiagramTableColumn::Name];
         if !connects.is_empty() {
@@ -3524,6 +3459,101 @@ impl PublishedResolution {
             columns: columns.into_boxed_slice(),
             rows: rows.into_boxed_slice(),
         }
+    }
+
+    /// The column views a rendering of a table has: those written in the view's own `render`
+    /// first, then those of the rendering it names, each in declared order (SysML 9.2.19.2.1).
+    fn table_column_views(&self, owned: SymbolId, target: SymbolId) -> Vec<TableColumnView> {
+        let column_anchor = resolved_values(self.search_elements(ElementSearch {
+            kind: ElementKind::ViewUsage,
+            source: ElementSource::StandardLibrary,
+        }))
+        .iter()
+        .find(|entry| {
+            self.qualified_name(entry.identity) == Some("Views::asElementTable::columnView")
+        })
+        .map(|entry| entry.identity);
+        let Some(anchor) = column_anchor else {
+            return Vec::new();
+        };
+        let mut seen = BTreeSet::new();
+        let mut columns = Vec::<TableColumnView>::new();
+        for owner in [owned, target] {
+            for entry in resolved_values(self.effective_features(owner)) {
+                if entry.kind != ElementKind::ViewUsage
+                    || entry.identity == anchor
+                    || !seen.insert(entry.identity)
+                    || !resolved_values(self.all_supertypes(
+                        entry.identity,
+                        crate::SpecializationScope::FeatureSpecialization,
+                    ))
+                    .contains(&anchor)
+                {
+                    continue;
+                }
+                let title = entry
+                    .name
+                    .clone()
+                    .unwrap_or_else(|| format!("Column {}", columns.len() + 1).into_boxed_str());
+                columns.push(TableColumnView { entry, title });
+            }
+        }
+        columns
+    }
+
+    /// What the `Text` column that a table has of its own shows for each of `exposed`, beside
+    /// declared columns that expose `column_features`. `None` where the table has no such column.
+    fn automatic_table_texts(
+        &self,
+        exposed: &BTreeSet<SymbolId>,
+        entries: &BTreeMap<SymbolId, SymbolEntry>,
+        column_features: &BTreeSet<SymbolId>,
+    ) -> Option<BTreeMap<SymbolId, String>> {
+        let text_features = column_features
+            .iter()
+            .copied()
+            .filter(|feature| self.reflects_text(*feature))
+            .collect::<Vec<_>>();
+        // A case says what it is for in its objective, so that is its text when it has none of its
+        // own and no declared column says which of the two to show.
+        let objective_stands_in = text_features.is_empty()
+            && !column_features
+                .iter()
+                .any(|feature| self.is_objective(*feature));
+        // The text column is there for requirements, whose text is their content (an empty cell
+        // is a requirement without one), and for any other element that documents itself.
+        let texts = exposed
+            .iter()
+            .filter_map(|element| {
+                let entry = entries.get(element)?;
+                let text = if entry.kind.conforms_to(ElementKind::RequirementUsage) {
+                    self.requirement_text(*element)
+                } else {
+                    let own = self.own_documentation(*element).join("\n");
+                    if own.is_empty() && objective_stands_in && is_case(entry.kind) {
+                        self.case_objective_text(*element)
+                    } else {
+                        own
+                    }
+                };
+                (!text.is_empty()).then_some((*element, text))
+            })
+            .collect::<BTreeMap<_, _>>();
+        // A declared column that gives these texts under a name of its own takes the place of this
+        // one.
+        let is_replaced = !text_features.is_empty()
+            && texts.keys().all(|element| {
+                text_features
+                    .iter()
+                    .any(|feature| self.reflected_text(*element, *feature).is_some())
+            });
+        let has_text = !texts.is_empty()
+            || exposed.iter().any(|id| {
+                entries
+                    .get(id)
+                    .is_some_and(|entry| is_table_requirement(entry.kind))
+            });
+        (has_text && !is_replaced).then_some(texts)
     }
 
     /// The elements each connection or interface usage in `exposed` joins, by name and in
@@ -4340,6 +4370,12 @@ fn is_documented_requirement(kind: ElementKind) -> bool {
             | ElementKind::ConcernDefinition
             | ElementKind::ConcernUsage
     )
+}
+
+/// A column view of a table, with the title the table gives it.
+struct TableColumnView {
+    entry: SymbolEntry,
+    title: Box<str>,
 }
 
 fn is_table_requirement(kind: ElementKind) -> bool {

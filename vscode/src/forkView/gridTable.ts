@@ -32,6 +32,17 @@ import {
 
 type Order = "model" | "asc" | "desc";
 
+export interface TableOrder {
+  by: string;
+  title: string;
+  order: Order;
+}
+
+const MODEL_ORDER: TableOrder = { by: "name", title: "Name", order: "model" };
+/** A column whose longest text is shorter takes only the width it needs. */
+const SHORT_TEXT = 32;
+const DECLARATION = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M6 3 2 8l4 5M10 3l4 5-4 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 /** What the reader chose for one view; kept while the panel shows other views. */
 interface GridState {
   query: string;
@@ -40,8 +51,8 @@ interface GridState {
   gapsOnly: boolean;
   /** Matrix rows: by name, or by trace count. */
   rowOrder: { by: "name" | "count"; order: Order };
-  /** Table rows: by the column of this key. */
-  tableOrder: { by: string; order: Order };
+  /** Table rows: by the column of this key, called `title` when it was last on screen. */
+  tableOrder: TableOrder;
   columnOrder: Order;
 }
 
@@ -112,7 +123,21 @@ table.fg-table { border-collapse: separate; border-spacing: 0; font-size: 11.5px
 .fg-table td.fg-hot-cell { background: var(--fg-hover); box-shadow: inset 0 0 0 1px var(--fg-hover-text); }
 .fg-table thead th.fg-hot-col .fg-label, .fg-table .fg-hot-row th .fg-label { color: var(--fg-hover-text); font-weight: 600; }
 .fg-table.fg-element td { padding: 5px 10px; vertical-align: top; }
-.fg-table.fg-element td.fg-text { white-space: pre-wrap; min-width: 16em; max-width: 46em; }
+.fg-table.fg-element td.fg-text { white-space: pre-wrap; max-width: 46em; }
+.fg-table.fg-element td.fg-long { min-width: 16em; }
+.fg-table.fg-element .fg-fixed { position: sticky; z-index: 1; }
+.fg-table.fg-element thead .fg-fixed { z-index: 3; }
+.fg-table.fg-element tbody td.fg-fixed { background: var(--fg-fill); }
+.fg-table.fg-element tbody tr:nth-child(even) td.fg-fixed { background: var(--fg-stripe); }
+.fg-table.fg-element tbody tr:hover td.fg-fixed { background: var(--fg-cross); }
+.fg-table.fg-element .fg-fixed.fg-last { border-right-color: var(--fg-strong-rule); }
+.fg-heading { display: flex; align-items: center; }
+.fg-go { display: inline-flex; flex: none; background: none; border: none; border-radius: 3px; color: var(--fg-muted); padding: 4px; margin-right: 6px; cursor: pointer; opacity: 0.6; }
+.fg-go:hover, .fg-go:focus-visible { color: var(--fg-hover-text); opacity: 1; }
+.fg-notice { display: flex; align-items: center; gap: 10px; border-radius: 4px; padding: 5px 10px; font-size: 12px; background: var(--fg-cross); color: var(--fg-text); }
+.fg-notice span { flex: 1; }
+.fg-notice[hidden] { display: none; }
+.fg-notice button { background: none; border: none; font: inherit; color: var(--fg-hover-text); text-decoration: underline; cursor: pointer; padding: 2px 4px; }
 .fg-table.fg-element td.fg-id-cell { font-family: '${TOKENS.font.mono}', monospace; font-size: 11px; color: var(--fg-id-text); white-space: nowrap; cursor: pointer; }
 .fg-table.fg-element td.fg-name-cell { color: var(--fg-header-text); white-space: nowrap; cursor: pointer; }
 .fg-table.fg-element td.fg-name-cell:hover, .fg-table.fg-element td.fg-id-cell:hover { text-decoration: underline; }
@@ -154,6 +179,7 @@ function nextOrder(order: Order): Order {
 
 export class GridTable {
   private readonly head = element("div", "fg-head");
+  private readonly notice = element("div", "fg-notice");
   private readonly bar = element("div", "fg-bar");
   private readonly scroll = element("div", "fg-scroll");
   private readonly search = element("input");
@@ -170,10 +196,14 @@ export class GridTable {
 
   private readonly root: HTMLElement;
   private readonly navigate: (node: number) => void;
+  private readonly goToColumn: (key: string) => void;
 
-  constructor(root: HTMLElement, navigate: (node: number) => void) {
+  constructor(root: HTMLElement, navigate: (node: number) => void, goToColumn: (key: string) => void) {
     this.root = root;
     this.navigate = navigate;
+    this.goToColumn = goToColumn;
+    this.notice.setAttribute("role", "status");
+    this.notice.hidden = true;
     if (!document.getElementById("fg-style")) {
       const style = element("style");
       style.id = "fg-style";
@@ -189,7 +219,7 @@ export class GridTable {
       this.renderBody();
     });
     this.bar.replaceChildren(this.search, this.tools);
-    root.replaceChildren(this.head, this.bar, this.scroll);
+    root.replaceChildren(this.head, this.notice, this.bar, this.scroll);
     this.scroll.addEventListener("pointerover", (event) => this.hover(event.target as Element));
     this.scroll.addEventListener("pointerleave", () => this.clearHot());
     this.scroll.addEventListener("click", (event) => {
@@ -201,11 +231,30 @@ export class GridTable {
 
   /** Shows a grid. The same view keeps the reader's search, sort and filters across edits. */
   show(model: GridModel, key: string): void {
+    if (key !== this.key) this.tell(undefined);
     this.model = model;
     this.key = key;
     this.search.value = this.state().query;
     this.renderHead();
     this.renderBody();
+  }
+
+  /** Says in one line what happened to the table; `undefined` takes the last one away. */
+  tell(text: string | undefined): void {
+    this.notice.hidden = text === undefined;
+    if (text === undefined) return;
+    const done = element("button", undefined, "OK");
+    done.addEventListener("click", () => this.tell(undefined));
+    this.notice.replaceChildren(element("span", undefined, text), done);
+  }
+
+  /** The order of the rows of the table on screen, to give back with `setOrder`. */
+  order(): TableOrder {
+    return this.state().tableOrder;
+  }
+
+  setOrder(order: TableOrder): void {
+    this.state().tableOrder = order;
   }
 
   setTheme(theme: ThemeName): void {
@@ -226,7 +275,7 @@ export class GridTable {
   private state(): GridState {
     let state = this.states.get(this.key);
     if (!state) {
-      state = { query: "", filters: new Set(), gapsOnly: false, rowOrder: { by: "name", order: "model" }, tableOrder: { by: "name", order: "model" }, columnOrder: "model" };
+      state = { query: "", filters: new Set(), gapsOnly: false, rowOrder: { by: "name", order: "model" }, tableOrder: MODEL_ORDER, columnOrder: "model" };
       this.states.set(this.key, state);
     }
     return state;
@@ -537,8 +586,13 @@ export class GridTable {
     const query = state.query.trim().toLowerCase();
     let rows = table.rows.map((_, index) => index);
     if (query) rows = rows.filter((index) => table.rows[index].cells.some((cell) => cell.toLowerCase().includes(query)));
-    // An edit of the model can take away the column that orders the rows, and the order with it.
-    if (!table.columns.some((column) => column.key === state.tableOrder.by)) state.tableOrder = { by: "name", order: "model" };
+    // Without the column that orders them, the rows are back in the order of the model.
+    const ordering = table.columns.find((column) => column.key === state.tableOrder.by);
+    if (ordering) state.tableOrder = { ...state.tableOrder, title: ordering.title };
+    else {
+      if (state.tableOrder.order !== "model") this.tell(`The table was sorted by “${state.tableOrder.title}”. That column is gone, so the rows are back in model order.`);
+      state.tableOrder = MODEL_ORDER;
+    }
     const { order } = state.tableOrder;
     const by = table.columns.findIndex((column) => column.key === state.tableOrder.by);
     if (order !== "model") {
@@ -561,20 +615,32 @@ export class GridTable {
       button.dataset.active = String(active);
       button.title = `Sort by ${column.title}`;
       button.addEventListener("click", () => {
-        state.tableOrder = { by: column.key, order: by === position ? nextOrder(order) : "asc" };
+        this.tell(undefined);
+        state.tableOrder = { by: column.key, title: column.title, order: by === position ? nextOrder(order) : "asc" };
         this.renderBody();
       });
-      th.appendChild(button);
+      const heading = element("div", "fg-heading");
+      heading.appendChild(button);
+      if (column.declared) {
+        const go = element("button", "fg-go");
+        go.innerHTML = DECLARATION;
+        go.title = "Go to the declaration of this column";
+        go.setAttribute("aria-label", `Go to the declaration of ${column.title}`);
+        go.addEventListener("click", () => this.goToColumn(column.key));
+        heading.appendChild(go);
+      }
+      th.appendChild(heading);
       headRow.appendChild(th);
     });
     head.appendChild(headRow);
     const body = element("tbody");
+    const long = table.columns.map((_, position) => table.rows.some((row) => row.cells[position].length > SHORT_TEXT));
     for (const index of rows) {
       const row = table.rows[index];
       const tr = element("tr");
       row.cells.forEach((cell, position) => {
         const role = table.columns[position].role;
-        const td = element("td", role === "id" ? "fg-id-cell" : role === "name" ? "fg-name-cell" : "fg-text", cell);
+        const td = element("td", role === "id" ? "fg-id-cell" : role === "name" ? "fg-name-cell" : long[position] ? "fg-text fg-long" : "fg-text", cell);
         if (role !== "text" && row.node !== null) {
           td.dataset.node = String(row.node);
           td.title = "Click to open its declaration";
@@ -585,7 +651,44 @@ export class GridTable {
     }
     element_.append(head, body);
     this.columnCells = new Map();
+    const { scrollLeft, scrollTop } = this.scroll;
     this.scroll.replaceChildren(element_);
+    if (rows.length === 0) {
+      const none = element("div", "fg-empty", `No row contains “${state.query.trim()}” in the columns shown.`);
+      const clear = element("button", "fg-chip", "Clear search");
+      clear.addEventListener("click", () => {
+        state.query = this.search.value = "";
+        this.renderBody();
+      });
+      none.appendChild(clear);
+      this.scroll.appendChild(none);
+    }
+    this.holdNames(table, element_);
+    this.scroll.scrollTo(scrollLeft, scrollTop);
+  }
+
+  /** The ID and the name stay in sight while the other columns scroll sideways. */
+  private holdNames(table: ElementTable, shown: HTMLTableElement): void {
+    const held = table.columns.findIndex((column) => column.role === "text");
+    const count = held < 0 ? table.columns.length : held;
+    const widths = [...shown.rows[0].cells].slice(0, count).map((cell) => cell.getBoundingClientRect().width);
+    // In a narrow panel they would leave no room for what scrolls.
+    if (widths.reduce((total, width) => total + width, 0) > this.scroll.clientWidth * 0.6) return;
+    let left = 0;
+    widths.forEach((width, position) => {
+      for (const row of shown.rows) {
+        const cell = row.cells[position];
+        cell.classList.add("fg-fixed");
+        cell.classList.toggle("fg-last", position === count - 1);
+        cell.style.left = `${left}px`;
+      }
+      left += width;
+    });
+  }
+
+  /** Whether the table is wider than the panel. */
+  scrolls(): boolean {
+    return !!this.scroll && this.scroll.scrollWidth > this.scroll.clientWidth;
   }
 
   private clearHot(): void {

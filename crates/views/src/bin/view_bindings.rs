@@ -1,11 +1,14 @@
-//! Generate and verify the TypeScript bindings for the view specification and Traceability Tree
-//! documents.
+//! Generate and verify the TypeScript bindings for the view specification, Traceability Tree and
+//! table columns documents.
 
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
 use ts_rs::TS;
+use views::table_columns_wire::{
+    TableColumnsEditParams, TableColumnsEditResult, TableColumnsParams, TableColumnsResult,
+};
 use views::trace_wire::{TraceFocusParams, TraceFocusResult, TraceLevelsParams, TraceLevelsResult};
 use views::wire::{ViewSpecificationDocument, ViewSpecificationParams, ViewSpecificationResult};
 
@@ -131,6 +134,21 @@ fn run() -> Result<(), String> {
             "export const TRACE_FOCUS_METHOD = {:?} as const;\nexport const TRACE_LEVELS_METHOD = {:?} as const;\n",
             views::trace::TRACE_FOCUS_METHOD,
             views::trace::TRACE_LEVELS_METHOD
+        ),
+        check,
+    )?;
+    publish(
+        "table-columns",
+        &[
+            TableColumnsParams::export_all,
+            TableColumnsResult::export_all,
+            TableColumnsEditParams::export_all,
+            TableColumnsEditResult::export_all,
+        ],
+        &format!(
+            "export const TABLE_COLUMNS_METHOD = {:?} as const;\nexport const TABLE_COLUMNS_EDIT_METHOD = {:?} as const;\n",
+            views::table_columns_wire::TABLE_COLUMNS_METHOD,
+            views::table_columns_wire::TABLE_COLUMNS_EDIT_METHOD
         ),
         check,
     )

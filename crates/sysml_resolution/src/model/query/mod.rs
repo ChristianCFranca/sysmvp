@@ -8,7 +8,8 @@ mod import_plan;
 mod inherited_verifications;
 mod model_edit;
 pub use model_edit::{
-    EditPlan, EditRefusal, EditTarget, NewMember, SuggestedView, UsageKind, ViewSuggestion,
+    EditPlan, EditRefusal, EditTarget, NewMember, SuggestedView, TableColumnDeclaration,
+    TableColumnsPlan, TableRendering, UsageKind, ViewSuggestion,
 };
 mod redefinition;
 mod repair;
