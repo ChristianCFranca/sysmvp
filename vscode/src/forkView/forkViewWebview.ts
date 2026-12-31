@@ -23,6 +23,7 @@ import {
   type ThemeName,
   type ViewInput,
 } from "../../view-renderer/src/index.ts";
+import { ColumnsWindow } from "./columnsWindow.ts";
 import { GridTable } from "./gridTable.ts";
 import { SequencePane, type SequencePlace } from "./sequencePane.ts";
 import type { ForkViewCatalog, ForkViewHostMessage, ForkViewInput, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
@@ -51,9 +52,24 @@ const csvButton = document.getElementById("fv-csv") as HTMLButtonElement;
 const canvasButtons = ["fv-fit", "fv-actual", "fv-background-grid"].map((id) => document.getElementById(id)).filter((button): button is HTMLElement => !!button);
 /** Buttons that act on the view on screen, disabled while there is none. */
 const viewButtons = ["fv-fit", "fv-actual", "fv-export", "fv-png"].map((id) => document.getElementById(id) as HTMLButtonElement);
-const gridTable = new GridTable(gridRoot, (node) => vscode.postMessage({ type: "navigate", node }));
+const gridTable: GridTable = new GridTable(gridRoot, (node) => vscode.postMessage({ type: "navigate", node }), (key) => columnsWindow.goToColumn(key));
 /** The Grid View on screen, if the selected view is one: a table instead of a drawing. */
 let grid: GridModel | undefined;
+/** The columns a person chooses for the table show in it before they are in the model. */
+const columnsWindow = new ColumnsWindow(document.getElementById("fv-columns-window") as HTMLElement, document.getElementById("fv-columns") as HTMLButtonElement, {
+  post: (message) => vscode.postMessage(message),
+  preview: (table) => {
+    if (!lastTable) return;
+    grid = table ? { ...lastTable.model, content: table } : lastTable.model;
+    gridTable.show(grid, lastTable.handle);
+  },
+  order: () => gridTable.order(),
+  setOrder: (order) => gridTable.setOrder(order),
+  scrolls: () => gridTable.scrolls(),
+  tell: (text) => gridTable.tell(text),
+});
+/** The table on screen as the model has it. */
+let lastTable: { handle: string; model: GridModel } | undefined;
 
 /** Pan and zoom. The drawing keeps at least this much of itself on screen, in pixels. */
 const KEEP_VISIBLE = 64;
@@ -163,6 +179,10 @@ function showControls(shown: "table" | "sequence" | "scene"): void {
   csvButton.hidden = !table;
   for (const button of canvasButtons) button.hidden = table;
   orientationButton.hidden = shown !== "scene";
+  if (!table) {
+    lastTable = undefined;
+    columnsWindow.show(undefined);
+  }
   if (shown !== "sequence") sequence.hide();
 }
 
@@ -354,7 +374,11 @@ async function draw(next: NonNullable<typeof lastRender>, refit = false): Promis
       grid = model;
       stage.replaceChildren();
       showControls("table");
+      lastTable = { handle: next.handle, model };
       gridTable.show(model, next.handle);
+      // Only a table that a rendering describes has columns to declare.
+      const { content } = model;
+      columnsWindow.show(input.product.elementTable && content.layout === "table" ? { handle: next.handle, name: viewName, table: content } : undefined);
       enableViewButtons(true);
       showStatus("", false);
       showOrientation();
@@ -644,6 +668,11 @@ new MutationObserver(() => {
   if (themePreference === "auto") paint();
 }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
+document.addEventListener("keydown", (event) => {
+  const picking = document.getElementById("fv-popover")?.hidden === false;
+  if (event.key === "Escape" && !picking && !event.defaultPrevented && columnsWindow.escape()) event.preventDefault();
+});
+
 window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) => {
   const message = event.data;
   if (message.type === "render") void render(message);
@@ -651,6 +680,7 @@ window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) =>
   else if (message.type === "failed") showFailed(message);
   else if (message.type === "catalog") picker.setCatalog(message.catalog);
   else if (message.type === "follow") picker.setFollow(message.follow);
+  else if (message.type === "columns" || message.type === "columnsEdit") columnsWindow.receive(message);
   else if (message.type === "exportPng") void exportPng(message.transparent);
   else if (message.type === "backgroundGrid") showBackgroundGrid(message.shown);
   else if (message.type === "theme") {

@@ -47,7 +47,7 @@ pub struct ModelEditError {
 }
 
 impl ModelEditError {
-    fn new(code: &'static str, message: impl Into<Cow<'static, str>>) -> Self {
+    pub(crate) fn new(code: &'static str, message: impl Into<Cow<'static, str>>) -> Self {
         Self {
             code,
             message: message.into(),
@@ -59,7 +59,7 @@ impl ModelEditError {
         self.code == STALE
     }
 
-    fn stale() -> Self {
+    pub(crate) fn stale() -> Self {
         Self::new(STALE, "The model changed. Refresh the view and try again.")
     }
 }
@@ -306,9 +306,9 @@ fn edit_in<W: WorkspaceSnapshot>(
 }
 
 /// The published sources a plan addresses, checked against what the editor holds.
-struct Sources<'w, W> {
+pub(crate) struct Sources<'w, W> {
     workspace: &'w W,
-    model: &'w PublishedModel,
+    pub(crate) model: &'w PublishedModel,
     /// Documents whose editor text was already found to be the published text.
     current:
         std::cell::RefCell<std::collections::BTreeSet<sysml_query::resolved_slice::DocumentId>>,
@@ -319,7 +319,7 @@ struct Sources<'w, W> {
 }
 
 impl<'w, W: WorkspaceSnapshot> Sources<'w, W> {
-    fn new(workspace: &'w W, model: &'w PublishedModel) -> Self {
+    pub(crate) fn new(workspace: &'w W, model: &'w PublishedModel) -> Self {
         Self {
             workspace,
             model,
@@ -328,7 +328,7 @@ impl<'w, W: WorkspaceSnapshot> Sources<'w, W> {
         }
     }
 
-    fn uri(
+    pub(crate) fn uri(
         &self,
         document: sysml_query::resolved_slice::DocumentId,
     ) -> Result<Url, ModelEditError> {
@@ -344,7 +344,7 @@ impl<'w, W: WorkspaceSnapshot> Sources<'w, W> {
     }
 
     /// The published text of `document`, provided the editor still holds exactly that text.
-    fn text(
+    pub(crate) fn text(
         &self,
         document: sysml_query::resolved_slice::DocumentId,
     ) -> Result<&str, ModelEditError> {
@@ -361,7 +361,7 @@ impl<'w, W: WorkspaceSnapshot> Sources<'w, W> {
         Ok(published)
     }
 
-    fn parsed(
+    pub(crate) fn parsed(
         &self,
         document: sysml_query::resolved_slice::DocumentId,
     ) -> Result<sysml_query::syntax::ParsedSource, ModelEditError> {
@@ -377,7 +377,10 @@ impl<'w, W: WorkspaceSnapshot> Sources<'w, W> {
     }
 
     /// The byte offsets of `location` in its document's published text.
-    fn byte_range(&self, location: SourceLocation) -> Result<(usize, usize), ModelEditError> {
+    pub(crate) fn byte_range(
+        &self,
+        location: SourceLocation,
+    ) -> Result<(usize, usize), ModelEditError> {
         let text = self.text(location.document)?;
         let lines = std::rc::Rc::clone(
             self.lines
@@ -396,7 +399,7 @@ impl<'w, W: WorkspaceSnapshot> Sources<'w, W> {
     }
 
     /// The edits for `replacements`, provided each document still parses cleanly with them.
-    fn text_edits(
+    pub(crate) fn text_edits(
         &self,
         replacements: Vec<(SourceLocation, String)>,
     ) -> Result<Vec<TextEditDto>, ModelEditError> {

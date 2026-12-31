@@ -144,9 +144,9 @@ const SUGGESTED_SUBJECTS: usize = 6;
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct ViewAddress {
-    project_uri: Url,
-    model_digest: String,
-    view_handle: String,
+    pub(super) project_uri: Url,
+    pub(super) model_digest: String,
+    pub(super) view_handle: String,
 }
 
 #[derive(Deserialize)]
@@ -218,6 +218,17 @@ impl Backend {
         if edit.edits.is_empty() {
             return Ok(ModelEditResult::Applied { created: None });
         }
+        self.apply_edits(&state, edit.edits).await?;
+        Ok(ModelEditResult::Applied { created })
+    }
+
+    /// Apply `edits`, spelled against the publication of `state`, as one versioned workspace edit.
+    pub(super) async fn apply_edits(
+        &self,
+        state: &ServerState,
+        edits: Vec<language_service::dto::TextEditDto>,
+    ) -> Result<()> {
+        let snapshot = ServerStateSnapshot::new(state, false);
         if !self
             .runtime_config
             .get()
@@ -228,7 +239,7 @@ impl Backend {
             ));
         }
         let mut documents = BTreeMap::<String, (Url, Vec<TextEdit>)>::new();
-        for edit in edit.edits {
+        for edit in edits {
             let uri =
                 language_service::WorkspaceSnapshot::resolve_uri_for_path(&snapshot, &edit.path)
                     .ok_or_else(Error::content_modified)?;
@@ -277,7 +288,7 @@ impl Backend {
             })
             .await?;
         if response.applied {
-            Ok(ModelEditResult::Applied { created })
+            Ok(())
         } else {
             Err(refusal(
                 "editor-refused",
@@ -442,7 +453,10 @@ impl Backend {
 
     /// The current state and what the view the client rendered addresses, provided that view was
     /// projected from the current publication.
-    async fn view_context(&self, view: &ViewAddress) -> Result<(Arc<ServerState>, ViewContext)> {
+    pub(super) async fn view_context(
+        &self,
+        view: &ViewAddress,
+    ) -> Result<(Arc<ServerState>, ViewContext)> {
         let owner = self
             .projects
             .query_handle_for_uri(&view.project_uri, None)
@@ -495,15 +509,15 @@ impl Backend {
 }
 
 /// What a rendered view addresses: its identity, its table rows and its relationship matrix.
-struct ViewContext {
-    publication: Arc<sysml_query::resolved_slice::PublishedModel>,
+pub(super) struct ViewContext {
+    pub(super) publication: Arc<sysml_query::resolved_slice::PublishedModel>,
     /// `None` for a default view, which the model does not declare.
-    view: Option<SymbolId>,
+    pub(super) view: Option<SymbolId>,
     nodes: Vec<generator_api::DiagramNodeAddress>,
     /// Where each node's presentation key is in `nodes`.
     node_keys: HashMap<String, usize>,
     /// `None` for a view that does not render as an element table.
-    rows: Option<Box<[DiagramTableRow]>>,
+    pub(super) rows: Option<Box<[DiagramTableRow]>>,
     matrix: Option<generator_api::DiagramMatrix>,
 }
 
@@ -692,14 +706,14 @@ fn edit_target(
 }
 
 /// The refusal for an edit to a default view's own declaration, which the model does not have.
-fn undeclared_view() -> Error {
+pub(super) fn undeclared_view() -> Error {
     refusal(
         "absent",
         "The view has no declaration in the model. Add the view to the model first.",
     )
 }
 
-fn edit_error(error: language_service::model_editing::ModelEditError) -> Error {
+pub(super) fn edit_error(error: language_service::model_editing::ModelEditError) -> Error {
     if error.is_stale() {
         Error::content_modified()
     } else {
@@ -708,7 +722,7 @@ fn edit_error(error: language_service::model_editing::ModelEditError) -> Error {
 }
 
 /// A typed refusal: `data.code` is stable, the message is for the modeller.
-fn refusal(code: &str, message: impl Into<String>) -> Error {
+pub(super) fn refusal(code: &str, message: impl Into<String>) -> Error {
     let message = message.into();
     Error {
         code: ErrorCode::InvalidParams,

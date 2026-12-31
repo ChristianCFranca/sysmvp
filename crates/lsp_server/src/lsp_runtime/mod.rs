@@ -14,6 +14,7 @@ mod presentation;
 mod project_registry;
 mod references_resolver;
 mod symbols;
+mod table_columns;
 mod view_layout;
 
 use std::sync::Arc;
@@ -1257,6 +1258,14 @@ pub async fn run(config: Arc<Spec42Config>, server_name: &str) {
         Backend::spec42_model_edit_affordances,
     )
     .custom_method("spec42/modelEditTypes", Backend::spec42_model_edit_types)
+    .custom_method(
+        ::views::table_columns_wire::TABLE_COLUMNS_METHOD,
+        Backend::spec42_table_columns,
+    )
+    .custom_method(
+        ::views::table_columns_wire::TABLE_COLUMNS_EDIT_METHOD,
+        Backend::spec42_table_columns_edit,
+    )
     .custom_method("spec42/viewSuggestions", Backend::spec42_view_suggestions)
     .custom_method("spec42/viewLayout", Backend::spec42_view_layout)
     .custom_method("spec42/layout", Backend::spec42_layout)

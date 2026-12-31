@@ -370,6 +370,36 @@ The **Text** column is there by default. To give it another title, declare a col
 last two exposures: it takes the place of **Text**. In that default column, a case that has no `doc`
 of its own shows the text of its objective, unless a declared column shows it.
 
+#### Choose the columns with clicks
+
+**Columns**, in the toolbar of a table, opens a window under it that writes these declarations for
+you.
+
+![The Columns window](../pictures/columns-window.png)
+
+- **In the table** lists the columns there are. Type to change a title, drag or use the arrows to
+  change the order, and take a column off with the cross. **ID** and **Name** are always there. The
+  table keeps its **Text** column until a column of yours shows the same.
+- **Available** lists what the elements in the rows can show: the subject, the actors and the text of
+  the objective of a case, their attributes, the metadata written on them. Beside each one is the
+  number of rows that have a value.
+- **SysML** shows the lines the change writes and removes.
+
+The table follows each choice at once. The model changes when you press **Apply**, in one edit: one
+`Ctrl+Z` in the editor takes all of it back. The file is left unsaved, like any other edit.
+
+What you wrote by hand stays: a column the window cannot describe keeps its text and its comments,
+and you can still move it, rename it or take it off. The `</>` beside a column goes to its line in
+the model.
+
+When several views use the same `rendering`, the window asks what to change. **Change only this
+view** copies the columns into the view and leaves the rendering as it is. A rendering of a library
+is never changed: the columns are copied into the view.
+
+A traceability matrix has no columns to choose: its columns are the elements of the second `expose`.
+
+#### Metadata in a General View
+
 A General View needs no column for metadata: it writes what the annotations say in the element's
 `metadata` compartment.
 

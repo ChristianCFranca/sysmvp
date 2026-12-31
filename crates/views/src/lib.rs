@@ -11,6 +11,7 @@
 //! Nothing here evaluates a filter, resolves a name or decides membership. Each count and each
 //! outcome is the answer of one facade query; this crate labels and counts those answers.
 
+pub mod table_columns_wire;
 pub mod trace;
 pub mod trace_wire;
 pub mod wire;

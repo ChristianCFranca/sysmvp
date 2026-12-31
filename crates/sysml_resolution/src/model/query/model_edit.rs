@@ -7,9 +7,11 @@
 
 use crate::model::{DeclarationId, DeclarationKind};
 
+mod table_columns;
 mod view_suggestion;
 use crate::{AnnotationForm, NavigationTarget, OccurrenceRole, SourceLocation, SymbolId};
 use source_identity::SourceRole;
+pub use table_columns::{TableColumnDeclaration, TableColumnsPlan, TableRendering};
 pub use view_suggestion::{SuggestedView, ViewSuggestion};
 
 use crate::model::resolver::SemanticModel;

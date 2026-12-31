@@ -2,6 +2,11 @@
 // `vscode` module so the webview bundle and its typecheck can share it.
 import type { DiagramProduct } from "../generated/diagram-product/DiagramProduct";
 import type { ViewKind } from "../generated/diagram-product/ViewKind";
+import type { SourceRef } from "../generated/table-columns/SourceRef";
+import type { TableColumnChoice } from "../generated/table-columns/TableColumnChoice";
+import type { TableColumnsEditResult } from "../generated/table-columns/TableColumnsEditResult";
+import type { TableColumnsResult } from "../generated/table-columns/TableColumnsResult";
+import type { TableColumnsScope } from "../generated/table-columns/TableColumnsScope";
 import type { ViewSpecificationDocument } from "../generated/view-specification/ViewSpecificationDocument";
 
 /** One entry of the view picker. `key` names the view across sessions (pins, recents, the
@@ -57,7 +62,11 @@ export type ForkViewHostMessage =
   /** `sysmvp.views.backgroundGrid`: whether the dots behind a drawing show. */
   | { type: "backgroundGrid"; shown: boolean }
   /** The reader chose a PNG export; `transparent` leaves the canvas unpainted. */
-  | { type: "exportPng"; transparent: boolean };
+  | { type: "exportPng"; transparent: boolean }
+  /** What the columns of the table of `handle` are and could be. */
+  | { type: "columns"; handle: string; answer: { result: TableColumnsResult } | { error: string } }
+  /** The answer to the `columnsEdit` of the same `ticket`. */
+  | { type: "columnsEdit"; ticket: number; answer: { result: TableColumnsEditResult } | { error: string } };
 
 /** What the webview asks of the panel. `node` is an index into the product's nodes, `source` into
  * its sources: what a line without a node of its own is declared with. */
@@ -77,4 +86,11 @@ export type ForkViewWebviewMessage =
   | { type: "setOrientation"; handle: string; orientation: ForkViewOrientation }
   | { type: "pin"; key: string; pinned: boolean }
   | { type: "setFollow"; enabled: boolean }
+  /** The Columns window opened on this table, or its model changed. */
+  | { type: "columns"; handle: string }
+  /** What the chosen columns would write or, with `apply`, writing it. */
+  | { type: "columnsEdit"; ticket: number; scope: TableColumnsScope; columns: TableColumnChoice[]; apply: boolean }
+  /** Shows where the declared column at `index` is, counted among the declared ones. */
+  | { type: "goToColumn"; index: number }
+  | { type: "openSource"; source: SourceRef }
   | { type: "error"; text: string };
