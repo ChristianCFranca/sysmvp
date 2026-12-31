@@ -1,4 +1,4 @@
-//! Generate and verify the TypeScript bindings for the view specification, Traceability Map and
+//! Generate and verify the TypeScript bindings for the view specification, Traceability Tree and
 //! table columns documents.
 
 use std::collections::BTreeMap;

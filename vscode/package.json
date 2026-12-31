@@ -516,7 +516,7 @@
         {
           "type": "webview",
           "id": "spec42TraceabilityMap",
-          "name": "Traceability Map"
+          "name": "Traceability Tree"
         }
       ]
     },

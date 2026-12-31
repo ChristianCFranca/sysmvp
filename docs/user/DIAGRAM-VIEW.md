@@ -2,7 +2,7 @@
 
 The **Views** panel draws the views your model declares in the SysML v2 graphical notation. It
 lives in the **SysMVP** container of the secondary side bar (right side of VS Code), above the
-[Traceability Map](TRACEABILITY-MAP.md).
+[Traceability Tree](TRACEABILITY-TREE.md).
 
 Views are projected from the same analysis publication the editor and CI use, then laid out and
 drawn by the view renderer. The diagram is a presentation of the resolved model, never a second
@@ -105,7 +105,7 @@ restart, or a stalled webview all recover with no user action.
 
 Exports use the theme the view is drawn in. Click an element to open its declaration.
 
-The [Traceability Map](TRACEABILITY-MAP.md) follows: it shows why the element you clicked exists and
+The [Traceability Tree](TRACEABILITY-TREE.md) follows: it shows why the element you clicked exists and
 what realizes it.
 
 ## Reading a compartment

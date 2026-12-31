@@ -117,20 +117,20 @@ is 1 kg.
 A Grid View is also a table when you ask for one, with columns you declare. A matrix or a table exports
 as CSV too. [The guide](https://github.com/ChristianCFranca/sysmvp/blob/main/docs/user/DIAGRAM-VIEW.md) covers every view in detail.
 
-## Traceability Map
+## Traceability Tree
 
-Put the cursor on an element and the map answers two questions. **Why** is it there: up to the
+Put the cursor on an element and the tree answers two questions. **Why** is it there: up to the
 requirement, the need and the concern behind it. **How** is it done: down to what satisfies it,
-performs it and verifies it. The map follows the cursor, shows the `doc` text of what it lists, and
+performs it and verifies it. The tree follows the cursor, shows the `doc` text of what it lists, and
 says where the chain stops: a requirement that nothing satisfies or verifies, a part that nothing
 gives a reason for.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/traceability-map-light.png" alt="The cursor on requirement SYS-02 of a kettle and the Traceability Map beside it. Why: derived from the need N-02, which frames the concern of boiling dry. How: satisfied by the action switchOff, performed by the thermostat, and verified by shutOffTest" width="880" />
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/traceability-map-light.png" alt="The cursor on requirement SYS-02 of a kettle and the Traceability Tree beside it. Why: derived from the need N-02, which frames the concern of boiling dry. How: satisfied by the action switchOff, performed by the thermostat, and verified by shutOffTest" width="880" />
 </p>
 
 It needs no `view` in the model. Click a row to open its declaration, click its type to open the
-definition, and double-click to trace from there. [The guide](https://github.com/ChristianCFranca/sysmvp/blob/main/docs/user/TRACEABILITY-MAP.md)
+definition, and double-click to trace from there. [The guide](https://github.com/ChristianCFranca/sysmvp/blob/main/docs/user/TRACEABILITY-TREE.md)
 says which side each relationship is on.
 
 ## Start in two minutes

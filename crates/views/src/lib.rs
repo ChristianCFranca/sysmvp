@@ -6,7 +6,7 @@
 //! the frame half of the fork's view renderer input. The drawn content is the canonical diagram
 //! product (`diagram_product`); this document says *why* it contains what it contains.
 //!
-//! [`trace`] does the same for the Traceability Map, from the facade's trace queries.
+//! [`trace`] does the same for the Traceability Tree, from the facade's trace queries.
 //!
 //! Nothing here evaluates a filter, resolves a name or decides membership. Each count and each
 //! outcome is the answer of one facade query; this crate labels and counts those answers.

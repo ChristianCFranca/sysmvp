@@ -1,4 +1,4 @@
-// The tree one Traceability Map shows: which levels are read, which rows are open, and the rows
+// The tree the panel shows: which levels are read, which rows are open, and the rows
 // that follow from both. Free of the DOM and of `vscode`, so it is tested on its own.
 import type { TraceFocusDocument } from "../generated/traceability-map/TraceFocusDocument";
 import type { TraceElementLabel } from "../generated/traceability-map/TraceElementLabel";

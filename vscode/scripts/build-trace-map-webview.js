@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Bundles the Traceability Map's webview and its stylesheet into media/trace-map/. Its
+// Bundles the Traceability Tree's webview and its stylesheet into media/trace-map/. Its
 // relationship colours are the traceability matrix's, from view-renderer/src/tokens.json.
 const esbuild = require("esbuild");
 const fs = require("fs");
@@ -38,6 +38,6 @@ async function build() {
 }
 
 build().catch((error) => {
-  console.error("Traceability Map webview build failed:", error);
+  console.error("Traceability Tree webview build failed:", error);
   process.exit(1);
 });
