@@ -139,8 +139,9 @@ reason and a drawing diagnostic in the viewer or SVG export. The JSON product re
 
 Schema 15 adds `elementTable` for `asElementTable` and its specializations. Each exposed element
 that passes the view's filters gets one row. The original projection retains the view kind and
-its content. Spec42 supplies Identifier (short name) and Name as leading columns and includes
-Documentation when the table contains requirements. A rendering's views that specialize the
+its content. Spec42 supplies Identifier (short name) and Name as leading columns, and
+Documentation when the table contains requirements or a `doc` that no declared column shows in the
+same row. A rendering's views that specialize the
 standard `columnView` contribute the remaining columns in semantic membership order. Spec42 applies
 a column view that exposes features to what each of them is in the row's element: the feature, one
 that redefines it, or, for a feature of a metadata definition, the entries that redefine it in the

@@ -337,7 +337,7 @@ view conflictList : GridView {
 The General View draws a connection as the specification does: a line between two elements, or a dot
 with a line to each of three or more. A connection with a keyword is drawn whenever the view shows the
 elements it connects, and its label says the keyword. The table lists one connection per row, with the
-elements it joins under **Connects** and its `doc` under **Text**.
+elements it joins under **Connects** and its `doc` under **Doc**.
 
 To choose the elements instead, filter the `expose` statements:
 
@@ -412,9 +412,10 @@ These exposures work for any model, because they name the library's own features
 | `doc` of any element | `SysML::Element::documentation` |
 | Text of a requirement | `SysML::RequirementUsage::text`, `SysML::RequirementDefinition::text` |
 
-The **Text** column is there by default. To give it another title, declare a column with one of the
-last two exposures: it takes the place of **Text**. In that default column, a case that has no `doc`
-of its own shows the text of its objective, unless a declared column shows it.
+Every table has a **Doc** column without declaring it. It shows the `doc` of each element. For a case
+that has no `doc` of its own, it shows the `doc` of the objective. When a column you declare shows one
+of these texts, **Doc** leaves that cell empty, and when your columns show all of them the table has no
+**Doc** column. To give it another title, declare a column with one of the last two exposures.
 
 #### Choose the columns with clicks
 
@@ -424,8 +425,8 @@ you.
 ![The Columns window](../pictures/columns-window.png)
 
 - **In the table** lists the columns there are. Type to change a title, drag or use the arrows to
-  change the order, and take a column off with the cross. **ID** and **Name** are always there. The
-  table keeps its **Text** column until a column of yours shows the same.
+  change the order, and take a column off with the cross. **ID** and **Name** are always there, and
+  so is **Doc** until your columns show every text in it.
 - **Available** lists what the elements in the rows can show: the subject, the actors and the text of
   the objective of a case, their attributes, the metadata written on them. Beside each one is the
   number of rows that have a value.

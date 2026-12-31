@@ -7,7 +7,7 @@
 <text x="38" y="127.76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">ID</text>
 <text x="84.4" y="127.76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">Name</text>
 <text x="194.77" y="127.76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">Connects</text>
-<text x="383.58" y="127.76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">Text</text>
+<text x="383.58" y="127.76" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="500" fill="#040316" xml:space="preserve">Doc</text>
 <line x1="28" y1="140.08" x2="671.3" y2="140.08" stroke="#DCDCE4"/>
 <text x="38" y="157.71" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="400" fill="#112655" xml:space="preserve">C-01</text>
 <text x="84.4" y="157.86" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="400" fill="#040316" xml:space="preserve">speedSafetyPrice</text>

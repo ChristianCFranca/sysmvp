@@ -56,8 +56,6 @@ export function optionTitle(option: TableColumnOption): string {
       return "Stakeholders";
     case "requirement-concerns":
       return "Concerns";
-    case "documentation":
-      return "Doc";
     case "attribute":
       return option.feature;
     case "metadata":
@@ -81,8 +79,6 @@ export function optionDescription(option: TableColumnOption): string {
       return "who has a stake in it";
     case "requirement-concerns":
       return "the concerns it frames";
-    case "documentation":
-      return "doc of the element itself";
     case "attribute":
       return "";
     case "metadata":
@@ -119,8 +115,6 @@ function groupTitle(option: TableColumnOption): string {
     case "requirement-stakeholders":
     case "requirement-concerns":
       return "Requirements";
-    case "documentation":
-      return "Any element";
     case "attribute":
       return `Attributes of ${option.of ?? "the elements"}`;
     case "metadata":
@@ -132,6 +126,12 @@ export const isChosen = (draft: ColumnsDraft, option: string) => draft.columns.s
 
 /** How many rows have something in a column. */
 export const filled = (cells: ReadonlyArray<string | null>) => cells.filter((cell) => cell).length;
+
+/** The column not chosen yet that shows all of `docs`, the cells of the Doc column of the table. */
+export const optionShowing = (draft: ColumnsDraft, docs: ReadonlyArray<string | null>): TableColumnOption | undefined =>
+  filled(docs) === 0
+    ? undefined
+    : draft.document.options.find(({ id, kind, cells }) => kind === "case-objective" && !isChosen(draft, id) && docs.every((doc, row) => !doc || doc === cells[row]));
 
 /** Adds a column for an option, or puts back the one that was just taken off. */
 export function addOption(draft: ColumnsDraft, id: string): void {

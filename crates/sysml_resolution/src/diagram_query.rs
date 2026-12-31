@@ -3440,15 +3440,13 @@ impl PublishedResolution {
             .flatten()
             .copied()
             .collect::<BTreeSet<_>>();
-        let automatic = self.automatic_table_texts(exposed, entries, &column_features);
-        let documentation = automatic.is_some();
-        let texts = automatic.unwrap_or_default();
+        let docs = self.table_docs(exposed, entries, &column_features);
         let connects = self.connected_elements(exposed);
         let mut columns = vec![DiagramTableColumn::Identifier, DiagramTableColumn::Name];
         if !connects.is_empty() {
             columns.push(DiagramTableColumn::Connects);
         }
-        if documentation {
+        if docs.is_some() {
             columns.push(DiagramTableColumn::Documentation);
         }
         columns.extend(declared_columns);
@@ -3464,8 +3462,8 @@ impl PublishedResolution {
                 if !connects.is_empty() {
                     cells.push(connects.get(element).cloned());
                 }
-                if documentation {
-                    cells.push(texts.get(element).map(|text| text.as_str().into()));
+                if let Some(docs) = &docs {
+                    cells.push(docs.get(element).map(|doc| doc.as_str().into()));
                 }
                 let mut cell_features = BTreeMap::new();
                 if !column_exposures.is_empty() {
@@ -3558,59 +3556,52 @@ impl PublishedResolution {
         columns
     }
 
-    /// What the `Text` column that a table has of its own shows for each of `exposed`, beside
-    /// declared columns that expose `column_features`. `None` where the table has no such column.
-    fn automatic_table_texts(
+    /// What the `Doc` column, which a table has without a declaration, shows for each of `exposed`
+    /// beside declared columns that expose `column_features`: every `doc` that none of those columns
+    /// shows in the same row. `None` where the table has no such column.
+    fn table_docs(
         &self,
         exposed: &BTreeSet<SymbolId>,
         entries: &BTreeMap<SymbolId, SymbolEntry>,
         column_features: &BTreeSet<SymbolId>,
     ) -> Option<BTreeMap<SymbolId, String>> {
-        let text_features = column_features
+        let doc_features = column_features
             .iter()
             .copied()
             .filter(|feature| self.reflects_text(*feature))
             .collect::<Vec<_>>();
-        // A case says what it is for in its objective, so that is its text when it has none of its
-        // own and no declared column says which of the two to show.
-        let objective_stands_in = text_features.is_empty()
-            && !column_features
-                .iter()
-                .any(|feature| self.is_objective(*feature));
-        // The text column is there for requirements, whose text is their content (an empty cell
-        // is a requirement without one), and for any other element that documents itself.
-        let texts = exposed
+        let docs = exposed
             .iter()
             .filter_map(|element| {
                 let entry = entries.get(element)?;
-                let text = if entry.kind.conforms_to(ElementKind::RequirementUsage) {
+                let own = if entry.kind.conforms_to(ElementKind::RequirementUsage) {
                     self.requirement_text(*element)
                 } else {
-                    let own = self.own_documentation(*element).join("\n");
-                    if own.is_empty() && objective_stands_in && is_case(entry.kind) {
-                        self.case_objective_text(*element)
-                    } else {
-                        own
-                    }
+                    self.own_documentation(*element).join("\n")
                 };
-                (!text.is_empty()).then_some((*element, text))
+                // A case says what it is for in its objective, so that `doc` stands in for one of
+                // its own.
+                let (doc, is_shown) = if own.is_empty() && is_case(entry.kind) {
+                    let (objective, doc) = self.case_objective_text(*element)?;
+                    let is_shown = self.exposed_as(objective, column_features).is_some();
+                    (doc, is_shown)
+                } else {
+                    let is_shown = doc_features
+                        .iter()
+                        .any(|feature| self.reflected_text(*element, *feature).is_some());
+                    (own, is_shown)
+                };
+                (!doc.is_empty() && !is_shown).then_some((*element, doc))
             })
             .collect::<BTreeMap<_, _>>();
-        // A declared column that gives these texts under a name of its own takes the place of this
-        // one.
-        let is_replaced = !text_features.is_empty()
-            && texts.keys().all(|element| {
-                text_features
-                    .iter()
-                    .any(|feature| self.reflected_text(*element, *feature).is_some())
-            });
-        let has_text = !texts.is_empty()
-            || exposed.iter().any(|id| {
-                entries
-                    .get(id)
-                    .is_some_and(|entry| is_table_requirement(entry.kind))
-            });
-        (has_text && !is_replaced).then_some(texts)
+        // The column is also there for requirements, whose `doc` is their content: an empty cell is
+        // a requirement without one, unless a declared column says so.
+        let has_requirements = exposed.iter().any(|id| {
+            entries
+                .get(id)
+                .is_some_and(|entry| is_table_requirement(entry.kind))
+        });
+        (!docs.is_empty() || (has_requirements && doc_features.is_empty())).then_some(docs)
     }
 
     /// The elements each connection or interface usage in `exposed` joins, by name and in
@@ -3657,16 +3648,15 @@ impl PublishedResolution {
             .join("\n")
     }
 
-    /// The text of the objective that `case` declares or inherits from the model. The one every
+    /// The objective that `case` declares or inherits from the model, with its text. The one every
     /// case has from the library documents the library, not the case.
-    fn case_objective_text(&self, case: SymbolId) -> String {
+    fn case_objective_text(&self, case: SymbolId) -> Option<(SymbolId, String)> {
         resolved_values(self.effective_features(case))
             .iter()
             .map(|feature| feature.identity)
             .filter(|feature| self.is_objective(*feature) && !self.is_library_element(*feature))
-            .map(|objective| self.requirement_text(objective))
-            .find(|text| !text.is_empty())
-            .unwrap_or_default()
+            .map(|objective| (objective, self.requirement_text(objective)))
+            .find(|(_, text)| !text.is_empty())
     }
 
     fn is_library_element(&self, symbol: SymbolId) -> bool {

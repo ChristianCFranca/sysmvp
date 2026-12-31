@@ -1,6 +1,6 @@
 # META
 ~~~ini
-description=A column that exposes the documentation of the abstract syntax takes the place of the text column under its own name, and one that exposes the text of requirements is empty for any other element; a column of the concerns a requirement frames names them
+description=A column that exposes the documentation of the abstract syntax takes the place of the Doc column under its own name, and one that exposes the text of requirements is empty for any other element; a column of the concerns a requirement frames names them
 type=generate
 libraries=standard
 plugin=native:diagram

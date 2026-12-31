@@ -1,6 +1,6 @@
 # META
 ~~~ini
-description=A case without a documentation of its own has the text of its objective in the text column
+description=A case without a documentation of its own has the text of its objective in the Doc column
 type=generate
 libraries=standard
 plugin=native:diagram
