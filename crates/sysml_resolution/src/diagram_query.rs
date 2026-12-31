@@ -134,10 +134,10 @@ pub struct DiagramSatisfaction {
 /// What the `objective` compartment of a use case says.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DiagramObjective {
-    /// The objective's documentation, else its name.
-    pub text: Box<str>,
-    /// Whether `text` is the name, for want of documentation.
-    pub is_name: bool,
+    pub identity: SymbolId,
+    /// The texts of its own `doc` comments that say something, in authored order. Without one, the
+    /// compartment shows its name.
+    pub documentation: Box<[crate::TextId]>,
     /// Whether the use case declares no objective and this is the one of an element it
     /// specializes, such as its definition.
     pub is_inherited: bool,
@@ -4318,19 +4318,19 @@ impl PublishedResolution {
                 .map(|feature| feature.identity)
                 .find(|feature| self.is_objective(*feature) && !self.is_library_element(*feature))
         })?;
-        let documentation = self.own_documentation(objective).join("\n");
-        let is_name = documentation.is_empty();
-        let text = if is_name {
-            let QueryAnswer::Resolved(inspection) = self.inspect(objective).answer else {
-                return None;
-            };
-            inspection.name.unwrap_or_else(|| "objective".into())
-        } else {
-            documentation.into()
+        let QueryAnswer::Resolved(inspection) = self.inspect(objective).answer else {
+            return None;
         };
+        let documentation = inspection
+            .documentation
+            .iter()
+            .filter(|doc| doc.form == crate::AnnotationForm::Documentation)
+            .map(|doc| doc.text)
+            .filter(|text| self.text(*text).is_some_and(|text| !text.trim().is_empty()))
+            .collect();
         Some(DiagramObjective {
-            text,
-            is_name,
+            identity: objective,
+            documentation,
             is_inherited: own.is_none(),
         })
     }
