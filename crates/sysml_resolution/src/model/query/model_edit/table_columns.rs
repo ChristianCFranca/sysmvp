@@ -20,11 +20,16 @@ pub struct TableColumnsPlan {
     pub render_declaration: Option<SourceLocation>,
     /// The declared `rendering` the view uses, unless that is the library's table itself.
     pub rendering: Option<TableRendering>,
-    /// How the view names the library's table.
-    pub table: Box<str>,
+    /// The library's table, which a view names in its `render`.
+    pub table: SymbolId,
     pub columns: Box<[TableColumnDeclaration]>,
     /// Names a rendering has already, so no column can take them.
     pub taken_names: Box<[Box<str>]>,
+}
+
+impl TableColumnsPlan {
+    /// The library's rendering of a table (SysML 9.2.19.2.1).
+    pub(crate) const TABLE: &'static str = "Views::asElementTable";
 }
 
 /// A `rendering` that declares the columns of a table.
@@ -79,8 +84,9 @@ impl<D> SemanticModel<D> {
             self.single_declaration::<()>(symbol)
                 .map_err(|_| EditRefusal::Unresolved)
         };
-        const TABLE: &str = "Views::asElementTable";
-        let table = self.library_element(TABLE).ok_or(EditRefusal::Unresolved)?;
+        let table = self
+            .library_element(TableColumnsPlan::TABLE)
+            .ok_or(EditRefusal::Unresolved)?;
         let own = single(rendering.owned_rendering)?;
         let render = (self.owner_of(own) == Some(view_declaration)).then_some(own);
         let referenced = single(rendering.referenced_rendering)?;
@@ -125,9 +131,7 @@ impl<D> SemanticModel<D> {
                 })
                 .transpose()?,
             rendering,
-            table: self
-                .path_from(view_declaration, table, Some(TABLE))
-                .ok_or(EditRefusal::Ambiguous)?,
+            table: self.symbol_id(table).ok_or(EditRefusal::Unresolved)?,
             columns,
             taken_names: taken_names.into_iter().collect(),
         })

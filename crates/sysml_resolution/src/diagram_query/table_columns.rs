@@ -32,8 +32,6 @@ pub enum ChosenTableColumn {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DeclaredTableColumn {
     pub view: SymbolId,
-    /// Its name, or the one the table gives a column without a name.
-    pub title: Box<str>,
     /// The option, by index, that this column is. `None` for any other column.
     pub option: Option<usize>,
     /// What the column exposes that the model does not have, as written.
@@ -222,11 +220,25 @@ impl PublishedResolution {
         )
     }
 
-    /// How a column written inside `scope`, a view or a rendering, names the feature it exposes.
+    /// The titles of the columns of the table `view` shows, in order: the name of each, or the
+    /// one the table gives a column without a name.
+    pub fn table_column_titles(&self, view: SymbolId) -> Box<[Box<str>]> {
+        let QueryAnswer::Resolved(Some(rendering)) = self.view_rendering(view).answer else {
+            return Box::default();
+        };
+        self.table_column_views(rendering.owned_rendering, rendering.referenced_rendering)
+            .into_iter()
+            .map(|column| column.title)
+            .collect()
+    }
+
+    /// How text inside `scope`, a view or a rendering, names the feature that a column exposes or
+    /// the library's table.
     pub fn table_column_path(&self, scope: SymbolId, feature: SymbolId) -> Option<Box<str>> {
         let usual = TableColumnKind::STANDARD
             .into_iter()
             .map(|(_, name)| name)
+            .chain([crate::TableColumnsPlan::TABLE])
             .find(|name| self.library_feature(name) == Some(feature));
         self.model.path_from(
             self.model.declaration_of(scope)?,
@@ -363,20 +375,17 @@ impl PublishedResolution {
         self.table_column_views(rendering.owned_rendering, rendering.referenced_rendering)
             .into_iter()
             .map(|column| {
-                let title = column.title;
                 let column = column.entry.identity;
                 let QueryAnswer::Resolved(specification) = self.view_specification(column).answer
                 else {
                     return DeclaredTableColumn {
                         view: column,
-                        title,
                         option: None,
                         not_found: Box::default(),
                     };
                 };
                 DeclaredTableColumn {
                     view: column,
-                    title,
                     option: options
                         .iter()
                         .position(|option| self.is_option(&specification, option)),

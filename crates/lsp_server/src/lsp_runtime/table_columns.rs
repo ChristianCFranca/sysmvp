@@ -263,6 +263,7 @@ fn document(
             .to_owned()
     };
     let options = table.options(model);
+    let titles = model.edits().table_column_titles(table.view);
     let rendering = plan.rendering.as_ref();
     Ok(TableColumnsDocument {
         home: TableColumnsHome {
@@ -292,9 +293,10 @@ fn document(
             .declared
             .iter()
             .zip(&plan.columns)
-            .map(|(column, declaration)| {
+            .zip(titles)
+            .map(|((column, declaration), title)| {
                 Ok(DeclaredTableColumn {
-                    title: column.title.to_string(),
+                    title: title.into(),
                     option: column
                         .option
                         .and_then(|index| options.iter().find(|(_, option)| *option == index))

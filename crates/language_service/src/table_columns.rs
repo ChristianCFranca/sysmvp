@@ -286,7 +286,7 @@ impl<W: WorkspaceSnapshot> Writer<'_, W> {
                     range: reference,
                     ..declaration
                 })?,
-                self.plan.table.to_string(),
+                self.table_path()?,
             ));
         }
         let rewritten = body.rewrite(&columns, &pieces);
@@ -300,10 +300,22 @@ impl<W: WorkspaceSnapshot> Writer<'_, W> {
         })
     }
 
+    /// How the view names the library's table.
+    fn table_path(&self) -> Result<String, ModelEditError> {
+        self.model
+            .edits()
+            .table_column_path(self.plan.symbol, self.plan.table)
+            .map(String::from)
+            .ok_or_else(|| {
+                ModelEditError::new("ambiguous", "The library's table cannot be named here.")
+            })
+    }
+
     /// Give a view that inherits its rendering a `render` of its own with the chosen columns.
     fn new_render(&self) -> Result<ColumnsEdit, ModelEditError> {
         let view = self.plan.view;
-        let mut statement = format!("render {} {{", self.plan.table);
+        let table = self.table_path()?;
+        let mut statement = format!("render {table} {{");
         let mut starts = Vec::new();
         let mut leads = Vec::new();
         for chosen in self.choice {
@@ -322,7 +334,7 @@ impl<W: WorkspaceSnapshot> Writer<'_, W> {
         }
         statement.push_str("\n}");
         if self.choice.is_empty() {
-            statement = format!("render {};", self.plan.table);
+            statement = format!("render {table};");
         }
         let text = self.sources.text(view.document)?;
         let declaration = self

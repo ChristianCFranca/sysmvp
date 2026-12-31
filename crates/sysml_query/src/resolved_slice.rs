@@ -863,7 +863,13 @@ impl EditQueries<'_> {
         self.model.automatic_text_column(rows, chosen)
     }
 
-    /// How a column written inside `scope`, a view or a rendering, names the feature it exposes.
+    /// The titles of the columns of the table `view` shows, in order.
+    pub fn table_column_titles(&self, view: SymbolId) -> Box<[Box<str>]> {
+        self.model.table_column_titles(view)
+    }
+
+    /// How text inside `scope`, a view or a rendering, names the feature that a column exposes or
+    /// the library's table.
     pub fn table_column_path(&self, scope: SymbolId, feature: SymbolId) -> Option<Box<str>> {
         self.model.table_column_path(scope, feature)
     }
