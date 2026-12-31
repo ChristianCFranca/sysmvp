@@ -38,8 +38,10 @@ interface GridState {
   /** The relationships isolated by the reader; empty shows all of them. */
   filters: Set<string>;
   gapsOnly: boolean;
-  /** Matrix rows: by name, or by trace count. Table rows: by a column. */
-  rowOrder: { by: "name" | "count" | number; order: Order };
+  /** Matrix rows: by name, or by trace count. */
+  rowOrder: { by: "name" | "count"; order: Order };
+  /** Table rows: by the column of this key. */
+  tableOrder: { by: string; order: Order };
   columnOrder: Order;
 }
 
@@ -224,7 +226,7 @@ export class GridTable {
   private state(): GridState {
     let state = this.states.get(this.key);
     if (!state) {
-      state = { query: "", filters: new Set(), gapsOnly: false, rowOrder: { by: "name", order: "model" }, columnOrder: "model" };
+      state = { query: "", filters: new Set(), gapsOnly: false, rowOrder: { by: "name", order: "model" }, tableOrder: { by: "name", order: "model" }, columnOrder: "model" };
       this.states.set(this.key, state);
     }
     return state;
@@ -535,8 +537,11 @@ export class GridTable {
     const query = state.query.trim().toLowerCase();
     let rows = table.rows.map((_, index) => index);
     if (query) rows = rows.filter((index) => table.rows[index].cells.some((cell) => cell.toLowerCase().includes(query)));
-    const { by, order } = state.rowOrder;
-    if (typeof by === "number" && order !== "model") {
+    // An edit of the model can take away the column that orders the rows, and the order with it.
+    if (!table.columns.some((column) => column.key === state.tableOrder.by)) state.tableOrder = { by: "name", order: "model" };
+    const { order } = state.tableOrder;
+    const by = table.columns.findIndex((column) => column.key === state.tableOrder.by);
+    if (order !== "model") {
       rows.sort((a, b) => (order === "desc" ? -1 : 1) * table.rows[a].cells[by].localeCompare(table.rows[b].cells[by], undefined, { numeric: true }) || a - b);
     }
     this.shown = { rows };
@@ -556,7 +561,7 @@ export class GridTable {
       button.dataset.active = String(active);
       button.title = `Sort by ${column.title}`;
       button.addEventListener("click", () => {
-        state.rowOrder = { by: position, order: by === position ? nextOrder(order) : "asc" };
+        state.tableOrder = { by: column.key, order: by === position ? nextOrder(order) : "asc" };
         this.renderBody();
       });
       th.appendChild(button);

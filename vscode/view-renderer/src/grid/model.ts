@@ -112,6 +112,8 @@ export interface RelationshipMatrix {
 }
 
 export interface ElementTableColumn {
+  /** Which column it is, while others are declared or removed around it. */
+  key: string;
   title: string;
   /** Identifier and name columns are set in the ID and name styles. */
   role: "id" | "name" | "text";
@@ -219,15 +221,15 @@ function elementTable(input: ViewInput, projection: Projection): ElementTable {
   const columns: ElementTableColumn[] = table.columns.map((column) => {
     switch (column.kind) {
       case "identifier":
-        return { title: "ID", role: "id" };
+        return { key: column.kind, title: "ID", role: "id" };
       case "name":
-        return { title: "Name", role: "name" };
+        return { key: column.kind, title: "Name", role: "name" };
       case "connects":
-        return { title: "Connects", role: "text" };
+        return { key: column.kind, title: "Connects", role: "text" };
       case "documentation":
-        return { title: "Text", role: "text" };
+        return { key: column.kind, title: "Text", role: "text" };
       case "view":
-        return { title: column.name, role: "text" };
+        return { key: `view:${column.name}`, title: column.name, role: "text" };
     }
   });
   const nodeBySource = new Map<number, number>();
@@ -246,9 +248,9 @@ function plainTable(projection: Extract<Projection, { kind: "grid-view" }>): Ele
   return {
     layout: "table",
     columns: [
-      { title: "ID", role: "id" },
-      { title: "Name", role: "name" },
-      { title: "Kind", role: "text" },
+      { key: "identifier", title: "ID", role: "id" },
+      { key: "name", title: "Name", role: "name" },
+      { key: "kind", title: "Kind", role: "text" },
     ],
     rows: projection.metadata.rows.map((index) => {
       const entry = entryOf(projection, index);

@@ -622,7 +622,7 @@ package RequirementsTable {
           "Temperature",
           "The controller shall measure temperature.",
           "ceiling = 21",
-          "stakeholders, actors"
+          null
         ]
       }
     ]
