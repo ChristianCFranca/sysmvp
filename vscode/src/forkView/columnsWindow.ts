@@ -388,7 +388,8 @@ export class ColumnsWindow {
     this.renderState();
     for (const list of this.root.querySelectorAll<HTMLElement>("[data-scroll]")) list.scrollTop = scrolled.get(list.dataset.scroll) ?? 0;
     if (session.tab === "sysml" && session.sought !== undefined) this.root.querySelector(".fc-sought")?.scrollIntoView({ block: "nearest" });
-    if (focused) this.focus(focused);
+    // The question about dropping the changes has taken the focus to its answer.
+    if (focused && !session.asking) this.focus(focused);
   }
 
   private focus(name: string): void {
