@@ -188,6 +188,8 @@ A view's kind comes from the standard view definition that types it. The panel d
 | **Sequence View** | An `occurrence` or a use case as an exchange of messages: a lifeline for each part, and for each port that has events of its own; messages with their items; events, successions and `perform` actions; a titled area for each `timeslice`. See [below](#order-in-a-sequence-view). |
 | **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. With `render asElementTable;`, a table of each element's ID, name and `doc` text (for a case without one, its objective's); connections also list what they connect. A view of another kind with that rendering is a table too. A rendering can declare [more columns](#columns-of-a-table). |
 
+An element's short name comes before its name wherever a diagram writes it: `<UC-01> buyTicket : BuyTicket`.
+
 Other standard view kinds (Browser, Geometry) are not drawn yet.
 
 ### Order in a Sequence View

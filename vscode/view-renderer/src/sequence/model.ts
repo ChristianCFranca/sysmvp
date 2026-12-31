@@ -10,7 +10,7 @@ import type { SequenceEndpoint } from "../../../src/generated/diagram-product/Se
 import type { SequenceHead } from "../../../src/generated/diagram-product/SequenceHead.ts";
 import type { SequenceRow } from "../../../src/generated/diagram-product/SequenceRow.ts";
 import { buildFrame } from "../frame.ts";
-import { payloadLabels, referencedLabel, typeLabels } from "../generic.ts";
+import { identification, payloadLabels, referencedLabel, typeLabels } from "../generic.ts";
 import type { Projection, ViewInput } from "../input.ts";
 import type { SceneFrame } from "../scene.ts";
 
@@ -112,7 +112,7 @@ export function buildSequence(input: ViewInput): SequenceModel {
   const lifelines = scene.lifelines.map(({ node, head, owner }): Lifeline => {
     const types = typeLabels(nodes[node]);
     const type = types.length > 0 ? `: ${nodes[node].conjugated ? "~" : ""}${types.join(", ")}` : "";
-    return { node, key: nodes[node].presentationKey, keyword: head, name: nodes[node].name ?? "", type: withMultiplicity(type, node), owner };
+    return { node, key: nodes[node].presentationKey, keyword: head, name: identification(nodes[node]), type: withMultiplicity(type, node), owner };
   });
   // An event that the model does not declare is named by the message it is an end of.
   const endOf = (event: number) => scene.messages.flatMap(({ node, source, target }) => [source, target].flatMap((end, position) =>
@@ -147,7 +147,7 @@ export function buildSequence(input: ViewInput): SequenceModel {
     events,
     messages,
     successions: scene.successions.map(({ source, target, navigation }) => ({ ends: [source, target], source: navigation })),
-    phases: scene.phases.map(({ node, owner, follows }) => ({ node, key: nodes[node].presentationKey, name: nodes[node].name ?? "", owner, follows, closed: null })),
+    phases: scene.phases.map(({ node, owner, follows }) => ({ node, key: nodes[node].presentationKey, name: identification(nodes[node]), owner, follows, closed: null })),
     rows: scene.rows,
     contradictions,
   };

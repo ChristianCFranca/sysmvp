@@ -1,0 +1,324 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/Views.sysml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     9,
+     20,
+     9,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     22,
+     11,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     34,
+     11,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     9,
+     37,
+     19
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::BuyTicket"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::buyTicket"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::speed"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::speedTrace"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "Views::asTreeDiagram"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "typing",
+    "ordinal": 1
+   }
+  ],
+  "selectedView": {
+   "reference": 3,
+   "kind": "general-view",
+   "name": "speedTrace",
+   "source": 3
+  },
+  "rendering": {
+   "status": "supported",
+   "target": 4,
+   "kind": "tree-diagram"
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    1
+   ],
+   "nodes": [
+    {
+     "reference": 2,
+     "presentationKey": "p:8a20f6659f220f6d2a001523d0e53b74febf9e100ecde5ffde48d541418aeb62",
+     "metaclass": "ConcernUsage",
+     "notationRole": "usage",
+     "name": "speed",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "C-1"
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:c8b04472bf8271e5eeb51e18ff3db15ad21c6a5e6f6604fd81e666fa3ad2dd79",
+     "metaclass": "UseCaseUsage",
+     "notationRole": "usage",
+     "name": "buyTicket",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "BuyTicket"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "UC-1"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 5,
+     "source": 1,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 2
+    }
+   ],
+   "edges": [],
+   "metadata": {
+    "roots": [
+     0,
+     1
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "speedTrace",
+   "shortName": null,
+   "qualifiedName": "Kiosk::speedTrace",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "range": [
+     37,
+     9,
+     37,
+     19
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "resolved",
+   "rendering": {
+    "name": "asTreeDiagram",
+    "shortName": null,
+    "qualifiedName": "Views::asTreeDiagram",
+    "source": {
+     "uri": "file:///stdlib/2026-04/Views.sysml",
+     "range": [
+      129,
+      11,
+      129,
+      24
+     ]
+    }
+   },
+   "path": "Views::asTreeDiagram"
+  },
+  "tree": {
+   "compartments": false,
+   "elements": [
+    {
+     "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+     "range": [
+      9,
+      20,
+      9,
+      25
+     ]
+    },
+    {
+     "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+     "range": [
+      11,
+      22,
+      11,
+      31
+     ]
+    }
+   ],
+   "links": [
+    {
+     "upper": 0,
+     "lower": 1,
+     "kind": "frame"
+    }
+   ]
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "speed",
+      "shortName": "C-1",
+      "qualifiedName": "Kiosk::speed",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        9,
+        20,
+        9,
+        25
+       ]
+      }
+     },
+     "path": "speed"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "buyTicket",
+      "shortName": "UC-1",
+      "qualifiedName": "Kiosk::buyTicket",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        11,
+        22,
+        11,
+        31
+       ]
+      }
+     },
+     "path": "buyTicket"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 2,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 2
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

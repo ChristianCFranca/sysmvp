@@ -21,7 +21,7 @@
 // The product names each vertex's node (`StateVertex.node`) and each transition's origin node
 // (`StateTransition.origin`); this module places by those indexes and never matches by name.
 import type { ProductNode, Projection } from "../input.ts";
-import { compartmentsOf, documentationLines, draftNode, isPrefixAnnotation, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels, valueText } from "../generic.ts";
+import { compartmentsOf, documentationLines, draftNode, identification, isPrefixAnnotation, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels, valueText } from "../generic.ts";
 import type { BuildContext, RendererModule, ShapePainter } from "../registry.ts";
 import { boxPainter, isProse, nodeGroup, wrappingBox, type BoxStyle } from "../paint/shapes.ts";
 import { attrs } from "../paint/svg.ts";
@@ -76,14 +76,15 @@ export function vertexNodes(scene: StateScene): { byNode: Map<number, VertexMatc
 function subactionLine(node: ProductNode): TextLine | undefined {
   const types = typeLabels(node);
   const line: TextLine = [run(`${node.stateSubaction} `, "keyword")];
-  const isNamed = Boolean(node.name) || types.length > 0;
+  const name = identification(node);
+  const isNamed = name !== "" || types.length > 0;
   if (!isNamed && node.actionText === undefined) {
     return node.metaclass === "PerformActionUsage" ? [...line, run("action", "keyword")] : undefined;
   }
   if (isNamed) {
     // `ActionNodeUsageDeclaration = 'action' UsageDeclaration?` (8.2.2.17.2).
     if (node.actionText !== undefined) line.push(run("action ", "keyword"));
-    line.push(run(node.name ?? keywordOf(node.metaclass), "member"));
+    line.push(run(name || keywordOf(node.metaclass), "member"));
     if (types.length > 0) line.push(run(" : ", "memberType"), run(types.join(", "), "memberType"));
   }
   if (node.actionText !== undefined) {

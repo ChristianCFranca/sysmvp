@@ -1,0 +1,627 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     17,
+     18,
+     17,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     22,
+     18,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     22,
+     19,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     8,
+     20,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     25,
+     20,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     35,
+     20,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     35,
+     9,
+     35,
+     19
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::modeStates"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::modes"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::modes::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::modes::::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::modes::idle"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::modes::selling"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 3,
+    "ownerQualifiedName": "Kiosk::modes",
+    "metaclass": "TransitionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 3,
+    "ownerQualifiedName": "Kiosk::modes::",
+    "metaclass": "ReferenceUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 3,
+    "ownerQualifiedName": "Kiosk::modes::",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "transitionSource",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "transitionTarget",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "succession",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "transition",
+    "ordinal": 1
+   }
+  ],
+  "selectedView": {
+   "reference": 0,
+   "kind": "state-transition-view",
+   "name": "modeStates",
+   "source": 6
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "state-transition-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 1,
+     "presentationKey": "p:f11d6c0842becb319e79d199fcc24ea2c10b75f43fa552c43f38c72668b871c6",
+     "metaclass": "StateUsage",
+     "notationRole": "usage",
+     "name": "modes",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "states",
+       "provenance": "direct",
+       "members": [
+        5,
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "S-0"
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:eada5dca9acf6125f73868531eed071c37ee71e359745d186c64a3f5e9e63bc5",
+     "metaclass": "TransitionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 3,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        4,
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:9747ce545b6d2d324fa0620fb517b49dd7253fb3d4a7af1e8664985c8f3667e4",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 1,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:0965bf70640bbef800483cc8114f44aaa5644a23f8f6788d221cb6845b8be528",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 1,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:4d3f9f6426d31f7ba043c2a6b7561925c1ba9420295e82f2363116c51b5e5dc2",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 1,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:ee010d6a0edd3bf0f2b8b20e5e08f245baff897f68d8c3200ca73f13fca6de33",
+     "metaclass": "StateUsage",
+     "notationRole": "usage",
+     "name": "idle",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "S-1"
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:342d65e0991f0460b8f8af1d7790c2e7ebd3236ad7881dc5ce03f15d4b7fa376",
+     "metaclass": "StateUsage",
+     "notationRole": "usage",
+     "name": "selling",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "S-2"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 15,
+     "source": 1,
+     "kind": "transitionSource",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 16,
+     "source": 1,
+     "kind": "transitionTarget",
+     "target": {
+      "status": "resolved",
+      "node": 6
+     },
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 17,
+     "source": 2,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 18,
+     "source": 2,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 6
+     },
+     "provenance": "authored",
+     "navigation": 5
+    }
+   ],
+   "edges": [
+    {
+     "reference": 9,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 20,
+     "source": 5,
+     "target": 6,
+     "origin": 1,
+     "kind": "transition",
+     "provenance": "implied",
+     "navigation": 4
+    },
+    {
+     "reference": 12,
+     "source": 1,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 13,
+     "source": 1,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 14,
+     "source": 1,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 19,
+     "source": 5,
+     "target": 6,
+     "origin": 2,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 4
+    },
+    {
+     "reference": 10,
+     "source": 0,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 11,
+     "source": 0,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 2
+    }
+   ],
+   "metadata": {
+    "states": [
+     0,
+     5,
+     6
+    ],
+    "initialNodes": [],
+    "finalNodes": []
+   },
+   "scene": {
+    "kind": "state-transition",
+    "frame": {
+     "id": "state-machine",
+     "label": "modes",
+     "navigation": 0
+    },
+    "vertices": [
+     {
+      "id": "state-0",
+      "label": "modes",
+      "kind": "state",
+      "navigation": 0,
+      "node": 0
+     },
+     {
+      "id": "state-1",
+      "label": "idle",
+      "kind": "state",
+      "navigation": 1,
+      "node": 5
+     },
+     {
+      "id": "state-2",
+      "label": "selling",
+      "kind": "state",
+      "navigation": 2,
+      "node": 6
+     }
+    ],
+    "transitions": [
+     {
+      "id": "transition-0",
+      "label": null,
+      "source": 1,
+      "target": 2,
+      "trigger": {
+       "status": "absent"
+      },
+      "guard": {
+       "status": "absent"
+      },
+      "effect": {
+       "status": "absent"
+      },
+      "provenance": "implied",
+      "navigation": 4,
+      "origin": 1
+     }
+    ]
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "modeStates",
+   "shortName": null,
+   "qualifiedName": "Kiosk::modeStates",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "range": [
+     35,
+     9,
+     35,
+     19
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "StateTransitionView",
+    "shortName": "stv",
+    "qualifiedName": "StandardViewDefinitions::StateTransitionView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      52,
+      19,
+      52,
+      38
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "modes",
+      "shortName": "S-0",
+      "qualifiedName": "Kiosk::modes",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        17,
+        18,
+        17,
+        23
+       ]
+      }
+     },
+     "path": "modes"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

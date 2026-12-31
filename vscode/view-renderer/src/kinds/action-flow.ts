@@ -23,7 +23,7 @@
 // Not drawn yet: `perform-actions-swimlanes` (the product carries no allocation lanes), loop and
 // if bodies (`loop-body`, `then-body`) and the payload of a send action (the product carries the
 // payload type and the target only).
-import { compartmentsOf, drawnEdgeKind, edgeElementNodes, edgeId, keywordLine, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, prefixKeywords, shapeForRole, typeLabels, valueText } from "../generic.ts";
+import { compartmentsOf, drawnEdgeKind, edgeElementNodes, edgeId, identification, identificationLine, keywordLine, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, prefixKeywords, shapeForRole, typeLabels, valueText } from "../generic.ts";
 import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, MeasureContext, PaintContext, PortPainter, RendererModule, ShapeMetrics, ShapePainter } from "../registry.ts";
 import { run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneEdgeLabel, type SceneNode, type ScenePort, type Side, type TextLine } from "../scene.ts";
@@ -126,17 +126,16 @@ function expressionLine(index: number, node: ProductNode, context: BuildContext)
 /** `name : Type [m]` when the action has a name or a type; nothing for an anonymous action. */
 function actionNameLine(node: ProductNode): TextLine | undefined {
   const types = typeLabels(node);
-  if (!node.name && types.length === 0) return undefined;
-  const line: TextLine = [];
-  if (node.name) line.push(run(node.name, "name"));
-  if (types.length > 0) line.push(run(node.name ? " : " : ": ", "type"), run(types.join(", "), "type"));
+  const line = identificationLine(node);
+  if (line.length === 0 && types.length === 0) return undefined;
+  if (types.length > 0) line.push(run(line.length > 0 ? " : " : ": ", "type"), run(types.join(", "), "type"));
   if (node.multiplicity) line.push(run(` ${node.multiplicity}`, "type"));
   return line;
 }
 
 function pinOf(node: ProductNode, index: number, direction: "in" | "out" | "inout"): ScenePort {
   const types = typeLabels(node);
-  const label: TextLine = [run(node.name ?? "", "port")];
+  const label: TextLine = [run(identification(node), "port")];
   if (types.length > 0) label.push(run(" : ", "portType"), run(types.join(", "), "portType"));
   return { id: nodeId(index), shape: "af-pin", side: PIN_SIDES[direction], direction, label, ref: { node: index } };
 }
@@ -152,8 +151,9 @@ function flowLabel(node: ProductNode | undefined): SceneEdgeLabel[] {
   if (!node) return [];
   const types = node.typing.status === "resolved" || node.typing.status === "partial" ? node.typing.types.map((type) => type.label) : [];
   const line: TextLine = [];
-  if (node.name) line.push(run(node.name, "edgeLabel"));
-  if (types.length > 0) line.push(run(`${node.name ? " : " : ""}${types.join(", ")}`, "edgeLabel"));
+  const name = identification(node);
+  if (name) line.push(run(name, "edgeLabel"));
+  if (types.length > 0) line.push(run(`${name ? " : " : ""}${types.join(", ")}`, "edgeLabel"));
   return line.length > 0 ? [{ line }] : [];
 }
 
