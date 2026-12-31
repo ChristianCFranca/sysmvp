@@ -1,4 +1,4 @@
-/* The Traceability Map. Everything but the relationship colours (`--tm-*`, set by the page from
+/* The Traceability Tree. Everything but the relationship colours (`--tm-*`, set by the page from
    the matrix's tokens) follows the editor's theme. */
 [hidden] { display: none !important; }
 * { box-sizing: border-box; }

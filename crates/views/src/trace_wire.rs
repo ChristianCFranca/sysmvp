@@ -1,4 +1,4 @@
-//! The Traceability Map wire contract. TypeScript bindings are generated from these declarations
+//! The Traceability Tree wire contract. TypeScript bindings are generated from these declarations
 //! by `cargo run -p views --bin view_bindings`.
 //!
 //! An answer is one level deep: a client asks for the elements its reader opens. An element token

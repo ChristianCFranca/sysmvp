@@ -1,4 +1,4 @@
-//! The Traceability Map document: the trace queries of the facade, labelled for a reader.
+//! The Traceability Tree document: the trace queries of the facade, labelled for a reader.
 
 use std::collections::BTreeMap;
 

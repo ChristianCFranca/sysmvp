@@ -1,4 +1,4 @@
-// Messages between the Traceability Map panel (extension host) and its webview. Kept free of the
+// Messages between the Traceability Tree panel (extension host) and its webview. Kept free of the
 // `vscode` module so the webview bundle can share it.
 import type { SourceRef } from "../generated/traceability-map/SourceRef";
 import type { TraceFocusDocument } from "../generated/traceability-map/TraceFocusDocument";
