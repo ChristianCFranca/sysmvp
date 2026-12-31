@@ -77,7 +77,7 @@ fn inlay_hints_show_only_resolved_results_and_follow_settings() {
     assert!(hints(&mut session, uri, 12, 14).is_empty());
     assert!(hints(&mut session, uri, 10, 11).is_empty());
     // Past the body of a usage without a name there is nothing to type.
-    let end_of_body = json!({ "line": 14, "character": 37 });
+    let end_of_body = json!({ "line": 14, "character": 35 });
     assert!(hints(&mut session, uri, 14, 15)
         .iter()
         .all(|hint| hint["position"] != end_of_body));
