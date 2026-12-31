@@ -9,6 +9,55 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-31
+
+Choose the columns of a table with clicks, and turn the trace of an element into a General View. The
+Traceability Map is now the Traceability Tree.
+
+### Tables
+
+- The **Columns** button of a table adds, removes, renames and reorders its columns with clicks, and
+  writes them in the model in one edit.
+- The **Text** column is now called **Doc**. It shows the text of the objective for a use case without a
+  `doc` of its own, and a text no longer disappears when another column takes its place without showing it.
+- A column can show the text of the objective of a use case (`expose Cases::Case::obj;`), the name of
+  each actor (`expose Cases::Case::actors;`), or the `doc` of each element under a title of yours
+  (`expose SysML::Element::documentation;`).
+- Any view with `render asElementTable` is drawn as a table in the panel, not as a General View.
+- A column that selects with a `filter` no longer lists features that only the library declares.
+- Taking the sorted column out of a table no longer sorts by another column or leaves the old table on
+  screen.
+
+### Traceability
+
+- **Create View...** and a button of the Traceability Tree draw the trace of an element as a General
+  View. A window asks how many levels of Why and How it shows, with or without the Related elements, and
+  counts them.
+- The Traceability Map is now called the Traceability Tree. The panel keeps its place and any shortcut
+  you gave it.
+- In a traceability matrix, a concern that the `objective` of a use case frames marks the row of the use
+  case, not a row named `objective`.
+
+### Views
+
+- **Create View...** always shows the list of views that fit the element, even when there is only one,
+  and creates nothing until you choose.
+- It also offers the General View of a requirement or a concern, a table of the contents of any package,
+  and a traceability matrix with each package that the package traces to. It offers the Sequence View of
+  an `occurrence` as soon as it has a part or a port, and no longer a satisfaction matrix that would be
+  empty.
+- A General View draws the `perform`, `exhibit`, `require` and `assume` arrows to elements that it shows.
+- In a Sequence View, a message from a part to itself no longer lies on another message of the same
+  event, and a click on a message marks what comes before it, after it or is free, with a legend.
+- **Open View in Editor** opens the view that the side bar shows.
+
+### Editing
+
+- A model with a name that is also a package of the built-in libraries, such as `Power` or `Thermal`, can
+  be edited again: rename, quick fixes, **Create View...** and the columns of a table were refused.
+- A name with an accent that you give to a new view or element is written between quotes, as the language
+  requires.
+
 ## [0.13.0] - 2026-12-30
 
 A Sequence View now shows on its lifelines which events the model orders, and an exported image says

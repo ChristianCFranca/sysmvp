@@ -537,7 +537,7 @@ impl<D> SemanticModel<D> {
         trace: impl Fn() -> &'t super::trace::TraceIndex,
     ) -> Result<EditPlan, EditRefusal> {
         // An edit makes facts authoritative in source, so it needs a complete publication.
-        if !self.metadata.completeness.is_complete() {
+        if !self.metadata.project_complete {
             return Err(EditRefusal::Incomplete);
         }
         match target {

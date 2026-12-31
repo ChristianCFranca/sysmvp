@@ -386,5 +386,11 @@ package ElectricKettle {
             expose Specification::*;
             expose Tests::*;
         }
+        view requirementList : GridView {
+            expose Specification::*;
+            render Views::asElementTable {
+                view Subject ordered :> columnView { expose Requirements::RequirementCheck::subj; }
+            }
+        }
     }
 }

@@ -215,6 +215,9 @@ pub(crate) enum PublicationPhase {
 pub(crate) struct PublicationMetadata {
     pub(crate) phase: PublicationPhase,
     pub(crate) completeness: PublicationCompleteness,
+    /// Whether the project's own sources are complete, whatever a library it reads has. It is what
+    /// an edit needs: an edit changes project text only, and nobody can fix a read-only library.
+    pub(crate) project_complete: bool,
     pub(crate) has_evaluation: bool,
 }
 

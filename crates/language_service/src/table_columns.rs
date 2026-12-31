@@ -105,12 +105,13 @@ pub fn title_problems(
         .collect()
 }
 
-/// The first syntax error of the project, sought in `preferred` before its other files.
+/// The first syntax error of the project's own files, sought in `preferred` before the others.
 pub fn syntax_error(
     workspace: &impl WorkspaceSnapshot,
     preferred: &Url,
 ) -> Option<(Url, sysml_query::syntax::SyntaxRange)> {
     let mut documents = workspace.index_uris();
+    documents.retain(|uri| !crate::uri::uri_under_any_library(uri, workspace.library_paths()));
     documents.sort_by_key(|uri| (uri != preferred, uri.to_string()));
     documents.into_iter().find_map(|uri| {
         let range = workspace.parsed(&uri)?.first_error()?.range()?;

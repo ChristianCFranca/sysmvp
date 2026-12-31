@@ -95,8 +95,14 @@ enum Pick<'a> {
 
 impl Table {
     fn open(text: &str) -> Self {
+        Self::open_with(text, |_| {})
+    }
+
+    /// Like [`Self::open`], with what `more` writes in the library.
+    fn open_with(text: &str, more: impl FnOnce(&Path)) -> Self {
         let stdlib = tempfile::tempdir().expect("standard-library fixture");
         library(stdlib.path());
+        more(stdlib.path());
         let root = tempfile::tempdir().expect("model workspace");
         let path = root.path().join("Shop.sysml");
         std::fs::write(&path, text).expect("model source");
@@ -385,6 +391,31 @@ fn a_change_keeps_the_text_of_the_columns_that_stay() {
     // A quoted name takes the new one in quotes only where it needs them.
     let after = table.after("cases", "rendering", &[Pick::Declared("About", 0)]);
     assert!(after.contains("view About ordered"), "{after}");
+}
+
+#[test]
+fn a_syntax_error_of_a_library_does_not_stop_an_edit() {
+    let write = |root: &Path, name: &str, text: &str| {
+        std::fs::write(root.join("SysML_Systems_Library-2.0.0").join(name), text)
+            .expect("library file");
+    };
+    let mut table = Table::open_with(&shop(SHARED).replace("Till", "Counter"), |root| {
+        write(
+            root,
+            "Stock.sysml",
+            "package Counter { part def part def; }",
+        );
+    });
+    assert_eq!(table.titles("cases"), ["subject", "actors", "lost"]);
+    table.apply("cases", "rendering", &[Pick::Declared("subject", 0)]);
+    assert_eq!(table.titles("cases"), ["subject"]);
+    // The one to fix is the project's, wherever the library is.
+    let broken = format!("{}part def part def;\n", table.text);
+    table.change(&broken);
+    let address = table.address("cases");
+    let answer = table.session.request("spec42/tableColumns", address);
+    assert_eq!(answer["result"]["state"], "syntax-error", "{answer}");
+    assert_eq!(answer["result"]["at"]["uri"], table.uri, "{answer}");
 }
 
 #[test]

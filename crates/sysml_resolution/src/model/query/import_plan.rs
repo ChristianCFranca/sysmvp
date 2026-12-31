@@ -199,7 +199,7 @@ impl ResolvedSemanticModel {
         prefix: &str,
         expected: &[ElementKind],
     ) -> QueryOutcome<Box<[ImportChoice]>> {
-        if !self.metadata.completeness.is_complete() {
+        if !self.metadata.project_complete {
             return self.query_outcome(QueryAnswer::Incomplete);
         }
         let result: Result<QueryAnswer<Box<[ImportChoice]>>, ResolutionError> =
@@ -308,7 +308,7 @@ impl ResolvedSemanticModel {
     }
 
     pub(crate) fn missing_import_plan(&self, document: &str) -> QueryOutcome<ImportPlan> {
-        if !self.metadata.completeness.is_complete() {
+        if !self.metadata.project_complete {
             return self.query_outcome(QueryAnswer::Incomplete);
         }
         match self.missing_import_plan_inner(document) {

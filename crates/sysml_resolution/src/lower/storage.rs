@@ -106,11 +106,15 @@ impl ParsedSources {
     }
 
     pub(crate) fn any_parse_errors(&self) -> bool {
+        self.documents
+            .iter()
+            .any(AdmittedDocument::has_parse_errors)
+    }
+
+    /// Whether a source of the project itself, not of a library, has a syntax error.
+    pub(crate) fn any_project_parse_errors(&self) -> bool {
         self.documents.iter().any(|document| {
-            document
-                .parse_errors
-                .iter()
-                .any(ParseError::prevents_strict_parsing)
+            document.role == source_identity::SourceRole::Workspace && document.has_parse_errors()
         })
     }
 

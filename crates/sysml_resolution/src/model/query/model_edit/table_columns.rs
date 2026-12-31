@@ -70,7 +70,7 @@ impl<D> SemanticModel<D> {
         view: SymbolId,
         columns: &[SymbolId],
     ) -> Result<TableColumnsPlan, EditRefusal> {
-        if !self.metadata.completeness.is_complete() {
+        if !self.metadata.project_complete {
             return Err(EditRefusal::Incomplete);
         }
         let view_declaration = self.editable_declaration(view)?;

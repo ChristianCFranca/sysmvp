@@ -118,7 +118,7 @@ impl ResolvedSemanticModel {
         document: &str,
         position: TextPosition,
     ) -> QueryOutcome<ReferenceRepair> {
-        if !self.metadata.completeness.is_complete() {
+        if !self.metadata.project_complete {
             return self.query_outcome(QueryAnswer::Incomplete);
         }
         match self.reference_repair_at(document, position) {
@@ -563,7 +563,7 @@ impl ResolvedSemanticModel {
         document: &str,
         position: TextPosition,
     ) -> QueryOutcome<ImplicitRedefinitionRepair> {
-        if !self.metadata.completeness.is_complete() {
+        if !self.metadata.project_complete {
             return self.query_outcome(QueryAnswer::Incomplete);
         }
         let Some(declaration) = self
