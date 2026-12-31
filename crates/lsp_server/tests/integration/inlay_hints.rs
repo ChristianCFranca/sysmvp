@@ -16,6 +16,7 @@ const MODEL: &str = "package Hints {
     attribute answer = 2 + 3;
     attribute unknown = missing + 1;
     attribute literal = 42;
+    part :>> actual { part piece; }
 }";
 
 fn hints(session: &mut TestSession, uri: &str, start: u32, end: u32) -> Vec<Value> {
@@ -75,6 +76,11 @@ fn inlay_hints_show_only_resolved_results_and_follow_settings() {
     );
     assert!(hints(&mut session, uri, 12, 14).is_empty());
     assert!(hints(&mut session, uri, 10, 11).is_empty());
+    // Past the body of a usage without a name there is nothing to type.
+    let end_of_body = json!({ "line": 14, "character": 37 });
+    assert!(hints(&mut session, uri, 14, 15)
+        .iter()
+        .all(|hint| hint["position"] != end_of_body));
 
     settings(&mut session, false, true);
     assert_eq!(labels(hints(&mut session, uri, 0, 14)), [json!(": Count")]);
