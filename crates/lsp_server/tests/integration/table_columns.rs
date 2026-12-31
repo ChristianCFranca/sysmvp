@@ -291,7 +291,6 @@ const SHARED: &str = "    rendering columns :> Views::asElementTable {
     }";
 
 const OBJECTIVE: &str = "Cases::Case::obj";
-const DOC: &str = "KerML::Root::Element::documentation";
 
 #[test]
 fn the_window_lists_the_columns_a_table_has_and_could_have() {
@@ -324,7 +323,11 @@ fn the_window_lists_the_columns_a_table_has_and_could_have() {
         cells(OBJECTIVE),
         json!(["The buyer has the goods.", "The buyer has the money."])
     );
-    assert_eq!(cells(DOC), json!(["Buying.", null]));
+    // The table shows the `doc` of its elements without being asked.
+    let options = columns["options"].as_array().unwrap();
+    assert!(options
+        .iter()
+        .all(|option| option["id"] != "KerML::Root::Element::documentation"));
 }
 
 #[test]
@@ -412,21 +415,21 @@ fn a_new_table_declares_its_columns_in_its_own_render() {
     ));
     let picks = [
         Pick::New("Actors", "Cases::Case::actors"),
-        Pick::New("Doc", DOC),
+        Pick::New("Objective", OBJECTIVE),
     ];
     table.apply("cases", "view", &picks);
     assert!(
         table.text.contains(
             "        render Views::asElementTable {
             view Actors ordered :> columnView { expose Cases::Case::actors; }
-            view Doc ordered :> columnView { expose SysML::Element::documentation; }
+            view Objective ordered :> columnView { expose Cases::Case::obj; }
         }
     }"
         ),
         "{}",
         table.text
     );
-    assert_eq!(table.titles("cases"), ["Actors", "Doc"]);
+    assert_eq!(table.titles("cases"), ["Actors", "Objective"]);
     // And back to none.
     table.apply("cases", "view", &[]);
     assert!(table
@@ -495,28 +498,45 @@ fn a_title_that_cannot_be_written_is_refused_with_its_reason() {
         ["“start” is a name every rendering already has. Choose another."]
     );
     assert_eq!(
-        table.problems("cases", &titles("name", "Text")),
+        table.problems("cases", &titles("name", "Doc")),
         [
             "The table already has a name column.",
-            "The table already has a Text column."
+            "The table already has a Doc column."
         ]
     );
-    // With a column for the doc of every element, the table has no Text column.
-    let after = table.after("cases", "rendering", &[Pick::New("Text", DOC)]);
-    assert!(after.contains("view Text ordered"), "{after}");
 }
 
 #[test]
-fn the_text_column_gives_way_to_the_columns_that_show_it() {
-    let mut table = Table::open(&shop(SHARED));
-    let mut cells =
-        |picks: &[Pick]| table.preview("cases", "rendering", picks)["textCells"].clone();
+fn the_doc_column_shows_what_the_columns_of_the_person_do_not() {
+    const BY_HAND: &str = "    view cases : StandardViewDefinitions::GridView {
+        expose Shop::*;
+        filter @SysML::UseCaseDefinition;
+        render Views::asElementTable {
+            view Description ordered :> columnView { expose SysML::Element::documentation; }
+        }
+    }";
+    let mut table = Table::open(&shop(BY_HAND));
+    let columns = table.columns("cases");
+    assert_eq!(columns["declared"][0]["option"], Value::Null);
+    assert_eq!(columns["declared"][0]["notFound"], json!([]));
+    let mut cells = |picks: &[Pick]| table.preview("cases", "view", picks)["docCells"].clone();
+    let description = || Pick::Declared("Description", 0);
+    let objective = || Pick::New("Objective", OBJECTIVE);
     assert_eq!(cells(&[]), json!(["Buying.", "The buyer has the money."]));
+    assert_eq!(cells(&[objective()]), json!(["Buying.", null]));
+    // The doc of an element says nothing of its objective, so that one stays.
     assert_eq!(
-        cells(&[Pick::New("Objective", OBJECTIVE)]),
-        json!(["Buying.", null])
+        cells(&[description()]),
+        json!([null, "The buyer has the money."])
     );
-    assert_eq!(cells(&[Pick::New("Doc", DOC)]), Value::Null);
+    assert_eq!(cells(&[description(), objective()]), Value::Null);
+
+    let mut table = Table::open(&shop(BY_HAND).replace("        doc /* Buying. */\n", ""));
+    let preview = table.preview("cases", "view", &[description()]);
+    assert_eq!(
+        preview["docCells"],
+        json!(["The buyer has the goods.", "The buyer has the money."])
+    );
 }
 
 #[test]

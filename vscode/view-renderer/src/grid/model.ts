@@ -121,6 +121,9 @@ export interface ElementTableColumn {
   declared?: boolean;
 }
 
+/** The column of the `doc` of each element, which a table has without a declaration. */
+export const DOC_COLUMN: ElementTableColumn = { key: "documentation", title: "Doc", role: "text" };
+
 export interface ElementTableRow {
   /** Index into the product's nodes, or `null` when the row names no node. */
   node: number | null;
@@ -229,7 +232,7 @@ function elementTable(input: ViewInput, projection: Projection): ElementTable {
       case "connects":
         return { key: column.kind, title: "Connects", role: "text" };
       case "documentation":
-        return { key: column.kind, title: "Text", role: "text" };
+        return DOC_COLUMN;
       case "view":
         return { key: `view:${column.name}`, title: column.name, role: "text", declared: true };
     }

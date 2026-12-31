@@ -108,7 +108,6 @@ pub enum TableColumnOptionKind {
     RequirementActors,
     RequirementStakeholders,
     RequirementConcerns,
-    Documentation,
     Attribute,
     Metadata,
 }
@@ -146,9 +145,9 @@ pub enum TableColumnSource {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct TableColumnsEditResult {
-    /// The cells of the `Text` column the table has of its own beside the columns of the request.
-    /// Absent when one of them takes its place, or when the rows have no text.
-    pub text_cells: Option<Vec<Option<String>>>,
+    /// The cells of the `Doc` column, which a table has without a declaration, beside the columns
+    /// of the request. Absent when those columns show every `doc` it would.
+    pub doc_cells: Option<Vec<Option<String>>>,
     pub edit: TableColumnsEdit,
 }
 

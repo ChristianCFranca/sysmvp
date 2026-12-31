@@ -363,14 +363,17 @@ Decision (2026-12-30), on what three kinds of feature are in a row:
   `text` of `SysML::RequirementUsage` or `SysML::RequirementDefinition`, shows the `doc` of the element
   of the row. The other features of that package are not read yet, and give empty cells.
 
-The text column that every table has is ours, title included. A declared column that shows the `doc` of
-the elements takes its place. In it, a case without a `doc` of its own shows the text of its objective.
+Decision (2026-12-31), on the column that every table has without a declaration: it is ours, and it is
+called Doc, after what a person writes. It shows the `doc` of the element, the text of a requirement, and
+for a case without a `doc` of its own the `doc` of its objective. A cell that a declared column shows in
+the same row stays empty there, and the column leaves when declared columns show all of it.
 
 A column exists only where the rendering declares it: a filter such as `[@Rationale]` selects rows and
 adds no column. Fixtures:
 [diagram_element_table_column_values](../tests/snapshots/generation/diagram_element_table_column_values.md),
 [diagram_element_table_metadata](../tests/snapshots/generation/diagram_element_table_metadata.md),
 [diagram_element_table_case_columns](../tests/snapshots/generation/diagram_element_table_case_columns.md),
+[diagram_element_table_case_doc_column](../tests/snapshots/generation/diagram_element_table_case_doc_column.md),
 [diagram_element_table_case_text](../tests/snapshots/generation/diagram_element_table_case_text.md),
 [diagram_element_table_text_columns](../tests/snapshots/generation/diagram_element_table_text_columns.md) and
 [diagram_element_table_metadata_undeclared](../tests/snapshots/generation/diagram_element_table_metadata_undeclared.md).

@@ -2,7 +2,7 @@
 // and the text that declares them behind a tab. The table on screen follows every choice at once;
 // the model changes only with Apply, in one edit. What can be chosen and what is written come from
 // the server; `columnsModel` keeps the choice, and this module only presents it.
-import type { ElementTable } from "../../view-renderer/src/index.ts";
+import { DOC_COLUMN, type ElementTable } from "../../view-renderer/src/index.ts";
 import type { SourceRef } from "../generated/table-columns/SourceRef";
 import type { TableColumnProblem } from "../generated/table-columns/TableColumnProblem";
 import type { TableColumnsScope } from "../generated/table-columns/TableColumnsScope";
@@ -19,6 +19,7 @@ import {
   openDraft,
   optionDescription,
   optionGroups,
+  optionShowing,
   optionTitle,
   putBack,
   rebase,
@@ -62,9 +63,9 @@ interface Session {
   error: string | undefined;
   problems: TableColumnProblem[];
   text: TableColumnsText | undefined;
-  /** The cells of the table's own Text column beside the chosen ones: `null` without that column,
-   * `undefined` before the server says. */
-  textCells: Array<string | null> | null | undefined;
+  /** The cells of the Doc column beside the chosen ones: `null` without that column, `undefined`
+   * before the server says. */
+  docCells: Array<string | null> | null | undefined;
   /** The column whose line the SysML tab shows. */
   sought: string | undefined;
   applying: boolean;
@@ -105,16 +106,21 @@ function iconButton(svg: string, label: string, title: string, click: () => void
 const listed = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 const fileName = (uri: string) => decodeURIComponent(uri.split("/").at(-1) ?? uri);
 
+/** The cells of the Doc column: those the server gave for the choice, or those of the table. */
+function docsShown({ columns, rows }: ElementTable, docCells: Session["docCells"]): Array<string | null> | null {
+  if (docCells !== undefined) return docCells;
+  const position = columns.findIndex(({ key }) => key === DOC_COLUMN.key);
+  return position < 0 ? null : rows.map((row) => row.cells[position]);
+}
+
 /** The table with the chosen columns: the cells the model gave for each. */
-export function previewTable(table: ElementTable, draft: ColumnsDraft, textCells: Session["textCells"]): ElementTable {
+export function previewTable(table: ElementTable, draft: ColumnsDraft, docCells: Session["docCells"]): ElementTable {
   const own = table.columns.map((column, position) => ({ column, cells: table.rows.map((row) => row.cells[position]) }));
   const written = (cells: ReadonlyArray<string | null>) => table.rows.map((_, row) => cells[row] ?? "");
-  const text = textCells === undefined
-    ? own.filter(({ column }) => column.key === "documentation")
-    : textCells === null ? [] : [{ column: { key: "documentation", title: "Text", role: "text" as const }, cells: written(textCells) }];
+  const docs = docsShown(table, docCells);
   const shown = [
-    ...own.filter(({ column }) => !column.declared && column.key !== "documentation"),
-    ...text,
+    ...own.filter(({ column }) => !column.declared && column.key !== DOC_COLUMN.key),
+    ...(docs ? [{ column: DOC_COLUMN, cells: written(docs) }] : []),
     ...draft.columns.map(({ key, title, option }) => ({
       column: { key, title, role: "text" as const, declared: true },
       cells: own.find(({ column }) => column.key === key)?.cells ?? written(draft.document.options.find(({ id }) => id === option)?.cells ?? []),
@@ -213,7 +219,7 @@ export class ColumnsWindow {
       error: undefined,
       problems: [],
       text: undefined,
-      textCells: undefined,
+      docCells: undefined,
       sought: undefined,
       applying: false,
     };
@@ -275,16 +281,16 @@ export class ColumnsWindow {
       session.error = answer.error;
       return this.renderState();
     }
-    const { textCells, edit } = answer.result;
+    const { docCells, edit } = answer.result;
     session.error = undefined;
-    const fixed = this.fixedColumns(session).length;
-    session.textCells = textCells;
+    const before = JSON.stringify(session.docCells);
+    session.docCells = docCells;
     session.problems = edit.state === "problems" ? edit.problems : [];
     if (edit.state !== "problems") session.text = edit.text;
     if (edit.state === "applied") return this.applied(session);
     this.showPreview();
-    // The table's own Text column can come or go with the choice.
-    if (session.tab === "sysml" || this.fixedColumns(session).length !== fixed) this.render();
+    // The Doc column shows what the chosen ones do not.
+    if (session.tab === "sysml" || JSON.stringify(docCells) !== before) this.render();
     else this.renderState();
   }
 
@@ -296,7 +302,7 @@ export class ColumnsWindow {
     if (column) this.host.setOrder({ ...order, by: `view:${column.title}`, title: column.title });
     if (this.table && session.draft) {
       const columns = session.draft.columns.map((column) => ({ ...column, key: `view:${column.title}` }));
-      const shown = previewTable(this.table.table, session.draft, session.textCells);
+      const shown = previewTable(this.table.table, session.draft, session.docCells);
       const first = shown.columns.length - columns.length;
       this.host.preview({ ...shown, columns: shown.columns.map((column, position) => (position < first ? column : { ...column, key: columns[position - first].key })) });
     }
@@ -334,7 +340,7 @@ export class ColumnsWindow {
   private showPreview(): void {
     const draft = this.session?.draft;
     if (!this.table || !draft) return;
-    this.host.preview(isChanged(draft) ? previewTable(this.table.table, draft, this.session!.textCells) : undefined);
+    this.host.preview(isChanged(draft) ? previewTable(this.table.table, draft, this.session!.docCells) : undefined);
   }
 
   private edit(change: (draft: ColumnsDraft) => void): void {
@@ -475,8 +481,8 @@ export class ColumnsWindow {
       const lock = element("span", "fc-grip");
       lock.innerHTML = ICONS.lock;
       const name = element("span", "fc-fixed", title);
-      const same = draft.document.options.filter((option) => (option.kind === "case-objective" || option.kind === "documentation") && !isChosen(draft, option.id));
-      if (title === "Text" && same.length > 0) name.append(element("span", "fc-note", `leaves once ${same.map(optionTitle).join(" or ")} shows all of it`));
+      const same = title === DOC_COLUMN.title ? optionShowing(draft, docsShown(this.table!.table, session.docCells) ?? []) : undefined;
+      if (same) name.append(element("span", "fc-note", `leaves if you add ${optionTitle(same)}, which shows all of it`));
       list.append(element("li", "fc-row", lock, name));
     }
     draft.columns.forEach((column, index) => list.append(this.chosenRow(draft, column, index, removable(column))));
@@ -503,9 +509,9 @@ export class ColumnsWindow {
 
   /** The columns that no choice takes away or moves. */
   private fixedColumns(session: Session): string[] {
-    const own = this.table!.table.columns.filter((column) => !column.declared && column.key !== "documentation").map((column) => column.title);
-    const text = session.textCells === undefined ? this.table!.table.columns.some((column) => column.key === "documentation") : session.textCells !== null;
-    return text ? [...own, "Text"] : own;
+    const { table } = this.table!;
+    const own = table.columns.filter((column) => !column.declared && column.key !== DOC_COLUMN.key).map((column) => column.title);
+    return docsShown(table, session.docCells) ? [...own, DOC_COLUMN.title] : own;
   }
 
   private chosenRow(draft: ColumnsDraft, column: DraftColumn, index: number, removable: boolean): HTMLElement {

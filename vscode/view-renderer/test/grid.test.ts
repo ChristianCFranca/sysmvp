@@ -315,7 +315,7 @@ describe("Grid View as an element table", () => {
     const content = grid("kettle-table").content;
     expect(content.layout).toBe("table");
     if (content.layout !== "table") return;
-    expect(content.columns.map((column) => column.title)).toEqual(["ID", "Name", "Text"]);
+    expect(content.columns.map((column) => column.title)).toEqual(["ID", "Name", "Doc"]);
     expect(content.rows.map((row) => row.cells[0])).toEqual(["SYS-01", "SYS-02", "SYS-03", "SYS-04"]);
     expect(content.rows.every((row) => row.node !== null)).toBe(true);
   });
@@ -323,7 +323,7 @@ describe("Grid View as an element table", () => {
   it("says what each connection connects, in one column however many ends it has", () => {
     const content = grid("kettle-conflicts-table").content;
     if (content.layout !== "table") throw new Error("not a table");
-    expect(content.columns.map((column) => column.title)).toEqual(["ID", "Name", "Connects", "Text"]);
+    expect(content.columns.map((column) => column.title)).toEqual(["ID", "Name", "Connects", "Doc"]);
     expect(content.rows.map((row) => row.cells)).toEqual([
       ["C-01", "speedSafetyPrice", "fastBoiling, childSafety, lowPrice", "A hotter surface needs insulation, which costs money."],
       ["C-02", "speedNoise", "fastBoiling, quietMorning", "Fast boiling is loud."],
@@ -462,10 +462,10 @@ describe("the table while its columns are being chosen", () => {
     draft.columns = [{ key: "option:new", title: "New", declared: undefined, option: "new" }, { ...draft.columns[1], title: "Renamed" }];
     const shown = previewTable(table, draft, table.rows.map(() => "text"));
     const fixed = table.columns.filter((column) => !column.declared && column.key !== "documentation").map((column) => column.title);
-    expect(shown.columns.map((column) => column.title)).toEqual([...fixed, "Text", "New", "Renamed"]);
+    expect(shown.columns.map((column) => column.title)).toEqual([...fixed, "Doc", "New", "Renamed"]);
     const second = table.columns.indexOf(declared[1]);
     expect(shown.rows.map((row) => row.cells.slice(fixed.length))).toEqual(table.rows.map((row, index) => ["text", index === 0 ? "first" : "", row.cells[second]]));
-    // A column that shows the text takes the place of the table's own.
+    // Chosen columns that show every `doc` take the place of the Doc column.
     expect(previewTable(table, draft, null).columns.map((column) => column.title)).toEqual([...fixed, "New", "Renamed"]);
   });
 });

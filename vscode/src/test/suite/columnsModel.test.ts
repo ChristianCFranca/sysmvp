@@ -11,6 +11,7 @@ import {
   moveColumn,
   openDraft,
   optionGroups,
+  optionShowing,
   putBack,
   rebase,
   removeColumn,
@@ -43,6 +44,15 @@ const rename = (draft: ColumnsDraft, key: string, title: string) => {
 const MODEL = () => document([["Subject", "subj"], ["Who", "actors"], ["Mine"]]);
 
 describe("the columns a person chooses", () => {
+  it("names the column that would take the place of Doc only when it shows all of it", () => {
+    const draft = openDraft(MODEL());
+    assert.equal(optionShowing(draft, ["x", null])?.id, "obj");
+    assert.equal(optionShowing(draft, ["x", "of its own"]), undefined);
+    assert.equal(optionShowing(draft, [null, null]), undefined);
+    addOption(draft, "obj");
+    assert.equal(optionShowing(draft, ["x", null]), undefined);
+  });
+
   it("says what changed, and that nothing did when a change is taken back", () => {
     const draft = openDraft(MODEL());
     assert.equal(isChanged(draft), false);

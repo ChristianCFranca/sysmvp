@@ -78,7 +78,7 @@ fn element_table_preserves_the_view_kind_and_draws_the_projected_columns() {
     for label in [
         "Identifier",
         "Name",
-        "Documentation",
+        "Doc",
         "parameters",
         "structure",
         "REQ-01",
