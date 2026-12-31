@@ -1,0 +1,399 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     12,
+     19,
+     12,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     13,
+     23,
+     13,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     14,
+     23,
+     14,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     8,
+     15,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     14,
+     15,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     26,
+     15,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     9,
+     34,
+     16
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::sell"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::sell::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::sell::choose"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::sell::pay"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::selling"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 3,
+    "ownerQualifiedName": "Kiosk::sell",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "succession",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "succession",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "succession",
+    "ordinal": 1
+   }
+  ],
+  "selectedView": {
+   "reference": 4,
+   "kind": "action-flow-view",
+   "name": "selling",
+   "source": 6
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "action-flow-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 0,
+     "presentationKey": "p:d1f19715ba60fe63e4769147da55d50a35a7e0469bf11bcb59ef007930987415",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "sell",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "actions",
+       "provenance": "direct",
+       "members": [
+        3,
+        2
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "F-0"
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:b1632422bf058f2cc769dbcdcba1f37ae272072df79152e8b2e2ca698915440d",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:8a2fe5f461673261ab06ce49a000da3dbf73a4da4f338cbd46f4d4e0c9cfee1b",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "pay",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "F-2"
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:9fd19549dad2b1ceb6ee3449f282254542b36ee28b59cb3eaf039b1f87d77c4b",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "choose",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "F-1"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 9,
+     "source": 1,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 3
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 10,
+     "source": 1,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 2
+     },
+     "provenance": "authored",
+     "navigation": 5
+    }
+   ],
+   "edges": [
+    {
+     "reference": 6,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 11,
+     "source": 3,
+     "target": 2,
+     "origin": 1,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 4
+    },
+    {
+     "reference": 7,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 8,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    }
+   ],
+   "metadata": {
+    "actions": [
+     0,
+     2,
+     3
+    ],
+    "controlNodes": []
+   },
+   "scene": {
+    "kind": "action-flow"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "selling",
+   "shortName": null,
+   "qualifiedName": "Kiosk::selling",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "range": [
+     34,
+     9,
+     34,
+     16
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "ActionFlowView",
+    "shortName": "afv",
+    "qualifiedName": "StandardViewDefinitions::ActionFlowView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      32,
+      19,
+      32,
+      33
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "sell",
+      "shortName": "F-0",
+      "qualifiedName": "Kiosk::sell",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        12,
+        19,
+        12,
+        23
+       ]
+      }
+     },
+     "path": "sell"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

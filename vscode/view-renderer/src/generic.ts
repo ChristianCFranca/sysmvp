@@ -149,8 +149,9 @@ export function flowLabel(context: BuildContext, flow: number): TextLine {
   const node = context.projection.nodes[flow];
   const line: TextLine = [];
   const types = node ? typeLabels(node) : [];
-  if (node?.name) line.push(run(node.name, "edgeLabel"));
-  if (types.length > 0) line.push(run(`${node?.name ? " : " : ": "}${types.join(", ")}`, "edgeLabel"));
+  const name = identification(node);
+  if (name) line.push(run(name, "edgeLabel"));
+  if (types.length > 0) line.push(run(`${name ? " : " : ": "}${types.join(", ")}`, "edgeLabel"));
   const payload = payloadLabels(context.product, flow);
   if (payload.length > 0) {
     if (line.length > 0) line.push(run(" of ", "edgeKeyword"));
@@ -190,12 +191,27 @@ function relatedLabels(product: DiagramProduct, source: number, kind: Projection
   return labels;
 }
 
-/** `name : Type [m]`, the name line of a box. */
+/** `<shortName> name`: how a declaration identifies its element (8.2.2.2 `Identification`), wherever
+ * the notation writes a declaration. Empty when it has neither name. */
+export function identification(node: Pick<ProductNode, "name" | "shortName"> | undefined): string {
+  return [node?.shortName && `<${node.shortName}>`, node?.name].filter(Boolean).join(" ");
+}
+
+/** The identification of a box, its short name set apart from its name. */
+export function identificationLine(node: ProductNode): TextLine {
+  const line: TextLine = [];
+  if (node.shortName) line.push(run(`<${node.shortName}>`, "shortName"));
+  if (node.shortName && node.name) line.push(run(" ", "name"));
+  if (node.name) line.push(run(node.name, "name"));
+  return line;
+}
+
+/** `<shortName> name : Type [m]`, the name line of a box (8.2.3.6 `definition-name-with-alias`,
+ * `usage-name-with-alias`). */
 export function nameLine(node: ProductNode): TextLine {
   const types = typeLabels(node);
-  const line: TextLine = [];
-  if (node.name) line.push(run(node.name, "name"));
-  if (types.length > 0) line.push(run(node.name ? " : " : ": ", "type"), run(types.join(", "), "type"));
+  const line = identificationLine(node);
+  if (types.length > 0) line.push(run(line.length > 0 ? " : " : ": ", "type"), run(types.join(", "), "type"));
   if (node.multiplicity) line.push(run(` ${node.multiplicity}`, "type"));
   if (line.length === 0) line.push(run(`(${keywordOf(node.metaclass)})`, "keyword"));
   return line;
@@ -268,7 +284,7 @@ export function valueText(valuePart: string): string {
  * `usage-cp = usageDeclaration ValuePart?` (8.2.3.4, 8.2.3.6): `^` marks an inherited member;
  * `UsagePrefix` is the direction and the other language-defined prefix keywords, then the
  * user-defined ones (`#mop`); then the declaration with its relationships, and its value:
- * `^in ref #mop name : Type [m] :> general = value`. An unnamed redefinition is written without a
+ * `^in ref #mop <shortName> name : Type [m] :> general = value`. An unnamed redefinition is written without a
  * name, `:>> general : Type` (Table 5).
  */
 export function memberLine(context: BuildContext, index: number, inherited: boolean): TextLine {
@@ -284,7 +300,7 @@ export function memberLine(context: BuildContext, index: number, inherited: bool
   // The name an unnamed redefinition takes is the one its `:>>` says, so that comes first.
   const naming = node.nameIsImplied ? relationships.find(({ symbol }) => symbol === ":>>") : undefined;
   if (naming) line.push(run(`${naming.symbol} `, "memberType"), run(naming.label, "member"));
-  else line.push(run(node.name ?? (satisfies ? satisfiedLabel(context.product, index) : undefined) ?? keywordOf(node.metaclass), "member"));
+  else line.push(run(identification(node) || (satisfies ? satisfiedLabel(context.product, index) : undefined) || keywordOf(node.metaclass), "member"));
   // A conjugated port is typed `~P` (8.2.3.12).
   if (types.length > 0) line.push(run(" : ", "memberType"), run(`${node.conjugated ? "~" : ""}${types.join(", ")}`, "memberType"));
   if (node.multiplicity) line.push(run(` ${node.multiplicity}`, "memberType"));
@@ -418,7 +434,7 @@ function portDirection(node: ProductNode): ScenePort["direction"] {
 
 export function draftPort(node: ProductNode, index: number): ScenePort {
   const types = typeLabels(node);
-  const label: TextLine = [run(node.name ?? "", "port")];
+  const label: TextLine = [run(identification(node), "port")];
   if (types.length > 0) label.push(run(" : ", "portType"), run(`${node.conjugated ? "~" : ""}${types.join(", ")}`, "portType"));
   return {
     id: nodeId(index),
@@ -501,7 +517,7 @@ export function genericContent(context: BuildContext, options: GenericOptions): 
     // A package whose members are drawn inside it carries its name in the tab (8.2.3.5).
     if (node.notationRole === "namespace" && draft.children.length > 0) {
       draft.shape = "package-with-name-in-tab";
-      draft.header = [node.metaclass === "Package" ? [run(node.name ?? "", "name")] : [...draft.header[0], run(" ", "keyword"), ...draft.header[1]]];
+      draft.header = [node.metaclass === "Package" ? identificationLine(node) : [...draft.header[0], run(" ", "keyword"), ...draft.header[1]]];
     }
     const decorated = decorate(draft, index);
     siblings.push(decorated, ...beside);

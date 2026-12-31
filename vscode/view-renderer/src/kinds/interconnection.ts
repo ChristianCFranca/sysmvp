@@ -19,7 +19,7 @@
 // directed ports fix their sides, a port without a direction sits on the side its connections
 // leave or enter. Every fact (ends, payload, conjugation, direction) is read from the product;
 // a payload is labelled with the last segment of its qualified name, as types are.
-import { drawnEdgeKind, flowLabel, genericContent, typeLabels } from "../generic.ts";
+import { drawnEdgeKind, flowLabel, genericContent, identification, typeLabels } from "../generic.ts";
 import type { Box, PlacedEdge, PlacedLabel, Point } from "../geometry.ts";
 import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, PaintContext, RendererModule } from "../registry.ts";
@@ -87,8 +87,9 @@ function connectionLabel(node: ProductNode | undefined): SceneEdgeLabel | null {
   if (!node) return null;
   const types = typeLabels(node);
   const declaration: TextLine = [];
-  if (node.name) declaration.push(run(node.name, "edgeLabel"));
-  if (types.length > 0) declaration.push(run(`${node.name ? " " : ""}: ${types.join(", ")}`, "edgeKeyword"));
+  const name = identification(node);
+  if (name) declaration.push(run(name, "edgeLabel"));
+  if (types.length > 0) declaration.push(run(`${name ? " " : ""}: ${types.join(", ")}`, "edgeKeyword"));
   const keyword: TextLine = node.metaclass === "InterfaceUsage" ? [run("«interface»", "edgeKeyword")] : [];
   if (keyword.length === 0) return declaration.length > 0 ? { line: declaration, placement: "center" } : null;
   return { line: declaration.length > 0 ? [...keyword, run(" ", "edgeLabel"), ...declaration] : keyword, placement: "center" };

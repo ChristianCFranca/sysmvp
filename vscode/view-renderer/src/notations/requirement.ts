@@ -48,13 +48,6 @@ const LEADING = ["doc", "subject", "actors", "stakeholders", "frames", "require 
 /** Compartments drawn last, in this order. */
 const TRAILING = ["metadata", "members"];
 
-/** `<SYS-01> windSpeedRange : Type`: the name line, with the short name first when declared. */
-export function idNameLine(node: ProductNode): TextLine {
-  const line = nameLine(node);
-  if (!node.shortName) return line;
-  return [run(`<${node.shortName}>`, "shortName"), run(" ", "name"), ...line];
-}
-
 /** A constraint member: its expression when anonymous, else `name : Type`. */
 function constraintLine(context: BuildContext, index: number, inherited: boolean): TextLine {
   const node = context.projection.nodes[index];
@@ -117,7 +110,7 @@ const requirementElements: ElementNotation = {
     return {
       ...draft,
       shape: SHAPES[draft.shape] ?? draft.shape,
-      header: [keywordLine(node, prefixKeywords(context.projection, index)), idNameLine(node)],
+      header: [keywordLine(node, prefixKeywords(context.projection, index)), nameLine(node)],
       compartments: requirementCompartments(draft, node, context),
     };
   },

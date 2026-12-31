@@ -38,9 +38,12 @@ if (isTable(input)) {
 } else if (input.product.projection.kind === "sequence-view") {
   const model = buildSequence(input);
   const name = option("--event");
-  const chosen = model.events.filter((event) => name !== undefined && [event.name, `${model.lifelines[event.lifeline].name}.${event.name}`].includes(name));
+  const { nodes } = input.product.projection;
+  // A lifeline is written `<P-1> pump` on the diagram, and named `pump` here.
+  const qualified = ({ name, lifeline }: { name: string; lifeline: number }) => `${nodes[model.lifelines[lifeline].node].name || model.lifelines[lifeline].name}.${name}`;
+  const chosen = model.events.filter((event) => name !== undefined && [event.name, qualified(event)].includes(name));
   if (name !== undefined && chosen.length !== 1) {
-    console.error(chosen.length === 0 ? `no event ${name}` : `more than one event ${name}: name its lifeline too, as in ${model.lifelines[chosen[0].lifeline].name}.${name}`);
+    console.error(chosen.length === 0 ? `no event ${name}` : `more than one event ${name}: name its lifeline too, as in ${qualified(chosen[0])}`);
     process.exit(2);
   }
   const view = { ...DEFAULT_SEQUENCE_OPTIONS, names: args.includes("--event-names") ? "all" : "telling", event: chosen[0]?.key ?? null } as const;

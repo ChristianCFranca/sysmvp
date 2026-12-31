@@ -1,0 +1,1771 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     1,
+     20,
+     1,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     1,
+     40,
+     1,
+     47
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     2,
+     21,
+     2,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     3,
+     21,
+     3,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     3,
+     31,
+     3,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     4,
+     22,
+     4,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     5,
+     26,
+     5,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     7,
+     17,
+     7,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     7,
+     25,
+     7,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     8,
+     4,
+     8,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     10,
+     17,
+     10,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     22,
+     11,
+     31
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     34,
+     11,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     19,
+     12,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     13,
+     23,
+     13,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     14,
+     23,
+     14,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     8,
+     15,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     14,
+     15,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     26,
+     15,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     18,
+     17,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     22,
+     18,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     22,
+     19,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     8,
+     20,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     25,
+     20,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     20,
+     35,
+     20,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     9,
+     24,
+     19
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::BuyTicket"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Hardware"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Hardware::Printer"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Machine"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Machine::mass"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Machine::printer"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Machine::slot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::buyTicket"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::everything"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::kiosk"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::modes"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::modes::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::modes::::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::modes::idle"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::modes::selling"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::sell"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::sell::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::sell::choose"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::sell::pay"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 9,
+    "ownerQualifiedName": "Kiosk",
+    "metaclass": "PartUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 22,
+    "ownerQualifiedName": "Kiosk::modes",
+    "metaclass": "TransitionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 22,
+    "ownerQualifiedName": "Kiosk::modes::",
+    "metaclass": "ReferenceUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 22,
+    "ownerQualifiedName": "Kiosk::modes::",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 16,
+    "ownerQualifiedName": "Kiosk::sell",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "containment",
+    "ordinal": 19
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 50
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "typing",
+    "ordinal": 56
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "typing",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "typing",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "containment",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "transitionSource",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "transitionTarget",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "succession",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "succession",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "succession",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "transition",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "containment",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "containment",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 15,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "succession",
+    "ordinal": 36
+   },
+   {
+    "kind": "relationship",
+    "source": 16,
+    "relationshipKind": "succession",
+    "ordinal": 37
+   },
+   {
+    "kind": "relationship",
+    "source": 17,
+    "relationshipKind": "succession",
+    "ordinal": 14
+   }
+  ],
+  "selectedView": {
+   "reference": 8,
+   "kind": "general-view",
+   "name": "everything",
+   "source": 25
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    1,
+    2,
+    6,
+    13,
+    17,
+    19,
+    23
+   ],
+   "nodes": [
+    {
+     "reference": 0,
+     "presentationKey": "p:4bff2941a45cc4939697238c1a578043ec7c8f6c06687d8fd95797229adacc4c",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "BuyTicket",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "objective"
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:b9e489d8a559a8b8dea2821eb24a4e2bac06bd85e803e8cf49d04884431767c6",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "M-9"
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:42de0157b5941faa0570b6028a31030a99f4079bd552cd1b82c7241fc5d6db1a",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "kiosk",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 3,
+        "label": "Machine"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 7,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "inherited",
+       "members": [
+        5
+       ]
+      },
+      {
+       "kind": "parts",
+       "provenance": "inherited",
+       "members": [
+        3
+       ]
+      },
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "M-0"
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:621dbe99c2a2be685499527fc061b0adb09ebb384ea9403ae7df763839106203",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "printer",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 2,
+        "label": "Printer"
+       }
+      ]
+     },
+     "owner": 2,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "M-1"
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:522961fcdddc0ce8a94f6a3e6db027de0f3cda7f54471f4acf36b8307509d9a1",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "slot",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "IF-1"
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:d7d3b9671791d7e2186ef03097a147835da380a2d73073d1cff3f7106c6de035",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "mass",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "A-1"
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:f11d6c0842becb319e79d199fcc24ea2c10b75f43fa552c43f38c72668b871c6",
+     "metaclass": "StateUsage",
+     "notationRole": "usage",
+     "name": "modes",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 19,
+     "compartments": [
+      {
+       "kind": "states",
+       "provenance": "direct",
+       "members": [
+        11,
+        12
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "S-0"
+    },
+    {
+     "reference": 20,
+     "presentationKey": "p:eada5dca9acf6125f73868531eed071c37ee71e359745d186c64a3f5e9e63bc5",
+     "metaclass": "TransitionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 6,
+     "source": 22,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        10,
+        10
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 22,
+     "presentationKey": "p:9747ce545b6d2d324fa0620fb517b49dd7253fb3d4a7af1e8664985c8f3667e4",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 22,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 21,
+     "presentationKey": "p:0965bf70640bbef800483cc8114f44aaa5644a23f8f6788d221cb6845b8be528",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 22,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 21,
+     "presentationKey": "p:4d3f9f6426d31f7ba043c2a6b7561925c1ba9420295e82f2363116c51b5e5dc2",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 22,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:ee010d6a0edd3bf0f2b8b20e5e08f245baff897f68d8c3200ca73f13fca6de33",
+     "metaclass": "StateUsage",
+     "notationRole": "usage",
+     "name": "idle",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 6,
+     "source": 20,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "S-1"
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:342d65e0991f0460b8f8af1d7790c2e7ebd3236ad7881dc5ce03f15d4b7fa376",
+     "metaclass": "StateUsage",
+     "notationRole": "usage",
+     "name": "selling",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 6,
+     "source": 21,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "S-2"
+    },
+    {
+     "reference": 15,
+     "presentationKey": "p:d1f19715ba60fe63e4769147da55d50a35a7e0469bf11bcb59ef007930987415",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "sell",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 13,
+     "compartments": [
+      {
+       "kind": "actions",
+       "provenance": "direct",
+       "members": [
+        16,
+        15
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "F-0"
+    },
+    {
+     "reference": 23,
+     "presentationKey": "p:b1632422bf058f2cc769dbcdcba1f37ae272072df79152e8b2e2ca698915440d",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 13,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:8a2fe5f461673261ab06ce49a000da3dbf73a4da4f338cbd46f4d4e0c9cfee1b",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "pay",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 13,
+     "source": 15,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "F-2"
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:9fd19549dad2b1ceb6ee3449f282254542b36ee28b59cb3eaf039b1f87d77c4b",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "choose",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 13,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "F-1"
+    },
+    {
+     "reference": 1,
+     "presentationKey": "p:20a107002938f71b0567778033b5878055671fe67893cfc2dd8af84514507e54",
+     "metaclass": "Package",
+     "notationRole": "namespace",
+     "name": "Hardware",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        18
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "P-1"
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:64b128ef3f4e3bdf188327d046a102268663d7219957333bbc0f8c87da686abb",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "Printer",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 17,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:367f10a31c980745361086d2879d4c8153c024186ee5f9c590d15cb66328c388",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "Machine",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        22
+       ]
+      },
+      {
+       "kind": "parts",
+       "provenance": "direct",
+       "members": [
+        20
+       ]
+      },
+      {
+       "kind": "ports",
+       "provenance": "direct",
+       "members": [
+        21
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "D-1"
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:f5d4e18a866308bb3ca3050e1a7b0a51dbab12625127d0f1f05c029d9055f324",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "printer",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 2,
+        "label": "Printer"
+       }
+      ]
+     },
+     "owner": 19,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "M-1"
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:8e1c99ccd39a0c2d189dc14ada0e8e53ff85a11b77b49d87bdb420c18cc06f7a",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "slot",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 19,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "IF-1"
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:d33ca94bea9cd75b3642495f567d5d87bd1f27d24068228737ba74c47aad387c",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "mass",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 19,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "A-1"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:c8b04472bf8271e5eeb51e18ff3db15ad21c6a5e6f6604fd81e666fa3ad2dd79",
+     "metaclass": "UseCaseUsage",
+     "notationRole": "usage",
+     "name": "buyTicket",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "BuyTicket"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 11,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "UC-1"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 38,
+     "source": 2,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 19
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 29,
+     "source": 3,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 18
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 45,
+     "source": 7,
+     "kind": "transitionSource",
+     "target": {
+      "status": "resolved",
+      "node": 11
+     },
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 46,
+     "source": 7,
+     "kind": "transitionTarget",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 47,
+     "source": 8,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 11
+     },
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 48,
+     "source": 8,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 24
+    },
+    {
+     "reference": 54,
+     "source": 14,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 16
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 55,
+     "source": 14,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 15
+     },
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 31,
+     "source": 20,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 18
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 33,
+     "source": 23,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "node": 0
+     },
+     "provenance": "authored",
+     "navigation": 12
+    }
+   ],
+   "edges": [
+    {
+     "reference": 37,
+     "source": 2,
+     "target": 19,
+     "origin": 2,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 35,
+     "source": 2,
+     "target": 4,
+     "origin": 4,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 5
+    },
+    {
+     "reference": 34,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 3
+    },
+    {
+     "reference": 28,
+     "source": 3,
+     "target": 18,
+     "origin": 3,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 36,
+     "source": 2,
+     "target": 5,
+     "origin": 5,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 6
+    },
+    {
+     "reference": 39,
+     "source": 6,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 50,
+     "source": 11,
+     "target": 12,
+     "origin": 7,
+     "kind": "transition",
+     "provenance": "implied",
+     "navigation": 23
+    },
+    {
+     "reference": 42,
+     "source": 7,
+     "target": 10,
+     "origin": 10,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 43,
+     "source": 7,
+     "target": 10,
+     "origin": 10,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 44,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 49,
+     "source": 11,
+     "target": 12,
+     "origin": 8,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 23
+    },
+    {
+     "reference": 40,
+     "source": 6,
+     "target": 11,
+     "origin": 11,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 41,
+     "source": 6,
+     "target": 12,
+     "origin": 12,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 53,
+     "source": 13,
+     "target": 14,
+     "origin": 14,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 56,
+     "source": 16,
+     "target": 15,
+     "origin": 14,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 17
+    },
+    {
+     "reference": 51,
+     "source": 13,
+     "target": 15,
+     "origin": 15,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 52,
+     "source": 13,
+     "target": 16,
+     "origin": 16,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 24,
+     "source": 17,
+     "target": 18,
+     "origin": 18,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 26,
+     "source": 19,
+     "target": 21,
+     "origin": 21,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 25,
+     "source": 19,
+     "target": 20,
+     "origin": 20,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 30,
+     "source": 20,
+     "target": 18,
+     "origin": 20,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 27,
+     "source": 19,
+     "target": 22,
+     "origin": 22,
+     "kind": "noncomposite-membership",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 32,
+     "source": 23,
+     "target": 0,
+     "origin": 23,
+     "kind": "typing",
+     "provenance": "authored",
+     "navigation": 12
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     1,
+     2,
+     6,
+     13,
+     17,
+     19,
+     23
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "everything",
+   "shortName": null,
+   "qualifiedName": "Kiosk::everything",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "range": [
+     24,
+     9,
+     24,
+     19
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Hardware",
+      "shortName": "P-1",
+      "qualifiedName": "Kiosk::Hardware",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        1,
+        20,
+        1,
+        28
+       ]
+      }
+     },
+     "path": "Hardware"
+    },
+    "wildcard": false,
+    "recursive": true,
+    "candidates": 2,
+    "selected": 2,
+    "exposed": 2,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Machine",
+      "shortName": "D-1",
+      "qualifiedName": "Kiosk::Machine",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        2,
+        21,
+        2,
+        28
+       ]
+      }
+     },
+     "path": "Machine"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "kiosk",
+      "shortName": "M-0",
+      "qualifiedName": "Kiosk::kiosk",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        7,
+        17,
+        7,
+        22
+       ]
+      }
+     },
+     "path": "kiosk"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": null,
+      "shortName": "M-9",
+      "qualifiedName": "Kiosk::",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        8,
+        4,
+        8,
+        17
+       ]
+      }
+     },
+     "path": "Kiosk::'M-9'"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "BuyTicket",
+      "shortName": null,
+      "qualifiedName": "Kiosk::BuyTicket",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        10,
+        17,
+        10,
+        26
+       ]
+      }
+     },
+     "path": "BuyTicket"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "buyTicket",
+      "shortName": "UC-1",
+      "qualifiedName": "Kiosk::buyTicket",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        11,
+        22,
+        11,
+        31
+       ]
+      }
+     },
+     "path": "buyTicket"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "sell",
+      "shortName": "F-0",
+      "qualifiedName": "Kiosk::sell",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        12,
+        19,
+        12,
+        23
+       ]
+      }
+     },
+     "path": "sell"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "modes",
+      "shortName": "S-0",
+      "qualifiedName": "Kiosk::modes",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        17,
+        18,
+        17,
+        23
+       ]
+      }
+     },
+     "path": "modes"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 9,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 9
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

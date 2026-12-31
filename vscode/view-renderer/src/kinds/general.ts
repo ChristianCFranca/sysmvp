@@ -40,7 +40,7 @@
 //
 // Everything here is read from typed product facts: exposed roots, ownership, compartments,
 // notation roles, membership edges and relationship edges. Nothing is inferred from names.
-import { MEMBERSHIP_EDGE_KINDS, compartmentsOf, declaredRelationships, draftNode, drawnEdgeKind, edgeElementNodes, edgeId, flowLabel, isPrefixAnnotation, memberLine, metadataLines, nodeId, prefixKeywords, withoutBoxesDrawnAsEdges } from "../generic.ts";
+import { MEMBERSHIP_EDGE_KINDS, compartmentsOf, declaredRelationships, draftNode, drawnEdgeKind, edgeElementNodes, edgeId, flowLabel, identificationLine, isPrefixAnnotation, memberLine, metadataLines, nodeId, prefixKeywords, withoutBoxesDrawnAsEdges } from "../generic.ts";
 import type { Point } from "../geometry.ts";
 import type { ProductEdge, ProductNode } from "../input.ts";
 import type { BuildContext, EdgeNotation, EdgePainter, MeasureContext, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
@@ -274,7 +274,7 @@ export function generalContent(context: BuildContext): SceneContent {
     // A package whose members are drawn inside it carries its name in the tab (8.2.3.5).
     if (node.notationRole === "namespace" && draft.children.length > 0) {
       draft.shape = "package-with-name-in-tab";
-      draft.header = [node.metaclass === "Package" ? [run(node.name ?? "", "name")] : [...draft.header[0], run(" ", "keyword"), ...draft.header[1]]];
+      draft.header = [node.metaclass === "Package" ? identificationLine(node) : [...draft.header[0], run(" ", "keyword"), ...draft.header[1]]];
     }
     const notation = registry.element(node, context);
     const decorated = notation ? notation.decorate(draft, node, item.index, nodeContext) : draft;

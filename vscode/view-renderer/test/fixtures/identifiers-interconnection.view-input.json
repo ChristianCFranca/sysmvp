@@ -1,0 +1,360 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     3,
+     21,
+     3,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     3,
+     31,
+     3,
+     48
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     4,
+     22,
+     4,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     7,
+     17,
+     7,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     7,
+     25,
+     7,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     36,
+     9,
+     36,
+     15
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Hardware::Printer"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Machine"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Machine::printer"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Machine::slot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::inside"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::kiosk"
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "noncomposite-membership",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 0
+   }
+  ],
+  "selectedView": {
+   "reference": 4,
+   "kind": "interconnection-view",
+   "name": "inside",
+   "source": 5
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "interconnection-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 5,
+     "presentationKey": "p:42de0157b5941faa0570b6028a31030a99f4079bd552cd1b82c7241fc5d6db1a",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "kiosk",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "Machine"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 3,
+     "compartments": [
+      {
+       "kind": "parts",
+       "provenance": "inherited",
+       "members": [
+        1
+       ]
+      },
+      {
+       "kind": "ports",
+       "provenance": "inherited",
+       "members": [
+        2
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "M-0"
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:621dbe99c2a2be685499527fc061b0adb09ebb384ea9403ae7df763839106203",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "printer",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Printer"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "M-1"
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:522961fcdddc0ce8a94f6a3e6db027de0f3cda7f54471f4acf36b8307509d9a1",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "slot",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "IF-1"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 9,
+     "source": 0,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 6,
+     "source": 1,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 1
+    }
+   ],
+   "edges": [
+    {
+     "reference": 8,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "noncomposite-membership",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 7,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 0
+    }
+   ],
+   "metadata": {
+    "parts": [
+     0,
+     1
+    ],
+    "ports": [
+     2
+    ],
+    "connectors": [],
+    "portFamilies": []
+   },
+   "scene": {
+    "kind": "interconnection"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "inside",
+   "shortName": null,
+   "qualifiedName": "Kiosk::inside",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "range": [
+     36,
+     9,
+     36,
+     15
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "InterconnectionView",
+    "shortName": "iv",
+    "qualifiedName": "StandardViewDefinitions::InterconnectionView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      23,
+      18,
+      23,
+      37
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "kiosk",
+      "shortName": "M-0",
+      "qualifiedName": "Kiosk::kiosk",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "range": [
+        7,
+        17,
+        7,
+        22
+       ]
+      }
+     },
+     "path": "kiosk"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

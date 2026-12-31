@@ -57,6 +57,11 @@ const FIXTURES = [
   ["requirement-frame-into-package", "vscode/view-renderer/test/models/frames", "KettleFrames::intoPackage"],
   ["trace-tree", "vscode/view-renderer/test/models/trace", "KettleTrace::shutOffTraceability"],
   ["trace-tree-compartments", "vscode/view-renderer/test/models/trace", "KettleTrace::withCompartments"],
+  ["identifiers-general", "vscode/view-renderer/test/models/identifiers", "Kiosk::everything"],
+  ["identifiers-action-flow", "vscode/view-renderer/test/models/identifiers", "Kiosk::selling"],
+  ["identifiers-states", "vscode/view-renderer/test/models/identifiers", "Kiosk::modeStates"],
+  ["identifiers-interconnection", "vscode/view-renderer/test/models/identifiers", "Kiosk::inside"],
+  ["identifiers-trace", "vscode/view-renderer/test/models/identifiers", "Kiosk::speedTrace"],
   ["trace-arrows", "vscode/view-renderer/test/models/trace", "KettleTrace::arrows"],
   ["station-metadata", "vscode/view-renderer/test/models/tables", "StationTables::TableViews::cards"],
   // A Sequence View has a layout of its own, and a Grid View is a table: their fixtures live apart
