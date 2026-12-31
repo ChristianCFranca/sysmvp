@@ -140,7 +140,7 @@ A view's kind comes from the standard view definition that types it. The panel d
 | **Action Flow View** | Actions, successions, control nodes, parameters and swimlanes. An `accept` action says what it waits for: a payload, `after 60 [s]`, `at noon`, `when level > limit`. |
 | **State Transition View** | Nested and parallel states, each with its `doc` text and its entry, do and exit actions, and transitions labelled by their trigger, guard and effect. |
 | **Sequence View** | An `occurrence` or a use case as an exchange of messages: a lifeline for each part, and for each port that has events of its own; messages with their items; events, successions and `perform` actions; a titled area for each `timeslice`. See [below](#order-in-a-sequence-view). |
-| **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. With `render asElementTable;`, a table of each element's ID, name and `doc` text; connections also list what they connect. A view of another kind with that rendering is a table too. A rendering can declare [more columns](#columns-of-a-table). |
+| **Grid View** | With two `expose` statements, a traceability matrix: rows from the first, columns from the second, grouped by element type. Otherwise a table of the exposed elements. With `render asElementTable;`, a table of each element's ID, name and `doc` text (for a case without one, its objective's); connections also list what they connect. A view of another kind with that rendering is a table too. A rendering can declare [more columns](#columns-of-a-table). |
 
 Other standard view kinds (Browser, Geometry) are not drawn yet.
 
@@ -329,12 +329,46 @@ The columns come in the order they are declared, each under its name. `ordered` 
   element writes it, inherits it or redefines it. A formula is evaluated with the values of that
   element; where a value is missing, the cell shows the formula. The cell is empty when the
   attribute has no value or the element does not have the attribute.
+- **A requirement or the objective of a case.** Each cell is its text: its `doc`, or the `doc` of its
+  definition when it has none.
+- **A feature of the library that collects others**, such as the actors of a case. Each cell names the
+  ones the element of the row declares or inherits. The cell is empty when it has none.
 - **A feature of a metadata definition.** Each cell is what the annotations of the element say:
   `Rationale::text` and `Issue::text` give the text of each `@Rationale` and `@Issue`, one line for
   each annotation. `Risk::totalRisk` gives its `probability` and `impact`.
 - **Several features.** A column that exposes features of different names lists them,
   `mass = 2.5, power = 130`. A column without an `expose` lists the features of the element that its
   `filter` selects.
+
+When only one view needs the columns, declare them in its `render`:
+
+```sysml
+view useCases : GridView {
+    expose Ticketing::*;
+    filter @SysML::UseCaseDefinition;
+    render Views::asElementTable {
+        view Subject ordered :> columnView { expose Cases::Case::subj; }
+        view Actors ordered :> columnView { expose Cases::Case::actors; }
+        view Objective ordered :> columnView { expose Cases::Case::obj; }
+    }
+}
+```
+
+These exposures work for any model, because they name the library's own features:
+
+| Column | `expose` |
+| --- | --- |
+| Subject of a case | `Cases::Case::subj` |
+| Actors of a case | `Cases::Case::actors` |
+| Text of the objective of a case | `Cases::Case::obj` |
+| Subject of a requirement | `Requirements::RequirementCheck::subj` |
+| Concerns a requirement frames | `Requirements::RequirementCheck::concerns` |
+| `doc` of any element | `SysML::Element::documentation` |
+| Text of a requirement | `SysML::RequirementUsage::text`, `SysML::RequirementDefinition::text` |
+
+The **Text** column is there by default. To give it another title, declare a column with one of the
+last two exposures: it takes the place of **Text**. In that default column, a case that has no `doc`
+of its own shows the text of its objective, unless a declared column shows it.
 
 A General View needs no column for metadata: it writes what the annotations say in the element's
 `metadata` compartment.

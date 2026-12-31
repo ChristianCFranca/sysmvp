@@ -5,10 +5,10 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::resolved_values;
+use super::{resolved_values, usable_value};
 use crate::{
     ElementKind, EvaluatedScalar, EvaluationState, MetadataAnnotationValue, PublishedResolution,
-    QueryAnswer, RelationshipTarget, SymbolEntry, SymbolId,
+    QueryAnswer, RelationshipTarget, SpecializationScope, SymbolEntry, SymbolId,
 };
 
 /// One cell of a declared column.
@@ -41,28 +41,46 @@ impl PublishedResolution {
             > 1;
         let mut shown = members
             .iter()
-            .filter_map(|member| Some((*member, self.exposed_as(*member, exposed)?)))
+            .filter(|member| !self.is_library_element(**member))
+            .filter_map(|member| {
+                let shown = self
+                    .exposed_as(*member, exposed)
+                    .or_else(|| self.collected_by(*member, exposed))?;
+                Some((*member, shown))
+            })
             .collect::<Vec<_>>();
-        // Every row lists the features in the order the model declares the exposed ones.
-        shown.sort_by(
-            |(_, left), (_, right)| match (entries.get(left), entries.get(right)) {
+        // Every row lists the features in the order the model declares the exposed ones, and those
+        // that one of them collects in the order the row's element declares them.
+        let declared =
+            |left: &SymbolId, right: &SymbolId| match (entries.get(left), entries.get(right)) {
                 (Some(left), Some(right)) => {
                     self.model.location_order(&left.location, &right.location)
                 }
                 _ => left.cmp(right),
-            },
-        );
-        let features = shown.iter().filter_map(|(member, exposed)| {
+            };
+        shown.sort_by(|(left, left_exposed), (right, right_exposed)| {
+            declared(left_exposed, right_exposed).then_with(|| declared(left, right))
+        });
+        let features = shown.iter().filter_map(|(member, shown_as)| {
+            let is_requirement = entries
+                .get(member)
+                .is_some_and(|entry| entry.kind.conforms_to(ElementKind::RequirementUsage));
+            // Among those that a feature collects, the name tells which one it is.
+            if self.exposed_as(*member, exposed).is_none() && is_requirement {
+                return self.feature_name(*member).map(str::to_owned);
+            }
             if named {
                 return self.named_value(row, *member);
             }
-            let is_value = entries
-                .get(exposed)
-                .is_some_and(|entry| entry.kind.conforms_to(ElementKind::AttributeUsage));
+            let has_value = entries.get(shown_as).is_some_and(|entry| {
+                entry.kind.conforms_to(ElementKind::AttributeUsage)
+                    || entry.kind.conforms_to(ElementKind::RequirementUsage)
+            });
             match self.feature_text(row, *member) {
                 Some(value) => Some(value.read()),
-                // An attribute without a value is an empty cell; any other feature is there.
-                None if is_value => None,
+                // An attribute without a value and a requirement without a text are empty cells;
+                // any other feature is there.
+                None if has_value => None,
                 None => self.feature_name(*member).map(str::to_owned),
             }
         });
@@ -77,10 +95,18 @@ impl PublishedResolution {
                 values => Some(written_values(values)),
             }
         });
+        let reflected = exposed.iter().filter_map(|feature| {
+            let text = ValueText::Text(self.reflected_text(row, *feature)?.into());
+            match self.feature_name(*feature) {
+                Some(name) if named => Some(format!("{name} = {}", text.written())),
+                _ => Some(text.read()),
+            }
+        });
         let text = (!features.is_empty())
             .then_some(features)
             .into_iter()
             .chain(annotations)
+            .chain(reflected)
             .collect::<Vec<_>>()
             .join("\n");
         ColumnCell {
@@ -92,18 +118,49 @@ impl PublishedResolution {
         }
     }
 
+    /// The text that `element`, as an instance of its metaclass, has in `feature`. The library
+    /// reflects the abstract syntax (9.2.22): `SysML::Element::documentation` is a feature of
+    /// every element of a model, and `text` one of a requirement.
+    pub(super) fn reflected_text(&self, element: SymbolId, feature: SymbolId) -> Option<String> {
+        let reflected = ReflectedText::of(self.qualified_name(feature)?)?;
+        let kind = usable_value(self.inspect(element))?.kind;
+        let is_requirement = kind.conforms_to(ElementKind::RequirementUsage);
+        let text = match reflected {
+            ReflectedText::RequirementUsage if !is_requirement => return None,
+            ReflectedText::RequirementDefinition
+                if !kind.conforms_to(ElementKind::RequirementDefinition) =>
+            {
+                return None
+            }
+            _ if is_requirement => self.requirement_text(element),
+            _ => self.own_documentation(element).join("\n"),
+        };
+        (!text.is_empty()).then_some(text)
+    }
+
+    /// Whether `feature` is one that [`Self::reflected_text`] reads.
+    pub(super) fn reflects_text(&self, feature: SymbolId) -> bool {
+        self.qualified_name(feature)
+            .and_then(ReflectedText::of)
+            .is_some()
+    }
+
     /// The cell of a column without an expose, whose filters select among the members of the
     /// row's element: each of `selected` by name, with its value.
     pub(super) fn filtering_column_cell(&self, row: SymbolId, selected: &[SymbolId]) -> ColumnCell {
+        let selected = selected
+            .iter()
+            .filter(|member| !self.is_library_element(**member))
+            .collect::<Vec<_>>();
         let text = selected
             .iter()
-            .filter_map(|member| self.named_value(row, *member))
+            .filter_map(|member| self.named_value(row, **member))
             .collect::<Vec<_>>()
             .join(", ");
         ColumnCell {
             text: (!text.is_empty()).then(|| text.into()),
-            feature: match selected {
-                [member] => Some(*member),
+            feature: match selected.as_slice() {
+                [member] => Some(**member),
                 _ => None,
             },
         }
@@ -114,6 +171,22 @@ impl PublishedResolution {
         std::iter::once(feature)
             .chain(self.model.redefined_transitively(feature))
             .find(|candidate| exposed.contains(candidate))
+    }
+
+    /// The feature of `exposed` that the library declares to collect others, `feature` among them:
+    /// every actor of a case specializes `Cases::Case::actors` (8.3.11.3,
+    /// checkPartUsageActorSpecialization). The library's own feature says nothing of the row.
+    fn collected_by(&self, feature: SymbolId, exposed: &BTreeSet<SymbolId>) -> Option<SymbolId> {
+        exposed
+            .iter()
+            .copied()
+            .filter(|candidate| self.is_library_element(*candidate))
+            .find(|candidate| {
+                resolved_values(
+                    self.all_supertypes(feature, SpecializationScope::FeatureSpecialization),
+                )
+                .contains(candidate)
+            })
     }
 
     /// `name = value` of `feature` in the element of a row, or its name alone without a value.
@@ -139,6 +212,19 @@ impl PublishedResolution {
         self.table_cell_value(row, feature)
             .map(ValueText::from)
             .or_else(|| self.authored_value(feature))
+            .or_else(|| self.requirement_feature_text(feature))
+    }
+
+    /// What a requirement says, the objective of a case included: its `text` (8.3.21.9).
+    fn requirement_feature_text(&self, feature: SymbolId) -> Option<ValueText> {
+        let QueryAnswer::Resolved(inspection) = self.inspect(feature).answer else {
+            return None;
+        };
+        if !inspection.kind.conforms_to(ElementKind::RequirementUsage) {
+            return None;
+        }
+        let text = self.requirement_text(feature);
+        (!text.is_empty()).then(|| ValueText::Text(text.into()))
     }
 
     fn authored_value(&self, feature: SymbolId) -> Option<ValueText> {
@@ -203,6 +289,25 @@ impl PublishedResolution {
             let name = self.feature_name(*feature)?;
             Some((format!("{prefix}{name}"), *feature, entry))
         })
+    }
+}
+
+/// The features of the reflective abstract syntax whose value is the documentation of an element.
+#[derive(Clone, Copy)]
+enum ReflectedText {
+    Documentation,
+    RequirementDefinition,
+    RequirementUsage,
+}
+
+impl ReflectedText {
+    fn of(qualified_name: &str) -> Option<Self> {
+        match qualified_name {
+            "KerML::Root::Element::documentation" => Some(Self::Documentation),
+            "SysML::Systems::RequirementDefinition::text" => Some(Self::RequirementDefinition),
+            "SysML::Systems::RequirementUsage::text" => Some(Self::RequirementUsage),
+            _ => None,
+        }
     }
 }
 

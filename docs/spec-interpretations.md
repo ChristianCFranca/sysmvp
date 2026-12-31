@@ -349,10 +349,30 @@ of the row, which is the feature itself, inherited or owned, or the one that red
 reading gives the text of a rationale. The features in the body of a metadata usage "redefine each of
 the features of the definition and binds them" (7.27.2, p. 159), so a column that exposes
 `ModelingMetadata::Rationale::text` shows the `text` of each `@Rationale` that annotates the element.
+
+Decision (2026-12-30), on what three kinds of feature are in a row:
+
+- A requirement is its text, "derived from the bodies of the documentation of the RequirementUsage"
+  (8.3.21.9). The objective of a case is a requirement usage that redefines `Cases::Case::obj`, so a
+  column that exposes `obj` shows the `doc` of the objective.
+- A feature that only the library declares says nothing of the row. It stands for the features of the
+  row that specialize it: every actor of a case specializes `Cases::Case::actors` (8.3.11.3,
+  `checkPartUsageActorSpecialization`), so a column that exposes `actors` names them.
+- The `SysML` package of the library reflects the abstract syntax (9.2.22), and every element of a model
+  is an instance of its metaclass there. A column that exposes `SysML::Element::documentation`, or the
+  `text` of `SysML::RequirementUsage` or `SysML::RequirementDefinition`, shows the `doc` of the element
+  of the row. The other features of that package are not read yet, and give empty cells.
+
+The text column that every table has is ours, title included. A declared column that shows the `doc` of
+the elements takes its place. In it, a case without a `doc` of its own shows the text of its objective.
+
 A column exists only where the rendering declares it: a filter such as `[@Rationale]` selects rows and
 adds no column. Fixtures:
 [diagram_element_table_column_values](../tests/snapshots/generation/diagram_element_table_column_values.md),
-[diagram_element_table_metadata](../tests/snapshots/generation/diagram_element_table_metadata.md) and
+[diagram_element_table_metadata](../tests/snapshots/generation/diagram_element_table_metadata.md),
+[diagram_element_table_case_columns](../tests/snapshots/generation/diagram_element_table_case_columns.md),
+[diagram_element_table_case_text](../tests/snapshots/generation/diagram_element_table_case_text.md),
+[diagram_element_table_text_columns](../tests/snapshots/generation/diagram_element_table_text_columns.md) and
 [diagram_element_table_metadata_undeclared](../tests/snapshots/generation/diagram_element_table_metadata_undeclared.md).
 
 ### The substates of a parallel state

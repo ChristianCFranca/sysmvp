@@ -3338,49 +3338,6 @@ impl PublishedResolution {
         children: &BTreeMap<SymbolId, Vec<SymbolId>>,
         reasons: &mut BTreeSet<DiagramIncompleteReason>,
     ) -> DiagramElementTable {
-        use crate::AnnotationForm;
-        let documented = |inspection: &crate::ElementInspection| {
-            inspection
-                .documentation
-                .iter()
-                .filter(|doc| doc.form == AnnotationForm::Documentation)
-                .filter_map(|doc| self.text(doc.text))
-                .map(str::trim)
-                .collect::<Vec<_>>()
-                .join("\n")
-        };
-        // The text column is there for requirements, whose text is their content (an empty cell
-        // is a requirement without one), and for any other element that documents itself.
-        let texts = exposed
-            .iter()
-            .filter_map(|element| {
-                let entry = entries.get(element)?;
-                let own = documented(&usable_value(self.inspect(*element))?);
-                // A requirement or concern usage that documents nothing itself reads as its
-                // definition does: `requirement endurance : EnduranceReq;`.
-                let text =
-                    if own.is_empty() && entry.kind.conforms_to(ElementKind::RequirementUsage) {
-                        self.requirement_definition_documentation(*element, &documented)
-                    } else {
-                        own
-                    };
-                (!text.is_empty()).then_some((*element, text))
-            })
-            .collect::<BTreeMap<_, _>>();
-        let documentation = !texts.is_empty()
-            || exposed.iter().any(|id| {
-                entries
-                    .get(id)
-                    .is_some_and(|entry| is_table_requirement(entry.kind))
-            });
-        let connects = self.connected_elements(exposed);
-        let mut columns = vec![DiagramTableColumn::Identifier, DiagramTableColumn::Name];
-        if !connects.is_empty() {
-            columns.push(DiagramTableColumn::Connects);
-        }
-        if documentation {
-            columns.push(DiagramTableColumn::Documentation);
-        }
         let column_anchor = resolved_values(self.search_elements(ElementSearch {
             kind: ElementKind::ViewUsage,
             source: ElementSource::StandardLibrary,
@@ -3395,6 +3352,7 @@ impl PublishedResolution {
             _ => target,
         };
         let mut seen = BTreeSet::new();
+        let mut declared_columns = Vec::new();
         let mut column_exposures = Vec::new();
         for owner in [owned_rendering, target] {
             for entry in resolved_values(self.effective_features(owner)) {
@@ -3432,7 +3390,7 @@ impl PublishedResolution {
                         }
                     });
                 let ordinal = column_exposures.len() + 1;
-                columns.push(DiagramTableColumn::View {
+                declared_columns.push(DiagramTableColumn::View {
                     view: entry.identity,
                     name: entry
                         .name
@@ -3441,6 +3399,67 @@ impl PublishedResolution {
                 column_exposures.push((entry.identity, exposure));
             }
         }
+
+        let column_features = column_exposures
+            .iter()
+            .filter_map(|(_, exposure)| exposure.as_ref())
+            .flatten()
+            .copied()
+            .collect::<BTreeSet<_>>();
+        let text_features = column_features
+            .iter()
+            .copied()
+            .filter(|feature| self.reflects_text(*feature))
+            .collect::<Vec<_>>();
+        // A case says what it is for in its objective, so that is its text when it has none of its
+        // own and no declared column says which of the two to show.
+        let objective_stands_in = text_features.is_empty()
+            && !column_features
+                .iter()
+                .any(|feature| self.is_objective(*feature));
+        // The text column is there for requirements, whose text is their content (an empty cell
+        // is a requirement without one), and for any other element that documents itself.
+        let texts = exposed
+            .iter()
+            .filter_map(|element| {
+                let entry = entries.get(element)?;
+                let text = if entry.kind.conforms_to(ElementKind::RequirementUsage) {
+                    self.requirement_text(*element)
+                } else {
+                    let own = self.own_documentation(*element).join("\n");
+                    if own.is_empty() && objective_stands_in && is_case(entry.kind) {
+                        self.case_objective_text(*element)
+                    } else {
+                        own
+                    }
+                };
+                (!text.is_empty()).then_some((*element, text))
+            })
+            .collect::<BTreeMap<_, _>>();
+        // A declared column that gives these texts under a name of its own takes the place of this
+        // one.
+        let is_replaced = !text_features.is_empty()
+            && texts.keys().all(|element| {
+                text_features
+                    .iter()
+                    .any(|feature| self.reflected_text(*element, *feature).is_some())
+            });
+        let documentation = !is_replaced
+            && (!texts.is_empty()
+                || exposed.iter().any(|id| {
+                    entries
+                        .get(id)
+                        .is_some_and(|entry| is_table_requirement(entry.kind))
+                }));
+        let connects = self.connected_elements(exposed);
+        let mut columns = vec![DiagramTableColumn::Identifier, DiagramTableColumn::Name];
+        if !connects.is_empty() {
+            columns.push(DiagramTableColumn::Connects);
+        }
+        if documentation {
+            columns.push(DiagramTableColumn::Documentation);
+        }
+        columns.extend(declared_columns);
 
         let rows = exposed
             .iter()
@@ -3535,25 +3554,38 @@ impl PublishedResolution {
             .collect()
     }
 
-    /// The documentation of the definitions `usage` is typed by, joined, for a table row whose
-    /// usage documents nothing itself.
-    fn requirement_definition_documentation(
-        &self,
-        usage: SymbolId,
-        documented: &dyn Fn(&crate::ElementInspection) -> String,
-    ) -> String {
-        let QueryAnswer::Resolved(types) = self.direct_types(usage).answer else {
-            return String::new();
-        };
-        types
+    /// The text of a requirement usage: "derived from the bodies of the documentation of the
+    /// RequirementUsage" (8.3.21.9). One that documents nothing itself reads as its definition
+    /// does: `requirement endurance : EnduranceReq;`.
+    fn requirement_text(&self, usage: SymbolId) -> String {
+        let own = self.own_documentation(usage).join("\n");
+        if !own.is_empty() {
+            return own;
+        }
+        resolved_values(self.direct_types(usage))
             .iter()
-            .filter_map(|typing| match self.inspect(typing.symbol).answer {
-                QueryAnswer::Resolved(definition) => Some(documented(&definition)),
-                _ => None,
-            })
+            .map(|typing| self.own_documentation(typing.symbol).join("\n"))
             .filter(|text| !text.is_empty())
             .collect::<Vec<_>>()
             .join("\n")
+    }
+
+    /// The text of the objective that `case` declares or inherits from the model. The one every
+    /// case has from the library documents the library, not the case.
+    fn case_objective_text(&self, case: SymbolId) -> String {
+        resolved_values(self.effective_features(case))
+            .iter()
+            .map(|feature| feature.identity)
+            .filter(|feature| self.is_objective(*feature) && !self.is_library_element(*feature))
+            .map(|objective| self.requirement_text(objective))
+            .find(|text| !text.is_empty())
+            .unwrap_or_default()
+    }
+
+    fn is_library_element(&self, symbol: SymbolId) -> bool {
+        self.model
+            .declaration_of(symbol)
+            .is_some_and(|declaration| self.model.is_standard_library(declaration))
     }
 
     /// The value of `feature` for the row element `row`: its evaluation in that
@@ -4352,6 +4384,10 @@ fn is_declaration_structure(kind: ElementKind) -> bool {
     !kind.conforms_to(ElementKind::Usage)
         && (kind.conforms_to(ElementKind::Multiplicity)
             || kind.conforms_to(ElementKind::Expression))
+}
+
+fn is_case(kind: ElementKind) -> bool {
+    kind.conforms_to(ElementKind::CaseDefinition) || kind.conforms_to(ElementKind::CaseUsage)
 }
 
 fn is_use_case(kind: ElementKind) -> bool {

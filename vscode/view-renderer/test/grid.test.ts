@@ -354,6 +354,24 @@ describe("Grid View with columns its rendering declares (9.2.19.2.1)", () => {
   });
 });
 
+describe("Grid View table columns", () => {
+  it("keep their identity when a column before them is taken away", () => {
+    const keys = (input: ReturnType<typeof fixture>) => {
+      const content = buildGrid(input).content;
+      if (content.layout !== "table") throw new Error("not a table");
+      return content.columns.map((column) => column.key);
+    };
+    const input = fixture("grid/station-figures");
+    expect(keys(input)).toEqual(["identifier", "name", "view:mass", "view:power", "view:reports"]);
+    const table = input.product.elementTable!;
+    const without = {
+      ...input,
+      product: { ...input.product, elementTable: { ...table, columns: table.columns.filter((_, index) => index !== 2), rows: table.rows.map((row) => ({ ...row, cells: row.cells.filter((_, index) => index !== 2) })) } },
+    };
+    expect(keys(without)).toEqual(["identifier", "name", "view:power", "view:reports"]);
+  });
+});
+
 describe("Grid View exports", () => {
   it("writes CSV with a trace count per row and per column", () => {
     const csv = gridToCsv(grid("kettle-needs"));
