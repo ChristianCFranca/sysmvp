@@ -9,6 +9,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-31
+
+The diagrams show the short name of every element. A generator plugin needs to be rebuilt.
+
+### Views
+
+- Every box, compartment line, port and lifeline in a diagram shows the short name of its element, as in
+  `<UC-01> buyTicket : BuyTicket`; only requirements, concerns and connections did.
+- In a General View, a use case without an objective of its own shows the text of the one it takes from
+  its definition, after `^`. Objectives also stay with **Only names and requirement texts**.
+- A click on an arrow of a traceability view opens the line that declares the relationship, also inside
+  the objective of a use case, and a click on `«include»` opens the `include`.
+
+### Generator plugins and tools
+
+- **Breaking:** the ABI compatibility token changed, so generator plugins (WASM) must be rebuilt. An
+  element of a diagram view has the new fields `objective_is_name` and `objective_is_inherited`, and
+  `objective_text` can be an inherited one.
+
 ## [0.14.0] - 2026-12-31
 
 Choose the columns of a table with clicks, and turn the trace of an element into a General View. The
