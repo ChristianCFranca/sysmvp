@@ -533,13 +533,11 @@ fn lsp_workspace_scan_sysml_release() {
         serde_json::json!({ "jsonrpc": "2.0", "method": "initialized", "params": {} });
     send_message(&mut stdin, &initialized.to_string());
 
-    // Allow time for scanning a large repo before the first attempt.
-    std::thread::sleep(std::time::Duration::from_secs(3));
-
     // Scanning the full SysML-v2-Release corpus can take longer than a fixed sleep under
     // CPU-constrained CI runners; retry instead of asserting on the first response.
     let mut result_count = 0usize;
-    for _ in 0..20 {
+    let mut last_answer = serde_json::Value::Null;
+    for _ in 0..60 {
         let sym_id = next_id();
         let sym_req = serde_json::json!({
             "jsonrpc": "2.0",
@@ -561,10 +559,9 @@ fn lsp_workspace_scan_sysml_release() {
             }
         };
         assert_eq!(sym_json["id"], sym_id);
-        let results = sym_json["result"]
-            .as_array()
-            .expect("workspace/symbol returns array");
-        result_count = results.len();
+        // While the release is still being analysed the server answers with an error, not a list.
+        result_count = sym_json["result"].as_array().map_or(0, Vec::len);
+        last_answer = sym_json;
         if result_count > 0 {
             break;
         }
@@ -572,7 +569,7 @@ fn lsp_workspace_scan_sysml_release() {
     }
     assert!(
         result_count > 0,
-        "workspace/symbol over SysML-v2-Release should return at least one symbol for query 'Part'"
+        "workspace/symbol over SysML-v2-Release should return at least one symbol for query 'Part': {last_answer}"
     );
 
     let _ = child.kill();
