@@ -56,8 +56,6 @@ pub enum TableColumnKind {
     RequirementActors,
     RequirementStakeholders,
     RequirementConcerns,
-    /// The `doc` of the element itself.
-    Documentation,
     /// The value of an attribute that `of` declares.
     Attribute {
         of: SymbolId,
@@ -71,7 +69,7 @@ pub enum TableColumnKind {
 impl TableColumnKind {
     /// The columns that every case, every requirement or every element can have, each with the
     /// library feature it exposes.
-    const STANDARD: [(Self, &'static str); 8] = [
+    const STANDARD: [(Self, &'static str); 7] = [
         (Self::CaseSubject, "Cases::Case::subj"),
         (Self::CaseActors, "Cases::Case::actors"),
         (Self::CaseObjective, "Cases::Case::obj"),
@@ -91,7 +89,6 @@ impl TableColumnKind {
             Self::RequirementConcerns,
             "Requirements::RequirementCheck::concerns",
         ),
-        (Self::Documentation, "SysML::Element::documentation"),
     ];
 
     /// Whether an element of `kind` can fill the column.
@@ -108,7 +105,7 @@ impl TableColumnKind {
                 kind.conforms_to(ElementKind::RequirementDefinition)
                     || kind.conforms_to(ElementKind::RequirementUsage)
             }
-            Self::Documentation | Self::Attribute { .. } | Self::Metadata { .. } => true,
+            Self::Attribute { .. } | Self::Metadata { .. } => true,
         }
     }
 }
@@ -180,9 +177,9 @@ impl PublishedResolution {
         }
     }
 
-    /// What the `Text` column that a table has of its own shows for each of `rows` beside the
-    /// columns `chosen`. `None` where the table has no such column.
-    pub fn automatic_text_column(
+    /// What the `Doc` column, which a table has without a declaration, shows for each of `rows`
+    /// beside the columns `chosen`. `None` where the table has no such column.
+    pub fn table_doc_column(
         &self,
         rows: &[SymbolId],
         chosen: &[ChosenTableColumn],
@@ -212,10 +209,10 @@ impl PublishedResolution {
             }
         }
         let exposed = rows.iter().copied().collect();
-        let texts = self.automatic_table_texts(&exposed, &entries, &features)?;
+        let docs = self.table_docs(&exposed, &entries, &features)?;
         Some(
             rows.iter()
-                .map(|row| texts.get(row).map(|text| text.as_str().into()))
+                .map(|row| docs.get(row).map(|doc| doc.as_str().into()))
                 .collect(),
         )
     }

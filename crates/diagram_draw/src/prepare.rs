@@ -2779,7 +2779,7 @@ fn prepare_element_table(
                 ElementTableColumn::Identifier => "Identifier",
                 ElementTableColumn::Name => "Name",
                 ElementTableColumn::Connects => "Connects",
-                ElementTableColumn::Documentation => "Documentation",
+                ElementTableColumn::Documentation => "Doc",
                 ElementTableColumn::View { name, .. } => name,
             };
             json!({ "key": format!("c:{index}"), "label": label })

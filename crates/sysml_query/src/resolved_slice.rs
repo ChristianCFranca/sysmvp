@@ -853,14 +853,14 @@ impl EditQueries<'_> {
         self.model.table_columns(view, rows)
     }
 
-    /// What the `Text` column that a table has of its own shows for each of `rows` beside the
-    /// columns `chosen`. `None` where the table has no such column.
-    pub fn automatic_text_column(
+    /// What the `Doc` column, which a table has without a declaration, shows for each of `rows`
+    /// beside the columns `chosen`. `None` where the table has no such column.
+    pub fn table_doc_column(
         &self,
         rows: &[SymbolId],
         chosen: &[ChosenTableColumn],
     ) -> Option<Box<[Option<Box<str>>]>> {
-        self.model.automatic_text_column(rows, chosen)
+        self.model.table_doc_column(rows, chosen)
     }
 
     /// The titles of the columns of the table `view` shows, in order.

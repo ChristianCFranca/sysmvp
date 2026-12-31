@@ -1,6 +1,6 @@
 # META
 ~~~ini
-description=An element table that lists connections says what each connects in one column, and has a text column when any element documents itself
+description=An element table that lists connections says what each connects in one column, and has a Doc column when any element documents itself
 type=generate
 libraries=standard
 plugin=native:diagram

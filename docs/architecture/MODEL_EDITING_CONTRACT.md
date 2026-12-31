@@ -201,7 +201,7 @@ addressed like `modelEdit` by project, model digest and view handle, and refused
 
 | Layer | Owner | Answers |
 |---|---|---|
-| What there is and could be | `sysml_resolution` (`edits().table_columns`, `automatic_text_column`) | the declared columns, the features the elements of the rows could show with their cells, and the cells of the default text column beside a given choice |
+| What there is and could be | `sysml_resolution` (`edits().table_columns`, `table_doc_column`) | the declared columns, the features the elements of the rows could show with their cells, and the cells of the `Doc` column every table has beside a given choice |
 | Plan | `sysml_resolution` (`edits().plan_table_columns`) | where the columns are declared: the view's `render`, the `rendering` it names, who else uses that one, whether a library owns it, which columns something else refers to |
 | Syntax | `sysml_resolution::syntax` (`rendering_starting_at`) | the body of a rendering, its members and the comments that belong to each |
 | Materialization | `language_service::table_columns` | the text, with every kept column byte for byte as it was, and the reasons a title cannot be written |

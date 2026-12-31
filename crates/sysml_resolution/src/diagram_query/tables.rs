@@ -167,7 +167,11 @@ impl PublishedResolution {
     }
 
     /// The feature of `exposed` that `feature` is, or redefines.
-    fn exposed_as(&self, feature: SymbolId, exposed: &BTreeSet<SymbolId>) -> Option<SymbolId> {
+    pub(super) fn exposed_as(
+        &self,
+        feature: SymbolId,
+        exposed: &BTreeSet<SymbolId>,
+    ) -> Option<SymbolId> {
         std::iter::once(feature)
             .chain(self.model.redefined_transitively(feature))
             .find(|candidate| exposed.contains(candidate))

@@ -129,7 +129,7 @@ impl Backend {
         let address = address(&params.project_uri, params.model_digest, params.view_handle)?;
         let (state, context) = self.view_context(&address).await?;
         let planning = std::sync::Arc::clone(&state);
-        let (text_cells, edit) = blocking(move || {
+        let (doc_cells, edit) = blocking(move || {
             let table = Table::of(&context)?;
             let plan = table.plan.as_ref().map_err(plan_error)?;
             let model = &context.publication;
@@ -171,15 +171,15 @@ impl Backend {
                 .iter()
                 .map(|column| column.source)
                 .collect::<Vec<_>>();
-            let text_cells = model.edits().automatic_text_column(&table.rows, &chosen);
-            if text_cells.is_some() {
-                fixed.push("Text");
+            let doc_cells = model.edits().table_doc_column(&table.rows, &chosen);
+            if doc_cells.is_some() {
+                fixed.push("Doc");
             }
-            let text_cells = text_cells.as_deref().map(cells);
+            let doc_cells = doc_cells.as_deref().map(cells);
             let problems =
                 language_service::table_columns::title_problems(model, plan, &choice, &fixed);
             if !problems.is_empty() {
-                return Ok((text_cells, Err(problems)));
+                return Ok((doc_cells, Err(problems)));
             }
             let scope = match params.scope {
                 TableColumnsScope::View => ColumnsScope::View,
@@ -187,7 +187,7 @@ impl Backend {
             };
             let snapshot = ServerStateSnapshot::new(&planning, false);
             language_service::table_columns::columns_edit(&snapshot, plan, &choice, scope)
-                .map(|edit| (text_cells, Ok(edit)))
+                .map(|edit| (doc_cells, Ok(edit)))
                 .map_err(edit_error)
         })
         .await?;
@@ -202,7 +202,7 @@ impl Backend {
                     })
                     .collect();
                 return Ok(TableColumnsEditResult {
-                    text_cells,
+                    doc_cells,
                     edit: TableColumnsEdit::Problems { problems },
                 });
             }
@@ -216,7 +216,7 @@ impl Backend {
         };
         if !params.apply {
             return Ok(TableColumnsEditResult {
-                text_cells,
+                doc_cells,
                 edit: TableColumnsEdit::Preview { text },
             });
         }
@@ -224,7 +224,7 @@ impl Backend {
             self.apply_edits(&state, edit.edits).await?;
         }
         Ok(TableColumnsEditResult {
-            text_cells,
+            doc_cells,
             edit: TableColumnsEdit::Applied { text },
         })
     }
@@ -336,7 +336,6 @@ fn kind(kind: TableColumnKind) -> (TableColumnOptionKind, Option<SymbolId>) {
         Owned::RequirementActors => (Wire::RequirementActors, None),
         Owned::RequirementStakeholders => (Wire::RequirementStakeholders, None),
         Owned::RequirementConcerns => (Wire::RequirementConcerns, None),
-        Owned::Documentation => (Wire::Documentation, None),
         Owned::Attribute { of } => (Wire::Attribute, Some(of)),
         Owned::Metadata { of } => (Wire::Metadata, Some(of)),
     }
