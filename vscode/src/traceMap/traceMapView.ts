@@ -1,4 +1,4 @@
-// The Traceability Map: why the element at the editor's cursor exists and what realizes it.
+// The Traceability Tree: why the element at the editor's cursor exists and what realizes it.
 //
 // The extension host follows the cursor and asks the server for one element's neighbours
 // (`spec42/traceFocus`), and for one more level when the reader opens a row
@@ -244,7 +244,7 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
     if (text.includes("is not admitted")) {
       return this.post({ type: "problem", text: "This file is not in the model. Save it in the project folder to trace it." });
     }
-    logError("Traceability Map request failed", error);
+    logError("Traceability Tree request failed", error);
     this.post({ type: "problem", text });
   }
 
@@ -342,9 +342,9 @@ function html(webview: vscode.Webview, media: vscode.Uri): string {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="${asset("codicons", "codicon.css")}">
 <link rel="stylesheet" href="${asset("trace-map", "trace-map.css")}">
-<title>Traceability Map</title></head>
+<title>Traceability Tree</title></head>
 <body>
-<header class="tm-toolbar" role="toolbar" aria-label="Traceability Map">
+<header class="tm-toolbar" role="toolbar" aria-label="Traceability Tree">
   ${button("tm-back", "arrow-left", "Back", "Back (Alt+Left)")}
   ${button("tm-forward", "arrow-right", "Forward", "Forward (Alt+Right)")}
   <span class="tm-spacer"></span>

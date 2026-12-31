@@ -390,7 +390,7 @@ jobs:
       - name: Build fork view webview
         run: cd vscode && npm run build:fork-view-webview
 
-      - name: Build Traceability Map webview
+      - name: Build Traceability Tree webview
         run: cd vscode && npm run build:trace-map-webview
 
       - name: View picker and trace tree unit tests

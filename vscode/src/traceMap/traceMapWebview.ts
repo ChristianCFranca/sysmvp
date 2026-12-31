@@ -1,4 +1,4 @@
-// The Traceability Map's page: the tree of one element, and the reader's moves in it. Elements and
+// The Traceability Tree's page: the tree of one element, and the reader's moves in it. Elements and
 // texts of the model only ever become text nodes.
 import type { SourceRef } from "../generated/traceability-map/SourceRef";
 import type { TraceElementLabel } from "../generated/traceability-map/TraceElementLabel";

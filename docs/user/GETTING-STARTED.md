@@ -81,17 +81,17 @@ toolbar and export options.
 
 ## Tracing elements
 
-The **Traceability Map** is below the Views panel.
+The **Traceability Tree** is below the Views panel.
 
 - Place the cursor on an element to see why it exists and what realizes it.
-- Open a row to follow the chain, or click it to read its declaration. The map stays where it is.
+- Open a row to follow the chain, or click it to read its declaration. The tree stays where it is.
 - Double-click a row to trace from that element.
 
 ## Next steps
 
 - [Browse the examples](EXAMPLES.md) to see what SysMVP can do.
 - [Learn about diagram views](DIAGRAM-VIEW.md) for rendering authored views.
-- [Learn the Traceability Map](TRACEABILITY-MAP.md) to follow an element to its need.
+- [Learn the Traceability Tree](TRACEABILITY-TREE.md) to follow an element to its need.
 - [Set up projects and libraries](LIBRARIES.md) for standard, domain, custom, and Sysand-backed content.
 - Learn SysML v2 language patterns from the [OMG SysML v2 specification](https://www.omg.org/spec/SysML/2.0/) or the in-editor **SysML v2 Quick Reference** (SysMVP sidebar → Help).
 - [What's included](../reference/WHATS-INCLUDED.md) for SysMVP and bundled library versions.
