@@ -89,6 +89,7 @@ pub(crate) struct Resolved {
     memberships: MembershipIndex,
     resolution: ResolutionResults,
     completeness: PublicationCompleteness,
+    project_complete: bool,
 }
 
 /// Phase 5's product: the evaluated values, decided here and only here.
@@ -106,6 +107,7 @@ pub(crate) struct Evaluated {
     evaluation: Box<[EvaluationFact]>,
     filter_conditions: Option<Box<[SettledFilter]>>,
     completeness: PublicationCompleteness,
+    project_complete: bool,
 }
 
 /// Phase 8's product: the only value a `ResolvedSemanticModel` can be taken out of.
@@ -863,6 +865,18 @@ impl Lowered {
         if !matches!(resolution.solver_status, SolverStatus::Converged) {
             completeness = completeness.with(sysml_contract::PublicationObstacle::NonConverged);
         }
+        let project_complete = matches!(resolution.solver_status, SolverStatus::Converged)
+            && !sources.any_project_parse_errors()
+            && storage
+                .recovery
+                .iter()
+                .map(|record| record.document)
+                .chain(storage.unsupported.iter().map(|record| record.document))
+                .all(|document| {
+                    storage.document(document).is_some_and(|document| {
+                        document.role != source_identity::SourceRole::Workspace
+                    })
+                });
         Ok(Resolved {
             storage,
             sources,
@@ -872,6 +886,7 @@ impl Lowered {
             memberships,
             resolution,
             completeness,
+            project_complete,
         })
     }
 }
@@ -922,6 +937,7 @@ impl Resolved {
             evaluation,
             filter_conditions,
             completeness: self.completeness,
+            project_complete: self.project_complete,
         })
     }
 }
@@ -991,6 +1007,7 @@ impl Evaluated {
             metadata: PublicationMetadata {
                 phase: PublicationPhase::Resolved,
                 completeness: self.completeness,
+                project_complete: self.project_complete,
                 has_evaluation,
             },
         };

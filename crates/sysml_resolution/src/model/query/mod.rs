@@ -678,7 +678,7 @@ impl<D> SemanticModel<D> {
         // An edit must never be derived from a publication whose semantic facts are partial.
         // Read-only consumers may deliberately present partial values, but applying a rename
         // makes those values authoritative in source and therefore requires a complete model.
-        if !self.metadata.completeness.is_complete() {
+        if !self.metadata.project_complete {
             return RenameOutcome::Incomplete;
         }
         let target = match self.target_at(document, position).answer {

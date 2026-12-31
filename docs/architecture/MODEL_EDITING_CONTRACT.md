@@ -70,7 +70,7 @@ The planner returns at most one refusal, with a stable `code()` and a `message()
 
 | Code | When |
 |---|---|
-| `incomplete` | the publication is partial (parse recovery, unsupported syntax, non-convergence) |
+| `incomplete` | the project's own sources are partial (parse recovery, unsupported syntax, non-convergence). What a library has wrong does not refuse an edit: nobody can fix it there |
 | `unresolved` | the identity names nothing in this publication |
 | `library` | the element is declared in a library document |
 | `not-ownable` | the owner's kind cannot own a usage of the requested kind |

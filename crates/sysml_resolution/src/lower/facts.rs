@@ -1224,6 +1224,14 @@ pub(crate) struct AdmittedDocument {
     pub(crate) parse_errors: Box<[ParseError]>,
 }
 
+impl AdmittedDocument {
+    pub(crate) fn has_parse_errors(&self) -> bool {
+        self.parse_errors
+            .iter()
+            .any(ParseError::prevents_strict_parsing)
+    }
+}
+
 /// One document as the sealed publication holds it: no tree, no source text.
 #[derive(Debug, Clone)]
 pub(crate) struct CanonicalDocument {
