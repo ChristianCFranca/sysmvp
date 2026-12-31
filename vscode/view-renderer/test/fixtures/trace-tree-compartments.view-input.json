@@ -1079,12 +1079,30 @@
     {
      "upper": 1,
      "lower": 2,
-     "kind": "perform"
+     "kind": "perform",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       21,
+       20,
+       21,
+       33
+      ]
+     }
     },
     {
      "upper": 0,
      "lower": 1,
-     "kind": "satisfy"
+     "kind": "satisfy",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "range": [
+       25,
+       4,
+       25,
+       28
+      ]
+     }
     }
    ]
   },

@@ -7,6 +7,7 @@ use sysml_query::resolved_slice::{
     ElementKind, ElementSearch, ElementSource, PublishedModel, QueryAnswer, SymbolId,
 };
 use sysml_query::source::{SourceKind, SourceService};
+use views::trace_wire::TraceKindName;
 use views::wire::{
     ComparisonOperator, ExposureObstacle, ExposureTarget, FilterOperand, FilterOrigin,
     FilterPredicate, FilterTarget, RenderingSpec, SelectionSummary,
@@ -450,6 +451,14 @@ fn a_tree_diagram_says_which_of_its_elements_is_above_which() {
             format!("{shut_off} | subrequirement | {shut_off}"),
         ]
     );
+    // Each says where it is declared, also inside another element.
+    let declared = |kind| {
+        let link = shown.links.iter().find(|link| link.kind == kind).unwrap();
+        let [line, start, ..] = link.source.range;
+        &text.lines().nth(line as usize).unwrap()[start as usize..]
+    };
+    assert_eq!(declared(TraceKindName::Satisfy), "satisfy shutOff by boil;");
+    assert_eq!(declared(TraceKindName::Perform), "perform boil; }");
     // `heat` is exposed with the other members of `boil` and not by its name.
     assert_eq!(shown.elements.len(), 5);
 

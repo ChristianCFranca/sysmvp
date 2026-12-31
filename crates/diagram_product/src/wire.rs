@@ -305,6 +305,15 @@ pub struct DiagramNode {
     #[serde(default)]
     #[ts(optional)]
     pub objective: Option<String>,
+    /// `true` when the objective has no documentation and `objective` is its name.
+    #[serde(default)]
+    #[ts(optional)]
+    pub objective_is_name: Option<bool>,
+    /// `true` when the use case takes its objective from an element it specializes, such as its
+    /// definition.
+    #[serde(default)]
+    #[ts(optional)]
+    pub objective_is_inherited: Option<bool>,
     /// The short name (`<'SYS-01'>`) drawn before the name; a requirement's ID (SysML 7.21.2).
     #[serde(default)]
     #[ts(optional)]

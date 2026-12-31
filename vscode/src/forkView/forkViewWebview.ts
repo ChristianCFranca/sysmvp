@@ -585,11 +585,12 @@ function endPress(event: PointerEvent, click: boolean): void {
   canvas.classList.remove("fv-dragging");
   if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
   if (wasDrag || !click) return;
-  const target = (event.target as Element).closest<SVGElement>("[data-node], [data-declared]");
+  const target = (event.target as Element).closest<SVGElement>("[data-node], [data-declared], [data-link]");
   if (sequence.click(event.target as Element)) return;
-  const { node, declared } = target?.dataset ?? {};
+  const { node, declared, link } = target?.dataset ?? {};
   if (node !== undefined) vscode.postMessage({ type: "navigate", node: Number(node) });
   else if (declared !== undefined) vscode.postMessage({ type: "navigateSource", source: Number(declared) });
+  else if (link !== undefined) vscode.postMessage({ type: "navigateLink", link: Number(link) });
 }
 canvas.addEventListener("pointerup", (event) => endPress(event, true));
 canvas.addEventListener("pointercancel", (event) => endPress(event, false));

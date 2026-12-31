@@ -1346,6 +1346,13 @@ pub struct DiagramElement {
     /// else its name.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub objective_text: Option<String>,
+    /// Whether the objective has no documentation and `objective_text` is its name.
+    #[serde(default)]
+    pub objective_is_name: bool,
+    /// Whether the use case takes its objective from an element it specializes, such as its
+    /// definition.
+    #[serde(default)]
+    pub objective_is_inherited: bool,
     /// The effective short name (`<'SYS-01'>`), drawn before the name; a requirement's ID.
     #[serde(default)]
     pub short_name: Option<String>,
@@ -2045,7 +2052,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0xe9a61d30240a4865,
+            SCHEMA_FINGERPRINT, 0xc25fc1ebee05d9b2,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -2053,7 +2060,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0x047708ea29f400eb,
+            COMPATIBILITY_TOKEN, 0xa886ca50e4316289,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }

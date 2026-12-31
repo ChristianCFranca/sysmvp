@@ -623,6 +623,12 @@ impl NormalizedProduct {
         if let Some(text) = &value.objective_text {
             node["objective"] = json!(text);
         }
+        if value.objective_is_name {
+            node["objectiveIsName"] = json!(true);
+        }
+        if value.objective_is_inherited {
+            node["objectiveIsInherited"] = json!(true);
+        }
         if let Some(short_name) = &value.short_name {
             node["shortName"] = json!(short_name);
         }
@@ -1560,6 +1566,8 @@ mod tests {
             conjugated: false,
             required_constraint_text: None,
             objective_text: None,
+            objective_is_name: false,
+            objective_is_inherited: false,
             short_name: None,
             documentation: Vec::new(),
             requirement_constraint_kind: None,
@@ -1621,6 +1629,8 @@ mod tests {
             conjugated: false,
             required_constraint_text: None,
             objective_text: None,
+            objective_is_name: false,
+            objective_is_inherited: false,
             short_name: None,
             documentation: Vec::new(),
             requirement_constraint_kind: None,
@@ -1721,6 +1731,8 @@ mod tests {
                 conjugated: false,
                 required_constraint_text: None,
                 objective_text: None,
+                objective_is_name: false,
+                objective_is_inherited: false,
                 short_name: None,
                 documentation: Vec::new(),
                 requirement_constraint_kind: None,

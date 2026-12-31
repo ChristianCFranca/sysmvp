@@ -23,6 +23,11 @@ export interface SceneCompartment {
 export interface SceneRef {
   node?: number;
   edge?: number;
+  /** The place in the links of the view specification's tree, for a line that no product edge is:
+   * the link says where it is declared. */
+  link?: number;
+  /** The place in the product's sources, for a line that no node is the declaration of. */
+  declared?: number;
 }
 
 import type { Orientation } from "./orientation.ts";

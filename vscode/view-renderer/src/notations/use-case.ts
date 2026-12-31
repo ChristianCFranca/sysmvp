@@ -96,12 +96,12 @@ function parameterLine(node: ProductNode, index: number, context: BuildContext):
 }
 
 /**
- * The objective's text, one line per paragraph: line breaks inside a documentation comment are
+ * The objective's text, after `^` when the use case inherits it, one line per paragraph: line breaks inside a documentation comment are
  * the author's wrapping, blank lines separate paragraphs. The shape wraps each paragraph to
  * `objectiveMaxW`.
  */
-function objectiveCompartment(objective: string): SceneCompartment {
-  const lines = objective
+function objectiveCompartment(objective: string, prefix: string): SceneCompartment {
+  const lines = `${prefix}${objective}`
     .split(/\n\s*\n/)
     .map((paragraph) => paragraph.split("\n").map((line) => line.trim()).filter((line) => line.length > 0).join(" "))
     .filter((paragraph) => paragraph.length > 0)
@@ -116,7 +116,7 @@ const useCaseElements: ElementNotation = {
     // An include use case usage (8.2.3.25): the server marks it with an `include-use-case` edge
     // from its owner.
     const keyword = factsOf(context.projection).includedByOwner.has(index) ? "include use case" : USE_CASE_KEYWORDS[node.metaclass];
-    const compartments = node.objective ? [objectiveCompartment(node.objective), ...draft.compartments] : draft.compartments;
+    const compartments = node.objective ? [objectiveCompartment(node.objective, node.objectiveIsInherited ? (node.objectiveIsName ? "^" : "^ ") : ""), ...draft.compartments] : draft.compartments;
     return {
       ...draft,
       shape: node.notationRole === "definition" ? "use-case-def" : "use-case",
@@ -153,7 +153,13 @@ const parameterLinks: EdgeNotation = {
 const includeEdges: EdgeNotation = {
   id: "use-case.include",
   appliesTo: (edge) => edge.kind === INCLUDE_USE_CASE,
-  decorate: (draft) => ({ ...draft, style: "use-case-include", labels: [{ line: [run("«include»", "edgeKeyword")] }] }),
+  decorate: (draft, edge) => ({
+    ...draft,
+    style: "use-case-include",
+    labels: [{ line: [run("«include»", "edgeKeyword")] }],
+    // `include pay;` declares no use case of its own: the line, not the including case, is where it is.
+    ref: edge.origin === edge.source && edge.navigation !== null ? { edge: draft.ref?.edge, declared: edge.navigation } : draft.ref,
+  }),
 };
 
 /** Splits each objective line at spaces so no line is wider than `objectiveMaxW`. */

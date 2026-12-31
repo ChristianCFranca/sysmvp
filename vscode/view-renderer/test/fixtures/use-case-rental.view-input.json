@@ -817,7 +817,9 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "objective": "The rider rides away on an unlocked bike, and the rental is\ncharged to the rider's account when the bike is returned to\nany dock of the network.",
+     "objectiveIsInherited": true
     },
     {
      "reference": 11,
@@ -908,7 +910,9 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "objective": "The rental is paid.",
+     "objectiveIsInherited": true
     },
     {
      "reference": 3,

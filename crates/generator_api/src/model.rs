@@ -1620,7 +1620,9 @@ impl GeneratorModelView {
                 }.to_owned()),
                 conjugated: element.conjugated,
                 required_constraint_text: element.required_constraint_text.as_deref().map(str::to_owned),
-                objective_text: element.objective_text.as_deref().map(str::to_owned),
+                objective_text: element.objective.as_ref().map(|objective| objective.text.to_string()),
+                objective_is_name: element.objective.as_ref().is_some_and(|objective| objective.is_name),
+                objective_is_inherited: element.objective.as_ref().is_some_and(|objective| objective.is_inherited),
                 short_name: element.short_name.as_deref().map(str::to_owned),
                 documentation: element.documentation.iter().map(|text| text.to_string()).collect(),
                 requirement_constraint_kind: element.requirement_constraint_kind.map(|kind| match kind {

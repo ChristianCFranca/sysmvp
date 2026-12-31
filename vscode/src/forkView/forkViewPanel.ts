@@ -16,6 +16,7 @@ import {
 } from "../generated/diagram-presentation";
 import type { DiagramProduct } from "../generated/diagram-product/DiagramProduct";
 import type { SourceRef } from "../generated/table-columns/SourceRef";
+import type { TreeLink } from "../generated/view-specification/TreeLink";
 import type { TableColumnsEditParams } from "../generated/table-columns/TableColumnsEditParams";
 import type { TableColumnsEditResult } from "../generated/table-columns/TableColumnsEditResult";
 import type { TableColumnsParams } from "../generated/table-columns/TableColumnsParams";
@@ -130,6 +131,8 @@ export class ForkViewHost implements vscode.Disposable {
   private selection: DiagramSelection | null = null;
   private views: DiagramViewChoice[] = [];
   private product: DiagramProduct | undefined;
+  /** The relationships that the specification of the drawn view arranges, with where each is declared. */
+  private links: readonly TreeLink[] = [];
   /** The view on screen, as a request about it names it. */
   private address: TableColumnsParams | undefined;
   private ticket = 0;
@@ -225,6 +228,8 @@ export class ForkViewHost implements vscode.Disposable {
         return this.open(this.product && productNodeSource(this.product, message.node));
       case "navigateSource":
         return this.open(this.product && productSource(this.product, message.source));
+      case "navigateLink":
+        return this.open(this.links[message.link]?.source);
       case "goToDeclaration": {
         const view = this.views.find((candidate) => candidate.handle === message.handle);
         return view && this.openView(view);
@@ -393,6 +398,7 @@ export class ForkViewHost implements vscode.Disposable {
             this.views = result.views;
             this.selection = result.selection;
             this.product = undefined;
+            this.links = [];
             this.address = undefined;
             this.surface.setViewName(selected?.name);
             this.follower.update(projectUri, result.modelDigest, result.views);
@@ -415,6 +421,7 @@ export class ForkViewHost implements vscode.Disposable {
           this.views = result.views;
           this.selection = result.selection;
           this.product = product;
+          this.links = specification.specification?.tree?.links ?? [];
           this.address = { projectUri, modelDigest: result.modelDigest, viewHandle: result.selectedHandle };
           this.surface.setViewName(selected.name);
           this.follower.update(projectUri, result.modelDigest, result.views);
@@ -439,6 +446,7 @@ export class ForkViewHost implements vscode.Disposable {
   private showEmpty(text: string): void {
     this.views = [];
     this.product = undefined;
+    this.links = [];
     this.address = undefined;
     this.surface.setViewName(undefined);
     this.follower.clear();

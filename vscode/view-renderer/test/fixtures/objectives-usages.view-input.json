@@ -1,0 +1,1221 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     11,
+     16,
+     11,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     26,
+     11,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     14,
+     12,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     26,
+     12,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     16,
+     19,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     19,
+     26,
+     19,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     13,
+     23,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     25,
+     23,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     13,
+     24,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     25,
+     24,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     13,
+     25,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     25,
+     25,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     13,
+     31,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     31,
+     22,
+     31,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     32,
+     13,
+     32,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     16,
+     33,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     33,
+     26,
+     33,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     34,
+     16,
+     34,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     37,
+     9,
+     37,
+     15
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::BuyReturnTicket"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::BuyTicket"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::BuyTicket::machine"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::BuyTicket::traveller"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Machine"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Refund"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Refund::machine"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::Traveller"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::buyReturn"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::buyTicket"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::complain"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::complain::machine"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::refund"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::renewPass"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Kiosk::usages"
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "case-subject",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "case-subject",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "case-subject",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 32
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "case-actor",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "case-actor",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "case-actor",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "typing",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "typing",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "typing",
+    "ordinal": 35
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "case-subject",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "typing",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "typing",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "include-use-case",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "includeUseCase",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "case-subject",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "typing",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "typing",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "typing",
+    "ordinal": 30
+   }
+  ],
+  "selectedView": {
+   "reference": 14,
+   "kind": "general-view",
+   "name": "usages",
+   "source": 18
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    2,
+    4,
+    7,
+    10
+   ],
+   "nodes": [
+    {
+     "reference": 12,
+     "presentationKey": "p:3d8a5b8c6d08ce7b7b3ee3a6259871eab29035b503c05b2e4c452aed2e1ba42a",
+     "metaclass": "UseCaseUsage",
+     "notationRole": "usage",
+     "name": "refund",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 5,
+        "label": "Refund"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 12,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "inherited",
+       "members": [
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "objective",
+     "objectiveIsName": true,
+     "objectiveIsInherited": true
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:b18126adfed9c04539d930dea8ab5f5ef8edfce0a0f60f83d1688d8564a0b774",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "machine",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 4,
+        "label": "Machine"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:b7ec7d8593d232f948ed81164ce6a269181726f120a788bf85bd5fbad6774e56",
+     "metaclass": "UseCaseUsage",
+     "notationRole": "usage",
+     "name": "complain",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 14,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        3
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:1d77d63a47d81e698e769c1867cc2fa4b463e2e4122487e65caf26b24c25af6d",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "machine",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 4,
+        "label": "Machine"
+       }
+      ]
+     },
+     "owner": 2,
+     "source": 15,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:ddbbf77a50e5babf697cfb2c4623ceaf5815246cf5105a009766f2d5949994ac",
+     "metaclass": "UseCaseUsage",
+     "notationRole": "usage",
+     "name": "buyReturn",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "BuyReturnTicket"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 8,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "inherited",
+       "members": [
+        6
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "inherited",
+       "members": [
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "The traveller leaves with a valid ticket.",
+     "objectiveIsInherited": true
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:4cccdfec44eae06fbf4f7dd27075e16cc574e30683cf9d63c6f5a929d25f63d0",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "traveller",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 7,
+        "label": "Traveller"
+       }
+      ]
+     },
+     "owner": 4,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:75573caa9536f0080c21dee44357b55890dd6e2e18a291406c2e0bdf91ace0b4",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "machine",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 4,
+        "label": "Machine"
+       }
+      ]
+     },
+     "owner": 4,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:769d803fec2e3568ce39605bba126944eee850353513a24172fa8f8abd91a515",
+     "metaclass": "UseCaseUsage",
+     "notationRole": "usage",
+     "name": "buyTicket",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "BuyTicket"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "inherited",
+       "members": [
+        9
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "inherited",
+       "members": [
+        8
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "The traveller leaves with a valid ticket.",
+     "objectiveIsInherited": true
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:64e9a69c06e5811db4ae052949195df4187041a0f1e8f2738ceeb1c0fa2931e5",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "traveller",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 7,
+        "label": "Traveller"
+       }
+      ]
+     },
+     "owner": 7,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:ba571c1464b54b74609693654ff10e166a7f31d9b1c9351911ab2d3fd5aaee3e",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "machine",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 4,
+        "label": "Machine"
+       }
+      ]
+     },
+     "owner": 7,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:5677f15a4539947d96cc8ada0c317e8121dee980217b37be37a1973d1c6b055e",
+     "metaclass": "UseCaseUsage",
+     "notationRole": "usage",
+     "name": "renewPass",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "BuyTicket"
+       }
+      ]
+     },
+     "owner": null,
+     "source": 10,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "inherited",
+       "members": [
+        12
+       ]
+      },
+      {
+       "kind": "actors",
+       "provenance": "inherited",
+       "members": [
+        11
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "objective": "The traveller leaves with a pass for one more month."
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:a454a4623f533c187727748cf5caf4f9eef8af2dd6cd964fab624342f124db59",
+     "metaclass": "PartUsage",
+     "notationRole": "usage",
+     "name": "traveller",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 7,
+        "label": "Traveller"
+       }
+      ]
+     },
+     "owner": 10,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:fcf1a0eff70d2707bf9a1c126122d9812eb938d3cde7232b3b4b569e78e0fd67",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "machine",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 4,
+        "label": "Machine"
+       }
+      ]
+     },
+     "owner": 10,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 35,
+     "source": 0,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 5
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 28,
+     "source": 1,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 32,
+     "source": 2,
+     "kind": "includeUseCase",
+     "target": {
+      "status": "resolved",
+      "node": 0
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 34,
+     "source": 3,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 29,
+     "source": 4,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 18,
+     "source": 6,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 24,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 7
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 30,
+     "source": 7,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 19,
+     "source": 9,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 25,
+     "source": 8,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 7
+     },
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 36,
+     "source": 10,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 20,
+     "source": 12,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 4
+     },
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 26,
+     "source": 11,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 7
+     },
+     "provenance": "authored",
+     "navigation": 3
+    }
+   ],
+   "edges": [
+    {
+     "reference": 27,
+     "source": 1,
+     "target": 0,
+     "origin": 1,
+     "kind": "case-subject",
+     "provenance": "implied",
+     "navigation": 4
+    },
+    {
+     "reference": 31,
+     "source": 2,
+     "target": 0,
+     "origin": 2,
+     "kind": "include-use-case",
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 33,
+     "source": 3,
+     "target": 2,
+     "origin": 3,
+     "kind": "case-subject",
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 15,
+     "source": 6,
+     "target": 4,
+     "origin": 6,
+     "kind": "case-subject",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 21,
+     "source": 5,
+     "target": 4,
+     "origin": 5,
+     "kind": "case-actor",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 16,
+     "source": 9,
+     "target": 7,
+     "origin": 9,
+     "kind": "case-subject",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 22,
+     "source": 8,
+     "target": 7,
+     "origin": 8,
+     "kind": "case-actor",
+     "provenance": "implied",
+     "navigation": 2
+    },
+    {
+     "reference": 17,
+     "source": 12,
+     "target": 10,
+     "origin": 12,
+     "kind": "case-subject",
+     "provenance": "implied",
+     "navigation": 0
+    },
+    {
+     "reference": 23,
+     "source": 11,
+     "target": 10,
+     "origin": 11,
+     "kind": "case-actor",
+     "provenance": "implied",
+     "navigation": 2
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     2,
+     4,
+     7,
+     10
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "usages",
+   "shortName": null,
+   "qualifiedName": "Kiosk::usages",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+    "range": [
+     37,
+     9,
+     37,
+     15
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "buyTicket",
+      "shortName": null,
+      "qualifiedName": "Kiosk::buyTicket",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "range": [
+        23,
+        13,
+        23,
+        22
+       ]
+      }
+     },
+     "path": "buyTicket"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "buyReturn",
+      "shortName": null,
+      "qualifiedName": "Kiosk::buyReturn",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "range": [
+        24,
+        13,
+        24,
+        22
+       ]
+      }
+     },
+     "path": "buyReturn"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "renewPass",
+      "shortName": null,
+      "qualifiedName": "Kiosk::renewPass",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "range": [
+        25,
+        13,
+        25,
+        22
+       ]
+      }
+     },
+     "path": "renewPass"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "refund",
+      "shortName": null,
+      "qualifiedName": "Kiosk::refund",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "range": [
+        31,
+        13,
+        31,
+        19
+       ]
+      }
+     },
+     "path": "refund"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "complain",
+      "shortName": null,
+      "qualifiedName": "Kiosk::complain",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "range": [
+        32,
+        13,
+        32,
+        21
+       ]
+      }
+     },
+     "path": "complain"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 5,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 5
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

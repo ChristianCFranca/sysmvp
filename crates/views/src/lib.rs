@@ -132,6 +132,7 @@ pub fn view_specification(
                     upper: *place.get(&tie.upper)?,
                     lower: *place.get(&tie.lower)?,
                     kind: trace::kind_name(tie.kind),
+                    source: trace::source(model, tie.location),
                 })
             })
             .collect();
