@@ -4,15 +4,17 @@ use std::collections::BTreeMap;
 
 use sysml_query::resolved_slice::{
     ElementKind, PublishedModel, QueryAnswer, QueryOutcome, SourceLocation, SymbolId, SymbolToken,
-    TextPosition, TraceElement, TraceFocus, TraceGap, TraceGeneral, TraceGeneralKind, TraceKind,
-    TraceLateralRole, TraceLevel, TraceNeighbour, TraceRelation, TraceSide, TraceTarget,
+    TextPosition, TraceDepth, TraceElement, TraceFocus, TraceGap, TraceGeneral, TraceGeneralKind,
+    TraceKind, TraceLateralRole, TraceLevel, TraceNeighbour, TraceRelation, TraceScope, TraceSide,
+    TraceTarget, TraceViewChoice,
 };
 
 use crate::trace_wire::{
-    TraceAt, TraceElementLabel, TraceFocusDocument, TraceFocusResult, TraceGapName,
-    TraceGeneralLabel, TraceGeneralName, TraceKindName, TraceLevelDocument, TraceLevelsResult,
-    TracePlace, TraceRelatedRow, TraceRelationLabel, TraceRole, TraceRow, TraceSideName,
-    TraceTargetLabel, TraceTypeLabel,
+    TraceAt, TraceDepthChoice, TraceElementLabel, TraceFocusDocument, TraceFocusResult,
+    TraceGapName, TraceGeneralLabel, TraceGeneralName, TraceKindName, TraceLevelDocument,
+    TraceLevelsResult, TracePlace, TraceReachDocument, TraceRelatedRow, TraceRelationLabel,
+    TraceRole, TraceRow, TraceScopeDocument, TraceScopeResult, TraceSideName, TraceTargetLabel,
+    TraceTypeLabel, TraceViewParams,
 };
 use crate::wire::SourceRef;
 
@@ -20,6 +22,10 @@ use crate::wire::SourceRef;
 pub const TRACE_FOCUS_METHOD: &str = "spec42/traceFocus";
 /// The language-server request that answers [`crate::trace_wire::TraceLevelsParams`].
 pub const TRACE_LEVELS_METHOD: &str = "spec42/traceLevels";
+/// The language-server request that answers [`crate::trace_wire::TraceScopeParams`].
+pub const TRACE_SCOPE_METHOD: &str = "spec42/traceScope";
+/// The language-server request that answers [`crate::trace_wire::TraceViewParams`].
+pub const TRACE_VIEW_METHOD: &str = "spec42/traceView";
 
 /// The rows of one level a client gets for each kind of relationship. A reader does not scroll past
 /// them, and what a level says about another kind must not fall behind them.
@@ -27,7 +33,15 @@ pub const MAX_ROWS: usize = 500;
 
 /// The trace of the element at `at` in `document`.
 pub fn trace_focus(model: &PublishedModel, document: &str, at: &TraceAt) -> TraceFocusResult {
-    let focus = match at {
+    let focus = focus_at(model, document, at);
+    TraceFocusResult {
+        model_digest: digest(model),
+        focus: focus.and_then(|focus| focus_document(model, &focus)),
+    }
+}
+
+fn focus_at(model: &PublishedModel, document: &str, at: &TraceAt) -> Option<TraceFocus> {
+    match at {
         TraceAt::Position { line, character } => settled(model.trace().focus_at(
             document,
             TextPosition {
@@ -39,11 +53,57 @@ pub fn trace_focus(model: &PublishedModel, document: &str, at: &TraceAt) -> Trac
         TraceAt::Element { token } => {
             symbol(model, token).and_then(|symbol| settled(model.trace().focus(symbol)))
         }
-    };
-    TraceFocusResult {
-        model_digest: digest(model),
-        focus: focus.and_then(|focus| focus_document(model, &focus)),
     }
+}
+
+/// What a view of the trace of the element at `at` in `document` can show.
+pub fn trace_scope(model: &PublishedModel, document: &str, at: &TraceAt) -> TraceScopeResult {
+    let subject = match focus_at(model, document, at) {
+        Some(TraceFocus::Element(symbol)) => Some(symbol),
+        _ => None,
+    };
+    TraceScopeResult {
+        model_digest: digest(model),
+        scope: subject.and_then(|subject| {
+            Some(TraceScopeDocument {
+                element: element(model, subject)?,
+                view_name: model.edits().trace_view_name(subject),
+                reach: model
+                    .trace()
+                    .reach(subject)
+                    .iter()
+                    .map(|reach| TraceReachDocument {
+                        why: reach.why,
+                        how: reach.how,
+                        related: reach.related,
+                        named: reach.named,
+                    })
+                    .collect(),
+            })
+        }),
+    }
+}
+
+/// The view `params` choose, for the edit that declares it. `None` when the element is no longer
+/// declared.
+pub fn trace_view_choice(
+    model: &PublishedModel,
+    params: &TraceViewParams,
+) -> Option<TraceViewChoice> {
+    let depth = |choice| match choice {
+        TraceDepthChoice::Nothing | TraceDepthChoice::Levels { count: 0 } => None,
+        TraceDepthChoice::Everything => Some(TraceDepth::All),
+        TraceDepthChoice::Levels { count } => Some(TraceDepth::Levels(count)),
+    };
+    Some(TraceViewChoice {
+        subject: symbol(model, &params.token)?,
+        scope: TraceScope {
+            why: depth(params.why),
+            how: depth(params.how),
+            related: params.related,
+        },
+        compartments: params.compartments,
+    })
 }
 
 /// The next level on `side` of each of `elements`. An element that is no longer declared
@@ -197,27 +257,31 @@ fn gap(gap: TraceGap) -> TraceGapName {
     }
 }
 
+pub(crate) fn kind_name(kind: TraceKind) -> TraceKindName {
+    match kind {
+        TraceKind::Perform => TraceKindName::Perform,
+        TraceKind::Exhibit => TraceKindName::Exhibit,
+        TraceKind::Call => TraceKindName::Call,
+        TraceKind::Include => TraceKindName::Include,
+        TraceKind::Allocation => TraceKindName::Allocation,
+        TraceKind::Refinement => TraceKindName::Refinement,
+        TraceKind::Satisfy => TraceKindName::Satisfy,
+        TraceKind::NotSatisfy => TraceKindName::NotSatisfy,
+        TraceKind::Derivation => TraceKindName::Derivation,
+        TraceKind::Frame => TraceKindName::Frame,
+        TraceKind::Verification => TraceKindName::Verification,
+        TraceKind::Subrequirement => TraceKindName::Subrequirement,
+        TraceKind::Step => TraceKindName::Step,
+        TraceKind::Usage => TraceKindName::Usage,
+        TraceKind::Specialization => TraceKindName::Specialization,
+        TraceKind::Dependency => TraceKindName::Dependency,
+        TraceKind::Connection => TraceKindName::Connection,
+    }
+}
+
 fn relation_label(model: &PublishedModel, relation: &TraceRelation) -> TraceRelationLabel {
     TraceRelationLabel {
-        kind: match relation.kind {
-            TraceKind::Perform => TraceKindName::Perform,
-            TraceKind::Exhibit => TraceKindName::Exhibit,
-            TraceKind::Call => TraceKindName::Call,
-            TraceKind::Include => TraceKindName::Include,
-            TraceKind::Allocation => TraceKindName::Allocation,
-            TraceKind::Refinement => TraceKindName::Refinement,
-            TraceKind::Satisfy => TraceKindName::Satisfy,
-            TraceKind::NotSatisfy => TraceKindName::NotSatisfy,
-            TraceKind::Derivation => TraceKindName::Derivation,
-            TraceKind::Frame => TraceKindName::Frame,
-            TraceKind::Verification => TraceKindName::Verification,
-            TraceKind::Subrequirement => TraceKindName::Subrequirement,
-            TraceKind::Step => TraceKindName::Step,
-            TraceKind::Usage => TraceKindName::Usage,
-            TraceKind::Specialization => TraceKindName::Specialization,
-            TraceKind::Dependency => TraceKindName::Dependency,
-            TraceKind::Connection => TraceKindName::Connection,
-        },
+        kind: kind_name(relation.kind),
         keyword: relation.keyword.as_deref().map(str::to_owned),
         source: source(model, relation.location),
     }

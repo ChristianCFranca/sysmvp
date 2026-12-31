@@ -30,5 +30,7 @@ export type TraceMapWebviewMessage =
   /** Show a declaration or statement in the editor. `name`: the range is a name, to select. */
   | { type: "open"; source: SourceRef; name: boolean }
   | { type: "pin"; pinned: boolean }
+  /** Choose a General View of the trace of the element shown. */
+  | { type: "createView"; token: string }
   /** The panel saw a model state newer than the one it shows. */
   | { type: "refresh" };

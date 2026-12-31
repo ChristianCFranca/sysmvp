@@ -55,6 +55,9 @@ const FIXTURES = [
   ["requirement-frames", "vscode/view-renderer/test/models/frames", "KettleFrames::frameArrows"],
   ["requirement-framers", "vscode/view-renderer/test/models/frames", "KettleFrames::framers"],
   ["requirement-frame-into-package", "vscode/view-renderer/test/models/frames", "KettleFrames::intoPackage"],
+  ["trace-tree", "vscode/view-renderer/test/models/trace", "KettleTrace::shutOffTraceability"],
+  ["trace-tree-compartments", "vscode/view-renderer/test/models/trace", "KettleTrace::withCompartments"],
+  ["trace-arrows", "vscode/view-renderer/test/models/trace", "KettleTrace::arrows"],
   ["station-metadata", "vscode/view-renderer/test/models/tables", "StationTables::TableViews::cards"],
   // A Sequence View has a layout of its own, and a Grid View is a table: their fixtures live apart
   // from those of the views that share the scene.

@@ -9,7 +9,10 @@ use ts_rs::TS;
 use views::table_columns_wire::{
     TableColumnsEditParams, TableColumnsEditResult, TableColumnsParams, TableColumnsResult,
 };
-use views::trace_wire::{TraceFocusParams, TraceFocusResult, TraceLevelsParams, TraceLevelsResult};
+use views::trace_wire::{
+    TraceFocusParams, TraceFocusResult, TraceLevelsParams, TraceLevelsResult, TraceScopeParams,
+    TraceScopeResult, TraceViewParams, TraceViewResult,
+};
 use views::wire::{ViewSpecificationDocument, ViewSpecificationParams, ViewSpecificationResult};
 
 fn files_in(directory: &Path) -> Result<BTreeMap<PathBuf, Vec<u8>>, String> {
@@ -129,11 +132,17 @@ fn run() -> Result<(), String> {
             TraceFocusResult::export_all,
             TraceLevelsParams::export_all,
             TraceLevelsResult::export_all,
+            TraceScopeParams::export_all,
+            TraceScopeResult::export_all,
+            TraceViewParams::export_all,
+            TraceViewResult::export_all,
         ],
         &format!(
-            "export const TRACE_FOCUS_METHOD = {:?} as const;\nexport const TRACE_LEVELS_METHOD = {:?} as const;\n",
+            "export const TRACE_FOCUS_METHOD = {:?} as const;\nexport const TRACE_LEVELS_METHOD = {:?} as const;\nexport const TRACE_SCOPE_METHOD = {:?} as const;\nexport const TRACE_VIEW_METHOD = {:?} as const;\n",
             views::trace::TRACE_FOCUS_METHOD,
-            views::trace::TRACE_LEVELS_METHOD
+            views::trace::TRACE_LEVELS_METHOD,
+            views::trace::TRACE_SCOPE_METHOD,
+            views::trace::TRACE_VIEW_METHOD
         ),
         check,
     )?;

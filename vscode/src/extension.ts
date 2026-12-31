@@ -21,6 +21,7 @@ import {
 } from "./activation/statusBar";
 import { registerForkView } from "./forkView/forkViewPanel";
 import { registerTraceMap } from "./traceMap/traceMapView";
+import { registerTraceView } from "./traceView/traceViewPanel";
 
 export function activate(context: vscode.ExtensionContext): void {
   const startupTraceId = `startup-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -96,6 +97,7 @@ export function activate(context: vscode.ExtensionContext): void {
   registerLibraryCommands(context, libraryWebviewProvider, handles);
   registerForkView(context, handles);
   registerTraceMap(context, handles);
+  registerTraceView(context, handles);
 
   registerRestartServerCommand(context, handles, {
     onBeforeRestart: () => {},

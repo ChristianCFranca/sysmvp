@@ -56,6 +56,7 @@ const tools = {
   filter: byId<HTMLButtonElement>("tm-filter"),
   expand: byId<HTMLButtonElement>("tm-expand"),
   collapse: byId<HTMLButtonElement>("tm-collapse"),
+  createView: byId<HTMLButtonElement>("tm-create-view"),
   pin: byId<HTMLButtonElement>("tm-pin"),
 };
 
@@ -636,6 +637,8 @@ function draw(): void {
   tools.filter.disabled = !usable;
   tools.expand.disabled = !usable || found !== undefined;
   tools.collapse.disabled = !usable || found !== undefined;
+  const traced = usable && (tree?.focus.related.length || tree?.focus.why.rows.length || tree?.focus.how.rows.length);
+  tools.createView.disabled = !traced || tree?.focus.relation !== null;
   tools.pin.disabled = !tree;
   tools.pin.setAttribute("aria-pressed", String(pinned));
   tools.pin.title = pinned ? "Unpin: follow the cursor again" : "Pin: stop following the cursor";
@@ -799,6 +802,9 @@ tools.forward.addEventListener("click", () => go(1));
 tools.filter.addEventListener("click", () => toggleFilter());
 tools.expand.addEventListener("click", expandAll);
 tools.collapse.addEventListener("click", collapseAll);
+tools.createView.addEventListener("click", () => {
+  if (tree) post({ type: "createView", token: tree.token });
+});
 tools.pin.addEventListener("click", () => {
   pinned = !pinned;
   post({ type: "pin", pinned });

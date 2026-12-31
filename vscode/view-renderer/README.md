@@ -31,6 +31,7 @@ ViewInput ─► buildScene ─► Scene ─► layoutScene (elkjs) ─► Place
 | `src/sequence/*` | the Sequence View, with a model, a layout and a painter of its own (below) |
 | `src/frame.ts` | the `«view»` frame: title, `expose`/`filter`/`render` lines, selection summary, warnings |
 | `src/layout/elk.ts` | ELK options and the conversion to absolute geometry |
+| `src/layout/beside.ts` | the boxes drawn beside another one, outside the layers of ELK |
 | `src/paint/*` | SVG painters: core shapes, ports, edge styles, the frame |
 | `src/tokens.json` | design tokens: fonts, text roles, spacing, strokes, light and dark palettes |
 | `src/core.ts` | core module: generic kinds and the default edge notation |

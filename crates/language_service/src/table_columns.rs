@@ -569,7 +569,7 @@ impl<W: WorkspaceSnapshot> Writer<'_, W> {
 }
 
 /// `title` as a declaration writes it: quoted unless it is a basic name that is not a keyword.
-fn written_name(title: &str) -> String {
+pub(crate) fn written_name(title: &str) -> String {
     let mut characters = title.chars();
     let basic = characters
         .next()

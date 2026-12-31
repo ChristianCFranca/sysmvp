@@ -199,6 +199,9 @@ pub(crate) const ADD_DEFAULT_VIEW_KIND: &str = "source.spec42.addDefaultView";
 pub(crate) const CREATE_VIEW_KIND: &str = "refactor.spec42.createView";
 /// The client command that selects a view, by qualified name, in the diagram panel.
 const SHOW_VIEW_COMMAND: &str = "spec42.diagram.showView";
+/// The client command that asks how much of an element's trace a view shows, by the document it was
+/// asked in and the element's token.
+const TRACE_VIEW_COMMAND: &str = "spec42.traceability.createView";
 
 pub(crate) fn code_action(
     state: &ServerState,
@@ -339,6 +342,19 @@ fn view_code_action(
         arguments: Some(vec![serde_json::Value::String(view)]),
     };
     match action {
+        ViewAction::Trace { title, token } => CodeAction {
+            title,
+            kind: Some(CodeActionKind::new(CREATE_VIEW_KIND)),
+            command: Some(tower_lsp::lsp_types::Command {
+                title: "Choose What the View Shows".to_owned(),
+                command: TRACE_VIEW_COMMAND.to_owned(),
+                arguments: Some(vec![
+                    serde_json::Value::String(uri.to_string()),
+                    serde_json::Value::String(token),
+                ]),
+            }),
+            ..CodeAction::default()
+        },
         ViewAction::Open { title, view } => CodeAction {
             title,
             kind: Some(CodeActionKind::new(CREATE_VIEW_KIND)),

@@ -169,7 +169,10 @@ the original direction and identity of each edge. Grid views with default render
 use their existing layout.
 
 General views support `asTreeDiagram`. Their ownership edges feed a top-down decomposition
-layout while the complete semantic graph remains in the projection. For `asTextualNotation`,
+layout while the complete semantic graph remains in the projection. When the view's rendering
+declares `showCompartments`, the view specification also carries `tree`: the exposed elements that
+trace to each other and, for each pair, which is above. The renderer arranges them by it and does
+not work out directions itself. For `asTextualNotation`,
 the projection selects the authored source ranges of exposed roots and excludes owned
 declarations rejected by the view's filters. The product formats those excerpts from the
 same immutable source revision resolved by the model. The `textualNotation` field carries

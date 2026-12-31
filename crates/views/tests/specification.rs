@@ -358,3 +358,103 @@ fn an_element_that_is_not_a_view_has_no_specification() {
     let error = view_specification(&model, parts[0].identity).expect_err("a part is not a view");
     assert_ne!(error, ViewSpecificationError::Ambiguous);
 }
+
+#[test]
+fn a_tree_diagram_says_which_of_its_elements_is_above_which() {
+    let text = "package Kettle {
+        requirement shutOff { requirement quietly; }
+        action boil { action heat; }
+        part def Base { perform boil; }
+        part base : Base;
+        part spare;
+        satisfy shutOff by boil;
+        dependency from spare to boil;
+        view tree : StandardViewDefinitions::GeneralView {
+            expose shutOff;
+            expose shutOff::quietly;
+            expose boil;
+            expose base;
+            expose spare;
+            expose boil::*;
+            render Views::asTreeDiagram { attribute showCompartments = false; }
+        }
+        view whole : StandardViewDefinitions::GeneralView {
+            expose boil;
+            render Views::asTreeDiagram { attribute showCompartments = true; }
+        }
+        view plain : StandardViewDefinitions::GeneralView {
+            expose shutOff;
+            expose boil;
+            render Views::asTreeDiagram;
+        }
+        view other : StandardViewDefinitions::GeneralView { expose boil; }
+    }";
+    let library = "standard library package Views { abstract rendering renderings;
+        rendering asTreeDiagram :> renderings; }
+        standard library package StandardViewDefinitions { view def GeneralView; }";
+    let admit = |uri, text, kind| SourceService::new().admit(uri, text, kind).expect("uri");
+    let model = sysml_query::Services::new()
+        .publication
+        .publish(
+            &[
+                admit(
+                    "file:///views-tests/model.sysml",
+                    text,
+                    SourceKind::Workspace,
+                ),
+                admit(
+                    "file:///library/Views.sysml",
+                    library,
+                    SourceKind::StandardLibrary,
+                ),
+            ],
+            [],
+        )
+        .expect("published model");
+    let tree = |name| {
+        view_specification(&model, view(&model, &format!("Kettle::{name}")))
+            .expect("a specification")
+            .tree
+    };
+    let shown = tree("tree").expect("a tree");
+    assert!(!shown.compartments);
+    let line = |at: usize| {
+        text.lines()
+            .nth(shown.elements[at].range[0] as usize)
+            .unwrap()
+            .trim()
+    };
+    let mut links = shown
+        .links
+        .iter()
+        .map(|link| {
+            let kind = serde_json::to_value(link.kind).unwrap();
+            format!(
+                "{} | {} | {}",
+                line(link.lower),
+                kind.as_str().unwrap(),
+                line(link.upper)
+            )
+        })
+        .collect::<Vec<_>>();
+    links.sort();
+    let shut_off = "requirement shutOff { requirement quietly; }";
+    let boil = "action boil { action heat; }";
+    assert_eq!(
+        links,
+        [
+            format!("{boil} | satisfy | {shut_off}"),
+            format!("part base : Base; | perform | {boil}"),
+            format!("part spare; | dependency | {boil}"),
+            // Both are declared on one line.
+            format!("{shut_off} | subrequirement | {shut_off}"),
+        ]
+    );
+    // `heat` is exposed with the other members of `boil` and not by its name.
+    assert_eq!(shown.elements.len(), 5);
+
+    assert!(tree("whole").expect("a tree").compartments);
+    // Without the attribute it is a General View as any other, however it is rendered.
+    assert_eq!(tree("plain"), None);
+    assert_eq!(tree("other"), None);
+}

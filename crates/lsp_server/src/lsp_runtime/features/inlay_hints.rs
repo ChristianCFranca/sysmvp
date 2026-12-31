@@ -1,5 +1,7 @@
 //! Standard LSP presentation of settled evaluation and typing queries.
 
+use std::collections::HashSet;
+
 use sysml_query::resolved_slice::{
     EffectiveTypeOrigin, ElementKind, EvaluatedScalar, EvaluationState, PublishedModel,
     QueryAnswer, RelationshipOutcome, RelationshipProvenance, SymbolEntry, TextPosition, TextRange,
@@ -35,9 +37,19 @@ pub(crate) fn inlay_hint(
         return hints;
     };
     let range = to_core_range(range);
+    // The value of a usage is an element it owns too, but not one in its body.
+    let owners = symbols
+        .iter()
+        .filter(|symbol| symbol.kind.conforms_to(ElementKind::Usage))
+        .filter_map(|symbol| symbol.owner)
+        .collect::<HashSet<_>>();
     for symbol in symbols.iter() {
         let anchor = symbol.location.range.end;
-        let usage = symbol.kind.conforms_to(ElementKind::Usage);
+        // A usage without a name, such as `render asTreeDiagram { … }`, is located by its whole
+        // declaration, and past its body there is nothing to type.
+        let past_body =
+            symbol.location.range == symbol.declaration_range && owners.contains(&symbol.identity);
+        let usage = !past_body && symbol.kind.conforms_to(ElementKind::Usage);
         if settings.implicit_types && usage && in_range(range, anchor) {
             if let Some(label) = implicit_type_label(model, symbol) {
                 hints.push(hint(anchor, label, Some(InlayHintKind::TYPE), false));

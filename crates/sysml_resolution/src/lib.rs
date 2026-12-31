@@ -110,7 +110,8 @@ pub use diagram_query::{
     DiagramStateVertexKind, DiagramSuccessionGuard, DiagramTableColumn, DiagramTableRow,
     DiagramTextualFragment, DiagramTraceabilityKind, DiagramTransitionFeature,
     DiagramViewCatalogEntry, DiagramViewDeclaration, DiagramViewKind, DiagramViewName,
-    DiagramViewProjection, TableColumnKind, TableColumnOption, TableColumns,
+    DiagramViewProjection, TableColumnKind, TableColumnOption, TableColumns, TreeRendering,
+    SHOW_COMPARTMENTS,
 };
 pub use evaluation::{
     AnalysisEvaluation, AuthoredUnit, ElementEvaluation, EvaluatedScalar, EvaluationFailure,
@@ -144,7 +145,7 @@ pub use model::query::{
 };
 pub use model::query::{
     EditPlan, EditRefusal, EditTarget, NewMember, SuggestedView, TableColumnDeclaration,
-    TableColumnsPlan, TableRendering, UsageKind, ViewSuggestion,
+    TableColumnsPlan, TableRendering, TraceViewChoice, UsageKind, ViewSuggestion,
 };
 pub use namespace_query::{NamespaceDerivedElementCollection, NamespaceImportDerivedElement};
 pub use projection::{
@@ -173,8 +174,9 @@ pub use state_query::{
 };
 pub use sysml_contract::EffectiveNameProvenance;
 pub use trace_query::{
-    TraceElement, TraceFocus, TraceGap, TraceGeneral, TraceGeneralKind, TraceKind, TraceLateral,
-    TraceLateralRole, TraceLevel, TraceNeighbour, TraceRelation, TraceSide, TraceTarget, TraceType,
+    TraceDepth, TraceElement, TraceFocus, TraceGap, TraceGeneral, TraceGeneralKind, TraceKind,
+    TraceLateral, TraceLateralRole, TraceLevel, TraceNeighbour, TraceReach, TraceRelation,
+    TraceScope, TraceSide, TraceTarget, TraceTie, TraceType,
 };
 pub use traceability::{
     BindingConnector, BindingConnectorCheckKind, BindingConnectorValidationOutcome,
@@ -1007,6 +1009,11 @@ impl PublishedResolution {
         self.model.view_suggestions(subject, || self.trace_index())
     }
 
+    /// The name a view of the trace of `subject` takes, or `None` where none can be declared.
+    pub fn trace_view_name(&self, subject: SymbolId) -> Option<String> {
+        self.model.trace_view_name(subject)
+    }
+
     /// Up to `limit` elements to suggest views of in a model without them, each with where its
     /// name is declared.
     pub fn suggested_view_subjects(&self, limit: usize) -> Box<[(SymbolId, SourceLocation)]> {
@@ -1381,6 +1388,22 @@ impl PublishedResolution {
     /// The elements related to `symbol` by a relationship that states no reason.
     pub fn trace_laterals(&self, symbol: SymbolId) -> QueryOutcome<Box<[TraceLateral]>> {
         self.model.trace_laterals(self.trace_index(), symbol)
+    }
+
+    /// Every element the trace of `symbol` reaches, itself apart. Empty for a statement that only
+    /// relates others.
+    pub fn trace_reach(&self, symbol: SymbolId) -> Box<[TraceReach]> {
+        self.model.trace_reach(self.trace_index(), symbol)
+    }
+
+    /// Whether a view of the trace of `symbol` would show anything beside it.
+    pub fn has_trace(&self, symbol: SymbolId) -> bool {
+        self.model.has_trace(self.trace_index(), symbol)
+    }
+
+    /// The trace relationships between the elements of `symbols`, each once.
+    pub fn trace_ties(&self, symbols: &[SymbolId]) -> Box<[TraceTie]> {
+        self.model.trace_ties(self.trace_index(), symbols)
     }
 
     /// How a trace presents one element.

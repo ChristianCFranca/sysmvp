@@ -184,6 +184,17 @@ export class ForkViewHost implements vscode.Disposable {
     if (this.ready) this.scheduleRefresh();
   }
 
+  /** What is on screen, or the reader last chose. */
+  get shown(): DiagramSelection | null {
+    return this.selection;
+  }
+
+  /** Shows what another surface shows. */
+  show(selection: DiagramSelection): void {
+    this.selection = selection;
+    if (this.ready) this.scheduleRefresh();
+  }
+
   private scheduleRefresh(): void {
     if (this.refreshTimer) clearTimeout(this.refreshTimer);
     if (!this.surface.visible) {
@@ -562,6 +573,10 @@ class ForkSideBarView implements vscode.WebviewViewProvider, vscode.Disposable {
     this.pendingView = undefined;
   }
 
+  get shown(): DiagramSelection | null {
+    return this.host?.shown ?? null;
+  }
+
   async open(qualifiedName?: string): Promise<void> {
     if (qualifiedName) {
       if (this.host) this.host.showView(qualifiedName);
@@ -591,7 +606,12 @@ export function registerForkView(context: vscode.ExtensionContext, handles: LspC
       sideBar.open(typeof qualifiedName === "string" ? qualifiedName : undefined)),
     vscode.commands.registerCommand("spec42.createView", () => createViewInEditor()),
     vscode.commands.registerCommand("spec42.forkView.openInEditor", () => {
-      if (panel) return panel.reveal();
+      // The view of the side bar, where the button is, not the one last remembered.
+      const { shown } = sideBar;
+      if (panel) {
+        if (shown) panel.host.show(shown);
+        return panel.reveal();
+      }
       const webviewPanel = vscode.window.createWebviewPanel(PANEL_TYPE, "View", vscode.ViewColumn.Beside, {
         ...webviewOptions(context.extensionUri),
         retainContextWhenHidden: true,
@@ -609,6 +629,7 @@ export function registerForkView(context: vscode.ExtensionContext, handles: LspC
         panel = undefined;
         webviewPanel.dispose();
       });
+      if (shown) host.show(shown);
       panel = { reveal: () => webviewPanel.reveal(vscode.ViewColumn.Beside), host };
     }),
     { dispose: () => panel?.host.dispose() },

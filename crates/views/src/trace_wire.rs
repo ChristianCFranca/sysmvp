@@ -208,6 +208,87 @@ pub struct TraceElementLabel {
     pub source: SourceRef,
 }
 
+/// `spec42/traceScope` parameters: the element a traceability view would be of.
+#[derive(Debug, Clone, PartialEq, Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct TraceScopeParams {
+    pub model_uri: String,
+    #[serde(default)]
+    #[ts(optional)]
+    pub project_uri: Option<String>,
+    pub at: TraceAt,
+}
+
+/// `spec42/traceScope` result.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceScopeResult {
+    pub model_digest: String,
+    /// Absent where there is no element, or only a statement that relates others.
+    pub scope: Option<TraceScopeDocument>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceScopeDocument {
+    pub element: TraceElementLabel,
+    /// The name the view takes unless another is given. Absent when no view of the element can be
+    /// declared: it has no qualified name, or belongs to a library.
+    pub view_name: Option<String>,
+    /// Every element the whole trace reaches, so that a client counts a choice without asking.
+    pub reach: Vec<TraceReachDocument>,
+}
+
+/// How far an element is from the one the view is of. It can be on more than one side.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceReachDocument {
+    /// The fewest levels up to it.
+    pub why: Option<u32>,
+    /// The fewest levels down to it.
+    pub how: Option<u32>,
+    pub related: bool,
+    /// Whether a view can expose it. An element without a name cannot be.
+    pub named: bool,
+}
+
+/// `spec42/traceView` parameters: the traceability view to declare in the model.
+#[derive(Debug, Clone, PartialEq, Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct TraceViewParams {
+    pub model_uri: String,
+    #[serde(default)]
+    #[ts(optional)]
+    pub project_uri: Option<String>,
+    /// That of the `spec42/traceScope` answer the choice was made from.
+    pub model_digest: String,
+    pub token: String,
+    /// Empty for the name the answer proposed.
+    pub name: String,
+    pub why: TraceDepthChoice,
+    pub how: TraceDepthChoice,
+    pub related: bool,
+    /// Whether the boxes have all their compartments, or only their name and text.
+    pub compartments: bool,
+}
+
+/// How much of one side of a trace a view shows.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, TS)]
+#[serde(tag = "show", rename_all = "kebab-case", deny_unknown_fields)]
+pub enum TraceDepthChoice {
+    Nothing,
+    Everything,
+    Levels { count: u32 },
+}
+
+/// `spec42/traceView` result.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct TraceViewResult {
+    /// The qualified name of the declared view, as the view catalog has it.
+    pub view: String,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "kebab-case")]
 pub enum TraceKindName {

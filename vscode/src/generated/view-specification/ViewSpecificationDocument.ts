@@ -5,6 +5,7 @@ import type { ExposureSpec } from "./ExposureSpec";
 import type { FilterSpec } from "./FilterSpec";
 import type { RenderingSpec } from "./RenderingSpec";
 import type { SelectionSummary } from "./SelectionSummary";
+import type { TreeSpec } from "./TreeSpec";
 
 /**
  * What one view usage specifies, as the view renderer draws it in the view's frame.
@@ -14,6 +15,10 @@ export type ViewSpecificationDocument = { schemaVersion: typeof import('./schema
  * The view definitions that directly type the view usage, in declaration order.
  */
 definitions: Array<ElementLabel>, rendering: RenderingSpec,
+/**
+ * Set for a General View rendered as a tree diagram that says whether to show compartments.
+ */
+tree?: TreeSpec,
 /**
  * The view's own `expose` members, in declaration order.
  */
