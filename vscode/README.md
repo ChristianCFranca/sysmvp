@@ -114,8 +114,17 @@ is 1 kg.
   <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/grid-view-verify-light.png" alt="Matrix of the same requirements against the tests with only verify shown: SYS-03 and SYS-05 are yellow because no test verifies them" width="390" />
 </p>
 
-A Grid View is also a table when you ask for one, with columns you declare. A matrix or a table exports
-as CSV too. [The guide](https://github.com/ChristianCFranca/sysmvp/blob/main/docs/user/DIAGRAM-VIEW.md) covers every view in detail.
+### Grid View: a table with the columns you pick
+
+`render Views::asElementTable` turns the view into a list of its elements, with the ID, the name and the
+`doc` of each. **Columns** opens a window under the table where you add, remove and reorder columns with
+clicks. The table follows each click, and **Apply** writes the choice in the model, as SysML.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/columns-window-light.png" alt="Table of the five requirements of the kettle with their ID, name, text and subject, and the Columns window under it: the columns in the table at the left, the available ones at the right. SYS-05 has no subject yet" width="760" />
+</p>
+
+A matrix or a table exports as CSV too. [The guide](https://github.com/ChristianCFranca/sysmvp/blob/main/docs/user/DIAGRAM-VIEW.md) covers every view in detail.
 
 ## Traceability Tree
 
@@ -129,7 +138,14 @@ gives a reason for.
   <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/traceability-map-light.png" alt="The cursor on requirement SYS-02 of a kettle and the Traceability Tree beside it. Why: derived from the need N-02, which frames the concern of boiling dry. How: satisfied by the action switchOff, performed by the thermostat, and verified by shutOffTest" width="880" />
 </p>
 
-It needs no `view` in the model. Click a row to open its declaration, click its type to open the
+It needs no `view` in the model. When you want the trace in a report, **Create a view of this trace**, beside the
+pin, draws it as a General View. You choose how many levels of Why and How it shows, and SysMVP writes the view for you.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/traceability-view-light.png" alt="The same trace as a General View, read from the reasons down: the concern of boiling dry, the need N-02, the requirement SYS-02, and below it the action switchOff, the thermostat that performs it and the test shutOffTest" width="340" />
+</p>
+
+Click a row to open its declaration, click its type to open the
 definition, and double-click to trace from there. [The guide](https://github.com/ChristianCFranca/sysmvp/blob/main/docs/user/TRACEABILITY-TREE.md)
 says which side each relationship is on.
 
