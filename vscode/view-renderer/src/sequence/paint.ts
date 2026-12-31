@@ -12,8 +12,9 @@ import { run } from "../scene.ts";
 import type { TextMeasurer } from "../text.ts";
 import { themeTokens, TOKENS, type Palette, type ThemeName, type Tokens } from "../tokens.ts";
 import { crossings, type SolidLine } from "./crossings.ts";
-import { focusSequence, orderAround } from "./focus.ts";
-import { bendOf, DEFAULT_SEQUENCE_OPTIONS, labelSpan, layoutSequence, PHASE_ARROW_REACH, phaseTitle, portLine, type LifelineHead, type PhaseBar, type SequenceLayout, type SequenceOptions } from "./layout.ts";
+import { focusSequence, orderAround, orderAroundMessage } from "./focus.ts";
+import { bendOf, DEFAULT_SEQUENCE_OPTIONS, labelSpan, layoutSequence, PHASE_ARROW_REACH, phaseTitle, portLine, type LifelineHead, type MessageLabel, type PhaseBar, type SequenceLayout, type SequenceOptions } from "./layout.ts";
+import { LOOP_SLANT } from "./loops.ts";
 import type { SequenceModel } from "./model.ts";
 
 interface Pen {
@@ -253,15 +254,17 @@ function orderLayers(pen: Pen): { under: string[]; over: string[] } {
 }
 
 /** A dashed line with an open head from one event to another, clear of the dots of the others. */
-function dashedArrow(pen: Pen, from: Point, to: Point, color: string): string[] {
+function dashedArrow(pen: Pen, from: Point, to: Point, color: string, gap = { start: pen.s.eventGap, end: pen.s.eventGap }): string[] {
   const { s } = pen;
-  const { line, arrow } = clearOfEvents(pen, from, to, { start: s.eventGap, end: s.eventGap, head: 0 });
+  const { line, arrow } = clearOfEvents(pen, from, to, { ...gap, head: 0 });
   const stroke = { stroke: color, "stroke-width": s.successionStroke };
   return [
     path({ d: line, ...stroke, "stroke-dasharray": s.successionDash }),
     path({ d: "M-8,-4.2 L0,0 L-8,4.2", transform: at(arrow), ...stroke }),
   ];
 }
+
+const gapsAt = (pen: Pen, [source, target]: readonly number[]) => ({ start: gapAt(pen, source, pen.s.eventGap), end: gapAt(pen, target, pen.s.eventGap) });
 
 /** Straight, or bent as little as it takes: over the dot of another event, the line would seem to
  * stop there. It leaves `start` and `end` free at the two dots, and `head` for what its head draws. */
@@ -314,7 +317,7 @@ function drawSuccession(pen: Pen, index: number): string {
   const conflict = contradictionOf(model, index);
   const color = conflict ? colors.contradiction : colors.order;
   const parts = (() => {
-    if (from.x !== to.x) return dashedArrow(pen, from, to, color);
+    if (from.x !== to.x) return dashedArrow(pen, from, to, color, gapsAt(pen, ends));
     if (!conflict) return [];
     const bend = bendOf(model, layout.names, layout.lines, conflict.events, ends[0]);
     const far = from.x + bend / 0.75;
@@ -329,6 +332,9 @@ function drawSuccession(pen: Pen, index: number): string {
   return group(`vr-edge vr-succession${conflict ? " vr-contradicted" : ""}`, null, parts, { "data-declared": source ?? undefined });
 }
 
+/** How far from an event a line ends: outside the ring, if it has one. */
+const gapAt = ({ layout, s }: Pen, event: number, usual: number) => (layout.ringed.has(event) ? s.chosenRing + usual - s.dot : usual);
+
 function drawMessage(pen: Pen, index: number): string {
   const { model, layout, s, colors } = pen;
   const message = model.messages[index];
@@ -339,22 +345,41 @@ function drawMessage(pen: Pen, index: number): string {
   const contradicted = isContradicted(layout, message.ends);
   const color = contradicted ? colors.contradiction : colors.message;
   // The line stops short of a dot.
-  const start = s.dot + 1;
-  const end = s.dot + 2;
+  const start = gapAt(pen, source, s.dot + 1);
+  const end = gapAt(pen, target, s.dot + 2);
   const reach = s.arrow.length - s.arrow.notch;
   let line: string;
   let arrow: Arrow;
   if (layout.shapes[index] === "loop") {
-    const tip = { x: to.x + end, y: to.y };
-    line = `M${n(from.x + start)},${n(from.y)} H${n(from.x + layout.labels[index].room[0] + s.loopW)} V${n(to.y)} H${n(tip.x + reach)}`;
-    arrow = { tip, angle: 180 };
+    ({ line, arrow } = loopLine(from, to, layout.labels[index], s.loopW, { start, end, head: reach }));
   } else {
     ({ line, arrow } = clearOfEvents(pen, from, to, { start, end, head: reach }));
   }
-  return group(`vr-edge vr-message${contradicted ? " vr-contradicted" : ""}`, message.node, [
-    path({ d: line, stroke: color, "stroke-width": s.messageStroke }),
+  const isChosen = layout.chosenMessage === index;
+  return group(`vr-edge vr-message${isChosen ? " vr-chosen" : ""}${contradicted ? " vr-contradicted" : ""}`, message.node, [
+    path({ d: line, stroke: color, "stroke-width": isChosen ? s.chosenStroke : s.messageStroke }),
     messageHead(pen, arrow, color, groundOf(pen, source)),
   ]);
+}
+
+/** Out to the right, down and back. At an event that another message is at, the line is aslant. */
+function loopLine(from: Point, to: Point, { room, slant }: MessageLabel, width: number, gap: { start: number; end: number; head: number }): { line: string; arrow: Arrow } {
+  const down = to.y < from.y ? -1 : 1;
+  const far = from.x + room[0] + width;
+  const flat = { x: 1, y: 0 };
+  const leave = slant[0] ? { x: from.x + LOOP_SLANT.start.x, y: from.y + down * LOOP_SLANT.start.y } : from;
+  const back = slant[1] ? { x: to.x + LOOP_SLANT.end.x, y: to.y - down * LOOP_SLANT.end.y } : to;
+  const out = slant[0] ? direction(from, leave) : flat;
+  const into = slant[1] ? direction(to, back) : flat;
+  const at = (point: Point, unit: { x: number; y: number }, by: number) => ({ x: point.x + unit.x * by, y: point.y + unit.y * by });
+  const [first, tip, stop] = [at(from, out, gap.start), at(to, into, gap.end), at(to, into, gap.end + gap.head)];
+  const line = [
+    `M${n(first.x)},${n(first.y)}`,
+    slant[0] ? `L${n(leave.x)},${n(leave.y)}` : "",
+    `H${n(far)} V${n(back.y)}`,
+    slant[1] ? `H${n(back.x)} L${n(stop.x)},${n(stop.y)}` : `H${n(stop.x)}`,
+  ].filter(Boolean).join(" ");
+  return { line, arrow: { tip, angle: direction(back === to ? { x: to.x + 1, y: to.y } : back, to).angle } };
 }
 
 function messageHead({ s }: Pen, arrow: Arrow, color: string, ground: string): string {
@@ -385,7 +410,7 @@ function drawLabel(pen: Pen, index: number): string {
       case "below-target":
         return to.y + 16 + below + label.lift;
       case "beside-loop":
-        return (from.y + to.y) / 2 + 4 + below / 2;
+        return label.middle + 4 + below / 2;
     }
   })();
   const x = anchor === "start" ? left : anchor === "end" ? right : (left + right) / 2;
@@ -396,7 +421,7 @@ function drawLabel(pen: Pen, index: number): string {
   return group(`vr-edge vr-message vr-message-label${contradicted ? " vr-contradicted" : ""}`, node, [halo(kept, groundOf(pen, ends[0]), pen)]);
 }
 
-/** An event is a dot. Against a chosen one, its shape says where it stands. */
+/** An event is a dot. Against a chosen event or message, its shape says where it stands. */
 function drawEvent(pen: Pen, event: number, standing: Standing | undefined): string {
   const point = pointOf(pen, event);
   if (!point) return "";
@@ -411,14 +436,14 @@ function drawEvent(pen: Pen, event: number, standing: Standing | undefined): str
   ], { "data-event": key });
 }
 
-/** Where an event stands against the chosen one. */
+/** Where an event stands against what is chosen, which has a ring. */
 type Standing = "chosen" | "before" | "after" | "free";
 
 function standingMark(pen: Pen, standing: Standing, { x, y }: Point): string {
   const { s, colors } = pen;
   const canvas = pen.context.theme.canvas;
   const circle = (r: number, fill: string, stroke?: string) => `<circle ${attrs({ cx: x, cy: y, r, fill, stroke, "stroke-width": stroke && s.successionStroke })}/>`;
-  if (standing === "chosen") return `<circle ${attrs({ cx: x, cy: y, r: s.chosenRing, fill: "none", stroke: colors.chosen, "stroke-width": 2 })}/>${circle(s.chosenDot, colors.chosen)}`;
+  if (standing === "chosen") return circle(s.chosenRing, canvas, colors.dot) + circle(s.dot, colors.dot);
   if (standing === "free") return circle(s.freeDot, canvas, colors.event);
   // Up is earlier, down is later.
   const down = standing === "before" ? -1 : 1;
@@ -426,11 +451,12 @@ function standingMark(pen: Pen, standing: Standing, { x, y }: Point): string {
   return `<path ${attrs({ d: `M${n(x - r)},${n(y - down * r * 0.7)} H${n(x + r)} L${n(x)},${n(y + down * r)} Z`, fill: standing === "before" ? colors.order : colors.dot, stroke: canvas, "stroke-width": 1 })}/>`;
 }
 
-function standings(model: SequenceModel, chosen: number | undefined): (Standing | undefined)[] {
+function standings(model: SequenceModel, { chosen, chosenMessage, ringed }: SequenceLayout): (Standing | undefined)[] {
   const marks: (Standing | undefined)[] = model.events.map(() => undefined);
-  if (chosen === undefined) return marks;
-  const { before, after, free } = orderAround(model, chosen);
-  marks[chosen] = "chosen";
+  const around = chosen !== undefined ? orderAround(model, chosen) : chosenMessage !== undefined ? orderAroundMessage(model, chosenMessage) : undefined;
+  if (!around) return marks;
+  const { before, after, free } = around;
+  for (const event of ringed) marks[event] = "chosen";
   for (const event of before) marks[event] = "before";
   for (const event of after) marks[event] = "after";
   for (const event of free) marks[event] = "free";
@@ -450,9 +476,18 @@ function legend(pen: Pen): { width: number; height: number; svg: string } {
   };
   const parts: string[] = [];
   let red = { dot: 12, words: 30 };
-  if (layout.chosen !== undefined) {
-    const { name, lifeline } = model.events[layout.chosen];
-    parts.push(standingMark(pen, "chosen", { x: 12, y: top }), say(name || model.lifelines[lifeline].name, 30, top));
+  if (layout.ringed.size > 0) {
+    if (layout.chosenMessage !== undefined) {
+      parts.push(
+        standingMark(pen, "chosen", { x: 12, y: top }),
+        path({ d: `M22,${n(top)} H37`, stroke: colors.message, "stroke-width": s.chosenStroke }),
+        messageHead(pen, { tip: { x: 46, y: top }, angle: 0 }, colors.message, context.theme.canvas),
+        say(model.messages[layout.chosenMessage].name || "This message", 54, top),
+      );
+    } else {
+      const { name, lifeline } = model.events[layout.chosen!];
+      parts.push(standingMark(pen, "chosen", { x: 12, y: top }), say(name || model.lifelines[lifeline].name, 30, top));
+    }
     let x = 12;
     const next = top + LEGEND_LINE + 6;
     for (const [standing, words] of [["before", "always before it"], ["after", "always after it"], ["free", "free: before or after it"]] as const) {
@@ -477,7 +512,7 @@ function legend(pen: Pen): { width: number; height: number; svg: string } {
       say("When none do, either may come first, whatever their height.", words, top + LEGEND_LINE),
     );
   }
-  let height = 14 + LEGEND_LINE + (layout.chosen === undefined ? 8 : 14);
+  let height = 14 + LEGEND_LINE + (layout.ringed.size === 0 ? 8 : 14);
   if (layout.contradicted.size > 0) {
     const y = layout.height + height + 10;
     parts.push(
@@ -506,7 +541,7 @@ export function paintSequence(model: SequenceModel, layout: SequenceLayout, cont
     dashedLine(pen, head.lifeline, layout.headHeight, layout.height),
     ...head.ports.map((lifeline) => dashedLine(pen, lifeline, layout.headHeight + pen.s.portSize / 2, layout.height)),
   ]);
-  const marks = standings(model, layout.chosen);
+  const marks = standings(model, layout);
   const { width, height, svg } = legend(pen);
   const order = orderLayers(pen);
   return {
@@ -521,7 +556,7 @@ export function paintSequence(model: SequenceModel, layout: SequenceLayout, cont
       ...layout.bars.map((bar) => drawPhaseTitle(pen, bar)),
       // Over the halos of the solid lines and the titles, which would hide a dash or a head.
       ...model.successions.map((_, index) => drawSuccession(pen, index)),
-      ...layout.lines.across.map(([earlier, later]) => group("vr-order-across", null, dashedArrow(pen, pointOf(pen, earlier)!, pointOf(pen, later)!, colors.order))),
+      ...layout.lines.across.map(([earlier, later]) => group("vr-order-across", null, dashedArrow(pen, pointOf(pen, earlier)!, pointOf(pen, later)!, colors.order, gapsAt(pen, [earlier, later])))),
       ...order.over,
       ...model.messages.map((_, index) => drawLabel(pen, index)),
       ...model.events.map((_, event) => drawEvent(pen, event, marks[event])),

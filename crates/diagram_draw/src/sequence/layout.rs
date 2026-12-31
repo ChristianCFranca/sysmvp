@@ -5,6 +5,9 @@
 
 use std::collections::BTreeSet;
 
+use super::loops::{
+    beside_loop, clear_loops, nest_loops, place_loop_labels, slant_loops, LOOP_GAP, LOOP_WIDTH,
+};
 use super::order::OrderLines;
 use super::{Diagram, Message};
 use crate::svg::{estimated_text_width, regular_text_width};
@@ -33,9 +36,6 @@ pub(super) const PHASE_ARROW_REACH: f64 = 5.0;
 const PHASE_ARROW: f64 = 12.0;
 /// How far the end of a message that takes time is drawn below its start.
 const TRANSIT: f64 = 46.0;
-pub(super) const LOOP_WIDTH: f64 = 30.0;
-/// From the line of a loop to its label, and from there to the line of a loop around it.
-const LOOP_GAP: f64 = 8.0;
 pub(super) const PHASE_TITLE: f64 = 22.0;
 /// The distance between a line of a two-line label and the next.
 pub(super) const LABEL_LINE: f64 = 13.0;
@@ -66,7 +66,7 @@ pub(super) enum LabelPlace {
 }
 
 impl LabelPlace {
-    fn is_above(self) -> bool {
+    pub(super) fn is_above(self) -> bool {
         matches!(self, Self::Middle | Self::AboveSource)
     }
 }
@@ -80,12 +80,16 @@ pub(super) struct Label {
     pub place: LabelPlace,
     /// How far it moves away from the line for the labels already there.
     pub lift: f64,
-    /// What the bypasses take of the line, from its source and from its target.
+    /// What the bypasses and the loops take of the line, from its source and from its target.
     pub room: [f64; 2],
+    /// Whether a loop leaves its first event aslant, and comes back so to its second.
+    pub slant: [bool; 2],
+    /// The height of the middle of the label of a loop.
+    pub middle: f64,
 }
 
 impl Label {
-    fn height(&self) -> f64 {
+    pub(super) fn height(&self) -> f64 {
         if self.two_lines {
             15.0 + LABEL_LINE
         } else {
@@ -189,34 +193,6 @@ fn event_name_width(diagram: &Diagram, event: usize) -> f64 {
     ) + 20.0
 }
 
-/// Two loops of one lifeline at the same heights: the longer one goes round the other and its
-/// label.
-fn nest_loops(diagram: &Diagram, shapes: &[Shape], row_of: &[Option<usize>], labels: &mut [Label]) {
-    let mut loops = diagram
-        .messages
-        .iter()
-        .zip(shapes)
-        .enumerate()
-        .filter(|(_, (_, shape))| **shape == Shape::Loop)
-        .filter_map(|(index, (message, _))| {
-            let [source, target] = message.ends;
-            let (from, to) = (row_of[source]?, row_of[target]?);
-            let lane = diagram.events[source].lifeline;
-            Some((index, lane, from.min(to), from.max(to)))
-        })
-        .collect::<Vec<_>>();
-    loops.sort_by_key(|(_, _, from, to)| to - from);
-    for (position, (index, lane, from, to)) in loops.iter().enumerate() {
-        for (inner, inner_lane, inner_from, inner_to) in &loops[..position] {
-            if inner_lane == lane && inner_to > from && to > inner_from {
-                let inner = &labels[*inner];
-                let around = inner.room[0] + LOOP_GAP + inner.width + LOOP_GAP;
-                labels[*index].room[0] = labels[*index].room[0].max(around);
-            }
-        }
-    }
-}
-
 fn bend(diagram: &Diagram, names: &[EventName], lines: &OrderLines, contradiction: usize) -> f64 {
     let contradiction = &diagram.contradictions[contradiction];
     let name_of = |event: usize| names.iter().find(|name| name.event == event);
@@ -302,7 +278,9 @@ pub(super) fn layout(diagram: &Diagram) -> Layout {
             ]
         };
     }
+    slant_loops(diagram, &shapes, &lines, &mut labels);
     nest_loops(diagram, &shapes, &row_of, &mut labels);
+    clear_loops(diagram, &shapes, &row_of, &mut labels);
     let (heads, head_height) = heads(diagram);
 
     let margin = MARGIN
@@ -320,7 +298,13 @@ pub(super) fn layout(diagram: &Diagram) -> Layout {
     // The names of the ports hang under the heads.
     let has_ports = heads.iter().any(|head| !head.ports.is_empty());
     let top = head_height + if has_ports { 20.0 } else { 10.0 };
-    let (rows, bars, bottom) = rows(diagram, top, &shapes, &lines, &labels, &names, &row_of);
+    let beside = |message: usize, row: usize| {
+        beside_loop(diagram, &shapes, &row_of, &lanes, &labels, message, row)
+    };
+    let (rows, bars, bottom) = rows(
+        diagram, top, &shapes, &lines, &labels, &names, &row_of, &beside,
+    );
+    place_loop_labels(diagram, &shapes, &row_of, &lanes, &rows, &mut labels);
     Layout {
         lanes,
         rows,
@@ -418,6 +402,8 @@ fn labels(diagram: &Diagram, shapes: &[Shape], row_of: &[Option<usize>]) -> Vec<
                 place,
                 lift: 0.0,
                 room: [0.0; 2],
+                slant: [false; 2],
+                middle: 0.0,
             }
         })
         .collect()
@@ -475,7 +461,13 @@ fn event_names(
                 })
             };
             let goes_left = taken.contains(&1.0) || (crowded(true) && !crowded(false));
-            let side = if goes_left && !taken.contains(&-1.0) {
+            // A loop that starts here goes down on the right.
+            let starts_loop = diagram
+                .messages
+                .iter()
+                .zip(shapes)
+                .any(|(message, shape)| *shape == Shape::Loop && message.ends[0] == event);
+            let side = if starts_loop || (goes_left && !taken.contains(&-1.0)) {
                 -1.0
             } else {
                 1.0
@@ -773,7 +765,9 @@ pub(super) fn label_span(
     }
 }
 
-/// The height of each row, the phases around them, and where the last one ends.
+/// The height of each row, the phases around them, and where the last one ends. `beside` tells what
+/// stands beside the label of a loop at a row.
+#[allow(clippy::too_many_arguments)]
 fn rows(
     diagram: &Diagram,
     top: f64,
@@ -782,6 +776,7 @@ fn rows(
     labels: &[Label],
     names: &[EventName],
     row_of: &[Option<usize>],
+    beside: &dyn Fn(usize, usize) -> (f64, f64),
 ) -> (Vec<f64>, Vec<Bar>, f64) {
     let lane_of = |event: usize| diagram.events[event].lifeline;
     let mut rows: Vec<f64> = Vec::with_capacity(diagram.rows.len());
@@ -834,7 +829,9 @@ fn rows(
         let mut above: f64 = 13.0;
         let mut below: f64 = 9.0;
         let mut least = f64::NEG_INFINITY;
-        for ((message, shape), label) in diagram.messages.iter().zip(shapes).zip(labels) {
+        for (at, ((message, shape), label)) in
+            diagram.messages.iter().zip(shapes).zip(labels).enumerate()
+        {
             let [source, target] = message.ends;
             let starts = row_of[source] == Some(index);
             let ends = row_of[target] == Some(index);
@@ -853,9 +850,15 @@ fn rows(
             if *shape != Shape::Level && (starts || ends) {
                 below = below.max(11.0);
             }
-            if let Some(start) = row_of[source].and_then(|row| rows.get(row)) {
+            let first = row_of[source].and_then(|row| Some((row, rows.get(row)?)));
+            if let Some((first, start)) = first {
                 if ends && *shape == Shape::Loop {
-                    least = least.max(start + (label.height() + 8.0).max(28.0));
+                    let taken = beside(at, first).1 + beside(at, index).0;
+                    least = least.max(if taken > 0.0 {
+                        start + taken + label.height()
+                    } else {
+                        start + (label.height() + 8.0).max(28.0)
+                    });
                 } else if ends && *shape == Shape::Slanted {
                     least = least.max(start + TRANSIT);
                 }

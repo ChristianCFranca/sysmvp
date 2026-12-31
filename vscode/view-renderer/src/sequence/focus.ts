@@ -156,6 +156,19 @@ export function unorderedWithMessage(model: SequenceModel, message: number): { e
 
 const isFree = (order: EventOrder, one: number, other: number) => one !== other && !order.precedes(one, other) && !order.precedes(other, one);
 
+/** Where every other event stands against this message: before it is sent, after it is received, or
+ * free against one of the two. One that is always between the two is in none. */
+export function orderAroundMessage(model: SequenceModel, message: number): { before: number[]; after: number[]; free: number[] } {
+  const order = orderOf(model);
+  const { ends } = model.messages[message];
+  const others = model.rows.flatMap(({ events }) => events).filter((other) => !ends.includes(other));
+  return {
+    before: others.filter((other) => order.precedes(other, ends[0])),
+    after: others.filter((other) => order.precedes(ends[1], other)),
+    free: unorderedWithMessage(model, message).events.filter((other) => !ends.includes(other)),
+  };
+}
+
 /** Where every other event stands against this one. */
 export function orderAround(model: SequenceModel, event: number): { before: number[]; after: number[]; free: number[] } {
   const order = orderOf(model);

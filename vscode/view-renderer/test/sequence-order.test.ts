@@ -2,8 +2,8 @@
 // back from the drawing alone, as a person with a pen would: from a dot, down the solid lines and
 // along the arrows. The model is asked only afterwards.
 import { describe, expect, it } from "vitest";
-import { buildSequence, DEFAULT_SEQUENCE_OPTIONS, drawSequence, focusSequence, orderAround, orderOf, type SequenceModel, type SequenceOptions, TOKENS, type ViewInput } from "../src/index.ts";
-import { layoutSequence } from "../src/sequence/layout.ts";
+import { buildSequence, DEFAULT_SEQUENCE_OPTIONS, drawSequence, focusSequence, orderAround, orderAroundMessage, orderOf, type SequenceModel, type SequenceOptions, TOKENS, type ViewInput } from "../src/index.ts";
+import { labelSpan, layoutSequence } from "../src/sequence/layout.ts";
 import { rightAfter } from "../src/sequence/order.ts";
 import { fixture, measurer } from "./support.ts";
 
@@ -320,6 +320,107 @@ function nested(seed: number): SequenceModel {
   return { ...base, events, messages, successions: [], phases: [], contradictions: [], rows: events.map((_, index) => ({ events: [index], phase: null })) };
 }
 
+/** Messages that share their events: each row takes up events of the rows over it. */
+function shared(seed: number): SequenceModel {
+  const roll = dice(seed);
+  const base = tangled(seed);
+  const lanes = 2 + roll(2);
+  const model: SequenceModel = {
+    ...base,
+    lifelines: Array.from({ length: lanes }, (_, index) => ({ ...tangled(1).lifelines[0], node: index, key: `l${index}`, name: `lane${index}` })),
+    events: [], messages: [], successions: [], rows: [], phases: [], contradictions: [],
+  };
+  const last: (number | undefined)[] = Array.from({ length: lanes });
+  const event = (lifeline: number, row: number) => {
+    const index = model.events.length;
+    model.events.push({ ...tangled(1).events[0], node: 200 + index, key: `e${index}`, name: `event${index}`, lifeline, follows: [] });
+    model.rows[row] = { events: [...(model.rows[row]?.events ?? []), index], phase: null };
+    return (last[lifeline] = index);
+  };
+  const message = (source: number, target: number) => {
+    const index = model.messages.length;
+    model.messages.push({ node: 300 + index, key: `m${index}`, name: `message${"x".repeat(roll(30))}`, item: roll(3) === 0 ? "Item" : "", ends: [source, target] });
+  };
+  for (let row = 0; row < 4 + roll(5); row += 1) {
+    const before = [...last];
+    // Mostly from the event right before, and now and then from one further up, past others.
+    const loops = before.flatMap((nearest, lane) => {
+      if (nearest === undefined || roll(2) === 0) return [];
+      const all = model.events.flatMap((event, index) => (event.lifeline === lane ? [index] : []));
+      return [[roll(3) === 0 ? all[roll(all.length)] : nearest, event(lane, row)] as const];
+    });
+    const lane = roll(lanes - 1);
+    const here = [lane, lane + 1].map((lane) => loops.find(([, later]) => model.events[later].lifeline === lane)?.[1] ?? event(lane, row));
+    message(...((roll(2) === 0 ? here : here.reverse()) as [number, number]));
+    for (const ends of loops) message(...ends);
+  }
+  for (const { ends: [source, target] } of model.messages) model.events[target].follows = [...model.events[target].follows, source];
+  return model;
+}
+
+/** No message lies on another: neither along its line nor on its head, but two loops from one event
+ * or to one. Returns how many loops meet another message at an event. */
+function expectClearMessages(model: SequenceModel): number {
+  const { svg } = draw(model);
+  const { dots } = readOrder(svg);
+  const near = (one: Point, other: Point) => Math.hypot(one.x - other.x, one.y - other.y);
+  const arrows = groups(svg, "vr-message").filter((group) => !group.includes("vr-message-label")).map((group) => {
+    const [points] = trace(group.match(/ d="([^"]+)"/)![1]);
+    const [x, y] = numbers(group.match(/translate\(([^)]+)\)/)![1]);
+    const angle = (Number(group.match(/rotate\(([^)]+)\)/)![1]) * Math.PI) / 180;
+    const { length, width } = TOKENS.sequence.arrow;
+    const line = points.slice(1).flatMap((to, index) => {
+      const from = points[index];
+      const steps = Math.max(1, Math.round(near(from, to)));
+      return Array.from({ length: steps }, (_, step) => ({ x: from.x + ((to.x - from.x) * step) / steps, y: from.y + ((to.y - from.y) * step) / steps }));
+    });
+    // The two back corners of the head, and the sides from them to the tip.
+    const head = [-1, 1].flatMap((side) => Array.from({ length: length }, (_, step) => {
+      const [back, across] = [-step - 1, (side * (step + 1) * width) / 2 / length];
+      return { x: x + back * Math.cos(angle) - across * Math.sin(angle), y: y + back * Math.sin(angle) + across * Math.cos(angle) };
+    }));
+    return { line, head, start: points[0], tip: { x, y }, isLoop: points.length > 2 };
+  });
+  let meets = 0;
+  arrows.forEach((one, index) => {
+    if (!one.isLoop) return;
+    const dotOf = (point: Point) => [...dots.values()].find((dot) => near(dot, point) < 8)!;
+    arrows.forEach((other, at) => {
+      if (at === index) return;
+      const [starts, ends] = [dotOf(one.start) === dotOf(other.start), dotOf(one.tip) === dotOf(other.tip)];
+      if (other.isLoop && (starts || ends)) return;
+      if (starts || ends || dotOf(one.start) === dotOf(other.tip) || dotOf(one.tip) === dotOf(other.start)) meets += 1;
+      const along = one.line.filter((point) => other.line.some((place) => near(point, place) < 2)).length;
+      if (along > 8) throw new Error(`message ${index} lies on message ${at} for ${along} px`);
+      for (const [{ head }, { line }] of [[one, other], [other, one]]) {
+        if (head.some((point) => line.some((place) => near(point, place) < 1.2))) throw new Error(`a head of message ${index} or ${at} is on the line of the other`);
+      }
+    });
+  });
+  // The labels stand clear of the vertical lines of the loops.
+  const { lanes, rows, rowOf, labels, shapes } = layoutSequence(model, measurer, TOKENS, DEFAULT_SEQUENCE_OPTIONS, true);
+  model.messages.forEach(({ ends: [source, target] }, index) => {
+    if (shapes[index] !== "loop") return;
+    const x = lanes[model.events[source].lifeline] + labels[index].room[0] + TOKENS.sequence.loopW;
+    const place = labelSpan(model, lanes, TOKENS, model.messages[index], labels[index]);
+    const cut = arrows.findIndex(({ line }) => line.some((point) => point.x > place.left && point.x < place.right && Math.abs(point.y - labels[index].middle) < 4));
+    if (cut >= 0) throw new Error(`message ${cut} cuts the label of ${index}, beside its loop`);
+    model.messages.forEach((message, other) => {
+      const label = labels[other];
+      if (shapes[other] === "loop" || label.lines.length === 0) return;
+      const { left, right } = labelSpan(model, lanes, TOKENS, message, label);
+      const line = rows[rowOf[message.ends[label.place === "below-target" ? 1 : 0]]!];
+      const isAbove = label.place === "middle" || label.place === "above-source";
+      const middle = line + (isAbove ? -1 : 1) * (label.lift + 10);
+      if (x > left && x < right && middle > rows[rowOf[source]!] && middle < rows[rowOf[target]!]) throw new Error(`message ${index} cuts the label of ${other}`);
+      // Its own label, against the lines and the labels of the others.
+      const own = labelSpan(model, lanes, TOKENS, model.messages[index], labels[index]);
+      if (own.left < right && left < own.right && Math.abs(labels[index].middle - middle) < 10) throw new Error(`the labels of ${index} and ${other} cover each other`);
+    });
+  });
+  return meets;
+}
+
 describe("The order that a Sequence View says", () => {
   it.each(FIXTURES)("is that of the model: %s", (name) => {
     const model = buildSequence(fixture(`sequence/${name}`));
@@ -360,6 +461,20 @@ describe("The order that a Sequence View says", () => {
     let together = 0;
     for (let seed = 1; seed <= 400; seed += 1) together += expectClearLoops(nested(seed), {});
     expect(together).toBeGreaterThan(200);
+  });
+
+  it("keeps a message to oneself off the others at its events", () => {
+    let meets = 0;
+    for (let seed = 1; seed <= 150; seed += 1) {
+      const model = shared(seed);
+      try {
+        compare(model);
+        meets += expectClearMessages(model);
+      } catch (error) {
+        throw new Error(`model ${seed}: ${error instanceof Error ? error.message : error}`);
+      }
+    }
+    expect(meets).toBeGreaterThan(200);
   });
 
   it("names what a contradiction goes through, also when none of it is an event", () => {
@@ -409,6 +524,45 @@ describe("The order that a Sequence View says", () => {
     }
   });
 
+  it("marks every event against a chosen message, with its line, a legend and all the names", () => {
+    for (const name of FIXTURES) {
+      const model = buildSequence(fixture(`sequence/${name}`));
+      const order = orderOf(model);
+      const drawn = model.rows.flatMap(({ events }) => events);
+      model.messages.forEach(({ key, name: label, ends: [source, target] }, index) => {
+        const { svg } = draw(model, { message: key });
+        const marked = (standing: string) => groups(svg, `vr-event vr-${standing}`).map((group) => group.match(/data-event="([^"]*)"/)![1]).sort();
+        const keys = (events: number[]) => events.map((event) => model.events[event].key).sort();
+        const others = drawn.filter((event) => event !== source && event !== target);
+        const isFree = (one: number, other: number) => !order.precedes(one, other) && !order.precedes(other, one);
+        expect(marked("chosen")).toEqual(keys([source, target]));
+        expect(marked("before")).toEqual(keys(others.filter((event) => order.precedes(event, source))));
+        expect(marked("after")).toEqual(keys(others.filter((event) => order.precedes(target, event))));
+        const { before, after, free } = orderAroundMessage(model, index);
+        expect(free).toEqual(model.events.flatMap((_, event) => (others.includes(event) && (isFree(event, source) || isFree(event, target)) ? [event] : [])));
+        expect(new Set([...before, ...after, ...free]).size, "no event has two marks").toBe(before.length + after.length + free.length);
+        expect(groups(svg, "vr-message vr-chosen")).toHaveLength(1);
+        for (const text of [label, "always before it", "always after it", "free: before or after it"]) expect(svg).toContain(text);
+      });
+    }
+  });
+
+  it("ends every line outside the ring of what is chosen", () => {
+    for (const name of FIXTURES) {
+      const model = buildSequence(fixture(`sequence/${name}`));
+      for (const view of [...model.events.map(({ key }) => ({ event: key })), ...model.messages.map(({ key }) => ({ message: key }))]) {
+        const { svg } = draw(model, view);
+        const rings = groups(svg, "vr-event vr-chosen").map((group) => numbers(group.match(/cx="[^"]+" cy="[^"]+"/)![0]));
+        const arrows = [...groups(svg, "vr-message"), ...groups(svg, "vr-succession"), ...groups(svg, "vr-order-across")].filter((group) => !group.includes("vr-message-label") && !group.includes("vr-contradicted"));
+        for (const group of arrows) {
+          const start = trace(group.match(/ d="([^"]+)"/)![1])[0][0];
+          const [x, y] = numbers(group.match(/translate\(([^)]+)\)/)![1]);
+          for (const [cx, cy] of rings) for (const end of [start, { x, y }]) expect(Math.hypot(end.x - cx, end.y - cy)).toBeGreaterThan(TOKENS.sequence.chosenRing + 0.7);
+        }
+      }
+    }
+  });
+
   it("marks the same around an event when a phase is closed", () => {
     const model = buildSequence(fixture("sequence/phases"));
     const closed = [model.phases[1].key];
@@ -440,6 +594,6 @@ describe("The order that a Sequence View says", () => {
 
   it("draws nothing about an event the view does not have", () => {
     const model = buildSequence(fixture("sequence/alarm-call"));
-    expect(draw(model, { event: "elsewhere" }).svg).toBe(draw(model).svg);
+    for (const view of [{ event: "elsewhere" }, { message: "elsewhere" }]) expect(draw(model, view).svg).toBe(draw(model).svg);
   });
 });

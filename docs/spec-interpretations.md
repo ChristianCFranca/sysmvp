@@ -433,11 +433,14 @@ what the model leaves without an order. Our choices:
   elements that are not defined in SysML" (Clause 2, p. 3). They add no meaning: each one shows
   an order that the successions and messages of the model already set. Where a solid line stands, it
   covers the dashes of the lifeline, which stay everywhere else.
+- **A message from a part to itself** goes out to the right of its lifeline and comes back. Where
+  another message stands at the same event, this line leaves or arrives aslant: both are at one
+  event, and neither lies on the other.
 - **A message is level** when nothing else happens between its two ends. Messages that cross in
   transit are drawn slanted, since no level line can hold their order.
 - **A succession within one lifeline** has no line of its own: the solid line between its two events
   already shows it. One between two lifelines is a dashed line, as in the notation.
-- **A chosen event**: the panel can mark every event as always before the chosen one, always after it,
+- **A chosen event or message**: the panel can mark every event as always before it, always after it,
   or free, and an export keeps the marks. These too are outside the notation.
 - **Every event is a point**, as `sq-proxy` (p. 207) draws one, since the order is read from point
   to point. **Event names** appear where they tell something: at the ends of a slanted message, at
