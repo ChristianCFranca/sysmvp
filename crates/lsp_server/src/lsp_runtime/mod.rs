@@ -31,7 +31,8 @@ use crate::session::state::ServerState;
 use crate::session::{RuntimeConfig, WorkspaceHandle};
 use crate::views::dto;
 use ::views::model_tree_wire::{
-    ModelTreeParams, ModelTreeResult, ModelTreeRowsParams, ModelTreeRowsResult,
+    ModelTreeParams, ModelTreePathParams, ModelTreePathResult, ModelTreeResult,
+    ModelTreeRowsParams, ModelTreeRowsResult,
 };
 use ::views::trace_wire::{
     TraceFocusParams, TraceFocusResult, TraceLevelsParams, TraceLevelsResult,
@@ -1083,21 +1084,27 @@ impl Backend {
         for (root, handle) in self.projects.projects() {
             let state = handle.snapshot();
             require_current_analysis(&state)?;
-            let project = ::views::model_tree::model_tree(
-                state.session.current(),
-                root.into(),
-                params.everything,
-            );
+            let model = state.session.current();
             // A folder that only holds the folders of other projects has no model of its own.
-            if !project.rows.is_empty() {
-                projects.push(project);
+            if model.tree().has_sources() {
+                projects.push(::views::model_tree::model_tree(
+                    model,
+                    root.into(),
+                    params.everything,
+                ));
             }
         }
-        match self.projects.admission_errors().into_iter().next() {
-            Some((_, error)) if projects.is_empty() => {
-                Err(tower_lsp::jsonrpc::Error::invalid_params(error))
+        let problems: Vec<_> = self
+            .projects
+            .admission_errors()
+            .into_iter()
+            .map(|(_, error)| error)
+            .collect();
+        match problems.first() {
+            Some(error) if projects.is_empty() => {
+                Err(tower_lsp::jsonrpc::Error::invalid_params(error.clone()))
             }
-            _ => Ok(ModelTreeResult { projects }),
+            _ => Ok(ModelTreeResult { projects, problems }),
         }
     }
 
@@ -1120,6 +1127,38 @@ impl Backend {
             &params.below,
             params.everything,
         ))
+    }
+
+    async fn spec42_model_tree_path(
+        &self,
+        params: ModelTreePathParams,
+    ) -> Result<ModelTreePathResult> {
+        let uri = Url::parse(&params.model_uri).map_err(|error| {
+            tower_lsp::jsonrpc::Error::invalid_params(format!("invalid model URI: {error}"))
+        })?;
+        let uri = crate::common::util::normalize_file_uri(&uri);
+        // The project a file belongs to comes before those that read it as a library.
+        let mut library = None;
+        for (root, handle) in self.projects.projects() {
+            let state = handle.snapshot();
+            require_current_analysis(&state)?;
+            let is_preferred = params.project_uri.as_deref() == Some(root.as_str());
+            let model = state.session.current();
+            // The tree does not show the folder of other projects, which reads the libraries too.
+            if !model.tree().has_sources() {
+                continue;
+            }
+            let found =
+                ::views::model_tree::model_tree_path(model, root.into(), uri.as_str(), &params);
+            match found {
+                Some(path) if !path.is_library => {
+                    return Ok(ModelTreePathResult { path: Some(path) })
+                }
+                Some(path) if library.is_none() || is_preferred => library = Some(path),
+                _ => {}
+            }
+        }
+        Ok(ModelTreePathResult { path: library })
     }
 
     async fn spec42_layout(&self, params: LayoutParams) -> Result<LayoutResult> {
@@ -1324,6 +1363,10 @@ pub async fn run(config: Arc<Spec42Config>, server_name: &str) {
     .custom_method(
         ::views::model_tree::MODEL_TREE_ROWS_METHOD,
         Backend::spec42_model_tree_rows,
+    )
+    .custom_method(
+        ::views::model_tree::MODEL_TREE_PATH_METHOD,
+        Backend::spec42_model_tree_path,
     )
     .custom_method("spec42/modelEdit", Backend::spec42_model_edit)
     .custom_method(

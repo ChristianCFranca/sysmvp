@@ -17,11 +17,13 @@ pub struct ModelTreeParams {
     pub everything: bool,
 }
 
-/// `spec42/modelTree` result. A project without a model file is left out.
+/// `spec42/modelTree` result. A folder without a model file of its own is left out.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ModelTreeResult {
     pub projects: Vec<ModelTreeProject>,
+    /// Why each project that is missing beside these could not be read.
+    pub problems: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
@@ -61,6 +63,39 @@ pub enum ModelTreeNode {
 #[serde(rename_all = "camelCase")]
 pub struct ModelTreeRowsResult {
     pub model_digest: String,
+    pub rows: Vec<ModelTreeRow>,
+}
+
+/// `spec42/modelTreePath` parameters: where the tree lists what is at a cursor.
+#[derive(Debug, Clone, PartialEq, Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct ModelTreePathParams {
+    pub model_uri: String,
+    /// The project to prefer when `modelUri` is a library of several.
+    #[serde(default)]
+    #[ts(optional)]
+    pub project_uri: Option<String>,
+    /// Zero-based position in `modelUri`, in UTF-16 units.
+    pub line: u32,
+    pub character: u32,
+    pub everything: bool,
+}
+
+/// `spec42/modelTreePath` result.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct ModelTreePathResult {
+    /// `null` outside every declaration.
+    pub path: Option<ModelTreePath>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct ModelTreePath {
+    pub project_uri: String,
+    /// Whether the first row is below the libraries of the project.
+    pub is_library: bool,
+    /// The innermost element the tree lists and what owns it, the outermost first. Never empty.
     pub rows: Vec<ModelTreeRow>,
 }
 

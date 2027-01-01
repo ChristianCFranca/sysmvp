@@ -211,6 +211,108 @@ fn a_tree_lists_what_each_element_declares() {
     assert_eq!(added, SUPPORT.lines().collect::<Vec<_>>());
 }
 
+/// The labels of what the package `P` of `text` lists, and of two levels below each.
+fn labels_of(text: &str, everything: bool) -> Vec<String> {
+    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/spec42-lsp-tests/p.sysml";
+    session.did_open(uri, text, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    let project = tree(&mut session, everything)["projects"][0].clone();
+    let mut labels = Vec::new();
+    for row in members(&mut session, &project, &project["rows"][0], everything) {
+        let mark = |row: &Value| {
+            let mark = if row["isMessage"] == true {
+                "message "
+            } else {
+                ""
+            };
+            format!("{mark}{}", row["label"].as_str().unwrap())
+        };
+        labels.push(mark(&row));
+        for member in members(&mut session, &project, &row, everything) {
+            labels.push(format!("  {}", mark(&member)));
+            for part in members(&mut session, &project, &member, everything) {
+                labels.push(format!("    {}", mark(&part)));
+                assert_eq!(part["hasMembers"], false, "{part}");
+            }
+        }
+    }
+    labels
+}
+
+#[test]
+fn only_an_empty_subaction_of_a_state_is_hidden() {
+    let text = "package P {
+        action def Boil;
+        action make {
+            action : Boil;
+            action : Boil { doc /* heats */ }
+            action;
+        }
+        state plain { entry; do; exit; }
+        state typed { entry action : Boil; do action : Missing; exit action {} }
+        state moving {
+            state a;
+            state b;
+            transition first a accept s : Boil if true do action : Boil then b;
+            transition first a accept t when true then b;
+        }
+    }";
+    let shown = [
+        "Boil",
+        "make",
+        "  action : Boil",
+        "  action : Boil",
+        "  action",
+        "plain",
+        "typed",
+        "  entry action : Boil",
+        "  do action : Missing",
+        "  exit action",
+        "moving",
+        "  a",
+        "  b",
+        "  first a accept s : Boil if true do action : Boil then b",
+        "    s",
+        "  first a accept t when true then b",
+        "    t",
+    ];
+    assert_eq!(labels_of(text, false), shown);
+    let everything = labels_of(text, true);
+    let hidden: Vec<_> = everything
+        .iter()
+        .filter(|label| !shown.contains(&label.as_str()))
+        .collect();
+    assert_eq!(hidden, ["    heats", "  entry", "  do", "  exit"]);
+}
+
+#[test]
+fn a_message_is_a_flow_declared_with_its_keyword() {
+    let text = "package P {
+        part a;
+        part b;
+        metadata def 'message';
+        message from a to b;
+        #'message' message warn;
+        flow from a to b;
+        #'message' flow from a to b;
+        succession flow from a to b;
+        flow 'message' from a to b;
+    }";
+    assert_eq!(
+        labels_of(text, false)[3..],
+        [
+            "message a to b",
+            "message warn",
+            "a to b",
+            "a to b",
+            "a to b",
+            "message"
+        ]
+    );
+}
+
 #[test]
 fn a_tree_follows_the_model() {
     let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
@@ -239,6 +341,93 @@ fn a_tree_follows_the_model() {
     );
 }
 
+fn path(session: &mut TestSession, uri: &str, at: (u64, u64), everything: bool) -> Value {
+    let (line, character) = at;
+    result(session.request(
+        "spec42/modelTreePath",
+        json!({ "modelUri": uri, "line": line, "character": character, "everything": everything }),
+    ))["path"]
+        .clone()
+}
+
+/// The rows of a level and of every level below it, each after those it is below.
+fn paths(
+    session: &mut TestSession,
+    project: &Value,
+    above: &[Value],
+    level: &[Value],
+    everything: bool,
+) -> Vec<Vec<Value>> {
+    let mut all = Vec::new();
+    for row in level {
+        let path = [above, std::slice::from_ref(row)].concat();
+        let below = members(session, project, row, everything);
+        all.extend(paths(session, project, &path, &below, everything));
+        all.push(path);
+    }
+    all
+}
+
+#[test]
+fn the_place_a_row_opens_leads_back_to_it() {
+    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/spec42-lsp-tests/kettle.sysml";
+    session.did_open(uri, MODEL, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    for everything in [false, true] {
+        let project = tree(&mut session, everything)["projects"][0].clone();
+        let top = project["rows"].as_array().unwrap().clone();
+        let all = paths(&mut session, &project, &[], &top, everything);
+        assert!(all.len() > 30);
+        for expected in all {
+            let row = expected.last().unwrap();
+            let range = &row["source"]["range"];
+            // The cursor goes to the end of a name, and to the start of a declaration without one.
+            let end = if row["isNamed"] == true { 2 } else { 0 };
+            let at = (
+                range[end].as_u64().unwrap(),
+                range[end + 1].as_u64().unwrap(),
+            );
+            let found = path(&mut session, uri, at, everything);
+            assert_eq!(found["projectUri"], project["projectUri"]);
+            assert_eq!(found["isLibrary"], false);
+            assert_eq!(found["rows"], json!(expected), "{at:?}");
+        }
+    }
+
+    let mut labels = |place: &str, everything| {
+        let (line, text) = MODEL
+            .lines()
+            .enumerate()
+            .find(|(_, text)| text.contains(place))
+            .unwrap();
+        let at = (line as u64, text.find(place).unwrap() as u64);
+        let found = path(&mut session, uri, at, everything);
+        let rows = found["rows"].as_array().cloned().unwrap_or_default();
+        rows.iter()
+            .map(|row| row["label"].as_str().unwrap().to_owned())
+            .collect::<Vec<_>>()
+    };
+    // What the tree does not list leads to the nearest row above it.
+    assert_eq!(labels("Interfaces::*", false), ["Kettle"]);
+    assert_eq!(labels("Interfaces::*", true), ["Kettle", "Interfaces::*"]);
+    assert_eq!(labels("then idle;", false), ["Kettle", "Working"]);
+    assert_eq!(
+        labels("'base plate'.inlet.water", false),
+        ["Kettle", "kettle", "Water"]
+    );
+    let nowhere = path(
+        &mut session,
+        uri,
+        (MODEL.lines().count() as u64 + 3, 0),
+        true,
+    );
+    assert_eq!(nowhere, Value::Null);
+    let unknown = path(&mut session, "file:///c:/elsewhere.sysml", (0, 0), true);
+    assert_eq!(unknown, Value::Null);
+}
+
 #[test]
 fn each_project_has_its_own_tree_and_libraries() {
     let workspace = tempfile::tempdir().unwrap();
@@ -246,12 +435,14 @@ fn each_project_has_its_own_tree_and_libraries() {
     let library = tempfile::tempdir().unwrap();
     let scalars = "library package Scalars { attribute def Real; }";
     std::fs::write(library.path().join("Scalars.sysml"), scalars).unwrap();
+    let config = format!("library_paths = {}", json!([library.path()]));
+    std::fs::write(root.join("sysmvp.toml"), &config).unwrap();
     for (name, files) in [
         (
             "first",
             &[
                 ("a.sysml", "package Same { part def A; }"),
-                ("b.sysml", "package Same;"),
+                ("b.sysml", "private import Scalars::*; package Same;"),
             ][..],
         ),
         (
@@ -263,11 +454,7 @@ fn each_project_has_its_own_tree_and_libraries() {
         std::fs::create_dir(&project).unwrap();
         let manifest = json!({ "name": name, "version": "1.0.0", "usage": [] });
         std::fs::write(project.join(".project.json"), manifest.to_string()).unwrap();
-        std::fs::write(
-            project.join("sysmvp.toml"),
-            format!("library_paths = {}", json!([library.path()])),
-        )
-        .unwrap();
+        std::fs::write(project.join("sysmvp.toml"), &config).unwrap();
         for (file, text) in files {
             std::fs::write(project.join(file), text).unwrap();
         }
@@ -301,6 +488,69 @@ fn each_project_has_its_own_tree_and_libraries() {
     );
     let members = members(&mut session, second, &libraries[0], false);
     assert_eq!(members[0]["label"], "Real");
+
+    // Both projects read the library, and the client says which one it came from.
+    let uri = members[0]["source"]["uri"].as_str().unwrap();
+    for project in projects {
+        let params = json!({ "modelUri": uri, "projectUri": project["projectUri"], "line": 0,
+            "character": scalars.find("Real").unwrap(), "everything": false });
+        let found = result(session.request("spec42/modelTreePath", params))["path"].clone();
+        assert_eq!(found["projectUri"], project["projectUri"]);
+        assert_eq!(found["isLibrary"], true);
+        assert_eq!(found["rows"][1]["label"], "Real");
+    }
+    // Without one it is a project the tree shows, and not the folder of both.
+    session.did_open(uri, scalars, 1);
+    session.barrier();
+    let params = json!({ "modelUri": uri, "line": 0, "character": 0, "everything": false });
+    let found = result(session.request("spec42/modelTreePath", params))["path"].clone();
+    assert_eq!(found["projectUri"], projects[0]["projectUri"]);
+}
+
+#[test]
+fn a_project_is_listed_for_its_files_and_not_for_its_rows() {
+    let workspace = tempfile::tempdir().unwrap();
+    let root = workspace.path().canonicalize().unwrap();
+    for (name, config, text) in [
+        ("broken", "library_paths = 1", "package Lost;"),
+        ("imports", "", "private import Other::*;"),
+        ("named", "", "package Named;"),
+    ] {
+        let project = root.join(name);
+        std::fs::create_dir(&project).unwrap();
+        let manifest = json!({ "name": name, "version": "1.0.0", "usage": [] });
+        std::fs::write(project.join(".project.json"), manifest.to_string()).unwrap();
+        std::fs::write(project.join("sysmvp.toml"), config).unwrap();
+        std::fs::write(project.join("a.sysml"), text).unwrap();
+    }
+    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_with_root("model_tree", &url::Url::from_directory_path(&root).unwrap());
+    session.barrier();
+    for everything in [false, true] {
+        let answer = tree(&mut session, everything);
+        let projects = answer["projects"].as_array().unwrap();
+        let listed: Vec<_> = projects
+            .iter()
+            .map(|project| {
+                let uri = project["projectUri"].as_str().unwrap();
+                (
+                    uri.trim_end_matches('/').rsplit('/').next().unwrap(),
+                    project["rows"].as_array().unwrap().len(),
+                )
+            })
+            .collect();
+        assert_eq!(
+            listed,
+            [("imports", usize::from(everything)), ("named", 1)],
+            "{answer}"
+        );
+        let problems = answer["problems"].as_array().unwrap();
+        assert_eq!(problems.len(), 1, "{answer}");
+        assert!(
+            problems[0].as_str().unwrap().contains("broken"),
+            "{problems:?}"
+        );
+    }
 }
 
 #[test]

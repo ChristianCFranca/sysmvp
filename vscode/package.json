@@ -324,6 +324,24 @@
         "category": "SysMVP"
       },
       {
+        "command": "spec42.modelTree.follow",
+        "title": "Follow the Cursor",
+        "icon": {
+          "light": "./media/icons/follow-off-light.svg",
+          "dark": "./media/icons/follow-off-dark.svg"
+        },
+        "category": "SysMVP"
+      },
+      {
+        "command": "spec42.modelTree.stopFollowing",
+        "title": "Stop Following the Cursor",
+        "icon": {
+          "light": "./media/icons/follow-on-light.svg",
+          "dark": "./media/icons/follow-on-dark.svg"
+        },
+        "category": "SysMVP"
+      },
+      {
         "command": "spec42.help.openReference",
         "title": "Help: SysML v2 Quick Reference",
         "icon": "$(book)",
@@ -466,6 +484,16 @@
           "group": "navigation@2"
         },
         {
+          "command": "spec42.modelTree.follow",
+          "when": "view == spec42ModelTree && !spec42.modelTree.following",
+          "group": "navigation@3"
+        },
+        {
+          "command": "spec42.modelTree.stopFollowing",
+          "when": "view == spec42ModelTree && spec42.modelTree.following",
+          "group": "navigation@3"
+        },
+        {
           "command": "sysml.library.refresh",
           "when": "view == spec42Library",
           "group": "navigation"
@@ -499,6 +527,14 @@
         },
         {
           "command": "spec42.modelTree.showDeclarations",
+          "when": "false"
+        },
+        {
+          "command": "spec42.modelTree.follow",
+          "when": "false"
+        },
+        {
+          "command": "spec42.modelTree.stopFollowing",
           "when": "false"
         },
         {

@@ -94,9 +94,11 @@ export function labelOf({ shortName, label }: Pick<ModelTreeRow, "shortName" | "
 }
 
 /** The grey text beside a label. */
-export function descriptionOf({ detail, types, role }: Pick<ModelTreeRow, "detail" | "types" | "role">): string {
-  const typed = types.length ? `: ${types.join(", ")}` : undefined;
-  return [detail ?? typed, role && NAMED_ROLES.has(role) ? role : undefined].filter(Boolean).join("  ");
+export function descriptionOf({ label, detail, types, role }: Pick<ModelTreeRow, "label" | "detail" | "types" | "role">): string {
+  const typed = `: ${types.join(", ")}`;
+  // `action : Boil;` has no name, and its label says the type already.
+  const says = types.length > 0 && !label.endsWith(typed) ? typed : undefined;
+  return [detail ?? says, role && NAMED_ROLES.has(role) ? role : undefined].filter(Boolean).join("  ");
 }
 
 /** The metaclass in words: `part definition`, `satisfy requirement usage`. */
