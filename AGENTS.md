@@ -6,6 +6,71 @@ specific area, but must not weaken them.
 They are normative for new and modified code. Existing violations are debt, not precedent: do not
 copy or extend them, but do not broaden an unrelated change solely to remove them.
 
+## Two agents, one repository
+
+Claude and Google Antigravity work here in parallel, often through the same GitHub account, so the
+label and the branch comment are what tell their work apart. These rules bind both. Where `FORK.md`
+or `DEVELOPMENT.md` says otherwise about process, this file wins.
+
+Before starting any task:
+
+1. List the open Issues and the open pull requests of `ChristianCFranca/sysmvp`.
+2. Leave alone any Issue that carries the other agent's label. The labels are `agent:claude` and
+   `agent:antigravity`.
+3. Find the Issue for the task. If the request came without one, open it first, so the other agent
+   can see that the work has an owner.
+4. Put your label on the Issue and comment the name of your branch, before the first commit.
+5. Compare the files you expect to change with the files of every open pull request. On an overlap,
+   tell Christian, the maintainer, before you edit them. Check again before you open your own pull
+   request.
+
+While working and when finishing:
+
+- One branch and one pull request per task, from the current `main` and against `main`. Write
+  `Closes #N` in the pull request body. Commit directly to `main` only when Christian asks for it.
+- Never push to the other agent's branch, and never merge or close its pull request.
+- Merge only when every CI check on the latest commit is green. Never skip or weaken a test, or add
+  the `conformance-regression-accepted` label, to get there.
+- If you drop a task, remove your label and say so on the Issue.
+- Only Christian decides a release. Merging never implies one: do not push a `v*` tag, run
+  `release.yml` or `publish-extension.yml`, or bump the version until he asks. Before preparing a
+  release, list the open Issues and pull requests again and tell him about unfinished work.
+- This repository is public. Keep private models, conversations, personal data, credentials and
+  local paths out of commits, Issues, pull requests and fixtures.
+
+### The specification is the law
+
+- Before correcting what SysMVP accepts or rejects, or how it draws SysML notation, read the clause
+  in SysML 2.0 (or KerML 1.0) and confirm that it asks for the correction. If it does not, do not
+  make it. Cite the clause in the commit message or pull request.
+- The OMG pilot implementation is a second opinion, never the reference. Record a choice the text
+  leaves open in `docs/spec-interpretations.md`, whose Policy section separates error, warning and
+  silence. Record an OMG example that breaks the specification in `conformance/spec_rules.json`; it
+  never becomes an exception in the checker.
+- Every bug fix ships with at least one test that covers the possible forms of the bug, not only the
+  reported case. Look for sibling constructs with the same cause, and pair each invalid form with a
+  valid one. Name in the pull request any form you left out.
+
+### Build and test traps
+
+- Read `crates/sysml_query/AGENTS.md` and `vendor/sysml-v2-parser/AGENTS.md` before working in those
+  folders. Some agents load only the root file, and cut it at 24,000 bytes: keep this one shorter.
+- A fresh clone needs `git submodule update --init --recursive`, `scripts/fetch-stdlib-bundle.sh`,
+  `scripts/fetch-kpar-libraries-bundle.sh` and
+  `vendor/sysml-v2-parser/scripts/fetch-sysml-v2-release.sh`. Builds never download these.
+- Name packages together in one Cargo command (`cargo build -p A -p B`). Alternating single-package
+  commands changes the feature set and recompiles the resolver each time.
+- `cargo snapshot update` writes nothing if any fixture fails. Fix the failure, run it again, then
+  run `cargo snapshot check`. A new diagnostic in a generated section does not fail the check, so
+  review `git diff -- tests/snapshots` line by line.
+- Snapshots do not replace the Rust tests. After a semantic change, also run the tests of
+  `sysml_resolution` and `lsp_server`, and `cargo test -p server --test integration
+  stdlib_bundle_ratchet`, which catches false errors in the standard library.
+- Never resolve a conflict in `conformance/baseline/*.json`, a generated snapshot section or another
+  generated file by hand. Merge `main` into your branch and regenerate it.
+- The command users type is `sysmvp`, but the Cargo target, command ids and `SPEC42_*` variables
+  keep the old name. Read extension settings through `getSetting` in `vscode/src/settings.ts`.
+
 ## Work from authoritative context
 
 - Understand the relevant design, implementation, and tests before changing code. Executable
@@ -160,11 +225,10 @@ copy or extend them, but do not broaden an unrelated change solely to remove the
 - Run focused checks while iterating, then the broader checks appropriate to the affected area. Fix
   failures caused by the change; record unrelated failures and continue independent checks where
   practical.
-- Before opening or updating a pull request, run `scripts/minici.sh`, the repository's local
-  pre-push entry point for the platform-independent Rust-core CI checks. If its documented local
-  prerequisites are unavailable, report that explicitly and do not claim that all checks pass;
-  distinguish the script's coverage from the CI-only packaging and cross-platform jobs in
-  `.github/workflows/ci.yml`.
+- Before pushing, run `cargo fmt --all -- --check` and the suites of `scripts/minici.sh` that cover
+  the change (`lint`, `tests-workspace`, `tests-lsp`, `tests-server`, `snapshots`, `docs`). The full
+  run belongs to CI, which also has the packaging and cross-platform jobs. Say which checks you ran
+  and which you left to CI; do not claim that all checks pass before CI does.
 - Establish correctness and equivalence before optimizing. Measure representative workloads and
   preserve deterministic correctness under both cold and warm conditions.
 - Review architectural changes adversarially. Look for a second source of truth, downstream
@@ -188,6 +252,9 @@ copy or extend them, but do not broaden an unrelated change solely to remove the
 - Release preparation runs `scripts/changelog-draft.sh`, which lists the `Breaking:` and
   `Changelog:` trailers and the subjects of the remaining commits since the last `v*` tag, and
   edits the result into the `## [x.y.z]` section the release workflow publishes.
+  GitHub's squash merge can move a `Co-authored-by:` line into a paragraph of its own, which hides
+  the trailers above it from the script: also search the commit messages for `^Changelog:` and
+  `^Breaking:`.
 - Move reusable lessons into this file as enduring repository policy, or into the authoritative
   design document when they are lasting properties of the system. Do not preserve them in a
   completed investigation or progress tracker.
