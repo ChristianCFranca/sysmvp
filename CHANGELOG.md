@@ -9,6 +9,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.2] - 2027-01-01
+
+Names that do not exist no longer pass without a word, and an Action Flow View draws use cases. A model
+that had no error before can get new errors and warnings.
+
+### New errors and warnings
+
+- The body of an `include` is checked like any other. `actor :>> x` or a value with a name that does not
+  exist is an error; it was accepted without a word. The value of an `actor` is checked too, in every use
+  case and requirement.
+- A name that does not exist is an error in the value of any usage (`action a : A = missing;`,
+  `port p : P = missing;`), in the value of the item of a flow
+  (`flow of y : Item = missing from a to b`), and in the body of a `stakeholder`, `return`, `succession`,
+  `first ... then`, `transition` and `verify`.
+- New warnings for an `include` with an actor and no `subject`, and for one whose use case has a subject
+  of an incompatible type.
+- New warnings for `:>> x` when the type or the included use case has no `x` and the name is found in an
+  element around it, and for a value that is the feature itself, such as `actor :>> driver = driver;`.
+
+### Valid models that were refused
+
+- A value is accepted on `state`, `use case`, `analysis`, `verification`, `case`, `constraint`,
+  `concern`, `viewpoint` and `stakeholder`, and on `include`, `exhibit`, `assert constraint`,
+  `render rendering` and `accept y : Item = x`. It was a syntax error.
+- `assign` and `terminate` accept a body, and a `stakeholder` accepts everything that another usage does.
+- The body of `satisfy r by x { ... }`, `verify r { ... }` and `entry a { ... }` can use the features of
+  `r` and `a`.
+- `F::result` and `f.result.x` find a `return` written without a name (`calc def F { return : Item; }`).
+  Views, tables and the outline show its name.
+- `f.y.k` finds the item of `flow f of y : Item`, and `t.y.k` the item of `action t accept y : Item`.
+- A constraint or calculation given as the value of another one (`constraint x : Limit = other;`) is no
+  longer reported as a value of the wrong type.
+- A package named like a library package (`Actions`, `Cases`, `Calculations`, `Occurrences`, `ISQ`...) no
+  longer causes false errors, such as `start` and `done` that do not resolve, in the rest of the project.
+
+### Views
+
+- An Action Flow View of a use case, an analysis, a verification, a case or a calculation draws its steps
+  and the arrows between them, and `then include` and `then use case` keep their order.
+- A General View shows the type of the item of an `accept`.
+
 ## [0.15.1] - 2027-01-01
 
 The editor colours the short name the same way on every element.
