@@ -1289,12 +1289,11 @@ impl SemanticModelBuilder {
     }
 
     /// Lowers a `decide`/`merge`/`fork`/`join` node's optional braced body (BNF
-    /// `FirstMergeBody::Brace`): each retained member is an ordinary `ActionDefBodyElement`, so
-    /// the common nested shapes actually authored -- `in`/`out` parameter declarations (a fork's
-    /// output flows, e.g. `fork F { in a; out b1; out b2; }`), nested action usages, and further
-    /// `then <target>;` continuations -- recurse through the same lowering functions an ordinary
-    /// action def/usage body uses. Anything else falls through to the existing
-    /// unsupported-member diagnostic, unchanged in kind from prior behavior.
+    /// `FirstMergeBody::Brace`). All parsed `ActionDefBodyElement` members are lowered through
+    /// `lower_action_def_body_element` (matching `lower_action_def_body`) so
+    /// `check/owners.rs` enforces SysML 7.17.3 (`control_node_body_not_annotation`) uniformly
+    /// across all non-annotating body members instead of falling back to an unsupported-member
+    /// warning.
     pub(crate) fn lower_first_merge_body(
         &mut self,
         document: DocumentIdx,
@@ -1314,62 +1313,23 @@ impl SemanticModelBuilder {
                     self.push_unsupported(document, family, element.span);
                 }
                 FirstMergeBodyElement::Member(member) => match &member.value {
-                    ActionDefBodyElement::ActionUsage(action_usage) => {
-                        self.lower_action_usage(document, Some(owner), action_usage)?;
+                    ActionDefBodyElement::MetadataKeywordUsage(keyword)
+                        if keyword.value.body.is_none() =>
+                    {
+                        self.buffer_prefix_metadata_keyword(Some(owner), family, keyword);
                     }
-                    ActionDefBodyElement::InOutDecl(param) => {
-                        self.lower_parameter_declaration(document, Some(owner), family, param)?;
+                    _ => {
+                        self.lower_prefixable_member(
+                            document,
+                            Some(owner),
+                            element.span,
+                            |this| this.lower_action_def_body_element(document, owner, member),
+                        )?;
                     }
-                    ActionDefBodyElement::ThenAction(then_action) => {
-                        self.lower_then_action(document, owner, family, then_action)?;
-                    }
-                    ActionDefBodyElement::Annotating(member) => {
-                        self.lower_annotating_member(document, Some(owner), family, member)?;
-                    }
-                    ActionDefBodyElement::MergeStmt(node) => self.lower_first_merge_stmt(
-                        document,
-                        owner,
-                        family,
-                        DeclarationKind::Merge,
-                        node.span,
-                        &node.value.declaration,
-                        &node.value.prefix,
-                        &node.value.body,
-                    )?,
-                    ActionDefBodyElement::DecisionStmt(node) => self.lower_first_merge_stmt(
-                        document,
-                        owner,
-                        family,
-                        DeclarationKind::Decide,
-                        node.span,
-                        &node.value.declaration,
-                        &node.value.prefix,
-                        &node.value.body,
-                    )?,
-                    ActionDefBodyElement::JoinStmt(node) => self.lower_first_merge_stmt(
-                        document,
-                        owner,
-                        family,
-                        DeclarationKind::Join,
-                        node.span,
-                        &node.value.declaration,
-                        &node.value.prefix,
-                        &node.value.body,
-                    )?,
-                    ActionDefBodyElement::ForkStmt(node) => self.lower_first_merge_stmt(
-                        document,
-                        owner,
-                        family,
-                        DeclarationKind::Fork,
-                        node.span,
-                        &node.value.declaration,
-                        &node.value.prefix,
-                        &node.value.body,
-                    )?,
-                    _ => self.push_unsupported(document, family, element.span),
                 },
             }
         }
+        self.flush_pending_prefix_metadata(document);
         Ok(())
     }
 

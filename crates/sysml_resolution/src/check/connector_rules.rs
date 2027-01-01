@@ -62,6 +62,9 @@ impl<D> SemanticModel<D> {
                 DeclarationKind::Satisfy => {
                     self.collect_package_satisfy_without_subject(id, diagnostics)?;
                 }
+                DeclarationKind::TerminateActionUsage => {
+                    self.collect_terminate_target_is_occurrence(id, diagnostics)?;
+                }
                 _ => {}
             }
             if element_kind(kind).conforms_to(ElementKind::ConnectionUsage) {
@@ -303,6 +306,43 @@ impl<D> SemanticModel<D> {
                     self.display_name(target),
                 ),
                 Some((target, crate::check::host::RELATED_TARGET)),
+            )?);
+        }
+        Ok(())
+    }
+
+    /// SysML 8.3.17.16 / 8.4.13.8 (`TerminateAction::terminatedOccurrence : Occurrence`):
+    /// a terminate target cannot be an attribute or typed solely by data types.
+    fn collect_terminate_target_is_occurrence(
+        &self,
+        terminate: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        for (reference_id, reference) in
+            self.authored_references(terminate, &[ReferenceKind::TerminateTarget])
+        {
+            let Some(target) = self.settled_target(reference_id) else {
+                continue;
+            };
+            let target_kind = self.metaclass(target)?;
+            if !target_kind.conforms_to(ElementKind::Feature) {
+                continue;
+            }
+            if !target_kind.conforms_to(ElementKind::AttributeUsage)
+                && self.type_family(target)? != Some(TypeFamily::DataTypes)
+            {
+                continue;
+            }
+            diagnostics.push(self.reference_message_diagnostic(
+                reference,
+                DiagnosticCode::TerminateTargetNotOccurrence,
+                DiagnosticSeverity::Error,
+                format!(
+                    "This terminate target is '{}', which is typed by data types; a terminate \
+                     action can only terminate an occurrence.",
+                    self.display_name(target),
+                ),
+                Some((target, RELATED_DATA_SIDE)),
             )?);
         }
         Ok(())

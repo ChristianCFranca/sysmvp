@@ -13,9 +13,10 @@
 //! multiplicity -- and an authored bound that is an expression rather than a literal -- leaves the
 //! multiplicity rules unanswered rather than answered from a guessed default.
 //!
-//! Only Successions the publication models count toward the incoming/outgoing totals. A bare
-//! `then <target>;` continuation names an implicit predecessor that is not yet a published fact
-//! (`DeclarationKind::ThenContinuation`), so it contributes no succession here.
+//! Both explicit `Succession` declarations (excluding standalone `first x;` source markers) and
+//! `then` shorthand successions (`ThenSource` / `ThenContinuation`) count toward the
+//! incoming/outgoing totals. Only explicit `Succession` declarations carry authored end
+//! multiplicities, so `then` shorthands participate in the single-succession count rules only.
 
 use crate::lower::facts::MultiplicityRecord;
 use crate::model::resolver::SemanticModel;

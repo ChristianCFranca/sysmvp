@@ -1189,6 +1189,25 @@ impl<D> SemanticModel<D> {
                 self.collect_collection_body(id, operator, diagnostics)?;
                 continue;
             }
+            if self.is_action_condition(id, declaration.kind, declaration.owner) {
+                if self.condition_is_non_boolean(id) {
+                    let mut diagnostic = self.declaration_diagnostic(
+                        id,
+                        DiagnosticCode::ActionConditionNonBoolean,
+                        DiagnosticSeverity::Error,
+                    )?;
+                    if let Some(row) = self.resolved_expressions.body(id) {
+                        if let Some(node) = row.root.and_then(|root| row.nodes.get(root as usize)) {
+                            if row.document == declaration.document && node.span.len > 0 {
+                                diagnostic.location.range =
+                                    document_range(&self.storage, row.document, &node.span)?;
+                            }
+                        }
+                    }
+                    diagnostics.push(diagnostic);
+                }
+                continue;
+            }
             if !states_a_constraint(declaration.kind) {
                 continue;
             }
@@ -1780,7 +1799,9 @@ impl<D> SemanticModel<D> {
             }
         }
         for (index, declaration) in self.storage.declarations.iter().enumerate() {
-            if declaration.kind != DeclarationKind::ParameterUsage {
+            if !crate::model::element_kind::element_kind(declaration.kind)
+                .conforms_to(crate::ElementKind::Feature)
+            {
                 continue;
             }
             let (Some(owner), Ok(id)) = (declaration.owner, DeclarationId::from_index(index))
@@ -2071,6 +2092,25 @@ impl<D> SemanticModel<D> {
             )?);
         }
         Ok(())
+    }
+
+    /// Whether `declaration` owns an `if`, `while`, or `until` condition expression that must
+    /// evaluate to a Boolean (SysML 7.17.11 / 7.17.12 / 8.4.13.9 / 8.4.13.10).
+    fn is_action_condition(
+        &self,
+        id: DeclarationId,
+        kind: DeclarationKind,
+        owner: Option<DeclarationId>,
+    ) -> bool {
+        if matches!(kind, DeclarationKind::If | DeclarationKind::While) {
+            return true;
+        }
+        self.storage
+            .declaration_facts(id)
+            .is_some_and(|facts| facts.action_input_parameter_position == Some(3))
+            && owner
+                .and_then(|owner| self.kind_of(owner))
+                .is_some_and(|kind| matches!(kind, DeclarationKind::While | DeclarationKind::Loop))
     }
 
     pub(crate) fn condition_is_non_boolean(&self, declaration: DeclarationId) -> bool {

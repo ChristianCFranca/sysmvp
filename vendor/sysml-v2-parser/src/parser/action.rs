@@ -458,6 +458,7 @@ fn in_out_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InOutDecl>> {
     if starts_with_keyword(peek.fragment(), b"item")
         || starts_with_keyword(peek.fragment(), b"part")
         || starts_with_keyword(peek.fragment(), b"occurrence")
+        || starts_with_keyword(peek.fragment(), b"attribute")
         || starts_with_keyword(peek.fragment(), b"expr")
         || starts_with_keyword(peek.fragment(), b"bool")
         || starts_with_keyword(peek.fragment(), b"feature")
@@ -469,7 +470,6 @@ fn in_out_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InOutDecl>> {
             nom::error::ErrorKind::Tag,
         )));
     }
-    let (input, _) = nom::combinator::opt(preceded(tag(&b"attribute"[..]), ws1)).parse(input)?;
     // `in :>> name = expr;` / `out :>> name;` (validation `08` require bodies). Also covers the
     // multiplicity form (`in :>> payload [0..*];`) and the comma-separated multi-target form
     // (`in :>> MessageTransfer::payload, MessageAction::payload;`), both from Systems Library
@@ -3198,6 +3198,57 @@ mod in_out_decl_tests {
     #[test]
     fn in_out_decl_rejects_occurrence_keyword() {
         assert!(in_out_decl(input("in occurrence o[1];")).is_err());
+    }
+
+    /// `out attribute …` must be rejected here so part/port/constraint/action dispatch routes it
+    /// to `attribute_usage` with its direction intact.
+    #[test]
+    fn in_out_decl_rejects_attribute_keyword() {
+        assert!(in_out_decl(input("out attribute bad : Sensor;")).is_err());
+        let parsed = crate::parse_with_diagnostics(
+            "package P { part a { out attribute bad : Sensor; } port p { out attribute bad : Sensor; } }",
+        );
+        assert!(parsed.errors.is_empty(), "{:?}", parsed.errors);
+        let crate::ast::RootElement::Package(pkg) = &parsed.document.root.elements[0].value else {
+            panic!("expected Package");
+        };
+        let crate::ast::PackageBody::Brace { elements, .. } = &pkg.value.body else {
+            panic!("expected package brace body");
+        };
+        let crate::ast::PackageBodyElement::PartUsage(part) = &elements[0].value else {
+            panic!("expected PartUsage");
+        };
+        let crate::ast::PartUsageBody::Brace {
+            elements: part_elements,
+            ..
+        } = &part.value.body
+        else {
+            panic!("expected part body");
+        };
+        let crate::ast::PartUsageBodyElement::AttributeUsage(attr) = &part_elements[0].value else {
+            panic!(
+                "expected AttributeUsage in part body, got {:?}",
+                part_elements[0].value
+            );
+        };
+        assert_eq!(attr.value.direction, Some(InOut::Out));
+        let crate::ast::PackageBodyElement::PortUsage(port) = &elements[1].value else {
+            panic!("expected PortUsage");
+        };
+        let crate::ast::PortBody::Brace {
+            elements: port_elements,
+            ..
+        } = &port.value.body
+        else {
+            panic!("expected port body");
+        };
+        let crate::ast::PortBodyElement::AttributeUsage(attr) = &port_elements[0].value else {
+            panic!(
+                "expected AttributeUsage in port body, got {:?}",
+                port_elements[0].value
+            );
+        };
+        assert_eq!(attr.value.direction, Some(InOut::Out));
     }
 }
 

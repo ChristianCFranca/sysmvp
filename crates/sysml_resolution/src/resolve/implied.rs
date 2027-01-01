@@ -1292,6 +1292,32 @@ pub(crate) fn synthesize_implied_relationships(
 
 /// The succession a `then` member declares (SysML 7.17.4).
 ///
+/// Resolves the predecessor declaration recorded by a [`crate::lower::facts::ThenSource`].
+/// An initial-node marker (`first x;`) contributes a predecessor only when its reference settled.
+fn resolve_then_source(
+    storage: &SemanticModelStorage,
+    resolution: &ResolutionResults,
+    then_source: crate::lower::facts::ThenSource,
+) -> Result<Option<DeclarationId>, ResolutionError> {
+    use crate::lower::facts::ThenSource;
+    match then_source {
+        ThenSource::Declaration(predecessor) => Ok(Some(predecessor)),
+        ThenSource::InitialNode(marker) => {
+            for (reference_index, reference) in storage.references.iter().enumerate() {
+                if reference.source != marker || reference.kind != ReferenceKind::Succession {
+                    continue;
+                }
+                let reference_id = AuthoredReferenceId::from_index(reference_index)
+                    .map_err(|_| ResolutionError::Capacity)?;
+                if let Some(ResolutionStatus::Resolved(target)) = resolution.outcome(reference_id) {
+                    return Ok(Some(target));
+                }
+            }
+            Ok(None)
+        }
+    }
+}
+
 /// Lowering records the predecessor on the member as [`crate::lower::facts::ThenSource`]. This
 /// publishes that fact as an implied `succession` whose target is the predecessor: the member is
 /// the succession's target end, and the relationship target is its source end. An initial-node
@@ -1300,7 +1326,6 @@ fn synthesize_then_successions(
     storage: &SemanticModelStorage,
     resolution: &ResolutionResults,
 ) -> Result<Vec<ImpliedRelationship>, ResolutionError> {
-    use crate::lower::facts::ThenSource;
     let mut implied = Vec::new();
     for index in 0..storage.declarations.len() {
         let source = DeclarationId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
@@ -1310,28 +1335,8 @@ fn synthesize_then_successions(
         else {
             continue;
         };
-        let predecessor = match then_source {
-            ThenSource::Declaration(predecessor) => predecessor,
-            ThenSource::InitialNode(marker) => {
-                let mut resolved = None;
-                for (reference_index, reference) in storage.references.iter().enumerate() {
-                    if reference.source != marker || reference.kind != ReferenceKind::Succession {
-                        continue;
-                    }
-                    let reference_id = AuthoredReferenceId::from_index(reference_index)
-                        .map_err(|_| ResolutionError::Capacity)?;
-                    if let Some(ResolutionStatus::Resolved(target)) =
-                        resolution.outcome(reference_id)
-                    {
-                        resolved = Some(target);
-                        break;
-                    }
-                }
-                let Some(predecessor) = resolved else {
-                    continue;
-                };
-                predecessor
-            }
+        let Some(predecessor) = resolve_then_source(storage, resolution, then_source)? else {
+            continue;
         };
         implied.push(ImpliedRelationship {
             kind: ReferenceKind::Succession,
@@ -2243,6 +2248,16 @@ pub(crate) fn synthesize_succession_endpoint_subsettings(
         if declaration.kind != DeclarationKind::Succession {
             continue;
         }
+        // Standalone `first x;` markers record the source for subsequent `then` statements;
+        // they are not successions of their own.
+        if storage
+            .declaration_facts(
+                DeclarationId::from_index(index).map_err(|_| ResolutionError::Capacity)?,
+            )
+            .is_some_and(|facts| facts.is_initial_node_marker)
+        {
+            continue;
+        }
         let succession = DeclarationId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
         let [source, target] = endpoints[index];
         for (endpoint, end) in [
@@ -2314,11 +2329,63 @@ pub(crate) fn synthesize_succession_endpoint_subsettings(
             _ => {}
         }
     }
+    // Count `then` shorthand successions (`then <node>;` and `then action/fork/merge/decide/...`)
+    // against control nodes identically to explicit `first ... then ...;` successions.
+    let mut then_targets = vec![None; storage.declarations.len()];
+    for (index, reference) in storage.references.iter().enumerate() {
+        if reference.kind != ReferenceKind::ThenTarget {
+            continue;
+        }
+        let id = AuthoredReferenceId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
+        if let Some(ResolutionStatus::Resolved(target)) = resolution.outcome(id) {
+            then_targets[reference.source.index()] = Some(target);
+        }
+    }
+    for (index, declaration) in storage.declarations.iter().enumerate() {
+        let decl = DeclarationId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
+        let Some(then_source) = storage
+            .declaration_facts(decl)
+            .and_then(|facts| facts.then_source)
+        else {
+            continue;
+        };
+        let source = resolve_then_source(storage, resolution, then_source)?;
+        let target = if declaration.kind == DeclarationKind::ThenContinuation {
+            then_targets[index]
+        } else {
+            Some(decl)
+        };
+        if let Some(node) = target {
+            if storage
+                .declaration(node)
+                .is_some_and(|declaration| is_control_node_kind(declaration.kind))
+            {
+                control_node_successions.push(ControlNodeSuccession {
+                    node,
+                    end: ControlNodeSuccessionEnd::Incoming,
+                    succession: decl,
+                });
+            }
+        }
+        if let Some(node) = source {
+            if storage
+                .declaration(node)
+                .is_some_and(|declaration| is_control_node_kind(declaration.kind))
+            {
+                control_node_successions.push(ControlNodeSuccession {
+                    node,
+                    end: ControlNodeSuccessionEnd::Outgoing,
+                    succession: decl,
+                });
+            }
+        }
+    }
     implied.sort_by_key(|relationship| (relationship.source.0, relationship.target.0));
     implied.dedup();
     projections.sort_by_key(|projection| (projection.succession.0, projection.kind as u8));
     control_node_successions
         .sort_by_key(|incidence| (incidence.node.0, incidence.end, incidence.succession.0));
+    control_node_successions.dedup();
     Ok(SuccessionEndpointSubsettingSynthesis {
         implied_relationships: implied.into_boxed_slice(),
         projections: projections.into_boxed_slice(),
