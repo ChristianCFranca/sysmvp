@@ -862,6 +862,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
+        code: "action_condition_non_boolean",
+        severity: "error",
+        meaning: "An action condition (`if`, `while`, or `until`) must evaluate to a Boolean (SysML 7.17.11, 7.17.12, 8.4.13.9, 8.4.13.10).",
+        typical_fix: "Rewrite the condition to a Boolean expression (for example a comparison or logical operator).",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
         code: "view_filter_non_boolean",
         severity: "error",
         meaning: "A view body filter expression must evaluate to Boolean.",
@@ -1013,6 +1020,13 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
         severity: "error",
         meaning: "A flow end (the usage before the last dot, `a` in `a.x`) is typed only by data types, such as an attribute. SysML 7.16.1: the usages a flow connects must be occurrences.",
         typical_fix: "Make the end an item, part or port that owns the directed feature: `item src { out attribute x; }`.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "terminate_target_not_occurrence",
+        severity: "error",
+        meaning: "A terminate target is an attribute or typed only by data types. SysML 8.3.17.16 / 8.4.13.8: `TerminateAction::terminatedOccurrence` must be an occurrence.",
+        typical_fix: "Terminate an action, part, item, or other occurrence usage instead of an attribute or data value.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
