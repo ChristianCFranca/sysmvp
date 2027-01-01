@@ -536,7 +536,7 @@ package AHFNorwaySequences {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:679a2568bd8e6ff4f8ed1af9921894778a092df43713e551e23a8fea13494ac5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ab93a47f1ca6fc6759b00846f5d225dfc78e97465885798ce67d74d48163f8a7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/ahfsequences.md") (qualified-name "AHFNorwaySequences"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/ahfsequences.md") (path (named (kind package) (name "AHFNorwaySequences")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "AHFProfileLib") (import (shape namespace) (recursive false))))))

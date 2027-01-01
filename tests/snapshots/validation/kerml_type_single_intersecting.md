@@ -56,7 +56,7 @@ package Intersections {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6bf95cd45276e174162d45386015b27037d69c45505caa9ce845cb8b432b6a60"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b71f5f209081c3cb42b0f33c32901a44308ea9a8b58a3dd2eb98793a6374f5e6"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_single_intersecting.md") (qualified-name "Intersections"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_single_intersecting.md") (qualified-name "Intersections::A"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

@@ -81,7 +81,7 @@ package OwnFilter {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8a477cff2f492f0dd4fd89aba41b3a91b2aabe7e456c93bc555c4a2a84aefaea"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4b81385f7906223c17af365fa13fcc339cc45e7f494b6f764fbf5ad5bf21dbc6"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_filtered_import.md") (qualified-name "App"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_filtered_import.md") (path (named (kind package) (name "App")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (filterImport (reference "Lib") (import (shape filtered-namespace) (recursive false))) (filterMetadataTest (reference "Approved")))))

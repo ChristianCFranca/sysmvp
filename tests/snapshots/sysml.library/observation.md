@@ -359,7 +359,7 @@ standard library package Observation {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8cf32dfe6c3271e40ce6f59561a26d59ac4a71a5c81ba063330e11a7ae77f66d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8d507bb4d200b17e077b0c676016700583e6d6b45ab36e028dc3155b479afd77"))
   (declarations
     (declaration (id (node (document "memory://snapshot/observation.md") (qualified-name "Observation"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/observation.md") (path (named (kind library-package) (name "Observation")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package models a framework for monitoring Boolean conditions and notifying\nregistered observers when they change from false to true.\n"))))

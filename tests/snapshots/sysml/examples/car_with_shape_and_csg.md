@@ -496,7 +496,7 @@ package CarWithShapeAndCSG {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0fe7e0e36554d40889a2d13436055096605af5212cee5867be95c6eebaf761be"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:43a133f980ea503ed8ecc19f4156f5a36ebfce8fedaa0fc2d0d1b0918912ea0e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/car_with_shape_and_csg.md") (qualified-name "CarWithShapeAndCSG"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/car_with_shape_and_csg.md") (path (named (kind package) (name "CarWithShapeAndCSG")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "SpatialItems") (import (shape namespace) (recursive false))))))

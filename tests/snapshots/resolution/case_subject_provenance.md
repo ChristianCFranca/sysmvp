@@ -24,7 +24,7 @@ package M {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c640803ffe3405c64aef5ff27403278e568216d746d107bc54fc03260caaa724"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9d11d07540c4f62abb0f5ab6472911b88927180b3243157a2f99de8f01b401a7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/case_subject_provenance.md") (qualified-name "M"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/case_subject_provenance.md") (qualified-name "M::A"))) (kind analysis-def) (membership (kind owning) (visibility default)))

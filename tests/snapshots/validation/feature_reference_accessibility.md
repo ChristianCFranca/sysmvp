@@ -79,7 +79,7 @@ package Q {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8c2db38e7d575db13044570e5f97f43bd5a3c0c0710b3f5707fbec976817d09c") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3eb548dd09ff8263b9f8e69433e57281122d1152f8da17c00b5fa3ea0b217555") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/feature_reference_accessibility.md") (qualified-name "Q"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/feature_reference_accessibility.md") (qualified-name "Q::A"))) (kind part-def) (membership (kind owning) (visibility default)))

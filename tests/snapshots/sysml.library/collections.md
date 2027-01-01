@@ -249,7 +249,7 @@ standard library package Collections {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:10340ac7b8195a8d5b8424e1cc0c4160113458e04201afd97f7bf9942e9d41e5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fadc08082001360c4f87cf653e2a40b1a872c345d9ae98849bc388a59abf82bb"))
   (declarations
     (declaration (id (node (document "memory://snapshot/collections.md") (qualified-name "Collections"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/collections.md") (path (named (kind library-package) (name "Collections")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines a standard set of Collection data types. Unlike sequences of values \ndefined directly using multiplicity, these data types allow for the possibility of collections \nas elements of collections.\n"))))

@@ -39,7 +39,7 @@ package Kettle {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9a1c1a0a8ec8ca438d9148d5d0f7e1b5da75bedaf6a32f2637aca419d3e0ffe6") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3d6f28e8ab9f0790f5e879371f23099edfb8852251a6309caef8ac11cf67685b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_grid_same_expose_twice.md") (qualified-name "Kettle"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_grid_same_expose_twice.md") (path (named (kind package) (name "Kettle")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -279,7 +279,7 @@ package Kettle {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:cc87672f23bdb598e466c04746c2d6538b61bac2a10d612f5df7960171eaaf02",
+  "modelDigest": "blake3:87f59ee566b7b95fd68c51558b181d1c64bf63cd4c64418d0ac5f4a927db7e01",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_grid_same_expose_twice.md",
@@ -532,7 +532,7 @@ package Kettle {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:68c74b4695cfc1205710924eb4f0107f31af7003c10dddf5da0a96b177f7497a",
+        "presentationKey": "p:3b12fbe7fed0fc144ef0610a24cf168ef3432136fb0cc4843bfb8be7013e04aa",
         "reference": 7,
         "source": 5,
         "stateSubaction": null,
@@ -552,7 +552,7 @@ package Kettle {
         "notationRole": "annotation",
         "owner": 0,
         "prefixKeyword": "conflict",
-        "presentationKey": "p:79f80f78bad45832db63934c0aec92f8ef1c8557a6f26135e26b895358996867",
+        "presentationKey": "p:ad65ac49ce4bb2365b273435998ac1253c07fa9d5953cff62e51f7914398b79e",
         "reference": 8,
         "source": 3,
         "stateSubaction": null,
@@ -571,7 +571,7 @@ package Kettle {
         "name": "ChildSafety",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:dc6ecfa015513cdac4776354195e6aa6640c1bf856dd34b8497d7280a1e43cc3",
+        "presentationKey": "p:99d9faa5f23a589ebc81e3908efc81cd2910c9fdaf0a3c2f0d5216dc0065df52",
         "reference": 2,
         "source": 1,
         "stateSubaction": null,
@@ -590,7 +590,7 @@ package Kettle {
         "name": "FastBoiling",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:6114d5b73e3e94d7d6c569869093542d35f39c10e3473c0e3229c466ddbb2dc4",
+        "presentationKey": "p:833d2abcda08902da5fa372e4cc362c1019568a4ff886fb89cfcf2edbe4f103b",
         "reference": 3,
         "source": 0,
         "stateSubaction": null,
@@ -609,7 +609,7 @@ package Kettle {
         "name": "QuietMorning",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:5bd08547d5d86f238d4820e7f8a9906472769a4c85109855353694097b73e965",
+        "presentationKey": "p:b3f81b573fc6f5d36bd0b7b652f3cb5999d3fa5d41b25fe05bc4babd092f862f",
         "reference": 4,
         "source": 2,
         "stateSubaction": null,

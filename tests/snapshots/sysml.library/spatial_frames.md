@@ -611,7 +611,7 @@ standard library package SpatialFrames {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a1e6e8f10cb4e772371a1ecf4a80943ed9b90fc501bf9e3443d8486646dd39da"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:34c981e389c67415aeb5e697cc1e735a26910549d6afe39207a313e4afb112d8"))
   (declarations
     (declaration (id (node (document "memory://snapshot/spatial_frames.md") (qualified-name "SpatialFrames"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/spatial_frames.md") (path (named (kind library-package) (name "SpatialFrames")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package models spatial frames of reference for quantifying the position of points \nin a three-dimensional space. \n"))))

@@ -37,7 +37,7 @@ package IntersectCoverage {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:34947acc0b6d4b1373f87319b00cab93b7c91fa7e7aff8861d556e0edfa90804"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e23c78e543c864e7f8abce24b37ef0ac3d316189233391760480060a706b1c35"))
   (declarations
     (declaration (id (node (document "memory://snapshot/intersecting_relationship.md") (qualified-name "IntersectCoverage"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/intersecting_relationship.md") (qualified-name "IntersectCoverage::Base"))) (kind part-def) (membership (kind owning) (visibility default)))

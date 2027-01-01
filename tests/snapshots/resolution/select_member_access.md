@@ -48,7 +48,7 @@ package Selection {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2ee36a7865496c1cd8508211a4f14fd9663abbb9255c44c592d0a01b684ae804") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2dc5e6b8fdc92cf6accf4687c1cb0de0cb2f19b16e9d9d20ce66e9dcf9bc5f05") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/select_member_access.md") (qualified-name "Selection"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/select_member_access.md") (path (named (kind package) (name "Selection")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

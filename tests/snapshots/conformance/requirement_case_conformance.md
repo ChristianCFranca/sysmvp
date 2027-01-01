@@ -124,7 +124,7 @@ package RequirementsAndCases {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4fb492baf48f1a7cd1b077daaae2f8b3d6481b8467575eb1feb20f09f485e24c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b3ce0aa61d920c5b85688d135ec51ab122899417eed9fc74473b571cedc5a93b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/requirement_case_conformance.md") (qualified-name "RequirementsAndCases"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/requirement_case_conformance.md") (qualified-name "RequirementsAndCases::ConformingInclude"))) (kind use-case-def) (membership (kind owning) (visibility default)))

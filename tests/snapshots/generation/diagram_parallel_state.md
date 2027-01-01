@@ -38,7 +38,7 @@ package Washer {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1b9207bea8a03819d85b6cc8ba187f01ac09fefc381f1e36b8c7a637e9cb6955") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:36e62db5cb8973874085be091d4a944144fc360b2cb5e6818043a5ed95f9c32f") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Washer"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Washer")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -554,7 +554,7 @@ package Washer {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:a7e05ff7cdcbb708f75bb7ec640ed7d900fc2834a3fd2a6cb3b41e160cfaf530",
+  "modelDigest": "blake3:716a8e3ad45cbf24a6a9437df6671c15bbb07283f70b21b8a2c180995b1bb9cd",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -1116,7 +1116,7 @@ package Washer {
         "name": "Machine",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:ad6361085b2e5e26ea2c61b7c594c5eed08eb858f6db86444c323c05206c521f",
+        "presentationKey": "p:ba9331d032d2dcf44fe67d7276b5baa22a176b5d4bdd53fb2c69726ed9ffa56d",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -1152,7 +1152,7 @@ package Washer {
         "name": "begin",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:ca4137e8d0c2b5e78b1a5807726eefac8304cb0732088c064dcbc4e391db4753",
+        "presentationKey": "p:a4029d375037ea9a6460f82fd71baa50980b010c0064746144427a3fa791d2a1",
         "reference": 3,
         "source": 9,
         "stateSubaction": null,
@@ -1171,7 +1171,7 @@ package Washer {
         "name": null,
         "notationRole": "unsupported",
         "owner": 1,
-        "presentationKey": "p:f1741767c6a6c7fb03dfcba8916c42d404315a573d254d7429d554e87523e87e",
+        "presentationKey": "p:46d296e10e6a176939656b682fa2b6a9840da6df143509f24e98a0b5c2738ff5",
         "reference": 14,
         "source": 8,
         "stateSubaction": null,
@@ -1199,7 +1199,7 @@ package Washer {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 1,
-        "presentationKey": "p:230998269d098996eff753c3d7a44293bc27894c99f436fa1cf1cf7924b66f63",
+        "presentationKey": "p:5bb85ab0eb719eda3c498cd77477b3f2fd5df3ee588988f53ad1197e61dfba6b",
         "reference": 12,
         "source": 8,
         "stateSubaction": null,
@@ -1218,7 +1218,7 @@ package Washer {
         "name": null,
         "notationRole": "reference-usage",
         "owner": 3,
-        "presentationKey": "p:289bc7abb451db7a7f6c2c8455ff6194330cab2c7c27e7fee158cf6357ef4b71",
+        "presentationKey": "p:246ba4e8faa0f163638b07ca92430419244ece7c3890b05d20c627707bcbc5bd",
         "reference": 15,
         "source": 8,
         "stateSubaction": null,
@@ -1237,7 +1237,7 @@ package Washer {
         "name": null,
         "notationRole": "reference-usage",
         "owner": 1,
-        "presentationKey": "p:0fad8d195d23cdabf853330e1fab2cbcdb52ff608a4937873a919b96f0510262",
+        "presentationKey": "p:0b22b8a07287d4fe986131ba49aa1f28bff4cd342920808aee8704119d065767",
         "reference": 13,
         "source": 8,
         "stateSubaction": null,
@@ -1256,7 +1256,7 @@ package Washer {
         "name": null,
         "notationRole": "reference-usage",
         "owner": 1,
-        "presentationKey": "p:9b4971104454a3ccac53d4f6b89298fbfd4028e0144a39e8ccf95e807f988f75",
+        "presentationKey": "p:9bf147e04117f852a1bfa69d5f2091c7527e90ebc41473b34d1fd37ea6a09f39",
         "reference": 13,
         "source": 8,
         "stateSubaction": null,
@@ -1275,7 +1275,7 @@ package Washer {
         "name": null,
         "notationRole": "reference-usage",
         "owner": 1,
-        "presentationKey": "p:e509596d8de347d50aa00e01af5df65e9d4233e5977549599924f50657fb9f0d",
+        "presentationKey": "p:84f6539e3a4dc2198743cbb08bde7f7ff85fbca48e3e49168348516197d98043",
         "reference": 13,
         "source": 8,
         "stateSubaction": null,
@@ -1294,7 +1294,7 @@ package Washer {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:7b06be946daf34c455e934d1f72686383f55b1e6361b1e82ef0b307cd341453a",
+        "presentationKey": "p:482f5897d973495177cbdfdb6a4c175312203bfeffd04f69c27a5a52a0f0b945",
         "reference": 11,
         "source": 2,
         "stateSubaction": null,
@@ -1313,7 +1313,7 @@ package Washer {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:9df033e13a898ba3a9e49b83908a3540110f2d8f50c4d51644ca2d210a6828de",
+        "presentationKey": "p:4ed2da979f417c63a63bff1a3fb7c980522911da0fa6a90b6d65ff096636f36e",
         "reference": 10,
         "source": 1,
         "stateSubaction": "entry",
@@ -1342,7 +1342,7 @@ package Washer {
         "notationRole": "usage",
         "owner": 0,
         "parallel": true,
-        "presentationKey": "p:35847ee81875b8fb27ac9901fce6b49f3c14ab1b6d17c32ebf60d98ff7b87c86",
+        "presentationKey": "p:10f7beceb52f889082d662232179069192420b8357acbd9f602a23d8e08c272f",
         "reference": 6,
         "source": 5,
         "stateSubaction": null,
@@ -1361,7 +1361,7 @@ package Washer {
         "name": "doorWatch",
         "notationRole": "usage",
         "owner": 10,
-        "presentationKey": "p:97f6b714ca269bde9f184ef0eb4dbdc06f0a0152924a66760643c7daf2974e75",
+        "presentationKey": "p:b54d4e91abe9e39b6e1987ea93c70a7d8152769f168156e903b22f6635e82046",
         "reference": 7,
         "source": 6,
         "stateSubaction": null,
@@ -1380,7 +1380,7 @@ package Washer {
         "name": "leakWatch",
         "notationRole": "usage",
         "owner": 10,
-        "presentationKey": "p:e1cc97b1a6db305d5958887473fa6256638e9943d839371c6f22bdeaff38fa5e",
+        "presentationKey": "p:fe330f2f04fb0ac85b35a09d9a16c2b3060485de47aa2e0ec5b4a63dbc38a73e",
         "reference": 8,
         "source": 7,
         "stateSubaction": null,
@@ -1399,7 +1399,7 @@ package Washer {
         "name": "idle",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:6c2c1d363f8deb2cc8f4f302616cfb0e8b6de1f59d665f8c9757553f3921e655",
+        "presentationKey": "p:bae19fd3f8771662ba332e853a0071018a7e024cceab2650f6649834ac3e8200",
         "reference": 5,
         "source": 4,
         "stateSubaction": null,

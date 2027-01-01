@@ -41,7 +41,7 @@ package WarningView {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:24cb2420bae45173f76f7d6481a259a176eed2d69ceb3ee6a793f4e2c8ff8ccf") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f19473ed737922f60f9d40eb21fee7ef14de85ca48d1a558c5386324e40dead3") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "WarningView"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "WarningView")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -311,7 +311,7 @@ package WarningView {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:880fea6937da1203c584e7bbe7583b0c2fe332725ba804b3676a08bf0ebffb6e",
+  "modelDigest": "blake3:8be8ffa2a37879cac9703901c0efeebb628eedd01a2aafe1d60dbe77201151c6",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -663,7 +663,7 @@ package WarningView {
         "name": "Scenario",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:76ab92b24f117b9da65cfa6db2a599aebda7b671c717d0c92b54268eb7e1c30b",
+        "presentationKey": "p:f851f8c2a044791652fe4a7989033cb13e6e301587a74eedfbaeba62ea939e74",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -691,7 +691,7 @@ package WarningView {
         "name": "M",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:48dbdb941f007297c0da6b0abbfc8c3c62961debda44068d4d20709177162b05",
+        "presentationKey": "p:bb67397b2aa0bd9803a5b316aa8d3740d3d7b06d61e269553895b5f8c343a53e",
         "reference": 2,
         "source": 5,
         "stateSubaction": null,
@@ -718,7 +718,7 @@ package WarningView {
         "name": null,
         "notationRole": "unsupported",
         "owner": 1,
-        "presentationKey": "p:541bc067c8f1fd411f335e968cf2c79f2a9c19815865a46fcf9a812105b7ea94",
+        "presentationKey": "p:1ee09aa2797d7af43f080ac4c71fa7b5c8d1a391ac7208528c22c3047bd1ffd0",
         "reference": 7,
         "source": 6,
         "stateSubaction": null,
@@ -737,7 +737,7 @@ package WarningView {
         "name": null,
         "notationRole": "unsupported",
         "owner": 2,
-        "presentationKey": "p:0a4f9f305e73b24e4e91a9e1b70780e1e89661dfc9d32fba5634d249e092bbca",
+        "presentationKey": "p:0537d946a4e3865605f3f52f2ea68d15c770ba8ce975a849ba2babce46342159",
         "reference": 9,
         "source": 6,
         "stateSubaction": null,
@@ -764,7 +764,7 @@ package WarningView {
         "name": null,
         "notationRole": "unsupported",
         "owner": 1,
-        "presentationKey": "p:6c2fc77e1e55f95f1dc3e38fefa7e69cb2fb7dcaf1956c4c927493b2bc375c1a",
+        "presentationKey": "p:d2e649b1c56f96f343299b6729b7e8856eac456f2b14a1df68658e5277826f8f",
         "reference": 8,
         "source": 7,
         "stateSubaction": null,
@@ -783,7 +783,7 @@ package WarningView {
         "name": null,
         "notationRole": "unsupported",
         "owner": 4,
-        "presentationKey": "p:e84fc04b98bf87af8ddaf08c2c6596e3a9ac4a0f2bf20f347c6f2ea6895dccd3",
+        "presentationKey": "p:c513d4e7a81732d8e55aeb6f7c45be8753cdf383ed2d3a1437864e9c100737ac",
         "reference": 10,
         "source": 7,
         "stateSubaction": null,
@@ -802,7 +802,7 @@ package WarningView {
         "name": "a",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:87460a8ef8008e7253cb60646f8bb113e52a9e003ec917456e77eb4ea6770b0d",
+        "presentationKey": "p:457b68726839eb4a00271c29a2309d5c6fb685281a2926c4c2373cbabb33620c",
         "reference": 4,
         "source": 1,
         "stateSubaction": null,
@@ -827,7 +827,7 @@ package WarningView {
         "name": "b",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:6b65e8467d92050082a05eafeca834bf1a2a302671eb61435e7d86cee400cc9f",
+        "presentationKey": "p:65e30436e59d634b890dbeb57891cc323d56b964c68a5bceef4edafc3158ceac",
         "reference": 5,
         "source": 3,
         "stateSubaction": null,

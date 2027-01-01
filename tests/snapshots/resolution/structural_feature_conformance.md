@@ -230,7 +230,7 @@ package Structural {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:39195bcf6a83ea4e581850d6d02a72ae93d469e0a3ace3e4b5a8f7a4efa2c03a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7959f32a00dac7bbf862e5a429a0f61ddccfc4226155f7522774468d300004bd"))
   (declarations
     (declaration (id (node (document "memory://snapshot/structural_feature_conformance.md") (qualified-name "Structural"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/structural_feature_conformance.md") (qualified-name "Structural::AbstractIncomplete"))) (kind connection-def) (membership (kind owning) (visibility default)) (facts (modifiers abstract)))

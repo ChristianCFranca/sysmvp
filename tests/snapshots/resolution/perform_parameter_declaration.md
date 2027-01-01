@@ -58,7 +58,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c757a47ceee7b91efd9c285404d9dbd7f887ea0be23faa08c0982311c1358f1a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1a115731418ea7288b6f93d60c75bd95ed49c061ad81495dc809e6d65a3d1661") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/perform_parameter_declaration.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/perform_parameter_declaration.md") (qualified-name "P::Engine"))) (kind part-def) (membership (kind owning) (visibility default)))

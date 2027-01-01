@@ -60,7 +60,7 @@ package Bindings {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6f03c9ab6e868fd04b2d6b442560711503a6f5860f73d645ada6b0ce0f3a76ad"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:02f23c109ab61d9a1978cb12b1c81ca5abcbfd5985b353539e7fcd1e088a7c05"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_binding_connector_is_binary.md") (qualified-name "Bindings"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_binding_connector_is_binary.md") (qualified-name "Bindings::Holder"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

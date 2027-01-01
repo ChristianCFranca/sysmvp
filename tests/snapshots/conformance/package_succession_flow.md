@@ -70,7 +70,7 @@ package PackageSuccessionFlow {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:bc6e59d5bbfb7ff139044416695606a5b8854e22299e3bdb393a30697a7078b6") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:771ee6af6ed547892eb568f5d9b5ec75e7f791bb8565a7bc750d41903016d86b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/package_succession_flow.md") (qualified-name "PackageSuccessionFlow"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/package_succession_flow.md") (path (named (kind package) (name "PackageSuccessionFlow")) (anonymous (kind succession-flow) (ordinal 0))))) (kind succession-flow) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (flowSource (reference "focus::image")) (flowTarget (reference "shoot::image")))))

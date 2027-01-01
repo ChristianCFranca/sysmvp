@@ -309,7 +309,7 @@ standard library package ControlPerformances {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5019c444761e0ec9b929f69804bce45398ba4e47fa54062fa82574f77a10ecb2"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9fd2f6f41ff73d0a2bb71ca9c410a46c0e692209de5d5fa6d20aba2cdb8eb551"))
   (declarations
     (declaration (id (node (document "memory://snapshot/control_performances.md") (qualified-name "ControlPerformances"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/control_performances.md") (path (named (kind library-package) (name "ControlPerformances")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines Behaviors to be used to type Steps that control the sequencing of performance\nof other Steps. \n"))))

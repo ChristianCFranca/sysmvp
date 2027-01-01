@@ -198,7 +198,7 @@ package '11b-Safety and Security Feaure Views' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7f49fe5d938d01a44f3f8baff250ebe3986f5490268f4a82d384625d64655c95"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:37ceb31f8a16d42c5707a0c37a791ade874f03ad05d682cb20f7afe113e8413e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/11b_safety_and_security_feature_views.md") (qualified-name "11b-Safety and Security Feaure Views"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/11b_safety_and_security_feature_views.md") (path (named (kind package) (name "11b-Safety and Security Feaure Views")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

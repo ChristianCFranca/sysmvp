@@ -91,7 +91,7 @@ package Occurrences {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:29b7376a894e11d900950132200f385c56046ad47c0ac5703dc60cebbe38dd3c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:60f6426e152bc5ad31169e44852a4d3fc2a5552220b3d1d35a4272d91726ea23"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_portion_kind.md") (qualified-name "Occurrences::Bad"))) (kind attribute-def) (membership (kind owning) (visibility default)))

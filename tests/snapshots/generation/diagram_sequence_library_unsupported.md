@@ -61,7 +61,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:1026857998391471fd4d8be65a9c97ea376325226fad87b449f48250579cfbd1") (admitted (standard-library 1)))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:22369351c09a613c1c36e606fa6a41bf6141e25aee17453252a218665737a175") (admitted (standard-library 1)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Model::selected"))) (kind view) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "StandardViewDefinitions::SequenceView")))))
@@ -117,7 +117,7 @@ package Model {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:9b9663f8f42180d57513a0f10a44ffeed8e3323ee548b16d72ba0c5547d79778",
+  "modelDigest": "blake3:a5b1146887b5f137603ec6a557ea4edcd078e82f0ae83c03d9df59f0c2fe3039",
   "documents": [
     {
       "uri": "memory://snapshot/library.sysml",
@@ -191,7 +191,7 @@ package Model {
         "name": "Scenario",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:a1e79e05eb8854ed09cc79f9fb7cf78030583208fabc9008840b92c3d24510a4",
+        "presentationKey": "p:d26f342a488ff20e3c456ef4bcac0f7cfc76f58c567fd9481eff73604695dbeb",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,

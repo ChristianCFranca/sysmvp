@@ -55,7 +55,7 @@ package TimerBrowser {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:3459dfd483031ebacd636f186f735c673cbd631a7638f6c1aeb1f507bad70d65") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:a1b0550ff2eed920f1712f955ca0e5badfe92cfc4bf053842e628f47f3624d9f") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_timer_browser.md") (qualified-name "TimerBrowser"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_timer_browser.md") (path (named (kind package) (name "TimerBrowser")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -8832,7 +8832,7 @@ package TimerBrowser {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:4156bb87da47d8924c4d22a7a95481d7e35b004ab1488abe280d6d07ada884eb",
+  "modelDigest": "blake3:9eb4a99fb28358a35a9184d8955a19276d0d44e8acbde1705138aad95d0826f2",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_timer_browser.md",
@@ -9561,7 +9561,7 @@ package TimerBrowser {
         "name": "timerInstance",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:009f747ae0a57a0f1843b03b5ddffe1eee7d1549e786c375b1bc92a19280a651",
+        "presentationKey": "p:77ca36d3570c83a0c2a87f1e4864108927393685631d8ed54c0cd827bea5f3bc",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,
@@ -9586,7 +9586,7 @@ package TimerBrowser {
         "name": "pcb",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:6cd63065aff4a6bbd3500eefe8c5df694dd831a1a22a5433b96a58645a58983d",
+        "presentationKey": "p:850c5e12f0d99c44d5c99ad82e904212a847ee9434415388eca052eb065829e7",
         "reference": 16,
         "source": 3,
         "stateSubaction": null,
@@ -9611,7 +9611,7 @@ package TimerBrowser {
         "name": "battery",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:cce8e41befab726e3848d113c07274352997c2483bc91a11c7a37936f45ca236",
+        "presentationKey": "p:b335bfc2e0d65eaf9c95d3c89644c52996445e0dcf4a7af71c2e2c415d4511cd",
         "reference": 13,
         "source": 5,
         "stateSubaction": null,
@@ -9636,7 +9636,7 @@ package TimerBrowser {
         "name": "buzzer",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:7256f45fe20c3d89dd34c566f1064a818ff5a491e6eaff2a21fe76548630d474",
+        "presentationKey": "p:016716fc4253e6eb36e9fe4f051004f515d90b08fdf2eff6788fb6f779ad5a6e",
         "reference": 14,
         "source": 7,
         "stateSubaction": null,
@@ -9661,7 +9661,7 @@ package TimerBrowser {
         "name": "housing",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:94d16704bb091ff66577614448d46112a5897b88f2daf2ded635e87bb627d54e",
+        "presentationKey": "p:ee02d85abbf8dac81a4ffc01a6e5f5a3a4b64403384138e1822f9d85b0f6a56b",
         "reference": 15,
         "source": 9,
         "stateSubaction": null,
@@ -9686,7 +9686,7 @@ package TimerBrowser {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:661bb5ccb9026f476fadc1cd0c9dceceb4d5391ad1a18a4e09260b8b588291c6",
+        "presentationKey": "p:f6a1f0f1787492899d4df6888541982ce4a1f694493b370f53378bca51316b79",
         "reference": 19,
         "source": 11,
         "stateSubaction": null,
@@ -9705,7 +9705,7 @@ package TimerBrowser {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:7ea3e159c843e10d464ba514e4905d9b1b47b26e44f77580dc2a3e8477746b7c",
+        "presentationKey": "p:791d76f222dea3c8b867ee527c16ab1f49bdfb63eeb7079972cafbed46fa0931",
         "reference": 20,
         "source": 14,
         "stateSubaction": null,
@@ -9724,7 +9724,7 @@ package TimerBrowser {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:9ffb6f5eeca94b67d6b9fe4548dca477e220299e2cc7cec7542dd40cdad53692",
+        "presentationKey": "p:dfe8fa5b5f3bcdbfb20a393fb02c26d136557200638fc1bb2609d778507fc7fd",
         "reference": 21,
         "source": 17,
         "stateSubaction": null,
@@ -9743,7 +9743,7 @@ package TimerBrowser {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:a8968273d6f2b56b482cf06680b85e4713548c66f7f8d155925e6d1b58a62dfb",
+        "presentationKey": "p:d321ccc18f275981dd1010fd5a47e0746613a8f3e308ee28f9f4056bd09f7377",
         "reference": 22,
         "source": 20,
         "stateSubaction": null,
@@ -9762,7 +9762,7 @@ package TimerBrowser {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:f825e210f759e8e284db53c224e3843d75921ac549d5d02e2394a957531742f9",
+        "presentationKey": "p:c36086b31f1608fd48a1e6497895d2a31515c15325ec7b742246577ff0f29db4",
         "reference": 23,
         "source": 23,
         "stateSubaction": null,

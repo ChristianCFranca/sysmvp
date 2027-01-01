@@ -61,7 +61,7 @@ package Values {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cb285da4d0829bcc19b3195b20ffaf7876068481d97c7526dac9d5adb4956e75") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4b679153dabbf4e1bbda84e5faff68d02b7fcb580d80257c4c0d588ee9758846") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_element_table_values.md") (qualified-name "Values"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_element_table_values.md") (path (named (kind package) (name "Values")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -889,7 +889,7 @@ package Values {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:de92c068c567cb3f53e7ae5f67b48e2260853a0597d6b3e484e255660657dcc0",
+  "modelDigest": "blake3:a98860f170de938dc17c48284d377fd3e62ced36066c54cb756254a9b44e1f29",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_element_table_values.md",
@@ -1140,7 +1140,7 @@ package Values {
         "name": "Calculated",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:c372f64f2cb0cf6275825e47a5dcf51bac89250d7b46b2820fc3f8400e3aea7c",
+        "presentationKey": "p:b9702d84649479761b43f72be9d0fc45c2b9d3b0ba0eb3cc072daa38a14ff4e1",
         "reference": 0,
         "source": 3,
         "stateSubaction": null,
@@ -1159,7 +1159,7 @@ package Values {
         "name": "Limit",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:1e6ff1a2aff140503d3647f13842a8feedfb4c0f74c9efb250f0577e3993cf20",
+        "presentationKey": "p:de61c59dceb5e486c8c65da8e6ab2acef0671de6dc93d6700bc08b3052231435",
         "reference": 2,
         "source": 0,
         "stateSubaction": null,
@@ -1178,7 +1178,7 @@ package Values {
         "name": "Ratio",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:7cda327abdd9708e5eef44eec2941fb5ff18912bb8ff79a0e86a9a44accfa4e5",
+        "presentationKey": "p:1f63d3ede9b31b4d55ab8ba062fe3a5e4102e3357c31b3d65772b7f9fce49df0",
         "reference": 4,
         "source": 4,
         "stateSubaction": null,
@@ -1197,7 +1197,7 @@ package Values {
         "name": "Offset",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:e5692103540dbc66519c778e259bb2772d9d9d2b2df18b11d483601ee19ebb37",
+        "presentationKey": "p:d266c53b16b4f0dd2bf3251bef8738eb2b95469a817e1e41498a5a47997a2e56",
         "reference": 3,
         "source": 5,
         "stateSubaction": null,
@@ -1216,7 +1216,7 @@ package Values {
         "name": "Derived",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:0fbbc17fd0a5b4f303ece361f2f9306572682d12686079ca60493cd53bc56670",
+        "presentationKey": "p:8285ed7d11ef8dcc08047dd559532ff83ee65f3aab3e2ab7c5baed8e2010991a",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,

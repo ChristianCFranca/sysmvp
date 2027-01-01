@@ -65,7 +65,7 @@ package Projections {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:71d2dc2398cfc6e39a5982e6bf13338805190a9d56c90c02e6702b0f04123043"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c6ab19e8d0334520b651763c3291747bbc42f7146706d993e8c4ea4ba0cd4a9c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_owned_usage_projections.md") (qualified-name "Projections"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_owned_usage_projections.md") (qualified-name "Projections::Formula"))) (kind calc-def) (membership (kind owning) (visibility default)))

@@ -59,7 +59,7 @@ package Constants {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a47c61286e65d5a8486ccf622997d0ab99bc9c740e748e8673d9031ecc805804") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6402deb2da65344f0b5fedc4b8e1133962f93ec2b2446e40822982462128dbb4") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_feature_constant_is_variable.md") (qualified-name "Constants"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_feature_constant_is_variable.md") (path (named (kind package) (name "Constants")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

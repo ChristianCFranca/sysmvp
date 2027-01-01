@@ -537,7 +537,7 @@ standard library package ControlFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:40e6476fa13cd0de4dba5e1d1976b69d625f8e994e2ef0db25b7bf431e6d73f8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:66d8d41dfd5c97f1a26f0f6a4f69ede12ff6054c5d683e8cf55466b7a01b06ba"))
   (declarations
     (declaration (id (node (document "memory://snapshot/control_functions.md") (qualified-name "ControlFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/control_functions.md") (path (named (kind library-package) (name "ControlFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines functions that correspond to operators in the KerML expression notation \nfor which one or more operands are expressions whose evaluation is determined by another operand.\n"))))

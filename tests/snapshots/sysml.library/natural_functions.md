@@ -351,7 +351,7 @@ standard library package NaturalFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3264a573200027c2c0c465fac3fa33c2acf035af474cd48008e10b3555863bae"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:437adec6e5c9cdd5f8df2a4c1ae59110c445cb14f7ab389059779b36a08bdf0c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/natural_functions.md") (qualified-name "NaturalFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/natural_functions.md") (path (named (kind library-package) (name "NaturalFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines functions on Natural values, including concrete specialization of the \ngeneral arithmetic and comparison operations.\n"))))

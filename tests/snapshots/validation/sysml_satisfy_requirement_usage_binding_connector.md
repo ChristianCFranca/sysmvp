@@ -41,7 +41,7 @@ package Requirements {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:04cf49820bc344b75d5f5d603924e2f8af69b1392c634b9ec009b85afef8a88b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:552d3f927952b95b3088aac448ae7cd6fc21f1f3d9b08e3047f411f3375424a9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_satisfy_requirement_usage_binding_connector.md") (qualified-name "Requirements"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_satisfy_requirement_usage_binding_connector.md") (qualified-name "Requirements::Component"))) (kind part-def) (membership (kind owning) (visibility default)))

@@ -64,7 +64,7 @@ package Comments {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:2b87e4efdd8f09cb82d81036e6f6d1988c6e6e93e4619de476a7c5a071b43960"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c392d65f1f03d117d71acb598728f954ac880c98227ddebb8379a1565a896301"))
   (declarations
     (declaration (id (node (document "memory://snapshot/comments.md") (qualified-name "Comments"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/comments.md") (path (named (kind package) (name "Comments")) (anonymous (kind comment) (ordinal 0))))) (kind comment) (membership (kind owning) (visibility default)) (documentation (comment (text "AAA\nBBB"))))

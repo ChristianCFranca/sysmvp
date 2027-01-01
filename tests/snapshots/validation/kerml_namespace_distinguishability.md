@@ -69,7 +69,7 @@ package Colliding {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:272ff14ab756dc8912aa29ccc36ea243328260b7b79f18c7616f96b0f99b6e04"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b22dffbfea7d1de00ccc166fe437435a2f2b2691fdd5add37f97dd0a38cf2326"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_namespace_distinguishability.md") (qualified-name "Colliding"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_namespace_distinguishability.md") (path (named (kind package) (name "Colliding")) (named (kind kerml-classifier) (name "Thing"))))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

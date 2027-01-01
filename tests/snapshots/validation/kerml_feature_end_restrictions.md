@@ -73,7 +73,7 @@ package Ends {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:611382d69f979c0efe6e2870bee725e49a5fb3dbbf320ed1f71bb658ac9ee65f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:960607b9e3b3cb2a7a1f5a7b46f914bbee42d81e5a5f7ba66865767b459c7b24"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_end_restrictions.md") (qualified-name "Ends"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_end_restrictions.md") (qualified-name "Ends::Restrictions"))) (kind connection-def) (membership (kind owning) (visibility default)))

@@ -104,7 +104,7 @@ package V {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:564e8763800e83dedf0d427e0620e35e1315c4f92e5e372e033c6e741fdf0cb7") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f0cfac3d255399b64d1accd1c879cbc0524f1c1941011e098c49901bb5a01cb1") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/feature_valuation_typed_chain.md") (qualified-name "V"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/feature_valuation_typed_chain.md") (path (named (kind package) (name "V")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

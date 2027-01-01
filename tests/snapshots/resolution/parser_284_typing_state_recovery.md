@@ -71,7 +71,7 @@ package Recovery284 {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:caff4928aed00d5e90ea56b32d53c14c52a1c71212dc7e27113757af1a68ebd3"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:f0fc27c0c68a114070834c1cfd2c7eacbc58fe91a880fccb403b39da4d38c7dc"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_typing_state_recovery.md") (qualified-name "Recovery284"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_state_recovery.md") (qualified-name "Recovery284::A"))) (kind item-def) (membership (kind owning) (visibility default)))

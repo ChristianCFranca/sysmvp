@@ -143,7 +143,7 @@ package 'Views Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0fb0e93292c218dcc9ad4f9541793101685e0e846690ae50fab2aefb3e7b9359"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dff24c8ef70a1ff4b5a16b90d9ccbbd7e0038659a9313758a71bfaf3be9d309d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/42_views_example.md") (qualified-name "Views Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/42_views_example.md") (path (named (kind package) (name "Views Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Views") (import (shape namespace) (recursive false))))))

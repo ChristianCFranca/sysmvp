@@ -103,7 +103,7 @@ package Camera {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e5589f58e107131c8fa01c663ddeffa9f6da73cc2f131ba65d89f894b78af996"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ec2b3fc5464706e844e74be4ad99f7c7a887b310e6b34d46f4c4bdbd8a0c92d5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/17_camera.md") (qualified-name "Camera"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/17_camera.md") (path (named (kind package) (name "Camera")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Action Decomposition") (import (shape namespace) (recursive false))))))

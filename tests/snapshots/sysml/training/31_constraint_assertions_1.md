@@ -110,7 +110,7 @@ package 'Constraint Assertions-1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:27c3158b1da4d0a51f49ff3063e8b57872f634da59a05925ed73a7a7135ae3ac"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f8c5ce07ab13ad20d0a7003bef7463568c39abc23176f0f40d883f1245fc3f11"))
   (declarations
     (declaration (id (node (document "memory://snapshot/31_constraint_assertions_1.md") (qualified-name "Constraint Assertions-1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/31_constraint_assertions_1.md") (path (named (kind package) (name "Constraint Assertions-1")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))

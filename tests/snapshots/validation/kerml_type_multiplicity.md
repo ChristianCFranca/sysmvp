@@ -50,7 +50,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3c530369a8fd5744484cf4894805c58af1c6070ef7816c64d5a8e922712c30ba"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4e56cc05d90ec19a9209323f000532e3a0a3bb7688fa98e87f8a8a5489f168c7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_multiplicity.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_multiplicity.md") (qualified-name "Model::Sized"))) (kind kerml-type) (membership (kind owning) (visibility default)) (facts (multiplicity (lower 1) (upper 1))))

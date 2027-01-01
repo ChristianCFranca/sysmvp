@@ -45,7 +45,7 @@ package 'Action Decomposition' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2125cddb79ec640ffda8c820f7de6080648eb325f12853240e5cf926ff042101"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1bc39bcd5fa5cb14e49f1183d3b9cdfa61b8a6539e90d6be5d53fc71a89af841"))
   (declarations
     (declaration (id (node (document "memory://snapshot/15_action_decomposition.md") (qualified-name "Action Decomposition"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/15_action_decomposition.md") (qualified-name "Action Decomposition::Focus"))) (kind action-def) (membership (kind owning) (visibility default)))

@@ -96,7 +96,7 @@ package 'Flow Usage Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:cf02e60cc202e2d8b16ba0a2a07d07befff35ea9123870d823fa51378a659e92"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:1f72e75dca7ed79188a62c3b17189263b107d58387e2b20adb989539020d591a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/13_flow_usage_example.md") (qualified-name "Flow Usage Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/13_flow_usage_example.md") (path (named (kind package) (name "Flow Usage Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Port Example") (import (shape namespace) (recursive false))))))

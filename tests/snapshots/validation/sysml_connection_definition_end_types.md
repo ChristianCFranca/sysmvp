@@ -70,7 +70,7 @@ package EndTypes {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:74e50a35444503354e6d68946f625b17932e023c9cfe43ff0eee3262f2a35bdd") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:61e0cec117bf8ffd666a7b987c3d5185c8bc5ab09ef7e8982ac5cfc144c212dc") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_connection_definition_end_types.md") (qualified-name "EndTypes"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_connection_definition_end_types.md") (qualified-name "EndTypes::A"))) (kind part-def) (membership (kind owning) (visibility default)))

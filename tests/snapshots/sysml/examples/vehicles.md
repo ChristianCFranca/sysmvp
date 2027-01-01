@@ -133,7 +133,7 @@ package VehicleMasses {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:156a858112fda777020e75a0a2696c52da2e683956d94999585f35f26fd870ee"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8951c0aca9541a4b389a0f08da4b4dd27480620ebf848d54003efaf1d42c099a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vehicles.md") (qualified-name "VehicleMasses"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/vehicles.md") (path (named (kind package) (name "VehicleMasses")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

@@ -122,7 +122,7 @@ standard library package Constraints {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:35899b06368f7bafe985ad265150a323a2e694174299f138f031dcdd9bbeb39a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d076a91fbe19c935a8422fb21989c2a54dad5e3e2de3e7cabf0966702eb6f269"))
   (declarations
     (declaration (id (node (document "memory://snapshot/constraints.md") (qualified-name "Constraints"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/constraints.md") (path (named (kind library-package) (name "Constraints")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for constraints and related elements in the\nSysML language.\n"))))

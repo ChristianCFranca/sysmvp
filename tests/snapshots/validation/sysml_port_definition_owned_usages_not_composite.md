@@ -68,7 +68,7 @@ package Ports {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:98edd3df08e5483674fb4d68a6bbb6b77aefbf017f1508061fccc543473d7102"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a2b43efd3dbca1f77eb77cfc447671692b954038a49d8bceccb0f94b9946611b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_port_definition_owned_usages_not_composite.md") (qualified-name "Ports"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_port_definition_owned_usages_not_composite.md") (qualified-name "Ports::Bad"))) (kind port-def) (membership (kind owning) (visibility default)))

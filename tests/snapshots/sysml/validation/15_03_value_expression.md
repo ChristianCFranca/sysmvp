@@ -114,7 +114,7 @@ package '15_03-Value Expression' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2fffcea6f69482afb6d21669ccd0a8e9e1797e3abac7bc9cb460ebacfa752984"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4c954e336a838c6f56533bde333bb7c27a417fa4d924272c69d74b347bf8b175"))
   (declarations
     (declaration (id (node (document "memory://snapshot/15_03_value_expression.md") (qualified-name "15_03-Value Expression"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/15_03_value_expression.md") (path (named (kind package) (name "15_03-Value Expression")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "SI") (import (shape namespace) (recursive false))))))

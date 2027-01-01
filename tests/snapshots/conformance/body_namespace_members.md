@@ -140,7 +140,7 @@ package BodyNamespaceMembers {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:dca8d112775a7dd43c87799cd2190d41db7fddadac97da42fe7bf5359a4ea486") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:7c278dfc1d59d9fbafcc538b710f3bdd8ba3bcafb41f63c1f8abfaccc13a70f3") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/body_namespace_members.md") (qualified-name "BodyNamespaceMembers"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/body_namespace_members.md") (qualified-name "BodyNamespaceMembers::Closed"))) (kind enum-def) (membership (kind owning) (visibility default)) (facts (implied-modifiers abstract variation)))

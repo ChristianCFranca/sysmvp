@@ -61,7 +61,7 @@ package Proj {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8150811c732aa7fe2951d5b5a60415764dd4c198f17f7cba06cf33b9f9aaeaab") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:578e848322a9120bd542729565edbde4b94e4712f89aa1e6488d508b95ab81f5") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model_projection.md") (qualified-name "Proj"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model_projection.md") (qualified-name "Proj::Base"))) (kind part-def) (membership (kind owning) (visibility default)))

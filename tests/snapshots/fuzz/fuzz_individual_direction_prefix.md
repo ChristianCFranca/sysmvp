@@ -19,7 +19,7 @@ in individual it;
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:84b742e6c699734ef32aed6e83100530289525064ca9ce18ade42d8050aab112"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5142e8dc33c8ec5439747f4793e71880b8b83dc395828d792b0c664b257d36b6"))
   (declarations
     (declaration (id (node (document "memory://snapshot/fuzz_individual_direction_prefix.md") (qualified-name "it"))) (kind occurrence) (membership (kind feature) (visibility default)) (facts (modifiers individual) (direction in)))
   )

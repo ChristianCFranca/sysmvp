@@ -63,7 +63,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dedc7e4609c37d114a9e0d09bcc2105d490bbab473f2af46435ca2c698779e17") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:202b4949bb2cac3f88f74bfa4891fee15c28415c8265a62a43d69b39cc59f5ea") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/transition_effect_redefinition_name.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/transition_effect_redefinition_name.md") (qualified-name "P::Box"))) (kind part-def) (membership (kind owning) (visibility default)))

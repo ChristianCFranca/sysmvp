@@ -146,7 +146,7 @@ package AnalysisAnnotation {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:440338e2f9b9aa4abfa60b29aead896abe32320cfed1c52cde25c52061e41bfc"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d625992ca1033ed8598ab9bb41798573c07c1dda162b669d83fc7de6aeca0957"))
   (declarations
     (declaration (id (node (document "memory://snapshot/analysis_annotation.md") (qualified-name "AnalysisAnnotation"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/analysis_annotation.md") (path (named (kind package) (name "AnalysisAnnotation")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

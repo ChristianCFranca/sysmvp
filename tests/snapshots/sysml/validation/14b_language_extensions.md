@@ -69,7 +69,7 @@ package '14b-Language-Extensions' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ce42b6a51aa71a88ffdee94115ebaf444ff948ef4521c416395b640566b2f5ea"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4bae3947dcf6144ba7b46c1b65bea26d5645e76c11903e3b18054a0063bea25d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/14b_language_extensions.md") (qualified-name "14b-Language-Extensions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/14b_language_extensions.md") (qualified-name "14b-Language-Extensions::LibraryModel"))) (kind package) (membership (kind owning) (visibility default)))

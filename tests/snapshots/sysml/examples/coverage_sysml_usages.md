@@ -153,7 +153,7 @@ part def Vehicle {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:af27503e3c28527193859706ed5e162fc982f5eb6d5ef3587bb36a5eb9195460"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:e3fa9966b5a785f79ca72ae9c5942199a618932558c6885c88bc1f0021e7d9e9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/coverage_sysml_usages.md") (qualified-name "Color"))) (kind part-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/coverage_sysml_usages.md") (qualified-name "DataPort"))) (kind part-def) (membership (kind owning) (visibility default)))

@@ -94,7 +94,7 @@ package GeneratedKernel {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fe33f66e431e61b026f9ff9eb8fc1afaca4e7b18d71b55ba80a9b13469309e82") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7ca6b89cab08193e5ee1d7a9b6fc64c0d5a944c31614f107fb2dff0a5722d597") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_library_specialization_kernel.md") (qualified-name "GeneratedKernel"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_library_specialization_kernel.md") (qualified-name "GeneratedKernel::Association"))) (kind kerml-association) (membership (kind owning) (visibility default)))

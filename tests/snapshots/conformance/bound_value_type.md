@@ -114,7 +114,7 @@ package Invalid {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:72b129597a721e0e77bb0b8dbe6ecdb79beee415b5b6e74b53b0fe1f00fd000d") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:60c2c715ce0e4e45cdcc9f1336da877d3378103c7991d3dfcceb32aac2e3efda") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/invalid.sysml") (qualified-name "Invalid"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/invalid.sysml") (path (named (kind package) (name "Invalid")) (anonymous (kind satisfy) (ordinal 0))))) (kind satisfy) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (satisfySource (reference "light")) (satisfyTarget (reference "car::wheel")))))

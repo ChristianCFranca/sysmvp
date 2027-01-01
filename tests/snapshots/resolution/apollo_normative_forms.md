@@ -159,7 +159,7 @@ package ApolloNormativeForms {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a6ec9f0c17e4ed4a77538ee6ab5295f3387ae9fe026dd06b965b81b31def267e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d19e4db29d1d2df5bf2a87ebb9e934f7d4a491034688971d5fa98d8af65907ce"))
   (declarations
     (declaration (id (node (document "memory://snapshot/apollo_normative_forms.md") (qualified-name "ApolloNormativeForms"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/apollo_normative_forms.md") (qualified-name "ApolloNormativeForms::Apollo11MissionDeltaVBudgetAnalysis"))) (kind analysis) (membership (kind feature) (visibility default)))

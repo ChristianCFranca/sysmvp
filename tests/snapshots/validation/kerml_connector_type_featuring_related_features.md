@@ -80,7 +80,7 @@ package Context {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:164479f72021804a1b4512387555229c324c1af6ba07e40cf87b0d8c7a8aa057"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f1e4c07b71905b08e884d5bf09b333d1de3b1e1926471cfcc8dfb5ceb1bcf52a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_connector_type_featuring_related_features.md") (qualified-name "Context"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_connector_type_featuring_related_features.md") (qualified-name "Context::Car"))) (kind part-def) (membership (kind owning) (visibility default)))

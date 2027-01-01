@@ -79,7 +79,7 @@ package FalseClaims {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:27e6ffdccbc3138e3e34eeb9db73e5bd70fa75fa98d372df969e60125718c6be") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:23e00ff282b9ea6780805de5bdb91f08cc271679bddf99f36dd17bf74a32de34") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/invalid.sysml") (qualified-name "FalseClaims"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/invalid.sysml") (path (named (kind package) (name "FalseClaims")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))

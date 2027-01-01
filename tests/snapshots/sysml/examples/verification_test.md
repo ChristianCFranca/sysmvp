@@ -75,7 +75,7 @@ package VerificationTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d6a4a7de92b7851e11dd355a59a3c1282f0fd7f88909d19d24377faee57276f5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2bd842e1ea6c9a1863f382bc995956c0307b817f5e8d69bbe5bab71761d0895b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/verification_test.md") (qualified-name "VerificationTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/verification_test.md") (qualified-name "VerificationTest::R"))) (kind requirement-def) (membership (kind owning) (visibility default)))

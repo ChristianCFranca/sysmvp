@@ -38,7 +38,7 @@ package Invocations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ebb82e21dfe9e108f6f4360bc40bb17b42839e1ab5d1879b820b82d67cd695d5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5769fea9be90462e06237bd7ed36ff44b60e347bcbf5cd5da1b21cf1df36acc5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_invocation_expression_default_value_binding_connector.md") (qualified-name "Invocations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_invocation_expression_default_value_binding_connector.md") (qualified-name "Invocations::Identity"))) (kind kerml-function) (membership (kind owning) (visibility default)))

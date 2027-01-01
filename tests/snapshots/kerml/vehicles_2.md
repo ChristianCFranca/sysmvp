@@ -104,7 +104,7 @@ package Vehicles_2 {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9baffe70e0c6671e29c0d580f2410bad0855b6fbcffc90c1a54fb3003e35714d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4b32434e55842ffc02bfb664ccc4a73173e12ef1e4d5d19baa27dc6b0c11429a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vehicles_2.md") (qualified-name "Vehicles_2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/vehicles_2.md") (path (named (kind package) (name "Vehicles_2")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::String") (import (shape membership) (recursive false))))))

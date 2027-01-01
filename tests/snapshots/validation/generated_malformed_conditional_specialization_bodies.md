@@ -51,7 +51,7 @@ package MalformedConditionalSpecializationBodies {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8b0ce3144479af1f7004fbb934b0789869a31fbc28939137ee356f3d0b6cdc79") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:759cb5b0eb12d265812e7583a93de000c5c82c0641648646e93020e4957f7e56") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_malformed_conditional_specialization_bodies.md") (qualified-name "MalformedConditionalSpecializationBodies"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_malformed_conditional_specialization_bodies.md") (qualified-name "MalformedConditionalSpecializationBodies::Library"))) (kind use-case-def) (membership (kind owning) (visibility default)))

@@ -59,7 +59,7 @@ package ConnectorEndScope {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5ecea7a99fd7cb327200b53e0d32e42b5af50ec901b760cf32cb10ea83089065") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:42bc9f534b38f5e3ac6cd743b551c5d7c84d3c54b4944d347fd98763d1797974") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_connector_ends_resolve_in_owning_namespace.md") (qualified-name "ConnectorEndScope"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_connector_ends_resolve_in_owning_namespace.md") (path (named (kind package) (name "ConnectorEndScope")) (anonymous (kind flow) (ordinal 0))))) (kind flow) (membership (kind feature) (visibility default)))

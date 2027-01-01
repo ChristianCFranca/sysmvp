@@ -33,7 +33,7 @@ package Trace {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8f870770dd4271eedf1ab0b4d658033838aadf08ebc1a0a77a1369fd31f9c4d1") (admitted (standard-library 94) (library 1)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2be0b7754112f49cbb3214f5afd65b03de115ef8ce732cebec67b5c623616bcc") (admitted (standard-library 94) (library 1)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -92,7 +92,6 @@ package Trace {
       (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences"))))
       (effective-type (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::Part")) (source inherited) (from (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::parts"))))
       (effective-type (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::Rendering")) (source inherited) (from (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::renderings"))))
-      (supertype (node (document "memory://snapshot/sysmvp.library/SysMVPViewRenderings.sysml") (qualified-name "SysMVPViewRenderings::asRelationshipMatrix")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item")) (scopes any))
@@ -105,6 +104,7 @@ package Trace {
       (supertype (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::parts")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::Rendering")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::renderings")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysmvp.library/SysMVPViewRenderings.sysml") (qualified-name "SysMVPViewRenderings::asRelationshipMatrix")) (scopes any feature))
       (subtype (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (named (kind view) (name "selected")) (anonymous (kind rendering) (ordinal 0)))) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::selected")))
@@ -144,7 +144,6 @@ package Trace {
       (effective-type (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::Rendering")) (source inherited) (from (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::View::viewRendering"))))
       (effective-type (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::Rendering")) (source inherited) (from (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::renderings"))))
       (supertype (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::openMatrix")) (scopes any feature))
-      (supertype (node (document "memory://snapshot/sysmvp.library/SysMVPViewRenderings.sysml") (qualified-name "SysMVPViewRenderings::asRelationshipMatrix")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item")) (scopes any))
@@ -159,6 +158,7 @@ package Trace {
       (supertype (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::Rendering")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::View::viewRendering")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::renderings")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysmvp.library/SysMVPViewRenderings.sysml") (qualified-name "SysMVPViewRenderings::asRelationshipMatrix")) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::systemNeed")))
       (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
@@ -226,7 +226,7 @@ package Trace {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:ba5442ecba82f0929cb250f4b52c243cdca1d4b79db8ef90693875724c4f810b",
+  "modelDigest": "blake3:fa19bee393b601c90ba0b012277df49bcdd9b78179b9ea255324b215826df3a9",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_rendering_matrix_unsupported.md",
@@ -315,7 +315,7 @@ package Trace {
         "name": "systemNeed",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:1a3c50b98858f69358ebe6b71c64a93827bcd72e143ff74f9b349212d7fce804",
+        "presentationKey": "p:1d83acc367dd2801b6087a9d89b6e02682d3a16507e6434180ae9b9e72a56945",
         "reference": 2,
         "source": 0,
         "stateSubaction": null,

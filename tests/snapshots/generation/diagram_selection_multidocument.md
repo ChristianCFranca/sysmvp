@@ -41,7 +41,7 @@ package BehaviorModel {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:60cf81c4c0e55c1c3076d8fcc0c20df2f3be354ec74b2663f1bcc9e962dd626a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a8a58242bdf412831f36d2cf7f1addd625b84a5487e95a84e17f09dafcb2e947") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/behavior.sysml") (qualified-name "BehaviorModel"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/behavior.sysml") (path (named (kind package) (name "BehaviorModel")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -254,7 +254,7 @@ package BehaviorModel {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:f8e7d707b4f05519602115c6c9853340c96397b5d06745763651f1505269f6bd",
+  "modelDigest": "blake3:6ef685ade89e77acfdfc4f288f35f2fc22750b3750ff6a533d606f22d0c49fdb",
   "documents": [
     {
       "uri": "memory://snapshot/structure.sysml",
@@ -363,7 +363,7 @@ package BehaviorModel {
         "name": "SelectedRoot",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:4f9d6dc8c8e0ddc4c4e010049ac77abadf3c649ac844cb391350c838970d73e3",
+        "presentationKey": "p:bb30f920e39bd9345ecd19f0f45bc1c5dd4007fe9e35b44ec587172b3c3f789d",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -382,7 +382,7 @@ package BehaviorModel {
         "name": "included",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:88c3643c216d3354a643f7341ad66a8c7e489e8bba0408cac6fbe93a03c1350f",
+        "presentationKey": "p:2b37a537f20b337d885acbf26fea4acec9e9bedc551785558ba59197530f5071",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,

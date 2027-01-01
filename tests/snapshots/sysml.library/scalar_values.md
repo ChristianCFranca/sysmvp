@@ -58,7 +58,7 @@ standard library package ScalarValues {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:916344b805bfd499349ddcd6d08cb33744e493ca29099dffef4bcc4068ce004c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6139cdd22da8667e0f8a8da541d3b8324ddf324c9a91789a72ded864b6906134"))
   (declarations
     (declaration (id (node (document "memory://snapshot/scalar_values.md") (qualified-name "ScalarValues"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/scalar_values.md") (path (named (kind library-package) (name "ScalarValues")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package contains a basic set of primitive scalar (non-collection) data types. \nThese include Boolean and String types and a hierarchy of concrete Number types, from \nthe most general type of Complex numbers to the most specific type of Positive integers.</p>\n"))))

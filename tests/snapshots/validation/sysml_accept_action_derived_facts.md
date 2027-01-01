@@ -32,7 +32,7 @@ package Actions { action def Procedure { accept when true; } }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9d23e0d74e812103a1b12f8af484c4c7899ae2d9e47adde0d747c33daa22140c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a18d1061d9a79d881a5a4744afdd6dbc479fbd5cd184431ca4a90177cd53e00b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_accept_action_derived_facts.md") (qualified-name "Actions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_accept_action_derived_facts.md") (qualified-name "Actions::Procedure"))) (kind action-def) (membership (kind owning) (visibility default)))

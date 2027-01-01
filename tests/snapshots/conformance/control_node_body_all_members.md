@@ -108,7 +108,7 @@ package ControlNodeBodyAllMembers {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1537f4746057e246dcce9a3f029fc6b0e98eadf313495a1093fae00962b7e325") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:97de4521c14ee9615208440859624df47d7a362e21444e757855c8affb645eb8") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/control_node_body_all_members.md") (qualified-name "ControlNodeBodyAllMembers"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/control_node_body_all_members.md") (path (named (kind package) (name "ControlNodeBodyAllMembers")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

@@ -70,7 +70,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1b62ea13684c3915f0e316e014e52daea8d994ef2034229ba826dbacd4784314") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d160e143554019f2b13b2da2b2a41d8cd3797b552f59fdfe40ded473ff9e08b5") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/objective_redefinition_member_lookup.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/objective_redefinition_member_lookup.md") (qualified-name "P::MassRequirement"))) (kind requirement-def) (membership (kind owning) (visibility default)))

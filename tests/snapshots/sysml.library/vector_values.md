@@ -141,7 +141,7 @@ standard library package VectorValues {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9bc0a774355089e891149c22210bcd1fc3d217fa398b0776d4d6f28923a56e36"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:eae66fca9ca93325b62ff8e29adc5e4ca5bf5479f164e0dd293d1095dc9e01f1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vector_values.md") (qualified-name "VectorValues"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/vector_values.md") (path (named (kind library-package) (name "VectorValues")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package provides a basic model of abstract vectors as well as concrete vectors\nwhose components are numerical values. The package VectorFunctions defines the \ncorresponding vector-space functions.\n"))))

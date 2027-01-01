@@ -52,7 +52,7 @@ package ViewAttributes {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0eb33ed1a3f68beb5d13dc1fcb3ebd1aaa182b7e3cdb50f525bb9e09de121036") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:735b4c54143ff551444eaf04acd89d114e32d3d30653bd415f43319a75fa7513") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/view_body_attributes.md") (qualified-name "ViewAttributes"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/view_body_attributes.md") (path (named (kind package) (name "ViewAttributes")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

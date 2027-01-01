@@ -47,7 +47,7 @@ package Associations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b215118165ce05599c7999dbd3b085a932ffbc9432cb3bf690da97a69d38aafd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:94497811335b6291a6fbf31388620a82ce8a5f080ecce81c2e04994fc43f64f8"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_association_structure_intersection.md") (qualified-name "Associations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_association_structure_intersection.md") (qualified-name "Associations::LinkObject"))) (kind kerml-association-structure) (membership (kind owning) (visibility default)))

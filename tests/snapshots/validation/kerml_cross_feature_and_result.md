@@ -68,7 +68,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9b4fac1a41be1c7a4fd683039ed61b946ec92abaa42781440c79d016d6479feb"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6d680284cf9e67684594a9d8cedde6e733ca7eecb62fe769139723658775ac70"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_cross_feature_and_result.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_cross_feature_and_result.md") (qualified-name "Model::Computing"))) (kind kerml-function) (membership (kind owning) (visibility default)))

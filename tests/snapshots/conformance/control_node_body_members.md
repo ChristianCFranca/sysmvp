@@ -102,7 +102,7 @@ package ControlNodeBodies {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d1e4fc53ace33b91a95545ead41a7203fd9f0276ffd2584947bcd1d25d8b9376") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d3cb2cc4ae51d60034542395ee70c024f7fc6ec865261d46f4da718a1887111a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/control_node_body_members.md") (qualified-name "ControlNodeBodies"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/control_node_body_members.md") (qualified-name "ControlNodeBodies::Flow"))) (kind action-def) (membership (kind owning) (visibility default)))

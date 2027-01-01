@@ -152,7 +152,7 @@ package ActionConditions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f2d29dc5e65598f704803cfbdad021beb181b2d7c89cb8a592fe38c0e2dc628f") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:04b40b7e53a3340e91c094bc59efd54312004afb30ab0e8807b064749aafca31") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/action_condition_non_boolean.md") (qualified-name "ActionConditions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/action_condition_non_boolean.md") (path (named (kind package) (name "ActionConditions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

@@ -1125,7 +1125,7 @@ standard library package KerML {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:489befc20eac4c0c2d4546f0177a563787accdc92a203c150d46bea7961f825f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a1efa2ed717e9db82ddaef36581380efd9bc99889e54b6d622ac010054257d22"))
   (declarations
     (declaration (id (node (document "memory://snapshot/ker_ml.md") (qualified-name "KerML"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/ker_ml.md") (path (named (kind library-package) (name "KerML")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package contains a reflective KerML model of the KerML abstract syntax.\n"))))

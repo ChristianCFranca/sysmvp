@@ -72,7 +72,7 @@ package Chains {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ce69a0afd66f7897651aa11889ce5c21beef9b92208803ddba61175a72fea8a5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:21f0583003e53a7106eb2dd1fba242818263dba87ab8b52c0d372322732b309c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_chaining_feature_conformance.md") (qualified-name "Chains"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_chaining_feature_conformance.md") (qualified-name "Chains::Holder"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

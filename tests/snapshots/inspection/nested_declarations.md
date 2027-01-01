@@ -33,7 +33,7 @@ probe nested_declarations.md 2 24
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b2e83e403c43a9be14f847ba5eb18a9dfce0a8491ea3b97e3fc084995fcd1cb3"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9a9200b7df0b576d0e671c58dc2823e85ec3a527c2c49226929ed192486301d4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/nested_declarations.md") (qualified-name "Outer"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/nested_declarations.md") (qualified-name "Outer::Vehicle"))) (kind part-def) (membership (kind owning) (visibility default)))

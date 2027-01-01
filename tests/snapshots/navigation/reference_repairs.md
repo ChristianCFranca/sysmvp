@@ -148,7 +148,7 @@ probe reference_repairs.md 25 40 repairs
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6df860b5cfeb04f9f605b6ad046b1d1a45ab5c63ba234eaeb12af8516dda75bf"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4694134744beb503b604443784f1c6bcc49e0d1853c959528dc6fc1fab74272f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/reference_repairs.md") (qualified-name "A"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/reference_repairs.md") (qualified-name "A::Thing"))) (kind part-def) (membership (kind owning) (visibility default)))

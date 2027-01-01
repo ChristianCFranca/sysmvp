@@ -98,7 +98,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:827e8973a7f365858c47042319c2241122a9202e14da4ddf40b9bf45a219a6ba") (admitted (standard-library 1)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6339d164cf360920cd5845f2a826094f98549d4cf258e3f38d2a8175c06af44a") (admitted (standard-library 1)))
   (declarations
     (declaration (id (node (document "memory://snapshot/fake-base.kerml") (qualified-name "Base"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/fake-base.kerml") (qualified-name "Base::zeroOrOne"))) (kind kerml-multiplicity) (membership (kind owning) (visibility default)) (facts (multiplicity (lower 0) (upper 1))))

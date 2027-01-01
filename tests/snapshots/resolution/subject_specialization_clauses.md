@@ -56,7 +56,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c7d1f909f7d695a6a8adc6566c2573284b07b3a14afaee2259bc9ae96fb3bbfc") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:718561f694f26b80fe5b65bd569852f40f88bbfb6e221701deb4456e117f53f9") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/subject_specialization_clauses.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/subject_specialization_clauses.md") (qualified-name "P::VehicleAnalysis"))) (kind analysis-def) (membership (kind owning) (visibility default)))

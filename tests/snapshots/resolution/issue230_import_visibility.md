@@ -45,7 +45,7 @@ package Imports {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:c23ec1ecd6a527ea983b4f94f59f62f22d60991c6b3c5669bc93dd407b1eb647"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:b942365171c553b2682a4408e30bb8f3577205a4ac82225a0ca83ec3079a3295"))
   (declarations
     (declaration (id (node (document "memory://snapshot/issue230_import_visibility.md") (qualified-name "Imports"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/issue230_import_visibility.md") (path (named (kind package) (name "Imports")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility default)) (authored (membership (kind import) (visibility default)) (relationships (namespaceImport (reference "Lib") (import (shape namespace) (recursive false))))))

@@ -86,7 +86,7 @@ package 'Local Clock Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cb45805a0ffe6bfe32d76e5ec230d4a4776f78d0079b0dd855df70ef39aec6b5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:daf88cc8ac5a3b63675992e06bcdeac0e1c730e99f134b4649d2a9ca5f880e7f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/25_local_clock_example.md") (qualified-name "Local Clock Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/25_local_clock_example.md") (path (named (kind package) (name "Local Clock Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::String") (import (shape membership) (recursive false))))))

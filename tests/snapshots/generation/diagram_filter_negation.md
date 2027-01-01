@@ -44,7 +44,7 @@ package Filters {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2bf659b2c307cf65acb144e8f20b48d0f85bd9456398cac8842819c085122e12") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6a1b77145e07f6e9c8865d7411b4cee466603737ba3149ca0251bb2802f2a1ec") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Filters"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Filters")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -248,7 +248,7 @@ package Filters {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:63adb1df333de88734eb52d9ca91120c9e66f2d1bfa8ca89c2e4480a6031b4c5",
+  "modelDigest": "blake3:c171583574616102f996162295efdc588853232b3f091750bd2328976a615092",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -381,7 +381,7 @@ package Filters {
         "name": "Assembly",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:b40ff0b7fe988e78ad5be0bd28df1163469c38432ee97cf362958931da2fc390",
+        "presentationKey": "p:c57da28525850209f5397954577d396ccdcb69de3f71f7255521097ea92e6ab7",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -400,7 +400,7 @@ package Filters {
         "name": "child",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:63b2c2619de9a59a91fe202834d5e5c43588efb557e3ad9a1f9e527452ba560d",
+        "presentationKey": "p:8627d134a21f0e39a09597c61fd1821d70dd3d19bcad392a30a6f35b316ea073",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,

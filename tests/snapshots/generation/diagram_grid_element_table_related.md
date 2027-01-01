@@ -36,7 +36,7 @@ package Related {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b396b0186bd4c43d6f14dc065c12ce5553e9b4f7727104d0c9e33cf8d7ee1189") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7c0b106bec779b7c47f4fddb8e0c00775b8ca1a54ad8bd541ebab04f67ec8f85") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_grid_element_table_related.md") (qualified-name "Related"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_grid_element_table_related.md") (path (named (kind package) (name "Related")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -239,7 +239,7 @@ package Related {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:1131a7a880febdcb0836aa559306a44fd79f65222718abf4ad5636c1615d5b59",
+  "modelDigest": "blake3:4084cab6999b8872c4ae131265a7d9018cf8275dadd6b15e67ee766bd3634f57",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_grid_element_table_related.md",
@@ -463,7 +463,7 @@ package Related {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:a5956aa1fa34cb5e110f7ef1202cd989929807860390a6b2ab9c81e42ac97579",
+        "presentationKey": "p:58b24a61ae33cfc05a7bbfbe6bc040ac83bb277bf22aff2588de3da4e0462763",
         "reference": 6,
         "source": 3,
         "stateSubaction": null,
@@ -482,7 +482,7 @@ package Related {
         "name": "thermostat",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:1cea1431f88a1c314c31c6520db47af713d3a81081e2f2e904f3d2f932291cf8",
+        "presentationKey": "p:c0db029a7ab559f0d80ab2ea6a88a92320b570ddb2ea530b5ccdda12e940cd4a",
         "reference": 3,
         "source": 1,
         "stateSubaction": null,
@@ -501,7 +501,7 @@ package Related {
         "name": "lid",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:d9dc65dfd6e57a830eae06c99c888ffdaa09eb4feede5c7b6388d99d6175b0d0",
+        "presentationKey": "p:ef5425a71d5afc39404163230b63c844b5d61f3edace5bc5e896a9504a002a21",
         "reference": 2,
         "source": 2,
         "stateSubaction": null,
@@ -520,7 +520,7 @@ package Related {
         "name": "heater",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:7613e3ccb7cf8d799b8b8dea116ee9af14916d427e4ea9a46263d25800d272d0",
+        "presentationKey": "p:781da11af8df2de67afcf3cfa267827da09a58ef68815373df411f311e35298f",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,

@@ -233,7 +233,7 @@ standard library package ModelingMetadata {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ca4b8e00ceef47eef5680ada9662c167c2e8e58600fe7967308921ecac6a6ae4"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e57660f7f2ffc342b4486b3a43e21c78c32b811981a656c39008118f43a2f427"))
   (declarations
     (declaration (id (node (document "memory://snapshot/modeling_metadata.md") (qualified-name "ModelingMetadata"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/modeling_metadata.md") (path (named (kind library-package) (name "ModelingMetadata")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package contains definitions of metadata generally useful for annotating models.\n"))))

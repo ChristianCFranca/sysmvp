@@ -79,7 +79,7 @@ package Contexts {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3a148c591d3f7ed78251838e53825058e1967675d2643791c6c33e1cb5862530"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:65b6da138061f939c7cea3ca2f6e0721962514f7a3506e0169a900c799267a1a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/contextual_inherited_expressions.md") (qualified-name "Contexts"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/contextual_inherited_expressions.md") (qualified-name "Contexts::ConflictingHeavyTruck"))) (kind part-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "HeavyTruck")))))

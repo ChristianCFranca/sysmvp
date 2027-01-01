@@ -50,7 +50,7 @@ class Camera {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f33252bb13e9af7169a9edcdaea473e5584a6112d99f14896a7bd8aafd527225"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d52659f87e5ffdd2f1ea2495d277eff4368f56a7e4b5a20a72470869b3f81ced"))
   (declarations
     (declaration (id (node (document "memory://snapshot/camera.md") (qualified-name "Camera"))) (kind class-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/camera.md") (path (named (kind class-def) (name "Camera")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

@@ -73,7 +73,7 @@ package ReferenceScalars {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f1edc6f315ac3baa5bc8ac7e4c8f61196ddceffd8c0a7e1f650deb42044869e6") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4557af8d5e5748ce31ad92ff3d19b4179de1cc426b4cbc29aa7c7108d094db41") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/reference_scalar_refinements.md") (qualified-name "ReferenceScalars"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/reference_scalar_refinements.md") (path (named (kind package) (name "ReferenceScalars")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

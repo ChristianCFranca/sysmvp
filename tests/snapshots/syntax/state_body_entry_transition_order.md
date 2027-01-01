@@ -53,7 +53,7 @@ package States {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:c428aaab2c703008b72a8d8eee3f9ef0b11a7df3bbdbfe425bf41540726cbfb8"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:e6fa612da16aaefc3947cc5fe3b1a9b157cd09f4dc6825d09ddc8dad6769bf7d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/state_body_entry_transition_order.md") (qualified-name "States"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/state_body_entry_transition_order.md") (qualified-name "States::EntryTransitionAfterDo"))) (kind state-def) (membership (kind owning) (visibility default)))

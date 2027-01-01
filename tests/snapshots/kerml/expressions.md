@@ -237,7 +237,7 @@ package Expressions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9e2568fc3e2e3ee6cb5f054cda7c1509a134a27221736f90151ad7c73d992cc9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2528039dbe274db8a8f08cd5958188a96dcfa24c774e0f05735069bfb9c22a3b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/expressions.md") (qualified-name "Expressions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/expressions.md") (path (named (kind package) (name "Expressions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarFunctions") (import (shape namespace) (recursive false))))))

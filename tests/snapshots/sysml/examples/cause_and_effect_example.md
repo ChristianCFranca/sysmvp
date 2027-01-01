@@ -229,7 +229,7 @@ package CauseAndEffectExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5777312f3daec0b3fe10c80234608c7b05ab9147a79b9adb6400011f59d55bcb"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f5b97784b741dc12d38cf8e2de29ddd05b61374f6af7ea308dac5a0638725272"))
   (declarations
     (declaration (id (node (document "memory://snapshot/cause_and_effect_example.md") (qualified-name "CauseAndEffectExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/cause_and_effect_example.md") (path (named (kind package) (name "CauseAndEffectExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "CauseAndEffect") (import (shape namespace) (recursive false))))))

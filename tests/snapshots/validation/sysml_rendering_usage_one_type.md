@@ -73,7 +73,7 @@ package RenderingTypes {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:913fd9f8ddfbe79bdf78c53ab5f600ff08628d1062d00474af84a3cc3c92dc10") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:657aa0f2db0f1c900616639d00ea753dc310540ac9f8867be387c37e56c25a00") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_rendering_usage_one_type.md") (qualified-name "RenderingTypes"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_rendering_usage_one_type.md") (qualified-name "RenderingTypes::RD1"))) (kind rendering-def) (membership (kind owning) (visibility default)))

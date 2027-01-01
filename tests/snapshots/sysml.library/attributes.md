@@ -70,7 +70,7 @@ standard library package Attributes {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:91da9e040c750c9bd283db247526f3b76bc826986cbcdea793273e35d2c14143"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:68323ef12fed4762012ba4b160b59f1129fe3cae86fe3ae94bcd2eba7b5887f6"))
   (declarations
     (declaration (id (node (document "memory://snapshot/attributes.md") (qualified-name "Attributes"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/attributes.md") (path (named (kind library-package) (name "Attributes")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for attributes and related structural elements \nin the SysML language.\n"))))

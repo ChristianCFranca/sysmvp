@@ -73,7 +73,7 @@ package Constraints {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:12d091cde006b2390b76e7e4c0013dc44a4fec5c0c7e7db6d6af1767be9bb316"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3d1297e5374d04b689c1f897179f220c814dadf418d0baffd1679c91f72858d8"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_assert_constraint_usage_reference.md") (qualified-name "Constraints"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_assert_constraint_usage_reference.md") (qualified-name "Constraints::Bound"))) (kind constraint-def) (membership (kind owning) (visibility default)))

@@ -122,7 +122,7 @@ package MessageEnds {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b42797db8a497f602b295e448fc0404eec5105b48789efe9173276659cf4a077") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:80953e4268281da048b8792aef7abd992528751aad515aa69c0ef8d72281343b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_message_typed_by_flow_definition_with_ends.md") (qualified-name "MessageEnds"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_message_typed_by_flow_definition_with_ends.md") (qualified-name "MessageEnds::Endless"))) (kind flow-def) (membership (kind owning) (visibility default)) (facts (modifiers abstract)))

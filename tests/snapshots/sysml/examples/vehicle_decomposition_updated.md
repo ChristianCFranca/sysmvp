@@ -86,7 +86,7 @@ package 'Vehicle Decomposition - Updated' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:56e4d4a7921028d959071e80fcb17a07212123a50f22fa4e82f469ae6fcf0918"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ce98fb8a28774c312ba9675a9cd2c9af7cf61086d075de06860628dcd212c08a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vehicle_decomposition_updated.md") (qualified-name "Vehicle Decomposition - Updated"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/vehicle_decomposition_updated.md") (path (named (kind package) (name "Vehicle Decomposition - Updated")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "Example from the SysML 1.6 spec, subclause 8.4.5 Constraining Decomposition,\nupdated for usage-focused approach.\n"))))

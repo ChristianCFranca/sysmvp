@@ -59,7 +59,7 @@ package ConjugationTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5812715a705e9a095dec7349601615db6d73251f221368d7219934ca1ba1b08a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:20b9448f50ddfeadc16f078dcd426a20181dfa4a829cafb6dc8abdb14ee58a1f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/conjugation_test.md") (qualified-name "ConjugationTest::A"))) (kind connection-def) (membership (kind owning) (visibility default)))

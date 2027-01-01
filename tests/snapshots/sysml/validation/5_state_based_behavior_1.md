@@ -326,7 +326,7 @@ package '5-State-based Behavior-1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7e2b99d1dd1ff6c8c441d76568d3d77ee37bea4f3d8e7d95ab32d9c792b67b7b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fb94488b6a9d1ec1218216daa487db489205ed43347c5ba5a608ec1e19fb4ee1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/5_state_based_behavior_1.md") (qualified-name "5-State-based Behavior-1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/5_state_based_behavior_1.md") (path (named (kind package) (name "5-State-based Behavior-1")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

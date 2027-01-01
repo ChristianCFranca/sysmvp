@@ -43,7 +43,7 @@ package 'State Decomposition-1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:2588d66618f7de421b941d0a30f100aae1cf89482d866cbfc2e3721a19822896"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:2088be993c6df15939efa908636ef1faaab9e83214b9cef1cecf08353cad1873"))
   (declarations
     (declaration (id (node (document "memory://snapshot/24_state_decomposition_1.md") (qualified-name "State Decomposition-1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/24_state_decomposition_1.md") (qualified-name "State Decomposition-1::VehicleOffSignal"))) (kind attribute-def) (membership (kind owning) (visibility default)))

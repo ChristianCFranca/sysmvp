@@ -61,7 +61,7 @@ package Crossing {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7b56ca6d9521cd119d32c31f1c704046d9c2828970ae41e06434050ccfb33486") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e7be5410387330289436d826c5e6aeec981c15380a5348a6e8cb1ae5311b46f2") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_cross_feature_authored_type.md") (qualified-name "Crossing"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_cross_feature_authored_type.md") (qualified-name "Crossing::Device"))) (kind part-def) (membership (kind owning) (visibility default)))

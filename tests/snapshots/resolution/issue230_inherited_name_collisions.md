@@ -407,7 +407,7 @@ package InheritedNameCollisions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d236740a7168aae233f07457ba32c673435ae004412d81525aebd0d4ee53d8c5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f365c57000625c2f88b51658f021da88a77256a1c98c692c3d31121b4d453d66"))
   (declarations
     (declaration (id (node (document "memory://snapshot/issue230_inherited_name_collisions.md") (qualified-name "InheritedNameCollisions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/issue230_inherited_name_collisions.md") (qualified-name "InheritedNameCollisions::Action"))) (kind part-def) (membership (kind owning) (visibility default)))

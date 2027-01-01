@@ -34,7 +34,7 @@ package GeneralNegative {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d47d606ad8216d8d2c02367b433b50fb2ffb1fdd6ba91f539cb9cafae7758e77") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:52f7856f42ce5855a135b917f1650da4927d5abd7aba4552b1ba1217eb41712d") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_general_unresolved.md") (qualified-name "GeneralNegative"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_unresolved.md") (path (named (kind package) (name "GeneralNegative")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -136,7 +136,7 @@ package GeneralNegative {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:ef986c3006c2cc6028521c815f79a9d1602fac68b57977b3a11a07d9ebc9ca66",
+  "modelDigest": "blake3:7cba40b5456a3530c5e87fc5e8f4b32f424e96e48a9ce4eacb2c5dfb3a49581c",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_general_unresolved.md",

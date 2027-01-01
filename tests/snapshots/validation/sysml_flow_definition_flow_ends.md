@@ -62,7 +62,7 @@ package Flows {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d8c0c13efc38d0b990c5900d88eba2b6558e848ca9d844f3c647d22e5af67f39"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3cab4c28ef3ad622df64fb4ed66e40017f9e4a3c7e9163b3c4d32d830c705e72"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_flow_definition_flow_ends.md") (qualified-name "Flows"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_flow_definition_flow_ends.md") (qualified-name "Flows::Binary"))) (kind flow-def) (membership (kind owning) (visibility default)))

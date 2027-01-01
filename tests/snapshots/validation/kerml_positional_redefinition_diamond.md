@@ -67,7 +67,7 @@ package Diamond {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:bce68d10f80400d7aec03ad20e3f3bb07d6a3606c422dba07f3f090c34fd838d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:68cdceb71650a9258ee972641885963a1c316647507521a262f06616db456990"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_positional_redefinition_diamond.md") (qualified-name "Diamond"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_positional_redefinition_diamond.md") (qualified-name "Diamond::A"))) (kind kerml-behavior) (membership (kind owning) (visibility default)))

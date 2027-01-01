@@ -87,7 +87,7 @@ package Parts {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:240df0ef75a95b22849915c0286f0ac16faa0a6749801f5da0006282ee75143f") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a56cd9f01d146998bf4b2bbef67e6d99f32b87321c54b006c435ce6bf0dc74b0") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/global_qualification_shadowed_library_root.md") (qualified-name "Parts"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/global_qualification_shadowed_library_root.md") (qualified-name "Parts::Local"))) (kind part-def) (membership (kind owning) (visibility default)))

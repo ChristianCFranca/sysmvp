@@ -72,7 +72,7 @@ package Subsettings {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:59a41814d16fb8cb8475cf9db5cbc7f7845eebc43c72e9724dfcc85e0aad73c5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:de318ea08f490bc77f73dc0df52656fc2b13f52598ccc2053048c82929e15034"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_subsetting_featuring_types.md") (qualified-name "Subsettings"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_subsetting_featuring_types.md") (qualified-name "Subsettings::Base"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

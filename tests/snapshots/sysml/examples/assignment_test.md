@@ -76,7 +76,7 @@ package AssignmentTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ad9d8dc2998ba110c6378a668956a9b15acfac8a0db31337d9263d97b11f33ba"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:11508fad0698fc8b1b9fa3d355b769967c5814ea434504900557ead1fefaa303"))
   (declarations
     (declaration (id (node (document "memory://snapshot/assignment_test.md") (qualified-name "AssignmentTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/assignment_test.md") (qualified-name "AssignmentTest::Counter"))) (kind part-def) (membership (kind owning) (visibility default)))

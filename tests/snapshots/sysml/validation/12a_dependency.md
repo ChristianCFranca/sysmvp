@@ -34,7 +34,7 @@ package '12a-Dependency' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:104467df48a37a5b2453df9ad55a2834364604f609cc4160f67b4f6eb2cd7689"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d925acf346a1dae705b2932cd70e701c522cda53efd945f7dfe76ea30fcc360e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/12a_dependency.md") (qualified-name "12a-Dependency"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/12a_dependency.md") (path (named (kind package) (name "12a-Dependency")) (anonymous (kind dependency) (ordinal 0))))) (kind dependency) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (dependencyClient (reference "Service Layer")) (dependencySupplier (reference "Data Layer")))))

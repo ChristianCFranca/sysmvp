@@ -55,7 +55,7 @@ package BooleanFilter {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:2b859ba9b926b5c605dac9a5082b5a338082fd0612b2c5fe0fc684566be0856e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:81ac13e718a8174568fee7924c561d315ff098dd1337f3935e0a8c311805fde0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/allocation_and_filters.md") (qualified-name "Allocations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/allocation_and_filters.md") (qualified-name "Allocations::Allocating"))) (kind part-def) (membership (kind owning) (visibility default)))

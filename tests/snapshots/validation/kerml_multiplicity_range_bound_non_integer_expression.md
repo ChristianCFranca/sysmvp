@@ -58,7 +58,7 @@ package Multiplicities {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f82e8264d3ee9017e56eca5773bd4c7ffea51f5d8f32ae8301a6e82f3ddbd369") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4e1ba14a999ffa6b70478e7d8be431eec8abe23916c0bc203709a89574cbe4f5") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_multiplicity_range_bound_non_integer_expression.md") (qualified-name "Multiplicities"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_multiplicity_range_bound_non_integer_expression.md") (qualified-name "Multiplicities::Counted"))) (kind kerml-classifier) (membership (kind owning) (visibility default)) (facts (multiplicity (lower expression) (upper expression))))

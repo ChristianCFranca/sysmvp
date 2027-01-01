@@ -74,7 +74,7 @@ package StateMembers {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:78422a016379969b817d21111f429b1a86ee0012ffebc37813016690826b95e4") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cc98ae9ab2f84c387db98fa0956c7fb014d3d435864467c4942833e039aa6995") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/state_body_parts_and_constraints.md") (qualified-name "StateMembers"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/state_body_parts_and_constraints.md") (qualified-name "StateMembers::Counter"))) (kind part-def) (membership (kind owning) (visibility default)))

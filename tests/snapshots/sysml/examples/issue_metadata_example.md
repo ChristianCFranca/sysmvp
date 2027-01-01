@@ -100,7 +100,7 @@ package IssueMetadataExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f48de27a1b66301ced203d526cdc5849728ef317b522a0ef987dd7d9f84fb7ca"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ff5db6ae14eecf935c9e7ccee92c8ca2dbf574f6034a2a654c324a1082f2e510"))
   (declarations
     (declaration (id (node (document "memory://snapshot/issue_metadata_example.md") (qualified-name "IssueMetadataExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/issue_metadata_example.md") (path (named (kind package) (name "IssueMetadataExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ModelingMetadata::Issue") (import (shape membership) (recursive false))))))

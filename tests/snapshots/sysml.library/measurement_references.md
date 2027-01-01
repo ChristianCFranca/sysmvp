@@ -1102,7 +1102,7 @@ standard library package MeasurementReferences {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:72877d4bb8bba33fc91161ad9fa5ad792b3aa225d78e3d1ce29644858a06c7c9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:553e213fd6eefb241f6561dacfb37a13ba9e1212e77bfae0c2e7c2d5be1ff515"))
   (declarations
     (declaration (id (node (document "memory://snapshot/measurement_references.md") (qualified-name "MeasurementReferences"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/measurement_references.md") (path (named (kind library-package) (name "MeasurementReferences")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the representations for measurement references.\n"))))

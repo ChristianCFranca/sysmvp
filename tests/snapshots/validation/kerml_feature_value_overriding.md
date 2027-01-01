@@ -73,7 +73,7 @@ package Values {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0a1eb3cecf58bdd0a8ab91f0a87800200b2a9f2d81b8440762e1f7567a9a0e3a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:745ef830cfa90c92f74e04c1ed26446a91ab192845ed1411299524cfaf5d4ebf"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_value_overriding.md") (qualified-name "Values"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_value_overriding.md") (qualified-name "Values::Base"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

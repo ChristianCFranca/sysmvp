@@ -40,7 +40,7 @@ package Connections {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:38328579ad057890779209bd0687fcfc4d8f6a7fdee37ee37943174d3a0b1b62"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:f36bc577dc747c41c170eb41e238d232de6f499bf516c78d39549a52fdb0436b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_connector_spelling_in_sysml.md") (qualified-name "Connections"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_connector_spelling_in_sysml.md") (qualified-name "Connections::A"))) (kind part-def) (membership (kind owning) (visibility default)))

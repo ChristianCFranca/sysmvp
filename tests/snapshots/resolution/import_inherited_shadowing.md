@@ -36,7 +36,7 @@ probe model.sysml 4 22 imports=Mot fix-imports
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c2d3dda7eb8b4cd6ba1bc2bdf935fdf8fee3c5c22096c60f7d66b2d9028b8bc9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d01901e8eb805cbddd830a3050c7516f4d1a7282ce161ed20d93fa0da1d60ba7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Components"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Components::Motor"))) (kind part-def) (membership (kind owning) (visibility default)))

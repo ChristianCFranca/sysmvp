@@ -70,7 +70,7 @@ package 'Individuals and Roles' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:88c93f5d814062aa9fbe7042cdd7aec92834d6523fde2cf5c9aa2a3596ce6ea2"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a9340c2a5a5c159000d66d3525a9221f8e6146279a92e34cc9f0fa4cb6e8ddb4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/28_individuals_and_roles_1.md") (qualified-name "Individuals and Roles"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/28_individuals_and_roles_1.md") (path (named (kind package) (name "Individuals and Roles")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Part Definition Example") (import (shape namespace) (recursive false))))))

@@ -23,7 +23,7 @@ require_no_diagnostics=true
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5b50ba1cc9d5eec416f691ae7e941a14ae7077edba30e9d020cd747dbffd998f") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:97ed33a30b4be665dda7c23167d09540220935e14fae016a3499251e8dccc290") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/tests/fixtures/use_case_general_view.sysml") (qualified-name "TicketMachineCases"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/tests/fixtures/use_case_general_view.sysml") (path (named (kind package) (name "TicketMachineCases")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "StandardViewDefinitions::GeneralView") (import (shape membership) (recursive false))))))
@@ -541,7 +541,7 @@ require_no_diagnostics=true
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:6b446fe07c1e03d29ae8c6be87e1ff6c2e1d99381094aea168c14ed2aeab6e3a",
+  "modelDigest": "blake3:7cad3d940664ff472f1eae9e594422b417f03f2c4004d0c14e35a04d8dad27e1",
   "documents": [
     {
       "uri": "memory://snapshot/tests/fixtures/use_case_general_view.sysml",
@@ -941,7 +941,7 @@ require_no_diagnostics=true
         "name": "MachineService",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:5f26e4632feb0263b8cbf7430eeb1b35d6f6c68eb616cefdd128e5170339853e",
+        "presentationKey": "p:4351ea2830a83f23caffa4d03b97e24f8ce1858c1139e7a9f06b6cde93db23e2",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -960,7 +960,7 @@ require_no_diagnostics=true
         "name": "authorizePayment",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:e57c10799dfea7a583d4660efca80b68b8d43e754e34a97ab96576c3b1a5c28a",
+        "presentationKey": "p:5ade6c16fd9015c85072a6b6b03b435650a53c8498a4ef8ecc0ffb42dd2641a4",
         "reference": 4,
         "source": 12,
         "stateSubaction": null,
@@ -1008,7 +1008,7 @@ require_no_diagnostics=true
         "name": "buyTicket",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:6d104c15b6d4460dd829b510dbc038e668d7a370a881037ca863a9322fc5a8c0",
+        "presentationKey": "p:0160fe2be5f4ebd0703882136a01d9e691811ef5dad3389506b6b6c347a8a280",
         "reference": 5,
         "source": 1,
         "stateSubaction": null,
@@ -1033,7 +1033,7 @@ require_no_diagnostics=true
         "name": "paymentService",
         "notationRole": "usage",
         "owner": 2,
-        "presentationKey": "p:d250687beb6e4158912ddade322d12699b3585db1dbb96633c6f0117fe6af4e5",
+        "presentationKey": "p:9b078afbd090b9864118d406140db996d604b16a53a2631f07a1be8bf45541c3",
         "reference": 9,
         "source": 7,
         "stateSubaction": null,
@@ -1058,7 +1058,7 @@ require_no_diagnostics=true
         "name": "passenger",
         "notationRole": "usage",
         "owner": 2,
-        "presentationKey": "p:69c6191ad0f203275be0bedc1bc51235175e178d5dc24ac7b80f63dc40ee934d",
+        "presentationKey": "p:87d1fd2ebb6ea185fdd3b7c798aa1929a03e23ffc17c45145fe6d69618eb3095",
         "reference": 8,
         "source": 5,
         "stateSubaction": null,
@@ -1083,7 +1083,7 @@ require_no_diagnostics=true
         "name": "machine",
         "notationRole": "reference-usage",
         "owner": 2,
-        "presentationKey": "p:70a5a94c49fe370ee6827d727515281c701cc03938a978d0e097e496a39e75bd",
+        "presentationKey": "p:f9cf07eb9706a72a7402ee9555f2bdc027aefe035ad60fa4eeb2356f4e4c6687",
         "reference": 7,
         "source": 3,
         "stateSubaction": null,
@@ -1111,7 +1111,7 @@ require_no_diagnostics=true
         "name": "issueTicket",
         "notationRole": "usage",
         "owner": 2,
-        "presentationKey": "p:b95b2fcfd78daca3626c7479334105ebb1e61b0a84088c2d4905888d893b54a3",
+        "presentationKey": "p:7045045023a3b225d883a1612871a93e1532a136b3c675ecb00bad5ef00ef77e",
         "reference": 6,
         "source": 10,
         "stateSubaction": null,

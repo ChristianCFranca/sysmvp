@@ -83,7 +83,7 @@ package Expr {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5daeedcb6905727a04999fb1942219d97d5d1f71ba0e46114f08dce37a344a24") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5e4982230d66a53659929763402bbd44c4e6bfa765cdaf6791c23476a260d1e0") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/expressions_units.md") (qualified-name "Expr"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/expressions_units.md") (path (named (kind package) (name "Expr")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

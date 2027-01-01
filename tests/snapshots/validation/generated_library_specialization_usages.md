@@ -104,7 +104,7 @@ package GeneratedUsages {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:98baf1885f0c8afd3e84f4191e374527c8dda41019d42ed96732e2de26fda182") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:432890dbc877898b57acbf62a106368e6764d50b6a3a8bb375c15fccc2545373") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_library_specialization_usages.md") (qualified-name "GeneratedUsages"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_library_specialization_usages.md") (qualified-name "GeneratedUsages::ActionUsage"))) (kind action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))

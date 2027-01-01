@@ -167,7 +167,7 @@ package 'Calculation Definitions' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a96c4a1f26206beaa375e0b245d9ab349df38c4fb184b7babefe44feb0e1dfdc"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:02947584b5bf6c786fcdca107044872d5b1bd952f519e0a25ee6cd9e648cd154"))
   (declarations
     (declaration (id (node (document "memory://snapshot/30_calculation_definitions.md") (qualified-name "Calculation Definitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/30_calculation_definitions.md") (path (named (kind package) (name "Calculation Definitions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

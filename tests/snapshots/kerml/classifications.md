@@ -32,7 +32,7 @@ package Classifications {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f3622e12bbebda568226cf14ac65601292794dde40079b5291f24892a83838c4"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b59421ec337461c3f5efed448561c01c0cbb38728eabfedc1f0894ccc446e951"))
   (declarations
     (declaration (id (node (document "memory://snapshot/classifications.md") (qualified-name "Classifications"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/classifications.md") (qualified-name "Classifications::T"))) (kind class-def) (membership (kind owning) (visibility default)))

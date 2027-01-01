@@ -101,7 +101,7 @@ standard library package Allocations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f329353e28f4a856cc2df4eba2f494e83727c95fd932e757c42296627a8dbec4"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e3cc052cd95bb8743e3863c44e8e8e50dde3cb5cc7c54ed458b4dcb6c3bae2ca"))
   (declarations
     (declaration (id (node (document "memory://snapshot/allocations.md") (qualified-name "Allocations"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/allocations.md") (path (named (kind library-package) (name "Allocations")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for allocations and related structural elements\nin the SysML language.\n"))))

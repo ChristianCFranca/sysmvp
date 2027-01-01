@@ -194,7 +194,7 @@ package 'Turbojet Stage Analysis' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5fda868ee1099f7ff6c033e5fe93f075821ae25a852f67193ef358ba2db7fedd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9cd3643b99007416a728e794433937513e1462edbf4a199a3a86906968d3504b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/turbojet_stage_analysis.md") (qualified-name "Turbojet Stage Analysis"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/turbojet_stage_analysis.md") (path (named (kind package) (name "Turbojet Stage Analysis")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "Quantities::ScalarQuantityValue") (import (shape membership) (recursive false))))))

@@ -463,7 +463,7 @@ standard library package DataFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c7941f4e013e818875fab0e69d521b5136ebed80428851eb1145002f31b0210b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:56c404d95b584c70e0e1b04b5b272c235efed96ad8c34adaeb354d3fdf677e1a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/data_functions.md") (qualified-name "DataFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/data_functions.md") (path (named (kind library-package) (name "DataFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the abstract base functions corresponding to all the unary and binary operators \nin the KerML expression notation that might be defined on various kinds of DataValues.\n"))))

@@ -46,7 +46,7 @@ package ResultTerminators {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:d2395fb99c442a09791395f820fbcead5cbd2b44ebc8081ab48338ff0e2462c0") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:ee88ab91a2197b1ef6d8d2d9e5fbe10ad62e197ce28c6835fb15d4843ab9d8e3") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/issue230_result_terminator.md") (qualified-name "ResultTerminators"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/issue230_result_terminator.md") (qualified-name "ResultTerminators::bad"))) (kind constraint) (membership (kind feature) (visibility default)))

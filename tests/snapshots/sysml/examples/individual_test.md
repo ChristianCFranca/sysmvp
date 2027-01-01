@@ -57,7 +57,7 @@ package IndividualTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9fad642d0341d33154e7d20e6683de6492d26a4969d349f3f3dff377a19eec5b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c66214d245186a03c06095f5eefefe698012ff156b3937632c98da357575a626"))
   (declarations
     (declaration (id (node (document "memory://snapshot/individual_test.md") (qualified-name "IndividualTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/individual_test.md") (qualified-name "IndividualTest::A"))) (kind action-def) (membership (kind owning) (visibility default)))

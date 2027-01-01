@@ -40,7 +40,7 @@ package Model { classifier Base; classifier Derived differences Base; }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0cda14fd54e817ea42087b52f34a8ec1ae1719eebb099afc691a596cc5cd622f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5cd49bff38d3126aaf8a05a44cd377868d2fe8b1f898c0c48c3acafcbf78ea64"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_differencing.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_differencing.md") (qualified-name "Model::Base"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

@@ -190,7 +190,7 @@ package FramedConcerns {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4555422ec61e73e55bda51c55df4780010b10e41091afb635e8a5e40ac547f8b") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cd1eedd611a5cfa90a9ef4b85ac7ddd5ebfc8473f06ee8a5f8d7a849caa3a93b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/framed_concern_hides_definition.md") (qualified-name "FramedConcerns"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/framed_concern_hides_definition.md") (path (named (kind package) (name "FramedConcerns")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Library") (import (shape namespace) (recursive false))))))

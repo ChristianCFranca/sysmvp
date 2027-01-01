@@ -74,7 +74,7 @@ er E specializes C intersects A, B;
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:668d0b65885cb2b0ea395c641912956031d700fb30e8f5cb6e0ce9f07d6e8d82"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:2439c333d112e4f9ca547f9fa3c4ac182c8864f1e2238ac739e57004ba3f5022"))
   (declarations
     (declaration (id (node (document "memory://snapshot/fuzz_crash_multiline_note_idempotence.md") (qualified-name "ers"))) (kind package) (membership (kind owning) (visibility default)))
   )

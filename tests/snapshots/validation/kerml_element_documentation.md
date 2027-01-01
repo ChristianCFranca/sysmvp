@@ -44,7 +44,7 @@ package Model { action def Vehicle { doc /* vehicle documentation */ language "A
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0918f0460b2fd4d478e7477d8a18c7569d84eaae700fd73da96a7076236b198f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:279f5c8779a7ef1d18be32ba94c10902625cbf9664ea2f494f90c50b830abdd1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_element_documentation.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_element_documentation.md") (qualified-name "Model::Vehicle"))) (kind action-def) (membership (kind owning) (visibility default)))

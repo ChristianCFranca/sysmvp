@@ -19,7 +19,7 @@ part def Vehicle { }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:28450cbff97f79df05bafe190cc9ce2026b3a89b2aafd6c5017ec9f06542a763"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:cfe291e2dcdc286cf3cf93143bdf3de47a584001919d52911f8fd82a264628c7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_part_def.md") (qualified-name "Vehicle"))) (kind part-def) (membership (kind owning) (visibility default)))
   )

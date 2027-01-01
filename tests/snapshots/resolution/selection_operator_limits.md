@@ -60,7 +60,7 @@ package SelectionLimits {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness unsupported-syntax) (has-evaluation true) (source-digest "blake3:24a4d9088587a681c22af98f04a5b88ced3103641945cb20b85acffa1326487a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness unsupported-syntax) (has-evaluation true) (source-digest "blake3:0883dfed37643e3ebb051e537335e43e8b58c78a0f83a28073ef97f1dd75a0f9") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/selection_operator_limits.md") (qualified-name "SelectionLimits"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/selection_operator_limits.md") (qualified-name "SelectionLimits::Item"))) (kind item-def) (membership (kind owning) (visibility default)))

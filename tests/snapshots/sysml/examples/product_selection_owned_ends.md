@@ -65,7 +65,7 @@ package ProductSelection_OwnedEnds_SysML {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3110c43a0f2c985ff5e7af2cc47abc46ac75d146dc413a51f446e818647b6512"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8ba822cb235bc737bf713f56f9321b50273302de6dadb34f7e408714ca690682"))
   (declarations
     (declaration (id (node (document "memory://snapshot/product_selection_owned_ends.md") (qualified-name "ProductSelection_OwnedEnds_SysML"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/product_selection_owned_ends.md") (qualified-name "ProductSelection_OwnedEnds_SysML::OnlineCustomer"))) (kind item-def) (membership (kind owning) (visibility default)))

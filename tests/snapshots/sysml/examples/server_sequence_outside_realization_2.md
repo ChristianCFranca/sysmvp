@@ -463,7 +463,7 @@ package ServerSequenceOutsideRealization_2 {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1fb3ffb842398e50bd28980b8aceb35d30f1b2de038568888dafb95deaddd044"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:84cd4a61c4e8f805bf36ec2773b1aef03312a054a8abeaf4cb20a4dde1727696"))
   (declarations
     (declaration (id (node (document "memory://snapshot/server_sequence_outside_realization_2.md") (qualified-name "ServerSequenceOutsideRealization_2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/server_sequence_outside_realization_2.md") (path (named (kind package) (name "ServerSequenceOutsideRealization_2")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::String") (import (shape membership) (recursive false))))))

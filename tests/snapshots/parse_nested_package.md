@@ -21,7 +21,7 @@ package Outer {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:37f20984c2f3dff72a480a48f29691e84df00b71eeaf2dd7376fa6653b1fbb21"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:cd7ae4eb83148a7971aab0707ed9d01ebc8656939e70274b9da054a2a8d04c59"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parse_nested_package.md") (qualified-name "Outer"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parse_nested_package.md") (qualified-name "Outer::Inner"))) (kind package) (membership (kind owning) (visibility default)))

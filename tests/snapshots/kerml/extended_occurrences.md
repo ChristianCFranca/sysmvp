@@ -204,7 +204,7 @@ package ExtendedOccurrences {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e96e000abb5d128f86aa2eaa5f9fc205fbb9738bc04072503844e714496e12c8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a32bead4eecf1f7f8b4a16f1fb7b1efca6e0066d0e43e7074cc3c3c4338c2b8a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/extended_occurrences.md") (qualified-name "ExtendedOccurrences"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/extended_occurrences.md") (qualified-name "ExtendedOccurrences::ExtendedObject"))) (kind kerml-structure) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "ExtendedOccurrence")))))

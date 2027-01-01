@@ -487,7 +487,7 @@ standard library package NumericalFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:29c4f894f711a36d064ea7c0e3b75546b82e3bafffdc6a6efdaba5b790a7a253"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4bca0f803b36056f065a7511dea6ebee1ac2a6e4144649409f909ef123cc37f2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/numerical_functions.md") (qualified-name "NumericalFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/numerical_functions.md") (path (named (kind library-package) (name "NumericalFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines abstract functions on Numerical values for general arithmetic and comparison operations.\n"))))

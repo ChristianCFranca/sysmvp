@@ -47,7 +47,7 @@ package Performing {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:21f4316750d403dc94c35c03da896bea6e8291a3b93856a93080f331ae6cd455") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:354349381d7836548a8b66642b3b0da1c2e6e648a6b95286eb25ec51d63b15de") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Performing"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Performing")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -711,7 +711,7 @@ package Performing {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:177624be6d3283b49af04e90f7553464104d4a5e4eb62dedb56260b8f48eaa8c",
+  "modelDigest": "blake3:ca0039b04bc3a635ca46225f409139a672096b6f8bba4051e1477bb5e0acc383",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -1092,7 +1092,7 @@ package Performing {
         "name": "Station",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:7aa9076ef49e63d4fc8f75b989ee8379b2b9f2606621f5fd49638cd7225af910",
+        "presentationKey": "p:75a782c276891dedffc41d8e05e1ade4c056df16472ad2e257552011207ba06b",
         "reference": 1,
         "source": 2,
         "stateSubaction": null,
@@ -1127,7 +1127,7 @@ package Performing {
         "name": "maintain",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:d4d45b82d61c76b337f62665ae762ca2a5dacdad2fcbc9ec669c2312e5336947",
+        "presentationKey": "p:f81838801dc0176b6c72ae62835dc958fd4087a1c2949c83cdce0b4a935f0749",
         "reference": 2,
         "source": 3,
         "stateSubaction": null,
@@ -1146,7 +1146,7 @@ package Performing {
         "name": null,
         "notationRole": "usage",
         "owner": 1,
-        "presentationKey": "p:385b627e41793ca4286126db08aab30dcc185e105b2c8abb62e25e2c033fe59b",
+        "presentationKey": "p:bc951b6c5d12007ae09bfc6cd586de12ab58a24b9b910f78c82a1f36c659e3d6",
         "reference": 9,
         "source": 8,
         "stateSubaction": null,
@@ -1173,7 +1173,7 @@ package Performing {
         "name": "pump",
         "notationRole": "usage",
         "owner": 1,
-        "presentationKey": "p:21ce0200e4ae015c67e87c45f48c41a680e7cc11764ff0811333927d50386472",
+        "presentationKey": "p:985bc834721b545656ab38ce8c410d6e34fc3853d5c20175bd755d1d3892ed35",
         "reference": 5,
         "source": 4,
         "stateSubaction": null,
@@ -1198,7 +1198,7 @@ package Performing {
         "name": "plug",
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:1e0d4c06f65dc4c6e301a9de230707aaac5fe8e4094bb42a36b8061091a55a60",
+        "presentationKey": "p:68299b0d9d785b0558598dee4b1e6a25a9f769606dd4636b4e97e4564fe80f88",
         "reference": 7,
         "source": 0,
         "stateSubaction": null,
@@ -1231,7 +1231,7 @@ package Performing {
         "name": "meter",
         "notationRole": "usage",
         "owner": 1,
-        "presentationKey": "p:bc9562b12a6920cc06c754f0207615e005cc051de9ec3f2e2608fdb83d73b776",
+        "presentationKey": "p:e4449ac4c4232ede73ad826a09780d7d3eebe1aeee6672afe066138eb71e6e20",
         "reference": 4,
         "source": 6,
         "stateSubaction": null,
@@ -1256,7 +1256,7 @@ package Performing {
         "name": "plug",
         "notationRole": "usage",
         "owner": 5,
-        "presentationKey": "p:5363d236a635d54482a51eb26da53a160ed8702d9d61383e567ab2b9d0cacea1",
+        "presentationKey": "p:67e0b7b52897728f584cda7e2cbeec59d9937de1d49c0844f4232954089af866",
         "reference": 7,
         "source": 0,
         "stateSubaction": null,

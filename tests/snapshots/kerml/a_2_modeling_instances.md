@@ -86,7 +86,7 @@ package ModelingInstancesWithAtoms {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cfd63376386d8be35052ace337897b2f08071dc53fd8f83260a7c235241c90cd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4053106d3bbcd915932e04ba6432aab86c0d4bd38877f3c2804aa4ead1d2264a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/a_2_modeling_instances.md") (qualified-name "ModelingInstances"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/a_2_modeling_instances.md") (path (named (kind package) (name "ModelingInstances")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text ""))))

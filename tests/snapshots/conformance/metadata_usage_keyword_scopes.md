@@ -78,7 +78,7 @@ package MetadataKeywordScopes {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:230ba7ea5b2eae1873c26dc5d4e247fc37d0513dd57a6f7462316736a4b550ae"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:48f21a611cf98f847bcd92ec4095519faf90340ffe8b83d90856a42d257e007f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/metadata_usage_keyword_scopes.md") (qualified-name "MetadataKeywordScopes"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/metadata_usage_keyword_scopes.md") (path (named (kind package) (name "MetadataKeywordScopes")) (anonymous (kind dependency) (ordinal 0))))) (kind dependency) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (dependencyClient (reference "Subject")) (dependencySupplier (reference "Need")))))

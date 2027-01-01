@@ -70,7 +70,7 @@ package Scoping {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:951f38c53d6ea79bd1d7dad382410495985f1c491b0b6500702fbc73616bc898"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:1f446de48a973388583c819a282adaafeb573d13453bc79004f9de1169ee4729"))
   (declarations
     (declaration (id (node (document "memory://snapshot/scoping.md") (qualified-name "Scoping"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/scoping.md") (qualified-name "Scoping::P1"))) (kind package) (membership (kind owning) (visibility default)))

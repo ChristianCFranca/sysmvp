@@ -70,7 +70,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e21c651a9dcfb6ff1c0f240bde9188801b5c903e250cf803a81d9b29e06e76bd") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:bceff82878a46635835231a92dc0681627695187abd0916d7fe1d3bbdce1e506") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/semantic_metadata_inherited_base_type.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/semantic_metadata_inherited_base_type.md") (path (named (kind package) (name "P")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility public)) (authored (membership (kind import) (visibility public)) (relationships (membershipImport (reference "Metaobjects::SemanticMetadata") (import (shape membership) (recursive false))))))

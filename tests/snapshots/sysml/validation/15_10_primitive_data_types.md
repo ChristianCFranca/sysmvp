@@ -179,7 +179,7 @@ package '15.10-Primitive Data Types' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:662cef80d3c0522bc932ef94fcbdf50c6cfc15efba1ede226d2367e2e2bd81f9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2d9bc1d063cdac8b7863f5d7ce2ab7ebf4140745c05c4953bc4bc29d95de7c4a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/15_10_primitive_data_types.md") (qualified-name "15.10-Primitive Data Types"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/15_10_primitive_data_types.md") (path (named (kind package) (name "15.10-Primitive Data Types")) (anonymous (kind comment) (ordinal 0))))) (kind comment) (membership (kind owning) (visibility default)) (documentation (comment (text "Primitive data types are defined in normative model libraries.\nAny more specialized data types can be declared in user-defined \nmodel libraries or models as needed.\n"))))

@@ -93,7 +93,7 @@ package Diamond {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:eb11ae77bf37857455b0ba752ac865211bd82a91f6ad27d1a8d5f9c9ab7620ff") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d108cd9a5ae1ad847e2d3757be63636b92e718d4e4efbaa437959e22b697d239") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/contextual_constraint_diamond.md") (qualified-name "Diamond"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/contextual_constraint_diamond.md") (path (named (kind package) (name "Diamond")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

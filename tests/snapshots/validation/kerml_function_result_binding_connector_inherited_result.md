@@ -36,7 +36,7 @@ package Functions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b485b4ae1e35f2dc55cd48ec715f1165c80c8e8c2336dae65327e309f0f60dff") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dedbe176c505eedefbc400b8bd15e3ef785adaaee642bdbf9a118bfc8e2b870e") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_function_result_binding_connector_inherited_result.md") (qualified-name "Functions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_function_result_binding_connector_inherited_result.md") (qualified-name "Functions::One"))) (kind kerml-function) (membership (kind owning) (visibility default)))

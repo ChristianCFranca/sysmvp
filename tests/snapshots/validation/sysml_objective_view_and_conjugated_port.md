@@ -59,7 +59,7 @@ package Ports {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b8d313c25d66deb3517be165bb56a3ea7ab6a7401afc14d736cf3aa11fd1fea0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:43d5d8f00edc3b5ebe8e0bacc5c908f7b33fe3dd6d4a6e48cdf5ed92e83ed2ab"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_objective_view_and_conjugated_port.md") (qualified-name "Cases"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_objective_view_and_conjugated_port.md") (qualified-name "Cases::Inquiry"))) (kind case-def) (membership (kind owning) (visibility default)))

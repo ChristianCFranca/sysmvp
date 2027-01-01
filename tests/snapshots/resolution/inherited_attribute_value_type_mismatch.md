@@ -55,7 +55,7 @@ package Demo {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:bbfc04eefcb5ad73c876ce2334f16d74004eaeaf909165a1ad5cc5952db64244"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:19e15af4e3d8a8bf441e219038ea315943f75d5b204cff11ba05e8e36fec601f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/inherited_attribute_value_type_mismatch.md") (qualified-name "Demo"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/inherited_attribute_value_type_mismatch.md") (qualified-name "Demo::ManagedRequirement"))) (kind requirement-def) (membership (kind owning) (visibility default)))

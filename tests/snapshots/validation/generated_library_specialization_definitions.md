@@ -48,7 +48,7 @@ package GeneratedDefinitions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e3f0c063d8d017e6dd321cb29e216ecab7ada71f67566dd23e0211c681a1d5d3") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2a116bbd21f862cafda2d48859ab8ac5efc35b1c7f66d4741d64605ac5852236") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_library_specialization_definitions.md") (qualified-name "GeneratedDefinitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_library_specialization_definitions.md") (qualified-name "GeneratedDefinitions::AllocationDefinition"))) (kind allocation-def) (membership (kind owning) (visibility default)) (facts (modifiers abstract)))

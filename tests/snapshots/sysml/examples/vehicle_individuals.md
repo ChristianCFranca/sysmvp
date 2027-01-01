@@ -277,7 +277,7 @@ package VehicleIndividuals {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:258254ddfa0b817c2a805b056c32da1667cbd8040a4623e76929114779a41069"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:44b9e9e1173f3c4423d0a395434ec0fdf8238040755ff32dc02309121a9290bd"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vehicle_individuals.md") (qualified-name "VehicleIndividuals"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/vehicle_individuals.md") (path (named (kind package) (name "VehicleIndividuals")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "VehicleUsages") (import (shape namespace) (recursive false))))))

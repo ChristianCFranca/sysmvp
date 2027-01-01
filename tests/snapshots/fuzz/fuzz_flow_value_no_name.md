@@ -63,7 +63,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6e964b148fa45be4740263a97413347a19682008f6e4055bff5dd194b1f5b6da"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3c3d6f0c7e00b25b7d8ef52ea6a8209569e5a6fef4e94b4a08197b128515569e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/fuzz_flow_value_no_name.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/fuzz_flow_value_no_name.md") (qualified-name "P::vehicle"))) (kind part) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Vehicle")))))

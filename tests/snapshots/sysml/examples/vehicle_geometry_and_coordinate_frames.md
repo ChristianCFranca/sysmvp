@@ -778,7 +778,7 @@ package VehicleGeometryAndCoordinateFrames {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0f27501c4d260cf44d6824bef4a3840ed32eb22a5e5cae253e073fe754d4076a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5c779e2ddaecfb69ed2588cbea2b876d264ccd51dc35e6c5de76ec4d0cabfa3e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vehicle_geometry_and_coordinate_frames.md") (qualified-name "VehicleGeometryAndCoordinateFrames"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/vehicle_geometry_and_coordinate_frames.md") (path (named (kind package) (name "VehicleGeometryAndCoordinateFrames")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "TrigFunctions") (import (shape namespace) (recursive false))))))

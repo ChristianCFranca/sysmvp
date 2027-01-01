@@ -951,7 +951,7 @@ standard library package VectorFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:518482515dd4b1c3a2fee0f815f72a7954dce00bf8033a2f199bfa7f3b540dc9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a08772e13a1a1f55c0df3ddfba719f925d214bfc9bcd9243da8bb18ba8d13d61"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vector_functions.md") (qualified-name "VectorFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/vector_functions.md") (path (named (kind library-package) (name "VectorFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines abstract functions on VectorValues corresponding to the algebraic operations\nprovided by a vector space with inner product. It also includes concrete implementations of these\nfunctions specifically for CartesianVectorValues.\n"))))

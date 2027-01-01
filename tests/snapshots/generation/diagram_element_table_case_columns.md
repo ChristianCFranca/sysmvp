@@ -60,7 +60,7 @@ package Kiosks {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:24a64ac15bf720d38a8c2c590270b188210f746b1623a02c18e43841e63867b1") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d6d35989897649b5eb2ce4ac9d05430cc385ea4b92071b27fdad7b2f0cdd786a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_element_table_case_columns.md") (qualified-name "Kiosks"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_element_table_case_columns.md") (path (named (kind package) (name "Kiosks")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -856,7 +856,7 @@ package Kiosks {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:cb699a53decd24e9cd9366e4f360ac7cd01201440be8b996b5df0875a03a23ec",
+  "modelDigest": "blake3:6e5277a2ed347d071a7336ba172ee6c17c830bb05bfcf232d2d3a386ec031722",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_element_table_case_columns.md",
@@ -1153,7 +1153,7 @@ package Kiosks {
         "name": "CleanScreen",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:70c8ec69d76fc77babee3be3abb81d8169a32dd645f65c13f4cedf11e6476ab4",
+        "presentationKey": "p:e8a5b3de12eb0a19b3e6fb8bed835196b7966bfc208e6b25619befe67f16bedd",
         "reference": 1,
         "source": 4,
         "stateSubaction": null,
@@ -1172,7 +1172,7 @@ package Kiosks {
         "name": "ReturnTicket",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:0b3a9756b296e92471eebfac275355ef903c0c0bb7411230eadf9489d80073a3",
+        "presentationKey": "p:91144d006af3eb5afde2af8b0f370b8c3e5424fe075a843ea1626cce708c8e65",
         "reference": 3,
         "source": 3,
         "stateSubaction": null,
@@ -1191,7 +1191,7 @@ package Kiosks {
         "name": "Restart",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:0e66c884ae2420057a3b646635262af539dbb4472401d4e60506109a685f29c2",
+        "presentationKey": "p:35cfa30cc6a5166f6b6e89252dd59b452a78944c4b7056374fb362fe1bc0137c",
         "reference": 2,
         "source": 5,
         "stateSubaction": null,
@@ -1210,7 +1210,7 @@ package Kiosks {
         "name": "BuyTicket",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:df73026e973e51fb9736321aaf722773e613f0bb1d2e0be471010739967fb536",
+        "presentationKey": "p:b548ca23bd490a6f7917e0a424dc2e84087d478f4915f881f1a957caafb2dbe7",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -1229,7 +1229,7 @@ package Kiosks {
         "name": "buyAtNight",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:676a3ac863a6b5c5eeabf2a0f51e41d854534d5ef365446ac5eb02f02124c14a",
+        "presentationKey": "p:1aadc8663bf784dbc3acd827b7a6b03571a0ddae4e84d1a64b19b4d68f2d6bfb",
         "reference": 4,
         "source": 1,
         "stateSubaction": null,

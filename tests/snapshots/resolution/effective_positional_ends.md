@@ -51,7 +51,7 @@ package Ends {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:fd231f5c3250dc6d9cc177e39dcd46d5031dc8fca51b6a821560982e4241ef5c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e4924278c381ec3bfbef0fad090b5153da872cb4775a6b4651be9ef420c78b4c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/effective_positional_ends.md") (qualified-name "Ends"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/effective_positional_ends.md") (qualified-name "Ends::Feed"))) (kind connection-def) (membership (kind owning) (visibility default)))

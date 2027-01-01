@@ -709,7 +709,7 @@ package EVSample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6366ca308154f69fb2c36e9672077272f5dd9ebf852658932ee478d60550246b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d2892a7ebbe9fa69fefbd6f7671cc43b880041a8863458efbac145dff0b95d79"))
   (declarations
     (declaration (id (node (document "memory://snapshot/evsample.md") (qualified-name "EVSample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/evsample.md") (path (named (kind package) (name "EVSample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "SI") (import (shape namespace) (recursive false))))))

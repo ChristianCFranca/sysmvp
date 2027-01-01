@@ -99,7 +99,7 @@ package UnnamedReturn {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6ca0c77f36a1d7822e3f2b0afd5a7e00a9d897cbb7312b57e645b6ecb7adcce1") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e8e9b43372dc935a267fb934700b28abc6dd05731337016f37920889e1497e0d") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/unnamed_return.md") (qualified-name "UnnamedReturn"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/unnamed_return.md") (path (named (kind package) (name "UnnamedReturn")) (anonymous (kind comment) (ordinal 0))))) (kind comment) (membership (kind owning) (visibility default)) (documentation (comment (text "In the body of another unnamed `return`, alone and beside a second redefinition. "))))

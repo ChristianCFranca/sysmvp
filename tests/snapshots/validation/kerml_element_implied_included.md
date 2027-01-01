@@ -75,7 +75,7 @@ package Implied {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5ccb99b0bc614b85c2dcd02230db1ec91e887e0f9ac871906b538166ff3cb722"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:efa4bbe709e62c5bb224dbf8fe9079e4d58503940eb83de366d54ca1074fa796"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_element_implied_included.md") (qualified-name "Implied"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_element_implied_included.md") (qualified-name "Implied::General"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

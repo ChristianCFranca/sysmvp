@@ -73,7 +73,7 @@ package 'Interface Decomposition Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1b8004cfd2c55ec7bea1e8fcd0fd2a436953465b549ac20be1c3178d33bd7efe"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9e3b95caaed004cff150937679ad69e2c615ab86fb50f62c5b6df36540043379"))
   (declarations
     (declaration (id (node (document "memory://snapshot/11_interface_decomposition_example.md") (qualified-name "Interface Decomposition Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/11_interface_decomposition_example.md") (qualified-name "Interface Decomposition Example::Faucet"))) (kind port-def) (membership (kind owning) (visibility default)))

@@ -101,7 +101,7 @@ package Roles {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:de2c01d9fcc465d59aeeabe4b799acfe1d1065adf8233b09da22ddd70dfab780") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ff743a0defe884669f1f89a4cf538d34e6e130d0e9f10142256fd8150fcb22a1") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_case_definition_only_one_objective_inherited.md") (qualified-name "Roles"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_case_definition_only_one_objective_inherited.md") (qualified-name "Roles::Double"))) (kind case-def) (membership (kind owning) (visibility default)))

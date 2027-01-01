@@ -104,7 +104,7 @@ package 'Metadata Example-2' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:06dcf825c5caaeab4b80e38313e3363f908aee08ac0313d0a9a8c50d5841a457"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5a1d6395be2c08312dc08d3ebce3f39c83c4a13b2184bfca3dd8314ebcd84e85"))
   (declarations
     (declaration (id (node (document "memory://snapshot/39_metadata_example_2.md") (qualified-name "Metadata Example-2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/39_metadata_example_2.md") (qualified-name "Metadata Example-2::computeDynamics"))) (kind action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))

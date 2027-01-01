@@ -1465,7 +1465,7 @@ standard library package ISQAcoustics {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e609464c7914710e8725b11927828f9b4bd05a3ffce40aac7d47d707be57d28d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0b3fea9aae640d9b6ccb159f527c1f73f25e7b018cc5db85630253f6ae96f1e5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/isq_acoustics.md") (qualified-name "ISQAcoustics"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/isq_acoustics.md") (path (named (kind library-package) (name "ISQAcoustics")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "International System of Quantities and Units\nGenerated on 2025-03-13T15:00:05Z from standard ISO-80000-8:2020 \"Acoustics\"\nsee also https://www.iso.org/standard/64978.html\n\nNote 1: In documentation comments, AsciiMath notation (see http://asciimath.org/) is used for mathematical concepts,\nwith Greek letters in Unicode encoding. In running text, AsciiMath is placed between backticks.\nNote 2: For vector and tensor quantities currently the unit and quantity value type for their (scalar) magnitude is \ndefined, as well as their typical Cartesian 3d VectorMeasurementReference (i.e. coordinate system) \nor TensorMeasurementReference.\n"))))

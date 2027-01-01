@@ -43,7 +43,7 @@ package NamedUsage {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dcb38eebec5f3e966c52817ac065ec9c7197279e375b7b1b0d4487831caeb397") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:017ba5d99886581583516272362cc4fa33b3ecf5f04d8073c0477c774f621fdf") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "NamedUsage"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "NamedUsage")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -550,7 +550,7 @@ package NamedUsage {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:3a267f2ca9e22e8bb1f5afa0c9c29058c1e88cc5fba4aaee45c273051f6765bd",
+  "modelDigest": "blake3:40c5eee96aa0a7e7a319f7acc7c42e6cf0865cd1ed451f51d364a0d7c40e44a0",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -1046,7 +1046,7 @@ package NamedUsage {
         "name": "run",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:01c42da5ade96f081cbaedcd78d2052e3bbf5fc3236d939ea6f26cc51319010e",
+        "presentationKey": "p:0a7ee0cd8e119fbba0cb327cf214427c4bb913753580022a602a312b42dcc129",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -1065,7 +1065,7 @@ package NamedUsage {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:93729fd75dc267f4b908065ed25b40e95a0b4faf84ac16808867da27f2896943",
+        "presentationKey": "p:9b81e794633f4fee51b94aa211c4b29ee029c191df2a78d0063ac78b4b57e682",
         "reference": 12,
         "source": 3,
         "stateSubaction": null,
@@ -1084,7 +1084,7 @@ package NamedUsage {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:d7c98e2107f28aff660f5677f1b615921abe9c66c4ebd18bb82e9bf01a571de6",
+        "presentationKey": "p:60908a4eec746bf1cda69a765daa46f4a344158128ce904d9cda834d0a7b8728",
         "reference": 13,
         "source": 8,
         "stateSubaction": null,
@@ -1112,7 +1112,7 @@ package NamedUsage {
         "name": "advance",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:5dcb34049638914293a9adac2ae44f7e89c64e4a02a7176e86ca1a46f18dec1b",
+        "presentationKey": "p:26dd0a65d3ad67c7f9f84b2003a8d0987d642a261b3816d28268778510aecbec",
         "reference": 3,
         "shortName": "inc",
         "source": 5,
@@ -1140,7 +1140,7 @@ package NamedUsage {
         "name": null,
         "notationRole": "reference-usage",
         "owner": 3,
-        "presentationKey": "p:9442e5f3ee72ecd650bc6b9d77eacb1667692f232250f1ec0e1c793908493fb7",
+        "presentationKey": "p:9d64a5545a080878639195ed96f83e428c20293737199d4aba43fcd283d901d0",
         "reference": 14,
         "source": 6,
         "stateSubaction": null,
@@ -1167,7 +1167,7 @@ package NamedUsage {
         "name": null,
         "notationRole": "unsupported",
         "owner": 4,
-        "presentationKey": "p:caa36a94ac179df9834d72fb770d374f8e304be0c721cb7ac578c16d6e84a4c0",
+        "presentationKey": "p:a639b0d0f125cf6e6bcbe08f04daebcce74e814295b5cd07a625e49f3f2ada8f",
         "reference": 15,
         "source": 6,
         "stateSubaction": null,
@@ -1186,7 +1186,7 @@ package NamedUsage {
         "name": null,
         "notationRole": "reference-usage",
         "owner": 5,
-        "presentationKey": "p:9a98588cf64c121c6bdd10a43ad6300c8988e38f7d2776852347f4a60d4bb5ec",
+        "presentationKey": "p:3f4190e2af09bf7f5fa43fbe051ae9f090c6292ec1e468e0d80a80927a5f4de5",
         "reference": 16,
         "source": 6,
         "stateSubaction": null,
@@ -1205,7 +1205,7 @@ package NamedUsage {
         "name": "count",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:0326ceb7d18bdc8ed769ae836cf3f92a2a185c2213f6e94189d9bc5d65eb4cbb",
+        "presentationKey": "p:3f04be5e57a7ea18f01d8811fa5ee12111cf2689888c791c773be00bc3ae241b",
         "reference": 6,
         "source": 1,
         "stateSubaction": null,
@@ -1231,7 +1231,7 @@ package NamedUsage {
         "name": "start",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:3bc7def1d065144d9fc3ff9e7409e1d2a124dadf50f3b0486bcb3f1801811bc5",
+        "presentationKey": "p:db1d0af10b20e6604b5325b7c2b5ef91f198f9e9cece9772a813575b0bc3683b",
         "reference": 9,
         "source": 11,
         "stateSubaction": null,

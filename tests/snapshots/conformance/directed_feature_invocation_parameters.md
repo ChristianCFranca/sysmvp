@@ -200,7 +200,7 @@ package DirectedFeatureInvocationParameters {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4507c7570e282340e3b486f38f4cfedc7ba7be11c290cb3957a67f03b692473a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5e2e1a840b88b68c04ffbd3177d2fb23f371c67f922ba6c6890be8afe9405c4f") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/directed_feature_invocation_parameters.md") (qualified-name "DirectedFeatureInvocationParameters"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/directed_feature_invocation_parameters.md") (path (named (kind package) (name "DirectedFeatureInvocationParameters")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

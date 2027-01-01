@@ -42,7 +42,7 @@ package Paths {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:71ab1fb5f243e07e3f77dd674ba4a5cf77bd3907e2980f35e117cfa792619c84"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f606f480de23a2a2a8bf8f2bb5d1b4c35140254e265cef56a687be70fd6b45be"))
   (declarations
     (declaration (id (node (document "memory://snapshot/binding_occurrence_paths.md") (qualified-name "Paths"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/binding_occurrence_paths.md") (qualified-name "Paths::Assembly"))) (kind part-def) (membership (kind owning) (visibility default)))

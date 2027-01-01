@@ -59,7 +59,7 @@ package Conjugations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f368780d36a72648022ea6ab2c214af2147037b9d0dc9b868f053627bdca9f66"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c720f5646afd27622e484268156bcfe6184b0c28a2bb30c1098ed22964e108df"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_specialization_specific_not_conjugated.md") (qualified-name "Conjugations"))) (kind package) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (explicitRelationshipEndpoint (reference "Conjugated")) (explicitRelationshipEndpoint (reference "B")))))
     (declaration (id (node (document "memory://snapshot/kerml_specialization_specific_not_conjugated.md") (qualified-name "Conjugations::A"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

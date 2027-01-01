@@ -35,7 +35,7 @@ package Parameters {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:eb0839e5237beb14f204b6623d60692c935d1e8d24147d7bdb641b664b65877e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:663f4d3e886d9341ad98bed53cadc27b28f96a106eec721c3be94d91f2f8e0af"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_parameter_redefinition_unlowered.md") (qualified-name "Parameters"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_parameter_redefinition_unlowered.md") (qualified-name "Parameters::Computing"))) (kind kerml-function) (membership (kind owning) (visibility default)))

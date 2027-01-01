@@ -36,7 +36,7 @@ package 'αβ' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:1e0d6f7db8113b60b7769eb5ca8b9c10ac5889ac9ee41343bd03ef0f7df0b63e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a2196d072d9f938977199a917f1d8d7ad1f0a30160d1b0de51c2f3795abd9259"))
   (declarations
     (declaration (id (node (document "memory://snapshot/unicode_identifiers.md") (qualified-name "αβ"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/unicode_identifiers.md") (qualified-name "αβ::é"))) (kind class-def) (membership (kind owning) (visibility default)))

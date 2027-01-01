@@ -57,7 +57,7 @@ package Metadata {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f493d5a21e91bed0adadf0e0bc53deca6f5cd89ffa29e56c4fe02b6340a07046"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6f2506ec7fd349827b902c87048335dde36c5ec07d95efaff26c79773dbbcc92"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_metadata_feature_metaclass_not_abstract.md") (qualified-name "Metadata"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_metadata_feature_metaclass_not_abstract.md") (qualified-name "Metadata::AbstractMarker"))) (kind kerml-metaclass) (membership (kind owning) (visibility default)) (facts (modifiers abstract)))

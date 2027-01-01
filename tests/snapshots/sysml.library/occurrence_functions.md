@@ -460,7 +460,7 @@ standard library package OccurrenceFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:56f90d729243583b9746e107bf2f1643a22b6e7fee58b408164f3d7b013a998a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:58c9203fcc2d2641022c2ad3626f751fc378c5db3875cef236723e6c51dd9da7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/occurrence_functions.md") (qualified-name "OccurrenceFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/occurrence_functions.md") (path (named (kind library-package) (name "OccurrenceFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines utility functions that operate on occurrences, primarily related to \ntime during which those occurrences exist.\n"))))

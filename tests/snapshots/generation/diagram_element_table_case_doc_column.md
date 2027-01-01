@@ -48,7 +48,7 @@ package Kiosks {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:abce5dc3b1fcfcacf258d65610c22082ffe7e783106967ad273e9cc98b0cda80") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2073274820a09c65fdce7370064007f38fdfa1468157fc12b04522b47bf3154c") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_element_table_case_doc_column.md") (qualified-name "Kiosks"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_element_table_case_doc_column.md") (path (named (kind package) (name "Kiosks")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -466,7 +466,7 @@ package Kiosks {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:7196e200ebc981add7da6caa9e9664739fe226fe98c18a34a2fcf2d5c7dd0750",
+  "modelDigest": "blake3:0ce642921603ef9f603fa7cc2fddc0e7c97acc9a22b77bf312572b67fb42982a",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_element_table_case_doc_column.md",
@@ -655,7 +655,7 @@ package Kiosks {
         "name": "CleanScreen",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:732f583f944a4d59fd150783cbd982934abfe188fc771eb3e6dda02a0ea07368",
+        "presentationKey": "p:85db5b1dcc9010a0bb5432f166df2b46af5f03c2ef1d4f27bc52cc5cc7389838",
         "reference": 1,
         "source": 2,
         "stateSubaction": null,
@@ -674,7 +674,7 @@ package Kiosks {
         "name": "ReturnTicket",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:b5615b22baa8bb774e60de938e9f6e03eae557190ae4b9ecb011966e9b5e1e45",
+        "presentationKey": "p:2fcaa0f94e0e0bc8af4b66ca0e78a64a9fa44d0b49ba7dc79369b2f7d1b74b1d",
         "reference": 2,
         "source": 1,
         "stateSubaction": null,
@@ -693,7 +693,7 @@ package Kiosks {
         "name": "BuyTicket",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:b80cfd6736774a2f085bb65a192401487c49cc57b07d168925a0a197862d0988",
+        "presentationKey": "p:cd7c534267600ec0e304b7c2fd87e7456e6066bf6748af7b8a9d39c10766880b",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,

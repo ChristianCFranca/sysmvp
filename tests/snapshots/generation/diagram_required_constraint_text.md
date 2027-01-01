@@ -36,7 +36,7 @@ package Checks {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:776042df1d22a0c9d7aacd9607d01c563ff7b4cd2ff6a7f1714d184a3a816fc5") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7017e7d43bc422df2856fdd91e75d23ddbd35fde92d71b2d6deec57cfcf5cc66") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Checks"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Checks")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -616,7 +616,7 @@ package Checks {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:37ec93c6da225a9b8949024779805ea4df6c0e4d99fe270c3e36e2bda62fc9a9",
+  "modelDigest": "blake3:7573213c2ec4d2d9a47d884bf9559e7056e5f85a95b9ed53d1eb4390ad09dd3d",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -849,7 +849,7 @@ package Checks {
         "name": "minimum",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:0535369950ed564d84b4fc1de4bee7e7bfb26d83ef7ec5b99679cb67504c2b03",
+        "presentationKey": "p:16694abb5c889000ff7eaf18443dfb66653ba4e38d659b75a79f1537243aa054",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -869,7 +869,7 @@ package Checks {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:092aa20b5c630337ceca1e6ac27395af93ea5a3c94b08cc57c9ba6ae92106c4a",
+        "presentationKey": "p:9ddf5b0c925477656633435cd792671b2e2ace1c45d07bd31239698a0a372841",
         "reference": 6,
         "requirementConstraintKind": "assumption",
         "source": 5,
@@ -889,7 +889,7 @@ package Checks {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:086e45a0d73b77b690c97b6580dc087c54f364701fcf035d5acac15b72fad253",
+        "presentationKey": "p:d19a13737e48212328adfc8e62e2e8861a8f8edba701a5eebfce5c47e1fb10c0",
         "reference": 5,
         "requiredConstraintText": "measured >= 4",
         "requirementConstraintKind": "requirement",
@@ -910,7 +910,7 @@ package Checks {
         "name": "named",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:c98be2ad003dce69b66fbaad35bba139836c501d5382e5d37cd3278563b5edad",
+        "presentationKey": "p:9e3b1906cebef4755176fb581cedcffe17e9ce64f159f4c4c8de44b30d745393",
         "reference": 2,
         "requirementConstraintKind": "requirement",
         "source": 4,
@@ -930,7 +930,7 @@ package Checks {
         "name": "measured",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:55a6282aca61016c2da8791fb3342a3d644aa972d0ad7618c4aa3815c212dfe3",
+        "presentationKey": "p:917460e5e87d967dfc153ee5748bc53e58191d22be3cfbad4663bacac2411db9",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,

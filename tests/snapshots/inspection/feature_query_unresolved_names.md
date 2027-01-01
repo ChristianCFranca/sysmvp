@@ -42,7 +42,7 @@ probe feature_query_unresolved_names.md 3 25 features
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:1cd0528d00aa4f73400e12c78b25ceb7c84852fa5d1a9b62964734f3589ae9f5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0c2b50fd2c5b9bf7a63f28d717a91afc6af83c360785663e4df3211a24f50cb0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/feature_query_unresolved_names.md") (qualified-name "Naming"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/feature_query_unresolved_names.md") (path (named (kind package) (name "Naming")) (anonymous (kind part) (ordinal 0))))) (kind part) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Base")))))

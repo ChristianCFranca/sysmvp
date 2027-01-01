@@ -750,7 +750,7 @@ standard library package SIPrefixes {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ca8e2c9c3059258e7d3f03cbd1794e22c6ee508c3ce65ad67b6fb232628ab26c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4a7aada0dd5703870b26c96c0af1b4f8e2181352063711ba1d5847a1ce911add"))
   (declarations
     (declaration (id (node (document "memory://snapshot/si_prefixes.md") (qualified-name "SIPrefixes"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/si_prefixes.md") (path (named (kind library-package) (name "SIPrefixes")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "Definition of SI unit prefixes as specified in ISO/IEC 80000-1\n"))))

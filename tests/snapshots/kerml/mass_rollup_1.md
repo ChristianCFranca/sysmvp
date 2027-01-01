@@ -59,7 +59,7 @@ package MassRollup_1 {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:06f4f43522e0c5b8d7f2452c364a369f6fd5e7bca131d73381a9a3f9f9bf4c5f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:993be70e19122f7ad358ee05234f10d94793311b70e8578eef696c38603e5b04"))
   (declarations
     (declaration (id (node (document "memory://snapshot/mass_rollup_1.md") (qualified-name "MassRollup_1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/mass_rollup_1.md") (path (named (kind package) (name "MassRollup_1")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "NumericalFunctions") (import (shape namespace) (recursive false))))))

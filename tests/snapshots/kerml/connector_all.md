@@ -84,7 +84,7 @@ package ConnectorAll {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:287606424d412f61cd8a0e5bdef8073743fe379505d48f9fff44f2c9c0ff4cf9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e876addc2738f250ccf98699dd2f61c0e44dd5fb56c765bfb80e47d34b9e346f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/connector_all.md") (qualified-name "ConnectorAll"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connector_all.md") (path (named (kind package) (name "ConnectorAll")) (anonymous (kind kerml-connector) (ordinal 0))))) (kind kerml-connector) (membership (kind feature) (visibility default)) (facts (modifiers all)) (authored (membership (kind feature) (visibility default)) (relationships (connectorEnd (reference "a")) (connectorEnd (reference "b")))))

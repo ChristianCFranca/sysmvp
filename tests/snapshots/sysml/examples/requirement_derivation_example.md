@@ -105,7 +105,7 @@ package RequirementDerivationExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:715443893dab69ab409753c7362243bf7603c805bdb042aebd1e7d7f34f564a2"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f2c80c70b99f88a48cd63f548778ece59640a592b8e507115e39678a40f2cd15"))
   (declarations
     (declaration (id (node (document "memory://snapshot/requirement_derivation_example.md") (qualified-name "RequirementDerivationExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/requirement_derivation_example.md") (path (named (kind package) (name "RequirementDerivationExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "RequirementDerivation") (import (shape namespace) (recursive false))))))

@@ -317,7 +317,7 @@ package AnalysisIndividualExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:361268674fb30e736c86a87f2abd742a9528f52bad76fcafb7c534299e4a8bc9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8aab0ac4189a6b6bf355840a1a109fc4c4d1173165ecccf716bde2129940cac4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/analysis_individual_example.md") (qualified-name "AnalysisIndividualExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/analysis_individual_example.md") (path (named (kind package) (name "AnalysisIndividualExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

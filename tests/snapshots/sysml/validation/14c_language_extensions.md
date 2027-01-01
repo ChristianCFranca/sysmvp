@@ -544,7 +544,7 @@ package '14c-Language-Extensions' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:534de74d37ce2a71004517d569a23021c75255d2e107de489ee057e00556f833"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:95e9856a57c646eaa95b57cdd6eeaf804c850fe062d5faabf5e3765190ff28c5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/14c_language_extensions.md") (qualified-name "14c-Language-Extensions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/14c_language_extensions.md") (path (named (kind package) (name "14c-Language-Extensions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

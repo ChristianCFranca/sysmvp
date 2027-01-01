@@ -195,7 +195,7 @@ standard library package RequirementDerivation {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:007f7209127a34d7d56204e708331bdd0e78a3d35742154bd8f3da6ec23d7818"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:68b240caef7cae13fe394882aff4a5fa2fcc20a21c2c77bfc83bb44e84431900"))
   (declarations
     (declaration (id (node (document "memory://snapshot/requirement_derivation.md") (qualified-name "RequirementDerivation"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/requirement_derivation.md") (path (named (kind library-package) (name "RequirementDerivation")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package provides language-extension metadata for modeling requirement derivation. "))))

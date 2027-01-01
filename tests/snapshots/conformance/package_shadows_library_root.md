@@ -72,7 +72,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4dfa385cd8ff221a059a72278a732baa9549aa29f5add89dfed5879de9125527") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:27bf71af0288f0bec807fede21789ab1aadf8866ba4dd2f328cac9be9dd043ea") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/package_shadows_library_root.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/package_shadows_library_root.md") (path (named (kind package) (name "Model")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Quantities") (import (shape namespace) (recursive false))))))

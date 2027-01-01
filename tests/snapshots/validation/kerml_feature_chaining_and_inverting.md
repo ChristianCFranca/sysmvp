@@ -59,7 +59,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:af027364c35f512fea590b1487b33d47a9758e7889c0f3b5d124ce0b06c9d58d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9f08221787c2ee2eb8ee53b18f55464580f4ab57d048f2ab2f3f280e894fae49"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_chaining_and_inverting.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_chaining_and_inverting.md") (qualified-name "Model::Vehicle"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

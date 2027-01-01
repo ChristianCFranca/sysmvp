@@ -4055,7 +4055,7 @@ standard library package ShapeItems {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d977454fe48787a1805f6b09bd8bb1ff7abcc350d4eb44e75515b3b7b33ec1c7"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:68075885cbe322c388fd1c1352f13e7730e4674e3e29d28638c6639345d86cb3"))
   (declarations
     (declaration (id (node (document "memory://snapshot/shape_items.md") (qualified-name "ShapeItems"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/shape_items.md") (path (named (kind library-package) (name "ShapeItems")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package provides a model of items that represent basic geometric shapes. \n"))))

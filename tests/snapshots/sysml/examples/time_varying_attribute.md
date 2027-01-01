@@ -153,7 +153,7 @@ package TimeVaryingAttribute {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:35fc87a0b235518bc813b5a87fbe7675823339662668e032f771e8c267f0f5b7"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:85a5c5acb155d32f60dd2df6043bf1fdf83db0a77d85550bde6fabee831e27e7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/time_varying_attribute.md") (qualified-name "TimeVaryingAttribute"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/time_varying_attribute.md") (path (named (kind package) (name "TimeVaryingAttribute")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "SI::s") (import (shape membership) (recursive false))))))

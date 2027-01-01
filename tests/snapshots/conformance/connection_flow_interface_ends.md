@@ -153,7 +153,7 @@ package Ends {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4def721b65c402415784279f52b6cf5164a5dcae1073641bdfe4e96d79782a88"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:27c599a03fe8b471e6618099f8809dee17e856545383c1655f0ec8ad344a65ab"))
   (declarations
     (declaration (id (node (document "memory://snapshot/connection_flow_interface_ends.md") (qualified-name "Ends"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connection_flow_interface_ends.md") (qualified-name "Ends::BadCable"))) (kind interface-def) (membership (kind owning) (visibility default)))

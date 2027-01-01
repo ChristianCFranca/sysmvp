@@ -555,7 +555,7 @@ standard library package Items {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0fcd3fe5cda6692c0e4016e4b6f630d79db2e029e4aac47da7d4c0ee375970e5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9c1b8f08532ddd8d7cf6df3c8c5e58adf549b86e515f5eef34c4a3d083aed1d5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/items.md") (qualified-name "Items"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/items.md") (path (named (kind library-package) (name "Items")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for items and related structural elements in the\nSysML language.\n"))))

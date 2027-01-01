@@ -44,7 +44,7 @@ package PortDirectionExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cc8975f107935792c036b6b216640ff7b07cbd68bee8708b4c71ac6a351e5283") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a190d5af5652e6a62e65c3f2d83abce0e67bcdd12aaeaf454a625146debc6b99") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_interconnection_port_direction.md") (qualified-name "PortDirectionExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_interconnection_port_direction.md") (path (named (kind package) (name "PortDirectionExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -334,7 +334,7 @@ package PortDirectionExample {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:f3bc2a73ed99a2050c9cb692ca9a454f2a9804610dedca61062ceda47591c989",
+  "modelDigest": "blake3:0b26960a049fb3432c922190675af7e027a673076e566c0366235b1fd4306aa9",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_interconnection_port_direction.md",
@@ -652,7 +652,7 @@ package PortDirectionExample {
         "name": "Node",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:9d6e8336f1bcc28b088fe5658241b03b8897a03234e701cf2ddf77939e2b81f2",
+        "presentationKey": "p:80584de7358dd09a64d4d7e052e6f4344f748c9c65467924a51c2022e8d2dde8",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -671,7 +671,7 @@ package PortDirectionExample {
         "name": "bidi",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:31bdb142df981db6be99fb27c2020f4331530efbc6392e7b580f4c86ed3fa176",
+        "presentationKey": "p:ef75a05be723c65d3b4c59596df052341b25b1536e66608948259596a0a5ba5a",
         "reference": 1,
         "source": 5,
         "stateSubaction": null,
@@ -696,7 +696,7 @@ package PortDirectionExample {
         "name": "plain",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:7e63bae15408f432f8e06ee8c9dc4a39da1e1bb95982e8a9d149f39fe2630156",
+        "presentationKey": "p:8c0859441cf7ae739ca7d1e224264723b629a11becbe2b8b128759bf9cde16d3",
         "reference": 5,
         "source": 7,
         "stateSubaction": null,
@@ -721,7 +721,7 @@ package PortDirectionExample {
         "name": "inbound",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:34fc1483788c7079761dee2725d69190b5c749b2965f784520046530c10ddbb4",
+        "presentationKey": "p:5b6e93579aaf94853084bbf2032f288bfb6d9bca81e244b3bd056dbde6e385d9",
         "reference": 2,
         "source": 1,
         "stateSubaction": null,
@@ -746,7 +746,7 @@ package PortDirectionExample {
         "name": "mirrored",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:23f2c48d08bf1aac7bc1ba55b614b278f4c3c4d1e3c525ed550d9fe5c5764d9c",
+        "presentationKey": "p:e48d5be3f7f7c931b0f614f2877e921ab2342a69eff6a7f5eec505b11af21987",
         "reference": 3,
         "source": 9,
         "stateSubaction": null,
@@ -771,7 +771,7 @@ package PortDirectionExample {
         "name": "outbound",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:c4cd19ea7a1b5b4dbfaf70344be9999579a91cc9d526e912e4593330ff343a0b",
+        "presentationKey": "p:f2a7ac461a3ae97add92c3119b11b53d7bab6591ad5276bf87888d57dcdfca6e",
         "reference": 4,
         "source": 3,
         "stateSubaction": null,

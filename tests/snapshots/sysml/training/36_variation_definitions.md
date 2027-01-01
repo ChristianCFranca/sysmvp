@@ -77,7 +77,7 @@ package 'Variation Definitions' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4699d1023c895afda97d20079090234aa96d56a5447f60cb27c6b51c0bab4dc1"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c39833dd6e2ae0114b02595a0c8ed958e77872603844a1abe7740f0c2a7b8605"))
   (declarations
     (declaration (id (node (document "memory://snapshot/36_variation_definitions.md") (qualified-name "Variation Definitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/36_variation_definitions.md") (path (named (kind package) (name "Variation Definitions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

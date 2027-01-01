@@ -290,7 +290,7 @@ package VehicleUsages {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:455498e0bd55aaae8a736aaae8513eb2c5da2d53cad25751ce82e6ea47a473b7"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:649b46aae8c59ac1c886285bc68f1de5ce9f5e2a2acbf257ae6bdef7732bebd4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vehicle_usages.md") (qualified-name "VehicleUsages"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/vehicle_usages.md") (path (named (kind package) (name "VehicleUsages")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "Example usages of elements from the vehicle definitions model.\n"))))

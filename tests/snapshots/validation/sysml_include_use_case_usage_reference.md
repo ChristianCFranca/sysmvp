@@ -74,7 +74,7 @@ package UseCases {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6d4a04e1afecf899a91a663dcbc0b3ccd5ecfb87a1fe722aa1055c274b538366"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:846a57a312e0c640ea731283035fbb8bbdbf731f064e8b44a35148c6f01c09e1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_reference.md") (qualified-name "UseCases"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_reference.md") (qualified-name "UseCases::Component"))) (kind part-def) (membership (kind owning) (visibility default)))

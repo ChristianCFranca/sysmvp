@@ -95,7 +95,7 @@ package Legal {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:fe379f1f870c638d4ff852697a9e959ca2be193bc3666c0a9ffd2dd219c2e235"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:55a97bf363c32ff4708011da1b6b1e1c3cb864495c6ff43fe7669ce13239c753"))
   (declarations
     (declaration (id (node (document "memory://snapshot/invalid.sysml") (qualified-name "DisjointTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/invalid.sysml") (qualified-name "DisjointTest::A"))) (kind action-def) (membership (kind owning) (visibility default)) (facts (modifiers abstract)))

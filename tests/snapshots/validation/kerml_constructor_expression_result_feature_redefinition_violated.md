@@ -34,7 +34,7 @@ package Constructors {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:aa2cb8730f74c95b8b612ea0c180c74345b92d49ed3ce48a3325bf0486412400"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4bf46b5d7dcd9487b580631de6bf849554db2a64239a8558e0ff002f22e685e4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_constructor_expression_result_feature_redefinition_violated.md") (qualified-name "Constructors"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_constructor_expression_result_feature_redefinition_violated.md") (qualified-name "Constructors::Pair"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

@@ -73,7 +73,7 @@ package Actions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0e85e33a79e4e8b09faef71d234a1106259860db4b11c8a1b47f12280ada95aa"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:2132d124b831f902d7b6dce3289d22eb59fddcb811038dc32cc2333f069a49be"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_decision_node_incoming_successions.md") (qualified-name "Actions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_decision_node_incoming_successions.md") (qualified-name "Actions::Act"))) (kind action-def) (membership (kind owning) (visibility default)))

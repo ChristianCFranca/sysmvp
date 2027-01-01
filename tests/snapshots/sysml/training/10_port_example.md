@@ -44,7 +44,7 @@ package 'Port Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:39242c57292232bdd5f91e4dcf96588af6a69d04ecc9fb7622cab456d4e232d4"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5c19e88ad84df2ecbe060f41aa2449440f0de87b06b5a0ffb3aa0172e1cfdcc9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/10_port_example.md") (qualified-name "Port Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/10_port_example.md") (qualified-name "Port Example::Engine"))) (kind part-def) (membership (kind owning) (visibility default)))

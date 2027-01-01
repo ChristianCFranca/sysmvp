@@ -97,7 +97,7 @@ library package Lib {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:84919704ac87623f718033dee131c25c2949319f79aeba7eea04bc35746f9d5f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:72d217afab75f849ef088a90843157edce1a29a06f78c2c0f466af5a9329962f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_element_namespace_derived_facts.md") (qualified-name "Lib"))) (kind library-package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_element_namespace_derived_facts.md") (qualified-name "Lib::Engine"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

@@ -135,7 +135,7 @@ standard library package DerivationConnections {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e8c08ea29cb4e8daef30386b8a4be7cfcb09e4be896d52072feff8fa1a5e6347"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:66f70edfeb84ad1a6bd35dd2937b88a4beba019db652795050bec93d6ee026e9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/derivation_connections.md") (qualified-name "DerivationConnections"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/derivation_connections.md") (path (named (kind library-package) (name "DerivationConnections")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package provides a library model for derivation connections between requirements.\n"))))

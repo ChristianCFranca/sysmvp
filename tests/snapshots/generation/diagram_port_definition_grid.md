@@ -29,7 +29,7 @@ package M {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:58b91c5967075afcc353580f05fd0fcaba3db11c6f9139d87d51faa60ee9435c") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c23e4adf6643a9fcffb9b93a7182a702120ef2a091cc41c8159c7976377a690e") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_port_definition_grid.md") (qualified-name "M"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_port_definition_grid.md") (qualified-name "M::P"))) (kind port-def) (membership (kind owning) (visibility default)))
@@ -114,7 +114,7 @@ package M {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:4559dde689426bbdbbef2d734fb840f58e019d6741c4d08a72e4b5ec386e66b2",
+  "modelDigest": "blake3:5df232c6feb3d1572549a0f0d0187c41085343866364d2a045b1db9e59d31b8e",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_port_definition_grid.md",
@@ -189,7 +189,7 @@ package M {
         "name": "P",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:e72a5c1043864cfe8f127e0a16a2e81e5a759e8479602ac8c893cef159909039",
+        "presentationKey": "p:5d1e82692cc03b3db450a99f093f54ddd8cea5f111e1b8f1a5e4cc5bdb9b154a",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,

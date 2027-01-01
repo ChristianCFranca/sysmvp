@@ -102,7 +102,7 @@ package Service {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a95bcebdfadd2daaf54193c6d63a7928bf3a021d599df2e7eec5b92299fcf785") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9eafa24caf0113efc9e019e2b0b848414e92d4673797a29d5374b83806a21541") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_include_use_case_usage_type.md") (qualified-name "Service::Garage"))) (kind part-def) (membership (kind owning) (visibility default)))

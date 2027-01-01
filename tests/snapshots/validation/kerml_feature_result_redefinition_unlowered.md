@@ -36,7 +36,7 @@ package Results {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:74fe033b489d0b3570a9be6e30a65831abfd999f58e3a99d9d26e2ca473a2ddb"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e7d7eef93611221b21ae3da54d4aaa2502b675b0256c3a95176bdeba909bb26d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_result_redefinition_unlowered.md") (qualified-name "Results"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_result_redefinition_unlowered.md") (qualified-name "Results::Computing"))) (kind kerml-function) (membership (kind owning) (visibility default)))

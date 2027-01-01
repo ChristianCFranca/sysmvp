@@ -57,7 +57,7 @@ package CaseFacts {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e8702482b917154aa6e974de0b1597d58c1ccb21b178164157185720983d47ee") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3c00488053ed03634f8fa103de500e96881da99d725344dd35fa73c3968aa284") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_case_included_and_verified_derived_facts.md") (qualified-name "CaseFacts"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_case_included_and_verified_derived_facts.md") (qualified-name "CaseFacts::Operate"))) (kind use-case-def) (membership (kind owning) (visibility default)))

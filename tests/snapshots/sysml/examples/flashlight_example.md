@@ -101,7 +101,7 @@ package 'Flashlight Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:884c6670dbbb62d24c03ff15aaa08509f0e7aaddf5d03dfb467beb3dd7f75d3a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:68722e6329beda56759578e9c8f78e1654c3b002655b6abd0a2568757ad4073f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/flashlight_example.md") (qualified-name "Flashlight Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/flashlight_example.md") (qualified-name "Flashlight Example::Light"))) (kind attribute-def) (membership (kind owning) (visibility default)))

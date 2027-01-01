@@ -31,7 +31,7 @@ package RecursiveExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:04db353d733bc8b3dfb2d84929ddb534d241340d0e65e6a73b00b364c3f69e2d") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:923e47368cd8d7e960c2ef741135eb77ca7e7ba17e8a81057b349bd7febd436b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_recursive_exposure.md") (qualified-name "RecursiveExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_recursive_exposure.md") (path (named (kind package) (name "RecursiveExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -206,7 +206,7 @@ package RecursiveExample {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:675253b6c574b0d8995bba7a3257ccb66d1270ecbe940db5681d8b169f4aa4bc",
+  "modelDigest": "blake3:e7720804f81cd417022c5b2a1b1944438a6b07244d5614d402aab0d9da62bf8d",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_recursive_exposure.md",
@@ -374,7 +374,7 @@ package RecursiveExample {
         "name": "vehicle",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:9b68a4f16113651ca030bbc97985593fedeb6c8162333ba233f699bbf0ed718a",
+        "presentationKey": "p:59a8932ae3fd08691f61f41ec6558562e1fcc5a0d1a9a7e534c179026e32875c",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -393,7 +393,7 @@ package RecursiveExample {
         "name": "wheel",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:2a47f37341e9f49e774f0bcd21b5a8a54abb0d2af9871568f96e7746ef47d588",
+        "presentationKey": "p:e546b1c0cc731160a85d74ebe2c6320325736d7a953f01917faa6708e01a89bd",
         "reference": 4,
         "source": 3,
         "stateSubaction": null,
@@ -420,7 +420,7 @@ package RecursiveExample {
         "name": "engine",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:b43ad59b7e6213c0616305f16b2fc3eb87b8624e625a789f681922f63bbd3b42",
+        "presentationKey": "p:0ee0fd1392ae08fb1608870e5a3b63b209ccb1af7c2b6aea695976b256093678",
         "reference": 2,
         "source": 1,
         "stateSubaction": null,
@@ -439,7 +439,7 @@ package RecursiveExample {
         "name": "cylinder",
         "notationRole": "usage",
         "owner": 2,
-        "presentationKey": "p:1ff6d2599903498b2870991484e17dff69cb155d463313a6ccd5c12756c8736f",
+        "presentationKey": "p:f2dab7efc1912fb3ab9d943529de88e0476cc90007e2212a809c1a5b4d1d49d7",
         "reference": 3,
         "source": 2,
         "stateSubaction": null,

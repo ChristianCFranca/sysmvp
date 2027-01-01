@@ -84,7 +84,7 @@ probe feature_query_contracts.md 23 10 features
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4442576b80a7fc7448de00112da52ef095ddc3492fc7d950fbbe332d4712c12f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:307ee6720e21c83ea89f1617832e24f99d45391c86ec57d8fd3895049e30707e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/feature_query_contracts.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/feature_query_contracts.md") (qualified-name "P::Base"))) (kind part-def) (membership (kind owning) (visibility default)))

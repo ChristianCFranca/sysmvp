@@ -189,7 +189,7 @@ package IncludeBody {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5301ca4486b14284adfa76f588021a5cefd23395324699a8de3c70cfa160e0e6") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cecb9f2c9efdda1641e37339e9bb6f56ad021d18a681d9fb9457ba2c54750afb") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/include_body.md") (qualified-name "IncludeBody"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/include_body.md") (qualified-name "IncludeBody::Person"))) (kind part-def) (membership (kind owning) (visibility default)))

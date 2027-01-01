@@ -53,7 +53,7 @@ package EnumerationTypes {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c896c4f4f29ec467b40d2b10c0f247ff775907f83f434ea613ed511a8b2338f8") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a8f90769ede4c61a445e1f5321a009e83de2d4155b092653fd11f35239f82b92") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_enumeration_usage_needs_type.md") (qualified-name "EnumerationTypes::Color"))) (kind enum-def) (membership (kind owning) (visibility default)) (facts (implied-modifiers abstract variation)))

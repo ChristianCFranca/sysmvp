@@ -42,7 +42,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7d4a5960eccbe1495bfabe4152e9832ebf562a1476bc7eb2e1495556806960d5") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5393387d5a0ef3cf29fdd1628eae29d1ca3084ea2605771e837ca7242093c2df") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/workspace_packages_named_like_quantity_library_packages.md") (qualified-name "ISQ"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/workspace_packages_named_like_quantity_library_packages.md") (qualified-name "ISQBase"))) (kind package) (membership (kind owning) (visibility default)))

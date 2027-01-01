@@ -52,7 +52,7 @@ class A {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5f3107be9dd8657112621964caba43e5fbc12d83a07f17507e6c6f2aa493fcf5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d8b9557f661d0e84dbf29e633c8341856512048c358c234cadd595f5500481d0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/connector_references.md") (qualified-name "A"))) (kind class-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connector_references.md") (path (named (kind class-def) (name "A")) (anonymous (kind kerml-connector) (ordinal 0))))) (kind kerml-connector) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "HappensDuring")))))

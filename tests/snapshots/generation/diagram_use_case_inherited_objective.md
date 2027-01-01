@@ -43,7 +43,7 @@ package Kiosks {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:82f1d887c76f76f5383595743f0d8e15e34d1243c7e2aed8d91c57eaa7a4d527") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5f7586c2edcf68168cccebee6c5b1abf15c95a25a9cc32167eb3ee8b2e7e4f59") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_use_case_inherited_objective.md") (qualified-name "Kiosks"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_use_case_inherited_objective.md") (path (named (kind package) (name "Kiosks")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -478,7 +478,7 @@ package Kiosks {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:925f99180d67c2524575946f5ac9edc9a3da3a7fbd60ab5d6af5c963c33e94dd",
+  "modelDigest": "blake3:91c9d84743db490cadbbd8c5c9a46f625f0621b6322571b4923b13e5b2df98c2",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_use_case_inherited_objective.md",
@@ -660,7 +660,7 @@ package Kiosks {
         "objectiveIsInherited": true,
         "objectiveIsName": true,
         "owner": null,
-        "presentationKey": "p:77fbd7b258aa01829d4d288c6b99ee3ea42b40d76f8ee21dc7fa8a05694275ab",
+        "presentationKey": "p:ac27c285eb8df2eb58f2e5f59656992ee02c712a9647a1f566c8a06c5ccf0725",
         "reference": 4,
         "source": 4,
         "stateSubaction": null,
@@ -685,7 +685,7 @@ package Kiosks {
         "name": "restart",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:661f9986127d09a696fadfa24636e2a17bd8714de75b2e15b036b4a3ddbb9892",
+        "presentationKey": "p:f66d926e041edd0b55b54cc0de366bf9ca7e292cd49b86ae533ed80bfbc94875",
         "reference": 6,
         "source": 6,
         "stateSubaction": null,
@@ -706,7 +706,7 @@ package Kiosks {
         "objective": "The buyer holds a valid ticket.",
         "objectiveIsInherited": true,
         "owner": null,
-        "presentationKey": "p:e93a19aac70556b7f4bea559a38c7c45b36149a49714d0fd24c9c78720af11c1",
+        "presentationKey": "p:4291bada206c7b755a921602f27e8c5b156d19c1a2ef5745dc2582fadb4424e6",
         "reference": 3,
         "source": 0,
         "stateSubaction": null,
@@ -732,7 +732,7 @@ package Kiosks {
         "notationRole": "usage",
         "objective": "The buyer holds a renewed pass.",
         "owner": null,
-        "presentationKey": "p:cc3e1791555cac4ee4f5e4aaee1ecafbb5e3bbd764d3d3a44665f919e3274e03",
+        "presentationKey": "p:347a3e495c86e53497c2bae7353ca080badf7e538f992f8a907ae0a1a058631b",
         "reference": 5,
         "source": 2,
         "stateSubaction": null,

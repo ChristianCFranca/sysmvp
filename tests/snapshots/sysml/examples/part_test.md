@@ -109,7 +109,7 @@ package PartTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:211c1860ae4b74e63a4ba19cf64b1230f8eac81916c4023dd603d4f1a5582bac"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:177e7e7a4148c496bb330d1af1a7e7def59090246c983d6fc2c7cac83193f09d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/part_test.md") (qualified-name "PartTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/part_test.md") (qualified-name "PartTest::A"))) (kind part-def) (membership (kind owning) (visibility public)))

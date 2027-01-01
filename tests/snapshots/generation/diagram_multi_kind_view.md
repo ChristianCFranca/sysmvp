@@ -52,7 +52,7 @@ package Garage {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:38c3d9b4df6ec9c9ed243544fdd928ee8d4344d91401f849946dd16d8745f2f9") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:03b69ecffbfb2c19d1076d05941b236c78003092fb2cf1858a2cf2d7ebd57818") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Garage"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Garage")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -329,7 +329,7 @@ package Garage {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:7c8ef6f8ed42d7a2a9c1d565eb4728d5c1e1ad2f25d330fdf45141b80ade85ad",
+  "modelDigest": "blake3:62729314f5bb13979a0647d8df049fb454284dab8148876391ac67082b3e9935",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -473,7 +473,7 @@ package Garage {
         "name": "Car",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:79716342c93d74330415ecac2b765cd414e69a8986705f17b95dbee1ed90573c",
+        "presentationKey": "p:da17d8a6ec0d4fbf69486c0246ca1045306c652f1824486705aff511a7429e93",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -492,7 +492,7 @@ package Garage {
         "name": "wheel",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:3bf613e12862846e19b2d3ee8ba669ecaf4cb3fb0d2b692318a202f6014dea3a",
+        "presentationKey": "p:e6086bb74d940e000ae0dd715aacf03949c33ac3647d4ace960b29f8dba9d4d9",
         "reference": 2,
         "source": 2,
         "stateSubaction": null,
@@ -511,7 +511,7 @@ package Garage {
         "name": "engine",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:a01568c852b2cd8ef73ee176f6c8d24e5c06dbfe6596aab68b622198ab4d830d",
+        "presentationKey": "p:fd3c0ab94de4ee2d3398ba0768833c8cb78fdea68666e3bbf292993de273f91b",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,

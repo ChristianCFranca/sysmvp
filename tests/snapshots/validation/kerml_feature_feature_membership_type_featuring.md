@@ -40,7 +40,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e0c4a2f1176643563ad9bc255f116d6dbf370eb4943b245298590f6044d4842e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6643ac5d8bc14274d67863d30d4124b52548fad9906574c4408a5bf3e2c821fb"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_feature_membership_type_featuring.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_feature_membership_type_featuring.md") (qualified-name "Model::Vehicle"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

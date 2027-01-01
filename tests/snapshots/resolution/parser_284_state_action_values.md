@@ -58,7 +58,7 @@ package StateValues {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6093fec5c65655b3e42b7a2b3d13def084e924345b66cf99f4bec909d24d48c4"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6a6b58ca4ee36862a9eacf0a5a09e1592292f401783af1630bf4331e90ac8f82"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_state_action_values.md") (qualified-name "StateValues"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_state_action_values.md") (qualified-name "StateValues::A"))) (kind action-def) (membership (kind owning) (visibility default)))

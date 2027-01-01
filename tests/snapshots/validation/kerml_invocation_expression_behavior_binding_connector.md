@@ -48,7 +48,7 @@ package Invocations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:129f173d0dbcd5013a159e35d7008d3a3fbacd777e83c27004db9bf48c14698c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e400f1af677bc679d958fb1c61591775864ee450bb7500e10343360f0045dbcf"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_invocation_expression_behavior_binding_connector.md") (qualified-name "Invocations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_invocation_expression_behavior_binding_connector.md") (qualified-name "Invocations::Holder"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

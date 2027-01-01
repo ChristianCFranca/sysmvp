@@ -48,7 +48,7 @@ package ScenarioViews {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f14ce8a90114a53b09f00a743cf435523f2bdacff537683be825ab722543c4d0") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9fe149163fd45765eeb67e940135189c52d544289fb30f7d530e2cf51d63d20d") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_configuration_change.md") (qualified-name "ScenarioViews"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_configuration_change.md") (path (named (kind package) (name "ScenarioViews")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -380,7 +380,7 @@ package ScenarioViews {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:2682d86f4f94cef76cdba8a78b51fb62fb4bd62370b2f61b7989772087bea736",
+  "modelDigest": "blake3:880169be9fe85800e4b61c381e56e24d54b4e6728a104e60fb0ffa4c6b2a0a14",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_configuration_change.md",
@@ -817,7 +817,7 @@ package ScenarioViews {
         "name": "configurationChange",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:4dbecd679283d48e5947af3689cc4c8738f859c47a263e6da19a758c91ef1122",
+        "presentationKey": "p:0c1f29dd71e35c2aea273c803b4be03fe1dadfd929f7c2f71ec6b8a456d581fa",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -836,7 +836,7 @@ package ScenarioViews {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:3577c678dad6fae541a236ca93c7a34140b3cf218b6f4c5f25a4cd14b9912af7",
+        "presentationKey": "p:04e1ec905431c38da722e1d407a9e2421d75917aae34666f81158c69654f20e2",
         "reference": 7,
         "source": 5,
         "stateSubaction": null,
@@ -855,7 +855,7 @@ package ScenarioViews {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:2afde995ba2c3b4017f1dd055f1da53c250c54b1d61eb039cc59d17dd27e0755",
+        "presentationKey": "p:5691ade9c3c6fe5dcebfe12911cf006b07fd4b476b27dac71781e42196e4cb47",
         "reference": 8,
         "source": 8,
         "stateSubaction": null,
@@ -874,7 +874,7 @@ package ScenarioViews {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:a9837a7533675679b6c1ef4e4ee551cbe8b998ad68cd383c9536f1af1f1ef709",
+        "presentationKey": "p:6f4413c12c64f0b9b8547aaa0ee7782dc7c9515d1b49942c692c60c65989fca9",
         "reference": 9,
         "source": 11,
         "stateSubaction": null,
@@ -893,7 +893,7 @@ package ScenarioViews {
         "name": "authenticate",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:b0b8464ff25bbbba5e8ddd16379d4ebb79dd7b2465b24d4281fb55b395b8cbe9",
+        "presentationKey": "p:95adf5eddc4a35ba5f295357a880799c72c336f37af87d8c309943faa6e26922",
         "reference": 3,
         "source": 1,
         "stateSubaction": null,
@@ -912,7 +912,7 @@ package ScenarioViews {
         "name": "proveRestart",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:9c4866118035bd1d8f81b4c3a72c25f2c17f03d4a9cfc306ac3cff33cc9b4b48",
+        "presentationKey": "p:92a16c574f682e64e60547d32caa9502d86d55efb55959d76ebc440303b86e28",
         "reference": 5,
         "source": 4,
         "stateSubaction": null,
@@ -931,7 +931,7 @@ package ScenarioViews {
         "name": "reviewCompatibility",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:93ebf189544e5114f8a8c6d53ec5458b9ae2d929a69bc3f74b4f824713dc1895",
+        "presentationKey": "p:cae788d796b7b457db471e9359624e0b798b059878b784f99153e3301460ecca",
         "reference": 6,
         "source": 2,
         "stateSubaction": null,
@@ -950,7 +950,7 @@ package ScenarioViews {
         "name": "commit",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:74ad82528c4ca6594e0e31db1ca15b2424ec1d6207bac2d3dc29862ab22a6a0c",
+        "presentationKey": "p:c26ecfde596f39288d34ddb5603172f27725f596dc3b0fb38f608c49cb5d4b02",
         "reference": 4,
         "source": 3,
         "stateSubaction": null,

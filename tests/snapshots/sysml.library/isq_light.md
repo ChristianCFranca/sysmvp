@@ -6067,7 +6067,7 @@ standard library package ISQLight {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b7b74c540d1cac888ebf80be221bc773baad77743ba91f7abb14170afe19dbab"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9ed6998b6d1284e6338b7ca99b01e08b115b180a51d895cec7366057c64346e5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/isq_light.md") (qualified-name "ISQLight"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/isq_light.md") (path (named (kind library-package) (name "ISQLight")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "International System of Quantities and Units\nGenerated on 2025-03-13T15:00:05Z from standard ISO-80000-7:2019 \"Light and radiation\"\nsee also https://www.iso.org/standard/64977.html\n\nNote 1: In documentation comments, AsciiMath notation (see http://asciimath.org/) is used for mathematical concepts,\nwith Greek letters in Unicode encoding. In running text, AsciiMath is placed between backticks.\nNote 2: For vector and tensor quantities currently the unit and quantity value type for their (scalar) magnitude is \ndefined, as well as their typical Cartesian 3d VectorMeasurementReference (i.e. coordinate system) \nor TensorMeasurementReference.\n"))))

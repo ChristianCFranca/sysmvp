@@ -39,7 +39,7 @@ package Feed {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3e3cebde663673d8b91dda13b76b7646117f9e3b805b9504261a4322eeb81919") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f2df47a15e1cbc3520c10ca6ee05d86895dc040ce77b67529acc08b6efed7eab") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Feed"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Feed")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -610,7 +610,7 @@ package Feed {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:4df918441ad786ef99fe4a33dadf3ce6bf8ad2ef856f14d5045c87f901f7d6b3",
+  "modelDigest": "blake3:2b394d89a2bdd15e260e6411548979d308b1aebb86c63a964217036cc62847d4",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -1143,7 +1143,7 @@ package Feed {
         "name": "system",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:e8b9e5d923fa6a7ea1f7de806c95f399dd144c2b6524e581feeb28d4841723ec",
+        "presentationKey": "p:045118635efb6df77025e790772cb6340d1b65f207fbc0746da1db0fb86b5dbe",
         "reference": 11,
         "source": 10,
         "stateSubaction": null,
@@ -1162,7 +1162,7 @@ package Feed {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:1c213894fe99fb36407c8429a8a0a36769f89069e41c9aa43a12712b86192c5a",
+        "presentationKey": "p:2b03efa5bc129e076016636e3570ce6a03caac701036219fe9c338eea15bb412",
         "reference": 15,
         "source": 15,
         "stateSubaction": null,
@@ -1190,7 +1190,7 @@ package Feed {
         "name": "load",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:92b4edfe3e6b7b3f4c69dd9747af1ca8b209696cb97572d91503ae2f5de5e2c0",
+        "presentationKey": "p:b617875916095cc1be0d2312295d979f766fdfa0698ec014292bd856fdf67fd2",
         "reference": 13,
         "source": 13,
         "stateSubaction": null,
@@ -1215,7 +1215,7 @@ package Feed {
         "name": "feed",
         "notationRole": "usage",
         "owner": 2,
-        "presentationKey": "p:a8b1022ef49b4736240e25c041a2a6fe991478e0f3935fdf6bc2fc0f8f218a45",
+        "presentationKey": "p:ac4a6871cf5a049acd54aa6d06ad2ffb1026b7ad25bfc3abbc26f5b327b195c5",
         "reference": 2,
         "source": 6,
         "stateSubaction": null,
@@ -1240,7 +1240,7 @@ package Feed {
         "name": "forced",
         "notationRole": "usage",
         "owner": 2,
-        "presentationKey": "p:d5df3127305be1d65996edde2e1efbeb51ee508efea3f1a322d0dd0e578daeda",
+        "presentationKey": "p:0ff2d7d9d1f019680c6439abeb48371dde856b55ecb0f50355cee68cd59de8a8",
         "reference": 3,
         "source": 8,
         "stateSubaction": null,
@@ -1275,7 +1275,7 @@ package Feed {
         "name": "source",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:fbdc7f5321d57218ae9f728c44c0c1f55abd11de8995875dbbac5f1cca666e3f",
+        "presentationKey": "p:245cd18ff44ae5c468a2d1141ae87ace07f1c73301efb384bbb18d546cb6a0ea",
         "reference": 14,
         "source": 11,
         "stateSubaction": null,
@@ -1300,7 +1300,7 @@ package Feed {
         "name": "tag",
         "notationRole": "usage",
         "owner": 5,
-        "presentationKey": "p:2d8bee4477febae6f801eaf68780525e645fd5f700f314b6aab26ef5dc727cdc",
+        "presentationKey": "p:18c0e1ca73b0192191341568a2d9927512cb5bbcadacb1b3de4449030369c02f",
         "reference": 8,
         "source": 4,
         "stateSubaction": null,
@@ -1325,7 +1325,7 @@ package Feed {
         "name": "feed",
         "notationRole": "usage",
         "owner": 5,
-        "presentationKey": "p:b2147c18f63285162d4fd56617ef8eba7f02d953c589e699a1635223002f88d7",
+        "presentationKey": "p:84abd34f05dacca514c3c71a3d182e7e96960512c3f9cafb7c45395a7cd1bd9f",
         "reference": 6,
         "source": 0,
         "stateSubaction": null,
@@ -1350,7 +1350,7 @@ package Feed {
         "name": "link",
         "notationRole": "usage",
         "owner": 5,
-        "presentationKey": "p:4f0f4c09de0f36cd96cff84d783f18838e5c34adc1ee2d7293b51599eb77766f",
+        "presentationKey": "p:bcc889daab6db20361c2d016909553185bfe21b7fbd77ecff4a4969c42415e02",
         "reference": 7,
         "source": 2,
         "stateSubaction": null,

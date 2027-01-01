@@ -78,7 +78,7 @@ package BindingNamedMult {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:12adab54fd70328204ccaae2848e83383e3cc488fc1055eac2360fd215258c81"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6babc451216a818d6465caed74a287fef0b2a447ca14cc674f1274f8f9a05f44"))
   (declarations
     (declaration (id (node (document "memory://snapshot/binding_named_mult.md") (qualified-name "BindingNamedMult"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/binding_named_mult.md") (path (named (kind package) (name "BindingNamedMult")) (anonymous (kind bind) (ordinal 0))))) (kind bind) (membership (kind feature) (visibility default)) (facts (multiplicity (lower expression) (upper expression))) (authored (membership (kind feature) (visibility default)) (relationships (bindSource (reference "startShot")) (bindTarget (reference "endShot")))))

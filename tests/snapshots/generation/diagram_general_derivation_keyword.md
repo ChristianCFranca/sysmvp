@@ -39,7 +39,7 @@ package Greenhouse {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cb7114d08b1f889c53636c7a8cac24f9599706690244e80eae1c74cfe3ec27e1") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:77f2e333291e02c318cce27f55f1bbbfb1359b328dc5b384ab579c3983daabd6") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Greenhouse"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Greenhouse")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "RequirementDerivation") (import (shape namespace) (recursive false))))))
@@ -482,7 +482,7 @@ package Greenhouse {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:e1592dc2abc7effa0814c0bbfef87e986dd6b393055bc14a05e1c2b252ebfc5b",
+  "modelDigest": "blake3:ed9c6a1a8576155e70313e24f1c562180ceca1ea8f3cd76b62ed81f422cf8741",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -674,7 +674,7 @@ package Greenhouse {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:9210196eecb10158df58d71ea733ff857458967f0d82c491863c2677d8653245",
+        "presentationKey": "p:0d4953845ce716303e00d8812747df9cb5874432d13ea7b3fea0f3cd94baa1c3",
         "reference": 6,
         "source": 3,
         "stateSubaction": null,
@@ -694,7 +694,7 @@ package Greenhouse {
         "notationRole": "annotation",
         "owner": 0,
         "prefixKeyword": "derivation",
-        "presentationKey": "p:8d0c7fd2fe9a2dca02da0063890fa12a57a0abc790620455d2103788ba351fc7",
+        "presentationKey": "p:82ff083f339ff57ee3c1c164785e95a1a5125fbe68fb9a06841432fcae3a1b1d",
         "reference": 7,
         "source": 2,
         "stateSubaction": null,
@@ -713,7 +713,7 @@ package Greenhouse {
         "name": "healthyPlants",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:2a2bf6bf2fc0b5965afb89df48494087d7e5a3c8a74a347bb3c5090d9b4fdaa8",
+        "presentationKey": "p:c23cd7d56a6b1b2403fe263eca0f9c14075b7c84f1d5be72357a9a31a868c53f",
         "reference": 2,
         "shortName": "N-1",
         "source": 0,
@@ -733,7 +733,7 @@ package Greenhouse {
         "name": "humidityRange",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:89717b2c41f6705b08c90f4e5008a27ee3cf603dff539ee14583b9a69df60568",
+        "presentationKey": "p:221c2cc71b6491d6e1502397350e20aad9496ddf596cf79a228f6d457f9997b3",
         "reference": 3,
         "shortName": "S-1",
         "source": 1,

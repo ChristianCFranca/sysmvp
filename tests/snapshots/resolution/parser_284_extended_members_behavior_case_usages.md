@@ -97,7 +97,7 @@ package ExtendedOwners {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b2a8e4cc4b4d4ec3e07db0a7ac70e4bf59a4ccdebd6b855cdcd5c24355406fb3"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4013d265987aa5830cfdd5341d7c91620889201f2f5b0d9490bef5645d832e5a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_extended_members_behavior_case_usages.md") (qualified-name "ExtendedOwners"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_extended_members_behavior_case_usages.md") (qualified-name "ExtendedOwners::Q"))) (kind metadata-def) (membership (kind owning) (visibility default)) (facts (short-name "q")) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Metaobjects::SemanticMetadata")))))

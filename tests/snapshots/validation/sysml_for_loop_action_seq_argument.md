@@ -27,7 +27,7 @@ package Actions { action def Procedure { for 'item' in (1) { action step; } } }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e576895a8ad5f01d9ef2911486cc9f43e1af776a4540ca47f8f448f3e5e8cc83"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:89e4be9e8475ebd478ad568e6717534b730dd43aeb18ca9d05e89aa865842388"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_for_loop_action_seq_argument.md") (qualified-name "Actions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_for_loop_action_seq_argument.md") (qualified-name "Actions::Procedure"))) (kind action-def) (membership (kind owning) (visibility default)))

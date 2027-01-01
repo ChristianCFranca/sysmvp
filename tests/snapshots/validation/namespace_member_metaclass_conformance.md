@@ -149,7 +149,7 @@ package ShortNames {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:302ccc9230a5c025f0b903097f6e35fba1710f3071fb17dbdcc76041775e72b7"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:22721d0418586e00afcd4f1649b7ab272f5aa58acda7bbb9189be0e1aaaf5f98"))
   (declarations
     (declaration (id (node (document "memory://snapshot/namespace_member_metaclass_conformance.md") (qualified-name "Distinguishable"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/namespace_member_metaclass_conformance.md") (path (named (kind package) (name "Distinguishable")) (named (kind part-def) (name "Shared"))))) (kind part-def) (membership (kind owning) (visibility default)))

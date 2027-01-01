@@ -96,7 +96,7 @@ package Imports {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:35dba43b7dc97f319787afcdbe6cb938dcdf130b5eb33d1ccbc170799f176517"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:acdba703d53a245a5ee0e0c927329e9bab27c731dc786bafc8ded9b41436b3c9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/imports.md") (qualified-name "Imports"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/imports.md") (qualified-name "Imports::P"))) (kind package) (membership (kind owning) (visibility default)))

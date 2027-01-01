@@ -115,7 +115,7 @@ package 'Requirement Usages' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c2a85aade6b7903a3ec8f2cd67a465466c99212cd77309a0c6baf636b12fb4ae"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ef3942a2a8fbbff99405e92964083b5c94a3ae40255fa3fabec8d653170f7c09"))
   (declarations
     (declaration (id (node (document "memory://snapshot/32_requirement_usages.md") (qualified-name "Requirement Usages"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/32_requirement_usages.md") (path (named (kind package) (name "Requirement Usages")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "SI") (import (shape namespace) (recursive false))))))

@@ -40,7 +40,7 @@ package Expansion {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a2ce296b3e011cf184967b167990e9dc1115f585d8be09ff4907dae94902685d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fe47b89c022d0f74afffa253e602b030d206ccfc8a55fb87872194625cf935c6"))
   (declarations
     (declaration (id (node (document "memory://snapshot/expansion.md") (qualified-name "Expansion"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/expansion.md") (path (named (kind package) (name "Expansion")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ControlFunctions::select") (import (shape membership) (recursive false))))))

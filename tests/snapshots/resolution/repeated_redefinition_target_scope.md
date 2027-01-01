@@ -312,7 +312,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3f1ec47697a9f495f8fff16d61a462d13272423b314a0b7d5cd9c91e51e5714b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b034906c397ad26c112f7a7cbb229cf08f596ac9fb06fb7a809f8a93f8bedfa2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/repeated_redefinition_target_scope.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/repeated_redefinition_target_scope.md") (qualified-name "P::Ambiguous"))) (kind connection-def) (membership (kind owning) (visibility default)))

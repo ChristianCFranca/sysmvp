@@ -305,7 +305,7 @@ standard library package Quantities {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:297c09280ab473c25593de600d79ca5e0d69503e0d927d7bf9f71972ad9755ed"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a33747f276a0ffb25fc8c83f2ccd74b9dd147936a7e1530bcfb2f738160b5c5d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/quantities.md") (qualified-name "Quantities"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/quantities.md") (path (named (kind library-package) (name "Quantities")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the root representations for quantities and their values.\n"))))

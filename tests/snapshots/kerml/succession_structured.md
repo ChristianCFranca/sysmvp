@@ -86,7 +86,7 @@ package SuccessionStructured {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:92cb70d46ded883e9f3d27d98daab27d29229294e0e8db293e70445eb29464ac"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e6d2a7c8b34e3c129fc3165e5f8dcd7e910c8ba5e1caca70d8f15d8656c9eccb"))
   (declarations
     (declaration (id (node (document "memory://snapshot/succession_structured.md") (qualified-name "SuccessionStructured"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/succession_structured.md") (path (named (kind package) (name "SuccessionStructured")) (anonymous (kind succession) (ordinal 0))))) (kind succession) (membership (kind feature) (visibility default)) (facts (modifiers all) (end-multiplicity (end source) (lower unbounded) (upper unbounded)) (end-multiplicity (end target) (lower unbounded) (upper unbounded))) (authored (membership (kind feature) (visibility default)) (relationships (succession (reference "trigger")) (succession (reference "guard")))))

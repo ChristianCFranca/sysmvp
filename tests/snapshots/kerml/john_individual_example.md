@@ -211,7 +211,7 @@ package JohnIndividualExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:392d0cd1419d2ededfce3c00a95d6730f7801f5ce86dcabd34875a4b3238fa97"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5a591df782c3373765e3e5f4c0fa7d531a470fc9bc925deae697d716a196acef"))
   (declarations
     (declaration (id (node (document "memory://snapshot/john_individual_example.md") (qualified-name "JohnIndividualExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/john_individual_example.md") (path (named (kind package) (name "JohnIndividualExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Objects") (import (shape namespace) (recursive false))))))

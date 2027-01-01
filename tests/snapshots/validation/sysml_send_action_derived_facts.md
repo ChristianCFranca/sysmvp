@@ -33,7 +33,7 @@ package Actions { action def Procedure { action sender; action receiver; send 1 
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:2204439c3cf3ae8a9df8691c2f72a277360fa85ea97ed76000135a2cf08a011e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b7b310d814f897a32601a63b1e734810fc31760de56d094ce9b8f0f03fbf1cf1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_send_action_derived_facts.md") (qualified-name "Actions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_send_action_derived_facts.md") (qualified-name "Actions::Procedure"))) (kind action-def) (membership (kind owning) (visibility default)))

@@ -125,7 +125,7 @@ package Exposes {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7846dc94edd6a74d6b5a21734fc5df64d3d11bf50a033ce0292f2003a59d05c7") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7fd7ae0051d731b83fce1c8bf27fe6bb7b6431278a905db0cf04753df77f930d") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_view_exposes_inherited_members.md") (qualified-name "Exposes"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_view_exposes_inherited_members.md") (qualified-name "Exposes::Parts"))) (kind package) (membership (kind owning) (visibility default)))

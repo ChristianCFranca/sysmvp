@@ -57,7 +57,7 @@ package 'Messaging Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:22d36f4e7565359d91b736427e8bd857bd1388c40be336a2c44b3706871cd456"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:08296daa1d0737bd50acd2e1057886d5cd9e995df9a64a5826af4e957b490064"))
   (declarations
     (declaration (id (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/21_messaging_example.md") (qualified-name "Messaging Example::Focus"))) (kind action-def) (membership (kind owning) (visibility default)))

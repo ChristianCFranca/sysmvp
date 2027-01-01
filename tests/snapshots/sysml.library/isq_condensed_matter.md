@@ -3539,7 +3539,7 @@ standard library package ISQCondensedMatter {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:282f48b03a8597945d0854b5016e8384e7984fa7bece06fc77079fdbeda2dda8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b32f38102f6452eb808b1b6a797296342c7a6fbc2a7ef70fa83022eae3b4abc5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/isq_condensed_matter.md") (qualified-name "ISQCondensedMatter"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/isq_condensed_matter.md") (path (named (kind library-package) (name "ISQCondensedMatter")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "International System of Quantities and Units\nGenerated on 2025-03-13T15:00:05Z from standard ISO-80000-12:2019 \"Condensed matter physics\"\nsee also https://www.iso.org/standard/63480.html\n\nNote 1: In documentation comments, AsciiMath notation (see http://asciimath.org/) is used for mathematical concepts,\nwith Greek letters in Unicode encoding. In running text, AsciiMath is placed between backticks.\nNote 2: For vector and tensor quantities currently the unit and quantity value type for their (scalar) magnitude is \ndefined, as well as their typical Cartesian 3d VectorMeasurementReference (i.e. coordinate system) \nor TensorMeasurementReference.\n"))))

@@ -667,7 +667,7 @@ package FlowDirections {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5bc04487a6a53bfb25794e9544acf6eb3682202ff01877cae5d4a55503d50364") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a7bacba462429e884c5b8ef69d22990790b441b7b023539693973fbd96902fa9") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/flow_directions.md") (qualified-name "FlowDirections"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/flow_directions.md") (qualified-name "FlowDirections::Burn"))) (kind action-def) (membership (kind owning) (visibility default)))

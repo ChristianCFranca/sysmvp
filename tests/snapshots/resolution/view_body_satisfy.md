@@ -42,7 +42,7 @@ package ViewCoverage {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6db667b651bda0a6c5a666cf1563640915148ae54e429a98c97c7a16f7a3287b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:70d70fc25509bab827de959e0553c930b6f8875bbbefdbe45b032dff86fddcab"))
   (declarations
     (declaration (id (node (document "memory://snapshot/view_body_satisfy.md") (qualified-name "ViewCoverage"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/view_body_satisfy.md") (qualified-name "ViewCoverage::ArchitectureView"))) (kind view-def) (membership (kind owning) (visibility default)))

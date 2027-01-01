@@ -51,7 +51,7 @@ package InheritedViews {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f2b51d320ed8f95d4bf0f6ce398ac63937051914cddb6fc9a77c95302aa0ada7") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:171af9aa0fbcadcf037400f14f58a5a6d7e6a0a02de9b7769135ccbbf8fa0977") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "InheritedViews"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "InheritedViews")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -658,7 +658,7 @@ package InheritedViews {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:4ddbaf8f6231f65274ce6596145cded173a5394217706a7f5428c0a2bfa7bde6",
+  "modelDigest": "blake3:7c92938416be433104b0dc5090f803c9333b5552cfa1cc48043481a0ddbbb142",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -1147,7 +1147,7 @@ package InheritedViews {
         "name": "Assembly",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:e6d7837abb2e9be746cd709c5409627517dc98f633f28568b9cb76c0ff1b1578",
+        "presentationKey": "p:09d37997d8c1f439769fddcc3c2ae14add14c84b8f4e8917819fe58cbc3f9260",
         "reference": 0,
         "source": 8,
         "stateSubaction": null,
@@ -1174,7 +1174,7 @@ package InheritedViews {
         "name": "sender",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:714a0f5f2d863b39bd7b13f06bd87d5fbb34cc91d19404d4bed17bb308df09fb",
+        "presentationKey": "p:8cef0c196da174c7a7f30c2710318b31bb09dd8e13b7946c9dcbcaffebe2f355",
         "reference": 3,
         "source": 9,
         "stateSubaction": null,
@@ -1199,7 +1199,7 @@ package InheritedViews {
         "name": "p",
         "notationRole": "usage",
         "owner": 1,
-        "presentationKey": "p:4d6f9726492121b5b93b9f739ea774ebe69e679de249aaa00e39650cb176649b",
+        "presentationKey": "p:20620cc876d1c4f8dd7c0aeb9339c256a28d7e0e5d1e68cc45075a0aa1c54e52",
         "reference": 10,
         "source": 4,
         "stateSubaction": null,
@@ -1232,7 +1232,7 @@ package InheritedViews {
         "name": "receiver",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:08185436c58a7c136374ebe9dc4349878c4be65a8798cd703c3322b85067786f",
+        "presentationKey": "p:47ad9bdf639bf83349f44f1f2c12073e091b3d83e7535708de4add43827f1d20",
         "reference": 2,
         "source": 11,
         "stateSubaction": null,
@@ -1257,7 +1257,7 @@ package InheritedViews {
         "name": "p",
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:f6ef756495c4eefc5e0b6c349d5ff7e92e5d993697f16eda926c4c97ac7a6d44",
+        "presentationKey": "p:50603e60d1d1fb844f1e2809809ac5d613bbcaf3750f93c3e8b2ff5db31d933a",
         "reference": 8,
         "source": 6,
         "stateSubaction": null,
@@ -1291,7 +1291,7 @@ package InheritedViews {
         "name": "link",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:0e914c97401c310fbf4d33280bed1a9c0071d1dea123fabf5808dd44683f47e2",
+        "presentationKey": "p:da362a54c39ba63145f7a959a4a1671ce4b3eae66d15719fa896666fc6686a22",
         "reference": 1,
         "source": 13,
         "stateSubaction": null,
@@ -1316,7 +1316,7 @@ package InheritedViews {
         "name": "x",
         "notationRole": "usage",
         "owner": 5,
-        "presentationKey": "p:2b1174527e2eee4729af1b3a89cef83a3f753a12883f7386c4dc620d8e1112b2",
+        "presentationKey": "p:fb3fad5f824af909e47837a3482960db2173c9d856835654e041ea0fd1b53034",
         "reference": 5,
         "source": 0,
         "stateSubaction": null,
@@ -1341,7 +1341,7 @@ package InheritedViews {
         "name": "y",
         "notationRole": "usage",
         "owner": 5,
-        "presentationKey": "p:5584e2bf2bd1f5c97fe53160b968e4f4b90d9965674ea109f9d108b97d54bef1",
+        "presentationKey": "p:4c00a1ca1887756c150d2acf6b4fa54be9f57eedf6db0d5294096dfb99044e82",
         "reference": 6,
         "source": 2,
         "stateSubaction": null,

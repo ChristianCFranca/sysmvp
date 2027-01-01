@@ -69,7 +69,7 @@ package Verdicts {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:613219fefd58add364a840ac6eef92664af5e4bda118443a651c3c6983b6b55e") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:176a16b225fdff3db2a1c5d10f448a585f26c85f809cb305758aa8a08b85028a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_grid_satisfaction_verdicts.md") (qualified-name "Verdicts"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_grid_satisfaction_verdicts.md") (path (named (kind package) (name "Verdicts")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -1342,7 +1342,7 @@ package Verdicts {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:b1bc7f4e53cd84cd4ad50a8ab59b2de35226eb539cdf2188a1e2258413f0cf15",
+  "modelDigest": "blake3:e5bb687aebf7ca456f0865648bf51ac88746a20d00261546f9042ce2d0ddc0cb",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_grid_satisfaction_verdicts.md",
@@ -1891,7 +1891,7 @@ package Verdicts {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:96fd17f664a391fd768eca45a7101d290b9931cb86a4f622673e18bd09c611d2",
+        "presentationKey": "p:b7d716d1e1f88e5b10914eb71043c162ed80f1a06bfa27955ef82dfe75786d32",
         "reference": 10,
         "satisfaction": {
           "claimHolds": true,
@@ -1917,7 +1917,7 @@ package Verdicts {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:190067aa42e16b2defa7993255dc7f3926be4c4439937ceeb19b318b2328bfed",
+        "presentationKey": "p:b159afb0b15a7c1163108270c2857fefee02c5ee127f5adaea7151def95561cd",
         "reference": 11,
         "satisfaction": {
           "claimHolds": false,
@@ -1943,7 +1943,7 @@ package Verdicts {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:d3ad2418a44d774afb956f1cdd622cf83f08623b7282a7e192c81b8392e4bdde",
+        "presentationKey": "p:e9656f6b9517102d42495bd1816cd4cca15914728b545a04b611215b7fc1d754",
         "reference": 12,
         "satisfaction": {
           "claimHolds": null,
@@ -1972,7 +1972,7 @@ package Verdicts {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:15231f18077a36d06e86316d1cf72566a5b4593280e77fba7f38f70804d2e6d9",
+        "presentationKey": "p:1a0941730569001c725a6e68258697dcd1df3a4682dda67405948c3053d0a87b",
         "reference": 13,
         "satisfaction": {
           "claimHolds": true,
@@ -1998,7 +1998,7 @@ package Verdicts {
         "name": "mast",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:8845b554542f4da78e326625ddc84bcc31073416fcddb669dc21cf223f9510be",
+        "presentationKey": "p:1d253ddeccde51424d8c0a7005e7bea8cb573b649b9c6b7c3e8149b280905386",
         "reference": 4,
         "source": 7,
         "stateSubaction": null,
@@ -2017,7 +2017,7 @@ package Verdicts {
         "name": "heavy",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:489517e97881b9034d83dc6326fb18f9905f4330a826e9f2a8fb7c50df8291fc",
+        "presentationKey": "p:e78892caa099a790154357090e2c63e43624cf03f9ea81c95dbc762e631b9100",
         "reference": 2,
         "source": 3,
         "stateSubaction": null,
@@ -2042,7 +2042,7 @@ package Verdicts {
         "name": "light",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:aa2c2aaec303c7b71685784e8175df2e7495d6d3667f3c14dd843c1f1e5801ab",
+        "presentationKey": "p:a1d12c314ae18935c67146e024f258d2b8699dec76b28fb0d758d94313e6864e",
         "reference": 3,
         "source": 1,
         "stateSubaction": null,
@@ -2067,7 +2067,7 @@ package Verdicts {
         "name": "sketch",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:36df0283e8cd663c3195039c7d06f548523dc31dae6fbd69533c02524712e145",
+        "presentationKey": "p:a8c9e5016b8ab76b79d4ad654a7710154ec4eb08183a0618581674ed35051bf0",
         "reference": 5,
         "source": 5,
         "stateSubaction": null,
@@ -2092,7 +2092,7 @@ package Verdicts {
         "name": "Station",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:a9d6d4a579a2433b53077dfb5f70baf37e2f1ce88ce0bcbcc2004eccb248e7b4",
+        "presentationKey": "p:c461aad4a4556c626cef078343fd956bcb7b4d39c91b2f0d2b588de1b3fb166b",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -2111,7 +2111,7 @@ package Verdicts {
         "name": "quiet",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:d4e1e75b79dd9840b12aa5e9e82d5321efb11ca85bc471ace8ad90c93626fe95",
+        "presentationKey": "p:cdf533ecc8fb81927fcfab600ad26a0df29dbda08139c84473c8d599ae3a4c11",
         "reference": 8,
         "shortName": "R-03",
         "source": 10,
@@ -2131,7 +2131,7 @@ package Verdicts {
         "name": "maxMass",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:959fa43e193ff3a5aac9f25ee13f48b0c15d3128ee40145c1012be0c1dfe91db",
+        "presentationKey": "p:6a22ad9328bc261577c853200f18bb06c5a7303ac0a67477102543b60f3a3709",
         "reference": 6,
         "shortName": "R-01",
         "source": 8,
@@ -2151,7 +2151,7 @@ package Verdicts {
         "name": "maxPower",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:6b142cca363b2e2f01258c4e9371c50385e905cf0589f99f1fb0377306596b16",
+        "presentationKey": "p:225f21d9640db5e67e705af908aebf7e01587de846127cf1d1448715302c3f7e",
         "reference": 7,
         "shortName": "R-02",
         "source": 9,

@@ -39,7 +39,7 @@ package Views {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4062ebd83e662e1a1acf4f4feb3e2fae687e666edcb047e53af78c8205dc9ea1"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:2fb488fee06b88517619a8be6a23b88f0233959f8c3ff3c4fe91126f38834e70"))
   (declarations
     (declaration (id (node (document "memory://snapshot/view_rendering_membership.md") (qualified-name "Views"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/view_rendering_membership.md") (qualified-name "Views::Base"))) (kind view-def) (membership (kind owning) (visibility default)))

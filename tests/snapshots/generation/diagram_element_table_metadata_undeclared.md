@@ -49,7 +49,7 @@ package Decisions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3ed1c5456f4f7beb48a34103b9dfd54cc4be0b8522809a09f8965d7c903ba2a7") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3608b8a1d6a1f04d27f5b556fa200fee317d262ce644a179727c4512e08aeeaa") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_element_table_metadata_undeclared.md") (qualified-name "Decisions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_element_table_metadata_undeclared.md") (path (named (kind package) (name "Decisions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -1595,7 +1595,7 @@ package Decisions {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:c542ad52df19c42f4b2d267dd4d889ad70fd0847de06bef17323e9a6123e95d6",
+  "modelDigest": "blake3:c87426c88d838b242e8a01f34743cb4dc468d91c972043d1c9a10e61503a2367",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_element_table_metadata_undeclared.md",
@@ -1728,7 +1728,7 @@ package Decisions {
         "name": "cable",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:ab1a7c4666b7fef91286ceb6f80e3927b5f6a7175060288475c7d87cdf2a542c",
+        "presentationKey": "p:2b3903e7ad678c71f6526d67cd3525bf002b28702b704e8011cae41b090e6da6",
         "reference": 0,
         "source": 1,
         "stateSubaction": null,
@@ -1747,7 +1747,7 @@ package Decisions {
         "name": "sensor",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:5f15d9eab8548812595a533e57b22da525f683f218c6aa4ba70379807707a4af",
+        "presentationKey": "p:4c88d4703451ac203cef0f5eedc7567498cce48eee0dd490e031aa3535d03146",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,

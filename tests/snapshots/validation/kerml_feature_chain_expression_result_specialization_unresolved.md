@@ -39,7 +39,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ae64d11837c9f98d2e7a804166ab067f68edf9addae84495dc4d228c53a4a469"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:82c3894784403ab457df1d88ccebc0536bc0b3841210614524077a9a50a07521"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_chain_expression_result_specialization_unresolved.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_chain_expression_result_specialization_unresolved.md") (qualified-name "Model::Holder"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

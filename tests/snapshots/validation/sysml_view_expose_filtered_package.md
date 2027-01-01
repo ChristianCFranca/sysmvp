@@ -57,7 +57,7 @@ package Query {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8d757e037a5dc0735ba2038532ea0c9216788dc2176b1c1e765242447895f81f") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fdd155f65db38330229f00d8500734f8122e6dc5d2363324a4f18bf64c85e1f6") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_view_expose_filtered_package.md") (qualified-name "Query"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_view_expose_filtered_package.md") (qualified-name "Query::Items"))) (kind package) (membership (kind owning) (visibility default)))

@@ -65,7 +65,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:dc251030ae414feaf3b45669d9d937439e1e67ba4ac3b0483cfb43be09095d9a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f3db1a4c087262e66cc5efe4a6c6ebc71fbac529c5db40076d44ade26529429d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/connect_member_of_connection_definition.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connect_member_of_connection_definition.md") (qualified-name "P::A"))) (kind port-def) (membership (kind owning) (visibility default)))

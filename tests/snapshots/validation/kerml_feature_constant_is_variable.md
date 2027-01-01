@@ -44,7 +44,7 @@ package Constants {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a4e02ceb3cbb520cdfe79d181820480a40db4435a0585af3012b318702f6a553"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5d988be6233ea0b88bea0ff144b016bda8da5e4b6c98335528712d75dfa32a5d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_constant_is_variable.md") (qualified-name "Constants"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_constant_is_variable.md") (qualified-name "Constants::Happening"))) (kind class-def) (membership (kind owning) (visibility default)))

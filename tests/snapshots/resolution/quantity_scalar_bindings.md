@@ -64,7 +64,7 @@ package ValueBindings {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:36ea8ec777a6ddc4421629b14fafdf1dcbcc26eee943ae4d131ea745b66e51d7") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ba2271b5dc1111257050c5b5d4449e07d82411b36c325342bc25ff73f70bd54a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/quantity_scalar_bindings.md") (qualified-name "ValueBindings"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/quantity_scalar_bindings.md") (path (named (kind package) (name "ValueBindings")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

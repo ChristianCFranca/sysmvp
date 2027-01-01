@@ -182,7 +182,7 @@ package '1c-Parts Tree Redefinition' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1eb35c07ba7dc945c8fd1942eb081c41197802ad8c374be01cbae2098fc71620"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6029614dc70814cec4b9c6918dbbf54714cb6ccb457d7587e14a7a0d724bf33d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/1c_parts_tree_redefinition.md") (qualified-name "1c-Parts Tree Redefinition"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/1c_parts_tree_redefinition.md") (path (named (kind package) (name "1c-Parts Tree Redefinition")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "SI::kg") (import (shape membership) (recursive false))))))

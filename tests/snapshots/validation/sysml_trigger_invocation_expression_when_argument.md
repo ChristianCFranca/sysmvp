@@ -55,7 +55,7 @@ package Triggers {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0f5f03b9cb09d2293a09c3acb4b55fd56f3d00917d2510d0e2947e1d3063b5d0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:75f20106496bbfd43118c32eda36b119634a04fdc0bc52f1b246fdc5188b0190"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_trigger_invocation_expression_when_argument.md") (qualified-name "Triggers"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_trigger_invocation_expression_when_argument.md") (qualified-name "Triggers::Act"))) (kind action-def) (membership (kind owning) (visibility default)))

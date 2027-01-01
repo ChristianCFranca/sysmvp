@@ -195,7 +195,7 @@ package VehicleVariabilityModel {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0c0212a1d99c95e89f0356c56c382f1dbfc2ae9851ec46e975a32c20c89f1e17"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:11f4bd0cf45dac6e681c6fe9c78661566ab50b13c3c1b7c3afdc731d33306b5a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vehicle_variability_model.md") (qualified-name "VehicleVariabilityModel"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/vehicle_variability_model.md") (qualified-name "VehicleVariabilityModel::100% Model"))) (kind package) (membership (kind owning) (visibility default)))

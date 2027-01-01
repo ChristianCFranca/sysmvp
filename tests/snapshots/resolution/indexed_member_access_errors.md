@@ -135,7 +135,7 @@ package IndexedErrors {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2781f55f7f3a267846d0b925efd30087ddff81ba86adf61413b5abe690267119") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b9a6d27a32c0437645e8a5f591710fc40dd9acb54dc6f0162c9975adcf312049") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/indexed_member_access_errors.md") (qualified-name "IndexedErrors"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/indexed_member_access_errors.md") (path (named (kind package) (name "IndexedErrors")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

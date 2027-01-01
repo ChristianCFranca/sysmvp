@@ -69,7 +69,7 @@ package DerivationCoverage {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:63504bac244084514ff7b1bd7210642e77e165056951c67f0730d8bff785879c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e35bc2454eec22446df310c0b96f44b6b8db62cb8f0270d91e7ff9a9517e8b68"))
   (declarations
     (declaration (id (node (document "memory://snapshot/derivation_endpoints.md") (qualified-name "DerivationCoverage"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/derivation_endpoints.md") (path (named (kind package) (name "DerivationCoverage")) (anonymous (kind connection) (ordinal 0))))) (kind connection) (membership (kind feature) (visibility default)))

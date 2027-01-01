@@ -61,7 +61,7 @@ package ConnSpec {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d982f4fe79cc9efb43a7abdb40df7ea7456543178efc938f5a4d7c9dd38072db"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:138ff9f85f4d8702b3b6c84a8a2beafd4f859b9672c478eee575ca8f6a352958"))
   (declarations
     (declaration (id (node (document "memory://snapshot/connector_feature_specializations.md") (qualified-name "ConnSpec"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connector_feature_specializations.md") (qualified-name "ConnSpec::A"))) (kind kerml-association) (membership (kind owning) (visibility default)))

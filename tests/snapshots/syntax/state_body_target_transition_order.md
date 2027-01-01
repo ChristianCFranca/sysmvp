@@ -54,7 +54,7 @@ package States {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:f3072365212f6288dd27f43579336473779eb4f19c67be132bff9e4429d24654"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:19a80a1187de3039dbdddef9949447fb183351ba309fa9ab53c8a9579808a293"))
   (declarations
     (declaration (id (node (document "memory://snapshot/state_body_target_transition_order.md") (qualified-name "States"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/state_body_target_transition_order.md") (qualified-name "States::Sig"))) (kind item-def) (membership (kind owning) (visibility default)))

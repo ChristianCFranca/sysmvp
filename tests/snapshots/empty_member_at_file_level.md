@@ -25,7 +25,7 @@ type=file
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:eec6454bb65bcec84a4e8d8b22fde487a80f86d1f2a367d8f16bee8a039e4e06"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:e90a400abdac75bb59f02f5facb2d1ed81ddc16d896962700e5ea1b68a0c21ee"))
   (declarations
     (declaration (id (node (document "memory://snapshot/empty_member_at_file_level.md") (path (anonymous (kind default-reference) (ordinal 0))))) (kind default-reference) (membership (kind feature) (visibility default)))
   )

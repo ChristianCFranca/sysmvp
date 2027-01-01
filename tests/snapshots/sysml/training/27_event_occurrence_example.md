@@ -47,7 +47,7 @@ package 'Event Occurrence Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0fbd2d58cf06a63463538acf6a496accfb44668b3236628e72cd0c3f0c5aaa45"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ef155d7ab90ecafdd745eca01667e0cef546c51517b2590839e1b847d49b4705"))
   (declarations
     (declaration (id (node (document "memory://snapshot/27_event_occurrence_example.md") (qualified-name "Event Occurrence Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/27_event_occurrence_example.md") (qualified-name "Event Occurrence Example::CruiseController"))) (kind part-def) (membership (kind owning) (visibility default)))

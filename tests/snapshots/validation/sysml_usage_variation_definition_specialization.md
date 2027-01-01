@@ -31,7 +31,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c72d6df058f9490bdb60f0f0a2bdb899fc86a60808636300cd49beb1f1bd20e0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:dc899f71c1223466266e9093114d7930c365b75fcb640eb4b0aaa8ef7e4831f8"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_usage_variation_definition_specialization.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_usage_variation_definition_specialization.md") (qualified-name "Model::Choice"))) (kind part-def) (membership (kind owning) (visibility default)) (facts (modifiers variation) (implied-modifiers abstract)))

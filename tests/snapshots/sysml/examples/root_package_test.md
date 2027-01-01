@@ -32,7 +32,7 @@ package P3 {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e208af7afe606e73a0d26cba43bf1eb9d298c6fb98d81a6c0e72ae0e29b0881c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6792434c9ca71113fb3bb8e748c06e5892d69b312f52997b5cd19668aa7badc7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/root_package_test.md") (path (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "P2") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/root_package_test.md") (qualified-name "P1"))) (kind package) (membership (kind owning) (visibility default)))

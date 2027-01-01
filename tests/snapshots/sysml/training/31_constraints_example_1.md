@@ -110,7 +110,7 @@ package 'Constraints Example-1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:abca464ce36874cc69a75975b2600265bd2155704c748a5afc806bdbb527450c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fb4b6e4d4e066584981206db8d9f5bba9f340667acc49331b36869604e26619a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/31_constraints_example_1.md") (qualified-name "Constraints Example-1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/31_constraints_example_1.md") (path (named (kind package) (name "Constraints Example-1")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))

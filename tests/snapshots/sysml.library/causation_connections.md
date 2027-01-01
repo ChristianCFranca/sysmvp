@@ -185,7 +185,7 @@ standard library package CausationConnections {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:40c623af9352c3c978d173d0d58f62b5e2a42f6c01509b4848690c8dd3520afd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:678310a634f8be434b75353639734bcb6d701c1fcc40639dbee923d55d8904b2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/causation_connections.md") (qualified-name "CausationConnections"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/causation_connections.md") (path (named (kind library-package) (name "CausationConnections")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package provides a library model modeling causes, effects, and causation connections \nbetween them.\n"))))

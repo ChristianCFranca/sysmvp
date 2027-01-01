@@ -36,7 +36,7 @@ package DoorController {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d6180e68ab666307f9f03bd171795458c2a959367ee0995dc456a7c49181e2ea") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6a02473cedca5169e2c2307f63260924825a4bfa669ca3ffb62a92c03896e6da") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/state_transition_view.md") (qualified-name "DoorController"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/state_transition_view.md") (path (named (kind package) (name "DoorController")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))

@@ -8630,7 +8630,7 @@ standard library package ISQAtomicNuclear {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dc42ed56a28aaa904ea660fb470252afc824923a411c34d6583c07ed727b7bd6"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:12ddb05b008e3cfed7b9cf2c574213cd82b324878cff36b7b17b311aa863671c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/isq_atomic_nuclear.md") (qualified-name "ISQAtomicNuclear"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/isq_atomic_nuclear.md") (path (named (kind library-package) (name "ISQAtomicNuclear")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "International System of Quantities and Units\nGenerated on 2025-03-13T15:00:05Z from standard ISO-80000-10:2019 \"Atomic and nuclear physics\"\nsee also https://www.iso.org/standard/64980.html\n\nNote 1: In documentation comments, AsciiMath notation (see http://asciimath.org/) is used for mathematical concepts,\nwith Greek letters in Unicode encoding. In running text, AsciiMath is placed between backticks.\nNote 2: For vector and tensor quantities currently the unit and quantity value type for their (scalar) magnitude is \ndefined, as well as their typical Cartesian 3d VectorMeasurementReference (i.e. coordinate system) \nor TensorMeasurementReference.\n"))))

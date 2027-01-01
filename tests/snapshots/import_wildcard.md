@@ -31,7 +31,7 @@ private import ScalarValues::*;
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c2795397edfcad93d7f0d4598b772282cf4f98470d9ec99beff52d74f3f2cb30"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3b1a23c6b5d79bfb9a857b3f6c022d063e4cf5a6d83cdd58c1383dda0aefcd44"))
   (declarations
     (declaration (id (node (document "memory://snapshot/import_wildcard.md") (path (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))
   )

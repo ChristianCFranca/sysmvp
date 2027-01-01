@@ -137,7 +137,7 @@ package '18-Use Case' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:10ad18231327ee98feafa66eaa08a3c5201a68c506db8da9c38a5a9f67c0dc44"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b4b32ba3c1827412d4e4341c366ca96ee050f396b00687503e1c85e51eddab92"))
   (declarations
     (declaration (id (node (document "memory://snapshot/18_use_case.md") (qualified-name "18-Use Case"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/18_use_case.md") (qualified-name "18-Use Case::Environment"))) (kind part-def) (membership (kind owning) (visibility default)))

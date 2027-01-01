@@ -105,7 +105,7 @@ package 'Flow Definition Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:aafcd1e055f129fffb8269a57b88270d54f5a0dda9db03a9e8384fa8d1969746"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:62839e1b94dff3a64aa8b12645494238f0dd80357de675cfa344f2604f3cb868"))
   (declarations
     (declaration (id (node (document "memory://snapshot/13_flow_definition_example.md") (qualified-name "Flow Definition Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/13_flow_definition_example.md") (path (named (kind package) (name "Flow Definition Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Port Example") (import (shape namespace) (recursive false))))))

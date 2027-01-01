@@ -49,7 +49,7 @@ package Kettle {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5195a679c07a202d4f16e7f96bad9b23a2da6e9d8628a640955b706bec63ed66") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:971cad02ff605a0c5a8e82c985e7ec5307c293ef90efe30bbc4ea8c1a9032c0a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_grid_tagged_connection.md") (qualified-name "Kettle"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_grid_tagged_connection.md") (path (named (kind package) (name "Kettle")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -566,7 +566,7 @@ package Kettle {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:30ef45ae74147a0eef7b34b397c113a69812c31fc855017a807a22158d48d5e3",
+  "modelDigest": "blake3:d93bc141a43e3038525ce9b63f4dd2fad4397109d8e9465896c350298e3fb772",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_grid_tagged_connection.md",
@@ -1006,7 +1006,7 @@ package Kettle {
         "name": "childSafety",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:2e6b90639efd95368c606d8589d3ab5a626dd2206416d336f7f267f3f37238a6",
+        "presentationKey": "p:c24f812a12c31d972cfd0aab625ad51ef06a2ca6bbeedaadc5a7e08eb3eb8efb",
         "reference": 0,
         "source": 1,
         "stateSubaction": null,
@@ -1025,7 +1025,7 @@ package Kettle {
         "name": "fastBoiling",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:c2a7081621ed494f4e51c12836e075b89547c87afbe3172f3b441306aa7d88ea",
+        "presentationKey": "p:b0903ff682413e4e09b85368da8171296fba4d9326914371f6719d2dfa0e6307",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -1047,7 +1047,7 @@ package Kettle {
         "name": "quietMorning",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:f503c877b421c3d3b96256f93528489e69df48a573f3126b84582247ab36d7df",
+        "presentationKey": "p:8bc444c04abefb1d9c6d2ebeb055d1c5d9e010e06d43b6963061d7768df1679a",
         "reference": 3,
         "source": 3,
         "stateSubaction": null,
@@ -1066,7 +1066,7 @@ package Kettle {
         "name": "lowPrice",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:667148c389bba8a739c3c4b796d01d3b282af1756ad06771036281e207100cd4",
+        "presentationKey": "p:f9d3fbecfaf42a79b91448cc041ea99c454f8b4435895d932d03c141b266520d",
         "reference": 2,
         "source": 2,
         "stateSubaction": null,
@@ -1093,7 +1093,7 @@ package Kettle {
         "name": "twoWay",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:429e1f207dc69251ca19e9578d8f894faa682c9d8b1d4fe8172a5343ad28a773",
+        "presentationKey": "p:89c521d142e2dda68cddb2c8aa445f9cac4012908f05cbb95951f47269eb4639",
         "reference": 7,
         "source": 12,
         "stateSubaction": null,
@@ -1113,7 +1113,7 @@ package Kettle {
         "notationRole": "annotation",
         "owner": 4,
         "prefixKeyword": "conflict",
-        "presentationKey": "p:b255e6192124fca365572f18075b746899bd8de8a07a02397fb30a02da0d74c8",
+        "presentationKey": "p:485dc1ba129f40510c14bf82871f1ada46a92819273c5f6fca7e344e7b5735cd",
         "reference": 11,
         "source": 10,
         "stateSubaction": null,
@@ -1140,7 +1140,7 @@ package Kettle {
         "name": "threeWay",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:febd761248f4e38092aa5964296d34de8cfc62af6baf93fe2de6106da8cb43d6",
+        "presentationKey": "p:c0620051a7b53791e722a72174accbbd1ce9067c5a6d7e58fb200588c5b151ce",
         "reference": 5,
         "shortName": "C-01",
         "source": 6,
@@ -1161,7 +1161,7 @@ package Kettle {
         "notationRole": "annotation",
         "owner": 6,
         "prefixKeyword": "conflict",
-        "presentationKey": "p:e0da84e060159bcdc9cc12419622ff9b825f579316a2a0be47b6dbe68e1f35a3",
+        "presentationKey": "p:96cea5d755b90452a7ddae76aa7d1df0e127bec7db48b34a12a14cbb45a5fea8",
         "reference": 10,
         "source": 4,
         "stateSubaction": null,

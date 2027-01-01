@@ -44,7 +44,7 @@ package PackageExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:18b22d5b132d1677cc71393b04cdda8a179ae73dfc8046d2202d83c32b70d22a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cccef7652abd8681ab51f7c6f336fbe53e8b1c79152c796341b47e59646dd6ac") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_general_packages.md") (qualified-name "PackageExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_packages.md") (path (named (kind package) (name "PackageExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -227,7 +227,7 @@ package PackageExample {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:4c0330e1246ffd85924d7ac7787edaf7528dcadbff881b15db82e02b3f5ddf55",
+  "modelDigest": "blake3:d96190627c586c2298dee8367bd8278830d50a8ab510acafbe07d4c95cd59f3c",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_general_packages.md",
@@ -543,7 +543,7 @@ package PackageExample {
         "name": "Catalog",
         "notationRole": "namespace",
         "owner": null,
-        "presentationKey": "p:0781b74c36778fda97886d0244401b343506cee79dd4fd690cbeefa34d4588bb",
+        "presentationKey": "p:0a488722ded6007938bb6be749d71ba153f4e5ef02d65c0097aed90040111076",
         "reference": 0,
         "source": 5,
         "stateSubaction": null,
@@ -562,7 +562,7 @@ package PackageExample {
         "name": "Wheel",
         "notationRole": "definition",
         "owner": 0,
-        "presentationKey": "p:d7724c77d6329a7e71975c4bdd2aac3a5b542f0eee80565f56601bab75972581",
+        "presentationKey": "p:5e0698fcf988b25227ef3205b4a24ecbd49327a45518fbeb6d33ead748a0c030",
         "reference": 1,
         "source": 6,
         "stateSubaction": null,
@@ -591,7 +591,7 @@ package PackageExample {
         "name": "Definitions",
         "notationRole": "namespace",
         "owner": null,
-        "presentationKey": "p:95208a5327257bd06d0def28a4079e25e393b302d761b3830e997534ac0b472b",
+        "presentationKey": "p:3d2bd8582ad6e1d1ac928f5ea9042f947e12eb65bf1eb2ed21f6dae77b15d551",
         "reference": 4,
         "source": 0,
         "stateSubaction": null,
@@ -618,7 +618,7 @@ package PackageExample {
         "name": "Items",
         "notationRole": "namespace",
         "owner": 2,
-        "presentationKey": "p:4d0ba882d926a28980ddb9226405029e03299564ff4868ebf737510c1c491992",
+        "presentationKey": "p:87b367cf108a6d73faa74daaab390325490b8918552486db96671550fc543768",
         "reference": 6,
         "source": 3,
         "stateSubaction": null,
@@ -637,7 +637,7 @@ package PackageExample {
         "name": "Fuel",
         "notationRole": "definition",
         "owner": 3,
-        "presentationKey": "p:abea146146b34c5939994400bba3a013447ebaf52cec134e786cecb21cb633ae",
+        "presentationKey": "p:c20e45875bfce63b90f025127c28b1c4c1d9b25b405354432092b97e83000082",
         "reference": 7,
         "source": 4,
         "stateSubaction": null,
@@ -656,7 +656,7 @@ package PackageExample {
         "name": "Engine",
         "notationRole": "definition",
         "owner": 2,
-        "presentationKey": "p:5b1c8ace7e24411e625c277411784331e3a453d77bba40ed1a42006e566ff32e",
+        "presentationKey": "p:2c2dd0e2af736be6b54b469b5e7263374cce6c90150cb5eb00699b64ae56e051",
         "reference": 5,
         "source": 2,
         "stateSubaction": null,
@@ -675,7 +675,7 @@ package PackageExample {
         "name": "Vehicle",
         "notationRole": "definition",
         "owner": 2,
-        "presentationKey": "p:e57e5ef17710f2cc2ec89402acfd7be38331aff6812921e63c2e7a83f09fb2c7",
+        "presentationKey": "p:bb4c3035ecdfd3c0ab91ab48815cca271116212d811ec3150bf82e06f8349737",
         "reference": 8,
         "source": 1,
         "stateSubaction": null,
@@ -702,7 +702,7 @@ package PackageExample {
         "name": "Configurations",
         "notationRole": "namespace",
         "owner": null,
-        "presentationKey": "p:f04897ac854daadee97979cecd3179f4e43907f4650b59a9a3a2ed7dcf48296e",
+        "presentationKey": "p:56de9d5bf57e524930dfadb1b3e3e642ce0f69cc2b5e408ccc97b1731af33d94",
         "reference": 2,
         "source": 7,
         "stateSubaction": null,
@@ -721,7 +721,7 @@ package PackageExample {
         "name": "vehicle",
         "notationRole": "usage",
         "owner": 7,
-        "presentationKey": "p:7b1cecbfa84352098bf2f1f7296c93a5f8a6a6fe257c70fd4d583a51f9ca3f8b",
+        "presentationKey": "p:b086b0ff72e37bfe112c585c3b89a62a9a456786e1b671fe43c38174755359a5",
         "reference": 3,
         "source": 8,
         "stateSubaction": null,

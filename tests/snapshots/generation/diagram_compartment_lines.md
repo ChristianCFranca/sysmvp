@@ -56,7 +56,7 @@ package Airfield {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4cc7e047a400442d9cc7f8690119150beac1bdb840b16de633f026144218ddaa") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:13987ed3f17a4629b57c65ba89ac45a6d0ad4ff0d067062ef0b971040bd3a793") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Airfield"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Airfield")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -827,7 +827,7 @@ package Airfield {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:66c414bcdbc3c9900d16a30db53e489fe464008d606c4e911b4b5ddee3c69e0d",
+  "modelDigest": "blake3:0e55245d6584e57872f3dcd4f517ec1af6f769b41efe7129fad3f14e775a42e2",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -1287,7 +1287,7 @@ package Airfield {
         "name": "GrassStrip",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:b5a9496db608c970d778970ed04901039f32bdf603ad83d0ea72b819a6fcfad4",
+        "presentationKey": "p:99e37bdee9f719b42055594cb7114ed4d76feef5a34ff89410f47eaffff7f2a3",
         "reference": 0,
         "source": 4,
         "stateSubaction": null,
@@ -1307,7 +1307,7 @@ package Airfield {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:46c2dee2b99e1b5f7946c0057b0cf5bd9007295a4c647199c8803d698c10f762",
+        "presentationKey": "p:6abde23063f5520e2bd2800feb4d07fa8af5e6cfb7e19be7c709ce3bb3c34e16",
         "reference": 13,
         "source": 8,
         "stateSubaction": null,
@@ -1328,7 +1328,7 @@ package Airfield {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:d0f0809da3279cd89eae926606c51bb26565288e3d55f4773840290af6239487",
+        "presentationKey": "p:a9c1ce4eaccab82cc4df0d3cede50f31f34b6cc5943bf026bd03eb9cd56088d4",
         "reference": 14,
         "source": 10,
         "stateSubaction": null,
@@ -1349,7 +1349,7 @@ package Airfield {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:809937088324fa17983a2371c0397fcbc37860c65327a1b753e75830c5b8cba2",
+        "presentationKey": "p:8030f3c242be5fb921165220e98299339d689222e8e051871b5cf1d24e9e75b2",
         "reference": 15,
         "source": 12,
         "stateSubaction": null,
@@ -1369,7 +1369,7 @@ package Airfield {
         "name": "area",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:36c4a0425bd0bf3b2ed10cf6b11c9822e16478b5a243ef114e52b622f014f809",
+        "presentationKey": "p:4cfa5c3bb4b3adf96bf8df751f2045e9d0cae3d237aef8ca5952c62cb6b2689a",
         "reference": 2,
         "source": 14,
         "stateSubaction": null,
@@ -1395,7 +1395,7 @@ package Airfield {
         "name": "zone",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:5dd6366332df332c0c50cd8a10acf800c5becfdd66676efd5639f5a9b1b3f910",
+        "presentationKey": "p:acd87a656e48dff1a30c650cbec11dc3997f2d8349a28521820e1828749ffe02",
         "reference": 3,
         "source": 6,
         "stateSubaction": null,
@@ -1421,7 +1421,7 @@ package Airfield {
         "name": "designator",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:c4586dc84d3549a8f9f5bcfaa65fef2e2368f6bfe46db0153d4860b1f848c021",
+        "presentationKey": "p:6f7ef507018bb4b00b9a62ad85782bec50df780bd6d31d4319e16d8baf1a1d0c",
         "reference": 5,
         "source": 2,
         "stateSubaction": null,
@@ -1446,7 +1446,7 @@ package Airfield {
         "name": "width",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:5ee7722f4e31261dc0cc57e91e0680e31880580efdd44254ab85c25459adb6fc",
+        "presentationKey": "p:568302564cb5e2fcb66322a885d3efb51190be4cdc1bd698398d253773848f23",
         "reference": 9,
         "source": 0,
         "stateSubaction": null,

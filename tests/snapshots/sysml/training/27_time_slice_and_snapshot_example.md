@@ -57,7 +57,7 @@ package 'Time Slice and Snapshot Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:583e8fabd043dff5154bd20ffa4848ce9d886c7262cb14f7db170f80fd242696"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:35238a809564210a84b7a8afc5726368ea4382995e580965112c39036a2af0ef"))
   (declarations
     (declaration (id (node (document "memory://snapshot/27_time_slice_and_snapshot_example.md") (qualified-name "Time Slice and Snapshot Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/27_time_slice_and_snapshot_example.md") (qualified-name "Time Slice and Snapshot Example::Date"))) (kind attribute-def) (membership (kind owning) (visibility default)))

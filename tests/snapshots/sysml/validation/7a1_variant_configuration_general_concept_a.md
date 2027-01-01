@@ -139,7 +139,7 @@ package '7a1-Variant Configuration - General Concept-a' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5633bd258a7a29095060cff29de6c64d61e34c743205727208b5c28e746cb8e2"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4601c63472da7a696d2365bb99fb7251af3bac6c930ce21adde3359d9487c646"))
   (declarations
     (declaration (id (node (document "memory://snapshot/7a1_variant_configuration_general_concept_a.md") (qualified-name "7a1-Variant Configuration - General Concept-a"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/7a1_variant_configuration_general_concept_a.md") (qualified-name "7a1-Variant Configuration - General Concept-a::SubsystemA"))) (kind part-def) (membership (kind owning) (visibility default)) (facts (modifiers abstract)))

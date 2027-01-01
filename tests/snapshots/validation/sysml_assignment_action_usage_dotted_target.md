@@ -102,7 +102,7 @@ package DottedTargets {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2222cfaab6a764dc8f52a06c7bff6cd500991ccc2de6869457fe239bcd66c4e1") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:59d5303a8a2e50796c8d7dfebd00e13f513b3a96da2ef7c6283250ffc8c4a93c") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_assignment_action_usage_dotted_target.md") (qualified-name "DottedTargets"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_assignment_action_usage_dotted_target.md") (qualified-name "DottedTargets::Act"))) (kind action-def) (membership (kind owning) (visibility default)))

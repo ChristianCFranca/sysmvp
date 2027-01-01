@@ -107,7 +107,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e365e2d85587d6380f76470e0caca5ae94088561f21a320d63434f3e5851f9eb"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:eb858e9292be4c518fa475ed96c5e4db91d9083990b5bc12aee5ce12ac618f46"))
   (declarations
     (declaration (id (node (document "memory://snapshot/inherited_scope_from_feature_typing.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/inherited_scope_from_feature_typing.md") (qualified-name "P::Cart"))) (kind part-def) (membership (kind owning) (visibility default)))

@@ -81,7 +81,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:243d84d9ca650059960ffa1805a55097c5bdf9f4dafdb2fb5fb89878bebf9da8") (admitted (standard-library 1)))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3716e4b9b24ead684609cfc323349702597300f6e917dd396d43c94627999de1") (admitted (standard-library 1)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Model")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -292,7 +292,7 @@ package Model {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:d7eb1bba7ff6acbdabadcf1cfe2cac092817979f2831eb22fb3d347c77ee8f5d",
+  "modelDigest": "blake3:f49c215342cba809af8253ea7ed7c7e529de37a0d210d023aed354cff61e064a",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -563,7 +563,7 @@ package Model {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:796ee1504a587a5b4681b87b15a74ca661d00f907a5e0bfe80af5523d3b30ef6",
+        "presentationKey": "p:3b0e69d2bd5839ec2f6e0cc7a89c5a2c50ecab64aba15879e7e3a2c7465efd99",
         "reference": 7,
         "source": 4,
         "stateSubaction": null,
@@ -590,7 +590,7 @@ package Model {
         "name": "left",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:75404888111acde33d7597d11f625d36fc79fcd6cdb79508b52cdef4765279dc",
+        "presentationKey": "p:5fc0b4bc9c0f58f94c7c86356f4dfa388c82dc3545146d8a3feef0d798b8f08e",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -615,7 +615,7 @@ package Model {
         "name": "data",
         "notationRole": "usage",
         "owner": 1,
-        "presentationKey": "p:f71a184cf6c342694a04e2ac00fe5d686f54ace745ef874717a5567e3ca60607",
+        "presentationKey": "p:68c1955b9a25e5b358b7bc04242af548ae222c8eb8172824183327d4faaa01c4",
         "reference": 5,
         "source": 8,
         "stateSubaction": null,
@@ -648,7 +648,7 @@ package Model {
         "name": "right",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:8723a7b749077b95012d47e6e4fd819e950cfba4a06173ab186fc75dc00bdede",
+        "presentationKey": "p:c8662628564f7b2c7647d7de4953561e23ba8f96ffc344c22af3a4b6562130be",
         "reference": 2,
         "source": 2,
         "stateSubaction": null,
@@ -673,7 +673,7 @@ package Model {
         "name": "data",
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:a0910ba3dbe08fd78b964fe408f9087db00e77ae74af5bb4cc0e933deb7bf8b3",
+        "presentationKey": "p:12ea6879eb255397524f2a2931b1d8df11fffded227b3a248f76f56308098fe8",
         "reference": 5,
         "source": 8,
         "stateSubaction": null,

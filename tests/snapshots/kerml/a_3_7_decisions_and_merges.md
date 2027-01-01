@@ -408,7 +408,7 @@ package DecisionsAndMergesExecution {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4e3df47426ab959b634ada4c9682f5d88499f542a9bc6485fdf0bfd0ebd5e12c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b5f7333d2df6fc3e42b75081efd0d55b3fa49c766f226fef0064631214c445dc"))
   (declarations
     (declaration (id (node (document "memory://snapshot/a_3_7_decisions_and_merges.md") (qualified-name "DecisionsAndMergesExecution"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/a_3_7_decisions_and_merges.md") (path (named (kind package) (name "DecisionsAndMergesExecution")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text ""))))

@@ -364,7 +364,7 @@ package '15_13-Discretely Sampled Function Value' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:68943a78a8c0c5b32d579fd65300fe76b789963aa6f54fa0af01ca23773a97ad"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e2f1eb11a837a2b3fc4f79f5c8595d437c873778c001dd20b2435055c3374d0c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/15_13_discretely_sampled_function_value.md") (qualified-name "15_13-Discretely Sampled Function Value"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/15_13_discretely_sampled_function_value.md") (path (named (kind package) (name "15_13-Discretely Sampled Function Value")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "SampledFunctions::SampledFunction") (import (shape membership) (recursive false))))))

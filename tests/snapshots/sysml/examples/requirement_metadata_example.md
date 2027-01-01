@@ -190,7 +190,7 @@ package RequirementMetadataExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:82d182d321d6bd90863969830fb9babf7cfd81b87e728472d49e7729ac38d80a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:464a262a57b7a111f239c55c603a9b433f645825dab71b9d1b448cdcee423258"))
   (declarations
     (declaration (id (node (document "memory://snapshot/requirement_metadata_example.md") (qualified-name "RequirementMetadataExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/requirement_metadata_example.md") (path (named (kind package) (name "RequirementMetadataExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "Metaobjects::SemanticMetadata") (import (shape membership) (recursive false))))))

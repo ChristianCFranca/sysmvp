@@ -79,7 +79,7 @@ package Chains {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:cfe8b66830aa929e3b91c457636b9b4a957d74a9110e9f707e4e6578b06a2a1a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7c041fd19f08be0a33516a13a42be2e2e2334df14edf14089e6011d2d787275c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_feature_chain_segment_is_feature.md") (qualified-name "Chains"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_feature_chain_segment_is_feature.md") (qualified-name "Chains::A"))) (kind part-def) (membership (kind owning) (visibility default)))

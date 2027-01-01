@@ -280,7 +280,7 @@ package 'Interaction Realization-2' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:eae479f91d27c62d462097f3cb87b5b4c62ea1afaff2ef29f6f5bafee78c0f7b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6dd9931b842bff2ff070c375f8b020dcea90fbad39b02a652be4bbdd43afbb4f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/27_interaction_realization_2.md") (qualified-name "Interaction Realization-2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/27_interaction_realization_2.md") (path (named (kind package) (name "Interaction Realization-2")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Interaction Example-1") (import (shape namespace) (recursive false))))))

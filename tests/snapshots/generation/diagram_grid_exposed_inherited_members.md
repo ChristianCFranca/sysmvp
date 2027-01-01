@@ -44,7 +44,7 @@ package Station {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:24fd1738ba5dc450756437b0ed9f0bc9b635cf4ae81e8e030383ea15c1ddfc54") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1d0653a5b3adb2693ecb931b57d8a315a85ab8885137f527ef2395655deae10d") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_grid_exposed_inherited_members.md") (qualified-name "Station"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_grid_exposed_inherited_members.md") (path (named (kind package) (name "Station")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -369,7 +369,7 @@ package Station {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:9f6b39e8438cfaa8d7a33aa54a6085c0a7b59140bda30ea1ba4e1f3c9d434567",
+  "modelDigest": "blake3:ffa9d6290251f65e5dff840b8f20bfaf03597dde36dccc060a3cc47f45ebd589",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_grid_exposed_inherited_members.md",
@@ -668,7 +668,7 @@ package Station {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:14cabe76a6a2cfb79e873239d4aba127bbc44b86b7ae554ed673b84dbd0efbe8",
+        "presentationKey": "p:98bc8a3405935dd05d82ddb2a6448f8268aad62939bf1d9faf9f5898bf0a922f",
         "reference": 8,
         "source": 6,
         "stateSubaction": null,
@@ -687,7 +687,7 @@ package Station {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:a44ca13ee46aff8adc20e588aed4cdbcafc664864894416aa89e7e07988903d6",
+        "presentationKey": "p:491c7ed60724b5d9a56cfb8d9eb4b8907f93611e8c9ec1f190f36abb3e83256f",
         "reference": 9,
         "source": 9,
         "stateSubaction": null,
@@ -706,7 +706,7 @@ package Station {
         "name": "wind",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:105f13c448953a43a91a867a71ff493f9b30306da81798e0de801cc4f8636c92",
+        "presentationKey": "p:1db3deee9ee91a7007161288e9497d515d8245e20134a7cec0e9442df52356e5",
         "reference": 4,
         "shortName": "R-01",
         "source": 0,
@@ -726,7 +726,7 @@ package Station {
         "name": "report",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:4b8f25aad654a8909adc6efac9577429675b2310af75d94d24ffb671caead8c6",
+        "presentationKey": "p:f1dad5dd067baa12721307a758fb769d6734281c715e8dac557c31fd2a5bb34e",
         "reference": 3,
         "shortName": "R-02",
         "source": 1,
@@ -746,7 +746,7 @@ package Station {
         "name": "mast",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:7c14a78c3d70db5304e8b72214798b62d7be44a221c74b4129a6082845c60659",
+        "presentationKey": "p:8aaa3ae0a2521ac11e166d5594719f9680cbf5ddd4fc7e27061990843b1bfc8d",
         "reference": 5,
         "source": 5,
         "stateSubaction": null,
@@ -765,7 +765,7 @@ package Station {
         "name": "radio",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:804dd141c84432b50efebf6367327f72f70d8f5ac104a87d7a36b2b79830bdf6",
+        "presentationKey": "p:f94b5375e76dc6d6b5111840595764ab9b361d3d4f2d7c9812882165fc5f86d8",
         "reference": 6,
         "source": 3,
         "stateSubaction": null,
@@ -784,7 +784,7 @@ package Station {
         "name": "sensing",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:eb409c4675f17903fdc1a9c98a94e677f74d3396145dc0e4c4222491acf60256",
+        "presentationKey": "p:fc9940812ab912eac763c41bb08a3e655e5fa20c50f1c787f8ee6a2cc4f42df3",
         "reference": 2,
         "source": 2,
         "stateSubaction": null,

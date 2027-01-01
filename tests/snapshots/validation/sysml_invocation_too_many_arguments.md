@@ -69,7 +69,7 @@ package InvocationArity {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9a55acb4f595cb87f5f656a7187e6aab6b33ec620f8870d6922822ac66f1b80e") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:da5607469be28f68e5eb942f6263527f64167e7c200746e2526ccf7e2f4f510e") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_invocation_too_many_arguments.md") (qualified-name "InvocationArity"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_invocation_too_many_arguments.md") (path (named (kind package) (name "InvocationArity")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

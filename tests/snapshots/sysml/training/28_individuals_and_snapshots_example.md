@@ -120,7 +120,7 @@ package 'Individuals and Snapshots Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dd8af2faa153c10fd40a748dd6a241bb94a17cf3e4e1dcf25e2a46518d22f4f0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d26a64e16c0e1b4d3753af10f541ed6c46477e896a5ccd259562a1458d63f0bf"))
   (declarations
     (declaration (id (node (document "memory://snapshot/28_individuals_and_snapshots_example.md") (qualified-name "Individuals and Snapshots Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/28_individuals_and_snapshots_example.md") (path (named (kind package) (name "Individuals and Snapshots Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility public)) (authored (membership (kind import) (visibility public)) (relationships (namespaceImport (reference "Part Definition Example") (import (shape namespace) (recursive false))))))

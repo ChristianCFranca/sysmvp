@@ -65,7 +65,7 @@ package Values {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:28d18756546b16ad323e155a9323bfb2d1cac247595b8c34cb3c650a3190a166") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f9aca343dfc8d788398a5fa67c97ac880d384f6dceaef981e285a645bef5b534") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_element_table_column_values.md") (qualified-name "Values"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_element_table_column_values.md") (path (named (kind package) (name "Values")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -1467,7 +1467,7 @@ package Values {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:f7705b934be1ab515bcdc114e7af687dd01f5e854bf5c9c15511403791a4f67e",
+  "modelDigest": "blake3:e68b02a915d0f2f633a65b5e28b718df02f6e2444d8b74b2ce3cf0781a0352c1",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_element_table_column_values.md",
@@ -1746,7 +1746,7 @@ package Values {
         "name": "mast",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:5183358f5df5be90736df59ffbbd3b9bf52010ee3ed534e98852fdd6b08c9d1a",
+        "presentationKey": "p:437de3013c8d115033b2359c4583701b16de00c7c26bb3ad1a9233c9344e59ab",
         "reference": 2,
         "source": 4,
         "stateSubaction": null,
@@ -1765,7 +1765,7 @@ package Values {
         "name": "spare",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:043a054906f975ef68ed13e51b352c99acab916ad9290344fc2cecb333e33b8f",
+        "presentationKey": "p:d097798fdb41f1808b8cdb1d85dcdcfb898c0acbd37986a205cb7fd395758550",
         "reference": 3,
         "source": 2,
         "stateSubaction": null,
@@ -1790,7 +1790,7 @@ package Values {
         "name": "chosen",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:4943428170e1f1103944a196e562d4f6ef23a8057eb707bfd1d7f9662efb47b0",
+        "presentationKey": "p:88655a090e208c716d89f9b349491d2158d8176b228b727afdb88e3b461208e4",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,

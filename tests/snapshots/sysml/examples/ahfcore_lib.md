@@ -223,7 +223,7 @@ library package AHFCoreLib {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9a56198a8150ede0e88f36c6e447b9563d94062fbd8c5fe0effe36deced21d77"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:45f7da69787c4e3094e9fc87d633e227d8577603a93f86b77b5a5d0b08042821"))
   (declarations
     (declaration (id (node (document "memory://snapshot/ahfcore_lib.md") (qualified-name "AHFCoreLib"))) (kind library-package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/ahfcore_lib.md") (path (named (kind library-package) (name "AHFCoreLib")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "AHFProfileLib") (import (shape namespace) (recursive false))))))

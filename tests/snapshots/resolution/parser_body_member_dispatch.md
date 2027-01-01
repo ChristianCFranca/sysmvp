@@ -94,7 +94,7 @@ package BodyMemberDispatch {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:33300cf42d873ba7114a180f7bf557578f28f891a48df036b204d10f0bad06d8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:951ae3d033333447d2a184d7df8f400af17017274c666541579b71dfdb97544a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_body_member_dispatch.md") (qualified-name "BodyMemberDispatch"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_body_member_dispatch.md") (qualified-name "BodyMemberDispatch::A"))) (kind attribute-def) (membership (kind owning) (visibility default)))

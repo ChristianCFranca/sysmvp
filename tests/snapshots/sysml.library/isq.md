@@ -228,7 +228,7 @@ standard library package ISQ {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:aaef3929c24d4f9f770525ab568d52bf97bde228f99f4b837ba2b97002ae6f0e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6e662f2f8e0b860f7db9c42ec467bff2c4aba263b37886f682c17706300f014d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/isq.md") (qualified-name "ISQ"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/isq.md") (path (named (kind library-package) (name "ISQ")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "International system of quantities (ISQ), as defined in ISO/IEC 80000\n"))))

@@ -39,7 +39,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4b53a5c1ce6d96cbad86b8c2655132aa30c046ac49d0c4cc25269fc22446d2ca"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9d8335cd265ebad9e037be6e95ab8557b3164ea61cb7f944b60f1114de4d380d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/selflink_crosses_same_thing_self.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/selflink_crosses_same_thing_self.md") (qualified-name "P::Anything"))) (kind kerml-classifier) (membership (kind owning) (visibility default)) (facts (modifiers abstract)))

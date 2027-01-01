@@ -149,7 +149,7 @@ package 'Filtering Example-2' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4b1c4c8a5b4ec92bfe4e9608396d091fc6a655480e761f0dcab1e87f6d7951b8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:54ecf525e74ecdf468053ff8a5ce3134242130a300d941736fdb8876c4ab85e2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/40_filtering_example_2.md") (qualified-name "Filtering Example-2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/40_filtering_example_2.md") (path (named (kind package) (name "Filtering Example-2")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Boolean") (import (shape membership) (recursive false))))))

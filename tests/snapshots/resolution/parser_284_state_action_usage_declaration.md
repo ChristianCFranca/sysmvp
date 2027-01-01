@@ -269,7 +269,7 @@ package StateDeclarations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:50ca67f3555798dfa57f7b6a388dad3d10a3614253cf80f15eb34d0979cbc7d8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:da9416838409b52dcdffa02276c9a7382d131eaea20609e84e928375d9cf2d99"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_state_action_usage_declaration.md") (qualified-name "StateDeclarations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_state_action_usage_declaration.md") (qualified-name "StateDeclarations::A"))) (kind action-def) (membership (kind owning) (visibility default)))

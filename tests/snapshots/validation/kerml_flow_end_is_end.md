@@ -48,7 +48,7 @@ package Flows {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3ba37b6225fa1306ea985792e2f53dc1813ddc831d6ca0d9b45f5426a89100ff"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:cf06e6f1102b6e40f9808ca83342b5a6063b08ae636833c70e263aefbab1fee0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_flow_end_is_end.md") (qualified-name "Flows"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_flow_end_is_end.md") (qualified-name "Flows::Moving"))) (kind kerml-behavior) (membership (kind owning) (visibility default)))

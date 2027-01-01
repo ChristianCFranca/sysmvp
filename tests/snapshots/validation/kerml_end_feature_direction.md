@@ -58,7 +58,7 @@ package Ends {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:991b6ec6e0a77446460e32b5745319eb560dcebb8c304be5ce70302a3954f0c8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:1af5f5c1f1d91037cb7412ea7fdc2961df9e3be72479899cdb25a3655095ae88"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_end_feature_direction.md") (qualified-name "Ends"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_end_feature_direction.md") (qualified-name "Ends::DirectedEnd"))) (kind connection-def) (membership (kind owning) (visibility default)))

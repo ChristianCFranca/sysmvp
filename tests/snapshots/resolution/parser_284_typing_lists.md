@@ -124,7 +124,7 @@ package Typing284 {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0532c122dae06b10282f633889664b6fcf9f0d8e7b36f639b8c1acc1c197b811"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:46bb1126e434d5a664ed04de7565313ac207ef4f60cc4dd7a502befa77ec3b29"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_typing_lists.md") (qualified-name "Typing284::AllocationA"))) (kind allocation-def) (membership (kind owning) (visibility default)))

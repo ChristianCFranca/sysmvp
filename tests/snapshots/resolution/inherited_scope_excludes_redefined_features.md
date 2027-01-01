@@ -48,7 +48,7 @@ package RedefinedMembers {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2da31b67e23418ecb482f62bb647e5273617b60732ea8921bbca4cd40caa1de4"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:969f996a640849e83abc1a28c9f12a2b3e397aabb71aa8e78e360186a68a6c6d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/inherited_scope_excludes_redefined_features.md") (qualified-name "RedefinedMembers"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/inherited_scope_excludes_redefined_features.md") (qualified-name "RedefinedMembers::Config"))) (kind package) (membership (kind owning) (visibility default)))

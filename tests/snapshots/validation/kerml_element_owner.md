@@ -36,7 +36,7 @@ package Model { part def Vehicle { attribute mass; } }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a5ff15998380654c09a7cc038e3dc1f3dff949e0c20867bb9ef60ad124e5508b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d964fce1e1441895e10b14e7e87f6b77a9006b38fd57e22a07cba5c636109372"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_element_owner.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_element_owner.md") (qualified-name "Model::Vehicle"))) (kind part-def) (membership (kind owning) (visibility default)))

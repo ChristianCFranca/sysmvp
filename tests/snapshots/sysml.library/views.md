@@ -314,7 +314,7 @@ standard library package Views {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:75ec411e87e22901719da399fffe3ae88c19ef47439d8349dd28ab2fbc7bc6f0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:43d0d4599547796aed6f02ad5c4a6e3e0a6a3321d4d95d3527be8b35a6b8ba6b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/views.md") (qualified-name "Views"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/views.md") (path (named (kind library-package) (name "Views")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for views, viewpoints, renderings and related elements \nin the SysML language.\n"))))

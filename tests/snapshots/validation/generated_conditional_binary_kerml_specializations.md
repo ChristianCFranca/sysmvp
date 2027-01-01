@@ -43,7 +43,7 @@ package BinaryKerMLSpecializations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b264238db550f42d3706d8e450b16b3fcc1056737a0ce738cde8f5e260d972f6") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c8e119a14e346c97dde858ae69c7dd135362004081b3aa0084f90923bb4f4391") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_conditional_binary_kerml_specializations.md") (qualified-name "BinaryKerMLSpecializations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_conditional_binary_kerml_specializations.md") (qualified-name "BinaryKerMLSpecializations::Link"))) (kind kerml-association) (membership (kind owning) (visibility default)))

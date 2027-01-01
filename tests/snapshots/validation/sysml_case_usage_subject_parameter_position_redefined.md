@@ -145,7 +145,7 @@ package Roles {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4435b32a731511c437e74f6959db61dc910ee8d0bd597f68c27d0cc1db63069c") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8093b68e72095ea2d4d54c00ed3ba118033914a96764b48a0811c763434506b8") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_case_usage_subject_parameter_position_redefined.md") (qualified-name "Roles"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_case_usage_subject_parameter_position_redefined.md") (qualified-name "Roles::Inspect"))) (kind use-case-def) (membership (kind owning) (visibility default)))

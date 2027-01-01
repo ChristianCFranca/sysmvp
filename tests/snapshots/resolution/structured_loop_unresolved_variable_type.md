@@ -44,7 +44,7 @@ action def Process {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:aa47d09cfb60f271da85763ff4acad7b6255c6c464aed376e7a12a105d3d5764"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b72981219f909ea3ebaa4d69ca25b4ad5e7bef05d7df274ff2a4b518e005019e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/structured_loop_unresolved_variable_type.md") (qualified-name "Process"))) (kind action-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/structured_loop_unresolved_variable_type.md") (path (named (kind action-def) (name "Process")) (anonymous (kind for-loop) (ordinal 0))))) (kind for-loop) (membership (kind feature) (visibility default)))

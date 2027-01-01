@@ -28,7 +28,7 @@ package GridExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e0d71a392b6c663d5739e7ef6aa47d8842dd1030b87fe891ce174f18e42a4d47") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4af225296285a31e5fa988102259f489e5e898721091c7e4ffb9168efb33dea5") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_grid_complete.md") (qualified-name "GridExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_grid_complete.md") (path (named (kind package) (name "GridExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -169,7 +169,7 @@ package GridExample {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:8187a1dadc24a2dadf4090aae616d74c004f746842a4b3177cec8ae9aaccc5aa",
+  "modelDigest": "blake3:4e0fabe61a3be9ea2b9d64dda71372d089c17b0803247002e2c4b77516171888",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_grid_complete.md",
@@ -244,7 +244,7 @@ package GridExample {
         "name": "TableRoot",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:e0f0554926e582d2bc5912f3b3c19c3d6df53b5192a97e9683c21eba7a225365",
+        "presentationKey": "p:89ab87b7f0f9c60247d3ea7a6782ba45e2088dffb705d48fa6cb7dccbaff010d",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,

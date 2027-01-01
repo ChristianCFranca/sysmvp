@@ -43,7 +43,7 @@ package Nested {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3758d78bd656e102c15c2c0ec557dfd536491b0d8d97c0a39a1a7056e04453d3") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:89aff017f9cb95bc73d1644dce3fc0c2ecc30dc3a2a6b87940f1b9dcf4f2d7d5") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Nested"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Nested")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -439,7 +439,7 @@ package Nested {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:745c0c7e0f8a9eeee9fa1a5665fdbcc936070e9c8dc60a122381e3c0fd8c2368",
+  "modelDigest": "blake3:73d7bb051555429a9483b7fe39a82ec0e47c23ea82a132fcb512acc8b8b134d4",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -1218,7 +1218,7 @@ package Nested {
         "name": "Drive",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:87ea6a7fe25c3da5019d3e08f10996ea72347e32e69cdfd5eaa8c534047ed03c",
+        "presentationKey": "p:941ffdb231b58d14f9dea19ffd8266b312e31727362c5cc16adcecb2f266d7c5",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -1237,7 +1237,7 @@ package Nested {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:954f49baa17381d6b25772056a373b55210db7934558e237e9ad2c8212b1f9d3",
+        "presentationKey": "p:d7c8f25b6a39fdb209ca0707235036f28a721ef17b4adc3f7a4dfc497cbb27f0",
         "reference": 14,
         "source": 10,
         "stateSubaction": null,
@@ -1256,7 +1256,7 @@ package Nested {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:ab505040dd34ca8913bf8758ec36bfda505eee36585ff7f263b638d6fbd359e7",
+        "presentationKey": "p:6f1e4904e346281f4e114a1010b4ceaf454e9211fc011b9e44efb2cfe6a41417",
         "reference": 15,
         "source": 13,
         "stateSubaction": null,
@@ -1275,7 +1275,7 @@ package Nested {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:efa85882d2dc690c2765d1e9b2e96fa5064b4c1055a5099804b66e175bca298a",
+        "presentationKey": "p:2440395ea0e01ec7733fc7da4a325ff864a0f430b392fd639ae6f5c1cb7b6531",
         "reference": 16,
         "source": 16,
         "stateSubaction": null,
@@ -1310,7 +1310,7 @@ package Nested {
         "name": "propel",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:99f276f5eb758fc1478080e836fbe14f4ea6a671209bc0aeb6e9f32f8bf8c956",
+        "presentationKey": "p:5edbf14d8d52fc8203b27d8605a9a5214ec29991807a53904fc27186d753ffe7",
         "reference": 3,
         "source": 1,
         "stateSubaction": null,
@@ -1329,7 +1329,7 @@ package Nested {
         "name": null,
         "notationRole": "unsupported",
         "owner": 4,
-        "presentationKey": "p:6e8f7c8972fd33e95e2c6a82813a311300114ecb0502b77a89916eba0388ec81",
+        "presentationKey": "p:e6e7db3dc25546ebc9e50210ba3d2cce5c2da8ae93ec42779a6d60b8acd7ff0b",
         "reference": 17,
         "source": 2,
         "stateSubaction": null,
@@ -1348,7 +1348,7 @@ package Nested {
         "name": null,
         "notationRole": "unsupported",
         "owner": 4,
-        "presentationKey": "p:3807b4f3c6766bb1b081aefcd60fd2caaac5cc00d14ed4e01af1a37eff34c850",
+        "presentationKey": "p:5ce805764f2bf17d24bce91fd6a9539af0bc54542d11001e40b72d3d6cbb893d",
         "reference": 18,
         "source": 6,
         "stateSubaction": null,
@@ -1367,7 +1367,7 @@ package Nested {
         "name": "burn",
         "notationRole": "usage",
         "owner": 4,
-        "presentationKey": "p:ecd91dd0ac6c738c04ffa4f3f70cea8ab167f309e391a0429c8388e2f4ad6bbd",
+        "presentationKey": "p:773d5f2d8b3ac42e2410ae6dbe4efe007816e000e4fbdecbdb21127148c04889",
         "reference": 5,
         "source": 4,
         "stateSubaction": null,
@@ -1392,7 +1392,7 @@ package Nested {
         "name": "done",
         "notationRole": "usage",
         "owner": 4,
-        "presentationKey": "p:c6611ffbd166378137c097581130058dd41cf935d8d21fbc68482bb7b3b8bf8a",
+        "presentationKey": "p:9b3a1d9fcdd0522390ce9cba98601a3fbf6d31e4a8146bb71b1b4f2d1e827be2",
         "reference": 10,
         "source": 23,
         "stateSubaction": null,
@@ -1417,7 +1417,7 @@ package Nested {
         "name": "start",
         "notationRole": "usage",
         "owner": 4,
-        "presentationKey": "p:7258247df34b2f13a58c5a70e1f9bf0ec2d741458e789fd21d75aa4e1b14f2f8",
+        "presentationKey": "p:2d6145ea082ce3b9e6205629cf6823a29b08dbd557e4c8a8c83ffd8339b0b341",
         "reference": 11,
         "source": 20,
         "stateSubaction": null,
@@ -1442,7 +1442,7 @@ package Nested {
         "name": "transmit",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:e7bbf7a984d4bc6349aa76cdcfc8b81af2d415c074a6ce374ef05760dfa6d881",
+        "presentationKey": "p:023f28d45e4d1638006c2973c64c179d82ddb680ebcf7608fc8611ef24132cc0",
         "reference": 6,
         "source": 8,
         "stateSubaction": null,
@@ -1467,7 +1467,7 @@ package Nested {
         "name": "done",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:a5cc5e33443da51fad18b07fae7fc7045cdf33f818f99a1a9f5acfdbc01eeff0",
+        "presentationKey": "p:f220c05ab1d7b79017aefbb57cc3c70bd82f109c19f2689cf4a0a509d540f17d",
         "reference": 10,
         "source": 23,
         "stateSubaction": null,
@@ -1492,7 +1492,7 @@ package Nested {
         "name": "start",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:887041b2f627cd74109445e8e7efad94c899ce42c79fedc7ba46697de645cd88",
+        "presentationKey": "p:83a3c8163a3d48c35701e0b4428a8d6fc7e1b1754d413c1ae323118cacefd3ca",
         "reference": 11,
         "source": 20,
         "stateSubaction": null,

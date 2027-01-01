@@ -67,7 +67,7 @@ package Enumerations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6cb73769a66387b159d768c251c39e2f32624fd27004fac86d64aede90cf984b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:fc11124ffee5b54496969ffa2f9791c9677c499d65e9c4bade812defad706198"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_enumeration_literal_type.md") (qualified-name "Enumerations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_enumeration_literal_type.md") (qualified-name "Enumerations::Code"))) (kind attribute-def) (membership (kind owning) (visibility default)))

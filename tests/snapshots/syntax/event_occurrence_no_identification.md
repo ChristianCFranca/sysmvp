@@ -58,7 +58,7 @@ package Events {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:84bb9c4495f4f9c834d680872b6812bfc2336132bf6e11e639d13e02e5eb701c"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:37d9a5af4666f09157962af095d479f91f8cd0475aab965d4ed8bb627c05fece"))
   (declarations
     (declaration (id (node (document "memory://snapshot/event_occurrence_no_identification.md") (qualified-name "Events"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/event_occurrence_no_identification.md") (qualified-name "Events::client"))) (kind part) (membership (kind feature) (visibility default)))

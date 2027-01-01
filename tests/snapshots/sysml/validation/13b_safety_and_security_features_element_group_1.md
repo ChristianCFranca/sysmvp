@@ -170,7 +170,7 @@ package '13b-Safety and Security Features Element Group-1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3291e6ca6c80dd938ee8b15fa9a13e724d25c11f00f08486f85619115d60d057"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c9768fe01e0b3aae5687d413b9da09c3854c9b81a075f1c2047be719228086e2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/13b_safety_and_security_features_element_group_1.md") (qualified-name "13b-Safety and Security Features Element Group-1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/13b_safety_and_security_features_element_group_1.md") (path (named (kind package) (name "13b-Safety and Security Features Element Group-1")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

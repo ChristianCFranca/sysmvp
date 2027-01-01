@@ -101,7 +101,7 @@ package Connections {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:59b28cf65999ca0ba24746b5a2d6878594fae7c92f333f4a2be37a189de971fe") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:675689a3759313ec0d8216705057b55a86d6098a65858e89a2bb627e27e0408f") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_connection_definition_end_part_ends.md") (qualified-name "Connections"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_connection_definition_end_part_ends.md") (qualified-name "Connections::Coupling"))) (kind connection-def) (membership (kind owning) (visibility default)))

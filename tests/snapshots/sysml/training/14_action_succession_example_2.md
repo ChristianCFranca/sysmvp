@@ -42,7 +42,7 @@ package 'Action Definition Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f887d32653e19a835be7987369a54187a99fdca74572f4c989277d6a1e1744d6"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:38887840cd7a1ed5a2cfc52e039f67ea35a8755e24e3bbc8d8747013b131cbd2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/14_action_succession_example_2.md") (qualified-name "Action Definition Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/14_action_succession_example_2.md") (qualified-name "Action Definition Example::Focus"))) (kind action-def) (membership (kind owning) (visibility default)))

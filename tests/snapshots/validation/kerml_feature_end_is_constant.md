@@ -42,7 +42,7 @@ package Ends {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e476468c375704b692c73ec23b363143368e70baef5f3f850f471340220256e4"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c1f1d1b072af48f6e8ef29246405cbe583733eb07b445249a8a8c3410a5ce72b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_end_is_constant.md") (qualified-name "Ends"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_end_is_constant.md") (qualified-name "Ends::Constants"))) (kind kerml-association) (membership (kind owning) (visibility default)))

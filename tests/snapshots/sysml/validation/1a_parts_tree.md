@@ -221,7 +221,7 @@ package '1a-Parts Tree' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e5106c61f4b2728fe356218c189aed04fcb8f43b5b81210566ff9c9dd12e3cdd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:48b158c5fd34f499ca496de0933ff307ea90f683761809357396e7c2c1596040"))
   (declarations
     (declaration (id (node (document "memory://snapshot/1a_parts_tree.md") (qualified-name "1a-Parts Tree"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/1a_parts_tree.md") (path (named (kind package) (name "1a-Parts Tree")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "SI::kg") (import (shape membership) (recursive false))))))

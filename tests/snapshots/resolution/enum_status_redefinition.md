@@ -31,7 +31,7 @@ package Demo {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:99fce1339535ccd569c0da90275c510700b74eb87d204dbadece6dc6cdfddcb4"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7ff71adc6245cadd0e4b7c9961aea8848ed8d24a0c8818e4acacfef608f97383"))
   (declarations
     (declaration (id (node (document "memory://snapshot/enum_status_redefinition.md") (qualified-name "Demo"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/enum_status_redefinition.md") (qualified-name "Demo::ManagedRequirement"))) (kind requirement-def) (membership (kind owning) (visibility default)))

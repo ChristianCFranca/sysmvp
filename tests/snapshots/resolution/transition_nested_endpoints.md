@@ -35,7 +35,7 @@ package NestedTransitions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ceabed3047e9f91f4fbdae68869b60a22cea9e771c8140a67eaf48a308d10563") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3e3f3f8e553e888c9e9a0bc873115e39901f66122acb96e16dcd9afabde9f5e2") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/transition_nested_endpoints.md") (qualified-name "NestedTransitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/transition_nested_endpoints.md") (qualified-name "NestedTransitions::Go"))) (kind attribute-def) (membership (kind owning) (visibility default)))

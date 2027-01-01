@@ -367,7 +367,7 @@ package Dynamics {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:87079ba4da84c2314e6c7e1eeaf176885293ba355ec565fe11c0eac8fbdd9f19"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fe8f1416723dc0efe34191c4a713f189c43a11f58179e43c874857f177ea6c79"))
   (declarations
     (declaration (id (node (document "memory://snapshot/dynamics.md") (qualified-name "Dynamics"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/dynamics.md") (path (named (kind package) (name "Dynamics")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

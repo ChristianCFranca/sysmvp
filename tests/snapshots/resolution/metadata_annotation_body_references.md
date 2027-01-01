@@ -110,7 +110,7 @@ package MetadataAnnotationBody {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c861e767f6277c27cdff66ed1c129616bd3c5ca6cad00992dd4833f836054822"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ee20c1859f6c367fd28178e2cc7415d6a7de9c93acec1c372f4199c1aba63123"))
   (declarations
     (declaration (id (node (document "memory://snapshot/metadata_annotation_body_references.md") (qualified-name "MetadataAnnotationBody"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/metadata_annotation_body_references.md") (qualified-name "MetadataAnnotationBody::Annotated"))) (kind part-def) (membership (kind owning) (visibility default)))

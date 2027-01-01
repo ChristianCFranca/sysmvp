@@ -257,7 +257,7 @@ package Client {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6a0fbba6cbab23ac7bc6b4997b90c5cb61737140b4b26847446de7fd0b44d65a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:81b0463db758f4913a0bc6d20d5dfaabfa919be557b5094cd71dd6429b9c566a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/qualified_name_private_members.md") (qualified-name "Client"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/qualified_name_private_members.md") (qualified-name "Client::a"))) (kind part) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Lib::Shown")))))

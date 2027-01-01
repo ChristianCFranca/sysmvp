@@ -28,7 +28,7 @@ package BrowserExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e4506d319beaf27ce41c9cb0c45d3706d9e0ae95d7927f1fff9a03af45c928a9") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:15c1c1e96c09d1b4acd1367e85b006e1c765f856715ad25b945a6f52e167c62c") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_browser_complete.md") (qualified-name "BrowserExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_browser_complete.md") (path (named (kind package) (name "BrowserExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -169,7 +169,7 @@ package BrowserExample {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:86b10e719bc3104ad5771ff32b006ff7b7a14fa95e621c8808b4e09218a1d6d1",
+  "modelDigest": "blake3:ee733f4de13bffbca753a42e8a58359b3cdc2bd0a1d80fd948ba7fe95d4eafcf",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_browser_complete.md",
@@ -292,7 +292,7 @@ package BrowserExample {
         "name": "Root",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:e9a93ed43c9b2d04fabfedbbd722553d9d2208ba39db14c34751c5ea30994b78",
+        "presentationKey": "p:c34adbfa6990b8f35583e7f9f399086675860a8a4a4ec20f71a974e13c48884c",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -311,7 +311,7 @@ package BrowserExample {
         "name": "branch",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:c9fe35fa2a0eedb17efb8441f8f483bce3d2b25e5c6673f6d5dd3ba8c834976e",
+        "presentationKey": "p:83e82600056110f29d4be25f00cdf9679200d1fd9a4bd3530848d00e97cf636a",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,

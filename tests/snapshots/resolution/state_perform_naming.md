@@ -64,7 +64,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d485693abbaba7693c4961c748e40baa49f4873956a0d0a9ddefefa6a1ffe44d") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:19633323689e2347d9ffccc29d463e80610406d53e9bcee19ec3bde303b23237") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/state_perform_naming.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/state_perform_naming.md") (qualified-name "P::SenseTemperature"))) (kind action-def) (membership (kind owning) (visibility default)))

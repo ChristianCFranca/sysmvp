@@ -141,7 +141,7 @@ package '11a-View-Viewpoint' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7473472062533ce53f5c9e415e7beac478b63643c9f6c1deb7427fe8055028c1"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3b8ca1170863d5846466f55121b28cadf6440f4e6ea7b07f927e3da1423b85fe"))
   (declarations
     (declaration (id (node (document "memory://snapshot/11a_view_viewpoint.md") (qualified-name "11a-View-Viewpoint"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/11a_view_viewpoint.md") (qualified-name "11a-View-Viewpoint::SystemModel"))) (kind package) (membership (kind owning) (visibility default)))

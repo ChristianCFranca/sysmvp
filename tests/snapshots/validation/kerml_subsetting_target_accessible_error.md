@@ -68,7 +68,7 @@ package Accessible {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f15e073b68db1c9f962be08e85048de50e584a2e44d21854a0140cc3c258f75a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:710595ecbcf7466286df1acafa4dc2dc2728fc41e83f31bb06f8d74d4030618f") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_subsetting_target_accessible_error.md") (qualified-name "Accessible"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_subsetting_target_accessible_error.md") (qualified-name "Accessible::A"))) (kind part-def) (membership (kind owning) (visibility default)))

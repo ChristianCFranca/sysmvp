@@ -103,7 +103,7 @@ package ConnectionTopology {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:718883e46a3a9c057c217adbb16f4b22961f1fb8badcb0755dbd6870c4bb4613"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:849b7d2bfc30f75375ea5c7025031bc03805daebf325ef057ec6f648c66e3d2e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/connection_topology.md") (qualified-name "ConnectionTopology"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connection_topology.md") (qualified-name "ConnectionTopology::Feed"))) (kind connection-def) (membership (kind owning) (visibility default)))

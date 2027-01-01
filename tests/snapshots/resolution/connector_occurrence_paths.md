@@ -33,7 +33,7 @@ package Topology {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1d8ea4d4194be596c94a644c6dc22d51bb56034df73f0022e125b0112b758384") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c649a34c2dfb9a9655c734bd7fab42e21693f2c77a805ba9a5fb0bf3b4ae30d1") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/connector_occurrence_paths.md") (qualified-name "Topology"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connector_occurrence_paths.md") (qualified-name "Topology::Signal"))) (kind port-def) (membership (kind owning) (visibility default)))

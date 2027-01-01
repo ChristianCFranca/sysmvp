@@ -34,7 +34,7 @@ package Model { public import Library::*; }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:1fbcb355c055fa847d05f1b56835e797363ffb4aa2305827d3eba4c4bbc9626b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0868eff06b1eb4e4587240507c40a87fb08d2aec0c446324cc7531538c523fb4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_namespace_import_imported_element.md") (qualified-name "Library"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_namespace_import_imported_element.md") (qualified-name "Library::Imported"))) (kind part-def) (membership (kind owning) (visibility default)))

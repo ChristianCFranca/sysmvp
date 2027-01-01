@@ -562,7 +562,7 @@ standard library package FeatureReferencingPerformances {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c8996048c28e743c9e9f48e13d859b0c4c65bb8aa3d1628fe0011823133b926b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:515d4fe9150a0c414f71fcbb0a9cd0623c993358d44a3c55e3438873d9ff7b52"))
   (declarations
     (declaration (id (node (document "memory://snapshot/feature_referencing_performances.md") (qualified-name "FeatureReferencingPerformances"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/feature_referencing_performances.md") (path (named (kind library-package) (name "FeatureReferencingPerformances")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines Behaviors used to read, write and monitor values of a referenced Feature of an \nOccurrence.\n"))))

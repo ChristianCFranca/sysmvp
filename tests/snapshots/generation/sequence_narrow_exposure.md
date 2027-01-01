@@ -36,7 +36,7 @@ package Repro {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5c4d6e7591ae4e77cc4a8bb7d197c387fc5505c661bb34e1efe37ec5b91f5e2b") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6a82641017869ce7927c4c10112b062ddb6965c6d4c36616007a78534f8cdda3") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Repro"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Repro")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -437,7 +437,7 @@ package Repro {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:bc9493ef1c170d99d65758206c96ef81e63efbeb735536960f115b7c5e59d2ad",
+  "modelDigest": "blake3:b4e43b934ae9109f18d7bc5e33be1b9b8b7928116d6d8c421cc5e92c041ea7e4",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -754,7 +754,7 @@ package Repro {
         "name": "nested",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:c8f55b8076e8070728e3db568f699e7a2c6d2c6a56fc17ba8c05249a1fb477aa",
+        "presentationKey": "p:bbec7ea88c656ccbb15ff385e126c2e8f9c93850766b951b1b5376f478dfdc7b",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -782,7 +782,7 @@ package Repro {
         "name": "Inside",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:1eef5b58de06bbcfdf330bd2908ea54fbe940065e852d8b9073b047661bf462c",
+        "presentationKey": "p:5e829775747cfaefb634a831c0a78b8ee26eb02f784a2c1121f47105828b951f",
         "reference": 3,
         "source": 3,
         "stateSubaction": null,
@@ -809,7 +809,7 @@ package Repro {
         "name": null,
         "notationRole": "unsupported",
         "owner": 1,
-        "presentationKey": "p:e7df5de68b67711cd8f0842e2f4cb8b9b61564613e392f060b60ad1165c0c84b",
+        "presentationKey": "p:ebf5632fad40fe16fbb69009d15a628f7db2b626189a04ed0598af2ffcc78e3e",
         "reference": 6,
         "source": 4,
         "stateSubaction": null,
@@ -828,7 +828,7 @@ package Repro {
         "name": null,
         "notationRole": "unsupported",
         "owner": 2,
-        "presentationKey": "p:2aefe7d38c1761bc38dec40e997af3c904760439f3f19395286baa0d5032b575",
+        "presentationKey": "p:e26fdabb751137b0640c1f677448d421dabdb95b482cb9a84142990435ae71c4",
         "reference": 8,
         "source": 4,
         "stateSubaction": null,
@@ -855,7 +855,7 @@ package Repro {
         "name": null,
         "notationRole": "unsupported",
         "owner": 1,
-        "presentationKey": "p:8cb4474604027679ac3b41b609771fe185b897d744960da5fb91311b86e8ccca",
+        "presentationKey": "p:8bcb6fa948df6e7bb6240497a909fffdbfa6b5fb4c98f4a37a98b659f4cb979f",
         "reference": 7,
         "source": 5,
         "stateSubaction": null,
@@ -874,7 +874,7 @@ package Repro {
         "name": null,
         "notationRole": "unsupported",
         "owner": 4,
-        "presentationKey": "p:7eb31500c0263dc2cd77fc6171f7853063b2355fd784bb9439228b0f80095cc1",
+        "presentationKey": "p:55dcae279d05859f9484e75654497e1833f122ed64a4bf8147225d0d1b2c1951",
         "reference": 9,
         "source": 5,
         "stateSubaction": null,
@@ -893,7 +893,7 @@ package Repro {
         "name": "C",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:37a2d21971b937958801d1f2ba5dba52282213675cb374850d52417d154cdeb2",
+        "presentationKey": "p:cbb9f87c24be1bc4b817c5de8aa81505a0c4931d1fa2186b441694b63925b260",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,
@@ -912,7 +912,7 @@ package Repro {
         "name": "D",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:eff312e25dbfdaf06be16cf63f629229361ded5b520031c9ebc6b287add211fe",
+        "presentationKey": "p:a499fa8fcafa05cd0acd285127a19a6e105d5c5c6a4af832ea1e5c5af27dd4de",
         "reference": 2,
         "source": 2,
         "stateSubaction": null,

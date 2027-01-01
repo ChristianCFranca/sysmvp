@@ -58,7 +58,7 @@ package BitNotValues {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4a465c5d250c6d7cf9cda4b4542a94d3e9c735dd5ae45ddcba49ba2bc7ad6bda") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2fbb2007534d175d74ca56d8f0e2a1a5ff8f4d24fcd400b8d5128754292cb3ff") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_metadata_body_bit_not_value.md") (qualified-name "BitNotValues"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_metadata_body_bit_not_value.md") (path (named (kind package) (name "BitNotValues")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

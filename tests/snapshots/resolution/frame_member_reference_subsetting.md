@@ -66,7 +66,7 @@ package FrameReferences {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:03343d9f6de64b61e8e7365b59f8c0d5eaa0b9a7d320142405bc60b3bce8b156") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9b1383ed1b98b03ce3b19bff7cdad154da131819427492c25cbf7bedc6d7814e") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/frame_member_reference_subsetting.md") (qualified-name "FrameReferences"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/frame_member_reference_subsetting.md") (qualified-name "FrameReferences::C"))) (kind concern-def) (membership (kind owning) (visibility default)))

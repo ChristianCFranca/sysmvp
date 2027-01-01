@@ -44,7 +44,7 @@ package Cases {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8947d3a01d263885ae7876adc5cf97984acd6726967d9fedd37b34ec1dd1b2b1"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ac27b1e06c3e305215ed9173e0719a091c55cda894f278a391a36ead6313ef73"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_case_actor_subject_derived_facts.md") (qualified-name "Cases"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_case_actor_subject_derived_facts.md") (qualified-name "Cases::Inquiry"))) (kind case-def) (membership (kind owning) (visibility default)))

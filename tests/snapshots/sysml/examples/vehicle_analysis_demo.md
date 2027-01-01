@@ -808,7 +808,7 @@ package 'Vehicle Analysis Demo' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:aa5f283d4e18069777aced73a1acb31bf847d5836341d1d41d22f7f07193fd01"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8644c380c8176ad1297081beaa9dc4fd11c98a74c77e175fd372d18f1b5488e6"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vehicle_analysis_demo.md") (qualified-name "Vehicle Analysis Demo"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/vehicle_analysis_demo.md") (path (named (kind package) (name "Vehicle Analysis Demo")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

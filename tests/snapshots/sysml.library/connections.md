@@ -252,7 +252,7 @@ standard library package Connections {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:293782ae91a6fe45f98462e03630f11f0b98fef17b183b72a97ccaf8c97dbff2"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4b91827ee7ce4f5d358a45310b291db1fa22b31642c1dc88d5281c6615209638"))
   (declarations
     (declaration (id (node (document "memory://snapshot/connections.md") (qualified-name "Connections"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/connections.md") (path (named (kind library-package) (name "Connections")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for connections and related structural elements \nin the SysML language.\n"))))

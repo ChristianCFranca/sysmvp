@@ -85,7 +85,7 @@ action owner {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fe86f285e7f137d4fc11eaf3ad60c06eea1045c3e8c3d445e0f1ea1a447e3429"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:657d8761d7b26e941fd2c5b8cb355b735c3bf4666b649845f23f9502ea5c09ed"))
   (declarations
     (declaration (id (node (document "memory://snapshot/named_action_node_unresolved_types.md") (qualified-name "Owner"))) (kind action-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/named_action_node_unresolved_types.md") (qualified-name "Owner::count"))) (kind attribute) (membership (kind feature) (visibility default)))

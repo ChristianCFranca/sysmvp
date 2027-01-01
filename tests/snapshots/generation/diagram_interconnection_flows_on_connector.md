@@ -40,7 +40,7 @@ package Dispatch {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b0846ff1b654c9281e2511d8150b2207ab04379c180d87d55d5d90ecc76e6009") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c136e04f6aa76c0eaf5f2bf52c294ab023cb7b013efd41b4c91e8004fc668363") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Dispatch"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Dispatch")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -642,7 +642,7 @@ package Dispatch {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:f7844444ee24739a8837f437baa9e565ca5518996f3ab2a3bfce95f195311042",
+  "modelDigest": "blake3:532377cd0741fce9d64f438ca69aee3d82eab0d9e8cd20689341c0147c9998aa",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -1194,7 +1194,7 @@ package Dispatch {
         "name": "service",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:7564fd3c6de36d869def92320659dd00344ca8337d88bb7ffd821cc11ab5d814",
+        "presentationKey": "p:75de70667fcf1addfb1253b08505b5f859ab8acb20423ba36e25403607dac4b6",
         "reference": 8,
         "source": 4,
         "stateSubaction": null,
@@ -1213,7 +1213,7 @@ package Dispatch {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:4d9fc51b8291b104d60cb05fb51f28d0840e2e8f1ff1e75fa29df5acae1d4ba1",
+        "presentationKey": "p:6590c2bbb6ff7b2db73be4d535085b1bcb390325b9503039eddc7d6c1c6677ed",
         "reference": 12,
         "source": 9,
         "stateSubaction": null,
@@ -1232,7 +1232,7 @@ package Dispatch {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:7d549a16d484212dd6ee3b3206f80b016776cd4a720edf7ad91ff5d687cea909",
+        "presentationKey": "p:d359c83b98ce866bb800889bf879ae6ae6e3a3797742b8b9bde1af2a432793b9",
         "reference": 13,
         "source": 12,
         "stateSubaction": null,
@@ -1251,7 +1251,7 @@ package Dispatch {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:57e4732855fde790acd4d76c1bddac17b3afd21ab5a0cb86abd5b46ab0dcd1e5",
+        "presentationKey": "p:e67f60fd361539f38ccf008cf9f9756982d13a53b5f2edb34b37f8ea9771998a",
         "reference": 14,
         "source": 15,
         "stateSubaction": null,
@@ -1278,7 +1278,7 @@ package Dispatch {
         "name": "car",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:a6c770f8e6029ca4bec0cff108366052b6e6125067eb8907ae1bc0af5b849437",
+        "presentationKey": "p:eb29c25e3438839dac4eefc03614cd99f83fd39fb4fa3fb5e27a8df011fe47a9",
         "reference": 10,
         "source": 7,
         "stateSubaction": null,
@@ -1303,7 +1303,7 @@ package Dispatch {
         "name": "group",
         "notationRole": "usage",
         "owner": 4,
-        "presentationKey": "p:b41d0318c7574b4845d4875cc2456a5349b985581ff3900f2d53a704bb205969",
+        "presentationKey": "p:ad076e5cc0f977ef47d988bcda4449fcc16a02aead753110d60628d3136e2762",
         "reference": 1,
         "source": 2,
         "stateSubaction": null,
@@ -1336,7 +1336,7 @@ package Dispatch {
         "name": "group",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:fa8caca1f7cbb6d713c5a5bdc7f5b5efe33cb67f358502ad3932e5a5c73da222",
+        "presentationKey": "p:fe6300a63064c6465ea073d2cbbbff7ae546f24e977195fe27c370270521dfe8",
         "reference": 11,
         "source": 5,
         "stateSubaction": null,
@@ -1361,7 +1361,7 @@ package Dispatch {
         "name": "car",
         "notationRole": "usage",
         "owner": 6,
-        "presentationKey": "p:ed38446bbd1101a4614d7f4aab1401d2ff0a98e37fb3b2cc884447a4e129ddc1",
+        "presentationKey": "p:78077ee3385d3e5eabd5e77d34bd0de9760ebbc1a10fea798f29bd9d36345869",
         "reference": 6,
         "source": 0,
         "stateSubaction": null,

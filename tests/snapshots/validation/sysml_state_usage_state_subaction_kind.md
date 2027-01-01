@@ -61,7 +61,7 @@ package States {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:af5bbb839319eeabd3856751bacfdc48905d2f6040c09b09859974a3745a9fab"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8de109e6463e852c9607a5db767b745a50593ceb96b0950b3fe675a57ea00d43"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_state_subaction_kind.md") (qualified-name "States"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_state_subaction_kind.md") (qualified-name "States::Machine"))) (kind part-def) (membership (kind owning) (visibility default)))

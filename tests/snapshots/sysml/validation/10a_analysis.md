@@ -214,7 +214,7 @@ package '10a-Analysis' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:196cb0ce79b611c4f0aacfa60752a147a3f411ec71abe6b1af71cfd433d7b4ee"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9a5730f8cb46d52e5a72bc0a2ef6e6a2d513c6041901a63017bd705f21a5ac33"))
   (declarations
     (declaration (id (node (document "memory://snapshot/10a_analysis.md") (qualified-name "10a-Analysis"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/10a_analysis.md") (path (named (kind package) (name "10a-Analysis")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))

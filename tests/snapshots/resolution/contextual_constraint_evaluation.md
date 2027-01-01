@@ -116,7 +116,7 @@ package ContextValues {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:de4c756645c2b07db181665d133667ea5225e33966050d1520f82c2475eab63b") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2d8a10f884937404fcdda65611fd3e96bc49cd7fbd0c77282b7988d0990e58e8") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/contextual_constraint_evaluation.md") (qualified-name "ContextValues"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/contextual_constraint_evaluation.md") (path (named (kind package) (name "ContextValues")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

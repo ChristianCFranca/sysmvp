@@ -146,7 +146,7 @@ package 'User Keyword Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:016512507fc759cb33029b0d39f4d04fc7e646584e64179fbad15db7c4c9da79"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a97fb1578ed4e70415c01a473ca33d289ac0b704c0bb91692e6a233ca04fa4e1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/41_user_keyword_example.md") (qualified-name "User Keyword Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/41_user_keyword_example.md") (path (named (kind package) (name "User Keyword Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

@@ -86,7 +86,7 @@ package Related {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:03230a54848450d435f10ecbde8e7d351c58544b5eaa6c5cf504088d3c028e9c") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1c1b09103efec94d804448212781a023d718e375b81d9c223afba3e574a1f9e5") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_connection_usage_related_features.md") (qualified-name "Related"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_connection_usage_related_features.md") (qualified-name "Related::A"))) (kind part-def) (membership (kind owning) (visibility default)))

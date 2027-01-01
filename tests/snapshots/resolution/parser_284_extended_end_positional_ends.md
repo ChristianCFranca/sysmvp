@@ -65,7 +65,7 @@ package ExtendedEnds {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0fd5e254254ce9d4c453b95ec25be597d68bd4094fc556dfa897e6170d47ddd8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0fe752f47a02fd22cc92a9c49d57b86a48a62328278d1008ac083b93bfe08ec7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_extended_end_positional_ends.md") (qualified-name "ExtendedEnds"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_extended_end_positional_ends.md") (qualified-name "ExtendedEnds::Allocate"))) (kind allocation-def) (membership (kind owning) (visibility default)))

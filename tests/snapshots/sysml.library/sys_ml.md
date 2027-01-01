@@ -2831,7 +2831,7 @@ standard library package SysML {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:401a80cc4ab849c9bf0db8be6391b0913469bc6b199b9b2a94af45be6e7e779f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e26041f9786309a288d501f25bb0cfa0654e33f09d212676aa41e6b5d41bd577"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sys_ml.md") (qualified-name "SysML"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/sys_ml.md") (path (named (kind library-package) (name "SysML")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package contains a reflective KerML model of the KerML abstract syntax.\n"))))

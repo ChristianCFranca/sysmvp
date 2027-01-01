@@ -38,7 +38,7 @@ package DependencyTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d9164d4f6601dcde40900a4c538e9a226309e04c4e215dfb8ebb656536513417"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f7571c29ac3dda51bfb3d813e6cd9f22b43b84a8ee11e3f5a762803c00197e41"))
   (declarations
     (declaration (id (node (document "memory://snapshot/dependency_test.md") (qualified-name "DependencyTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/dependency_test.md") (path (named (kind package) (name "DependencyTest")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "System") (import (shape namespace) (recursive false))))))

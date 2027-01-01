@@ -84,7 +84,7 @@ package Satisfaction {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:98d5dbba3c1cad1394475279f49403cf202bdc7ac3a6e710cbf40e3af6b430a9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:10300047f27d5cb3477b18a7bee772d2e365b8e5c23cd7266f0aae7ae82462d1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_satisfy_by_feature.md") (qualified-name "Satisfaction"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_satisfy_by_feature.md") (qualified-name "Satisfaction::MaxMass"))) (kind requirement-def) (membership (kind owning) (visibility default)))

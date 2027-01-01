@@ -573,7 +573,7 @@ standard library package SequenceFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9ab5a2831441f703308482fc1ee2030944f450d90ebc82f31f37a6fa58726265"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9df3e72b287d5d70192c003e970d672e5baf00fc824a708a8b5dc9bed76fb291"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sequence_functions.md") (qualified-name "SequenceFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/sequence_functions.md") (path (named (kind library-package) (name "SequenceFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines functions that operate on general sequences of values. (For functions that\noperate on Collection values, see CollectionFunctions.)\n"))))

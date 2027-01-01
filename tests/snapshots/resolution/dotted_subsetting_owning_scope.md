@@ -57,7 +57,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:fa81b622f1fd2069088a8cf58b765a35ba66ee84a0ba1b921011b26ab742d3da"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:178878070a9155e9c64b2d39f086d1753ccfa12a1b817da6237c55763e6e143a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/dotted_subsetting_owning_scope.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/dotted_subsetting_owning_scope.md") (qualified-name "P::Cell"))) (kind class-def) (membership (kind owning) (visibility default)))

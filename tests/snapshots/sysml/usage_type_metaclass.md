@@ -460,7 +460,7 @@ package UsageTypes {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:978108edb39d7340e8734d0ec9fdf36df8944ed1fe71b5582b7fdacaf3295ed5") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ec7047f5646e69a67403e7fed41ad03a116aa70085509432fa95616845a7410e") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/usage_type_metaclass.md") (qualified-name "UsageTypes"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/usage_type_metaclass.md") (path (named (kind package) (name "UsageTypes")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

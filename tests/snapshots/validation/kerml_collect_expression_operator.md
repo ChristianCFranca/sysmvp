@@ -46,7 +46,7 @@ package Expressions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:71f62140f2cfdf6affdb97820165113814b8d3a935ccafaf394d29a28def6358"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:099928622a571783b7ddfdf1b60e86d846ac8dbb5cd8f33c25727f949577843f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_collect_expression_operator.md") (qualified-name "Expressions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_collect_expression_operator.md") (qualified-name "Expressions::Holder"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

@@ -35,7 +35,7 @@ package OwnedBySpecializations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9ed5d9c04737fd694ec4f2af209262e46361d1a4de4388b6893e3165d8f01107") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:054c6b0748489db0a2913865f863c4ce6e506b95a0b9d02496f7c47c65b31d4a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_conditional_owned_by_specializations.md") (qualified-name "OwnedBySpecializations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_conditional_owned_by_specializations.md") (qualified-name "OwnedBySpecializations::Vehicle"))) (kind part-def) (membership (kind owning) (visibility default)))

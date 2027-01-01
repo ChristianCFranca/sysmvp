@@ -33,7 +33,7 @@ package PartsTable {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:08b27ab3d88f3d713a293591929344741c99075138b42c9de3fc54bc1c65a8c8") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4668121ea433dadfddc5409c4b53b3beb5766f1e3253ce74586a2829ed989110") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_element_table_interconnection.md") (qualified-name "PartsTable"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_element_table_interconnection.md") (path (named (kind package) (name "PartsTable")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -202,7 +202,7 @@ package PartsTable {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:6fb962a414c639ca9fdb14bd74ad9a19c63691ddf5407597c622bbc1794ecb12",
+  "modelDigest": "blake3:6bf3dfa5f29596fe875f5c56eafa0014bc213d147556b068e138b514f273748d",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_element_table_interconnection.md",
@@ -349,7 +349,7 @@ package PartsTable {
         "name": "assembly",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:4b0d75b2fbd02cce4b265739721ab31ee70af3415c6874628dba785ca3ddf9e6",
+        "presentationKey": "p:281a0a17556760fcb72458ecf527d3e40332aae5de80a2952977a15b0a1bec84",
         "reference": 0,
         "shortName": "P-01",
         "source": 0,
@@ -369,7 +369,7 @@ package PartsTable {
         "name": "child",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:a98139bc24da700b0d3878792bedf5a955af9476b25884296541d4ff767def58",
+        "presentationKey": "p:a0dd5f7909e6cfd99922ff91b6760f6af4f723301f9cb168b4bfde6b34ce4e58",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,

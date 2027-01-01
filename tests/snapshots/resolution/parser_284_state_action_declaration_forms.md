@@ -196,7 +196,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1d4d5a8db5fac92c07d98107b9b90976b22beaddb58a37d442b995fa35580e11"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ade49328c56edebfb9e32a8ed59c948be98a3acc08e6fc4268a80ae8aea88568"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_state_action_declaration_forms.md") (qualified-name "P::A"))) (kind action-def) (membership (kind owning) (visibility default)))

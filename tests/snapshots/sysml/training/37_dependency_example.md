@@ -63,7 +63,7 @@ package 'Dependency Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a056633b77ba8052acbd233fb0ce69d383aced26b6469391a7da4f241848d970"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:83eb5333fc49c675683c9eb3661950ff1b5ff7b1e7c0827449511680b10d06e8"))
   (declarations
     (declaration (id (node (document "memory://snapshot/37_dependency_example.md") (qualified-name "Dependency Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/37_dependency_example.md") (path (named (kind package) (name "Dependency Example")) (anonymous (kind dependency) (ordinal 0))))) (kind dependency) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (dependencyClient (reference "System Assembly::Computer Subsystem")) (dependencySupplier (reference "Software Design")))))

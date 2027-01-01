@@ -64,7 +64,7 @@ package Negative {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:056a5d06027d2d7e53d5d4b18a7d4d5bba1603d357ff49cd812f8fcfbf94f8d6") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c9a45b15e651b4a2d8074e4f9d65c6da9b97ec728722b2c237c16367edf2bd92") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_semantic_keyword_unresolved_member.md") (qualified-name "Negative"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_semantic_keyword_unresolved_member.md") (path (named (kind package) (name "Negative")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "Metaobjects::SemanticMetadata") (import (shape membership) (recursive false))))))

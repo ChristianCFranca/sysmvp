@@ -362,7 +362,7 @@ standard library package TensorCalculations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:38c44dee330e5fe5db9c4c361321edf8eb781510159e7c80e6104a181887b664"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:51cda9c1231277b5f15c101b2c0acfaf7e7e12cc5709628ac784d0a95b49f094"))
   (declarations
     (declaration (id (node (document "memory://snapshot/tensor_calculations.md") (qualified-name "TensorCalculations"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/tensor_calculations.md") (path (named (kind library-package) (name "TensorCalculations")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package package defines calculations for the construction of and computations on TensorQuantityValues.\n"))))

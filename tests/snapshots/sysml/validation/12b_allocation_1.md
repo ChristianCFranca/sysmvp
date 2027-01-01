@@ -98,7 +98,7 @@ package '12b-Allocation-1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9d62614e8e5101fb7bd5ac71a3fd3e466312aa61cb735acd725cd9d4609b2ff0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c6a4dcf45878c541072a3e0e83427098d82102e071cb444535be45a56826d456"))
   (declarations
     (declaration (id (node (document "memory://snapshot/12b_allocation_1.md") (qualified-name "12b-Allocation-1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/12b_allocation_1.md") (path (named (kind package) (name "12b-Allocation-1")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "SI") (import (shape namespace) (recursive false))))))

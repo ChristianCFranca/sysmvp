@@ -35,7 +35,7 @@ package SingleCycle {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:863b17eda8051a914c31866021ee3f3edc1435895c2b056fcc1043c0b30cf7d8") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6a55d0a5807ab04a3564d175c42f9ceb017ba716741d1cfd7140fa0a0e45ebbb") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_sequence_single_message_event_cycle.md") (qualified-name "SingleCycle"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_sequence_single_message_event_cycle.md") (qualified-name "SingleCycle::Participant"))) (kind part-def) (membership (kind owning) (visibility default)))
@@ -357,7 +357,7 @@ package SingleCycle {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:14deec6c578c5c80e3ae218ea184f770c001652a5ad3bd4415c2c08124a5c430",
+  "modelDigest": "blake3:7ebc2e687c0845bdce0bf6960e82a802318d387c8bfc697aefc99adfe9df7c78",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_sequence_single_message_event_cycle.md",
@@ -856,7 +856,7 @@ package SingleCycle {
         "name": "Scenario",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:316cdfc5eb847980a3e3dea8d4e4f0415aabf88ca97c692857e56a1eed1d8d0c",
+        "presentationKey": "p:ae3f3eb5e3c922481a2e04781bedb4245a893c9c41427ad9e5594241aeb08f6e",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -875,7 +875,7 @@ package SingleCycle {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:53ff0f01f56afe10b40c38cfc0189e8519c42ab448ab387608837a685d6801f2",
+        "presentationKey": "p:149e9ac6903ced88559728f1362dcc5c45d4e27ba09cb47163b6e5b5f978a118",
         "reference": 10,
         "source": 10,
         "stateSubaction": null,
@@ -903,7 +903,7 @@ package SingleCycle {
         "name": "only",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:a3fd17d9c15bb92c313f104b1f637423c3c97d34d2e15e7b57c7d6ad399d18e4",
+        "presentationKey": "p:747804583fcb602770211d74107cc3bb9ab8345b7ac1d70a25dad46c88a4e370",
         "reference": 3,
         "source": 7,
         "stateSubaction": null,
@@ -930,7 +930,7 @@ package SingleCycle {
         "name": null,
         "notationRole": "unsupported",
         "owner": 2,
-        "presentationKey": "p:5d7f764962dae33b53a9b5f75a358ac1e5d91186fec247fd53b703015025025d",
+        "presentationKey": "p:ba28fec5dd8cd133c37d1b77d9173a892838492da5760be75e4132c359b811ba",
         "reference": 11,
         "source": 8,
         "stateSubaction": null,
@@ -949,7 +949,7 @@ package SingleCycle {
         "name": null,
         "notationRole": "unsupported",
         "owner": 3,
-        "presentationKey": "p:2fb44d20ce929849f40b604cb15b3592f2e7f5137064aa79d1b1469050717abe",
+        "presentationKey": "p:fe181534334585ebcc1c695be13bad88fa1415b56e49f08f41b0a5a032f0d179",
         "reference": 13,
         "source": 8,
         "stateSubaction": null,
@@ -976,7 +976,7 @@ package SingleCycle {
         "name": null,
         "notationRole": "unsupported",
         "owner": 2,
-        "presentationKey": "p:b88b46c37732ce853f1677edbe23ee31383a344d84762e7949f146ee5434a05f",
+        "presentationKey": "p:fb5d2d1566f8ebfc2e8281f2f34064b24f0edc2fa709f4400a4ced85d8244ac6",
         "reference": 12,
         "source": 9,
         "stateSubaction": null,
@@ -995,7 +995,7 @@ package SingleCycle {
         "name": null,
         "notationRole": "unsupported",
         "owner": 5,
-        "presentationKey": "p:2dab827aa56a031dabc9648da561321a5662298afd5dfdddb976640e4de25594",
+        "presentationKey": "p:ce5d53aef4798793b96e0459a97e03107fc5d9aa05d28d9eef9b5347eba699a5",
         "reference": 14,
         "source": 9,
         "stateSubaction": null,
@@ -1022,7 +1022,7 @@ package SingleCycle {
         "name": "p",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:af69f3e4bacd4b229a0e0f25de70380e3bc8497ad4bdfb31864eb3a5d5314a73",
+        "presentationKey": "p:612be501f3ff47476ccd4453a879821f1846ab4fcac01a1af73a87a73ca063aa",
         "reference": 5,
         "source": 1,
         "stateSubaction": null,
@@ -1047,7 +1047,7 @@ package SingleCycle {
         "name": "sendEvent",
         "notationRole": "usage",
         "owner": 7,
-        "presentationKey": "p:24c4f18f9537c6884981a3aeade006f56312abb1bbcf2c641d43f8dc38e8f7bb",
+        "presentationKey": "p:da5fd80742ab908d1a10581e1f7d4d6c50d49edbe2ab18a8043808a3eb1c83f5",
         "reference": 6,
         "source": 3,
         "stateSubaction": null,
@@ -1074,7 +1074,7 @@ package SingleCycle {
         "name": "q",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:1964cb706119df2afe52f9639724eb43efd3b349f0092ea7b5762c899d692e5d",
+        "presentationKey": "p:780e5ea693c44f6182cfdb32b3c4155fcfc21cefc424e818f5a6a946821e8f6b",
         "reference": 7,
         "source": 4,
         "stateSubaction": null,
@@ -1099,7 +1099,7 @@ package SingleCycle {
         "name": "receiveEvent",
         "notationRole": "usage",
         "owner": 9,
-        "presentationKey": "p:ef11da8d0f9ec2e5d0870f6282100ab6dfed0c734eae3e191cbef80286f400ad",
+        "presentationKey": "p:e220403324d0e64ad86f41dbe577f1ddff7c7ef58bcc92bdede82cd9844c3cd0",
         "reference": 8,
         "source": 6,
         "stateSubaction": null,

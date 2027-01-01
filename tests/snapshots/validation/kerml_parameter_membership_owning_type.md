@@ -45,7 +45,7 @@ package Parameters {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:2700da40818162b6a48d1b2805e54c39ef0252f9c3280095fc074d266ff10997"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:67ce386ab1762d33a8be13dcd024c902fe10f10e6209bafad14c4bb0e47d25e9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_parameter_membership_owning_type.md") (qualified-name "Parameters"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_parameter_membership_owning_type.md") (qualified-name "Parameters::Doing"))) (kind kerml-behavior) (membership (kind owning) (visibility default)))

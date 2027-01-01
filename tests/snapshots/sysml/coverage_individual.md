@@ -51,7 +51,7 @@ package CoverageIndividual {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:faf6685eda3fbdc40f90045f4479eb00dbaa43a027eebdff0a91eb5d3ed70f9a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:230167c7224ccc1d1010f83609252ffbf51305ef2e876b0733c1e791b1d5db45"))
   (declarations
     (declaration (id (node (document "memory://snapshot/coverage_individual.md") (qualified-name "CoverageIndividual"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/coverage_individual.md") (qualified-name "CoverageIndividual::D1"))) (kind occurrence-def) (membership (kind owning) (visibility default)) (facts (modifiers individual) (individual-multiplicity (node (document "memory://snapshot/coverage_individual.md") (path (named (kind package) (name "CoverageIndividual")) (named (kind occurrence-def) (name "D1")) (anonymous (kind kerml-multiplicity) (ordinal 0)))))))

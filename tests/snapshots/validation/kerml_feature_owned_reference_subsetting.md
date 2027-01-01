@@ -59,7 +59,7 @@ package References {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a3e4c8cdc7b944d10a1804a2595f6fe401d74a29dfa0a0bd8ea266787bc7c6b0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:789b4c1c588a19ffdd14daba7c7d43dfe61a484f7237c1e08c2ecf21145acadd"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_owned_reference_subsetting.md") (qualified-name "References"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_owned_reference_subsetting.md") (qualified-name "References::Holder"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

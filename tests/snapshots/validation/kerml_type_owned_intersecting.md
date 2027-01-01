@@ -40,7 +40,7 @@ package Model { classifier Base; classifier Derived intersects Base; }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ceb647c8b6eafd72070c3ff3c56cf9f29fe654c7df4668f80a9cabfbae6e7e69"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:80cb6e85afff87f56bb9cc53f8bd599ea73bf947dab50759545215a9aaecc636"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_intersecting.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_intersecting.md") (qualified-name "Model::Base"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

@@ -53,7 +53,7 @@ package RefActions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:96f4794280d4d1fb3fca26e6643b53896df0af96d7020d54f4049fc1efd92d00"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b2dad3eb72b928d580166131764b7186c25982c5a57a6d5da839da8045f9aa5b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/state_action_reference_controls.md") (qualified-name "RefActions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/state_action_reference_controls.md") (qualified-name "RefActions::Bound"))) (kind state-def) (membership (kind owning) (visibility default)))

@@ -54,7 +54,7 @@ package Demo {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9dc0fe5c8914ae74e8ce6e36b011f45343a61334c4732b2dbcbaeb7ea334955e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e58efb6b6fd6f115a3f70af274b4be13be52ac8551d3d1a4a6af0ce56ca98687"))
   (declarations
     (declaration (id (node (document "memory://snapshot/qualified_redefinition_enclosing_feature_scope.md") (qualified-name "Demo"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/qualified_redefinition_enclosing_feature_scope.md") (qualified-name "Demo::Derived"))) (kind item-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "General")))))

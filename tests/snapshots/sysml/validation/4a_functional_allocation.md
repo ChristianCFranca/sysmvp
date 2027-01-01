@@ -410,7 +410,7 @@ package '4a-Functional Allocation' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:85fdd6fcbdbd2380277d2cf738936259cf4a7a7e7e28db39fa568801b2812ffe"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1511c97c0b5704f932f11ac873c19875533490b945331f3554409b4543cf21a2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/4a_functional_allocation.md") (qualified-name "4a-Functional Allocation"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/4a_functional_allocation.md") (path (named (kind package) (name "4a-Functional Allocation")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "2a-Parts Interconnection") (import (shape namespace) (recursive false))))))

@@ -113,7 +113,7 @@ package Entailment {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:1e3e4fef2d34ec08bf3d27a2ea6028ad8a0c64b77cbba79619bcc433fbae468d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3c8d65bef02d27e4a94c066c74589c9b29e46ee4874f0c3f6f779be5b52b1502"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_relationships.md") (qualified-name "Entailment"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_relationships.md") (qualified-name "Entailment::Boat"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

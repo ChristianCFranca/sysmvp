@@ -90,7 +90,7 @@ package Defaults {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:711981adfa96fbbfa4eadfc050e8a1dd0bea14e66c11c76771e46ec1cf89fd8e") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8826b3273088010fe31aefbffc1f0d60cb8e27c86aacff9049c3e1f541eb91d1") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/default_scalar_result_types.md") (qualified-name "Defaults"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/default_scalar_result_types.md") (path (named (kind package) (name "Defaults")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

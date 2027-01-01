@@ -81,7 +81,7 @@ package '3c-Function-based Behavior-structure mod-1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f76f16e14ba17923737c7568565dbc0f35a8899bd4e3177ea63a2cf589c557b2"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cde5319db99e0e44aadea5713f07d6fab85c1a6629297a7ef669494046b80b53"))
   (declarations
     (declaration (id (node (document "memory://snapshot/3c_function_based_behavior_structure_mod_1.md") (qualified-name "3c-Function-based Behavior-structure mod-1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/3c_function_based_behavior_structure_mod_1.md") (qualified-name "3c-Function-based Behavior-structure mod-1::HitchBall"))) (kind part-def) (membership (kind owning) (visibility default)))

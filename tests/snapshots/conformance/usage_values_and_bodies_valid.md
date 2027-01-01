@@ -106,7 +106,7 @@ package 'terminate_b' { private import Kit::*; action x0 : Go { terminate s1 { a
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4481299bab6f2bf89e89463542c82ed6a59f60f15473401cc9267f04c16a2f61") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5d00162e0dec0fb21e816bd01763567f60359036726fb84a27f780624940b32f") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/usage_values_and_bodies_valid.md") (qualified-name "Kit"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/usage_values_and_bodies_valid.md") (qualified-name "Kit::Ad"))) (kind allocation-def) (membership (kind owning) (visibility default)))

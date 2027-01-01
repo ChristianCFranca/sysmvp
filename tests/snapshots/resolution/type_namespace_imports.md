@@ -99,7 +99,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:245b1c0b0d276381847bff7dd78794f26f489c47e47d8c216de75c539c005f18"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5c10e7d97c92e3fe5491811d21326c983d4fcccc8a709280ccbbdcc0b4731c84"))
   (declarations
     (declaration (id (node (document "memory://snapshot/type_namespace_imports.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/type_namespace_imports.md") (qualified-name "Model::Exporter"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

@@ -155,7 +155,7 @@ package IncludeWithoutSubject {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d3cbfcba2b2a4f7be47da5f76135364aafb721b819a61fa4823a1f59d7d64efd") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:bfd6b996fdbab7f1281cdde110ceb7a95b2ad43f3465bfdf19bffd8abbee5b8f") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/include_without_subject.md") (qualified-name "IncludeWithoutSubject"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/include_without_subject.md") (qualified-name "IncludeWithoutSubject::Person"))) (kind part-def) (membership (kind owning) (visibility default)))

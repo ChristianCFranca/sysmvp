@@ -71,7 +71,7 @@ package Structure {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d93a5e90d5ce72c8d9a5da2186aa18d043fe854772c613ebeead4042e72fc623"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:079b0e031f2c94e5b10a06a9bd51e756c05bfa72e230b075634f6b7e7f114fe4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/connection_structure.md") (qualified-name "Structure"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connection_structure.md") (qualified-name "Structure::Bindings"))) (kind part-def) (membership (kind owning) (visibility default)))

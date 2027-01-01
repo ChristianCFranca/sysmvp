@@ -44,7 +44,7 @@ package InterconnectionExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ce12c225d1a346c143964c73c962c77360e48d44e1f7035b4fda638062341a9d") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:78a593b21d9e35c39a8cf20398c4b13d2020f2b7ac5f2274209b938ca8f817f1") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_interconnection_complete.md") (qualified-name "InterconnectionExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_interconnection_complete.md") (path (named (kind package) (name "InterconnectionExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -369,7 +369,7 @@ package InterconnectionExample {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:038d5d0ba1a4da270f7d67c378f6ca61613cbf1d909c00be4f07c57c1562ed93",
+  "modelDigest": "blake3:f51d8920a072dabbdcba0a879ad7cdbe19f77b45ca41dadc282d15d71f67f8cd",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_interconnection_complete.md",
@@ -749,7 +749,7 @@ package InterconnectionExample {
         "name": "Assembly",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:542ffdae5ce04b05d5e24a000be4d40de1da0fdcc267ef8a59197052ca8473a8",
+        "presentationKey": "p:174e390bc08b3a9fe3c79ecad328505c708abff75276e164542bdd2e55903a05",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -768,7 +768,7 @@ package InterconnectionExample {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:88b50921091ff34f42d0a649d0559f3b87941fb12caa5c7a1a287dd60b64e309",
+        "presentationKey": "p:18dcf76d169a28216783787ef8cc67f2e5e4ac94d0265fc6d39098f62c8a2e76",
         "reference": 7,
         "source": 5,
         "stateSubaction": null,
@@ -787,7 +787,7 @@ package InterconnectionExample {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:c6a727a14ec7762106ebbc779c60b33e678a7815e886dce86cfdc6f04d51c399",
+        "presentationKey": "p:a34a3d7397cdf42c8fbf461fada26935368a966c339d6c8a3f9c0d75c144810a",
         "reference": 8,
         "source": 8,
         "stateSubaction": null,
@@ -814,7 +814,7 @@ package InterconnectionExample {
         "name": "nested",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:2c5dc221d60e1b633437f8ddd763551bebb953df819dc4b6bbd541f6547a14c1",
+        "presentationKey": "p:bbfb9331152f0ffc0cfae7ce7fbba5b6a47497e2de49634036abc89164424ba1",
         "reference": 3,
         "source": 3,
         "stateSubaction": null,
@@ -833,7 +833,7 @@ package InterconnectionExample {
         "name": "tap",
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:3c0071379b6c4a1d80b500babf6db372132b4fe631f61ed5444f66b988b6572b",
+        "presentationKey": "p:6238fa5b6ee5e4ac4f2293ddf3aca4d47208efaf5d7d506ee9a6c3ee26ddd08a",
         "reference": 4,
         "source": 4,
         "stateSubaction": null,
@@ -852,7 +852,7 @@ package InterconnectionExample {
         "name": "input",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:e11526331cef0ec281cc7a0f91c1b9592674c689d155cebf5a90c1e68a6b9fbb",
+        "presentationKey": "p:d57525d063d682b47f5f3e4d89f4d06ca188427a6445aa7d1adff0f9a7c64733",
         "reference": 2,
         "source": 1,
         "stateSubaction": null,
@@ -871,7 +871,7 @@ package InterconnectionExample {
         "name": "output",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:a3a08f0bee8510a14dfff3c95317ae2e13aae520b7994c36527fa6aaf458d10d",
+        "presentationKey": "p:1e05392182fc92dedcf12fccd6a673be415494d6a515a95d600307d90a9786e5",
         "reference": 5,
         "source": 2,
         "stateSubaction": null,

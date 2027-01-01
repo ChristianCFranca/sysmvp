@@ -77,7 +77,7 @@ package ExtendedOwners {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:81aa08c5e0eeae4eadeb65a082b85803ce201e265ba20ca7ad5084bc4241dbd0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a8144845c63f0e4e79077295937356315d97ca838137b201c62d5e9a9dfbb88d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_extended_members_case_definitions.md") (qualified-name "ExtendedOwners"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_extended_members_case_definitions.md") (qualified-name "ExtendedOwners::Analysis"))) (kind analysis-def) (membership (kind owning) (visibility default)))

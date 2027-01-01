@@ -32,7 +32,7 @@ package Ports {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e41bd916b98f1834cfc19e9dd0b1df570108e65e38d96840f113b245b83f7c9e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c72ddc6dce51ddad7dfc78d47c57f292e93a9d8132fe78e1208c784c868dfc59"))
   (declarations
     (declaration (id (node (document "memory://snapshot/port_def_with_and_without_body.md") (qualified-name "Ports"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/port_def_with_and_without_body.md") (qualified-name "Ports::Bare"))) (kind port-def) (membership (kind owning) (visibility default)))

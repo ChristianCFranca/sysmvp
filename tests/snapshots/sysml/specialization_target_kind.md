@@ -148,7 +148,7 @@ package Specialization {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a09964498552894415c5e4a5128d7cd52f43d4bf17fae86665af3033ea393a07") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c668a85c03077be7ba0ba0d8a8a4b03e00869a631a8dcda293ed12857b366a65") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/specialization_target_kind.md") (qualified-name "Specialization"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/specialization_target_kind.md") (qualified-name "Specialization::Car"))) (kind part-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Vehicle")))))

@@ -73,7 +73,7 @@ package Tags {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6047f7ad3718fd02c9f45bcadace7e58415b5dcf5eaa23bed61af363cea719fb"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2bb6818d8f37c813ddad22e8fca621bbcd4f104e37c69d5de63b8ddd442424e0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_metadata_feature_body_nested.md") (qualified-name "Tags"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_metadata_feature_body_nested.md") (qualified-name "Tags::Tag"))) (kind metadata-def) (membership (kind owning) (visibility default)))

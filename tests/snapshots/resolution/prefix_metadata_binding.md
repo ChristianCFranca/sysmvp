@@ -39,7 +39,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7c1168dc592787ac1280416e88d9095479bf6dd782c5cbf5fa89e6a8ea445155") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:358960dec98a1ebfe84f190bbf5e3d8d50c30392b176c93ef452998e36d84a8c") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/prefix_metadata_binding.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/prefix_metadata_binding.md") (path (named (kind package) (name "P")) (anonymous (kind metadata) (ordinal 0))))) (kind metadata) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (featureTyping (reference "T")) (metadataAnnotationAbout (reference "r")))))

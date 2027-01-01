@@ -88,7 +88,7 @@ package 'Packet Usage' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4286ce9e175a52c7bb4e2cb0cd051476327aeafbfac5f4fdb7ef34b4bf0225c6"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:44b1e595114fb5c6589ccc641789f343df4949e2eaf7c9a21025170eb48904ae"))
   (declarations
     (declaration (id (node (document "memory://snapshot/packet_usage.md") (qualified-name "Packet Usage"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/packet_usage.md") (path (named (kind package) (name "Packet Usage")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility public)) (authored (membership (kind import) (visibility public)) (relationships (namespaceImport (reference "Packets") (import (shape namespace) (recursive false))))))

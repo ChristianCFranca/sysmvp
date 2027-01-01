@@ -35,7 +35,7 @@ package ArgumentResolutionBug {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:020c2256c6c40b20025138c7ac596848eedec2cc655688f745b8de50255a4185"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:62e452f7e5deaf77795baa6db7b74a8022beefabef0698dcb29d50ee38ddc4fe"))
   (declarations
     (declaration (id (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/argument_resolution.md") (qualified-name "ArgumentResolutionBug::A"))) (kind class-def) (membership (kind owning) (visibility default)))

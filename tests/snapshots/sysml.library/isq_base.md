@@ -722,7 +722,7 @@ standard library package ISQBase {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3a4c62e2bcff66dae166eca4efa1842017c2861594b88d58de27af5faf68279a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6e717a9edc25a46ef32aa8b4a33d852d72769aac88278afb2380453ce45fefc1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/isq_base.md") (qualified-name "ISQBase"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/isq_base.md") (path (named (kind library-package) (name "ISQBase")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "International System of Quantities and Units\nGenerated on 2025-03-13T15:00:05Z from standard ISO/IEC 80000\n\nNote 1: In documentation comments, AsciiMath notation (see http://asciimath.org/) is used for mathematical concepts,\nwith Greek letters in Unicode encoding. In running text, AsciiMath is placed between backticks.\n"))))

@@ -193,7 +193,7 @@ standard library package Links {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c6ba3a3ee4c8a232cf5073b16b90b1709171a97ed142090bbfdf21e878355781"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a4396c295c57b24b65222d7f6eafe97afd2bb18d6276829b014357f80ccf8e9b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/links.md") (qualified-name "Links"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/links.md") (path (named (kind library-package) (name "Links")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines associations and features that are related to the typing of links.\n"))))

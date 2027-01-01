@@ -129,7 +129,7 @@ standard library package ParametersOfInterestMetadata {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6c480894397eb0124e6c282b678c752397729d0fc18a5a763b642fe44e19be45"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8a6a09cc921a906843091ec1cea19d75939040f80e9406bdd684493e7e91be98"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parameters_of_interest_metadata.md") (qualified-name "ParametersOfInterestMetadata"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/parameters_of_interest_metadata.md") (path (named (kind library-package) (name "ParametersOfInterestMetadata")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package contains definitions of metadata to identify key parameters of interest,\nincluding measures of effectiveness (MOE) and other key measures of performance (MOP).\n"))))

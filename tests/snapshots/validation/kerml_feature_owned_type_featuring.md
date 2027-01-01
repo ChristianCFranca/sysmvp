@@ -57,7 +57,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b3095bb7dd2dc1d4bb7f4b63327ef983133c47983a4e6a0c7dcfce078258daf0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:319da0959ebf2efb3215ec43e383418e4dc8ae5a9f9167d432cfa61d7acbfcaf"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_owned_type_featuring.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_owned_type_featuring.md") (qualified-name "Model::Base"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

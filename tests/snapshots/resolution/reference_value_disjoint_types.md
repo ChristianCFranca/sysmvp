@@ -326,7 +326,7 @@ package DisjointValues {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a10a393b3e35a0196e26693940033799ff923898228e1068981670c332a863c9") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:54543f17e223df2890789cbcc1cbc70d477a33a19bcca6663c9a840fc61640b7") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/kinds.kerml") (qualified-name "Kinds"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kinds.kerml") (qualified-name "Kinds::Dog"))) (kind class-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Mammal")))))

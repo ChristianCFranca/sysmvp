@@ -47,7 +47,7 @@ package MetadataPrefixedDependency {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:fcf909cc71f82f9dc707a2ed32070ffb03172adde9cc22aabd2d3de4285e1254"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b21efab67175ed5c14568588d6314a682f1c633302ff41ba61b12286a23cd023"))
   (declarations
     (declaration (id (node (document "memory://snapshot/metadata_prefixed_dependency.md") (qualified-name "MetadataPrefixedDependency"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/metadata_prefixed_dependency.md") (qualified-name "MetadataPrefixedDependency::ActA"))) (kind action-def) (membership (kind owning) (visibility default)))

@@ -48,7 +48,7 @@ package NamedNodes {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:12360ca1213e21dbf4d7182efc24d4904b4543777b6cdf50bd2c6d25aa8d6736") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:76e83ac40a2f2185c163ee2623e435ee56f1e6c5159da4b3427fad063a32a08c") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "NamedNodes"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "NamedNodes")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -861,7 +861,7 @@ package NamedNodes {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:8e422b821d09b11daf71f05ec9975454d5c2c5d8941a0ed06eb394e0f99da06b",
+  "modelDigest": "blake3:265769a7f0e813e69a07025f9531696975ffc7741bc4c58aba11b1cac7f87651",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -1401,7 +1401,7 @@ package NamedNodes {
         "name": "Count",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:4720220317ca21de1bc258cb2359321ac8035a314c115662e54d878e094c25e9",
+        "presentationKey": "p:2054a5054686260100610084cf4406856c32dadab9ff3e9e4579779de11bb36d",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -1420,7 +1420,7 @@ package NamedNodes {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:1e8826d0db9bf64ecdc28fd25b43fb923874c6c93990d52ad877862634a8b4c5",
+        "presentationKey": "p:fd7b039eb711abf59413696b3f554a6858fbe3c6ee7b36da6cb9ecefcdf395a8",
         "reference": 14,
         "source": 3,
         "stateSubaction": null,
@@ -1439,7 +1439,7 @@ package NamedNodes {
         "name": "finish",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:6dc2a590967951bf988a2c086943dde6279b270055d64da50a17dfc897e4960f",
+        "presentationKey": "p:127d78a7d6ff7808204e0278c66329dd6aa14dadbcbc98760a450cb894970702",
         "reference": 4,
         "shortName": "stop",
         "source": 9,
@@ -1465,7 +1465,7 @@ package NamedNodes {
         "name": "detached",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:de93110aa635d03c09966b423dcf2161d05d986ecc8061a61348fb45053bfa2d",
+        "presentationKey": "p:791967ea063dac172bc7a0a648fb1afd913b498949b6b98b902d04d96f4f928b",
         "reference": 3,
         "source": 11,
         "stateSubaction": null,
@@ -1493,7 +1493,7 @@ package NamedNodes {
         "name": "increment",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:77d36befc72f8c236f7402fea4757df0d35969f5c217ac030aaf9b3a28cfc0d0",
+        "presentationKey": "p:216d268fddeba3e0f2dd90c07dcc241522f1e2e53c40f5d0c181250ac38ac0a3",
         "reference": 5,
         "shortName": "inc",
         "source": 5,
@@ -1527,7 +1527,7 @@ package NamedNodes {
         "name": null,
         "notationRole": "reference-usage",
         "owner": 4,
-        "presentationKey": "p:42bf9a413bd85c9fb97e30773f0e41a01a44c6b3969f3d72cf85def4dfe8a8d6",
+        "presentationKey": "p:4cc9a24e34d9daef1a413175217bc7fb670bb2495683f9b8d148f61678ea8a23",
         "reference": 15,
         "source": 7,
         "stateSubaction": null,
@@ -1554,7 +1554,7 @@ package NamedNodes {
         "name": null,
         "notationRole": "unsupported",
         "owner": 5,
-        "presentationKey": "p:a2424b36785d80729f818a8ed23a00668921ccf2abd3180e6206a41f11554509",
+        "presentationKey": "p:3842ffb4114b9383824c50c39f580e42a59a3943a6a5bc26fd60897ffbf2e09f",
         "reference": 16,
         "source": 7,
         "stateSubaction": null,
@@ -1573,7 +1573,7 @@ package NamedNodes {
         "name": null,
         "notationRole": "reference-usage",
         "owner": 6,
-        "presentationKey": "p:ef119bfc93ce113480f0b9bababfeb0cdc86e37b457ff0a2f0982017f602d62c",
+        "presentationKey": "p:b39d7237bb10c381674ffb5be58d50f7fc127ebf3b9b493cabe49fc6613a8750",
         "reference": 17,
         "source": 7,
         "stateSubaction": null,
@@ -1592,7 +1592,7 @@ package NamedNodes {
         "name": "count",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:46795477c2481a733537bf9d55d2603d58a746033f195d1828886728b848e0cf",
+        "presentationKey": "p:833077bae815543d6b8a39e212533fca1d67c16a0d65376afae217b1f508b64a",
         "reference": 2,
         "source": 1,
         "stateSubaction": null,
@@ -1618,7 +1618,7 @@ package NamedNodes {
         "name": "start",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:0ba61a95c76738e932b2480b565b9115dc61790e0a0e0809bf3a6236d51a6a79",
+        "presentationKey": "p:bdc6d6b4eba4f2e7ec8d9fada2e2fbe3a72203395f8df38f7a34e6bfe12ffc57",
         "reference": 11,
         "source": 13,
         "stateSubaction": null,

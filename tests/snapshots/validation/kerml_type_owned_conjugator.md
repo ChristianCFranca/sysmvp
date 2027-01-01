@@ -35,7 +35,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:762ddd802aefb0fda95532938357a9325a3650ebcd975066625d99eca5eea0b1"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f79ff0efd361b8910a062c4fa02028aadd4cc12024b3d521907eab1641838fe9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_conjugator.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_conjugator.md") (qualified-name "Model::Conjugated"))) (kind kerml-classifier) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (conjugation (reference "Original")))))

@@ -32,7 +32,7 @@ package SequenceOutside {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:51295c3371cf14667b45259f2fc18d7f8fb554a693075362e8eeb81a669411f2") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9522d9b76b511cd76c07cac08930c0876232924bd690b48c079569c279a02d25") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_sequence_outside_lifeline.md") (qualified-name "SequenceOutside"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_sequence_outside_lifeline.md") (path (named (kind package) (name "SequenceOutside")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -285,7 +285,7 @@ package SequenceOutside {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:2217f62073824d52eb25a7e5845317178fbbbf4d70f69a568e1634c13543a0b0",
+  "modelDigest": "blake3:861fff45db210c2f775be93d0fb3a841e568004bc6a60d903b665a8748ebd169",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_sequence_outside_lifeline.md",
@@ -594,7 +594,7 @@ package SequenceOutside {
         "name": "Interaction",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:babdb8e32b45b80fc2299ce039b4227f8fdf5498733037aeca87b508da73ad2c",
+        "presentationKey": "p:50640b4556b770c628cfaf064f1e432678504d779eb72ef5adc452c798f58f89",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -622,7 +622,7 @@ package SequenceOutside {
         "name": "delivery",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:deeb629b6a7c74e4a40724af6565c699b5b35ef09f26e0c5cb8741a5e68bee46",
+        "presentationKey": "p:5aec9f575945171dea5e902935473905fb5edc8675e9e7fb30386367553557b0",
         "reference": 1,
         "source": 3,
         "stateSubaction": null,
@@ -649,7 +649,7 @@ package SequenceOutside {
         "name": null,
         "notationRole": "unsupported",
         "owner": 1,
-        "presentationKey": "p:2ee845c4848e4dd45eb0be8af0ed63496c1eacaa28e90160ab770e2c9d70bcc6",
+        "presentationKey": "p:ff31cfa78888c24769cb673dcfab873778374a9d6e887146062919721255efdc",
         "reference": 7,
         "source": 4,
         "stateSubaction": null,
@@ -668,7 +668,7 @@ package SequenceOutside {
         "name": null,
         "notationRole": "unsupported",
         "owner": 2,
-        "presentationKey": "p:6bc5aa92da8b5ecd54388a52d2f6c9efa704a5394c13bbe768079b8cbfc885d1",
+        "presentationKey": "p:5c24721d6ead6828637cdf31fee4a90164d58fec194f1946889b330be6c083dd",
         "reference": 9,
         "source": 4,
         "stateSubaction": null,
@@ -695,7 +695,7 @@ package SequenceOutside {
         "name": null,
         "notationRole": "unsupported",
         "owner": 1,
-        "presentationKey": "p:2297a575fd08e056ad078ed06eb7de94329cc66e02cdf19619c023baa001182b",
+        "presentationKey": "p:2870519d9990b6c7d97d16385f812efac04545a6d7f014bb849a3a2c0f227690",
         "reference": 8,
         "source": 5,
         "stateSubaction": null,
@@ -714,7 +714,7 @@ package SequenceOutside {
         "name": null,
         "notationRole": "unsupported",
         "owner": 4,
-        "presentationKey": "p:303bbf931656f062fcb7edd95774243d1c8055de9bc080d10c96c8e0cfd6e084",
+        "presentationKey": "p:73ab97a8b6b7c51b01ba9063ab9f75f8119c8b1784695a340aa9e9dac9477edb",
         "reference": 10,
         "source": 5,
         "stateSubaction": null,
@@ -741,7 +741,7 @@ package SequenceOutside {
         "name": "sender",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:6df0ec8c40b9d7d8e93287f2aeb56fda92ff177215c5f4fac7cc3bc19fc5a3e0",
+        "presentationKey": "p:bb56b28743e71847342ff548e6fcb2e6cd62340ca5d5265a3356aaad654852c8",
         "reference": 3,
         "source": 1,
         "stateSubaction": null,
@@ -760,7 +760,7 @@ package SequenceOutside {
         "name": "sent",
         "notationRole": "usage",
         "owner": 6,
-        "presentationKey": "p:07fa0ed4f25045185c8131d91774ca535633b1be5b4e75645c8154f864d85bee",
+        "presentationKey": "p:a7c87c4f8ee7ce4fa7c70251d7987b222ba3c5120d795d224ddc53d0c47f3c25",
         "reference": 4,
         "source": 2,
         "stateSubaction": null,

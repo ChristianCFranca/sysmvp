@@ -139,7 +139,7 @@ package RiskMetadataExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c17ceb2b7203eaf7805474da6afdb63c6745cf759e330f523e2568731a1f62fe"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:44ff2a6964ed739b1c75ea2c96b9b51e3648acd344ecf2515ab028757b97c068"))
   (declarations
     (declaration (id (node (document "memory://snapshot/risk_metadata_example.md") (qualified-name "RiskMetadataExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/risk_metadata_example.md") (path (named (kind package) (name "RiskMetadataExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "RiskMetadata") (import (shape namespace) (recursive false))))))

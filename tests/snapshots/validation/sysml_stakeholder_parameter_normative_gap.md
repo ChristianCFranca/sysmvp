@@ -104,7 +104,7 @@ package Stakeholders {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:732071a6619cfcdd5a58bb1145b36b8f324bafac2d446305f86391aa073ea6f7") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5f08801b7f3ede490c47b9a57d71d5fe771c4a7c61df183ceee4984c1c10f792") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_stakeholder_parameter_normative_gap.md") (qualified-name "Stakeholders"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_stakeholder_parameter_normative_gap.md") (qualified-name "Stakeholders::Person"))) (kind part-def) (membership (kind owning) (visibility default)))

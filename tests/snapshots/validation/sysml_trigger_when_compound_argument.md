@@ -58,7 +58,7 @@ package WhenArguments {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0cac63e8249dc54e28b219a7391dbfce31b2192d9c7006628c40c6c809b7b3b1") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:59822dc12e4ef0e03de3c307636c612adc3d323d32df9662cb346d83a0095361") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_trigger_when_compound_argument.md") (qualified-name "WhenArguments"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_trigger_when_compound_argument.md") (path (named (kind package) (name "WhenArguments")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

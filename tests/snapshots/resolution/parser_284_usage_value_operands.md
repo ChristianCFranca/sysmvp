@@ -67,7 +67,7 @@ package UsageValues {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2d19fdab8ba688c0815465ab77b93028e45208a37733971b365ddc4c73754ce2"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:13cd0c07aeef1160395dd5eef2ca9d372c4dd0795d694a44744faf8686fe8dcf"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_usage_value_operands.md") (qualified-name "UsageValues"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_usage_value_operands.md") (qualified-name "UsageValues::C"))) (kind concern-def) (membership (kind owning) (visibility default)))

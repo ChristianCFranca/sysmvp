@@ -60,7 +60,7 @@ package Redefinition {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:89731e578acf58114433005a70defd7d02e8f1c17d906212926b3f4d857057cf"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ba6d47371d1dfd50864b0c05d5a5c214025a0d3f36d8aa6463664f60fd392165"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_requirement_usage_objective_redefinition_ambiguous.md") (qualified-name "Redefinition"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_requirement_usage_objective_redefinition_ambiguous.md") (qualified-name "Redefinition::Both"))) (kind case-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "First")) (specialization (reference "Second")))))

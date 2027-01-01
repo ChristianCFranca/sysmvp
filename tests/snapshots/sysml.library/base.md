@@ -119,7 +119,7 @@ standard library package Base {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:adaa31858d1cc4b523d75cd6189dff38dc97b4ea86ac70ae3ff1f4975a342be9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6f82599ed11d11768b9ed6c7c7fabf7f7e12c4c143c1a3d9c1ac597df6326828"))
   (declarations
     (declaration (id (node (document "memory://snapshot/base.md") (qualified-name "Base"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/base.md") (path (named (kind library-package) (name "Base")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the classifiers and features that provide the bases for the typing\nof all elements in the language.\n"))))

@@ -56,7 +56,7 @@ probe effective_type_authored_vs_implied.md 16 13 hover
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f444b127c16b26b72f1b5aa9180961e7ef23a6b4493e7d76aa728e9e95188249") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e389e1354ea96297d272dabd6f250f3a3e326216dbdb18b752abc94d97803cab") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/effective_type_authored_vs_implied.md") (qualified-name "EffectiveTypeProvenance"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/effective_type_authored_vs_implied.md") (qualified-name "EffectiveTypeProvenance::AuthoredDerived"))) (kind part-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Base")))))

@@ -103,7 +103,7 @@ package BM {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c3e39f14d2c5137ac8644c8a53a0ab620a9283d4fcaf8261bd3c9a71180a1bc7") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ebf3efef5cedf74b32ad341a21e26c2413d30adbec183aba64d007cc39849c81") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/keywordless_redefinition_body.md") (qualified-name "BM"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/keywordless_redefinition_body.md") (path (named (kind package) (name "BM")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

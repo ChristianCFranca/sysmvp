@@ -169,7 +169,7 @@ package ExtendedRecovery {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery,unsupported-syntax) (has-evaluation false) (source-digest "blake3:998eb3fd6489fd516a0d192cc3babb82795ef79fcf1bdbc08a72ffc76b0ebd5b"))
+  (publication (phase resolved) (completeness parse-recovery,unsupported-syntax) (has-evaluation false) (source-digest "blake3:6fd57ad4794238edd03d70ccf87f4b4162a82e415e15639e0b6140428ba4fdcd"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_extended_members_recovery.md") (qualified-name "ExtendedRecovery"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_extended_members_recovery.md") (path (named (kind package) (name "ExtendedRecovery")) (anonymous (kind dependency) (ordinal 0))))) (kind dependency) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (dependencyClient (reference "A")) (dependencySupplier (reference "P")))))

@@ -71,7 +71,7 @@ action def ControlNodeTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4d9d446ab99062ca27b90e5be09467f998f99c52ec6bf2e6a3b1ca5b43f2121b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a9cad1de52b87bb1d1a7c541a8db9b0e3ea5f2b2e9b67254e4831489fc040b00"))
   (declarations
     (declaration (id (node (document "memory://snapshot/control_node_test.md") (qualified-name "ControlNodeTest"))) (kind action-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/control_node_test.md") (path (named (kind action-def) (name "ControlNodeTest")) (anonymous (kind then-continuation) (ordinal 0))))) (kind then-continuation) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (thenTarget (reference "J")))))

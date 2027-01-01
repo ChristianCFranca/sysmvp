@@ -136,7 +136,7 @@ standard library package Metaobjects {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:995f788811ad6c61d9dd9f969cbac49dd581c41765ce84c9126d14be5d007aad"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a8d3cbc9a40c7574c3788649424a864e94e0f25c15215cbe5726eb62686a57c7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/metaobjects.md") (qualified-name "Metaobjects"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/metaobjects.md") (path (named (kind library-package) (name "Metaobjects")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines Metaclasses and Features that are related to the typing of syntactic and semantic metadata.\n"))))

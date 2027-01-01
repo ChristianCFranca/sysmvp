@@ -455,7 +455,7 @@ standard library package ComplexFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2d9103e62f5ebf8c094ad89f9d01ae592ca939ed8d82c42d3d5969de882b8a61"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dcbc2ba90cb775af89e2636845e56276030d70fe667c10c6ff6de96a02062c15"))
   (declarations
     (declaration (id (node (document "memory://snapshot/complex_functions.md") (qualified-name "ComplexFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/complex_functions.md") (path (named (kind library-package) (name "ComplexFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines functions on Complex values, including concrete specializations of the \ngeneral arithmetic and comparison operations.\n"))))

@@ -66,7 +66,7 @@ package UsageBodies {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e72c19c9957f85e9ef867422dfe6b23c8f9b71c71cb46220b7b438da7ebb50f8") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:88a5313e16822845ae79fc595c61efe68c224a5035cad09d8b1b7f8761a8e960") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/usage_body_definition_members.md") (qualified-name "UsageBodies"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/usage_body_definition_members.md") (path (named (kind package) (name "UsageBodies")) (anonymous (kind flow) (ordinal 0))))) (kind flow) (membership (kind feature) (visibility default)))

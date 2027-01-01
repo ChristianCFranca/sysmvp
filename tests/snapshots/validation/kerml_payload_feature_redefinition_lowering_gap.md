@@ -57,7 +57,7 @@ package Payloads {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9fc22b56c1a835a00194846c20874b5fccc8579b24f424db928ac98a2afd0310") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a63493c67408870401e59b6c4bf5ba6d83d2e72aa19a7a22fd6b69aeb0c670f8") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_payload_feature_redefinition_lowering_gap.md") (qualified-name "Payloads"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_payload_feature_redefinition_lowering_gap.md") (qualified-name "Payloads::Fuel"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

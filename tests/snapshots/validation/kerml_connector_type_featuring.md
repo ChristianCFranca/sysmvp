@@ -65,7 +65,7 @@ package Connectors {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8d44e3d3478fa2548f5fcb820f4e65345d4ce2e1f7e2897e020cf35d1fad8bc5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0e4b65af90aeeca9e8761a5bdd8ab52d1c06f8f7bce3284e3fcab04dab2a29be"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_connector_type_featuring.md") (qualified-name "Connectors"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_connector_type_featuring.md") (qualified-name "Connectors::Holder"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

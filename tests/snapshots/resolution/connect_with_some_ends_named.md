@@ -356,7 +356,7 @@ package SomeKernelEndsNamed {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:50d40fea571085531a1caa26c7f60f14fabf9d6e2bebb5153be2ee703f43bacf") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9406d1771dbca164ddcae5da75619a9328ba097645251eb08dd08329ee6ebf82") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.kerml") (qualified-name "SomeKernelEndsNamed"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.kerml") (qualified-name "SomeKernelEndsNamed::Assembly"))) (kind kerml-structure) (membership (kind owning) (visibility default)))

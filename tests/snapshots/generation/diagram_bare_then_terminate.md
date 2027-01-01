@@ -40,7 +40,7 @@ package BareTerminate {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:55e5951d33b513cf9db19518d0836f4c161904840320f008563368e92382b7f8") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3d1880b2577f73958dd34bc1ffed6f54e4f6eb59deb04d0eb0a8100511a7bf23") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "BareTerminate"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "BareTerminate")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -227,7 +227,7 @@ package BareTerminate {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:379483aa5e1b16033ef52f66fb5dda2d0eafd875e9be873ea0e1571e444678be",
+  "modelDigest": "blake3:3b90a4135ffc3b98bfd0b5c546983c7b5dd47a7efa6087c62258c4ff6e050912",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -537,7 +537,7 @@ package BareTerminate {
         "name": "Stop",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:6238ea96ff6d440f944700cec6e8a6def63feba79a3ba9e99bcff81c90ae1ca0",
+        "presentationKey": "p:f2d245243d32ad113ac92282f3a83e6875aa4a353776b86037d618ddd03544dd",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -556,7 +556,7 @@ package BareTerminate {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:96c68d701ec070f6707cc89322326945c9f3d4eb06a2c8185ac1701cc21e2bdc",
+        "presentationKey": "p:e3f9abc23180e41077a463897d51b31a8ca7ee3c9642035594042e6dc84dddb3",
         "reference": 7,
         "source": 1,
         "stateSubaction": null,
@@ -575,7 +575,7 @@ package BareTerminate {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:7b86441e121cd5ffc1b42775b14bd17d5010ee40abd5814f816b8cc33215645e",
+        "presentationKey": "p:13ec5370faddc8f409ab2d5bb63c7470debe078f69c0d5aead8aa56f5951007e",
         "reference": 8,
         "source": 4,
         "stateSubaction": null,
@@ -594,7 +594,7 @@ package BareTerminate {
         "name": "work",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:d84795ff51a1f59a202e78b952024244084df0919d562c7b8ac4680870a55fc1",
+        "presentationKey": "p:9796483d4d18bb1ec0e3b7b81b362387a2f8de58ba0fcf06704a64cf368c24ee",
         "reference": 2,
         "source": 3,
         "stateSubaction": null,
@@ -613,7 +613,7 @@ package BareTerminate {
         "name": "start",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:91d76ba2df0635c83425136a3020c2e61e35d754f4711cbc0345418112017041",
+        "presentationKey": "p:d2467d77a8df3ed28a0330d3b02b807acf81f6fe15421dd4b09604d0608f74e2",
         "reference": 5,
         "source": 6,
         "stateSubaction": null,

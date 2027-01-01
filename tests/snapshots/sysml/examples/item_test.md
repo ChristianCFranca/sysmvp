@@ -41,7 +41,7 @@ package ItemTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d00577f575a2b4d1855dc034a357f5b8725d84f76766796b15ca5fcdbce20179"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d72a26472390c330685e2dfffe2231f3235c543df27ad0460ba4ec9a62dd6646"))
   (declarations
     (declaration (id (node (document "memory://snapshot/item_test.md") (qualified-name "ItemTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/item_test.md") (qualified-name "ItemTest::A"))) (kind item-def) (membership (kind owning) (visibility public)))

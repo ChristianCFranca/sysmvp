@@ -74,7 +74,7 @@ package RefPrefixFacts {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e460b7c66283e0b1bbda001506eafea71b8f5885b286df27dcb7236d072e2443"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f39c25cba5f6997fed6b6edf289dd10d7c391698a08d01a85c3913b830608412"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_ref_prefix_facts.md") (qualified-name "RefPrefixFacts"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_ref_prefix_facts.md") (qualified-name "RefPrefixFacts::A"))) (kind attribute-def) (membership (kind owning) (visibility default)))

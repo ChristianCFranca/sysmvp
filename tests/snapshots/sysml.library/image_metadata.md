@@ -132,7 +132,7 @@ standard library package ImageMetadata {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1c0182728213732cdf15c0db38c3b22d5bbe7c202edb817da2593dc31d49556d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:143c97b2e50f19868e3d70eced9bc999ceb65f7b31e73d51eb2560fd7e48c833"))
   (declarations
     (declaration (id (node (document "memory://snapshot/image_metadata.md") (qualified-name "ImageMetadata"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/image_metadata.md") (path (named (kind library-package) (name "ImageMetadata")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package provides attributive data and metadata to allow a model element to be\nannotated with an image to be used in its graphical rendering or as a marker to\nadorn graphical or textual renderings.\n"))))

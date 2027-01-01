@@ -43,7 +43,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8c68dea5824d1e6a8fdb9650bd451ff9ba24d9e93ef9787768c92a37edc2c8c6"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:79e18cc704ec71b04217251d2209b6fca00d234fb3bcbd874223cd0d0e94f367"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_crossing_specialization.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_crossing_specialization.md") (qualified-name "Model::HappensDuring"))) (kind kerml-association) (membership (kind owning) (visibility default)))

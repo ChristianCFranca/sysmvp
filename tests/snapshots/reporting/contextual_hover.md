@@ -116,7 +116,7 @@ probe model.sysml 11 16 hover
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8506174a82f89f88d1f82b5312b783800d90bf65d919a8e0ad890c1282d6515a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a438de05170dd88ed63b304ca09110c933baa0941ff2772cec649e0a19db8cb4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/domain.sysml") (qualified-name "DomainTypes"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/domain.sysml") (qualified-name "DomainTypes::ExternalRecordReference"))) (kind item-def) (membership (kind owning) (visibility default)))

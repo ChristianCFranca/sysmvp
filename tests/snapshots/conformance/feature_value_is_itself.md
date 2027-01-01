@@ -169,7 +169,7 @@ package ValueOfItself {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:22a7362c4a2967f9b35c4aceead1c0e32b1cda4d8c4914c91cacc7de9f722423") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:03552904025aa2665606d16d1f51cfe830dcb476f5a4dfc86c65894944e18c7c") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/feature_value_is_itself.md") (qualified-name "ValueOfItself"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/feature_value_is_itself.md") (path (named (kind package) (name "ValueOfItself")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

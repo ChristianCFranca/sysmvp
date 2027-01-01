@@ -77,7 +77,7 @@ package Missions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b047277102eeab4224789e2fb98df8d29e695c014c9acd07d9f1108db05e2a5c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8676ede308b00cf9c40ff32c2148544f8ba1ad2954fa3169b0db07cb5a54cd19"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_include_use_case_scope.md") (qualified-name "Missions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_include_use_case_scope.md") (qualified-name "Missions::Drone"))) (kind part-def) (membership (kind owning) (visibility default)))

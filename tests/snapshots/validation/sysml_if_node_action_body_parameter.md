@@ -45,7 +45,7 @@ package Control {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f0435cd4b19de46e3bd805c623609c45f798b2eddd5babaf3cdb676bcb725e32") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0da776aab3ed69ed71f4daa781c52314d1382ec2776d5951ee6209431cd708d6") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_if_node_action_body_parameter.md") (qualified-name "Control"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_if_node_action_body_parameter.md") (path (named (kind package) (name "Control")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

@@ -48,7 +48,7 @@ package Trips {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b550d74289e74b1fd1c68d274ef0f96c8c34fb8d0bdd207cacc2147b0108a579") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e4ac2101d119d214dbb17e450ff512e2551ebce7a6efe520678559804c2e95ab") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_general_include.md") (qualified-name "Trips"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_include.md") (path (named (kind package) (name "Trips")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -913,7 +913,7 @@ package Trips {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:87fdc2279d2cfe730858de1a71fc6fb1a22a9fc945d0105fe46cf2addefe687a",
+  "modelDigest": "blake3:24f04e4a56bee25485038c0b4cb0f0688cab10b9bd664fde4f0384f9fca554d4",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_general_include.md",
@@ -1380,7 +1380,7 @@ package Trips {
         "name": "checkTyres",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:935042729107c7391fdb71fe744bc0e789550aad3a5f7357683094b79f7a58d8",
+        "presentationKey": "p:2215523e1fd880170a6d38dfdc769ae13c4adf13edba58c1f5e6010580fc420a",
         "reference": 2,
         "source": 0,
         "stateSubaction": null,
@@ -1399,7 +1399,7 @@ package Trips {
         "name": "driver",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:6f751153c067c1420e3ee762f961b75c1c23f712bfdcb0bf19a4a81bd7dde1df",
+        "presentationKey": "p:5f00347c7e9e395b9ee1ae13efaa899ec120e63f96f087f6bb98388b427116ef",
         "reference": 3,
         "source": 3,
         "stateSubaction": null,
@@ -1424,7 +1424,7 @@ package Trips {
         "name": "vehicle",
         "notationRole": "reference-usage",
         "owner": 0,
-        "presentationKey": "p:33ea6370bd581c0494d75936d94ec36deb4c9f6a0bfb9807a912c02e07caa084",
+        "presentationKey": "p:59b5547274c91099899fa9c76e1d1637283be56fb93dfc2099fb9122d0ab2dc0",
         "reference": 4,
         "source": 1,
         "stateSubaction": null,
@@ -1471,7 +1471,7 @@ package Trips {
         "name": "prepareTrip",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:17533d0ab768d504b2e8e2e5778945e3cc858971bdcd90568aa1eec4da26f228",
+        "presentationKey": "p:41bb6efa5685c146ed63564d1a0f63ecaff4d30bd779987a7b81c662171da158",
         "reference": 5,
         "source": 8,
         "stateSubaction": null,
@@ -1490,7 +1490,7 @@ package Trips {
         "name": "driver",
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:40c1a2c8f3466e5c41a3ef6b9870a7800b46d4d82dbecce945d73c0efe588e0a",
+        "presentationKey": "p:414aac88940619e137be141510666006204dcf76d9d2ee2263196870a6895f5a",
         "reference": 6,
         "source": 11,
         "stateSubaction": null,
@@ -1515,7 +1515,7 @@ package Trips {
         "name": "vehicle",
         "notationRole": "reference-usage",
         "owner": 3,
-        "presentationKey": "p:e56199ba92c5979b94489d3e7b6d0e383532ff09928304d2bff6802a2efa6a91",
+        "presentationKey": "p:a1a2b75c64baf5f5887a211419b959982267948c53a977889a5b404bd7ccb016",
         "reference": 9,
         "source": 9,
         "stateSubaction": null,
@@ -1551,7 +1551,7 @@ package Trips {
         "name": "park",
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:8ea6f3b9586181e11540254390ca75ab1666913cb8a3bcc6fcf9ba5ea519f7db",
+        "presentationKey": "p:977eeaf60088c59176e36acc9be807a3269d8e728c22cb9d546dac8fff94de21",
         "reference": 7,
         "source": 15,
         "stateSubaction": null,
@@ -1570,7 +1570,7 @@ package Trips {
         "name": "vehicle",
         "notationRole": "reference-usage",
         "owner": 6,
-        "presentationKey": "p:b313d13d5d8c80248f1474cc2f19765fe125812893cfb5320f1e7a3dd7f847b3",
+        "presentationKey": "p:2ef74f686d846a57950c3064e2a65c81b0f5ada147a3c60275610acd2c855eb1",
         "reference": 8,
         "source": 16,
         "stateSubaction": null,
@@ -1597,7 +1597,7 @@ package Trips {
         "name": "wash",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:7dbbba1dab7d86a9effc8f42acbb64833c65dbe90a404055734a977ae0f5007d",
+        "presentationKey": "p:47bb1472729902474ebca3cc0c72660a9fc80280dddc5b7c96fb855d3eb0b13d",
         "reference": 11,
         "source": 5,
         "stateSubaction": null,
@@ -1616,7 +1616,7 @@ package Trips {
         "name": "vehicle",
         "notationRole": "reference-usage",
         "owner": 8,
-        "presentationKey": "p:da82f6db632226b0628794e9e55386fa7bf8e74fb7d18f3764be705ab64f2e89",
+        "presentationKey": "p:30ba641c26e75d26a5fb72796dfd4480319478ef561b2d5146be591c3582827d",
         "reference": 12,
         "source": 6,
         "stateSubaction": null,

@@ -41,7 +41,7 @@ package SubjectValues {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:31a934955d7b1ae913a14980a17f1ff3d0bdd382ffa573d585026ce7ca4e971c") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e8a0fca30607e9dcec7930132c30246ab213a0089297cc71b5b71b01175dd767") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/subject_value_reference.md") (qualified-name "SubjectValues"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/subject_value_reference.md") (path (named (kind package) (name "SubjectValues")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

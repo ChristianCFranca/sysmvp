@@ -30,7 +30,7 @@ probe conjugated_typing.md 3 20 hover
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0e7169cd8794f27d49577fca1c818107d66697b1f6f112aa0c210b300938c18e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:89fae1375af24bc3986768125d54d7d6e7834bf0016e8b9bde36c20651a09d90"))
   (declarations
     (declaration (id (node (document "memory://snapshot/conjugated_typing.md") (qualified-name "ConjugatedTypingCoverage"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/conjugated_typing.md") (qualified-name "ConjugatedTypingCoverage::InputPort"))) (kind port-def) (membership (kind owning) (visibility default)))

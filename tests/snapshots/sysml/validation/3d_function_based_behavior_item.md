@@ -137,7 +137,7 @@ package '3d-Function-based Behavior-item' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f71aeabad77376a818af96d1ef0cf11a3ef1017434789586bd769262d0828b86"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1f4ae6463ef7a2da357c354c8861ec0c550e1e6d34f87f98f31203c374f69142"))
   (declarations
     (declaration (id (node (document "memory://snapshot/3d_function_based_behavior_item.md") (qualified-name "3d-Function-based Behavior-item"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/3d_function_based_behavior_item.md") (path (named (kind package) (name "3d-Function-based Behavior-item")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

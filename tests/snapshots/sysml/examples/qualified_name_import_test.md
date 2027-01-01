@@ -31,7 +31,7 @@ package QualifiedNameImportTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e3ba18a434bd5b4f40813a64103bc5b636afcb077609531c793e1914dfc51a7e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:722637de6c9e5342b3d677b32270661afca63af3f91f2d8f31892d4da9ce44be"))
   (declarations
     (declaration (id (node (document "memory://snapshot/qualified_name_import_test.md") (qualified-name "QualifiedNameImportTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/qualified_name_import_test.md") (qualified-name "QualifiedNameImportTest::P1"))) (kind package) (membership (kind owning) (visibility default)))

@@ -226,7 +226,7 @@ package CartSample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:baec558f75cf21ae769968eda88ea44875c2d17ac3b6e40590a5db82847120b4"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ae0af8926bbda8bcb8e8d5404f980a50e36475db80f2a4cbe75229cc7938f41d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/cart_sample.md") (qualified-name "CartSample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/cart_sample.md") (path (named (kind package) (name "CartSample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StateSpaceRepresentation") (import (shape namespace) (recursive false))))))

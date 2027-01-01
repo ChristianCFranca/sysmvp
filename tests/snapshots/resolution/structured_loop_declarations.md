@@ -53,7 +53,7 @@ package Loops {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:32095431df9ed70478e704dc7a9e58ed6a37a63aa51134ab726febbc42ec5b23") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f275a7279d26fa5e674f8bc9b9895f1cbf90c64ebd6fcc5f006c5d2a0afce5df") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/structured_loop_declarations.md") (qualified-name "Loops"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/structured_loop_declarations.md") (path (named (kind package) (name "Loops")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

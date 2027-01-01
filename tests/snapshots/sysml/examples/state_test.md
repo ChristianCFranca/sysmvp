@@ -108,7 +108,7 @@ package StateTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2014212a0873022cd32a068b31f64cfe4b8332bed9a4ab937e35c4883ef6e15a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:621d707be5ef514b7ea9957f45f65b442557626a8d343ea047aeea424f69c0d0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/state_test.md") (qualified-name "StateTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/state_test.md") (qualified-name "StateTest::Exit"))) (kind attribute-def) (membership (kind owning) (visibility default)))

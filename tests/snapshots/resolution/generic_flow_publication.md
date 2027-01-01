@@ -19,7 +19,7 @@ package P { action def ExecuteMission { action validateRoute; action startMissio
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3f9f22aa4c99bcaa5c8440690f732cf67cc388360c704d4e7213f377c03dcd71"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:948a1b76ff861017a86b523c08bce678f62b210beb516029e569d914bd29612e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/generic_flow_publication.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generic_flow_publication.md") (qualified-name "P::ExecuteMission"))) (kind action-def) (membership (kind owning) (visibility default)))

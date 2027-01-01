@@ -62,7 +62,7 @@ package 'Allocation Definition Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d545881aa333352dc238d27730f67c4de3df54cec7649bf5b36c6fb14a10eeb8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d0778dd424e61485e9e686de66aa79b7471b9e2913bd75b303feed0644e59c2d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/38_allocation_definition_example.md") (qualified-name "Allocation Definition Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/38_allocation_definition_example.md") (qualified-name "Allocation Definition Example::LogicalModel"))) (kind package) (membership (kind owning) (visibility default)))

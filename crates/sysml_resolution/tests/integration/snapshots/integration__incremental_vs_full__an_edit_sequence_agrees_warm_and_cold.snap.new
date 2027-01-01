@@ -1,0 +1,29 @@
+---
+source: crates/sysml_resolution/tests/integration/incremental_vs_full.rs
+assertion_line: 311
+expression: report
+---
+step 0 baseline
+  source blake3:ec064302c7e243ca2369b3643f297d0d5499de2da7c1b185e397fc0a501dde8d
+  model blake3:f03d9ad9601b1ee110164550d2af3dfa7dcbc174648a301ebedf8afb694c3ce8
+  codes []
+step 1 comment-only-on-fleet
+  source blake3:16dbd9874edaa96b4e84a1103b8ffe260d51fe8f364bf917e7ad3babae0a14f3
+  model blake3:428c629a03f71f3f3de7a1c420cdba02cf35fc3c2986af2b6b6492eb4ea44725
+  codes []
+step 2 unresolved-type-on-fleet
+  source blake3:513203c74f78d39e962cb89b47556c7e75c7c1efb2959dd00704ec6819dad30e
+  model blake3:1e92538059f732e2640d94e9babb7f0c9c993095e081a70ecce6e644f5aa40fe
+  codes [missing_library_context, unresolved_type_reference]
+step 3 revert-fleet-to-baseline
+  source blake3:ec064302c7e243ca2369b3643f297d0d5499de2da7c1b185e397fc0a501dde8d
+  model blake3:f03d9ad9601b1ee110164550d2af3dfa7dcbc174648a301ebedf8afb694c3ce8
+  codes []
+step 4 add-driver
+  source blake3:385778a8b359837ffa2bf4d3b49ecdc14f689c89fcf3983122f52ba3c5d96399
+  model blake3:4176a01babddc3f28ce47acc89efc515539a97cbe2c16e00590faf88ad078945
+  codes []
+step 5 remove-driver
+  source blake3:ec064302c7e243ca2369b3643f297d0d5499de2da7c1b185e397fc0a501dde8d
+  model blake3:f03d9ad9601b1ee110164550d2af3dfa7dcbc174648a301ebedf8afb694c3ce8
+  codes []

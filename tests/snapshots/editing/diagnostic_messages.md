@@ -145,7 +145,7 @@ package Vehicles {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:693be64816cd377b0cf6d7e11f24b5dc8a7ce1e50f0a4fc5633109ab9833a411") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ff663e22c288c040e5b5b95854720fe154d16604b96246102e51334f97596a8b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagnostic_messages.md") (qualified-name "Vehicles"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagnostic_messages.md") (path (named (kind package) (name "Vehicles")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

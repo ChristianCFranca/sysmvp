@@ -59,7 +59,7 @@ package Returns {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b27d10e32a1e33bdd009056e64d68daa45728a4c2dd7285d4231710a4c801dd8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6e0428890abd968c583afa9c99da250177648818c190706a40772ab4ccb3cf4b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_return_parameter_membership_owning_type.md") (qualified-name "Returns"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_return_parameter_membership_owning_type.md") (qualified-name "Returns::Computing"))) (kind kerml-function) (membership (kind owning) (visibility default)))
