@@ -342,59 +342,17 @@ The OMG pilot implementation is the reference implementation of the specificatio
 it on its own validation tests and example corpus as a second opinion, and a pull request that
 makes SysMVP disagree with it where the specification is clear fails.
 
-| Measured against the OMG pilot (2026-10) | SysMVP | Spec42 0.65.0 |
-| --- | ---: | ---: |
-| Pilot errors in the Xpect validation tests reported as errors on the same line | **251** of 254 | 79 of 254 |
-| … reported only as warnings | 0 | 110 |
-| … missed | 3 | 65 |
-| False errors in the corpus files that break no rule of the specification | **0** in 243 | 13 in 250 |
+| Measured against the OMG pilot | SysMVP |
+| --- | ---: |
+| Pilot errors in the Xpect validation tests reported as errors on the same line | **251** of 254 |
+| … reported only as warnings | 0 |
+| … missed | 3 |
+| False errors in the corpus files that break no rule of the specification | **0** in 243 |
 
-Spec42 0.65.0 is the release SysMVP started from, measured with the same suite. The numbers
-come from [`conformance/`](conformance/README.md): CI runs the pilot, compares every pull request
-with the versioned baseline, and a pull request that adds a divergence fails. What is left, and the few cases where the pilot itself is wrong, is in
+The numbers come from [`conformance/`](conformance/README.md): CI runs the pilot, compares every
+pull request with the versioned baseline, and a pull request that adds a divergence fails. What is
+left, and the few cases where the pilot itself is wrong, is in
 [`planning/FORK_PHASE_1.md`](planning/FORK_PHASE_1.md).
-
-### Compared with other free SysML v2 tools
-
-Seven free validators, the OMG pilot among them, were run on 2026-12-20 on four sources. The
-judge is the specification, not any tool: a finding counts when it is an error on the expected
-line (±1).
-
-<p align="center">
-  <img src="vscode/media/marketplace/conformance-light.png" alt="Seven free SysML v2 validators judged by the specification. New battery of 134 pairs: SysMVP 126, OMG pilot 113, Sysmantic 102, Syside 101, Aliot 86, SysML v2.0 Language Support 28, Spec42 26. Specification rules, 365 pairs: SysMVP 365, pilot 309, Syside 271, Sysmantic 264, Aliot 225, Language Support 156, Spec42 144. OMG Xpect tests, 254 errors: pilot 254, SysMVP 251, Sysmantic 194, Syside 180, Aliot 157, Spec42 79, Language Support 48. Valid files with a false error, of 334: pilot 0, SysMVP 1, Sysmantic 3, Aliot 5, Language Support 8, Spec42 9, Syside 27." width="880">
-</p>
-
-| Tool | New battery (of 134) | Specification rules (of 365) | … decided by our interpretation (of 54) | OMG Xpect tests (of 254) | Valid files with a false error (of 334) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| **SysMVP** (main) | **126** | **365** | **54** | 251 | 1 |
-| OMG pilot 0.64.0 | 113 | 309 | 1 | **254** | **0** |
-| Sysmantic 0.6.0 | 102 | 264 | 14 | 194 | 3 |
-| Syside Editor 0.11.3 ¹ | 101 | 271 | 5 | 180 | 27 |
-| Aliot SysML v2 0.60.1 | 86 | 225 | 10 | 157 | 5 |
-| SysML v2.0 Language Support (LSP 0.51.0) | 28 | 156 | 4 | 48 | 8 |
-| Spec42 0.65.1 | 26 | 144 | 1 | 79 | 9 |
-
-Each column has a different bias, from the cleanest to the most favourable to one tool:
-
-- **New battery.** 134 invalid/valid pairs written from the specification by an isolated session
-  that read neither SysMVP nor any other tool, frozen by hash before any run, and never used to fix
-  anything. One valid twin broke a distinguishability rule (`join done;` in an action, where
-  `done` is inherited); its author confirmed it against the text and renamed it (v1.1) after the
-  first run, which gave SysMVP and Sysmantic one pair each.
-- **Specification rules.** One pair per mapped rule. SysMVP was fixed against all of them, so its
-  365 measures coverage, not generalization. In 54 rules (hatched in the chart) the pilot checks
-  nothing and the decision is ours, written down in
-  [`docs/spec-interpretations.md`](docs/spec-interpretations.md): we wrote the test, the answer and
-  the tool, so the other tools lose those points by construction.
-- **OMG Xpect tests.** The OMG's own validation tests, the pilot's test suite: the pilot passes
-  them by construction, and SysMVP was tuned against them.
-- **Valid files.** The OMG corpus without the 5 files known at the time to break a rule of the
-  specification, and 84 private models.
-
-¹ Syside's language server ran without a licence key and applies some rules more strictly than the
-specification. Method, the 8 pairs of the new battery that SysMVP still misses, and the earlier
-rounds judged by the pilot (blind battery, mutants):
-[docs/testing/TOOL-COMPARISON.md](docs/testing/TOOL-COMPARISON.md).
 
 ## Repository
 
