@@ -858,9 +858,12 @@ impl SemanticModelBuilder {
             &node.value.specializations,
             None,
         )?;
-        if let Some(feature_value) = &node.value.value {
-            self.record_feature_value(document, declaration, feature_value)?;
-        }
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::ConstraintDefinitionMember,
+            node.value.value.as_ref(),
+        )?;
         self.lower_calc_def_body(document, declaration, &node.value.body)
     }
 

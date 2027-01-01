@@ -341,6 +341,25 @@ impl<D> SemanticModel<D> {
             if !self.is_feature(current) {
                 continue;
             }
+            // `satisfy r { ... }`, `verify r { ... }` and `entry a { ... }` reference-subset what
+            // they name, so they have its features. The reference is a kind of its own here, so the
+            // types of the usage do not say it.
+            if self
+                .settled_targets(
+                    current,
+                    &[
+                        ReferenceKind::SatisfySource,
+                        ReferenceKind::VerifyRequirementTarget,
+                        ReferenceKind::EntryActionBinding,
+                        ReferenceKind::DoActionBinding,
+                        ReferenceKind::ExitActionBinding,
+                    ],
+                )
+                .into_iter()
+                .any(|named| self.is_featured_within(feature, named) == Some(true))
+            {
+                return Some(true);
+            }
             if !self.featuring_row_is_known(current) {
                 indeterminate = true;
                 continue;

@@ -801,7 +801,7 @@ impl SemanticModelBuilder {
                 )?;
             }
         }
-        Ok(())
+        self.lower_action_def_body(document, declaration, &node.value.body)
     }
 
     /// Publishes the SuccessionAsUsage that the transition grammar authors through its implicit

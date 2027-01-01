@@ -1486,9 +1486,12 @@ impl SemanticModelBuilder {
             &node.value.references,
         )?;
         // `Usage`'s `ValuePart` (`enum size : SizeChoice = SizeChoice::small;`).
-        if let Some(feature_value) = &node.value.value {
-            self.record_feature_value(document, declaration, feature_value)?;
-        }
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::AttributeMember,
+            node.value.value.as_ref(),
+        )?;
         self.lower_attribute_body(document, declaration, &node.value.body)
     }
 
@@ -1892,7 +1895,7 @@ impl SemanticModelBuilder {
             );
             self.lower_calc_expression(document, endpoints.expression, family, &expression)?;
         }
-        Ok(())
+        self.lower_calc_def_body(document, declaration, &node.value.body)
     }
 
     /// Lowers a `return` parameter written as a complete usage (`return calc d : Double;`, SysML

@@ -112,9 +112,7 @@ impl SemanticModelBuilder {
             crate::MembershipRole::ReturnParameter,
             node.span,
         )?;
-        if let Some(value) = &node.value.value {
-            self.record_feature_value(document, declaration, value)?;
-        }
+        self.lower_value_assignment(document, declaration, family, node.value.value.as_ref())?;
         if let ReturnRefBody::Brace { elements, .. } = &node.value.body.value {
             for element in elements {
                 match &element.value {
@@ -612,7 +610,10 @@ impl SemanticModelBuilder {
                 import: None,
             })?;
         }
-        Ok(())
+        match &node.value.body {
+            Some(body) => self.lower_requirement_shaped_body(document, declaration, body, family),
+            None => Ok(()),
+        }
     }
 
     /// Lowers a `SatisfyRequirementUsage` body element (`ast::SatisfyRequirementUsage`) as an
@@ -636,8 +637,8 @@ impl SemanticModelBuilder {
     /// declares the satisfied requirement inline: the satisfy usage *is* that requirement usage
     /// (8.4.17.3), named by the declaration and typed by the shared `FeatureSpecializationPart`.
     /// It carries no `SatisfySource` reference, and the satisfy projection publishes the usage
-    /// itself as the satisfied requirement. Out of scope, left as an explicit `family`
-    /// unsupported diagnostic: the members of the `RequirementBody` the usage owns.
+    /// itself as the satisfied requirement. The members of the body are those of any requirement
+    /// usage.
     pub(crate) fn lower_satisfy(
         &mut self,
         document: DocumentIdx,
@@ -716,6 +717,7 @@ impl SemanticModelBuilder {
             ReferenceKind::Crosses,
             &node.value.crosses,
         )?;
+        self.lower_value_assignment(document, declaration, family, node.value.value.as_ref())?;
         self.lower_requirement_shaped_body(document, declaration, &node.value.body, family)
     }
 
@@ -1070,11 +1072,12 @@ impl SemanticModelBuilder {
             )?,
             node.value.membership.span,
         )?;
-        // Constructs the canonical value Expression/result and preserves its authored spelling.
-        // This usage family does not yet classify the expression operands.
-        if let Some(feature_value) = &node.value.value {
-            self.record_feature_value(document, declaration, feature_value)?;
-        }
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::RequirementDefinitionMember,
+            node.value.value.as_ref(),
+        )?;
         if let Some(relationship) = &node.value.typing {
             self.lower_typing_relationship(document, declaration, relationship)?;
         }

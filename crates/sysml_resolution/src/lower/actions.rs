@@ -500,9 +500,12 @@ impl SemanticModelBuilder {
             &node.value.references,
         )?;
         // `ActionUsageDeclaration = UsageDeclaration ValuePart?`.
-        if let Some(feature_value) = &node.value.value {
-            self.record_feature_value(document, declaration, feature_value)?;
-        }
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::ActionUsageMember,
+            node.value.value.as_deref(),
+        )?;
         self.lower_accept_send_clauses(document, declaration, node)?;
         // An action usage is one of the two constructs whose body may not be written at all --
         // `action a accept M via v;` ends at the statement after it -- so an absent body is a
@@ -973,8 +976,8 @@ impl SemanticModelBuilder {
     /// `succession <name> : <type>` prefix supplies the declaration identity and FeatureTyping
     /// reference; the bare form remains anonymous. The `first` end is
     /// always lowered; the `then` end is `None` for the standalone initial-node marker
-    /// `first start;` (§6 G13), which is left as-is (no reference to lower). Braced body content
-    /// remains out of scope.
+    /// `first start;` (§6 G13), which is left as-is (no reference to lower). The members of a braced
+    /// body belong to the succession.
     pub(crate) fn lower_first_stmt(
         &mut self,
         document: DocumentIdx,
@@ -1042,6 +1045,20 @@ impl SemanticModelBuilder {
                 ReferenceKind::Succession,
                 then,
             )?;
+        }
+        let FirstMergeBody::Brace { elements, .. } = &node.value.body else {
+            return Ok(());
+        };
+        for element in elements {
+            match &element.value {
+                FirstMergeBodyElement::Error(error) => self.push_recovery(document, error.span),
+                FirstMergeBodyElement::Unsupported(_) => {
+                    self.push_unsupported(document, family, element.span);
+                }
+                FirstMergeBodyElement::Member(member) => {
+                    self.lower_action_def_body_element(document, declaration, member)?;
+                }
+            }
         }
         Ok(())
     }
@@ -2484,9 +2501,12 @@ impl SemanticModelBuilder {
         if let Some(usage) = usage {
             self.lower_usage_declaration_clauses(document, declaration, usage, false, None)?;
         }
-        if let Some(feature_value) = value {
-            self.record_feature_value(document, declaration, feature_value)?;
-        }
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::ActionUsageMember,
+            value,
+        )?;
         for payload in payloads {
             if let Some(type_name) = payload.value.feature.value.type_name {
                 let span = self.documents[document.index()]

@@ -293,6 +293,37 @@ pilot accepts them:
 
 In a General View an include that names a use case is still the `«include»` arrow to it, not a box.
 
+### Names in the value and the body of every usage
+
+`include` was not alone. A usage takes a value and a body whatever its keyword (SysML 2.0 8.2.2.6.2,
+`UsageCompletion = ValuePart? UsageBody`), and a name in either has to resolve (KerML 1.0 8.2.3.5).
+On 2027-01-01 we put a name that nothing declares in the value and in the body of each construct, 152
+forms, and compared the answers with the pilot. Until then these forms passed without a word:
+
+- the value of an action, actor, calc, connection, interface, enumeration, flow, message, objective,
+  port, rendering, requirement or view usage, and of `satisfy requirement` and `verify requirement`;
+- the body of `return x : T { ... }`, `succession ... { ... }`, `first a then b { ... }`,
+  `transition ... { ... }` and `verify r { ... }`.
+
+All of them are now the usual **error**, `unresolved_reference`. The body of `satisfy r`, `verify r`
+and `entry`, `do` or `exit a` can use the features of what it names, because the usage
+reference-subsets it. Fixtures, with one package for each form:
+[usage_values_are_read](../tests/snapshots/conformance/usage_values_are_read.md),
+[usage_bodies_are_read](../tests/snapshots/conformance/usage_bodies_are_read.md) and, with names that
+exist, [usage_values_and_bodies_valid](../tests/snapshots/conformance/usage_values_and_bodies_valid.md).
+
+Known gaps:
+
+- The body of a `stakeholder` and the value of the payload of a flow (`flow of y : Item = z from ...`)
+  are still not checked, because the parser does not keep them.
+- An unnamed `return` is not found by the name it takes from the result it redefines: `F::result` for
+  `calc def F { return : Item; }` is reported as unresolved. The pilot finds it. This is older than the
+  check of the body of `return`, which now meets it in `return : Item { :>> F::result::k; }`. Writing
+  `:>> k` or naming the `return` avoids it.
+- A value is refused as a syntax error, although the grammar allows it, on a state, use case,
+  analysis, verification, case, constraint, concern, viewpoint, stakeholder, `include`, `exhibit`,
+  `assert constraint`, `require c`, `render rendering` or `accept` payload.
+
 ### Comparing enumerated values
 
 `enum def Mode { enum normal; enum degraded; }` gives its values no expression. An enumeration

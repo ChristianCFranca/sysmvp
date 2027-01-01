@@ -1056,9 +1056,7 @@ impl SemanticModelBuilder {
             &node.value.specializations,
             None,
         )?;
-        if let Some(value) = &node.value.value {
-            self.record_feature_value(document, declaration, value)?;
-        }
+        self.lower_value_assignment(document, declaration, family, node.value.value.as_deref())?;
         self.lower_usage_extension_keywords(document, declaration, &node.value.extension_keywords)?;
         if !declares {
             let Some(target) = node.value.target else {
@@ -1544,11 +1542,12 @@ impl SemanticModelBuilder {
             node.value.membership.span,
         )?;
         self.lower_occurrence_prefix_members(document, declaration, &node.value.prefix)?;
-        // Constructs the canonical value Expression/result and preserves its authored spelling.
-        // This usage family does not yet classify the expression operands.
-        if let Some(feature_value) = &node.value.value {
-            self.record_feature_value(document, declaration, feature_value)?;
-        }
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::CalcDefinitionMember,
+            node.value.value.as_ref(),
+        )?;
         if let Some(relationship) = &node.value.typing {
             self.lower_typing_relationship(document, declaration, relationship)?;
         }

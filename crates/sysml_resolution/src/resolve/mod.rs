@@ -653,7 +653,8 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
     // `SatisfyRequirementUsage`), so the requirement's members are inherited by the satisfy usage
     // and `satisfy R by x { requirement r :>> r { attribute :>> massActual = ...; } }` redefines
     // them. An undotted target joins the relationship fixed point for the same reason a dotted
-    // one does.
+    // one does. `verify R { ... }` names its requirement in the same way (SysML
+    // `RequirementVerificationMembership`).
     //
     // A state's `entry`/`do`/`exit a { ... }` is likewise a `PerformActionUsage` whose
     // ownedReferenceSubsetting is `a` (SysML BNF `StatePerformActionUsage`): it inherits `a`'s
@@ -666,6 +667,7 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             matches!(
                 references[*index].kind(),
                 ReferenceKind::SatisfySource
+                    | ReferenceKind::VerifyRequirementTarget
                     | ReferenceKind::EntryActionBinding
                     | ReferenceKind::DoActionBinding
                     | ReferenceKind::ExitActionBinding
@@ -2001,6 +2003,7 @@ fn build_specialization_ancestor_closures<R: ResolutionReferenceFact>(
                         | ReferenceKind::MetadataAnnotation
                         | ReferenceKind::Conjugation
                         | ReferenceKind::SatisfySource
+                        | ReferenceKind::VerifyRequirementTarget
                         | ReferenceKind::EntryActionBinding
                         | ReferenceKind::DoActionBinding
                         | ReferenceKind::ExitActionBinding
