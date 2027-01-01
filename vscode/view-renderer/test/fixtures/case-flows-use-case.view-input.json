@@ -1857,18 +1857,18 @@
     },
     "wildcard": false,
     "recursive": true,
-    "candidates": 9,
-    "selected": 9,
-    "exposed": 9,
+    "candidates": 12,
+    "selected": 12,
+    "exposed": 12,
     "filters": []
    }
   ],
   "filters": [],
   "selection": {
-   "candidates": 9,
+   "candidates": 12,
    "excluded": 0,
    "undecided": 0,
-   "exposed": 9
+   "exposed": 12
   },
   "obstacles": []
  },

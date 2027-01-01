@@ -72,13 +72,13 @@ package Kettle {
     (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Needs")) (named (kind requirement) (name "redefined")) (anonymous (kind metadata) (ordinal 0))))) (kind metadata) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (metadataAnnotation (reference "need")))))
     (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (qualified-name "Kettle::Needs::redefined::c"))) (kind frame) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Burns")) (redefinition (reference "SafetyNeed::c")))))
     (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (qualified-name "Kettle::Needs::referenced"))) (kind requirement) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Needs")) (named (kind requirement) (name "referenced")) (anonymous (kind frame) (ordinal 0))))) (kind frame) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (referenceSubsetting (reference "shown")))))
+    (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Needs")) (named (kind requirement) (name "referenced")) (anonymous (kind frame) (ordinal 0))))) (kind frame) (membership (kind feature) (visibility default)) (effective-identification (name "shown") (short-name absent) (provenance requirement-constraint)) (authored (membership (kind feature) (visibility default)) (relationships (referenceSubsetting (reference "shown")))))
     (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Needs")) (named (kind requirement) (name "referenced")) (anonymous (kind metadata) (ordinal 0))))) (kind metadata) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (metadataAnnotation (reference "need")))))
     (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (qualified-name "Kettle::Needs::subsetted"))) (kind requirement) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Needs")) (named (kind requirement) (name "subsetted")) (anonymous (kind metadata) (ordinal 0))))) (kind metadata) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (metadataAnnotation (reference "need")))))
     (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (qualified-name "Kettle::Needs::subsetted::c"))) (kind frame) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (subsetting (reference "shown")))))
     (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (qualified-name "Kettle::Needs::throughUsage"))) (kind requirement) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Needs")) (named (kind requirement) (name "throughUsage")) (anonymous (kind frame) (ordinal 0))))) (kind frame) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (referenceSubsetting (reference "hidden")))))
+    (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Needs")) (named (kind requirement) (name "throughUsage")) (anonymous (kind frame) (ordinal 0))))) (kind frame) (membership (kind feature) (visibility default)) (effective-identification (name "hidden") (short-name absent) (provenance requirement-constraint)) (authored (membership (kind feature) (visibility default)) (relationships (referenceSubsetting (reference "hidden")))))
     (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Needs")) (named (kind requirement) (name "throughUsage")) (anonymous (kind metadata) (ordinal 0))))) (kind metadata) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (metadataAnnotation (reference "need")))))
     (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (qualified-name "Kettle::Needs::twice"))) (kind requirement) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_grid_framed_concerns.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Needs")) (named (kind requirement) (name "twice")) (anonymous (kind metadata) (ordinal 0))))) (kind metadata) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (metadataAnnotation (reference "need")))))
@@ -2355,7 +2355,8 @@ package Kettle {
         "featureDirection": null,
         "metaclass": "ConcernUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "shown",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": null,
         "presentationKey": "p:c40b578890d9882925b0ea70b511ba1f4e40f81530740fdea6882d9b35518009",
@@ -2393,7 +2394,8 @@ package Kettle {
         "featureDirection": null,
         "metaclass": "ConcernUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "hidden",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": null,
         "presentationKey": "p:213156dd5c6f648d604ad456a315d14a8a1f40b96fb24ddcfaedeb09ae494380",

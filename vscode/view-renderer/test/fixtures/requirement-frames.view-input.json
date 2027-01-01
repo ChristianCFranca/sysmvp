@@ -504,7 +504,7 @@
      "presentationKey": "p:6c03d5163fc7990e341799f1c4df573c8ff0ad994766e73148d487042d096639",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "burnt",
      "typing": {
       "status": "absent"
      },
@@ -516,7 +516,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 8,

@@ -684,6 +684,7 @@ fn frame_member_inner(input: Input<'_>) -> IResult<Input<'_>, Node<FrameMember>>
                 multiplicity: header.multiplicity,
                 subsets: header.subsets,
                 redefines: header.redefines,
+                references: header.references,
                 value,
                 body,
             },

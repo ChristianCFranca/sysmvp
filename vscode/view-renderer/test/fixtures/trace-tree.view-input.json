@@ -1259,7 +1259,7 @@
      "presentationKey": "p:488f34351fa3aca1ad20d96b99c42029c619dc008cc8bbe010a65fa89b20b788",
      "metaclass": "ExhibitStateUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "heating",
      "typing": {
       "status": "absent"
      },
@@ -1279,7 +1279,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 8,

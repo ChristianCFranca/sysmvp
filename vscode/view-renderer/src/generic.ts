@@ -297,15 +297,18 @@ export function memberLine(context: BuildContext, index: number, inherited: bool
   if (node.direction) line.push(run(`${node.direction} `, "memberType"));
   const prefix = declarationPrefix(node, prefixKeywords(context.projection, index));
   if (prefix.length > 0) line.push(run(`${prefix.join(" ")} `, "memberType"));
-  // The name an unnamed redefinition takes is the one its `:>>` says, so that comes first.
+  // The name an unnamed redefinition takes is the one its `:>>` says, so that comes first. The name
+  // of an unnamed `frame c;` or `include u;` is the one it references, and it is said once, as
+  // written there.
   const naming = node.nameIsImplied ? relationships.find(({ symbol }) => symbol === ":>>") : undefined;
+  const referenced = node.nameIsImplied && !naming ? relationships.find(({ symbol }) => symbol === "::>") : undefined;
   if (naming) line.push(run(`${naming.symbol} `, "memberType"), run(naming.label, "member"));
   else line.push(run(identification(node) || (satisfies ? satisfiedLabel(context.product, index) : undefined) || keywordOf(node.metaclass), "member"));
   // A conjugated port is typed `~P` (8.2.3.12).
   if (types.length > 0) line.push(run(" : ", "memberType"), run(`${node.conjugated ? "~" : ""}${types.join(", ")}`, "memberType"));
   if (node.multiplicity) line.push(run(` ${node.multiplicity}`, "memberType"));
   for (const relationship of relationships) {
-    if (relationship !== naming) line.push(run(` ${relationship.symbol} ${relationship.label}`, "memberType"));
+    if (relationship !== naming && relationship !== referenced) line.push(run(` ${relationship.symbol} ${relationship.label}`, "memberType"));
   }
   if (node.valuePart) line.push(run(` ${valueText(node.valuePart)}`, "memberType"));
   // Without `by`, the element whose compartment this is satisfies the requirement (7.21.4).

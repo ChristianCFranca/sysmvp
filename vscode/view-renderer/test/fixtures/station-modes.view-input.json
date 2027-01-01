@@ -1794,7 +1794,7 @@
     "kind": "relationship",
     "source": 21,
     "relationshipKind": "typing",
-    "ordinal": 277
+    "ordinal": 278
    },
    {
     "kind": "relationship",
@@ -2101,6 +2101,12 @@
     "source": 46,
     "relationshipKind": "memberAccessOperand",
     "ordinal": 270
+   },
+   {
+    "kind": "relationship",
+    "source": 47,
+    "relationshipKind": "typing",
+    "ordinal": 275
    },
    {
     "kind": "relationship",
@@ -3605,7 +3611,13 @@
      "notationRole": "reference-usage",
      "name": "reading",
      "typing": {
-      "status": "absent"
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 24,
+        "label": "Reading"
+       }
+      ]
      },
      "owner": 54,
      "source": 16,
@@ -4799,7 +4811,7 @@
      "navigation": 38
     },
     {
-     "reference": 232,
+     "reference": 233,
      "source": 56,
      "kind": "typing",
      "target": {
@@ -5019,7 +5031,7 @@
      "navigation": 9
     },
     {
-     "reference": 233,
+     "reference": 234,
      "source": 79,
      "kind": "typing",
      "target": {
@@ -5072,6 +5084,17 @@
      },
      "provenance": "authored",
      "navigation": 18
+    },
+    {
+     "reference": 227,
+     "source": 55,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 24
+     },
+     "provenance": "authored",
+     "navigation": 17
     },
     {
      "reference": 175,
@@ -5609,7 +5632,7 @@
      "navigation": 10
     },
     {
-     "reference": 227,
+     "reference": 228,
      "source": 56,
      "target": 69,
      "origin": 69,
@@ -5618,7 +5641,7 @@
      "navigation": 77
     },
     {
-     "reference": 228,
+     "reference": 229,
      "source": 56,
      "target": 70,
      "origin": 70,
@@ -5645,7 +5668,7 @@
      "navigation": 0
     },
     {
-     "reference": 229,
+     "reference": 230,
      "source": 56,
      "target": 73,
      "origin": 73,
@@ -5663,7 +5686,7 @@
      "navigation": 2
     },
     {
-     "reference": 230,
+     "reference": 231,
      "source": 56,
      "target": 75,
      "origin": 75,
@@ -5681,7 +5704,7 @@
      "navigation": 0
     },
     {
-     "reference": 231,
+     "reference": 232,
      "source": 56,
      "target": 57,
      "origin": 57,

@@ -1522,6 +1522,30 @@ impl ReferenceKind {
                 | Self::ExitActionBinding
         )
     }
+
+    /// Whether this reference names the naming feature of an anonymous usage of `source` kind
+    /// (SysML `namingFeature` overrides of `PerformActionUsage`, 8.3.17.14, and of
+    /// `ConstraintUsage`, 8.3.20.4): the included use case of `include u;`, the exhibited state of
+    /// `exhibit s;`, the constraint of `require c;` and `assume c;`, the concern of `frame c;` and
+    /// the requirement of `verify r;`, as the performed action of `perform a;`. `assert c;`,
+    /// `satisfy r;` and `event o;` have no such override and stay unnamed.
+    ///
+    /// A `UseCaseUsage` is an IncludeUseCaseUsage only when it is declared by `include`, which its
+    /// kind does not say: a caller that names it asks `DeclarationFacts::is_included_use_case` too.
+    pub(crate) const fn names_usage(self, source: DeclarationKind) -> bool {
+        match source {
+            DeclarationKind::PerformActionUsage => self.names_performed_action(),
+            DeclarationKind::ExhibitStateUsage
+            | DeclarationKind::UseCaseUsage
+            | DeclarationKind::AssumeConstraintUsage
+            | DeclarationKind::RequireConstraintUsage
+            | DeclarationKind::Frame => matches!(self, Self::References),
+            DeclarationKind::VerifyRequirement => {
+                matches!(self, Self::References | Self::VerifyRequirementTarget)
+            }
+            _ => false,
+        }
+    }
 }
 
 /// Unit evidence used by the folding algebra. The authored spelling travels separately.

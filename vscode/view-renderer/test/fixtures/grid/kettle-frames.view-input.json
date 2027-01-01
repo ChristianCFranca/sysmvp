@@ -390,7 +390,7 @@
      "presentationKey": "p:ec28b8c5923ae102167ae0a99f8de88dd07e20017af8ad8c89f873e0dfd7a6fa",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "burnt",
      "typing": {
       "status": "absent"
      },
@@ -402,7 +402,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 7,

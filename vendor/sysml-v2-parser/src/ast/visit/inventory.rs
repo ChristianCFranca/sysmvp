@@ -7110,7 +7110,7 @@ macro_rules! ast_traversal {
         pub fn walk_frame_member<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<FrameMember>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let FrameMember { membership, has_concern_keyword, reference, name, short_name, typing, multiplicity, subsets, redefines, value, body } = &$($mutability)? node.value;
+            let FrameMember { membership, has_concern_keyword, reference, name, short_name, typing, multiplicity, subsets, redefines, references, value, body } = &$($mutability)? node.value;
             visitor.visit_membership(membership);
             let _ = has_concern_keyword;
             if let Some(inner) = reference {
@@ -7133,6 +7133,9 @@ macro_rules! ast_traversal {
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
+            }
+            for inner in references {
+                visitor.visit_single_target_subsetting(inner);
             }
             if let Some(inner) = value {
                 visitor.visit_feature_value(inner);

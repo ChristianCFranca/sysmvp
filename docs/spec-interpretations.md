@@ -368,14 +368,43 @@ Decisions (2027-01-01):
 - **The result** of a calculation or a case is an `out` parameter on the border: its
   `ReturnParameterMembership` fixes the direction.
 - **An unnamed `include checkTyres;`** is shown as `«include use case» checkTyres`, the name its
-  naming feature gives it (`PerformActionUsage::namingFeature`, 8.3.17.14).
+  naming feature gives it ([below](#the-name-of-an-unnamed-usage-that-references-another)), and
+  `first checkTyres then loadBags;` draws an arrow between the two steps.
 
-Still not decided: that name does not take part in name resolution yet, so `first checkTyres then
-loadBags;` means the `checkTyres` outside and draws no arrow. Giving it that name would also make
-`use case land; include land;` in one body a duplicate member, as `action ring; perform ring;` is.
+Fixtures:
+[diagram_action_flow_cases](../tests/snapshots/generation/diagram_action_flow_cases.md) and
+[diagram_action_flow_named_steps](../tests/snapshots/generation/diagram_action_flow_named_steps.md).
+
+### The name of an unnamed usage that references another
+
+```sysml
+use case prepareTrip {
+    include checkTyres;
+    include loadBags;
+    first checkTyres then loadBags;
+}
+```
+
+KerML gives an unnamed feature the name of its `namingFeature`. SysML 2.0 makes that the referenced
+element in two places: `PerformActionUsage` (8.3.17.14), which `include` and `exhibit` are too, and
+`ConstraintUsage` (8.3.20.4) owned by a `RequirementConstraintMembership`, which covers `require`,
+`assume`, `frame` and `verify`. `assert c;`, `satisfy r;` and `event o;` have no such rule.
+
+Decisions (2027-01-01):
+
+- **`perform`, `include`, `exhibit`, `require`, `assume`, `frame` and `verify`** without a name of
+  their own are found by the name of what they reference, which hides an element of that name
+  outside: `first checkTyres then loadBags;` means the two steps above. `prepareTrip::checkTyres` is
+  the include.
+- **`assert`, `satisfy` and `event`** stay unnamed, and so does `render r;`, which the specification
+  gives no rule.
+- **A repeated name** is an error, as for any other member (KerML 8.3.2.4.5): `use case land; include
+  land;` in one body, an inherited `land` next to `include land;`, or `include land;` twice. A name
+  of its own tells them apart: `include use case secondLanding references land;`. The pilot reports the
+  first two and not the third.
 
 Fixture:
-[diagram_action_flow_cases](../tests/snapshots/generation/diagram_action_flow_cases.md).
+[usages_named_by_reference](../tests/snapshots/conformance/usages_named_by_reference.md).
 
 ### Comparing enumerated values
 

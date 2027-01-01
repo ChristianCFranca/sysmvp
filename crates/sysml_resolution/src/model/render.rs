@@ -1212,6 +1212,7 @@ fn write_effective_identification(
         EffectiveNameProvenance::Declared => return Ok(()),
         EffectiveNameProvenance::FirstRedefinition => "first-redefinition",
         EffectiveNameProvenance::PerformedAction => "performed-action",
+        EffectiveNameProvenance::RequirementConstraint => "requirement-constraint",
         EffectiveNameProvenance::OriginalPortDefinition => "original-port-definition",
         EffectiveNameProvenance::VariantReference => "variant-reference",
     };

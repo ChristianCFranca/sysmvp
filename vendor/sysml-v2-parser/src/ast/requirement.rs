@@ -582,6 +582,8 @@ pub struct FrameMember {
     pub multiplicity: Option<Node<Multiplicity>>,
     pub subsets: Option<Node<SubsettingRelationship>>,
     pub redefines: Option<Node<SubsettingRelationship>>,
+    /// `::>` / `references` clauses (`frame concern references c;`).
+    pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     pub value: Option<Node<FeatureValue>>,
     pub body: RequirementDefBody,
 }

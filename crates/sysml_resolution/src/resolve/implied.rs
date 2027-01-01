@@ -877,9 +877,10 @@ pub(crate) struct LibrarySpecializationDiagnosticKey {
 /// that already carries an explicit `:>>` redefinition to any target is left to that authored fact
 /// and is never also given an implied one.
 ///
-/// An anonymous perform usage is named by the action it performs. That name is not a second
-/// feature competing with the performed action, so the perform does not also implied-redefine
-/// that same action. A different inherited feature that merely shares the name still matches.
+/// An anonymous perform usage is named by the action it performs, and an `include`, an `exhibit`,
+/// a `require`... by what it references. That name is not a second feature competing with the
+/// referenced one, so the usage does not also implied-redefine that same feature. A
+/// different inherited feature that merely shares the name still matches.
 pub(crate) fn synthesize_implied_redefinitions<R: ResolutionReferenceFact>(
     declarations: &[Declaration],
     memberships: &[MembershipRecord],
@@ -907,9 +908,6 @@ pub(crate) fn synthesize_implied_redefinitions<R: ResolutionReferenceFact>(
         if reference.kind() == ReferenceKind::Redefinition {
             explicitly_redefines.insert(reference.source());
         }
-        if !reference.kind().names_performed_action() {
-            continue;
-        }
         let source_index = reference.source().index();
         let Some(seen) = saw_performed_action.get_mut(source_index) else {
             return Err(ResolutionError::InvalidStorage);
@@ -920,7 +918,7 @@ pub(crate) fn synthesize_implied_redefinitions<R: ResolutionReferenceFact>(
         let Some(declaration) = declarations.get(source_index) else {
             return Err(ResolutionError::InvalidStorage);
         };
-        if declaration.kind != DeclarationKind::PerformActionUsage {
+        if !reference.kind().names_usage(declaration.kind) {
             continue;
         }
         *seen = true;
@@ -959,7 +957,11 @@ pub(crate) fn synthesize_implied_redefinitions<R: ResolutionReferenceFact>(
                 }
                 let named_by_performed_action =
                     effective_names.get(member.index()).is_some_and(|facts| {
-                        facts.provenance == EffectiveNameProvenance::PerformedAction
+                        matches!(
+                            facts.provenance,
+                            EffectiveNameProvenance::PerformedAction
+                                | EffectiveNameProvenance::RequirementConstraint
+                        )
                     }) && performed_action_of.get(member.index()).copied().flatten()
                         == Some(single_match);
                 if named_by_performed_action {

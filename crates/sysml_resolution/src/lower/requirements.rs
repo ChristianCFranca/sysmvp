@@ -489,6 +489,12 @@ impl SemanticModelBuilder {
         {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
+        self.lower_single_target_subsettings(
+            document,
+            declaration,
+            ReferenceKind::References,
+            &node.value.references,
+        )?;
         self.lower_value_assignment(
             document,
             declaration,

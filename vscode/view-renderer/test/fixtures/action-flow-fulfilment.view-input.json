@@ -1506,31 +1506,31 @@
     "kind": "relationship",
     "source": 2,
     "relationshipKind": "thenTarget",
-    "ordinal": 114
+    "ordinal": 115
    },
    {
     "kind": "relationship",
     "source": 2,
     "relationshipKind": "thenTarget",
-    "ordinal": 118
+    "ordinal": 119
    },
    {
     "kind": "relationship",
     "source": 2,
     "relationshipKind": "thenTarget",
-    "ordinal": 122
+    "ordinal": 123
    },
    {
     "kind": "relationship",
     "source": 2,
     "relationshipKind": "thenTarget",
-    "ordinal": 126
+    "ordinal": 127
    },
    {
     "kind": "relationship",
     "source": 2,
     "relationshipKind": "thenTarget",
-    "ordinal": 130
+    "ordinal": 131
    },
    {
     "kind": "relationship",
@@ -1555,6 +1555,12 @@
     "source": 3,
     "relationshipKind": "containment",
     "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "typing",
+    "ordinal": 93
    },
    {
     "kind": "relationship",
@@ -1644,7 +1650,7 @@
     "kind": "relationship",
     "source": 11,
     "relationshipKind": "typing",
-    "ordinal": 97
+    "ordinal": 98
    },
    {
     "kind": "relationship",
@@ -1662,13 +1668,13 @@
     "kind": "relationship",
     "source": 12,
     "relationshipKind": "typing",
-    "ordinal": 143
+    "ordinal": 144
    },
    {
     "kind": "relationship",
     "source": 13,
     "relationshipKind": "typing",
-    "ordinal": 146
+    "ordinal": 147
    },
    {
     "kind": "relationship",
@@ -1680,13 +1686,13 @@
     "kind": "relationship",
     "source": 14,
     "relationshipKind": "typing",
-    "ordinal": 132
+    "ordinal": 133
    },
    {
     "kind": "relationship",
     "source": 15,
     "relationshipKind": "typing",
-    "ordinal": 140
+    "ordinal": 141
    },
    {
     "kind": "relationship",
@@ -1698,13 +1704,13 @@
     "kind": "relationship",
     "source": 17,
     "relationshipKind": "expressionOperand",
-    "ordinal": 134
+    "ordinal": 135
    },
    {
     "kind": "relationship",
     "source": 17,
     "relationshipKind": "sendTarget",
-    "ordinal": 135
+    "ordinal": 136
    },
    {
     "kind": "relationship",
@@ -1716,7 +1722,7 @@
     "kind": "relationship",
     "source": 18,
     "relationshipKind": "typing",
-    "ordinal": 110
+    "ordinal": 111
    },
    {
     "kind": "relationship",
@@ -1734,13 +1740,13 @@
     "kind": "relationship",
     "source": 19,
     "relationshipKind": "typing",
-    "ordinal": 103
+    "ordinal": 104
    },
    {
     "kind": "relationship",
     "source": 20,
     "relationshipKind": "typing",
-    "ordinal": 107
+    "ordinal": 108
    },
    {
     "kind": "relationship",
@@ -1776,19 +1782,19 @@
     "kind": "relationship",
     "source": 32,
     "relationshipKind": "redefinition",
-    "ordinal": 150
+    "ordinal": 151
    },
    {
     "kind": "relationship",
     "source": 32,
     "relationshipKind": "typing",
-    "ordinal": 149
+    "ordinal": 150
    },
    {
     "kind": "relationship",
     "source": 33,
     "relationshipKind": "redefinition",
-    "ordinal": 155
+    "ordinal": 156
    },
    {
     "kind": "relationship",
@@ -1800,7 +1806,7 @@
     "kind": "relationship",
     "source": 33,
     "relationshipKind": "typing",
-    "ordinal": 154
+    "ordinal": 155
    }
   ],
   "selectedView": {
@@ -2105,7 +2111,13 @@
      "notationRole": "reference-usage",
      "name": "orderPlaced",
      "typing": {
-      "status": "absent"
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 25,
+        "label": "Order"
+       }
+      ]
      },
      "owner": 10,
      "source": 8,
@@ -3194,7 +3206,7 @@
      "navigation": 68
     },
     {
-     "reference": 133,
+     "reference": 134,
      "source": 37,
      "kind": "typing",
      "target": {
@@ -3205,7 +3217,7 @@
      "navigation": 22
     },
     {
-     "reference": 131,
+     "reference": 132,
      "source": 38,
      "kind": "typing",
      "target": {
@@ -3216,7 +3228,7 @@
      "navigation": 24
     },
     {
-     "reference": 141,
+     "reference": 142,
      "source": 40,
      "kind": "typing",
      "target": {
@@ -3227,7 +3239,7 @@
      "navigation": 17
     },
     {
-     "reference": 139,
+     "reference": 140,
      "source": 41,
      "kind": "typing",
      "target": {
@@ -3249,7 +3261,18 @@
      "navigation": 9
     },
     {
-     "reference": 142,
+     "reference": 128,
+     "source": 11,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 25
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 143,
      "source": 34,
      "kind": "typing",
      "target": {
@@ -3260,7 +3283,7 @@
      "navigation": 78
     },
     {
-     "reference": 157,
+     "reference": 158,
      "source": 42,
      "kind": "typing",
      "target": {
@@ -3271,7 +3294,7 @@
      "navigation": 54
     },
     {
-     "reference": 158,
+     "reference": 159,
      "source": 43,
      "kind": "typing",
      "target": {
@@ -3282,7 +3305,7 @@
      "navigation": 56
     },
     {
-     "reference": 154,
+     "reference": 155,
      "source": 46,
      "kind": "typing",
      "target": {
@@ -3348,7 +3371,7 @@
      "navigation": 74
     },
     {
-     "reference": 148,
+     "reference": 149,
      "source": 47,
      "kind": "typing",
      "target": {
@@ -3359,7 +3382,7 @@
      "navigation": 4
     },
     {
-     "reference": 151,
+     "reference": 152,
      "source": 9,
      "kind": "expressionOperand",
      "target": {
@@ -3370,7 +3393,7 @@
      "navigation": 71
     },
     {
-     "reference": 152,
+     "reference": 153,
      "source": 9,
      "kind": "sendTarget",
      "target": {
@@ -3381,7 +3404,7 @@
      "navigation": 72
     },
     {
-     "reference": 149,
+     "reference": 150,
      "source": 45,
      "kind": "typing",
      "target": {
@@ -3392,7 +3415,7 @@
      "navigation": 76
     },
     {
-     "reference": 145,
+     "reference": 146,
      "source": 12,
      "kind": "typing",
      "target": {
@@ -3403,7 +3426,7 @@
      "navigation": 50
     },
     {
-     "reference": 146,
+     "reference": 147,
      "source": 13,
      "kind": "typing",
      "target": {
@@ -3414,7 +3437,7 @@
      "navigation": 52
     },
     {
-     "reference": 165,
+     "reference": 166,
      "source": 1,
      "kind": "typing",
      "target": {
@@ -3425,7 +3448,7 @@
      "navigation": 84
     },
     {
-     "reference": 164,
+     "reference": 165,
      "source": 1,
      "kind": "redefinition",
      "target": {
@@ -3436,7 +3459,7 @@
      "navigation": 85
     },
     {
-     "reference": 168,
+     "reference": 169,
      "source": 2,
      "kind": "typing",
      "target": {
@@ -3447,7 +3470,7 @@
      "navigation": 81
     },
     {
-     "reference": 166,
+     "reference": 167,
      "source": 2,
      "kind": "redefinition",
      "target": {
@@ -3469,7 +3492,7 @@
      "navigation": 25
     },
     {
-     "reference": 140,
+     "reference": 141,
      "source": 40,
      "target": 46,
      "origin": 19,
@@ -3487,7 +3510,7 @@
      "navigation": 28
     },
     {
-     "reference": 132,
+     "reference": 133,
      "source": 37,
      "target": 46,
      "origin": 20,
@@ -3505,7 +3528,7 @@
      "navigation": 31
     },
     {
-     "reference": 147,
+     "reference": 148,
      "source": 47,
      "target": 38,
      "origin": 21,
@@ -3523,7 +3546,7 @@
      "navigation": 57
     },
     {
-     "reference": 137,
+     "reference": 138,
      "source": 41,
      "target": 13,
      "origin": 22,
@@ -3577,7 +3600,7 @@
      "navigation": 60
     },
     {
-     "reference": 138,
+     "reference": 139,
      "source": 41,
      "target": 43,
      "origin": 27,
@@ -3640,7 +3663,7 @@
      "navigation": 34
     },
     {
-     "reference": 136,
+     "reference": 137,
      "source": 39,
      "target": 33,
      "origin": 4,
@@ -3658,7 +3681,7 @@
      "navigation": 37
     },
     {
-     "reference": 130,
+     "reference": 131,
      "source": 36,
      "target": 33,
      "origin": 5,
@@ -3676,7 +3699,7 @@
      "navigation": 41
     },
     {
-     "reference": 150,
+     "reference": 151,
      "source": 33,
      "target": 44,
      "origin": 6,
@@ -3694,7 +3717,7 @@
      "navigation": 63
     },
     {
-     "reference": 144,
+     "reference": 145,
      "source": 12,
      "target": 35,
      "origin": 7,
@@ -3712,7 +3735,7 @@
      "navigation": 66
     },
     {
-     "reference": 156,
+     "reference": 157,
      "source": 42,
      "target": 35,
      "origin": 8,
@@ -3730,7 +3753,7 @@
      "navigation": 20
     },
     {
-     "reference": 128,
+     "reference": 129,
      "source": 36,
      "target": 37,
      "origin": 37,
@@ -3739,7 +3762,7 @@
      "navigation": 21
     },
     {
-     "reference": 129,
+     "reference": 130,
      "source": 36,
      "target": 38,
      "origin": 38,
@@ -3766,7 +3789,7 @@
      "navigation": 15
     },
     {
-     "reference": 134,
+     "reference": 135,
      "source": 39,
      "target": 40,
      "origin": 40,
@@ -3775,7 +3798,7 @@
      "navigation": 16
     },
     {
-     "reference": 135,
+     "reference": 136,
      "source": 39,
      "target": 41,
      "origin": 41,
@@ -3802,7 +3825,7 @@
      "navigation": 7
     },
     {
-     "reference": 167,
+     "reference": 168,
      "source": 2,
      "target": 10,
      "origin": 10,
@@ -3865,7 +3888,7 @@
      "navigation": 53
     },
     {
-     "reference": 155,
+     "reference": 156,
      "source": 42,
      "target": 43,
      "origin": 43,
@@ -3892,7 +3915,7 @@
      "navigation": 11
     },
     {
-     "reference": 162,
+     "reference": 163,
      "source": 32,
      "target": 39,
      "origin": 14,
@@ -3910,7 +3933,7 @@
      "navigation": 13
     },
     {
-     "reference": 163,
+     "reference": 164,
      "source": 32,
      "target": 36,
      "origin": 15,
@@ -3928,7 +3951,7 @@
      "navigation": 45
     },
     {
-     "reference": 160,
+     "reference": 161,
      "source": 44,
      "target": 12,
      "origin": 16,
@@ -3946,7 +3969,7 @@
      "navigation": 48
     },
     {
-     "reference": 161,
+     "reference": 162,
      "source": 44,
      "target": 42,
      "origin": 17,
@@ -3964,7 +3987,7 @@
      "navigation": 73
     },
     {
-     "reference": 153,
+     "reference": 154,
      "source": 9,
      "target": 1,
      "origin": 18,
@@ -3991,7 +4014,7 @@
      "navigation": 70
     },
     {
-     "reference": 159,
+     "reference": 160,
      "source": 35,
      "target": 9,
      "origin": 9,
@@ -4018,7 +4041,7 @@
      "navigation": 49
     },
     {
-     "reference": 143,
+     "reference": 144,
      "source": 12,
      "target": 13,
      "origin": 13,

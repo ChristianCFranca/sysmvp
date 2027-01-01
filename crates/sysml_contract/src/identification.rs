@@ -14,8 +14,13 @@ pub enum EffectiveNameProvenance {
     Declared,
     /// The first redefined feature supplies both naming components (KerML 8.3.3.3.4).
     FirstRedefinition,
-    /// The action a perform usage performs supplies the identification.
+    /// The action a perform usage performs supplies the identification. The use case of an
+    /// `include` and the state of an `exhibit` are performed actions too (SysML
+    /// `PerformActionUsage::namingFeature`).
     PerformedAction,
+    /// The constraint, concern or requirement that a `require`, `assume`, `frame` or `verify`
+    /// references supplies the identification (SysML `ConstraintUsage::namingFeature`).
+    RequirementConstraint,
     /// The original port definition supplies the conjugated identification.
     OriginalPortDefinition,
     /// The feature a `variant <feature>;` member references supplies the identification

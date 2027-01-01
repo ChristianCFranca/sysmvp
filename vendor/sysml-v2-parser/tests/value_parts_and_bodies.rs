@@ -24,6 +24,8 @@ fn value_parts_and_bodies_survive_a_round_trip() {
         "state def S { transition t first a accept x : I = y then b; }",
         "action def A { assign x := 1 { attribute n = y; } }",
         "action def A { terminate x { attribute n = y; } }",
+        "requirement def R { frame concern ::> c; }",
+        "requirement def R { frame concern x : C ::> c; }",
         "requirement def R { stakeholder x : P [1..2] :> q = y; }",
         "requirement def R { stakeholder #T x { attribute n = y; } }",
         "requirement def R { private stakeholder <s> x; }",

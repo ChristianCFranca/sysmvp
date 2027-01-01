@@ -241,6 +241,11 @@ fn emit_requirement_body_element(
             if let Some(redefines) = &f.value.redefines {
                 emit_subsetting_clause(w, &redefines.value)?;
             }
+            super::structure::emit_single_target_subsettings(
+                w,
+                crate::ast::SubsettingKind::References,
+                &f.value.references,
+            )?;
             if let Some(value) = &f.value.value {
                 emit_feature_value(w, value)?;
             }
