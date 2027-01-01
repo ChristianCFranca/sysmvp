@@ -132,7 +132,7 @@ pub fn trace_levels(
     }
 }
 
-fn digest(model: &PublishedModel) -> String {
+pub(crate) fn digest(model: &PublishedModel) -> String {
     model.publication().model_digest().to_string()
 }
 

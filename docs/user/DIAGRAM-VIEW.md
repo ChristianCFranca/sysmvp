@@ -10,7 +10,8 @@ place to define semantics.
 
 ## Opening the view
 
-- Click the **V** in the activity bar, or
+- Click the **V** in the activity bar and then **Open View** on a view of the
+  [Model tree](MODEL-TREE.md), or
 - run **SysMVP: Open Views** from the Command Palette (**SysMVP: Open Views (side bar)** does the
   same), or
 - open the secondary side bar (**View → Secondary Side Bar**) and select **Views**.

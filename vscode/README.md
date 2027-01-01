@@ -126,6 +126,18 @@ clicks. The table follows each click, and **Apply** writes the choice in the mod
 
 A matrix or a table exports as CSV too. [The guide](https://github.com/ChristianCFranca/sysmvp/blob/main/docs/user/DIAGRAM-VIEW.md) covers every view in detail.
 
+## Model tree
+
+Click the **V** in the activity bar and read the project by its packages, not by its files. Every
+element has the icon and the colour of its kind, also the `connect`, `flow` and `satisfy` that have no
+name. Click one and the editor goes to its declaration.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/model-tree-light.png" alt="The Model tree of a kettle beside its source. The package Design is open and lists the bindings, connections and flows of the part kettle. The connection clicked is at the cursor in the editor" width="880" />
+</p>
+
+[The guide](https://github.com/ChristianCFranca/sysmvp/blob/main/docs/user/MODEL-TREE.md) explains the icons, the order and the filter.
+
 ## Traceability Tree
 
 Put the cursor on an element and the tree answers two questions. **Why** is it there: up to the
@@ -180,13 +192,13 @@ says which side each relationship is on.
    }
    ```
 
-2. Click the **V** in the activity bar, or run **SysMVP: Open Views**, and open `wiring`. That is
-   your first view.
+2. Click the **V** in the activity bar: the tree shows what you wrote. Press **Open View** on the
+   row of `wiring`. That is your first view.
 3. Now break it on purpose: change `item def Power;` to `attribute def Power;`. The port line
    turns red, because an item must be typed by an item definition. Hover the mark to see why,
    then put it back.
 
-**Get Started** in the SysMVP side bar walks you through the rest. The language server and the
+**Get started with SysMVP**, on the page **Help → Welcome**, walks you through the rest. The language server and the
 SysML standard library are inside the extension: nothing to install or configure.
 
 ## Editing

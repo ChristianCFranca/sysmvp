@@ -14,6 +14,7 @@ pub use model_edit::{
 mod redefinition;
 mod repair;
 pub(crate) mod trace;
+mod tree;
 pub use import_plan::{
     CompletionImports, ImportChoice, ImportPlan, ImportRemainder, ImportRemainderReason,
 };

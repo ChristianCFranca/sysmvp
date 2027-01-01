@@ -350,6 +350,17 @@ impl ProjectRegistry {
             .collect()
     }
 
+    /// Every project with its root, without those whose sources could not be admitted.
+    pub(crate) fn projects(&self) -> Vec<(Url, WorkspaceHandle)> {
+        let state = self.inner.read().expect("project registry poisoned");
+        state
+            .handles
+            .iter()
+            .filter(|(root, _)| !state.admission_errors.contains_key(*root))
+            .filter_map(|(root, handle)| Some((Url::from_file_path(&root.0).ok()?, handle.clone())))
+            .collect()
+    }
+
     /// The root a document's tool-owned files (`.spec42/`) live under, and whether it is a
     /// manifest project rather than the editor-root fallback. `None` for a loose document, which
     /// has no root that stays the same however it is opened.

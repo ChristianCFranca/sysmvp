@@ -7,6 +7,7 @@ clean diagrams, so you can spend your time modeling the system.</p>
   <a href="#why">Why</a> ·
   <a href="#what-it-feels-like">What it feels like</a> ·
   <a href="#views">Views</a> ·
+  <a href="#model-tree">Model tree</a> ·
   <a href="#traceability-tree">Traceability Tree</a> ·
   <a href="#start-in-two-minutes">Start in two minutes</a> ·
   <a href="#the-spec-is-the-law">The spec is the law</a> ·
@@ -173,6 +174,18 @@ A matrix or a table exports as CSV too. [The guide](docs/user/DIAGRAM-VIEW.md) c
 Press `/` in the Views panel to search every view by name, package or kind, pin the ones you use, or
 let the panel follow the cursor.
 
+## Model tree
+
+Click the **V** in the activity bar and read the project by its packages, not by its files. Every
+element has the icon and the colour of its kind, also the `connect`, `flow` and `satisfy` that have no
+name. Click one and the editor goes to its declaration.
+
+<p align="center">
+  <img src="vscode/media/marketplace/model-tree-light.png" alt="The Model tree of a kettle beside its source. The package Design is open and lists the bindings, connections and flows of the part kettle. The connection clicked is at the cursor in the editor" width="880">
+</p>
+
+[The guide](docs/user/MODEL-TREE.md) explains the icons, the order and the filter.
+
 ## Traceability Tree
 
 Put the cursor on an element and the tree answers two questions. **Why** is it there: up to the
@@ -236,15 +249,15 @@ says which side each relationship is on, with its clause.
    }
    ```
 
-4. Click the **V** in the activity bar, or run **SysMVP: Open Views**, and open `wiring`. That is
-   your first view.
+4. Click the **V** in the activity bar: the tree shows what you wrote. Press **Open View** on the
+   row of `wiring`. That is your first view.
 5. Now break it on purpose: change `item def Power;` to `attribute def Power;`. The port line
    turns red, because an item must be typed by an item definition. It reads fine and is still
    wrong, which is exactly the kind of mistake you want a tool to catch. Hover the mark to see
    why, then put it back.
 
 From there, model something you know well: your bike, a coffee machine, the project you are
-working on. **Get Started** in the SysMVP side bar walks you through the rest, and
+working on. **Get started with SysMVP**, on the page **Help → Welcome**, walks you through the rest, and
 [the kettle of the pictures](docs/pictures/ElectricKettle.sysml) is there to open and change.
 
 Nothing to configure: the language server and the SysML standard library come inside the

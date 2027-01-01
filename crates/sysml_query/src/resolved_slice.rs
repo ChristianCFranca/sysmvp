@@ -70,16 +70,17 @@ pub use sysml_resolution::{
     TableRendering, TextId, TextPosition, TextRange, TraceDepth, TraceElement, TraceFocus,
     TraceGap, TraceGeneral, TraceGeneralKind, TraceKind, TraceLateral, TraceLateralRole,
     TraceLevel, TraceNeighbour, TraceReach, TraceRelation, TraceScope, TraceSide, TraceTarget,
-    TraceTie, TraceType, TraceViewChoice, TreeRendering, TriggerKind, TypeDerivedElementCollection,
-    TypeDerivedFactCollection, TypeDerivedFactKind, TypeDerivedFactOutcome,
-    TypeDerivedFactPrerequisite, TypeDerivedFactValue, TypeDerivedRelationshipCollection,
-    TypeFeaturingCheckKind, TypeFeaturingCheckOutcome, TypeFeaturingCheckPrerequisite,
-    TypeReference, UnitResolution, UnsupportedConstruct, UnsupportedConstructId, UsageKind,
-    ValueKind, VerificationOutcome, VerificationRequirement, ViewExposedElements, ViewExposure,
-    ViewExposureObstacle, ViewExposureTarget, ViewFilterComparison, ViewFilterCondition,
-    ViewFilterOperand, ViewFilterPredicate, ViewFilterSource, ViewFilterTarget, ViewRendering,
-    ViewSelection, ViewSelectionObstacle, ViewSelectionOutcome, ViewSpecification, ViewSuggestion,
-    Visibility, VisibilityProvenance, VisibleMemberRef, VisibleMembers, SHOW_COMPARTMENTS,
+    TraceTie, TraceType, TraceViewChoice, TreeContent, TreeElement, TreeRendering, TriggerKind,
+    TypeDerivedElementCollection, TypeDerivedFactCollection, TypeDerivedFactKind,
+    TypeDerivedFactOutcome, TypeDerivedFactPrerequisite, TypeDerivedFactValue,
+    TypeDerivedRelationshipCollection, TypeFeaturingCheckKind, TypeFeaturingCheckOutcome,
+    TypeFeaturingCheckPrerequisite, TypeReference, UnitResolution, UnsupportedConstruct,
+    UnsupportedConstructId, UsageKind, ValueKind, VerificationOutcome, VerificationRequirement,
+    ViewExposedElements, ViewExposure, ViewExposureObstacle, ViewExposureTarget,
+    ViewFilterComparison, ViewFilterCondition, ViewFilterOperand, ViewFilterPredicate,
+    ViewFilterSource, ViewFilterTarget, ViewRendering, ViewSelection, ViewSelectionObstacle,
+    ViewSelectionOutcome, ViewSpecification, ViewSuggestion, Visibility, VisibilityProvenance,
+    VisibleMemberRef, VisibleMembers, SHOW_COMPARTMENTS,
 };
 
 pub use sysml_resolution::source::RootDigest;
@@ -257,6 +258,32 @@ impl PublishedModel {
 
     pub fn trace(&self) -> TraceQueries<'_> {
         TraceQueries { model: &self.inner }
+    }
+
+    pub fn tree(&self) -> TreeQueries<'_> {
+        TreeQueries { model: &self.inner }
+    }
+}
+
+/// What each namespace declares, one level at a time.
+pub struct TreeQueries<'a> {
+    model: &'a sysml_resolution::PublishedResolution,
+}
+
+impl TreeQueries<'_> {
+    /// The elements no other one owns: those of the workspace, or those of its libraries.
+    pub fn roots(&self, libraries: bool, content: TreeContent) -> Box<[TreeElement]> {
+        self.model.tree_roots(libraries, content)
+    }
+
+    /// Whether the publication holds a library beside the workspace.
+    pub fn has_libraries(&self) -> bool {
+        self.model.tree_has_libraries()
+    }
+
+    /// The members of one element in source order, or `None` when it is not declared.
+    pub fn members(&self, symbol: SymbolId, content: TreeContent) -> Option<Box<[TreeElement]>> {
+        self.model.tree_members(symbol, content)
     }
 }
 

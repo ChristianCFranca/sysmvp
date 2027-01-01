@@ -30,6 +30,9 @@ use crate::host::config::Spec42Config;
 use crate::session::state::ServerState;
 use crate::session::{RuntimeConfig, WorkspaceHandle};
 use crate::views::dto;
+use ::views::model_tree_wire::{
+    ModelTreeParams, ModelTreeResult, ModelTreeRowsParams, ModelTreeRowsResult,
+};
 use ::views::trace_wire::{
     TraceFocusParams, TraceFocusResult, TraceLevelsParams, TraceLevelsResult,
 };
@@ -1075,6 +1078,50 @@ impl Backend {
         ))
     }
 
+    async fn spec42_model_tree(&self, params: ModelTreeParams) -> Result<ModelTreeResult> {
+        let mut projects = Vec::new();
+        for (root, handle) in self.projects.projects() {
+            let state = handle.snapshot();
+            require_current_analysis(&state)?;
+            let project = ::views::model_tree::model_tree(
+                state.session.current(),
+                root.into(),
+                params.everything,
+            );
+            // A folder that only holds the folders of other projects has no model of its own.
+            if !project.rows.is_empty() {
+                projects.push(project);
+            }
+        }
+        match self.projects.admission_errors().into_iter().next() {
+            Some((_, error)) if projects.is_empty() => {
+                Err(tower_lsp::jsonrpc::Error::invalid_params(error))
+            }
+            _ => Ok(ModelTreeResult { projects }),
+        }
+    }
+
+    async fn spec42_model_tree_rows(
+        &self,
+        params: ModelTreeRowsParams,
+    ) -> Result<ModelTreeRowsResult> {
+        let (_, handle) = self
+            .projects
+            .projects()
+            .into_iter()
+            .find(|(root, _)| root.as_str() == params.project_uri)
+            .ok_or_else(|| {
+                tower_lsp::jsonrpc::Error::invalid_params("the project is no longer open")
+            })?;
+        let state = handle.snapshot();
+        require_current_analysis(&state)?;
+        Ok(::views::model_tree::model_tree_rows(
+            state.session.current(),
+            &params.below,
+            params.everything,
+        ))
+    }
+
     async fn spec42_layout(&self, params: LayoutParams) -> Result<LayoutResult> {
         if legacy_engine_requested() {
             return Err(tower_lsp::jsonrpc::Error::invalid_params(
@@ -1269,6 +1316,14 @@ pub async fn run(config: Arc<Spec42Config>, server_name: &str) {
     .custom_method(
         ::views::trace::TRACE_VIEW_METHOD,
         Backend::spec42_trace_view,
+    )
+    .custom_method(
+        ::views::model_tree::MODEL_TREE_METHOD,
+        Backend::spec42_model_tree,
+    )
+    .custom_method(
+        ::views::model_tree::MODEL_TREE_ROWS_METHOD,
+        Backend::spec42_model_tree_rows,
     )
     .custom_method("spec42/modelEdit", Backend::spec42_model_edit)
     .custom_method(

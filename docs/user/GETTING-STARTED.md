@@ -64,7 +64,8 @@ sysmvp init my-model
 
 ## Exploring your model
 
-The **SysMVP** sidebar holds the fork's own space. Upstream's **Help** and **Library** panels come
+Click the **V** in the activity bar. The [Model tree](MODEL-TREE.md) shows your packages as folders and
+what each one declares. Click an item to go to its declaration. Upstream's **Help** and **Library** panels come
 back with the `sysmvp.sidebar.showOriginal` setting, and their commands stay in the Command
 Palette under **SysMVP**.
 
@@ -90,6 +91,7 @@ The **Traceability Tree** is below the Views panel.
 ## Next steps
 
 - [Browse the examples](EXAMPLES.md) to see what SysMVP can do.
+- [Learn the Model tree](MODEL-TREE.md) to move through a model by its packages.
 - [Learn about diagram views](DIAGRAM-VIEW.md) for rendering authored views.
 - [Learn the Traceability Tree](TRACEABILITY-TREE.md) to follow an element to its need.
 - [Set up projects and libraries](LIBRARIES.md) for standard, domain, custom, and Sysand-backed content.
