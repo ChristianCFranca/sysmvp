@@ -49,7 +49,6 @@ use crate::model::resolver::SemanticModel;
 use crate::model::span::document_range;
 use crate::model::AuthoredReferenceId;
 use crate::model::DeclarationId;
-use crate::model::DeclarationKind;
 use crate::model::DocumentIdx;
 use crate::model::NameId;
 use crate::model::ReferenceKind;
@@ -666,7 +665,9 @@ pub(crate) fn bindable_parameter_counts(
         }
     }
     for (index, declaration) in storage.declarations.iter().enumerate() {
-        if declaration.kind != DeclarationKind::ParameterUsage {
+        if !crate::model::element_kind::element_kind(declaration.kind)
+            .conforms_to(crate::ElementKind::Feature)
+        {
             continue;
         }
         let Some(owner) = declaration.owner else {

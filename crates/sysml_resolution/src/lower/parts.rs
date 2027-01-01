@@ -26,11 +26,11 @@ use crate::model::ReferenceKind;
 use crate::model::Visibility;
 use sysml_v2_parser::ast::{
     AttributeBody, AttributeBodyElement, AttributeDef, AttributeUsage, CaseReturnDecl,
-    DefaultReferenceUsage, DefinitionBody, DefinitionBodyElement, DefinitionPrefix, EnumDef,
-    EnumerationBody, EnumerationBodyElement, EnumerationUsage as ParserEnumerationUsage,
-    ExtendedUsage, FeatureValue, InOut, InOutDecl, InOutDeclKind, ItemDef,
-    ItemUsage as ParserItemUsage, MembershipKind as ParserMembershipKind, Node,
-    OccurrenceBodyElement, OccurrenceDef, OccurrenceUsage as ParserOccurrenceUsage,
+    CaseReturnFeatureKind, DefaultReferenceUsage, DefinitionBody, DefinitionBodyElement,
+    DefinitionPrefix, EnumDef, EnumerationBody, EnumerationBodyElement,
+    EnumerationUsage as ParserEnumerationUsage, ExtendedUsage, FeatureValue, InOut, InOutDecl,
+    InOutDeclKind, ItemDef, ItemUsage as ParserItemUsage, MembershipKind as ParserMembershipKind,
+    Node, OccurrenceBodyElement, OccurrenceDef, OccurrenceUsage as ParserOccurrenceUsage,
     OccurrenceUsageBody, OccurrenceUsagePrefix, OwnedCrossUsage, PartDef, PartDefBody,
     PartDefBodyElement, PartUsage, PartUsageBody, PartUsageBodyElement, RefDecl, RefDeclKind,
     ReturnDecl, ReturnKindKeyword, ReturnUsage, UnextendedUsagePrefix,
@@ -1828,6 +1828,7 @@ impl SemanticModelBuilder {
             match node.value.kind_keyword {
                 Some(ReturnKindKeyword::Part) => DeclarationKind::PartUsage,
                 Some(ReturnKindKeyword::Item) => DeclarationKind::ItemUsage,
+                Some(ReturnKindKeyword::Attribute) => DeclarationKind::AttributeUsage,
                 _ => DeclarationKind::ParameterUsage,
             },
             name,
@@ -1941,9 +1942,10 @@ impl SemanticModelBuilder {
     /// redefines`'s identical bare-`QualifiedReferenceId` handling), and a bound `=`/`:=` value
     /// through the same `classify_expression`/`lower_calc_expression` pipeline `lower_return_
     /// decl` uses. `declaration_name` is empty for the common anonymous `return : Type = expr;`
-    /// form; `intern_declared_name` folds that to `None`. The `part`/`attribute` `feature_kind`
-    /// prefix and `multiplicity` are not modeled as distinct facts, mirroring `lower_parameter_
-    /// declaration`'s own out-of-scope fields.
+    /// form; `intern_declared_name` folds that to `None`. `return attribute` keeps
+    /// `DeclarationKind::AttributeUsage` so `invalid_usage_type` checks it (SysML 8.3.7.3); the
+    /// `part` `feature_kind` prefix and `multiplicity` remain modeled per `lower_parameter_
+    /// declaration`'s existing scope.
     pub(crate) fn lower_case_return_decl(
         &mut self,
         document: DocumentIdx,
@@ -1955,7 +1957,10 @@ impl SemanticModelBuilder {
         let declaration = self.push_typed_declaration(
             document,
             Some(owner),
-            DeclarationKind::ParameterUsage,
+            match node.value.feature_kind {
+                Some(CaseReturnFeatureKind::Attribute) => DeclarationKind::AttributeUsage,
+                _ => DeclarationKind::ParameterUsage,
+            },
             name,
             node.span,
             DeclarationFacts {

@@ -70,7 +70,7 @@ package Results {
   )
   (evaluation
     (evaluated (declaration (node (document "memory://snapshot/kerml_feature_result_redefinition_unlowered.md") (path (named (kind package) (name "Results")) (named (kind kerml-feature) (name "computed")) (anonymous (kind kerml-expression) (ordinal 0))))) (state non-constant))
-    (invocation (declaration (node (document "memory://snapshot/kerml_feature_result_redefinition_unlowered.md") (path (named (kind package) (name "Results")) (named (kind kerml-feature) (name "computed")) (anonymous (kind kerml-expression) (ordinal 0))))) (callee (node (document "memory://snapshot/kerml_feature_result_redefinition_unlowered.md") (qualified-name "Results::Computing"))) (supplied 1) (required 0) (start 5 23) (end 5 35))
+    (invocation (declaration (node (document "memory://snapshot/kerml_feature_result_redefinition_unlowered.md") (path (named (kind package) (name "Results")) (named (kind kerml-feature) (name "computed")) (anonymous (kind kerml-expression) (ordinal 0))))) (callee (node (document "memory://snapshot/kerml_feature_result_redefinition_unlowered.md") (qualified-name "Results::Computing"))) (supplied 1) (required 1) (start 5 23) (end 5 35))
   )
 )
 ~~~

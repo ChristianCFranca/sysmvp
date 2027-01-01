@@ -320,10 +320,17 @@ fn own_constraint_def_body_element(
                 nom::error::ErrorKind::Tag,
             )));
         }
-        map(in_out_decl, |n| {
-            ConstraintDefBodyElement::InOutDecl(Box::new(n))
-        })
-        .parse(input)?
+        if crate::parser::occurrence_prefix::kind_keyword_follows(after_visibility, b"attribute") {
+            map(crate::parser::attribute::attribute_usage, |n| {
+                ConstraintDefBodyElement::AttributeUsage(Box::new(n))
+            })
+            .parse(input)?
+        } else {
+            map(in_out_decl, |n| {
+                ConstraintDefBodyElement::InOutDecl(Box::new(n))
+            })
+            .parse(input)?
+        }
     } else if starts_with_keyword(after_visibility.fragment(), b"attribute") {
         // `CalculationBodyItem -> ActionBodyItem -> NonBehaviorBodyItem ->
         // NonOccurrenceUsageMember -> AttributeUsage` (SysML BNF 1359-1368, 901-917): the same
@@ -748,6 +755,16 @@ fn calculation_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<CalcDef
             return Ok((
                 next,
                 node_from_to(input, next, CalcDefBodyElement::PartUsage(Box::new(usage))),
+            ));
+        }
+        if let Ok((next, usage)) = crate::parser::attribute::directed_attribute_usage(input) {
+            return Ok((
+                next,
+                node_from_to(
+                    input,
+                    next,
+                    CalcDefBodyElement::AttributeUsage(Box::new(usage)),
+                ),
             ));
         }
         let start = input;

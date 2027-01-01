@@ -112,7 +112,7 @@ package Instantiations {
   (evaluation
     (evaluated (declaration (node (document "memory://snapshot/kerml_instantiation_argument_lowering_gap.md") (path (named (kind package) (name "Instantiations")) (named (kind kerml-classifier) (name "Holder")) (named (kind kerml-feature) (name "doubled")) (anonymous (kind kerml-expression) (ordinal 0))))) (state non-constant))
     (evaluated (declaration (node (document "memory://snapshot/kerml_instantiation_argument_lowering_gap.md") (path (named (kind package) (name "Instantiations")) (named (kind kerml-classifier) (name "Holder")) (named (kind kerml-feature) (name "made")) (anonymous (kind kerml-expression) (ordinal 0))))) (state non-constant))
-    (invocation (declaration (node (document "memory://snapshot/kerml_instantiation_argument_lowering_gap.md") (path (named (kind package) (name "Instantiations")) (named (kind kerml-classifier) (name "Holder")) (named (kind kerml-feature) (name "doubled")) (anonymous (kind kerml-expression) (ordinal 0))))) (callee (node (document "memory://snapshot/kerml_instantiation_argument_lowering_gap.md") (qualified-name "Instantiations::Double"))) (supplied 1) (required 0) (start 8 26) (end 8 35))
+    (invocation (declaration (node (document "memory://snapshot/kerml_instantiation_argument_lowering_gap.md") (path (named (kind package) (name "Instantiations")) (named (kind kerml-classifier) (name "Holder")) (named (kind kerml-feature) (name "doubled")) (anonymous (kind kerml-expression) (ordinal 0))))) (callee (node (document "memory://snapshot/kerml_instantiation_argument_lowering_gap.md") (qualified-name "Instantiations::Double"))) (supplied 1) (required 1) (start 8 26) (end 8 35))
   )
 )
 ~~~

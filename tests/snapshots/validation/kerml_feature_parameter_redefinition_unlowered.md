@@ -72,7 +72,7 @@ package Parameters {
   )
   (evaluation
     (evaluated (declaration (node (document "memory://snapshot/kerml_feature_parameter_redefinition_unlowered.md") (path (named (kind package) (name "Parameters")) (named (kind kerml-feature) (name "computed")) (anonymous (kind kerml-expression) (ordinal 0))))) (state non-constant))
-    (invocation (declaration (node (document "memory://snapshot/kerml_feature_parameter_redefinition_unlowered.md") (path (named (kind package) (name "Parameters")) (named (kind kerml-feature) (name "computed")) (anonymous (kind kerml-expression) (ordinal 0))))) (callee (node (document "memory://snapshot/kerml_feature_parameter_redefinition_unlowered.md") (qualified-name "Parameters::Computing"))) (supplied 2) (required 0) (start 4 23) (end 4 42))
+    (invocation (declaration (node (document "memory://snapshot/kerml_feature_parameter_redefinition_unlowered.md") (path (named (kind package) (name "Parameters")) (named (kind kerml-feature) (name "computed")) (anonymous (kind kerml-expression) (ordinal 0))))) (callee (node (document "memory://snapshot/kerml_feature_parameter_redefinition_unlowered.md") (qualified-name "Parameters::Computing"))) (supplied 2) (required 2) (start 4 23) (end 4 42))
   )
 )
 ~~~

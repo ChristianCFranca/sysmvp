@@ -746,6 +746,10 @@ semantic_diagnostic_codes! {
         "The result parameter of a constraint must be typed by Boolean.";
     NonBooleanConstraintExpression => "non_boolean_expression",
         "A constraint expression must evaluate to a Boolean.";
+    /// SysML 7.17.11 / 7.17.12 / 8.4.13.9 / 8.4.13.10: `if`, `while`, and `until` action
+    /// conditions must evaluate to a Boolean.
+    ActionConditionNonBoolean => "action_condition_non_boolean",
+        "An action condition must evaluate to a Boolean.";
     /// A view filter's condition evaluates to something other than a Boolean.
     NonBooleanViewFilter => "view_filter_non_boolean",
         "A view filter condition must evaluate to a Boolean.";
@@ -827,6 +831,10 @@ semantic_diagnostic_codes! {
     /// SysML 7.16.1: the usages a flow connects are occurrences.
     FlowEndNotOccurrence => "flow_end_not_occurrence",
         "This flow end is not an occurrence.";
+    /// SysML 8.3.17.16 / 8.4.13.8 (`TerminateAction::terminatedOccurrence : Occurrence`):
+    /// a terminate target cannot be typed by data types.
+    TerminateTargetNotOccurrence => "terminate_target_not_occurrence",
+        "A terminate target must be an occurrence, not a data value.";
     /// SysML 7.21.4: only a satisfy nested in a definition or usage may omit `by`.
     SatisfyWithoutSubjectOutsideType => "satisfy_without_subject_outside_type",
         "A satisfy without `by` must be nested in a definition or usage.";
