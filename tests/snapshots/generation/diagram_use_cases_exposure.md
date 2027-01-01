@@ -804,6 +804,9 @@ require_no_diagnostics=true
       {
         "compartments": [],
         "conjugated": false,
+        "declarationPrefix": [
+          "include"
+        ],
         "direction": null,
         "featureDirection": null,
         "metaclass": "UseCaseUsage",

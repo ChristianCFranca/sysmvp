@@ -154,7 +154,8 @@ pub struct DiagramElement {
     pub semantic_id: SymbolId,
     pub reference: DiagramSemanticReference,
     pub kind: ElementKind,
-    /// KerML effectiveName for display, including an unnamed redefinition's inherited name.
+    /// KerML effectiveName for display, including an unnamed redefinition's inherited name and
+    /// the name an unnamed `include` takes from the use case it includes.
     /// Authored identification and naming provenance remain owned by the publication.
     pub name: Option<Box<str>>,
     /// Whether `name` is only effective: the declaration writes no name of its own and takes it
@@ -191,7 +192,8 @@ pub struct DiagramElement {
     /// `individual`): the `variant` of its membership (Table 4 `«variant part»`), then the
     /// `BasicUsagePrefix` / `BasicDefinitionPrefix` the name compartment repeats inside its
     /// `«...»` (8.2.3.6, e.g. `'«' OccurrenceUsagePrefix 'part' '»'`). A `not satisfy` ends them
-    /// with `not` (8.2.2.21.2). A direction is published apart, as `direction`.
+    /// with `not` (8.2.2.21.2), and an `include use case` with `include` (`«include use case»`,
+    /// 8.2.3.25). A direction is published apart, as `direction`.
     pub declaration_prefix: Box<[&'static str]>,
     /// Authored FeatureTyping for compact labels; not the effective-type closure.
     pub typing: DiagramElementTyping,
@@ -206,7 +208,8 @@ pub struct DiagramElement {
     /// authored text, not an evaluated value. `None` when none was written.
     pub value_part: Option<Box<str>>,
     /// The authored direction (`in` / `out` / `inout`) of a port or of a directed feature such
-    /// as a parameter of an action. `None` for an element with no authored direction; a
+    /// as a parameter of an action, and in an Action Flow View the `out` of a `return` parameter.
+    /// `None` for an element with no authored direction; a
     /// renderer must not derive a side from this element's name or its owner's when it is
     /// `None`.
     pub direction: Option<FeatureDirection>,
@@ -1819,6 +1822,20 @@ impl PublishedResolution {
                         (direction, conjugated && is_port_kind(entry.kind))
                     })
                     .unwrap_or_default();
+                // An action flow view draws the parameters of an action on its border (`param-l`,
+                // `param-r`, SysML 8.2.3.17), and the result of a calculation or of a case is one:
+                // its membership makes it an `out` parameter, and admits no authored direction.
+                let is_result = view_entry.kind() == DiagramViewKind::ActionFlow
+                    && self
+                        .model
+                        .declaration_of(entry.identity)
+                        .and_then(|declaration| self.model.effective_membership_role(declaration))
+                        == Some(crate::MembershipRole::ReturnParameter);
+                let direction = if is_result {
+                    Some(FeatureDirection::Out)
+                } else {
+                    direction
+                };
                 let mut feature_direction = if is_port_kind(entry.kind) {
                     self.model.port_feature_direction_of(entry.identity)
                 } else {
@@ -1847,7 +1864,16 @@ impl PublishedResolution {
                         });
                     }
                 }
-                let identification = usable_value(self.effective_identification(entry.identity));
+                // An unnamed `include u;` is shown with the name of `u`: its naming feature is the
+                // action it performs (`PerformActionUsage::namingFeature`, SysML 8.3.17.14).
+                let named = self
+                    .include_by_reference(entry.identity)
+                    .and_then(|include| match include.target {
+                        RelationshipTarget::Resolved(included) => Some(included),
+                        _ => None,
+                    })
+                    .unwrap_or(entry.identity);
+                let identification = usable_value(self.effective_identification(named));
                 let requirement_constraint_kind = self
                     .model
                     .declaration_of(entry.identity)
@@ -4245,6 +4271,7 @@ impl PublishedResolution {
             (modifiers.reference, "ref"),
             (modifiers.individual, "individual"),
             (denied, "not"),
+            (facts.is_included_use_case, "include"),
         ]
         .into_iter()
         .filter_map(|(present, keyword)| present.then_some(keyword))
@@ -4837,7 +4864,8 @@ fn is_library_done(symbol: SymbolId, entries: &BTreeMap<SymbolId, SymbolEntry>) 
 }
 
 /// Which snapshot `symbol` is, if it is the `start` or the `done` that every state and action
-/// inherits from the library (SysML 7.17.4).
+/// inherits from the library (SysML 7.17.4). `States::StateAction` and `UseCases::UseCase`
+/// redefine those of `Actions::Action` (9.2.11, 9.2.18); no other library action does.
 fn library_snapshot(
     symbol: SymbolId,
     entries: &BTreeMap<SymbolId, SymbolEntry>,
@@ -4848,7 +4876,9 @@ fn library_snapshot(
     let package = owner_of(owner)?;
     if !matches!(
         (owner.name.as_deref(), package.name.as_deref()),
-        (Some("StateAction"), Some("States")) | (Some("Action"), Some("Actions"))
+        (Some("StateAction"), Some("States"))
+            | (Some("Action"), Some("Actions"))
+            | (Some("UseCase"), Some("UseCases"))
     ) {
         return None;
     }

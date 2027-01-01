@@ -1,0 +1,748 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/Occurrences.kerml",
+    "sourceDomain": "standard-library"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/Actions.sysml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     58,
+     13,
+     58,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     59,
+     16,
+     59,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     59,
+     24,
+     59,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     60,
+     8,
+     60,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     60,
+     14,
+     60,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     61,
+     20,
+     61,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     62,
+     8,
+     62,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     62,
+     13,
+     62,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     102,
+     9,
+     102,
+     16
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     42,
+     9,
+     42,
+     14
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     42,
+     16,
+     42,
+     22
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     42,
+     27,
+     42,
+     36
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     49,
+     9,
+     49,
+     13
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     49,
+     15,
+     49,
+     21
+    ]
+   },
+   {
+    "document": 2,
+    "range": [
+     49,
+     26,
+     49,
+     33
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::Ferry"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::Inquiry"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::Inquiry::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::Inquiry::ferry"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::Inquiry::interview"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::inquiry"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "Occurrences::Occurrence::endShot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "Occurrences::Occurrence::startShot"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "Actions::Action"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "Actions::Action::done"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 2,
+    "qualifiedName": "Actions::Action::start"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 3,
+    "ownerQualifiedName": "FerryCases::Inquiry",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 6,
+    "ownerQualifiedName": "FerryCases::Inquiry",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "succession",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "thenTarget",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "typing",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "succession",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "redefinition",
+    "ordinal": 16
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "typing",
+    "ordinal": 15
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "redefinition",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "succession",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "typing",
+    "ordinal": 20
+   }
+  ],
+  "selectedView": {
+   "reference": 5,
+   "kind": "action-flow-view",
+   "name": "inquiry",
+   "source": 8
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "action-flow-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 1,
+     "presentationKey": "p:cb196edf6b235548850ba3d97f6928e65cbe9e6cb8e7f520eaf4b73e23901dde",
+     "metaclass": "CaseDefinition",
+     "notationRole": "definition",
+     "name": "Inquiry",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "subject",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      },
+      {
+       "kind": "actions",
+       "provenance": "direct",
+       "members": [
+        5
+       ]
+      },
+      {
+       "kind": "actions",
+       "provenance": "inherited",
+       "members": [
+        2,
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:77187c2ba46e9123f9e478114c3e20cc0b3596840b21b72cd9154c00cc355598",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "done",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 8,
+        "label": "Action"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:cea3b2a1e3fe21955802fe27b6958ffe6e5335318a0ef7ed6b2c4f1a0a5414ec",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "start",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 8,
+        "label": "Action"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 9,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:35429af29e8ee6650fe3e0079ad636f8bab7b152e77b1a43653538859cbfd649",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:88344be418ccede0e69184da24409015e3877ac5416b39ec7c6365e6bf133dd6",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:fb918623f861523287a76b49be8819280784d207fca19484d18473cdd736c925",
+     "metaclass": "ActionUsage",
+     "notationRole": "usage",
+     "name": "interview",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:c830b13b765a7bfb14b671433f32b50ec9d98da7189fa1e3490390f8a4b4b7ca",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "ferry",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Ferry"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 19,
+     "source": 3,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 2
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 21,
+     "source": 6,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 20,
+     "source": 4,
+     "kind": "thenTarget",
+     "target": {
+      "status": "resolved",
+      "node": 1
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 24,
+     "source": 1,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 8
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 23,
+     "source": 1,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 6
+     },
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 27,
+     "source": 2,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 8
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 25,
+     "source": 2,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 7
+     },
+     "provenance": "authored",
+     "navigation": 11
+    }
+   ],
+   "edges": [
+    {
+     "reference": 13,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 14,
+     "source": 0,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 15,
+     "source": 0,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 26,
+     "source": 2,
+     "target": 5,
+     "origin": 5,
+     "kind": "succession",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 16,
+     "source": 0,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 22,
+     "source": 5,
+     "target": 1,
+     "origin": 4,
+     "kind": "succession",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 17,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 12
+    },
+    {
+     "reference": 18,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 9
+    }
+   ],
+   "metadata": {
+    "actions": [
+     0,
+     1,
+     2,
+     5
+    ],
+    "controlNodes": []
+   },
+   "scene": {
+    "kind": "action-flow"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "inquiry",
+   "shortName": null,
+   "qualifiedName": "FerryCases::inquiry",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "range": [
+     102,
+     9,
+     102,
+     16
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "ActionFlowView",
+    "shortName": "afv",
+    "qualifiedName": "StandardViewDefinitions::ActionFlowView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      32,
+      19,
+      32,
+      33
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Inquiry",
+      "shortName": null,
+      "qualifiedName": "FerryCases::Inquiry",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+       "range": [
+        58,
+        13,
+        58,
+        20
+       ]
+      }
+     },
+     "path": "Inquiry"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

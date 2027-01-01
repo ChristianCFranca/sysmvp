@@ -2655,12 +2655,13 @@ fn prepare_typed_action_flow(
                 .as_u64()
                 .and_then(|reference| references.get(reference as usize));
             // The start and done nodes of a flow are the `start` and `done` features every
-            // action inherits from the library; they are known by that identity.
+            // action inherits from the library; they are known by that identity. A use case
+            // inherits the ones `UseCases::UseCase` redefines (SysML 9.2.18).
             let library_node = semantic_reference
                 .map(|reference| as_string(field(reference, "qualifiedName"), ""))
                 .and_then(|qualified_name| match qualified_name.as_str() {
-                    "Actions::Action::start" => Some("initial"),
-                    "Actions::Action::done" => Some("final"),
+                    "Actions::Action::start" | "UseCases::UseCase::start" => Some("initial"),
+                    "Actions::Action::done" | "UseCases::UseCase::done" => Some("final"),
                     _ => None,
                 });
             let metaclass = as_string(field(element, "metaclass"), "ActionUsage");

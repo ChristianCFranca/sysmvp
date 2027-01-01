@@ -2031,7 +2031,9 @@ impl SemanticModelBuilder {
                     self.lower_include_use_case(document, owner, node)?;
                 }
                 UseCaseDefBodyElement::ThenIncludeUseCase(node) => {
-                    self.lower_include_use_case(document, owner, &node.value.include)?;
+                    self.lower_successor(owner, |this| {
+                        this.lower_include_use_case(document, owner, &node.value.include)
+                    })?;
                 }
                 UseCaseDefBodyElement::SubjectRef(subject) => {
                     self.lower_subject_ref(document, owner, subject)?;
@@ -2079,7 +2081,9 @@ impl SemanticModelBuilder {
                     self.lower_action_def_body_element(document, owner, node)?;
                 }
                 UseCaseDefBodyElement::ThenUseCaseUsage(node) => {
-                    self.lower_use_case_usage(document, Some(owner), &node.value.use_case)?;
+                    self.lower_successor(owner, |this| {
+                        this.lower_use_case_usage(document, Some(owner), &node.value.use_case)
+                    })?;
                 }
                 UseCaseDefBodyElement::FlowUsage(node) => {
                     self.lower_flow_usage(document, owner, node)?;
