@@ -20,6 +20,7 @@ import {
   setServerHealth,
 } from "./activation/statusBar";
 import { registerForkView } from "./forkView/forkViewPanel";
+import { registerModelTree } from "./modelTree/modelTreeView";
 import { registerTraceMap } from "./traceMap/traceMapView";
 import { registerTraceView } from "./traceView/traceViewPanel";
 
@@ -96,6 +97,7 @@ export function activate(context: vscode.ExtensionContext): void {
   registerExplorerCommands(context, handles);
   registerLibraryCommands(context, libraryWebviewProvider, handles);
   registerForkView(context, handles);
+  registerModelTree(context, handles);
   registerTraceMap(context, handles);
   registerTraceView(context, handles);
 
@@ -105,13 +107,6 @@ export function activate(context: vscode.ExtensionContext): void {
   });
   registerLanguageClientDebugCommands(context, handles);
   registerServerConfigChangeHandler(context, handles.lspModelProvider);
-
-  // Get Started in the SysMVP side bar: an empty tree, so its welcome text and buttons show.
-  context.subscriptions.push(
-    vscode.window.createTreeView("spec42ForkHome", {
-      treeDataProvider: { getChildren: () => [], getTreeItem: (item: vscode.TreeItem) => item },
-    })
-  );
 
   const helpTreeView = vscode.window.createTreeView("spec42Help", {
     treeDataProvider: new HelpViewProvider(

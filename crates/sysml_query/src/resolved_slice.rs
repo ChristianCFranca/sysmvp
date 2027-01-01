@@ -70,21 +70,23 @@ pub use sysml_resolution::{
     TableRendering, TextId, TextPosition, TextRange, TraceDepth, TraceElement, TraceFocus,
     TraceGap, TraceGeneral, TraceGeneralKind, TraceKind, TraceLateral, TraceLateralRole,
     TraceLevel, TraceNeighbour, TraceReach, TraceRelation, TraceScope, TraceSide, TraceTarget,
-    TraceTie, TraceType, TraceViewChoice, TreeRendering, TriggerKind, TypeDerivedElementCollection,
-    TypeDerivedFactCollection, TypeDerivedFactKind, TypeDerivedFactOutcome,
-    TypeDerivedFactPrerequisite, TypeDerivedFactValue, TypeDerivedRelationshipCollection,
-    TypeFeaturingCheckKind, TypeFeaturingCheckOutcome, TypeFeaturingCheckPrerequisite,
-    TypeReference, UnitResolution, UnsupportedConstruct, UnsupportedConstructId, UsageKind,
-    ValueKind, VerificationOutcome, VerificationRequirement, ViewExposedElements, ViewExposure,
-    ViewExposureObstacle, ViewExposureTarget, ViewFilterComparison, ViewFilterCondition,
-    ViewFilterOperand, ViewFilterPredicate, ViewFilterSource, ViewFilterTarget, ViewRendering,
-    ViewSelection, ViewSelectionObstacle, ViewSelectionOutcome, ViewSpecification, ViewSuggestion,
-    Visibility, VisibilityProvenance, VisibleMemberRef, VisibleMembers, SHOW_COMPARTMENTS,
+    TraceTie, TraceType, TraceViewChoice, TreeContent, TreeElement, TreeRendering, TriggerKind,
+    TypeDerivedElementCollection, TypeDerivedFactCollection, TypeDerivedFactKind,
+    TypeDerivedFactOutcome, TypeDerivedFactPrerequisite, TypeDerivedFactValue,
+    TypeDerivedRelationshipCollection, TypeFeaturingCheckKind, TypeFeaturingCheckOutcome,
+    TypeFeaturingCheckPrerequisite, TypeReference, UnitResolution, UnsupportedConstruct,
+    UnsupportedConstructId, UsageKind, ValueKind, VerificationOutcome, VerificationRequirement,
+    ViewExposedElements, ViewExposure, ViewExposureObstacle, ViewExposureTarget,
+    ViewFilterComparison, ViewFilterCondition, ViewFilterOperand, ViewFilterPredicate,
+    ViewFilterSource, ViewFilterTarget, ViewRendering, ViewSelection, ViewSelectionObstacle,
+    ViewSelectionOutcome, ViewSpecification, ViewSuggestion, Visibility, VisibilityProvenance,
+    VisibleMemberRef, VisibleMembers, SHOW_COMPARTMENTS,
 };
 
 pub use sysml_resolution::source::RootDigest;
 /// Provenance of an admitted source; the one enum the source authority defines.
 pub use sysml_resolution::source::SourceKind;
+pub use sysml_resolution::syntax::{SyntaxPhrase, SyntaxStatement};
 /// The schema version [`PublishedModel::projection`] is recorded under.
 pub use sysml_resolution::MODEL_PROJECTION_SCHEMA_VERSION;
 pub use sysml_resolution::{EffectiveIdentification, EffectiveName, EffectiveNameProvenance};
@@ -257,6 +259,82 @@ impl PublishedModel {
 
     pub fn trace(&self) -> TraceQueries<'_> {
         TraceQueries { model: &self.inner }
+    }
+
+    pub fn tree(&self) -> TreeQueries<'_> {
+        TreeQueries { model: self }
+    }
+}
+
+/// What each namespace declares, one level at a time.
+pub struct TreeQueries<'a> {
+    model: &'a PublishedModel,
+}
+
+impl<'a> TreeQueries<'a> {
+    /// The elements no other one owns: those of the workspace, or those of its libraries.
+    pub fn roots(&self, libraries: bool, content: TreeContent) -> Box<[TreeElement]> {
+        self.model.inner.tree_roots(libraries, content)
+    }
+
+    /// Whether the publication holds a library beside the workspace.
+    pub fn has_libraries(&self) -> bool {
+        self.model.inner.tree_has_libraries()
+    }
+
+    /// The members of one element in source order, or `None` when it is not declared.
+    pub fn members(&self, symbol: SymbolId, content: TreeContent) -> Option<Box<[TreeElement]>> {
+        self.model.inner.tree_members(symbol, content)
+    }
+
+    /// How the declaration of each element reads, for those without a name.
+    pub fn statements(&self, elements: &[TreeElement]) -> Vec<SyntaxStatement<'a>> {
+        let mut authored = Authored {
+            model: self.model,
+            reached: None,
+        };
+        elements
+            .iter()
+            .map(|element| {
+                let source = authored.declaration(element).unwrap_or_default();
+                sysml_resolution::syntax::statement_at(element.kind, source)
+            })
+            .collect()
+    }
+}
+
+/// Reads declarations from their sources. The members of an element follow each other, so a level
+/// is read in one pass over its file.
+struct Authored<'a> {
+    model: &'a PublishedModel,
+    /// The line reached in a document, and its offset.
+    reached: Option<(DocumentId, u32, usize)>,
+}
+
+impl<'a> Authored<'a> {
+    /// The text from the start of a declaration to the end of its file.
+    fn declaration(&mut self, element: &TreeElement) -> Option<&'a str> {
+        let document = element.location.document;
+        let start = element.declaration_range.start;
+        let text = self.model.source_text(document)?;
+        let (mut line, mut offset) = match self.reached {
+            Some((reached, line, offset)) if reached == document && line <= start.line => {
+                (line, offset)
+            }
+            _ => (0, 0),
+        };
+        while line < start.line {
+            offset += text[offset..].find('\n')? + 1;
+            line += 1;
+        }
+        self.reached = Some((document, line, offset));
+        let mut units = 0;
+        let column = text[offset..].char_indices().find(|(_, character)| {
+            let is_start = units >= start.character;
+            units += character.len_utf16() as u32;
+            is_start
+        });
+        Some(&text[offset + column?.0..])
     }
 }
 

@@ -11,6 +11,7 @@ removed features) is in [`FORK.md`](../FORK.md) and the [README](../README.md).
 | Getting started | [user/GETTING-STARTED.md](user/GETTING-STARTED.md) |
 | Supported product workflows | [user/SUPPORTED-WORKFLOWS.md](user/SUPPORTED-WORKFLOWS.md) |
 | Diagram view | [user/DIAGRAM-VIEW.md](user/DIAGRAM-VIEW.md) |
+| Model tree | [user/MODEL-TREE.md](user/MODEL-TREE.md) |
 | Traceability Tree | [user/TRACEABILITY-TREE.md](user/TRACEABILITY-TREE.md) |
 | Libraries & dependencies | [user/LIBRARIES.md](user/LIBRARIES.md) |
 | Examples | [user/EXAMPLES.md](user/EXAMPLES.md) |

@@ -67,6 +67,7 @@ pub use sysml_contract::{
 pub use sysml_source as source;
 mod trace_query;
 mod traceability;
+mod tree_query;
 mod type_query;
 mod verification;
 mod view_query;
@@ -185,6 +186,7 @@ pub use traceability::{
     SatisfactionObstacle, SatisfactionVerdict, SatisfyEndpoint, SatisfyPolarity,
     SatisfyRelationship,
 };
+pub use tree_query::{TreeContent, TreeElement};
 pub use type_query::{
     Conformance, ConformanceObstacle, EffectiveType, EffectiveTypeOrigin, RequirementUsageTyping,
     SpecializationScope, SubsettingConformance, TypeDerivedElementCollection,
@@ -1420,6 +1422,25 @@ impl PublishedResolution {
     /// The name of an element as the source writes it: in quotes unless it is a basic name.
     pub fn trace_spelling(&self, symbol: SymbolId) -> Option<std::borrow::Cow<'_, str>> {
         self.model.trace_spelling(symbol)
+    }
+
+    /// The elements no other one owns: those of the workspace, or those of its libraries.
+    pub fn tree_roots(&self, libraries: bool, content: TreeContent) -> Box<[TreeElement]> {
+        self.model.tree_roots(libraries, content)
+    }
+
+    /// Whether the publication holds a library beside the workspace.
+    pub fn tree_has_libraries(&self) -> bool {
+        self.model.tree_has_libraries()
+    }
+
+    /// The members of one element in source order, or `None` when it is not declared.
+    pub fn tree_members(
+        &self,
+        symbol: SymbolId,
+        content: TreeContent,
+    ) -> Option<Box<[TreeElement]>> {
+        self.model.tree_members(symbol, content)
     }
 
     /// Workspace requirement derivation connections in canonical declaration order.

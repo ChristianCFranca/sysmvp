@@ -1,0 +1,318 @@
+use std::path::Path;
+
+use serde_json::{json, Value};
+
+use super::harness::TestSession;
+
+const MODEL: &str = "part loose;
+package Kettle {
+    private import Interfaces::*;
+    doc /* A kettle. */
+    /* Another
+     * comment. */
+    attribute def Mass;
+    item def Water;
+    port def Spout { out item water : Water; }
+    part def Jug {
+        attribute mass : Mass;
+        port spout : Spout;
+        port inlet : ~Spout;
+    }
+    part <'K-1'> kettle {
+        part jug : Jug;
+        part 'base plate' : Jug;
+        part light : Jug :> jug { :>> mass; }
+        ref part user;
+        connect jug.spout to 'base plate'.inlet;
+        message pouring from jug to light;
+        flow of Water from jug.spout.water to 'base plate'.inlet.water;
+        perform action boil { action heat; then action stop; }
+        perform pour;
+    }
+    action pour;
+    requirement <'R-1'> quick {
+        subject s : Jug;
+        require constraint { true }
+    }
+    satisfy quick by kettle.jug;
+    allocate pour to kettle;
+    use case serve { actor person; }
+    enum def Mode { off; on; }
+    state def Working { entry; then idle; state idle; transition first idle then idle; }
+    view shape { expose kettle; }
+    dependency from kettle to pour;
+}
+";
+
+fn result(response: Value) -> Value {
+    assert!(response.get("error").is_none(), "{response}");
+    response["result"].clone()
+}
+
+fn tree(session: &mut TestSession, everything: bool) -> Value {
+    result(session.request("spec42/modelTree", json!({ "everything": everything })))
+}
+
+fn rows(session: &mut TestSession, project: &Value, below: Value, everything: bool) -> Vec<Value> {
+    let answer = result(session.request(
+        "spec42/modelTreeRows",
+        json!({ "projectUri": project["projectUri"], "below": below, "everything": everything }),
+    ));
+    assert_eq!(answer["modelDigest"], project["modelDigest"]);
+    answer["rows"].as_array().expect("rows").clone()
+}
+
+fn members(
+    session: &mut TestSession,
+    project: &Value,
+    row: &Value,
+    everything: bool,
+) -> Vec<Value> {
+    let below = json!({ "node": "element", "token": row["token"] });
+    let members = rows(session, project, below, everything);
+    assert_eq!(row["hasMembers"], !members.is_empty(), "{row}");
+    members
+}
+
+/// One line for each row of a level and of every level below it.
+fn outline(
+    session: &mut TestSession,
+    project: &Value,
+    level: &[Value],
+    everything: bool,
+    depth: usize,
+) -> String {
+    let mut text = String::new();
+    for row in level {
+        let source = source_at(row);
+        text += &"  ".repeat(depth);
+        text += &format!(
+            "{} {}",
+            row["kind"].as_str().unwrap(),
+            row["label"].as_str().unwrap()
+        );
+        for (key, mark) in [
+            ("detail", "| "),
+            ("shortName", "# "),
+            ("role", "@"),
+            ("view", "view "),
+        ] {
+            if let Some(value) = row[key].as_str() {
+                text += &format!(" {mark}{value}");
+            }
+        }
+        for name in row["types"].as_array().unwrap() {
+            text += &format!(" : {}", name.as_str().unwrap());
+        }
+        if row["isMessage"] == true {
+            text += " message";
+        }
+        if row["isReference"] == true {
+            text += " ref";
+        }
+        text += &format!(" -> {source}\n");
+        let below = members(session, project, row, everything);
+        text += &outline(session, project, &below, everything, depth + 1);
+    }
+    text
+}
+
+/// The start of the source a row opens.
+fn source_at(row: &Value) -> String {
+    let range = &row["source"]["range"];
+    let line = MODEL
+        .lines()
+        .nth(range[0].as_u64().unwrap() as usize)
+        .unwrap();
+    line.chars()
+        .skip(range[1].as_u64().unwrap() as usize)
+        .take(12)
+        .collect()
+}
+
+const DECLARATIONS: &str = "\
+PartUsage loose -> loose;
+Package Kettle -> Kettle {
+  AttributeDefinition Mass -> Mass;
+  ItemDefinition Water -> Water;
+  PortDefinition Spout -> Spout { out\u{20}
+    ItemUsage water : Water -> water : Wate
+  PartDefinition Jug -> Jug {
+    AttributeUsage mass : Mass -> mass : Mass;
+    PortUsage spout : Spout -> spout : Spou
+    PortUsage inlet : ~Spout -> inlet : ~Spo
+  PartUsage kettle # K-1 -> kettle {
+    PartUsage jug : Jug -> jug : Jug;
+    PartUsage base plate : Jug -> base plate'\u{20}
+    PartUsage light : Jug -> light : Jug\u{20}
+      AttributeUsage mass -> :>> mass; }
+    PartUsage user ref -> user;
+    ConnectionUsage jug.spout to 'base plate'.inlet -> connect jug.
+    FlowConnectionUsage pouring message -> pouring from
+    FlowConnectionUsage Water | jug.spout.water to 'base plate'.inlet.water -> flow of Wate
+    PerformActionUsage boil -> boil { actio
+      ActionUsage heat -> heat; then a
+      ActionUsage stop -> stop; }
+    PerformActionUsage pour -> perform pour
+  ActionUsage pour -> pour;
+  RequirementUsage quick # R-1 -> quick {
+    ReferenceUsage s @subject : Jug -> s : Jug;
+    ConstraintUsage require constraint @requirement -> require cons
+  SatisfyRequirementUsage satisfy quick | by kettle.jug -> satisfy quic
+  AllocationUsage pour to kettle -> allocate pou
+  UseCaseUsage serve -> serve { acto
+    PartUsage person @actor -> person; }
+  EnumerationDefinition Mode -> Mode { off;\u{20}
+    EnumerationUsage off @variant -> off; on; }
+    EnumerationUsage on @variant -> on; }
+  StateDefinition Working -> Working { en
+    StateUsage idle -> idle; transi
+    TransitionUsage first idle then idle -> transition f
+  ViewUsage shape view Kettle::shape -> shape { expo
+  Dependency kettle to pour -> dependency f
+";
+
+/// What the filter adds.
+const SUPPORT: &str = "\
+\u{20} Import Interfaces::* -> private impo
+  Documentation A kettle. -> doc /* A ket
+  Comment Another comment. -> /* Another
+    ActionUsage entry @entry -> entry; then\u{20}
+    SuccessionAsUsage then idle -> then idle; s
+    Expose expose kettle -> expose kettl
+";
+
+#[test]
+fn a_tree_lists_what_each_element_declares() {
+    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/spec42-lsp-tests/kettle.sysml";
+    session.did_open(uri, MODEL, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    let mut read = |everything| {
+        let answer = tree(&mut session, everything);
+        let project = &answer["projects"][0];
+        assert_eq!(answer["projects"].as_array().unwrap().len(), 1);
+        assert_eq!(project["hasLibraries"], false);
+        outline(
+            &mut session,
+            project,
+            project["rows"].as_array().unwrap(),
+            everything,
+            0,
+        )
+    };
+    assert_eq!(read(false), DECLARATIONS);
+    let declared: Vec<_> = DECLARATIONS.lines().collect();
+    let everything = read(true);
+    let (kept, added): (Vec<_>, Vec<_>) =
+        everything.lines().partition(|line| declared.contains(line));
+    assert_eq!(kept, declared);
+    assert_eq!(added, SUPPORT.lines().collect::<Vec<_>>());
+}
+
+#[test]
+fn a_tree_follows_the_model() {
+    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/spec42-lsp-tests/kettle.sysml";
+    session.did_open(uri, MODEL, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    let before = tree(&mut session, false)["projects"][0].clone();
+
+    // Nothing but the places changed, and a row opens its place.
+    session.did_change_full(uri, &format!("\n{MODEL}"), 2);
+    session.wait_for_diagnostics_version(uri, 2);
+    let after = tree(&mut session, false)["projects"][0].clone();
+    assert_ne!(after["modelDigest"], before["modelDigest"]);
+    assert_eq!(after["rows"][1]["token"], before["rows"][1]["token"]);
+    assert_eq!(after["rows"][1]["source"]["range"], json!([2, 8, 2, 14]));
+
+    // An element that is gone declares nothing.
+    session.did_change_full(uri, "package Other;", 3);
+    session.wait_for_diagnostics_version(uri, 3);
+    let project = tree(&mut session, false)["projects"][0].clone();
+    let below = json!({ "node": "element", "token": before["rows"][1]["token"] });
+    assert_eq!(
+        rows(&mut session, &project, below, false),
+        Vec::<Value>::new()
+    );
+}
+
+#[test]
+fn each_project_has_its_own_tree_and_libraries() {
+    let workspace = tempfile::tempdir().unwrap();
+    let root = workspace.path().canonicalize().unwrap();
+    let library = tempfile::tempdir().unwrap();
+    let scalars = "library package Scalars { attribute def Real; }";
+    std::fs::write(library.path().join("Scalars.sysml"), scalars).unwrap();
+    for (name, files) in [
+        (
+            "first",
+            &[
+                ("a.sysml", "package Same { part def A; }"),
+                ("b.sysml", "package Same;"),
+            ][..],
+        ),
+        (
+            "second",
+            &[("c.sysml", "private import Scalars::*; package Other;")][..],
+        ),
+    ] {
+        let project = root.join(name);
+        std::fs::create_dir(&project).unwrap();
+        let manifest = json!({ "name": name, "version": "1.0.0", "usage": [] });
+        std::fs::write(project.join(".project.json"), manifest.to_string()).unwrap();
+        std::fs::write(
+            project.join("sysmvp.toml"),
+            format!("library_paths = {}", json!([library.path()])),
+        )
+        .unwrap();
+        for (file, text) in files {
+            std::fs::write(project.join(file), text).unwrap();
+        }
+    }
+    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_with_root("model_tree", &url::Url::from_directory_path(&root).unwrap());
+    session.barrier();
+    let answer = tree(&mut session, false);
+    let projects = answer["projects"].as_array().unwrap();
+    let shown = |project: &Value| {
+        let files = project["rows"].as_array().unwrap().iter().map(|row| {
+            let uri = row["source"]["uri"].as_str().unwrap();
+            format!(
+                "{} {}",
+                row["label"].as_str().unwrap(),
+                uri.rsplit('/').next().unwrap()
+            )
+        });
+        files.collect::<Vec<_>>()
+    };
+    // The folder of both projects holds no model, and packages of one name stay apart.
+    assert_eq!(projects.len(), 2, "{answer}");
+    assert_eq!(shown(&projects[0]), ["Same a.sysml", "Same b.sysml"]);
+    assert_eq!(shown(&projects[1]), ["Other c.sysml"]);
+    let second = &projects[1];
+    assert_eq!(second["hasLibraries"], true);
+    let libraries = rows(&mut session, second, json!({ "node": "libraries" }), false);
+    assert_eq!(
+        shown(&json!({ "rows": libraries })),
+        ["Scalars Scalars.sysml"]
+    );
+    let members = members(&mut session, second, &libraries[0], false);
+    assert_eq!(members[0]["label"], "Real");
+}
+
+#[test]
+fn a_project_that_cannot_be_read_says_why() {
+    let workspace = tempfile::tempdir().unwrap();
+    let root = workspace.path().canonicalize().unwrap();
+    std::fs::write(root.join("a.sysml"), "package A;").unwrap();
+    std::fs::write(root.join("sysmvp.toml"), "library_paths = 1").unwrap();
+    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_with_root("model_tree", &url::Url::from_directory_path(&root).unwrap());
+    session.barrier();
+    let answer = session.request_once("spec42/modelTree", json!({ "everything": false }));
+    let message = answer["error"]["message"].as_str().expect("an error");
+    assert!(message.contains("sysmvp.toml"), "{message}");
+}

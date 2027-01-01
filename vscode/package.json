@@ -289,6 +289,41 @@
         "category": "SysMVP"
       },
       {
+        "command": "spec42.modelTree.open",
+        "title": "Go to Declaration",
+        "category": "SysMVP"
+      },
+      {
+        "command": "spec42.modelTree.openView",
+        "title": "Open View",
+        "icon": "$(type-hierarchy-sub)",
+        "category": "SysMVP"
+      },
+      {
+        "command": "spec42.modelTree.sortAlphabetically",
+        "title": "Sort Alphabetically",
+        "icon": "$(sort-precedence)",
+        "category": "SysMVP"
+      },
+      {
+        "command": "spec42.modelTree.sortByPosition",
+        "title": "Sort by Position in File",
+        "icon": "$(list-flat)",
+        "category": "SysMVP"
+      },
+      {
+        "command": "spec42.modelTree.showEverything",
+        "title": "Show Imports, Comments and Successions",
+        "icon": "$(filter)",
+        "category": "SysMVP"
+      },
+      {
+        "command": "spec42.modelTree.showDeclarations",
+        "title": "Hide Imports, Comments and Successions",
+        "icon": "$(filter-filled)",
+        "category": "SysMVP"
+      },
+      {
         "command": "spec42.help.openReference",
         "title": "Help: SysML v2 Quick Reference",
         "icon": "$(book)",
@@ -402,7 +437,34 @@
           "group": "1_modification@9"
         }
       ],
+      "view/item/context": [
+        {
+          "command": "spec42.modelTree.openView",
+          "when": "view == spec42ModelTree && viewItem == view",
+          "group": "inline"
+        }
+      ],
       "view/title": [
+        {
+          "command": "spec42.modelTree.sortAlphabetically",
+          "when": "view == spec42ModelTree && !spec42.modelTree.alphabetical",
+          "group": "navigation@1"
+        },
+        {
+          "command": "spec42.modelTree.sortByPosition",
+          "when": "view == spec42ModelTree && spec42.modelTree.alphabetical",
+          "group": "navigation@1"
+        },
+        {
+          "command": "spec42.modelTree.showEverything",
+          "when": "view == spec42ModelTree && !spec42.modelTree.everything",
+          "group": "navigation@2"
+        },
+        {
+          "command": "spec42.modelTree.showDeclarations",
+          "when": "view == spec42ModelTree && spec42.modelTree.everything",
+          "group": "navigation@2"
+        },
         {
           "command": "sysml.library.refresh",
           "when": "view == spec42Library",
@@ -415,6 +477,30 @@
         }
       ],
       "commandPalette": [
+        {
+          "command": "spec42.modelTree.open",
+          "when": "false"
+        },
+        {
+          "command": "spec42.modelTree.openView",
+          "when": "false"
+        },
+        {
+          "command": "spec42.modelTree.sortAlphabetically",
+          "when": "false"
+        },
+        {
+          "command": "spec42.modelTree.sortByPosition",
+          "when": "false"
+        },
+        {
+          "command": "spec42.modelTree.showEverything",
+          "when": "false"
+        },
+        {
+          "command": "spec42.modelTree.showDeclarations",
+          "when": "false"
+        },
         {
           "command": "spec42.forkView.open",
           "when": "false"
@@ -489,9 +575,8 @@
     "views": {
       "spec42": [
         {
-          "id": "spec42ForkHome",
-          "name": "Get Started",
-          "when": "!config.sysmvp.sidebar.showOriginal && !config.spec42.sidebar.showOriginal"
+          "id": "spec42ModelTree",
+          "name": "Model"
         },
         {
           "id": "spec42Help",
@@ -622,8 +707,8 @@
     ],
     "viewsWelcome": [
       {
-        "view": "spec42ForkHome",
-        "contents": "SysMVP checks SysML v2 and KerML as you type and draws the views your model declares.\n[Open Views](command:spec42.diagram.open)\n[Validate Model](command:sysml.validateModel)\n[Get Started Walkthrough](command:workbench.action.openWalkthrough?%22ChristianCFranca.sysmvp%23sysmvp.gettingStarted%22)\nLibrary and help commands are in the Command Palette under SysMVP. To show the original Help and Library panels here, turn on [sysmvp.sidebar.showOriginal](command:workbench.action.openSettings?%22sysmvp.sidebar.showOriginal%22)."
+        "view": "spec42ModelTree",
+        "contents": "Open a folder with .sysml or .kerml files to see its packages and elements here.\nSysMVP checks SysML v2 and KerML as you type and draws the views your model declares.\n[Open Views](command:spec42.diagram.open)\n[Validate Model](command:sysml.validateModel)\n[Get Started Walkthrough](command:workbench.action.openWalkthrough?%22ChristianCFranca.sysmvp%23sysmvp.gettingStarted%22)\nLibrary and help commands are in the Command Palette under SysMVP. To show the original Help and Library panels here, turn on [sysmvp.sidebar.showOriginal](command:workbench.action.openSettings?%22sysmvp.sidebar.showOriginal%22)."
       },
       {
         "view": "spec42Library",
@@ -690,7 +775,7 @@
         "sysmvp.sidebar.showOriginal": {
           "type": "boolean",
           "default": false,
-          "description": "Show the original Help and Library panels in the SysMVP side bar. Off: the side bar shows Get Started."
+          "description": "Show the original Help and Library panels in the SysMVP side bar. Off: the side bar shows the Model tree alone."
         },
         "sysmvp.statusBar.enabled": {
           "type": "boolean",
@@ -911,7 +996,7 @@
     "build:trace-map-webview": "node scripts/build-trace-map-webview.js",
     "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:fork-view-webview && npm run build:trace-map-webview",
     "test:lm-cli-unit": "tsc -p ./ && node --test out/test/suite/spec42Cli.test.js",
-    "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/forkViewPicker.test.js out/test/suite/columnsModel.test.js out/test/suite/traceTree.test.js out/test/suite/traceViewChoice.test.js",
+    "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/forkViewPicker.test.js out/test/suite/columnsModel.test.js out/test/suite/traceTree.test.js out/test/suite/traceViewChoice.test.js out/test/suite/modelTreeRows.test.js",
     "typecheck": "tsc -p ./ --noEmit",
     "watch": "tsc -watch -p ./",
     "test": "vscode-test",

@@ -333,7 +333,7 @@ impl<D> SemanticModel<D> {
         self.kind_of(current)
     }
 
-    fn trace_kind(&self, id: DeclarationId) -> Option<ElementKind> {
+    pub(crate) fn trace_kind(&self, id: DeclarationId) -> Option<ElementKind> {
         self.traced_declaration_kind(id).map(element_kind)
     }
 

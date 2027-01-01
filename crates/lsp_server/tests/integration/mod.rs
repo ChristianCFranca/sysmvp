@@ -24,6 +24,7 @@ mod inlay_hints;
 mod layout;
 mod library_identity;
 mod lifecycle;
+mod model_tree;
 mod performance;
 mod project_diagnostics;
 mod project_workspaces;

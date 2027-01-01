@@ -16,6 +16,7 @@ import type { TraceLevelsResult } from "../generated/traceability-map/TraceLevel
 import { TRACE_FOCUS_METHOD, TRACE_LEVELS_METHOD } from "../generated/traceability-map/schemaVersion";
 import { logError } from "../logger";
 import { isClientNotRunningError, isPendingAnalysisError } from "../providers/lspModelProvider";
+import { openDeclaration } from "../providers/openDeclaration";
 import { CREATE_TRACE_VIEW_COMMAND } from "../traceView/traceViewPanel";
 import type { TraceCause, TraceMapHostMessage, TraceMapWebviewMessage } from "./traceMapProtocol";
 
@@ -301,25 +302,12 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
     await vscode.commands.executeCommand(CREATE_TRACE_VIEW_COMMAND, modelUri, token, projectUri);
   }
 
-  /** Shows a declaration and leaves the keyboard in the panel, as the Explorer does. */
+  /** Shows a declaration and leaves the keyboard in the panel. */
   private async open(source: SourceRef, name: boolean): Promise<void> {
-    const [startLine, startCharacter, endLine, endCharacter] = source.range;
-    const start = new vscode.Position(startLine, startCharacter);
-    const selection = new vscode.Selection(name ? new vscode.Position(endLine, endCharacter) : start, start);
     this.placing += 1;
     try {
-      const uri = vscode.Uri.parse(source.uri);
-      const shows = (editor: vscode.TextEditor) => editor.document.uri.toString() === uri.toString();
-      const visible = vscode.window.visibleTextEditors.find(shows);
-      // `openTextDocument` would keep the document, and its file in the model, minutes after its
-      // tab is closed.
-      await vscode.commands.executeCommand("vscode.open", uri, {
-        viewColumn: visible?.viewColumn ?? vscode.window.activeTextEditor?.viewColumn ?? vscode.ViewColumn.One,
-        selection,
-        preserveFocus: true,
-        preview: true,
-      } satisfies vscode.TextDocumentShowOptions);
-      this.placed = placeOf(uri.toString(), start);
+      const { uri, range } = await openDeclaration(source, name);
+      this.placed = placeOf(uri.toString(), range.start);
       // The cursor back where it was before is a move, and one the panel left alone is not.
       const active = vscode.window.activeTextEditor;
       if (active) this.lastCursor = placeOf(active.document.uri.toString(), active.selection.active);
