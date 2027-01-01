@@ -8,7 +8,8 @@ import type { SourceRef } from "../generated/model-tree/SourceRef";
 export async function openDeclaration(source: SourceRef, isName: boolean): Promise<vscode.Location> {
   const [startLine, startCharacter, endLine, endCharacter] = source.range;
   const start = new vscode.Position(startLine, startCharacter);
-  const selection = new vscode.Selection(isName ? new vscode.Position(endLine, endCharacter) : start, start);
+  // `vscode.open` keeps no direction: the cursor goes to the end of what it selects.
+  const selection = new vscode.Range(start, isName ? new vscode.Position(endLine, endCharacter) : start);
   const uri = vscode.Uri.parse(source.uri);
   const visible = vscode.window.visibleTextEditors.find((editor) => editor.document.uri.toString() === uri.toString());
   // `openTextDocument` would keep the document, and its file in the model, minutes after its
@@ -19,5 +20,5 @@ export async function openDeclaration(source: SourceRef, isName: boolean): Promi
     preserveFocus: true,
     preview: true,
   } satisfies vscode.TextDocumentShowOptions);
-  return new vscode.Location(uri, start);
+  return new vscode.Location(uri, selection.end);
 }

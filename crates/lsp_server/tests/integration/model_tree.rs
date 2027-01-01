@@ -279,8 +279,14 @@ fn the_place_a_row_opens_leads_back_to_it() {
         let all = paths(&mut session, &project, &[], &top, everything);
         assert!(all.len() > 30);
         for expected in all {
-            let range = &expected.last().unwrap()["source"]["range"];
-            let at = (range[0].as_u64().unwrap(), range[1].as_u64().unwrap());
+            let row = expected.last().unwrap();
+            let range = &row["source"]["range"];
+            // The cursor goes to the end of a name, and to the start of a declaration without one.
+            let end = if row["isNamed"] == true { 2 } else { 0 };
+            let at = (
+                range[end].as_u64().unwrap(),
+                range[end + 1].as_u64().unwrap(),
+            );
             let found = path(&mut session, uri, at, everything);
             assert_eq!(found["projectUri"], project["projectUri"]);
             assert_eq!(found["isLibrary"], false);
