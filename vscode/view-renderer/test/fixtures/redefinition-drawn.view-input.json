@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -729,7 +729,7 @@
    "shortName": null,
    "qualifiedName": "BikeWorkshop::redefinition",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
     "range": [
      48,
      9,
@@ -766,7 +766,7 @@
       "shortName": null,
       "qualifiedName": "BikeWorkshop::Bikes::Bike",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
        "range": [
         7,
         17,
@@ -792,7 +792,7 @@
       "shortName": null,
       "qualifiedName": "BikeWorkshop::Bikes::Unicycle",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
        "range": [
         11,
         17,
@@ -818,7 +818,7 @@
       "shortName": null,
       "qualifiedName": "BikeWorkshop::Tandem",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
        "range": [
         21,
         13,

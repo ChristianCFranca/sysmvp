@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/TrainDoors.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/TrainDoors.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -2579,7 +2579,7 @@
    "shortName": null,
    "qualifiedName": "TrainDoors::departureView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/TrainDoors.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/TrainDoors.sysml",
     "range": [
      37,
      9,
@@ -2616,7 +2616,7 @@
       "shortName": null,
       "qualifiedName": "TrainDoors::Departure",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/TrainDoors.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/TrainDoors.sysml",
        "range": [
         11,
         19,

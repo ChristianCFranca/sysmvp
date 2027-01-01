@@ -11,7 +11,7 @@ use serde::Serialize;
 use sysml_query::{source::SourceKind, Services};
 
 #[derive(Debug, Parser)]
-#[command(name = "spec42-semantic-benchmark")]
+#[command(name = "sysmvp-semantic-benchmark")]
 struct Cli {
     /// Repository root containing tests/snapshots.
     #[arg(long, default_value = ".")]
@@ -233,7 +233,7 @@ fn main() -> Result<(), String> {
     let denominator = build.median.max(1) as f64;
     let report = Report {
         schema_version: 2,
-        benchmark: "spec42-semantic-benchmark",
+        benchmark: "sysmvp-semantic-benchmark",
         environment: environment(),
         configuration: Configuration {
             iterations: cli.iterations,
@@ -372,7 +372,7 @@ fn percentile(sorted: &[u64], percentile: usize) -> u64 {
 }
 
 fn corpus_digest(workspace: &[CorpusDocument], library: &[CorpusDocument]) -> String {
-    let mut hasher = blake3::Hasher::new_derive_key("spec42.semantic-benchmark.corpus.v1");
+    let mut hasher = blake3::Hasher::new_derive_key("sysmvp.semantic-benchmark.corpus.v1");
     for (kind, documents) in [(b'W', workspace), (b'L', library)] {
         hasher.update(&[kind]);
         hasher.update(&(documents.len() as u64).to_le_bytes());
@@ -408,7 +408,7 @@ fn environment() -> Environment {
             &["status", "--porcelain", "--untracked-files=normal"],
         )
         .map(|status| !status.is_empty()),
-        build_profile: env!("SPEC42_BENCH_BUILD_PROFILE"),
+        build_profile: env!("SYSMVP_BENCH_BUILD_PROFILE"),
     }
 }
 

@@ -185,7 +185,7 @@ pub(crate) fn ref_decl_kind_keyword(
             crate::ast::RefDeclKind::Requirement
         }),
         // `ref use case self : UseCase :>> Case::self;` (Systems Library `UseCases.sysml`;
-        // spec42 Gap 34).
+        // sysmvp Gap 34).
         map((tag(&b"use"[..]), ws1, tag(&b"case"[..]), ws1), |_| {
             crate::ast::RefDeclKind::UseCase
         }),
@@ -249,7 +249,7 @@ pub(crate) fn ref_decl(input: Input<'_>) -> IResult<Input<'_>, Node<RefDecl>> {
     let (input, short_name) = crate::parser::lex::short_name_prefix(input)?;
     // `ref :>> name ...` (redefinition) may omit the name before `:>>`. A relationship keyword
     // is never the declared name: `ref redefines Item::x, subobjects::x;` (Kernel Systems
-    // Library `Items.kerml`; spec42 Gap 49d) authors the keyword spelling of `:>>` with no name,
+    // Library `Items.kerml`; sysmvp Gap 49d) authors the keyword spelling of `:>>` with no name,
     // and greedily consuming it here left the target list unparseable.
     let (input, parsed_name) = opt(preceded(
         ws_and_notes,
@@ -519,7 +519,7 @@ mod ref_decl_kind_tests {
         crate::parser::span::test_input(text)
     }
 
-    /// Spec42 Gap 49d: `redefines` after `ref` is the keyword spelling of `:>>`, not a declared
+    /// SysMVP Gap 49d: `redefines` after `ref` is the keyword spelling of `:>>`, not a declared
     /// name (`ref redefines Item::x, subobjects::x;`, Kernel Systems Library `Items.kerml`).
     #[test]
     fn ref_decl_does_not_take_redefines_as_a_name() {
@@ -533,7 +533,7 @@ mod ref_decl_kind_tests {
         assert_eq!(redefines.value.target.len(), 2);
     }
 
-    /// Spec42 Gap 34: the `use case` feature-kind keyword on a full `ref` declaration
+    /// SysMVP Gap 34: the `use case` feature-kind keyword on a full `ref` declaration
     /// (`ref use case self : UseCase :>> Case::self;`, Systems Library `UseCases.sysml`).
     #[test]
     fn ref_decl_accepts_the_use_case_kind_keyword() {

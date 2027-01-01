@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "The anonymous `:>` and `:>>` specialization shorthand publishes no declared name: repeated shorthand members in one body report `(declaration-name none)` and keep distinct arena references to their targets, so neither aliases the other nor subsets itself (spec42 Gap 57)."))
+(snapshot (type semantic) (description "The anonymous `:>` and `:>>` specialization shorthand publishes no declared name: repeated shorthand members in one body report `(declaration-name none)` and keep distinct arena references to their targets, so neither aliases the other nor subsets itself (sysmvp Gap 57)."))
 ~~~
 # SOURCE
 ~~~sysml

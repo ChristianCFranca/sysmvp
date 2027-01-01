@@ -2,7 +2,7 @@
 import type { ViewSpecificationDocument } from "./ViewSpecificationDocument";
 
 /**
- * `spec42/viewSpecification` result: what one catalog view exposes, filters and renders.
+ * `sysmvp/viewSpecification` result: what one catalog view exposes, filters and renders.
  */
 export type ViewSpecificationResult = { modelDigest: string,
 /**

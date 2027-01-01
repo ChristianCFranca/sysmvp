@@ -2,7 +2,7 @@ use std::env;
 use std::fs;
 use std::path::PathBuf;
 
-use spec42_constraint_manifest::{
+use sysmvp_constraint_manifest::{
     ActionDerivedFactKind, BindingConnectorCheckKind, ConstraintManifest,
     ElementDerivedDocumentationKind, ElementDerivedOwnerKind, FeatureDerivedRelationshipKind,
     NamespaceDerivedElementKind, NamespaceImportDerivedElementKind, RedefinitionCheckKind,

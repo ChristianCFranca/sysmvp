@@ -9,7 +9,7 @@ use ts_rs::TS;
 
 use crate::wire::SourceRef;
 
-/// `spec42/modelTree` parameters: the top of the tree of every open project.
+/// `sysmvp/modelTree` parameters: the top of the tree of every open project.
 #[derive(Debug, Clone, PartialEq, Deserialize, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ModelTreeParams {
@@ -17,7 +17,7 @@ pub struct ModelTreeParams {
     pub everything: bool,
 }
 
-/// `spec42/modelTree` result. A folder without a model file of its own is left out.
+/// `sysmvp/modelTree` result. A folder without a model file of its own is left out.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ModelTreeResult {
@@ -29,17 +29,17 @@ pub struct ModelTreeResult {
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ModelTreeProject {
-    /// The root of the project, which names it in `spec42/modelTreeRows`.
+    /// The root of the project, which names it in `sysmvp/modelTreeRows`.
     pub project_uri: String,
     /// Changes whenever the model does.
     pub model_digest: String,
     /// What the files of the project declare outside any other element.
     pub rows: Vec<ModelTreeRow>,
-    /// Whether `spec42/modelTreeRows` has libraries to list for this project.
+    /// Whether `sysmvp/modelTreeRows` has libraries to list for this project.
     pub has_libraries: bool,
 }
 
-/// `spec42/modelTreeRows` parameters: the next level below one node.
+/// `sysmvp/modelTreeRows` parameters: the next level below one node.
 #[derive(Debug, Clone, PartialEq, Deserialize, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ModelTreeRowsParams {
@@ -58,7 +58,7 @@ pub enum ModelTreeNode {
     Libraries,
 }
 
-/// `spec42/modelTreeRows` result. Empty for an element that is no longer declared.
+/// `sysmvp/modelTreeRows` result. Empty for an element that is no longer declared.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ModelTreeRowsResult {
@@ -66,7 +66,7 @@ pub struct ModelTreeRowsResult {
     pub rows: Vec<ModelTreeRow>,
 }
 
-/// `spec42/modelTreePath` parameters: where the tree lists what is at a cursor.
+/// `sysmvp/modelTreePath` parameters: where the tree lists what is at a cursor.
 #[derive(Debug, Clone, PartialEq, Deserialize, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ModelTreePathParams {
@@ -81,7 +81,7 @@ pub struct ModelTreePathParams {
     pub everything: bool,
 }
 
-/// `spec42/modelTreePath` result.
+/// `sysmvp/modelTreePath` result.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ModelTreePathResult {

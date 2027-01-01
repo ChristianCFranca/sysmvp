@@ -3,7 +3,12 @@ use std::sync::{Arc, Mutex};
 
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use spec42_generator_protocol::{
+use sysml_query::resolved_slice::{
+    AnnotationForm, DiagramProjectedView, ElementKind, ElementModifier, ElementSource,
+    EvaluatedScalar, MultiplicityBound, MultiplicityFacts, QueryAnswer, QueryOutcome,
+    RelationshipProvenance, RelationshipTarget, SymbolEntry, SymbolId, SymbolToken,
+};
+use sysmvp_generator_protocol::{
     DiagramBrowserMembers, DiagramBrowserRow, DiagramCompartment, DiagramCompartmentKind,
     DiagramCompartmentProvenance, DiagramEdge, DiagramEdgeKind, DiagramElement, DiagramElementType,
     DiagramEndpointOccurrence, DiagramIncompleteReason, DiagramMembership, DiagramNotationRole,
@@ -17,15 +22,10 @@ use spec42_generator_protocol::{
     StateTransitionNode, StateTransitionNodeKind, StateTransitionScene,
     StateTransitionViewProjection, StateTransitionViewSummary, TransitionTrigger,
 };
-use spec42_generator_protocol::{Metaclass, RelationshipKind as ApiRelationshipKind};
-use sysml_query::resolved_slice::{
-    AnnotationForm, DiagramProjectedView, ElementKind, ElementModifier, ElementSource,
-    EvaluatedScalar, MultiplicityBound, MultiplicityFacts, QueryAnswer, QueryOutcome,
-    RelationshipProvenance, RelationshipTarget, SymbolEntry, SymbolId, SymbolToken,
-};
+use sysmvp_generator_protocol::{Metaclass, RelationshipKind as ApiRelationshipKind};
 use thiserror::Error;
 
-pub use spec42_generator_protocol::SEMANTIC_API_VERSION as GENERATOR_SEMANTIC_API_VERSION;
+pub use sysmvp_generator_protocol::SEMANTIC_API_VERSION as GENERATOR_SEMANTIC_API_VERSION;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct QueryLimits {
@@ -117,7 +117,7 @@ pub struct RelationshipSummary {
 }
 
 /// What resolution settled on for one relationship's target; see
-/// `spec42_generator_protocol::RelationshipTarget`.
+/// `sysmvp_generator_protocol::RelationshipTarget`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum RelationshipTargetSummary {
     Resolved(ElementSummary),
@@ -248,7 +248,7 @@ pub struct DiagramNodeAddress {
 /// A relationship matrix in semantic terms; see [`GeneratorModelView::diagram_matrix`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DiagramMatrix {
-    pub relationship: spec42_generator_protocol::DiagramMatrixRelationship,
+    pub relationship: sysmvp_generator_protocol::DiagramMatrixRelationship,
     /// Whether rows are the relationships' targets (the requirements) rather than their sources.
     pub rows_are_targets: bool,
     pub rows: Vec<SymbolId>,
@@ -284,8 +284,8 @@ impl DiagramMatrix {
 /// A relationship a matrix cell shows, and the declaration that carries it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DiagramMatrixCellRelationship {
-    pub kind: spec42_generator_protocol::RelationshipKind,
-    pub provenance: spec42_generator_protocol::RelationshipProvenance,
+    pub kind: sysmvp_generator_protocol::RelationshipKind,
+    pub provenance: sysmvp_generator_protocol::RelationshipProvenance,
     pub declaration: SymbolId,
 }
 
@@ -315,7 +315,7 @@ struct RegisteredElement {
 pub struct GeneratorModelView {
     model: Arc<sysml_query::resolved_slice::PublishedModel>,
     model_digest: String,
-    spec42_version: String,
+    sysmvp_version: String,
     query_limits: QueryLimits,
     completeness: sysml_query::resolved_slice::PublicationCompleteness,
     by_identity: HashMap<SymbolId, RegisteredElement>,
@@ -362,7 +362,7 @@ impl GeneratorModelView {
     pub fn new(
         model: Arc<sysml_query::resolved_slice::PublishedModel>,
         model_digest: impl Into<String>,
-        spec42_version: impl Into<String>,
+        sysmvp_version: impl Into<String>,
         query_limits: QueryLimits,
     ) -> Result<Self, ModelQueryError> {
         let completeness = model.publication().completeness();
@@ -382,7 +382,7 @@ impl GeneratorModelView {
         Ok(Self {
             model,
             model_digest: model_digest.into(),
-            spec42_version: spec42_version.into(),
+            sysmvp_version: sysmvp_version.into(),
             query_limits,
             completeness,
             by_identity,
@@ -401,8 +401,8 @@ impl GeneratorModelView {
     pub fn model_digest(&self) -> String {
         self.model_digest.clone()
     }
-    pub fn spec42_version(&self) -> &str {
-        &self.spec42_version
+    pub fn sysmvp_version(&self) -> &str {
+        &self.sysmvp_version
     }
     pub fn semantic_api_version(&self) -> &'static str {
         GENERATOR_SEMANTIC_API_VERSION
@@ -670,11 +670,11 @@ impl GeneratorModelView {
     pub fn expression(
         &self,
         handle: &str,
-    ) -> Result<spec42_generator_protocol::ExpressionTree, ModelQueryError> {
-        use spec42_generator_protocol::{
+    ) -> Result<sysmvp_generator_protocol::ExpressionTree, ModelQueryError> {
+        use sysml_query::resolved_slice::{ExpressionNodeKind as OwnedKind, ExpressionOutcome};
+        use sysmvp_generator_protocol::{
             ExpressionNode, ExpressionNodeKind as WireKind, ExpressionStatus, ExpressionTree,
         };
-        use sysml_query::resolved_slice::{ExpressionNodeKind as OwnedKind, ExpressionOutcome};
         let identity = self.resolve_handle(handle)?;
         let expression = outcome(self.model.structure().expression(identity), "expression")?;
         let outcome = match expression.outcome {
@@ -738,9 +738,9 @@ impl GeneratorModelView {
     pub fn connector_ends(
         &self,
         handle: &str,
-    ) -> Result<Vec<spec42_generator_protocol::ConnectorEnd>, ModelQueryError> {
-        use spec42_generator_protocol::{ConnectorEnd, ConnectorEndEndpoint, EndpointTarget};
+    ) -> Result<Vec<sysmvp_generator_protocol::ConnectorEnd>, ModelQueryError> {
         use sysml_query::resolved_slice::{ConnectorEndpoint, RelationshipTarget};
+        use sysmvp_generator_protocol::{ConnectorEnd, ConnectorEndEndpoint, EndpointTarget};
         let identity = self.resolve_handle(handle)?;
         let Some(connector) = outcome(self.model.structure().connector(identity), "connector")?
         else {
@@ -1324,7 +1324,7 @@ impl GeneratorModelView {
     /// The relationship matrix of catalog view `handle` in semantic terms: its rows and columns in
     /// the order the rendered grid lists them, and the relationships its cells show.
     pub fn diagram_matrix(&self, handle: &str) -> Result<DiagramMatrix, ModelQueryError> {
-        use spec42_generator_protocol::{DiagramGridLayout, DiagramMatrixRows, DiagramRendering};
+        use sysmvp_generator_protocol::{DiagramGridLayout, DiagramMatrixRows, DiagramRendering};
         let unsupported = || {
             ModelQueryError::Unsupported("the selected view is not a relationship matrix".into())
         };
@@ -1552,20 +1552,20 @@ impl GeneratorModelView {
                 notation_role: diagram_notation_role(element.kind),
                 name: matrix_label(element.semantic_id, element.name.as_deref()),
                 typing: match &element.typing {
-                    sysml_query::resolved_slice::DiagramElementTyping::Absent => spec42_generator_protocol::DiagramElementTyping::Absent,
-                    sysml_query::resolved_slice::DiagramElementTyping::Resolved(targets) => spec42_generator_protocol::DiagramElementTyping::Resolved(targets.iter().map(|target| {
+                    sysml_query::resolved_slice::DiagramElementTyping::Absent => sysmvp_generator_protocol::DiagramElementTyping::Absent,
+                    sysml_query::resolved_slice::DiagramElementTyping::Resolved(targets) => sysmvp_generator_protocol::DiagramElementTyping::Resolved(targets.iter().map(|target| {
                         let target_entry = self.by_identity.get(target).ok_or_else(|| ModelQueryError::Unresolved("diagram typing target is absent from the publication".into()))?;
-                        Ok(spec42_generator_protocol::DiagramElementType { reference: self.diagram_reference(*target)?, label: display_label(&self.model, &target_entry.entry) })
+                        Ok(sysmvp_generator_protocol::DiagramElementType { reference: self.diagram_reference(*target)?, label: display_label(&self.model, &target_entry.entry) })
                     }).collect::<Result<Vec<_>, ModelQueryError>>()?),
-                    sysml_query::resolved_slice::DiagramElementTyping::Partial(targets) => spec42_generator_protocol::DiagramElementTyping::Partial(targets.iter().map(|target| {
+                    sysml_query::resolved_slice::DiagramElementTyping::Partial(targets) => sysmvp_generator_protocol::DiagramElementTyping::Partial(targets.iter().map(|target| {
                         let target_entry = self.by_identity.get(target).ok_or_else(|| ModelQueryError::Unresolved("diagram typing target is absent from the publication".into()))?;
-                        Ok(spec42_generator_protocol::DiagramElementType { reference: self.diagram_reference(*target)?, label: display_label(&self.model, &target_entry.entry) })
+                        Ok(sysmvp_generator_protocol::DiagramElementType { reference: self.diagram_reference(*target)?, label: display_label(&self.model, &target_entry.entry) })
                     }).collect::<Result<Vec<_>, ModelQueryError>>()?),
-                    sysml_query::resolved_slice::DiagramElementTyping::Ambiguous(targets) => spec42_generator_protocol::DiagramElementTyping::Ambiguous(targets.iter().map(|target| self.diagram_reference(*target)).collect::<Result<Vec<_>, _>>()?),
-                    sysml_query::resolved_slice::DiagramElementTyping::Unresolved => spec42_generator_protocol::DiagramElementTyping::Unresolved,
-                    sysml_query::resolved_slice::DiagramElementTyping::Unsupported => spec42_generator_protocol::DiagramElementTyping::Unsupported,
-                    sysml_query::resolved_slice::DiagramElementTyping::Recovery => spec42_generator_protocol::DiagramElementTyping::Recovery,
-                    sysml_query::resolved_slice::DiagramElementTyping::Incomplete => spec42_generator_protocol::DiagramElementTyping::Incomplete,
+                    sysml_query::resolved_slice::DiagramElementTyping::Ambiguous(targets) => sysmvp_generator_protocol::DiagramElementTyping::Ambiguous(targets.iter().map(|target| self.diagram_reference(*target)).collect::<Result<Vec<_>, _>>()?),
+                    sysml_query::resolved_slice::DiagramElementTyping::Unresolved => sysmvp_generator_protocol::DiagramElementTyping::Unresolved,
+                    sysml_query::resolved_slice::DiagramElementTyping::Unsupported => sysmvp_generator_protocol::DiagramElementTyping::Unsupported,
+                    sysml_query::resolved_slice::DiagramElementTyping::Recovery => sysmvp_generator_protocol::DiagramElementTyping::Recovery,
+                    sysml_query::resolved_slice::DiagramElementTyping::Incomplete => sysmvp_generator_protocol::DiagramElementTyping::Incomplete,
                 },
                 owner: element
                     .owner
@@ -1630,7 +1630,7 @@ impl GeneratorModelView {
                     sysml_query::resolved_slice::RequirementConstraintKind::Requirement => "requirement",
                 }.to_owned()),
                 satisfaction: element.satisfaction.as_ref().map(|satisfaction| {
-                    spec42_generator_protocol::DiagramSatisfaction {
+                    sysmvp_generator_protocol::DiagramSatisfaction {
                         verdict: satisfaction.verdict.as_str().to_owned(),
                         claim_holds: satisfaction.claim_holds,
                         reasons: satisfaction.reasons.to_vec(),
@@ -1662,7 +1662,7 @@ impl GeneratorModelView {
             .iter()
             .enumerate()
             .map(|(ordinal, relationship)| {
-                let kind = spec42_generator_protocol::RelationshipKind::parse(
+                let kind = sysmvp_generator_protocol::RelationshipKind::parse(
                     generator_relationship_kind(relationship.kind.name()),
                 );
                 Ok(DiagramRelationship {
@@ -1730,8 +1730,8 @@ impl GeneratorModelView {
                         DiagramEdgeKind::InitialState
                     }
                     sysml_query::resolved_slice::DiagramEdgeKind::Traceability(kind) => {
-                        use spec42_generator_protocol::RelationshipKind as Wire;
                         use sysml_query::resolved_slice::DiagramTraceabilityKind as Owned;
+                        use sysmvp_generator_protocol::RelationshipKind as Wire;
                         DiagramEdgeKind::Relationship(match kind {
                             Owned::Satisfy => Wire::Satisfy,
                             Owned::NotSatisfy => Wire::NotSatisfy,
@@ -1741,26 +1741,26 @@ impl GeneratorModelView {
                     }
                     sysml_query::resolved_slice::DiagramEdgeKind::Relationship(kind) => {
                         DiagramEdgeKind::Relationship(
-                            spec42_generator_protocol::RelationshipKind::parse(kind),
+                            sysmvp_generator_protocol::RelationshipKind::parse(kind),
                         )
                     }
                 };
                 let reference_kind = match &kind {
                     DiagramEdgeKind::Containment => {
-                        spec42_generator_protocol::RelationshipKind::Containment
+                        sysmvp_generator_protocol::RelationshipKind::Containment
                     }
                     DiagramEdgeKind::Connector => {
-                        spec42_generator_protocol::RelationshipKind::Connection
+                        sysmvp_generator_protocol::RelationshipKind::Connection
                     }
-                    DiagramEdgeKind::Flow => spec42_generator_protocol::RelationshipKind::Flow,
+                    DiagramEdgeKind::Flow => sysmvp_generator_protocol::RelationshipKind::Flow,
                     DiagramEdgeKind::Succession => {
-                        spec42_generator_protocol::RelationshipKind::Succession
+                        sysmvp_generator_protocol::RelationshipKind::Succession
                     }
                     DiagramEdgeKind::Transition => {
-                        spec42_generator_protocol::RelationshipKind::Transition
+                        sysmvp_generator_protocol::RelationshipKind::Transition
                     }
                     DiagramEdgeKind::InitialState => {
-                        spec42_generator_protocol::RelationshipKind::InitialState
+                        sysmvp_generator_protocol::RelationshipKind::InitialState
                     }
                     DiagramEdgeKind::Relationship(kind) => kind.clone(),
                 };
@@ -2044,8 +2044,8 @@ impl GeneratorModelView {
         let interconnection_metadata = (view.kind == DiagramViewKind::GeneralView
             && matches!(
                 rendering,
-                Some(spec42_generator_protocol::DiagramRendering::Supported {
-                    kind: spec42_generator_protocol::DiagramRenderingKind::InterconnectionDiagram,
+                Some(sysmvp_generator_protocol::DiagramRendering::Supported {
+                    kind: sysmvp_generator_protocol::DiagramRenderingKind::InterconnectionDiagram,
                     ..
                 })
             ))
@@ -2062,7 +2062,7 @@ impl GeneratorModelView {
             )
         });
         let metadata =
-            if let Some(spec42_generator_protocol::DiagramRendering::Matrix { selection, .. }) =
+            if let Some(sysmvp_generator_protocol::DiagramRendering::Matrix { selection, .. }) =
                 &rendering
             {
                 // Local patch: axesByExpose puts the first expose on the rows and the second
@@ -2117,8 +2117,8 @@ impl GeneratorModelView {
             } else if view.kind == DiagramViewKind::GridView
                 && matches!(
                     rendering,
-                    Some(spec42_generator_protocol::DiagramRendering::Supported {
-                        kind: spec42_generator_protocol::DiagramRenderingKind::ElementTable,
+                    Some(sysmvp_generator_protocol::DiagramRendering::Supported {
+                        kind: sysmvp_generator_protocol::DiagramRenderingKind::ElementTable,
                         ..
                     })
                 )
@@ -2302,7 +2302,7 @@ impl GeneratorModelView {
                             trigger: TransitionTrigger::None,
                             guard: ProjectionFeature::Absent,
                             effect: ProjectionFeature::Absent,
-                            provenance: spec42_generator_protocol::RelationshipProvenance::Authored,
+                            provenance: sysmvp_generator_protocol::RelationshipProvenance::Authored,
                             source_reference: inspection_source(
                                 &inspection,
                                 self.model
@@ -2394,7 +2394,7 @@ impl GeneratorModelView {
                         } else {
                             ProjectionFeature::Absent
                         },
-                        provenance: spec42_generator_protocol::RelationshipProvenance::Authored,
+                        provenance: sysmvp_generator_protocol::RelationshipProvenance::Authored,
                         source_reference: inspection_source(
                             &inspection,
                             self.model
@@ -2616,7 +2616,7 @@ impl GeneratorModelView {
     fn diagram_relationship_reference(
         &self,
         source: SymbolId,
-        relationship_kind: spec42_generator_protocol::RelationshipKind,
+        relationship_kind: sysmvp_generator_protocol::RelationshipKind,
         ordinal: usize,
     ) -> Result<DiagramSemanticReference, ModelQueryError> {
         let registered = self.by_identity.get(&source).ok_or_else(|| {
@@ -2715,11 +2715,11 @@ impl GeneratorModelView {
     fn diagram_element_table(
         &self,
         table: sysml_query::resolved_slice::DiagramElementTable,
-    ) -> Result<spec42_generator_protocol::DiagramElementTable, ModelQueryError> {
-        use spec42_generator_protocol::{
+    ) -> Result<sysmvp_generator_protocol::DiagramElementTable, ModelQueryError> {
+        use sysml_query::resolved_slice::DiagramTableColumn as Owned;
+        use sysmvp_generator_protocol::{
             DiagramElementTable, DiagramTableColumn as Wire, DiagramTableRow,
         };
-        use sysml_query::resolved_slice::DiagramTableColumn as Owned;
         let columns = table
             .columns
             .into_vec()
@@ -2765,12 +2765,12 @@ impl GeneratorModelView {
     fn diagram_rendering(
         &self,
         rendering: sysml_query::resolved_slice::DiagramRendering,
-    ) -> Result<spec42_generator_protocol::DiagramRendering, ModelQueryError> {
-        use spec42_generator_protocol::{
-            DiagramRendering as Wire, DiagramRenderingKind as WireKind,
-        };
+    ) -> Result<sysmvp_generator_protocol::DiagramRendering, ModelQueryError> {
         use sysml_query::resolved_slice::{
             DiagramRendering as Owned, DiagramRenderingKind as OwnedKind,
+        };
+        use sysmvp_generator_protocol::{
+            DiagramRendering as Wire, DiagramRenderingKind as WireKind,
         };
         let kind_id = |kind| match kind {
             OwnedKind::ElementTable => WireKind::ElementTable,
@@ -2789,15 +2789,15 @@ impl GeneratorModelView {
                 kind: kind.map(kind_id),
             },
             Owned::Matrix { target, selection } => {
-                use spec42_generator_protocol::{
-                    DiagramMatrixRelationship as WireRelationship, DiagramMatrixRows as WireRows,
-                };
                 use sysml_query::resolved_slice::{
                     DiagramMatrixRelationship as OwnedRelationship, DiagramMatrixRows as OwnedRows,
                 };
+                use sysmvp_generator_protocol::{
+                    DiagramMatrixRelationship as WireRelationship, DiagramMatrixRows as WireRows,
+                };
                 Wire::Matrix {
                     target: self.diagram_reference(target)?,
-                    selection: spec42_generator_protocol::DiagramMatrixSelection {
+                    selection: sysmvp_generator_protocol::DiagramMatrixSelection {
                         relationship: match selection.relationship {
                             OwnedRelationship::Satisfaction => WireRelationship::Satisfaction,
                             OwnedRelationship::Verification => WireRelationship::Verification,
@@ -2834,7 +2834,7 @@ impl GeneratorModelView {
                                 .ok_or_else(|| {
                                     ModelQueryError::Unresolved("diagram diagnostic handle".into())
                                 })?;
-                            Ok(spec42_generator_protocol::DiagramSyntaxDiagnostic {
+                            Ok(sysmvp_generator_protocol::DiagramSyntaxDiagnostic {
                                 code: diagnostic.code.as_str().to_owned(),
                                 message: diagnostic.message().to_owned(),
                                 source: SourceReference {
@@ -3135,7 +3135,7 @@ fn inspection_source(
     let range = source_range(inspection.declaration_range);
     SourceReference {
         uri: document.to_owned(),
-        range: spec42_generator_protocol::SourceRange {
+        range: sysmvp_generator_protocol::SourceRange {
             start_line: range.start_line,
             start_character: range.start_character,
             end_line: range.end_line,
@@ -3152,7 +3152,7 @@ fn source_reference(
     let range = source_range(location.range);
     SourceReference {
         uri: document.to_owned(),
-        range: spec42_generator_protocol::SourceRange {
+        range: sysmvp_generator_protocol::SourceRange {
             start_line: range.start_line,
             start_character: range.start_character,
             end_line: range.end_line,
@@ -3172,8 +3172,8 @@ fn diagram_source_domain(source: ElementSource) -> DiagramSourceDomain {
 
 fn protocol_source_range(
     range: sysml_query::resolved_slice::TextRange,
-) -> spec42_generator_protocol::SourceRange {
-    spec42_generator_protocol::SourceRange {
+) -> sysmvp_generator_protocol::SourceRange {
+    sysmvp_generator_protocol::SourceRange {
         start_line: range.start.line,
         start_character: range.start.character,
         end_line: range.end.line,
@@ -3197,13 +3197,13 @@ fn diagram_kind(kind: sysml_query::resolved_slice::DiagramViewKind) -> DiagramVi
 
 fn relationship_provenance(
     provenance: RelationshipProvenance,
-) -> spec42_generator_protocol::RelationshipProvenance {
+) -> sysmvp_generator_protocol::RelationshipProvenance {
     match provenance {
         RelationshipProvenance::Authored => {
-            spec42_generator_protocol::RelationshipProvenance::Authored
+            sysmvp_generator_protocol::RelationshipProvenance::Authored
         }
         RelationshipProvenance::Implied => {
-            spec42_generator_protocol::RelationshipProvenance::Implied
+            sysmvp_generator_protocol::RelationshipProvenance::Implied
         }
     }
 }
@@ -3334,7 +3334,7 @@ fn diagram_metadata(
             initial_nodes: relationships
                 .iter()
                 .filter(|relationship| {
-                    relationship.kind == spec42_generator_protocol::RelationshipKind::InitialState
+                    relationship.kind == sysmvp_generator_protocol::RelationshipKind::InitialState
                 })
                 .map(|relationship| relationship.source_occurrence.clone())
                 .collect(),
@@ -3398,7 +3398,7 @@ fn grid_trace_matrix(
     second: &[DiagramOccurrenceIdentity],
     nested: &[DiagramOccurrenceIdentity],
 ) -> DiagramViewMetadata {
-    use spec42_generator_protocol::{DiagramGridCell, DiagramGridLayout, Metaclass as M};
+    use sysmvp_generator_protocol::{DiagramGridCell, DiagramGridLayout, Metaclass as M};
     let ordered = in_declaration_order(roots, elements);
     let relationships = edges
         .iter()
@@ -3540,7 +3540,7 @@ fn grid_table(
         .map(|edge| &edge.origin_occurrence)
         .collect::<Vec<_>>();
     DiagramViewMetadata::Grid {
-        layout: spec42_generator_protocol::DiagramGridLayout::ElementTable,
+        layout: sysmvp_generator_protocol::DiagramGridLayout::ElementTable,
         rows: in_declaration_order(roots, elements)
             .into_iter()
             .filter(|root| !origins.contains(&root))
@@ -3565,7 +3565,7 @@ fn grid_metadata(
     elements: &[DiagramElement],
     edges: &[DiagramEdge],
     selection: Option<(
-        spec42_generator_protocol::DiagramMatrixSelection,
+        sysmvp_generator_protocol::DiagramMatrixSelection,
         &[DiagramOccurrenceIdentity],
     )>,
     axes: Option<(
@@ -3573,7 +3573,7 @@ fn grid_metadata(
         Vec<DiagramOccurrenceIdentity>,
     )>,
 ) -> DiagramViewMetadata {
-    use spec42_generator_protocol::{
+    use sysmvp_generator_protocol::{
         DiagramGridCell, DiagramGridLayout, DiagramMatrixRelationship, DiagramMatrixRows,
         RelationshipKind,
     };
@@ -3621,7 +3621,7 @@ fn grid_metadata(
     // A selected relationship can be added to an empty cell, so its axes list every exposed
     // element that can take that end, not only the ones that already do.
     let can_be = |root: &DiagramOccurrenceIdentity, source: bool| {
-        use spec42_generator_protocol::Metaclass as M;
+        use sysmvp_generator_protocol::Metaclass as M;
         if inherited.contains(root) {
             return false;
         }
@@ -3749,8 +3749,8 @@ fn resolved_relationship(
     }
 }
 
-fn unsupported(code: &str, message: &str) -> spec42_generator_protocol::UnsupportedReason {
-    spec42_generator_protocol::UnsupportedReason {
+fn unsupported(code: &str, message: &str) -> sysmvp_generator_protocol::UnsupportedReason {
+    sysmvp_generator_protocol::UnsupportedReason {
         code: code.to_owned(),
         message: message.to_owned(),
     }
@@ -3777,7 +3777,7 @@ fn diagram_presentation_key(
     occurrence: &sysml_query::resolved_slice::DiagramOccurrenceIdentity,
 ) -> String {
     let mut hash = Sha256::new();
-    hash.update(b"spec42-diagram-presentation-v1\0");
+    hash.update(b"sysmvp-diagram-presentation-v1\0");
     hash.update(occurrence.stable_key().as_bytes());
     format!("p:{}", lower_hex(&hash.finalize()))
 }
@@ -3785,7 +3785,7 @@ fn diagram_presentation_key(
 /// The catalog handle of `view` (a boundary token) as one of its diagram kinds.
 fn diagram_handle(view: &str, kind: sysml_query::resolved_slice::DiagramViewKind) -> String {
     let mut hash = Sha256::new();
-    hash.update(b"spec42-generator-diagram-handle-v1\0");
+    hash.update(b"sysmvp-generator-diagram-handle-v1\0");
     hash.update(view.as_bytes());
     hash.update(b"\0");
     hash.update(format!("{:?}", diagram_kind(kind)).as_bytes());
@@ -3799,7 +3799,7 @@ fn default_view_handle(
     kind: sysml_query::resolved_slice::DiagramViewKind,
 ) -> String {
     let mut hash = Sha256::new();
-    hash.update(b"spec42-generator-default-view-handle-v1\0");
+    hash.update(b"sysmvp-generator-default-view-handle-v1\0");
     hash.update(document.as_bytes());
     hash.update(b"\0");
     hash.update(format!("{:?}", diagram_kind(kind)).as_bytes());
@@ -3823,7 +3823,7 @@ fn default_view_name(kind: sysml_query::resolved_slice::DiagramViewKind) -> &'st
 
 fn handle_from_semantic_id(id: &str) -> String {
     let mut hash = Sha256::new();
-    hash.update(b"spec42-generator-handle-v2\0");
+    hash.update(b"sysmvp-generator-handle-v2\0");
     hash.update(id.as_bytes());
     format!("h:{}", lower_hex(&hash.finalize()))
 }
@@ -4055,8 +4055,8 @@ fn diagram_notation_role(kind: ElementKind) -> DiagramNotationRole {
         Metaclass::Unrecognized(_) => DiagramNotationRole::Unsupported,
     }
 }
-fn wire_summary(value: ElementSummary) -> spec42_generator_protocol::ElementSummary {
-    spec42_generator_protocol::ElementSummary {
+fn wire_summary(value: ElementSummary) -> sysmvp_generator_protocol::ElementSummary {
+    sysmvp_generator_protocol::ElementSummary {
         handle: value.handle,
         semantic_id: value.semantic_id,
         metaclass: value.metaclass,
@@ -4066,8 +4066,8 @@ fn wire_summary(value: ElementSummary) -> spec42_generator_protocol::ElementSumm
     }
 }
 
-fn wire_range(range: SourceRange) -> spec42_generator_protocol::SourceRange {
-    spec42_generator_protocol::SourceRange {
+fn wire_range(range: SourceRange) -> sysmvp_generator_protocol::SourceRange {
+    sysmvp_generator_protocol::SourceRange {
         start_line: range.start_line,
         start_character: range.start_character,
         end_line: range.end_line,
@@ -4087,7 +4087,7 @@ fn source_range(range: sysml_query::resolved_slice::TextRange) -> SourceRange {
 /// never refused for an expression bound; it is drawn without the multiplicity instead.
 fn diagram_multiplicity(
     value: MultiplicityFacts,
-) -> Option<spec42_generator_protocol::Multiplicity> {
+) -> Option<sysmvp_generator_protocol::Multiplicity> {
     match value {
         MultiplicityFacts::Absent => None,
         MultiplicityFacts::Declared {
@@ -4095,7 +4095,7 @@ fn diagram_multiplicity(
             upper,
             ordered,
             nonunique,
-        } => Some(spec42_generator_protocol::Multiplicity {
+        } => Some(sysmvp_generator_protocol::Multiplicity {
             lower: bound(lower).ok()?,
             upper: bound(upper).ok()?,
             ordered,
@@ -4115,8 +4115,8 @@ fn bound(value: MultiplicityBound) -> Result<Option<String>, ModelQueryError> {
         }
     }
 }
-fn expression_literal(value: &EvaluatedScalar) -> spec42_generator_protocol::ExpressionLiteral {
-    use spec42_generator_protocol::{ExpressionLiteral, LiteralValue};
+fn expression_literal(value: &EvaluatedScalar) -> sysmvp_generator_protocol::ExpressionLiteral {
+    use sysmvp_generator_protocol::{ExpressionLiteral, LiteralValue};
     let mut value = value;
     let mut units = Vec::new();
     while let EvaluatedScalar::Quantity { magnitude, unit } = value {
@@ -4411,7 +4411,7 @@ mod tests {
 
     #[test]
     fn expression_literal_mapping_preserves_scalar_types() {
-        use spec42_generator_protocol::{ExpressionLiteral, LiteralValue as Wire};
+        use sysmvp_generator_protocol::{ExpressionLiteral, LiteralValue as Wire};
         let cases = [
             (EvaluatedScalar::Boolean(true), Wire::Boolean(true)),
             (
@@ -4452,7 +4452,7 @@ mod tests {
 
     #[test]
     fn expression_query_returns_value_loop_and_guard_trees() {
-        use spec42_generator_protocol::{ExpressionNodeKind, ExpressionStatus};
+        use sysmvp_generator_protocol::{ExpressionNodeKind, ExpressionStatus};
         let view = view_for(
             "package Flow {
                 action def Check {
@@ -4505,7 +4505,7 @@ mod tests {
 
     #[test]
     fn connector_ends_keep_the_usage_hop_of_a_dotted_end() {
-        use spec42_generator_protocol::{ConnectorEndEndpoint, EndpointTarget};
+        use sysmvp_generator_protocol::{ConnectorEndEndpoint, EndpointTarget};
         let view = view_for(
             "package Sense {
                 part def Sensor { attribute reading; }
@@ -4527,7 +4527,7 @@ mod tests {
         assert_eq!(ends.len(), 2);
         assert_eq!(ends[0].index, 0);
         assert_eq!(ends[1].index, 1);
-        let path = |end: &spec42_generator_protocol::ConnectorEnd| match &end.endpoint {
+        let path = |end: &sysmvp_generator_protocol::ConnectorEnd| match &end.endpoint {
             ConnectorEndEndpoint::FeatureChain { path, authored } => {
                 let names = path
                     .iter()

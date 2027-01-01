@@ -14,9 +14,8 @@ Check:
 
 - which config file is in use
 - which standard-library path was resolved
-- whether that path is the bundled materialization, a prior on-disk install, or only a compatibility fallback
+- whether that path is the bundled materialization or a prior on-disk install
 - whether the resolved library paths actually exist
-- whether the CLI fell back to a legacy VS Code standard-library install
 
 If you need machine-readable output:
 
@@ -45,12 +44,12 @@ What to do:
 2. If needed, pass `--workspace-root` explicitly.
 3. Add `--library-path` or `--stdlib-path` explicitly to confirm the issue.
 4. Run `sysmvp doctor` and confirm `stdlib source` is **bundled** (or an explicit override you expect).
-5. Re-run `sysmvp check ...`; validation advice points at `--stdlib-path` / `SPEC42_STDLIB_PATH` if library roots are still missing.
+5. Re-run `sysmvp check ...`; validation advice points at `--stdlib-path` / `SYSMVP_STDLIB_PATH` if library roots are still missing.
 
 For restricted development environments, point SysMVP's user directories at writable locations:
 
 ```bash
-SPEC42_CONFIG_DIR=/tmp/spec42/config SPEC42_DATA_DIR=/tmp/spec42/data sysmvp check path/to/model-or-workspace
+SYSMVP_CONFIG_DIR=/tmp/sysmvp/config SYSMVP_DATA_DIR=/tmp/sysmvp/data sysmvp check path/to/model-or-workspace
 ```
 
 ## No standard library is found
@@ -70,13 +69,12 @@ What `sysmvp` tries, in order:
 4. default user config
 5. materialized install under the SysMVP data directory (including embedded **bundled**)
 6. first-time materialization from the **embedded** standard library in the binary
-7. legacy VS Code standard-library install location
 
 What to do:
 
 1. Run `sysmvp doctor` and check `resolved stdlib` / `stdlib source`.
 2. If you use a custom checkout, pass `--stdlib-path /path/to/sysml.library`.
-3. If the data directory is not writable, set `SPEC42_DATA_DIR` to a writable cache directory.
+3. If the data directory is not writable, set `SYSMVP_DATA_DIR` to a writable cache directory.
 4. Use `sysmvp stdlib clear-cache` only to delete materialized files (they are re-extracted on next run).
 5. Use `--no-stdlib` only when you intentionally want to validate without it.
 

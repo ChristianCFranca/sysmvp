@@ -2,7 +2,7 @@
 import type { TraceScopeDocument } from "./TraceScopeDocument";
 
 /**
- * `spec42/traceScope` result.
+ * `sysmvp/traceScope` result.
  */
 export type TraceScopeResult = { modelDigest: string,
 /**

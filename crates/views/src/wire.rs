@@ -302,13 +302,13 @@ pub enum ExposureObstacle {
     },
 }
 
-/// `spec42/viewSpecification` parameters: the specification of one catalog view.
+/// `sysmvp/viewSpecification` parameters: the specification of one catalog view.
 #[derive(Debug, Clone, PartialEq, Deserialize, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ViewSpecificationParams {
     /// A source document of the publication the handle came from.
     pub model_uri: String,
-    /// A handle from `spec42/diagramViews` or `spec42/diagramPresentation` on the same
+    /// A handle from `sysmvp/diagramViews` or `sysmvp/diagramPresentation` on the same
     /// publication.
     pub handle: String,
     /// The publication the handle and the product it accompanies came from. Required: a
@@ -316,7 +316,7 @@ pub struct ViewSpecificationParams {
     pub expected_model_digest: String,
 }
 
-/// `spec42/viewSpecification` result: what one catalog view exposes, filters and renders.
+/// `sysmvp/viewSpecification` result: what one catalog view exposes, filters and renders.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ViewSpecificationResult {

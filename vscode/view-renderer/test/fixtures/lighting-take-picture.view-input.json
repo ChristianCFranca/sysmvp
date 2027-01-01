@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -1225,7 +1225,7 @@
    "shortName": null,
    "qualifiedName": "Lighting::takePicture",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
     "range": [
      80,
      9,
@@ -1262,7 +1262,7 @@
       "shortName": null,
       "qualifiedName": "Lighting::TakePicture",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
        "range": [
         55,
         15,

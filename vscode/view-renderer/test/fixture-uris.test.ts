@@ -6,7 +6,7 @@ import { machineUris, withStableUris } from "../scripts/fixture-uris.ts";
 import { FIXTURE_DIR } from "./support.ts";
 
 describe("fixture URIs", () => {
-  const stable = '"uri":"file:///spec42/a/M.sysml"';
+  const stable = '"uri":"file:///sysmvp/a/M.sysml"';
 
   it("rewrites the repository, however each tool spells its address", () => {
     for (const [written, repository] of [

@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Typed content identities and source manifests shared across Spec42 crates"
+description = "Typed content identities and source manifests shared across SysMVP crates"
 
 [dependencies]
 serde.workspace = true

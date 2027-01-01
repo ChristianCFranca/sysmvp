@@ -13,7 +13,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use sysml_query::resolved_slice::{PublicationModelDigest, PublishedModel};
 
-pub(crate) const DIAGRAM_PRESENTATION_METHOD: &str = "spec42/diagramPresentation";
+pub(crate) const DIAGRAM_PRESENTATION_METHOD: &str = "sysmvp/diagramPresentation";
 /// The fork view renderer's frame input: the specification document of one catalog view.
 pub(crate) use views::wire::{ViewSpecificationParams, ViewSpecificationResult};
 pub(crate) use views::VIEW_SPECIFICATION_METHOD;
@@ -25,7 +25,7 @@ const MAX_MODEL_VIEWS: usize = 4;
 /// Whether the editor's view catalog lists a default view of each document. Off: a view of a
 /// whole file was rarely useful and crowded the Views list, so a model without views opens on
 /// Create View's suggestions instead. The default views come back as a view of the element at the
-/// cursor (#598); `spec42 diagram --default` still renders them.
+/// cursor (#598); `sysmvp diagram --default` still renders them.
 const OFFER_DEFAULT_VIEWS: bool = false;
 
 #[derive(Debug, Deserialize)]
@@ -96,7 +96,7 @@ pub(crate) type DiagramViewsParams = StateTransitionViewsParams;
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub(crate) struct DiagramParams {
     pub(crate) model_uri: String,
-    /// A handle from `spec42/diagramViews` on the same publication.
+    /// A handle from `sysmvp/diagramViews` on the same publication.
     pub(crate) handle: String,
     pub(crate) expected_model_digest: Option<String>,
     /// Browser view only: the keys of the rows whose members to load (`metadata.rows[].key` of
@@ -105,7 +105,7 @@ pub(crate) struct DiagramParams {
     pub(crate) expanded: Vec<String>,
 }
 
-/// `spec42/diagram`: the diagram product of one catalog view, built natively.
+/// `sysmvp/diagram`: the diagram product of one catalog view, built natively.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct DiagramResult {
@@ -450,7 +450,7 @@ pub(crate) struct StateTransitionSourceChoice {
 }
 
 pub(crate) struct GeneratorService {
-    /// Runs Wasm generators (`spec42/generate`). Diagrams and the view catalog do not need it, so a
+    /// Runs Wasm generators (`sysmvp/generate`). Diagrams and the view catalog do not need it, so a
     /// runtime that fails to start only disables plugin generation.
     runtime: std::result::Result<Arc<GeneratorRuntime>, String>,
     /// Entries are keyed by the digest of the exact core Wasm bytes. `PreparedGenerator` already
@@ -577,7 +577,7 @@ impl GeneratorService {
         // A catalog handle is valid only on the model view that minted it, and this cache may
         // evict and rebuild the view of a publication that is still current. Handles are
         // deterministic per publication, so minting both catalogs on every view keeps a handle
-        // from `spec42/diagramViews` or `spec42/stateTransitionViews` valid for the whole
+        // from `sysmvp/diagramViews` or `sysmvp/stateTransitionViews` valid for the whole
         // publication. A catalog that cannot be listed mints nothing and reports its error when
         // requested.
         let _ = model.diagram_views();
@@ -945,8 +945,8 @@ fn lower_hex(bytes: &[u8]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use spec42_generator_protocol::COMPATIBILITY_TOKEN;
     use sysml_query::source::{SourceKind, SourceService};
+    use sysmvp_generator_protocol::COMPATIBILITY_TOKEN;
 
     #[test]
     fn bounded_cache_evicts_one_deterministic_entry() {
@@ -1048,13 +1048,13 @@ mod tests {
         let packed_result = 2_u64 << 32 | 1024;
         wat::parse_str(format!(
             r#"(module ${name}
-              (import "spec42" "query" (func $query (param i32 i32 i32 i32 i32) (result i64)))
-              (import "spec42" "diagnostic" (func $diagnostic (param i32 i32 i32 i32 i32)))
+              (import "sysmvp" "query" (func $query (param i32 i32 i32 i32 i32) (result i64)))
+              (import "sysmvp" "diagnostic" (func $diagnostic (param i32 i32 i32 i32 i32)))
               (memory (export "memory") 1)
               (data (i32.const 1024) "\00\00")
-              (func (export "spec42_abi_version") (result i64) (i64.const {COMPATIBILITY_TOKEN}))
-              (func (export "spec42_alloc") (param i32) (result i32) (i32.const 2048))
-              (func (export "spec42_generate") (param i32 i32) (result i64)
+              (func (export "sysmvp_abi_version") (result i64) (i64.const {COMPATIBILITY_TOKEN}))
+              (func (export "sysmvp_alloc") (param i32) (result i32) (i32.const 2048))
+              (func (export "sysmvp_generate") (param i32 i32) (result i64)
                 (i64.const {packed_result})))"#
         ))
         .expect("valid guest")

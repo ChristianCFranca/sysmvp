@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "OccurrenceDefinitionPrefix modifiers are retained and emitted for every connection-like definition kind -- connection, interface, allocation, and flow -- with the authored keyword's exact span, so both BasicDefinitionPrefix alternatives and the unprefixed state are distinguishable (spec42 Gap 58)."))
+(snapshot (type semantic) (description "OccurrenceDefinitionPrefix modifiers are retained and emitted for every connection-like definition kind -- connection, interface, allocation, and flow -- with the authored keyword's exact span, so both BasicDefinitionPrefix alternatives and the unprefixed state are distinguishable (sysmvp Gap 58)."))
 ~~~
 # SOURCE
 ~~~sysml

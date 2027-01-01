@@ -1262,7 +1262,7 @@ mod state_body_member_tests {
         crate::parser::span::test_input(text)
     }
 
-    /// Spec42 Gap 42: `attribute :>> isTriggerDuring;` (Systems Library `States.sysml`) is a
+    /// SysMVP Gap 42: `attribute :>> isTriggerDuring;` (Systems Library `States.sysml`) is a
     /// typed attribute-usage member of a state body, not opaque recovery text.
     #[test]
     fn state_body_dispatches_an_attribute_redefinition_member() {
@@ -1276,7 +1276,7 @@ mod state_body_member_tests {
         assert!(usage.value.name.is_none());
     }
 
-    /// Spec42 Gap 42: `action :>> subactions :> middle { }` declares an anonymous action usage
+    /// SysMVP Gap 42: `action :>> subactions :> middle { }` declares an anonymous action usage
     /// whose leading specialization clauses stand in for the name.
     #[test]
     fn state_body_dispatches_an_anonymous_action_redefinition_member() {
@@ -1291,7 +1291,7 @@ mod state_body_member_tests {
         assert!(usage.value.name.is_none());
     }
 
-    /// Spec42 Gap 42: the Systems Library's per-end-multiplicity succession spelling.
+    /// SysMVP Gap 42: the Systems Library's per-end-multiplicity succession spelling.
     #[test]
     fn state_body_dispatches_a_succession_member() {
         let src = input(
@@ -1313,7 +1313,7 @@ mod state_body_member_tests {
         assert!(usage.value.target_multiplicity.is_some());
     }
 
-    /// Spec42 Gap 42: `assert constraint { ... }` is a typed member of a state body.
+    /// SysMVP Gap 42: `assert constraint { ... }` is a typed member of a state body.
     #[test]
     fn state_body_dispatches_an_assert_constraint_member() {
         let (rest, node) =

@@ -2,7 +2,7 @@
 import type { TraceAt } from "./TraceAt";
 
 /**
- * `spec42/traceFocus` parameters: the trace of the element at a cursor, or of a known element.
+ * `sysmvp/traceFocus` parameters: the trace of the element at a cursor, or of a known element.
  */
 export type TraceFocusParams = {
 /**

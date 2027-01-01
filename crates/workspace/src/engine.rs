@@ -19,7 +19,7 @@ pub struct HostEngineMetadata {
 }
 
 #[derive(Debug)]
-pub struct Spec42Engine {
+pub struct SysmvpEngine {
     cache_dir: PathBuf,
     catalog: LibraryCatalog,
     metadata: HostEngineMetadata,
@@ -44,7 +44,7 @@ pub struct EngineBuilder {
     config_no_stdlib: bool,
 }
 
-impl Spec42Engine {
+impl SysmvpEngine {
     pub fn builder() -> EngineBuilder {
         EngineBuilder::default()
     }
@@ -177,10 +177,10 @@ impl EngineBuilder {
         self
     }
 
-    pub fn build(self) -> WorkspaceResult<Spec42Engine> {
+    pub fn build(self) -> WorkspaceResult<SysmvpEngine> {
         let cache_dir = self.cache_dir.ok_or_else(|| {
             WorkspaceError::unresolved_library_environment(
-                "cache_dir is required to build a Spec42Engine",
+                "cache_dir is required to build a SysmvpEngine",
             )
         })?;
 
@@ -202,7 +202,7 @@ impl EngineBuilder {
 
         let catalog = resolve_library_catalog(&request)
             .map_err(|error| WorkspaceError::unresolved_library_environment(error.to_string()))?;
-        Ok(Spec42Engine {
+        Ok(SysmvpEngine {
             cache_dir,
             catalog,
             metadata: HostEngineMetadata {

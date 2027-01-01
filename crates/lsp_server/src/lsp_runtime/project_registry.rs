@@ -361,7 +361,7 @@ impl ProjectRegistry {
             .collect()
     }
 
-    /// The root a document's tool-owned files (`.spec42/`) live under, and whether it is a
+    /// The root a document's tool-owned files (`.sysmvp/`) live under, and whether it is a
     /// manifest project rather than the editor-root fallback. `None` for a loose document, which
     /// has no root that stays the same however it is opened.
     pub(crate) fn tool_root(&self, uri: &Url) -> Option<(PathBuf, bool)> {
@@ -993,7 +993,7 @@ mod tests {
         fs::create_dir(&library).unwrap();
         fs::write(root.join("App.sysml"), "package App;").unwrap();
         fs::write(library.join("Types.sysml"), "package Types;").unwrap();
-        fs::write(root.join("spec42.toml"), "library_paths = ['../library']").unwrap();
+        fs::write(root.join("sysmvp.toml"), "library_paths = ['../library']").unwrap();
         fs::write(root.join("syside.toml"), "include = []").unwrap();
         let registry = ProjectRegistry::new(
             Services::default(),
@@ -1052,7 +1052,7 @@ mod tests {
             .await
             .unwrap();
         assert!(registry.handle_for_uri(&draft).await.is_some());
-        fs::write(root.join("spec42.toml"), "exclude = ['scratch/**']").unwrap();
+        fs::write(root.join("sysmvp.toml"), "exclude = ['scratch/**']").unwrap();
         registry.rediscover().await;
         assert!(registry.handle_for_uri(&draft).await.is_none());
         assert!(registry.query_handle_for_uri(&draft, None).is_err());
@@ -1061,7 +1061,7 @@ mod tests {
             replacement.snapshot().index.get(&model).unwrap().content(),
             "package Unsaved;"
         );
-        fs::remove_file(root.join("spec42.toml")).unwrap();
+        fs::remove_file(root.join("sysmvp.toml")).unwrap();
         registry.rediscover().await;
         assert!(registry.handle_for_uri(&draft).await.is_some());
     }
@@ -1069,7 +1069,7 @@ mod tests {
     #[tokio::test]
     async fn malformed_source_configuration_is_an_explicit_project_admission_error() {
         let temp = tempfile::tempdir().unwrap();
-        fs::write(temp.path().join("spec42.toml"), "include = 4").unwrap();
+        fs::write(temp.path().join("sysmvp.toml"), "include = 4").unwrap();
         let uri = Url::from_file_path(temp.path().join("Model.sysml")).unwrap();
         let registry = ProjectRegistry::new(
             Services::default(),

@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -5001,7 +5001,7 @@
    "shortName": null,
    "qualifiedName": "ActionFlowDetails::details",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
     "range": [
      64,
      9,
@@ -5038,7 +5038,7 @@
       "shortName": null,
       "qualifiedName": "ActionFlowDetails::Pipeline",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
        "range": [
         18,
         15,

@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "`that` is a declared feature of the Kernel Semantic Library (Base::things::that), not a language keyword: it is authorable as a declaration and reaches expressions as an ordinary arena-backed reference, so declaration and reference stay distinct identities and reserving the spelling would make the library itself unparseable (spec42 Gap 41)."))
+(snapshot (type semantic) (description "`that` is a declared feature of the Kernel Semantic Library (Base::things::that), not a language keyword: it is authorable as a declaration and reaches expressions as an ordinary arena-backed reference, so declaration and reference stay distinct identities and reserving the spelling would make the library itself unparseable (sysmvp Gap 41)."))
 ~~~
 # SOURCE
 ~~~sysml

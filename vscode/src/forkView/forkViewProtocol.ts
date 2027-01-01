@@ -34,7 +34,7 @@ export type ForkViewFollow = {
   indexing: { done: number; total: number } | null;
 };
 
-/** The renderer's input as the panel sends it: the shape `spec42 diagram --format view-input` writes. */
+/** The renderer's input as the panel sends it: the shape `sysmvp diagram --format view-input` writes. */
 export type ForkViewInput = {
   product: DiagramProduct;
   specification: ViewSpecificationDocument | null;

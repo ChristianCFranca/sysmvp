@@ -180,30 +180,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "spec42-example-generator"
-version = "0.1.0"
-dependencies = [
- "spec42-generator-sdk",
-]
-
-[[package]]
-name = "spec42-generator-protocol"
-version = "0.13.0"
-dependencies = [
- "postcard-schema",
- "serde",
-]
-
-[[package]]
-name = "spec42-generator-sdk"
-version = "0.13.0"
-dependencies = [
- "postcard",
- "serde",
- "spec42-generator-protocol",
-]
-
-[[package]]
 name = "spin"
 version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -238,6 +214,30 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "sysmvp-example-generator"
+version = "0.1.0"
+dependencies = [
+ "sysmvp-generator-sdk",
+]
+
+[[package]]
+name = "sysmvp-generator-protocol"
+version = "0.16.0"
+dependencies = [
+ "postcard-schema",
+ "serde",
+]
+
+[[package]]
+name = "sysmvp-generator-sdk"
+version = "0.16.0"
+dependencies = [
+ "postcard",
+ "serde",
+ "sysmvp-generator-protocol",
 ]
 
 [[package]]

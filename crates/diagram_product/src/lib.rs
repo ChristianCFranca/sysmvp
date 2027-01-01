@@ -3,8 +3,8 @@
 //! JSON document `diagram_draw` renders -- documents, sources and semantic references interned
 //! once and referenced by index.
 //!
-//! This is the single implementation of the product format. Spec42's LSP (`spec42/diagram`), CLI
-//! (`spec42 diagram`) and snapshot tool call it directly.
+//! This is the single implementation of the product format. SysMVP's LSP (`sysmvp/diagram`), CLI
+//! (`sysmvp diagram`) and snapshot tool call it directly.
 
 pub mod wire;
 
@@ -12,7 +12,7 @@ use std::collections::BTreeMap;
 
 use serde::Serialize;
 use serde_json::{json, Value};
-use spec42_generator_protocol as model;
+use sysmvp_generator_protocol as model;
 
 /// Version of the product format `diagram_draw` consumes.
 pub const SCHEMA_VERSION: u32 = 17;

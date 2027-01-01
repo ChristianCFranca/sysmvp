@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -1491,7 +1491,7 @@
    "shortName": null,
    "qualifiedName": "DroneVerdicts::requirements",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
     "range": [
      42,
      9,
@@ -1528,7 +1528,7 @@
       "shortName": "SYS-01",
       "qualifiedName": "DroneVerdicts::Requirements::maxMass",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
        "range": [
         23,
         31,
@@ -1554,7 +1554,7 @@
       "shortName": "SYS-02",
       "qualifiedName": "DroneVerdicts::Requirements::quiet",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
        "range": [
         29,
         31,
@@ -1580,7 +1580,7 @@
       "shortName": null,
       "qualifiedName": "DroneVerdicts::Design::light",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
        "range": [
         11,
         13,
@@ -1606,7 +1606,7 @@
       "shortName": null,
       "qualifiedName": "DroneVerdicts::Design::heavy",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
        "range": [
         14,
         13,
@@ -1632,7 +1632,7 @@
       "shortName": null,
       "qualifiedName": "DroneVerdicts::Design::sketch",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
        "range": [
         17,
         13,

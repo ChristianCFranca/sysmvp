@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/BedsideRound.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/BedsideRound.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -3043,7 +3043,7 @@
    "shortName": null,
    "qualifiedName": "BedsideRound::hourlyRoundView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/BedsideRound.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/BedsideRound.sysml",
     "range": [
      49,
      9,
@@ -3080,7 +3080,7 @@
       "shortName": null,
       "qualifiedName": "BedsideRound::HourlyRound",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/BedsideRound.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/BedsideRound.sysml",
        "range": [
         14,
         19,

@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "Spec42 285: ActionBodyItem admits ViewUsage through NonBehaviorBodyItem and StructureUsageMember in definitions, usages, and nested action bodies; typed views retain their full bodies."))
+(snapshot (type semantic) (description "SysMVP 285: ActionBodyItem admits ViewUsage through NonBehaviorBodyItem and StructureUsageMember in definitions, usages, and nested action bodies; typed views retain their full bodies."))
 ~~~
 # SOURCE
 ~~~sysml

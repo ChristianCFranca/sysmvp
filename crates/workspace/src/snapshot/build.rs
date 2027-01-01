@@ -16,10 +16,10 @@ use library_catalog::{
 use sysml_query::resolved_slice::PublishedModel;
 
 use crate::snapshot::metadata::HostArtifactMetadata;
-use crate::snapshot::output::Spec42ProjectionOutput;
+use crate::snapshot::output::SysmvpProjectionOutput;
 use crate::snapshot::request::{ValidationTiming, WorkspaceLoadRequest};
 use crate::snapshot::validation::{collect_host_validation_report, HostValidationReport};
-use crate::Spec42Engine;
+use crate::SysmvpEngine;
 
 /// Immutable workspace snapshot built once and queried by hosts and server adapters.
 #[derive(Debug)]
@@ -118,11 +118,11 @@ impl HostWorkspaceSnapshot {
     /// Consume the snapshot and return a typed projection output.
     ///
     /// Ensures validation has run, then moves the typed structs into a
-    /// [`Spec42ProjectionOutput`] so the caller can persist or inspect them
+    /// [`SysmvpProjectionOutput`] so the caller can persist or inspect them
     /// without going through JSON.
-    pub fn into_projection_output(self) -> WorkspaceResult<Spec42ProjectionOutput> {
+    pub fn into_projection_output(self) -> WorkspaceResult<SysmvpProjectionOutput> {
         let validation_report = self.ensure_validation()?.clone();
-        Ok(Spec42ProjectionOutput {
+        Ok(SysmvpProjectionOutput {
             metadata: self.metadata,
             validation_report,
         })
@@ -130,7 +130,7 @@ impl HostWorkspaceSnapshot {
 }
 
 pub(crate) fn build_workspace_snapshot(
-    engine: &Spec42Engine,
+    engine: &SysmvpEngine,
     catalog: &LibraryCatalog,
     metadata: &HostEngineMetadata,
     provider: impl SourceProvider,
@@ -248,7 +248,7 @@ pub(crate) fn build_workspace_snapshot(
         let requested = target_files.len();
         let message = if excluded_by_scope > 0 {
             format!(
-                "None of the {requested} requested source(s) were admitted. {excluded_by_scope} were excluded by the include/exclude of sysmvp.toml (formerly spec42.toml). include selects files inside the project; add an external folder with library_paths."
+                "None of the {requested} requested source(s) were admitted. {excluded_by_scope} were excluded by the include/exclude of sysmvp.toml. include selects files inside the project; add an external folder with library_paths."
             )
         } else {
             format!(
@@ -336,7 +336,7 @@ pub(crate) fn init_validation_report(
 }
 
 pub fn load_workspace_snapshot(
-    engine: &Spec42Engine,
+    engine: &SysmvpEngine,
     provider: impl SourceProvider,
     request: WorkspaceLoadRequest,
     context: HostContext,

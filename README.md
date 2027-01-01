@@ -300,8 +300,7 @@ sysmvp check path/to/model        # diagnostics for a folder, exit code 1 on err
 sysmvp diagram path/to/model --view Package::structureView -o structure.svg
 ```
 
-Each release ships it on its own for every platform (`sysmvp-cli-<version>-<platform>`). Up to 0.11.2
-the command was called `spec42`, and that name still works as an alias.
+Each release ships it on its own for every platform (`sysmvp-cli-<version>-<platform>`).
 
 ## The numbers
 
@@ -358,7 +357,7 @@ left, and the few cases where the pilot itself is wrong, is in
 
 | Path | What it is |
 | --- | --- |
-| [`FORK.md`](FORK.md) | How SysMVP differs from upstream Spec42, how it syncs, rules for pull requests. |
+| [`FORK.md`](FORK.md) | Where SysMVP comes from, what changed since, the vendored parser. |
 | `crates/` | The Rust language server, CLI and semantic engine, plus the `views` crate. |
 | `vscode/` | The VS Code extension. `vscode/view-renderer` draws the views, `vscode/src/forkView` hosts them. |
 | [`specifications/`](specifications/README.md) | The pinned SysML 2.0 and KerML 1.0 rules: OCL constraints from the XMI and statements from the text. |
@@ -368,7 +367,7 @@ left, and the few cases where the pilot itself is wrong, is in
 | `vendor/sysml-v2-parser` | The parser, vendored so parser fixes ship with the checks that need them. |
 | [`brand/`](brand/README.md) | Logo, icon, colours and how to use them. |
 | `planning/` | Open work. |
-| `docs/` | Upstream's user and reference documentation; differences are in `FORK.md`. |
+| `docs/` | User, reference and contributor documentation. |
 
 To build from source, see [DEVELOPMENT.md](DEVELOPMENT.md).
 
@@ -377,8 +376,8 @@ To build from source, see [DEVELOPMENT.md](DEVELOPMENT.md).
 SysMVP stands on [Spec42](https://github.com/elan8/spec42) by Elan8. Its language server,
 semantic engine and command line are the foundation everything here is built on, and most of
 the code in this repository is theirs. Thank you for building it in the open and under a licence
-that made this project possible. SysMVP follows upstream by merge (see `FORK.md`), is a personal
-project, and is not affiliated with Elan8.
+that made this project possible. SysMVP is now developed on its own (see `FORK.md`), is a
+personal project, and is not affiliated with Elan8.
 
 The OMG [SysML v2 pilot implementation](https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation)
 is the second reader every check here is compared with. It is downloaded and run only as a test

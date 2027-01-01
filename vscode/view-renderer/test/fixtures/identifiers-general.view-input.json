@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -1524,7 +1524,7 @@
    "shortName": null,
    "qualifiedName": "Kiosk::everything",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
     "range": [
      24,
      9,
@@ -1561,7 +1561,7 @@
       "shortName": "P-1",
       "qualifiedName": "Kiosk::Hardware",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         1,
         20,
@@ -1587,7 +1587,7 @@
       "shortName": "D-1",
       "qualifiedName": "Kiosk::Machine",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         2,
         21,
@@ -1613,7 +1613,7 @@
       "shortName": "M-0",
       "qualifiedName": "Kiosk::kiosk",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         7,
         17,
@@ -1639,7 +1639,7 @@
       "shortName": "M-9",
       "qualifiedName": "Kiosk::",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         8,
         4,
@@ -1665,7 +1665,7 @@
       "shortName": null,
       "qualifiedName": "Kiosk::BuyTicket",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         10,
         17,
@@ -1691,7 +1691,7 @@
       "shortName": "UC-1",
       "qualifiedName": "Kiosk::buyTicket",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         11,
         22,
@@ -1717,7 +1717,7 @@
       "shortName": "F-0",
       "qualifiedName": "Kiosk::sell",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         12,
         19,
@@ -1743,7 +1743,7 @@
       "shortName": "S-0",
       "qualifiedName": "Kiosk::modes",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         17,
         18,

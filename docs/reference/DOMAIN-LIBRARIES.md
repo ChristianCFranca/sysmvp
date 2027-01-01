@@ -3,7 +3,7 @@
 # Domain libraries
 
 Elan8 domain libraries provide reusable SysML v2 **vocabulary** for things in the system.
-This overview is generated from the bundled KPAR artifact so it matches what Spec42 ships.
+This overview is generated from the bundled KPAR artifact so it matches what SysMVP ships.
 
 | | |
 | --- | --- |
@@ -72,7 +72,7 @@ Tree of source files inside the KPAR. Package names are scanned from each `.sysm
       - `model/technical/thermal/Thermal.sysml` — `Thermal`
   - `model/Elan8.sysml` — `Elan8`
 
-## In Spec42
+## In SysMVP
 
 - Open the **Library** view to search and browse these symbols.
 - See [Projects and libraries](../user/LIBRARIES.md) for custom paths and Sysand.

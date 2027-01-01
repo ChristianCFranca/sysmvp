@@ -44,7 +44,7 @@
 //! [`FeaturePrefixHead`] is an enum, not two optional fields, because `FeaturePrefix` is a
 //! *choice*: `EndFeaturePrefix` and `BasicFeaturePrefix` are alternatives, and `direction` lives
 //! only in the second. That makes `in end feature x;` unrepresentable rather than merely unparsed
-//! -- the conclusion `tests/snapshots/spec42/end_prefix_recovery.md` pins. For the same reason
+//! -- the conclusion `tests/snapshots/sysmvp/end_prefix_recovery.md` pins. For the same reason
 //! `cross` hangs off the [`End`](FeaturePrefixHead::End) variant only, since
 //! `OwnedCrossFeatureMember` appears in that alternative and nowhere else.
 //!
@@ -214,7 +214,7 @@ impl BasicFeaturePrefix {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct EndFeaturePrefix {
     /// `isConstant ?= 'const'` preceding `end`, as the authored keyword's span
-    /// (`const end feature b;`, KerML `associations` fixture; spec42 Gap 36).
+    /// (`const end feature b;`, KerML `associations` fixture; sysmvp Gap 36).
     pub constant_span: Option<Span>,
     /// `isEnd ?= 'end'` -- required, so a [`Span`] and not an `Option<Span>`.
     pub end_span: Span,
@@ -266,7 +266,7 @@ pub struct OwnedCrossFeature {
 ///
 /// An enum because the grammar writes an alternation. Modelling it as two optional fields would
 /// make `in end feature x;` representable, and the direction-beside-`end` spelling is exactly what
-/// `tests/snapshots/spec42/end_prefix_recovery.md` pins as unauthorable.
+/// `tests/snapshots/sysmvp/end_prefix_recovery.md` pins as unauthorable.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum FeaturePrefixHead {

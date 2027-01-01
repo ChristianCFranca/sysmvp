@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/AutolandApproach.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/AutolandApproach.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -18630,7 +18630,7 @@
    "shortName": null,
    "qualifiedName": "AutolandApproach::automaticLandingView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/AutolandApproach.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/AutolandApproach.sysml",
     "range": [
      197,
      9,
@@ -18667,7 +18667,7 @@
       "shortName": null,
       "qualifiedName": "AutolandApproach::AutomaticLanding",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/AutolandApproach.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/AutolandApproach.sysml",
        "range": [
         33,
         19,

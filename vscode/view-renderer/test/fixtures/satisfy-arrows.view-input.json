@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -3730,7 +3730,7 @@
    "shortName": null,
    "qualifiedName": "PumpSatisfies::arrows",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
     "range": [
      35,
      9,
@@ -3767,7 +3767,7 @@
       "shortName": null,
       "qualifiedName": "PumpSatisfies::Limits",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
        "range": [
         9,
         12,
@@ -3793,7 +3793,7 @@
       "shortName": null,
       "qualifiedName": "PumpSatisfies::Design",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
        "range": [
         14,
         12,

@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -2762,7 +2762,7 @@
    "shortName": null,
    "qualifiedName": "WeatherStation::accepts",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
     "range": [
      83,
      9,
@@ -2799,7 +2799,7 @@
       "shortName": null,
       "qualifiedName": "WeatherStation::Watch",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
        "range": [
         11,
         15,

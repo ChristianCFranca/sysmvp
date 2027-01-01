@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "An enumeration body carries the complete AnnotatingElement production -- doc, comment, rep and @metadata -- interleaved with its enumerated values in source order, and each value keeps its own body and its `= expr` initializer (spec42 Gap 56)."))
+(snapshot (type semantic) (description "An enumeration body carries the complete AnnotatingElement production -- doc, comment, rep and @metadata -- interleaved with its enumerated values in source order, and each value keeps its own body and its `= expr` initializer (sysmvp Gap 56)."))
 ~~~
 # SOURCE
 ~~~sysml

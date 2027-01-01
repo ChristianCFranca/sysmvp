@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/tables/StationTables.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -278,7 +278,7 @@
    "shortName": null,
    "qualifiedName": "StationTables::TableViews::figures",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/tables/StationTables.sysml",
     "range": [
      37,
      13,
@@ -310,7 +310,7 @@
     "shortName": null,
     "qualifiedName": "StationTables::TableViews::figureColumns",
     "source": {
-     "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+     "uri": "file:///sysmvp/vscode/view-renderer/test/models/tables/StationTables.sysml",
      "range": [
       32,
       18,
@@ -330,7 +330,7 @@
       "shortName": null,
       "qualifiedName": "StationTables::Design",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/tables/StationTables.sysml",
        "range": [
         18,
         12,

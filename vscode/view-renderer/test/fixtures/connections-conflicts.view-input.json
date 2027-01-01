@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -990,7 +990,7 @@
    "shortName": null,
    "qualifiedName": "KettleConflicts::conflictMap",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
     "range": [
      86,
      9,
@@ -1027,7 +1027,7 @@
       "shortName": null,
       "qualifiedName": "KettleConflicts::Concerns",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
        "range": [
         21,
         12,

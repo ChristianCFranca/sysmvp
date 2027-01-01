@@ -3,7 +3,7 @@ use workspace::{
     WorkspaceLoadRequest,
 };
 
-fn engine(root: &std::path::Path) -> workspace::Spec42Engine {
+fn engine(root: &std::path::Path) -> workspace::SysmvpEngine {
     EngineBuilder::default()
         .cache_dir(root.join("cache"))
         .no_stdlib(true)
@@ -53,7 +53,7 @@ fn syside_toml_does_not_change_admission() {
 fn an_include_that_excludes_every_requested_file_fails_the_load() {
     let temp = tempfile::tempdir().unwrap();
     std::fs::write(temp.path().join("Model.sysml"), "package Model;").unwrap();
-    std::fs::write(temp.path().join("spec42.toml"), "include = ['missing/**']").unwrap();
+    std::fs::write(temp.path().join("sysmvp.toml"), "include = ['missing/**']").unwrap();
     let error = load(temp.path()).expect_err("empty admission must not succeed");
     let message = error.to_string();
     assert!(message.contains("sysmvp.toml"), "{message}");
@@ -64,7 +64,7 @@ fn an_include_that_excludes_every_requested_file_fails_the_load() {
 fn an_escaping_include_is_rejected_before_an_empty_export() {
     let temp = tempfile::tempdir().unwrap();
     std::fs::write(temp.path().join("Model.sysml"), "package Model;").unwrap();
-    std::fs::write(temp.path().join("spec42.toml"), "include = ['../library']").unwrap();
+    std::fs::write(temp.path().join("sysmvp.toml"), "include = ['../library']").unwrap();
     let error = load(temp.path()).expect_err("escaping include");
     let message = error.to_string();
     assert!(message.contains("escapes the project root"), "{message}");
@@ -76,7 +76,7 @@ fn excluded_files_are_omitted_from_the_validation_report() {
     std::fs::create_dir(temp.path().join("scratch")).unwrap();
     std::fs::write(temp.path().join("Model.sysml"), "package Model;").unwrap();
     std::fs::write(temp.path().join("scratch/Draft.sysml"), "package Draft;").unwrap();
-    std::fs::write(temp.path().join("spec42.toml"), "exclude = ['scratch/**']").unwrap();
+    std::fs::write(temp.path().join("sysmvp.toml"), "exclude = ['scratch/**']").unwrap();
     let snapshot = load(temp.path()).expect("partial exclude still admits Model");
     let uris = reported_uris(&snapshot);
     assert_eq!(uris.len(), 1);
@@ -95,7 +95,7 @@ fn project_library_paths_survive_manifest_dependency_filtering() {
         r#"{"name":"App","version":"1.0.0"}"#,
     )
     .unwrap();
-    std::fs::write(root.join("spec42.toml"), "library_paths = ['../library']").unwrap();
+    std::fs::write(root.join("sysmvp.toml"), "library_paths = ['../library']").unwrap();
     std::fs::write(
         root.join("Model.sysml"),
         "package Model { private import Types::*; part item : Item; }",

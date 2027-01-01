@@ -8,9 +8,9 @@ use std::fs;
 use std::path::PathBuf;
 
 use sysml_diagnostics::SemanticDiagnostic;
-use workspace::{validate_paths, EngineBuilder, Spec42Engine, ValidationRequest};
+use workspace::{validate_paths, EngineBuilder, SysmvpEngine, ValidationRequest};
 
-fn test_engine(cache: &tempfile::TempDir, library_paths: Vec<PathBuf>) -> Spec42Engine {
+fn test_engine(cache: &tempfile::TempDir, library_paths: Vec<PathBuf>) -> SysmvpEngine {
     EngineBuilder::default()
         .cache_dir(cache.path().to_path_buf())
         .no_stdlib(true)

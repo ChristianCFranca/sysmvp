@@ -1,5 +1,5 @@
-// Regenerates test/fixtures/*.view-input.json with the spec42 CLI:
-//   node scripts/update-fixtures.mjs [path/to/spec42] [name prefix]   (default: ../../target/debug/spec42, all)
+// Regenerates test/fixtures/*.view-input.json with the sysmvp CLI:
+//   node scripts/update-fixtures.mjs [path/to/sysmvp] [name prefix]   (default: ../../target/debug/sysmvp, all)
 // Absolute document URIs are rewritten to stable placeholders so fixtures are reproducible.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -9,7 +9,7 @@ import { withStableUris } from "./fixture-uris.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
-const binary = process.argv[2] ?? path.join(root, "target/debug/spec42");
+const binary = process.argv[2] ?? path.join(root, "target/debug/sysmvp");
 
 /** [fixture name, model directory relative to the repository, view qualified name]. */
 const FIXTURES = [

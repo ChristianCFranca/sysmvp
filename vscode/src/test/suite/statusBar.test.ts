@@ -1,5 +1,5 @@
 import * as assert from "assert";
-import { analysisStatusText, formatSpec42StatusBar } from "../../statusBar/statusBarViewModel";
+import { analysisStatusText, formatSysmvpStatusBar } from "../../statusBar/statusBarViewModel";
 
 describe("statusBar", () => {
   it("distinguishes pending, failed and cancelled retained analysis even with no diagnostics", () => {
@@ -11,7 +11,7 @@ describe("statusBar", () => {
     assert.strictEqual(analysisStatusText(undefined, 0, 0), "$(question) SysML: Analysis status unavailable");
   });
   it("formats degraded server state ahead of diagnostics", () => {
-    const vm = formatSpec42StatusBar(
+    const vm = formatSysmvpStatusBar(
       "degraded",
       "Workspace indexed with failures.",
       0,
@@ -24,7 +24,7 @@ describe("statusBar", () => {
   });
 
   it("formats ready diagnostics with action-oriented tooltip", () => {
-    const vm = formatSpec42StatusBar(
+    const vm = formatSysmvpStatusBar(
       "ready",
       "",
       1,
@@ -39,7 +39,7 @@ describe("statusBar", () => {
   });
 
   it("shows compound status while validating files with diagnostics", () => {
-    const vm = formatSpec42StatusBar(
+    const vm = formatSysmvpStatusBar(
       "ready",
       "",
       3,
@@ -55,7 +55,7 @@ describe("statusBar", () => {
   });
 
   it("shows compound status while building workspace model", () => {
-    const vm = formatSpec42StatusBar(
+    const vm = formatSysmvpStatusBar(
       "indexing",
       "Building workspace model",
       0,

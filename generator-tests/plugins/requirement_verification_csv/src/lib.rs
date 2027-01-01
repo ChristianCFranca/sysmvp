@@ -1,6 +1,6 @@
 //! Exports authoritative verification links and explicit unsupported outcome state.
 
-use spec42_generator_sdk::{export, model, Artifact, Guest};
+use sysmvp_generator_sdk::{export, model, Artifact, Guest};
 use model::{RelationshipProvenance, VerificationOutcome, VerificationRequirement};
 
 struct RequirementVerificationCsv;

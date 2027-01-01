@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "The canonical anonymous flow shorthand (flow from a to b;) and its succession flow sibling parse with no declared name instead of silently taking the from keyword as the flow's name, while genuinely named flows keep theirs (spec42 Gap 47)."))
+(snapshot (type semantic) (description "The canonical anonymous flow shorthand (flow from a to b;) and its succession flow sibling parse with no declared name instead of silently taking the from keyword as the flow's name, while genuinely named flows keep theirs (sysmvp Gap 47)."))
 ~~~
 # SOURCE
 ~~~sysml

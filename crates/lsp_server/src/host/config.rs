@@ -27,7 +27,7 @@ pub trait CustomMethodProvider: Send + Sync {
 
 #[derive(Clone, Copy)]
 pub struct CustomRpcContext<'a> {
-    pub config: &'a Spec42Config,
+    pub config: &'a SysmvpConfig,
     pub server_name: &'a str,
     pub server_start_time: Instant,
 }
@@ -89,7 +89,7 @@ pub trait CapabilityProvider: Send + Sync {
 
 /// Server configuration built by the binary and passed to the core server.
 #[derive(Default, Clone)]
-pub struct Spec42Config {
+pub struct SysmvpConfig {
     /// The one set of services this host publishes through, shared with the engine that embeds
     /// it so the two never hold separate memos or library strata.
     pub services: sysml_query::Services,
@@ -111,9 +111,9 @@ pub struct Spec42Config {
     pub custom_rpc_providers: Vec<Arc<dyn CustomRpcProvider>>,
 }
 
-impl std::fmt::Debug for Spec42Config {
+impl std::fmt::Debug for SysmvpConfig {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Spec42Config")
+        f.debug_struct("SysmvpConfig")
             .field("services", &"shared")
             .field(
                 "project_library_catalog",
@@ -135,7 +135,7 @@ impl std::fmt::Debug for Spec42Config {
     }
 }
 
-impl Spec42Config {
+impl SysmvpConfig {
     pub fn new() -> Self {
         Self::default()
     }
@@ -240,7 +240,7 @@ mod tests {
 
     #[test]
     fn extra_custom_method_names_are_sorted_and_deduplicated() {
-        let cfg = Spec42Config::new()
+        let cfg = SysmvpConfig::new()
             .with_custom_method_provider(Arc::new(DummyMethodsA))
             .with_custom_method_provider(Arc::new(DummyMethodsB));
         assert_eq!(

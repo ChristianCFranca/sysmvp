@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "Use-case-family bodies accept directed parameter shorthands (in/out with no kind keyword, spec42 Gap 45) and bare untyped actor declarations (spec42 Gap 46); variation requirement bodies accept the variant requirement kind keyword (spec42 Gap 44). A return declaration keeps a :>> clause written after its type, which is a different position from the leading anonymous return :>> target form. Nested case usages (use case / case / verification) are members of these bodies and keep the multiplicity and every subsets target their declaration tail used to discard."))
+(snapshot (type semantic) (description "Use-case-family bodies accept directed parameter shorthands (in/out with no kind keyword, sysmvp Gap 45) and bare untyped actor declarations (sysmvp Gap 46); variation requirement bodies accept the variant requirement kind keyword (sysmvp Gap 44). A return declaration keeps a :>> clause written after its type, which is a different position from the leading anonymous return :>> target form. Nested case usages (use case / case / verification) are members of these bodies and keep the multiplicity and every subsets target their declaration tail used to discard."))
 ~~~
 # SOURCE
 ~~~sysml

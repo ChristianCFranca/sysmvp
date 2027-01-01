@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -1404,7 +1404,7 @@
    "shortName": null,
    "qualifiedName": "BikeRental::rental",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
     "range": [
      45,
      9,
@@ -1441,7 +1441,7 @@
       "shortName": null,
       "qualifiedName": "BikeRental::RentBike",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
        "range": [
         8,
         17,
@@ -1467,7 +1467,7 @@
       "shortName": null,
       "qualifiedName": "BikeRental::PayRental",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
        "range": [
         17,
         17,
@@ -1493,7 +1493,7 @@
       "shortName": null,
       "qualifiedName": "BikeRental::rent",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
        "range": [
         36,
         13,
@@ -1519,7 +1519,7 @@
       "shortName": null,
       "qualifiedName": "BikeRental::release",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
        "range": [
         33,
         13,

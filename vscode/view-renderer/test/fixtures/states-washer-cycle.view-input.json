@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/states/States.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -3789,7 +3789,7 @@
        "status": "accept",
        "label": "WaterFull",
        "target": {
-        "id": "element/v177:file:///spec42/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn9:WaterFull1:0",
+        "id": "element/v177:file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn9:WaterFull1:0",
         "label": "WaterFull"
        },
        "navigation": 21
@@ -3813,7 +3813,7 @@
        "status": "accept",
        "label": "Fault",
        "target": {
-        "id": "element/v177:file:///spec42/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn5:Fault1:0",
+        "id": "element/v177:file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn5:Fault1:0",
         "label": "Fault"
        },
        "navigation": 46
@@ -3837,7 +3837,7 @@
        "status": "accept",
        "label": "Stop",
        "target": {
-        "id": "element/v177:file:///spec42/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn4:Stop1:0",
+        "id": "element/v177:file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn4:Stop1:0",
         "label": "Stop"
        },
        "navigation": 41
@@ -3861,7 +3861,7 @@
        "status": "accept",
        "label": "CycleDone",
        "target": {
-        "id": "element/v177:file:///spec42/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn9:CycleDone1:0",
+        "id": "element/v177:file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn9:CycleDone1:0",
         "label": "CycleDone"
        },
        "navigation": 36
@@ -3885,7 +3885,7 @@
        "status": "accept",
        "label": "Start",
        "target": {
-        "id": "element/v177:file:///spec42/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn5:Start1:0",
+        "id": "element/v177:file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn5:Start1:0",
         "label": "Start"
        },
        "navigation": 29
@@ -3915,7 +3915,7 @@
    "shortName": null,
    "qualifiedName": "States::washerCycle",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/states/States.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml",
     "range": [
      47,
      9,
@@ -3952,7 +3952,7 @@
       "shortName": null,
       "qualifiedName": "States::WasherCycle",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/states/States.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml",
        "range": [
         16,
         14,

@@ -4,15 +4,15 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "uri": "file:///sysmvp/examples/webshop/Views.sysml",
     "sourceDomain": "workspace"
    },
    {
-    "uri": "file:///spec42/examples/webshop/WebShopArchitecture.sysml",
+    "uri": "file:///sysmvp/examples/webshop/WebShopArchitecture.sysml",
     "sourceDomain": "workspace"
    },
    {
-    "uri": "file:///spec42/examples/webshop/webshop.sysml",
+    "uri": "file:///sysmvp/examples/webshop/webshop.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -4885,7 +4885,7 @@
    "shortName": null,
    "qualifiedName": "WebShopViews::connections",
    "source": {
-    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "uri": "file:///sysmvp/examples/webshop/Views.sysml",
     "range": [
      11,
      9,
@@ -4922,7 +4922,7 @@
       "shortName": null,
       "qualifiedName": "WebShopExample::webshopSystem",
       "source": {
-       "uri": "file:///spec42/examples/webshop/webshop.sysml",
+       "uri": "file:///sysmvp/examples/webshop/webshop.sysml",
        "range": [
         18,
         9,

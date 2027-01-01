@@ -3,7 +3,7 @@
 //! The rows deliberately retain the order returned by `find`: ordering is part of the
 //! semantic query contract, and sorting here would conceal host nondeterminism.
 
-use spec42_generator_sdk::{export, model, Artifact, Guest};
+use sysmvp_generator_sdk::{export, model, Artifact, Guest};
 
 struct RequirementsCsv;
 

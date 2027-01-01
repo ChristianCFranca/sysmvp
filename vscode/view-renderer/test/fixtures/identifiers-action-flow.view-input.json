@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -330,7 +330,7 @@
    "shortName": null,
    "qualifiedName": "Kiosk::selling",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
     "range": [
      34,
      9,
@@ -367,7 +367,7 @@
       "shortName": "F-0",
       "qualifiedName": "Kiosk::sell",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         12,
         19,

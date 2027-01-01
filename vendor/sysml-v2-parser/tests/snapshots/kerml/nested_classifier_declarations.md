@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "KerML classifier-keyword declarations (struct, classifier, behavior, datatype) nested inside part usage, part definition, and attribute definition bodies dispatch to the typed KermlClassifierDecl production (spec42 Gap 38).") (name-language kerml))
+(snapshot (type semantic) (description "KerML classifier-keyword declarations (struct, classifier, behavior, datatype) nested inside part usage, part definition, and attribute definition bodies dispatch to the typed KermlClassifierDecl production (sysmvp Gap 38).") (name-language kerml))
 ~~~
 # SOURCE
 ~~~sysml

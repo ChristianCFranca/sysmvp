@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/filters/Filters.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -61,7 +61,7 @@
    "shortName": null,
    "qualifiedName": "Filters::unknown",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/filters/Filters.sysml",
     "range": [
      25,
      9,
@@ -98,7 +98,7 @@
       "shortName": null,
       "qualifiedName": "Filters::Parts",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/filters/Filters.sysml",
        "range": [
         9,
         12,
@@ -121,7 +121,7 @@
        "shortName": null,
        "qualifiedName": "Filters::unknown::",
        "source": {
-        "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+        "uri": "file:///sysmvp/vscode/view-renderer/test/models/filters/Filters.sysml",
         "range": [
          26,
          8,
@@ -140,7 +140,7 @@
          "shortName": null,
          "qualifiedName": "Filters::Safety",
          "source": {
-          "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+          "uri": "file:///sysmvp/vscode/view-renderer/test/models/filters/Filters.sysml",
           "range": [
            4,
            17,
@@ -163,7 +163,7 @@
      "shortName": null,
      "qualifiedName": "Filters::unknown",
      "source": {
-      "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+      "uri": "file:///sysmvp/vscode/view-renderer/test/models/filters/Filters.sysml",
       "range": [
        25,
        9,
@@ -195,7 +195,7 @@
      "shortName": null,
      "qualifiedName": "Filters::Parts::airBag",
      "source": {
-      "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+      "uri": "file:///sysmvp/vscode/view-renderer/test/models/filters/Filters.sysml",
       "range": [
        11,
        13,
@@ -212,7 +212,7 @@
      "shortName": null,
      "qualifiedName": "Filters::Parts::seatBelt",
      "source": {
-      "uri": "file:///spec42/vscode/view-renderer/test/models/filters/Filters.sysml",
+      "uri": "file:///sysmvp/vscode/view-renderer/test/models/filters/Filters.sysml",
       "range": [
        10,
        13,

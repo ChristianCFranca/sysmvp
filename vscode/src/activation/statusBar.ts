@@ -9,7 +9,7 @@ import { hasWorkspaceFolder } from "../providers/lspModelProvider";
 import type { LspModelProvider } from "../providers/lspModelProvider";
 import { log } from "../logger";
 import {
-  formatSpec42StatusBar,
+  formatSysmvpStatusBar,
   analysisStatusText,
   ServerHealthState,
 } from "../statusBar/statusBarViewModel";
@@ -49,7 +49,7 @@ function ensureStatusItem(context: vscode.ExtensionContext): vscode.StatusBarIte
       100
     );
     statusItem.name = "SysML Diagnostics";
-    statusItem.command = "spec42.status.showActions";
+    statusItem.command = "sysmvp.status.showActions";
     context.subscriptions.push(statusItem);
   }
   return statusItem;
@@ -106,7 +106,7 @@ export function updateStatusBar(context: vscode.ExtensionContext): void {
   const errors = workspaceSummary?.errors ?? activeSummary?.errors ?? 0;
   const warnings = workspaceSummary?.warnings ?? activeSummary?.warnings ?? 0;
   const lifecycle = getWorkspaceLifecycle();
-  const status = formatSpec42StatusBar(
+  const status = formatSysmvpStatusBar(
     serverHealthState,
     serverHealthDetail,
     errors,
@@ -156,7 +156,7 @@ export function updateStatusBar(context: vscode.ExtensionContext): void {
   }
 }
 
-async function showSpec42StatusActions(): Promise<void> {
+async function showSysmvpStatusActions(): Promise<void> {
   const selected = await vscode.window.showQuickPick(
     [
       { label: "$(issues) Open Problems", command: "workbench.actions.view.problems" },
@@ -172,8 +172,8 @@ async function showSpec42StatusActions(): Promise<void> {
 
 export function registerStatusBar(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
-    vscode.commands.registerCommand("spec42.status.showActions", async () => {
-      await showSpec42StatusActions();
+    vscode.commands.registerCommand("sysmvp.status.showActions", async () => {
+      await showSysmvpStatusActions();
     })
   );
   context.subscriptions.push(

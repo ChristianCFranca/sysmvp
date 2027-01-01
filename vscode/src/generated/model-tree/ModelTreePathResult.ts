@@ -2,7 +2,7 @@
 import type { ModelTreePath } from "./ModelTreePath";
 
 /**
- * `spec42/modelTreePath` result.
+ * `sysmvp/modelTreePath` result.
  */
 export type ModelTreePathResult = {
 /**

@@ -280,7 +280,7 @@ pub struct UnknownCode {
 
 impl fmt::Display for UnknownCode {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(formatter, "unknown Spec42 {} {}", self.kind, self.code)
+        write!(formatter, "unknown SysMVP {} {}", self.kind, self.code)
     }
 }
 
@@ -289,8 +289,8 @@ impl std::error::Error for UnknownCode {}
 abi_contract! {
     abi_version: 7,
     semantic_api_version: "0.5.0",
-    namespace: "spec42:generator-abi/7",
-    import_module: "spec42",
+    namespace: "sysmvp:generator-abi/7",
+    import_module: "sysmvp",
 
     /// A read-only semantic query.
     #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]

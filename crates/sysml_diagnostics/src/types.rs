@@ -1,4 +1,4 @@
-//! The neutral diagnostic shape every Spec42 host renders from.
+//! The neutral diagnostic shape every SysMVP host renders from.
 //!
 //! A projection of one published diagnostic, carrying its stable code, severity, message, range,
 //! and related sites in types no transport owns. It is a rendering target, never a source of

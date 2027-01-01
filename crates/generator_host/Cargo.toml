@@ -2,12 +2,12 @@
 name = "generator_host"
 version.workspace = true
 edition.workspace = true
-description = "Sandboxed WebAssembly module host for Spec42 generators"
+description = "Sandboxed WebAssembly module host for SysMVP generators"
 
 [dependencies]
 directories = "6"
 generator_api = { path = "../generator_api" }
-spec42-generator-protocol = { path = "../generator_protocol" }
+sysmvp-generator-protocol = { path = "../generator_protocol" }
 wasmtime = { version = "51.0.0", default-features = false, features = ["cache", "cranelift", "runtime", "std"] }
 wasmparser = "0.264"
 postcard = { workspace = true }

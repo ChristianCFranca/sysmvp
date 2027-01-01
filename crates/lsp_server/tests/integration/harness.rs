@@ -8,10 +8,10 @@ use std::time::Duration;
 
 pub static NEXT_ID: AtomicI64 = AtomicI64::new(1);
 
-pub const INTEGRATION_LAUNCH_MODE: &str = "spec42-core-test-binary";
+pub const INTEGRATION_LAUNCH_MODE: &str = "sysmvp-core-test-binary";
 
 pub fn server_binary_path() -> std::path::PathBuf {
-    std::path::PathBuf::from(env!("CARGO_BIN_EXE_spec42_core_lsp_test"))
+    std::path::PathBuf::from(env!("CARGO_BIN_EXE_sysmvp_core_lsp_test"))
 }
 
 /// How long one spawned server may live before the watchdog ends it.
@@ -22,7 +22,7 @@ pub fn server_binary_path() -> std::path::PathBuf {
 const SERVER_BUDGET: Duration = Duration::from_secs(300);
 
 fn server_budget() -> Duration {
-    std::env::var("SPEC42_LSP_TEST_SERVER_BUDGET_SECS")
+    std::env::var("SYSMVP_LSP_TEST_SERVER_BUDGET_SECS")
         .ok()
         .and_then(|secs| secs.parse().ok())
         .map_or(SERVER_BUDGET, Duration::from_secs)
@@ -71,7 +71,7 @@ fn watch_server(pid: u32, stderr_path: std::path::PathBuf, budget: Duration) -> 
             return;
         }
         eprintln!(
-            "spec42 integration harness: server {pid} is still running after {}s; a test is \
+            "sysmvp integration harness: server {pid} is still running after {}s; a test is \
              blocked on it. Ending it so the test fails where it is waiting.",
             budget.as_secs()
         );
@@ -140,18 +140,18 @@ pub fn spawn_server_with_env(env: &[(&str, &std::path::Path)]) -> TestServer {
 
 fn spawn_server_with_budget(env: &[(&str, &std::path::Path)], budget: Duration) -> TestServer {
     let server_path = server_binary_path();
-    eprintln!("spec42 integration harness launch_mode={INTEGRATION_LAUNCH_MODE}");
+    eprintln!("sysmvp integration harness launch_mode={INTEGRATION_LAUNCH_MODE}");
     let mut command = Command::new(&server_path);
     for (name, value) in env {
         command.env(name, value);
-        if *name == "SPEC42_LSP_TEST_STDLIB" {
-            command.env("SPEC42_LIBRARY_FULL_SCAN", "1");
+        if *name == "SYSMVP_LSP_TEST_STDLIB" {
+            command.env("SYSMVP_LIBRARY_FULL_SCAN", "1");
         }
     }
     // The server's stderr goes to a file rather than nowhere, so the watchdog can show what a
     // stalled server last logged. A file cannot fill up and block the server the way a pipe can.
     let stderr_path = std::env::temp_dir().join(format!(
-        "spec42-lsp-test-{}-{}.stderr",
+        "sysmvp-lsp-test-{}-{}.stderr",
         std::process::id(),
         NEXT_SERVER.fetch_add(1, Ordering::SeqCst)
     ));
@@ -160,7 +160,7 @@ fn spawn_server_with_budget(env: &[(&str, &std::path::Path)], budget: Duration) 
         .unwrap_or_else(|_| Stdio::null());
     let child = command
         // Keep debug diagnostics enabled during integration tests.
-        .env("SPEC42_ELK_DEBUG", "1")
+        .env("SYSMVP_ELK_DEBUG", "1")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(stderr)
@@ -201,7 +201,7 @@ fn watchdog_reports_thread_states_and_stderr_of_a_live_server() {
 
 #[test]
 fn harness_launch_mode_uses_direct_binary() {
-    assert_eq!(INTEGRATION_LAUNCH_MODE, "spec42-core-test-binary");
+    assert_eq!(INTEGRATION_LAUNCH_MODE, "sysmvp-core-test-binary");
 }
 
 #[test]
@@ -352,7 +352,7 @@ pub fn wait_for_publications(stdout: &mut std::process::ChildStdout, uris: &[&st
     }
 }
 
-/// Block until the server announces a workspace publication with `spec42/publicationChanged`.
+/// Block until the server announces a workspace publication with `sysmvp/publicationChanged`.
 ///
 /// `publish_workspace_diagnostics` sends that notification only after every per-document
 /// diagnostics task of its sweep has finished, so it is the barrier for the whole sweep. Waiting
@@ -365,7 +365,7 @@ pub fn wait_for_publication_changed(stdout: &mut std::process::ChildStdout) {
         let Ok(json) = serde_json::from_str::<serde_json::Value>(&msg) else {
             continue;
         };
-        if json["method"].as_str() == Some("spec42/publicationChanged") {
+        if json["method"].as_str() == Some("sysmvp/publicationChanged") {
             return;
         }
     }
@@ -602,7 +602,7 @@ impl TestSession {
     ) -> serde_json::Value {
         loop {
             let id = next_id();
-            send_message(&mut self.stdin, &serde_json::json!({"jsonrpc":"2.0","id":id,"method":"spec42/diagramPresentation","params":params}).to_string());
+            send_message(&mut self.stdin, &serde_json::json!({"jsonrpc":"2.0","id":id,"method":"sysmvp/diagramPresentation","params":params}).to_string());
             let mut wake = false;
             let response = loop {
                 let message: serde_json::Value = serde_json::from_str(

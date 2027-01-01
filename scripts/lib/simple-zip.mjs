@@ -1,7 +1,7 @@
 // Minimal read-only ZIP reader used to materialize KPAR (KerML Project Archive) files
 // without adding an npm dependency to the repo-root scripts (which otherwise use only
 // node: builtins). Supports the "stored" and "deflate" compression methods, which cover
-// every KPAR artifact Spec42 publishes; no zip64 support since these archives are small.
+// every KPAR artifact SysMVP publishes; no zip64 support since these archives are small.
 import zlib from "node:zlib";
 
 const END_OF_CENTRAL_DIRECTORY_SIGNATURE = 0x06054b50;

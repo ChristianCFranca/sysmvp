@@ -1,19 +1,19 @@
 {
-  "baseUrl": "https://elan8.github.io/spec42/",
+  "baseUrl": "https://github.com/ChristianCFranca/sysmvp/blob/",
   "pages": {
-    "overview": { "route": "index", "title": "Overview", "source": null, "group": "Start here" },
-    "gettingStarted": { "route": "getting-started", "title": "Getting started", "source": "docs/user/GETTING-STARTED.md", "group": "Start here" },
-    "examples": { "route": "examples", "title": "Examples", "source": "docs/user/EXAMPLES.md", "group": "Start here" },
-    "features": { "route": "features", "title": "Features and support", "source": "docs/user/SUPPORTED-WORKFLOWS.md", "group": "Use Spec42" },
-    "diagrams": { "route": "diagrams", "title": "Diagram views", "source": "docs/user/DIAGRAM-VIEW.md", "group": "Use Spec42" },
-    "traceability": { "route": "traceability-tree", "title": "Traceability Tree", "source": "docs/user/TRACEABILITY-TREE.md", "group": "Use Spec42" },
-    "libraries": { "route": "libraries", "title": "Projects and libraries", "source": "docs/user/LIBRARIES.md", "group": "Use Spec42" },
-    "validation": { "route": "validation", "title": "Validation and diagnostics", "source": "docs/user/VALIDATION.md", "group": "Use Spec42" },
-    "calculations": { "route": "calculations", "title": "Calculation expressions", "source": "docs/user/CALCULATION-EXPRESSIONS.md", "group": "Use Spec42" },
-    "assistants": { "route": "assistants", "title": "AI assistants", "source": "docs/user/AI-ASSISTANTS.md", "group": "Automate" },
-    "cliReference": { "route": "cli", "title": "CLI reference", "source": "docs/user/CLI-REFERENCE.md", "group": "Help and reference" },
-    "troubleshooting": { "route": "troubleshooting", "title": "Troubleshooting", "source": "docs/user/TROUBLESHOOTING.md", "group": "Help and reference" },
-    "included": { "route": "included", "title": "What's included", "source": "docs/reference/WHATS-INCLUDED.md", "group": "Help and reference" },
-    "domainLibraries": { "route": "domain-libraries", "title": "Domain libraries", "source": "docs/reference/DOMAIN-LIBRARIES.md", "group": "Help and reference" }
+    "overview": { "title": "SysMVP documentation", "source": "docs/README.md" },
+    "gettingStarted": { "title": "Getting started", "source": "docs/user/GETTING-STARTED.md" },
+    "examples": { "title": "Examples", "source": "docs/user/EXAMPLES.md" },
+    "features": { "title": "Features and support", "source": "docs/user/SUPPORTED-WORKFLOWS.md" },
+    "diagrams": { "title": "Diagram views", "source": "docs/user/DIAGRAM-VIEW.md" },
+    "traceability": { "title": "Traceability Tree", "source": "docs/user/TRACEABILITY-TREE.md" },
+    "libraries": { "title": "Projects and libraries", "source": "docs/user/LIBRARIES.md" },
+    "validation": { "title": "Validation and diagnostics", "source": "docs/user/VALIDATION.md" },
+    "calculations": { "title": "Calculation expressions", "source": "docs/user/CALCULATION-EXPRESSIONS.md" },
+    "assistants": { "title": "AI assistants", "source": "docs/user/AI-ASSISTANTS.md" },
+    "cliReference": { "title": "CLI reference", "source": "docs/user/CLI-REFERENCE.md" },
+    "troubleshooting": { "title": "Troubleshooting", "source": "docs/user/TROUBLESHOOTING.md" },
+    "included": { "title": "What's included", "source": "docs/reference/WHATS-INCLUDED.md" },
+    "domainLibraries": { "title": "Domain libraries", "source": "docs/reference/DOMAIN-LIBRARIES.md" }
   }
 }

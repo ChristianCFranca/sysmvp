@@ -146,7 +146,7 @@ fn lsp_diagnostics_clear_after_invalid_intermediate_edit_becomes_valid() {
     let mut stdin = child.stdin.take().expect("stdin");
     let mut stdout = child.stdout.take().expect("stdout");
 
-    let uri = "file:///c:/spec42-lsp-tests/edit_cycle.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/edit_cycle.sysml";
     let invalid = "package P { part def A {";
     let valid = "package P { part def A { } }";
 
@@ -258,7 +258,7 @@ fn lsp_diagnostics_clear_after_invalid_intermediate_edit_becomes_valid() {
 #[test]
 fn published_unresolved_type_offers_an_import_for_the_published_version() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/quickfix_import.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/quickfix_import.sysml";
     let content =
         "package Components {\n    part def Motor;\n}\npackage Machine {\n    part drive : Motor;\n}\n";
     session.initialize_default("quickfix_import");
@@ -304,7 +304,7 @@ fn published_unresolved_type_offers_an_import_for_the_published_version() {
 #[test]
 fn missing_library_context_offers_to_configure_library_paths() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/quickfix_missing_library_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/quickfix_missing_library_context.sysml";
     let content = "package P {\n  private import ScalarValues::Real;\n  part def Vehicle {\n    attribute mass : Real;\n  }\n}\n";
     session.initialize_default("quickfix_missing_library_context");
     session.did_open(uri, content, 1);
@@ -485,7 +485,7 @@ fn startup_defers_diagnostics_until_semantic_index_ready() {
             Some("textDocument/publishDiagnostics"),
             "diagnostics must not be published before semantic index readiness: {json:#?}"
         );
-        if json["method"].as_str() == Some("spec42/semanticIndexReady") {
+        if json["method"].as_str() == Some("sysmvp/semanticIndexReady") {
             break;
         }
     }
@@ -543,9 +543,9 @@ fn public_import_reexport_clears_unresolved_type_diagnostic() {
     let mut stdin = child.stdin.take().expect("stdin");
     let mut stdout = child.stdout.take().expect("stdout");
 
-    let uri_core = "file:///c:/spec42-lsp-tests/workspace/core.sysml";
-    let uri_domain = "file:///c:/spec42-lsp-tests/workspace/domain.sysml";
-    let uri_use = "file:///c:/spec42-lsp-tests/workspace/use.sysml";
+    let uri_core = "file:///c:/sysmvp-lsp-tests/workspace/core.sysml";
+    let uri_domain = "file:///c:/sysmvp-lsp-tests/workspace/domain.sysml";
+    let uri_use = "file:///c:/sysmvp-lsp-tests/workspace/use.sysml";
     let content_core = "package Core { attribute def Name; }";
     let content_domain = "package Domain { public import Core::*; }";
     let content_use =
@@ -560,7 +560,7 @@ fn public_import_reexport_clears_unresolved_type_diagnostic() {
             "method": "initialize",
             "params": {
                 "processId": null,
-                "rootUri": "file:///c:/spec42-lsp-tests/workspace",
+                "rootUri": "file:///c:/sysmvp-lsp-tests/workspace",
                 "capabilities": {},
                 "clientInfo": { "name": "test", "version": "0.1.0" }
             }
@@ -677,9 +677,9 @@ fn private_import_chain_keeps_unresolved_type_diagnostic() {
     let mut stdin = child.stdin.take().expect("stdin");
     let mut stdout = child.stdout.take().expect("stdout");
 
-    let uri_core = "file:///c:/spec42-lsp-tests/workspace/core.sysml";
-    let uri_domain = "file:///c:/spec42-lsp-tests/workspace/domain.sysml";
-    let uri_use = "file:///c:/spec42-lsp-tests/workspace/use.sysml";
+    let uri_core = "file:///c:/sysmvp-lsp-tests/workspace/core.sysml";
+    let uri_domain = "file:///c:/sysmvp-lsp-tests/workspace/domain.sysml";
+    let uri_use = "file:///c:/sysmvp-lsp-tests/workspace/use.sysml";
     let content_core = "package Core { attribute def Name; }";
     let content_domain = "package Domain { private import Core::*; }";
     let content_use =
@@ -694,7 +694,7 @@ fn private_import_chain_keeps_unresolved_type_diagnostic() {
             "method": "initialize",
             "params": {
                 "processId": null,
-                "rootUri": "file:///c:/spec42-lsp-tests/workspace",
+                "rootUri": "file:///c:/sysmvp-lsp-tests/workspace",
                 "capabilities": {},
                 "clientInfo": { "name": "test", "version": "0.1.0" }
             }
@@ -945,7 +945,7 @@ fn closing_unsaved_buffer_restores_disk_diagnostics() {
                 .as_array()
                 .is_some_and(Vec::is_empty);
         }
-        publication_seen |= json["method"] == "spec42/publicationChanged";
+        publication_seen |= json["method"] == "sysmvp/publicationChanged";
         ingestion_seen |= json["id"].as_i64() == Some(barrier_id);
         if ingestion_seen && publication_seen && restored {
             break;
@@ -1019,7 +1019,7 @@ fn watched_rename_batch_publishes_once_without_transient_dependent_error() {
     loop {
         let message = read_message(&mut stdout).expect("message before rename barrier");
         let json: serde_json::Value = serde_json::from_str(&message).expect("json message");
-        if json["method"].as_str() == Some("spec42/publicationChanged") {
+        if json["method"].as_str() == Some("sysmvp/publicationChanged") {
             publications += 1;
         }
         if json["method"].as_str() == Some("textDocument/publishDiagnostics")
@@ -1116,7 +1116,7 @@ fn explorer_rename_notification_publishes_once_without_transient_dependent_error
     loop {
         let message = read_message(&mut stdout).expect("message before rename barrier");
         let json: serde_json::Value = serde_json::from_str(&message).expect("json message");
-        if json["method"].as_str() == Some("spec42/publicationChanged") {
+        if json["method"].as_str() == Some("sysmvp/publicationChanged") {
             publications += 1;
         }
         if json["method"].as_str() == Some("textDocument/publishDiagnostics") {

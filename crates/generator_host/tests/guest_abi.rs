@@ -11,7 +11,7 @@ use generator_host::{
     CancellationHandle, GeneratorFailureCategory, GeneratorHostError, GeneratorRuntime,
     RuntimeLimits,
 };
-use spec42_generator_protocol::{Operation, COMPATIBILITY_TOKEN};
+use sysmvp_generator_protocol::{Operation, COMPATIBILITY_TOKEN};
 
 mod common;
 
@@ -26,13 +26,13 @@ fn guest(fingerprint: u64, generate_body: &str, extra: &str) -> Vec<u8> {
     let packed = (RESULT_LEN << 32) | u64::from(RESULT_PTR);
     let source = format!(
         r#"(module
-  (import "spec42" "query" (func $query (param i32 i32 i32 i32 i32) (result i64)))
-  (import "spec42" "diagnostic" (func $diagnostic (param i32 i32 i32 i32 i32)))
+  (import "sysmvp" "query" (func $query (param i32 i32 i32 i32 i32) (result i64)))
+  (import "sysmvp" "diagnostic" (func $diagnostic (param i32 i32 i32 i32 i32)))
   (memory (export "memory") 1)
   (data (i32.const {RESULT_PTR}) "{EMPTY_RESULT}")
-  (func (export "spec42_abi_version") (result i64) (i64.const {fingerprint}))
-  (func (export "spec42_alloc") (param i32) (result i32) (i32.const 2048))
-  (func (export "spec42_generate") (param i32 i32) (result i64)
+  (func (export "sysmvp_abi_version") (result i64) (i64.const {fingerprint}))
+  (func (export "sysmvp_alloc") (param i32) (result i32) (i32.const 2048))
+  (func (export "sysmvp_generate") (param i32 i32) (result i64)
     {generate_body}
     (i64.const {packed}))
   {extra}
@@ -77,7 +77,7 @@ fn a_guest_built_against_an_incompatible_abi_is_refused_before_it_runs() {
     let error = run(&stale).expect_err("schema mismatch should be refused");
     assert_eq!(error.category, GeneratorFailureCategory::ApiIncompatible);
     assert!(
-        error.message.contains("incompatible Spec42 generator ABI"),
+        error.message.contains("incompatible SysMVP generator ABI"),
         "unexpected message: {}",
         error.message
     );
@@ -87,14 +87,14 @@ fn a_guest_built_against_an_incompatible_abi_is_refused_before_it_runs() {
 fn a_module_without_the_version_export_is_refused_at_prepare() {
     let source = r#"(module
   (memory (export "memory") 1)
-  (func (export "spec42_alloc") (param i32) (result i32) (i32.const 0))
-  (func (export "spec42_generate") (param i32 i32) (result i64) (i64.const 0)))"#;
+  (func (export "sysmvp_alloc") (param i32) (result i32) (i32.const 0))
+  (func (export "sysmvp_generate") (param i32 i32) (result i64) (i64.const 0)))"#;
     let runtime = GeneratorRuntime::new().expect("runtime");
     let error = runtime
         .prepare(&wat::parse_str(source).unwrap())
         .expect_err("missing version export should be refused");
     assert_eq!(error.category, GeneratorFailureCategory::ApiIncompatible);
-    assert_eq!(error.message, "module does not export `spec42_abi_version`");
+    assert_eq!(error.message, "module does not export `sysmvp_abi_version`");
 }
 
 #[test]
@@ -104,9 +104,9 @@ fn wasi_imports_do_not_link() {
   (import "wasi_snapshot_preview1" "fd_write"
     (func $fd_write (param i32 i32 i32 i32) (result i32)))
   (memory (export "memory") 1)
-  (func (export "spec42_abi_version") (result i64) (i64.const {COMPATIBILITY_TOKEN}))
-  (func (export "spec42_alloc") (param i32) (result i32) (i32.const 0))
-  (func (export "spec42_generate") (param i32 i32) (result i64) (i64.const 0)))"#
+  (func (export "sysmvp_abi_version") (result i64) (i64.const {COMPATIBILITY_TOKEN}))
+  (func (export "sysmvp_alloc") (param i32) (result i32) (i32.const 0))
+  (func (export "sysmvp_generate") (param i32 i32) (result i64) (i64.const 0)))"#
     );
     let runtime = GeneratorRuntime::new().expect("runtime");
     let error = runtime
@@ -121,7 +121,7 @@ fn an_unknown_query_operation_is_an_abi_violation_naming_the_operation() {
                 (i32.const 4096) (i32.const 64)))";
     let error = run(&guest(COMPATIBILITY_TOKEN, body, "")).expect_err("unknown operation");
     assert_eq!(error.category, GeneratorFailureCategory::ApiIncompatible);
-    assert_eq!(error.message, "unknown Spec42 query operation 99");
+    assert_eq!(error.message, "unknown SysMVP query operation 99");
 }
 
 #[test]
@@ -154,9 +154,9 @@ fn a_result_pointer_outside_guest_memory_is_refused_without_allocating() {
     let source = format!(
         r#"(module
   (memory (export "memory") 1)
-  (func (export "spec42_abi_version") (result i64) (i64.const {COMPATIBILITY_TOKEN}))
-  (func (export "spec42_alloc") (param i32) (result i32) (i32.const 2048))
-  (func (export "spec42_generate") (param i32 i32) (result i64) (i64.const {packed})))"#
+  (func (export "sysmvp_abi_version") (result i64) (i64.const {COMPATIBILITY_TOKEN}))
+  (func (export "sysmvp_alloc") (param i32) (result i32) (i32.const 2048))
+  (func (export "sysmvp_generate") (param i32 i32) (result i64) (i64.const {packed})))"#
     );
     let error = run(&wat::parse_str(&source).unwrap()).expect_err("result outside memory");
     assert_eq!(error.category, GeneratorFailureCategory::ApiIncompatible);

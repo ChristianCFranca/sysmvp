@@ -1,9 +1,9 @@
 //! Smoke test: embedded OMG KPAR stdlib materializes and resolves ScalarValues imports.
 
 use crate::common::with_isolated_data_dir;
-use spec42::cli::{CheckArgs, Cli, OutputFormat};
-use spec42::stdlib::EMBEDDED_STDLIB_ARCHIVE;
-use spec42::{perform_check, perform_doctor};
+use sysmvp::cli::{CheckArgs, Cli, OutputFormat};
+use sysmvp::stdlib::EMBEDDED_STDLIB_ARCHIVE;
+use sysmvp::{perform_check, perform_doctor};
 use tempfile::TempDir;
 
 const SMOKE_MODEL: &str = r#"package KparStdlibSmoke {

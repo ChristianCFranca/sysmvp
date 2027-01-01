@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "OccurrenceUsagePrefix admits EndUsagePrefix as the alternative to its basic slots (reference SysML.xtext 836-843), so the kind-keyworded `end port`, `end [1] part`, `end item` and `end occurrence` usages the example corpus and the normative library author (`Interfaces.sysml:72`, `Flows.sysml:82`) are each their family's own node with an `end` head, retaining an owned cross feature when one is written. The published .kebnf (SysML BNF 564-570) omits the alternative; see planning/spec42-upstream-gap-audit.md. The keyword-less `end valid : T;` remains an EndDecl."))
+(snapshot (type semantic) (description "OccurrenceUsagePrefix admits EndUsagePrefix as the alternative to its basic slots (reference SysML.xtext 836-843), so the kind-keyworded `end port`, `end [1] part`, `end item` and `end occurrence` usages the example corpus and the normative library author (`Interfaces.sysml:72`, `Flows.sysml:82`) are each their family's own node with an `end` head, retaining an owned cross feature when one is written. The published .kebnf (SysML BNF 564-570) omits the alternative; see planning/sysmvp-upstream-gap-audit.md. The keyword-less `end valid : T;` remains an EndDecl."))
 ~~~
 # SOURCE
 ~~~sysml

@@ -238,7 +238,7 @@ pub enum PartDefBodyElement {
     /// owning-type validation.
     VerifyRequirement(Node<crate::ast::requirement::VerifyRequirementMember>),
     /// Nested KerML classifier declaration (`struct`, `classifier`, `datatype`, `assoc`,
-    /// `behavior`, ...) inside a part definition body (spec42 Gap 38); see
+    /// `behavior`, ...) inside a part definition body (sysmvp Gap 38); see
     /// [`crate::ast::KermlClassifierDecl`].
     KermlClassifier(Box<Node<crate::ast::KermlClassifierDecl>>),
     CaseDef(Node<crate::ast::requirement::CaseDef>),
@@ -481,24 +481,24 @@ pub enum AttributeBodyElement {
     /// [`crate::ast::KermlConnectorMember`].
     KermlConnector(Box<Node<crate::ast::KermlConnectorMember>>),
     /// Nested KerML classifier declaration for the rest of the keyword family (`struct`,
-    /// `classifier`, `datatype`, `assoc`, `behavior`, ...; spec42 Gap 38); see
+    /// `classifier`, `datatype`, `assoc`, `behavior`, ...; sysmvp Gap 38); see
     /// [`crate::ast::KermlClassifierDecl`].
     KermlClassifier(Box<Node<crate::ast::KermlClassifierDecl>>),
     /// Named/multiplicity-qualified binding member nested in an attribute/item body
     /// (`binding [1] bind [0..*] base.edges = [0..*] be;`, Geometry `ShapeItems.sysml`;
-    /// spec42 Gap 49a).
+    /// sysmvp Gap 49a).
     Bind(Box<Node<Bind>>),
     /// Named/typed connection usage nested in an attribute/item body (`connection : MatesWith
-    /// connect [1] tfe to [1] tfe;`, Geometry `ShapeItems.sysml`; spec42 Gap 49a).
+    /// connect [1] tfe to [1] tfe;`, Geometry `ShapeItems.sysml`; sysmvp Gap 49a).
     Connection(Box<Node<ConnectionUsageMember>>),
-    /// Nested `calc def` (spec42 Gap 49a).
+    /// Nested `calc def` (sysmvp Gap 49a).
     CalcDef(Box<Node<crate::ast::view::CalcDef>>),
     /// Nested `calc` usage (`private calc getElapsedUtcTime { ... }` inside `attribute def
-    /// Clock`, Quantities and Units `Time.sysml`; spec42 Gap 49a).
+    /// Clock`, Quantities and Units `Time.sysml`; sysmvp Gap 49a).
     CalcUsage(Box<Node<crate::ast::view::CalcUsage>>),
     /// Plain (non-`assert`) constraint usage nested in an attribute/item body (`abstract
     /// constraint checkedConstraints : ConstraintCheck[0..*] :> ... { ... }`, Systems Library
-    /// `Items.sysml`; spec42 Gap 49a).
+    /// `Items.sysml`; sysmvp Gap 49a).
     ConstraintUsage(Box<Node<ConstraintUsage>>),
     /// `action` usage: this body is shared with `item` usage bodies, whose `UsageBody =
     /// DefinitionBody` admits every usage member (Pilot Xpect
@@ -981,7 +981,7 @@ pub enum PartUsageBodyElement {
     RenderingDef(Node<crate::ast::view::RenderingDef>),
     RenderingUsage(Node<crate::ast::view::RenderingUsage>),
     /// Nested KerML classifier declaration (`struct Car1_ { ... }` inside a `part` usage body,
-    /// KerML `time_varying_car_driver`; spec42 Gap 38); see
+    /// KerML `time_varying_car_driver`; sysmvp Gap 38); see
     /// [`crate::ast::KermlClassifierDecl`].
     KermlClassifier(Box<Node<crate::ast::KermlClassifierDecl>>),
 }
@@ -1039,7 +1039,7 @@ pub enum VariantTypedUsage {
     Action(Box<Node<ActionUsage>>),
     /// `variant perform doX;` inside a `variation perform action ... { ... }` body (§6 G5).
     Perform(Box<Node<Perform>>),
-    /// `variant requirement r1;` inside a `variation requirement r { ... }` body (spec42
+    /// `variant requirement r1;` inside a `variation requirement r { ... }` body (sysmvp
     /// Gap 44).
     Requirement(Box<Node<crate::ast::RequirementUsage>>),
 }
@@ -1744,7 +1744,7 @@ pub enum RefDeclKind {
     /// `requirement`.
     Requirement,
     /// `use case` (`ref use case self : UseCase :>> Case::self;`, Systems Library
-    /// `UseCases.sysml`; spec42 Gap 34).
+    /// `UseCases.sysml`; sysmvp Gap 34).
     UseCase,
     /// `concern` (`ref concern :>> self: ConcernCheck;`, Systems Library `Requirements.sysml`).
     Concern,
@@ -1807,7 +1807,7 @@ pub enum RelationshipBodyElement {
     /// The complete `AnnotatingElement` production; see [`crate::ast::AnnotatingMember`].
     Annotating(AnnotatingMember),
     /// Owned feature member (`dependency z to x, y { feature e; }`; BNF `RelationshipBody`'s
-    /// `ownedRelatedElement`, spec42 Gap 37); see [`crate::ast::KermlFeature`].
+    /// `ownedRelatedElement`, sysmvp Gap 37); see [`crate::ast::KermlFeature`].
     KermlFeature(Box<Node<crate::ast::KermlFeature>>),
     Error(Node<ParseErrorNode>),
 }

@@ -9,7 +9,7 @@ use ts_rs::TS;
 
 use crate::wire::SourceRef;
 
-/// `spec42/traceFocus` parameters: the trace of the element at a cursor, or of a known element.
+/// `sysmvp/traceFocus` parameters: the trace of the element at a cursor, or of a known element.
 #[derive(Debug, Clone, PartialEq, Deserialize, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct TraceFocusParams {
@@ -35,7 +35,7 @@ pub enum TraceAt {
     },
 }
 
-/// `spec42/traceFocus` result.
+/// `sysmvp/traceFocus` result.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct TraceFocusResult {
@@ -58,7 +58,7 @@ pub struct TraceFocusDocument {
     pub related: Vec<TraceRelatedRow>,
 }
 
-/// `spec42/traceLevels` parameters: the next level below some elements, all on one side.
+/// `sysmvp/traceLevels` parameters: the next level below some elements, all on one side.
 #[derive(Debug, Clone, PartialEq, Deserialize, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct TraceLevelsParams {
@@ -79,7 +79,7 @@ pub struct TracePlace {
     pub within: Vec<String>,
 }
 
-/// `spec42/traceLevels` result, one level per requested element and in the same order.
+/// `sysmvp/traceLevels` result, one level per requested element and in the same order.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct TraceLevelsResult {
@@ -208,7 +208,7 @@ pub struct TraceElementLabel {
     pub source: SourceRef,
 }
 
-/// `spec42/traceScope` parameters: the element a traceability view would be of.
+/// `sysmvp/traceScope` parameters: the element a traceability view would be of.
 #[derive(Debug, Clone, PartialEq, Deserialize, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct TraceScopeParams {
@@ -219,7 +219,7 @@ pub struct TraceScopeParams {
     pub at: TraceAt,
 }
 
-/// `spec42/traceScope` result.
+/// `sysmvp/traceScope` result.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct TraceScopeResult {
@@ -252,7 +252,7 @@ pub struct TraceReachDocument {
     pub named: bool,
 }
 
-/// `spec42/traceView` parameters: the traceability view to declare in the model.
+/// `sysmvp/traceView` parameters: the traceability view to declare in the model.
 #[derive(Debug, Clone, PartialEq, Deserialize, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct TraceViewParams {
@@ -260,7 +260,7 @@ pub struct TraceViewParams {
     #[serde(default)]
     #[ts(optional)]
     pub project_uri: Option<String>,
-    /// That of the `spec42/traceScope` answer the choice was made from.
+    /// That of the `sysmvp/traceScope` answer the choice was made from.
     pub model_digest: String,
     pub token: String,
     /// Empty for the name the answer proposed.
@@ -281,7 +281,7 @@ pub enum TraceDepthChoice {
     Levels { count: u32 },
 }
 
-/// `spec42/traceView` result.
+/// `sysmvp/traceView` result.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct TraceViewResult {

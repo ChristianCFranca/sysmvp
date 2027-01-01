@@ -1,6 +1,6 @@
 # Development
 
-Guidance for building, testing, and contributing to Spec42.
+Guidance for building, testing, and contributing to SysMVP.
 
 ## User documentation and releases
 
@@ -37,7 +37,7 @@ short version:
   SysML and is used by `lsp_server`.
 - `crates/lsp_server` owns the LSP/runtime host: document lifecycle, workspace orchestration, LSP
   handlers, validation wiring, DTO assembly, and host adapters.
-- `crates/server` (`spec42`) owns the CLI, LSP binary, and thin adapters over `workspace`,
+- `crates/server` (`sysmvp`) owns the CLI, LSP binary, and thin adapters over `workspace`,
   `library_catalog` and `lsp_server`.
 - `generator-plugins` contains the repository-owned Rust WebAssembly generators. Diagram semantics
   enter plugins only through typed queries over the immutable publication.
@@ -91,12 +91,12 @@ From the repository root:
 cargo build --release
 ```
 
-The binary is at `target/release/spec42` (Windows: `target/release/spec42.exe`). Put it on your `PATH` or set the extension setting `sysmvp.serverPath` to its path. Legacy `sysml-language-server.*` settings are still read for compatibility.
+The binary is at `target/release/sysmvp` (Windows: `target/release/sysmvp.exe`). Put it on your `PATH` or set the extension setting `sysmvp.serverPath` to its path.
 
-**F5 performance:** Launch Extension uses `target/debug/spec42.exe` by default, which is 3–5× slower on visualization and IBD work. For day-to-day extension development on large workspaces (e.g. power systems), point `sysmvp.serverPath` at the release binary after `cargo build --release`:
+**F5 performance:** Launch Extension uses `target/debug/sysmvp.exe` by default, which is 3–5× slower on visualization and IBD work. For day-to-day extension development on large workspaces (e.g. power systems), point `sysmvp.serverPath` at the release binary after `cargo build --release`:
 
 ```json
-"sysmvp.serverPath": "c:\\Git\\spec42\\target\\release\\spec42.exe"
+"sysmvp.serverPath": "c:\\Git\\sysmvp\\target\\release\\sysmvp.exe"
 ```
 
 Performance measurements are local review evidence; shared CI runners are not used as benchmark
@@ -104,7 +104,7 @@ gates. See [Performance Checks](#performance-checks) for the reproducible comman
 
 ### Embedded standard library bundle
 
-The `spec42` crate embeds the SysML v2 standard library by default. Builds are deterministic and do not download KPAR archives implicitly.
+The `sysmvp` crate embeds the SysML v2 standard library by default. Builds are deterministic and do not download KPAR archives implicitly.
 
 The pinned standard-library release is defined once in `config/standard-library.json`.
 After changing that file, run:
@@ -131,8 +131,8 @@ bash scripts/fetch-kpar-libraries-bundle.sh
 Optional override for a custom stdlib cache directory:
 
 ```powershell
-$env:SPEC42_STDLIB_KPAR_DIR = 'C:\path\to\sysml-stdlib-kpar-2026-04'
-cargo build -p spec42
+$env:SYSMVP_STDLIB_KPAR_DIR = 'C:\path\to\sysml-stdlib-kpar-2026-04'
+cargo build -p sysmvp
 ```
 
 The stdlib fetch script sparse-checkouts `sysml.library.kpar/` at the pinned release tag (not `master`).
@@ -227,13 +227,13 @@ remove its planning entry. Never add an exemption without a planning entry.
 
 ## Diagnostic quality workflow
 
-- `spec42 check` post-processes diagnostics: deduplication and one root parse error per file (cascades in `relatedInformation`). By default, semantic checks still run on files with parse errors; use `--strict-diagnostics` for the legacy mode that skips semantic checks after a parse error and suppresses shadowed `unresolved_*` warnings.
+- `sysmvp check` post-processes diagnostics: deduplication and one root parse error per file (cascades in `relatedInformation`). By default, semantic checks still run on files with parse errors; use `--strict-diagnostics` for the legacy mode that skips semantic checks after a parse error and suppresses shadowed `unresolved_*` warnings.
 - Parser-side cascade suppression and dialect-specific codes come from `sysml-v2-parser`; reporting policy lives in `sysml_diagnostics`.
 - Corpus regression: set `MBSE_VACUUM_EXAMPLE_DIR` to a checkout of the public vacuum-cleaner example and run `cargo test -p lsp_server --test lsp_integration mbse_vacuum -- --ignored`.
 
 ## Workspace indexing limits
 
-Large repositories may truncate file discovery per folder pattern. The VS Code setting `spec42.workspace.maxFilesPerPattern` (default in `vscode/package.json`) caps how many `.sysml` / `.kerml` files are indexed per glob pass. When truncation applies, go-to-definition and workspace symbols may be incomplete for files that were not indexed.
+Large repositories may truncate file discovery per folder pattern. The VS Code setting `sysmvp.workspace.maxFilesPerPattern` (default in `vscode/package.json`) caps how many `.sysml` / `.kerml` files are indexed per glob pass. When truncation applies, go-to-definition and workspace symbols may be incomplete for files that were not indexed.
 
 - **User docs:** [docs/user/TROUBLESHOOTING.md](docs/user/TROUBLESHOOTING.md) (increase the cap for large repos).
 - **Fixture:** [vscode/testFixture/workspaces/large-workspace](vscode/testFixture/workspaces/large-workspace) sets `maxFilesPerPattern: 2` for manual truncation testing.
@@ -248,7 +248,7 @@ CI runs each suite of `scripts/minici.sh` as its own job:
 | `lint` | Formatting, Clippy, dependency policy, generated bindings and contracts |
 | `tests-workspace` | Every workspace crate except `server` and `lsp_server`, plus the vendored parser |
 | `tests-lsp` | The language server; CI adds the workspace scan of the pinned OMG release |
-| `tests-server` | The `spec42` binary: unit tests, the whole integration binary (generator CLI, agent CLI surfaces, diagrams, stdlib ratchet), generator conformance, fuzz seed corpus |
+| `tests-server` | The `sysmvp` binary: unit tests, the whole integration binary (generator CLI, agent CLI surfaces, diagrams, stdlib ratchet), generator conformance, fuzz seed corpus |
 | `snapshots` | The semantic snapshot corpus and its coverage report |
 | `docs` | Rustdoc with warnings denied |
 
@@ -317,7 +317,7 @@ cargo test -p lsp_server --test lsp_integration -- --test-threads=1
 The LSP integration test modules live under `crates/lsp_server/tests/integration/`. Use
 `harness::TestSession` for new tests to avoid duplicated initialize/open/request boilerplate.
 The harness terminates and waits for every spawned server on exit, including test panics.
-Synthetic file URIs use `file:///c:/spec42-lsp-tests/`: the drive-qualified path is valid on
+Synthetic file URIs use `file:///c:/sysmvp-lsp-tests/`: the drive-qualified path is valid on
 Windows and remains an absolute path on Unix. For real files, use `Url::from_file_path` and
 compare returned identities with the facade's `source::normalize_uri`.
 Run one Cargo invocation at a time per target directory to avoid Windows executable locks.
@@ -352,7 +352,7 @@ npm run compile
 npm test
 ```
 
-Extension tests run inside a downloaded VS Code instance. Tests that require the language server only assert fully when `spec42` is on `PATH` or `SPEC42_SERVER_PATH` points to the in-repo binary. In CI, the server is built and added to the environment before `npm test`.
+Extension tests run inside a downloaded VS Code instance. Tests that require the language server only assert fully when `sysmvp` is on `PATH` or `SYSMVP_SERVER_PATH` points to the in-repo binary. In CI, the server is built and added to the environment before `npm test`.
 
 Useful focused suites:
 
@@ -367,8 +367,8 @@ Default `npm test` (`.vscode-test.mjs`) runs the extension smoke and editor inte
 ### VS Code smoke troubleshooting
 
 - **`Server process exited with code 0` in the SysML output channel** is normal during an intentional `sysml.restartServer` stop. It does not by itself indicate failure.
-- Look instead for **`restartServer failed`**, **`extension server crashed`**, or a **`waitFor` timeout** in the test host console (`[spec42-test][...]` lines when `SPEC42_TEST_DEBUG=1`).
-- CI sets `SPEC42_SERVER_PATH` for smoke runs; test fixtures should not hardcode machine-specific `sysmvp.serverPath` values.
+- Look instead for **`restartServer failed`**, **`extension server crashed`**, or a **`waitFor` timeout** in the test host console (`[sysmvp-test][...]` lines when `SYSMVP_TEST_DEBUG=1`).
+- CI sets `SYSMVP_SERVER_PATH` for smoke runs; test fixtures should not hardcode machine-specific `sysmvp.serverPath` values.
 
 ### Packaging Checks
 
@@ -384,7 +384,7 @@ checked into source control.
 
 ## Performance Checks
 
-Spec42 emits structured performance logs when `sysmvp.performanceLogging.enabled` is true.
+SysMVP emits structured performance logs when `sysmvp.performanceLogging.enabled` is true.
 Performance measurements are gathered locally on controlled hardware and reviewed with the change;
 they are not CI gates.
 
@@ -394,8 +394,8 @@ Build the optimized normal LSP host with its pinned libraries, then measure sing
 writing the edited source file:
 
 ```powershell
-cargo build --offline --release -p server --bin spec42
-python scripts/benchmark-editor.py --server target/release/spec42.exe --server-arg=lsp --profile release --workspace ../sysml-robot-vacuum-cleaner --document ../sysml-robot-vacuum-cleaner/model/Root.sysml --iterations 20 --burst-size 10 --output target/editor-robot-vacuum.json
+cargo build --offline --release -p server --bin sysmvp
+python scripts/benchmark-editor.py --server target/release/sysmvp.exe --server-arg=lsp --profile release --workspace ../sysml-robot-vacuum-cleaner --document ../sysml-robot-vacuum-cleaner/model/Root.sysml --iterations 20 --burst-size 10 --output target/editor-robot-vacuum.json
 ```
 
 Choose an existing source document in the workspace for `--document`.
@@ -461,9 +461,9 @@ smoke-test evidence only.
 A representation change is admitted with a benchmark showing it neutral-or-better on the bundled standard-library corpus. The six cases are the cold build, the warm relink one keystroke costs, and the four keystroke-path queries:
 
 ```
-cargo bench -p spec42-query-bench
-cargo run --release -p spec42-query-bench --bin spec42-query-bench-allocations -- \
-  --output /tmp/spec42-query-allocations.json
+cargo bench -p sysmvp-query-bench
+cargo run --release -p sysmvp-query-bench --bin sysmvp-query-bench-allocations -- \
+  --output /tmp/sysmvp-query-allocations.json
 ```
 
 The first reports wall time and divan's allocation profile per case. The second writes a versioned
@@ -478,7 +478,7 @@ metadata. The divan set remains the admission benchmark; none of these host timi
 
 ## AI assistants
 
-**VS Code extension (Copilot Agent):** requires `engines.vscode` **^1.99.0** for Language Model Tools. Four tools in `vscode/package.json` `contributes.languageModelTools` are registered from `vscode/src/lmTools/` and invoke the same `spec42` binary as the LSP (`check`, `doctor`, `explain-diagnostic`, `model-export` with `--format json`).
+**VS Code extension (Copilot Agent):** requires `engines.vscode` **^1.99.0** for Language Model Tools. Four tools in `vscode/package.json` `contributes.languageModelTools` are registered from `vscode/src/lmTools/` and invoke the same `sysmvp` binary as the LSP (`check`, `doctor`, `explain-diagnostic`, `model-export` with `--format json`).
 
 **Other AI hosts (Copilot, Cursor, …):** use the CLI directly plus a per-host skill/instructions doc. Setup: [`docs/user/AI-ASSISTANTS.md`](docs/user/AI-ASSISTANTS.md).
 
@@ -494,7 +494,7 @@ cd vscode && npm run compile && npm run test:lm-cli-unit
 
 ## Validation Pipeline
 
-`spec42 check` uses the same validation engine as the editor host.
+`sysmvp check` uses the same validation engine as the editor host.
 
 Diagnostics are published in two stages:
 
@@ -510,23 +510,23 @@ Example workspaces are versioned as a Git submodule at the **repository root**:
 
 - `examples/` → [elan8/sysml-examples](https://github.com/elan8/sysml-examples)
 
-Elan8 domain libraries are **bundled inside the Spec42 server binary** as a **KPAR** archive. Pins live in [`config/libraries/`](config/libraries) (`domain.json`). CI fetches or packs them with `scripts/fetch-kpar-libraries-bundle.sh` before building.
+Elan8 domain libraries are **bundled inside the SysMVP server binary** as a **KPAR** archive. Pins live in [`config/libraries/`](config/libraries) (`domain.json`). CI fetches or packs them with `scripts/fetch-kpar-libraries-bundle.sh` before building.
 
 The OMG standard library is bundled from `sysml.library.kpar` at the pinned SysML v2 Release tag (see `config/standard-library.json`). CI fetches only that directory via sparse git checkout in `scripts/fetch-stdlib-bundle.sh` before building.
 
 For local development, `build.rs` prefers, in order (per managed library):
 
-1. `SPEC42_KPAR_LIBRARY_SOURCE_DIR_<ID>`, packed on the fly. The source root must contain its authoritative `.project.json` at the pinned version; anything else fails the build.
+1. `SYSMVP_KPAR_LIBRARY_SOURCE_DIR_<ID>`, packed on the fly. The source root must contain its authoritative `.project.json` at the pinned version; anything else fails the build.
 2. A sibling checkout from `pack.siblingRelative` in the library config, packed the same way. A sibling without `.project.json` or at another version is skipped with a build warning.
 3. The archive an earlier build embedded, when it is still usable.
-4. `SPEC42_KPAR_LIBRARY_BUNDLE_<ID>` (path to `.kpar`, CI/release; legacy `SPEC42_DOMAIN_LIBRARIES_BUNDLE_ZIP` still maps to domain), then the cached `.cache/<artifact>` from the library pin.
+4. `SYSMVP_KPAR_LIBRARY_BUNDLE_<ID>` (path to `.kpar`, CI/release; legacy `SYSMVP_DOMAIN_LIBRARIES_BUNDLE_ZIP` still maps to domain), then the cached `.cache/<artifact>` from the library pin.
 
-Packing from source is always `spec42 bundle` of the checkout, with the config's `pack.archivePrefix` and `pack.exclude`. The library's own release workflow packs the same way, so a local pack of a release tag is byte-identical to the published archive. `scripts/fetch-kpar-libraries-bundle.sh` uses the same fields when no release asset can be downloaded.
+Packing from source is always `sysmvp bundle` of the checkout, with the config's `pack.archivePrefix` and `pack.exclude`. The library's own release workflow packs the same way, so a local pack of a release tag is byte-identical to the published archive. `scripts/fetch-kpar-libraries-bundle.sh` uses the same fields when no release asset can be downloaded.
 
 Domain library releases are published from [elan8/sysml-domain-libraries](https://github.com/elan8/sysml-domain-libraries) via the `release-kpar` GitHub Action when a `v*` tag is pushed. Pack locally with:
 
 ```bash
-cargo run -p server --no-default-features --bin spec42 -- bundle ../sysml-domain-libraries -o elan8-domain-libraries-0.4.0.kpar \
+cargo run -p server --no-default-features --bin sysmvp -- bundle ../sysml-domain-libraries -o elan8-domain-libraries-0.4.0.kpar \
   --exclude .git --exclude docs --exclude scripts --exclude examples --exclude model/Examples.sysml
 ```
 
@@ -541,7 +541,7 @@ Extension Development Host workflow:
 2. Open the `vscode/` folder in VS Code.
 3. Press F5 to launch the Extension Development Host.
 4. Open a folder containing `.sysml` or `.kerml` files.
-5. Use the Traceability Tree, hover, definition, references, and `spec42 check` to compare editor and CLI behavior.
+5. Use the Traceability Tree, hover, definition, references, and `sysmvp check` to compare editor and CLI behavior.
 
 ## Concurrent publication stress
 
@@ -550,7 +550,7 @@ suite together. The runner performs no builds or downloads. Cargo's JSON output 
 integration executable without guessing a hashed filename:
 
 ```sh
-cargo build --release -p spec42-snapshot
+cargo build --release -p sysmvp-snapshot
 cargo test -p lsp_server --test lsp_integration --no-run --message-format=json > target/lsp-test-artifacts.json
 python3 scripts/stress-publication.py --lsp-artifacts target/lsp-test-artifacts.json --repetitions 25 --jobs 2 --cpu-workers 2
 ```

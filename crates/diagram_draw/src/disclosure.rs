@@ -1,4 +1,4 @@
-//! Renderer-owned disclosure projection (spec42 #176 / #181).
+//! Renderer-owned disclosure projection (elan8/spec42#176 / #181).
 //!
 //! General View: port of the former TypeScript `visibleProjection` — which nested nodes are
 //! visible, which memberships stay listed as compartments, and the `disclosure` /

@@ -1,11 +1,11 @@
 use std::sync::Arc;
 
 use crate::{RelationshipProvenance, SourceLocation, SymbolId};
-pub use spec42_constraint_manifest::BindingConnectorCheckKind;
 pub use sysml_contract::{
     BindingConnectorValidationOutcome, BindingConnectorValidationPrerequisite,
     RequirementConstraintKind, SatisfyPolarity,
 };
+pub use sysmvp_constraint_manifest::BindingConnectorCheckKind;
 
 /// The settled target of one directional end of an authored satisfy relationship.
 #[derive(Debug, Clone, PartialEq, Eq)]

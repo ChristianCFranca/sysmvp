@@ -11,7 +11,7 @@ export class SysmlReferencePanel {
       return;
     }
     const panel = vscode.window.createWebviewPanel(
-      "spec42.sysmlReference",
+      "sysmvp.sysmlReference",
       "SysML v2 Quick Reference",
       vscode.ViewColumn.Active,
       { enableScripts: false, retainContextWhenHidden: true }
@@ -58,7 +58,7 @@ export class SysmlReferencePanel {
 </head>
 <body>
 <h1>SysML v2 Quick Reference</h1>
-<p class="subtitle">Core concepts of SysML v2. See the <a href="${docsUrl}" style="color: var(--vscode-textLink-foreground);">upstream Spec42 docs</a> or the <a href="https://www.omg.org/spec/SysML/2.0/" style="color: var(--vscode-textLink-foreground);">OMG SysML v2 Language Specification</a>.</p>
+<p class="subtitle">Core concepts of SysML v2. See the <a href="${docsUrl}" style="color: var(--vscode-textLink-foreground);">SysMVP documentation</a> or the <a href="https://www.omg.org/spec/SysML/2.0/" style="color: var(--vscode-textLink-foreground);">OMG SysML v2 Language Specification</a>.</p>
 
 <h2>Definitions</h2>
 <p class="note">Definitions declare reusable types. Usages instantiate them in context. Every usage keyword has a matching <code>def</code> form.</p>

@@ -17,9 +17,9 @@ New-Item -ItemType Directory -Force $snapshotRoot | Out-Null
 Copy-Item -LiteralPath (Join-Path $repoRoot 'tests/snapshots/sysml.library') -Destination $snapshotRoot -Recurse
 Push-Location $repoRoot
 try {
-    & cargo build --offline --release -p spec42-semantic-benchmark
+    & cargo build --offline --release -p sysmvp-semantic-benchmark
     if ($LASTEXITCODE -ne 0) { throw 'Benchmark build failed.' }
-    $benchmark = Join-Path $repoRoot 'target/release/spec42-semantic-benchmark.exe'
+    $benchmark = Join-Path $repoRoot 'target/release/sysmvp-semantic-benchmark.exe'
     foreach ($style in @('plain', 'derivation')) {
         foreach ($count in $Connections) {
             $lines = [System.Collections.Generic.List[string]]::new()

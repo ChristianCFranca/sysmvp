@@ -115,7 +115,7 @@ pub struct PackOptions {
 }
 
 impl PackOptions {
-    /// The `spec42 bundle` packing of one project directory: every SysML/KerML file under
+    /// The `sysmvp bundle` packing of one project directory: every SysML/KerML file under
     /// `directory` at its path relative to it, or under `archive_prefix/` when one is given,
     /// except the `excludes` (see [`PackOptions::excludes`]). The project metadata is the
     /// directory's own [`PROJECT_FILE`]; [`read_project_file`] reads it.
@@ -486,7 +486,7 @@ mod tests {
         PackOptions::bundle(test_project(), repo.to_path_buf(), None, Vec::new())
     }
 
-    /// The domain-library layout as `spec42 bundle` and the library catalog both pack it:
+    /// The domain-library layout as `sysmvp bundle` and the library catalog both pack it:
     /// archive paths are relative to the project directory, and the configured excludes drop
     /// documentation, scripts, every `examples/` directory and one named file.
     #[test]

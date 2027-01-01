@@ -66,7 +66,7 @@ package ApolloNormativeForms {
 
     // Form 4: `do action <name> { <body> }` -- a body-carrying nested action declared (not
     // referenced) directly under `do` (Apollo `Purpose/MissionPhasesPackage.sysml`). The parser
-    // parsed `<name>` as an `action_reference` before `a5557ea`, so `spec42 check` emitted a
+    // parsed `<name>` as an `action_reference` before `a5557ea`, so `sysmvp check` emitted a
     // spurious `unresolved_reference` and every `phase.<name>.<subaction>` feature chain cascaded;
     // now it declares the action, walks the `first`/`then action` flow against the action's own
     // scope, and the `Do` subaction membership role is retained. (The Apollo body brackets the

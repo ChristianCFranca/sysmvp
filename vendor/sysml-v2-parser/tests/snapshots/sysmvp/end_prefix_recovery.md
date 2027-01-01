@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "The pin makes a direction or BasicFeaturePrefix restriction beside `end` unauthorable: FeaturePrefix = EndFeaturePrefix | BasicFeaturePrefix (KerML BNF 573-588; Pilot KerML.xtext 510-526) is a choice, where EndFeaturePrefix spells only `const`? `end` and the direction/derived/abstract/composite/portion/var slots live only in BasicFeaturePrefix. Both orders are reported as `end_feature_invalid_prefix`, naming the offending keyword, with exact malformed spans; `const end`, later feature siblings, and an `abstract struct` classifier remain typed (spec42 Gaps 59/67)."))
+(snapshot (type semantic) (description "The pin makes a direction or BasicFeaturePrefix restriction beside `end` unauthorable: FeaturePrefix = EndFeaturePrefix | BasicFeaturePrefix (KerML BNF 573-588; Pilot KerML.xtext 510-526) is a choice, where EndFeaturePrefix spells only `const`? `end` and the direction/derived/abstract/composite/portion/var slots live only in BasicFeaturePrefix. Both orders are reported as `end_feature_invalid_prefix`, naming the offending keyword, with exact malformed spans; `const end`, later feature siblings, and an `abstract struct` classifier remain typed (sysmvp Gaps 59/67)."))
 ~~~
 # SOURCE
 ~~~sysml

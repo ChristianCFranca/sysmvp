@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "Entry/do/exit actions support declaring a new named, typed, or redefining nested action, and assign/send/accept effects written directly under the keyword, alongside the existing reference form (spec42 Gap 43)."))
+(snapshot (type semantic) (description "Entry/do/exit actions support declaring a new named, typed, or redefining nested action, and assign/send/accept effects written directly under the keyword, alongside the existing reference form (sysmvp Gap 43)."))
 ~~~
 # SOURCE
 ~~~sysml

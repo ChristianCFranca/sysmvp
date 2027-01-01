@@ -182,7 +182,7 @@ const markdown = [
   "",
   `Productions: **${productions.length}** (SysML ${sysml.length}, KerML ${kerml.length}); supported: **${counts.supported}**; recovered: **${counts.recovered}**; unsupported: **${counts.unsupported}**; untested: **${counts.untested}**.`,
   "",
-  "Status is Spec42's verified compiler/LSP coverage of the pinned textual BNF, not the parser's L1 classification map. Untested means the production is known in the pin but has no executable accept/reject example in this inventory yet.",
+  "Status is SysMVP's verified compiler/LSP coverage of the pinned textual BNF, not the parser's L1 classification map. Untested means the production is known in the pin but has no executable accept/reject example in this inventory yet.",
   "",
   "| Grammar | Production | Status | Examples | Notes |",
   "| --- | --- | --- | --- | --- |",

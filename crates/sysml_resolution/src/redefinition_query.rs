@@ -6,5 +6,5 @@
 //! `model::query::redefinition`); until then callers receive the first missing prerequisite
 //! rather than a relationship inferred from a declaration name or a rendered semantic projection.
 
-pub use spec42_constraint_manifest::RedefinitionCheckKind;
 pub use sysml_contract::{RedefinitionCheckOutcome, RedefinitionCheckPrerequisite};
+pub use sysmvp_constraint_manifest::RedefinitionCheckKind;

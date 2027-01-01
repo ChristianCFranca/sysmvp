@@ -12,7 +12,7 @@
 //! the while loop, skip `ws_and_comments` and break if the remaining input is empty, so
 //! we never try to parse another root element when only trailing whitespace is left.
 //!
-//! Run with: `cargo test -p spec42 --test parse_validation`
+//! Run with: `cargo test -p sysmvp --test parse_validation`
 
 use std::path::PathBuf;
 

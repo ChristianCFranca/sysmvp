@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/grid-overview/KettleOverview.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid-overview/KettleOverview.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -3233,7 +3233,7 @@
    "shortName": null,
    "qualifiedName": "KettleOverview::withExclusions",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/grid-overview/KettleOverview.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid-overview/KettleOverview.sysml",
     "range": [
      91,
      9,
@@ -3270,7 +3270,7 @@
       "shortName": null,
       "qualifiedName": "KettleOverview::Specification",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/grid-overview/KettleOverview.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid-overview/KettleOverview.sysml",
        "range": [
         10,
         12,
@@ -3296,7 +3296,7 @@
       "shortName": null,
       "qualifiedName": "KettleOverview::Context",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/grid-overview/KettleOverview.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid-overview/KettleOverview.sysml",
        "range": [
         44,
         12,

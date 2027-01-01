@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -1289,7 +1289,7 @@
    "shortName": null,
    "qualifiedName": "KettleFrames::framers",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
     "range": [
      69,
      9,
@@ -1326,7 +1326,7 @@
       "shortName": null,
       "qualifiedName": "KettleFrames::Overview",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
        "range": [
         44,
         12,

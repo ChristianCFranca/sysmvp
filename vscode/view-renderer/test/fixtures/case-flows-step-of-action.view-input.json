@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -2313,7 +2313,7 @@
    "shortName": null,
    "qualifiedName": "FerryCases::season",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
     "range": [
      106,
      9,
@@ -2350,7 +2350,7 @@
       "shortName": null,
       "qualifiedName": "FerryCases::Season",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
        "range": [
         94,
         15,

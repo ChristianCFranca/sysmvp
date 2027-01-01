@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -1375,7 +1375,7 @@
    "shortName": null,
    "qualifiedName": "KettleTrace::arrows",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
     "range": [
      65,
      9,
@@ -1412,7 +1412,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::pump",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
        "range": [
         64,
         9,
@@ -1438,7 +1438,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::boil",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
        "range": [
         18,
         11,
@@ -1464,7 +1464,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::heating",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
        "range": [
         19,
         10,
@@ -1490,7 +1490,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::safeUse",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
        "range": [
         63,
         16,
@@ -1516,7 +1516,7 @@
       "shortName": "R-1",
       "qualifiedName": "KettleTrace::shutOff",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
        "range": [
         8,
         24,
@@ -1542,7 +1542,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::cold",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
        "range": [
         62,
         15,

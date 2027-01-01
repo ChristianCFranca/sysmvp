@@ -1,9 +1,9 @@
 use super::features::{ADD_DEFAULT_VIEW_KIND, CREATE_VIEW_KIND};
-use crate::host::config::Spec42Config;
+use crate::host::config::SysmvpConfig;
 use tower_lsp::lsp_types::*;
 
 pub(crate) fn server_capabilities(
-    config: &Spec42Config,
+    config: &SysmvpConfig,
     _code_lens_enabled: bool,
 ) -> ServerCapabilities {
     let mut capabilities = ServerCapabilities {
@@ -39,7 +39,7 @@ pub(crate) fn server_capabilities(
             // does, skips a server that does not list that kind.
             code_action_kinds: Some(vec![
                 CodeActionKind::QUICKFIX,
-                CodeActionKind::new("source.fixAll.spec42.imports"),
+                CodeActionKind::new("source.fixAll.sysmvp.imports"),
                 CodeActionKind::new(ADD_DEFAULT_VIEW_KIND),
                 CodeActionKind::new(CREATE_VIEW_KIND),
             ]),

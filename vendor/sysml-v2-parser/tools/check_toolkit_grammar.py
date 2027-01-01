@@ -1,4 +1,4 @@
-"""Audit the Xtext productions that support the two Spec42 pilot cases."""
+"""Audit the Xtext productions that support the two SysMVP pilot cases."""
 
 import argparse
 import hashlib

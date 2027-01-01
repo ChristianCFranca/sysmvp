@@ -2,15 +2,15 @@
 
 # What's included
 
-This page is generated from Spec42 product configuration so the docs stay aligned with the extension release.
+This page is generated from SysMVP product configuration so the docs stay aligned with the extension release.
 
-## Spec42
+## SysMVP
 
 | | |
 | --- | --- |
 | Extension version | `0.16.0` |
 | Releases | [ChristianCFranca/sysmvp](https://github.com/ChristianCFranca/sysmvp/releases) (no Marketplace build) |
-| Source | [ChristianCFranca/sysmvp](https://github.com/ChristianCFranca/sysmvp), a fork of [elan8/spec42](https://github.com/elan8/spec42) |
+| Source | [ChristianCFranca/sysmvp](https://github.com/ChristianCFranca/sysmvp), started from [elan8/spec42](https://github.com/elan8/spec42) |
 
 ## Bundled libraries
 
@@ -18,7 +18,7 @@ This page is generated from Spec42 product configuration so the docs stay aligne
 | --- | --- | --- | --- |
 | SysML v2 standard library | `2026-04` | `kpar` | [Systems-Modeling/SysML-v2-Release](https://github.com/Systems-Modeling/SysML-v2-Release) |
 | Domain libraries | `0.12.1` | `kpar` | [elan8/sysml-domain-libraries](https://github.com/elan8/sysml-domain-libraries) |
-| Spec42 view renderings | `1.0.1` | `kpar` | [elan8/spec42](https://github.com/elan8/spec42) |
+| SysMVP view renderings | `1.0.1` | `kpar` | [ChristianCFranca/sysmvp](https://github.com/ChristianCFranca/sysmvp) |
 
 ## Learn more
 

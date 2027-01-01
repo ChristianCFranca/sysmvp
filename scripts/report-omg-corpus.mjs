@@ -21,14 +21,14 @@ function collect(binary, release, corpus) {
     '--disable-kpar-library', 'domain', '--disable-kpar-library', 'method',
     'check', root, '--workspace-root', root, '--format', 'json',
   ], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 180_000 });
-  if (command.error) throw new Error(`${corpus}: could not run spec42 check`, { cause: command.error });
+  if (command.error) throw new Error(`${corpus}: could not run sysmvp check`, { cause: command.error });
   // The CLI exits 1 when it successfully reports model errors and 2 on execution failure.
   if (command.status !== 0 && command.status !== 1) {
-    throw new Error(`${corpus}: spec42 check failed (${command.status ?? command.signal})\n${command.stderr.trim()}`);
+    throw new Error(`${corpus}: sysmvp check failed (${command.status ?? command.signal})\n${command.stderr.trim()}`);
   }
   const { documents, summary } = JSON.parse(command.stdout);
   if (!Array.isArray(documents) || !documents.length || summary?.document_count !== documents.length) {
-    throw new Error(`${corpus}: missing or incomplete Spec42 document inventory`);
+    throw new Error(`${corpus}: missing or incomplete SysMVP document inventory`);
   }
 
   const counts = new Map();
@@ -39,7 +39,7 @@ function collect(binary, release, corpus) {
     const path = relative(root, fileURLToPath(document.uri));
     const file = path.split(sep).join('/');
     if (isAbsolute(path) || !unseen.delete(file)) {
-      throw new Error(`${corpus}: Spec42 reported an unexpected or duplicate document: ${document.uri}`);
+      throw new Error(`${corpus}: SysMVP reported an unexpected or duplicate document: ${document.uri}`);
     }
     for (const { severity, code, range, message } of document.diagnostics) {
       if (severity !== 1 && severity !== 2) continue;
@@ -52,9 +52,9 @@ function collect(binary, release, corpus) {
       counts.set(code, entry);
     }
   }
-  if (unseen.size) throw new Error(`${corpus}: Spec42 skipped ${[...unseen].sort().join(', ')}`);
+  if (unseen.size) throw new Error(`${corpus}: SysMVP skipped ${[...unseen].sort().join(', ')}`);
   if (errors !== summary.error_count || warnings !== summary.warning_count || command.status !== Number(errors > 0)) {
-    throw new Error(`${corpus}: Spec42 diagnostic totals disagree with the CLI summary`);
+    throw new Error(`${corpus}: SysMVP diagnostic totals disagree with the CLI summary`);
   }
   const byCode = [...counts.values()].sort((left, right) => compare(left.code, right.code));
   diagnostics.sort((left, right) => (
@@ -103,7 +103,7 @@ function markdown(reports) {
 
 const [binary, release, output] = process.argv.slice(2);
 if (!binary || !release || !output) {
-  console.error('Usage: node scripts/report-omg-corpus.mjs <spec42-bin> <SysML-v2-Release-dir> <output-dir>');
+  console.error('Usage: node scripts/report-omg-corpus.mjs <sysmvp-bin> <SysML-v2-Release-dir> <output-dir>');
   process.exitCode = 2;
 } else {
   const libraryVersion = JSON.parse(readFileSync(

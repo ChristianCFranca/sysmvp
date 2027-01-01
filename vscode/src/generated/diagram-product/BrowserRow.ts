@@ -4,6 +4,6 @@ import type { Membership } from "./Membership";
 
 export type BrowserRow = { node: number,
 /**
- * The row's stable key: sent back with `spec42/diagram` to load this row's members.
+ * The row's stable key: sent back with `sysmvp/diagram` to load this row's members.
  */
 key: string, membership: Membership, members: BrowserMembers, };

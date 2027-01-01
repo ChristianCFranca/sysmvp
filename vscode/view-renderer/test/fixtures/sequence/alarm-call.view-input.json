@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -2049,7 +2049,7 @@
    "shortName": null,
    "qualifiedName": "AlarmCall::alarmCallView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
     "range": [
      35,
      9,
@@ -2086,7 +2086,7 @@
       "shortName": null,
       "qualifiedName": "AlarmCall::SmokeAtNight",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
        "range": [
         11,
         19,

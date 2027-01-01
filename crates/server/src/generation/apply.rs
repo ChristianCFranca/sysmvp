@@ -414,7 +414,7 @@ mod tests {
             let temp = tempfile::tempdir().unwrap();
             let root = temp.path().to_path_buf();
             let output = root.join("generated");
-            let staged = root.join(".spec42-stage-test");
+            let staged = root.join(".sysmvp-stage-test");
             fs::create_dir_all(&output).unwrap();
             fs::write(output.join("owned.txt"), b"original").unwrap();
             fs::write(output.join("handwritten.txt"), b"mine").unwrap();
@@ -423,7 +423,7 @@ mod tests {
                 root: root.clone(),
                 output,
                 staged,
-                backup: root.join(".spec42-backup-test"),
+                backup: root.join(".sysmvp-backup-test"),
             }
         }
 
@@ -436,7 +436,7 @@ mod tests {
                 &self.backup,
                 true,
                 &[("owned.txt".to_owned(), b"regenerated".to_vec())],
-                ".spec42-generator-manifest.json",
+                ".sysmvp-generator-manifest.json",
                 b"{}",
                 &self.observed(),
             )
@@ -477,7 +477,7 @@ mod tests {
         fn stage_debris(&self) -> BTreeSet<String> {
             self.debris()
                 .into_iter()
-                .filter(|name| name.starts_with(".spec42-stage-"))
+                .filter(|name| name.starts_with(".sysmvp-stage-"))
                 .collect()
         }
 
@@ -639,7 +639,7 @@ mod tests {
             &scene.backup,
             false,
             &[("owned.txt".to_owned(), b"regenerated".to_vec())],
-            ".spec42-generator-manifest.json",
+            ".sysmvp-generator-manifest.json",
             b"{}",
             &ObservedVersions {
                 entries: Vec::new(),
@@ -671,7 +671,7 @@ mod tests {
             &scene.backup,
             true,
             &[("owned.txt".to_owned(), b"regenerated".to_vec())],
-            ".spec42-generator-manifest.json",
+            ".sysmvp-generator-manifest.json",
             b"{}",
             &scene.observed(),
         )

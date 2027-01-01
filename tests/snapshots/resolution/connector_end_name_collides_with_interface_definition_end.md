@@ -1,6 +1,6 @@
 # META
 ~~~ini
-description=A named interface usage's connector-endpoint feature chain resolves the sibling part it names, not the interface definition's own same-named `end` feature (spec42#130): `interface def LESInterface` naming its abstract end `launchEscapeSystem` -- an ordinary authoring idiom, matching the part it is meant to connect -- must not shadow the sibling `part launchEscapeSystem` a usage of it actually connects
+description=A named interface usage's connector-endpoint feature chain resolves the sibling part it names, not the interface definition's own same-named `end` feature (elan8/spec42#130): `interface def LESInterface` naming its abstract end `launchEscapeSystem` -- an ordinary authoring idiom, matching the part it is meant to connect -- must not shadow the sibling `part launchEscapeSystem` a usage of it actually connects
 type=file
 ~~~
 # SOURCE

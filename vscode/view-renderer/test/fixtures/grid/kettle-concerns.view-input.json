@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/grid-square/KettleConcerns.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid-square/KettleConcerns.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -629,7 +629,7 @@
    "shortName": null,
    "qualifiedName": "KettleConcerns::conflicts",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/grid-square/KettleConcerns.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid-square/KettleConcerns.sysml",
     "range": [
      33,
      9,
@@ -666,7 +666,7 @@
       "shortName": null,
       "qualifiedName": "KettleConcerns::Concerns",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/grid-square/KettleConcerns.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid-square/KettleConcerns.sysml",
        "range": [
         9,
         12,
@@ -692,7 +692,7 @@
       "shortName": null,
       "qualifiedName": "KettleConcerns::Concerns",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/grid-square/KettleConcerns.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid-square/KettleConcerns.sysml",
        "range": [
         9,
         12,

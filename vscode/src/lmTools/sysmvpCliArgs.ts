@@ -1,4 +1,4 @@
-export type Spec42CliContext = {
+export type SysmvpCliContext = {
   serverCommand: string;
   workspaceRoot: string;
   libraryPaths: string[];
@@ -13,7 +13,7 @@ export function appendLibraryPathArgs(args: string[], libraryPaths: string[]): s
 }
 
 export function buildCheckArgv(
-  ctx: Spec42CliContext,
+  ctx: SysmvpCliContext,
   targetPath: string,
   workspaceRoot?: string
 ): string[] {
@@ -28,12 +28,12 @@ export function buildCheckArgv(
   return args;
 }
 
-export function buildDoctorArgv(ctx: Spec42CliContext): string[] {
+export function buildDoctorArgv(ctx: SysmvpCliContext): string[] {
   return appendLibraryPathArgs(["doctor", "--format", "json"], ctx.libraryPaths);
 }
 
 export function buildModelExportArgv(
-  ctx: Spec42CliContext,
+  ctx: SysmvpCliContext,
   targetPath: string,
   maxNodes: number,
   workspaceRoot?: string
@@ -50,7 +50,7 @@ export function buildModelExportArgv(
 }
 
 export function buildExplainDiagnosticArgv(
-  ctx: Spec42CliContext,
+  ctx: SysmvpCliContext,
   code: string,
   options?: { path?: string; line?: number; workspaceRoot?: string }
 ): string[] {

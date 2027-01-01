@@ -137,7 +137,7 @@ fn value_label(state: &EvaluationState, resolved_unit: bool) -> Option<String> {
     }
 }
 
-/// A value as Spec42 shows one everywhere: see `EvaluatedScalar::display_text`.
+/// A value as SysMVP shows one everywhere: see `EvaluatedScalar::display_text`.
 fn scalar_label(value: &EvaluatedScalar) -> String {
     value.display_text()
 }

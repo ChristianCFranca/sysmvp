@@ -1,4 +1,4 @@
-//! AST shape tests for Spec42 diagnostics parser roadmap items.
+//! AST shape tests for SysMVP diagnostics parser roadmap items.
 
 use std::fs;
 use std::path::PathBuf;

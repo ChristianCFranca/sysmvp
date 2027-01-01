@@ -1,6 +1,6 @@
 # META
 ~~~ini
-description=Members without authored visibility of a part usage or part definition are public, so `public import <usage>::*` and `public import <Definition>::*` bring them into scope (spec42 issue #231)
+description=Members without authored visibility of a part usage or part definition are public, so `public import <usage>::*` and `public import <Definition>::*` bring them into scope (sysmvp issue #231)
 type=file
 require_no_diagnostics=true
 require_complete_publication=true

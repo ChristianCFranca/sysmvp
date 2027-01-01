@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Differential conformance suite: Spec42 against the OMG pilot implementation.
+"""Differential conformance suite: SysMVP against the OMG pilot implementation.
 
 The pilot (``jupyter-sysml-kernel``, EPL-2.0) is used only as a test oracle. Its answers are
 committed under ``oracle/`` so ordinary CI never needs Java; ``oracle`` regenerates them from the
@@ -10,8 +10,8 @@ Subcommands (run ``python3 conformance/conformance.py <cmd> -h``):
   fetch      Download the pinned pilot package and the pinned pilot repository paths (explicit,
              pinned, sha256-verified network step; nothing else in this tool touches the network).
   oracle     Run the pilot on every available suite and write ``oracle/<suite>.json``.
-  run        Run a Spec42 binary on every available suite and write ``<out>/spec42/<suite>.json``.
-  compare    Compare Spec42 output with the oracle and write ``<out>/report.json`` and ``report.md``.
+  run        Run a SysMVP binary on every available suite and write ``<out>/sysmvp/<suite>.json``.
+  compare    Compare SysMVP output with the oracle and write ``<out>/report.json`` and ``report.md``.
   check      Fail if the report's findings and the baseline differ in any way (the ratchet), or if
              a suite's folder gives other findings when it is opened alone.
   baseline   Write the current report's divergences as the new baseline.
@@ -19,13 +19,13 @@ Subcommands (run ``python3 conformance/conformance.py <cmd> -h``):
   diff       List divergences added and removed between two reports or baselines.
 
 A divergence is one of:
-  FN          the pilot reports an error and Spec42 reports nothing within +-line_tolerance lines;
-  SEV         the pilot reports an error and Spec42 reports only warnings/infos there;
-  FP_ERROR    Spec42 reports an error where the pilot reports nothing (+-line_tolerance);
-  FP_WARNING  Spec42 reports a warning/info where the pilot reports nothing.
+  FN          the pilot reports an error and SysMVP reports nothing within +-line_tolerance lines;
+  SEV         the pilot reports an error and SysMVP reports only warnings/infos there;
+  FP_ERROR    SysMVP reports an error where the pilot reports nothing (+-line_tolerance);
+  FP_WARNING  SysMVP reports a warning/info where the pilot reports nothing.
 Its identity is (kind, file, line, code); messages are informative only.
 
-A FP_WARNING whose code is a documented Spec42 rule in ``own_rules.json`` is reported as OWN
+A FP_WARNING whose code is a documented SysMVP rule in ``own_rules.json`` is reported as OWN
 instead: a finding the pilot does not look for, kept on purpose. OWN findings are kept in the
 baseline, but they are not divergences: ``guard`` lets a baseline gain them. An error is never OWN.
 
@@ -68,7 +68,7 @@ SPEC = "SPEC"
 
 
 def load_own_rules() -> dict[str, dict]:
-    """The documented Spec42 rules, by code. Each must name its basis and an existing fixture."""
+    """The documented SysMVP rules, by code. Each must name its basis and an existing fixture."""
     data = json.loads((HERE / "own_rules.json").read_text(encoding="utf-8"))
     rules = {}
     for rule in data["rules"]:
@@ -383,7 +383,7 @@ def inputs_identity(suite: dict, root: Path, staged: dict[str, Path]) -> dict:
 
 
 # --------------------------------------------------------------------------------------------
-# run (spec42)
+# run (sysmvp)
 
 
 def finding(d: dict) -> tuple:
@@ -404,20 +404,20 @@ def run_folders(binary: str, suite: dict, work: Path, staged: dict[str, Path]) -
     if outside:
         raise SystemExit(f"suite {suite['name']}: files outside `folders` in sources.json: {outside[:3]}")
     return [d for folder in suite["folders"]
-            for d in parse_spec42(spec42_check(binary, work / folder), staged)]
+            for d in parse_sysmvp(sysmvp_check(binary, work / folder), staged)]
 
 
-def spec42_check(binary: str, directory: Path) -> dict:
+def sysmvp_check(binary: str, directory: Path) -> dict:
     res = subprocess.run([binary, "check", str(directory), "--format", "json"], capture_output=True,
                          text=True, encoding="utf-8")
     try:
         return json.loads(res.stdout)
     except json.JSONDecodeError:
-        raise SystemExit(f"spec42 check {directory} exited {res.returncode} without JSON:\n"
+        raise SystemExit(f"sysmvp check {directory} exited {res.returncode} without JSON:\n"
                          f"{res.stdout[-2000:]}\n{res.stderr[-2000:]}")
 
 
-def parse_spec42(report: dict, staged: dict[str, Path]) -> list[dict]:
+def parse_sysmvp(report: dict, staged: dict[str, Path]) -> list[dict]:
     back = {str(p.resolve()): rel for rel, p in staged.items()}
     diags = []
     for doc in report.get("documents", []):
@@ -435,28 +435,28 @@ def parse_spec42(report: dict, staged: dict[str, Path]) -> list[dict]:
 def cmd_run(args) -> None:
     cache = Path(args.cache)
     out_dir = Path(args.out)
-    binary = shutil.which(args.spec42) or args.spec42
+    binary = shutil.which(args.sysmvp) or args.sysmvp
     if not Path(binary).is_file():
-        raise SystemExit(f"spec42 binary not found: {args.spec42}")
+        raise SystemExit(f"sysmvp binary not found: {args.sysmvp}")
     for suite in selected_suites(args.suite, cache):
         root = suite_root(suite, cache)
-        work = cache / "work" / "spec42" / suite["name"]
+        work = cache / "work" / "sysmvp" / suite["name"]
         staged = stage(suite, root, work)
-        log(f"spec42: {suite['name']} ({len(staged)} files, {suite['mode']})")
+        log(f"sysmvp: {suite['name']} ({len(staged)} files, {suite['mode']})")
         extra = {}
         if suite["mode"] == "workspace":
-            diags = parse_spec42(spec42_check(binary, work), staged)
+            diags = parse_sysmvp(sysmvp_check(binary, work), staged)
             if suite.get("folders"):
                 by_folder = run_folders(binary, suite, work, staged)
                 extra["folder_differences"] = folder_differences(diags, by_folder)
         else:
             def check_file(item: tuple[str, Path]) -> list[dict]:
                 rel, path = item
-                return parse_spec42(spec42_check(binary, path.parent), {rel: path})
+                return parse_sysmvp(sysmvp_check(binary, path.parent), {rel: path})
 
             with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
                 diags = [d for found in pool.map(check_file, staged.items()) for d in found]
-        write_json(out_dir / "spec42" / f"{suite['name']}.json",
+        write_json(out_dir / "sysmvp" / f"{suite['name']}.json",
                    {"suite": suite["name"], "inputs": inputs_identity(suite, root, staged),
                     "files": sorted(staged), "diagnostics": normalize(diags), **extra})
 
@@ -555,11 +555,11 @@ def cmd_compare(args) -> None:
     tol = SOURCES["line_tolerance"]
     report = {"line_tolerance": tol, "suites": {}}
     for suite in selected_suites(args.suite, cache):
-        s42_file = out_dir / "spec42" / f"{suite['name']}.json"
+        s42_file = out_dir / "sysmvp" / f"{suite['name']}.json"
         if not oracle_path(suite).is_file():
             raise SystemExit(f"no oracle for {suite['name']} at {oracle_path(suite)}; run `oracle`")
         if not s42_file.is_file():
-            raise SystemExit(f"no Spec42 output for {suite['name']}; run `run`")
+            raise SystemExit(f"no SysMVP output for {suite['name']}; run `run`")
         report["suites"][suite["name"]] = compare_suite(suite, read_json(oracle_path(suite)), read_json(s42_file), tol)
     write_json(out_dir / "report.json", report)
     md = render_markdown(report)
@@ -568,7 +568,7 @@ def cmd_compare(args) -> None:
 
 
 def render_markdown(report: dict, regressions: dict | None = None) -> str:
-    lines = ["# Conformance report (Spec42 vs pilot)", "",
+    lines = ["# Conformance report (SysMVP vs pilot)", "",
              "| Suite | Files | Pilot errors | Caught (as error) | FN | SEV | FP error | FP warning | Own rules | Spec rules | Silent files | Exercises |",
              "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for name, r in report["suites"].items():
@@ -743,7 +743,7 @@ def main(argv=None) -> None:
         p = with_suites(sub.add_parser(name))
         p.add_argument("--out", default=str(REPO / "target" / "conformance"), help="output directory")
         if name == "run":
-            p.add_argument("--spec42", default=str(REPO / "target" / "release" / "spec42"), help="spec42 binary")
+            p.add_argument("--sysmvp", default=str(REPO / "target" / "release" / "sysmvp"), help="sysmvp binary")
         p.set_defaults(func=func)
     p = sub.add_parser("guard")
     p.add_argument("old")

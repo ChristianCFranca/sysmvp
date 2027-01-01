@@ -196,7 +196,7 @@ fn flow_usage_with_declaration(input: Input<'_>) -> IResult<Input<'_>, FlowUsage
     // Retain every authored clause. The pinned grammar admits one optional clause, but KerML's
     // `validateFlowPayloadFeature` is an at-most-one rule; preserving a repeated clause gives the
     // validation layer an authorable violating side instead of collapsing it into generic body
-    // recovery (spec42 Gap 62).
+    // recovery (sysmvp Gap 62).
     let (input, payloads) = many0(payload_clause).parse(input)?;
     // `FlowDeclaration = UsageDeclaration ValuePart? ( 'of' PayloadFeatureMember )?
     // ( 'from' FlowEndMember 'to' FlowEndMember )? | FlowEndMember 'to' FlowEndMember`: the

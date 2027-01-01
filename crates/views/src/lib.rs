@@ -39,7 +39,7 @@ pub const SCHEMA_VERSION: u32 = 2;
 
 /// The language-server request that answers [`wire::ViewSpecificationParams`] with a
 /// [`wire::ViewSpecificationResult`].
-pub const VIEW_SPECIFICATION_METHOD: &str = "spec42/viewSpecification";
+pub const VIEW_SPECIFICATION_METHOD: &str = "sysmvp/viewSpecification";
 
 /// Why no view specification document could be built for an element.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

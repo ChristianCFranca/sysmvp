@@ -1,4 +1,4 @@
-//! Regression tests for `require constraint { ... }` bodies (Spec42-style expression joins).
+//! Regression tests for `require constraint { ... }` bodies (SysMVP-style expression joins).
 //! Ensures logical expressions are not split into `Other`, spans round-trip to source text,
 //! and optional `;` between body items does not break multi-clause constraints.
 

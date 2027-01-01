@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -2635,7 +2635,7 @@
    "shortName": null,
    "qualifiedName": "Lighting::airfield",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
     "range": [
      79,
      9,
@@ -2672,7 +2672,7 @@
       "shortName": null,
       "qualifiedName": "Lighting::AirfieldLightingContext",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
        "range": [
         36,
         13,

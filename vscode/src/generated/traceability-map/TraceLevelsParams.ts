@@ -3,6 +3,6 @@ import type { TracePlace } from "./TracePlace";
 import type { TraceSideName } from "./TraceSideName";
 
 /**
- * `spec42/traceLevels` parameters: the next level below some elements, all on one side.
+ * `sysmvp/traceLevels` parameters: the next level below some elements, all on one side.
  */
 export type TraceLevelsParams = { modelUri: string, projectUri?: string, side: TraceSideName, elements: Array<TracePlace>, };

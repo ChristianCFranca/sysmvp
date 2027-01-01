@@ -1,7 +1,7 @@
-//! `spec42/viewLayout`: where a view's saved layout is filed and the keys it uses.
+//! `sysmvp/viewLayout`: where a view's saved layout is filed and the keys it uses.
 //!
 //! The layout itself is presentation state the client reads and writes. The server answers what
-//! only it knows: the project root (`.spec42/layout/` mirrors the model's path under it), the
+//! only it knows: the project root (`.sysmvp/layout/` mirrors the model's path under it), the
 //! view's key, and each node's readable layout key, which a presentation key cannot be because
 //! it hashes machine-specific document identities.
 
@@ -36,11 +36,11 @@ pub(super) struct ViewLayout {
     keys: BTreeMap<String, String>,
 }
 
-/// The folder under a project root that holds Spec42's own files.
-pub(crate) const TOOL_FOLDER: &str = ".spec42";
+/// The folder under a project root that holds SysMVP's own files.
+pub(crate) const TOOL_FOLDER: &str = ".sysmvp";
 
 impl Backend {
-    pub(super) async fn spec42_view_layout(&self, params: ViewLayoutParams) -> Result<ViewLayout> {
+    pub(super) async fn sysmvp_view_layout(&self, params: ViewLayoutParams) -> Result<ViewLayout> {
         let owner = self
             .projects
             .query_handle_for_uri(&params.project_uri, None)

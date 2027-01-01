@@ -47,7 +47,7 @@ fn request_at(
 fn formatting_is_idempotent_when_the_editor_applies_the_edits() {
     let mut session = TestSession::new();
     session.initialize_default("formatting_safety");
-    let uri = "file:///c:/spec42-lsp-tests/formatting-safety.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/formatting-safety.sysml";
     for (index, source) in [
         "package P {part def Motor;}",
         "package P {\n    part def Motor;\n}\n",
@@ -77,7 +77,7 @@ fn formatting_is_idempotent_when_the_editor_applies_the_edits() {
 fn unicode_navigation_rename_and_hover_use_editor_coordinates() {
     let mut session = TestSession::new();
     session.initialize_default("unicode_safety");
-    let uri = "file:///c:/spec42-lsp-tests/unicode-safety.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/unicode-safety.sysml";
     let source = "package P { /* é😀 Motor */ part def Motor; part vehicle : Motor; }";
     session.did_open(uri, source, 1);
     session.barrier();
@@ -124,8 +124,8 @@ fn rename_carries_each_open_documents_version() {
     let mut session = TestSession::new();
     session.request("initialize", json!({"processId":null,"rootUri":null,"capabilities":{"workspace":{"workspaceEdit":{"documentChanges":true}}}}));
     session.notify("initialized", json!({}));
-    let definitions = "file:///c:/spec42-lsp-tests/rename-types.sysml";
-    let uses = "file:///c:/spec42-lsp-tests/rename-uses.sysml";
+    let definitions = "file:///c:/sysmvp-lsp-tests/rename-types.sysml";
+    let uses = "file:///c:/sysmvp-lsp-tests/rename-uses.sysml";
     session.did_open(definitions, "package Types { part def Motor; }", 3);
     session.did_open(uses, "package Uses { part vehicle : Types::Motor; }", 7);
     session.barrier();
@@ -148,7 +148,7 @@ fn rename_carries_each_open_documents_version() {
 fn selection_parents_contain_the_child_and_the_document_end() {
     let mut session = TestSession::new();
     session.initialize_default("selection_safety");
-    let uri = "file:///c:/spec42-lsp-tests/selection-safety.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/selection-safety.sysml";
     let source = "package P { /* 😀 */ part vehicle; }";
     session.did_open(uri, source, 1);
     session.barrier();
@@ -174,10 +174,10 @@ fn selection_parents_contain_the_child_and_the_document_end() {
 fn hierarchy_uses_the_referenced_type_and_rejects_stale_items() {
     let mut session = TestSession::new();
     session.initialize_default("hierarchy_safety");
-    let uri = "file:///c:/spec42-lsp-tests/hierarchy-safety.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/hierarchy-safety.sysml";
     let source = "package P { part def Motor; part vehicle : Motor; }";
     session.did_open(
-        "file:///c:/spec42-lsp-tests/unrelated-recovery.sysml",
+        "file:///c:/sysmvp-lsp-tests/unrelated-recovery.sysml",
         "package Broken { @@@",
         1,
     );
@@ -206,7 +206,7 @@ fn hierarchy_uses_the_referenced_type_and_rejects_stale_items() {
 fn qualified_import_links_and_outline_names_have_precise_ranges() {
     let mut session = TestSession::new();
     session.initialize_default("outline_links_safety");
-    let uri = "file:///c:/spec42-lsp-tests/outline-links-safety.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/outline-links-safety.sysml";
     let source = "package A { package B { part def Motor; } }\npackage P { private import A::B::*; enum def Mode { idle; } state def Running; calc def Compute; constraint def Valid; state running; calc compute; constraint valid; }";
     session.did_open(uri, source, 1);
     session.barrier();
@@ -254,7 +254,7 @@ fn qualified_import_links_and_outline_names_have_precise_ranges() {
 fn placeholder_features_do_not_offer_edits_or_fake_signatures() {
     let mut session = TestSession::new();
     session.initialize_default("unsupported_features");
-    let uri = "file:///c:/spec42-lsp-tests/unsupported-features.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/unsupported-features.sysml";
     let source = "package P { part def Left { port shared; } part def Right { port shared; } }";
     session.did_open(uri, source, 1);
     session.barrier();

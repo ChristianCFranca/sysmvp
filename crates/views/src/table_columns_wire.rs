@@ -10,10 +10,10 @@ use ts_rs::TS;
 
 use crate::wire::SourceRef;
 
-pub const TABLE_COLUMNS_METHOD: &str = "spec42/tableColumns";
-pub const TABLE_COLUMNS_EDIT_METHOD: &str = "spec42/tableColumnsEdit";
+pub const TABLE_COLUMNS_METHOD: &str = "sysmvp/tableColumns";
+pub const TABLE_COLUMNS_EDIT_METHOD: &str = "sysmvp/tableColumnsEdit";
 
-/// `spec42/tableColumns` parameters: the table, by the address every request about a view uses.
+/// `sysmvp/tableColumns` parameters: the table, by the address every request about a view uses.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct TableColumnsParams {
@@ -22,7 +22,7 @@ pub struct TableColumnsParams {
     pub view_handle: String,
 }
 
-/// `spec42/tableColumns` result.
+/// `sysmvp/tableColumns` result.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[serde(tag = "state", rename_all = "kebab-case")]
 pub enum TableColumnsResult {
@@ -112,7 +112,7 @@ pub enum TableColumnOptionKind {
     Metadata,
 }
 
-/// `spec42/tableColumnsEdit` parameters: every column the table is to have, in order.
+/// `sysmvp/tableColumnsEdit` parameters: every column the table is to have, in order.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct TableColumnsEditParams {
@@ -141,7 +141,7 @@ pub enum TableColumnSource {
     Option { id: String },
 }
 
-/// `spec42/tableColumnsEdit` result.
+/// `sysmvp/tableColumnsEdit` result.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct TableColumnsEditResult {

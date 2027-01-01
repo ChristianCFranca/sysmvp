@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "metadata def bodies dispatch the same structured members as other attribute-shaped bodies (ref redefinitions, nested items, connects) instead of dropping them to opaque capture (spec42 Gap 40)."))
+(snapshot (type semantic) (description "metadata def bodies dispatch the same structured members as other attribute-shaped bodies (ref redefinitions, nested items, connects) instead of dropping them to opaque capture (sysmvp Gap 40)."))
 ~~~
 # SOURCE
 ~~~sysml

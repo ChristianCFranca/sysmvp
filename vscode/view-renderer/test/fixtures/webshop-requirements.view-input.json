@@ -4,15 +4,15 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "uri": "file:///sysmvp/examples/webshop/Views.sysml",
     "sourceDomain": "workspace"
    },
    {
-    "uri": "file:///spec42/examples/webshop/WebShopArchitecture.sysml",
+    "uri": "file:///sysmvp/examples/webshop/WebShopArchitecture.sysml",
     "sourceDomain": "workspace"
    },
    {
-    "uri": "file:///spec42/examples/webshop/WebShopRequirements.sysml",
+    "uri": "file:///sysmvp/examples/webshop/WebShopRequirements.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -1610,7 +1610,7 @@
    "shortName": null,
    "qualifiedName": "WebShopViews::requirements",
    "source": {
-    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "uri": "file:///sysmvp/examples/webshop/Views.sysml",
     "range": [
      31,
      9,
@@ -1647,7 +1647,7 @@
       "shortName": null,
       "qualifiedName": "WebShopRequirements::CheckoutLatencyReq",
       "source": {
-       "uri": "file:///spec42/examples/webshop/WebShopRequirements.sysml",
+       "uri": "file:///sysmvp/examples/webshop/WebShopRequirements.sysml",
        "range": [
         3,
         20,
@@ -1673,7 +1673,7 @@
       "shortName": null,
       "qualifiedName": "WebShopRequirements::CheckoutAvailabilityReq",
       "source": {
-       "uri": "file:///spec42/examples/webshop/WebShopRequirements.sysml",
+       "uri": "file:///sysmvp/examples/webshop/WebShopRequirements.sysml",
        "range": [
         9,
         20,
@@ -1699,7 +1699,7 @@
       "shortName": null,
       "qualifiedName": "WebShopRequirements::PaymentReliabilityReq",
       "source": {
-       "uri": "file:///spec42/examples/webshop/WebShopRequirements.sysml",
+       "uri": "file:///sysmvp/examples/webshop/WebShopRequirements.sysml",
        "range": [
         15,
         20,
@@ -1725,7 +1725,7 @@
       "shortName": null,
       "qualifiedName": "WebShopRequirements::EventDurabilityReq",
       "source": {
-       "uri": "file:///spec42/examples/webshop/WebShopRequirements.sysml",
+       "uri": "file:///sysmvp/examples/webshop/WebShopRequirements.sysml",
        "range": [
         21,
         20,
@@ -1751,7 +1751,7 @@
       "shortName": null,
       "qualifiedName": "WebShopRequirements::SecurityBoundaryReq",
       "source": {
-       "uri": "file:///spec42/examples/webshop/WebShopRequirements.sysml",
+       "uri": "file:///sysmvp/examples/webshop/WebShopRequirements.sysml",
        "range": [
         27,
         20,

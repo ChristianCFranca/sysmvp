@@ -6,7 +6,7 @@
 //! is already safe, rather than each re-deriving what "safe" means.
 //!
 //! That matters because the rejections here are not stylistic. A generator that returns
-//! `../escape`, `.spec42-generator-manifest.json::$DATA` or `COM¹.txt` is trying, deliberately
+//! `../escape`, `.sysmvp-generator-manifest.json::$DATA` or `COM¹.txt` is trying, deliberately
 //! or not, to write somewhere the ownership model does not cover.
 
 use serde::{Deserialize, Serialize};
@@ -26,7 +26,7 @@ pub const MAX_ARTIFACT_PATH_BYTES: usize = 4 * 1024;
 pub const MAX_ARTIFACT_SEGMENT_BYTES: usize = 255;
 
 /// The host writes its ownership manifest here; a generator must not also claim it.
-pub const RESERVED_MANIFEST_NAME: &str = ".spec42-generator-manifest.json";
+pub const RESERVED_MANIFEST_NAME: &str = ".sysmvp-generator-manifest.json";
 
 /// Characters Windows forbids in a filename.
 ///
@@ -65,7 +65,7 @@ pub enum ArtifactPathError {
         actual: usize,
         limit: usize,
     },
-    #[error("artifact path `{0}` is reserved by Spec42 or by the filesystem")]
+    #[error("artifact path `{0}` is reserved by SysMVP or by the filesystem")]
     Reserved(String),
 }
 
@@ -399,8 +399,8 @@ mod tests {
     fn the_reserved_manifest_is_rejected_in_every_spelling() {
         for spelling in [
             RESERVED_MANIFEST_NAME,
-            ".SPEC42-GENERATOR-MANIFEST.JSON",
-            ".Spec42-Generator-Manifest.json",
+            ".SYSMVP-GENERATOR-MANIFEST.JSON",
+            ".SysMVP-Generator-Manifest.json",
         ] {
             assert!(
                 !accepted(spelling),
@@ -538,7 +538,7 @@ mod tests {
             "report.",
             "report ",
             "a:b",
-            ".spec42-generator-manifest.json::$DATA",
+            ".sysmvp-generator-manifest.json::$DATA",
             "a<b",
             "a>b",
             "a|b",

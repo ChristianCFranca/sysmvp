@@ -1,11 +1,11 @@
-//! `spec42 init` starter-workspace integration coverage.
+//! `sysmvp init` starter-workspace integration coverage.
 
 use std::fs;
 use std::process::Command;
 
 use crate::common::with_isolated_data_dir;
-use spec42::cli::{CheckArgs, Cli, OutputFormat};
-use spec42::{perform_check, starter_workspace};
+use sysmvp::cli::{CheckArgs, Cli, OutputFormat};
+use sysmvp::{perform_check, starter_workspace};
 use tempfile::TempDir;
 
 fn no_stdlib_cli() -> Cli {
@@ -106,7 +106,7 @@ fn init_cli_promotes_an_existing_model_and_preserves_its_manifest_on_repeat() {
     let model = root.join("Keep.sysml");
     fs::write(&model, "package Keep;\n").expect("write existing model");
 
-    let first = Command::new(env!("CARGO_BIN_EXE_spec42"))
+    let first = Command::new(env!("CARGO_BIN_EXE_sysmvp"))
         .args(["init", root.to_str().expect("utf-8 root")])
         .output()
         .expect("run init");
@@ -139,7 +139,7 @@ fn init_cli_promotes_an_existing_model_and_preserves_its_manifest_on_repeat() {
 
     let authored = br#"{"name":"authored","version":"9.8.7"}"#;
     fs::write(&manifest, authored).expect("replace with authored manifest");
-    let second = Command::new(env!("CARGO_BIN_EXE_spec42"))
+    let second = Command::new(env!("CARGO_BIN_EXE_sysmvp"))
         .args(["init", root.to_str().expect("utf-8 root")])
         .output()
         .expect("run repeated init");

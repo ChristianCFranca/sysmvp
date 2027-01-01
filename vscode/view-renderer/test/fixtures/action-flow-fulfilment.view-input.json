@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow/ActionFlow.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/action-flow/ActionFlow.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -4099,7 +4099,7 @@
    "shortName": null,
    "qualifiedName": "ActionFlow::fulfilment",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow/ActionFlow.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/action-flow/ActionFlow.sysml",
     "range": [
      62,
      9,
@@ -4136,7 +4136,7 @@
       "shortName": null,
       "qualifiedName": "ActionFlow::FulfilOrder",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow/ActionFlow.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/action-flow/ActionFlow.sysml",
        "range": [
         14,
         15,

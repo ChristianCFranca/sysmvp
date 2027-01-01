@@ -176,7 +176,7 @@ fn manifest_usage_adds_to_mandatory_libraries_and_manifestless_keeps_defaults() 
     let declared_uri = url::Url::from_file_path(declared_path).unwrap();
     let loose_uri = url::Url::from_file_path(loose_path).unwrap();
 
-    let mut child = spawn_server_with_env(&[("SPEC42_LSP_TEST_STDLIB", &stdlib)]);
+    let mut child = spawn_server_with_env(&[("SYSMVP_LSP_TEST_STDLIB", &stdlib)]);
     let (mut stdin, mut stdout) = initialize(&mut child, &repo);
     std::thread::sleep(std::time::Duration::from_millis(800));
     open(&mut stdin, &declared_uri, declared_text);
@@ -231,7 +231,7 @@ fn empty_manifest_usage_retains_mandatory_standard_libraries() {
     std::fs::write(&path, text).unwrap();
     let uri = url::Url::from_file_path(path).unwrap();
 
-    let mut child = spawn_server_with_env(&[("SPEC42_LSP_TEST_STDLIB", &stdlib)]);
+    let mut child = spawn_server_with_env(&[("SYSMVP_LSP_TEST_STDLIB", &stdlib)]);
     let (mut stdin, mut stdout) = initialize(&mut child, &repo);
     std::thread::sleep(std::time::Duration::from_millis(500));
     open(&mut stdin, &uri, text);
@@ -266,7 +266,7 @@ fn dependency_mismatch_is_an_explicit_lsp_error_without_fallback() {
     std::fs::write(&path, text).unwrap();
     let uri = url::Url::from_file_path(path).unwrap();
 
-    let mut child = spawn_server_with_env(&[("SPEC42_LSP_TEST_STDLIB", &stdlib)]);
+    let mut child = spawn_server_with_env(&[("SYSMVP_LSP_TEST_STDLIB", &stdlib)]);
     let (mut stdin, mut stdout) = initialize(&mut child, &repo);
     std::thread::sleep(std::time::Duration::from_millis(300));
     open(&mut stdin, &uri, text);
@@ -329,7 +329,7 @@ fn a_standard_library_document_shared_by_two_projects_answers_editor_requests() 
     )
     .unwrap();
 
-    let mut child = spawn_server_with_env(&[("SPEC42_LSP_TEST_STDLIB", &stdlib)]);
+    let mut child = spawn_server_with_env(&[("SYSMVP_LSP_TEST_STDLIB", &stdlib)]);
     let (mut stdin, mut stdout) = initialize(&mut child, &repo);
     std::thread::sleep(std::time::Duration::from_millis(800));
     for (uri, text) in &uses {

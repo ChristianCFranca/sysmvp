@@ -3,8 +3,8 @@
 use super::harness::TestSession;
 use serde_json::{json, Value};
 
-const URI: &str = "file:///c:/spec42-lsp-tests/import-actions.sysml";
-const LIB_URI: &str = "file:///c:/spec42-lsp-tests/import-catalog.sysml";
+const URI: &str = "file:///c:/sysmvp-lsp-tests/import-actions.sysml";
+const LIB_URI: &str = "file:///c:/sysmvp-lsp-tests/import-catalog.sysml";
 const LIB: &str = "package Catalog { part def Motor; port def Plug; }";
 
 fn capabilities() -> Value {
@@ -184,7 +184,7 @@ fn clients_without_guarded_import_capabilities_keep_ordinary_completion() {
         "textDocument/codeAction",
         json!({"textDocument":{"uri":URI},
         "range":{"start":{"line":0,"character":0},"end":{"line":0,"character":0}},
-        "context":{"diagnostics":[],"only":["source.fixAll.spec42.imports"]}}),
+        "context":{"diagnostics":[],"only":["source.fixAll.sysmvp.imports"]}}),
     );
     assert_eq!(actions["result"], json!([]));
 }
@@ -226,7 +226,7 @@ fn fix_all_imports_is_one_versioned_document_transaction_and_respects_only() {
     let actions = session.request("textDocument/codeAction", params.clone());
     let actions = actions["result"].as_array().expect("actions");
     assert_eq!(actions.len(), 1);
-    assert_eq!(actions[0]["kind"], "source.fixAll.spec42.imports");
+    assert_eq!(actions[0]["kind"], "source.fixAll.sysmvp.imports");
     let document = &actions[0]["edit"]["documentChanges"][0];
     assert_eq!(document["textDocument"]["version"], 1);
     let edits = document["edits"].as_array().unwrap();

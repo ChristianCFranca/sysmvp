@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -5997,7 +5997,7 @@
        "status": "accept",
        "label": "after 10 [min]",
        "target": {
-        "id": "element/v187:file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml7:packagen14:WeatherStation1:09:state-defn5:Modes1:010:transitiona1:013:accept-actiona1:016:kerml-expressiona1:0",
+        "id": "element/v187:file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml7:packagen14:WeatherStation1:09:state-defn5:Modes1:010:transitiona1:013:accept-actiona1:016:kerml-expressiona1:0",
         "label": "after 10 [min]"
        },
        "navigation": 48
@@ -6021,7 +6021,7 @@
        "status": "accept",
        "label": "Reading",
        "target": {
-        "id": "element/v187:file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml7:packagen14:WeatherStation1:08:item-defn7:Reading1:0",
+        "id": "element/v187:file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml7:packagen14:WeatherStation1:08:item-defn7:Reading1:0",
         "label": "Reading"
        },
        "navigation": 53
@@ -6065,7 +6065,7 @@
    "shortName": null,
    "qualifiedName": "WeatherStation::modes",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
     "range": [
      84,
      9,
@@ -6102,7 +6102,7 @@
       "shortName": null,
       "qualifiedName": "WeatherStation::Modes",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
        "range": [
         27,
         14,

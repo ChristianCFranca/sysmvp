@@ -1,4 +1,4 @@
-//! `spec42 diagram`: list a model's diagram views, or render one natively -- the view's typed
+//! `sysmvp diagram`: list a model's diagram views, or render one natively -- the view's typed
 //! projection normalized by `diagram_product` and drawn by `diagram_draw`, the same path the LSP
 //! serves to the editor.
 

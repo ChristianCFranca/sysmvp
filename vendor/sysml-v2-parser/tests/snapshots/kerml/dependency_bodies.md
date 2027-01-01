@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "A dependency's braced RelationshipBody accepts owned feature members alongside the annotation subset (spec42 Gap 37), and the unbodied forms stay unchanged.") (name-language kerml))
+(snapshot (type semantic) (description "A dependency's braced RelationshipBody accepts owned feature members alongside the annotation subset (sysmvp Gap 37), and the unbodied forms stay unchanged.") (name-language kerml))
 ~~~
 # SOURCE
 ~~~sysml

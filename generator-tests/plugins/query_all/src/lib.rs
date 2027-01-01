@@ -4,7 +4,7 @@
 //! the entire semantic API, so any change to ordering, metaclass strings, relationship kinds
 //! or `ElementDetail` defaulting appears as a reviewable diff.
 
-use spec42_generator_sdk::{
+use sysmvp_generator_sdk::{
     export,
     model::{
         self, ConnectorEnd, ConnectorEndEndpoint, EndpointTarget, ExpressionNodeKind,
@@ -16,16 +16,16 @@ use std::fmt::Write;
 
 struct QueryAll;
 
-/// `model_digest` and `spec42_version` change on every Spec42 release, so the transcript
+/// `model_digest` and `sysmvp_version` change on every SysMVP release, so the transcript
 /// records only whether they are present. Embedding them would make the golden churn.
 fn describe_info(out: &mut String) {
     match model::info() {
         Ok(info) => {
             let _ = writeln!(
                 out,
-                "info: model_digest={} spec42_version={} semantic_api_version={}",
+                "info: model_digest={} sysmvp_version={} semantic_api_version={}",
                 present(&info.model_digest),
-                present(&info.spec42_version),
+                present(&info.sysmvp_version),
                 info.semantic_api_version
             );
         }

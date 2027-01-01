@@ -2,6 +2,6 @@
 import type { TraceAt } from "./TraceAt";
 
 /**
- * `spec42/traceScope` parameters: the element a traceability view would be of.
+ * `sysmvp/traceScope` parameters: the element a traceability view would be of.
  */
 export type TraceScopeParams = { modelUri: string, projectUri?: string, at: TraceAt, };

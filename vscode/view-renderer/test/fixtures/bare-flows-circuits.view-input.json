@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/bare-flows/BareFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/bare-flows/BareFlows.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -1693,7 +1693,7 @@
    "shortName": null,
    "qualifiedName": "Heating::circuits",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/bare-flows/BareFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/bare-flows/BareFlows.sysml",
     "range": [
      47,
      9,
@@ -1730,7 +1730,7 @@
       "shortName": null,
       "qualifiedName": "Heating::House",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/bare-flows/BareFlows.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/bare-flows/BareFlows.sysml",
        "range": [
         31,
         13,

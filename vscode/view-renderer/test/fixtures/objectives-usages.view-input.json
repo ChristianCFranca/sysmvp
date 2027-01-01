@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/objectives/Objectives.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -1048,7 +1048,7 @@
    "shortName": null,
    "qualifiedName": "Kiosk::usages",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/objectives/Objectives.sysml",
     "range": [
      37,
      9,
@@ -1085,7 +1085,7 @@
       "shortName": null,
       "qualifiedName": "Kiosk::buyTicket",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/objectives/Objectives.sysml",
        "range": [
         23,
         13,
@@ -1111,7 +1111,7 @@
       "shortName": null,
       "qualifiedName": "Kiosk::buyReturn",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/objectives/Objectives.sysml",
        "range": [
         24,
         13,
@@ -1137,7 +1137,7 @@
       "shortName": null,
       "qualifiedName": "Kiosk::renewPass",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/objectives/Objectives.sysml",
        "range": [
         25,
         13,
@@ -1163,7 +1163,7 @@
       "shortName": null,
       "qualifiedName": "Kiosk::refund",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/objectives/Objectives.sysml",
        "range": [
         31,
         13,
@@ -1189,7 +1189,7 @@
       "shortName": null,
       "qualifiedName": "Kiosk::complain",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/objectives/Objectives.sysml",
        "range": [
         32,
         13,

@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -2445,7 +2445,7 @@
    "shortName": null,
    "qualifiedName": "TankFilling::fillTankView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
     "range": [
      38,
      9,
@@ -2482,7 +2482,7 @@
       "shortName": null,
       "qualifiedName": "TankFilling::FillTank",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
        "range": [
         12,
         19,

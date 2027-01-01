@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/boundary-ports/boundary-ports.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/boundary-ports/boundary-ports.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -1425,7 +1425,7 @@
    "shortName": null,
    "qualifiedName": "BoundaryPorts::handover",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/boundary-ports/boundary-ports.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/boundary-ports/boundary-ports.sysml",
     "range": [
      29,
      9,
@@ -1462,7 +1462,7 @@
       "shortName": null,
       "qualifiedName": "BoundaryPorts::hall",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/boundary-ports/boundary-ports.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/boundary-ports/boundary-ports.sysml",
        "range": [
         25,
         9,
@@ -1488,7 +1488,7 @@
       "shortName": null,
       "qualifiedName": "BoundaryPorts::depot",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/boundary-ports/boundary-ports.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/boundary-ports/boundary-ports.sysml",
        "range": [
         26,
         9,

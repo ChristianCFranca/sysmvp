@@ -2,7 +2,7 @@
 import type { ModelTreeProject } from "./ModelTreeProject";
 
 /**
- * `spec42/modelTree` result. A folder without a model file of its own is left out.
+ * `sysmvp/modelTree` result. A folder without a model file of its own is left out.
  */
 export type ModelTreeResult = { projects: Array<ModelTreeProject>,
 /**

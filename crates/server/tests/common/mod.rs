@@ -7,19 +7,19 @@
 use tempfile::TempDir;
 use tokio::sync::Mutex;
 
-static SPEC42_DATA_DIR_LOCK: Mutex<()> = Mutex::const_new(());
+static SYSMVP_DATA_DIR_LOCK: Mutex<()> = Mutex::const_new(());
 
-/// Run a test with an isolated `SPEC42_DATA_DIR`, serialized across threads in this binary.
+/// Run a test with an isolated `SYSMVP_DATA_DIR`, serialized across threads in this binary.
 #[allow(dead_code)]
 pub fn with_isolated_data_dir(test: impl FnOnce()) {
-    let _guard = SPEC42_DATA_DIR_LOCK.blocking_lock();
+    let _guard = SYSMVP_DATA_DIR_LOCK.blocking_lock();
     let data_dir = TempDir::new().expect("temp data dir");
-    let previous = std::env::var_os("SPEC42_DATA_DIR");
-    std::env::set_var("SPEC42_DATA_DIR", data_dir.path());
+    let previous = std::env::var_os("SYSMVP_DATA_DIR");
+    std::env::set_var("SYSMVP_DATA_DIR", data_dir.path());
     test();
     match previous {
-        Some(value) => std::env::set_var("SPEC42_DATA_DIR", value),
-        None => std::env::remove_var("SPEC42_DATA_DIR"),
+        Some(value) => std::env::set_var("SYSMVP_DATA_DIR", value),
+        None => std::env::remove_var("SYSMVP_DATA_DIR"),
     }
 }
 
@@ -30,21 +30,21 @@ where
     F: FnOnce() -> Fut,
     Fut: std::future::Future<Output = T>,
 {
-    let _guard = SPEC42_DATA_DIR_LOCK.lock().await;
+    let _guard = SYSMVP_DATA_DIR_LOCK.lock().await;
     let data_dir = TempDir::new().expect("temp data dir");
-    let previous = std::env::var_os("SPEC42_DATA_DIR");
-    std::env::set_var("SPEC42_DATA_DIR", data_dir.path());
+    let previous = std::env::var_os("SYSMVP_DATA_DIR");
+    std::env::set_var("SYSMVP_DATA_DIR", data_dir.path());
     let result = f().await;
     match previous {
-        Some(value) => std::env::set_var("SPEC42_DATA_DIR", value),
-        None => std::env::remove_var("SPEC42_DATA_DIR"),
+        Some(value) => std::env::set_var("SYSMVP_DATA_DIR", value),
+        None => std::env::remove_var("SYSMVP_DATA_DIR"),
     }
     result
 }
 
 /// The host configured with its embedded standard library and nothing else.
-pub fn stdlib_cli() -> spec42::cli::Cli {
-    spec42::cli::Cli {
+pub fn stdlib_cli() -> sysmvp::cli::Cli {
+    sysmvp::cli::Cli {
         config_path: None,
         library_paths: vec![],
         stdlib_path: None,

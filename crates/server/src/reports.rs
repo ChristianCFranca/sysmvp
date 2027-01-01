@@ -339,7 +339,7 @@ fn sarif_report(report: &HostValidationReport) -> serde_json::Value {
         .flat_map(|document| {
             document.diagnostics.iter().map(move |diagnostic| {
                 let rule_id = if diagnostic.code.is_empty() {
-                    "spec42"
+                    "sysmvp"
                 } else {
                     diagnostic.code.as_str()
                 };
@@ -385,7 +385,7 @@ fn sarif_rule(entry: &diagnostic_catalog::DiagnosticCatalogEntry) -> serde_json:
         "shortDescription": { "text": entry.meaning },
         "help": { "text": entry.typical_fix },
         "defaultConfiguration": { "level": sarif_catalog_level(entry.severity) },
-        "properties": { "spec42Alignment": diagnostic_catalog::alignment(entry.code) }
+        "properties": { "sysmvpAlignment": diagnostic_catalog::alignment(entry.code) }
     })
 }
 
@@ -485,7 +485,7 @@ mod tests {
                     uri: url::Url::parse("file:///model.sysml").expect("uri"),
                     range: TextRange::new(TextPosition::new(1, 2), TextPosition::new(1, 8)),
                     severity: DiagnosticSeverity::Warning,
-                    source: "spec42".to_string(),
+                    source: "sysmvp".to_string(),
                     code: "demo_rule".to_string(),
                     message: "Demo warning".to_string(),
                     unresolved_reference_target: None,
@@ -510,7 +510,7 @@ mod tests {
         assert_eq!(diagnostic["range"]["start"]["character"], 2);
         assert_eq!(diagnostic["severity"], 2);
         assert_eq!(diagnostic["code"], "demo_rule");
-        assert_eq!(diagnostic["source"], "spec42");
+        assert_eq!(diagnostic["source"], "sysmvp");
         assert_eq!(diagnostic["message"], "Demo warning");
         assert!(diagnostic.get("relatedInformation").is_none());
     }
@@ -539,7 +539,7 @@ mod tests {
         assert_eq!(rule["shortDescription"]["text"], entry.meaning);
         assert_eq!(rule["help"]["text"], entry.typical_fix);
         assert_eq!(rule["defaultConfiguration"]["level"], "error");
-        assert_eq!(rule["properties"]["spec42Alignment"], "spec_constraint");
+        assert_eq!(rule["properties"]["sysmvpAlignment"], "spec_constraint");
     }
 
     #[test]

@@ -4,19 +4,19 @@
 //! on the bundled standard-library corpus. These are the six cases that number is read from: the
 //! cold build, the warm relink one keystroke costs, and the four keystroke-path queries.
 //!
-//! Run with `cargo bench -p spec42-query-bench`.
+//! Run with `cargo bench -p sysmvp-query-bench`.
 
 use std::hint::black_box;
 use std::sync::OnceLock;
 
 use divan::Bencher;
-use spec42_query_bench::{
+use sysml_query::resolved_slice::{QueryAnswer, SymbolId};
+use sysmvp_query_bench::{
     cold_build, completion_position, navigation_position, warm_relink, Corpus, Fixture,
 };
-use sysml_query::resolved_slice::{QueryAnswer, SymbolId};
 
 /// Divan's allocation profiler. It reports allocations alongside time for every case here; the
-/// per-element normalisation is the `spec42-query-bench-allocations` binary's job.
+/// per-element normalisation is the `sysmvp-query-bench-allocations` binary's job.
 #[global_allocator]
 static ALLOCATOR: divan::AllocProfiler = divan::AllocProfiler::system();
 

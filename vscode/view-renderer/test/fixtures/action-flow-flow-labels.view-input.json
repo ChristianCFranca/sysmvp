@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -2493,7 +2493,7 @@
    "shortName": null,
    "qualifiedName": "ActionFlowDetails::flowLabels",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
     "range": [
      120,
      9,
@@ -2530,7 +2530,7 @@
       "shortName": null,
       "qualifiedName": "ActionFlowDetails::Exchange",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
        "range": [
         105,
         15,

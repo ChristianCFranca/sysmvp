@@ -1,12 +1,12 @@
 [package]
-name = "spec42-semantic-benchmark"
+name = "sysmvp-semantic-benchmark"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
 
 [[bin]]
-name = "spec42-semantic-benchmark"
+name = "sysmvp-semantic-benchmark"
 path = "src/main.rs"
 
 [dependencies]

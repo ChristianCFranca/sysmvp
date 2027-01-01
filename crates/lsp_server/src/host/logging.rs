@@ -1,4 +1,4 @@
-﻿//! Shared tracing initialization for Spec42 binaries.
+﻿//! Shared tracing initialization for SysMVP binaries.
 //!
 //! Log policy:
 //! - `debug`: verbose indexing internals

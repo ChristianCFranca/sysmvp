@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/requirements/Requirements.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/requirements/Requirements.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -3646,7 +3646,7 @@
    "shortName": null,
    "qualifiedName": "KettleRequirements::requirements",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/requirements/Requirements.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/requirements/Requirements.sysml",
     "range": [
      69,
      9,
@@ -3683,7 +3683,7 @@
       "shortName": "C-1",
       "qualifiedName": "KettleRequirements::WaitingTime",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/requirements/Requirements.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/requirements/Requirements.sysml",
        "range": [
         17,
         24,
@@ -3709,7 +3709,7 @@
       "shortName": "R-T",
       "qualifiedName": "KettleRequirements::MaximumTime",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/requirements/Requirements.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/requirements/Requirements.sysml",
        "range": [
         23,
         28,
@@ -3735,7 +3735,7 @@
       "shortName": "STK-1",
       "qualifiedName": "KettleRequirements::quickBoil",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/requirements/Requirements.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/requirements/Requirements.sysml",
        "range": [
         30,
         26,
@@ -3761,7 +3761,7 @@
       "shortName": "SYS-1",
       "qualifiedName": "KettleRequirements::boilTimeLimit",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/requirements/Requirements.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/requirements/Requirements.sysml",
        "range": [
         39,
         34,
@@ -3787,7 +3787,7 @@
       "shortName": "SYS-2",
       "qualifiedName": "KettleRequirements::capacityRange",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/requirements/Requirements.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/requirements/Requirements.sysml",
        "range": [
         47,
         34,
@@ -3813,7 +3813,7 @@
       "shortName": null,
       "qualifiedName": "KettleRequirements::boilDerivation",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/requirements/Requirements.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/requirements/Requirements.sysml",
        "range": [
         53,
         27,
@@ -3839,7 +3839,7 @@
       "shortName": null,
       "qualifiedName": "KettleRequirements::prototype",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/requirements/Requirements.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/requirements/Requirements.sysml",
        "range": [
         59,
         9,
@@ -3865,7 +3865,7 @@
       "shortName": null,
       "qualifiedName": "KettleRequirements::BoilTest",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/requirements/Requirements.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/requirements/Requirements.sysml",
        "range": [
         62,
         21,

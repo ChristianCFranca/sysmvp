@@ -8,8 +8,8 @@ private semantic path.
 Build with symbols and run the complete corpus:
 
 ```sh
-cargo build --profile profiling -p spec42-semantic-benchmark
-target/profiling/spec42-semantic-benchmark --iterations 5
+cargo build --profile profiling -p sysmvp-semantic-benchmark
+target/profiling/sysmvp-semantic-benchmark --iterations 5
 ```
 
 Use `--filter sysml.library` (or another substring of a path under `tests/snapshots`) for a focused
@@ -44,10 +44,10 @@ largest). Extending the stratum to carry those index prefixes is the next availa
 Capture a flame profile without including compilation:
 
 ```sh
-samply record --save-only -o /tmp/spec42-semantic-profile.json \
-  target/profiling/spec42-semantic-benchmark \
-  --iterations 100 --output /tmp/spec42-semantic-profile-run.json
-samply load /tmp/spec42-semantic-profile.json
+samply record --save-only -o /tmp/sysmvp-semantic-profile.json \
+  target/profiling/sysmvp-semantic-benchmark \
+  --iterations 100 --output /tmp/sysmvp-semantic-profile-run.json
+samply load /tmp/sysmvp-semantic-profile.json
 ```
 
 Timings are local evidence, not CI thresholds. Parallel phase figures are elapsed wall time rather

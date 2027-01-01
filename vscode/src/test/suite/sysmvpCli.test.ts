@@ -6,11 +6,11 @@ import {
   buildDoctorArgv,
   buildExplainDiagnosticArgv,
   buildModelExportArgv,
-} from "../../lmTools/spec42CliArgs";
+} from "../../lmTools/sysmvpCliArgs";
 
-describe("spec42Cli argv builder", () => {
+describe("sysmvpCli argv builder", () => {
   const ctx = {
-    serverCommand: "/bin/spec42",
+    serverCommand: "/bin/sysmvp",
     workspaceRoot: "/workspace",
     libraryPaths: ["/libs/a", "/libs/b"],
   };

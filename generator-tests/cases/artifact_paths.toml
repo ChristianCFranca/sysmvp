@@ -34,7 +34,7 @@ every later run would conflict with no way to converge. Refused up front instead
 
 [[case]]
 id = "artifact-paths/reserved-manifest"
-args = ["path=.spec42-generator-manifest.json"]
+args = ["path=.sysmvp-generator-manifest.json"]
 expect = "failure"
 failure = { category = "outputpolicy", message_contains = "reserved" }
 

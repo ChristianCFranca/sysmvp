@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/features/Features.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -2127,7 +2127,7 @@
    "shortName": null,
    "qualifiedName": "Airfield::strip",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/features/Features.sysml",
     "range": [
      61,
      9,
@@ -2164,7 +2164,7 @@
       "shortName": null,
       "qualifiedName": "Airfield::GrassStrip",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/features/Features.sysml",
        "range": [
         31,
         13,
@@ -2190,7 +2190,7 @@
       "shortName": null,
       "qualifiedName": "Airfield::litStrip",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/features/Features.sysml",
        "range": [
         51,
         16,

@@ -98,13 +98,13 @@ pub(crate) struct RuntimeConfig {
     pub(crate) startup_trace_id: Option<String>,
     pub(crate) code_lens_enabled: bool,
     pub(crate) perf_logging_enabled: bool,
-    /// Opt-in semantic-token merge traces (`spec42.semanticTokens.debug`).
+    /// Opt-in semantic-token merge traces (`sysmvp.semanticTokens.debug`).
     pub(crate) semantic_tokens_debug: bool,
     pub(crate) semantic_tokens_refresh_supported: bool,
     pub(crate) inlay_hints: Arc<std::sync::Mutex<InlayHintSettings>>,
     pub(crate) inlay_hint_refresh_supported: bool,
     /// Development-only: include library paths in the debounced workspace-wide diagnostics
-    /// sweep. See `spec42.development.diagnoseLibraryPaths` and
+    /// sweep. See `sysmvp.development.diagnoseLibraryPaths` and
     /// `publish_workspace_diagnostics`'s comment.
     pub(crate) diagnose_library_paths: bool,
 }
@@ -363,7 +363,7 @@ pub(crate) fn publication_inputs(
 /// The documents the debounced workspace-wide diagnostics sweep republishes.
 ///
 /// The sweep is O(project files) and runs on a debounce after every edit, so library files are
-/// excluded unless `diagnose_library_paths` (the `spec42.development.diagnoseLibraryPaths`
+/// excluded unless `diagnose_library_paths` (the `sysmvp.development.diagnoseLibraryPaths`
 /// opt-in) asks for full coverage. Both root sets have to be checked: `library_paths` holds only
 /// the configured KPAR / domain libraries, while the bundled standard library lives in
 /// `standard_library_paths`. Checking `library_paths` alone let every bundled-stdlib file the

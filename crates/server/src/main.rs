@@ -2,8 +2,8 @@
 
 use clap::Parser;
 use lsp_server::host::logging::init_tracing;
-use spec42::cli::Cli;
-use spec42::run_cli;
+use sysmvp::cli::Cli;
+use sysmvp::run_cli;
 
 /// Larger than the OS-provided main thread stack (1 MiB on Windows -- vs. 8 MiB typical on Linux/
 /// macOS) so ordinary, non-adversarial parsing work can't overflow it. Debug builds in particular
@@ -17,12 +17,12 @@ const MAIN_STACK_SIZE: usize = 64 * 1024 * 1024;
 
 fn main() -> ExitCode {
     std::thread::Builder::new()
-        .name("spec42-main".into())
+        .name("sysmvp-main".into())
         .stack_size(MAIN_STACK_SIZE)
         .spawn(run)
-        .expect("failed to spawn spec42 main thread")
+        .expect("failed to spawn sysmvp main thread")
         .join()
-        .expect("spec42 main thread panicked")
+        .expect("sysmvp main thread panicked")
 }
 
 fn run() -> ExitCode {

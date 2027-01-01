@@ -6,7 +6,7 @@ use generator_conformance::{default_corpus_root, run_corpus};
 #[derive(Debug, Parser)]
 #[command(
     name = "generator-conformance",
-    about = "Run the Spec42 generator ABI conformance corpus"
+    about = "Run the SysMVP generator ABI conformance corpus"
 )]
 struct Args {
     /// Corpus directory. Defaults to the in-tree `generator-tests`.

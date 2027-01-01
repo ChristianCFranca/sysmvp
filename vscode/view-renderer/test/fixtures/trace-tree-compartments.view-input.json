@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -1002,7 +1002,7 @@
    "shortName": null,
    "qualifiedName": "KettleTrace::withCompartments",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
     "range": [
      53,
      9,
@@ -1049,7 +1049,7 @@
    "compartments": true,
    "elements": [
     {
-     "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+     "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
      "range": [
       8,
       24,
@@ -1058,7 +1058,7 @@
      ]
     },
     {
-     "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+     "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
      "range": [
       18,
       11,
@@ -1067,7 +1067,7 @@
      ]
     },
     {
-     "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+     "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
      "range": [
       21,
       13,
@@ -1082,7 +1082,7 @@
      "lower": 2,
      "kind": "perform",
      "source": {
-      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
       "range": [
        21,
        20,
@@ -1096,7 +1096,7 @@
      "lower": 1,
      "kind": "satisfy",
      "source": {
-      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
       "range": [
        25,
        4,
@@ -1116,7 +1116,7 @@
       "shortName": "R-1",
       "qualifiedName": "KettleTrace::shutOff",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
        "range": [
         8,
         24,
@@ -1142,7 +1142,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::boil",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
        "range": [
         18,
         11,
@@ -1168,7 +1168,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::kettle::base",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
        "range": [
         21,
         13,

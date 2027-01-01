@@ -5,14 +5,14 @@ chain with 300 typed usages. These are the exact source bytes used in the contro
 memo comparison recorded in issue #192. They exercise the normal host with its pinned admitted
 libraries; they are performance workloads, not a normative semantic conformance inventory.
 
-Build the normal release host (`cargo build --locked --release -p server --bin spec42`) using
+Build the normal release host (`cargo build --locked --release -p server --bin sysmvp`) using
 this checkout's own target directory. Prepare pinned library bundles as described in
 `DEVELOPMENT.md`. The benchmark rejects unavailable or mismatched standard-library admission.
 
 From the repository root, for example:
 
 ```powershell
-python scripts/benchmark-editor.py --server target/release/spec42.exe --server-arg=lsp --profile release --workspace tests/benchmarks/editor/inheritance --document tests/benchmarks/editor/inheritance/model.sysml --iterations 5 --burst-size 5 --change-kind full --output target/editor-baseline/inheritance-full.json
+python scripts/benchmark-editor.py --server target/release/sysmvp.exe --server-arg=lsp --profile release --workspace tests/benchmarks/editor/inheritance --document tests/benchmarks/editor/inheritance/model.sysml --iterations 5 --burst-size 5 --change-kind full --output target/editor-baseline/inheritance-full.json
 ```
 
 Repeat with `--change-kind incremental` and the `small` workspace. Robot-vacuum and elevator

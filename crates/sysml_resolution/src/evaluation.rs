@@ -38,7 +38,7 @@ pub enum EvaluatedScalar {
 }
 
 impl EvaluatedScalar {
-    /// The value as a person reads it, wherever Spec42 shows one: a Real rounded to 12
+    /// The value as a person reads it, wherever SysMVP shows one: a Real rounded to 12
     /// significant digits, so binary floating-point residue (`0.1 + 0.2`) reads as the decimal it
     /// stands for, with `.0` kept on a whole number so it is not taken for an Integer; a String as
     /// a SysML string literal; a quantity with its authored unit.

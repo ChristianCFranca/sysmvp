@@ -1,7 +1,7 @@
 import * as vscode from "vscode";
 
 /** The server's refactoring that declares a view of the element at the cursor, or opens one. */
-export const CREATE_VIEW_KIND = "refactor.spec42.createView";
+export const CREATE_VIEW_KIND = "refactor.sysmvp.createView";
 
 /**
  * Offer the views that fit the element declared at `position`, and create or open the one

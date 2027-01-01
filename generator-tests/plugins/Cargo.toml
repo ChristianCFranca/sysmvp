@@ -16,7 +16,7 @@ members = [
 ]
 
 [workspace.dependencies]
-spec42-generator-sdk = { path = "../../crates/generator_sdk" }
+sysmvp-generator-sdk = { path = "../../crates/generator_sdk" }
 
 [profile.release]
 opt-level = "z"

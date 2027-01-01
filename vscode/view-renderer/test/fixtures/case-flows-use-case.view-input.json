@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -1807,7 +1807,7 @@
    "shortName": null,
    "qualifiedName": "FerryCases::crossing",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
     "range": [
      100,
      9,
@@ -1844,7 +1844,7 @@
       "shortName": null,
       "qualifiedName": "FerryCases::CrossRiver",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
        "range": [
         19,
         17,

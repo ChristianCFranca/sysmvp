@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "Full ref declarations with a feature-kind keyword (ref use case self : UseCase :>> Case::self;, ref case, ref verification) parse into typed RefDecl nodes that retain the keyword, while the bare ref :>> shorthand keeps its dedicated node (spec42 Gap 34). The two-word use case keyword is matched ahead of the bare case keyword."))
+(snapshot (type semantic) (description "Full ref declarations with a feature-kind keyword (ref use case self : UseCase :>> Case::self;, ref case, ref verification) parse into typed RefDecl nodes that retain the keyword, while the bare ref :>> shorthand keeps its dedicated node (sysmvp Gap 34). The two-word use case keyword is matched ahead of the bare case keyword."))
 ~~~
 # SOURCE
 ~~~sysml

@@ -1,12 +1,12 @@
 [package]
-name = "spec42-resolution-benchmark"
+name = "sysmvp-resolution-benchmark"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
 
 [[bin]]
-name = "spec42-resolution-benchmark"
+name = "sysmvp-resolution-benchmark"
 path = "src/main.rs"
 
 [dependencies]

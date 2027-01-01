@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "A malformed member after a keyword-less /* ... */ in a calc-shaped body recovers as its own node with an exact span: the comment ahead of it keeps a member of its own rather than being pulled into the recovered slice, and the valid sibling written after the malformed member is not consumed (spec42 Gap 60)."))
+(snapshot (type semantic) (description "A malformed member after a keyword-less /* ... */ in a calc-shaped body recovers as its own node with an exact span: the comment ahead of it keeps a member of its own rather than being pulled into the recovered slice, and the valid sibling written after the malformed member is not consumed (sysmvp Gap 60)."))
 ~~~
 # SOURCE
 ~~~sysml

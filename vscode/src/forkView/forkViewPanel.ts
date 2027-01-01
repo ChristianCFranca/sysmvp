@@ -1,9 +1,9 @@
 // The fork's view surfaces: the canonical diagram product of one view and its specification,
 // drawn by `view-renderer` (ELK layout, the fork's SVG and design tokens) inside a webview. The
-// same host drives the "Views" entry of the Spec42 side bar and the editor panel.
+// same host drives the "Views" entry of the SysMVP side bar and the editor panel.
 //
-// The extension host only asks the server: `spec42/diagramPresentation` for the catalog and
-// the product, `spec42/viewSpecification` for what the view exposes, filters and renders. The
+// The extension host only asks the server: `sysmvp/diagramPresentation` for the catalog and
+// the product, `sysmvp/viewSpecification` for what the view exposes, filters and renders. The
 // webview lays the view out and paints it, so the host stays free while ELK runs.
 import * as vscode from "vscode";
 import type { LspClientHandles } from "../activation/lspClient";
@@ -38,22 +38,22 @@ import type {
   ForkViewWebviewMessage,
 } from "./forkViewProtocol";
 
-const PANEL_TYPE = "spec42.forkView";
-/** The fork's "Views" entry in the Spec42 side bar (package.json `views`). */
-export const FORK_VIEW_ID = "spec42ForkView";
+const PANEL_TYPE = "sysmvp.forkView";
+/** The fork's "Views" entry in the SysMVP side bar (package.json `views`). */
+export const FORK_VIEW_ID = "sysmvpForkView";
 /** `sysmvp.views.theme`: the drawing's theme, `auto` following the editor. */
 const THEME_KEY = "views.theme";
 /** `sysmvp.views.backgroundGrid`: the dots behind a drawing. */
 const BACKGROUND_GRID_KEY = "views.backgroundGrid";
 /** Workspace state: the reading direction chosen for each view, by `viewKey`. */
-const ORIENTATION_STATE = "spec42.forkView.orientation";
+const ORIENTATION_STATE = "sysmvp.forkView.orientation";
 /** Workspace state: the views the reader pinned and those opened last, by `viewKey`. */
-const PINNED_STATE = "spec42.forkView.pinned";
-const RECENT_STATE = "spec42.forkView.recent";
+const PINNED_STATE = "sysmvp.forkView.pinned";
+const RECENT_STATE = "sysmvp.forkView.recent";
 /** Recently opened views kept: the open one and the five before it. */
 const RECENT_VIEWS = 6;
 /** Workspace state: whether the picker follows the editor's cursor. */
-const FOLLOW_STATE = "spec42.forkView.follow";
+const FOLLOW_STATE = "sysmvp.forkView.follow";
 /** Refreshes a requested view may wait to be listed, as after Create View declared it. */
 const PENDING_VIEW_REFRESHES = 4;
 /** The JSON-RPC code of an answer that a change of the model overtook (LSP ContentModified). */
@@ -558,7 +558,7 @@ function webviewOptions(extensionUri: vscode.Uri): vscode.WebviewOptions {
   return { enableScripts: true, localResourceRoots: [vscode.Uri.joinPath(extensionUri, "media", "fork-view")] };
 }
 
-/** The "Views" entry of the Spec42 side bar, drawn by the fork's renderer. */
+/** The "Views" entry of the SysMVP side bar, drawn by the fork's renderer. */
 class ForkSideBarView implements vscode.WebviewViewProvider, vscode.Disposable {
   private host: ForkViewHost | undefined;
   private pendingView: string | undefined;
@@ -598,22 +598,22 @@ class ForkSideBarView implements vscode.WebviewViewProvider, vscode.Disposable {
   }
 }
 
-/** Registers the Views side bar and its commands: `spec42.forkView.open` and `spec42.diagram.open`
- * (the side bar), `spec42.diagram.showView` (the side bar on one view, the command the server's
- * Create View refactoring runs), `spec42.createView` (Create View at the editor's cursor) and
- * `spec42.forkView.openInEditor` (one editor panel, revealed again when it is open). */
+/** Registers the Views side bar and its commands: `sysmvp.forkView.open` and `sysmvp.diagram.open`
+ * (the side bar), `sysmvp.diagram.showView` (the side bar on one view, the command the server's
+ * Create View refactoring runs), `sysmvp.createView` (Create View at the editor's cursor) and
+ * `sysmvp.forkView.openInEditor` (one editor panel, revealed again when it is open). */
 export function registerForkView(context: vscode.ExtensionContext, handles: LspClientHandles): void {
   const sideBar = new ForkSideBarView(context.extensionUri, context.workspaceState, handles);
   let panel: { reveal(): void; host: ForkViewHost } | undefined;
   context.subscriptions.push(
     sideBar,
     vscode.window.registerWebviewViewProvider(FORK_VIEW_ID, sideBar, { webviewOptions: { retainContextWhenHidden: true } }),
-    vscode.commands.registerCommand("spec42.forkView.open", () => sideBar.open()),
-    vscode.commands.registerCommand("spec42.diagram.open", () => sideBar.open()),
-    vscode.commands.registerCommand("spec42.diagram.showView", (qualifiedName: unknown) =>
+    vscode.commands.registerCommand("sysmvp.forkView.open", () => sideBar.open()),
+    vscode.commands.registerCommand("sysmvp.diagram.open", () => sideBar.open()),
+    vscode.commands.registerCommand("sysmvp.diagram.showView", (qualifiedName: unknown) =>
       sideBar.open(typeof qualifiedName === "string" ? qualifiedName : undefined)),
-    vscode.commands.registerCommand("spec42.createView", () => createViewInEditor()),
-    vscode.commands.registerCommand("spec42.forkView.openInEditor", () => {
+    vscode.commands.registerCommand("sysmvp.createView", () => createViewInEditor()),
+    vscode.commands.registerCommand("sysmvp.forkView.openInEditor", () => {
       // The view of the side bar, where the button is, not the one last remembered.
       const { shown } = sideBar;
       if (panel) {

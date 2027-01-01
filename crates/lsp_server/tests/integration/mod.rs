@@ -1,6 +1,6 @@
 //! Integration tests for the LSP server: spawn the binary and drive it over stdio with JSON-RPC.
 //!
-//! Run with: `cargo test -p spec42 --test lsp_integration`
+//! Run with: `cargo test -p sysmvp --test lsp_integration`
 //!
 //! Workspace awareness: `lsp_workspace_scan_goto_definition` uses a temp dir and proves the
 //! server loads files from disk (scan). When `SYSML_V2_RELEASE_DIR` is set,

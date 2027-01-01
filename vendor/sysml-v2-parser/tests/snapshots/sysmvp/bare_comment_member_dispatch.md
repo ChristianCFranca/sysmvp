@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "A keyword-less /* ... */ member is dispatched before the member set of every scope whose dispatch is a keyword lookup or an ordered alt: the calc-shaped bodies that KerML type bodies share with a SysML calculation body, an action definition body, an action usage body, and a constraint body. Each comment is its own member and the declaration written after it keeps its name, its typing and its KerML type-relationship tail -- unions, intersects, differences and disjoint from -- exactly as it parses with no comment in front of it. The keyword-led comment spelling, unaffected throughout, is written alongside for contrast (spec42 Gap 60)."))
+(snapshot (type semantic) (description "A keyword-less /* ... */ member is dispatched before the member set of every scope whose dispatch is a keyword lookup or an ordered alt: the calc-shaped bodies that KerML type bodies share with a SysML calculation body, an action definition body, an action usage body, and a constraint body. Each comment is its own member and the declaration written after it keeps its name, its typing and its KerML type-relationship tail -- unions, intersects, differences and disjoint from -- exactly as it parses with no comment in front of it. The keyword-led comment spelling, unaffected throughout, is written alongside for contrast (sysmvp Gap 60)."))
 ~~~
 # SOURCE
 ~~~sysml

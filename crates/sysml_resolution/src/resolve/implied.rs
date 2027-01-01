@@ -69,9 +69,9 @@ use crate::LibrarySpecializationAnchorBranch;
 use crate::MembershipRole;
 use crate::RequirementConstraintKind;
 use source_identity::SourceRole;
-use spec42_constraint_manifest::ElementDerivedOwnerKind;
-use spec42_constraint_manifest::LibrarySpecializationPredicate;
-use spec42_constraint_manifest::NamespaceImportDerivedElementKind;
+use sysmvp_constraint_manifest::ElementDerivedOwnerKind;
+use sysmvp_constraint_manifest::LibrarySpecializationPredicate;
+use sysmvp_constraint_manifest::NamespaceImportDerivedElementKind;
 
 /// One exact unconditional `specializesFromLibrary` check extracted from the pinned XMI through
 /// `specifications/constraint_manifest.toml`. Conditional OCL bodies never enter this table.

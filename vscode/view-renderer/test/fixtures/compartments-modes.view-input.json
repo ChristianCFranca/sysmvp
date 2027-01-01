@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -786,7 +786,7 @@
    "shortName": null,
    "qualifiedName": "Trips::modes",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
     "range": [
      81,
      9,
@@ -823,7 +823,7 @@
       "shortName": null,
       "qualifiedName": "Trips::Modes",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         59,
         14,

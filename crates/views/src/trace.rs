@@ -19,13 +19,13 @@ use crate::trace_wire::{
 use crate::wire::SourceRef;
 
 /// The language-server request that answers [`crate::trace_wire::TraceFocusParams`].
-pub const TRACE_FOCUS_METHOD: &str = "spec42/traceFocus";
+pub const TRACE_FOCUS_METHOD: &str = "sysmvp/traceFocus";
 /// The language-server request that answers [`crate::trace_wire::TraceLevelsParams`].
-pub const TRACE_LEVELS_METHOD: &str = "spec42/traceLevels";
+pub const TRACE_LEVELS_METHOD: &str = "sysmvp/traceLevels";
 /// The language-server request that answers [`crate::trace_wire::TraceScopeParams`].
-pub const TRACE_SCOPE_METHOD: &str = "spec42/traceScope";
+pub const TRACE_SCOPE_METHOD: &str = "sysmvp/traceScope";
 /// The language-server request that answers [`crate::trace_wire::TraceViewParams`].
-pub const TRACE_VIEW_METHOD: &str = "spec42/traceView";
+pub const TRACE_VIEW_METHOD: &str = "sysmvp/traceView";
 
 /// The rows of one level a client gets for each kind of relationship. A reader does not scroll past
 /// them, and what a level says about another kind must not fall behind them.

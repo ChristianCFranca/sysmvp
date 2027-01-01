@@ -811,7 +811,7 @@ fn part_usage_accepts_multiplicity_before_type() {
     assert!(suit.subsets.is_some());
 }
 
-/// spec42#100 form 3 / parser#132. BNF `FeatureSpecializationPart` also permits `MultiplicityPart
+/// elan8/spec42#100 form 3 / parser#132. BNF `FeatureSpecializationPart` also permits `MultiplicityPart
 /// FeatureSpecialization*`, so a nested `action` usage whose multiplicity precedes the typing
 /// (`action subfunctions[*] : Function :>> subactions;`, Apollo 11 `abstract action def Function`,
 /// SysML v2.0 §8.2.2.6.5) must land the typing, multiplicity, and redefinition on the typed
@@ -886,7 +886,7 @@ fn plain_state_body_still_rejects_bare_first_statement() {
     );
 }
 
-/// spec42#100 form 5 / parser#132. A `def`-less `abstract connection` *usage* whose multiplicity
+/// elan8/spec42#100 form 5 / parser#132. A `def`-less `abstract connection` *usage* whose multiplicity
 /// precedes the typing (`abstract connection capabilityToGoals[*] : CapabilityToGoalDerivation;`,
 /// Apollo 11) previously fell through to `ExtendedLibraryDecl` and surfaced as
 /// `unsupported_grammar_form`: `connection_def`'s header text-scan only accepts a typing that
@@ -943,7 +943,7 @@ fn abstract_connection_usage_multiplicity_before_missing_type_still_recovers() {
     );
 }
 
-/// spec42#100 form 1 / parser#132. A keyword-less feature usage with an explicit typing and
+/// elan8/spec42#100 form 1 / parser#132. A keyword-less feature usage with an explicit typing and
 /// value (`launchVehicle : SaturnV = apollo11Mission…launchVehicle;`, Apollo 11 `analysis` body;
 /// official Vehicle Analysis Demo) previously recovered as `recovered_use_case_body_element`.
 #[test]
@@ -1020,7 +1020,7 @@ fn analysis_body_bare_name_is_a_default_reference_usage() {
     );
 }
 
-/// spec42#100 form 2 / parser#132. `return :>>` in a calc/constraint body parsed its leading
+/// elan8/spec42#100 form 2 / parser#132. `return :>>` in a calc/constraint body parsed its leading
 /// redefinition target with a single-identifier `name()`, truncating `ISQ::power` to `ISQ` and
 /// then failing (`recovered_calc_body_element`). The Apollo 11 form additionally chains
 /// `->select { … }->collect { … }->sum()` as the value.
@@ -1072,7 +1072,7 @@ fn calc_return_redefine_accepts_qualified_target_and_chained_select_collect() {
     );
 }
 
-/// spec42#100 form 2 / parser#134. The Apollo 11 `rollupPowerGeneration` calc uses the
+/// elan8/spec42#100 form 2 / parser#134. The Apollo 11 `rollupPowerGeneration` calc uses the
 /// *anonymous subsetting* spelling `return :> ISQ::power = …`, not `:>>`. `return_decl`'s
 /// name/anonymous dispatch only excused a bare `:` from `name()`, so `return :>` fell through to
 /// `name()`, which failed to parse `:>` and recovered the whole body as

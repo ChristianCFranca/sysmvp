@@ -6,8 +6,8 @@
 
 use crate::{MembershipId, SymbolId};
 
-pub use spec42_constraint_manifest::DefinitionUsageDerivedKind;
 pub use sysml_contract::DefinitionUsageDerivedPrerequisite;
+pub use sysmvp_constraint_manifest::DefinitionUsageDerivedKind;
 
 /// The published value shape of one exact Definition/Usage derivation.
 #[derive(Debug, Clone, PartialEq, Eq)]

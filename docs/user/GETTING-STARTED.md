@@ -21,9 +21,6 @@ The extension includes its own copy of the tool. To use `sysmvp` in a terminal o
 3. Check the installation with `sysmvp --version`. It should match the documentation version you
    are reading.
 
-Up to version 0.11.2 the command was called `spec42`. The archive still carries that name as an
-alias, so existing scripts keep working.
-
 The [CLI reference](CLI-REFERENCE.md) describes every command.
 
 In CI, download the same archive in a job step and run `sysmvp check` on the model directory.

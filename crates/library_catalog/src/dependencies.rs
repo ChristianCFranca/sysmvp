@@ -617,7 +617,6 @@ mod tests {
                 path: Some(standard_root.clone()),
                 roots: vec![standard_root.clone()],
                 source: Some("test".into()),
-                used_legacy_vscode_fallback: false,
                 availability,
             },
             kpar_libraries: Vec::new(),

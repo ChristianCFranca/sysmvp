@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/tables/StationTables.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -266,7 +266,7 @@
    "shortName": null,
    "qualifiedName": "StationTables::TableViews::decisions",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/tables/StationTables.sysml",
     "range": [
      45,
      13,
@@ -298,7 +298,7 @@
     "shortName": null,
     "qualifiedName": "StationTables::TableViews::decisionColumns",
     "source": {
-     "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+     "uri": "file:///sysmvp/vscode/view-renderer/test/models/tables/StationTables.sysml",
      "range": [
       41,
       18,
@@ -318,7 +318,7 @@
       "shortName": null,
       "qualifiedName": "StationTables::Design",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/tables/StationTables.sysml",
        "range": [
         18,
         12,
@@ -341,7 +341,7 @@
        "shortName": null,
        "qualifiedName": "StationTables::TableViews::decisions::",
        "source": {
-        "uri": "file:///spec42/vscode/view-renderer/test/models/tables/StationTables.sysml",
+        "uri": "file:///sysmvp/vscode/view-renderer/test/models/tables/StationTables.sysml",
         "range": [
          46,
          12,

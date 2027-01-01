@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "A bare /* ... */ at a member position is the Comment production's keyword-less spelling, not trivia: it reaches the AST at file level and in every nested body, survives formatting, and keeps the exact span of its body. // and //* notes stay trivia. Every annotating body -- doc, comment, rep -- reports its raw span and the text the pinned processing rules (KerML BNF 214 note 1) make of it (spec42 Gap 55)."))
+(snapshot (type semantic) (description "A bare /* ... */ at a member position is the Comment production's keyword-less spelling, not trivia: it reaches the AST at file level and in every nested body, survives formatting, and keeps the exact span of its body. // and //* notes stay trivia. Every annotating body -- doc, comment, rep -- reports its raw span and the text the pinned processing rules (KerML BNF 214 note 1) make of it (sysmvp Gap 55)."))
 ~~~
 # SOURCE
 ~~~sysml

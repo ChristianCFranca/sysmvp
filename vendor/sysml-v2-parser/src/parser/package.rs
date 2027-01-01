@@ -728,7 +728,7 @@ fn kerml_relationship_decl_inner(
 
     // The specialization-family declarations may also spell their identification with the
     // relationship's own keyword doubled: `typing t1 typing f typed by B;`, `subset s1 subset
-    // parent subsets f;` (spec42 `kerml/coverage_relationships.md`).
+    // parent subsets f;` (sysmvp `kerml/coverage_relationships.md`).
     let (input, doubled_identification) = if prefixed_identification.is_none()
         && matches!(
             keyword,
@@ -1967,7 +1967,7 @@ fn try_package_body_view<'a>(
     // Classifier declarations (incl. bare `classifier X;`-style forward declarations, which get
     // the same typed node with a `;` body) before the bodyless-declaration alternative, so every
     // keyword the structured production covers becomes a resolvable named declaration
-    // (spec42 gap 13).
+    // (sysmvp gap 13).
     try_package_body_dispatch!(input, start, kerml_classifier_structured, |n| {
         PackageBodyElement::KermlClassifier(Box::new(n))
     });
@@ -2008,7 +2008,7 @@ fn try_package_body_view<'a>(
         |n| { PackageBodyElement::KermlInvariant(Box::new(n)) }
     );
     // Keyword-less implicit-feature shorthand, last so every keyword-led production keeps
-    // priority: bare `x;`, `y = expr;`, `z : Type;` package members (spec42 gap 23).
+    // priority: bare `x;`, `y = expr;`, `z : Type;` package members (sysmvp gap 23).
     try_package_body_dispatch!(
         input,
         start,

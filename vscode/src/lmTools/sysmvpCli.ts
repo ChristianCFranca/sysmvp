@@ -2,16 +2,16 @@ import * as cp from "child_process";
 import * as path from "path";
 import * as vscode from "vscode";
 
-export type { Spec42CliContext } from "./spec42CliArgs";
+export type { SysmvpCliContext } from "./sysmvpCliArgs";
 export {
   appendLibraryPathArgs,
   buildCheckArgv,
   buildDoctorArgv,
   buildExplainDiagnosticArgv,
   buildModelExportArgv,
-} from "./spec42CliArgs";
+} from "./sysmvpCliArgs";
 
-export function runSpec42Json(
+export function runSysmvpJson(
   command: string,
   args: string[],
   cwd: string
@@ -31,8 +31,8 @@ export function runSpec42Json(
   });
 }
 
-/** Runs a spec42 CLI subcommand and resolves with raw stdout (no JSON parsing). */
-export function runSpec42(command: string, args: string[], cwd: string): Promise<string> {
+/** Runs a sysmvp CLI subcommand and resolves with raw stdout (no JSON parsing). */
+export function runSysmvp(command: string, args: string[], cwd: string): Promise<string> {
   return new Promise((resolve, reject) => {
     cp.execFile(command, args, { cwd: cwd || undefined, maxBuffer: 16 * 1024 * 1024 }, (error, stdout, stderr) => {
       if (error) {

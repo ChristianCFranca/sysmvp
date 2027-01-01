@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -1909,7 +1909,7 @@
    "shortName": null,
    "qualifiedName": "PumpSatisfies::compartments",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
     "range": [
      40,
      9,
@@ -1946,7 +1946,7 @@
       "shortName": null,
       "qualifiedName": "PumpSatisfies::Design::Flange",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
        "range": [
         15,
         17,
@@ -1972,7 +1972,7 @@
       "shortName": null,
       "qualifiedName": "PumpSatisfies::Design::casing",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
        "range": [
         20,
         13,
@@ -1998,7 +1998,7 @@
       "shortName": null,
       "qualifiedName": "PumpSatisfies::Design::spareGasket",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
        "range": [
         32,
         13,

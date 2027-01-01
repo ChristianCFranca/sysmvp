@@ -23,7 +23,7 @@
 //!
 //! Because the alternatives are exclusive, a direction beside `end` is refused here rather than
 //! normalized: `in end feature x;` leaves `end` unconsumed, the owning production fails, and the
-//! member reaches recovery. `tests/snapshots/spec42/end_prefix_recovery.md` pins that conclusion.
+//! member reaches recovery. `tests/snapshots/sysmvp/end_prefix_recovery.md` pins that conclusion.
 //!
 //! Slots are consumed strictly in the production's order, so an out-of-order spelling such as
 //! `derived in feature x;` leaves the second keyword unconsumed and the owning production fails.

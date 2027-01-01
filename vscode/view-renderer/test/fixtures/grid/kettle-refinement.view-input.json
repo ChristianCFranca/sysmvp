@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid/GridTrace.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -349,7 +349,7 @@
    "shortName": null,
    "qualifiedName": "KettleTrace::TraceViews::functionsToUseCases",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid/GridTrace.sysml",
     "range": [
      89,
      13,
@@ -386,7 +386,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::Design::Heat",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid/GridTrace.sysml",
        "range": [
         42,
         19,
@@ -412,7 +412,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::Design::BoilWater",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid/GridTrace.sysml",
        "range": [
         46,
         21,

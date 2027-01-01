@@ -1,8 +1,8 @@
-//! Embedded, validated starter workspace for `spec42 init`.
+//! Embedded, validated starter workspace for `sysmvp init`.
 //!
 //! The template is a small, tool-neutral multi-file model: a root system definition,
 //! baseline configuration, requirements, domain types, and a README with the matching
-//! Spec42 validation command. A project manifest is generated from the target directory name.
+//! SysMVP validation command. A project manifest is generated from the target directory name.
 
 use std::fs;
 use std::path::{Path, PathBuf};

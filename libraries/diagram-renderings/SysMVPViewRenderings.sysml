@@ -1,5 +1,5 @@
-library package Spec42ViewRenderings {
-    doc /* Rendering choices for Spec42 relationship matrices. */
+library package SysMVPViewRenderings {
+    doc /* Rendering choices for SysMVP relationship matrices. */
 
     abstract rendering asRelationshipMatrix :> Views::renderings;
     abstract rendering satisfactionLinks :> Views::renderings;

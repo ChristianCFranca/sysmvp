@@ -1,4 +1,4 @@
-// Conformance oracle driver (part of the Spec42 fork, MIT). Links against the OMG pilot
+// Conformance oracle driver (part of SysMVP, MIT). Links against the OMG pilot
 // implementation jar (EPL-2.0) at run time; no pilot code is copied here.
 //
 // Loads every .sysml file under one directory as a single model, validates each resource and

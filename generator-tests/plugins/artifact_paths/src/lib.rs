@@ -3,7 +3,7 @@
 //!
 //! Usage: `-- path=<value> [path=<value> ...]`
 
-use spec42_generator_sdk::{export, Artifact, Guest};
+use sysmvp_generator_sdk::{export, Artifact, Guest};
 
 struct ArtifactPaths;
 

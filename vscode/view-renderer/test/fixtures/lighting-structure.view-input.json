@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -1636,7 +1636,7 @@
    "shortName": null,
    "qualifiedName": "Lighting::structure",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
     "range": [
      81,
      9,
@@ -1673,7 +1673,7 @@
       "shortName": null,
       "qualifiedName": "Lighting::LightingController",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
        "range": [
         15,
         13,
@@ -1699,7 +1699,7 @@
       "shortName": null,
       "qualifiedName": "Lighting::RunwayLights",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
        "range": [
         24,
         13,
@@ -1725,7 +1725,7 @@
       "shortName": null,
       "qualifiedName": "Lighting::AircraftRadio",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
        "range": [
         23,
         21,

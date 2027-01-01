@@ -1,6 +1,6 @@
 # Fuzzing
 
-Spec42 keeps small, minimized SysML source seeds in `fuzz/corpus/sysml`.
+SysMVP keeps small, minimized SysML source seeds in `fuzz/corpus/sysml`.
 They are valid UTF-8 because the parser, semantic workspace, and formatter
 public APIs accept `&str`; fuzz targets reject arbitrary non-UTF-8 byte inputs
 without lossy conversion.

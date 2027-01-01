@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -1374,7 +1374,7 @@
    "shortName": null,
    "qualifiedName": "FerryCases::stability",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
     "range": [
      103,
      9,
@@ -1411,7 +1411,7 @@
       "shortName": null,
       "qualifiedName": "FerryCases::StabilityAnalysis",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
        "range": [
         65,
         17,

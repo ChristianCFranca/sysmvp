@@ -189,7 +189,7 @@ pub struct OwnedCrossUsage {
 /// implementation, the official example corpus (`end port`, `end [1] part`, `end item`) and the
 /// normative model library (`Interfaces.sysml:72` `end port source: Port :>> …`,
 /// `Flows.sysml:82` `end occurrence source: Occurrence :>> …`) all author the first, so this
-/// parser follows the reference grammar; see `planning/spec42-upstream-gap-audit.md`.
+/// parser follows the reference grammar.
 // The basic alternative is the common case on every usage in the corpus; boxing it to shrink the
 // enum would spend a heap allocation per usage to save a few inline bytes on the rare `end`.
 #[allow(clippy::large_enum_variant)]

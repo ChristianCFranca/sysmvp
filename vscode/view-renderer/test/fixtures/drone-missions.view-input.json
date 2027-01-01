@@ -4,15 +4,15 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+    "uri": "file:///sysmvp/examples/drone/SurveillanceDroneRequirements.sysml",
     "sourceDomain": "workspace"
    },
    {
-    "uri": "file:///spec42/examples/drone/SurveillanceDroneStructure.sysml",
+    "uri": "file:///sysmvp/examples/drone/SurveillanceDroneStructure.sysml",
     "sourceDomain": "workspace"
    },
    {
-    "uri": "file:///spec42/examples/drone/Views.sysml",
+    "uri": "file:///sysmvp/examples/drone/Views.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -1688,7 +1688,7 @@
    "shortName": null,
    "qualifiedName": "DroneViews::missions",
    "source": {
-    "uri": "file:///spec42/examples/drone/Views.sysml",
+    "uri": "file:///sysmvp/examples/drone/Views.sysml",
     "range": [
      21,
      6,
@@ -1725,7 +1725,7 @@
       "shortName": null,
       "qualifiedName": "SurveillanceDroneRequirements::PatrolOverwatch",
       "source": {
-       "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+       "uri": "file:///sysmvp/examples/drone/SurveillanceDroneRequirements.sysml",
        "range": [
         72,
         14,
@@ -1751,7 +1751,7 @@
       "shortName": null,
       "qualifiedName": "SurveillanceDroneRequirements::PointOfInterestOrbit",
       "source": {
-       "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+       "uri": "file:///sysmvp/examples/drone/SurveillanceDroneRequirements.sysml",
        "range": [
         79,
         14,
@@ -1777,7 +1777,7 @@
       "shortName": null,
       "qualifiedName": "SurveillanceDroneRequirements::FollowTarget",
       "source": {
-       "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+       "uri": "file:///sysmvp/examples/drone/SurveillanceDroneRequirements.sysml",
        "range": [
         86,
         14,
@@ -1803,7 +1803,7 @@
       "shortName": null,
       "qualifiedName": "SurveillanceDroneRequirements::Inspection",
       "source": {
-       "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+       "uri": "file:///sysmvp/examples/drone/SurveillanceDroneRequirements.sysml",
        "range": [
         93,
         14,
@@ -1829,7 +1829,7 @@
       "shortName": null,
       "qualifiedName": "SurveillanceDroneRequirements::Search",
       "source": {
-       "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+       "uri": "file:///sysmvp/examples/drone/SurveillanceDroneRequirements.sysml",
        "range": [
         100,
         14,
@@ -1855,7 +1855,7 @@
       "shortName": null,
       "qualifiedName": "SurveillanceDroneRequirements::ReturnToLaunchLanding",
       "source": {
-       "uri": "file:///spec42/examples/drone/SurveillanceDroneRequirements.sysml",
+       "uri": "file:///sysmvp/examples/drone/SurveillanceDroneRequirements.sysml",
        "range": [
         107,
         14,

@@ -22,7 +22,7 @@ export interface DiagramProductIdentity {
   viewHandle: string;
 }
 
-/** Requests a native SVG from wherever the host wires this to -- normally `spec42/draw` via the
+/** Requests a native SVG from wherever the host wires this to -- normally `sysmvp/draw` via the
  * VS Code extension host. Returns `null` when the host declines or fails to answer (offline,
  * cancelled, server error). There is no client drawing fallback. */
 export type RequestServerDraw = (

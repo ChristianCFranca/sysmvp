@@ -1,6 +1,6 @@
-//! spec42 #176: native headless SVG is prepare + elkrs layout + diagram_draw, with no QuickJS.
+//! elan8/spec42#176: native headless SVG is prepare + elkrs layout + diagram_draw, with no QuickJS.
 
-use spec42::headless_renderer::render_native_svg;
+use sysmvp::headless_renderer::render_native_svg;
 
 fn schema6_sequence_payload() -> String {
     serde_json::json!({

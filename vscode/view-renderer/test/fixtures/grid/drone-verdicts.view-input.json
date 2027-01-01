@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -888,7 +888,7 @@
    "shortName": null,
    "qualifiedName": "DroneVerdicts::matrix",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
     "range": [
      50,
      9,
@@ -925,7 +925,7 @@
       "shortName": null,
       "qualifiedName": "DroneVerdicts::Requirements",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
        "range": [
         20,
         12,
@@ -951,7 +951,7 @@
       "shortName": null,
       "qualifiedName": "DroneVerdicts::Design",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
        "range": [
         7,
         12,

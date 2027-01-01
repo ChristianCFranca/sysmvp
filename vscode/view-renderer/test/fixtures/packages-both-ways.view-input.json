@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -851,7 +851,7 @@
    "shortName": null,
    "qualifiedName": "BikeWorkshop::bothWays",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
     "range": [
      47,
      9,
@@ -888,7 +888,7 @@
       "shortName": null,
       "qualifiedName": "BikeWorkshop::Bikes",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
        "range": [
         5,
         12,
@@ -914,7 +914,7 @@
       "shortName": null,
       "qualifiedName": "BikeWorkshop::Tools",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
        "range": [
         16,
         12,

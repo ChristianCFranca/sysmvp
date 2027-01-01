@@ -5,5 +5,5 @@
 //! anchor, and so on).  The query deliberately reports the first unpublished role family instead
 //! of treating any authored or implied edge as evidence that the richer predicate holds.
 
-pub use spec42_constraint_manifest::SpecializationCheckKind;
 pub use sysml_contract::{SpecializationCheckOutcome, SpecializationCheckPrerequisite};
+pub use sysmvp_constraint_manifest::SpecializationCheckKind;

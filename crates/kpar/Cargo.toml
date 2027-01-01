@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "KerML Project Archive (KPAR) read, pack, and validate for Spec42"
+description = "KerML Project Archive (KPAR) read, pack, and validate for SysMVP"
 
 [dependencies]
 chrono = { version = "0.4", default-features = false, features = ["std"] }

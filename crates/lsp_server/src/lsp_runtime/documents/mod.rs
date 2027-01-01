@@ -6,7 +6,7 @@ use tower_lsp::Client;
 use tracing::info;
 
 use crate::common::util;
-use crate::host::config::Spec42Config;
+use crate::host::config::SysmvpConfig;
 use crate::session::state::ServerState;
 use crate::session::{parse_scanned_documents, scan_sysml_files, RuntimeConfig, WorkspaceHandle};
 use crate::views::dto::SemanticIndexReadyNotificationDto;
@@ -263,7 +263,7 @@ pub(crate) struct SemanticIndexReady;
 
 impl Notification for SemanticIndexReady {
     type Params = SemanticIndexReadyNotificationDto;
-    const METHOD: &'static str = "spec42/semanticIndexReady";
+    const METHOD: &'static str = "sysmvp/semanticIndexReady";
 }
 
 pub(crate) fn semantic_index_ready_notification(
@@ -276,7 +276,7 @@ pub(crate) fn semantic_index_ready_notification(
     }
 }
 
-/// Sends the `spec42/semanticIndexReady` LSP notification to the client.
+/// Sends the `sysmvp/semanticIndexReady` LSP notification to the client.
 /// The project owner checks lifecycle, source admission and notification epoch when claiming it.
 ///
 /// Diagnostics stay deferred until this send completes and the actor accepts its epoch.

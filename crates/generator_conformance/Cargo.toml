@@ -2,7 +2,7 @@
 name = "generator_conformance"
 version.workspace = true
 edition.workspace = true
-description = "Conformance and benchmark harness for the Spec42 generator ABI"
+description = "Conformance and benchmark harness for the SysMVP generator ABI"
 
 [lib]
 name = "generator_conformance"

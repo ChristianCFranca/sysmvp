@@ -4,9 +4,9 @@ import {
   buildDoctorArgv,
   buildExplainDiagnosticArgv,
   buildModelExportArgv,
-  Spec42CliContext,
-} from "./spec42CliArgs";
-import { resolveTargetPath, runSpec42Json } from "./spec42Cli";
+  SysmvpCliContext,
+} from "./sysmvpCliArgs";
+import { resolveTargetPath, runSysmvpJson } from "./sysmvpCli";
 
 type CheckInput = {
   path?: string;
@@ -146,8 +146,8 @@ function lmResult(text: string): vscode.LanguageModelToolResult {
   return new vscode.LanguageModelToolResult([new vscode.LanguageModelTextPart(text)]);
 }
 
-class Spec42CheckLmTool implements vscode.LanguageModelTool<CheckInput> {
-  constructor(private readonly ctx: Spec42CliContext) {}
+class SysmvpCheckLmTool implements vscode.LanguageModelTool<CheckInput> {
+  constructor(private readonly ctx: SysmvpCliContext) {}
 
   async prepareInvocation(
     options: vscode.LanguageModelToolInvocationPrepareOptions<CheckInput>
@@ -161,7 +161,7 @@ class Spec42CheckLmTool implements vscode.LanguageModelTool<CheckInput> {
     _token: vscode.CancellationToken
   ): Promise<vscode.LanguageModelToolResult> {
     const targetPath = resolveTargetPath(options.input.path, this.ctx.workspaceRoot);
-    const data = await runSpec42Json(
+    const data = await runSysmvpJson(
       this.ctx.serverCommand,
       buildCheckArgv(this.ctx, targetPath, options.input.workspace_root),
       this.ctx.workspaceRoot
@@ -170,8 +170,8 @@ class Spec42CheckLmTool implements vscode.LanguageModelTool<CheckInput> {
   }
 }
 
-class Spec42DoctorLmTool implements vscode.LanguageModelTool<Record<string, never>> {
-  constructor(private readonly ctx: Spec42CliContext) {}
+class SysmvpDoctorLmTool implements vscode.LanguageModelTool<Record<string, never>> {
+  constructor(private readonly ctx: SysmvpCliContext) {}
 
   async prepareInvocation() {
     return { invocationMessage: "Checking the SysMVP environment (doctor)…" };
@@ -181,7 +181,7 @@ class Spec42DoctorLmTool implements vscode.LanguageModelTool<Record<string, neve
     _options: vscode.LanguageModelToolInvocationOptions<Record<string, never>>,
     _token: vscode.CancellationToken
   ): Promise<vscode.LanguageModelToolResult> {
-    const data = await runSpec42Json(
+    const data = await runSysmvpJson(
       this.ctx.serverCommand,
       buildDoctorArgv(this.ctx),
       this.ctx.workspaceRoot
@@ -190,8 +190,8 @@ class Spec42DoctorLmTool implements vscode.LanguageModelTool<Record<string, neve
   }
 }
 
-class Spec42ModelExportLmTool implements vscode.LanguageModelTool<ModelExportInput> {
-  constructor(private readonly ctx: Spec42CliContext) {}
+class SysmvpModelExportLmTool implements vscode.LanguageModelTool<ModelExportInput> {
+  constructor(private readonly ctx: SysmvpCliContext) {}
 
   async prepareInvocation(
     options: vscode.LanguageModelToolInvocationPrepareOptions<ModelExportInput>
@@ -206,7 +206,7 @@ class Spec42ModelExportLmTool implements vscode.LanguageModelTool<ModelExportInp
   ): Promise<vscode.LanguageModelToolResult> {
     const targetPath = resolveTargetPath(options.input.path, this.ctx.workspaceRoot);
     const maxNodes = options.input.max_nodes ?? 500;
-    const data = await runSpec42Json(
+    const data = await runSysmvpJson(
       this.ctx.serverCommand,
       buildModelExportArgv(this.ctx, targetPath, maxNodes, options.input.workspace_root),
       this.ctx.workspaceRoot
@@ -215,8 +215,8 @@ class Spec42ModelExportLmTool implements vscode.LanguageModelTool<ModelExportInp
   }
 }
 
-class Spec42ExplainDiagnosticLmTool implements vscode.LanguageModelTool<ExplainInput> {
-  constructor(private readonly ctx: Spec42CliContext) {}
+class SysmvpExplainDiagnosticLmTool implements vscode.LanguageModelTool<ExplainInput> {
+  constructor(private readonly ctx: SysmvpCliContext) {}
 
   async prepareInvocation(
     options: vscode.LanguageModelToolInvocationPrepareOptions<ExplainInput>
@@ -236,7 +236,7 @@ class Spec42ExplainDiagnosticLmTool implements vscode.LanguageModelTool<ExplainI
     const targetPath = options.input.path
       ? resolveTargetPath(options.input.path, this.ctx.workspaceRoot)
       : undefined;
-    const data = await runSpec42Json(
+    const data = await runSysmvpJson(
       this.ctx.serverCommand,
       buildExplainDiagnosticArgv(this.ctx, options.input.code, {
         path: targetPath,
@@ -249,13 +249,13 @@ class Spec42ExplainDiagnosticLmTool implements vscode.LanguageModelTool<ExplainI
   }
 }
 
-function defaultLabel(ctx: Spec42CliContext): string {
+function defaultLabel(ctx: SysmvpCliContext): string {
   return ctx.workspaceRoot || "active SysML file";
 }
 
-export function registerSpec42LmTools(
+export function registerSysmvpLmTools(
   context: vscode.ExtensionContext,
-  cliContext: Spec42CliContext
+  cliContext: SysmvpCliContext
 ): void {
   const lm = (vscode as { lm?: { registerTool?: unknown } }).lm;
   if (!lm || typeof lm.registerTool !== "function") {
@@ -268,9 +268,9 @@ export function registerSpec42LmTools(
   ) => vscode.Disposable;
 
   context.subscriptions.push(
-    register("spec42_check", new Spec42CheckLmTool(cliContext)),
-    register("spec42_doctor", new Spec42DoctorLmTool(cliContext)),
-    register("spec42_model_export", new Spec42ModelExportLmTool(cliContext)),
-    register("spec42_explain_diagnostic", new Spec42ExplainDiagnosticLmTool(cliContext))
+    register("sysmvp_check", new SysmvpCheckLmTool(cliContext)),
+    register("sysmvp_doctor", new SysmvpDoctorLmTool(cliContext)),
+    register("sysmvp_model_export", new SysmvpModelExportLmTool(cliContext)),
+    register("sysmvp_explain_diagnostic", new SysmvpExplainDiagnosticLmTool(cliContext))
   );
 }

@@ -1,5 +1,5 @@
 [package]
-name = "spec42-constraint-manifest"
+name = "sysmvp-constraint-manifest"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
@@ -7,7 +7,7 @@ license.workspace = true
 description = "Extract and audit deterministic KerML and SysML constraint manifests"
 
 [[bin]]
-name = "spec42-constraint-manifest"
+name = "sysmvp-constraint-manifest"
 path = "src/main.rs"
 
 [dependencies]

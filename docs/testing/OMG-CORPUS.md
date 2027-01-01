@@ -25,8 +25,8 @@ included, and uploads the diagnostics as the `omg-corpus-report` artifact. It is
 gate. To reproduce it:
 
 ```bash
-cargo build --locked -p server --bin spec42
-node scripts/report-omg-corpus.mjs target/debug/spec42 path/to/SysML-v2-Release .cache/omg-corpus-report
+cargo build --locked -p server --bin sysmvp
+node scripts/report-omg-corpus.mjs target/debug/sysmvp path/to/SysML-v2-Release .cache/omg-corpus-report
 ```
 
 Until 2026-12-26 this job compared the SysML models with a list of its own. Nobody updated that

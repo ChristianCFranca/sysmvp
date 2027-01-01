@@ -636,7 +636,7 @@ version = "0.16.0"
 dependencies = [
  "serde",
  "serde_json",
- "spec42-generator-protocol",
+ "sysmvp-generator-protocol",
  "ts-rs",
 ]
 
@@ -906,8 +906,8 @@ dependencies = [
  "language_service",
  "serde",
  "sha2 0.11.3",
- "spec42-generator-protocol",
  "sysml_query",
+ "sysmvp-generator-protocol",
  "tempfile",
  "thiserror",
  "unicode-normalization",
@@ -937,8 +937,8 @@ dependencies = [
  "postcard",
  "serde",
  "sha2 0.11.3",
- "spec42-generator-protocol",
  "sysml_query",
+ "sysmvp-generator-protocol",
  "tempfile",
  "thiserror",
  "wasmparser 0.264.0",
@@ -1407,10 +1407,10 @@ dependencies = [
  "server",
  "session_actor",
  "sha2 0.11.3",
- "spec42-generator-protocol",
  "sysml_diagnostics",
  "sysml_query",
  "sysml_tokens",
+ "sysmvp-generator-protocol",
  "tempfile",
  "thiserror",
  "tokio",
@@ -2087,87 +2087,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "spec42-constraint-manifest"
-version = "0.16.0"
-dependencies = [
- "clap",
- "quick-xml",
- "serde",
- "serde_json",
- "sha2 0.11.3",
- "tempfile",
- "toml 0.9.11+spec-1.1.0",
-]
-
-[[package]]
-name = "spec42-generator-protocol"
-version = "0.16.0"
-dependencies = [
- "postcard-schema",
- "serde",
-]
-
-[[package]]
-name = "spec42-generator-sdk"
-version = "0.16.0"
-dependencies = [
- "postcard",
- "serde",
- "spec42-generator-protocol",
-]
-
-[[package]]
-name = "spec42-query-bench"
-version = "0.16.0"
-dependencies = [
- "blake3",
- "clap",
- "divan",
- "serde",
- "serde_json",
- "sysml_query",
-]
-
-[[package]]
-name = "spec42-resolution-benchmark"
-version = "0.16.0"
-dependencies = [
- "clap",
- "serde",
- "serde_json",
- "sysml_query",
-]
-
-[[package]]
-name = "spec42-semantic-benchmark"
-version = "0.16.0"
-dependencies = [
- "blake3",
- "clap",
- "serde",
- "serde_json",
- "sysml_query",
-]
-
-[[package]]
-name = "spec42-snapshot"
-version = "0.16.0"
-dependencies = [
- "clap",
- "diagram_product",
- "generator_api",
- "generator_host",
- "language_service",
- "rayon",
- "serde",
- "serde_json",
- "spec42-constraint-manifest",
- "sysml_query",
- "tempfile",
- "toml 0.9.11+spec-1.1.0",
-]
-
-[[package]]
 name = "spin"
 version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2283,10 +2202,10 @@ dependencies = [
  "rayon",
  "serde",
  "source_identity",
- "spec42-constraint-manifest",
  "sysml-v2-parser",
  "sysml_contract",
  "sysml_source",
+ "sysmvp-constraint-manifest",
  "tempfile",
 ]
 
@@ -2311,6 +2230,87 @@ dependencies = [
  "serde",
  "serde_json",
  "sysml_query",
+]
+
+[[package]]
+name = "sysmvp-constraint-manifest"
+version = "0.16.0"
+dependencies = [
+ "clap",
+ "quick-xml",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "tempfile",
+ "toml 0.9.11+spec-1.1.0",
+]
+
+[[package]]
+name = "sysmvp-generator-protocol"
+version = "0.16.0"
+dependencies = [
+ "postcard-schema",
+ "serde",
+]
+
+[[package]]
+name = "sysmvp-generator-sdk"
+version = "0.16.0"
+dependencies = [
+ "postcard",
+ "serde",
+ "sysmvp-generator-protocol",
+]
+
+[[package]]
+name = "sysmvp-query-bench"
+version = "0.16.0"
+dependencies = [
+ "blake3",
+ "clap",
+ "divan",
+ "serde",
+ "serde_json",
+ "sysml_query",
+]
+
+[[package]]
+name = "sysmvp-resolution-benchmark"
+version = "0.16.0"
+dependencies = [
+ "clap",
+ "serde",
+ "serde_json",
+ "sysml_query",
+]
+
+[[package]]
+name = "sysmvp-semantic-benchmark"
+version = "0.16.0"
+dependencies = [
+ "blake3",
+ "clap",
+ "serde",
+ "serde_json",
+ "sysml_query",
+]
+
+[[package]]
+name = "sysmvp-snapshot"
+version = "0.16.0"
+dependencies = [
+ "clap",
+ "diagram_product",
+ "generator_api",
+ "generator_host",
+ "language_service",
+ "rayon",
+ "serde",
+ "serde_json",
+ "sysml_query",
+ "sysmvp-constraint-manifest",
+ "tempfile",
+ "toml 0.9.11+spec-1.1.0",
 ]
 
 [[package]]

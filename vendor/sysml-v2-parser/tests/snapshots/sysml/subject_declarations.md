@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "A subject declaration accepts a multiplicity between its type and a trailing :>> clause, and a connection end may be declared by name alone (end ref source;). Subject declarations cover the :>> redefinition spelling (named, and anonymous type-less with a value), the default-keyword value clause, and the plain typed forms (spec42 Gap 35)."))
+(snapshot (type semantic) (description "A subject declaration accepts a multiplicity between its type and a trailing :>> clause, and a connection end may be declared by name alone (end ref source;). Subject declarations cover the :>> redefinition spelling (named, and anonymous type-less with a value), the default-keyword value clause, and the plain typed forms (sysmvp Gap 35)."))
 ~~~
 # SOURCE
 ~~~sysml

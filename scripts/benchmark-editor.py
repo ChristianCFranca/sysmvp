@@ -313,10 +313,10 @@ def main():
                               "command_cwd": str(root), "runner_sha256": digest(Path(__file__)),
                               "server_sha256": digest(server),
                               "scheduling_policy": {"mode": "system-managed"},
-                              "spec42_environment": {k: os.environ[k] for k in [
-                                  "SPEC42_LSP_TEST_STDLIB", "SPEC42_LSP_TEST_NO_STDLIB",
-                                  "SPEC42_LIBRARY_FULL_SCAN", "SPEC42_PARALLEL_STARTUP_PARSE",
-                                  "SPEC42_PARALLEL_STARTUP_PARSE_MIN_FILES"] if k in os.environ}},
+                              "sysmvp_environment": {k: os.environ[k] for k in [
+                                  "SYSMVP_LSP_TEST_STDLIB", "SYSMVP_LSP_TEST_NO_STDLIB",
+                                  "SYSMVP_LIBRARY_FULL_SCAN", "SYSMVP_PARALLEL_STARTUP_PARSE",
+                                  "SYSMVP_PARALLEL_STARTUP_PARSE_MIN_FILES"] if k in os.environ}},
               "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
               "working_tree": subprocess.check_output(["git", "status", "--short"], cwd=root, text=True),
               "configuration": vars(args).copy(), "inputs": {}, "samples": [], "status": "running"}
@@ -344,7 +344,7 @@ def main():
                     raise RuntimeError("The host must admit the pinned standard library before editor benchmarking")
                 report["library_inputs"] = library_inputs(report["library_status"])
             lsp.send("initialized", {})
-            lsp.until(lambda m: m.get("method") == "spec42/semanticIndexReady", args.timeout_seconds)
+            lsp.until(lambda m: m.get("method") == "sysmvp/semanticIndexReady", args.timeout_seconds)
             lsp.send("textDocument/didOpen", {"textDocument": {"uri": uri, "languageId": "sysml", "version": 1, "text": text}})
             if args.completion_scope == "diagnostics":
                 lsp.until(lambda m: m.get("method") == "textDocument/publishDiagnostics"

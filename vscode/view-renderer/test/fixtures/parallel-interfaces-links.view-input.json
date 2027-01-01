@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -1305,7 +1305,7 @@
    "shortName": null,
    "qualifiedName": "HybridDrive::links",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
     "range": [
      36,
      9,
@@ -1342,7 +1342,7 @@
       "shortName": null,
       "qualifiedName": "HybridDrive::drivetrain",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
        "range": [
         34,
         9,

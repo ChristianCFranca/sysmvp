@@ -91,7 +91,7 @@ impl<D> SemanticModel<D> {
     /// The chain's settled hops end at the first segment that did not resolve; the segment before
     /// it resolved to a Feature. When that Feature authors no owned specialization and is bound to
     /// a value, its only types are the ones `checkFeatureValuationSpecialization` (KerML 8.3.3.3.4)
-    /// takes from the value Expression's result. Spec42 does not type every Expression (an
+    /// takes from the value Expression's result. SysMVP does not type every Expression (an
     /// indexing `#(i)` or an invocation result, for example), so a missing member there is an
     /// unknown, not a proven absence. A Feature with neither a declared type nor a value is typed
     /// by its library default, which is known, so it does not qualify.

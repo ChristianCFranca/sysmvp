@@ -1,6 +1,6 @@
 # Immutable semantic core architecture
 
-Spec42 admits source documents into one immutable `PublishedModel`. The publication owns semantic
+SysMVP admits source documents into one immutable `PublishedModel`. The publication owns semantic
 facts, diagnostics, identities, ordering, completeness, and evaluation results for an exact input
 identity. Hosts share that publication through `Arc`; they do not rebuild it or maintain a second
 semantic representation.

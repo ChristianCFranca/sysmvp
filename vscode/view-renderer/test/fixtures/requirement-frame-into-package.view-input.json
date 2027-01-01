@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -477,7 +477,7 @@
    "shortName": null,
    "qualifiedName": "KettleFrames::intoPackage",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
     "range": [
      73,
      9,
@@ -514,7 +514,7 @@
       "shortName": null,
       "qualifiedName": "KettleFrames::Overview::quietSwitch",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
        "range": [
         65,
         20,
@@ -540,7 +540,7 @@
       "shortName": null,
       "qualifiedName": "KettleFrames::Overview::Noise",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/frames/KettleFrames.sysml",
        "range": [
         45,
         16,

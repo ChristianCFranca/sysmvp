@@ -3,6 +3,6 @@ import type { SourceRef } from "./SourceRef";
 import type { TableColumnsDocument } from "./TableColumnsDocument";
 
 /**
- * `spec42/tableColumns` result.
+ * `sysmvp/tableColumns` result.
  */
 export type TableColumnsResult = { "state": "ready", columns: TableColumnsDocument, } | { "state": "syntax-error", at: SourceRef, };

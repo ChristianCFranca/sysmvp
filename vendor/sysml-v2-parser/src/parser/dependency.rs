@@ -144,7 +144,7 @@ mod tests {
         );
     }
 
-    /// Spec42 Gap 37: a braced `RelationshipBody` owns feature members alongside the annotation
+    /// SysMVP Gap 37: a braced `RelationshipBody` owns feature members alongside the annotation
     /// subset (`dependency z to x, y { feature e; }`, kerml `dependencies` fixture).
     #[test]
     fn dependency_body_owns_feature_members() {

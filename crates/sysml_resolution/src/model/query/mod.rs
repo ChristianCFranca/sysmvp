@@ -183,9 +183,9 @@ use crate::ViewSelectionOutcome;
 use source_identity::PublicationModelDigest;
 use source_identity::RootDigest;
 use source_identity::SourceRole;
-use spec42_constraint_manifest::ElementDerivedOwnerKind;
-use spec42_constraint_manifest::NamespaceImportDerivedElementKind;
 use sysml_contract::{DocumentId, DocumentToken};
+use sysmvp_constraint_manifest::ElementDerivedOwnerKind;
+use sysmvp_constraint_manifest::NamespaceImportDerivedElementKind;
 
 /// Disposable query state for one immutable model. The borrow covers every prerequisite of the
 /// inherited-member closure: storage, memberships, specialization and redefinition outcomes.

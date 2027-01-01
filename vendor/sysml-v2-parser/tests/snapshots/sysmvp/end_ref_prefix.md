@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "SysML's keyword-less DefaultReferenceUsage = ( isEnd ?= 'end' )? RefPrefix UsageDeclaration (SysML BNF 630; reference SysML.xtext:630-633) is the one production that spells `end` beside a RefPrefix, so `end derived x : T;`, `end in x : T;` and `end constant x : T;` are legal and their prefixes are retained with spans. The keyworded forms stay an exclusive choice -- UnextendedUsagePrefix = EndUsagePrefix | BasicUsagePrefix (298) -- so `end derived part p : T;` is reported, as is any modifier written before `end`. This is the spelling that makes validateFeatureEndNoDirection and validateFeatureEndNotDerivedAbstractCompositeOrPortion reachable from textual notation at all (spec42 Gaps 59/67)."))
+(snapshot (type semantic) (description "SysML's keyword-less DefaultReferenceUsage = ( isEnd ?= 'end' )? RefPrefix UsageDeclaration (SysML BNF 630; reference SysML.xtext:630-633) is the one production that spells `end` beside a RefPrefix, so `end derived x : T;`, `end in x : T;` and `end constant x : T;` are legal and their prefixes are retained with spans. The keyworded forms stay an exclusive choice -- UnextendedUsagePrefix = EndUsagePrefix | BasicUsagePrefix (298) -- so `end derived part p : T;` is reported, as is any modifier written before `end`. This is the spelling that makes validateFeatureEndNoDirection and validateFeatureEndNotDerivedAbstractCompositeOrPortion reachable from textual notation at all (sysmvp Gaps 59/67)."))
 ~~~
 # SOURCE
 ~~~sysml

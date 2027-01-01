@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      // For faster LSP on large workspaces, set spec42.serverPath to target/release/spec42.exe (see DEVELOPMENT.md).
+      // For faster LSP on large workspaces, set sysmvp.serverPath to target/release/sysmvp.exe (see DEVELOPMENT.md).
       "name": "Launch Extension",
       "type": "extensionHost",
       "request": "launch",

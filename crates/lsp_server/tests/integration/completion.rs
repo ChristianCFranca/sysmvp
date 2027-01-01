@@ -54,7 +54,7 @@ fn resolve_completion_item(
 fn lsp_completion() {
     let mut session = TestSession::new();
 
-    let uri = "file:///c:/spec42-lsp-tests/test2.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/test2.sysml";
     let content = "package P { part def X; }";
 
     session.initialize_default("test");
@@ -75,7 +75,7 @@ fn lsp_completion() {
 #[test]
 fn completion_prioritizes_def_after_part_keyword() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/keyword_modifier.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/keyword_modifier.sysml";
     let content = r#"package P {
     part 
     part def engineMount;
@@ -97,7 +97,7 @@ fn completion_prioritizes_def_after_part_keyword() {
 #[test]
 fn completion_offers_only_part_definitions_for_a_part_type() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/type_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/type_context.sysml";
     let content = r#"package P {
     part def Laptop;
     attribute def Label;
@@ -116,7 +116,7 @@ fn completion_offers_only_part_definitions_for_a_part_type() {
 #[test]
 fn completion_offers_only_port_definitions_for_a_port_type() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/port_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/port_context.sysml";
     let content = r#"package P {
     port def CommandPort;
     part def Controller;
@@ -143,7 +143,7 @@ fn completion_offers_only_port_definitions_for_a_port_type() {
 #[test]
 fn completion_offers_only_data_types_for_an_attribute_type() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/attribute_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/attribute_context.sysml";
     let content = r#"package P {
     attribute def MassValue;
     part def Motor;
@@ -167,7 +167,7 @@ fn completion_offers_only_data_types_for_an_attribute_type() {
 #[test]
 fn completion_prioritizes_qualified_namespace_members() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/qualified_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/qualified_context.sysml";
     let content = r#"package Pkg {
     part def Foo;
 }
@@ -195,7 +195,7 @@ package Main {
 #[test]
 fn completion_answers_from_the_edit_being_typed() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/typing_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/typing_context.sysml";
     let before = "package P {\n    part def Engine;\n    attribute def Energy;\n}\n";
     let after =
         "package P {\n    part def Engine;\n    attribute def Energy;\n    part motor : En\n}\n";
@@ -245,7 +245,7 @@ fn completion_is_not_triggered_by_a_space() {
 #[test]
 fn completion_after_a_dot_offers_only_the_receivers_members() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/member_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/member_context.sysml";
     let content = r#"package P {
     part def Vehicle {
         part engine;
@@ -273,7 +273,7 @@ fn completion_after_a_dot_offers_only_the_receivers_members() {
 #[test]
 fn completion_in_body_prefers_constructive_snippets() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/body_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/body_context.sysml";
     let content = r#"package P {
     part def Vehicle {
         pa
@@ -295,7 +295,7 @@ fn completion_in_body_prefers_constructive_snippets() {
 #[test]
 fn completion_returns_snippet_metadata() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/snippet_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/snippet_context.sysml";
     let content = "pa";
 
     session.initialize_default("test");
@@ -317,7 +317,7 @@ fn completion_returns_snippet_metadata() {
 #[test]
 fn completion_resolve_populates_documentation() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/resolve_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/resolve_context.sysml";
     let content = r#"package P {
     part def Vehicle;
     part vehicle: Ve
@@ -354,7 +354,7 @@ fn completion_resolve_populates_documentation() {
 #[test]
 fn completion_keeps_homonyms_distinguishable() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/homonym_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/homonym_context.sysml";
     let content = r#"package A {
     part def Sensor;
 }
@@ -397,7 +397,7 @@ package Main {
 #[test]
 fn completion_prefix_matches_outrank_substring_matches() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/prefix_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/prefix_context.sysml";
     let content = r#"package P {
     part def RemoteMotor;
     part def Motor;
@@ -424,7 +424,7 @@ fn completion_prefix_matches_outrank_substring_matches() {
 #[test]
 fn completion_survives_incomplete_syntax() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/broken_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/broken_context.sysml";
     let content = r#"package P {
     part vehicle:
     pa
@@ -445,7 +445,7 @@ fn completion_survives_incomplete_syntax() {
 #[test]
 fn completion_offers_to_create_a_definition_nothing_fits() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/create_context.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/create_context.sysml";
     let content = "package P {\n    part def Engine;\n    part wheel : Wheelz\n}\n";
     session.initialize_default("test");
     session.did_open(uri, content, 1);
@@ -469,7 +469,7 @@ fn completion_offers_to_create_a_definition_nothing_fits() {
 #[test]
 fn a_package_in_a_type_position_opens_its_members() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/package_step.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/package_step.sysml";
     let content = "package Parts { part def Engine; }\npackage Car {\n    part e : Pa\n}\n";
     session.initialize_default("test");
     session.did_open(uri, content, 1);
@@ -498,7 +498,7 @@ fn a_package_in_a_type_position_opens_its_members() {
 #[test]
 fn a_qualified_type_offers_only_what_the_package_exports() {
     let mut session = TestSession::new();
-    let uri = "file:///c:/spec42-lsp-tests/package_exports.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/package_exports.sysml";
     let content = "package Parts { part def Engine; }\n\
 package Shared { part def Wheel; }\n\
 package Car {\n    private import Parts::*;\n    public import Shared::*;\n    part def Chassis;\n    private part def Secret;\n}\n\

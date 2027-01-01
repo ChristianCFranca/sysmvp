@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "MultiplicityPart's ordering and uniqueness keyword slots: every spelling is retained with its authored span and reproduced in its authored order, so an authored default differs from omission; readonly and variable, which no pinned production spells, reach recovery without consuming the valid sibling that follows (spec42 Gap 52)."))
+(snapshot (type semantic) (description "MultiplicityPart's ordering and uniqueness keyword slots: every spelling is retained with its authored span and reproduced in its authored order, so an authored default differs from omission; readonly and variable, which no pinned production spells, reach recovery without consuming the valid sibling that follows (sysmvp Gap 52)."))
 ~~~
 # SOURCE
 ~~~sysml

@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -283,7 +283,7 @@
    "shortName": null,
    "qualifiedName": "BikeRental::service",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
     "range": [
      51,
      9,
@@ -320,7 +320,7 @@
       "shortName": null,
       "qualifiedName": "BikeRental::ServiceDock",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
        "range": [
         27,
         17,

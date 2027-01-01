@@ -236,7 +236,7 @@ impl SemanticModelBuilder {
     /// The redefinition target token (`totalRisk`) doubles as this feature's own name: nothing
     /// else in the grammar authors one, but the token is right there in the source, so there is
     /// no reason to publish this declaration as anonymous (empty `name`, a qualified name ending
-    /// in `::`) the way a target-less `ref requirement :>> unnamed;` legitimately does. Spec42
+    /// in `::`) the way a target-less `ref requirement :>> unnamed;` legitimately does. SysMVP
     /// issue #201 (L-08): downstream export consumers otherwise cannot locate a metadata body
     /// attribute like a report section's `order` by name at all.
     pub(crate) fn lower_metadata_body_usage(
@@ -371,7 +371,7 @@ impl SemanticModelBuilder {
         // `ReferenceKind::FeatureTyping`, which `lower_metadata_usage` pushes for the identical
         // `metadata name : Type` syntax at package/part/action body level. Without this, a marker
         // metadata usage nested in an item/attribute body (this function's call site) published
-        // no resolved typing at all -- spec42 issue #201 (L-07). The `MetadataAnnotation`
+        // no resolved typing at all -- sysmvp issue #201 (L-07). The `MetadataAnnotation`
         // reference above is unchanged and still what
         // `metadata_annotation_definition_kind(AnnotatingMember)` reads for `metadata_annotations()`.
         self.push_reference(PendingReference {

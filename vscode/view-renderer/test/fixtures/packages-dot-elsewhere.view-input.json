@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -803,7 +803,7 @@
    "shortName": null,
    "qualifiedName": "BikeWorkshop::dotElsewhere",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
     "range": [
      50,
      9,
@@ -840,7 +840,7 @@
       "shortName": null,
       "qualifiedName": "BikeWorkshop::Wishes",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
        "range": [
         26,
         12,
@@ -866,7 +866,7 @@
       "shortName": null,
       "qualifiedName": "BikeWorkshop::TradeOffs::Found",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
        "range": [
         41,
         16,

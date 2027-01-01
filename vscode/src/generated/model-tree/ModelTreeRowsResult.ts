@@ -2,6 +2,6 @@
 import type { ModelTreeRow } from "./ModelTreeRow";
 
 /**
- * `spec42/modelTreeRows` result. Empty for an element that is no longer declared.
+ * `sysmvp/modelTreeRows` result. Empty for an element that is no longer declared.
  */
 export type ModelTreeRowsResult = { modelDigest: string, rows: Array<ModelTreeRow>, };

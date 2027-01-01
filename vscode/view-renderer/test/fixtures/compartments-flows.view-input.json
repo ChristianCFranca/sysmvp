@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -6294,7 +6294,7 @@
    "shortName": null,
    "qualifiedName": "Trips::flows",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
     "range": [
      66,
      9,
@@ -6331,7 +6331,7 @@
       "shortName": null,
       "qualifiedName": "Trips::ActionDef",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         7,
         15,
@@ -6357,7 +6357,7 @@
       "shortName": null,
       "qualifiedName": "Trips::actionUsage",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         8,
         11,
@@ -6383,7 +6383,7 @@
       "shortName": null,
       "qualifiedName": "Trips::CalcDef",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         9,
         13,
@@ -6409,7 +6409,7 @@
       "shortName": null,
       "qualifiedName": "Trips::calcUsage",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         10,
         9,
@@ -6435,7 +6435,7 @@
       "shortName": null,
       "qualifiedName": "Trips::CaseDef",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         11,
         13,
@@ -6461,7 +6461,7 @@
       "shortName": null,
       "qualifiedName": "Trips::caseUsage",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         12,
         9,
@@ -6487,7 +6487,7 @@
       "shortName": null,
       "qualifiedName": "Trips::UseCaseDef",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         13,
         17,
@@ -6513,7 +6513,7 @@
       "shortName": null,
       "qualifiedName": "Trips::useCaseUsage",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         19,
         13,
@@ -6539,7 +6539,7 @@
       "shortName": null,
       "qualifiedName": "Trips::inheritsObjective",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         25,
         13,
@@ -6565,7 +6565,7 @@
       "shortName": null,
       "qualifiedName": "Trips::AnalysisDef",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         26,
         17,
@@ -6591,7 +6591,7 @@
       "shortName": null,
       "qualifiedName": "Trips::analysisUsage",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         32,
         13,
@@ -6617,7 +6617,7 @@
       "shortName": null,
       "qualifiedName": "Trips::VerificationDef",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         38,
         21,
@@ -6643,7 +6643,7 @@
       "shortName": null,
       "qualifiedName": "Trips::verificationUsage",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         44,
         17,
@@ -6669,7 +6669,7 @@
       "shortName": null,
       "qualifiedName": "Trips::plain",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         52,
         11,

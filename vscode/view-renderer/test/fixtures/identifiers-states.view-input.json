@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -558,7 +558,7 @@
    "shortName": null,
    "qualifiedName": "Kiosk::modeStates",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
     "range": [
      35,
      9,
@@ -595,7 +595,7 @@
       "shortName": "S-0",
       "qualifiedName": "Kiosk::modes",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         17,
         18,

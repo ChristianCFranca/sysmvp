@@ -4,7 +4,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use workspace::{
-    HostContext, HostFilesystemProvider, HostWorkspaceSnapshot, Spec42Engine, ValidationTiming,
+    HostContext, HostFilesystemProvider, HostWorkspaceSnapshot, SysmvpEngine, ValidationTiming,
     WorkspaceLoadRequest,
 };
 
@@ -35,7 +35,7 @@ pub fn load_snapshot_for_paths(
 }
 
 pub fn load_snapshot_with_engine(
-    engine: &Spec42Engine,
+    engine: &SysmvpEngine,
     path: &Path,
     workspace_root: Option<&Path>,
     strict_diagnostics: bool,

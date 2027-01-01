@@ -1,6 +1,6 @@
 # META
 ~~~ini
-description=A qualified invocation of a Kernel Function Library function resolves against the admitted standard library with no import, including its callee reachability into the library closure (spec42#129); negative controls for a missing package and a missing member stay unresolved
+description=A qualified invocation of a Kernel Function Library function resolves against the admitted standard library with no import, including its callee reachability into the library closure (elan8/spec42#129); negative controls for a missing package and a missing member stay unresolved
 type=file
 libraries=standard
 ~~~

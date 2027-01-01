@@ -2434,7 +2434,7 @@ port def AirPort {
                 Some("volume")
             );
             assert_eq!(decl.value.direction, sysml_v2_parser::ast::InOut::Out);
-            // Spec42 Gap 45 fallout: the authored `:>` is a subsets clause, no longer folded
+            // SysMVP Gap 45 fallout: the authored `:>` is a subsets clause, no longer folded
             // into `type_name`.
             assert!(decl.value.type_name.is_none());
             assert!(decl.value.subsets.is_some());
@@ -3028,7 +3028,7 @@ fn test_interface_end_decl_typing_form_unaffected() {
 /// Systems-Library definitions still parse) before `ConnectionUsage`'s
 /// `connection_usage_member`, and `connection_def`'s generic `: Type[mult] :> target` header scan
 /// is a strict grammar superset of the plain-typed-usage shape. This produced a
-/// `TypingRelationship { kind: Typing }` on `ConnectionDef.specializes`, and downstream Spec42
+/// `TypingRelationship { kind: Typing }` on `ConnectionDef.specializes`, and downstream SysMVP
 /// then reported a false `incompatible_specializes_kind` warning treating `connection1` as
 /// specializing a `connection def` it can't specialize.
 #[test]

@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "An action usage body is the same ActionBody as an action definition body, so it owns `perform` members in both PerformActionUsageDeclaration spellings; and an action usage carries the ValuePart of ActionUsageDeclaration, including inside a `perform action :>> x { ... }` body (sysml-v2-parser #105, spec42 #256)."))
+(snapshot (type semantic) (description "An action usage body is the same ActionBody as an action definition body, so it owns `perform` members in both PerformActionUsageDeclaration spellings; and an action usage carries the ValuePart of ActionUsageDeclaration, including inside a `perform action :>> x { ... }` body (sysml-v2-parser #105, elan8/spec42#256)."))
 ~~~
 # SOURCE
 ~~~sysml

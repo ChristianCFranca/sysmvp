@@ -9,18 +9,18 @@ the semantic snapshot corpus.
 ## Ownership and evidence rules
 
 - An **upstream gap** means the parser rejects legal syntax, accepts it but drops authored
-  information, or represents two semantically distinct authored forms identically. Spec42 must not
+  information, or represents two semantically distinct authored forms identically. SysMVP must not
   recover such information by scanning source text or matching display strings.
-- A **spec42 migration** means the pinned parser already exposes the required typed node, source
+- A **sysmvp migration** means the pinned parser already exposes the required typed node, source
   span, recovery state, traversal, or arena lookup, but a consumer still uses the legacy AST API.
-  That work belongs in spec42 and is not grounds for extending the parser with editor or semantic
+  That work belongs in sysmvp and is not grounds for extending the parser with editor or semantic
   policy.
 - A **grammar exclusion** is neither: the normative textual grammar has no spelling for the
   shape, so the parser is right to refuse it. Those are recorded in the snapshot registry as
   `abstract_syntax_coverage_gap` issues, not here.
 - Each upstream fix needs a parser regression test for accepted and malformed/recovery input as
   appropriate, provenance validation when new spans or arena identities are introduced, and a
-  spec42 owning-layer test proving that no source-text reconstruction remains.
+  sysmvp owning-layer test proving that no source-text reconstruction remains.
 - Closing a gap requires re-verifying it against the newly pinned full commit and removing the entry
   from this active plan. Git history, not a completed section here, records the old gap.
 
@@ -66,7 +66,7 @@ rerun against the exact replacement revision when fixed.
 
 ### Closed by grammar, not by the parser
 
-Gaps 76, 77, 78 and 52 were recorded as parser gaps because Spec42 fixtures used spellings the
+Gaps 76, 77, 78 and 52 were recorded as parser gaps because SysMVP fixtures used spellings the
 pinned textual BNF does not contain. The compiler corpus now authors the productions instead
 (`docs/reference/TEXTUAL-SYNTAX-INVENTORY.md`).
 
@@ -89,7 +89,7 @@ conjugates B;` is `unsupported_grammar_form`, honestly), and `TypeDeclaration` m
 `SpecializationPart` and `ConjugationPart` exclusive alternatives, so `classifier C conjugates A
 specializes B;` is likewise refused. The first is recorded as
 `abstract-syntax-nonrepresentable-second-conjugation`; the second is authorable through a
-standalone `subclassifier C specializes B;` declaration, which is a spec42 lowering gap
+standalone `subclassifier C specializes B;` declaration, which is a sysmvp lowering gap
 (`lowering-gap-kerml-relationship-declarations`, below).
 
 ## Typed upstream, not yet lowered here

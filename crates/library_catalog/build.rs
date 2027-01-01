@@ -33,14 +33,14 @@ struct StdlibProjectConfig {
 }
 
 /// How a library is packed from a source checkout when no release archive is available: the
-/// same `spec42 bundle` of the checkout directory that the library's own release uses.
+/// same `sysmvp bundle` of the checkout directory that the library's own release uses.
 #[derive(Debug, Deserialize, Clone)]
 struct PackConfig {
     #[serde(rename = "siblingRelative")]
     sibling_relative: String,
     #[serde(rename = "archivePrefix", default)]
     archive_prefix: Option<String>,
-    /// `spec42 bundle --exclude` prefixes.
+    /// `sysmvp bundle --exclude` prefixes.
     #[serde(default)]
     exclude: Vec<String>,
 }
@@ -76,14 +76,14 @@ fn main() {
 fn embed_stdlib() {
     let config = load_stdlib_config();
     write_stdlib_project_registry(&config);
-    println!("cargo:rustc-env=SPEC42_STDLIB_VERSION={}", config.version);
-    println!("cargo:rustc-env=SPEC42_STDLIB_REPO={}", config.repo);
+    println!("cargo:rustc-env=SYSMVP_STDLIB_VERSION={}", config.version);
+    println!("cargo:rustc-env=SYSMVP_STDLIB_REPO={}", config.repo);
     println!(
-        "cargo:rustc-env=SPEC42_STDLIB_CONTENT_PATH={}",
+        "cargo:rustc-env=SYSMVP_STDLIB_CONTENT_PATH={}",
         config.content_path
     );
-    println!("cargo:rustc-env=SPEC42_STDLIB_FORMAT={}", config.format);
-    println!("cargo:rerun-if-env-changed=SPEC42_STDLIB_KPAR_DIR");
+    println!("cargo:rustc-env=SYSMVP_STDLIB_FORMAT={}", config.format);
+    println!("cargo:rerun-if-env-changed=SYSMVP_STDLIB_KPAR_DIR");
     println!("cargo:rerun-if-changed=build.rs");
 
     let rerun_path = format!("../../.cache/sysml-stdlib-kpar-{}", config.version);
@@ -124,7 +124,7 @@ fn embed_stdlib() {
             config.version
         );
         eprintln!(
-            "workspace build: set SPEC42_STDLIB_KPAR_DIR or place .kpar files at .cache/sysml-stdlib-kpar-{}/.",
+            "workspace build: set SYSMVP_STDLIB_KPAR_DIR or place .kpar files at .cache/sysml-stdlib-kpar-{}/.",
             config.version
         );
         eprintln!("workspace build: run scripts/fetch-stdlib-bundle.sh");
@@ -228,11 +228,11 @@ fn embed_kpar_libraries() {
     for entry in &entries {
         let out_kpar = out_dir.join(format!("{}.embedded.kpar", entry.id));
         println!(
-            "cargo:rerun-if-env-changed=SPEC42_KPAR_LIBRARY_SOURCE_DIR_{}",
+            "cargo:rerun-if-env-changed=SYSMVP_KPAR_LIBRARY_SOURCE_DIR_{}",
             entry.id.to_ascii_uppercase().replace('-', "_")
         );
         println!(
-            "cargo:rerun-if-env-changed=SPEC42_KPAR_LIBRARY_BUNDLE_{}",
+            "cargo:rerun-if-env-changed=SYSMVP_KPAR_LIBRARY_BUNDLE_{}",
             entry.id.to_ascii_uppercase().replace('-', "_")
         );
 
@@ -320,7 +320,7 @@ fn load_library_configs(libraries_dir: &Path) -> Vec<LibraryEntry> {
 
 fn pack_or_copy_library(entry: &LibraryEntry, out_kpar: &Path) {
     let env_source = format!(
-        "SPEC42_KPAR_LIBRARY_SOURCE_DIR_{}",
+        "SYSMVP_KPAR_LIBRARY_SOURCE_DIR_{}",
         entry.id.to_ascii_uppercase().replace('-', "_")
     );
     if let Some(source_dir) = resolve_source_dir_env(&env_source) {
@@ -361,7 +361,7 @@ fn pack_or_copy_library(entry: &LibraryEntry, out_kpar: &Path) {
         .clone()
         .unwrap_or_else(|| format!("elan8-{}-libraries-{}.kpar", entry.id, entry.version));
     let env_bundle = format!(
-        "SPEC42_KPAR_LIBRARY_BUNDLE_{}",
+        "SYSMVP_KPAR_LIBRARY_BUNDLE_{}",
         entry.id.to_ascii_uppercase().replace('-', "_")
     );
 
@@ -413,7 +413,7 @@ fn pack_or_copy_library(entry: &LibraryEntry, out_kpar: &Path) {
     process::exit(1);
 }
 
-/// The checkout's own `.project.json`, the archive metadata exactly as for `spec42 bundle`, when
+/// The checkout's own `.project.json`, the archive metadata exactly as for `sysmvp bundle`, when
 /// it is the pinned version of `entry`.
 fn bundle_project(entry: &LibraryEntry, source_dir: &Path) -> Result<kpar::Project, String> {
     let project = kpar::read_project_file(source_dir)
@@ -559,7 +559,7 @@ fn embed_cache_dir() -> PathBuf {
 }
 
 fn resolve_stdlib_kpar_dir(version: &str) -> Option<PathBuf> {
-    if let Ok(path) = std::env::var("SPEC42_STDLIB_KPAR_DIR") {
+    if let Ok(path) = std::env::var("SYSMVP_STDLIB_KPAR_DIR") {
         let trimmed = path.trim();
         if !trimmed.is_empty() {
             let candidate = PathBuf::from(trimmed);

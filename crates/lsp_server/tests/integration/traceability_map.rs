@@ -2,7 +2,7 @@ use serde_json::{json, Value};
 
 use super::harness::TestSession;
 
-const URI: &str = "file:///c:/spec42-lsp-tests/traceability-map.sysml";
+const URI: &str = "file:///c:/sysmvp-lsp-tests/traceability-map.sysml";
 const MODEL: &str = "package Brakes {
     requirement <'N-1'> need { doc /* The driver
         steers while braking. */ }
@@ -20,14 +20,14 @@ fn result(response: Value) -> Value {
 
 fn at(session: &mut TestSession, line: u32, character: u32) -> Value {
     result(session.request(
-        "spec42/traceFocus",
+        "sysmvp/traceFocus",
         json!({ "modelUri": URI, "at": { "by": "position", "line": line, "character": character } }),
     ))
 }
 
 fn levels(session: &mut TestSession, side: &str, elements: &[Value]) -> Value {
     result(session.request(
-        "spec42/traceLevels",
+        "sysmvp/traceLevels",
         json!({ "modelUri": URI, "side": side, "elements": elements }),
     ))
 }
@@ -35,7 +35,7 @@ fn levels(session: &mut TestSession, side: &str, elements: &[Value]) -> Value {
 #[test]
 fn a_trace_is_read_one_level_at_a_time() {
     let mut session =
-        TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
+        TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
     session.initialize_default("traceability_map");
     session.did_open(URI, MODEL, 1);
     session.wait_for_diagnostics_version(URI, 1);
@@ -102,7 +102,7 @@ fn a_trace_is_read_one_level_at_a_time() {
     session.did_change_full(URI, &MODEL.replace("package", "\npackage"), 2);
     session.wait_for_diagnostics_version(URI, 2);
     let moved = result(session.request(
-        "spec42/traceFocus",
+        "sysmvp/traceFocus",
         json!({ "modelUri": URI, "at": { "by": "element", "token": modulate } }),
     ));
     assert_eq!(moved["focus"]["element"]["source"]["range"][0], 5);

@@ -1,7 +1,7 @@
 {
-  "name": "spec42-view-renderings",
+  "name": "sysmvp-view-renderings",
   "version": "1.0.1",
-  "description": "Spec42 renderings for relationship matrices, bundled with Spec42",
+  "description": "SysMVP renderings for relationship matrices, bundled with SysMVP",
   "license": "MIT",
   "publisher": "elan8"
 }

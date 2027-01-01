@@ -1,4 +1,4 @@
-//! Standalone source-to-snapshot harness for Spec42.
+//! Standalone source-to-snapshot harness for SysMVP.
 //!
 //! Snapshot Markdown files are the test cases. The runner reads each file's SOURCE section,
 //! builds the immutable semantic model, renders each owned derived section, and either reports
@@ -27,17 +27,6 @@ use language_service::{
 };
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
-use spec42_constraint_manifest::statements::{NormativeStatementRegistry, STATEMENTS_PATH};
-#[cfg(test)]
-use spec42_constraint_manifest::ConstraintManifestEntry;
-use spec42_constraint_manifest::{
-    ActionDerivedFactKind, BindingConnectorCheckKind, ConstraintFamily, ConstraintManifest,
-    ConstraintQueryFamily, DefinitionUsageDerivedKind, ElementDerivedDocumentationKind,
-    ElementDerivedOwnerKind, FeatureDerivedRelationshipKind, NamespaceDerivedElementKind,
-    NamespaceImportDerivedElementKind, RedefinitionCheckKind, RequirementDerivedFactKind,
-    SpecializationCheckKind, SpecificationId, TypeDerivedElementKind, TypeDerivedFactKind,
-    TypeDerivedRelationshipKind,
-};
 use sysml_query::resolved_slice::{
     ActionDerivedFactCollection, ActionDerivedFactOutcome, ActionDerivedFactPrerequisite,
     AnnotationForm, AnonymousElementReference, BindingConnectorValidationOutcome,
@@ -55,11 +44,22 @@ use sysml_query::resolved_slice::{
     ViewFilterSource, ViewFilterTarget,
 };
 use sysml_query::source::{SourceDocument as AdmittedDocument, SourceLanguage, SourceService};
+use sysmvp_constraint_manifest::statements::{NormativeStatementRegistry, STATEMENTS_PATH};
+#[cfg(test)]
+use sysmvp_constraint_manifest::ConstraintManifestEntry;
+use sysmvp_constraint_manifest::{
+    ActionDerivedFactKind, BindingConnectorCheckKind, ConstraintFamily, ConstraintManifest,
+    ConstraintQueryFamily, DefinitionUsageDerivedKind, ElementDerivedDocumentationKind,
+    ElementDerivedOwnerKind, FeatureDerivedRelationshipKind, NamespaceDerivedElementKind,
+    NamespaceImportDerivedElementKind, RedefinitionCheckKind, RequirementDerivedFactKind,
+    SpecializationCheckKind, SpecificationId, TypeDerivedElementKind, TypeDerivedFactKind,
+    TypeDerivedRelationshipKind,
+};
 
 #[derive(Debug, Parser)]
 #[command(
-    name = "spec42-snapshot",
-    about = "Regenerate Spec42 Markdown source snapshots"
+    name = "sysmvp-snapshot",
+    about = "Regenerate SysMVP Markdown source snapshots"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -124,7 +124,7 @@ struct EditorProbes {
 enum LibrarySelection {
     None,
     Standard,
-    StandardAndSpec42ViewRenderings,
+    StandardAndSysmvpViewRenderings,
 }
 
 /// Closed repository-owned generator selection. Fixtures never supply filesystem paths.
@@ -1920,11 +1920,11 @@ enum IssueKind {
 #[serde(rename_all = "kebab-case")]
 enum IssueOwner {
     SysmlV2Parser,
-    Spec42Semantic,
-    Spec42Diagnostics,
-    Spec42Query,
-    Spec42Libraries,
-    Spec42Snapshot,
+    SysmvpSemantic,
+    SysmvpDiagnostics,
+    SysmvpQuery,
+    SysmvpLibraries,
+    SysmvpSnapshot,
     OmgSpecification,
 }
 
@@ -2522,7 +2522,7 @@ impl LibraryCorpus {
     fn documents(&self, selection: LibrarySelection) -> Result<&[AdmittedDocument], String> {
         match selection {
             LibrarySelection::None => Ok(&[]),
-            LibrarySelection::Standard | LibrarySelection::StandardAndSpec42ViewRenderings => {
+            LibrarySelection::Standard | LibrarySelection::StandardAndSysmvpViewRenderings => {
                 self.standard_documents.as_deref().map_err(Clone::clone)
             }
         }
@@ -2635,17 +2635,17 @@ fn validate_issue_owner(issue: &IssueEntry) -> Result<(), String> {
         (IssueKind::ParserGap, IssueOwner::SysmlV2Parser)
             | (
                 IssueKind::LoweringGap | IssueKind::SemanticNotImplemented,
-                IssueOwner::Spec42Semantic
+                IssueOwner::SysmvpSemantic
             )
             | (
                 IssueKind::DiagnosticNotImplemented,
-                IssueOwner::Spec42Diagnostics
+                IssueOwner::SysmvpDiagnostics
             )
-            | (IssueKind::SemanticQueryGap, IssueOwner::Spec42Query)
-            | (IssueKind::LibraryGap, IssueOwner::Spec42Libraries)
+            | (IssueKind::SemanticQueryGap, IssueOwner::SysmvpQuery)
+            | (IssueKind::LibraryGap, IssueOwner::SysmvpLibraries)
             | (
                 IssueKind::AbstractSyntaxCoverageGap,
-                IssueOwner::Spec42Snapshot
+                IssueOwner::SysmvpSnapshot
             )
             | (
                 IssueKind::NormativeSpecificationGap,
@@ -2894,7 +2894,7 @@ fn main() -> Result<(), String> {
     if stale.is_empty() {
         return Ok(());
     }
-    eprintln!("stale snapshots (run `cargo run -p spec42-snapshot -- update`):");
+    eprintln!("stale snapshots (run `cargo run -p sysmvp-snapshot -- update`):");
     for path in stale {
         eprintln!("  {}", path.display());
     }
@@ -2914,7 +2914,7 @@ fn replace_snapshot_files(writes: Vec<(PathBuf, Vec<u8>)>) -> Result<(), String>
             .parent()
             .ok_or_else(|| format!("{}: snapshot path has no parent directory", path.display()))?;
         let mut temporary = tempfile::Builder::new()
-            .prefix(".spec42-snapshot-")
+            .prefix(".sysmvp-snapshot-")
             .tempfile_in(parent)
             .map_err(|error| {
                 format!("{}: staging file creation failed: {error}", path.display())
@@ -3106,16 +3106,16 @@ fn regenerate_snapshot(
         })
         .collect::<Result<Vec<_>, _>>()?;
     admitted_documents.extend_from_slice(libraries.documents(meta.libraries)?);
-    if meta.libraries == LibrarySelection::StandardAndSpec42ViewRenderings {
+    if meta.libraries == LibrarySelection::StandardAndSysmvpViewRenderings {
         admitted_documents.push(
             libraries
                 .services
                 .source
                 .admit_memory(
                     "snapshot",
-                    "spec42.library/Spec42ViewRenderings.sysml",
+                    "sysmvp.library/SysMVPViewRenderings.sysml",
                     include_str!(
-                        "../../../libraries/diagram-renderings/Spec42ViewRenderings.sysml"
+                        "../../../libraries/diagram-renderings/SysMVPViewRenderings.sysml"
                     ),
                     SourceKind::Library,
                 )
@@ -7708,7 +7708,7 @@ fn generator_plugin_label(plugin: &GeneratorPlugin) -> String {
 fn conformance_plugin_path(name: &str) -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("../../generator-tests/plugins/target/wasm32-unknown-unknown/release")
-        .join(format!("spec42_conformance_{name}.wasm"))
+        .join(format!("sysmvp_conformance_{name}.wasm"))
 }
 
 /// `diagram.json` for the catalog view whose handle is `args[0]`.
@@ -8282,9 +8282,9 @@ fn parse_fixture_meta(fixture: &str, fallback_name: &str) -> Result<FixtureMeta,
             "libraries" => selection = match value {
                 "none" => LibrarySelection::None,
                 "standard" => LibrarySelection::Standard,
-                "standard-and-spec42-view-renderings" => LibrarySelection::StandardAndSpec42ViewRenderings,
+                "standard-and-sysmvp-view-renderings" => LibrarySelection::StandardAndSysmvpViewRenderings,
                 other => return Err(format!(
-                    "{fallback_name}: unknown META libraries value {other:?} (expected \"none\", \"standard\" or \"standard-and-spec42-view-renderings\")"
+                    "{fallback_name}: unknown META libraries value {other:?} (expected \"none\", \"standard\" or \"standard-and-sysmvp-view-renderings\")"
                 )),
             },
             "repositorySources" => {
@@ -8980,7 +8980,7 @@ fn fenced_block(input: &str) -> Option<(String, &str)> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use spec42_constraint_manifest::{SpecificationManifest, SCHEMA_VERSION};
+    use sysmvp_constraint_manifest::{SpecificationManifest, SCHEMA_VERSION};
 
     #[test]
     fn library_corpus_is_admitted_before_parallel_fixture_reads() {
@@ -9054,7 +9054,7 @@ mod tests {
                     .unwrap()
                     .file_name()
                     .to_string_lossy()
-                    .starts_with(".spec42-snapshot-")
+                    .starts_with(".sysmvp-snapshot-")
             }),
             "failed staging must clean up temporary files"
         );
@@ -9063,7 +9063,7 @@ mod tests {
     #[test]
     fn cli_does_not_allow_a_strategy_override() {
         assert!(
-            Cli::try_parse_from(["spec42-snapshot", "check", "--strategy", "parallel"]).is_err()
+            Cli::try_parse_from(["sysmvp-snapshot", "check", "--strategy", "parallel"]).is_err()
         );
     }
 
@@ -9919,7 +9919,7 @@ mod tests {
             IssueEntry {
                 id: "semantic-gap-1".to_string(),
                 kind: IssueKind::SemanticNotImplemented,
-                owner: IssueOwner::Spec42Semantic,
+                owner: IssueOwner::SysmvpSemantic,
                 summary: "The semantic relationship is not published yet.".to_string(),
                 tracking: None,
             },
@@ -10011,7 +10011,7 @@ mod tests {
             IssueEntry {
                 id: "diagnostic-gap-1".to_string(),
                 kind: IssueKind::DiagnosticNotImplemented,
-                owner: IssueOwner::Spec42Diagnostics,
+                owner: IssueOwner::SysmvpDiagnostics,
                 summary: "Diagnostic contract is not yet implemented.".to_string(),
                 tracking: None,
             },
@@ -10157,7 +10157,7 @@ mod tests {
         let issue = IssueEntry {
             id: "diagnostic-gap-1".to_string(),
             kind: IssueKind::DiagnosticNotImplemented,
-            owner: IssueOwner::Spec42Diagnostics,
+            owner: IssueOwner::SysmvpDiagnostics,
             summary: "Diagnostic projection is not published.".to_string(),
             tracking: None,
         };
@@ -10205,7 +10205,7 @@ mod tests {
             IssueEntry {
                 id: "abstract-gap-1".to_string(),
                 kind: IssueKind::AbstractSyntaxCoverageGap,
-                owner: IssueOwner::Spec42Snapshot,
+                owner: IssueOwner::SysmvpSnapshot,
                 summary: "The invalid abstract syntax cannot be authored.".to_string(),
                 tracking: None,
             },
@@ -10908,7 +10908,7 @@ mod tests {
     #[test]
     fn repository_plugin_paths_are_closed() {
         assert!(conformance_plugin_path("example")
-            .ends_with("generator-tests/plugins/target/wasm32-unknown-unknown/release/spec42_conformance_example.wasm"));
+            .ends_with("generator-tests/plugins/target/wasm32-unknown-unknown/release/sysmvp_conformance_example.wasm"));
     }
 
     #[test]

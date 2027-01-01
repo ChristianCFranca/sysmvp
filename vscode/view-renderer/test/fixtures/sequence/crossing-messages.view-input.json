@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/SatellitePass.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/SatellitePass.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -4402,7 +4402,7 @@
    "shortName": null,
    "qualifiedName": "SatellitePass::crossingView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/SatellitePass.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/SatellitePass.sysml",
     "range": [
      57,
      9,
@@ -4439,7 +4439,7 @@
       "shortName": null,
       "qualifiedName": "SatellitePass::CommandCrossesAlarm",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/SatellitePass.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/SatellitePass.sysml",
        "range": [
         13,
         19,

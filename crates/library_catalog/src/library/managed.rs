@@ -483,7 +483,7 @@ mod tests {
 
     #[test]
     fn managed_install_path_uses_content_subdirectory() {
-        let paths = kpar_library_paths_from_data_dir(Path::new("/tmp/spec42-data"), "domain");
+        let paths = kpar_library_paths_from_data_dir(Path::new("/tmp/sysmvp-data"), "domain");
         let config = KparLibraryConfig {
             id: "domain".to_string(),
             display_name: "Domain libraries".to_string(),

@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "`that` is not a keyword of the pinned textual notation -- it is declared as an ordinary feature of Base::things (Base.kerml) and inherited, so it lexes as the identifier it is and resolves by name like any other. The same source therefore both declares it and refers to it, and a cast chain over it reaches the AST fully typed: a member access whose base is a parenthesized `as` type check whose operand is the reference. Nothing here needs a lexical marker; a parser-level keyword would make the declaration below unparseable (spec42 Gap 41)."))
+(snapshot (type semantic) (description "`that` is not a keyword of the pinned textual notation -- it is declared as an ordinary feature of Base::things (Base.kerml) and inherited, so it lexes as the identifier it is and resolves by name like any other. The same source therefore both declares it and refers to it, and a cast chain over it reaches the AST fully typed: a member access whose base is a parenthesized `as` type check whose operand is the reference. Nothing here needs a lexical marker; a parser-level keyword would make the declaration below unparseable (sysmvp Gap 41)."))
 ~~~
 # SOURCE
 ~~~sysml

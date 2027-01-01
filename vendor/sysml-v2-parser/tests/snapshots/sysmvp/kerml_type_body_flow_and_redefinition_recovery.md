@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type recovery) (description "Recovery in a calc-shaped body resynchronizes on all three member starters the scope owns: malformed members before `alias`, `flow`, and `redefines` each retain an exact recovered span without swallowing the valid sibling. Alias is a direct KerML TypeBodyElement member and reaches SysML calculation bodies through ActionBodyItem -> NonBehaviorBodyItem; before its starter was listed, recovery could consume the alias following malformed content (spec42 Gap 61 / RC7)."))
+(snapshot (type recovery) (description "Recovery in a calc-shaped body resynchronizes on all three member starters the scope owns: malformed members before `alias`, `flow`, and `redefines` each retain an exact recovered span without swallowing the valid sibling. Alias is a direct KerML TypeBodyElement member and reaches SysML calculation bodies through ActionBodyItem -> NonBehaviorBodyItem; before its starter was listed, recovery could consume the alias following malformed content (sysmvp Gap 61 / RC7)."))
 ~~~
 # SOURCE
 ~~~sysml

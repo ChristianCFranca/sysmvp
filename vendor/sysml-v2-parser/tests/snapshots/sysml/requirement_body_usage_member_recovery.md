@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "A malformed member of one of the usage families a requirement body inherits from DefinitionBodyItem stays an explicit recovery node with its exact span, and consumes neither the valid member written before it nor the one written after it (spec42 Gap 42)."))
+(snapshot (type semantic) (description "A malformed member of one of the usage families a requirement body inherits from DefinitionBodyItem stays an explicit recovery node with its exact span, and consumes neither the valid member written before it nor the one written after it (sysmvp Gap 42)."))
 ~~~
 # SOURCE
 ~~~sysml

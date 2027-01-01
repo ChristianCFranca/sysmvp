@@ -15,7 +15,7 @@ pub use comparison::{
     HostDiagnosticRelatedInformation, HostDocumentDiagnosticComparison, IdentityPreservationStatus,
     SemanticComparisonReport,
 };
-pub use engine::{EngineBuilder, HostEngineMetadata, Spec42Engine};
+pub use engine::{EngineBuilder, HostEngineMetadata, SysmvpEngine};
 pub use error::{WorkspaceError, WorkspaceResult};
 pub use library_catalog::{
     HostConfigFile, HostLibraryRequest, LibraryCatalog, StandardLibraryConfig,
@@ -25,7 +25,7 @@ pub use snapshot::discovery::{discover_target_files, path_to_file_url, resolve_w
 pub use snapshot::{
     apply_document_changes, CancellationToken, DocumentChanges, HostContext, HostPipelinePhase,
     HostResourceLimits, HostValidatedDocument, HostValidationReport, HostValidationSummary,
-    HostWorkspaceSnapshot, Spec42ProjectionOutput, ValidationState, ValidationTiming,
+    HostWorkspaceSnapshot, SysmvpProjectionOutput, ValidationState, ValidationTiming,
     WorkspaceLoadRequest,
 };
 pub use sysml_query::library::{LibraryClosureOptions, LibraryRoot};

@@ -7,7 +7,7 @@ pub struct FormatOptions {
 
 /// Formats a whole SysML/KerML document without changing its parsed meaning.
 ///
-/// This deliberately remains a lightweight formatter: Spec42 keeps the pinned
+/// This deliberately remains a lightweight formatter: SysMVP keeps the pinned
 /// parser as its only compiler frontend.  The lexical pass is nevertheless
 /// aware of strings and both comment forms, so braces in those regions do not
 /// affect layout. Editor recovery must never turn malformed input into a

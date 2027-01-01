@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/SatelliteLaunch.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/SatelliteLaunch.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -34264,7 +34264,7 @@
    "shortName": null,
    "qualifiedName": "SatelliteLaunch::launchToOrbitView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/SatelliteLaunch.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/SatelliteLaunch.sysml",
     "range": [
      349,
      9,
@@ -34301,7 +34301,7 @@
       "shortName": null,
       "qualifiedName": "SatelliteLaunch::LaunchToOrbit",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/SatelliteLaunch.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/SatelliteLaunch.sysml",
        "range": [
         49,
         19,

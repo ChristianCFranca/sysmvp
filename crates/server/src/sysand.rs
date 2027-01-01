@@ -100,7 +100,7 @@ fn detect_sysand_status_from(
 }
 
 fn discover_project_root() -> Option<PathBuf> {
-    if let Ok(raw) = std::env::var("SPEC42_SYSAND_PROJECT_ROOT") {
+    if let Ok(raw) = std::env::var("SYSMVP_SYSAND_PROJECT_ROOT") {
         let trimmed = raw.trim();
         if !trimmed.is_empty() {
             return Some(canonicalize_lossy(Path::new(trimmed)));

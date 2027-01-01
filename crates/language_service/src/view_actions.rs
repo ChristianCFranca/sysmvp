@@ -31,7 +31,7 @@ pub enum ViewAction {
     /// Choose how much of the element's trace a General View shows, which declares it.
     Trace {
         title: String,
-        /// The element, for `spec42/traceScope`.
+        /// The element, for `sysmvp/traceScope`.
         token: String,
     },
 }

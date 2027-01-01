@@ -1476,7 +1476,7 @@ pub(crate) fn emit_ref_decl(
         w.push_char('>');
     }
     // Anonymous `ref :>> target;` / `ref redefines a, b;` declarations have no name; emitting
-    // `''` fabricated a quoted empty name the author never wrote (spec42 Gap 49d fallout).
+    // `''` fabricated a quoted empty name the author never wrote (sysmvp Gap 49d fallout).
     if let Some(name) = decl.name {
         w.push_char(' ');
         w.push_declaration_name(&format!("{path}/name"), name)?;

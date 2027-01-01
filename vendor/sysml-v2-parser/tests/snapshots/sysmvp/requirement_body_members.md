@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "Every requirement-definition body member family reaches its own typed node in source order: directed ref and calc parameters, a port usage, an allocation, a nested requirement definition with a short name, a bare anonymous `requirement;`, and both frame spellings (spec42 Gap 42)."))
+(snapshot (type semantic) (description "Every requirement-definition body member family reaches its own typed node in source order: directed ref and calc parameters, a port usage, an allocation, a nested requirement definition with a short name, a bare anonymous `requirement;`, and both frame spellings (sysmvp Gap 42)."))
 ~~~
 # SOURCE
 ~~~sysml

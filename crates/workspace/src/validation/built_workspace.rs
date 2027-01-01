@@ -1,8 +1,8 @@
 //! Validation report assembly from a pre-built semantic workspace, plus the engine-driven entry
 //! point ([`validate_paths`]) that builds one from a [`ValidationRequest`].
 //!
-//! Both `crates/server`'s production `spec42 check`/MCP/HTTP-API path and this crate's own test
-//! suite build a [`Spec42Engine`] and end up here — there is exactly one implementation of "turn
+//! Both `crates/server`'s production `sysmvp check`/MCP/HTTP-API path and this crate's own test
+//! suite build a [`SysmvpEngine`] and end up here — there is exactly one implementation of "turn
 //! a built graph into a validation report", and exactly one place the reporting policy is
 //! applied to it.
 
@@ -16,7 +16,7 @@ use sysml_diagnostics::{
 use sysml_query::resolved_slice::PublishedModel;
 use sysml_query::source::Url;
 
-use crate::engine::Spec42Engine;
+use crate::engine::SysmvpEngine;
 use crate::provider::HostFilesystemProvider;
 use crate::snapshot::discovery;
 use crate::snapshot::{
@@ -56,7 +56,7 @@ pub fn built_workspace_input_from_snapshot(
 /// engine model has no per-request library paths; bake them into `engine` beforehand via
 /// `EngineBuilder::library_paths`).
 pub(super) fn validate_paths(
-    engine: &Spec42Engine,
+    engine: &SysmvpEngine,
     hooks: &[PipelineHook],
     request: ValidationRequest,
 ) -> Result<HostValidationReport, String> {
@@ -68,7 +68,7 @@ pub(super) fn validate_paths(
 /// The batch path publishes once; a caller that needs the resolved structure (`model-export`'s
 /// typed projection) reads it from this `PublishedModel` rather than triggering a second build.
 pub(super) fn validate_and_publish_paths(
-    engine: &Spec42Engine,
+    engine: &SysmvpEngine,
     hooks: &[PipelineHook],
     request: ValidationRequest,
 ) -> Result<(HostValidationReport, Arc<PublishedModel>), String> {
@@ -175,7 +175,7 @@ fn collect_target_documents(
 
     std::thread::scope(|scope| {
         let worker = std::thread::Builder::new()
-            .name("spec42-batch-diagnostics".into())
+            .name("sysmvp-batch-diagnostics".into())
             .stack_size(DIAGNOSTICS_STACK_SIZE)
             .spawn_scoped(scope, || {
                 collect_target_documents_inner(model, target_files, strict_diagnostics)

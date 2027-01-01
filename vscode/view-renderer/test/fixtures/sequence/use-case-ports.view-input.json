@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/CarCharging.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/CarCharging.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -5542,7 +5542,7 @@
    "shortName": null,
    "qualifiedName": "CarCharging::chargeCarView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/CarCharging.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/CarCharging.sysml",
     "range": [
      78,
      9,
@@ -5579,7 +5579,7 @@
       "shortName": null,
       "qualifiedName": "CarCharging::ChargeCar",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/CarCharging.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/CarCharging.sysml",
        "range": [
         22,
         17,

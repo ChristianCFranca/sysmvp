@@ -409,7 +409,7 @@ fn is_presentation_only_membership_key_owner(path: &Path) -> bool {
         || normalized.ends_with("crates/diagram_draw/src/catalog.rs")
 }
 
-/// `diagram_draw` (spec42 #176) reads `stateType`/`actionType`/`itemType` as free-form diagram-DTO
+/// `diagram_draw` (elan8/spec42#176) reads `stateType`/`actionType`/`itemType` as free-form diagram-DTO
 /// attribute keys, line-for-line ports of the pre-existing, untouched TS/D3 drawing and prepare
 /// code (`views/action-flow.ts`, `render/drawing.ts`, `prepare/`) that these keys have always
 /// lived in. Nothing in production Rust or TypeScript actually populates these keys today -- they

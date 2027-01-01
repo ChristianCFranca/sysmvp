@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/interconnection/SolarPump.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/interconnection/SolarPump.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -4611,7 +4611,7 @@
    "shortName": null,
    "qualifiedName": "SolarPump::stationView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/interconnection/SolarPump.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/interconnection/SolarPump.sysml",
     "range": [
      84,
      9,
@@ -4648,7 +4648,7 @@
       "shortName": null,
       "qualifiedName": "SolarPump::PumpingStation",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/interconnection/SolarPump.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/interconnection/SolarPump.sysml",
        "range": [
         59,
         13,

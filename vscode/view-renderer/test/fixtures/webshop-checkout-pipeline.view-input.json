@@ -4,11 +4,11 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "uri": "file:///sysmvp/examples/webshop/Views.sysml",
     "sourceDomain": "workspace"
    },
    {
-    "uri": "file:///spec42/examples/webshop/WebShopBehavior.sysml",
+    "uri": "file:///sysmvp/examples/webshop/WebShopBehavior.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -1454,7 +1454,7 @@
    "shortName": null,
    "qualifiedName": "WebShopViews::checkoutPipeline",
    "source": {
-    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "uri": "file:///sysmvp/examples/webshop/Views.sysml",
     "range": [
      27,
      9,
@@ -1491,7 +1491,7 @@
       "shortName": null,
       "qualifiedName": "WebShopBehavior::CheckoutPipeline",
       "source": {
-       "uri": "file:///spec42/examples/webshop/WebShopBehavior.sysml",
+       "uri": "file:///sysmvp/examples/webshop/WebShopBehavior.sysml",
        "range": [
         36,
         15,

@@ -724,7 +724,7 @@ fn subject_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectDecl>>
     // the multiplicity (SysML textual BNF 308, 424-480; Pilot `SysML.xtext` 592-605, 365-467).
     // Reject bare `subject;` — that is [`subject_ref`]. The anonymous forms start directly at
     // `:`/`:>>`/`[`/`=`/`default` (`subject = expr;`, `subject :>> vehicle = vehicle_large;`,
-    // spec42 Gap 35).
+    // sysmvp Gap 35).
     let (input, n) = {
         if input.fragment().starts_with(b":")
             || input.fragment().starts_with(b"[")
@@ -750,7 +750,7 @@ fn subject_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectDecl>>
         }
     };
     // `:>>` may be authored before the typing (`subject subj :>> Case::subj;`, Systems Library
-    // `UseCases.sysml`) or after it; capture either spelling on the same field (spec42 Gap 35).
+    // `UseCases.sysml`) or after it; capture either spelling on the same field (sysmvp Gap 35).
     let (input, header) = parse_feature_usage_header(input)?;
     // `= expr`, `default expr`, and `default = expr` all land on the shared `FeatureValue`
     // clause (`subject generateTorque default engine1.generateTorque;`, OMG spec Annex A).
@@ -837,7 +837,7 @@ fn require_constraint_member(input: Input<'_>) -> IResult<Input<'_>, Node<Requir
     let (input, _) = ws_and_notes(input)?;
     // `#73` / validation `08`: `assume constraint fuelConstraint { … }` — optional name before
     // body. The keyword-less `require <name>;` form instead *references* an existing
-    // constraint, so it captures an arena-backed qualified reference (spec42 gap 29); the
+    // constraint, so it captures an arena-backed qualified reference (sysmvp gap 29); the
     // declared form declares a fresh name, which may be absent (`require constraint :>> c;`).
     let (input, name, target) = if input.fragment().starts_with(b"{")
         || input.fragment().starts_with(b";")

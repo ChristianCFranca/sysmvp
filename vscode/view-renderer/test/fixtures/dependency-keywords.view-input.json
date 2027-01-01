@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -536,7 +536,7 @@
    "shortName": null,
    "qualifiedName": "Dependencies::trace",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
     "range": [
      14,
      9,
@@ -573,7 +573,7 @@
       "shortName": null,
       "qualifiedName": "Dependencies::QuickStop",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
        "range": [
         5,
         20,
@@ -599,7 +599,7 @@
       "shortName": null,
       "qualifiedName": "Dependencies::StopTram",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
        "range": [
         8,
         17,
@@ -625,7 +625,7 @@
       "shortName": null,
       "qualifiedName": "Dependencies::BrakeLibrary",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependencies/Dependencies.sysml",
        "range": [
         9,
         13,

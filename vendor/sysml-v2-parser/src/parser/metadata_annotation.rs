@@ -505,7 +505,7 @@ mod tests {
     use crate::ast::SourceStorage;
     use crate::parser::span::ParseContext;
 
-    /// The keyword-less shorthand (`#clouddd ArrowheadCore { ... }`, spec42 Gap 39) is
+    /// The keyword-less shorthand (`#clouddd ArrowheadCore { ... }`, sysmvp Gap 39) is
     /// `ExtendedUsage`, not a `def`-less definition; the keyword guard keeps `#tag <keyword-led
     /// member>` shapes on `metadata_keyword_prefix`.
     #[test]

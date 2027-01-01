@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/general-flows/Greenhouse.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/general-flows/Greenhouse.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -3970,7 +3970,7 @@
    "shortName": null,
    "qualifiedName": "Greenhouse::exchanges",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/general-flows/Greenhouse.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/general-flows/Greenhouse.sysml",
     "range": [
      47,
      9,
@@ -4007,7 +4007,7 @@
       "shortName": null,
       "qualifiedName": "Greenhouse::context",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/general-flows/Greenhouse.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/general-flows/Greenhouse.sysml",
        "range": [
         31,
         9,
@@ -4033,7 +4033,7 @@
       "shortName": null,
       "qualifiedName": "Greenhouse::context",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/general-flows/Greenhouse.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/general-flows/Greenhouse.sysml",
        "range": [
         31,
         9,

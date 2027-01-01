@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/objectives/Objectives.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -490,7 +490,7 @@
    "shortName": null,
    "qualifiedName": "Kiosk::withDefinition",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/objectives/Objectives.sysml",
     "range": [
      44,
      9,
@@ -527,7 +527,7 @@
       "shortName": null,
       "qualifiedName": "Kiosk::BuyTicket",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/objectives/Objectives.sysml",
        "range": [
         10,
         17,
@@ -553,7 +553,7 @@
       "shortName": null,
       "qualifiedName": "Kiosk::buyTicket",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/objectives/Objectives.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/objectives/Objectives.sysml",
        "range": [
         23,
         13,

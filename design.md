@@ -1,6 +1,6 @@
-# Spec42 design
+# SysMVP design
 
-This document states the enduring architecture of Spec42: which crate is the authority for what,
+This document states the enduring architecture of SysMVP: which crate is the authority for what,
 how consumers reach the model, and which invariants the repository enforces. It changes only when a
 new product requirement changes the architecture. It does not record migration history, open work,
 test procedures, or performance figures.
@@ -22,7 +22,7 @@ this document states the structure that makes it true.
 
 ## The authority pipeline
 
-An **authority** is the only crate that may perform a given operation. Spec42 has two, arranged in
+An **authority** is the only crate that may perform a given operation. SysMVP has two, arranged in
 one chain, behind one facade:
 
 | Authority | Crate | The only place that may… |
@@ -110,7 +110,7 @@ Source selection is owned by `sysml_source`: host discovery ceilings, nearest `.
 boundaries, and project-root `sysmvp.toml` include/exclude rules. `library_paths` in that file
 are additional library roots. Both hosts use that selection and those roots, together with
 `--library-path` and `sysmvp.libraryPaths`; editor opens and watched-file events cannot add
-excluded files to a project. Spec42 does not read `syside.toml`. Explicitly admitted in-memory
+excluded files to a project. SysMVP does not read `syside.toml`. Explicitly admitted in-memory
 sources remain the embedder's responsibility. Configuration is read on discovery rather than
 cached independently of the publication's inputs.
 
@@ -379,7 +379,7 @@ mismatched, ambiguous, or conflicting usage never falls back to a different cand
 projects additionally receive catalog defaults; manifest projects exclude unselected generic and
 project-library roots.
 
-`spec42 init` writes exact usages for the resolved standard-library resources, turning the selected
+`sysmvp init` writes exact usages for the resolved standard-library resources, turning the selected
 baseline into reproducible compatibility constraints without making those entries a second source of
 library roots. Provisioning is explicit and local-only; project loading never fetches a dependency.
 
@@ -484,7 +484,7 @@ Each invariant above is checked in a place the constrained crates cannot disable
 | phases only depend on earlier products; evaluation has one writer; a sealed publication holds no parse tree or source text | `crates/sysml_resolution/tests/integration/phase_order.rs` |
 | asynchronous publication admits only a build whose owner, semantic-input revision, generation, and exact expected identity are still current; successful admission invalidates old publication tokens; superseded and failed builds retain the last coherent publication | `crates/sysml_resolution/src/publication/session.rs` unit tests and `crates/lsp_server/src/session/handle.rs` concurrency tests |
 | publication and publication-derived host projections become observable atomically; recovery search data stays separate | deterministic snapshot-coherence tests in `crates/lsp_server/src/session/handle.rs` and LSP integration tests |
-| cold/warm and sequential/parallel construction produce equivalent identities and observable projections | `crates/sysml_resolution/tests/integration/incremental_reuse.rs`, `incremental_vs_full.rs` (deterministic edit-sequence parity over publication digests and diagnostics, snapshotted with `insta`), and `construction_schedule_parity.rs`; every fixture is also built sequentially and in parallel by `spec42-snapshot` |
+| cold/warm and sequential/parallel construction produce equivalent identities and observable projections | `crates/sysml_resolution/tests/integration/incremental_reuse.rs`, `incremental_vs_full.rs` (deterministic edit-sequence parity over publication digests and diagnostics, snapshotted with `insta`), and `construction_schedule_parity.rs`; every fixture is also built sequentially and in parallel by `sysmvp-snapshot` |
 | diagnostic codes, severities, exact ranges, related information, and canonical ordering are public behavior | `crates/sysml_resolution/tests/integration/diagnostics_contract.rs` and authored `EXPECTED DIAGNOSTICS` assertions under `tests/snapshots/` |
 | checked-in semantic projections and authored expectations remain current and blocker-consistent | required CI runs `cargo snapshot check`; the standalone runner owns the contract |
 | normative evidence coverage debt remains explicit while coverage is incomplete | CI runs `cargo snapshot check --report` and uploads the JSON report; the coverage debt it lists does not fail the check |

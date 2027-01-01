@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/features/Features.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -3356,7 +3356,7 @@
    "shortName": null,
    "qualifiedName": "Airfield::airfield",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/features/Features.sysml",
     "range": [
      55,
      9,
@@ -3393,7 +3393,7 @@
       "shortName": null,
       "qualifiedName": "Airfield::SurfaceKind",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/features/Features.sysml",
        "range": [
         8,
         13,
@@ -3419,7 +3419,7 @@
       "shortName": null,
       "qualifiedName": "Airfield::PowerPort",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/features/Features.sysml",
        "range": [
         14,
         13,
@@ -3445,7 +3445,7 @@
       "shortName": null,
       "qualifiedName": "Airfield::Runway",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/features/Features.sysml",
        "range": [
         20,
         13,
@@ -3471,7 +3471,7 @@
       "shortName": null,
       "qualifiedName": "Airfield::GrassStrip",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/features/Features.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/features/Features.sysml",
        "range": [
         31,
         13,

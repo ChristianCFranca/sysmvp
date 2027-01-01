@@ -149,7 +149,7 @@ pub fn parse_perf_logging_enabled_from_value(
         .unwrap_or(default_enabled)
 }
 
-/// Opt-in semantic-token AST merge traces. Maps to `spec42.semanticTokens.debug`.
+/// Opt-in semantic-token AST merge traces. Maps to `sysmvp.semanticTokens.debug`.
 pub fn parse_semantic_tokens_debug_from_value(
     value: Option<&serde_json::Value>,
     default_enabled: bool,
@@ -164,7 +164,7 @@ pub fn parse_semantic_tokens_debug_from_value(
 /// Development-only override: include library paths in the debounced workspace-wide
 /// diagnostics sweep (normally excluded — see `publish_workspace_diagnostics`'s comment
 /// and `DEVELOPMENT.md`'s performance checks). Maps to the VS Code setting
-/// `spec42.development.diagnoseLibraryPaths`.
+/// `sysmvp.development.diagnoseLibraryPaths`.
 pub fn parse_diagnose_library_paths_from_value(
     value: Option<&serde_json::Value>,
     default_enabled: bool,
@@ -213,7 +213,7 @@ pub fn symbol_hover_markdown(entry: &SymbolEntry, show_location: bool) -> String
 /// Host configuration, read once here: the closure service decides what a workspace needs, and
 /// this only says whether the host asks it at all.
 pub(crate) fn library_full_scan_enabled() -> bool {
-    env_flag_enabled("SPEC42_LIBRARY_FULL_SCAN", false)
+    env_flag_enabled("SYSMVP_LIBRARY_FULL_SCAN", false)
 }
 
 #[cfg(test)]

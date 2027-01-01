@@ -22,8 +22,8 @@ use crate::case::{Case, Expectation};
 
 /// Everything a case produced, normalised for comparison.
 ///
-/// Deliberately excludes wall time, `model_digest` and `spec42_version`: the first is not
-/// reproducible, and the other two change on every Spec42 release, so including them would
+/// Deliberately excludes wall time, `model_digest` and `sysmvp_version`: the first is not
+/// reproducible, and the other two change on every SysMVP release, so including them would
 /// make every golden churn without signalling anything.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct CaseReport {
@@ -90,7 +90,7 @@ impl Corpus {
 
     fn plugin_path(&self, name: &str) -> PathBuf {
         self.plugin_dir
-            .join(format!("spec42_conformance_{name}.wasm"))
+            .join(format!("sysmvp_conformance_{name}.wasm"))
     }
 
     fn model_path(&self, name: &str) -> PathBuf {

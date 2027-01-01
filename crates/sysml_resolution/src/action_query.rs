@@ -1,8 +1,8 @@
 //! Closed exact Systems::Actions derived-property query vocabulary.
 
 use crate::SymbolId;
-pub use spec42_constraint_manifest::ActionDerivedFactKind;
 pub use sysml_contract::{ActionDerivedFactCollection, ActionDerivedFactPrerequisite};
+pub use sysmvp_constraint_manifest::ActionDerivedFactKind;
 
 /// Stable identity of one ordered argument expression owned by an action usage.
 ///

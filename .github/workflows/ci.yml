@@ -167,7 +167,7 @@ jobs:
       - name: Require a semantic publication for the pinned release
         env:
           SYSML_V2_RELEASE_DIR: ${{ github.workspace }}/.cache/sysml-v2-release
-          SPEC42_REQUIRE_SYSML_RELEASE: "1"
+          SYSMVP_REQUIRE_SYSML_RELEASE: "1"
           RUST_MIN_STACK: "16777216"
         run: cargo test -p lsp_server --test lsp_integration lsp_workspace_scan_sysml_release -- --nocapture
 
@@ -414,7 +414,7 @@ jobs:
           path: |
             vscode/.vscode-test/**
             vscode/test-output/**
-            /tmp/spec42-vscode-test-exports/**
+            /tmp/sysmvp-vscode-test-exports/**
 
   vscode-smoke:
     name: VS Code smoke tests
@@ -422,7 +422,7 @@ jobs:
     if: needs.scope.outputs.docs-only != 'true'
     runs-on: ubuntu-24.04
     env:
-      SPEC42_TEST_DEBUG: "1"
+      SYSMVP_TEST_DEBUG: "1"
     steps:
       - uses: actions/checkout@v6
         with:
@@ -441,15 +441,15 @@ jobs:
       - name: Prepare SysML stdlib bundle
         run: |
           VERSION=$(node -p "require('./config/standard-library.json').version")
-          echo "SPEC42_STDLIB_VERSION=${VERSION}" >> $GITHUB_ENV
-          echo "SPEC42_STDLIB_KPAR_DIR=${{ github.workspace }}/.cache/sysml-stdlib-kpar-${VERSION}" >> $GITHUB_ENV
+          echo "SYSMVP_STDLIB_VERSION=${VERSION}" >> $GITHUB_ENV
+          echo "SYSMVP_STDLIB_KPAR_DIR=${{ github.workspace }}/.cache/sysml-stdlib-kpar-${VERSION}" >> $GITHUB_ENV
 
       - name: Restore SysML stdlib bundle cache
         uses: actions/cache/restore@v5
         id: stdlib-cache
         with:
-          path: .cache/sysml-stdlib-kpar-${{ env.SPEC42_STDLIB_VERSION }}
-          key: sysml-stdlib-${{ env.SPEC42_STDLIB_VERSION }}
+          path: .cache/sysml-stdlib-kpar-${{ env.SYSMVP_STDLIB_VERSION }}
+          key: sysml-stdlib-${{ env.SYSMVP_STDLIB_VERSION }}
 
       - name: Fetch SysML stdlib bundle
         if: steps.stdlib-cache.outputs.cache-hit != 'true'
@@ -459,22 +459,22 @@ jobs:
         if: steps.stdlib-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v5
         with:
-          path: .cache/sysml-stdlib-kpar-${{ env.SPEC42_STDLIB_VERSION }}
-          key: sysml-stdlib-${{ env.SPEC42_STDLIB_VERSION }}
+          path: .cache/sysml-stdlib-kpar-${{ env.SYSMVP_STDLIB_VERSION }}
+          key: sysml-stdlib-${{ env.SYSMVP_STDLIB_VERSION }}
 
       - name: Prepare KPAR library bundles
         run: |
           DOMAIN_VERSION=$(node -p "require('./config/libraries/domain.json').version")
-          echo "SPEC42_DOMAIN_LIBRARIES_VERSION=${DOMAIN_VERSION}" >> $GITHUB_ENV
-          echo "SPEC42_KPAR_LIBRARY_BUNDLE_DOMAIN=${{ github.workspace }}/.cache/elan8-domain-libraries-${DOMAIN_VERSION}.kpar" >> $GITHUB_ENV
+          echo "SYSMVP_DOMAIN_LIBRARIES_VERSION=${DOMAIN_VERSION}" >> $GITHUB_ENV
+          echo "SYSMVP_KPAR_LIBRARY_BUNDLE_DOMAIN=${{ github.workspace }}/.cache/elan8-domain-libraries-${DOMAIN_VERSION}.kpar" >> $GITHUB_ENV
 
       - name: Restore KPAR library bundles cache
         uses: actions/cache/restore@v5
         id: kpar-libraries-cache
         with:
           path: |
-            .cache/elan8-domain-libraries-${{ env.SPEC42_DOMAIN_LIBRARIES_VERSION }}.kpar
-          key: kpar-libraries-domain-${{ env.SPEC42_DOMAIN_LIBRARIES_VERSION }}
+            .cache/elan8-domain-libraries-${{ env.SYSMVP_DOMAIN_LIBRARIES_VERSION }}.kpar
+          key: kpar-libraries-domain-${{ env.SYSMVP_DOMAIN_LIBRARIES_VERSION }}
 
       - name: Fetch KPAR library bundles
         if: steps.kpar-libraries-cache.outputs.cache-hit != 'true'
@@ -485,8 +485,8 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: |
-            .cache/elan8-domain-libraries-${{ env.SPEC42_DOMAIN_LIBRARIES_VERSION }}.kpar
-          key: kpar-libraries-domain-${{ env.SPEC42_DOMAIN_LIBRARIES_VERSION }}
+            .cache/elan8-domain-libraries-${{ env.SYSMVP_DOMAIN_LIBRARIES_VERSION }}.kpar
+          key: kpar-libraries-domain-${{ env.SYSMVP_DOMAIN_LIBRARIES_VERSION }}
 
       - name: Build server (debug for extension test host)
         run: cargo build -p server
@@ -494,23 +494,23 @@ jobs:
       - name: Configure server path
         run: |
           echo "${{ github.workspace }}/target/debug" >> $GITHUB_PATH
-          if [ -x "${{ github.workspace }}/target/debug/spec42" ]; then
-            chmod +x "${{ github.workspace }}/target/debug/spec42" || true
-            echo "SPEC42_SERVER_PATH=${{ github.workspace }}/target/debug/spec42" >> $GITHUB_ENV
-            echo "SPEC42_SERVER_PATH set to debug binary"
+          if [ -x "${{ github.workspace }}/target/debug/sysmvp" ]; then
+            chmod +x "${{ github.workspace }}/target/debug/sysmvp" || true
+            echo "SYSMVP_SERVER_PATH=${{ github.workspace }}/target/debug/sysmvp" >> $GITHUB_ENV
+            echo "SYSMVP_SERVER_PATH set to debug binary"
           else
-            echo "spec42 debug binary not found"
+            echo "sysmvp debug binary not found"
             ls -la "${{ github.workspace }}/target/debug" || true
             exit 1
           fi
 
       - name: Diagnose server binary
         run: |
-          echo "SPEC42_SERVER_PATH=${SPEC42_SERVER_PATH:-"(unset)"}"
-          ls -la "${SPEC42_SERVER_PATH}"
-          file "${SPEC42_SERVER_PATH}" || true
-          ldd "${SPEC42_SERVER_PATH}" || true
-          "${SPEC42_SERVER_PATH}" --version || true
+          echo "SYSMVP_SERVER_PATH=${SYSMVP_SERVER_PATH:-"(unset)"}"
+          ls -la "${SYSMVP_SERVER_PATH}"
+          file "${SYSMVP_SERVER_PATH}" || true
+          ldd "${SYSMVP_SERVER_PATH}" || true
+          "${SYSMVP_SERVER_PATH}" --version || true
 
       - name: npm ci (vscode)
         run: cd vscode && npm ci
@@ -539,7 +539,7 @@ jobs:
           path: |
             vscode/.vscode-test/**
             vscode/test-output/**
-            /tmp/spec42-vscode-test-exports/**
+            /tmp/sysmvp-vscode-test-exports/**
 
   package-smoke:
     name: VSIX package smoke
@@ -564,15 +564,15 @@ jobs:
       - name: Prepare SysML stdlib bundle
         run: |
           VERSION=$(node -p "require('./config/standard-library.json').version")
-          echo "SPEC42_STDLIB_VERSION=${VERSION}" >> $GITHUB_ENV
-          echo "SPEC42_STDLIB_KPAR_DIR=${{ github.workspace }}/.cache/sysml-stdlib-kpar-${VERSION}" >> $GITHUB_ENV
+          echo "SYSMVP_STDLIB_VERSION=${VERSION}" >> $GITHUB_ENV
+          echo "SYSMVP_STDLIB_KPAR_DIR=${{ github.workspace }}/.cache/sysml-stdlib-kpar-${VERSION}" >> $GITHUB_ENV
 
       - name: Restore SysML stdlib bundle cache
         uses: actions/cache/restore@v5
         id: stdlib-cache
         with:
-          path: .cache/sysml-stdlib-kpar-${{ env.SPEC42_STDLIB_VERSION }}
-          key: sysml-stdlib-${{ env.SPEC42_STDLIB_VERSION }}
+          path: .cache/sysml-stdlib-kpar-${{ env.SYSMVP_STDLIB_VERSION }}
+          key: sysml-stdlib-${{ env.SYSMVP_STDLIB_VERSION }}
 
       - name: Fetch SysML stdlib bundle
         if: steps.stdlib-cache.outputs.cache-hit != 'true'
@@ -582,22 +582,22 @@ jobs:
         if: steps.stdlib-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v5
         with:
-          path: .cache/sysml-stdlib-kpar-${{ env.SPEC42_STDLIB_VERSION }}
-          key: sysml-stdlib-${{ env.SPEC42_STDLIB_VERSION }}
+          path: .cache/sysml-stdlib-kpar-${{ env.SYSMVP_STDLIB_VERSION }}
+          key: sysml-stdlib-${{ env.SYSMVP_STDLIB_VERSION }}
 
       - name: Prepare KPAR library bundles
         run: |
           DOMAIN_VERSION=$(node -p "require('./config/libraries/domain.json').version")
-          echo "SPEC42_DOMAIN_LIBRARIES_VERSION=${DOMAIN_VERSION}" >> $GITHUB_ENV
-          echo "SPEC42_KPAR_LIBRARY_BUNDLE_DOMAIN=${{ github.workspace }}/.cache/elan8-domain-libraries-${DOMAIN_VERSION}.kpar" >> $GITHUB_ENV
+          echo "SYSMVP_DOMAIN_LIBRARIES_VERSION=${DOMAIN_VERSION}" >> $GITHUB_ENV
+          echo "SYSMVP_KPAR_LIBRARY_BUNDLE_DOMAIN=${{ github.workspace }}/.cache/elan8-domain-libraries-${DOMAIN_VERSION}.kpar" >> $GITHUB_ENV
 
       - name: Restore KPAR library bundles cache
         uses: actions/cache/restore@v5
         id: kpar-libraries-cache
         with:
           path: |
-            .cache/elan8-domain-libraries-${{ env.SPEC42_DOMAIN_LIBRARIES_VERSION }}.kpar
-          key: kpar-libraries-domain-${{ env.SPEC42_DOMAIN_LIBRARIES_VERSION }}
+            .cache/elan8-domain-libraries-${{ env.SYSMVP_DOMAIN_LIBRARIES_VERSION }}.kpar
+          key: kpar-libraries-domain-${{ env.SYSMVP_DOMAIN_LIBRARIES_VERSION }}
 
       - name: Fetch KPAR library bundles
         if: steps.kpar-libraries-cache.outputs.cache-hit != 'true'
@@ -608,8 +608,8 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: |
-            .cache/elan8-domain-libraries-${{ env.SPEC42_DOMAIN_LIBRARIES_VERSION }}.kpar
-          key: kpar-libraries-domain-${{ env.SPEC42_DOMAIN_LIBRARIES_VERSION }}
+            .cache/elan8-domain-libraries-${{ env.SYSMVP_DOMAIN_LIBRARIES_VERSION }}.kpar
+          key: kpar-libraries-domain-${{ env.SYSMVP_DOMAIN_LIBRARIES_VERSION }}
 
       - name: Build server (release for packaging)
         run: cargo build --release -p server
@@ -617,12 +617,12 @@ jobs:
       - name: Configure packaged server path
         run: |
           echo "${{ github.workspace }}/target/release" >> $GITHUB_PATH
-          if [ -x "${{ github.workspace }}/target/release/spec42" ]; then
-            chmod +x "${{ github.workspace }}/target/release/spec42" || true
-            echo "SPEC42_SERVER_PATH=${{ github.workspace }}/target/release/spec42" >> $GITHUB_ENV
-            echo "SPEC42_SERVER_PATH set to release binary"
+          if [ -x "${{ github.workspace }}/target/release/sysmvp" ]; then
+            chmod +x "${{ github.workspace }}/target/release/sysmvp" || true
+            echo "SYSMVP_SERVER_PATH=${{ github.workspace }}/target/release/sysmvp" >> $GITHUB_ENV
+            echo "SYSMVP_SERVER_PATH set to release binary"
           else
-            echo "spec42 release binary not found"
+            echo "sysmvp release binary not found"
             ls -la "${{ github.workspace }}/target/release" || true
             exit 1
           fi
@@ -653,7 +653,7 @@ jobs:
             --vsix "sysmvp-*.vsix" \
             --workspace "testFixture/workspaces/single-file" \
             --doc "testFixture/workspaces/single-file/SurveillanceDrone.sysml" \
-            --server-path "${SPEC42_SERVER_PATH}"
+            --server-path "${SYSMVP_SERVER_PATH}"
 
       - name: Upload package smoke failure artifacts
         if: failure()
@@ -665,7 +665,7 @@ jobs:
             vscode/*.vsix
             vscode/.vscode-test/**
             vscode/test-output/**
-            /tmp/spec42-vscode-test-exports/**
+            /tmp/sysmvp-vscode-test-exports/**
 
   generator-policy-platforms:
     name: Generator policy (${{ matrix.os }})

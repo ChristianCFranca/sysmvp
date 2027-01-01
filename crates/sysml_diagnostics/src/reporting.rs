@@ -11,7 +11,7 @@ use crate::types::{
 
 /// What a host chooses to report, over diagnostics it does not decide.
 ///
-/// The one policy Spec42's hosts have: batch validation may report *only* what the parser rejected
+/// The one policy SysMVP's hosts have: batch validation may report *only* what the parser rejected
 /// when a document does not parse, because a document that failed to parse produces semantic
 /// answers about a model the author did not write. Interactive editing reports everything, because
 /// an editor's user is mid-keystroke and the semantic answers are still the best available.

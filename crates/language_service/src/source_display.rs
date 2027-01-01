@@ -120,7 +120,7 @@ mod tests {
 
     #[test]
     fn file_uris_keep_the_distinguishing_tail() {
-        let identity = "file:///Users/luke/Library/Application%20Support/io.Elan8.spec42/standard-library/versions/2026-04/kpar/Kernel_Data_Type_Library-1.0.0/ScalarValues.kerml";
+        let identity = "file:///Users/luke/Library/Application%20Support/io.ChristianCFranca.sysmvp/standard-library/versions/2026-04/kpar/Kernel_Data_Type_Library-1.0.0/ScalarValues.kerml";
         let label = source_identity_label_with_limit(identity, 72);
         assert!(label.contains('…'));
         assert!(label.ends_with("Kernel_Data_Type_Library-1.0.0/ScalarValues.kerml"));

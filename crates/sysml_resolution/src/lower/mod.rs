@@ -519,7 +519,7 @@ impl SemanticModelBuilder {
     /// `Comment`, `Documentation`, and, through 8.2.3.3.3 note 1, `TextualRepresentation`):
     /// whitespace after `/*` up to the first line terminator is dropped and each later line loses
     /// its leading whitespace, one `*`, and one following space. The parser owns that lexical
-    /// rule, so consumers (hover, reports, generated documents) never re-implement it -- spec42
+    /// rule, so consumers (hover, reports, generated documents) never re-implement it -- sysmvp
     /// issue #210.
     pub(crate) fn intern_comment_body(
         &mut self,

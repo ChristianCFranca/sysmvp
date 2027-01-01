@@ -89,7 +89,7 @@ pub(crate) const PART_BODY_STARTERS: &[&[u8]] = &[
     b"analysis",
     b"metadata",
     // KerML classifier-keyword family dispatched via `kerml_classifier_structured`
-    // (spec42 Gap 38).
+    // (sysmvp Gap 38).
     b"classifier",
     b"struct",
     b"datatype",
@@ -421,7 +421,7 @@ pub(crate) const CALCULATION_ACTION_STARTERS: &[&[u8]] = &[
     // `flow::flow_usage_member`, keyed by `FlowUsageKind` -- owns both spellings: `message m of
     // T;` in a calculation body fell through to `calc_def_body_element`'s bare-expression
     // fallback and was shredded into `'message';`, `m;`, `'of';`, `T;` with no diagnostic
-    // (spec42 Gap 61). `Message` is a SysML-only production; KerML `FeatureElement` does not
+    // (sysmvp Gap 61). `Message` is a SysML-only production; KerML `FeatureElement` does not
     // reach it, so `calc_def_body_element` deliberately has no `message` arm of its own.
     b"message",
     // Route generic `ReferenceUsage` through the action-body parser before calculation's

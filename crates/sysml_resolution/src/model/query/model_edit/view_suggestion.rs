@@ -126,7 +126,7 @@ impl SuggestedView {
     fn rendering(self) -> Option<&'static str> {
         match self {
             Self::RequirementsTable | Self::ContentsTable => Some("Views::asElementTable"),
-            Self::SatisfactionMatrix => Some("Spec42ViewRenderings::asSatisfactionMatrix"),
+            Self::SatisfactionMatrix => Some("SysMVPViewRenderings::asSatisfactionMatrix"),
             _ => None,
         }
     }

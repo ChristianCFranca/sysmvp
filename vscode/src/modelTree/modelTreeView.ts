@@ -1,11 +1,11 @@
 // The model tree: the packages of the project and what each one declares, in the SysMVP side bar.
 //
-// The server answers one level at a time (`spec42/modelTree`, `spec42/modelTreeRows`). The tree
+// The server answers one level at a time (`sysmvp/modelTree`, `sysmvp/modelTreeRows`). The tree
 // asks for the top when an analysis ends, and for the levels its reader opens. While an analysis
 // runs it stays as it is.
 //
 // The tree also follows the cursor: it selects the row that declares what is at the cursor of the
-// editor (`spec42/modelTreePath`). It does so only while it is visible, as the Explorer does.
+// editor (`sysmvp/modelTreePath`). It does so only while it is visible, as the Explorer does.
 import * as path from "node:path";
 import * as vscode from "vscode";
 import { isSysmlDoc } from "../activation/configBridge";
@@ -26,7 +26,7 @@ import { iconSvg, type Form, type Glyph } from "./modelTreeIcons";
 import { alphabetically, descriptionOf, iconOf, kindInWords, labelOf } from "./modelTreeRows";
 
 /** The view's id in package.json. */
-export const MODEL_TREE_VIEW_ID = "spec42ModelTree";
+export const MODEL_TREE_VIEW_ID = "sysmvpModelTree";
 /** Quiet time after the model changes before the server is asked. */
 export const REFRESH_DELAY_MS = 150;
 /** Quiet time after the cursor moves before the server is asked. */
@@ -39,7 +39,7 @@ const ANALYSIS_WAIT_MS = 30_000;
 const DEFAULTS = { alphabetical: false, everything: false, following: true };
 type Option = keyof typeof DEFAULTS;
 const OPTIONS = Object.keys(DEFAULTS) as Option[];
-const optionKey = (option: Option) => `spec42.modelTree.${option}`;
+const optionKey = (option: Option) => `sysmvp.modelTree.${option}`;
 
 export type ModelTreeItem =
   | { kind: "project"; project: ModelTreeProject }
@@ -363,7 +363,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, vs
     shown.accessibilityInformation = { label: `${label}, ${kindInWords(row.kind)}` };
     shown.iconPath = iconPath(glyph, form);
     shown.contextValue = row.view !== null && !isLibrary ? "view" : undefined;
-    shown.command = { command: "spec42.modelTree.open", title: "Go to Declaration", arguments: [item] };
+    shown.command = { command: "sysmvp.modelTree.open", title: "Go to Declaration", arguments: [item] };
     return shown;
   }
 }
@@ -383,7 +383,7 @@ export function registerModelTree(context: vscode.ExtensionContext, handles: Lsp
   const tree = new ModelTreeView(context.workspaceState, handles);
   const view = vscode.window.createTreeView(MODEL_TREE_VIEW_ID, { treeDataProvider: tree, showCollapseAll: true });
   tree.attach(view);
-  const command = (name: string, run: (item?: ModelTreeItem) => Promise<void>) => vscode.commands.registerCommand(`spec42.modelTree.${name}`, run);
+  const command = (name: string, run: (item?: ModelTreeItem) => Promise<void>) => vscode.commands.registerCommand(`sysmvp.modelTree.${name}`, run);
   context.subscriptions.push(
     tree,
     view,
@@ -392,7 +392,7 @@ export function registerModelTree(context: vscode.ExtensionContext, handles: Lsp
       if (item?.kind !== "element" || item.row.view === null) return;
       // The Views panel shows the project of the active editor.
       await tree.open(item, false);
-      await vscode.commands.executeCommand("spec42.diagram.showView", item.row.view);
+      await vscode.commands.executeCommand("sysmvp.diagram.showView", item.row.view);
     }),
     command("sortAlphabetically", () => tree.choose("alphabetical", true)),
     command("sortByPosition", () => tree.choose("alphabetical", false)),

@@ -1,5 +1,5 @@
 [package]
-name = "spec42-query-bench"
+name = "sysmvp-query-bench"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
@@ -10,13 +10,13 @@ license.workspace = true
 # and a dev-dependency added there would change it.
 
 [lib]
-name = "spec42_query_bench"
+name = "sysmvp_query_bench"
 path = "src/lib.rs"
 
 # Allocations per element: a counting global allocator cannot live in the same binary as divan's
 # own profiler, so the measurement is its own target.
 [[bin]]
-name = "spec42-query-bench-allocations"
+name = "sysmvp-query-bench-allocations"
 path = "src/main.rs"
 
 [[bench]]

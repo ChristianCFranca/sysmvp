@@ -1,4 +1,4 @@
-//! Native diagram products, built the way the LSP and `spec42 diagram` build them: list the typed
+//! Native diagram products, built the way the LSP and `sysmvp diagram` build them: list the typed
 //! view catalog, project one catalog handle, and normalize it with `diagram_product`.
 //!
 //! A standard view is typed by `StandardViewDefinitions::…`, so the catalog is only populated
@@ -11,8 +11,8 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use generator_api::{DiagramViewKind, GeneratorModelView, QueryLimits};
-use spec42::cli::{Cli, DiagramArgs, DiagramFormat};
-use spec42::host_snapshot::load_snapshot_for_paths;
+use sysmvp::cli::{Cli, DiagramArgs, DiagramFormat};
+use sysmvp::host_snapshot::load_snapshot_for_paths;
 
 use crate::common::with_isolated_data_dir;
 
@@ -20,7 +20,7 @@ fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
 }
 
-/// `diagram.json` for the catalog view `handle`, as the LSP's `spec42/diagram` builds it.
+/// `diagram.json` for the catalog view `handle`, as the LSP's `sysmvp/diagram` builds it.
 fn native_product(model: &GeneratorModelView, handle: &str) -> String {
     let projection = model
         .diagram_view(handle)
@@ -187,7 +187,7 @@ fn a_sequence_view_projects_lifelines_messages_and_their_order() {
             "the model orders each message after the one before it: {scene}"
         );
 
-        let svg = spec42::headless_renderer::render_shared_svg(&diagram)
+        let svg = sysmvp::headless_renderer::render_shared_svg(&diagram)
             .unwrap_or_else(|error| panic!("the generated SequenceView renders as SVG: {error}"));
         assert_eq!(svg.matches("class=\"sequence-lifeline\"").count(), 3);
         assert_eq!(svg.matches("class=\"sequence-message\"").count(), 4);
@@ -250,7 +250,7 @@ fn the_diagram_command_lists_views_and_renders_one_by_qualified_name() {
         let output = tempfile::tempdir().expect("output directory");
         let run = |view: Option<&str>, format: DiagramFormat, file: &str| {
             let path = output.path().join(file);
-            let _ = spec42::diagram::run_diagram(
+            let _ = sysmvp::diagram::run_diagram(
                 &stdlib_cli(),
                 &DiagramArgs {
                     path: workspace.clone(),
@@ -265,7 +265,7 @@ fn the_diagram_command_lists_views_and_renders_one_by_qualified_name() {
                     stats: false,
                 },
             )
-            .unwrap_or_else(|error| panic!("spec42 diagram: {error}"));
+            .unwrap_or_else(|error| panic!("sysmvp diagram: {error}"));
             std::fs::read_to_string(path).expect("command output")
         };
 
@@ -290,7 +290,7 @@ fn the_diagram_command_lists_views_and_renders_one_by_qualified_name() {
         assert!(svg.starts_with("<svg"), "an SVG document: {svg}");
         assert!(!svg.contains("NaN"), "the SVG has finite geometry");
 
-        let error = spec42::diagram::run_diagram(
+        let error = sysmvp::diagram::run_diagram(
             &stdlib_cli(),
             &DiagramArgs {
                 path: workspace.clone(),
@@ -328,7 +328,7 @@ fn the_diagram_command_selects_each_kind_of_a_view_typed_by_several_view_definit
         .expect("model");
         let run = |kind: Option<&str>, document: Option<&str>| {
             let path = workspace.path().join("diagram.json");
-            spec42::diagram::run_diagram(
+            sysmvp::diagram::run_diagram(
                 &stdlib_cli(),
                 &DiagramArgs {
                     path: workspace.path().to_path_buf(),
@@ -593,7 +593,7 @@ fn the_diagram_command_lists_and_renders_the_default_view_of_a_document_without_
         .expect("model");
         let run = |default: bool, format: DiagramFormat| {
             let path = workspace.path().join("out");
-            spec42::diagram::run_diagram(
+            sysmvp::diagram::run_diagram(
                 &stdlib_cli(),
                 &DiagramArgs {
                     path: workspace.path().to_path_buf(),
@@ -697,7 +697,7 @@ fn the_diagram_command_explains_a_view_no_standard_view_definition_types() {
         .expect("model");
         let run_as = |view: Option<&str>, format: DiagramFormat| {
             let path = workspace.path().join("out");
-            spec42::diagram::run_diagram(
+            sysmvp::diagram::run_diagram(
                 &stdlib_cli(),
                 &DiagramArgs {
                     path: workspace.path().to_path_buf(),

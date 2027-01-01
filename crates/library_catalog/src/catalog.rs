@@ -18,7 +18,7 @@ use crate::library::{
     },
     resolve_explicit_library_path,
     stdlib::{
-        install_embedded_standard_library, legacy_vscode_stdlib_path, load_managed_metadata,
+        install_embedded_standard_library, load_managed_metadata,
         standard_library_paths_from_data_dir, stdlib_library_roots, StandardLibraryConfig,
         StandardLibraryPaths, EMBEDDED_STDLIB_ARCHIVE, EMBEDDED_STDLIB_REPO,
     },
@@ -60,7 +60,6 @@ pub struct StdlibComponent {
     pub path: Option<PathBuf>,
     pub roots: Vec<PathBuf>,
     pub source: Option<String>,
-    pub used_legacy_vscode_fallback: bool,
     pub availability: StandardLibraryAvailability,
 }
 
@@ -230,7 +229,7 @@ fn resolve_stdlib_component(
 ) -> CatalogResult<StdlibComponent> {
     if request.no_stdlib
         || request.config_no_stdlib
-        || std::env::var("SPEC42_NO_STDLIB")
+        || std::env::var("SYSMVP_NO_STDLIB")
             .map(|value| matches!(value.trim(), "1" | "true" | "yes" | "on"))
             .unwrap_or(false)
     {
@@ -238,7 +237,6 @@ fn resolve_stdlib_component(
             path: None,
             roots: Vec::new(),
             source: Some("disabled".to_string()),
-            used_legacy_vscode_fallback: false,
             availability: StandardLibraryAvailability::Disabled,
         });
     }
@@ -250,11 +248,10 @@ fn resolve_stdlib_component(
             path: Some(resolved.install_path),
             roots: resolved.package_roots.roots,
             source: Some("flag".to_string()),
-            used_legacy_vscode_fallback: false,
             availability: StandardLibraryAvailability::Available,
         });
     }
-    if let Some(value) = std::env::var_os("SPEC42_STDLIB_PATH") {
+    if let Some(value) = std::env::var_os("SYSMVP_STDLIB_PATH") {
         let path = PathBuf::from(value);
         let resolved = resolve_explicit_library_path(&path, &request.cache_dir, "standard-library")
             .map_err(CatalogError::from)?;
@@ -262,7 +259,6 @@ fn resolve_stdlib_component(
             path: Some(resolved.install_path),
             roots: resolved.package_roots.roots,
             source: Some("env".to_string()),
-            used_legacy_vscode_fallback: false,
             availability: StandardLibraryAvailability::Available,
         });
     }
@@ -273,7 +269,6 @@ fn resolve_stdlib_component(
             path: Some(resolved.install_path),
             roots: resolved.package_roots.roots,
             source: Some("config".to_string()),
-            used_legacy_vscode_fallback: false,
             availability: StandardLibraryAvailability::Available,
         });
     }
@@ -298,7 +293,6 @@ fn resolve_stdlib_component(
                 path: Some(managed_path.clone()),
                 roots: stdlib_library_roots(&managed_path, Some(&metadata)),
                 source: Some(source),
-                used_legacy_vscode_fallback: false,
                 availability: StandardLibraryAvailability::Available,
             });
         }
@@ -314,17 +308,6 @@ fn resolve_stdlib_component(
             roots: stdlib_library_roots(&path, Some(&metadata)),
             path: Some(path),
             source: Some("bundled".to_string()),
-            used_legacy_vscode_fallback: false,
-            availability: StandardLibraryAvailability::Available,
-        });
-    }
-
-    if let Some(path) = legacy_vscode_stdlib_path(&request.standard_library) {
-        return Ok(StdlibComponent {
-            roots: stdlib_library_roots(&path, None),
-            path: Some(path),
-            source: Some("legacy-vscode".to_string()),
-            used_legacy_vscode_fallback: true,
             availability: StandardLibraryAvailability::Available,
         });
     }
@@ -333,7 +316,6 @@ fn resolve_stdlib_component(
         path: None,
         roots: Vec::new(),
         source: None,
-        used_legacy_vscode_fallback: false,
         availability: StandardLibraryAvailability::Unavailable,
     })
 }
@@ -412,7 +394,7 @@ fn resolve_one_kpar_library(
     }
 
     let env_key = format!(
-        "SPEC42_KPAR_LIBRARY_PATH_{}",
+        "SYSMVP_KPAR_LIBRARY_PATH_{}",
         config.id.to_ascii_uppercase().replace('-', "_")
     );
     if let Some(value) = std::env::var_os(&env_key) {
@@ -722,7 +704,6 @@ mod tests {
                 path: Some(PathBuf::from("stdlib")),
                 roots,
                 source: Some("bundled".into()),
-                used_legacy_vscode_fallback: false,
                 availability: StandardLibraryAvailability::Available,
             },
             &StandardLibraryConfig::default(),
@@ -740,7 +721,6 @@ mod tests {
             path: Some(PathBuf::from("custom")),
             roots: vec![root.clone()],
             source: Some("flag".into()),
-            used_legacy_vscode_fallback: false,
             availability: StandardLibraryAvailability::Available,
         };
         let config = StandardLibraryConfig {

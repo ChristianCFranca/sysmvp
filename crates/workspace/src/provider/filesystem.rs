@@ -287,7 +287,7 @@ mod tests {
         )
         .expect("workspace source");
         std::fs::write(library.join("Types.sysml"), "package Types;").expect("library source");
-        std::fs::write(root.join("spec42.toml"), "library_paths = ['../library']")
+        std::fs::write(root.join("sysmvp.toml"), "library_paths = ['../library']")
             .expect("project config");
 
         let services = Services::new();

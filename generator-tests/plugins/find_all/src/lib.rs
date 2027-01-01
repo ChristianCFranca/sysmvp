@@ -3,7 +3,7 @@
 //! Isolates the cost of the host's element-exposure path: one query, one large response,
 //! no per-element follow-up work.
 
-use spec42_generator_sdk::{export, model, Artifact, Guest};
+use sysmvp_generator_sdk::{export, model, Artifact, Guest};
 
 struct FindAll;
 

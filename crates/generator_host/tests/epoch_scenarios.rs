@@ -16,7 +16,7 @@ use generator_host::{
     CancellationHandle, EntryObserver, GeneratorFailureCategory, GeneratorHostError,
     GeneratorRuntime, ManualClock, RuntimeLimits, RuntimeOptions,
 };
-use spec42_generator_protocol::{Operation, COMPATIBILITY_TOKEN};
+use sysmvp_generator_protocol::{Operation, COMPATIBILITY_TOKEN};
 
 mod common;
 
@@ -60,12 +60,12 @@ fn guest(generate_body: &str) -> Vec<u8> {
     wat::parse_str(
         format!(
             r#"(module
-  (import "spec42" "query" (func $query (param i32 i32 i32 i32 i32) (result i64)))
+  (import "sysmvp" "query" (func $query (param i32 i32 i32 i32 i32) (result i64)))
   (memory (export "memory") 1)
   (data (i32.const {RESULT_PTR}) "{EMPTY_RESULT}")
-  (func (export "spec42_abi_version") (result i64) (i64.const {COMPATIBILITY_TOKEN}))
-  (func (export "spec42_alloc") (param i32) (result i32) (i32.const 2048))
-  (func (export "spec42_generate") (param i32 i32) (result i64)
+  (func (export "sysmvp_abi_version") (result i64) (i64.const {COMPATIBILITY_TOKEN}))
+  (func (export "sysmvp_alloc") (param i32) (result i32) (i32.const 2048))
+  (func (export "sysmvp_generate") (param i32 i32) (result i64)
     {generate_body}
     (i64.const {packed})))"#
         )

@@ -86,8 +86,9 @@ Review when Christian asks. Report; do not fix.
   stdlib_bundle_ratchet`, which catches false errors in the standard library.
 - Never resolve a conflict in `conformance/baseline/*.json`, a generated snapshot section or another
   generated file by hand. Merge `main` into your branch and regenerate it.
-- The command users type is `sysmvp`, but the Cargo target, command ids and `SPEC42_*` variables
-  keep the old name. Read extension settings through `getSetting` in `vscode/src/settings.ts`.
+- The only product name is `sysmvp`, inside and out; `scripts/check-product-name.mjs` checks it. No
+  change comes from upstream Spec42 any more. Read extension settings through `getSetting` in
+  `vscode/src/settings.ts`.
 
 ## Work from authoritative context
 

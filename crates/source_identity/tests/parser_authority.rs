@@ -4,7 +4,7 @@
 //! a guard that the guarded thing could disable is not a guard. It replaces
 //! `crates/sysml_parser/tests/boundary.rs`, which died with the facade and whose rule was a
 //! *spelling* check: it rejected `git =`, `version =`, and `package = "sysml-v2-parser"`, so
-//! `fuzz/Cargo.toml`'s `package = "spec42-sysml-parser", path = ...` slipped straight through it.
+//! `fuzz/Cargo.toml`'s `package = "sysmvp-sysml-parser", path = ...` slipped straight through it.
 //! The rules below are stated positively instead, which is what closes that class of hole.
 //!
 //! `deny.toml` states the same authority rule natively -- `cargo deny check bans` bans the parser
@@ -239,7 +239,7 @@ fn no_manifest_reintroduces_a_local_parser_facade() {
     let mut offenders = Vec::new();
     for manifest in manifests(&root) {
         for line in parser_lines(&manifest) {
-            let aliases_parser = line.contains("spec42-sysml-parser")
+            let aliases_parser = line.contains("sysmvp-sysml-parser")
                 || line.contains("package = \"sysml-v2-parser\"");
             if aliases_parser && line.contains("path = ") {
                 offenders.push(format!("{}: {line}", manifest.display()));

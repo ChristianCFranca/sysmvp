@@ -1,4 +1,4 @@
-//! Subprocess-level tests for `spec42 generate`.
+//! Subprocess-level tests for `sysmvp generate`.
 //!
 //! The in-process conformance corpus in `crates/generator_conformance` covers the ABI and the
 //! semantic API, but structurally cannot see anything above `GeneratorRuntime`: exit codes,
@@ -19,7 +19,7 @@ fn corpus_root() -> PathBuf {
 fn plugin(name: &str) -> Option<PathBuf> {
     let path = corpus_root()
         .join("plugins/target/wasm32-unknown-unknown/release")
-        .join(format!("spec42_conformance_{name}.wasm"));
+        .join(format!("sysmvp_conformance_{name}.wasm"));
     path.is_file().then_some(path)
 }
 
@@ -27,9 +27,9 @@ fn model(name: &str) -> PathBuf {
     corpus_root().join("models").join(name).join("model.sysml")
 }
 
-/// Runs `spec42 generate`, returning the raw output so the caller can assert on the code.
+/// Runs `sysmvp generate`, returning the raw output so the caller can assert on the code.
 fn generate(plugin: &Path, model: &Path, output: &Path, extra: &[&str], guest: &[&str]) -> Output {
-    let mut command = Command::new(env!("CARGO_BIN_EXE_spec42"));
+    let mut command = Command::new(env!("CARGO_BIN_EXE_sysmvp"));
     command
         .arg("--no-stdlib")
         .arg("generate")
@@ -42,11 +42,11 @@ fn generate(plugin: &Path, model: &Path, output: &Path, extra: &[&str], guest: &
         command.arg("--");
         command.args(guest);
     }
-    command.output().expect("spec42 should run")
+    command.output().expect("sysmvp should run")
 }
 
 fn code(output: &Output) -> i32 {
-    output.status.code().expect("spec42 should exit normally")
+    output.status.code().expect("sysmvp should exit normally")
 }
 
 fn stderr(output: &Output) -> String {
@@ -73,7 +73,7 @@ fn a_successful_run_exits_zero_and_writes_a_manifest() {
         let output = temp.path().join("generated");
         let run = generate(&plugin, &model("minimal"), &output, &[], &[]);
         assert_eq!(code(&run), 0, "{}", stderr(&run));
-        assert!(output.join(".spec42-generator-manifest.json").is_file());
+        assert!(output.join(".sysmvp-generator-manifest.json").is_file());
     });
 }
 
@@ -197,7 +197,7 @@ fn an_output_root_that_escapes_once_created_is_refused() {
         std::fs::create_dir_all(&workspace).unwrap();
         std::fs::write(workspace.join("precious.txt"), b"must survive").unwrap();
 
-        let mut command = Command::new(env!("CARGO_BIN_EXE_spec42"));
+        let mut command = Command::new(env!("CARGO_BIN_EXE_sysmvp"));
         let run = command
             .current_dir(&workspace)
             .arg("--no-stdlib")
@@ -207,7 +207,7 @@ fn an_output_root_that_escapes_once_created_is_refused() {
             .arg("--output")
             .arg("scratch/..")
             .output()
-            .expect("spec42 should run");
+            .expect("sysmvp should run");
 
         assert_eq!(code(&run), 14, "{}", stderr(&run));
         assert!(
@@ -233,7 +233,7 @@ fn a_case_variant_of_the_manifest_name_is_refused() {
             &model("minimal"),
             &output,
             &[],
-            &["path=.SPEC42-GENERATOR-MANIFEST.JSON"],
+            &["path=.SYSMVP-GENERATOR-MANIFEST.JSON"],
         );
         assert_eq!(code(&run), 14, "{}", stderr(&run));
         assert!(!output.exists());
@@ -266,7 +266,7 @@ fn windows_reserved_paths_are_refused() {
     with_plugin!(artifact_paths, |plugin| {
         let temp = tempfile::tempdir().unwrap();
         for payload in [
-            "path=.spec42-generator-manifest.json::$DATA",
+            "path=.sysmvp-generator-manifest.json::$DATA",
             "path=report.txt:hidden",
             // Windows reads superscripts as digits in COM# and LPT# device names, so these
             // are reserved in every directory.
@@ -326,9 +326,9 @@ fn a_stale_generator_is_refused_with_an_abi_message() {
     // A module that exports the right shape but reports the wrong compatibility token.
     let source = r#"(module
   (memory (export "memory") 1)
-  (func (export "spec42_abi_version") (result i64) (i64.const 1))
-  (func (export "spec42_alloc") (param i32) (result i32) (i32.const 0))
-  (func (export "spec42_generate") (param i32 i32) (result i64) (i64.const 0)))"#;
+  (func (export "sysmvp_abi_version") (result i64) (i64.const 1))
+  (func (export "sysmvp_alloc") (param i32) (result i32) (i32.const 0))
+  (func (export "sysmvp_generate") (param i32 i32) (result i64) (i64.const 0)))"#;
     let temp = tempfile::tempdir().unwrap();
     let stale = temp.path().join("stale.wasm");
     std::fs::write(&stale, wat::parse_str(source).unwrap()).unwrap();
@@ -342,7 +342,7 @@ fn a_stale_generator_is_refused_with_an_abi_message() {
     );
     assert_eq!(code(&run), 11, "{}", stderr(&run));
     assert!(
-        stderr(&run).contains("incompatible Spec42 generator ABI"),
+        stderr(&run).contains("incompatible SysMVP generator ABI"),
         "unhelpful message: {}",
         stderr(&run)
     );

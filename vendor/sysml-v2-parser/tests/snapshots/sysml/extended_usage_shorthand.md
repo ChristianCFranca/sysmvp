@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "The bare #keyword-prefixed extended-usage shorthand with no def keyword (#clouddd ArrowheadCore { ... }) parses into the typed ExtendedDefinition node with has_def_keyword false, alongside the def-suffixed sibling (spec42 Gap 39)."))
+(snapshot (type semantic) (description "The bare #keyword-prefixed extended-usage shorthand with no def keyword (#clouddd ArrowheadCore { ... }) parses into the typed ExtendedDefinition node with has_def_keyword false, alongside the def-suffixed sibling (sysmvp Gap 39)."))
 ~~~
 # SOURCE
 ~~~sysml

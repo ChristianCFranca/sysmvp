@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/general/General.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/general/General.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -3006,7 +3006,7 @@
    "shortName": null,
    "qualifiedName": "General::structure",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/general/General.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/general/General.sysml",
     "range": [
      42,
      9,
@@ -3043,7 +3043,7 @@
       "shortName": null,
       "qualifiedName": "General::Vehicles",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/general/General.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/general/General.sysml",
        "range": [
         4,
         12,

@@ -171,8 +171,8 @@ export class LibraryWebviewViewProvider implements vscode.WebviewViewProvider {
   }
 
   async searchAndReveal(query: string): Promise<void> {
-    await vscode.commands.executeCommand("workbench.view.extension.spec42");
-    await vscode.commands.executeCommand("spec42Library.focus");
+    await vscode.commands.executeCommand("workbench.view.extension.sysmvp");
+    await vscode.commands.executeCommand("sysmvpLibrary.focus");
     const trimmed = query.trim();
     if (!this.view) {
       this.pendingQuery = trimmed;

@@ -3,8 +3,8 @@ use std::sync::Arc;
 #[tokio::main]
 async fn main() {
     let mut config = lsp_server::default_server_config();
-    let stdlib = std::env::var_os("SPEC42_LSP_TEST_STDLIB").map(std::path::PathBuf::from);
-    let no_stdlib = std::env::var_os("SPEC42_LSP_TEST_NO_STDLIB").is_some();
+    let stdlib = std::env::var_os("SYSMVP_LSP_TEST_STDLIB").map(std::path::PathBuf::from);
+    let no_stdlib = std::env::var_os("SYSMVP_LSP_TEST_NO_STDLIB").is_some();
     if stdlib.is_some() || no_stdlib {
         let catalog =
             library_catalog::resolve_library_catalog(&library_catalog::HostLibraryRequest {
@@ -32,5 +32,5 @@ async fn main() {
             .with_project_library_catalog(catalog);
     }
     let config = Arc::new(config);
-    lsp_server::run_lsp(config, "spec42-core-test").await;
+    lsp_server::run_lsp(config, "sysmvp-core-test").await;
 }

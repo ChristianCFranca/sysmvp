@@ -2,11 +2,11 @@
 import type { TraceDepthChoice } from "./TraceDepthChoice";
 
 /**
- * `spec42/traceView` parameters: the traceability view to declare in the model.
+ * `sysmvp/traceView` parameters: the traceability view to declare in the model.
  */
 export type TraceViewParams = { modelUri: string, projectUri?: string,
 /**
- * That of the `spec42/traceScope` answer the choice was made from.
+ * That of the `sysmvp/traceScope` answer the choice was made from.
  */
 modelDigest: string, token: string,
 /**

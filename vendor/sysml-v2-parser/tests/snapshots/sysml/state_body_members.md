@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "State def bodies accept general usage members: attribute redefinitions, anonymous action redefinitions, per-end-multiplicity successions, and assert constraints (Systems Library States.sysml; spec42 Gap 42)."))
+(snapshot (type semantic) (description "State def bodies accept general usage members: attribute redefinitions, anonymous action redefinitions, per-end-multiplicity successions, and assert constraints (Systems Library States.sysml; sysmvp Gap 42)."))
 ~~~
 # SOURCE
 ~~~sysml

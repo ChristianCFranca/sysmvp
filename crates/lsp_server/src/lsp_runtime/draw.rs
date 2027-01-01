@@ -1,8 +1,8 @@
-//! `spec42/draw`: native prepare + layout + SVG for the webview (issue #176 / #181).
+//! `sysmvp/draw`: native prepare + layout + SVG for the webview (issue #176 / #181).
 //!
-//! Stateless like `spec42/layout`: the client supplies the product JSON, canvas size, colour
+//! Stateless like `sysmvp/layout`: the client supplies the product JSON, canvas size, colour
 //! scheme, and renderer-owned disclosure state; the server echoes identity fields and returns
-//! SVG. `SPEC42_LAYOUT_ENGINE=legacy` declines this request. There is no client drawing fallback
+//! SVG. `SYSMVP_LAYOUT_ENGINE=legacy` declines this request. There is no client drawing fallback
 //! — the webview stays on its last SVG (or an inert placeholder) until native drawing is
 //! available again.
 

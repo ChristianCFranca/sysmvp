@@ -4,7 +4,7 @@ Source: `https://github.com/Systems-Modeling/SysML-v2-Release` release `2026-04`
 
 Productions: **640** (SysML 350, KerML 290); supported: **40**; recovered: **0**; unsupported: **0**; untested: **600**.
 
-Status is Spec42's verified compiler/LSP coverage of the pinned textual BNF, not the parser's L1 classification map. Untested means the production is known in the pin but has no executable accept/reject example in this inventory yet.
+Status is SysMVP's verified compiler/LSP coverage of the pinned textual BNF, not the parser's L1 classification map. Untested means the production is known in the pin but has no executable accept/reject example in this inventory yet.
 
 | Grammar | Production | Status | Examples | Notes |
 | --- | --- | --- | --- | --- |

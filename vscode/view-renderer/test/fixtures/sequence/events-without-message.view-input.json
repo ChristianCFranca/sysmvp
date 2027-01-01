@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence-events/LibraryLoan.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence-events/LibraryLoan.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -1990,7 +1990,7 @@
    "shortName": null,
    "qualifiedName": "LibraryLoan::borrowView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence-events/LibraryLoan.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence-events/LibraryLoan.sysml",
     "range": [
      34,
      9,
@@ -2027,7 +2027,7 @@
       "shortName": null,
       "qualifiedName": "LibraryLoan::BorrowBook",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence-events/LibraryLoan.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence-events/LibraryLoan.sysml",
        "range": [
         12,
         19,

@@ -201,7 +201,7 @@ fn parse_both(source: &str, kerml: bool) -> Outcome {
         // grammar does not allow in its body) in a separate syntax-crate pass; this parser
         // rejects those at parse time, so both are its syntax verdict. That pass also checks a
         // few named abstract-syntax rules (`validateCaseUsageOnlyOneSubject: ...`); those belong
-        // to the semantic layer here (Spec42), not to the parser, so they are left out.
+        // to the semantic layer here (SysMVP), not to the parser, so they are left out.
         parse
             .diagnostics
             .first()

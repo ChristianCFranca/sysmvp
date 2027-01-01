@@ -16,12 +16,12 @@ export type StatusSummary = {
   totalFiles?: number;
 };
 
-export type Spec42StatusBarViewModel = {
+export type SysmvpStatusBarViewModel = {
   text: string;
   baseTooltip: string;
 };
 
-export function formatSpec42StatusBar(
+export function formatSysmvpStatusBar(
   healthState: ServerHealthState,
   healthDetail: string,
   errors: number,
@@ -29,7 +29,7 @@ export function formatSpec42StatusBar(
   workspaceSummary?: StatusSummary,
   activeSummary?: StatusSummary,
   lifecyclePhase?: WorkspaceLifecyclePhase
-): Spec42StatusBarViewModel {
+): SysmvpStatusBarViewModel {
   const workspaceDiagTooltip = workspaceSummary
     ? `${workspaceSummary.errors} error(s), ${workspaceSummary.warnings} warning(s) across ${workspaceSummary.totalFiles ?? 0} workspace file(s) (${workspaceSummary.filesWithIssues ?? 0} with issues)`
     : undefined;

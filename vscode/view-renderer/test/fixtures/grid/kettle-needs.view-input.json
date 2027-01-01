@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid/GridTrace.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -728,7 +728,7 @@
    "shortName": null,
    "qualifiedName": "KettleTrace::TraceViews::needsToRequirements",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid/GridTrace.sysml",
     "range": [
      77,
      13,
@@ -765,7 +765,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::Needs",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid/GridTrace.sysml",
        "range": [
         8,
         12,
@@ -791,7 +791,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::SystemRequirements",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid/GridTrace.sysml",
        "range": [
         20,
         12,

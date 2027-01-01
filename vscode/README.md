@@ -278,8 +278,6 @@ Every change to SysMVP is checked against these tests before it goes in. How the
 | `sysmvp.views.backgroundGrid` | Show the grid of dots behind the views (on by default). |
 | `sysmvp.sidebar.showOriginal` | Show the original Help and Library panels in the side bar. |
 
-Settings written with the former `spec42.` prefix still work.
-
 ## Thanks, source and licence
 
 SysMVP is built on [Spec42](https://github.com/elan8/spec42) by Elan8, whose language server and
