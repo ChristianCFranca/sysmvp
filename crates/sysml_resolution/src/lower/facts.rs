@@ -448,6 +448,10 @@ pub(crate) struct DeclarationFacts {
     pub(crate) instantiation_argument: Option<InstantiationArgument>,
     /// This ParameterUsage is the TransitionUsage's synthesized second input parameter.
     pub(crate) is_transition_payload_parameter: bool,
+    /// Whether this is the payload of a flow or of an accept action. Its FeatureTyping names the
+    /// type that the owner's `FlowPayloadType`/`AcceptPayloadType` reference names, in the same
+    /// place, and a name that does not resolve is reported at that reference only.
+    pub(crate) restates_payload_type: bool,
     /// This ParameterUsage is the payload parameter of a transition's trigger AcceptActionUsage.
     pub(crate) is_trigger_payload_parameter: bool,
     /// This Succession is the one owned member synthesized by a TransitionUsage's `then` clause.

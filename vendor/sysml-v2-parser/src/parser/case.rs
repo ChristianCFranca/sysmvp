@@ -131,6 +131,7 @@ fn analysis_case_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Analys
             start,
             input,
             AnalysisCaseUsage {
+                value: usage.value,
                 prefix,
                 name: usage.name,
                 short_name: usage.short_name,
@@ -202,6 +203,7 @@ pub(crate) fn verification_case_usage(
             start,
             input,
             VerificationCaseUsage {
+                value: usage.value,
                 name: usage.name,
                 short_name: usage.short_name,
                 typing: usage.typing,
@@ -230,10 +232,14 @@ fn case_like_usage_body(
     // `abstract case subcases : Case[0..*] :> cases, subcalculations { ... }` (Systems Library
     // `Cases.sysml:56`) was dropped without a diagnostic.
     let (input, header) = crate::parser::definition_header::parse_feature_usage_header(input)?;
+    let (input, value) =
+        nom::combinator::opt(preceded(ws_and_notes, crate::parser::feature_value_part))
+            .parse(input)?;
     let (input, body) = loose_use_case_body(input)?;
     Ok((
         input,
         CaseUsage {
+            value: value.map(Box::new),
             name,
             short_name,
             typing: header.typing,

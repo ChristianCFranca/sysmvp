@@ -1026,29 +1026,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         }
                         RequirementDefBodyElement::Stakeholder(stakeholder) => {
                             self.write_item_prefix(&mut first)?;
-                            self.writer.write_str("(stakeholder ")?;
-                            self.write_authored_visibility(&stakeholder.value.membership)?;
-                            self.writer.write_str("(declaration ")?;
-                            self.write_optional_name(stakeholder.value.declaration_name)?;
-                            self.writer.write_str(") (short-name ")?;
-                            self.write_optional_name(stakeholder.value.short_name)?;
-                            self.writer.write_str(") (target ")?;
-                            if let Some(reference) = stakeholder.value.target {
-                                self.write_reference(reference)?;
-                            } else {
-                                self.writer.write_str("none")?;
-                            }
-                            self.writer.write_str(") (type ")?;
-                            if let Some(reference) = stakeholder.value.type_name {
-                                self.write_reference(reference)?;
-                            } else {
-                                self.writer.write_str("none")?;
-                            }
-                            write!(
-                                self.writer,
-                                ") (redefinition {}))",
-                                stakeholder.value.is_redefinition
-                            )?;
+                            self.write_stakeholder(&stakeholder.value)?;
                         }
                         RequirementDefBodyElement::Purpose(purpose) => {
                             self.write_item_prefix(&mut first)?;
@@ -1753,6 +1731,11 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 match payload.type_name {
                     Some(reference) => self.write_reference(reference)?,
                     None => self.writer.write_str("none")?,
+                }
+                // Written only when present, so payloads without a value keep their projection.
+                if let Some(value) = &payload.value {
+                    self.writer.write_str(") (value ")?;
+                    self.write_feature_value(&value.value)?;
                 }
                 self.writer.write_str(") (via ")?;
                 if let Some(via) = via {
@@ -3363,6 +3346,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             self.write_single_target_subsettings("references", &usage.references)?;
             self.writer.write_char(' ')?;
         }
+        // Written only when present, so usages without a value keep their projection.
+        if let Some(value) = &usage.value {
+            self.writer.write_str("(value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_str(") ")?;
+        }
         self.write_constraint_def_body(&usage.body)?;
         self.writer.write_char(')')
     }
@@ -4512,6 +4501,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             self.write_single_target_subsettings("references", &usage.references)?;
             self.writer.write_char(' ')?;
         }
+        // Written only when present, so usages without a value keep their projection.
+        if let Some(value) = &usage.value {
+            self.writer.write_str("(value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_str(") ")?;
+        }
         self.write_state_body(&usage.body)?;
         self.writer.write_char(')')
     }
@@ -5469,10 +5464,16 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.write_expression(&assign.lhs)?;
         self.writer.write_str(") (value ")?;
         self.write_expression(&assign.rhs)?;
-        self.writer.write_str("))")
+        self.writer.write_char(')')?;
+        // Written only when braced, so nodes that end in `;` keep their projection.
+        if matches!(assign.body, super::ActionDefBody::Brace { .. }) {
+            self.writer.write_char(' ')?;
+            self.write_action_body(&assign.body)?;
+        }
+        self.writer.write_char(')')
     }
 
-    /// The semicolon form of `TerminateNode` (SysML BNF 1116-1121).
+    /// `TerminateNode` (SysML BNF 1116-1121).
     fn write_terminate_statement(&mut self, terminate: &super::TerminateStmt) -> io::Result<()> {
         write!(self.writer, "(terminate (then {}) ", terminate.is_then)?;
         self.write_action_node_prefix(&terminate.prefix)?;
@@ -5481,7 +5482,13 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             Some(target) => self.write_expression(target)?,
             None => self.writer.write_str("none")?,
         }
-        self.writer.write_str("))")
+        self.writer.write_char(')')?;
+        // Written only when braced, so nodes that end in `;` keep their projection.
+        if matches!(terminate.body, super::ActionDefBody::Brace { .. }) {
+            self.writer.write_char(' ')?;
+            self.write_action_body(&terminate.body)?;
+        }
+        self.writer.write_char(')')
     }
 
     /// `MetadataDefinition = 'metadata' 'def' Definition` (SysML BNF 1670).
@@ -5886,6 +5893,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_char(' ')?;
         self.write_optional_subsetting("redefines", usage.redefines.as_ref())?;
         self.writer.write_char(' ')?;
+        // Written only when present, so usages without a value keep their projection.
+        if let Some(value) = &usage.value {
+            self.writer.write_str("(value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_str(") ")?;
+        }
         self.write_use_case_body(&usage.body)?;
         self.writer.write_char(')')
     }
@@ -6675,6 +6688,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_char(' ')?;
         self.write_optional_subsetting("redefines", usage.redefines.as_ref())?;
         self.writer.write_char(' ')?;
+        // Written only when present, so usages without a value keep their projection.
+        if let Some(value) = &usage.value {
+            self.writer.write_str("(value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_str(") ")?;
+        }
         self.write_requirement_body(&usage.body)?;
         self.writer.write_char(')')
     }
@@ -6783,6 +6802,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             usage.short_name,
             usage.typing.as_ref(),
         )?;
+        // Written only when present, so usages without a value keep their projection.
+        if let Some(value) = &usage.value {
+            self.writer.write_str("(value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_str(") ")?;
+        }
         self.write_requirement_body(&usage.body)?;
         self.writer.write_char(')')
     }
@@ -6847,6 +6872,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             self.writer.write_str(" (variation true)")?;
         }
         self.writer.write_char(' ')?;
+        // Written only when present, so usages without a value keep their projection.
+        if let Some(value) = &usage.value {
+            self.writer.write_str("(value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_str(") ")?;
+        }
         self.write_use_case_body(&usage.body)?;
         self.writer.write_char(')')
     }
@@ -6862,6 +6893,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             usage.subsets.as_ref(),
         )?;
         write!(self.writer, " (variation {}) ", usage.is_variation)?;
+        // Written only when present, so usages without a value keep their projection.
+        if let Some(value) = &usage.value {
+            self.writer.write_str("(value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_str(") ")?;
+        }
         self.write_use_case_body(&usage.body)?;
         self.writer.write_char(')')
     }
@@ -6880,6 +6917,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             usage.subsets.as_ref(),
         )?;
         self.writer.write_char(' ')?;
+        // Written only when present, so usages without a value keep their projection.
+        if let Some(value) = &usage.value {
+            self.writer.write_str("(value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_str(") ")?;
+        }
         self.write_use_case_body(&usage.body)?;
         self.writer.write_char(')')
     }
@@ -7186,6 +7229,12 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_char(' ')?;
         self.write_optional_subsetting("redefines", usage.redefines.as_ref())?;
         self.writer.write_char(' ')?;
+        // Written only when present, so usages without a value keep their projection.
+        if let Some(value) = &usage.value {
+            self.writer.write_str("(value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_str(") ")?;
+        }
         self.write_rendering_usage_body(&usage.body)?;
         self.writer.write_char(')')
     }
@@ -7477,15 +7526,22 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
     /// spellings stay distinguishable without a second shape in every owning scope.
     fn write_include_use_case_target(&mut self, include: &super::IncludeUseCase) -> io::Result<()> {
         match include.target {
-            Some(reference) => self.write_reference(reference),
+            Some(reference) => self.write_reference(reference)?,
             None => {
                 self.writer.write_str("(use-case ")?;
                 if let Some(declaration) = &include.declaration {
                     self.write_usage_declaration(&declaration.value)?;
                 }
-                self.writer.write_char(')')
+                self.writer.write_char(')')?;
             }
         }
+        // Written only when present, so includes without a value keep their projection.
+        if let Some(value) = &include.value {
+            self.writer.write_str(" (value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_char(')')?;
+        }
+        Ok(())
     }
 
     fn write_direction(&mut self, direction: Option<InOut>) -> io::Result<()> {
@@ -7778,6 +7834,35 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
     /// same way wherever it is written; three of the nine used to write a bare marker instead.
     /// A `'#' QualifiedName` run owned by a definition or end declaration, as ` (extensions …)`.
     /// `ActorUsage = 'actor' UsageExtensionKeyword* Usage`, in requirement and case bodies.
+    fn write_stakeholder(&mut self, stakeholder: &super::StakeholderMember) -> io::Result<()> {
+        self.writer.write_str("(stakeholder ")?;
+        self.write_authored_visibility(&stakeholder.membership)?;
+        self.writer.write_str("(declaration ")?;
+        match &stakeholder.declaration {
+            Some(declaration) => self.write_usage_declaration(&declaration.value)?,
+            None => self.writer.write_str("none")?,
+        }
+        self.writer.write_str(") (target ")?;
+        match stakeholder.target {
+            Some(reference) => self.write_reference(reference)?,
+            None => self.writer.write_str("none")?,
+        }
+        self.writer.write_char(')')?;
+        if let Some(value) = &stakeholder.value {
+            self.writer.write_str(" (value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_char(')')?;
+        }
+        if !stakeholder.extension_keywords.is_empty() {
+            self.write_extension_keywords(&stakeholder.extension_keywords)?;
+        }
+        if matches!(stakeholder.body, super::DefinitionBody::Brace { .. }) {
+            self.writer.write_char(' ')?;
+            self.write_definition_body(&stakeholder.body)?;
+        }
+        self.writer.write_char(')')
+    }
+
     fn write_actor_usage(&mut self, actor: &super::ActorUsage) -> io::Result<()> {
         self.writer.write_str("(actor (name ")?;
         self.write_optional_name(actor.name)?;
@@ -8481,7 +8566,14 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         } else {
             self.writer.write_str("none")?;
         }
-        self.writer.write_str("))")
+        self.writer.write_char(')')?;
+        // Written only when present, so usages without a value keep their projection.
+        if let Some(value) = &exhibit.value {
+            self.writer.write_str(" (value ")?;
+            self.write_feature_value(&value.value)?;
+            self.writer.write_char(')')?;
+        }
+        self.writer.write_char(')')
     }
 
     fn write_package_body(&mut self, body: &PackageBody) -> io::Result<()> {

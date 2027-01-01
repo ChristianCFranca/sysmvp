@@ -1712,7 +1712,8 @@ impl SemanticModelBuilder {
             &node.prefix,
         )?;
         self.declaration_facts[declaration.index()].then_source = then_source;
-        self.lower_assignment_operands(document, declaration, family, &node.lhs, &node.rhs)
+        self.lower_assignment_operands(document, declaration, family, &node.lhs, &node.rhs)?;
+        self.lower_action_def_body(document, declaration, &node.body)
     }
 
     pub(crate) fn lower_assignment_operands(
@@ -2337,7 +2338,7 @@ impl SemanticModelBuilder {
             }
             TransitionAccept::Payload(clause, via) => {
                 self.lower_payload_clause_type(document, owner, clause)?;
-                self.lower_accept_payload_parameter(document, owner, clause, span)?;
+                self.lower_accept_payload_parameter(document, owner, family, clause, span)?;
                 if let Some(via) = via {
                     self.lower_satisfy_operand(
                         document,
@@ -2356,13 +2357,14 @@ impl SemanticModelBuilder {
     /// (SysML `AcceptParameterPart = ownedRelationship += PayloadParameterMember ...`, 8.2.2.17.3):
     /// an `inout` parameter owned by the accept action, so `trigger.scene` names it and it
     /// redefines `AcceptAction::payload` by position like every parameter of a Step. The
-    /// payload's type stays the action's authored `AcceptPayloadType` reference (the fact
-    /// diagrams and `accept_payload_incompatible` read); the parameter does not restate it, so
-    /// members of the payload type are not reached through the parameter.
+    /// payload's type is both the action's authored `AcceptPayloadType` reference (the fact
+    /// diagrams and `accept_payload_incompatible` read) and the typing of the parameter, through
+    /// which `trigger.scene.brightness` is found.
     fn lower_accept_payload_parameter(
         &mut self,
         document: DocumentIdx,
         owner: DeclarationId,
+        family: UnsupportedFamily,
         clause: &sysml_v2_parser::ast::PayloadClause,
         span: Span,
     ) -> Result<(), ConstructionError> {
@@ -2375,6 +2377,7 @@ impl SemanticModelBuilder {
             span,
             DeclarationFacts {
                 direction: Some(ParameterDirection::InOut),
+                restates_payload_type: true,
                 ..DeclarationFacts::none()
             },
         )?;
@@ -2384,7 +2387,8 @@ impl SemanticModelBuilder {
             Visibility::Default,
             span,
         )?;
-        Ok(())
+        self.lower_payload_feature_typing(document, parameter, clause.type_name)?;
+        self.lower_value_assignment(document, parameter, family, clause.value.as_deref())
     }
 
     /// The shorthand accept payload is a typing expression on every action surface.
@@ -2525,6 +2529,7 @@ impl SemanticModelBuilder {
                     import: None,
                 })?;
             }
+            self.lower_flow_payload_feature(document, declaration, payload)?;
         }
         if let Some(endpoints) = endpoints {
             self.lower_kerml_connector_end(
@@ -2541,6 +2546,76 @@ impl SemanticModelBuilder {
             )?;
         }
         self.lower_definition_body(document, declaration, &node.value.body)
+    }
+
+    /// Mints the PayloadFeature of `flow of y : Item = z ...` (SysML 8.2.2.16: `PayloadFeature =
+    /// Identification? PayloadFeatureSpecializationPart ValuePart?`), a feature of the flow that
+    /// `f.y` names. A payload with neither a name nor a value has nothing that a model can name or
+    /// that has to be read, so it stays the flow's `FlowPayloadType` reference alone.
+    fn lower_flow_payload_feature(
+        &mut self,
+        document: DocumentIdx,
+        flow: DeclarationId,
+        payload: &Node<sysml_v2_parser::ast::FlowPayloadClause>,
+    ) -> Result<(), ConstructionError> {
+        let feature = &payload.value.feature;
+        if feature.value.name.is_none() && feature.value.value.is_none() {
+            return Ok(());
+        }
+        let name = self.intern_declaration_name(document, feature.value.name)?;
+        let declaration = self.push_typed_declaration(
+            document,
+            Some(flow),
+            DeclarationKind::KermlFeature,
+            name,
+            feature.span,
+            DeclarationFacts {
+                multiplicity: multiplicity_facts(feature.value.multiplicity.as_ref()),
+                restates_payload_type: true,
+                ..DeclarationFacts::none()
+            },
+        )?;
+        self.push_membership(
+            declaration,
+            MembershipKind::Feature,
+            Visibility::Default,
+            feature.span,
+        )?;
+        self.lower_payload_feature_typing(document, declaration, feature.value.type_name)?;
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::ActionUsageMember,
+            feature.value.value.as_deref(),
+        )
+    }
+
+    /// The typing of a payload whose owner already holds the authored payload type.
+    fn lower_payload_feature_typing(
+        &mut self,
+        document: DocumentIdx,
+        payload: DeclarationId,
+        type_name: Option<sysml_v2_parser::QualifiedReferenceId>,
+    ) -> Result<(), ConstructionError> {
+        let Some(type_name) = type_name else {
+            return Ok(());
+        };
+        let span = self.documents[document.index()]
+            .parsed
+            .qualified_reference(type_name)
+            .ok_or(ConstructionError::InvalidParserReference)?
+            .metadata
+            .span;
+        self.push_reference(PendingReference {
+            source: payload,
+            kind: ReferenceKind::FeatureTyping,
+            document,
+            local: type_name,
+            flags: RelationshipFlags::default(),
+            span,
+            import: None,
+        })?;
+        Ok(())
     }
 
     /// Lowers a SysML `succession` usage (BNF `SuccessionUsage`: `'succession' UsageDeclaration?
@@ -2662,7 +2737,7 @@ impl SemanticModelBuilder {
                 target,
             )?;
         }
-        Ok(())
+        self.lower_action_def_body(document, declaration, &node.value.body)
     }
 
     /// Lowers an explicit `perform action <name> : <Type>;` performance usage (BNF `Perform`)

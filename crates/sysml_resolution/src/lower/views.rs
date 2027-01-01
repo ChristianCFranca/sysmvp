@@ -541,6 +541,12 @@ impl SemanticModelBuilder {
         {
             self.lower_subsetting_relationship(document, rendering, relationship)?;
         }
+        self.lower_value_assignment(
+            document,
+            rendering,
+            UnsupportedFamily::PackageMember,
+            node.value.value.as_deref(),
+        )?;
         self.lower_rendering_usage_body(document, rendering, &node.value.body)
     }
 

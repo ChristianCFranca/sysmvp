@@ -358,6 +358,8 @@ pub struct ExhibitState {
     pub redefines: Option<Node<SubsettingRelationship>>,
     /// `::>` / `references` clauses.
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
+    /// `ValuePart`, which both the `state` form and the reference form have.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
     /// Authored `parallel`/`initial` modifier before the body, with its keyword span:
     /// `ExhibitStateUsage` shares `StateUsageBody` with a plain state usage. See
     /// [`crate::ast::StateBodyModifier`].
@@ -2125,6 +2127,8 @@ pub struct AssertConstraintMember {
     pub redefines: Option<Node<SubsettingRelationship>>,
     /// `::>` / `references` clauses.
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
+    /// `ValuePart` of the `constraint` form: `assert constraint c : C = d;`.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
     pub body: ConstraintDefBody,
     /// `true` for a negated assert: `assert not constraint ...`.
     pub is_negated: bool,

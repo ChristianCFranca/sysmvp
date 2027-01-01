@@ -1908,6 +1908,11 @@ fn collect_semantic_ranges_assign(
     for side in [&node.value.lhs, &node.value.rhs] {
         out.push((span_to_source_range(&side.span), SyntaxRole::Property));
     }
+    if let sysml_v2_parser::ast::ActionDefBody::Brace { elements, .. } = &node.value.body {
+        for element in elements {
+            collect_semantic_ranges_action_def_body_element(ctx, element, out);
+        }
+    }
 }
 
 /// The terminate target is a feature expression, including the library's `self` feature.
@@ -1919,6 +1924,11 @@ fn collect_semantic_ranges_terminate(
     collect_semantic_ranges_action_node_prefix(ctx, &node.value.prefix, out);
     if let Some(target) = &node.value.target {
         out.push((span_to_source_range(&target.span), SyntaxRole::Property));
+    }
+    if let sysml_v2_parser::ast::ActionDefBody::Brace { elements, .. } = &node.value.body {
+        for element in elements {
+            collect_semantic_ranges_action_def_body_element(ctx, element, out);
+        }
     }
 }
 
@@ -2035,6 +2045,7 @@ fn collect_semantic_ranges_requirement_def_body_element(
                 span_to_source_range(&stakeholder.span),
                 SyntaxRole::Property,
             ));
+            collect_semantic_ranges_definition_body(ctx, &stakeholder.value.body, out);
         }
         RDBE::Purpose(purpose) => {
             if let Some(view) = ctx.document.qualified_reference(purpose.value.target) {

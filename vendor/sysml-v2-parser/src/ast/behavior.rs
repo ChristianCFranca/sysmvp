@@ -161,6 +161,8 @@ pub struct AssignStmt {
     pub prefix: ActionNodePrefix,
     pub lhs: Node<Expression>,
     pub rhs: Node<Expression>,
+    /// The `ActionBody` that completes an `AssignmentNode`: `;` or `{ ... }`.
+    pub body: ActionDefBody,
 }
 
 /// Grammar-owned `UsageDeclaration = Identification FeatureSpecializationPart?`.
@@ -336,11 +338,14 @@ pub struct PayloadClause {
     pub name: DeclarationName,
     pub type_name: Option<QualifiedReferenceId>,
     pub type_span: Option<Span>,
+    /// `ValuePart` of an accept payload (`PayloadFeature = Identification?
+    /// PayloadFeatureSpecializationPart ValuePart?`): `accept y : Item = expected;`.
+    pub value: Option<Box<Node<FeatureValue>>>,
 }
 
 impl PartialEq for PayloadClause {
     fn eq(&self, other: &Self) -> bool {
-        self.name == other.name && self.type_name == other.type_name
+        self.name == other.name && self.type_name == other.type_name && self.value == other.value
     }
 }
 
@@ -1001,6 +1006,8 @@ pub struct TerminateStmt {
     pub prefix: ActionNodePrefix,
     /// Optional target being terminated; bare `terminate;` terminates the enclosing action.
     pub target: Option<Node<Expression>>,
+    /// The `ActionBody` that completes a `TerminateNode`: `;` or `{ ... }`.
+    pub body: ActionDefBody,
 }
 
 /// The prefix shared by every action-node alternative.
@@ -1369,6 +1376,8 @@ pub struct StateUsage {
     pub redefines: Option<Node<SubsettingRelationship>>,
     /// Authored reference subsetting (`::>` or `references`).
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
+    /// `ValuePart` after the declaration.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
     /// Authored `parallel`/`initial` modifier before the body, with its keyword span. See
     /// [`StateBodyModifier`].
     pub body_modifier: Option<Node<StateBodyModifier>>,

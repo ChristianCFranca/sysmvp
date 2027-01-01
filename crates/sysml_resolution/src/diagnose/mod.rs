@@ -258,6 +258,15 @@ impl<D> SemanticModel<D> {
                     if self.resolution.alias_failures.contains(&reference_id) {
                         continue;
                     }
+                    // The payload type is reported once, at the flow or the accept action.
+                    if reference.kind == ReferenceKind::FeatureTyping
+                        && self
+                            .storage
+                            .declaration_facts(reference.source)
+                            .is_some_and(|facts| facts.restates_payload_type)
+                    {
+                        continue;
+                    }
                     // Without the measurement library a unit cannot be checked at all, and its
                     // absence is an input the workspace did not supply, not a fault at each unit.
                     if reference.kind == ReferenceKind::QuantityUnit

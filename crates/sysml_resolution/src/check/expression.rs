@@ -468,6 +468,21 @@ impl<D> SemanticModel<D> {
                     }
                 }
             }
+            // A value that only names a constraint or a calculation is that expression, not the
+            // result it evaluates to: `constraint x : Limit = other;` binds no Boolean. A receiver
+            // with a scalar type has been judged above, by the declared types of the value.
+            if let Some(crate::expression::RawExpressionNodeKind::FeatureReference {
+                target: Some(target),
+                ..
+            }) = root
+            {
+                if self
+                    .kind_of(*target)
+                    .is_some_and(|kind| element_kind(kind).conforms_to(ElementKind::Expression))
+                {
+                    return None;
+                }
+            }
         }
         // The magnitude a quantity of dimension 1 evaluates to is a plain number, but its type is
         // the one its operator gives it: `mtbf / mdt` is `QuantityCalculations::'/'`, whose result
