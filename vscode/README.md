@@ -261,14 +261,14 @@ Run **Developer: Inspect Editor Tokens and Scopes** on any word to see its token
 
 ## The numbers
 
-On 134 invalid/valid pairs written from the specification by a session that never saw any tool,
-SysMVP gets 126 right, against 113 for the OMG pilot and 102 for the next free tool. Method and
-full table in the
-[repository README](https://github.com/ChristianCFranca/sysmvp#the-numbers).
+| What is measured | SysMVP |
+| --- | ---: |
+| Rules of the specification with a test, enforced today | **361** of 365 |
+| Errors in the OMG's own validation tests, reported on the same line | **251** of 254 |
+| False errors in the OMG example files that break no rule of the specification | **0** in 243 |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/conformance-light.png" alt="Seven free SysML v2 validators, the OMG pilot among them, judged by the specification. New battery of 134 pairs: SysMVP 126, OMG pilot 113, Sysmantic 102, Syside 101. Valid files with a false error, of 334: SysMVP 1." width="760" />
-</p>
+Every change to SysMVP is checked against these tests before it goes in. How they work is in the
+[repository README](https://github.com/ChristianCFranca/sysmvp#the-numbers).
 
 ## Settings
 
