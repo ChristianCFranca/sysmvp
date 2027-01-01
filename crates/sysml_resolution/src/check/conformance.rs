@@ -682,6 +682,10 @@ impl<D> SemanticModel<D> {
                 if source_role != Role::Usage {
                     return None;
                 }
+                // What an `include` may reference is `use_case_include_invalid_target`'s rule.
+                if kind == ReferenceKind::References && self.is_included_use_case(source) {
+                    return None;
+                }
                 if families_are_comparable(source_family, target_family) {
                     return None;
                 }

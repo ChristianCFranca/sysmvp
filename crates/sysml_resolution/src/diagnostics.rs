@@ -949,6 +949,9 @@ semantic_diagnostic_codes! {
     /// A subject member is preceded by another input role member.
     SubjectMemberNotFirst => "subject_member_not_first",
         "A subject member must precede the other input role members.";
+    /// SysML 7.25.1: the subject of an included use case is the subject of the containing one.
+    IncludeSubjectTypeIncompatible => "include_subject_type_mismatch",
+        "The subject of the included use case cannot be the subject of the use case that includes it.";
     /// A satisfy relationship relates endpoints of incompatible kinds.
     SatisfyInvalidEndpointKind => "satisfy_invalid_endpoint_kind",
         "This satisfy relationship relates endpoints of incompatible kinds.";
@@ -1032,6 +1035,9 @@ semantic_diagnostic_codes! {
     /// SysML 7.8.1: the values bound to the enumerated values of an enumeration are distinct.
     EnumeratedValueNotDistinct => "enumerated_value_not_distinct",
         "Two enumerated values of one enumeration evaluate to the same value.";
+    /// Guidance: the value of a feature is the feature itself.
+    FeatureValueIsItself => "feature_value_is_itself",
+        "The value of this feature is the feature itself, so it says nothing.";
     /// SysML 7.27.1: a metadata usage binds every feature of its definition.
     MetadataRequiredFeatureUnbound => "metadata_required_feature_unbound",
         "A metadata usage leaves a required feature of its definition without a value.";
@@ -1040,6 +1046,10 @@ semantic_diagnostic_codes! {
     /// KerML 7.3.4.6: a feature that subsets an ordered feature is ordered.
     SubsettingNotOrdered => "subsetting_not_ordered",
         "A feature that subsets an ordered feature must be ordered too.";
+    /// Guidance: a feature of a usage that says what it is a usage of redefines a feature declared
+    /// around that usage, because what it specializes has none of that name.
+    RedefinesEnclosingFeature => "redefines_enclosing_feature",
+        "This redefines a feature declared around the element, not one the element inherits.";
     /// KerML 7.3.4.6: one featuring type redefines a feature at most once.
     FeatureRedefinedTwice => "feature_redefined_twice",
         "A feature is redefined by more than one owned feature of the same type.";

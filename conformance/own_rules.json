@@ -84,6 +84,30 @@
    "basis": "No spec clause. SI.sysml declares `tonne` as 1.0e-3 kg and `'astronomical unit'` as 149597870691e11 m; the right values (ISO 80000-4, SI Brochure) are 1000 kg and 149597870700 m. Decision in docs/spec-interpretations.md: warn at each use and never convert with the factor.",
    "fixture": "tests/snapshots/conformance/library_unit_wrong_factor.md",
    "evidence": "No instance in omg-corpus or xpect."
+  },
+  {
+   "code": "subject_member_not_first",
+   "basis": "Only the warning: an include whose body gives an actor and no subject. validateCaseUsageSubjectParameterPosition (SysML 8.3.22.3) asks for the subject first in every case usage, an IncludeUseCaseUsage too, but the example of 7.25.3 (p. 148) writes `include 'enter vehicle' { actor :>> driver = ...; }`. The same position in any other requirement or case is an error. Decision in docs/spec-interpretations.md, \"What the body of an include says\".",
+   "fixture": "tests/snapshots/conformance/include_without_subject.md",
+   "evidence": "No instance in omg-corpus or xpect as a warning: each include of the OMG files writes `subject vehicle;` first. The pilot reports it as the error \"Subject must be first parameter\"."
+  },
+  {
+   "code": "include_subject_type_mismatch",
+   "basis": "SysML 7.25.1 (p. 145): the subject of the included use case is that of the containing one, so it \"must have a definition that is compatible\". No validation constraint states it. Only types of which neither specializes the other are reported.",
+   "fixture": "tests/snapshots/conformance/include_subject_type.md",
+   "evidence": "No instance in omg-corpus or xpect. The pilot warns (\"Bound features should have conforming types\") when the include writes its subject, and says nothing for `include rest;`. Checked as not reported: a use case of Vehicle in one of Car and the other way round, where the pilot is silent too."
+  },
+  {
+   "code": "redefines_enclosing_feature",
+   "basis": "Modeling guidance: KerML 8.2.3.5 looks a redefined name up outside the type when the type does not have it, so `include checkTyres { actor :>> driver; }` redefines the driver of the use case around it when checkTyres has none. The model is valid, and the actor of checkTyres is left unbound without a word.",
+   "fixture": "tests/snapshots/conformance/redefines_enclosing_feature.md",
+   "evidence": "From a user model. Twelve legitimate uses in omg-corpus shaped the rule and are not reported: features of a package (Packets.sysml:23, Interaction Realization-1 and -2, 7a1-Variant Configuration) and variants that redefine a feature of their variation (7b-Variant Configurations.sysml:103 and 108)."
+  },
+  {
+   "code": "feature_value_is_itself",
+   "basis": "Modeling guidance: KerML 8.2.3.5 looks the name of a value up in the owner first, so in `actor :>> driver = driver;` both names are the same feature. The binding is valid and says nothing.",
+   "fixture": "tests/snapshots/conformance/feature_value_is_itself.md",
+   "evidence": "From a user model. No instance in omg-corpus or xpect."
   }
  ]
 }

@@ -301,7 +301,9 @@ impl<D> SemanticModel<D> {
                         &code,
                         reference.kind,
                         &spelling,
-                        source.owner.and_then(|owner| self.effective_name(owner)),
+                        source
+                            .owner
+                            .and_then(|owner| self.name_or_included_name(owner)),
                     );
                     if let Some(untyped) = untyped_owner {
                         let name = self.display_name(untyped);

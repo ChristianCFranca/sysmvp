@@ -452,8 +452,8 @@ pub(crate) struct DeclarationFacts {
     pub(crate) is_trigger_payload_parameter: bool,
     /// This Succession is the one owned member synthesized by a TransitionUsage's `then` clause.
     pub(crate) is_transition_succession: bool,
-    /// This UseCaseUsage is declared inline by `include use case`, so it is an
-    /// IncludeUseCaseUsage that includes itself.
+    /// This UseCaseUsage is declared by `include`, so it is an IncludeUseCaseUsage: it includes
+    /// the use case its ReferenceSubsetting names, or itself without one (SysML 8.3.25.2).
     pub(crate) is_included_use_case: bool,
     /// This FlowUsage is declared with `message`: its ends are the event occurrences of a
     /// SysML `MessageEvent`, not KerML FlowEnds, so the flow-end rules do not apply to them.

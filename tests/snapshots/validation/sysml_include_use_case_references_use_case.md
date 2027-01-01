@@ -28,18 +28,6 @@ package IncludeTargets {
   (document "memory://snapshot/sysml_include_use_case_references_use_case.md"
     (diagnostics
       (diagnostic
-        (severity warning)
-        (code "incompatible_subset_redefine_kind")
-        (source "semantic")
-        (range (start 5 40) (end 5 41))
-        (related-information
-          (related
-            (uri "memory://snapshot/sysml_include_use_case_references_use_case.md")
-            (range (start 1 4) (end 1 11))
-          )
-        )
-      )
-      (diagnostic
         (severity error)
         (code "use_case_include_invalid_target")
         (source "semantic")
@@ -60,18 +48,6 @@ package IncludeTargets {
 (fixture-diagnostics
   (document "memory://snapshot/sysml_include_use_case_references_use_case.md"
     (diagnostics
-      (diagnostic
-        (severity warning)
-        (code "incompatible_subset_redefine_kind")
-        (source "semantic")
-        (range (start 5 40) (end 5 41))
-        (related-information
-          (related
-            (uri "memory://snapshot/sysml_include_use_case_references_use_case.md")
-            (range (start 1 4) (end 1 11))
-          )
-        )
-      )
       (diagnostic
         (severity error)
         (code "use_case_include_invalid_target")

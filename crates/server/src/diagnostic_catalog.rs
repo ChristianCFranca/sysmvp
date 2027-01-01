@@ -1123,8 +1123,29 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "subject_member_not_first",
         severity: "error",
-        meaning: "A subject role member appears after another input role member, or the first input parameter of a requirement or case is not its subject because an owned parameter takes the position of the inherited subject and redefines it.",
+        meaning: "A subject role member appears after another input role member, or the first input parameter of a requirement or case is not its subject because an owned parameter takes the position of the inherited subject and redefines it. It is a warning in `include u { actor ... }` without a subject: validateCaseUsageSubjectParameterPosition asks for one there too, but the example of SysML 7.25.3 leaves it out.",
         typical_fix: "Move the `subject` declaration before actor or stakeholder role members. When the subject is inherited, declare it first (`subject;` or `subject :>> s;`) so other parameters do not take its position.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "include_subject_type_mismatch",
+        severity: "warning",
+        meaning: "The subject of an included use case is the subject of the use case that includes it (SysML 7.25.1), so it \"must have a definition that is compatible\". Here no type of one specializes a type of the other. When the include gives the subject a value of its own, that value is compared instead. SysML has no validation constraint for it.",
+        typical_fix: "Include a use case about the same subject, or make the other element an actor. Use a separate use case when the system in focus changes.",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "redefines_enclosing_feature",
+        severity: "warning",
+        meaning: "Modeling guidance: the name after `:>>` is not a feature of what the usage is typed by, specializes or includes, and it is one of something around the usage. The model is valid, but it adds a feature that redefines the outer one, and the feature that was probably meant is left as it was.",
+        typical_fix: "Write the name the type or the included use case declares. If the outer feature is meant, qualify it (`:>> prepareTrip::driver`).",
+        editor_quick_fixes: None,
+    },
+    DiagnosticCatalogEntry {
+        code: "feature_value_is_itself",
+        severity: "warning",
+        meaning: "Modeling guidance: the value of a feature is only that feature's own name, as in `actor :>> driver = driver;`. A name is looked up in the owner first (KerML 8.2.3.5), where it is the feature itself, so the value says nothing and the outer feature of that name is not connected.",
+        typical_fix: "Qualify the name of the outer feature: `actor :>> driver = prepareTrip::driver;`.",
         editor_quick_fixes: None,
     },
     DiagnosticCatalogEntry {
@@ -1626,6 +1647,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
 const MODELING_GUIDANCE_CODES: &[&str] = &[
     "ambiguous_imported_name",
     "duplicate_root_package",
+    "feature_value_is_itself",
     "flow_direction_incompatible",
     "flow_end_direction_reversed",
     "flow_item_type_incompatible",
@@ -1636,6 +1658,7 @@ const MODELING_GUIDANCE_CODES: &[&str] = &[
     "missing_library_context",
     "multiple_final_states",
     "package_shadows_library",
+    "redefines_enclosing_feature",
     "untyped_part_usage",
 ];
 

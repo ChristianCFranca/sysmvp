@@ -242,6 +242,96 @@ so `drill.motor.mass` is 9. A variation that declares another multiplicity (`mot
 still not decided. Fixture:
 [value_through_variant_of_usage](../tests/snapshots/resolution/value_through_variant_of_usage.md).
 
+### What the body of an include says
+
+```sysml
+use case checkTyres { subject vehicle : Vehicle; actor driver : Person; }
+use case prepareTrip {
+    subject vehicle : Vehicle;
+    actor driver : Person;
+    include checkTyres {
+        subject vehicle;
+        actor :>> driver = prepareTrip::driver;
+    }
+}
+```
+
+`include checkTyres { ... }` is an IncludeUseCaseUsage that reference-subsets `checkTyres` (SysML
+2.0 8.3.25.2), so its body is that of any use case usage and every rule applies to it. Until
+0.15.1 SysMVP recorded only the name after `include` and dropped the body without a word.
+
+Decisions (2027-01-01):
+
+- **A name that nothing declares** (`actor :>> driveraa`) is the usual **error**,
+  `unresolved_reference`. Fixture: [include_body](../tests/snapshots/conformance/include_body.md).
+- **An actor and no subject** is a **warning**, `subject_member_not_first`. The spec contradicts
+  itself: `validateCaseUsageSubjectParameterPosition` (8.3.22.3) wants the subject first in every case
+  usage, and the example of 7.25.3 (p. 148) includes `'enter vehicle'` with an actor only. The same
+  position in any other requirement or case, `include use case i : U { actor ...; }` too, has no such
+  example and stays an error. Fixture:
+  [include_without_subject](../tests/snapshots/conformance/include_without_subject.md).
+- **A subject of an unrelated type** is a **warning**, `include_subject_type_mismatch`. "The subject
+  of the included use case is the same as the subject of the containing use case, so the subject
+  parameter of the included use case must have a definition that is compatible" (7.25.1, p. 145), which
+  no constraint states. We read compatible as: one type specializes the other. 7.25.3 binds the
+  subject only "by default", so a subject with a value is judged by the type of the value. Fixture:
+  [include_subject_type](../tests/snapshots/conformance/include_subject_type.md).
+
+Two more warnings came from the same model and hold for any usage. Both models are valid, and the
+pilot accepts them:
+
+- `redefines_enclosing_feature`: in `include checkTyres { actor :>> driver; }`, when `checkTyres` has
+  no `driver`, the name is looked up outside (KerML 1.0 8.2.3.5) and the actor redefines the `driver`
+  of `prepareTrip`. Only a simple name is reported. Not reported: a feature of a package, which the
+  OMG interaction examples redefine on purpose; a variant that redefines a feature of its variation,
+  which it has by implicit specialization (SysML 2.0 7.6.7); a snapshot or timeslice; a usage
+  without a type. Fixture:
+  [redefines_enclosing_feature](../tests/snapshots/conformance/redefines_enclosing_feature.md).
+- `feature_value_is_itself`: in `actor :>> driver = driver;` the name of the value is looked up in the
+  include first, where `driver` is the actor itself. Fixture:
+  [feature_value_is_itself](../tests/snapshots/conformance/feature_value_is_itself.md).
+
+In a General View an include that names a use case is still the `«include»` arrow to it, not a box.
+
+### Names in the value and the body of every usage
+
+`include` was not alone. A usage takes a value and a body whatever its keyword (SysML 2.0 8.2.2.6.2,
+`UsageCompletion = ValuePart? UsageBody`), and a name in either has to resolve (KerML 1.0 8.2.3.5).
+On 2027-01-01 we put a name that nothing declares in the value and in the body of each construct, 152
+forms, and compared the answers with the pilot. Until then these forms passed without a word:
+
+- the value of an action, actor, calc, connection, interface, enumeration, flow, message, objective,
+  port, rendering, requirement or view usage, and of `satisfy requirement` and `verify requirement`;
+- the body of `return x : T { ... }`, `succession ... { ... }`, `first a then b { ... }`,
+  `transition ... { ... }` and `verify r { ... }`.
+
+All of them are now the usual **error**, `unresolved_reference`. The body of `satisfy r`, `verify r`
+and `entry`, `do` or `exit a` can use the features of what it names, because the usage
+reference-subsets it. Fixtures, with one package for each form:
+[usage_values_are_read](../tests/snapshots/conformance/usage_values_are_read.md),
+[usage_bodies_are_read](../tests/snapshots/conformance/usage_bodies_are_read.md) and, with names that
+exist, [usage_values_and_bodies_valid](../tests/snapshots/conformance/usage_values_and_bodies_valid.md).
+
+Known gaps:
+
+- The body of a `stakeholder` and the value of the payload of a flow (`flow of y : Item = z from ...`)
+  are still not checked, because the parser does not keep them.
+- A value is refused as a syntax error, although the grammar allows it, on a state, use case,
+  analysis, verification, case, constraint, concern, viewpoint, stakeholder, `include`, `exhibit`,
+  `assert constraint`, `require c`, `render rendering` or `accept` payload.
+
+### The name of an unnamed `return`
+
+`calc def F { return : Item; }` gives its result no name. The result has to redefine the result of
+each calculation that `F` specializes (SysML 2.0 8.4.15.1, KerML `checkFeatureResultRedefinition`),
+and a feature without a name takes the one of the first feature it redefines (KerML
+`Feature::effectiveName`). In the end that is `Performances::Evaluation::result`.
+
+Decision (2027-01-01): `F::result` and `f.result.x` find an unnamed `return`. When `F` specializes a
+calculation with `return res : Item;`, the name is `res`, and `F::result` is an error. Views, tables
+and outlines show that name too. Until then `F::result` was reported as unresolved. Fixture:
+[unnamed_return](../tests/snapshots/conformance/unnamed_return.md).
+
 ### Comparing enumerated values
 
 `enum def Mode { enum normal; enum degraded; }` gives its values no expression. An enumeration

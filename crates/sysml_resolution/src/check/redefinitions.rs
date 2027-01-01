@@ -11,6 +11,9 @@
 //!   different position violates it. With more than one general behavior, a general parameter
 //!   left without a redefining parameter violates it as well; with one general, the parameters
 //!   it does not redefine are inherited and the rule holds.
+//! - Guidance: in a usage that says what it is a usage of, `:>> x` is expected to name a feature of
+//!   that. When there is none, the name goes on to the namespaces around the usage (KerML 8.2.3.5),
+//!   and the redefinition is valid but adds a feature instead of changing the inherited one.
 //!
 //! Only declarations in the workspace are judged, and a relationship that did not settle to one
 //! target leaves its rule unanswered.
@@ -37,6 +40,7 @@ impl<D> SemanticModel<D> {
         let parameters = owned_parameters(&self.storage)?;
         for id in declared.iter().copied() {
             self.collect_ordered_subsetting(id, diagnostics)?;
+            self.collect_enclosing_redefinition(id, diagnostics)?;
             self.collect_repeated_redefinition(id, diagnostics)?;
             self.collect_parameter_redefinition_order(id, &parameters, diagnostics)?;
         }
@@ -73,6 +77,99 @@ impl<D> SemanticModel<D> {
                     "'{}' subsets the ordered feature '{}', so it must be declared `ordered` too.",
                     self.display_name(id),
                     self.display_name(target),
+                ),
+                Some((target, RELATED_DECLARED)),
+            )?);
+        }
+        Ok(())
+    }
+
+    /// `include checkTyres { actor :>> driver; }` where `checkTyres` has no `driver` and the use
+    /// case around it does. Only a simple name is judged: a qualified one (`prepareTrip::driver`)
+    /// says which feature it means. Three uses of a feature from outside are deliberate:
+    ///
+    /// - a snapshot or timeslice is a portion of what is around it;
+    /// - a variant implicitly specializes the variation around it, so it has its features (SysML
+    ///   7.6.7, `checkUsageVariationUsageSpecialization`);
+    /// - a feature of a package belongs to no type, and the OMG training models redefine such
+    ///   features to realize an interaction (`event occurrence :>> driver_a`).
+    fn collect_enclosing_redefinition(
+        &self,
+        id: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        const GENERALS: &[ReferenceKind] = &[
+            ReferenceKind::FeatureTyping,
+            ReferenceKind::Subsetting,
+            ReferenceKind::Redefinition,
+            ReferenceKind::References,
+        ];
+        let owner_of = |id: DeclarationId| self.storage.declaration(id)?.owner;
+        let Some(usage) = owner_of(id).filter(|owner| {
+            self.metaclass_of_kind(*owner, ElementKind::Usage)
+                && self
+                    .storage
+                    .declaration_facts(*owner)
+                    .is_some_and(|facts| facts.portion_kind.is_none())
+        }) else {
+            return Ok(());
+        };
+        let generals = self.authored_references(usage, GENERALS);
+        // Without a settled general, what the usage inherits is not known.
+        let Some(general) = generals
+            .first()
+            .and_then(|(reference, _)| self.settled_target(*reference))
+            .filter(|_| {
+                generals
+                    .iter()
+                    .all(|(reference, _)| self.settled_target(*reference).is_some())
+            })
+        else {
+            return Ok(());
+        };
+        for (reference_id, reference) in
+            self.authored_references(id, &[ReferenceKind::Redefinition])
+        {
+            if !matches!(self.storage.paths.get(reference.path), Some(([_], false))) {
+                continue;
+            }
+            let Some(target) = self.settled_target(reference_id) else {
+                continue;
+            };
+            let Some(declarer) = owner_of(target) else {
+                continue;
+            };
+            let has_member = |namespace: DeclarationId| {
+                namespace == declarer || self.specializes(namespace, declarer)
+            };
+            let is_variant =
+                self.effective_membership_role(usage) == Some(crate::MembershipRole::Variant);
+            if has_member(usage)
+                || (is_variant && owner_of(usage).is_some_and(has_member))
+                || !self.metaclass_of_kind(declarer, ElementKind::Type)
+            {
+                continue;
+            }
+            let Some(around) = std::iter::successors(owner_of(usage), |id| owner_of(*id))
+                .find(|namespace| has_member(*namespace))
+            else {
+                continue;
+            };
+            let name = self.known_name(target);
+            diagnostics.push(self.reference_message_diagnostic(
+                reference,
+                DiagnosticCode::RedefinesEnclosingFeature,
+                DiagnosticSeverity::Warning,
+                format!(
+                    "'{}' has no '{name}', so this redefines the '{name}' of {}.{}",
+                    self.known_name(general),
+                    self.effective_name(around).map_or_else(
+                        || "an element around it".to_owned(),
+                        |around| format!("'{around}'"),
+                    ),
+                    self.qualified_from(around, target)
+                        .map(|name| format!(" If that is what you mean, write `{name}`."))
+                        .unwrap_or_default(),
                 ),
                 Some((target, RELATED_DECLARED)),
             )?);

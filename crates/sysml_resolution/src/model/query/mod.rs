@@ -37,6 +37,7 @@ use crate::index::bindings as binding;
 use crate::index::documents::leaf_ranges_containing;
 use crate::index::documents::record_visited_index_entries;
 use crate::index::types;
+use crate::lower::facts::AuthoredReference;
 use crate::lower::facts::Declaration;
 use crate::lower::facts::FilterForm;
 use crate::lower::facts::MetadataAnnotationForm as LoweredMetadataAnnotationForm;
@@ -2063,26 +2064,55 @@ impl<D> SemanticModel<D> {
     /// `ownedUseCase->selectByKind(IncludeUseCaseUsage).useCaseIncluded`: each `include` of the
     /// use case, as the use case it references or, declared inline, itself.
     fn included_use_cases(&self, use_case: DeclarationId) -> Box<[SymbolId]> {
-        let mut values = self
-            .relationships_of_kinds(use_case, &[ReferenceKind::IncludeUseCase])
+        self.child_declarations(use_case)
             .iter()
-            .filter_map(|relationship| match relationship.target {
-                RelationshipTarget::Resolved(target) => Some(target),
-                _ => None,
+            .copied()
+            .filter(|member| self.is_included_use_case(*member))
+            .filter_map(|member| match self.included_reference(member) {
+                Some((reference, _)) => self.settled_target(reference),
+                None => Some(member),
             })
-            .collect::<Vec<_>>();
-        values.extend(
-            self.child_declarations(use_case)
-                .iter()
-                .copied()
-                .filter(|member| {
-                    self.storage
-                        .declaration_facts(*member)
-                        .is_some_and(|facts| facts.is_included_use_case)
-                })
-                .filter_map(|member| self.symbol_id(member)),
-        );
-        values.into_boxed_slice()
+            .filter_map(|included| self.symbol_id(included))
+            .collect()
+    }
+
+    /// Whether the declaration is an IncludeUseCaseUsage.
+    pub(crate) fn is_included_use_case(&self, id: DeclarationId) -> bool {
+        self.storage
+            .declaration_facts(id)
+            .is_some_and(|facts| facts.is_included_use_case)
+    }
+
+    /// The reference by which an IncludeUseCaseUsage names the use case it includes (`include u;`,
+    /// `include use case i references u;`). `None` for one that includes itself, and for any other
+    /// declaration.
+    pub(crate) fn included_reference(
+        &self,
+        id: DeclarationId,
+    ) -> Option<(AuthoredReferenceId, &AuthoredReference)> {
+        self.is_included_use_case(id)
+            .then(|| self.authored_references(id, &[ReferenceKind::References]))?
+            .into_iter()
+            .next()
+    }
+
+    /// `member` as it is written from inside `namespace` when something nearer hides its simple
+    /// name: `prepareTrip::driver`. `None` when one of them has no name to write.
+    pub(crate) fn qualified_from(
+        &self,
+        namespace: DeclarationId,
+        member: DeclarationId,
+    ) -> Option<String> {
+        let (namespace, member) = (self.escaped_name(namespace)?, self.escaped_name(member)?);
+        Some(format!("{namespace}::{member}"))
+    }
+
+    /// [`Self::effective_name`], and for an unnamed `include u { ... }` the name of `u`.
+    pub(crate) fn name_or_included_name(&self, id: DeclarationId) -> Option<&str> {
+        self.effective_name(id).or_else(|| {
+            let (reference, _) = self.included_reference(id)?;
+            self.effective_name(self.settled_target(reference)?)
+        })
     }
 
     /// The `filter` conditions an owner declares, in authored order

@@ -27,8 +27,8 @@ use crate::trace_query::{
 };
 use crate::type_query::{Conformance, SpecializationScope};
 use crate::{
-    AnnotationForm, MembershipRole, OccurrenceRole, QueryAnswer, QueryOutcome, SourceLocation,
-    SymbolId, TextPosition,
+    AnnotationForm, MembershipRole, QueryAnswer, QueryOutcome, SourceLocation, SymbolId,
+    TextPosition,
 };
 
 mod scope;
@@ -388,7 +388,7 @@ impl<D> SemanticModel<D> {
         })
     }
 
-    pub(super) fn specializes(&self, specific: DeclarationId, general: DeclarationId) -> bool {
+    pub(crate) fn specializes(&self, specific: DeclarationId, general: DeclarationId) -> bool {
         self.conformance(specific, general, SpecializationScope::AnySpecialization)
             == Conformance::Conforms
     }
@@ -1207,38 +1207,6 @@ impl<D> SemanticModel<D> {
                 }
             }
             _ => {}
-        }
-        // `include u;` has no declaration of its own: the reference is the owner's.
-        for (reference, authored) in self.authored_references(id, &[ReferenceKind::IncludeUseCase])
-        {
-            let Some(document) = self.storage.declaration(id).map(|value| value.document) else {
-                continue;
-            };
-            let (Some(handle), Ok(range)) = (
-                self.document_handle(document),
-                document_range(&self.storage, document, &authored.span),
-            ) else {
-                continue;
-            };
-            let (owner, included) = (vec![End::element(id)], vec![self.trace_end(reference)]);
-            let (lower, upper, member) = if is_behavior(element_kind(kind)) {
-                (included, owner, Member::OfUpper)
-            } else {
-                (owner, included, Member::OfLower)
-            };
-            statements.push(Statement {
-                kind: TraceKind::Include,
-                identity: None,
-                keyword: None,
-                location: SourceLocation {
-                    document: handle,
-                    range,
-                    role: OccurrenceRole::Reference,
-                },
-                lower,
-                upper,
-                member,
-            });
         }
     }
 

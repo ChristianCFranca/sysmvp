@@ -434,24 +434,6 @@ fn variant_with_an_unresolvable_target_stays_explicitly_unresolved() {
 }
 
 #[test]
-fn use_case_include_with_an_unresolvable_target_stays_explicitly_unresolved() {
-    let output = build_semantic_sexpr(
-        "package Demo {\n\
-         \tuse case def MainUseCase {\n\
-         \t\tinclude missingUseCase;\n\
-         \t}\n\
-         }\n",
-    );
-    assert!(
-        output.contains("(kind includeUseCase)")
-            && output.contains("(authored-target \"missingUseCase\")")
-            && output.contains("(status unresolved)"),
-        "expected the unresolvable include target to stay explicitly unresolved (not \
-         fabricated), got:\n{output}"
-    );
-}
-
-#[test]
 fn ref_decl_with_an_unresolvable_typing_target_stays_explicitly_unresolved() {
     let output = build_semantic_sexpr(
         "package Demo {\n\

@@ -31,8 +31,8 @@ const EXPECTED_KPAR_COUNT: usize = 10;
 const EXPECTED_DOCUMENT_COUNT: usize = 94;
 
 // These are warnings for unproven refinements, never errors on normative library content.
-// Seven defaults narrow generic numeric results; ShapeItems::Pyramid::wallNumber additionally
-// needs positivity from geometric constraints. Canonical refinement proofs are tracked in #437.
+// Seven defaults and the `dimension` of CartesianVectorOf narrow generic numeric results;
+// ShapeItems::Pyramid::wallNumber additionally needs positivity from geometric constraints. Canonical refinement proofs are tracked in #437.
 //
 // One error is a real defect of the pinned `2026-04` library: `Flows::Message` inherits the
 // KerML ends of `Transfers::Transfer` without redefining them as usages, which the Pilot's
@@ -47,12 +47,19 @@ const EXPECTED_DIAGNOSTICS: &[(&str, usize)] = &[
     // binds `item :>> elements` inside an attribute. The specification wins
     // over the OMG library here; see docs/spec-interpretations.md (S3-001).
     ("attribute_feature_composite", 1),
-    ("attribute_value_type_mismatch", 8),
+    ("attribute_value_type_mismatch", 9),
+    // ShapeItems.sysml:729: in `item :>> rf { attribute :>> width = rf.width; }` the value is the
+    // feature that receives it.
+    ("feature_value_is_itself", 1),
     ("flow_definition_end_not_usage", 1),
     // KerML 1.0 7.4.7.2 (K3-007), a warning because the normative Systems Library
     // breaks it: SendAction, AcceptMessageAction, DecisionTransitionAction and Flow
     // specialize several behaviors without redefining every parameter.
     ("general_parameter_not_redefined", 4),
+    // ShapeItems.sysml redefines `length`, `semiMajorAxis` and `semiMinorAxis` inside edges that are
+    // declared without the type that has them (`item e1 [1];`), so the name found is the one of the
+    // shape around the edge. Valid, and what the warning is for.
+    ("redefines_enclosing_feature", 19),
     // KerML 1.0 7.3.4.4 (K2-028), a warning because the normative libraries (KerML.kerml,
     // SysML.sysml, Links, Objects, the connection libraries) subset ordered features
     // without `ordered`. See docs/spec-interpretations.md.
@@ -215,6 +222,7 @@ fn bundled_standard_library_diagnostic_inventory_is_ratcheted() {
                 ("RealFunctions.kerml", 49),
                 ("RealFunctions.kerml", 53),
                 ("SequenceFunctions.kerml", 71),
+                ("VectorFunctions.kerml", 175),
                 ("ShapeItems.sysml", 840),
             ],
             "only the tracked unproven scalar refinements are admitted"
@@ -228,7 +236,7 @@ fn bundled_standard_library_diagnostic_inventory_is_ratcheted() {
         );
         assert_eq!(
             report.summary.warning_count,
-            79,
+            100,
             "bundled standard-library warnings changed:\n  {}",
             offenders.join("\n  ")
         );

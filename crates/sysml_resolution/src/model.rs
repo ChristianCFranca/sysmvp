@@ -1181,18 +1181,6 @@ pub(crate) enum ReferenceKind {
     /// [`AuthoredImportFacts`] and are judged by import conformance, which says nothing about what
     /// a view shows.
     ViewExpose,
-    /// The authored `target` of an `include <includedUseCase>;` body element inside a `use case
-    /// def`/`use case` usage body (BNF `UseCaseDefBodyElement::IncludeUseCase`/
-    /// `ThenIncludeUseCase`, `ast::IncludeUseCase.target`) -- the referenced use case is an
-    /// ordinary owned feature (a use case usage), not necessarily a type, so it resolves through
-    /// the same `DeclarationDomain::Any` lexical lookup fixed point as `Succession`/
-    /// `SatisfySource` rather than the Subclassification/FeatureTyping `Type` domain. Sourced
-    /// directly at the enclosing use case declaration (no anonymous nested-declaration scope
-    /// shift), mirroring `Variant`'s single-operand shape rather than
-    /// `Succession`'s paired-ends shape, since `include` carries only one target reference.
-    /// Optional multiplicity (`IncludeUseCase.multiplicity`) and a nested body
-    /// (`IncludeUseCase.body`, always `Semicolon` in practice) are out of scope for this slice.
-    IncludeUseCase,
     /// The authored `source` operand (`left`) of a `bind <source> = <target>;` body element (BNF
     /// `Bind`, `ast::Bind.left`) or a package-level `binding` statement (BNF
     /// `BindingConnectorUsage`, `ast::BindingConnectorUsage.left`) -- both the shorthand
@@ -1468,7 +1456,6 @@ reference_kinds![
     AllocateTarget,
     BindSource,
     BindTarget,
-    IncludeUseCase,
     ViewExpose,
     MemberAccessOperand,
     InvocationCallee,

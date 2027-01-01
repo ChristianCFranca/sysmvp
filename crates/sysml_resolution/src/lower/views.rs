@@ -251,11 +251,12 @@ impl SemanticModelBuilder {
             node.value.membership.span,
         )?;
         self.lower_occurrence_prefix_members(document, declaration, &node.value.prefix)?;
-        // Constructs the canonical value Expression/result and preserves its authored spelling,
-        // as `lower_part_usage` does.
-        if let Some(feature_value) = &node.value.value {
-            self.record_feature_value(document, declaration, feature_value)?;
-        }
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::ViewDefinitionMember,
+            node.value.value.as_ref(),
+        )?;
         if let Some(relationship) = &node.value.typing {
             self.lower_typing_relationship_impl(
                 document,
@@ -440,11 +441,12 @@ impl SemanticModelBuilder {
             )?,
             node.value.membership.span,
         )?;
-        // Constructs the canonical value Expression/result and preserves its authored spelling.
-        // This usage family does not yet classify the expression operands.
-        if let Some(feature_value) = &node.value.value {
-            self.record_feature_value(document, declaration, feature_value)?;
-        }
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::RenderingDefinitionMember,
+            node.value.value.as_ref(),
+        )?;
         // Every comma-separated target: `rendering r : RD1, RD2;` has two types, which
         // `validateRenderingUsageType_` then reports.
         if let Some(typing) = &node.value.typing {

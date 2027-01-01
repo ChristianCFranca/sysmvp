@@ -112,9 +112,7 @@ impl SemanticModelBuilder {
             crate::MembershipRole::ReturnParameter,
             node.span,
         )?;
-        if let Some(value) = &node.value.value {
-            self.record_feature_value(document, declaration, value)?;
-        }
+        self.lower_value_assignment(document, declaration, family, node.value.value.as_ref())?;
         if let ReturnRefBody::Brace { elements, .. } = &node.value.body.value {
             for element in elements {
                 match &element.value {
@@ -391,9 +389,10 @@ impl SemanticModelBuilder {
     /// passengers : Person[0..4];`, `actor driver : Person { doc /* ... */ }`, `actor #B a;`)
     /// found in a use-case-family body (`kind` `CaseActor`) or a requirement-family body (`kind`
     /// `RequirementActor`): ownership, the
-    /// `ActorMembership`'s visibility, a `FeatureTyping` reference to the declared type, and the
-    /// `#Tag` extension keywords. The bare untyped form (`actor environment;`) authors no type,
-    /// so it contributes the declaration and its membership and no typing reference.
+    /// `ActorMembership`'s visibility, a `FeatureTyping` reference to the declared type, its
+    /// value, and the `#Tag` extension keywords. The bare untyped form (`actor environment;`)
+    /// authors no type, so it contributes the declaration and its membership and no typing
+    /// reference.
     pub(crate) fn lower_actor_usage(
         &mut self,
         document: DocumentIdx,
@@ -444,9 +443,12 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.redefines {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
-        if let Some(value) = &node.value.value {
-            self.record_feature_value(document, declaration, value)?;
-        }
+        let family = if kind == DeclarationKind::RequirementActor {
+            UnsupportedFamily::RequirementDefinitionMember
+        } else {
+            UnsupportedFamily::CaseDefinitionMember
+        };
+        self.lower_value_assignment(document, declaration, family, node.value.value.as_deref())?;
         self.lower_usage_extension_keywords(document, declaration, &node.value.extension_keywords)?;
         self.lower_definition_body(document, declaration, &node.value.body)
     }
@@ -608,7 +610,10 @@ impl SemanticModelBuilder {
                 import: None,
             })?;
         }
-        Ok(())
+        match &node.value.body {
+            Some(body) => self.lower_requirement_shaped_body(document, declaration, body, family),
+            None => Ok(()),
+        }
     }
 
     /// Lowers a `SatisfyRequirementUsage` body element (`ast::SatisfyRequirementUsage`) as an
@@ -632,8 +637,8 @@ impl SemanticModelBuilder {
     /// declares the satisfied requirement inline: the satisfy usage *is* that requirement usage
     /// (8.4.17.3), named by the declaration and typed by the shared `FeatureSpecializationPart`.
     /// It carries no `SatisfySource` reference, and the satisfy projection publishes the usage
-    /// itself as the satisfied requirement. Out of scope, left as an explicit `family`
-    /// unsupported diagnostic: the members of the `RequirementBody` the usage owns.
+    /// itself as the satisfied requirement. The members of the body are those of any requirement
+    /// usage.
     pub(crate) fn lower_satisfy(
         &mut self,
         document: DocumentIdx,
@@ -712,6 +717,7 @@ impl SemanticModelBuilder {
             ReferenceKind::Crosses,
             &node.value.crosses,
         )?;
+        self.lower_value_assignment(document, declaration, family, node.value.value.as_ref())?;
         self.lower_requirement_shaped_body(document, declaration, &node.value.body, family)
     }
 
@@ -858,92 +864,86 @@ impl SemanticModelBuilder {
         Ok(())
     }
 
-    /// Lowers an `include <includedUseCase>;` body element inside a `use case def`/`use case`
-    /// usage body (BNF `UseCaseDefBodyElement::IncludeUseCase`, `ast::IncludeUseCase`) -- see
-    /// `ReferenceKind::IncludeUseCase`'s doc comment: a single-operand reference to an existing
-    /// use case, sourced directly at the enclosing use case declaration (no anonymous
-    /// nested-declaration scope shift), mirroring `lower_variant_usage`'s shape.
+    /// Lowers an `include` member (BNF `IncludeUseCaseUsage`, `ast::IncludeUseCase`) as the
+    /// `UseCaseUsage` it declares, owned by the including case, with everything its body says.
+    ///
+    /// `include <ref> { ... }` names the included use case by its `OwnedReferenceSubsetting` and
+    /// declares no name; `include use case <name> [: Type] { ... }` declares the use case inline.
+    /// Either way the usage inherits the members of what it includes, so a member of its body can
+    /// redefine them (SysML 7.25.3).
     pub(crate) fn lower_include_use_case(
         &mut self,
         document: DocumentIdx,
         declaration: DeclarationId,
         node: &Node<IncludeUseCase>,
     ) -> Result<(), ConstructionError> {
-        match node.value.target {
-            // `include <ref>;`: a reference to an existing use case, sourced at the owner.
-            Some(target) => {
-                let span = self.documents[document.index()]
-                    .parsed
-                    .qualified_reference(target)
-                    .ok_or(ConstructionError::InvalidParserReference)?
-                    .metadata
-                    .span;
-                self.push_reference(PendingReference {
-                    source: declaration,
-                    kind: ReferenceKind::IncludeUseCase,
-                    document,
-                    local: target,
-                    flags: RelationshipFlags::default(),
-                    span,
-                    import: None,
-                })?;
-            }
-            // `include use case <name> [: Type] ...;` (`IncludeUseCaseUsage`'s second
-            // alternative, SysML BNF 2300-2306): declares the included use case inline as a
-            // `UseCaseUsage` owned by the including case, with `IncludeUseCase` as its membership
-            // role -- the same shape `lower_satisfy` gives an inline requirement declaration.
-            None => {
-                let usage = node.value.declaration.as_ref();
-                let name = self.intern_short_name(
-                    document,
-                    usage.and_then(|usage| usage.value.identification.name),
-                )?;
-                let included = self.push_typed_declaration(
-                    document,
-                    Some(declaration),
-                    DeclarationKind::UseCaseUsage,
-                    name,
-                    node.span,
-                    DeclarationFacts {
-                        multiplicity: multiplicity_facts(
-                            usage.and_then(|usage| usage.value.multiplicity.as_ref()),
-                        ),
-                        is_included_use_case: true,
-                        ..DeclarationFacts::none()
-                    },
-                )?;
-                self.push_membership(
-                    included,
-                    MembershipKind::Feature,
-                    Visibility::Default,
-                    node.span,
-                )?;
-                if let Some(usage) = usage {
-                    if let Some(relationship) = &usage.value.typing {
-                        self.lower_typing_relationship(document, included, relationship)?;
-                    }
-                    if let Some((relationship, _)) = &usage.value.subsets {
-                        self.lower_subsetting_relationship(document, included, relationship)?;
-                    }
-                    if let Some(relationship) = &usage.value.redefines {
-                        self.lower_subsetting_relationship(document, included, relationship)?;
-                    }
-                    self.lower_single_target_subsettings(
-                        document,
-                        included,
-                        ReferenceKind::References,
-                        &usage.value.references,
-                    )?;
-                }
-                self.lower_case_family_def_body(
-                    document,
-                    included,
-                    &node.value.body,
-                    UnsupportedFamily::UseCaseDefinitionMember,
-                )?;
-            }
+        let usage = node.value.declaration.as_ref();
+        let name = self.intern_short_name(
+            document,
+            usage.and_then(|usage| usage.value.identification.name),
+        )?;
+        let included = self.push_typed_declaration(
+            document,
+            Some(declaration),
+            DeclarationKind::UseCaseUsage,
+            name,
+            node.span,
+            DeclarationFacts {
+                multiplicity: multiplicity_facts(
+                    usage
+                        .and_then(|usage| usage.value.multiplicity.as_ref())
+                        .or(node.value.multiplicity.as_ref()),
+                ),
+                is_included_use_case: true,
+                ..DeclarationFacts::none()
+            },
+        )?;
+        self.push_membership(
+            included,
+            MembershipKind::Feature,
+            Visibility::Default,
+            node.span,
+        )?;
+        if let Some(target) = node.value.target {
+            let span = self.documents[document.index()]
+                .parsed
+                .qualified_reference(target)
+                .ok_or(ConstructionError::InvalidParserReference)?
+                .metadata
+                .span;
+            self.push_reference(PendingReference {
+                source: included,
+                kind: ReferenceKind::References,
+                document,
+                local: target,
+                flags: RelationshipFlags::default(),
+                span,
+                import: None,
+            })?;
         }
-        Ok(())
+        if let Some(usage) = usage {
+            if let Some(relationship) = &usage.value.typing {
+                self.lower_typing_relationship(document, included, relationship)?;
+            }
+            if let Some((relationship, _)) = &usage.value.subsets {
+                self.lower_subsetting_relationship(document, included, relationship)?;
+            }
+            if let Some(relationship) = &usage.value.redefines {
+                self.lower_subsetting_relationship(document, included, relationship)?;
+            }
+            self.lower_single_target_subsettings(
+                document,
+                included,
+                ReferenceKind::References,
+                &usage.value.references,
+            )?;
+        }
+        self.lower_case_family_def_body(
+            document,
+            included,
+            &node.value.body,
+            UnsupportedFamily::UseCaseDefinitionMember,
+        )
     }
 
     /// Lowers a `requirement def` (BNF RequirementDefinition), mirroring `lower_part_def`:
@@ -1072,11 +1072,12 @@ impl SemanticModelBuilder {
             )?,
             node.value.membership.span,
         )?;
-        // Constructs the canonical value Expression/result and preserves its authored spelling.
-        // This usage family does not yet classify the expression operands.
-        if let Some(feature_value) = &node.value.value {
-            self.record_feature_value(document, declaration, feature_value)?;
-        }
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::RequirementDefinitionMember,
+            node.value.value.as_ref(),
+        )?;
         if let Some(relationship) = &node.value.typing {
             self.lower_typing_relationship(document, declaration, relationship)?;
         }
