@@ -1196,13 +1196,23 @@ impl<D> SemanticModel<D> {
                         DiagnosticCode::ActionConditionNonBoolean,
                         DiagnosticSeverity::Error,
                     )?;
-                    if let Some(row) = self.resolved_expressions.body(id) {
-                        if let Some(node) = row.root.and_then(|root| row.nodes.get(root as usize)) {
-                            if row.document == declaration.document && node.span.len > 0 {
-                                diagnostic.location.range =
-                                    document_range(&self.storage, row.document, &node.span)?;
-                            }
-                        }
+                    let node_span = self
+                        .resolved_expressions
+                        .body(id)
+                        .and_then(|row| {
+                            let node = row.root.and_then(|root| row.nodes.get(root as usize))?;
+                            (row.document == declaration.document && node.span.len > 0)
+                                .then_some(node.span)
+                        })
+                        .or_else(|| {
+                            self.storage
+                                .declaration_facts(id)
+                                .and_then(|facts| facts.condition_span)
+                                .filter(|span| span.len > 0)
+                        });
+                    if let Some(span) = node_span {
+                        diagnostic.location.range =
+                            document_range(&self.storage, declaration.document, &span)?;
                     }
                     diagnostics.push(diagnostic);
                 }

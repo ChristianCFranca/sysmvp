@@ -3470,6 +3470,10 @@ impl<D> SemanticModel<D> {
             self.storage
                 .declaration_facts(id)
                 .is_some_and(|facts| facts.direction.is_some())
+                || matches!(
+                    self.effective_membership_role(id),
+                    Some(crate::MembershipRole::Parameter | crate::MembershipRole::ReturnParameter)
+                )
         };
         if is_parameter(source)
             || is_parameter(target)

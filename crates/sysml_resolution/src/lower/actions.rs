@@ -1838,6 +1838,7 @@ impl SemanticModelBuilder {
         let declaration =
             self.lower_structured_action_declaration(document, owner, decl_kind, span, prefix)?;
         if let Some(condition) = condition {
+            self.declaration_facts[declaration.index()].condition_span = Some(condition.span);
             self.push_evaluation_fact(
                 declaration,
                 self.constraint_expression_site(document, &condition.value),
@@ -1890,6 +1891,7 @@ impl SemanticModelBuilder {
             span,
             DeclarationFacts {
                 has_else_action: Some(node.else_body.is_some()),
+                condition_span: Some(node.condition.span),
                 ..DeclarationFacts::none()
             },
         )?;

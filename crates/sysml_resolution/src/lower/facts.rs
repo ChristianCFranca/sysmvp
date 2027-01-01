@@ -552,6 +552,9 @@ pub(crate) struct DeclarationFacts {
     pub(crate) is_succession_guard: bool,
     /// On the body expression of a `collect` or `select` (KerML 7.4.9.4).
     pub(crate) collection_body: Option<CollectionBodyOperator>,
+    /// Authored span of the condition expression on `if` / `while`, used as the diagnostic range
+    /// fallback when the lowered root node has a synthetic (empty) span.
+    pub(crate) condition_span: Option<Span>,
 }
 
 /// The KerML collection operator whose body an expression is.

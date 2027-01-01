@@ -312,15 +312,21 @@ impl<D> SemanticModel<D> {
     }
 
     /// SysML 8.3.17.16 / 8.4.13.8 (`TerminateAction::terminatedOccurrence : Occurrence`):
-    /// a terminate target cannot be an attribute or typed solely by data types.
+    /// a terminate target cannot be an attribute or typed solely by data types. Dotted targets
+    /// lowered via `lower_satisfy_operand` as `MemberAccessOperand` resolve to their final
+    /// feature and are checked identically.
     fn collect_terminate_target_is_occurrence(
         &self,
         terminate: DeclarationId,
         diagnostics: &mut Vec<Diagnostic>,
     ) -> Result<(), ResolutionError> {
-        for (reference_id, reference) in
-            self.authored_references(terminate, &[ReferenceKind::TerminateTarget])
-        {
+        for (reference_id, reference) in self.authored_references(
+            terminate,
+            &[
+                ReferenceKind::TerminateTarget,
+                ReferenceKind::MemberAccessOperand,
+            ],
+        ) {
             let Some(target) = self.settled_target(reference_id) else {
                 continue;
             };

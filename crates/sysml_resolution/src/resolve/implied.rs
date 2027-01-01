@@ -1290,8 +1290,6 @@ pub(crate) fn synthesize_implied_relationships(
     Ok(implied.into_boxed_slice())
 }
 
-/// The succession a `then` member declares (SysML 7.17.4).
-///
 /// Resolves the predecessor declaration recorded by a [`crate::lower::facts::ThenSource`].
 /// An initial-node marker (`first x;`) contributes a predecessor only when its reference settled.
 fn resolve_then_source(
@@ -1318,6 +1316,8 @@ fn resolve_then_source(
     }
 }
 
+/// The succession a `then` member declares (SysML 7.17.4).
+///
 /// Lowering records the predecessor on the member as [`crate::lower::facts::ThenSource`]. This
 /// publishes that fact as an implied `succession` whose target is the predecessor: the member is
 /// the succession's target end, and the relationship target is its source end. An initial-node
