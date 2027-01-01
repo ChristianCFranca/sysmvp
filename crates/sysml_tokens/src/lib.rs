@@ -61,6 +61,7 @@ fn is_declared_name(token_type: u32) -> bool {
             | TYPE_REQUIREMENT
             | TYPE_METADATA
             | TYPE_ENUM_VALUE
+            | TYPE_STRING
     )
 }
 

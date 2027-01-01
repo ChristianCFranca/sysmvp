@@ -210,12 +210,13 @@ category has its own token type with a fallback colour, so any theme paints it w
 | `sysmlDoc` | The text of a `doc` element. `//` notes and `comment` elements stay comments. |
 | `sysmlDefinition` | The name of a definition: `part def Engine`, `action def Drive`. |
 | `sysmlUsage` | The name of a usage: `part engine`, `attribute mass`, `in speed`. |
-| `sysmlRequirement` | The name of a requirement or concern, definition or usage, short name included. |
+| `sysmlRequirement` | The name of a requirement or concern, definition or usage. |
 | `sysmlMetadata` | `metadata def`, `@Safety`, `#refinement` and metadata usages. |
 | `sysmlRelationship` | `:`, `:>`, `:>>`, `specializes`, `subsets`, `redefines`, `satisfy`, `verify`... |
 | `sysmlEnumValue` | The name of an enumerated value. |
 
 Type references keep the standard `type` token, and keywords the standard `keyword` token.
+A short name, such as `<'UC-01'>`, keeps the standard `string` token on every kind of element.
 To choose your own colours, add rules by name to your `settings.json`. Leave out the
 `[Theme Name]` level to apply them to every theme:
 

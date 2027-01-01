@@ -1,5 +1,6 @@
 //! SysML element categories for editor highlighting: which declared name is a definition, a
-//! usage, a requirement, a metadata element or an enumerated value, and where each `doc` sits.
+//! usage, a requirement, a metadata element or an enumerated value, which is a short name, and
+//! where each `doc` sits.
 //!
 //! [`super::token_ranges`] is a hand-written descent that predates the parser's visitor and
 //! names spans by coarse roles. This pass refines it with the categories a modeller reads a
@@ -9,8 +10,10 @@
 //!
 //! Every declaration kind the visitor knows pushes a frame naming its category. The frame is
 //! *armed* until the first name the walk meets inside it -- the declaration's own
-//! `Identification` -- and that name (short name and name) gets the frame's category. Nested
-//! declarations push their own frames, so their names never reach the outer one.
+//! `Identification` -- and that name gets the frame's category. Nested declarations push their
+//! own frames, so their names never reach the outer one. A short name is an identifier whatever
+//! it identifies: it has one category of its own and never consumes the frame, so the order in
+//! which the walk meets the two names does not matter.
 
 use sysml_v2_parser::ast::visit::*;
 use sysml_v2_parser::ast::*;
@@ -33,7 +36,6 @@ struct Frame {
 struct Collector<'d> {
     document: &'d ParsedDocument,
     frames: Vec<Frame>,
-    capturing: Option<SyntaxRole>,
     out: Vec<CategorySpan>,
 }
 
@@ -215,24 +217,15 @@ impl Visitor for Collector<'_> {
         self.leave();
     }
 
-    fn visit_identification(&mut self, node: &Identification) {
-        if self.capturing.is_none() {
-            if let Some(role) = self.take_armed() {
-                self.capturing = Some(role);
-                walk_identification(self, node);
-                self.capturing = None;
-                return;
-            }
-        }
-        walk_identification(self, node);
-    }
-
     fn visit_declaration_name(&mut self, name: &DeclarationName) {
-        let role = self.capturing.or_else(|| self.take_armed());
-        if let Some(role) = role {
+        if let Some(role) = self.take_armed() {
             self.push_span(name.span(), role);
         }
         // A declaration name is a leaf: its span and recovery state hold no nested names.
+    }
+
+    fn visit_short_name(&mut self, name: &DeclarationName) {
+        self.push_span(name.span(), SyntaxRole::ShortName);
     }
 }
 
@@ -241,7 +234,6 @@ pub(super) fn semantic_token_categories(document: &ParsedDocument) -> Vec<Catego
     let mut collector = Collector {
         document,
         frames: Vec::new(),
-        capturing: None,
         out: Vec::new(),
     };
     collector.visit_root_namespace(document);
