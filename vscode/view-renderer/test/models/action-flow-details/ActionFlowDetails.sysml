@@ -65,4 +65,60 @@ package ActionFlowDetails {
     view details : ActionFlowView {
         expose Pipeline;
     }
+
+    // Expressions longer than one line: what comes last, the receiver or the port, is still there.
+    item def Reading {
+        attribute temperature : Real;
+        attribute pressure : Real;
+        attribute humidity : Real;
+    }
+
+    action def Report {
+        in groundStation : Receiver;
+        in measuredTemperature : Real;
+        attribute average : Real;
+        port downlinkOfTheGroundStation;
+        action sendReading send new Reading(temperature = measuredTemperature, pressure = 1.0, humidity = 0.5) to groundStation;
+        then action relay send new Reading(measuredTemperature, 1.0, 0.5) via downlinkOfTheGroundStation to groundStation;
+        then action await accept confirmationOfTheReading : Receipt via downlinkOfTheGroundStation;
+        then assign average := (measuredTemperature + measuredTemperature + average) / 3.0;
+    }
+
+    view longExpressions : ActionFlowView {
+        expose Report;
+    }
+
+    state def Reporting {
+        in groundStation : Receiver;
+        attribute average : Real;
+        entry assign average := (average + average + average + average + average) / 5.0;
+        do action report send new Reading(temperature = average, pressure = 1.0, humidity = 0.5) to groundStation;
+        exit send new Reading(average, 1.0, 0.5) to groundStation;
+    }
+
+    view longSubactions : StateTransitionView {
+        expose Reporting;
+    }
+
+    // The type of a flow and the payload it carries are told apart, with and without a name.
+    flow def Transfer;
+
+    action def Exchange {
+        action source {
+            out item sent : Payload;
+        }
+        action sink {
+            in item received : Payload;
+        }
+        flow : Transfer from source.sent to sink.received;
+        flow : Transfer of Payload from source.sent to sink.received;
+        flow typed1 : Transfer from source.sent to sink.received;
+        flow typed2 : Transfer of Payload from source.sent to sink.received;
+        flow of Payload from source.sent to sink.received;
+        succession flow : Transfer from source.sent to sink.received;
+    }
+
+    view flowLabels : ActionFlowView {
+        expose Exchange;
+    }
 }

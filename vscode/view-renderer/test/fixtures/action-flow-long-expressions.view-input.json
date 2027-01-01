@@ -1,0 +1,1275 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ScalarValues.kerml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     75,
+     15,
+     75,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     76,
+     11,
+     76,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     76,
+     27,
+     76,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     77,
+     11,
+     77,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     77,
+     33,
+     77,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     78,
+     18,
+     78,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     78,
+     28,
+     78,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     79,
+     13,
+     79,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     80,
+     15,
+     80,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     80,
+     58,
+     80,
+     77
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     80,
+     114,
+     80,
+     127
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     81,
+     20,
+     81,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     81,
+     43,
+     81,
+     62
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     81,
+     78,
+     81,
+     104
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     81,
+     108,
+     81,
+     121
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     82,
+     20,
+     82,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     82,
+     33,
+     82,
+     57
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     82,
+     60,
+     82,
+     67
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     82,
+     72,
+     82,
+     98
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     83,
+     8,
+     83,
+     91
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     83,
+     20,
+     83,
+     27
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     83,
+     32,
+     83,
+     51
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     83,
+     54,
+     83,
+     73
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     83,
+     76,
+     83,
+     83
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     86,
+     9,
+     86,
+     24
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Receipt"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Receiver"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Report"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Report::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Report::::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Report::::::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Report::average"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Report::await"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Report::await::confirmationOfTheReading"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Report::downlinkOfTheGroundStation"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Report::groundStation"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Report::measuredTemperature"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Report::relay"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Report::sendReading"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::longExpressions"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ScalarValues::Real"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 19,
+    "ownerQualifiedName": "ActionFlowDetails::Report",
+    "metaclass": "AssignmentActionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 20,
+    "ownerQualifiedName": "ActionFlowDetails::Report::",
+    "metaclass": "ReferenceUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 20,
+    "ownerQualifiedName": "ActionFlowDetails::Report::::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 20,
+    "ownerQualifiedName": "ActionFlowDetails::Report::::::",
+    "metaclass": "ReferenceUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "assignTarget",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "expressionOperand",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "expressionOperand",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "expressionOperand",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "typing",
+    "ordinal": 18
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "acceptPayloadType",
+    "ordinal": 28
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "acceptVia",
+    "ordinal": 29
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "containment",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "succession",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "typing",
+    "ordinal": 34
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "typing",
+    "ordinal": 37
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "typing",
+    "ordinal": 44
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "acceptVia",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "expressionOperand",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "sendTarget",
+    "ordinal": 23
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "succession",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "expressionOperand",
+    "ordinal": 39
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "sendTarget",
+    "ordinal": 40
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "succession",
+    "ordinal": 7
+   }
+  ],
+  "selectedView": {
+   "reference": 14,
+   "kind": "action-flow-view",
+   "name": "longExpressions",
+   "source": 24
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "action-flow-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 2,
+     "presentationKey": "p:12510d7f3c6c22a7d83321a10857e2705b08c01aed32f86ec7d68db2d00100b6",
+     "metaclass": "ActionDefinition",
+     "notationRole": "definition",
+     "name": "Report",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        11,
+        12,
+        10
+       ]
+      },
+      {
+       "kind": "ports",
+       "provenance": "direct",
+       "members": [
+        5
+       ]
+      },
+      {
+       "kind": "actions",
+       "provenance": "direct",
+       "members": [
+        1,
+        2,
+        3,
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:f5fec3a08cf3f130543965225ab4bcab416ca028cfccaa96a1c4adee45e80a8f",
+     "metaclass": "SendActionUsage",
+     "notationRole": "usage",
+     "name": "sendReading",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "actionText": "new Reading(temperature = measuredTemperature, pressure = 1.0, humidity = 0.5) to groundStation"
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:2d4c1bec830ee356de56450a7e60e8f0865d5d7010334de3e3a6a2b2990d7c97",
+     "metaclass": "SendActionUsage",
+     "notationRole": "usage",
+     "name": "relay",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 11,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "actionText": "new Reading(measuredTemperature, 1.0, 0.5) via downlinkOfTheGroundStation to groundStation"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:fadcb1ed9d29d65137493228774ec9c2fe8ce0600ff98fcf3429f4e77c529b60",
+     "metaclass": "AcceptActionUsage",
+     "notationRole": "usage",
+     "name": "await",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 15,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "actionText": "confirmationOfTheReading : Receipt via downlinkOfTheGroundStation"
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:a269c2870c80daa4730ae7d0e41d0477fb217aa7df3242fe564876c847e783fe",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "confirmationOfTheReading",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Receipt"
+       }
+      ]
+     },
+     "owner": 3,
+     "source": 16,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "inout",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "inout"
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:68cecfb6a6f6dfd6083e22b63f418908b08257491928e4cf116d5f4cb5434b07",
+     "metaclass": "PortUsage",
+     "notationRole": "usage",
+     "name": "downlinkOfTheGroundStation",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 16,
+     "presentationKey": "p:201c6f596679899f1ec928dc7fec8771b0abeb29d78221751737e540fae7fff1",
+     "metaclass": "AssignmentActionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 19,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        7
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "actionText": "average := (measuredTemperature + measuredTemperature + average) / 3.0"
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:f35324e72165b02ec471e998de060d84420a9f50be96e3378b47a436fce8ff5a",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 6,
+     "source": 20,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        8
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:54b46a4a411eab399608974f9e9a16b7c1c23766e43d9ef9333acb0bb3711ff7",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 20,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        9
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:2b97d64235db269c9278de28f1611f2a514f29908892d55b03f2359d8b8235fd",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 8,
+     "source": 20,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:1b24a12bc89d4349b7c8a0c6efafa1b1c60a2c9df811827de30094ba8c0f9f7a",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "average",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 15,
+        "label": "Real"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:2cb481cd66e9ae852d5b0a413acd110313b5f72dd82611dec74ab40c33aadca6",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "groundStation",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 1,
+        "label": "Receiver"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:f8c85bd2531e229cdfc46b31666d39dd9e902043e05522a5e5efe061c5303695",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "measuredTemperature",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 15,
+        "label": "Real"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 28,
+     "source": 6,
+     "kind": "assignTarget",
+     "target": {
+      "status": "resolved",
+      "node": 10
+     },
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 30,
+     "source": 6,
+     "kind": "expressionOperand",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 21
+    },
+    {
+     "reference": 31,
+     "source": 6,
+     "kind": "expressionOperand",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 32,
+     "source": 6,
+     "kind": "expressionOperand",
+     "target": {
+      "status": "resolved",
+      "node": 10
+     },
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 35,
+     "source": 10,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 43,
+     "source": 2,
+     "kind": "acceptVia",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 44,
+     "source": 2,
+     "kind": "expressionOperand",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 45,
+     "source": 2,
+     "kind": "sendTarget",
+     "target": {
+      "status": "resolved",
+      "node": 11
+     },
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 36,
+     "source": 3,
+     "kind": "acceptPayloadType",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 37,
+     "source": 3,
+     "kind": "acceptVia",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 40,
+     "source": 4,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 41,
+     "source": 11,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 1
+     },
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 47,
+     "source": 1,
+     "kind": "expressionOperand",
+     "target": {
+      "status": "resolved",
+      "node": 12
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 48,
+     "source": 1,
+     "kind": "sendTarget",
+     "target": {
+      "status": "resolved",
+      "node": 11
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 42,
+     "source": 12,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 15
+     },
+     "provenance": "authored",
+     "navigation": 4
+    }
+   ],
+   "edges": [
+    {
+     "reference": 20,
+     "source": 0,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 39,
+     "source": 3,
+     "target": 6,
+     "origin": 6,
+     "kind": "succession",
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 29,
+     "source": 6,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 33,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 34,
+     "source": 8,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 21,
+     "source": 0,
+     "target": 10,
+     "origin": 10,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 22,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 49,
+     "source": 1,
+     "target": 2,
+     "origin": 2,
+     "kind": "succession",
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 23,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 46,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "succession",
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 38,
+     "source": 3,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 24,
+     "source": 0,
+     "target": 11,
+     "origin": 11,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    },
+    {
+     "reference": 25,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 26,
+     "source": 0,
+     "target": 12,
+     "origin": 12,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 27,
+     "source": 0,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 7
+    }
+   ],
+   "metadata": {
+    "actions": [
+     0,
+     1,
+     2,
+     3,
+     6
+    ],
+    "controlNodes": []
+   },
+   "scene": {
+    "kind": "action-flow"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "longExpressions",
+   "shortName": null,
+   "qualifiedName": "ActionFlowDetails::longExpressions",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+    "range": [
+     86,
+     9,
+     86,
+     24
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "ActionFlowView",
+    "shortName": "afv",
+    "qualifiedName": "StandardViewDefinitions::ActionFlowView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      32,
+      19,
+      32,
+      33
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Report",
+      "shortName": null,
+      "qualifiedName": "ActionFlowDetails::Report",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+       "range": [
+        75,
+        15,
+        75,
+        21
+       ]
+      }
+     },
+     "path": "Report"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

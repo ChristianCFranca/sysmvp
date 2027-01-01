@@ -4,6 +4,10 @@
   "modelDigest": "fixture",
   "documents": [
    {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
     "uri": "file:///stdlib/2026-04/ScalarValues.kerml",
     "sourceDomain": "standard-library"
    },
@@ -14,69 +18,11 @@
    {
     "uri": "file:///stdlib/2026-04/Actions.sysml",
     "sourceDomain": "standard-library"
-   },
-   {
-    "uri": "file:///c:/Users/chris/Programa%C3%A7%C3%A3o/sysmvp/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
-    "sourceDomain": "workspace"
    }
   ],
   "sources": [
    {
-    "document": 2,
-    "range": [
-     42,
-     9,
-     42,
-     14
-    ]
-   },
-   {
-    "document": 2,
-    "range": [
-     42,
-     16,
-     42,
-     22
-    ]
-   },
-   {
-    "document": 2,
-    "range": [
-     42,
-     27,
-     42,
-     36
-    ]
-   },
-   {
-    "document": 2,
-    "range": [
-     49,
-     9,
-     49,
-     13
-    ]
-   },
-   {
-    "document": 2,
-    "range": [
-     49,
-     15,
-     49,
-     21
-    ]
-   },
-   {
-    "document": 2,
-    "range": [
-     49,
-     26,
-     49,
-     33
-    ]
-   },
-   {
-    "document": 3,
+    "document": 0,
     "range": [
      9,
      16,
@@ -85,7 +31,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      9,
      22,
@@ -94,7 +40,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      18,
      15,
@@ -103,7 +49,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      18,
      27,
@@ -112,7 +58,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      19,
      8,
@@ -121,7 +67,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      19,
      20,
@@ -130,7 +76,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      20,
      11,
@@ -139,7 +85,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      20,
      19,
@@ -148,7 +94,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      21,
      11,
@@ -157,7 +103,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      21,
      21,
@@ -166,7 +112,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      22,
      14,
@@ -175,7 +121,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      22,
      20,
@@ -184,7 +130,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      23,
      12,
@@ -193,7 +139,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      23,
      21,
@@ -202,7 +148,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      24,
      11,
@@ -211,7 +157,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      24,
      20,
@@ -220,7 +166,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      25,
      13,
@@ -229,7 +175,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      25,
      19,
@@ -238,7 +184,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      26,
      18,
@@ -247,7 +193,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      26,
      26,
@@ -256,7 +202,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      27,
      13,
@@ -265,7 +211,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      28,
      22,
@@ -274,7 +220,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      28,
      29,
@@ -283,7 +229,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      31,
      15,
@@ -292,7 +238,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      32,
      20,
@@ -301,7 +247,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      32,
      26,
@@ -310,7 +256,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      33,
      18,
@@ -319,7 +265,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      33,
      29,
@@ -328,7 +274,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      34,
      21,
@@ -337,7 +283,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      34,
      34,
@@ -346,7 +292,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      35,
      21,
@@ -355,7 +301,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      35,
      27,
@@ -364,7 +310,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      38,
      15,
@@ -373,7 +319,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      39,
      20,
@@ -382,7 +328,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      39,
      27,
@@ -391,7 +337,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      40,
      21,
@@ -400,7 +346,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      40,
      34,
@@ -409,7 +355,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      43,
      8,
@@ -418,7 +364,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      43,
      13,
@@ -427,7 +373,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      43,
      21,
@@ -436,7 +382,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      44,
      8,
@@ -445,7 +391,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      44,
      13,
@@ -454,7 +400,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      44,
      19,
@@ -463,7 +409,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      45,
      8,
@@ -472,7 +418,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      45,
      13,
@@ -481,7 +427,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      45,
      32,
@@ -490,7 +436,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      47,
      8,
@@ -499,7 +445,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      47,
      14,
@@ -508,7 +454,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      48,
      8,
@@ -517,7 +463,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      48,
      13,
@@ -526,7 +472,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      49,
      13,
@@ -535,7 +481,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      49,
      18,
@@ -544,7 +490,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      49,
      33,
@@ -553,7 +499,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      50,
      13,
@@ -562,7 +508,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      50,
      18,
@@ -571,7 +517,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      50,
      34,
@@ -580,7 +526,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      51,
      13,
@@ -589,7 +535,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      51,
      18,
@@ -598,7 +544,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      51,
      34,
@@ -607,7 +553,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      51,
      40,
@@ -616,7 +562,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      52,
      8,
@@ -625,7 +571,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      52,
      20,
@@ -634,7 +580,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      52,
      29,
@@ -643,7 +589,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      53,
      8,
@@ -652,7 +598,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      53,
      20,
@@ -661,7 +607,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      54,
      8,
@@ -670,7 +616,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      54,
      13,
@@ -679,7 +625,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      55,
      8,
@@ -688,7 +634,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      55,
      14,
@@ -697,7 +643,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      55,
      25,
@@ -706,7 +652,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      56,
      8,
@@ -715,7 +661,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      56,
      14,
@@ -724,7 +670,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      56,
      25,
@@ -733,7 +679,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      58,
      8,
@@ -742,7 +688,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      58,
      18,
@@ -751,7 +697,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      58,
      40,
@@ -760,7 +706,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      59,
      8,
@@ -769,7 +715,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      59,
      16,
@@ -778,7 +724,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      59,
      29,
@@ -787,7 +733,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      59,
      51,
@@ -796,7 +742,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      60,
      13,
@@ -805,7 +751,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      60,
      22,
@@ -814,7 +760,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      60,
      35,
@@ -823,7 +769,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      60,
      57,
@@ -832,7 +778,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      61,
      24,
@@ -841,7 +787,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      61,
      30,
@@ -850,7 +796,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      61,
      43,
@@ -859,7 +805,7 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      61,
      65,
@@ -868,233 +814,301 @@
     ]
    },
    {
-    "document": 3,
+    "document": 0,
     "range": [
      64,
      9,
      64,
      16
     ]
+   },
+   {
+    "document": 3,
+    "range": [
+     42,
+     9,
+     42,
+     14
+    ]
+   },
+   {
+    "document": 3,
+    "range": [
+     42,
+     16,
+     42,
+     22
+    ]
+   },
+   {
+    "document": 3,
+    "range": [
+     42,
+     27,
+     42,
+     36
+    ]
+   },
+   {
+    "document": 3,
+    "range": [
+     49,
+     9,
+     49,
+     13
+    ]
+   },
+   {
+    "document": 3,
+    "range": [
+     49,
+     15,
+     49,
+     21
+    ]
+   },
+   {
+    "document": 3,
+    "range": [
+     49,
+     26,
+     49,
+     33
+    ]
    }
   ],
   "references": [
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::BaseWork"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::BaseWork::input"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Command"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::CommandPort"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::CommandPort::cmd"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Payload"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::::"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::::::"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::box"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::box::temp"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::cfg"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::count"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::items"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::named"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::named::"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::prepare"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::prepare::cmd"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::prepare::localCfg"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::prepare::outPayload"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::prepare::raw"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::result"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::retries"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::retry"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::retry::data"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::retry::outReceipt"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::sf"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::sf::"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::target"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Pipeline::tx"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Receipt"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::Receiver"
    },
    {
     "kind": "qualified-name",
-    "document": 3,
+    "document": 0,
     "qualifiedName": "ActionFlowDetails::details"
    },
    {
     "kind": "qualified-name",
-    "document": 0,
+    "document": 1,
     "qualifiedName": "ScalarValues::Integer"
    },
    {
     "kind": "qualified-name",
-    "document": 0,
+    "document": 1,
     "qualifiedName": "ScalarValues::Real"
    },
    {
     "kind": "qualified-name",
-    "document": 1,
+    "document": 2,
     "qualifiedName": "Occurrences::Occurrence::endShot"
    },
    {
     "kind": "qualified-name",
-    "document": 1,
+    "document": 2,
     "qualifiedName": "Occurrences::Occurrence::startShot"
    },
    {
     "kind": "qualified-name",
-    "document": 2,
+    "document": 3,
     "qualifiedName": "Actions::Action"
    },
    {
     "kind": "qualified-name",
-    "document": 2,
+    "document": 3,
     "qualifiedName": "Actions::Action::done"
    },
    {
     "kind": "qualified-name",
-    "document": 2,
+    "document": 3,
     "qualifiedName": "Actions::Action::start"
    },
    {
     "kind": "source-anchor",
-    "source": 66,
+    "source": 60,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline",
     "metaclass": "AssignmentActionUsage",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 69,
+    "source": 63,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline",
     "metaclass": "AssignmentActionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 37,
+    "ownerQualifiedName": "ActionFlowDetails::Pipeline",
+    "metaclass": "BindingConnectorAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 40,
+    "ownerQualifiedName": "ActionFlowDetails::Pipeline",
+    "metaclass": "BindingConnectorAsUsage",
     "sourceDomain": "workspace"
    },
    {
@@ -1106,37 +1120,37 @@
    },
    {
     "kind": "source-anchor",
-    "source": 46,
-    "ownerQualifiedName": "ActionFlowDetails::Pipeline",
-    "metaclass": "BindingConnectorAsUsage",
-    "sourceDomain": "workspace"
-   },
-   {
-    "kind": "source-anchor",
-    "source": 49,
-    "ownerQualifiedName": "ActionFlowDetails::Pipeline",
-    "metaclass": "BindingConnectorAsUsage",
-    "sourceDomain": "workspace"
-   },
-   {
-    "kind": "source-anchor",
-    "source": 79,
+    "source": 73,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline",
     "metaclass": "FlowUsage",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 82,
+    "source": 76,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline",
     "metaclass": "FlowUsage",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 10,
+    "source": 4,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline",
     "metaclass": "ItemUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 50,
+    "ownerQualifiedName": "ActionFlowDetails::Pipeline",
+    "metaclass": "SendActionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 53,
+    "ownerQualifiedName": "ActionFlowDetails::Pipeline",
+    "metaclass": "SendActionUsage",
     "sourceDomain": "workspace"
    },
    {
@@ -1148,203 +1162,189 @@
    },
    {
     "kind": "source-anchor",
-    "source": 59,
-    "ownerQualifiedName": "ActionFlowDetails::Pipeline",
-    "metaclass": "SendActionUsage",
-    "sourceDomain": "workspace"
-   },
-   {
-    "kind": "source-anchor",
-    "source": 62,
-    "ownerQualifiedName": "ActionFlowDetails::Pipeline",
-    "metaclass": "SendActionUsage",
-    "sourceDomain": "workspace"
-   },
-   {
-    "kind": "source-anchor",
-    "source": 52,
+    "source": 46,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline",
     "metaclass": "SuccessionAsUsage",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 54,
+    "source": 48,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline",
     "metaclass": "SuccessionAsUsage",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 71,
+    "source": 65,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline",
     "metaclass": "SuccessionAsUsage",
-    "sourceDomain": "workspace"
-   },
-   {
-    "kind": "source-anchor",
-    "source": 73,
-    "ownerQualifiedName": "ActionFlowDetails::Pipeline",
-    "metaclass": "SuccessionAsUsage",
-    "sourceDomain": "workspace"
-   },
-   {
-    "kind": "source-anchor",
-    "source": 76,
-    "ownerQualifiedName": "ActionFlowDetails::Pipeline",
-    "metaclass": "SuccessionAsUsage",
-    "sourceDomain": "workspace"
-   },
-   {
-    "kind": "source-anchor",
-    "source": 80,
-    "ownerQualifiedName": "ActionFlowDetails::Pipeline::",
-    "metaclass": "FlowEnd",
-    "sourceDomain": "workspace"
-   },
-   {
-    "kind": "source-anchor",
-    "source": 81,
-    "ownerQualifiedName": "ActionFlowDetails::Pipeline::",
-    "metaclass": "FlowEnd",
-    "sourceDomain": "workspace"
-   },
-   {
-    "kind": "source-anchor",
-    "source": 84,
-    "ownerQualifiedName": "ActionFlowDetails::Pipeline::",
-    "metaclass": "FlowEnd",
-    "sourceDomain": "workspace"
-   },
-   {
-    "kind": "source-anchor",
-    "source": 85,
-    "ownerQualifiedName": "ActionFlowDetails::Pipeline::",
-    "metaclass": "FlowEnd",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
     "source": 67,
+    "ownerQualifiedName": "ActionFlowDetails::Pipeline",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 70,
+    "ownerQualifiedName": "ActionFlowDetails::Pipeline",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 74,
+    "ownerQualifiedName": "ActionFlowDetails::Pipeline::",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 75,
+    "ownerQualifiedName": "ActionFlowDetails::Pipeline::",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 78,
+    "ownerQualifiedName": "ActionFlowDetails::Pipeline::",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 79,
+    "ownerQualifiedName": "ActionFlowDetails::Pipeline::",
+    "metaclass": "FlowEnd",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 61,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::",
     "metaclass": "ReferenceUsage",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 70,
+    "source": 64,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::",
     "metaclass": "ReferenceUsage",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 67,
+    "source": 61,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::::",
     "metaclass": "Feature",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 70,
+    "source": 64,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::::",
     "metaclass": "Feature",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 80,
+    "source": 74,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::::",
     "metaclass": "Feature",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 81,
+    "source": 75,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::::",
     "metaclass": "Feature",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 84,
+    "source": 78,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::::",
     "metaclass": "Feature",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 85,
+    "source": 79,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::::",
     "metaclass": "Feature",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 67,
+    "source": 61,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::::::",
     "metaclass": "ReferenceUsage",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 70,
+    "source": 64,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::::::",
     "metaclass": "ReferenceUsage",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 88,
+    "source": 82,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::named",
     "metaclass": "FlowEnd",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 89,
+    "source": 83,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::named",
     "metaclass": "FlowEnd",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 88,
+    "source": 82,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::named::",
     "metaclass": "Feature",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 89,
+    "source": 83,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::named::",
     "metaclass": "Feature",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 92,
+    "source": 86,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::sf",
     "metaclass": "FlowEnd",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 93,
+    "source": 87,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::sf",
     "metaclass": "FlowEnd",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 92,
+    "source": 86,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::sf::",
     "metaclass": "Feature",
     "sourceDomain": "workspace"
    },
    {
     "kind": "source-anchor",
-    "source": 93,
+    "source": 87,
     "ownerQualifiedName": "ActionFlowDetails::Pipeline::sf::",
     "metaclass": "Feature",
     "sourceDomain": "workspace"
@@ -1509,12 +1509,6 @@
     "kind": "relationship",
     "source": 6,
     "relationshipKind": "containment",
-    "ordinal": 64
-   },
-   {
-    "kind": "relationship",
-    "source": 6,
-    "relationshipKind": "containment",
     "ordinal": 65
    },
    {
@@ -1527,13 +1521,19 @@
     "kind": "relationship",
     "source": 6,
     "relationshipKind": "containment",
-    "ordinal": 69
+    "ordinal": 68
    },
    {
     "kind": "relationship",
     "source": 6,
     "relationshipKind": "containment",
-    "ordinal": 70
+    "ordinal": 74
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "containment",
+    "ordinal": 75
    },
    {
     "kind": "relationship",
@@ -1743,7 +1743,7 @@
     "kind": "relationship",
     "source": 7,
     "relationshipKind": "succession",
-    "ordinal": 68
+    "ordinal": 66
    },
    {
     "kind": "relationship",
@@ -1779,13 +1779,13 @@
     "kind": "relationship",
     "source": 7,
     "relationshipKind": "thenTarget",
-    "ordinal": 185
+    "ordinal": 175
    },
    {
     "kind": "relationship",
     "source": 7,
     "relationshipKind": "thenTarget",
-    "ordinal": 189
+    "ordinal": 179
    },
    {
     "kind": "relationship",
@@ -1863,13 +1863,13 @@
     "kind": "relationship",
     "source": 13,
     "relationshipKind": "typing",
-    "ordinal": 169
+    "ordinal": 164
    },
    {
     "kind": "relationship",
     "source": 14,
     "relationshipKind": "typing",
-    "ordinal": 172
+    "ordinal": 167
    },
    {
     "kind": "relationship",
@@ -1971,7 +1971,7 @@
     "kind": "relationship",
     "source": 20,
     "relationshipKind": "flow",
-    "ordinal": 71
+    "ordinal": 69
    },
    {
     "kind": "relationship",
@@ -1989,13 +1989,13 @@
     "kind": "relationship",
     "source": 22,
     "relationshipKind": "typing",
-    "ordinal": 179
+    "ordinal": 169
    },
    {
     "kind": "relationship",
     "source": 23,
     "relationshipKind": "typing",
-    "ordinal": 191
+    "ordinal": 181
    },
    {
     "kind": "relationship",
@@ -2043,31 +2043,37 @@
     "kind": "relationship",
     "source": 27,
     "relationshipKind": "containment",
-    "ordinal": 72
+    "ordinal": 70
    },
    {
     "kind": "relationship",
     "source": 27,
     "relationshipKind": "containment",
-    "ordinal": 74
+    "ordinal": 72
    },
    {
     "kind": "relationship",
     "source": 27,
     "relationshipKind": "flowPayloadType",
-    "ordinal": 193
+    "ordinal": 183
    },
    {
     "kind": "relationship",
     "source": 27,
     "relationshipKind": "flowSource",
-    "ordinal": 194
+    "ordinal": 184
    },
    {
     "kind": "relationship",
     "source": 27,
     "relationshipKind": "flowTarget",
-    "ordinal": 195
+    "ordinal": 185
+   },
+   {
+    "kind": "relationship",
+    "source": 28,
+    "relationshipKind": "containment",
+    "ordinal": 71
    },
    {
     "kind": "relationship",
@@ -2077,15 +2083,9 @@
    },
    {
     "kind": "relationship",
-    "source": 28,
-    "relationshipKind": "containment",
-    "ordinal": 75
-   },
-   {
-    "kind": "relationship",
     "source": 29,
     "relationshipKind": "typing",
-    "ordinal": 181
+    "ordinal": 171
    },
    {
     "kind": "relationship",
@@ -2103,19 +2103,19 @@
     "kind": "relationship",
     "source": 39,
     "relationshipKind": "redefinition",
-    "ordinal": 165
+    "ordinal": 199
    },
    {
     "kind": "relationship",
     "source": 39,
     "relationshipKind": "typing",
-    "ordinal": 164
+    "ordinal": 198
    },
    {
     "kind": "relationship",
     "source": 40,
     "relationshipKind": "redefinition",
-    "ordinal": 175
+    "ordinal": 204
    },
    {
     "kind": "relationship",
@@ -2127,20 +2127,20 @@
     "kind": "relationship",
     "source": 40,
     "relationshipKind": "succession",
-    "ordinal": 66
+    "ordinal": 64
    },
    {
     "kind": "relationship",
     "source": 40,
     "relationshipKind": "typing",
-    "ordinal": 174
+    "ordinal": 203
    }
   ],
   "selectedView": {
    "reference": 33,
    "kind": "action-flow-view",
    "name": "details",
-   "source": 94
+   "source": 88
   },
   "completeness": {
    "status": "complete",
@@ -2154,7 +2154,7 @@
    "nodes": [
     {
      "reference": 6,
-     "presentationKey": "p:09d703d05539536734b9480131288fc81258cb1d727d73c947d51b92e9b30cc9",
+     "presentationKey": "p:e686e5f3349a33a5aeb80e9068a34b522beae6b27a7e954557dfb29a3b68a330",
      "metaclass": "ActionDefinition",
      "notationRole": "definition",
      "name": "Pipeline",
@@ -2162,7 +2162,7 @@
       "status": "absent"
      },
      "owner": null,
-     "source": 8,
+     "source": 2,
      "compartments": [
       {
        "kind": "attributes",
@@ -2241,7 +2241,7 @@
     },
     {
      "reference": 52,
-     "presentationKey": "p:c04e10b2f54b370275676b20caf8603e87d5ec52775138358eb95592d17f075f",
+     "presentationKey": "p:511b290e69284feb88ff513197f18b9f1ba175d24ff49850434526bdf5d05bbc",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2249,7 +2249,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 52,
+     "source": 46,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2260,7 +2260,7 @@
     },
     {
      "reference": 55,
-     "presentationKey": "p:c87c9c56266f6e53a66744b68b4166cabfcc4b904a819cbaf885a84ed13680db",
+     "presentationKey": "p:d3735cdf075d734c69b750f83839a17a2757cfc071e3523bc9f5210f1257ef40",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2268,7 +2268,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 73,
+     "source": 67,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2279,7 +2279,7 @@
     },
     {
      "reference": 56,
-     "presentationKey": "p:6a803bda2ff35b391a3bbb6c0b676737296a592e3ea0af8689730ffe5fd38acf",
+     "presentationKey": "p:8b84ecd4d0168b0cc14346ebc03d76ff5bebd9603604125b5b3ccbecb42199a7",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2287,7 +2287,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 76,
+     "source": 70,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2298,7 +2298,47 @@
     },
     {
      "reference": 49,
-     "presentationKey": "p:8fc1d2429e23676cb035a9826d33b4e6f1ca25db53946be9742651df010e5145",
+     "presentationKey": "p:80a183a16b3b59907c8bc8350795fe5a353bdaede209c181732d322143b97216",
+     "metaclass": "SendActionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 50,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "actionText": "prepare.cmd to target"
+    },
+    {
+     "reference": 50,
+     "presentationKey": "p:cf735e79a9dc7d579f443943699dce5bf45bcb584c4f1acba194a8e03f68b329",
+     "metaclass": "SendActionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 53,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "actionText": "prepare.cmd via tx"
+    },
+    {
+     "reference": 51,
+     "presentationKey": "p:b877c46430215c26601e2a445ea6e95021bf88ebc591398a7136f111f7fa8147",
      "metaclass": "SendActionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2314,51 +2354,11 @@
      "stateSubaction": null,
      "successionGuard": null,
      "featureDirection": null,
-     "actionText": "prepare.cmd to target"
-    },
-    {
-     "reference": 50,
-     "presentationKey": "p:9dc2bd344934d3db1eb02617028e4a6096daecf74b4d5f2fb074f1201db3f373",
-     "metaclass": "SendActionUsage",
-     "notationRole": "usage",
-     "name": null,
-     "typing": {
-      "status": "absent"
-     },
-     "owner": 0,
-     "source": 59,
-     "compartments": [],
-     "multiplicity": null,
-     "direction": null,
-     "conjugated": false,
-     "stateSubaction": null,
-     "successionGuard": null,
-     "featureDirection": null,
-     "actionText": "prepare.cmd via tx"
-    },
-    {
-     "reference": 51,
-     "presentationKey": "p:02e21e61fa34bb2ca19789681cc5320f16fe7773d58a29a1cfe5ea1c848bae93",
-     "metaclass": "SendActionUsage",
-     "notationRole": "usage",
-     "name": null,
-     "typing": {
-      "status": "absent"
-     },
-     "owner": 0,
-     "source": 62,
-     "compartments": [],
-     "multiplicity": null,
-     "direction": null,
-     "conjugated": false,
-     "stateSubaction": null,
-     "successionGuard": null,
-     "featureDirection": null,
      "actionText": "prepare.cmd via tx to target"
     },
     {
      "reference": 27,
-     "presentationKey": "p:4b516a4fd2252ba4ce266febad637524d7fdd64cdbd7df5bc28c11a40a9c9f34",
+     "presentationKey": "p:d497e1d2511d02e3a542c7efccfdbd53dd2bb11f936ca51ee8b3a6b06f3e90b7",
      "metaclass": "SuccessionFlowUsage",
      "notationRole": "usage",
      "name": "sf",
@@ -2366,7 +2366,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 90,
+     "source": 84,
      "compartments": [
       {
        "kind": "members",
@@ -2386,7 +2386,7 @@
     },
     {
      "reference": 75,
-     "presentationKey": "p:68f85acb3df7497ccf1dafe87a19e88af8b528187c3cc27ac095b1ab3fd0ff6b",
+     "presentationKey": "p:8f6f332c98b9db7e7b25dff027d11596f3314831a68bf561670396881536dfae",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -2394,7 +2394,7 @@
       "status": "absent"
      },
      "owner": 7,
-     "source": 92,
+     "source": 86,
      "compartments": [
       {
        "kind": "members",
@@ -2413,7 +2413,7 @@
     },
     {
      "reference": 77,
-     "presentationKey": "p:5b167b9e154456184c17f3fefc422619fb03e462202c62a90c28ef413561922b",
+     "presentationKey": "p:f167392f957efa5433845016a77e89451a969ca4e9c08ef783af4c9cbedd05b0",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -2421,7 +2421,7 @@
       "status": "absent"
      },
      "owner": 8,
-     "source": 92,
+     "source": 86,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2432,7 +2432,7 @@
     },
     {
      "reference": 76,
-     "presentationKey": "p:170dfb3c87e578cceea697d265f617d524f3f8ccd50206020698a94b21606f3b",
+     "presentationKey": "p:b332e61a80c3414a43eb14917374a09c61ebf182f7b4fe83648ecbba780d8901",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -2440,7 +2440,7 @@
       "status": "absent"
      },
      "owner": 7,
-     "source": 93,
+     "source": 87,
      "compartments": [
       {
        "kind": "members",
@@ -2459,7 +2459,7 @@
     },
     {
      "reference": 78,
-     "presentationKey": "p:5d07a637d12639c3c6599df2b0c3f055a73b08cc11f0ae2e8a2e3470326d2b79",
+     "presentationKey": "p:63b53a8aa8e35b4c8859209fc1453056c1d505d9d34e98a9a9399259cd93f95e",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -2467,7 +2467,7 @@
       "status": "absent"
      },
      "owner": 10,
-     "source": 93,
+     "source": 87,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2478,7 +2478,7 @@
     },
     {
      "reference": 53,
-     "presentationKey": "p:f8a5674a37f898ee150b76b5a5bcd71b243660643b00e338904d1cdfdc4ef166",
+     "presentationKey": "p:6161a0e6e88a4084c81e509e8ebff0bebd7cdb798376e8cdad537d45e7de2269",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2486,7 +2486,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 54,
+     "source": 48,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2497,7 +2497,7 @@
     },
     {
      "reference": 54,
-     "presentationKey": "p:39af926a6731c96edd55f83c9bfb4d37f07b5e3a482782d752bcabf6546319a3",
+     "presentationKey": "p:11131074417dd1cb5678d241ed2915ace1315b11b82fe72b3306262a570d74fb",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2505,7 +2505,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 71,
+     "source": 65,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2516,7 +2516,45 @@
     },
     {
      "reference": 43,
-     "presentationKey": "p:ef4e2142b28dfefaba341f0216b27e31c23da89daf96220a7370bba703e7c433",
+     "presentationKey": "p:79f3d090de8aeb4be7a45b7819b83d9148f6028f861979672a1c08e82ab5312e",
+     "metaclass": "BindingConnectorAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 37,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 44,
+     "presentationKey": "p:7f3fa61162a54ee6df7d7b1dc6ecaf79a9369503eb78206ce16e545dc91e18ed",
+     "metaclass": "BindingConnectorAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 40,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 45,
+     "presentationKey": "p:66e4df87e6e80bb1ec581c814e79c1317bfd40e016de1704180025b302c941dd",
      "metaclass": "BindingConnectorAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2534,46 +2572,8 @@
      "featureDirection": null
     },
     {
-     "reference": 44,
-     "presentationKey": "p:4e73c3079de47d33ad5770d1bc9e918e74cc492baf725bf9c64ccae8864faac9",
-     "metaclass": "BindingConnectorAsUsage",
-     "notationRole": "unsupported",
-     "name": null,
-     "typing": {
-      "status": "absent"
-     },
-     "owner": 0,
-     "source": 46,
-     "compartments": [],
-     "multiplicity": null,
-     "direction": null,
-     "conjugated": false,
-     "stateSubaction": null,
-     "successionGuard": null,
-     "featureDirection": null
-    },
-    {
-     "reference": 45,
-     "presentationKey": "p:679f42f34819779de5ede8f992ddd89150b5280c07654dc7e06b533175bc74fd",
-     "metaclass": "BindingConnectorAsUsage",
-     "notationRole": "unsupported",
-     "name": null,
-     "typing": {
-      "status": "absent"
-     },
-     "owner": 0,
-     "source": 49,
-     "compartments": [],
-     "multiplicity": null,
-     "direction": null,
-     "conjugated": false,
-     "stateSubaction": null,
-     "successionGuard": null,
-     "featureDirection": null
-    },
-    {
      "reference": 46,
-     "presentationKey": "p:6ddcc06b8293e31de009d4a6d95b04e4d95e0158a22ea6e6a48fc7bc972efcc9",
+     "presentationKey": "p:636c90f1fe92b14b323b7418a4a299464c38d66ba406df1016e6e07a62c0a858",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": null,
@@ -2581,7 +2581,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 79,
+     "source": 73,
      "compartments": [
       {
        "kind": "members",
@@ -2601,7 +2601,7 @@
     },
     {
      "reference": 57,
-     "presentationKey": "p:d3993e8cca2cbe1e044d9b266a498faa9c7ac5668364c4f6feb9daa51753d062",
+     "presentationKey": "p:d3e8fcea73a01b5c78d98312c0b655f369a0a3e43994146857ded2565c39892a",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -2609,7 +2609,7 @@
       "status": "absent"
      },
      "owner": 17,
-     "source": 80,
+     "source": 74,
      "compartments": [
       {
        "kind": "members",
@@ -2628,7 +2628,7 @@
     },
     {
      "reference": 65,
-     "presentationKey": "p:15ad86206241e11252ab99d2b5293e2d116b796ce9774715e156bda8b9cd1443",
+     "presentationKey": "p:6ec938851b18e487decd4a18e3e4efd14f19f29921e01476aa84f1bd432cd5a3",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -2636,7 +2636,7 @@
       "status": "absent"
      },
      "owner": 18,
-     "source": 80,
+     "source": 74,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2647,7 +2647,7 @@
     },
     {
      "reference": 58,
-     "presentationKey": "p:517053878eb35a0c4532c95cf4329546320e3590c01f400b6dc4017d10776898",
+     "presentationKey": "p:4dbb5fd150a500d169ba395f3bd99ce55dec446d9b1bf310ccaba484d7f0e316",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -2655,7 +2655,7 @@
       "status": "absent"
      },
      "owner": 17,
-     "source": 81,
+     "source": 75,
      "compartments": [
       {
        "kind": "members",
@@ -2674,7 +2674,7 @@
     },
     {
      "reference": 66,
-     "presentationKey": "p:d526733f80e7aeb686280b9c061a441ec306bc470f8919c4b040e8e33bfa9d59",
+     "presentationKey": "p:ed15808063deac7a2fbf80bfa966cd44d0807877a838be7d489b9a13bf1c8d78",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -2682,7 +2682,7 @@
       "status": "absent"
      },
      "owner": 20,
-     "source": 81,
+     "source": 75,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2693,7 +2693,7 @@
     },
     {
      "reference": 47,
-     "presentationKey": "p:22c0a33e78d1eeba341890c396a2a1c2700c0c9239f9a5f7515880d042399943",
+     "presentationKey": "p:bd91b1d88228ac5cde0e8476b79a40784734f62e914001fd9fd3975df8aef54c",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": null,
@@ -2701,7 +2701,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 82,
+     "source": 76,
      "compartments": [
       {
        "kind": "members",
@@ -2721,7 +2721,7 @@
     },
     {
      "reference": 59,
-     "presentationKey": "p:7d1098806570d772f4ca258d923f774678e42308b05737ea6d32cf008fcf9cd7",
+     "presentationKey": "p:628b6c2c334315fbaafea9a5e295fab14f31d5af7fa5cdbf53cde06e2f0dd75d",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -2729,7 +2729,7 @@
       "status": "absent"
      },
      "owner": 22,
-     "source": 84,
+     "source": 78,
      "compartments": [
       {
        "kind": "members",
@@ -2748,7 +2748,7 @@
     },
     {
      "reference": 67,
-     "presentationKey": "p:2be89d3815ddcf4edc280f81a592826d63c707aad533e381625b03ff6606ee42",
+     "presentationKey": "p:b6524cac631d7aa1e775cf24790e82f2200a330c84c467649660f1d4e07a25f9",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -2756,7 +2756,7 @@
       "status": "absent"
      },
      "owner": 23,
-     "source": 84,
+     "source": 78,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2767,7 +2767,7 @@
     },
     {
      "reference": 60,
-     "presentationKey": "p:92ddc51a56a04a7e5893b7ba2a41f2b44e9a0d3a9c848688ff549867cf78cba9",
+     "presentationKey": "p:aab13f33aa2ee8465eb6309a1dd4bea72a353ffa7eae22206445cbbce4d22f5a",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -2775,7 +2775,7 @@
       "status": "absent"
      },
      "owner": 22,
-     "source": 85,
+     "source": 79,
      "compartments": [
       {
        "kind": "members",
@@ -2794,7 +2794,7 @@
     },
     {
      "reference": 68,
-     "presentationKey": "p:aea85c56a01923fb29d2dbd35a02a448a99dfeb05a7a7be397ed3212f6e94a8d",
+     "presentationKey": "p:eb078a8d67a4d17484a78ab90752f260bb6963f5b0d4589eeb9f153069b79c60",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -2802,7 +2802,7 @@
       "status": "absent"
      },
      "owner": 25,
-     "source": 85,
+     "source": 79,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2813,7 +2813,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:e151b9de3036373c0a163b9b68c9604cbe7754a888c492fc5955dcd05afff57c",
+     "presentationKey": "p:f5e96e2826e556c3c463e97f73f194303c6e90d4a5cea2ae50077bffce48215e",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "named",
@@ -2821,7 +2821,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 86,
+     "source": 80,
      "compartments": [
       {
        "kind": "members",
@@ -2841,7 +2841,7 @@
     },
     {
      "reference": 71,
-     "presentationKey": "p:2f493f769b518a93ae6688723f4984196f1cf2784a8210a276d7a0ee3c21d503",
+     "presentationKey": "p:a134a1f59af0ee4c675d57b46dc31ed8546170babbcd5435763775ceda95d0f1",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -2849,7 +2849,7 @@
       "status": "absent"
      },
      "owner": 27,
-     "source": 88,
+     "source": 82,
      "compartments": [
       {
        "kind": "members",
@@ -2868,7 +2868,7 @@
     },
     {
      "reference": 73,
-     "presentationKey": "p:75e85f756e7e953c1778fbd119505b6394d41ef789a456591911400a28f19618",
+     "presentationKey": "p:8aa776a5a7f116ba4ce16cd2861a4fdfdf3c7483f379e2798aef4ceab6a0310d",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -2876,7 +2876,7 @@
       "status": "absent"
      },
      "owner": 28,
-     "source": 88,
+     "source": 82,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2887,7 +2887,7 @@
     },
     {
      "reference": 72,
-     "presentationKey": "p:ea050f1dfb93604c441a89a901e3fac72624745be506195073c80665bd7a21f6",
+     "presentationKey": "p:a13c9a818cd538af7c5d1e02e4f91e4fa125b275f8a1fd79bf0aef57beaffa23",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -2895,7 +2895,7 @@
       "status": "absent"
      },
      "owner": 27,
-     "source": 89,
+     "source": 83,
      "compartments": [
       {
        "kind": "members",
@@ -2914,7 +2914,7 @@
     },
     {
      "reference": 74,
-     "presentationKey": "p:310af9296b51280530d7740d4b6931164303f0bca3942cbd55cbd5b5ddf33df1",
+     "presentationKey": "p:fbd0c7d3575a5078a66ab80ca6d5745c2506ce6341a956a785917e3ad7921b2a",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -2922,7 +2922,7 @@
       "status": "absent"
      },
      "owner": 30,
-     "source": 89,
+     "source": 83,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -2933,7 +2933,7 @@
     },
     {
      "reference": 48,
-     "presentationKey": "p:6b8961d7672c0bc3fa555689ec3f9206ae97299b9bbf3b656e53c4ecd6f8251a",
+     "presentationKey": "p:94e3653db8150be25dc6abc2dc97adb29a5901553a77e6721fab18f3d7b11c41",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "input",
@@ -2941,7 +2941,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 10,
+     "source": 4,
      "compartments": [],
      "multiplicity": null,
      "direction": "in",
@@ -2953,7 +2953,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:0bf6d3cc3a9aff56135f2a922e9d0da803252688992ffcbe6a4bcb67fa13eead",
+     "presentationKey": "p:f2b392083b89b42ab8828835d7740615ef73b9e50dd2591f522f015264a9ecd1",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "box",
@@ -2961,7 +2961,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 26,
+     "source": 20,
      "compartments": [
       {
        "kind": "attributes",
@@ -2980,7 +2980,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:00a874fc1ca88cb3c799939db6568a4e4947233d2b6496edd3c42eb1c7175602",
+     "presentationKey": "p:1e97cd3fe336bf889752f043cbbfbae5b1ebc2979689947b380210213bc40462",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "temp",
@@ -2994,7 +2994,7 @@
       ]
      },
      "owner": 33,
-     "source": 27,
+     "source": 21,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -3006,7 +3006,7 @@
     },
     {
      "reference": 30,
-     "presentationKey": "p:63b0babc6df20eefd421e5a10d660b2e1fc9d13d2f4a5e2d9500e5e82d024be1",
+     "presentationKey": "p:17767c613f146bb49a21611f35b3630daa154135780e239aebb17e9518189124",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "tx",
@@ -3020,7 +3020,7 @@
       ]
      },
      "owner": 0,
-     "source": 22,
+     "source": 16,
      "compartments": [
       {
        "kind": "items",
@@ -3039,7 +3039,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:184ac35f3adf5f34062b2d1ac0680d4c979fcf2acd23ccfe58366b6009677c42",
+     "presentationKey": "p:85c1188db93e32800b41df476ef3cc64b2055c2d46912338031d19de6dfb636d",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "cmd",
@@ -3053,7 +3053,7 @@
       ]
      },
      "owner": 35,
-     "source": 6,
+     "source": 0,
      "compartments": [],
      "multiplicity": null,
      "direction": "in",
@@ -3064,7 +3064,7 @@
     },
     {
      "reference": 24,
-     "presentationKey": "p:f30a3250bb6ca12c1f6eb105f98735dd4ab705e5440ca802e05c6bd0ac7b91a9",
+     "presentationKey": "p:01fd02655c1d231b961ec1711b23b8349ebeea67fcaabc740bbf4ca36bdb29b7",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "retry",
@@ -3072,7 +3072,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 38,
+     "source": 32,
      "compartments": [
       {
        "kind": "items",
@@ -3092,7 +3092,7 @@
     },
     {
      "reference": 26,
-     "presentationKey": "p:13323a5a07d294b94868998c99f600a27bfab5f7adc66a95682f4f71159aa319",
+     "presentationKey": "p:ebfbdc47d8a93bce80d36bf14c3b75524c97fefb3f9cfc182bf21cc709107e58",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "outReceipt",
@@ -3106,7 +3106,7 @@
       ]
      },
      "owner": 37,
-     "source": 41,
+     "source": 35,
      "compartments": [],
      "multiplicity": null,
      "direction": "out",
@@ -3117,7 +3117,7 @@
     },
     {
      "reference": 25,
-     "presentationKey": "p:6f81b3a75815da965602eacd901d282aec513629a02ce77a33b15edf20023482",
+     "presentationKey": "p:20ab468408329ab51cf9386e5d626159887ce1eb5278da51237af9270e6a1c55",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "data",
@@ -3131,7 +3131,7 @@
       ]
      },
      "owner": 37,
-     "source": 39,
+     "source": 33,
      "compartments": [],
      "multiplicity": null,
      "direction": "in",
@@ -3142,7 +3142,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:6d31f2e968f6e650e7bdaf3dabd81dca35ed1a578ad28c5716f7fd3657b51f9f",
+     "presentationKey": "p:12540ab8ab967f29cf2f63f0d1d5c7ada194ef1eef1ca84dc581fd901731264b",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "prepare",
@@ -3150,7 +3150,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 29,
+     "source": 23,
      "compartments": [
       {
        "kind": "attributes",
@@ -3178,7 +3178,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:891880c527e3c76c6332fe6e6d47634feb9d30f799b013728070fc12bb6b384d",
+     "presentationKey": "p:877ae29a9121d2c6bc7c7002a753cca49877aa0afc2517763d8dfa15dcc1084c",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "outPayload",
@@ -3192,7 +3192,7 @@
       ]
      },
      "owner": 40,
-     "source": 34,
+     "source": 28,
      "compartments": [],
      "multiplicity": null,
      "direction": "out",
@@ -3203,7 +3203,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:22bf8b02b8f7575cb7497610913051708d22f9caad51ac50d8c2201c7249116c",
+     "presentationKey": "p:daf8da3b8061805fd101334437d3d6926613cfa82ef44016a872a46b985b97c3",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "cmd",
@@ -3217,7 +3217,7 @@
       ]
      },
      "owner": 40,
-     "source": 36,
+     "source": 30,
      "compartments": [],
      "multiplicity": null,
      "direction": "out",
@@ -3228,7 +3228,7 @@
     },
     {
      "reference": 21,
-     "presentationKey": "p:e23dc552b29563e833df904ae755f4a0db8e46d8c4029f230417c61109a7601c",
+     "presentationKey": "p:4985aad94696250f54e78908f7c33af8a78930736b6ee026ddb6bb590e1839c2",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "raw",
@@ -3242,7 +3242,7 @@
       ]
      },
      "owner": 40,
-     "source": 30,
+     "source": 24,
      "compartments": [],
      "multiplicity": null,
      "direction": "in",
@@ -3253,7 +3253,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:9d75ffcea556755e85a1b843be38866abc9c21ccd9aef8afd10580667210dad7",
+     "presentationKey": "p:1a811561a7bd44d579e031cf622451069675b93140b93f54a724405073502431",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "localCfg",
@@ -3267,7 +3267,7 @@
       ]
      },
      "owner": 40,
-     "source": 32,
+     "source": 26,
      "compartments": [],
      "multiplicity": null,
      "direction": "inout",
@@ -3278,7 +3278,7 @@
     },
     {
      "reference": 41,
-     "presentationKey": "p:0ba2553c49d5a3c35fa3eb0ff9d69ee4a929d838ecb6cf877aec2cc9ba0fa9f4",
+     "presentationKey": "p:b4be5dda27c3ceb0b0414bf99b5d3a23eaf3a936e7770b3761071c093f3d82f7",
      "metaclass": "AssignmentActionUsage",
      "notationRole": "usage",
      "name": null,
@@ -3286,7 +3286,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 66,
+     "source": 60,
      "compartments": [
       {
        "kind": "attributes",
@@ -3306,7 +3306,7 @@
     },
     {
      "reference": 61,
-     "presentationKey": "p:0d9eb5106fdd996710575a6e2bedd2c96f6b319203e7f58eb5ea5125861f3cc0",
+     "presentationKey": "p:c8a074bb8e4637a9ac9fcee1159ea7d009287a519dac33f82d57e0909a3aa0f5",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -3314,7 +3314,7 @@
       "status": "absent"
      },
      "owner": 45,
-     "source": 67,
+     "source": 61,
      "compartments": [
       {
        "kind": "members",
@@ -3333,7 +3333,7 @@
     },
     {
      "reference": 63,
-     "presentationKey": "p:161338ed961b2af5521140b408ba85cf145093152f63f278185ca15e7c8672f9",
+     "presentationKey": "p:d2a9441ebd12376b070e715ccf9b54e928e344e85dc56b5f06e509a54f41d71c",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -3341,7 +3341,7 @@
       "status": "absent"
      },
      "owner": 46,
-     "source": 67,
+     "source": 61,
      "compartments": [
       {
        "kind": "attributes",
@@ -3360,7 +3360,7 @@
     },
     {
      "reference": 69,
-     "presentationKey": "p:68a9aa9d4680f113c4a4634136a96623778f9d9cc2d5edb9a4ce6c48f298fad1",
+     "presentationKey": "p:c75d2b179a3a8bc42dd71f5565692604009725b42f349ce5de6fa2e4a4539e62",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -3368,7 +3368,7 @@
       "status": "absent"
      },
      "owner": 47,
-     "source": 67,
+     "source": 61,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -3379,7 +3379,7 @@
     },
     {
      "reference": 42,
-     "presentationKey": "p:4bd219178aa678cc7f0c108c1366ec746fb63c92df9eabfb2d5fd04022a05776",
+     "presentationKey": "p:9ab2c56eaf827fecc1dc8eb021577a9fc2426a8c1de5cb92254fa064b6f0f55e",
      "metaclass": "AssignmentActionUsage",
      "notationRole": "usage",
      "name": null,
@@ -3387,7 +3387,7 @@
       "status": "absent"
      },
      "owner": 0,
-     "source": 69,
+     "source": 63,
      "compartments": [
       {
        "kind": "attributes",
@@ -3407,7 +3407,7 @@
     },
     {
      "reference": 62,
-     "presentationKey": "p:8845ddb8af1e155f6c867101f2b594bac3133b9878654c8d5e08d3a5499d1365",
+     "presentationKey": "p:b4f1505a2551f474c4e17fefe7b91ad1523e5026f40bb0729f84447ed07e02b9",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -3415,7 +3415,7 @@
       "status": "absent"
      },
      "owner": 49,
-     "source": 70,
+     "source": 64,
      "compartments": [
       {
        "kind": "members",
@@ -3434,7 +3434,7 @@
     },
     {
      "reference": 64,
-     "presentationKey": "p:6b61a697d97c0eabdbdf657f867339af5230c1c306e34d1c88c3bec655986f30",
+     "presentationKey": "p:cd3ea120cf795109029899733b38b028d0b600e6ac0196e7adf2982ee4eb2f7a",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -3442,7 +3442,7 @@
       "status": "absent"
      },
      "owner": 50,
-     "source": 70,
+     "source": 64,
      "compartments": [
       {
        "kind": "attributes",
@@ -3461,7 +3461,7 @@
     },
     {
      "reference": 70,
-     "presentationKey": "p:55998f8f76f712f0a52ae0dbdfb3ea5bd1697db9b96cfd72c4ffc004b6dcf429",
+     "presentationKey": "p:a3acc2ab8b449363d5a587c7459d63aea1fdac9e99f8310f622d28701f08cf72",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -3469,7 +3469,7 @@
       "status": "absent"
      },
      "owner": 51,
-     "source": 70,
+     "source": 64,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -3480,7 +3480,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:9128427f615ff28259fceec094301edb5520966721de6716977c9a94360b9ebb",
+     "presentationKey": "p:126a168fb506c6973034cee7ea3e3110e1904d99d09f458b20e5727801b6c405",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "count",
@@ -3494,7 +3494,7 @@
       ]
      },
      "owner": 0,
-     "source": 24,
+     "source": 18,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -3506,7 +3506,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:1a460e48f0bca86cf5a0fd02544d85e255b1e85590739dabc14af8ed35944c0b",
+     "presentationKey": "p:262ed224b6c4903ad151868fd254f86c3301bcedc03009b8e81f0bf07664902e",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "cfg",
@@ -3520,7 +3520,7 @@
       ]
      },
      "owner": 0,
-     "source": 16,
+     "source": 10,
      "compartments": [],
      "multiplicity": null,
      "direction": "inout",
@@ -3531,7 +3531,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:39c90622bd3d5c615a38f4e1369df7644347225413a10f8594695ebb58f958b1",
+     "presentationKey": "p:595e612a5be38c99fc9ee30930d8cbdb40398228dceb5957d40fe32bbd70cfac",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "items",
@@ -3545,7 +3545,7 @@
       ]
      },
      "owner": 0,
-     "source": 12,
+     "source": 6,
      "compartments": [],
      "multiplicity": "[0..*]",
      "direction": "in",
@@ -3556,7 +3556,7 @@
     },
     {
      "reference": 22,
-     "presentationKey": "p:5ab0cbc4ad98c1d3a379ab043c4a9b83ece232b5f94847a037d085ffa6e5355b",
+     "presentationKey": "p:0603bd29994f58d7ab0886f56cb3e0a0671f89f67cbaea1974a6787d66708265",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "result",
@@ -3570,7 +3570,7 @@
       ]
      },
      "owner": 0,
-     "source": 18,
+     "source": 12,
      "compartments": [],
      "multiplicity": null,
      "direction": "out",
@@ -3581,7 +3581,7 @@
     },
     {
      "reference": 29,
-     "presentationKey": "p:e8a601fcfe59a54af23f9e89516d904170604d977420a55c9378a619ed278c58",
+     "presentationKey": "p:c671c44a32bcffe79adc1ce264a2ec95ddaa3d159b5828997362386a8dd59871",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "target",
@@ -3595,7 +3595,7 @@
       ]
      },
      "owner": 0,
-     "source": 20,
+     "source": 14,
      "compartments": [],
      "multiplicity": null,
      "direction": "in",
@@ -3606,7 +3606,7 @@
     },
     {
      "reference": 23,
-     "presentationKey": "p:2571830b5764c7f45579121a02dd15f3e14287c851e41cec2a5c4974f3214b87",
+     "presentationKey": "p:b1987208d387f2e1e4d67b0622524f0f97582b738191dee3e8cbc61fe335630b",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "retries",
@@ -3620,7 +3620,7 @@
       ]
      },
      "owner": 0,
-     "source": 14,
+     "source": 8,
      "compartments": [],
      "multiplicity": null,
      "direction": "in",
@@ -3632,7 +3632,7 @@
     },
     {
      "reference": 39,
-     "presentationKey": "p:cb941fafff2719870b76794af6b70be60f8f0ec9ff957514f851a8cf89589373",
+     "presentationKey": "p:2b9d26e18a0b5e1d7798af4b4499bf8c1625b037b48728a55e60e8ef0020011e",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "done",
@@ -3646,7 +3646,7 @@
       ]
      },
      "owner": 0,
-     "source": 3,
+     "source": 92,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -3657,7 +3657,7 @@
     },
     {
      "reference": 40,
-     "presentationKey": "p:8ee6eb63ed70a5b5e27f90595e4b89506a4447f131fe39face80c39a21158355",
+     "presentationKey": "p:70a2f958bd2edb312e6183db06f0bb26ee4e4ac609954f42d03485e4a3ef9150",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "start",
@@ -3671,7 +3671,7 @@
       ]
      },
      "owner": 0,
-     "source": 0,
+     "source": 89,
      "compartments": [],
      "multiplicity": null,
      "direction": null,
@@ -3691,7 +3691,7 @@
       "reference": 0
      },
      "provenance": "authored",
-     "navigation": 9
+     "navigation": 3
     },
     {
      "reference": 115,
@@ -3702,7 +3702,7 @@
       "node": 32
      },
      "provenance": "authored",
-     "navigation": 44
+     "navigation": 38
     },
     {
      "reference": 118,
@@ -3713,7 +3713,7 @@
       "node": 43
      },
      "provenance": "authored",
-     "navigation": 45
+     "navigation": 39
     },
     {
      "reference": 116,
@@ -3724,7 +3724,7 @@
       "node": 54
      },
      "provenance": "authored",
-     "navigation": 47
+     "navigation": 41
     },
     {
      "reference": 119,
@@ -3735,7 +3735,7 @@
       "node": 44
      },
      "provenance": "authored",
-     "navigation": 48
+     "navigation": 42
     },
     {
      "reference": 117,
@@ -3746,7 +3746,7 @@
       "node": 38
      },
      "provenance": "authored",
-     "navigation": 50
+     "navigation": 44
     },
     {
      "reference": 120,
@@ -3757,7 +3757,7 @@
       "node": 56
      },
      "provenance": "authored",
-     "navigation": 51
+     "navigation": 45
     },
     {
      "reference": 129,
@@ -3768,7 +3768,7 @@
       "node": 41
      },
      "provenance": "authored",
-     "navigation": 80
+     "navigation": 74
     },
     {
      "reference": 131,
@@ -3779,7 +3779,7 @@
       "node": 39
      },
      "provenance": "authored",
-     "navigation": 81
+     "navigation": 75
     },
     {
      "reference": 128,
@@ -3790,7 +3790,7 @@
       "reference": 5
      },
      "provenance": "authored",
-     "navigation": 83
+     "navigation": 77
     },
     {
      "reference": 130,
@@ -3801,7 +3801,7 @@
       "node": 41
      },
      "provenance": "authored",
-     "navigation": 84
+     "navigation": 78
     },
     {
      "reference": 132,
@@ -3812,7 +3812,7 @@
       "node": 39
      },
      "provenance": "authored",
-     "navigation": 85
+     "navigation": 79
     },
     {
      "reference": 137,
@@ -3823,7 +3823,7 @@
       "reference": 1
      },
      "provenance": "authored",
-     "navigation": 11
+     "navigation": 5
     },
     {
      "reference": 113,
@@ -3834,7 +3834,7 @@
       "node": 53
      },
      "provenance": "authored",
-     "navigation": 67
+     "navigation": 61
     },
     {
      "reference": 127,
@@ -3845,7 +3845,7 @@
       "node": 53
      },
      "provenance": "authored",
-     "navigation": 68
+     "navigation": 62
     },
     {
      "reference": 133,
@@ -3856,7 +3856,7 @@
       "node": 34
      },
      "provenance": "authored",
-     "navigation": 70
+     "navigation": 64
     },
     {
      "reference": 203,
@@ -3867,7 +3867,7 @@
       "reference": 3
      },
      "provenance": "authored",
-     "navigation": 23
+     "navigation": 17
     },
     {
      "reference": 79,
@@ -3878,7 +3878,7 @@
       "reference": 2
      },
      "provenance": "authored",
-     "navigation": 7
+     "navigation": 1
     },
     {
      "reference": 161,
@@ -3889,7 +3889,7 @@
       "reference": 35
      },
      "provenance": "authored",
-     "navigation": 28
+     "navigation": 22
     },
     {
      "reference": 145,
@@ -3900,7 +3900,7 @@
       "node": 60
      },
      "provenance": "authored",
-     "navigation": 53
+     "navigation": 47
     },
     {
      "reference": 146,
@@ -3911,7 +3911,7 @@
       "node": 37
      },
      "provenance": "authored",
-     "navigation": 74
+     "navigation": 68
     },
     {
      "reference": 147,
@@ -3922,7 +3922,7 @@
       "node": 37
      },
      "provenance": "authored",
-     "navigation": 75
+     "navigation": 69
     },
     {
      "reference": 148,
@@ -3933,7 +3933,7 @@
       "node": 37
      },
      "provenance": "authored",
-     "navigation": 77
+     "navigation": 71
     },
     {
      "reference": 149,
@@ -3944,7 +3944,7 @@
       "node": 59
      },
      "provenance": "authored",
-     "navigation": 78
+     "navigation": 72
     },
     {
      "reference": 168,
@@ -3955,7 +3955,7 @@
       "reference": 5
      },
      "provenance": "authored",
-     "navigation": 87
+     "navigation": 81
     },
     {
      "reference": 169,
@@ -3966,7 +3966,7 @@
       "node": 41
      },
      "provenance": "authored",
-     "navigation": 88
+     "navigation": 82
     },
     {
      "reference": 170,
@@ -3977,7 +3977,7 @@
       "node": 39
      },
      "provenance": "authored",
-     "navigation": 89
+     "navigation": 83
     },
     {
      "reference": 134,
@@ -3988,7 +3988,7 @@
       "node": 42
      },
      "provenance": "authored",
-     "navigation": 57
+     "navigation": 51
     },
     {
      "reference": 138,
@@ -3999,7 +3999,7 @@
       "node": 57
      },
      "provenance": "authored",
-     "navigation": 58
+     "navigation": 52
     },
     {
      "reference": 111,
@@ -4010,7 +4010,7 @@
       "node": 35
      },
      "provenance": "authored",
-     "navigation": 61
+     "navigation": 55
     },
     {
      "reference": 135,
@@ -4021,7 +4021,7 @@
       "node": 42
      },
      "provenance": "authored",
-     "navigation": 60
+     "navigation": 54
     },
     {
      "reference": 112,
@@ -4032,7 +4032,7 @@
       "node": 35
      },
      "provenance": "authored",
-     "navigation": 64
+     "navigation": 58
     },
     {
      "reference": 136,
@@ -4043,7 +4043,7 @@
       "node": 42
      },
      "provenance": "authored",
-     "navigation": 63
+     "navigation": 57
     },
     {
      "reference": 139,
@@ -4054,7 +4054,7 @@
       "node": 57
      },
      "provenance": "authored",
-     "navigation": 65
+     "navigation": 59
     },
     {
      "reference": 191,
@@ -4065,7 +4065,7 @@
       "reference": 5
      },
      "provenance": "authored",
-     "navigation": 40
+     "navigation": 34
     },
     {
      "reference": 193,
@@ -4076,7 +4076,7 @@
       "reference": 31
      },
      "provenance": "authored",
-     "navigation": 42
+     "navigation": 36
     },
     {
      "reference": 163,
@@ -4087,7 +4087,7 @@
       "reference": 34
      },
      "provenance": "authored",
-     "navigation": 17
+     "navigation": 11
     },
     {
      "reference": 177,
@@ -4098,7 +4098,7 @@
       "reference": 2
      },
      "provenance": "authored",
-     "navigation": 37
+     "navigation": 31
     },
     {
      "reference": 184,
@@ -4109,7 +4109,7 @@
       "reference": 5
      },
      "provenance": "authored",
-     "navigation": 31
+     "navigation": 25
     },
     {
      "reference": 183,
@@ -4120,7 +4120,7 @@
       "reference": 5
      },
      "provenance": "authored",
-     "navigation": 35
+     "navigation": 29
     },
     {
      "reference": 178,
@@ -4131,29 +4131,7 @@
       "reference": 34
      },
      "provenance": "authored",
-     "navigation": 33
-    },
-    {
-     "reference": 205,
-     "source": 59,
-     "kind": "typing",
-     "target": {
-      "status": "resolved",
-      "reference": 38
-     },
-     "provenance": "authored",
-     "navigation": 4
-    },
-    {
-     "reference": 204,
-     "source": 59,
-     "kind": "redefinition",
-     "target": {
-      "status": "resolved",
-      "reference": 36
-     },
-     "provenance": "authored",
-     "navigation": 5
+     "navigation": 27
     },
     {
      "reference": 164,
@@ -4164,7 +4142,7 @@
       "reference": 34
      },
      "provenance": "authored",
-     "navigation": 25
+     "navigation": 19
     },
     {
      "reference": 165,
@@ -4175,29 +4153,7 @@
       "reference": 5
      },
      "provenance": "authored",
-     "navigation": 13
-    },
-    {
-     "reference": 209,
-     "source": 60,
-     "kind": "typing",
-     "target": {
-      "status": "resolved",
-      "reference": 38
-     },
-     "provenance": "authored",
-     "navigation": 1
-    },
-    {
-     "reference": 206,
-     "source": 60,
-     "kind": "redefinition",
-     "target": {
-      "status": "resolved",
-      "reference": 37
-     },
-     "provenance": "authored",
-     "navigation": 2
+     "navigation": 7
     },
     {
      "reference": 185,
@@ -4208,7 +4164,7 @@
       "reference": 31
      },
      "provenance": "authored",
-     "navigation": 19
+     "navigation": 13
     },
     {
      "reference": 201,
@@ -4219,7 +4175,7 @@
       "reference": 32
      },
      "provenance": "authored",
-     "navigation": 21
+     "navigation": 15
     },
     {
      "reference": 150,
@@ -4230,7 +4186,7 @@
       "node": 40
      },
      "provenance": "authored",
-     "navigation": 55
+     "navigation": 49
     },
     {
      "reference": 151,
@@ -4241,7 +4197,7 @@
       "node": 37
      },
      "provenance": "authored",
-     "navigation": 72
+     "navigation": 66
     },
     {
      "reference": 186,
@@ -4252,7 +4208,7 @@
       "reference": 34
      },
      "provenance": "authored",
-     "navigation": 15
+     "navigation": 9
     },
     {
      "reference": 196,
@@ -4263,7 +4219,7 @@
       "reference": 5
      },
      "provenance": "authored",
-     "navigation": 91
+     "navigation": 85
     },
     {
      "reference": 197,
@@ -4274,7 +4230,7 @@
       "node": 41
      },
      "provenance": "authored",
-     "navigation": 92
+     "navigation": 86
     },
     {
      "reference": 198,
@@ -4285,7 +4241,51 @@
       "node": 39
      },
      "provenance": "authored",
+     "navigation": 87
+    },
+    {
+     "reference": 205,
+     "source": 59,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 38
+     },
+     "provenance": "authored",
      "navigation": 93
+    },
+    {
+     "reference": 204,
+     "source": 59,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 36
+     },
+     "provenance": "authored",
+     "navigation": 94
+    },
+    {
+     "reference": 209,
+     "source": 60,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 38
+     },
+     "provenance": "authored",
+     "navigation": 90
+    },
+    {
+     "reference": 206,
+     "source": 60,
+     "kind": "redefinition",
+     "target": {
+      "status": "resolved",
+      "reference": 37
+     },
+     "provenance": "authored",
+     "navigation": 91
     }
    ],
    "edges": [
@@ -4296,7 +4296,7 @@
      "origin": 14,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 43
+     "navigation": 37
     },
     {
      "reference": 114,
@@ -4305,7 +4305,7 @@
      "origin": 14,
      "kind": "bind",
      "provenance": "authored",
-     "navigation": 44
+     "navigation": 38
     },
     {
      "reference": 81,
@@ -4314,7 +4314,7 @@
      "origin": 15,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 46
+     "navigation": 40
     },
     {
      "reference": 162,
@@ -4323,7 +4323,7 @@
      "origin": 15,
      "kind": "bind",
      "provenance": "authored",
-     "navigation": 47
+     "navigation": 41
     },
     {
      "reference": 82,
@@ -4332,7 +4332,7 @@
      "origin": 16,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 49
+     "navigation": 43
     },
     {
      "reference": 192,
@@ -4341,7 +4341,7 @@
      "origin": 16,
      "kind": "bind",
      "provenance": "authored",
-     "navigation": 50
+     "navigation": 44
     },
     {
      "reference": 83,
@@ -4350,7 +4350,7 @@
      "origin": 17,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 79
+     "navigation": 73
     },
     {
      "reference": 179,
@@ -4359,7 +4359,7 @@
      "origin": 17,
      "kind": "flow",
      "provenance": "implied",
-     "navigation": 80
+     "navigation": 74
     },
     {
      "reference": 121,
@@ -4368,7 +4368,7 @@
      "origin": 18,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 80
+     "navigation": 74
     },
     {
      "reference": 152,
@@ -4377,7 +4377,7 @@
      "origin": 19,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 80
+     "navigation": 74
     },
     {
      "reference": 122,
@@ -4386,7 +4386,7 @@
      "origin": 20,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 81
+     "navigation": 75
     },
     {
      "reference": 153,
@@ -4395,7 +4395,7 @@
      "origin": 21,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 81
+     "navigation": 75
     },
     {
      "reference": 84,
@@ -4404,7 +4404,7 @@
      "origin": 22,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 82
+     "navigation": 76
     },
     {
      "reference": 180,
@@ -4413,7 +4413,7 @@
      "origin": 22,
      "kind": "flow",
      "provenance": "implied",
-     "navigation": 83
+     "navigation": 77
     },
     {
      "reference": 123,
@@ -4422,7 +4422,7 @@
      "origin": 23,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 84
+     "navigation": 78
     },
     {
      "reference": 154,
@@ -4431,7 +4431,7 @@
      "origin": 24,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 84
+     "navigation": 78
     },
     {
      "reference": 124,
@@ -4440,7 +4440,7 @@
      "origin": 25,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 85
+     "navigation": 79
     },
     {
      "reference": 155,
@@ -4449,7 +4449,7 @@
      "origin": 26,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 85
+     "navigation": 79
     },
     {
      "reference": 85,
@@ -4458,7 +4458,7 @@
      "origin": 32,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 10
+     "navigation": 4
     },
     {
      "reference": 86,
@@ -4467,7 +4467,7 @@
      "origin": 45,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 66
+     "navigation": 60
     },
     {
      "reference": 140,
@@ -4476,7 +4476,7 @@
      "origin": 45,
      "kind": "succession",
      "provenance": "authored",
-     "navigation": 66
+     "navigation": 60
     },
     {
      "reference": 125,
@@ -4485,7 +4485,7 @@
      "origin": 46,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 67
+     "navigation": 61
     },
     {
      "reference": 156,
@@ -4494,7 +4494,7 @@
      "origin": 47,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 67
+     "navigation": 61
     },
     {
      "reference": 158,
@@ -4503,7 +4503,7 @@
      "origin": 48,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 67
+     "navigation": 61
     },
     {
      "reference": 87,
@@ -4512,7 +4512,7 @@
      "origin": 49,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 69
+     "navigation": 63
     },
     {
      "reference": 141,
@@ -4521,7 +4521,7 @@
      "origin": 49,
      "kind": "succession",
      "provenance": "authored",
-     "navigation": 69
+     "navigation": 63
     },
     {
      "reference": 126,
@@ -4530,7 +4530,7 @@
      "origin": 50,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 70
+     "navigation": 64
     },
     {
      "reference": 157,
@@ -4539,7 +4539,7 @@
      "origin": 51,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 70
+     "navigation": 64
     },
     {
      "reference": 159,
@@ -4548,7 +4548,7 @@
      "origin": 52,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 70
+     "navigation": 64
     },
     {
      "reference": 88,
@@ -4557,7 +4557,7 @@
      "origin": 35,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 22
+     "navigation": 16
     },
     {
      "reference": 202,
@@ -4566,7 +4566,7 @@
      "origin": 36,
      "kind": "containment",
      "provenance": "implied",
-     "navigation": 6
+     "navigation": 0
     },
     {
      "reference": 89,
@@ -4575,7 +4575,7 @@
      "origin": 33,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 26
+     "navigation": 20
     },
     {
      "reference": 160,
@@ -4584,7 +4584,7 @@
      "origin": 34,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 27
+     "navigation": 21
     },
     {
      "reference": 90,
@@ -4593,7 +4593,7 @@
      "origin": 1,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 52
+     "navigation": 46
     },
     {
      "reference": 91,
@@ -4602,7 +4602,7 @@
      "origin": 2,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 73
+     "navigation": 67
     },
     {
      "reference": 189,
@@ -4611,7 +4611,7 @@
      "origin": 2,
      "kind": "succession",
      "provenance": "implied",
-     "navigation": 74
+     "navigation": 68
     },
     {
      "reference": 92,
@@ -4620,7 +4620,7 @@
      "origin": 3,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 76
+     "navigation": 70
     },
     {
      "reference": 190,
@@ -4629,7 +4629,7 @@
      "origin": 3,
      "kind": "succession",
      "provenance": "implied",
-     "navigation": 77
+     "navigation": 71
     },
     {
      "reference": 93,
@@ -4638,7 +4638,7 @@
      "origin": 27,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 86
+     "navigation": 80
     },
     {
      "reference": 181,
@@ -4647,7 +4647,7 @@
      "origin": 27,
      "kind": "flow",
      "provenance": "implied",
-     "navigation": 87
+     "navigation": 81
     },
     {
      "reference": 166,
@@ -4656,7 +4656,7 @@
      "origin": 28,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 88
+     "navigation": 82
     },
     {
      "reference": 171,
@@ -4665,7 +4665,7 @@
      "origin": 29,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 88
+     "navigation": 82
     },
     {
      "reference": 167,
@@ -4674,7 +4674,7 @@
      "origin": 30,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 89
+     "navigation": 83
     },
     {
      "reference": 172,
@@ -4683,7 +4683,7 @@
      "origin": 31,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 89
+     "navigation": 83
     },
     {
      "reference": 94,
@@ -4692,7 +4692,7 @@
      "origin": 4,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 56
+     "navigation": 50
     },
     {
      "reference": 207,
@@ -4701,7 +4701,7 @@
      "origin": 4,
      "kind": "succession",
      "provenance": "authored",
-     "navigation": 56
+     "navigation": 50
     },
     {
      "reference": 95,
@@ -4710,7 +4710,7 @@
      "origin": 5,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 59
+     "navigation": 53
     },
     {
      "reference": 142,
@@ -4719,7 +4719,7 @@
      "origin": 5,
      "kind": "succession",
      "provenance": "authored",
-     "navigation": 59
+     "navigation": 53
     },
     {
      "reference": 96,
@@ -4728,7 +4728,7 @@
      "origin": 6,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 62
+     "navigation": 56
     },
     {
      "reference": 143,
@@ -4737,7 +4737,7 @@
      "origin": 6,
      "kind": "succession",
      "provenance": "authored",
-     "navigation": 62
+     "navigation": 56
     },
     {
      "reference": 97,
@@ -4746,7 +4746,7 @@
      "origin": 37,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 38
+     "navigation": 32
     },
     {
      "reference": 187,
@@ -4755,7 +4755,7 @@
      "origin": 39,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 39
+     "navigation": 33
     },
     {
      "reference": 188,
@@ -4764,7 +4764,7 @@
      "origin": 38,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 41
+     "navigation": 35
     },
     {
      "reference": 98,
@@ -4773,7 +4773,7 @@
      "origin": 54,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 16
+     "navigation": 10
     },
     {
      "reference": 99,
@@ -4782,7 +4782,7 @@
      "origin": 40,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 29
+     "navigation": 23
     },
     {
      "reference": 173,
@@ -4791,7 +4791,7 @@
      "origin": 42,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 36
+     "navigation": 30
     },
     {
      "reference": 174,
@@ -4800,7 +4800,7 @@
      "origin": 43,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 30
+     "navigation": 24
     },
     {
      "reference": 175,
@@ -4809,7 +4809,7 @@
      "origin": 41,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 34
+     "navigation": 28
     },
     {
      "reference": 176,
@@ -4818,31 +4818,31 @@
      "origin": 44,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 32
+     "navigation": 26
     },
     {
      "reference": 100,
-     "source": 0,
-     "target": 59,
-     "origin": 59,
-     "kind": "containment",
-     "provenance": "implied",
-     "navigation": 3
-    },
-    {
-     "reference": 101,
      "source": 0,
      "target": 53,
      "origin": 53,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 24
+     "navigation": 18
+    },
+    {
+     "reference": 101,
+     "source": 0,
+     "target": 55,
+     "origin": 55,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
     },
     {
      "reference": 102,
      "source": 0,
-     "target": 55,
-     "origin": 55,
+     "target": 56,
+     "origin": 56,
      "kind": "containment",
      "provenance": "authored",
      "navigation": 12
@@ -4850,38 +4850,20 @@
     {
      "reference": 103,
      "source": 0,
-     "target": 60,
-     "origin": 60,
-     "kind": "containment",
-     "provenance": "implied",
-     "navigation": 0
-    },
-    {
-     "reference": 104,
-     "source": 0,
-     "target": 56,
-     "origin": 56,
-     "kind": "containment",
-     "provenance": "authored",
-     "navigation": 18
-    },
-    {
-     "reference": 105,
-     "source": 0,
      "target": 57,
      "origin": 57,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 20
+     "navigation": 14
     },
     {
-     "reference": 106,
+     "reference": 104,
      "source": 0,
      "target": 12,
      "origin": 12,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 54
+     "navigation": 48
     },
     {
      "reference": 208,
@@ -4890,16 +4872,16 @@
      "origin": 12,
      "kind": "succession",
      "provenance": "authored",
-     "navigation": 54
+     "navigation": 48
     },
     {
-     "reference": 107,
+     "reference": 105,
      "source": 0,
      "target": 13,
      "origin": 13,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 71
+     "navigation": 65
     },
     {
      "reference": 144,
@@ -4908,25 +4890,25 @@
      "origin": 13,
      "kind": "succession",
      "provenance": "authored",
-     "navigation": 71
+     "navigation": 65
     },
     {
-     "reference": 108,
+     "reference": 106,
      "source": 0,
      "target": 58,
      "origin": 58,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 14
+     "navigation": 8
     },
     {
-     "reference": 109,
+     "reference": 107,
      "source": 0,
      "target": 7,
      "origin": 7,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 90
+     "navigation": 84
     },
     {
      "reference": 182,
@@ -4935,7 +4917,7 @@
      "origin": 7,
      "kind": "flow",
      "provenance": "implied",
-     "navigation": 91
+     "navigation": 85
     },
     {
      "reference": 194,
@@ -4944,7 +4926,7 @@
      "origin": 8,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 92
+     "navigation": 86
     },
     {
      "reference": 199,
@@ -4953,7 +4935,7 @@
      "origin": 9,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 92
+     "navigation": 86
     },
     {
      "reference": 195,
@@ -4962,7 +4944,7 @@
      "origin": 10,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 93
+     "navigation": 87
     },
     {
      "reference": 200,
@@ -4971,7 +4953,25 @@
      "origin": 11,
      "kind": "containment",
      "provenance": "authored",
-     "navigation": 93
+     "navigation": 87
+    },
+    {
+     "reference": 108,
+     "source": 0,
+     "target": 59,
+     "origin": 59,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 92
+    },
+    {
+     "reference": 109,
+     "source": 0,
+     "target": 60,
+     "origin": 60,
+     "kind": "containment",
+     "provenance": "implied",
+     "navigation": 89
     }
    ],
    "metadata": {
@@ -5001,7 +5001,7 @@
    "shortName": null,
    "qualifiedName": "ActionFlowDetails::details",
    "source": {
-    "uri": "file:///c:/Users/chris/Programa%C3%A7%C3%A3o/sysmvp/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
     "range": [
      64,
      9,
@@ -5038,7 +5038,7 @@
       "shortName": null,
       "qualifiedName": "ActionFlowDetails::Pipeline",
       "source": {
-       "uri": "file:///c:/Users/chris/Programa%C3%A7%C3%A3o/sysmvp/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+       "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
        "range": [
         18,
         15,

@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { withStableUris } from "./fixture-uris.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
@@ -25,6 +26,9 @@ const FIXTURES = [
   ["dependency-keywords", "vscode/view-renderer/test/models/dependencies", "Dependencies::trace"],
   ["action-flow-fulfilment", "vscode/view-renderer/test/models/action-flow", "ActionFlow::fulfilment"],
   ["action-flow-details", "vscode/view-renderer/test/models/action-flow-details", "ActionFlowDetails::details"],
+  ["action-flow-long-expressions", "vscode/view-renderer/test/models/action-flow-details", "ActionFlowDetails::longExpressions"],
+  ["action-flow-long-subactions", "vscode/view-renderer/test/models/action-flow-details", "ActionFlowDetails::longSubactions"],
+  ["action-flow-flow-labels", "vscode/view-renderer/test/models/action-flow-details", "ActionFlowDetails::flowLabels"],
   ["case-flows-use-case", "vscode/view-renderer/test/models/case-flows", "FerryCases::crossing"],
   ["case-flows-use-case-actions", "vscode/view-renderer/test/models/case-flows", "FerryCases::evacuation"],
   ["case-flows-case", "vscode/view-renderer/test/models/case-flows", "FerryCases::inquiry"],
@@ -110,18 +114,12 @@ const FIXTURES = [
 ];
 
 const repositoryUri = pathToFileURL(root).href;
-function normalize(text) {
-  return text
-    .split(repositoryUri).join("file:///spec42")
-    // The standard library is read from the user's data directory; keep only its file name.
-    .replace(/file:\/\/\/[^"]*\/standard-library\/versions\/([^/"]+)\/[^"]*\/([^/"]+\.(?:sysml|kerml))/g, "file:///stdlib/$1/$2");
-}
 
 const out = path.join(here, "../test/fixtures");
 mkdirSync(out, { recursive: true });
 for (const [name, model, view] of FIXTURES.filter(([name]) => name.startsWith(process.argv[3] ?? ""))) {
   const json = execFileSync(binary, ["diagram", path.join(root, model), "--view", view, "--format", "view-input"], { encoding: "utf8", maxBuffer: 64 << 20 });
-  const input = JSON.parse(normalize(json));
+  const input = JSON.parse(withStableUris(json, repositoryUri));
   // The digest commits to the machine's absolute paths; the renderer never reads it.
   input.product.modelDigest = "fixture";
   const file = path.join(out, `${name}.view-input.json`);
