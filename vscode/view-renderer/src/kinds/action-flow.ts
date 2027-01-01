@@ -33,9 +33,12 @@ import { edgeGroup, paintLabels } from "../paint/edges.ts";
 import { arrowHead, headStretch, attrs, baselineOf, esc, n, roundedPath, shorten, textLine, tipClearance } from "../paint/svg.ts";
 import { TOKENS, type Palette } from "../tokens.ts";
 
-/** The qualified names of the library features a flow starts and ends at (Actions::Action). */
-const START_FEATURE = "Actions::Action::start";
-const DONE_FEATURE = "Actions::Action::done";
+/**
+ * The qualified names of the library features a flow starts and ends at: those of every action,
+ * and the ones `UseCases::UseCase` redefines for use cases (SysML 9.2.18).
+ */
+const START_FEATURES = new Set(["Actions::Action::start", "UseCases::UseCase::start"]);
+const DONE_FEATURES = new Set(["Actions::Action::done", "UseCases::UseCase::done"]);
 
 type ControlRole = "start" | "done" | "terminate" | "fork" | "join" | "decide" | "merge";
 
@@ -76,8 +79,8 @@ const PIN_SIDES: Record<string, Side> = { in: "west", out: "east", inout: "north
 export function controlRole(node: ProductNode, context: BuildContext): ControlRole | undefined {
   const reference = context.product.references[node.reference];
   if (reference?.kind === "qualified-name") {
-    if (reference.qualifiedName === START_FEATURE) return "start";
-    if (reference.qualifiedName === DONE_FEATURE) return "done";
+    if (START_FEATURES.has(reference.qualifiedName)) return "start";
+    if (DONE_FEATURES.has(reference.qualifiedName)) return "done";
   }
   return CONTROL_METACLASSES[node.metaclass];
 }
@@ -361,6 +364,9 @@ export function buildActionFlow(context: BuildContext): SceneContent {
     const source = attach(edge.source);
     const target = attach(edge.target);
     if (!source || !target || source === target) return;
+    // `actor :>> driver = trip::driver;` binds two parameters. An actor is a line of its
+    // compartment, not a parameter on the border, and that line already says `= trip::driver`.
+    if (edge.kind === "bind" && edge.origin === edge.source && !drawn.has(edge.source)) return;
     const draft: SceneEdge = { id: edgeId(index), source, target, style: "relationship", labels: [], ref: { edge: index, node: edge.origin } };
     const style = EDGE_STYLES[drawnEdgeKind(edge, nodes)];
     if (edge.kind === "succession") {

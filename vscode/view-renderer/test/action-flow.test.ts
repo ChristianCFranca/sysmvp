@@ -161,4 +161,74 @@ describe("action flow view", () => {
     expect(branches[0]).toBeCloseTo(fork.box.height / 4, 0);
     expect(branches[1]).toBeCloseTo((3 * fork.box.height) / 4, 0);
   });
+
+  // A use case, any other case and a calculation are actions whose box holds an action flow
+  // (SysML 8.2.3.19, 8.2.3.23 to 8.2.3.25; Annex A, Figure 67).
+  describe("of a case or a calculation", () => {
+    /** The successions of a view, each `from -> to`, by the names of the boxes they join. */
+    const order = (fixtureName: string): string[] => {
+      const input = fixture(fixtureName);
+      const view = buildScene(input, registry);
+      const nodes = input.product.projection.nodes;
+      const names = new Map<string, string>();
+      for (const node of walkNodes(view.nodes)) {
+        const name = node.ref?.node === undefined ? undefined : (nodes[node.ref.node].name ?? nodes[node.ref.node].metaclass);
+        names.set(node.id, name ?? "?");
+        for (const port of node.ports) names.set(port.id, name ?? "?");
+      }
+      return view.edges.filter((edge) => edge.style === "af-succession").map((edge) => `${names.get(edge.source)} -> ${names.get(edge.target)}`).sort();
+    };
+    const steps = (...names: string[]) => names.slice(1).map((name, index) => `${names[index]} -> ${name}`);
+
+    it.each([
+      ["case-flows-use-case", "use case def", "CrossRiver", [...steps("start", "board", "sail", "payFare", "done"), ...steps("start", "castOff", "moor", "done")]],
+      ["case-flows-use-case-actions", "use case", "evacuate", [...steps("start", "split", "soundAlarm", "gather", "headCount", "done"), ...steps("split", "lowerBoats", "gather")]],
+      ["case-flows-case", "case def", "Inquiry", steps("start", "interview", "done")],
+      ["case-flows-analysis", "analysis def", "StabilityAnalysis", steps("start", "heel", "compare", "done")],
+      ["case-flows-verification", "verification def", "StabilityTest", steps("start", "tilt", "measure", "done")],
+      ["case-flows-calculation", "calc def", "FuelUse", []],
+      ["case-flows-step-of-action", "action def", "Season", [...steps("start", "crossing", "done"), ...steps("start", "board", "sail", "payFare", "done"), ...steps("start", "castOff", "moor", "done")]],
+    ])("%s: a %s holds its steps in order", (name, keyword, root, successions) => {
+      const view = scene(name);
+      expect(view.nodes.map((node) => node.header.map(text))).toEqual([[`«${keyword}»`, root]]);
+      expect(view.nodes[0].children.length).toBeGreaterThan(0);
+      expect(order(name)).toEqual([...successions].sort());
+      // `start` and `done`, which a use case redefines, are the circle and the bullseye.
+      const nodes = fixture(name).product.projection.nodes;
+      for (const node of walkNodes(view.nodes)) {
+        const named = nodes[node.ref!.node!].name;
+        if (named === "start" || named === "done") expect(node.shape).toBe(`af-${named}`);
+      }
+    });
+
+    it("names an included use case, by its own name or by the one it includes", () => {
+      const input = fixture("case-flows-use-case");
+      const view = scene("case-flows-use-case");
+      expect(byName(view, "board", input).header.map(text)).toEqual(["«include use case»", "board : Board"]);
+      expect(byName(view, "sail", input).header.map(text)).toEqual(["«use case»", "sail"]);
+      expect(byName(view, "payFare", input).header.map(text)).toEqual(["«include use case»", "payFare"]);
+    });
+
+    it("keeps the actors and what each is bound to in a compartment, without a line", () => {
+      const view = scene("case-flows-use-case");
+      const board = byName(view, "board", fixture("case-flows-use-case"));
+      expect(board.compartments.map((compartment) => [compartment.title, compartment.lines.map(text)])).toEqual([
+        ["subject", ["ferry"]],
+        ["actors", [":>> traveller = CrossRiver::traveller"]],
+      ]);
+      expect(view.edges.filter((edge) => edge.style === "binding")).toEqual([]);
+    });
+
+    it("draws a result as an out parameter, which a binding reaches", () => {
+      const input = fixture("case-flows-calculation");
+      const view = scene("case-flows-calculation");
+      const pins = (name: string) => byName(view, name, input).ports.filter((port) => port.shape === "af-pin").map((port) => [text(port.label ?? []), port.side]);
+      expect(pins("FuelUse")).toEqual([["litres : Real", "east"], ["distance : Real", "west"]]);
+      expect(pins("scale")).toEqual([["burnt : Real", "east"], ["length : Real", "west"]]);
+      const pinIds = new Set([...walkNodes(view.nodes)].flatMap((node) => node.ports.map((port) => port.id)));
+      const bindings = view.edges.filter((edge) => edge.style === "binding");
+      expect(bindings).toHaveLength(2);
+      for (const edge of bindings) expect(pinIds.has(edge.source) && pinIds.has(edge.target), edge.id).toBe(true);
+    });
+  });
 });

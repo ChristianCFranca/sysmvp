@@ -332,6 +332,41 @@ calculation with `return res : Item;`, the name is `res`, and `F::result` is an 
 and outlines show that name too. Until then `F::result` was reported as unresolved. Fixture:
 [unnamed_return](../tests/snapshots/conformance/unnamed_return.md).
 
+### The action flow of a case
+
+```sysml
+use case prepareTrip {
+    first start;
+    then include checkTyres;
+    then use case loadBags;
+    then done;
+}
+view tripFlow : ActionFlowView { expose prepareTrip; }
+```
+
+A case and a calculation are actions. SysML 2.0 adds `calc`, `analysis`, `verification` and
+`use-case`, definitions and usages, to `action-flow-element`, and gives each box an
+`action-flow-view` (8.2.3.19, 8.2.3.23 to 8.2.3.25); Annex A, Figure 67 is the action flow of a use
+case. An Action Flow View therefore draws their steps as it does those of an action, and a plain
+`case` the same way, although 8.2.3.22 gives it no production of its own.
+
+Decisions (2027-01-01):
+
+- **The subject, the actors and the objective** stay in compartments. Figure 67 draws the subject as a
+  parameter on the border, which the grammar allows too; the `subject` and `actors` compartments
+  also say what each is bound to.
+- **The result** of a calculation or a case is an `out` parameter on the border: its
+  `ReturnParameterMembership` fixes the direction.
+- **An unnamed `include checkTyres;`** is shown as `«include use case» checkTyres`, the name its
+  naming feature gives it (`PerformActionUsage::namingFeature`, 8.3.17.14).
+
+Still not decided: that name does not take part in name resolution yet, so `first checkTyres then
+loadBags;` means the `checkTyres` outside and draws no arrow. Giving it that name would also make
+`use case land; include land;` in one body a duplicate member, as `action ring; perform ring;` is.
+
+Fixture:
+[diagram_action_flow_cases](../tests/snapshots/generation/diagram_action_flow_cases.md).
+
 ### Comparing enumerated values
 
 `enum def Mode { enum normal; enum degraded; }` gives its values no expression. An enumeration

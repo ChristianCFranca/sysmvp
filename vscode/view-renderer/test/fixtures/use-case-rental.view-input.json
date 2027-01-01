@@ -912,7 +912,10 @@
      "successionGuard": null,
      "featureDirection": null,
      "objective": "The rental is paid.",
-     "objectiveIsInherited": true
+     "objectiveIsInherited": true,
+     "declarationPrefix": [
+      "include"
+     ]
     },
     {
      "reference": 3,

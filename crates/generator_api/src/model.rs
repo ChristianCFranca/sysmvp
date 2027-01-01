@@ -3296,6 +3296,9 @@ fn diagram_metadata(
                     .map(|element| element.occurrence.clone())
                     .collect::<Vec<_>>()
             };
+            // SysML 8.2.3.19 and 8.2.3.22 to 8.2.3.25 add calculations and cases to
+            // `action-flow-element`: each is an action (8.3.19, 8.3.22) whose box holds an
+            // `action-flow-view`, as in the use case of Annex A, Figure 67.
             DiagramViewMetadata::ActionFlow {
                 actions: named(&[
                     "ActionDefinition",
@@ -3309,6 +3312,16 @@ fn diagram_metadata(
                     "WhileLoopActionUsage",
                     "ForLoopActionUsage",
                     "TerminateActionUsage",
+                    "CalculationDefinition",
+                    "CalculationUsage",
+                    "CaseDefinition",
+                    "CaseUsage",
+                    "AnalysisCaseDefinition",
+                    "AnalysisCaseUsage",
+                    "VerificationCaseDefinition",
+                    "VerificationCaseUsage",
+                    "UseCaseDefinition",
+                    "UseCaseUsage",
                 ]),
                 control_nodes: named(&["DecisionNode", "MergeNode", "ForkNode", "JoinNode"]),
             }

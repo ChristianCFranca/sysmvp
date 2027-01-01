@@ -1,0 +1,817 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ScalarValues.kerml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     85,
+     13,
+     85,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     86,
+     11,
+     86,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     86,
+     22,
+     86,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     87,
+     15,
+     87,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     87,
+     24,
+     87,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     88,
+     13,
+     88,
+     18
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     88,
+     24,
+     88,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     88,
+     33,
+     88,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     88,
+     46,
+     88,
+     51
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     88,
+     54,
+     88,
+     58
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     89,
+     8,
+     89,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     89,
+     13,
+     89,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     89,
+     24,
+     89,
+     36
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     90,
+     8,
+     90,
+     34
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     90,
+     13,
+     90,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     90,
+     22,
+     90,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     105,
+     9,
+     105,
+     16
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::FuelUse"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::FuelUse::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::FuelUse::distance"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::FuelUse::litres"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::FuelUse::scale"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::FuelUse::scale::burnt"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::FuelUse::scale::length"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "FerryCases::fuelUse"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ScalarValues::Real"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 10,
+    "ownerQualifiedName": "FerryCases::FuelUse",
+    "metaclass": "BindingConnectorAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 13,
+    "ownerQualifiedName": "FerryCases::FuelUse",
+    "metaclass": "BindingConnectorAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "bindSource",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "bindSource",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "bindTarget",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "bindTarget",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "bind",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "typing",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "bind",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "typing",
+    "ordinal": 17
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "typing",
+    "ordinal": 15
+   }
+  ],
+  "selectedView": {
+   "reference": 7,
+   "kind": "action-flow-view",
+   "name": "fuelUse",
+   "source": 16
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "action-flow-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 0,
+     "presentationKey": "p:533637488c699c31ae58a18f02bdab83a9feb7e068ca6b44a638909fd33c58fd",
+     "metaclass": "CalculationDefinition",
+     "notationRole": "definition",
+     "name": "FuelUse",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        7,
+        6
+       ]
+      },
+      {
+       "kind": "calculations",
+       "provenance": "direct",
+       "members": [
+        3
+       ]
+      },
+      {
+       "kind": "connections",
+       "provenance": "direct",
+       "members": [
+        1,
+        2
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 9,
+     "presentationKey": "p:5d5a4dd0bd76027dd7c2e145ac0e2a0e1c8535b41251574857e4c9bd56dc1527",
+     "metaclass": "BindingConnectorAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 10,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:09cc013264d39155d836096adb86468266503d64b1b63aad169ec6d7960451a8",
+     "metaclass": "BindingConnectorAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 13,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:1a2f9b32c9bd67f7e1fa33405159ebb9e2682b8a76913a297c46ee8f62416069",
+     "metaclass": "CalculationUsage",
+     "notationRole": "usage",
+     "name": "scale",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 5,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        5,
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:255af86b3a6df541e32877837f3780603de7016b20e7b7947ff63e082365fd78",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "burnt",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 8,
+        "label": "Real"
+       }
+      ]
+     },
+     "owner": 3,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "out",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:d4c5c3ee618b2972d5ac410d2ac0a6d5ca34140511bedc4ac8069149da73346e",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "length",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 8,
+        "label": "Real"
+       }
+      ]
+     },
+     "owner": 3,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:02f5d2ae2ef42d3cec3bad8d6ebf44a10e5a05e2e5db4afb0c4593e6692ab1ec",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "litres",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 8,
+        "label": "Real"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "out",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "out"
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:bd93fe5035641ad5c30eed3e8471ac7b4f20cba05e0727d06e2c1381d290ffd3",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "distance",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 8,
+        "label": "Real"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 16,
+     "source": 1,
+     "kind": "bindSource",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 18,
+     "source": 1,
+     "kind": "bindTarget",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 17,
+     "source": 2,
+     "kind": "bindSource",
+     "target": {
+      "status": "resolved",
+      "node": 6
+     },
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 19,
+     "source": 2,
+     "kind": "bindTarget",
+     "target": {
+      "status": "resolved",
+      "node": 4
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 26,
+     "source": 4,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 8
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 27,
+     "source": 5,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 8
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 23,
+     "source": 6,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 8
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 21,
+     "source": 7,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 8
+     },
+     "provenance": "authored",
+     "navigation": 2
+    }
+   ],
+   "edges": [
+    {
+     "reference": 11,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 20,
+     "source": 7,
+     "target": 5,
+     "origin": 1,
+     "kind": "bind",
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 12,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 22,
+     "source": 6,
+     "target": 4,
+     "origin": 2,
+     "kind": "bind",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 13,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 24,
+     "source": 3,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 25,
+     "source": 3,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 14,
+     "source": 0,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 15,
+     "source": 0,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    }
+   ],
+   "metadata": {
+    "actions": [
+     0,
+     3
+    ],
+    "controlNodes": []
+   },
+   "scene": {
+    "kind": "action-flow"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "fuelUse",
+   "shortName": null,
+   "qualifiedName": "FerryCases::fuelUse",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "range": [
+     105,
+     9,
+     105,
+     16
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "ActionFlowView",
+    "shortName": "afv",
+    "qualifiedName": "StandardViewDefinitions::ActionFlowView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      32,
+      19,
+      32,
+      33
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "FuelUse",
+      "shortName": null,
+      "qualifiedName": "FerryCases::FuelUse",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+       "range": [
+        85,
+        13,
+        85,
+        20
+       ]
+      }
+     },
+     "path": "FuelUse"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

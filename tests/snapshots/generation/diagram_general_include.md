@@ -1541,6 +1541,9 @@ package Trips {
           }
         ],
         "conjugated": false,
+        "declarationPrefix": [
+          "include"
+        ],
         "direction": null,
         "featureDirection": null,
         "metaclass": "UseCaseUsage",
