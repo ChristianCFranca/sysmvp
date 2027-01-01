@@ -29,7 +29,7 @@ pub(super) fn read(kind: ElementKind, source: &str) -> Statement {
     ) {
         return statement(comment_body(source), None);
     }
-    let words = words(source);
+    let (words, body) = words(source);
     let after = |keywords: &[&str]| {
         words
             .iter()
@@ -45,10 +45,15 @@ pub(super) fn read(kind: ElementKind, source: &str) -> Statement {
         Some(spelled(&words[..end.unwrap_or(0)])).filter(|marks| marks.starts_with('#'))
     };
     match kind {
-        K::ConnectionUsage | K::InterfaceUsage | K::Connector => {
-            statement(after(&["connect"]).map_or_else(whole, spelled), marks())
+        K::ConnectionUsage | K::InterfaceUsage | K::Connector | K::AllocationUsage => {
+            match after(&["connect", "allocate"])
+                .map(spelled)
+                .or_else(|| ends_declared_in(body))
+            {
+                Some(ends) => statement(ends, marks()),
+                None => statement(whole(), None),
+            }
         }
-        K::AllocationUsage => statement(after(&["allocate"]).map_or_else(whole, spelled), marks()),
         K::BindingConnectorAsUsage | K::BindingConnector => {
             statement(after(&["bind", "of"]).map_or_else(whole, spelled), marks())
         }
@@ -96,6 +101,7 @@ pub(super) fn read(kind: ElementKind, source: &str) -> Statement {
 /// Whether the declaration at the start of `source` has the keyword `message`.
 pub(super) fn is_message(source: &str) -> bool {
     words(source)
+        .0
         .iter()
         .find(|word| matches!(word.text, "message" | "flow"))
         .is_some_and(|word| word.text == "message")
@@ -147,8 +153,49 @@ fn unqualified(words: &[Word<'_>]) -> String {
     spelled(&words[start.map_or(0, |start| start + 1)..])
 }
 
-/// The words of a statement up to its `;` or its body.
-fn words(source: &str) -> Vec<Word<'_>> {
+/// What the ends in the body of a connector reference, spelled as `connect` spells it:
+/// `{ end #original ::> a; end #derive ::> b; }` is `a to b`. None when an end references nothing.
+fn ends_declared_in(body: &str) -> Option<String> {
+    let mut rest = body.strip_prefix('{')?;
+    let mut depth = 1;
+    let mut ends = Vec::new();
+    while depth > 0 {
+        let (statement, terminator) = words(rest);
+        if depth == 1 {
+            if let Some(end) = statement.iter().position(|word| word.text == "end") {
+                ends.push(referenced(&statement[end + 1..])?);
+            }
+        }
+        match terminator.chars().next()? {
+            '{' => depth += 1,
+            '}' => depth -= 1,
+            _ => {}
+        }
+        rest = &terminator[1..];
+    }
+    match ends.as_slice() {
+        [] | [_] => None,
+        [source, target] => Some(format!("{source} to {target}")),
+        _ => Some(format!("({})", ends.join(", "))),
+    }
+}
+
+/// The feature after `::>` or `references`.
+fn referenced(end: &[Word<'_>]) -> Option<String> {
+    let start = end
+        .iter()
+        .position(|word| matches!(word.text, "::>" | "references"))?;
+    let path = &end[start + 1..];
+    let is_separator = |word: &Word<'_>| matches!(word.text, "." | "::");
+    let length = path
+        .windows(2)
+        .position(|pair| !is_separator(&pair[0]) && !is_separator(&pair[1]))
+        .map_or(path.len(), |last| last + 1);
+    Some(spelled(&path[..length])).filter(|path| !path.is_empty())
+}
+
+/// The words of a statement up to its `;` or its body, and the source from there.
+fn words(source: &str) -> (Vec<Word<'_>>, &str) {
     let mut words = Vec::new();
     let mut rest = source;
     let mut is_apart = false;
@@ -172,6 +219,8 @@ fn words(source: &str) -> Vec<Word<'_>> {
         } else if is_name(first) {
             rest.find(|character| !is_name(character))
                 .unwrap_or(rest.len())
+        } else if rest.starts_with("::>") {
+            3
         } else if rest.starts_with("::") {
             2
         } else {
@@ -184,7 +233,7 @@ fn words(source: &str) -> Vec<Word<'_>> {
         is_apart = false;
         rest = &rest[length..];
     }
-    words
+    (words, rest)
 }
 
 fn is_name(character: char) -> bool {
@@ -245,6 +294,31 @@ mod tests {
                 K::ConnectionUsage,
                 "connection : Wire;",
                 "connection : Wire",
+                "",
+            ),
+            (
+                K::ConnectionUsage,
+                "#derivation connection { doc /* ; */ end #original ::> need; \
+                 end #derive ::> P::'a b'.c { doc /* } */ } attribute x = 1; } end e ::> f;",
+                "need to P::'a b'.c",
+                "#derivation",
+            ),
+            (
+                K::ConnectionUsage,
+                "#conflict connection { end a references x; end ::> y; end ::> z :> w; }",
+                "(x, y, z)",
+                "#conflict",
+            ),
+            (
+                K::AllocationUsage,
+                "allocation { end ::> a; end ::> b; }",
+                "a to b",
+                "",
+            ),
+            (
+                K::ConnectionUsage,
+                "#conflict connection { end part a; end part b; }",
+                "#conflict connection",
                 "",
             ),
             (

@@ -13,8 +13,9 @@ which file declares it.
 - The colour is that of the family: parts and items are blue, values are yellow, ports and connections
   are pink, behaviour is orange, requirements are green, cases and people are purple, views are teal.
 - The ID comes before the name, as in `N-01  boilQuickly`. The type comes after it, in grey.
-- An element without a name shows what its author wrote: the ends of a `connect`, the payload and the
-  ends of a `flow`, the requirement and the element of a `satisfy`.
+- An element without a name shows what its author wrote: the ends of a `connect`, or those in the
+  body of a `#derivation connection`, the payload and the ends of a `flow`, the requirement and the
+  element of a `satisfy`.
 - Two packages at the top with one name are two packages (KerML 8.2.3.5.4), so the tree shows both,
   each with its file. SysMVP warns about them too.
 - A folder with several projects shows one tree for each.
