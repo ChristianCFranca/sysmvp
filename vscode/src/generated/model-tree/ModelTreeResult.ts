@@ -2,6 +2,10 @@
 import type { ModelTreeProject } from "./ModelTreeProject";
 
 /**
- * `spec42/modelTree` result. A project without a model file is left out.
+ * `spec42/modelTree` result. A folder without a model file of its own is left out.
  */
-export type ModelTreeResult = { projects: Array<ModelTreeProject>, };
+export type ModelTreeResult = { projects: Array<ModelTreeProject>,
+/**
+ * Why each project that is missing beside these could not be read.
+ */
+problems: Array<string>, };

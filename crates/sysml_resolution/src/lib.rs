@@ -1429,6 +1429,11 @@ impl PublishedResolution {
         self.model.tree_roots(libraries, content)
     }
 
+    /// Whether the publication holds a file of the workspace.
+    pub fn tree_has_sources(&self) -> bool {
+        self.model.tree_has_sources()
+    }
+
     /// Whether the publication holds a library beside the workspace.
     pub fn tree_has_libraries(&self) -> bool {
         self.model.tree_has_libraries()

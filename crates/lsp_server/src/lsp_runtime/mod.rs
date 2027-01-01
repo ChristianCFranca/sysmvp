@@ -1084,21 +1084,27 @@ impl Backend {
         for (root, handle) in self.projects.projects() {
             let state = handle.snapshot();
             require_current_analysis(&state)?;
-            let project = ::views::model_tree::model_tree(
-                state.session.current(),
-                root.into(),
-                params.everything,
-            );
+            let model = state.session.current();
             // A folder that only holds the folders of other projects has no model of its own.
-            if !project.rows.is_empty() {
-                projects.push(project);
+            if model.tree().has_sources() {
+                projects.push(::views::model_tree::model_tree(
+                    model,
+                    root.into(),
+                    params.everything,
+                ));
             }
         }
-        match self.projects.admission_errors().into_iter().next() {
-            Some((_, error)) if projects.is_empty() => {
-                Err(tower_lsp::jsonrpc::Error::invalid_params(error))
+        let problems: Vec<_> = self
+            .projects
+            .admission_errors()
+            .into_iter()
+            .map(|(_, error)| error)
+            .collect();
+        match problems.first() {
+            Some(error) if projects.is_empty() => {
+                Err(tower_lsp::jsonrpc::Error::invalid_params(error.clone()))
             }
-            _ => Ok(ModelTreeResult { projects }),
+            _ => Ok(ModelTreeResult { projects, problems }),
         }
     }
 

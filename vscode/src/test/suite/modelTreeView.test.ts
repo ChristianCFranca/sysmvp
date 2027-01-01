@@ -28,6 +28,9 @@ function project(name: string, rows: ModelTreeRow[], hasLibraries = false): Mode
 function openTree(
   server: {
     top: ModelTreeProject[] | Error;
+    problems?: string[];
+    /** What the next answer about the top waits for. */
+    delay?: Promise<void>;
     rows: (params: ModelTreeRowsParams) => ModelTreeRow[];
     path?: (params: ModelTreePathParams) => ModelTreePath | null;
   },
@@ -46,8 +49,10 @@ function openTree(
       sendRequest: async (method: string, params: unknown) => {
         if (method === MODEL_TREE_METHOD) {
           asked.push(params as ModelTreeParams);
-          if (server.top instanceof Error) throw server.top;
-          return { projects: server.top };
+          const { top, problems = [], delay } = server;
+          await delay;
+          if (top instanceof Error) throw top;
+          return { projects: top, problems };
         }
         if (method === MODEL_TREE_PATH_METHOD) return { path: server.path?.(params as ModelTreePathParams) ?? null };
         return { modelDigest: "1", rows: server.rows(params as ModelTreeRowsParams) };
@@ -146,6 +151,57 @@ describe("Model tree", () => {
     panel.tree.dispose();
   });
 
+  it("reads the tree again when the model changed during a request, even if it was hidden since", async () => {
+    let answer!: () => void;
+    const server = { top: [project("kettle", [row("old")])], delay: new Promise<void>((resolve) => (answer = resolve)) as Promise<void> | undefined, rows: () => [] };
+    const panel = openTree(server);
+    await panel.settle();
+    server.top = [project("kettle", [row("new")])];
+    server.delay = undefined;
+    const ended = panel.analysisEnds();
+    answer();
+    await new Promise((resolve) => setTimeout(resolve));
+    await panel.setVisible(false);
+    await ended;
+    assert.strictEqual(panel.asked.length, 1);
+    assert.strictEqual(panel.refreshes(), 0, "the answer is about the model before the change");
+    await panel.setVisible(true);
+    assert.deepStrictEqual((await panel.shown()).map(({ label }) => label), ["new"]);
+    panel.tree.dispose();
+  });
+
+  it("says why a project is missing beside the others", async () => {
+    const server = { top: [project("kettle", [row("a")])], problems: ["car/sysmvp.toml is not valid"], rows: () => [] };
+    const panel = openTree(server);
+    await panel.settle();
+    assert.strictEqual(panel.view.message, "car/sysmvp.toml is not valid");
+    assert.deepStrictEqual((await panel.shown()).map(({ label }) => label), ["a"]);
+    server.problems = [];
+    await panel.analysisEnds();
+    assert.strictEqual(panel.view.message, undefined);
+    panel.tree.dispose();
+  });
+
+  it("asks nothing more once it is disposed", async () => {
+    let asked = 0;
+    const panel = openTree({
+      top: [project("kettle", [row("P", { hasMembers: true })])],
+      rows: () => {
+        asked += 1;
+        throw PENDING;
+      },
+    });
+    const [item] = await panel.tree.getChildren();
+    const level = panel.tree.getChildren(item);
+    await panel.settle();
+    assert.ok(asked > 1, "an analysis in progress is waited for");
+    panel.tree.dispose();
+    assert.deepStrictEqual(await level, []);
+    const before = asked;
+    await panel.settle();
+    assert.strictEqual(asked, before);
+  });
+
   it("sorts and filters as the reader chose, and remembers it", async () => {
     const panel = openTree({ top: [project("kettle", [row("b"), row("a")])], rows: () => [] });
     assert.deepStrictEqual((await panel.shown()).map(({ label }) => label), ["b", "a"]);
@@ -183,6 +239,35 @@ describe("Model tree", () => {
     } finally {
       await vscode.commands.executeCommand("workbench.action.closeAllEditors");
       await vscode.workspace.fs.delete(file);
+    }
+  });
+
+  it("makes the editor of a view the active one before the view is drawn", async () => {
+    const folder = vscode.workspace.workspaceFolders![0].uri;
+    const [first, second] = ["model-tree-a.sysml", "model-tree-b.sysml"].map((name) => vscode.Uri.joinPath(folder, name));
+    for (const file of [first, second]) await vscode.workspace.fs.writeFile(file, Buffer.from("package P { view v; }\n"));
+    const view = row("v", { kind: "ViewUsage", view: "P::v", source: { uri: second.toString(), range: [0, 17, 0, 18] } });
+    const panel = openTree({
+      top: [project("kettle", [view])],
+      rows: () => [],
+      path: ({ modelUri }) => (modelUri === second.toString() ? { projectUri: "file:///w/kettle", isLibrary: false, rows: [view] } : null),
+    });
+    const active = () => vscode.window.activeTextEditor?.document.uri.toString();
+    try {
+      await vscode.window.showTextDocument(second, { viewColumn: vscode.ViewColumn.Two, preview: false });
+      await vscode.window.showTextDocument(first, { viewColumn: vscode.ViewColumn.One, preview: false });
+      const [item] = await panel.tree.getChildren();
+      await panel.tree.open(item);
+      assert.strictEqual(active(), first.toString(), "a click leaves the reader where they are");
+      await panel.tree.choose("following", true);
+      await panel.tree.open(item, false);
+      assert.strictEqual(active(), second.toString());
+      await new Promise((resolve) => setTimeout(resolve, FOLLOW_DELAY_MS * 3));
+      assert.deepStrictEqual(panel.revealed, [["kettle#v"]], "the button does not select its row");
+    } finally {
+      panel.tree.dispose();
+      await vscode.commands.executeCommand("workbench.action.closeAllEditors");
+      for (const file of [first, second]) await vscode.workspace.fs.delete(file);
     }
   });
 

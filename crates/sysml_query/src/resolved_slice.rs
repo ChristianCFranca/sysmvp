@@ -282,6 +282,11 @@ impl<'a> TreeQueries<'a> {
         self.model.inner.tree_has_libraries()
     }
 
+    /// Whether the publication holds a file of the workspace.
+    pub fn has_sources(&self) -> bool {
+        self.model.inner.tree_has_sources()
+    }
+
     /// The members of one element in source order, or `None` when it is not declared.
     pub fn members(&self, symbol: SymbolId, content: TreeContent) -> Option<Box<[TreeElement]>> {
         self.model.inner.tree_members(symbol, content)
@@ -298,31 +303,30 @@ impl<'a> TreeQueries<'a> {
         self.model.inner.tree_path(document, position, content)
     }
 
-    /// How the declaration of each element reads, for those without a name.
-    pub fn statements(&self, elements: &[TreeElement]) -> Vec<SyntaxStatement<'a>> {
-        let mut authored = Authored {
+    /// Reads how elements are declared, for those without a name.
+    pub fn statements(&self) -> TreeStatements<'a> {
+        TreeStatements {
             model: self.model,
             reached: None,
-        };
-        elements
-            .iter()
-            .map(|element| {
-                let source = authored.declaration(element).unwrap_or_default();
-                sysml_resolution::syntax::statement_at(element.kind, source)
-            })
-            .collect()
+        }
     }
 }
 
-/// Reads declarations from their sources. The members of an element follow each other, so a level
-/// is read in one pass over its file.
-struct Authored<'a> {
+/// Reads declarations from their sources. The members of an element follow each other, so those
+/// of a level are read in one pass over its file.
+pub struct TreeStatements<'a> {
     model: &'a PublishedModel,
     /// The line reached in a document, and its offset.
     reached: Option<(DocumentId, u32, usize)>,
 }
 
-impl<'a> Authored<'a> {
+impl<'a> TreeStatements<'a> {
+    /// How the declaration of an element reads.
+    pub fn of(&mut self, element: &TreeElement) -> SyntaxStatement<'a> {
+        let source = self.declaration(element).unwrap_or_default();
+        sysml_resolution::syntax::statement_at(element.kind, source)
+    }
+
     /// The text from the start of a declaration to the end of its file.
     fn declaration(&mut self, element: &TreeElement) -> Option<&'a str> {
         let document = element.location.document;

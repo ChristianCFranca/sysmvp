@@ -1,11 +1,12 @@
 import * as vscode from "vscode";
 import type { SourceRef } from "../generated/model-tree/SourceRef";
 
-/** Shows a declaration and leaves the keyboard where it is, as the Explorer does. Returns where it
- * puts the cursor.
+/** Shows a declaration and returns where it puts the cursor.
  *
- * @param isName whether `source` is a name, which is selected, and not a whole declaration. */
-export async function openDeclaration(source: SourceRef, isName: boolean): Promise<vscode.Location> {
+ * @param isName whether `source` is a name, which is selected, and not a whole declaration.
+ * @param preserveFocus whether the keyboard stays where it is, as from the Explorer. An editor in
+ * another group then shows the declaration without becoming the active one. */
+export async function openDeclaration(source: SourceRef, isName: boolean, preserveFocus = true): Promise<vscode.Location> {
   const [startLine, startCharacter, endLine, endCharacter] = source.range;
   const start = new vscode.Position(startLine, startCharacter);
   // `vscode.open` keeps no direction: the cursor goes to the end of what it selects.
@@ -17,7 +18,7 @@ export async function openDeclaration(source: SourceRef, isName: boolean): Promi
   await vscode.commands.executeCommand("vscode.open", uri, {
     viewColumn: visible?.viewColumn ?? vscode.window.activeTextEditor?.viewColumn ?? vscode.ViewColumn.One,
     selection,
-    preserveFocus: true,
+    preserveFocus,
     preview: true,
   } satisfies vscode.TextDocumentShowOptions);
   return new vscode.Location(uri, selection.end);

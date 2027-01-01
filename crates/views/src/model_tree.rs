@@ -1,8 +1,8 @@
 //! The model tree document: what each namespace declares, labelled for a reader.
 
 use sysml_query::resolved_slice::{
-    ElementKind, PublishedModel, SymbolToken, SyntaxPhrase, SyntaxStatement, TextPosition,
-    TreeContent, TreeElement,
+    ElementKind, PublishedModel, SymbolToken, SyntaxPhrase, TextPosition, TreeContent, TreeElement,
+    TreeStatements,
 };
 
 use crate::model_tree_wire::{
@@ -85,27 +85,30 @@ fn content(everything: bool) -> TreeContent {
 }
 
 fn rows(model: &PublishedModel, elements: &[TreeElement]) -> Vec<ModelTreeRow> {
+    let mut statements = model.tree().statements();
     elements
         .iter()
-        .zip(model.tree().statements(elements))
-        .filter_map(|(element, statement)| row(model, element, statement))
+        .filter_map(|element| row(model, element, &mut statements))
         .collect()
 }
 
 fn row(
     model: &PublishedModel,
     element: &TreeElement,
-    statement: SyntaxStatement<'_>,
+    statements: &mut TreeStatements<'_>,
 ) -> Option<ModelTreeRow> {
     // `satisfy r by p` has the effective name of `r`, and says more than that.
     let takes_name = element.is_named || element.kind != ElementKind::SatisfyRequirementUsage;
     let name = element.name.as_deref().filter(|_| takes_name);
     let (label, detail) = match name {
         Some(name) => (name.to_owned(), None),
-        None => (
-            shortened(&statement.label),
-            statement.detail.as_ref().map(shortened),
-        ),
+        None => {
+            let statement = statements.of(element);
+            (
+                shortened(&statement.label),
+                statement.detail.as_ref().map(shortened),
+            )
+        }
     };
     let conjugation = if element.is_conjugated { "~" } else { "" };
     Some(ModelTreeRow {
@@ -130,7 +133,7 @@ fn row(
             .collect(),
         is_named: element.location.range != element.declaration_range,
         is_reference: element.is_reference,
-        is_message: statement.is_message,
+        is_message: element.is_message,
         view: (element.kind == ElementKind::ViewUsage && element.is_named)
             .then(|| model.qualified_name(element.identity).map(str::to_owned))
             .flatten(),

@@ -8,7 +8,7 @@ pub enum TreeContent {
     /// What a modeller names or relates.
     Declarations,
     /// Also what only supports it: imports, exposures, comments and documentation, successions,
-    /// annotations and actions with nothing in them.
+    /// annotations and the `entry;` of a state.
     Everything,
 }
 
@@ -41,6 +41,8 @@ pub struct TreeElement {
     pub is_conjugated: bool,
     /// Whether the author wrote `ref`.
     pub is_reference: bool,
+    /// Whether the author declared a flow with `message`.
+    pub is_message: bool,
     pub direction: Option<FeatureDirection>,
     /// The element's name, or its declaration when it has none.
     pub location: SourceLocation,

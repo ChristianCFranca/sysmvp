@@ -50,6 +50,7 @@ describe("model tree rows", () => {
     assert.equal(labelOf(row("RequirementUsage", "quick", { shortName: "R-1" })), "R-1  quick");
     assert.equal(labelOf(row("RequirementUsage", "R-1", { shortName: "R-1" })), "R-1");
     assert.equal(descriptionOf(row("PartUsage", "jug", { types: ["Jug", "'Hot Thing'"] })), ": Jug, 'Hot Thing'");
+    assert.equal(descriptionOf(row("ActionUsage", "action : Boil", { types: ["Boil"], isNamed: false })), "");
     assert.equal(descriptionOf(row("FlowConnectionUsage", "Water", { detail: "a to b" })), "a to b");
     assert.equal(descriptionOf(row("ReferenceUsage", "s", { types: ["Jug"], role: "subject" })), ": Jug  subject");
     assert.equal(descriptionOf(row("ActionUsage", "heat", { role: "do" })), "do");

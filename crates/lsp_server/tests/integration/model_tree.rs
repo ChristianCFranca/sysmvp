@@ -211,6 +211,100 @@ fn a_tree_lists_what_each_element_declares() {
     assert_eq!(added, SUPPORT.lines().collect::<Vec<_>>());
 }
 
+/// The labels of what the package `P` of `text` lists, and of what each of those lists.
+fn labels_of(text: &str, everything: bool) -> Vec<String> {
+    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/spec42-lsp-tests/p.sysml";
+    session.did_open(uri, text, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    let project = tree(&mut session, everything)["projects"][0].clone();
+    let mut labels = Vec::new();
+    for row in members(&mut session, &project, &project["rows"][0], everything) {
+        let mark = |row: &Value| {
+            let mark = if row["isMessage"] == true {
+                "message "
+            } else {
+                ""
+            };
+            format!("{mark}{}", row["label"].as_str().unwrap())
+        };
+        labels.push(mark(&row));
+        for member in members(&mut session, &project, &row, everything) {
+            labels.push(format!("  {}", mark(&member)));
+        }
+    }
+    labels
+}
+
+#[test]
+fn only_an_empty_subaction_of_a_state_is_hidden() {
+    let text = "package P {
+        action def Boil;
+        action make {
+            action : Boil;
+            action : Boil { doc /* heats */ }
+            action;
+        }
+        state plain { entry; do; exit; }
+        state typed { entry action : Boil; do action : Missing; exit action {} }
+        state moving {
+            state a;
+            state b;
+            transition first a accept s : Boil if true do action : Boil then b;
+        }
+    }";
+    let shown = [
+        "Boil",
+        "make",
+        "  action : Boil",
+        "  action : Boil",
+        "  action",
+        "plain",
+        "typed",
+        "  entry action : Boil",
+        "  do action : Missing",
+        "  exit action",
+        "moving",
+        "  a",
+        "  b",
+        "  first a accept s : Boil if true do action : Boil then b",
+    ];
+    assert_eq!(labels_of(text, false), shown);
+    let everything = labels_of(text, true);
+    let hidden: Vec<_> = everything
+        .iter()
+        .filter(|label| !shown.contains(&label.as_str()))
+        .collect();
+    assert_eq!(hidden, ["  entry", "  do", "  exit"]);
+}
+
+#[test]
+fn a_message_is_a_flow_declared_with_its_keyword() {
+    let text = "package P {
+        part a;
+        part b;
+        metadata def 'message';
+        message from a to b;
+        #'message' message warn;
+        flow from a to b;
+        #'message' flow from a to b;
+        succession flow from a to b;
+        flow 'message' from a to b;
+    }";
+    assert_eq!(
+        labels_of(text, false)[3..],
+        [
+            "message a to b",
+            "message warn",
+            "a to b",
+            "a to b",
+            "a to b",
+            "message"
+        ]
+    );
+}
+
 #[test]
 fn a_tree_follows_the_model() {
     let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
@@ -398,6 +492,52 @@ fn each_project_has_its_own_tree_and_libraries() {
         assert_eq!(found["projectUri"], project["projectUri"]);
         assert_eq!(found["isLibrary"], true);
         assert_eq!(found["rows"][1]["label"], "Real");
+    }
+}
+
+#[test]
+fn a_project_is_listed_for_its_files_and_not_for_its_rows() {
+    let workspace = tempfile::tempdir().unwrap();
+    let root = workspace.path().canonicalize().unwrap();
+    for (name, config, text) in [
+        ("broken", "library_paths = 1", "package Lost;"),
+        ("imports", "", "private import Other::*;"),
+        ("named", "", "package Named;"),
+    ] {
+        let project = root.join(name);
+        std::fs::create_dir(&project).unwrap();
+        let manifest = json!({ "name": name, "version": "1.0.0", "usage": [] });
+        std::fs::write(project.join(".project.json"), manifest.to_string()).unwrap();
+        std::fs::write(project.join("sysmvp.toml"), config).unwrap();
+        std::fs::write(project.join("a.sysml"), text).unwrap();
+    }
+    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_with_root("model_tree", &url::Url::from_directory_path(&root).unwrap());
+    session.barrier();
+    for everything in [false, true] {
+        let answer = tree(&mut session, everything);
+        let projects = answer["projects"].as_array().unwrap();
+        let listed: Vec<_> = projects
+            .iter()
+            .map(|project| {
+                let uri = project["projectUri"].as_str().unwrap();
+                (
+                    uri.trim_end_matches('/').rsplit('/').next().unwrap(),
+                    project["rows"].as_array().unwrap().len(),
+                )
+            })
+            .collect();
+        assert_eq!(
+            listed,
+            [("imports", usize::from(everything)), ("named", 1)],
+            "{answer}"
+        );
+        let problems = answer["problems"].as_array().unwrap();
+        assert_eq!(problems.len(), 1, "{answer}");
+        assert!(
+            problems[0].as_str().unwrap().contains("broken"),
+            "{problems:?}"
+        );
     }
 }
 

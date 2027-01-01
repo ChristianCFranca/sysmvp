@@ -17,11 +17,13 @@ pub struct ModelTreeParams {
     pub everything: bool,
 }
 
-/// `spec42/modelTree` result. A project without a model file is left out.
+/// `spec42/modelTree` result. A folder without a model file of its own is left out.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ModelTreeResult {
     pub projects: Vec<ModelTreeProject>,
+    /// Why each project that is missing beside these could not be read.
+    pub problems: Vec<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]

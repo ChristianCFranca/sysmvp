@@ -7,7 +7,7 @@ use crate::lower::facts::ParameterDirection;
 use crate::model::element_kind::element_kind;
 use crate::model::resolver::SemanticModel;
 use crate::model::span::document_range;
-use crate::model::{DeclarationId, ReferenceKind};
+use crate::model::{DeclarationId, DeclarationKind, ReferenceKind};
 use crate::tree_query::{TreeContent, TreeElement, TreePath};
 use crate::{FeatureDirection, SymbolId, TextPosition};
 
@@ -32,6 +32,14 @@ impl<D> SemanticModel<D> {
         (0..self.storage.declarations.len())
             .filter_map(|index| DeclarationId::from_index(index).ok())
             .any(|id| self.is_root(id, true))
+    }
+
+    /// Whether the publication holds a file of the workspace.
+    pub(crate) fn tree_has_sources(&self) -> bool {
+        self.storage
+            .documents
+            .iter()
+            .any(|document| document.role == SourceRole::Workspace)
     }
 
     /// The members of one element in source order, or `None` when the symbol is not declared.
@@ -106,6 +114,7 @@ impl<D> SemanticModel<D> {
                 .collect(),
             is_conjugated: self.port_is_conjugated(id),
             is_reference: facts.modifiers.reference,
+            is_message: facts.is_message,
             direction: facts.direction.map(|direction| match direction {
                 ParameterDirection::In => FeatureDirection::In,
                 ParameterDirection::Out => FeatureDirection::Out,
@@ -139,18 +148,20 @@ impl<D> SemanticModel<D> {
     /// expression are nobody's declarations.
     fn tree_lists(&self, id: DeclarationId, content: TreeContent) -> bool {
         use ElementKind as K;
-        let Some(declaration) = self.storage.declaration(id) else {
+        let (Some(declaration), Some(facts)) = (
+            self.storage.declaration(id),
+            self.storage.declaration_facts(id),
+        ) else {
             return false;
         };
-        // `transition first a then b;` owns a succession and parameters nobody wrote.
-        let is_implied = self.effective_name(id).is_none()
-            && declaration
-                .owner
-                .and_then(|owner| self.storage.declaration(owner))
-                .is_some_and(|owner| {
-                    owner.document == declaration.document && owner.span == declaration.span
-                });
-        if is_implied {
+        // `transition first a accept s then b;` owns a succession and parameters nobody wrote,
+        // and its row reads its trigger and its effect already.
+        let is_part_of_transition = facts.is_transition_succession
+            || facts.is_transition_source_parameter
+            || facts.is_transition_payload_parameter
+            || facts.is_transition_link
+            || facts.transition_feature_role.is_some();
+        if is_part_of_transition && self.effective_name(id).is_none() {
             return false;
         }
         let supports = match element_kind(declaration.kind) {
@@ -175,9 +186,13 @@ impl<D> SemanticModel<D> {
                 true
             }
             K::SuccessionAsUsage | K::MetadataUsage | K::MetadataFeature => !self.is_named(id),
-            K::ActionUsage => {
-                self.effective_name(id).is_none() && self.child_declarations(id).is_empty()
-            }
+            // `entry;`, `do;` and `exit;`: a state subaction that says more has another kind.
+            K::ActionUsage => matches!(
+                declaration.kind,
+                DeclarationKind::EntryActionBinding
+                    | DeclarationKind::DoActionBinding
+                    | DeclarationKind::ExitActionBinding
+            ),
             _ => false,
         };
         !supports || content == TreeContent::Everything

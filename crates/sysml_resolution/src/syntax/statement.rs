@@ -16,8 +16,6 @@ pub struct SyntaxStatement<'a> {
     /// What comes second: the ends of a flow with a payload, the element that satisfies, the
     /// marks before a connector (`#refinement`).
     pub detail: Option<SyntaxPhrase<'a>>,
-    /// Whether the author declared a flow with the keyword `message`.
-    pub is_message: bool,
 }
 
 /// Words of a source. It displays as one line, with a space where the source has blank space or a
@@ -130,7 +128,6 @@ pub fn statement_at(kind: ElementKind, source: &str) -> SyntaxStatement<'_> {
         detail: detail
             .filter(|words| !words.is_empty())
             .map(|words| SyntaxPhrase { words }),
-        is_message: kind == K::FlowConnectionUsage && is_message(&words),
     }
 }
 
@@ -150,14 +147,6 @@ fn satisfaction<'a>(words: &[Word<'a>]) -> Option<(Vec<Word<'a>>, Option<Vec<Wor
     Some((label, satisfier))
 }
 
-/// Whether a flow is declared with the keyword `message`.
-fn is_message(words: &[Word<'_>]) -> bool {
-    words
-        .iter()
-        .find(|word| matches!(word.text, "message" | "flow"))
-        .is_some_and(|word| word.text == "message")
-}
-
 /// Whether a word starts the declaration that marks such as `#refinement` stand before.
 fn is_connector_keyword(word: &str) -> bool {
     matches!(
@@ -174,14 +163,19 @@ fn is_connector_keyword(word: &str) -> bool {
     )
 }
 
-/// The words without the namespaces before the last `::`, after a space.
+/// The words without the namespaces of each name: `requirement : P::Q::R` is `requirement : R`.
 fn unqualified<'a>(words: &[Word<'a>]) -> Vec<Word<'a>> {
-    let start = words.iter().rposition(|word| word.text == "::");
-    let mut name = words[start.map_or(0, |start| start + 1)..].to_vec();
-    if let Some(first) = name.first_mut() {
-        first.is_apart = true;
+    let mut names = Vec::new();
+    let mut is_apart = false;
+    let mut rest = words.iter().peekable();
+    while let Some(word) = rest.next() {
+        is_apart |= word.is_apart;
+        if rest.next_if(|next| next.text == "::").is_none() {
+            names.push(Word { is_apart, ..*word });
+            is_apart = false;
+        }
     }
-    name
+    names
 }
 
 /// What the ends in the body of a connector reference, spelled as `connect` spells it:
@@ -246,41 +240,62 @@ fn words(source: &str) -> (Vec<Word<'_>>, &str) {
     let mut words = Vec::new();
     let mut rest = source;
     let mut is_apart = false;
-    while let Some(first) = rest.chars().next() {
-        let length = if first.is_whitespace() {
-            is_apart = true;
-            rest = rest.trim_start();
-            continue;
-        } else if rest.starts_with("//*") || rest.starts_with("/*") {
-            is_apart = true;
-            rest = rest.find("*/").map_or("", |end| &rest[end + 2..]);
-            continue;
-        } else if rest.starts_with("//") {
-            is_apart = true;
-            rest = rest.find('\n').map_or("", |end| &rest[end..]);
-            continue;
-        } else if matches!(first, ';' | '{' | '}') {
-            break;
-        } else if first == '\'' || first == '"' {
-            quoted_length(rest, first)
-        } else if is_name(first) {
-            rest.find(|character| !is_name(character))
-                .unwrap_or(rest.len())
-        } else if rest.starts_with("::>") {
-            3
-        } else if rest.starts_with("::") {
-            2
-        } else {
-            first.len_utf8()
-        };
-        words.push(Word {
-            text: &rest[..length],
-            is_apart,
-        });
-        is_apart = false;
-        rest = &rest[length..];
+    while let Some((token, after)) = token(rest) {
+        match token {
+            Token::Trivia | Token::Comment(_) => is_apart = true,
+            Token::Word(";" | "{" | "}") => break,
+            Token::Word(text) => words.push(Word {
+                text,
+                is_apart: std::mem::take(&mut is_apart),
+            }),
+        }
+        rest = after;
     }
     (words, rest)
+}
+
+enum Token<'a> {
+    /// Blank space or a note (`// …`, `//* … */`), which are no part of the model.
+    Trivia,
+    /// What a comment says, between its marks.
+    Comment(&'a str),
+    /// A name, a string, a symbol or another character.
+    Word(&'a str),
+}
+
+/// The first token of `source`, and the source after it.
+fn token(source: &str) -> Option<(Token<'_>, &str)> {
+    let first = source.chars().next()?;
+    let closed = |text| str::split_once(text, "*/").unwrap_or((text, ""));
+    if first.is_whitespace() {
+        return Some((Token::Trivia, source.trim_start()));
+    }
+    if let Some(note) = source.strip_prefix("//*") {
+        return Some((Token::Trivia, closed(note).1));
+    }
+    if source.starts_with("//") {
+        let end = source.find('\n').unwrap_or(source.len());
+        return Some((Token::Trivia, &source[end..]));
+    }
+    if let Some(comment) = source.strip_prefix("/*") {
+        let (body, after) = closed(comment);
+        return Some((Token::Comment(body), after));
+    }
+    let length = if first == '\'' || first == '"' {
+        quoted_length(source, first)
+    } else if is_name(first) {
+        source
+            .find(|character| !is_name(character))
+            .unwrap_or(source.len())
+    } else if source.starts_with("::>") {
+        3
+    } else if source.starts_with("::") {
+        2
+    } else {
+        first.len_utf8()
+    };
+    let (word, after) = source.split_at(length);
+    Some((Token::Word(word), after))
 }
 
 fn is_name(character: char) -> bool {
@@ -301,13 +316,16 @@ fn quoted_length(text: &str, quote: char) -> usize {
     text.len()
 }
 
-/// The words between the marks of the first comment of `source`.
+/// The words of the comment a statement ends with.
 fn comment_body(source: &str) -> Vec<Word<'_>> {
-    let Some(start) = source.find("/*") else {
-        return Vec::new();
+    let mut rest = source;
+    let body = loop {
+        match token(rest) {
+            Some((Token::Comment(body), _)) => break body,
+            None | Some((Token::Word(";" | "{" | "}"), _)) => return Vec::new(),
+            Some((_, after)) => rest = after,
+        }
     };
-    let body = &source[start + 2..];
-    let body = body.find("*/").map_or(body, |end| &body[..end]);
     body.lines()
         .flat_map(|line| {
             let line = line.trim();
@@ -433,6 +451,18 @@ mod tests {
                 "by p",
             ),
             (K::SatisfyRequirementUsage, "satisfy r;", "satisfy r", ""),
+            (
+                K::SatisfyRequirementUsage,
+                "satisfy requirement : P::Q::R by P::kettle . Q::jug;",
+                "satisfy requirement : R",
+                "by kettle . jug",
+            ),
+            (
+                K::SatisfyRequirementUsage,
+                "satisfy requirement:P::R by p;",
+                "satisfy requirement:R",
+                "by p",
+            ),
             (K::Import, "private import SI::*;", "SI::*", ""),
             (
                 K::SuccessionAsUsage,
@@ -452,6 +482,37 @@ mod tests {
                 "The driver steers.",
                 "",
             ),
+            (
+                K::Documentation,
+                "doc //* a note */ /* plain text */",
+                "plain text",
+                "",
+            ),
+            (
+                K::Documentation,
+                "doc <'/* id */'> // /* a note\n  locale \"/*\" /* text */",
+                "text",
+                "",
+            ),
+            (
+                K::Comment,
+                "comment about a //* /* x */\n  /* //* text */",
+                "//* text",
+                "",
+            ),
+            (
+                K::TextualRepresentation,
+                "rep language \"ocl\" /* a; b */",
+                "a; b",
+                "",
+            ),
+            (
+                K::Documentation,
+                "doc; part x { /* text */ }",
+                "Documentation",
+                "",
+            ),
+            (K::Comment, "/* open", "open", ""),
             (K::ActionUsage, ";", "ActionUsage", ""),
             (K::ConnectionUsage, "connect 'open", "'open", ""),
         ] {
@@ -463,35 +524,6 @@ mod tests {
                 detail,
                 "{source}"
             );
-        }
-    }
-
-    #[test]
-    fn a_message_is_a_flow_declared_with_its_keyword() {
-        for (kind, source, expected) in [
-            (
-                ElementKind::FlowConnectionUsage,
-                "message of m : M from a to b;",
-                true,
-            ),
-            (
-                ElementKind::FlowConnectionUsage,
-                "ref #mark message warn;",
-                true,
-            ),
-            (
-                ElementKind::FlowConnectionUsage,
-                "flow message from a to b;",
-                false,
-            ),
-            (
-                ElementKind::FlowConnectionUsage,
-                "flow of M from a to b;",
-                false,
-            ),
-            (ElementKind::PartUsage, "part message;", false),
-        ] {
-            assert_eq!(statement_at(kind, source).is_message, expected, "{source}");
         }
     }
 }

@@ -18,7 +18,8 @@ which file declares it.
   element of a `satisfy`.
 - Two packages at the top with one name are two packages (KerML 8.2.3.5.4), so the tree shows both,
   each with its file. SysMVP warns about them too.
-- A folder with several projects shows one tree for each.
+- A folder with several projects shows one tree for each. When the settings file of one is not valid, a
+  message at the top says so and the others stay.
 - **Libraries**, at the end, holds the standard library and the others the project uses.
 
 ## Moving around
@@ -29,7 +30,7 @@ which file declares it.
 | Click the arrow of an item | It opens or closes. |
 | **Open View**, on the row of a view | The [Views panel](DIAGRAM-VIEW.md) draws it. |
 | **Sort Alphabetically** | Packages come first, then the other elements by name. Click again for the order of the file. |
-| **Show Imports, Comments and Successions** | The tree also lists `import`, `expose`, `doc`, comments, `first ... then`, annotations such as `@Safety`, and actions with nothing in them. |
+| **Show Imports, Comments and Successions** | The tree also lists `import`, `expose`, `doc`, comments, `first ... then`, annotations such as `@Safety`, and the `entry;` of a state. |
 | **Follow the Cursor** | The button is blue while it is on, which it is at first. Click it to turn it off. |
 | **Collapse All** | Every item closes. |
 

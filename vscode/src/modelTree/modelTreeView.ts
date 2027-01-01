@@ -73,7 +73,9 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, vs
   private view: vscode.TreeView<ModelTreeItem> | undefined;
   private isStale = true;
   private timer: ReturnType<typeof setTimeout> | undefined;
+  /** Names the last request for the top. A change of the model supersedes the one on its way. */
   private ticket = 0;
+  private disposed = false;
   /** The row the tree went to last. It goes there again only when the cursor enters another. */
   private followed: string | undefined;
   /** Where the tree itself put the cursor, which stays followed by the row it was put from. */
@@ -102,6 +104,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, vs
   }
 
   dispose(): void {
+    this.disposed = true;
     if (this.timer) clearTimeout(this.timer);
     if (this.followTimer) clearTimeout(this.followTimer);
     this.ticket += 1;
@@ -147,6 +150,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, vs
 
   private schedule(delay = REFRESH_DELAY_MS): void {
     this.isStale = true;
+    this.ticket += 1;
     if (this.timer) clearTimeout(this.timer);
     this.timer = setTimeout(() => {
       this.timer = undefined;
@@ -159,10 +163,10 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, vs
     const { everything } = this.options;
     try {
       await this.handles.clientReadyPromise;
-      const { projects } = await this.handles.client.sendRequest<ModelTreeResult>(MODEL_TREE_METHOD, { everything } satisfies ModelTreeParams);
+      const { projects, problems } = await this.handles.client.sendRequest<ModelTreeResult>(MODEL_TREE_METHOD, { everything } satisfies ModelTreeParams);
       if (ticket !== this.ticket) return;
       this.isStale = false;
-      this.say(undefined);
+      this.say(problems.join("\n") || undefined);
       this.show(projects);
     } catch (error) {
       // While an analysis runs the server has no answer, and its end wakes the tree again.
@@ -237,19 +241,23 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, vs
     }
   }
 
-  /** Goes to the declaration of a row the reader chose. */
-  async open(item: ModelTreeItem | undefined): Promise<void> {
+  /** Goes to the declaration of a row.
+   *
+   * @param isSelected whether the reader selected the row, which keeps the keyboard. The button of
+   * a row does not select it: its editor becomes the active one, and the tree follows. */
+  async open(item: ModelTreeItem | undefined, isSelected = true): Promise<void> {
     if (item?.kind !== "element") return;
-    this.followed = idOf(item);
+    if (isSelected) this.followed = idOf(item);
     this.lastProject = item.project.projectUri;
     this.opening += 1;
     try {
-      const { uri, range } = await openDeclaration(item.row.source, item.row.isNamed);
-      this.placed = placeOf(uri, range.start);
+      const { uri, range } = await openDeclaration(item.row.source, item.row.isNamed, isSelected);
+      if (isSelected) this.placed = placeOf(uri, range.start);
     } catch (error) {
       void vscode.window.showErrorMessage(`SysMVP could not open the declaration: ${error instanceof Error ? error.message : String(error)}`);
     } finally {
       this.opening -= 1;
+      if (!isSelected) this.scheduleFollow();
     }
   }
 
@@ -261,7 +269,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, vs
       try {
         return (await this.handles.client.sendRequest<ModelTreeRowsResult>(MODEL_TREE_ROWS_METHOD, params)).rows;
       } catch (error) {
-        if (!isPendingAnalysisError(error) || Date.now() >= deadline) {
+        if (this.disposed || !isPendingAnalysisError(error) || Date.now() >= deadline) {
           // What stays unread is read when the analysis ends.
           if (!isPendingAnalysisError(error) && !isClientNotRunningError(error)) logError("Model tree request failed", error);
           return [];
@@ -373,8 +381,8 @@ export function registerModelTree(context: vscode.ExtensionContext, handles: Lsp
     command("open", (item) => tree.open(item)),
     command("openView", async (item) => {
       if (item?.kind !== "element" || item.row.view === null) return;
-      // The Views panel shows the project of the last file the reader was in.
-      await tree.open(item);
+      // The Views panel shows the project of the active editor.
+      await tree.open(item, false);
       await vscode.commands.executeCommand("spec42.diagram.showView", item.row.view);
     }),
     command("sortAlphabetically", () => tree.choose("alphabetical", true)),
