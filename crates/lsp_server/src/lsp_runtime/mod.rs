@@ -31,7 +31,8 @@ use crate::session::state::ServerState;
 use crate::session::{RuntimeConfig, WorkspaceHandle};
 use crate::views::dto;
 use ::views::model_tree_wire::{
-    ModelTreeParams, ModelTreeResult, ModelTreeRowsParams, ModelTreeRowsResult,
+    ModelTreeParams, ModelTreePathParams, ModelTreePathResult, ModelTreeResult,
+    ModelTreeRowsParams, ModelTreeRowsResult,
 };
 use ::views::trace_wire::{
     TraceFocusParams, TraceFocusResult, TraceLevelsParams, TraceLevelsResult,
@@ -1122,6 +1123,34 @@ impl Backend {
         ))
     }
 
+    async fn spec42_model_tree_path(
+        &self,
+        params: ModelTreePathParams,
+    ) -> Result<ModelTreePathResult> {
+        let uri = Url::parse(&params.model_uri).map_err(|error| {
+            tower_lsp::jsonrpc::Error::invalid_params(format!("invalid model URI: {error}"))
+        })?;
+        let uri = crate::common::util::normalize_file_uri(&uri);
+        // The project a file belongs to comes before those that read it as a library.
+        let mut library = None;
+        for (root, handle) in self.projects.projects() {
+            let state = handle.snapshot();
+            require_current_analysis(&state)?;
+            let is_preferred = params.project_uri.as_deref() == Some(root.as_str());
+            let model = state.session.current();
+            let found =
+                ::views::model_tree::model_tree_path(model, root.into(), uri.as_str(), &params);
+            match found {
+                Some(path) if !path.is_library => {
+                    return Ok(ModelTreePathResult { path: Some(path) })
+                }
+                Some(path) if library.is_none() || is_preferred => library = Some(path),
+                _ => {}
+            }
+        }
+        Ok(ModelTreePathResult { path: library })
+    }
+
     async fn spec42_layout(&self, params: LayoutParams) -> Result<LayoutResult> {
         if legacy_engine_requested() {
             return Err(tower_lsp::jsonrpc::Error::invalid_params(
@@ -1324,6 +1353,10 @@ pub async fn run(config: Arc<Spec42Config>, server_name: &str) {
     .custom_method(
         ::views::model_tree::MODEL_TREE_ROWS_METHOD,
         Backend::spec42_model_tree_rows,
+    )
+    .custom_method(
+        ::views::model_tree::MODEL_TREE_PATH_METHOD,
+        Backend::spec42_model_tree_path,
     )
     .custom_method("spec42/modelEdit", Backend::spec42_model_edit)
     .custom_method(

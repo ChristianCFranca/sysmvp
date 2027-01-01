@@ -70,8 +70,8 @@ pub use sysml_resolution::{
     TableRendering, TextId, TextPosition, TextRange, TraceDepth, TraceElement, TraceFocus,
     TraceGap, TraceGeneral, TraceGeneralKind, TraceKind, TraceLateral, TraceLateralRole,
     TraceLevel, TraceNeighbour, TraceReach, TraceRelation, TraceScope, TraceSide, TraceTarget,
-    TraceTie, TraceType, TraceViewChoice, TreeContent, TreeElement, TreeRendering, TriggerKind,
-    TypeDerivedElementCollection, TypeDerivedFactCollection, TypeDerivedFactKind,
+    TraceTie, TraceType, TraceViewChoice, TreeContent, TreeElement, TreePath, TreeRendering,
+    TriggerKind, TypeDerivedElementCollection, TypeDerivedFactCollection, TypeDerivedFactKind,
     TypeDerivedFactOutcome, TypeDerivedFactPrerequisite, TypeDerivedFactValue,
     TypeDerivedRelationshipCollection, TypeFeaturingCheckKind, TypeFeaturingCheckOutcome,
     TypeFeaturingCheckPrerequisite, TypeReference, UnitResolution, UnsupportedConstruct,
@@ -285,6 +285,17 @@ impl<'a> TreeQueries<'a> {
     /// The members of one element in source order, or `None` when it is not declared.
     pub fn members(&self, symbol: SymbolId, content: TreeContent) -> Option<Box<[TreeElement]>> {
         self.model.inner.tree_members(symbol, content)
+    }
+
+    /// The innermost listed element around a position, and what owns it. `None` outside every
+    /// declaration and in a document the publication does not hold.
+    pub fn path(
+        &self,
+        document: &str,
+        position: TextPosition,
+        content: TreeContent,
+    ) -> Option<TreePath> {
+        self.model.inner.tree_path(document, position, content)
     }
 
     /// How the declaration of each element reads, for those without a name.

@@ -186,7 +186,7 @@ pub use traceability::{
     SatisfactionObstacle, SatisfactionVerdict, SatisfyEndpoint, SatisfyPolarity,
     SatisfyRelationship,
 };
-pub use tree_query::{TreeContent, TreeElement};
+pub use tree_query::{TreeContent, TreeElement, TreePath};
 pub use type_query::{
     Conformance, ConformanceObstacle, EffectiveType, EffectiveTypeOrigin, RequirementUsageTyping,
     SpecializationScope, SubsettingConformance, TypeDerivedElementCollection,
@@ -1441,6 +1441,17 @@ impl PublishedResolution {
         content: TreeContent,
     ) -> Option<Box<[TreeElement]>> {
         self.model.tree_members(symbol, content)
+    }
+
+    /// The innermost listed element around a position, and what owns it. `None` outside every
+    /// declaration and in a document this publication does not hold.
+    pub fn tree_path(
+        &self,
+        document: &str,
+        position: TextPosition,
+        content: TreeContent,
+    ) -> Option<TreePath> {
+        self.model.tree_path(document, position, content)
     }
 
     /// Workspace requirement derivation connections in canonical declaration order.

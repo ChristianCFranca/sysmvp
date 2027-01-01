@@ -64,6 +64,39 @@ pub struct ModelTreeRowsResult {
     pub rows: Vec<ModelTreeRow>,
 }
 
+/// `spec42/modelTreePath` parameters: where the tree lists what is at a cursor.
+#[derive(Debug, Clone, PartialEq, Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct ModelTreePathParams {
+    pub model_uri: String,
+    /// The project to prefer when `modelUri` is a library of several.
+    #[serde(default)]
+    #[ts(optional)]
+    pub project_uri: Option<String>,
+    /// Zero-based position in `modelUri`, in UTF-16 units.
+    pub line: u32,
+    pub character: u32,
+    pub everything: bool,
+}
+
+/// `spec42/modelTreePath` result.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct ModelTreePathResult {
+    /// `null` outside every declaration.
+    pub path: Option<ModelTreePath>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct ModelTreePath {
+    pub project_uri: String,
+    /// Whether the first row is below the libraries of the project.
+    pub is_library: bool,
+    /// The innermost element the tree lists and what owns it, the outermost first. Never empty.
+    pub rows: Vec<ModelTreeRow>,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ModelTreeRow {

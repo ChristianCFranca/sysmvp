@@ -239,6 +239,87 @@ fn a_tree_follows_the_model() {
     );
 }
 
+fn path(session: &mut TestSession, uri: &str, at: (u64, u64), everything: bool) -> Value {
+    let (line, character) = at;
+    result(session.request(
+        "spec42/modelTreePath",
+        json!({ "modelUri": uri, "line": line, "character": character, "everything": everything }),
+    ))["path"]
+        .clone()
+}
+
+/// The rows of a level and of every level below it, each after those it is below.
+fn paths(
+    session: &mut TestSession,
+    project: &Value,
+    above: &[Value],
+    level: &[Value],
+    everything: bool,
+) -> Vec<Vec<Value>> {
+    let mut all = Vec::new();
+    for row in level {
+        let path = [above, std::slice::from_ref(row)].concat();
+        let below = members(session, project, row, everything);
+        all.extend(paths(session, project, &path, &below, everything));
+        all.push(path);
+    }
+    all
+}
+
+#[test]
+fn the_place_a_row_opens_leads_back_to_it() {
+    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/spec42-lsp-tests/kettle.sysml";
+    session.did_open(uri, MODEL, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    for everything in [false, true] {
+        let project = tree(&mut session, everything)["projects"][0].clone();
+        let top = project["rows"].as_array().unwrap().clone();
+        let all = paths(&mut session, &project, &[], &top, everything);
+        assert!(all.len() > 30);
+        for expected in all {
+            let range = &expected.last().unwrap()["source"]["range"];
+            let at = (range[0].as_u64().unwrap(), range[1].as_u64().unwrap());
+            let found = path(&mut session, uri, at, everything);
+            assert_eq!(found["projectUri"], project["projectUri"]);
+            assert_eq!(found["isLibrary"], false);
+            assert_eq!(found["rows"], json!(expected), "{at:?}");
+        }
+    }
+
+    let mut labels = |place: &str, everything| {
+        let (line, text) = MODEL
+            .lines()
+            .enumerate()
+            .find(|(_, text)| text.contains(place))
+            .unwrap();
+        let at = (line as u64, text.find(place).unwrap() as u64);
+        let found = path(&mut session, uri, at, everything);
+        let rows = found["rows"].as_array().cloned().unwrap_or_default();
+        rows.iter()
+            .map(|row| row["label"].as_str().unwrap().to_owned())
+            .collect::<Vec<_>>()
+    };
+    // What the tree does not list leads to the nearest row above it.
+    assert_eq!(labels("Interfaces::*", false), ["Kettle"]);
+    assert_eq!(labels("Interfaces::*", true), ["Kettle", "Interfaces::*"]);
+    assert_eq!(labels("then idle;", false), ["Kettle", "Working"]);
+    assert_eq!(
+        labels("'base plate'.inlet.water", false),
+        ["Kettle", "kettle", "Water"]
+    );
+    let nowhere = path(
+        &mut session,
+        uri,
+        (MODEL.lines().count() as u64 + 3, 0),
+        true,
+    );
+    assert_eq!(nowhere, Value::Null);
+    let unknown = path(&mut session, "file:///c:/elsewhere.sysml", (0, 0), true);
+    assert_eq!(unknown, Value::Null);
+}
+
 #[test]
 fn each_project_has_its_own_tree_and_libraries() {
     let workspace = tempfile::tempdir().unwrap();
@@ -251,7 +332,7 @@ fn each_project_has_its_own_tree_and_libraries() {
             "first",
             &[
                 ("a.sysml", "package Same { part def A; }"),
-                ("b.sysml", "package Same;"),
+                ("b.sysml", "private import Scalars::*; package Same;"),
             ][..],
         ),
         (
@@ -301,6 +382,17 @@ fn each_project_has_its_own_tree_and_libraries() {
     );
     let members = members(&mut session, second, &libraries[0], false);
     assert_eq!(members[0]["label"], "Real");
+
+    // Both projects read the library, and the client says which one it came from.
+    let uri = members[0]["source"]["uri"].as_str().unwrap();
+    for project in projects {
+        let params = json!({ "modelUri": uri, "projectUri": project["projectUri"], "line": 0,
+            "character": scalars.find("Real").unwrap(), "everything": false });
+        let found = result(session.request("spec42/modelTreePath", params))["path"].clone();
+        assert_eq!(found["projectUri"], project["projectUri"]);
+        assert_eq!(found["isLibrary"], true);
+        assert_eq!(found["rows"][1]["label"], "Real");
+    }
 }
 
 #[test]

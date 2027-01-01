@@ -8,8 +8,8 @@ use crate::model::element_kind::element_kind;
 use crate::model::resolver::SemanticModel;
 use crate::model::span::document_range;
 use crate::model::{DeclarationId, ReferenceKind};
-use crate::tree_query::{TreeContent, TreeElement};
-use crate::{FeatureDirection, SymbolId};
+use crate::tree_query::{TreeContent, TreeElement, TreePath};
+use crate::{FeatureDirection, SymbolId, TextPosition};
 
 impl<D> SemanticModel<D> {
     /// The elements no other one owns: those of the workspace, or those of its libraries.
@@ -47,6 +47,33 @@ impl<D> SemanticModel<D> {
                 .filter_map(|member| self.tree_element(*member, content))
                 .collect(),
         )
+    }
+
+    /// The innermost listed element around a position, and what owns it.
+    pub(crate) fn tree_path(
+        &self,
+        document: &str,
+        position: TextPosition,
+        content: TreeContent,
+    ) -> Option<TreePath> {
+        let document = self.documents.document(&self.storage, document)?;
+        let innermost = self
+            .documents
+            .positions(document)?
+            .spans
+            .innermost_containing(position)?;
+        let owner = |id: &DeclarationId| self.storage.declaration(*id)?.owner;
+        let mut owners: Vec<_> = std::iter::successors(Some(innermost), owner).collect();
+        owners.reverse();
+        // No row leads to the members of an element that is not listed.
+        let elements: Box<[_]> = owners
+            .iter()
+            .map_while(|id| self.tree_element(*id, content))
+            .collect();
+        (!elements.is_empty()).then(|| TreePath {
+            is_library: self.is_root(owners[0], true),
+            elements,
+        })
     }
 
     fn is_root(&self, id: DeclarationId, libraries: bool) -> bool {

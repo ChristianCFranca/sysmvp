@@ -30,7 +30,21 @@ which file declares it.
 | **Open View**, on the row of a view | The [Views panel](DIAGRAM-VIEW.md) draws it. |
 | **Sort Alphabetically** | Packages come first, then the other elements by name. Click again for the order of the file. |
 | **Show Imports, Comments and Successions** | The tree also lists `import`, `expose`, `doc`, comments, `first ... then`, annotations such as `@Safety`, and actions with nothing in them. |
+| **Follow the Cursor** | The button is blue while it is on, which it is at first. Click it to turn it off. |
 | **Collapse All** | Every item closes. |
+
+### Following the cursor
+
+Move the cursor in the editor and the tree selects the item that declares what is under it, and opens
+the items above it. The keyboard stays in the editor.
+
+- It is the innermost item around the cursor. On something the filter hides, such as an `import`, it is
+  the nearest item above it that the tree shows.
+- In a library file it goes to the item under **Libraries**.
+- The tree follows only while it is on screen. When you come back to it, it goes to the cursor.
+- An item you close stays closed while the cursor is in the same element.
+
+## When the model changes
 
 The tree follows the model as you type. While an analysis runs, and when one fails, it keeps what it
 last showed.

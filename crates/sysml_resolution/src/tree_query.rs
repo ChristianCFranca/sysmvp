@@ -12,6 +12,15 @@ pub enum TreeContent {
     Everything,
 }
 
+/// Where a tree lists an element.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TreePath {
+    /// Whether the elements belong to a library and not to the workspace.
+    pub is_library: bool,
+    /// The element and what owns it, the outermost first. Never empty.
+    pub elements: Box<[TreeElement]>,
+}
+
 /// One element of the tree.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TreeElement {
