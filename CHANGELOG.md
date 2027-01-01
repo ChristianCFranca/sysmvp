@@ -9,6 +9,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.0] - 2027-01-01
+
+The side bar shows the model as a tree that follows the cursor, and the Action Flow View draws and checks
+more of what the specification says.
+
+### Model tree
+
+- The **V** in the activity bar opens the **Model** tree: packages as folders, every element with the icon
+  and the colour of its kind, also those without a name. A click goes to the declaration. The
+  [guide](docs/user/MODEL-TREE.md) explains the icons, the order and the filter.
+- The tree follows the cursor: it selects the element under it in the editor. A button in its title turns
+  that off.
+
+### Views
+
+- **Create View...** offers an Action Flow View for a use case, analysis, verification, case or calculation
+  that has steps, its own or inherited.
+- Action Flow and State Transition Views title the steps and the states that come after other compartments
+  (`action flow`, `state transition`).
+- The objective of every kind of case is in an `objective` compartment with its text, and no longer among
+  the requirements.
+- An Action Flow View shows the whole expression of a send, accept or assign action, on more lines when it
+  is long, so the receiver stays visible.
+- An Action Flow View labels a flow with the type of its payload, and an unnamed flow that has a type with
+  `: Type`. It draws a succession from a step to itself, and shows the multiplicity, the default value and
+  the redefinition of a parameter.
+- An Action Flow View with an `inout` parameter bound across nested actions no longer fails to open.
+
+### New errors
+
+- An `if`, `while` or `until` condition that is surely not Boolean, as in `if 42`.
+- A member other than a comment, a `doc` or an annotation in the body of a `fork`, `join`, `merge` or
+  `decide`.
+- Too many successions at a `fork`, `join`, `merge` or `decide`, now also when `then` writes them.
+- `terminate` of something that is not an occurrence, such as an attribute.
+- `in attribute`, `out attribute` and `return attribute` with a type that is not a data type.
+- The same unnamed `include x;` twice in one body is a repeated name. Name one of them:
+  `include use case second references x;`.
+
+### Names and calls
+
+- An unnamed `include x;`, `exhibit x;`, `require x;`, `assume x;`, `frame x;` or `verify x;` takes the name
+  of `x`, as `perform x;` did, so `first x then y;` draws its arrow.
+- A call of a calculation counts its `in part`, `in item` and `in attribute` parameters.
+
 ## [0.15.2] - 2027-01-01
 
 Names that do not exist no longer pass without a word, and an Action Flow View draws use cases. A model
