@@ -527,6 +527,7 @@ impl ResolvedSemanticModel {
                     excluded: None,
                     excludes_anonymous_performs: false,
                     first_scope: FirstScopePolicy::OwnedThenInherited,
+                    document: None,
                 },
                 &mut found,
                 &mut ResolutionWork::default(),

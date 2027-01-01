@@ -776,6 +776,7 @@ impl<D> SemanticModel<D> {
                 excluded: None,
                 excludes_anonymous_performs: false,
                 first_scope: FirstScopePolicy::OwnedThenInherited,
+                document: None,
             },
             &mut candidates,
             &mut work,

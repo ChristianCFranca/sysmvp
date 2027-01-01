@@ -279,7 +279,7 @@ pub(crate) fn resolve_facts(
                     settled_ambiguous_candidates: admitted_library
                         .map(|library| library.ambiguous_candidates.as_ref())
                         .unwrap_or_default(),
-                    shadowed_library_roots: &shadowed_library_roots,
+                    shadowed_library_roots: Some(&shadowed_library_roots),
                     owned_end_features: &storage.owned_end_features,
                     feature_type_dependencies: &feature_type_dependencies,
                     proposed_imports,
@@ -477,7 +477,7 @@ pub(crate) fn resolve_facts(
                 Some(&storage.declaration_facts),
                 Some(&resolution.effective_names),
                 Some(&memberships),
-                &shadowed_library_roots,
+                Some(&shadowed_library_roots),
             )?;
             let (next_imports, next_exported_imports) =
                 crate::resolve::names::build_effective_import_indexes(
