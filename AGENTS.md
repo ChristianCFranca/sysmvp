@@ -28,15 +28,33 @@ While working and when finishing:
 
 - One branch and one pull request per task, from the current `main` and against `main`. Write
   `Closes #N` in the pull request body. Commit directly to `main` only when Christian asks for it.
-- Never push to the other agent's branch, and never merge or close its pull request.
-- Merge only when every CI check on the latest commit is green. Never skip or weaken a test, or add
-  the `conformance-regression-accepted` label, to get there.
+- No agent merges on its own, whether the pull request is its own or the other agent's. Get every CI
+  check green on the latest commit, tell Christian the pull request is ready, and stop there. He asks
+  the other agent to review it, and it is merged only when he explicitly says to merge that one.
+  Green CI, a clean review or an earlier permission is not a go-ahead. Do not turn on auto-merge.
+- Never push to the other agent's branch or close its pull request.
+- Never skip or weaken a test, or add the `conformance-regression-accepted` label, to get CI green.
 - If you drop a task, remove your label and say so on the Issue.
 - Only Christian decides a release. Merging never implies one: do not push a `v*` tag, run
   `release.yml` or `publish-extension.yml`, or bump the version until he asks. Before preparing a
   release, list the open Issues and pull requests again and tell him about unfinished work.
 - This repository is public. Keep private models, conversations, personal data, credentials and
   local paths out of commits, Issues, pull requests and fixtures.
+
+### Reviewing the other agent's pull request
+
+Review when Christian asks. Report; do not fix.
+
+- Read the Issue and the whole diff, and try the change where you can. Check it against this file:
+  the specification clause it cites, a test for each form of the bug, the scope, the generated files
+  and the state of CI.
+- Write the findings as comments on the pull request, on the line they concern. Give the file, what
+  goes wrong, an example that shows it and the clause or rule behind it. Say which ones must be fixed
+  before the merge and which are suggestions.
+- End with one summary comment that names you, the commit you reviewed, what you ran and the verdict:
+  ready, or needs changes. Use comments, not GitHub approvals, because the account may be the same.
+- The author answers each finding, with a fix on its own branch or the reason not to make one. After
+  new commits, review again what changed. Take a disagreement to Christian.
 
 ### The specification is the law
 
