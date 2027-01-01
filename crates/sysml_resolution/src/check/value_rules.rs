@@ -8,6 +8,9 @@
 //!   records, for the features a binding is required for: an attribute the metadata definition
 //!   owns with a lower multiplicity of at least one and no value of its own. The OMG examples
 //!   leave `[0..1]` features unbound, and a feature with a default already has a value.
+//! - Guidance: a value that is the feature itself (`:>> driver = driver`). The name of a value is
+//!   looked up from the feature outwards (KerML 8.2.3.5), so it finds the feature before one of the
+//!   same name farther out, and a binding of a feature to itself always holds.
 
 use std::collections::BTreeSet;
 
@@ -23,6 +26,7 @@ use crate::DiagnosticSeverity;
 
 const RELATED_FIRST_VALUE: &str = "Same value here";
 const RELATED_REQUIRED_FEATURE: &str = "Required feature";
+const RELATED_OUTER_FEATURE: &str = "The feature of the same name farther out";
 
 impl<D> SemanticModel<D> {
     /// Appends the value rules of `declared`.
@@ -38,6 +42,9 @@ impl<D> SemanticModel<D> {
             .map(|value| value.declaration)
             .collect::<BTreeSet<_>>();
         for id in declared.iter().copied() {
+            if valued.contains(&id) {
+                self.collect_value_of_itself(id, diagnostics)?;
+            }
             match self.kind_of(id) {
                 Some(DeclarationKind::EnumerationDefinition) => {
                     self.collect_distinct_enumerated_values(id, diagnostics)?;
@@ -48,6 +55,53 @@ impl<D> SemanticModel<D> {
                 _ => {}
             }
         }
+        Ok(())
+    }
+
+    fn collect_value_of_itself(
+        &self,
+        feature: DeclarationId,
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        let Some(reference) = self.value_as_reference(feature) else {
+            return Ok(());
+        };
+        if self.settled_target(reference) != Some(feature) {
+            return Ok(());
+        }
+        let name = self.known_name(feature);
+        let owner_of = |id: DeclarationId| self.storage.declaration(id)?.owner;
+        // The feature of the same name that the value probably means.
+        let outer = std::iter::successors(owner_of(feature).and_then(owner_of), |id| owner_of(*id))
+            .find_map(|namespace| {
+                self.owned_feature_members(namespace)
+                    .into_iter()
+                    .chain(self.inherited_feature_members(namespace))
+                    .find(|member| *member != feature && self.known_name(*member) == name)
+                    .map(|member| (namespace, member))
+            });
+        let authored = &self.storage.references[reference.index()];
+        diagnostics.push(self.reference_message_diagnostic(
+            authored,
+            DiagnosticCode::FeatureValueIsItself,
+            DiagnosticSeverity::Warning,
+            match outer {
+                Some((namespace, member)) => format!(
+                    "The value of '{name}' is '{name}' itself, because the nearest '{name}' is the \
+                     one declared here.{}",
+                    self.qualified_from(namespace, member)
+                        .map(|spelling| {
+                            format!(
+                                " To use the one of '{}', write `{spelling}`.",
+                                self.known_name(namespace)
+                            )
+                        })
+                        .unwrap_or_default(),
+                ),
+                None => format!("The value of '{name}' is '{name}' itself, so it says nothing."),
+            },
+            outer.map(|(_, member)| (member, RELATED_OUTER_FEATURE)),
+        )?);
         Ok(())
     }
 

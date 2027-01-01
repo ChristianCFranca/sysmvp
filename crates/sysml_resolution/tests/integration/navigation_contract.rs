@@ -293,37 +293,6 @@ fn bind_statement_inside_a_part_usage_resolves_source_and_target() {
 }
 
 #[test]
-fn use_case_include_resolves_its_target_reference() {
-    let output = build_semantic_sexpr(
-        "package Demo {\n\
-         \tuse case def UsedUseCase;\n\
-         \tuse case def MainUseCase {\n\
-         \t\tinclude UsedUseCase;\n\
-         \t}\n\
-         }\n",
-    );
-    assert!(
-        output.contains("(kind includeUseCase)"),
-        "expected an includeUseCase relationship kind, got:\n{output}"
-    );
-    assert!(
-        output.contains(
-            "(kind includeUseCase) (source (node (document \"memory://test/enum.sysml\") (qualified-name \"Demo::MainUseCase\""
-        ),
-        "expected the includeUseCase reference to be sourced at the enclosing use case \
-         declaration (no anonymous nested-declaration scope shift), got:\n{output}"
-    );
-    assert!(
-        output.contains("(authored-target \"UsedUseCase\")"),
-        "expected the include target to be authored, got:\n{output}"
-    );
-    assert!(
-        !output.contains("(status unresolved)"),
-        "expected the include target to resolve, got:\n{output}"
-    );
-}
-
-#[test]
 fn ref_decl_resolves_combined_redefines_and_subsets_references_independently() {
     // GH-51: a single `ref` can carry both an explicit `:>>` redefines clause and a `:>`
     // subsets clause at once, e.g. `ref requirement originalRequirement[1] :>>

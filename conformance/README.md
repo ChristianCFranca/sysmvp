@@ -60,6 +60,10 @@ cada ocorrência no corpus antes.
 | `requirement_not_satisfied` | um `satisfy` que os valores do próprio modelo contradizem (SysML 7.21.1); a spec chama isso de inconsistência que a ferramenta pode apontar (7.20), e o pilot não avalia |
 | `library_unit_wrong_factor` | uso de `tonne` ou `'astronomical unit'`, que a biblioteca da OMG declara com o fator de conversão errado |
 | `flow_end_direction_reversed` | um `flow` que sai de uma feature `in` ou chega a uma `out`, com a direção lida através do `~` da porta; a spec descreve o flow de uma saída para uma entrada (7.16.1), mas não tem regra que proíba o contrário |
+| `subject_member_not_first` | só o aviso: um `include u { actor ... }` sem `subject`; a regra da spec vale para ele (`validateCaseUsageSubjectParameterPosition`), mas o exemplo da 7.25.3 o escreve assim |
+| `include_subject_type_mismatch` | `include` de um use case cujo subject é de tipo sem relação com o do use case em volta; a 7.25.1 pede tipos compatíveis, sem regra de validação, e o pilot só vê quando o include escreve o subject |
+| `redefines_enclosing_feature` | `:>> x` em que o tipo ou o use case incluído não tem `x` e a busca de nomes acha o `x` de fora: o modelo é válido, mas quase sempre é um nome errado |
+| `feature_value_is_itself` | `driver = driver`: os dois nomes são a mesma feature (KerML 8.2.3.5), e o valor não diz nada |
 | `interface_end_direction_reversed` | ponta de uma interface tipada (`end a : ~P`) que aponta para uma porta tipada `P`: os flows da definição naquela ponta saem de um item `in` e chegam a um `out`; a interface é válida, mas contradiz as portas |
 
 ## Violações da spec no corpus (`spec_rules.json`)

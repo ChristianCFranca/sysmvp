@@ -978,7 +978,6 @@ pub(crate) fn build_effective_import_indexes<R: ResolutionReferenceFact>(
             | ReferenceKind::AllocateTarget
             | ReferenceKind::BindSource
             | ReferenceKind::BindTarget
-            | ReferenceKind::IncludeUseCase
             | ReferenceKind::ViewExpose
             | ReferenceKind::MemberAccessOperand
             | ReferenceKind::InvocationCallee

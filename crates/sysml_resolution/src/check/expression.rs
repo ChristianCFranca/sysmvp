@@ -635,9 +635,24 @@ impl<D> SemanticModel<D> {
         self.static_value_type_conflict(&types, receiver)
     }
 
+    /// The name a value is, when it is nothing else (`= driver`, `= prepareTrip::driver`).
+    pub(crate) fn value_as_reference(&self, feature: DeclarationId) -> Option<AuthoredReferenceId> {
+        let expression = self.value_expression(feature)?;
+        let row = self
+            .resolved_expressions
+            .body(feature)
+            .or_else(|| self.resolved_expressions.body(expression))?;
+        match &row.nodes.get(row.root? as usize)?.kind {
+            crate::expression::RawExpressionNodeKind::FeatureReference { reference, .. } => {
+                *reference
+            }
+            _ => None,
+        }
+    }
+
     /// The types of the value a feature is bound to for as long as it exists. A default can be
     /// overridden and an initial value (`:=`) can change, so neither says what the feature holds.
-    fn bound_value_types(&self, feature: DeclarationId) -> Option<&[DeclarationId]> {
+    pub(crate) fn bound_value_types(&self, feature: DeclarationId) -> Option<&[DeclarationId]> {
         let value = self.storage.feature_values.iter().find(|value| {
             value.declaration == feature
                 && value.kind == FeatureValueKind::Bind

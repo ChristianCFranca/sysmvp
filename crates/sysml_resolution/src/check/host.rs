@@ -303,15 +303,7 @@ impl<D> SemanticModel<D> {
     /// The name a reader knows an element by: its own, or the one it takes from what it redefines
     /// or references (KerML `effectiveName`), as in `:>> engine { ... }`.
     pub(crate) fn known_name(&self, id: DeclarationId) -> &str {
-        self.resolution
-            .effective_names
-            .get(id.index())
-            .and_then(|names| match names.name {
-                crate::resolve::results::EffectiveNameOutcome::Resolved(name) => {
-                    self.storage.symbol(name)
-                }
-                _ => None,
-            })
+        self.effective_name(id)
             .unwrap_or_else(|| self.display_name(id))
     }
 
@@ -2420,15 +2412,9 @@ impl<D> SemanticModel<D> {
                     )?;
                     self.collect_framed_concern_hides_definition(id, diagnostics)?;
                 }
-                // `include use case i references p;` declares the included use case inline; SysML
-                // 8.3.25.4 `validateIncludeUseCaseUsageReference` asks its reference subsetting to
-                // name a use case, as the keyword-less `include p;` form below does.
-                DeclarationKind::UseCaseUsage
-                    if self
-                        .storage
-                        .declaration_facts(id)
-                        .is_some_and(|facts| facts.is_included_use_case) =>
-                {
+                // SysML 8.3.25.2 `validateIncludeUseCaseUsageReference`: the reference subsetting of
+                // `include p;` and of `include use case i references p;` names a use case.
+                DeclarationKind::UseCaseUsage if self.is_included_use_case(id) => {
                     self.collect_target_kind(
                         id,
                         &[ReferenceKind::References],
@@ -2437,18 +2423,10 @@ impl<D> SemanticModel<D> {
                         DiagnosticSeverity::Error,
                         diagnostics,
                     )?;
+                    self.collect_include_subject(id, diagnostics)?;
                 }
                 _ => {}
             }
-            self.collect_target_kind(
-                id,
-                &[ReferenceKind::IncludeUseCase],
-                is_use_case_kind,
-                DiagnosticCode::UseCaseIncludeInvalidTarget,
-                DiagnosticSeverity::Error,
-                diagnostics,
-            )?;
-            self.collect_include_use_case_types(id, diagnostics)?;
         }
         Ok(())
     }
@@ -2702,6 +2680,48 @@ impl<D> SemanticModel<D> {
         if Some(first_input) == subject {
             return Ok(());
         }
+        let is_owned = |member: DeclarationId| {
+            self.storage
+                .declaration(member)
+                .is_some_and(|declaration| declaration.owner == Some(id))
+        };
+        // SysML 7.25.3 writes its own example this way (`include 'enter vehicle' { actor :>>
+        // driver = ...; }`), against the constraint, so an include that only leaves the subject
+        // out is a warning: other tools, the Pilot among them, refuse the file.
+        if let Some((included, _)) = self
+            .included_reference(id)
+            .filter(|_| is_owned(first_input) && !subject.is_some_and(is_owned))
+        {
+            let included = self.settled_target(included);
+            let inherited = included.and_then(|included| self.subject_parameter(included));
+            let mut diagnostic = self.declaration_message_diagnostic(
+                first_input,
+                DiagnosticCode::SubjectMemberNotFirst,
+                DiagnosticSeverity::Warning,
+                Some(format!(
+                    "The first parameter of an include must be the subject, but {} comes first \
+                     here. Write `subject{};` before it.",
+                    match self.effective_name(first_input) {
+                        Some(name) => format!("'{name}'"),
+                        // `actor :>> x;`, where `x` is reported on its own for not resolving.
+                        None => "another parameter".to_owned(),
+                    },
+                    match inherited {
+                        Some(subject) if self.is_workspace_declaration(subject) => self
+                            .escaped_name(subject)
+                            .map(|name| format!(" {name}"))
+                            .unwrap_or_default(),
+                        _ => String::new(),
+                    },
+                )),
+            )?;
+            if let Some(subject) = inherited {
+                diagnostic.related =
+                    Box::from([self.related_declaration(subject, RELATED_INHERITED)?]);
+            }
+            diagnostics.push(diagnostic);
+            return Ok(());
+        }
         // With no subject left, the rule applies only when a feature redefined the inherited
         // subject away (the first input, an `out` parameter at its position, or a parameter that
         // did so in a general); a declaration that never had a subject (no library loaded) has
@@ -2721,11 +2741,7 @@ impl<D> SemanticModel<D> {
         } else {
             None
         };
-        let owned_subject = subject.filter(|subject| {
-            self.storage
-                .declaration(*subject)
-                .is_some_and(|declaration| declaration.owner == Some(id))
-        });
+        let owned_subject = subject.filter(|subject| is_owned(*subject));
         let mut diagnostic = self.declaration_message_diagnostic(
             owned_subject.unwrap_or(id),
             DiagnosticCode::SubjectMemberNotFirst,
@@ -2733,7 +2749,8 @@ impl<D> SemanticModel<D> {
             Some(match redefined_subject {
                 None => format!(
                     "Subject member of '{}' must precede its other input role members.",
-                    self.display_name(id)
+                    self.name_or_included_name(id)
+                        .unwrap_or_else(|| self.display_name(id))
                 ),
                 Some((redefining, redefined)) => format!(
                     "The first input parameter of '{}' must be its subject, but '{}' takes the \

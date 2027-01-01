@@ -19,11 +19,11 @@ pub use table_columns::{
 };
 
 use crate::{
-    ElementDetails, ElementKind, ElementSearch, ElementSource, EvaluatedScalar, EvaluationState,
-    FeatureDirection, PublishedResolution, QueryAnswer, QueryOutcome, RelationshipOutcome,
-    RelationshipProvenance, RelationshipTarget, RequirementConstraintKind, SourceLocation,
-    StateSubactionKind, SymbolEntry, SymbolId, ViewExposureObstacle, ViewSelectionObstacle,
-    ViewSelectionOutcome,
+    ElementDetails, ElementKind, ElementRelationship, ElementSearch, ElementSource,
+    EvaluatedScalar, EvaluationState, FeatureDirection, PublishedResolution, QueryAnswer,
+    QueryOutcome, RelationshipOutcome, RelationshipProvenance, RelationshipTarget,
+    RequirementConstraintKind, SourceLocation, StateSubactionKind, SymbolEntry, SymbolId,
+    ViewExposureObstacle, ViewSelectionObstacle, ViewSelectionOutcome,
 };
 
 pub use sysml_contract::{
@@ -1486,6 +1486,17 @@ impl PublishedResolution {
                 {
                     continue;
                 }
+                // `include u;` is the arrow from the use case to `u`, not a node of its own
+                // (SysML 8.2.3.25): see the `IncludeUseCase` relationships below.
+                if view_entry.kind() == DiagramViewKind::General
+                    && is_use_case(
+                        all.get(&owner)
+                            .map_or(ElementKind::Package, |entry| entry.kind),
+                    )
+                    && self.include_by_reference(child.identity).is_some()
+                {
+                    continue;
+                }
                 // An inherited library port is still a port of this contextual part. Omitting
                 // it removes resolved connector endpoints (e.g. a purchased sensor's data). It
                 // is connected in this occurrence only: an end path that ends at this occurrence
@@ -2202,6 +2213,35 @@ impl PublishedResolution {
                             source_location: None,
                         });
                     }
+                }
+            }
+        }
+        // An include that names its use case is drawn from the use case that owns it.
+        if view_entry.kind() == DiagramViewKind::General {
+            for element in elements.iter().filter(|element| is_use_case(element.kind)) {
+                let includes = all
+                    .values()
+                    .filter(|entry| entry.owner == Some(element.semantic_id))
+                    .filter_map(|entry| self.include_by_reference(entry.identity))
+                    .collect::<Vec<_>>();
+                for (ordinal, relationship) in includes.into_iter().enumerate() {
+                    let RelationshipTarget::Resolved(target) = relationship.target else {
+                        continue;
+                    };
+                    relationships.push(DiagramRelationship {
+                        ordinal: ordinal as u32,
+                        source: element.occurrence_id.clone(),
+                        source_semantic_id: element.semantic_id,
+                        kind: DiagramRelationshipKind::IncludeUseCase,
+                        target: DiagramRelationshipTarget::Resolved(drawn.endpoint(
+                            &element.occurrence_id,
+                            target,
+                            &relationship.features,
+                            EndReading::Feature,
+                        )),
+                        provenance: relationship.provenance,
+                        source_location: relationship.location,
+                    });
                 }
             }
         }
@@ -4344,6 +4384,32 @@ impl PublishedResolution {
             crate::MembershipRole::FramedConcern => Some(DiagramCompartmentKind::Frames),
             _ => None,
         }
+    }
+
+    /// The reference of an unnamed `include u;` or `include use case references u;`: the element
+    /// stands for `u` and adds no use case of its own.
+    fn include_by_reference(&self, symbol: SymbolId) -> Option<ElementRelationship> {
+        let declaration = self.model.declaration_of(symbol)?;
+        self.model.included_reference(declaration)?;
+        if self
+            .model
+            .storage
+            .declaration(declaration)?
+            .name
+            .resolved()
+            .is_some()
+        {
+            return None;
+        }
+        let inspection = usable_value(self.inspect(symbol))?;
+        inspection
+            .relationships
+            .iter()
+            .find(|relationship| {
+                relationship_kind_from_name(relationship.kind)
+                    == Some(DiagramRelationshipKind::ReferenceSubsetting)
+            })
+            .cloned()
     }
 
     fn case_parameter_edge(&self, symbol: SymbolId) -> Option<&'static str> {
