@@ -34,8 +34,9 @@ A model that declares no view the panel can draw says so. Declare one in the tex
 
 ### Creating a view of an element
 
-Put the cursor in a package, requirement, concern, part, state, action or use case, or in an
-occurrence with parts or ports, and choose **Create View...** from the editor's context menu. The
+Put the cursor in a package, requirement, concern, part, state, action, calculation or any kind of
+case, or in an occurrence with parts or ports, and choose **Create View...** from the editor's
+context menu. The
 cursor can be on the element's name, keyword or type, or anywhere inside its body: SysMVP picks the innermost element a view fits,
 and the list names it. The list opens even when one view alone fits, and nothing is written until you
 choose. The light bulb offers the same on the line that declares the element. SysMVP offers the views
@@ -52,7 +53,8 @@ that fit:
 | Part definition or usage | Interconnection View; General View of its structure |
 | State definition or usage, including `exhibit state` | State Transition View |
 | Action definition or usage, including `perform action` | Action Flow View |
-| Use case | General View of the use case with its actors and subject; Sequence View, if it has messages |
+| Use case definition or usage | General View of the use case with its actors and subject; Action Flow View, if it has steps; Sequence View, if it has messages |
+| Calculation, case, analysis or verification, definition or usage, with steps of its own or inherited | Action Flow View |
 | Occurrence definition or usage with parts or ports, also before it has messages | Sequence View |
 | Any element with something above or below it, or related to it, in the [Traceability Tree](TRACEABILITY-TREE.md) | [General View of its traceability](#a-view-of-an-elements-traceability) |
 
