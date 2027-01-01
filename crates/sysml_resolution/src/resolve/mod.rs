@@ -1050,6 +1050,8 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
         }
         let mut effective_scope_candidates =
             variant_reference_members(declarations, membership_records)?;
+        effective_scope_candidates
+            .extend(unnamed_result_parameters(declarations, membership_records)?);
         for reference in references.iter().filter(|reference| {
             reference.kind() == ReferenceKind::Redefinition
                 || (reference.kind().names_performed_action()
@@ -1701,6 +1703,28 @@ fn variant_reference_members(
     Ok(members)
 }
 
+/// The `return` parameters written without a name (`return : Item;`). Each takes its name from the
+/// result it redefines (KerML `checkFeatureResultRedefinition`), which is `result` unless a
+/// general Function names its own.
+pub(crate) fn unnamed_result_parameters(
+    declarations: &[Declaration],
+    membership_records: &[MembershipRecord],
+) -> Result<std::collections::BTreeSet<DeclarationId>, ResolutionError> {
+    let mut results = std::collections::BTreeSet::new();
+    for record in membership_records {
+        if record.role != Some(MembershipRole::ReturnParameter) {
+            continue;
+        }
+        let declaration = declarations
+            .get(record.member.index())
+            .ok_or(ResolutionError::InvalidStorage)?;
+        if declaration.name == crate::lower::facts::DeclaredName::Absent {
+            results.insert(record.member);
+        }
+    }
+    Ok(results)
+}
+
 fn derive_effective_names<R: ResolutionReferenceFact>(
     declarations: &[Declaration],
     declaration_facts: Option<&[DeclarationFacts]>,
@@ -1730,18 +1754,21 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
     let mut performed_action = vec![None; declarations.len()];
     let mut variant_reference = vec![None; declarations.len()];
     let variant_members = variant_reference_members(declarations, membership_records)?;
+    let unnamed_results = unnamed_result_parameters(declarations, membership_records)?;
     // The implied Redefinitions that name their source: a transition's trigger, guard and effect
     // redefine their `TransitionAction` roles (SysML 8.4.14.3), so an anonymous `do send ...` is
-    // named `effect`. KerML `effectiveName()` reads the first owned Redefinition, implied ones
+    // named `effect`. An unnamed `return` redefines the result of what its owner specializes, and
+    // is named by it. KerML `effectiveName()` reads the first owned Redefinition, implied ones
     // included; an authored Redefinition, when present, comes first and wins. Other provisional
     // Redefinitions (positional parameters, feature-chain expression results) are settled by
     // their own syntheses and do not name their sources here.
     let mut implied_naming = vec![None; declarations.len()];
     for relationship in implied {
         if relationship.kind != ReferenceKind::Redefinition
-            || !declaration_facts
-                .and_then(|facts| facts.get(relationship.source.index()))
-                .is_some_and(|facts| facts.transition_feature_role.is_some())
+            || !(unnamed_results.contains(&relationship.source)
+                || declaration_facts
+                    .and_then(|facts| facts.get(relationship.source.index()))
+                    .is_some_and(|facts| facts.transition_feature_role.is_some()))
             || !declarations
                 .get(relationship.target.index())
                 .is_some_and(|target| is_feature_declaration(target.kind))

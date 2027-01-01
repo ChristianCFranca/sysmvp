@@ -181,3 +181,70 @@ pub(crate) fn synthesize_result_redefinitions(
     implied.dedup();
     Ok(implied)
 }
+
+/// The result Redefinition that names each of `unnamed`, the `return` parameters written without a
+/// name: KerML `effectiveName()` reads the first owned Redefinition, which is the one for the first
+/// direct supertype of the owning Function or Expression.
+///
+/// `type_edges` are in authored order and then implied order. During resolution they still hold
+/// the library supertype of a Function that an authored supertype already has, which the final
+/// synthesis drops, so a supertype of another direct supertype is passed over here.
+pub(crate) fn synthesize_result_names(
+    storage: &SemanticModelStorage,
+    type_edges: &[(DeclarationId, DeclarationId)],
+    authored: &BTreeSet<(DeclarationId, DeclarationId)>,
+    unnamed: &BTreeSet<DeclarationId>,
+) -> Result<Vec<ImpliedRelationship>, ResolutionError> {
+    let mut generals = vec![Vec::new(); storage.declarations.len()];
+    for (specific, general) in type_edges {
+        let slot: &mut Vec<DeclarationId> = generals
+            .get_mut(specific.index())
+            .ok_or(ResolutionError::InvalidStorage)?;
+        if !slot.contains(general) {
+            slot.push(*general);
+        }
+    }
+    let generals_of = |declaration: DeclarationId| {
+        generals
+            .get(declaration.index())
+            .cloned()
+            .unwrap_or_default()
+    };
+    let is_supertype_of = |general: DeclarationId, specific: DeclarationId| {
+        let mut seen = BTreeSet::from([specific]);
+        let mut pending = generals_of(specific);
+        while let Some(next) = pending.pop() {
+            if next == general {
+                return true;
+            }
+            if seen.insert(next) {
+                pending.extend(generals_of(next));
+            }
+        }
+        false
+    };
+    let mut names: Vec<ImpliedRelationship> = Vec::new();
+    for obligation in result_obligations(storage, generals_of, authored)? {
+        let InheritedMember::Resolved(target) = obligation.target else {
+            continue;
+        };
+        if !unnamed.contains(&obligation.result)
+            || names
+                .last()
+                .is_some_and(|name| name.source == obligation.result)
+            || generals_of(obligation.owner).into_iter().any(|other| {
+                other != obligation.general
+                    && is_supertype_of(obligation.general, other)
+                    && !is_supertype_of(other, obligation.general)
+            })
+        {
+            continue;
+        }
+        names.push(ImpliedRelationship {
+            kind: ReferenceKind::Redefinition,
+            source: obligation.result,
+            target,
+        });
+    }
+    Ok(names)
+}

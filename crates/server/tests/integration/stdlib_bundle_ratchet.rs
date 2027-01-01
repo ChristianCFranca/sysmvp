@@ -64,11 +64,6 @@ const EXPECTED_DIAGNOSTICS: &[(&str, usize)] = &[
     // SysML.sysml, Links, Objects, the connection libraries) subset ordered features
     // without `ordered`. See docs/spec-interpretations.md.
     ("subsetting_not_ordered", 65),
-    // A gap of ours, not a defect of the library: VectorFunctions.kerml:183 names an unnamed
-    // `return` by the name it takes from the result it redefines (`CartesianVectorOf::result`), and
-    // that redefinition is derived only after names are looked up. See docs/spec-interpretations.md,
-    // "Names in the value and the body of every usage".
-    ("unresolved_reference", 1),
 ];
 
 fn base_cli() -> Cli {
@@ -235,7 +230,7 @@ fn bundled_standard_library_diagnostic_inventory_is_ratcheted() {
 
         assert_eq!(
             report.summary.error_count,
-            3,
+            2,
             "bundled standard-library errors changed:\n  {}",
             offenders.join("\n  ")
         );

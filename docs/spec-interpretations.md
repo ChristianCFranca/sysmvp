@@ -316,13 +316,21 @@ Known gaps:
 
 - The body of a `stakeholder` and the value of the payload of a flow (`flow of y : Item = z from ...`)
   are still not checked, because the parser does not keep them.
-- An unnamed `return` is not found by the name it takes from the result it redefines: `F::result` for
-  `calc def F { return : Item; }` is reported as unresolved. The pilot finds it. This is older than the
-  check of the body of `return`, which now meets it in `return : Item { :>> F::result::k; }`. Writing
-  `:>> k` or naming the `return` avoids it.
 - A value is refused as a syntax error, although the grammar allows it, on a state, use case,
   analysis, verification, case, constraint, concern, viewpoint, stakeholder, `include`, `exhibit`,
   `assert constraint`, `require c`, `render rendering` or `accept` payload.
+
+### The name of an unnamed `return`
+
+`calc def F { return : Item; }` gives its result no name. The result has to redefine the result of
+each calculation that `F` specializes (SysML 2.0 8.4.15.1, KerML `checkFeatureResultRedefinition`),
+and a feature without a name takes the one of the first feature it redefines (KerML
+`Feature::effectiveName`). In the end that is `Performances::Evaluation::result`.
+
+Decision (2027-01-01): `F::result` and `f.result.x` find an unnamed `return`. When `F` specializes a
+calculation with `return res : Item;`, the name is `res`, and `F::result` is an error. Views, tables
+and outlines show that name too. Until then `F::result` was reported as unresolved. Fixture:
+[unnamed_return](../tests/snapshots/conformance/unnamed_return.md).
 
 ### Comparing enumerated values
 

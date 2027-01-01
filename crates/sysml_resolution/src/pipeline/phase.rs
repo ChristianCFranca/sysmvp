@@ -184,6 +184,8 @@ pub(crate) fn resolve_facts(
     let feature_type_dependencies =
         crate::resolve::effective_types::feature_chain_typing_dependencies(storage);
     let mut provisional_relationships = provisional_library_specializations.to_vec();
+    let unnamed_results =
+        crate::resolve::unnamed_result_parameters(&storage.declarations, &storage.memberships)?;
     let mut previous_metadata_relationships = Vec::new();
     let mut previous_expression_relationships = admitted_library
         .map(|library| library.expression_relationships.to_vec())
@@ -388,6 +390,16 @@ pub(crate) fn resolve_facts(
                     settled.edges.iter().copied(),
                     &settled.authored_redefinitions,
                 )?;
+            // `checkFeatureResultRedefinition`: an unnamed `return` takes its name from the result
+            // it redefines, so `F::result` has to see that edge here.
+            if !unnamed_results.is_empty() {
+                redefinitions.extend(crate::resolve::result_parameters::synthesize_result_names(
+                    storage,
+                    &settled.edges,
+                    &settled.authored_redefinitions,
+                    &unnamed_results,
+                )?);
+            }
             redefinitions.extend(
                 crate::resolve::objective_redefinitions::synthesize_objective_redefinitions(
                     storage,
