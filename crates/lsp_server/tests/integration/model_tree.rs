@@ -211,7 +211,7 @@ fn a_tree_lists_what_each_element_declares() {
     assert_eq!(added, SUPPORT.lines().collect::<Vec<_>>());
 }
 
-/// The labels of what the package `P` of `text` lists, and of what each of those lists.
+/// The labels of what the package `P` of `text` lists, and of two levels below each.
 fn labels_of(text: &str, everything: bool) -> Vec<String> {
     let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
     session.initialize_default("model_tree");
@@ -232,6 +232,10 @@ fn labels_of(text: &str, everything: bool) -> Vec<String> {
         labels.push(mark(&row));
         for member in members(&mut session, &project, &row, everything) {
             labels.push(format!("  {}", mark(&member)));
+            for part in members(&mut session, &project, &member, everything) {
+                labels.push(format!("    {}", mark(&part)));
+                assert_eq!(part["hasMembers"], false, "{part}");
+            }
         }
     }
     labels
@@ -252,6 +256,7 @@ fn only_an_empty_subaction_of_a_state_is_hidden() {
             state a;
             state b;
             transition first a accept s : Boil if true do action : Boil then b;
+            transition first a accept t when true then b;
         }
     }";
     let shown = [
@@ -269,6 +274,9 @@ fn only_an_empty_subaction_of_a_state_is_hidden() {
         "  a",
         "  b",
         "  first a accept s : Boil if true do action : Boil then b",
+        "    s",
+        "  first a accept t when true then b",
+        "    t",
     ];
     assert_eq!(labels_of(text, false), shown);
     let everything = labels_of(text, true);
@@ -276,7 +284,7 @@ fn only_an_empty_subaction_of_a_state_is_hidden() {
         .iter()
         .filter(|label| !shown.contains(&label.as_str()))
         .collect();
-    assert_eq!(hidden, ["  entry", "  do", "  exit"]);
+    assert_eq!(hidden, ["    heats", "  entry", "  do", "  exit"]);
 }
 
 #[test]
@@ -427,6 +435,8 @@ fn each_project_has_its_own_tree_and_libraries() {
     let library = tempfile::tempdir().unwrap();
     let scalars = "library package Scalars { attribute def Real; }";
     std::fs::write(library.path().join("Scalars.sysml"), scalars).unwrap();
+    let config = format!("library_paths = {}", json!([library.path()]));
+    std::fs::write(root.join("sysmvp.toml"), &config).unwrap();
     for (name, files) in [
         (
             "first",
@@ -444,11 +454,7 @@ fn each_project_has_its_own_tree_and_libraries() {
         std::fs::create_dir(&project).unwrap();
         let manifest = json!({ "name": name, "version": "1.0.0", "usage": [] });
         std::fs::write(project.join(".project.json"), manifest.to_string()).unwrap();
-        std::fs::write(
-            project.join("sysmvp.toml"),
-            format!("library_paths = {}", json!([library.path()])),
-        )
-        .unwrap();
+        std::fs::write(project.join("sysmvp.toml"), &config).unwrap();
         for (file, text) in files {
             std::fs::write(project.join(file), text).unwrap();
         }
@@ -493,6 +499,12 @@ fn each_project_has_its_own_tree_and_libraries() {
         assert_eq!(found["isLibrary"], true);
         assert_eq!(found["rows"][1]["label"], "Real");
     }
+    // Without one it is a project the tree shows, and not the folder of both.
+    session.did_open(uri, scalars, 1);
+    session.barrier();
+    let params = json!({ "modelUri": uri, "line": 0, "character": 0, "everything": false });
+    let found = result(session.request("spec42/modelTreePath", params))["path"].clone();
+    assert_eq!(found["projectUri"], projects[0]["projectUri"]);
 }
 
 #[test]

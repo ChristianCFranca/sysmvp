@@ -205,10 +205,10 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, vs
   /** Selects the row of what is at the cursor, and leaves the keyboard in the editor. */
   private async follow(): Promise<void> {
     const ticket = ++this.followTicket;
-    const isCurrent = () => ticket === this.followTicket && this.options.following && this.view?.visible === true;
+    const isCurrent = () => ticket === this.followTicket && this.opening === 0 && this.options.following && this.view?.visible === true;
     const editor = vscode.window.activeTextEditor;
     // A stale tree follows once it is read again.
-    if (!isCurrent() || this.isStale || this.opening > 0 || !editor || !isSysmlDoc(editor.document)) return;
+    if (!isCurrent() || this.isStale || !editor || !isSysmlDoc(editor.document)) return;
     const { document, selection } = editor;
     if (placeOf(document.uri, selection.active) === this.placed) return;
     this.placed = undefined;
@@ -233,8 +233,14 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, vs
         item = { kind: "element", project, parent: item, row, isRoot: index === 0, isLibrary: found.isLibrary };
       });
       if (!item || idOf(item) === this.followed) return;
-      this.followed = idOf(item);
-      await this.view?.reveal(item, { select: true, focus: false, expand: false });
+      const id = idOf(item);
+      this.followed = id;
+      try {
+        await this.view?.reveal(item, { select: true, focus: false, expand: false });
+      } catch (error) {
+        if (this.followed === id) this.followed = undefined;
+        throw error;
+      }
     } catch (error) {
       // The end of an analysis reads the tree again, and then it follows.
       if (!isPendingAnalysisError(error) && !isClientNotRunningError(error)) logError("Model tree could not follow the cursor", error);
@@ -247,6 +253,9 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, vs
    * a row does not select it: its editor becomes the active one, and the tree follows. */
   async open(item: ModelTreeItem | undefined, isSelected = true): Promise<void> {
     if (item?.kind !== "element") return;
+    // What the cursor was on before is no longer where the reader is.
+    if (this.followTimer) clearTimeout(this.followTimer);
+    this.followTicket += 1;
     if (isSelected) this.followed = idOf(item);
     this.lastProject = item.project.projectUri;
     this.opening += 1;

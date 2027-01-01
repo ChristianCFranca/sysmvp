@@ -159,6 +159,7 @@ impl<D> SemanticModel<D> {
         let is_part_of_transition = facts.is_transition_succession
             || facts.is_transition_source_parameter
             || facts.is_transition_payload_parameter
+            || facts.is_trigger_payload_parameter
             || facts.is_transition_link
             || facts.transition_feature_role.is_some();
         if is_part_of_transition && self.effective_name(id).is_none() {

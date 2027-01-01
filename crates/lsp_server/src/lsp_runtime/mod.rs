@@ -1144,6 +1144,10 @@ impl Backend {
             require_current_analysis(&state)?;
             let is_preferred = params.project_uri.as_deref() == Some(root.as_str());
             let model = state.session.current();
+            // The tree does not show the folder of other projects, which reads the libraries too.
+            if !model.tree().has_sources() {
+                continue;
+            }
             let found =
                 ::views::model_tree::model_tree_path(model, root.into(), uri.as_str(), &params);
             match found {
