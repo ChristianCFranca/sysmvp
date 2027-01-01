@@ -37,7 +37,7 @@ pub enum SuggestedView {
     PartInterconnection,
     /// A state machine, in a State Transition View.
     StateMachine,
-    /// An action's steps and flows, in an Action Flow View.
+    /// The steps and flows of an action, a calculation or a case, in an Action Flow View.
     ActionFlow,
     /// The lifelines of an occurrence or a use case and the messages between them, in a Sequence
     /// View.
@@ -166,8 +166,18 @@ impl SuggestedView {
             }
             ElementKind::ConcernDefinition | ElementKind::ConcernUsage => &[Self::Concern],
             ElementKind::UseCaseDefinition | ElementKind::UseCaseUsage => {
-                &[Self::UseCase, Self::Interaction]
+                &[Self::UseCase, Self::ActionFlow, Self::Interaction]
             }
+            // Each is an action whose box holds an action flow (SysML 8.2.3.19, 8.2.3.22 to
+            // 8.2.3.24).
+            ElementKind::CalculationDefinition
+            | ElementKind::CalculationUsage
+            | ElementKind::CaseDefinition
+            | ElementKind::CaseUsage
+            | ElementKind::AnalysisCaseDefinition
+            | ElementKind::AnalysisCaseUsage
+            | ElementKind::VerificationCaseDefinition
+            | ElementKind::VerificationCaseUsage => &[Self::ActionFlow],
             ElementKind::OccurrenceDefinition | ElementKind::OccurrenceUsage => {
                 &[Self::Interaction]
             }
@@ -444,7 +454,8 @@ impl<D> SemanticModel<D> {
 
     /// Whether `view` has something to show of `subject` here: a requirements view needs
     /// requirements in the package, a satisfaction matrix also its rendering library, a table
-    /// members to list, and a sequence view lifelines, with messages if they are of a use case.
+    /// members to list, a sequence view lifelines, with messages if they are of a use case, and the
+    /// action flow of a calculation or a case steps.
     fn view_fits(&self, subject: DeclarationId, view: SuggestedView) -> bool {
         let holds_requirements = || {
             self.child_declarations(subject).iter().any(|member| {
@@ -484,9 +495,46 @@ impl<D> SemanticModel<D> {
                 holds_requirements()
             }
             SuggestedView::Interaction => self.is_interaction(subject),
+            SuggestedView::ActionFlow => self.is_action_flow(subject),
             _ => true,
         };
         shows_something && library(view.definition()) && view.rendering().is_none_or(library)
+    }
+
+    /// Whether an action flow view is a view of `subject`. An action is a flow from the start: its
+    /// steps may be still to write. A calculation and a case say what they are about without any,
+    /// so they are one only with a step of their own or inherited.
+    fn is_action_flow(&self, subject: DeclarationId) -> bool {
+        let is_calculation = |kind: ElementKind| {
+            kind.conforms_to(ElementKind::CalculationDefinition)
+                || kind.conforms_to(ElementKind::CalculationUsage)
+        };
+        // States, flows and transitions are actions too, but no steps of an action flow.
+        let is_step = |kind: ElementKind| {
+            kind.conforms_to(ElementKind::ActionUsage)
+                && ![
+                    ElementKind::StateUsage,
+                    ElementKind::FlowConnectionUsage,
+                    ElementKind::TransitionUsage,
+                ]
+                .into_iter()
+                .any(|other| kind.conforms_to(other))
+        };
+        !self.view_subject_kind(subject).is_some_and(is_calculation)
+            || self
+                .workspace_feature_members(subject)
+                .iter()
+                .any(|member| self.view_subject_kind(*member).is_some_and(is_step))
+    }
+
+    /// The features `owner` owns, and those it inherits from outside the standard library.
+    fn workspace_feature_members(&self, owner: DeclarationId) -> Vec<DeclarationId> {
+        let mut members = self.owned_feature_members(owner);
+        members.extend(
+            self.inherited_feature_queries_outside_standard_library()
+                .members(owner),
+        );
+        members
     }
 
     /// Whether a sequence view of `subject` has lifelines to draw, of its own or inherited. A
@@ -497,15 +545,7 @@ impl<D> SemanticModel<D> {
     /// still to write. The subject and the actors of a use case are lifelines too, so a use case is
     /// one only when it has messages, of its own or in its timeslices.
     fn is_interaction(&self, subject: DeclarationId) -> bool {
-        let members = |owner: DeclarationId| {
-            let mut members = self.owned_feature_members(owner);
-            members.extend(
-                self.inherited_feature_queries_outside_standard_library()
-                    .members(owner),
-            );
-            members
-        };
-        let own = members(subject);
+        let own = self.workspace_feature_members(subject);
         if !own
             .iter()
             .filter_map(|member| self.symbol_id(*member))
@@ -533,7 +573,7 @@ impl<D> SemanticModel<D> {
                     .symbol_id(member)
                     .is_some_and(|symbol| self.is_timeslice(symbol));
             if timeslice && visited.insert(member) {
-                pending.extend(members(member));
+                pending.extend(self.workspace_feature_members(member));
             }
         }
         false

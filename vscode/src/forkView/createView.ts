@@ -22,7 +22,7 @@ export async function createViewAt(uri: vscode.Uri, position: vscode.Position): 
   }
   if (actions.length === 0) {
     await vscode.window.showInformationMessage(
-      "No standard view fits the element at the cursor. Put the cursor in a package, requirement, concern, part, state, action or use case, in an occurrence with parts or ports, or on an element that traces to others.");
+      "No standard view fits the element at the cursor. Put the cursor in a package, requirement, concern, part, state, action, calculation or any kind of case, in an occurrence with parts or ports, or on an element that traces to others.");
     return;
   }
   // Also with one view only: nothing is written before the modeller has seen what it would be.

@@ -606,6 +606,95 @@ fn a_sequence_view_is_offered_where_it_has_something_to_draw() {
     assert_eq!(sequence(&mut model, &view), (1, 0));
 }
 
+const FLOWS: &str = "\
+package Ferry {
+    part def Boat;
+    calc def FuelDef { in distance; calc scale { in x; return y; } return litres; }
+    calc burn : FuelDef;
+    calc tare { in mass; return net; }
+    case def InquiryDef { subject boat : Boat; action interview; }
+    case hearing : InquiryDef;
+    case emptyCase { subject boat : Boat; objective; }
+    analysis def StabilityDef { subject boat : Boat; action heel; }
+    analysis rollStudy : StabilityDef;
+    analysis emptyAnalysis { subject boat : Boat; objective; }
+    verification def TiltDef { subject boat : Boat; action tilt; }
+    verification tiltTest : TiltDef;
+    verification emptyVerification { subject boat : Boat; objective; }
+    use case def CrossDef { subject boat : Boat; action sail; }
+    use case ride : CrossDef;
+    use case emptyUseCase { subject boat : Boat; objective; }
+    use case season { subject boat : Boat; include ride; }
+    use case modes { subject boat : Boat; state moored; }
+    action def EmptyAction;
+}
+";
+
+/// A calculation and every kind of case have an action flow once they have a step, of their own or
+/// inherited; the General View of a use case stays first.
+#[test]
+fn a_calculation_and_a_case_with_steps_get_an_action_flow_view_that_draws_them() {
+    let (mut model, _stdlib, _root) = Model::open(FLOWS, json!([]));
+    for (name, step) in [
+        ("FuelDef", "scale"),
+        ("burn", "scale"),
+        ("InquiryDef", "interview"),
+        ("hearing", "interview"),
+        ("StabilityDef", "heel"),
+        ("rollStudy", "heel"),
+        ("TiltDef", "tilt"),
+        ("tiltTest", "tilt"),
+        ("CrossDef", "sail"),
+        ("ride", "sail"),
+        ("season", "ride"),
+    ] {
+        let flow = format!("Create View of {name}: Action Flow View");
+        let general = format!("Create View of {name}: General View of the use case");
+        let expected = match name {
+            "CrossDef" | "ride" | "season" => vec![general, flow.clone()],
+            _ => vec![flow.clone()],
+        };
+        assert_eq!(model.titles(name), expected);
+        let (inserted, view) = model.create(name, &flow);
+        assert!(
+            inserted.contains("StandardViewDefinitions::ActionFlowView {"),
+            "{inserted}"
+        );
+        assert!(inserted.contains(&format!("expose {name};")), "{inserted}");
+        let names = model.node_names(&view);
+        assert!(names.iter().any(|node| node == step), "{name}: {names:?}");
+    }
+}
+
+/// A state is no step of an action flow, and an objective and a result are none either.
+#[test]
+fn a_calculation_and_a_case_without_steps_get_no_action_flow_view() {
+    let (mut model, _stdlib, _root) = Model::open(FLOWS, json!([]));
+    for name in ["tare", "emptyCase", "emptyAnalysis", "emptyVerification"] {
+        assert_eq!(
+            model.titles(name),
+            [
+                "Create View of Ferry: Table of its contents",
+                "Create View of Ferry: General View of its contents"
+            ],
+            "{name}"
+        );
+    }
+    for name in ["emptyUseCase", "modes"] {
+        assert_eq!(
+            model.titles(name),
+            [format!(
+                "Create View of {name}: General View of the use case"
+            )]
+        );
+    }
+    // An action is a flow before any step is written.
+    assert_eq!(
+        model.titles("EmptyAction"),
+        ["Create View of EmptyAction: Action Flow View"]
+    );
+}
+
 #[test]
 fn a_taken_name_is_numbered_and_the_matrix_renders_from_its_library() {
     let text = MODEL.replace(
