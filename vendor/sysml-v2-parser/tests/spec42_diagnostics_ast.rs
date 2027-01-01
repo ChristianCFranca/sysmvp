@@ -389,23 +389,19 @@ fn typed_stakeholder_parameter_parsed() {
         })
         .collect();
     assert_eq!(stakeholders.len(), 2);
-    assert_eq!(
-        stakeholders[0]
-            .declaration_name
-            .and_then(|n| root.declaration_name(n)),
-        Some("driver")
-    );
-    assert!(stakeholders[0].target.is_none());
-    assert!(stakeholders[0].type_name.is_some());
-    assert!(stakeholders[1].declaration_name.is_none());
-    assert_eq!(
-        stakeholders[1]
-            .target
-            .and_then(|target| root.qualified_reference(target))
-            .map(|reference| reference.authored_text()),
-        Some("SafetyConcern")
-    );
-    assert!(stakeholders[1].type_name.is_none());
+    let declarations: Vec<_> = stakeholders
+        .iter()
+        .map(|s| &s.declaration.as_ref().expect("declared stakeholder").value)
+        .collect();
+    let names: Vec<_> = declarations
+        .iter()
+        .map(|d| d.identification.name.and_then(|n| root.declaration_name(n)))
+        .collect();
+    // `StakeholderUsage = 'stakeholder' Usage`: a lone simple name is the declared name.
+    assert_eq!(names, [Some("driver"), Some("SafetyConcern")]);
+    assert!(stakeholders.iter().all(|s| s.target.is_none()));
+    assert!(declarations[0].typing.is_some());
+    assert!(declarations[1].typing.is_none());
 }
 
 #[test]

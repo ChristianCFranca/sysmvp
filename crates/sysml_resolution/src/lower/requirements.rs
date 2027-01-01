@@ -250,58 +250,42 @@ impl SemanticModelBuilder {
         Ok(())
     }
 
-    /// Lowers a `stakeholder` member found in a requirement/viewpoint def body (BNF
-    /// `StakeholderMember`), mirroring `lower_subject_decl`'s typed-declaration shape (ownership,
-    /// membership, an optional `FeatureTyping` reference) plus the concern-reference/redefinition
-    /// operand: when `target` is present, it is lowered as an authored `ReferenceKind::
-    /// Redefinition` reference (for the `:>>` spelling, `is_redefinition == true`) or
-    /// `ReferenceKind::StakeholderTarget` reference (the bare `stakeholder Concern;` spelling)
-    /// sourced at the same declaration. `declaration_name` may be empty for either reference form
-    /// (`intern_declared_name` already folds that to an anonymous declaration, matching
-    /// `SubjectUsage`'s own bare-form handling).
+    /// Lowers a `stakeholder` member found in a requirement/viewpoint body. `StakeholderUsage :
+    /// PartUsage = 'stakeholder' UsageExtensionKeyword* Usage` (SysML 8.2.2.21.1), so it is an
+    /// ordinary usage: `stakeholder s1;` declares `s1`. Only the qualified shorthand
+    /// (`stakeholder Concerns::Safety;`), which cannot be a declared name, is lowered as a
+    /// `StakeholderTarget` reference of an anonymous declaration.
     pub(crate) fn lower_stakeholder_member(
         &mut self,
         document: DocumentIdx,
         owner: Option<DeclarationId>,
         node: &Node<StakeholderMember>,
     ) -> Result<(), ConstructionError> {
-        // `StakeholderMember = MemberPrefix 'stakeholder' StakeholderUsage` with `StakeholderUsage
-        // : PartUsage = ... Usage` (SysML 8.2.2.21.2): `stakeholder s1;` declares the stakeholder
-        // `s1`, it does not reference an element named `s1`. The parser keeps a lone simple name
-        // as the `target` operand, so it is the declaration's name here; only a qualified
-        // spelling, which cannot be a declared name, stays a `StakeholderTarget` reference.
-        let target_as_name = match (node.value.declaration_name, node.value.target) {
-            (None, Some(target)) if !node.value.is_redefinition => {
-                let reference = self.documents[document.index()]
-                    .parsed
-                    .qualified_reference(target)
-                    .ok_or(ConstructionError::InvalidParserReference)?;
-                match reference.segments.len() {
-                    1 => Some(
-                        reference
-                            .segment_decoded_text(0)
-                            .ok_or(ConstructionError::InvalidParserReference)?
-                            .into_owned(),
-                    ),
-                    _ => None,
-                }
-            }
-            _ => None,
-        };
-        let name = match &target_as_name {
-            Some(text) => self.intern_declared_name(text)?.into(),
-            None => self.intern_declaration_name(document, node.value.declaration_name)?,
-        };
-        let short_name = self.intern_short_name(document, node.value.short_name)?;
+        let usage = node.value.declaration.as_deref().map(|usage| &usage.value);
+        let name = self
+            .intern_declaration_name(document, usage.and_then(|usage| usage.identification.name))?;
+        let short_name = self.intern_short_name(
+            document,
+            usage.and_then(|usage| usage.identification.short_name),
+        )?;
         let declaration = self.push_typed_declaration(
             document,
             owner,
             DeclarationKind::StakeholderUsage,
             name,
             node.span,
-            // `ast::StakeholderMember` carries no modifier, multiplicity, direction, or short name.
             DeclarationFacts {
                 short_name,
+                modifiers: usage.map_or_else(DeclarationModifiers::default, |usage| {
+                    DeclarationModifiers {
+                        ordered: usage.multiplicity_modifiers.is_ordered(),
+                        nonunique: !usage.multiplicity_modifiers.is_unique(),
+                        ..DeclarationModifiers::default()
+                    }
+                }),
+                multiplicity: multiplicity_facts(
+                    usage.and_then(|usage| usage.multiplicity.as_ref()),
+                ),
                 ..DeclarationFacts::none()
             },
         )?;
@@ -314,38 +298,19 @@ impl SemanticModelBuilder {
             )?,
             node.span,
         )?;
-        if let Some(type_name) = node.value.type_name {
-            let span = self.documents[document.index()]
-                .parsed
-                .qualified_reference(type_name)
-                .ok_or(ConstructionError::InvalidParserReference)?
-                .metadata
-                .span;
-            self.push_reference(PendingReference {
-                source: declaration,
-                kind: ReferenceKind::FeatureTyping,
-                document,
-                local: type_name,
-                flags: RelationshipFlags::default(),
-                span,
-                import: None,
-            })?;
+        if let Some(usage) = usage {
+            self.lower_usage_declaration_clauses(document, declaration, usage, false, None)?;
         }
-        if let Some(target) = node.value.target.filter(|_| target_as_name.is_none()) {
+        if let Some(target) = node.value.target {
             let span = self.documents[document.index()]
                 .parsed
                 .qualified_reference(target)
                 .ok_or(ConstructionError::InvalidParserReference)?
                 .metadata
                 .span;
-            let kind = if node.value.is_redefinition {
-                ReferenceKind::Redefinition
-            } else {
-                ReferenceKind::StakeholderTarget
-            };
             self.push_reference(PendingReference {
                 source: declaration,
-                kind,
+                kind: ReferenceKind::StakeholderTarget,
                 document,
                 local: target,
                 flags: RelationshipFlags::default(),
@@ -353,7 +318,14 @@ impl SemanticModelBuilder {
                 import: None,
             })?;
         }
-        Ok(())
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::RequirementDefinitionMember,
+            node.value.value.as_deref(),
+        )?;
+        self.lower_usage_extension_keywords(document, declaration, &node.value.extension_keywords)?;
+        self.lower_definition_body(document, declaration, &node.value.body)
     }
 
     /// Lowers a viewpoint `purpose` member (BNF `PurposeMember`), an always-present concern
@@ -938,6 +910,12 @@ impl SemanticModelBuilder {
                 &usage.value.references,
             )?;
         }
+        self.lower_value_assignment(
+            document,
+            included,
+            UnsupportedFamily::UseCaseDefinitionMember,
+            node.value.value.as_deref(),
+        )?;
         self.lower_case_family_def_body(
             document,
             included,
@@ -1385,6 +1363,12 @@ impl SemanticModelBuilder {
             ReferenceKind::References,
             &node.value.references,
         )?;
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::RequirementDefinitionMember,
+            node.value.value.as_deref(),
+        )?;
         self.lower_requirement_shaped_body(
             document,
             declaration,
@@ -1466,6 +1450,12 @@ impl SemanticModelBuilder {
             declaration,
             ReferenceKind::References,
             &node.value.references,
+        )?;
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::RequirementDefinitionMember,
+            node.value.value.as_deref(),
         )?;
         self.lower_requirement_shaped_body(
             document,
@@ -1647,6 +1637,12 @@ impl SemanticModelBuilder {
             ReferenceKind::References,
             &node.value.references,
         )?;
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::CaseDefinitionMember,
+            node.value.value.as_deref(),
+        )?;
         self.lower_case_family_def_body(
             document,
             declaration,
@@ -1707,6 +1703,12 @@ impl SemanticModelBuilder {
             declaration,
             ReferenceKind::References,
             &node.value.references,
+        )?;
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::CaseDefinitionMember,
+            node.value.value.as_deref(),
         )?;
         self.lower_case_family_def_body(
             document,
@@ -1770,6 +1772,12 @@ impl SemanticModelBuilder {
             ReferenceKind::References,
             &node.value.references,
         )?;
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::CaseDefinitionMember,
+            node.value.value.as_deref(),
+        )?;
         self.lower_case_family_def_body(
             document,
             declaration,
@@ -1830,6 +1838,12 @@ impl SemanticModelBuilder {
             declaration,
             ReferenceKind::References,
             &node.value.references,
+        )?;
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::CaseDefinitionMember,
+            node.value.value.as_deref(),
         )?;
         self.lower_case_family_def_body(
             document,

@@ -130,6 +130,9 @@ fn exhibit_state_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ExhibitState
         (input, None, None, Some(reference))
     };
     let (input, header) = crate::parser::usage::feature_usage_header(input)?;
+    let (input, value) =
+        nom::combinator::opt(preceded(ws_and_notes, crate::parser::feature_value_part))
+            .parse(input)?;
     // §8.2.2.18.2: `ExhibitStateUsage` shares `StateUsageBody` with plain `state` usages, so the
     // same `parallel`/`initial` modifier is legal here too (OMG spec Annex `exhibit state
     // vehicleStates parallel { ... }` in `5-State-based Behavior-2.sysml`) -- GH-17.
@@ -142,6 +145,7 @@ fn exhibit_state_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ExhibitState
             start,
             input,
             ExhibitState {
+                value: value.map(Box::new),
                 short_name,
                 body_modifier,
                 direction,

@@ -5,6 +5,7 @@ use crate::ast::{
 };
 use crate::parser::action::action_usage_body;
 use crate::parser::expr::expression;
+use crate::parser::feature_value::feature_value_part;
 use crate::parser::lex::{
     name, qualified_reference, starts_with_any_keyword, starts_with_keyword, ws1, ws_and_notes,
 };
@@ -30,6 +31,7 @@ pub(crate) fn typed_payload_clause(input: Input<'_>) -> IResult<Input<'_>, Paylo
             name,
             type_name: Some(type_name),
             type_span: Some(type_span),
+            value: None,
         },
     ))
 }
@@ -117,6 +119,13 @@ fn accept_parameter_part(
         preceded(ws_and_notes, with_span(qualified_reference)),
     ))
     .parse(input)?;
+    // `PayloadFeature` takes a `ValuePart` only after a specialization, so a bare `accept x = y`
+    // stays malformed.
+    let (input, value) = if type_suffix.is_some() {
+        opt(preceded(ws_and_notes, feature_value_part)).parse(input)?
+    } else {
+        (input, None)
+    };
     let (input, via) = opt(preceded(
         preceded(ws_and_notes, tag(&b"via"[..])),
         preceded(ws1, expression),
@@ -132,6 +141,7 @@ fn accept_parameter_part(
                     name,
                     type_name: Some(type_name),
                     type_span: Some(type_span),
+                    value: value.map(Box::new),
                 },
                 via,
             ),

@@ -71,7 +71,7 @@ package Flow {
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 1))))) (kind flow-end) (membership (kind feature) (visibility default)) (facts (positional-end 1)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0))))) (kind kerml-feature) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0)) (anonymous (kind flow-end) (ordinal 1)) (anonymous (kind kerml-feature) (ordinal 0))))) (kind kerml-feature) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)) (named (kind parameter) (name "receipt"))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)) (named (kind parameter) (name "receipt"))))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Paid")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::choice"))) (kind decide) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::finish"))) (kind action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::joined"))) (kind join) (membership (kind feature) (visibility default)))
@@ -82,7 +82,7 @@ package Flow {
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::right"))) (kind action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::split"))) (kind fork) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment"))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (authored (membership (kind feature) (visibility default)) (relationships (acceptPayloadType (reference "Paid")))))
-    (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment::payment"))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment::payment"))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Paid")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::process"))) (kind view) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "ActionFlowView")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind view) (name "process")) (anonymous (kind expose) (ordinal 0))))) (kind expose) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (viewExpose (reference "Process")))))
   )
@@ -132,6 +132,9 @@ package Flow {
     (reference (id (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0))))) (kind flowTarget) (ordinal 0))
       (authored-target "left::order")
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::left::order")))))
+    (reference (id (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)) (named (kind parameter) (name "receipt"))))) (kind featureTyping) (ordinal 0))
+      (authored-target "Paid")
+      (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")))))
     (reference (id (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::left::order"))) (kind featureTyping) (ordinal 0))
       (authored-target "Order")
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Order")))))
@@ -139,6 +142,9 @@ package Flow {
       (authored-target "Order")
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Order")))))
     (reference (id (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment"))) (kind acceptPayloadType) (ordinal 0))
+      (authored-target "Paid")
+      (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")))))
+    (reference (id (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment::payment"))) (kind featureTyping) (ordinal 0))
       (authored-target "Paid")
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")))))
     (reference (id (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::process"))) (kind featureTyping) (ordinal 0))
@@ -163,9 +169,11 @@ package Flow {
     (relationship (kind acceptPayloadType) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0))))) (kind acceptPayloadType) (ordinal 0)))
     (relationship (kind flowSource) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::prepare::order"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0))))) (kind flowSource) (ordinal 0)))
     (relationship (kind flowTarget) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::left::order"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind flow) (ordinal 0))))) (kind flowTarget) (ordinal 0)))
+    (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)) (named (kind parameter) (name "receipt"))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)) (named (kind parameter) (name "receipt"))))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::left::order"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Order"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::left::order"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::prepare::order"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Order"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::prepare::order"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind acceptPayloadType) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment"))) (kind acceptPayloadType) (ordinal 0)))
+    (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment::payment"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment::payment"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::process"))) (target (node (document "memory://snapshot/sysml.library/standard_view_definitions.md") (qualified-name "StandardViewDefinitions::ActionFlowView"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::process"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind viewExpose) (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind view) (name "process")) (anonymous (kind expose) (ordinal 0))))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind view) (name "process")) (anonymous (kind expose) (ordinal 0))))) (kind viewExpose) (ordinal 0)))
     (relationship (kind specialization) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Order"))) (target (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item"))) (provenance implied))
@@ -262,6 +270,8 @@ package Flow {
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any subclassification))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (scopes any subclassification))
+      (subtype (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)) (named (kind parameter) (name "receipt")))) (scopes any))
+      (subtype (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment::payment")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process")))
       (supertype (node (document "memory://snapshot/sysml.library/actions.md") (qualified-name "Actions::Action")) (scopes any subclassification))
@@ -500,9 +510,13 @@ package Flow {
     )
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)) (named (kind parameter) (name "receipt")))))
       (featured-by (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)))))
+      (type (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")) (provenance authored))
+      (effective-type (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")) (source direct))
       (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (supertype (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/actions.md") (path (named (kind library-package) (name "Actions")) (named (kind action-def) (name "AcceptMessageAction")) (anonymous (kind parameter) (ordinal 0)))) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::AcceptPerformance::payload")) (scopes any feature))
     )
@@ -772,9 +786,13 @@ package Flow {
     )
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment::payment")))
       (featured-by (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment")))
+      (type (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")) (provenance authored))
+      (effective-type (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")) (source direct))
       (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (supertype (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/actions.md") (path (named (kind library-package) (name "Actions")) (named (kind action-def) (name "AcceptMessageAction")) (anonymous (kind parameter) (ordinal 0)))) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::DataValue")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::AcceptPerformance::payload")) (scopes any feature))
     )
@@ -885,6 +903,11 @@ package Flow {
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::left::order")))))
     )
   )
+  (query (document "memory://snapshot/model.sysml") (range (start 20 30) (end 20 34)) (probe (position 20 30))
+    (reference (id (source (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Flow")) (named (kind action-def) (name "Process")) (anonymous (kind accept-action) (ordinal 0)) (named (kind parameter) (name "receipt"))))) (kind featureTyping) (ordinal 0) (authored-target "Paid")
+      (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")))))
+    )
+  )
   (query (document "memory://snapshot/model.sysml") (range (start 6 38) (end 6 43)) (probe (position 6 38))
     (reference (id (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::left::order"))) (kind featureTyping) (ordinal 0) (authored-target "Order")
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Order")))))
@@ -897,6 +920,11 @@ package Flow {
   )
   (query (document "memory://snapshot/model.sysml") (range (start 19 52) (end 19 56)) (probe (position 19 52))
     (reference (id (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment"))) (kind acceptPayloadType) (ordinal 0) (authored-target "Paid")
+      (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")))))
+    )
+  )
+  (query (document "memory://snapshot/model.sysml") (range (start 19 52) (end 19 56)) (probe (position 19 52))
+    (reference (id (source (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Process::waitForPayment::payment"))) (kind featureTyping) (ordinal 0) (authored-target "Paid")
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Flow::Paid")))))
     )
   )
@@ -1717,13 +1745,13 @@ package Flow {
     },
     {
       "kind": "relationship",
-      "ordinal": 82,
+      "ordinal": 84,
       "relationshipKind": "flowSource",
       "source": 3
     },
     {
       "kind": "relationship",
-      "ordinal": 83,
+      "ordinal": 85,
       "relationshipKind": "flowTarget",
       "source": 3
     },
@@ -1777,25 +1805,25 @@ package Flow {
     },
     {
       "kind": "relationship",
-      "ordinal": 51,
+      "ordinal": 52,
       "relationshipKind": "thenTarget",
       "source": 3
     },
     {
       "kind": "relationship",
-      "ordinal": 55,
+      "ordinal": 56,
       "relationshipKind": "thenTarget",
       "source": 3
     },
     {
       "kind": "relationship",
-      "ordinal": 59,
+      "ordinal": 60,
       "relationshipKind": "thenTarget",
       "source": 3
     },
     {
       "kind": "relationship",
-      "ordinal": 63,
+      "ordinal": 64,
       "relationshipKind": "thenTarget",
       "source": 3
     },
@@ -1810,6 +1838,12 @@ package Flow {
       "ordinal": 39,
       "relationshipKind": "containment",
       "source": 4
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 35,
+      "relationshipKind": "typing",
+      "source": 5
     },
     {
       "kind": "relationship",
@@ -1861,7 +1895,7 @@ package Flow {
     },
     {
       "kind": "relationship",
-      "ordinal": 46,
+      "ordinal": 47,
       "relationshipKind": "typing",
       "source": 12
     },
@@ -1885,7 +1919,7 @@ package Flow {
     },
     {
       "kind": "relationship",
-      "ordinal": 65,
+      "ordinal": 66,
       "relationshipKind": "acceptPayloadType",
       "source": 15
     },
@@ -1903,19 +1937,25 @@ package Flow {
     },
     {
       "kind": "relationship",
-      "ordinal": 73,
+      "ordinal": 71,
+      "relationshipKind": "typing",
+      "source": 16
+    },
+    {
+      "kind": "relationship",
+      "ordinal": 75,
       "relationshipKind": "redefinition",
       "source": 19
     },
     {
       "kind": "relationship",
-      "ordinal": 72,
+      "ordinal": 74,
       "relationshipKind": "typing",
       "source": 19
     },
     {
       "kind": "relationship",
-      "ordinal": 78,
+      "ordinal": 80,
       "relationshipKind": "redefinition",
       "source": 20
     },
@@ -1933,7 +1973,7 @@ package Flow {
     },
     {
       "kind": "relationship",
-      "ordinal": 77,
+      "ordinal": 79,
       "relationshipKind": "typing",
       "source": 20
     }
@@ -1973,7 +2013,7 @@ package Flow {
         "navigation": 22,
         "origin": 2,
         "provenance": "implied",
-        "reference": 81,
+        "reference": 82,
         "source": 20,
         "target": 19
       },
@@ -1991,7 +2031,7 @@ package Flow {
         "navigation": 25,
         "origin": 3,
         "provenance": "implied",
-        "reference": 86,
+        "reference": 87,
         "source": 22,
         "target": 19
       },
@@ -2009,7 +2049,7 @@ package Flow {
         "navigation": 38,
         "origin": 4,
         "provenance": "implied",
-        "reference": 78,
+        "reference": 79,
         "source": 23,
         "target": 27
       },
@@ -2027,7 +2067,7 @@ package Flow {
         "navigation": 16,
         "origin": 18,
         "provenance": "authored",
-        "reference": 95,
+        "reference": 97,
         "source": 28,
         "target": 18
       },
@@ -2054,7 +2094,7 @@ package Flow {
         "navigation": 5,
         "origin": 21,
         "provenance": "authored",
-        "reference": 80,
+        "reference": 81,
         "source": 20,
         "target": 21
       },
@@ -2081,7 +2121,7 @@ package Flow {
         "navigation": 32,
         "origin": 5,
         "provenance": "authored",
-        "reference": 91,
+        "reference": 92,
         "source": 7,
         "target": 5
       },
@@ -2117,7 +2157,7 @@ package Flow {
         "navigation": 28,
         "origin": 26,
         "provenance": "authored",
-        "reference": 79,
+        "reference": 80,
         "source": 19,
         "target": 26
       },
@@ -2135,7 +2175,7 @@ package Flow {
         "navigation": 2,
         "origin": 25,
         "provenance": "authored",
-        "reference": 83,
+        "reference": 84,
         "source": 24,
         "target": 25
       },
@@ -2153,7 +2193,7 @@ package Flow {
         "navigation": 14,
         "origin": 9,
         "provenance": "authored",
-        "reference": 96,
+        "reference": 98,
         "source": 28,
         "target": 24
       },
@@ -2171,7 +2211,7 @@ package Flow {
         "navigation": 17,
         "origin": 10,
         "provenance": "authored",
-        "reference": 87,
+        "reference": 88,
         "source": 18,
         "target": 20
       },
@@ -2189,7 +2229,7 @@ package Flow {
         "navigation": 19,
         "origin": 11,
         "provenance": "authored",
-        "reference": 88,
+        "reference": 89,
         "source": 18,
         "target": 22
       },
@@ -2225,7 +2265,7 @@ package Flow {
         "navigation": 29,
         "origin": 7,
         "provenance": "authored",
-        "reference": 77,
+        "reference": 78,
         "source": 26,
         "target": 7
       },
@@ -2234,7 +2274,7 @@ package Flow {
         "navigation": 30,
         "origin": 8,
         "provenance": "authored",
-        "reference": 90,
+        "reference": 91,
         "source": 7,
         "target": 8
       },
@@ -2270,7 +2310,7 @@ package Flow {
         "navigation": 10,
         "origin": 13,
         "provenance": "implied",
-        "reference": 84,
+        "reference": 85,
         "source": 25,
         "target": 21
       },
@@ -2501,7 +2541,13 @@ package Flow {
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
-          "status": "absent"
+          "status": "resolved",
+          "types": [
+            {
+              "label": "Paid",
+              "reference": 1
+            }
+          ]
         }
       },
       {
@@ -2548,7 +2594,13 @@ package Flow {
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
-          "status": "absent"
+          "status": "resolved",
+          "types": [
+            {
+              "label": "Paid",
+              "reference": 1
+            }
+          ]
         }
       },
       {
@@ -3079,7 +3131,7 @@ package Flow {
         "kind": "typing",
         "navigation": 6,
         "provenance": "authored",
-        "reference": 82,
+        "reference": 83,
         "source": 21,
         "target": {
           "reference": 0,
@@ -3099,9 +3151,20 @@ package Flow {
       },
       {
         "kind": "typing",
+        "navigation": 34,
+        "provenance": "authored",
+        "reference": 77,
+        "source": 6,
+        "target": {
+          "reference": 1,
+          "status": "resolved"
+        }
+      },
+      {
+        "kind": "typing",
         "navigation": 3,
         "provenance": "authored",
-        "reference": 85,
+        "reference": 86,
         "source": 25,
         "target": {
           "reference": 0,
@@ -3156,8 +3219,19 @@ package Flow {
         "kind": "acceptPayloadType",
         "navigation": 31,
         "provenance": "authored",
-        "reference": 89,
+        "reference": 90,
         "source": 7,
+        "target": {
+          "reference": 1,
+          "status": "resolved"
+        }
+      },
+      {
+        "kind": "typing",
+        "navigation": 31,
+        "provenance": "authored",
+        "reference": 93,
+        "source": 8,
         "target": {
           "reference": 1,
           "status": "resolved"
@@ -3167,7 +3241,7 @@ package Flow {
         "kind": "typing",
         "navigation": 45,
         "provenance": "authored",
-        "reference": 93,
+        "reference": 95,
         "source": 27,
         "target": {
           "reference": 18,
@@ -3178,7 +3252,7 @@ package Flow {
         "kind": "redefinition",
         "navigation": 46,
         "provenance": "authored",
-        "reference": 92,
+        "reference": 94,
         "source": 27,
         "target": {
           "reference": 21,
@@ -3189,7 +3263,7 @@ package Flow {
         "kind": "typing",
         "navigation": 42,
         "provenance": "authored",
-        "reference": 97,
+        "reference": 99,
         "source": 28,
         "target": {
           "reference": 18,
@@ -3200,7 +3274,7 @@ package Flow {
         "kind": "redefinition",
         "navigation": 43,
         "provenance": "authored",
-        "reference": 94,
+        "reference": 96,
         "source": 28,
         "target": {
           "reference": 22,

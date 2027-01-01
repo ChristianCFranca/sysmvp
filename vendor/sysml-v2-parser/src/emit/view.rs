@@ -70,6 +70,9 @@ pub(crate) fn emit_constraint_usage(
         crate::ast::SubsettingKind::References,
         &usage.references,
     )?;
+    if let Some(value) = &usage.value {
+        emit_feature_value(w, value)?;
+    }
     emit_constraint_body(w, path, &usage.body)
 }
 
@@ -835,6 +838,9 @@ pub(crate) fn emit_assert_constraint(
         crate::ast::SubsettingKind::References,
         &assert.references,
     )?;
+    if let Some(value) = &assert.value {
+        emit_feature_value(w, value)?;
+    }
     emit_constraint_body(w, path, &assert.body)
 }
 
@@ -1118,6 +1124,9 @@ pub(crate) fn emit_view_rendering(
     if let Some(redefines) = &r.redefines {
         emit_subsetting_clause(w, &redefines.value)?;
     }
+    if let Some(value) = &r.value {
+        emit_feature_value(w, value)?;
+    }
     match &r.body {
         crate::ast::RenderingUsageBody::Semicolon { .. } => {
             w.push_char(';');
@@ -1236,6 +1245,9 @@ pub(crate) fn emit_viewpoint_usage(
     )?;
     if let Some(subsets) = &usage.subsets {
         super::structure::emit_subsetting_clause(w, &subsets.value)?;
+    }
+    if let Some(value) = &usage.value {
+        emit_feature_value(w, value)?;
     }
     super::requirement::emit_requirement_body_pub(w, path, &usage.body)
 }

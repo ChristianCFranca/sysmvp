@@ -365,6 +365,9 @@ fn emit_payload_clause(
         w.push_str(" : ");
         w.push_qualified_reference(path, ty)?;
     }
+    if let Some(value) = &payload.value {
+        emit_feature_value(w, value)?;
+    }
     Ok(())
 }
 
@@ -722,8 +725,8 @@ pub(crate) fn emit_action_usage_body_element(
     }
 }
 
-/// The semicolon form of `TerminateNode`: `then`, then the shared `ActionNodePrefix`, then
-/// `terminate;` or `terminate target;`. The target remains a typed expression from parsing
+/// `TerminateNode`: `then`, then the shared `ActionNodePrefix`, then `terminate` with its optional
+/// target and its `ActionBody`. The target remains a typed expression from parsing
 /// through emission.
 fn emit_terminate_stmt(
     w: &mut EmitWriter<'_>,
@@ -739,11 +742,11 @@ fn emit_terminate_stmt(
         w.push_char(' ');
         emit_expression(w, &target.value)?;
     }
-    w.push_char(';');
-    Ok(())
+    emit_action_def_body(w, path, &terminate.body)
 }
 
-/// `AssignmentNode`: `then`, then the shared `ActionNodePrefix`, then `assign lhs := rhs;`.
+/// `AssignmentNode`: `then`, then the shared `ActionNodePrefix`, then `assign lhs := rhs` and its
+/// `ActionBody`.
 pub(crate) fn emit_assign(
     w: &mut EmitWriter<'_>,
     path: &str,
@@ -757,8 +760,7 @@ pub(crate) fn emit_assign(
     emit_expression(w, &assign.lhs.value)?;
     w.push_str(" := ");
     emit_expression(w, &assign.rhs.value)?;
-    w.push_char(';');
-    Ok(())
+    emit_action_def_body(w, path, &assign.body)
 }
 
 fn emit_then_action(
@@ -1028,6 +1030,9 @@ pub(crate) fn emit_state_usage(
         crate::ast::SubsettingKind::References,
         &usage.references,
     )?;
+    if let Some(value) = &usage.value {
+        emit_feature_value(w, value)?;
+    }
     emit_state_def_body(w, path, &usage.body)
 }
 
@@ -1082,6 +1087,9 @@ pub(crate) fn emit_exhibit_state(
         crate::ast::SubsettingKind::References,
         &exhibit.references,
     )?;
+    if let Some(value) = &exhibit.value {
+        emit_feature_value(w, value)?;
+    }
     emit_state_def_body(w, path, &exhibit.body)
 }
 
@@ -1550,11 +1558,7 @@ fn emit_transition_accept(
 ) -> Result<(), EmitError> {
     match accept {
         crate::ast::TransitionAccept::Payload(p, via) => {
-            w.push_declaration_name(&format!("{path}/payload"), p.name)?;
-            if let Some(ty) = p.type_name {
-                w.push_str(" : ");
-                w.push_qualified_reference(path, ty)?;
-            }
+            emit_payload_clause(w, &format!("{path}/payload"), p)?;
             if let Some(v) = via {
                 w.push_str(" via ");
                 emit_expression(w, &v.value)?;

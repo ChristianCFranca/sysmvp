@@ -890,6 +890,9 @@ pub(crate) fn state_usage(input: Input<'_>) -> IResult<Input<'_>, Node<StateUsag
         .typing
         .as_ref()
         .and_then(|typing| typing.value.target.first().copied());
+    let (input, value) =
+        nom::combinator::opt(preceded(ws_and_notes, crate::parser::feature_value_part))
+            .parse(input)?;
     // Optional modifier before body: `parallel` or `initial` (SysML state usage)
     let (input, body_modifier) = state_body_modifier(input)?;
     let (input, _) = ws_and_notes(input)?;
@@ -900,6 +903,7 @@ pub(crate) fn state_usage(input: Input<'_>) -> IResult<Input<'_>, Node<StateUsag
             start,
             input,
             StateUsage {
+                value: value.map(Box::new),
                 then_span,
                 direction,
                 is_derived: is_derived.is_some(),

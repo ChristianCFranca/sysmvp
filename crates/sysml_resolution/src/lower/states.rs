@@ -1072,6 +1072,13 @@ impl SemanticModelBuilder {
             })?;
         }
 
+        self.lower_value_assignment(
+            document,
+            trigger_payload_parameter,
+            UnsupportedFamily::StateDefinitionMember,
+            clause.and_then(|clause| clause.value.as_deref()),
+        )?;
+
         let name = self.intern_declaration_name(document, clause.map(|clause| clause.name))?;
         let transition_payload_parameter = self.push_typed_declaration(
             document,
@@ -1214,6 +1221,12 @@ impl SemanticModelBuilder {
             ReferenceKind::References,
             &node.value.references,
         )?;
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::StateDefinitionMember,
+            node.value.value.as_deref(),
+        )?;
         self.lower_state_def_body(document, declaration, &node.value.body)
     }
 
@@ -1298,6 +1311,12 @@ impl SemanticModelBuilder {
             declaration,
             ReferenceKind::References,
             &node.value.references,
+        )?;
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::StateDefinitionMember,
+            node.value.value.as_deref(),
         )?;
         self.lower_state_def_body(document, declaration, &node.value.body)
     }

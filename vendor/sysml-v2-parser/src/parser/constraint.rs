@@ -112,6 +112,9 @@ fn constraint_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Constrain
     // short-name-only `constraint <'C1'> : C;` all omit it.
     let (input, name_str) = crate::parser::usage::optional_usage_name(input)?;
     let (input, header) = feature_usage_header(input)?;
+    let (input, value) =
+        nom::combinator::opt(preceded(ws_and_notes, crate::parser::feature_value_part))
+            .parse(input)?;
     let (input, body) = constraint_def_body(input)?;
     Ok((
         input,
@@ -119,6 +122,7 @@ fn constraint_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Constrain
             start,
             input,
             ConstraintUsage {
+                value: value.map(Box::new),
                 prefix,
                 short_name,
                 name: name_str,

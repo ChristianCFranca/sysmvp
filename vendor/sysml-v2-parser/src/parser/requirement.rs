@@ -1,5 +1,5 @@
 use crate::ast::{
-    CommentAnnotation, ConcernUsage, DeclarationName, DocComment, FrameMember, Node, PurposeMember,
+    CommentAnnotation, ConcernUsage, DocComment, FrameMember, Node, PurposeMember,
     RequireConstraint, RequirementDef, RequirementDefBody, RequirementDefBodyElement,
     RequirementUsage, SatisfactionSubject, SatisfiedRequirement, SatisfyRequirementUsage,
     StakeholderMember, SubjectDecl, SubjectRef, TextualRepresentation, VerifyRequirementMember,
@@ -520,9 +520,41 @@ fn verify_requirement_inner(input: Input<'_>) -> IResult<Input<'_>, Node<VerifyR
     Ok((input, node_from_to(start, input, member)))
 }
 
-fn stakeholder_typed_member(input: Input<'_>) -> IResult<Input<'_>, Node<StakeholderMember>> {
+fn unprefixed_stakeholder_member(input: Input<'_>) -> IResult<Input<'_>, Node<StakeholderMember>> {
+    // Speculated at member starts it does not own; refuse unless one of this production's
+    // leading words follows the trivia, before entering an arena transaction.
+    {
+        let (cursor, _) = ws_and_notes(input)?;
+        if !starts_with_keyword(cursor.fragment(), b"stakeholder") {
+            return Err(nom::Err::Error(nom::error::Error::new(
+                input,
+                nom::error::ErrorKind::Tag,
+            )));
+        }
+    }
+    alt((
+        |input| crate::parser::span::reference_transaction(input, stakeholder_usage_inner),
+        |input| crate::parser::span::reference_transaction(input, stakeholder_shorthand_inner),
+    ))
+    .parse(input)
+}
+
+/// `'stakeholder' UsageExtensionKeyword* Usage`, with `Usage = UsageDeclaration ValuePart?
+/// UsageBody`.
+fn stakeholder_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<StakeholderMember>> {
     let start = input;
-    let (input, decl) = requirement_parameter_decl(input, b"stakeholder")?;
+    let (input, _) = preceded(ws_and_notes, tag(&b"stakeholder"[..])).parse(input)?;
+    let (input, _) = ws_and_notes(input)?;
+    let (input, extension_keywords) =
+        crate::parser::occurrence_prefix::usage_extension_keywords(input);
+    let (input, _) = ws_and_notes(input)?;
+    let (input, declaration) = crate::parser::usage::usage_declaration_before(input, &[])?;
+    let (input, value) = opt(preceded(
+        ws_and_notes,
+        crate::parser::feature_value::feature_value_part,
+    ))
+    .parse(input)?;
+    let (input, body) = semicolon_or_structured_definition_body(input)?;
     Ok((
         input,
         node_from_to(
@@ -530,39 +562,23 @@ fn stakeholder_typed_member(input: Input<'_>) -> IResult<Input<'_>, Node<Stakeho
             input,
             StakeholderMember {
                 membership: crate::parser::body::unprefixed_feature_membership(start),
-                declaration_name: decl.name,
-                short_name: decl.short_name,
+                extension_keywords,
+                declaration: Some(Box::new(declaration)),
                 target: None,
-                type_name: Some(decl.type_name),
-                is_redefinition: false,
+                value: value.map(Box::new),
+                body,
             },
         ),
     ))
 }
 
-fn stakeholder_shorthand_member(input: Input<'_>) -> IResult<Input<'_>, Node<StakeholderMember>> {
-    // Speculated at member starts it does not own; refuse unless one of this production's
-    // leading words follows the trivia, before entering an arena transaction.
-    {
-        let (cursor, _) = ws_and_notes(input)?;
-        if !starts_with_keyword(cursor.fragment(), b"stakeholder") {
-            return Err(nom::Err::Error(nom::error::Error::new(
-                input,
-                nom::error::ErrorKind::Tag,
-            )));
-        }
-    }
-    crate::parser::span::reference_transaction(input, stakeholder_shorthand_member_inner)
-}
-
-fn stakeholder_shorthand_member_inner(
-    input: Input<'_>,
-) -> IResult<Input<'_>, Node<StakeholderMember>> {
+/// `stakeholder Concerns::Safety;`, a reference that no alternative of the grammar spells.
+fn stakeholder_shorthand_inner(input: Input<'_>) -> IResult<Input<'_>, Node<StakeholderMember>> {
     let start = input;
     let (input, _) = preceded(ws_and_notes, tag(&b"stakeholder"[..])).parse(input)?;
     let (input, _) = ws1(input)?;
     let (input, target) = preceded(ws_and_notes, qualified_reference).parse(input)?;
-    let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
+    let (input, body) = semicolon_or_structured_definition_body(input)?;
     Ok((
         input,
         node_from_to(
@@ -570,54 +586,11 @@ fn stakeholder_shorthand_member_inner(
             input,
             StakeholderMember {
                 membership: crate::parser::body::unprefixed_feature_membership(start),
-                declaration_name: None,
-                short_name: None,
+                extension_keywords: Vec::new(),
+                declaration: None,
                 target: Some(target),
-                type_name: None,
-                is_redefinition: false,
-            },
-        ),
-    ))
-}
-
-fn stakeholder_redefinition_member(
-    input: Input<'_>,
-) -> IResult<Input<'_>, Node<StakeholderMember>> {
-    // Speculated at member starts it does not own; refuse unless one of this production's
-    // leading words follows the trivia, before entering an arena transaction.
-    {
-        let (cursor, _) = ws_and_notes(input)?;
-        if !starts_with_keyword(cursor.fragment(), b"stakeholder") {
-            return Err(nom::Err::Error(nom::error::Error::new(
-                input,
-                nom::error::ErrorKind::Tag,
-            )));
-        }
-    }
-    crate::parser::span::reference_transaction(input, stakeholder_redefinition_member_inner)
-}
-
-fn stakeholder_redefinition_member_inner(
-    input: Input<'_>,
-) -> IResult<Input<'_>, Node<StakeholderMember>> {
-    let start = input;
-    let (input, _) = preceded(ws_and_notes, tag(&b"stakeholder"[..])).parse(input)?;
-    let (input, _) = ws1(input)?;
-    let (input, _) = crate::parser::lex::spelled_redefine_operator(input)?;
-    let (input, target) = preceded(ws_and_notes, qualified_reference).parse(input)?;
-    let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
-    Ok((
-        input,
-        node_from_to(
-            start,
-            input,
-            StakeholderMember {
-                membership: crate::parser::body::unprefixed_feature_membership(start),
-                declaration_name: None,
-                short_name: None,
-                target: Some(target),
-                type_name: None,
-                is_redefinition: true,
+                value: None,
+                body,
             },
         ),
     ))
@@ -627,15 +600,6 @@ fn stakeholder_member(input: Input<'_>) -> IResult<Input<'_>, Node<StakeholderMe
     crate::parser::body::behind_member_prefix(input, unprefixed_stakeholder_member, |member| {
         &mut member.membership
     })
-}
-
-fn unprefixed_stakeholder_member(input: Input<'_>) -> IResult<Input<'_>, Node<StakeholderMember>> {
-    alt((
-        stakeholder_redefinition_member,
-        stakeholder_typed_member,
-        stakeholder_shorthand_member,
-    ))
-    .parse(input)
 }
 
 pub(crate) fn subject_ref(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectRef>> {
@@ -836,48 +800,6 @@ fn subject_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectDecl>>
                 body,
             },
         ),
-    ))
-}
-
-struct RequirementParameterDecl {
-    name: Option<DeclarationName>,
-    short_name: Option<DeclarationName>,
-    type_name: crate::ast::QualifiedReferenceId,
-}
-
-fn requirement_parameter_decl<'a>(
-    input: Input<'a>,
-    keyword: &'a [u8],
-) -> IResult<Input<'a>, RequirementParameterDecl> {
-    let (input, _) = preceded(ws_and_notes, tag(keyword)).parse(input)?;
-    let (input, short_name) = crate::parser::lex::short_name_prefix(input)?;
-    let (input, n) = {
-        let (after_gap, _) = ws_and_notes(input)?;
-        if after_gap.fragment().starts_with(b":") {
-            (after_gap, None)
-        } else {
-            let (input, _) = ws1(input)?;
-            let (input, n) = name(input)?;
-            (input, Some(n))
-        }
-    };
-    let (input, _) = preceded(ws_and_notes, tag(&b":"[..])).parse(input)?;
-    let (input, type_name) = preceded(ws_and_notes, qualified_reference).parse(input)?;
-    // Known gap, unchanged here: `StakeholderMember`, this helper's only caller since the
-    // requirement-body actor moved to `ActorUsage`, has no multiplicity field yet.
-    let (input, _multiplicity) = opt(preceded(
-        ws_and_notes,
-        crate::parser::usage::multiplicity_node,
-    ))
-    .parse(input)?;
-    let (input, _body) = semicolon_or_structured_definition_body(input)?;
-    Ok((
-        input,
-        RequirementParameterDecl {
-            name: n,
-            short_name,
-            type_name,
-        },
     ))
 }
 
@@ -1476,8 +1398,12 @@ pub(crate) fn concern_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Concern
         },
     ) = crate::parser::lex::identification(input)?;
     let (input, header) = feature_usage_header(input)?;
+    let (input, value) =
+        nom::combinator::opt(preceded(ws_and_notes, crate::parser::feature_value_part))
+            .parse(input)?;
     let (input, body) = requirement_def_body(input)?;
     let val = ConcernUsage {
+        value: value.map(Box::new),
         name: ident,
         short_name,
         is_abstract: abstract_kw.is_some(),
@@ -1618,7 +1544,7 @@ mod typed_reference_tests {
     fn stakeholder_reference_is_separate_from_declaration_name() {
         let (stakeholder, source, arena) =
             parse_node("stakeholder $::Concerns::Safety;", stakeholder_member);
-        assert!(stakeholder.value.declaration_name.is_none());
+        assert!(stakeholder.value.declaration.is_none());
         let target = stakeholder.value.target.expect("stakeholder target");
         assert_absolute_two_segment_reference(&source, &arena, target, "$::Concerns::Safety");
     }

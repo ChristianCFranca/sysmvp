@@ -155,21 +155,23 @@ pub enum RequirementDefBodyElement {
     DefaultReferenceUsage(Box<Node<crate::ast::DefaultReferenceUsage>>),
 }
 
-/// Viewpoint stakeholder: typed declaration, shorthand concern reference, or `:>>` redefinition.
+/// `StakeholderUsage : PartUsage = 'stakeholder' UsageExtensionKeyword* Usage` (SysML
+/// 8.2.2.21.1), behind the `MemberPrefix` of its `StakeholderMember`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct StakeholderMember {
     /// The `MemberPrefix` of the `StakeholderMember` (SysML 8.2.2.21.1).
     pub membership: Membership,
-    /// Declaration label for `stakeholder name : Type;`; empty for reference forms.
-    pub declaration_name: Option<DeclarationName>,
-    /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
-    pub short_name: Option<DeclarationName>,
-    /// Concern reference for `stakeholder Concern;` and `stakeholder :>> Concern;`.
+    /// `UsageExtensionKeyword*` between `stakeholder` and the `Usage`.
+    pub extension_keywords: Vec<Node<crate::ast::UsageExtensionKeyword>>,
+    /// The `UsageDeclaration`; `None` only for the qualified shorthand in `target`.
+    pub declaration: Option<Box<Node<crate::ast::UsageDeclaration>>>,
+    /// `stakeholder Concerns::Safety;`: a qualified name, which cannot be a declared name.
     pub target: Option<QualifiedReferenceId>,
-    pub type_name: Option<QualifiedReferenceId>,
-    /// True for `stakeholder :>> name;` (validation `11a`).
-    pub is_redefinition: bool,
+    /// `ValuePart` after the declaration.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
+    /// The `UsageBody` that completes the `Usage`.
+    pub body: super::DefinitionBody,
 }
 
 /// Viewpoint purpose concern reference.
@@ -608,6 +610,8 @@ pub struct ConcernUsage {
     pub redefines: Option<Node<SubsettingRelationship>>,
     /// `::>` / `references` clauses.
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
+    /// `ValuePart` after the declaration.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
     pub body: RequirementDefBody,
     /// True for `concern def ...`, false for a bare `concern ...` usage. `concern_usage` handles
     /// both the `concern` and `concern def` textual forms itself rather than through a separate
@@ -661,6 +665,8 @@ pub struct CaseUsage {
     pub is_abstract: bool,
     /// True for `variation case ...` (VariabilityTest.sysml), as on [`UseCaseUsage`].
     pub is_variation: bool,
+    /// `ValuePart` after the declaration.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
     pub body: UseCaseDefBody,
     /// See [`RequirementUsage::membership`]; `case_usage` captures real visibility, `kind` always
     /// [`crate::ast::MembershipKind::FeatureMembership`].
@@ -707,6 +713,8 @@ pub struct AnalysisCaseUsage {
     pub redefines: Option<Node<SubsettingRelationship>>,
     /// `::>` / `references` clauses.
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
+    /// `ValuePart` after the declaration.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
     pub body: UseCaseDefBody,
     /// See [`RequirementUsage::membership`]; `analysis_case_usage` captures real visibility,
     /// `kind` always [`crate::ast::MembershipKind::FeatureMembership`].
@@ -759,6 +767,8 @@ pub struct VerificationCaseUsage {
     pub is_abstract: bool,
     /// `variation` (`RefPrefix`'s alternative to `abstract`).
     pub is_variation: bool,
+    /// `ValuePart` after the declaration.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
     pub body: UseCaseDefBody,
     /// See [`RequirementUsage::membership`]; `verification_case_usage` captures real visibility,
     /// `kind` always [`crate::ast::MembershipKind::FeatureMembership`].
@@ -794,6 +804,8 @@ pub struct UseCaseUsage {
     pub redefines: Option<Node<SubsettingRelationship>>,
     /// `::>` / `references` clauses.
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
+    /// `ValuePart` after the declaration.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
     pub body: UseCaseDefBody,
     /// See [`RequirementUsage::membership`]; captures real visibility at member position
     /// (`use_case_usage`), `visibility: None` at the `then use case ...` control-flow position
@@ -860,6 +872,8 @@ pub struct IncludeUseCase {
     pub target: Option<QualifiedReferenceId>,
     /// Multiplicity of the reference form. The `use case` form keeps its in `declaration`.
     pub multiplicity: Option<Node<Multiplicity>>,
+    /// `ValuePart`, which both the `use case` form and the reference form have.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
     pub body: UseCaseDefBody,
 }
 

@@ -111,6 +111,9 @@ fn include_use_case_inner(input: Input<'_>) -> IResult<Input<'_>, Node<IncludeUs
         let (input, multiplicity) = opt(multiplicity_node).parse(input)?;
         (input, None, Some(reference), multiplicity)
     };
+    let (input, value) =
+        nom::combinator::opt(preceded(ws_and_notes, crate::parser::feature_value_part))
+            .parse(input)?;
     let (input, _) = ws_and_notes(input)?;
     let (input, body) = use_case_def_body(input)?;
     Ok((
@@ -119,6 +122,7 @@ fn include_use_case_inner(input: Input<'_>) -> IResult<Input<'_>, Node<IncludeUs
             start,
             input,
             IncludeUseCase {
+                value: value.map(Box::new),
                 use_case_keyword_span,
                 declaration,
                 target,
@@ -152,10 +156,14 @@ fn use_case_usage_tail(
     // Case[0..*] :> cases, subcalculations { ... }` (Systems Library `Cases.sysml:56`) lost its
     // multiplicity and both subsets targets without a diagnostic.
     let (input, header) = crate::parser::definition_header::parse_feature_usage_header(input)?;
+    let (input, value) =
+        nom::combinator::opt(preceded(ws_and_notes, crate::parser::feature_value_part))
+            .parse(input)?;
     let (input, body) = use_case_def_body(input)?;
     Ok((
         input,
         UseCaseUsage {
+            value: value.map(Box::new),
             name: ident,
             short_name,
             typing: header.typing,

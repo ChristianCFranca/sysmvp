@@ -66,7 +66,7 @@ package Watching {
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Watching")) (named (kind action-def) (name "Watch")) (named (kind accept-action) (name "high")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-literal-rational) (ordinal 0))))) (kind kerml-literal-rational) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::limit"))) (kind attribute) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "ScalarValues::Real")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named"))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)) (authored (membership (kind feature) (visibility default)) (relationships (acceptVia (reference "readings")) (acceptPayloadType (reference "Reading")))))
-    (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)))
+    (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (kind parameter) (membership (kind feature) (visibility default)) (facts (direction inout)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Reading")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::noon"))) (kind attribute) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Time::TimeInstantValue")))))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::pause"))) (kind accept-action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Watching")) (named (kind action-def) (name "Watch")) (named (kind accept-action) (name "pause")) (anonymous (kind kerml-expression) (ordinal 0))))) (kind kerml-expression) (membership (kind owning) (visibility default)) (facts (trigger-kind after) (expression-result (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Watching")) (named (kind action-def) (name "Watch")) (named (kind accept-action) (name "pause")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))) (authored (membership (kind owning) (visibility default)) (relationships (quantityUnit (reference "s")))))
@@ -106,6 +106,9 @@ package Watching {
     (reference (id (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named"))) (kind acceptPayloadType) (ordinal 0))
       (authored-target "Reading")
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Reading")))))
+    (reference (id (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (kind featureTyping) (ordinal 0))
+      (authored-target "Reading")
+      (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Reading")))))
     (reference (id (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::noon"))) (kind featureTyping) (ordinal 0))
       (authored-target "Time::TimeInstantValue")
       (outcome (status resolved) (target (node (document "memory://snapshot/sysml.library/time.md") (qualified-name "Time::TimeInstantValue")))))
@@ -132,6 +135,7 @@ package Watching {
     (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::limit"))) (target (node (document "memory://snapshot/sysml.library/scalar_values.md") (qualified-name "ScalarValues::Real"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::limit"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind acceptVia) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::readings"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named"))) (kind acceptVia) (ordinal 0)))
     (relationship (kind acceptPayloadType) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Reading"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named"))) (kind acceptPayloadType) (ordinal 0)))
+    (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Reading"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::noon"))) (target (node (document "memory://snapshot/sysml.library/time.md") (qualified-name "Time::TimeInstantValue"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::noon"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::readings"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::ReadingPort"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::readings"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind expressionOperand) (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::typed"))) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Reading"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::typed"))) (kind expressionOperand) (ordinal 0)))
@@ -220,6 +224,7 @@ package Watching {
       (supertype (node (document "memory://snapshot/sysml.library/objects.md") (qualified-name "Objects::Object")) (scopes any subclassification))
       (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (scopes any subclassification))
       (subtype (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::ReadingPort::reading")) (scopes any))
+      (subtype (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading")) (scopes any))
     )
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::ReadingPort")))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any subclassification))
@@ -512,10 +517,16 @@ package Watching {
     )
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading")))
       (featured-by (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named")))
+      (type (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Reading")) (provenance authored))
+      (effective-type (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Reading")) (source direct))
       (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
+      (supertype (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Reading")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/actions.md") (path (named (kind library-package) (name "Actions")) (named (kind action-def) (name "AcceptMessageAction")) (anonymous (kind parameter) (ordinal 0)))) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/objects.md") (qualified-name "Objects::Object")) (scopes any))
+      (supertype (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::AcceptPerformance::payload")) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::noon")))
@@ -893,6 +904,15 @@ package Watching {
   (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named"))) (element (node (document "memory://snapshot/sysml.library/performances.md") (path (named (kind library-package) (name "Performances")) (named (kind kerml-behavior) (name "Performance")) (named (kind kerml-step) (name "subperformances")) (anonymous (kind kerml-feature) (ordinal 1))))) (effective-element (node (document "memory://snapshot/sysml.library/performances.md") (path (named (kind library-package) (name "Performances")) (named (kind kerml-behavior) (name "Performance")) (named (kind kerml-step) (name "subperformances")) (anonymous (kind kerml-feature) (ordinal 1))))) (authored-element (node (document "memory://snapshot/sysml.library/performances.md") (path (named (kind library-package) (name "Performances")) (named (kind kerml-behavior) (name "Performance")) (named (kind kerml-step) (name "subperformances")) (anonymous (kind kerml-feature) (ordinal 1))))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")))) (evaluation non-constant) (feature-reference "that::thisPerformance" (target (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::thisPerformance")))))
   (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named"))) (element (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::thisPerformance"))) (effective-element (node (document "memory://snapshot/sysml.library/performances.md") (path (named (kind library-package) (name "Performances")) (named (kind kerml-behavior) (name "Performance")) (named (kind kerml-step) (name "subperformances")) (anonymous (kind kerml-feature) (ordinal 1))))) (authored-element (node (document "memory://snapshot/sysml.library/performances.md") (path (named (kind library-package) (name "Performances")) (named (kind kerml-behavior) (name "Performance")) (named (kind kerml-step) (name "subperformances")) (anonymous (kind kerml-feature) (ordinal 1))))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance")))) (evaluation non-constant) (feature-reference "that::thisPerformance" (target (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::thisPerformance")))))
   (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named"))) (element (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::AcceptPerformance::receiver"))) (effective-element (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::AcceptPerformance::receiver"))) (authored-element (node (document "memory://snapshot/sysml.library/transfers.md") (qualified-name "Transfers::AcceptPerformance::receiver"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")))) (evaluation non-constant) (feature-reference "this" (target (node (document "memory://snapshot/sysml.library/actions.md") (path (named (kind library-package) (name "Actions")) (named (kind action-def) (name "Action")) (named (kind action) (name "subactions")) (anonymous (kind occurrence) (ordinal 0)))))))
+  (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (element (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item::isSolid"))) (effective-element (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item::isSolid"))) (authored-element (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item::isSolid"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/sysml.library/scalar_values.md") (qualified-name "ScalarValues::Boolean")))) (evaluation non-constant) (invocation (callee (feature-reference "isEmpty" (target (node (document "memory://snapshot/sysml.library/sequence_functions.md") (qualified-name "SequenceFunctions::isEmpty"))))) (arguments (feature-reference "voids" (target (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item::voids")))))))
+  (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::dispatchScope"))) (effective-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::dispatchScope"))) (authored-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::dispatchScope"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading")))) (evaluation non-constant) (feature-reference "self" (target (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::self")))))
+  (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::incomingTransferSort"))) (effective-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::incomingTransferSort"))) (authored-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::incomingTransferSort"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::IncomingTransferSort")))) (evaluation non-constant) (feature-reference "earlierFirstIncomingTransferSort" (target (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::earlierFirstIncomingTransferSort")))))
+  (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::isDispatch"))) (effective-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::isDispatch"))) (authored-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::isDispatch"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/sysml.library/scalar_values.md") (qualified-name "ScalarValues::Boolean")))) (evaluation literal) (value (kind boolean) (boolean false)) (literal (value (kind boolean) (boolean false))))
+  (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::isRunToCompletion"))) (effective-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::isRunToCompletion"))) (authored-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::isRunToCompletion"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/sysml.library/scalar_values.md") (qualified-name "ScalarValues::Boolean")))) (evaluation literal) (value (kind boolean) (boolean true)) (literal (value (kind boolean) (boolean true))))
+  (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::localClock"))) (effective-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::localClock"))) (authored-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::localClock"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/sysml.library/clocks.md") (qualified-name "Clocks::UniversalClockLife")))) (evaluation non-constant) (feature-reference "universalClock" (target (node (document "memory://snapshot/sysml.library/clocks.md") (qualified-name "Clocks::universalClock")))))
+  (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::portionOfLife"))) (effective-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::portionOfLife"))) (authored-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::portionOfLife"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading")))) (evaluation non-constant) (feature-reference "self" (target (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::self")))))
+  (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::runToCompletionScope"))) (effective-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::runToCompletionScope"))) (authored-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::runToCompletionScope"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading")))) (evaluation non-constant) (feature-reference "self" (target (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::self")))))
+  (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::this"))) (effective-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::this"))) (authored-element (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence::this"))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading")))) (evaluation non-constant) (feature-reference "self" (target (node (document "memory://snapshot/sysml.library/performances.md") (qualified-name "Performances::Performance::self")))))
   (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::noon"))) (element (node (document "memory://snapshot/sysml.library/collections.md") (qualified-name "Collections::Array::flattenedSize"))) (effective-element (node (document "memory://snapshot/sysml.library/collections.md") (qualified-name "Collections::Array::flattenedSize"))) (authored-element (node (document "memory://snapshot/sysml.library/collections.md") (qualified-name "Collections::Array::flattenedSize"))) (outcome unsupported) (result-typing (status unsupported)) (evaluation unsupported))
   (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::noon"))) (element (node (document "memory://snapshot/sysml.library/collections.md") (qualified-name "Collections::Array::rank"))) (outcome ambiguous) (candidates (node (document "memory://snapshot/sysml.library/quantities.md") (path (named (kind library-package) (name "Quantities")) (named (kind attribute-def) (name "TensorQuantityValue")) (anonymous (kind attribute) (ordinal 0)))) (node (document "memory://snapshot/sysml.library/vector_values.md") (qualified-name "VectorValues::NumericalVectorValue::dimension"))))
   (contextual (context (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::noon"))) (element (node (document "memory://snapshot/sysml.library/quantities.md") (path (named (kind library-package) (name "Quantities")) (named (kind attribute-def) (name "TensorQuantityValue")) (anonymous (kind attribute) (ordinal 0))))) (effective-element (node (document "memory://snapshot/sysml.library/quantities.md") (path (named (kind library-package) (name "Quantities")) (named (kind attribute-def) (name "TensorQuantityValue")) (anonymous (kind attribute) (ordinal 0))))) (authored-element (node (document "memory://snapshot/sysml.library/quantities.md") (path (named (kind library-package) (name "Quantities")) (named (kind attribute-def) (name "TensorQuantityValue")) (anonymous (kind attribute) (ordinal 0))))) (outcome resolved) (result-typing (status resolved) (types (node (document "memory://snapshot/sysml.library/scalar_values.md") (qualified-name "ScalarValues::Positive")))) (evaluation non-constant) (feature-reference "mRef::dimensions" (target (node (document "memory://snapshot/sysml.library/measurement_references.md") (path (named (kind library-package) (name "MeasurementReferences")) (named (kind attribute-def) (name "ScalarMeasurementReference")) (anonymous (kind attribute) (ordinal 0)))))))
@@ -1037,6 +1057,11 @@ package Watching {
   )
   (query (document "memory://snapshot/model.sysml") (range (start 12 43) (end 12 50)) (probe (position 12 43))
     (reference (id (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named"))) (kind acceptPayloadType) (ordinal 0) (authored-target "Reading")
+      (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Reading")))))
+    )
+  )
+  (query (document "memory://snapshot/model.sysml") (range (start 12 43) (end 12 50)) (probe (position 12 43))
+    (reference (id (source (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Watch::named::reading"))) (kind featureTyping) (ordinal 0) (authored-target "Reading")
       (outcome (status resolved) (target (node (document "memory://snapshot/model.sysml") (qualified-name "Watching::Reading")))))
     )
   )
@@ -1497,6 +1522,12 @@ package Watching {
     },
     {
       "kind": "relationship",
+      "ordinal": 35,
+      "relationshipKind": "typing",
+      "source": 9
+    },
+    {
+      "kind": "relationship",
       "ordinal": 15,
       "relationshipKind": "typing",
       "source": 10
@@ -1521,7 +1552,7 @@ package Watching {
     },
     {
       "kind": "relationship",
-      "ordinal": 40,
+      "ordinal": 41,
       "relationshipKind": "expressionOperand",
       "source": 14
     },
@@ -1558,7 +1589,7 @@ package Watching {
         "navigation": 18,
         "origin": 1,
         "provenance": "authored",
-        "reference": 43,
+        "reference": 44,
         "source": 7,
         "target": 1
       },
@@ -1576,7 +1607,7 @@ package Watching {
         "navigation": 0,
         "origin": 9,
         "provenance": "implied",
-        "reference": 40,
+        "reference": 41,
         "source": 8,
         "target": 9
       },
@@ -1648,7 +1679,7 @@ package Watching {
         "navigation": 10,
         "origin": 3,
         "provenance": "authored",
-        "reference": 39,
+        "reference": 40,
         "source": 6,
         "target": 3
       },
@@ -1877,7 +1908,13 @@ package Watching {
         "stateSubaction": null,
         "successionGuard": null,
         "typing": {
-          "status": "absent"
+          "status": "resolved",
+          "types": [
+            {
+              "label": "Reading",
+              "reference": 0
+            }
+          ]
         }
       },
       {
@@ -2056,7 +2093,7 @@ package Watching {
         "kind": "typing",
         "navigation": 4,
         "provenance": "authored",
-        "reference": 41,
+        "reference": 42,
         "source": 8,
         "target": {
           "reference": 1,
@@ -2078,7 +2115,7 @@ package Watching {
         "kind": "typing",
         "navigation": 8,
         "provenance": "authored",
-        "reference": 38,
+        "reference": 39,
         "source": 11,
         "target": {
           "reference": 17,
@@ -2119,10 +2156,21 @@ package Watching {
         }
       },
       {
+        "kind": "typing",
+        "navigation": 14,
+        "provenance": "authored",
+        "reference": 38,
+        "source": 5,
+        "target": {
+          "reference": 0,
+          "status": "resolved"
+        }
+      },
+      {
         "kind": "expressionOperand",
         "navigation": 17,
         "provenance": "authored",
-        "reference": 42,
+        "reference": 43,
         "source": 7,
         "target": {
           "reference": 0,

@@ -871,6 +871,12 @@ impl SemanticModelBuilder {
             ReferenceKind::References,
             &node.value.references,
         )?;
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::ConstraintDefinitionMember,
+            node.value.value.as_deref(),
+        )?;
         self.lower_constraint_def_body(document, declaration, &node.value.body)
     }
 
@@ -959,6 +965,12 @@ impl SemanticModelBuilder {
             declaration,
             ReferenceKind::References,
             &node.value.references,
+        )?;
+        self.lower_value_assignment(
+            document,
+            declaration,
+            UnsupportedFamily::ConstraintDefinitionMember,
+            node.value.value.as_deref(),
         )?;
         self.lower_constraint_def_body(document, declaration, &node.value.body)
     }

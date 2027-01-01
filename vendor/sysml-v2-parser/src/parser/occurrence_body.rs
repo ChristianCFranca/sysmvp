@@ -798,6 +798,12 @@ fn assert_constraint_member_inner(
             (input, None, Some(target))
         };
     let (input, header) = crate::parser::usage::feature_usage_header(input)?;
+    let (input, value) = if constraint_keyword.is_some() {
+        nom::combinator::opt(preceded(ws_and_notes, crate::parser::feature_value_part))
+            .parse(input)?
+    } else {
+        (input, None)
+    };
     let (input, body) = constraint_def_body(input)?;
     Ok((
         input,
@@ -805,6 +811,7 @@ fn assert_constraint_member_inner(
             start,
             input,
             AssertConstraintMember {
+                value: value.map(Box::new),
                 declaration_name,
                 short_name,
                 target,

@@ -209,30 +209,7 @@ fn emit_requirement_body_element(
         RequirementDefBodyElement::Constraint(c) => {
             super::view::emit_constraint_usage(w, path, &c.value)
         }
-        RequirementDefBodyElement::Stakeholder(s) => {
-            emit_visibility(w, s.value.membership.visibility);
-            w.push_str("stakeholder ");
-            if s.value.is_redefinition {
-                w.push_str(":>> ");
-            }
-            if let Some(target) = s.value.target {
-                w.push_qualified_reference(&format!("{path}/stakeholder/target"), target)?;
-            } else {
-                w.push_short_name_prefix(
-                    &format!("{path}/stakeholder/short_name"),
-                    s.value.short_name,
-                )?;
-                if let Some(name) = s.value.declaration_name {
-                    w.push_declaration_name(&format!("{path}/stakeholder/name"), name)?;
-                }
-            }
-            if let Some(ty) = &s.value.type_name {
-                w.push_str(" : ");
-                w.push_qualified_reference(&format!("{path}/stakeholder/type"), *ty)?;
-            }
-            w.push_char(';');
-            Ok(())
-        }
+        RequirementDefBodyElement::Stakeholder(s) => emit_stakeholder(w, path, &s.value),
         RequirementDefBodyElement::Purpose(p) => {
             w.push_str("purpose ");
             w.push_qualified_reference(&format!("{path}/purpose/target"), p.value.target)?;
@@ -572,6 +549,9 @@ pub(crate) fn emit_concern_usage(
         crate::ast::SubsettingKind::References,
         &concern.references,
     )?;
+    if let Some(value) = &concern.value {
+        emit_feature_value(w, value)?;
+    }
     emit_requirement_body(w, path, &concern.body)
 }
 
@@ -627,6 +607,9 @@ pub(crate) fn emit_use_case_usage(
         crate::ast::SubsettingKind::References,
         &usage.references,
     )?;
+    if let Some(value) = &usage.value {
+        emit_feature_value(w, value)?;
+    }
     emit_use_case_body(w, path, &usage.body)
 }
 
@@ -677,6 +660,9 @@ pub(crate) fn emit_analysis_case_usage(
         crate::ast::SubsettingKind::References,
         &usage.references,
     )?;
+    if let Some(value) = &usage.value {
+        emit_feature_value(w, value)?;
+    }
     emit_use_case_body(w, path, &usage.body)
 }
 
@@ -735,6 +721,9 @@ pub(crate) fn emit_verification_case_usage(
         crate::ast::SubsettingKind::References,
         &usage.references,
     )?;
+    if let Some(value) = &usage.value {
+        emit_feature_value(w, value)?;
+    }
     emit_use_case_body(w, path, &usage.body)
 }
 
@@ -793,6 +782,9 @@ pub(crate) fn emit_case_usage(
         crate::ast::SubsettingKind::References,
         &usage.references,
     )?;
+    if let Some(value) = &usage.value {
+        emit_feature_value(w, value)?;
+    }
     emit_use_case_body(w, path, &usage.body)
 }
 
@@ -819,6 +811,9 @@ pub(crate) fn emit_include_use_case(
     }
     if let Some(mult) = &include.multiplicity {
         emit_multiplicity(w, &mult.value)?;
+    }
+    if let Some(value) = &include.value {
+        emit_feature_value(w, value)?;
     }
     emit_use_case_body(w, path, &include.body)
 }
@@ -1211,4 +1206,29 @@ fn emit_actor_usage(
         super::expr::emit_feature_value(w, value)?;
     }
     super::behavior::emit_definition_body(w, path, &a.body)
+}
+
+fn emit_stakeholder(
+    w: &mut EmitWriter<'_>,
+    path: &str,
+    stakeholder: &crate::ast::StakeholderMember,
+) -> Result<(), EmitError> {
+    emit_visibility(w, stakeholder.membership.visibility);
+    w.push_str("stakeholder");
+    if !stakeholder.extension_keywords.is_empty() {
+        w.push_char(' ');
+        super::structure::emit_extension_keywords(w, path, &stakeholder.extension_keywords)?;
+        w.trim_trailing_space();
+    }
+    if let Some(target) = stakeholder.target {
+        w.push_char(' ');
+        w.push_qualified_reference(&format!("{path}/stakeholder/target"), target)?;
+    }
+    if let Some(declaration) = &stakeholder.declaration {
+        super::behavior::emit_usage_declaration(w, path, &declaration.value)?;
+    }
+    if let Some(value) = &stakeholder.value {
+        emit_feature_value(w, value)?;
+    }
+    super::behavior::emit_definition_body(w, path, &stakeholder.body)
 }

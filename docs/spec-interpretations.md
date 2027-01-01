@@ -312,13 +312,23 @@ reference-subsets it. Fixtures, with one package for each form:
 [usage_bodies_are_read](../tests/snapshots/conformance/usage_bodies_are_read.md) and, with names that
 exist, [usage_values_and_bodies_valid](../tests/snapshots/conformance/usage_values_and_bodies_valid.md).
 
-Known gaps:
+A value is read, and was refused as a syntax error until then, on a state, use case, analysis,
+verification, case, constraint, concern, viewpoint or stakeholder usage, and on `include`, `exhibit`,
+`assert constraint`, `render rendering` and the payload of `accept`. `assign` and `terminate` take a
+body (`ActionBody`), and a `stakeholder` is a usage like any other, with multiplicity,
+specializations, value and body.
 
-- The body of a `stakeholder` and the value of the payload of a flow (`flow of y : Item = z from ...`)
-  are still not checked, because the parser does not keep them.
-- A value is refused as a syntax error, although the grammar allows it, on a state, use case,
-  analysis, verification, case, constraint, concern, viewpoint, stakeholder, `include`, `exhibit`,
-  `assert constraint`, `require c`, `render rendering` or `accept` payload.
+Still a syntax error, because the grammar has no `ValuePart` there: the forms that only name an
+element (`require c = x`, `assert c = x`, `render r = x`), an `allocation x = y allocate a to b`, and a
+payload without a type (`accept x = y`; `PayloadFeature` wants a specialization before the value). The
+pilot accepts the last one.
+
+The payload of a flow and of an `accept` is a feature with the type that it is given (SysML 2.0
+8.2.2.16), so `f.y.k` is found after `flow f of y : Item ...`, and `t.y.k` after `action t accept y : Item`.
+Both were reported as unresolved.
+
+A value that only names a constraint or a calculation is that usage, not its result: `constraint x : Limit
+= other;` binds no Boolean.
 
 ### The name of an unnamed `return`
 

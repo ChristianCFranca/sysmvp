@@ -358,6 +358,12 @@ pub(crate) fn view_rendering_usage(
         (input, ViewRenderingForm::Reference(target))
     };
     let (input, header) = parse_feature_usage_header(input)?;
+    let (input, value) = if explicit_rendering.is_some() {
+        nom::combinator::opt(preceded(ws_and_notes, crate::parser::feature_value_part))
+            .parse(input)?
+    } else {
+        (input, None)
+    };
     let (input, body) = rendering_usage_body(input)?;
     Ok((
         input,
@@ -365,6 +371,7 @@ pub(crate) fn view_rendering_usage(
             start,
             input,
             ViewRenderingUsage {
+                value: value.map(Box::new),
                 form,
                 typing: header.typing,
                 multiplicity: header.multiplicity,
@@ -868,6 +875,9 @@ pub(crate) fn viewpoint_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Viewp
         },
     ) = crate::parser::lex::identification(input)?;
     let (input, header) = parse_feature_usage_header(input)?;
+    let (input, value) =
+        nom::combinator::opt(preceded(ws_and_notes, crate::parser::feature_value_part))
+            .parse(input)?;
     let (input, body) = requirement_def_body(input)?;
     Ok((
         input,
@@ -875,6 +885,7 @@ pub(crate) fn viewpoint_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Viewp
             start,
             input,
             ViewpointUsage {
+                value: value.map(Box::new),
                 name: name_str,
                 short_name,
                 typing: header.typing,

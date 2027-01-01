@@ -720,19 +720,20 @@ fn assign_stmt_inner(input: Input<'_>) -> IResult<Input<'_>, Node<AssignStmt>> {
     let (input, lhs) = path_expression(input)?;
     let (input, _) = preceded(ws_and_notes, tag(&b":="[..])).parse(input)?;
 
-    let (after_rhs, rhs) = preceded(ws_and_notes, expression).parse(input)?;
-    let (after_semi, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(after_rhs)?;
+    let (input, rhs) = preceded(ws_and_notes, expression).parse(input)?;
+    let (input, body) = action_def_body(input)?;
 
     Ok((
-        after_semi,
+        input,
         node_from_to(
             start,
-            after_semi,
+            input,
             AssignStmt {
                 is_then,
                 prefix,
                 lhs,
                 rhs,
+                body,
             },
         ),
     ))
@@ -1813,7 +1814,7 @@ fn terminate_stmt_inner(input: Input<'_>) -> IResult<Input<'_>, Node<TerminateSt
     let (input, prefix) = action_node_prefix_before(input, &[b"terminate"])?;
     let (input, _) = preceded(ws_and_notes, tag(&b"terminate"[..])).parse(input)?;
     let (input, target) = opt(preceded(ws1, path_expression)).parse(input)?;
-    let (input, _) = preceded(ws_and_notes, tag(&b";"[..])).parse(input)?;
+    let (input, body) = action_def_body(input)?;
     Ok((
         input,
         node_from_to(
@@ -1823,6 +1824,7 @@ fn terminate_stmt_inner(input: Input<'_>) -> IResult<Input<'_>, Node<TerminateSt
                 is_then,
                 prefix,
                 target,
+                body,
             },
         ),
     ))

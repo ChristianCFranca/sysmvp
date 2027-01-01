@@ -67,6 +67,8 @@ pub struct ConstraintUsage {
     pub redefines: Option<Node<SubsettingRelationship>>,
     /// Authored reference subsetting (`::>` or `references`).
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
+    /// `ValuePart` after the declaration.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
     pub body: ConstraintDefBody,
     pub membership: Membership,
 }
@@ -702,6 +704,8 @@ pub struct ViewRenderingUsage {
     pub multiplicity_modifiers: crate::ast::MultiplicityModifiers,
     pub subsets: Option<Node<SubsettingRelationship>>,
     pub redefines: Option<Node<SubsettingRelationship>>,
+    /// `ValuePart` of the `rendering` form: `render rendering r : R = s;`.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
     pub body: RenderingUsageBody,
     pub membership: Membership,
 }
@@ -930,6 +934,8 @@ pub struct ViewpointUsage {
     pub redefines: Option<Node<SubsettingRelationship>>,
     /// `::>` / `references` clauses.
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
+    /// `ValuePart` after the declaration.
+    pub value: Option<Box<Node<crate::ast::FeatureValue>>>,
     pub body: RequirementDefBody,
     pub membership: Membership,
 }
