@@ -1342,14 +1342,14 @@ pub struct DiagramElement {
     /// The authored result expression of an anonymous required constraint.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub required_constraint_text: Option<String>,
-    /// A use case's objective for its `objective` compartment: the objective's documentation,
+    /// A case's objective for its `objective` compartment: the objective's documentation,
     /// else its name.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub objective_text: Option<String>,
     /// Whether the objective has no documentation and `objective_text` is its name.
     #[serde(default)]
     pub objective_is_name: bool,
-    /// Whether the use case takes its objective from an element it specializes, such as its
+    /// Whether the case takes its objective from an element it specializes, such as its
     /// definition.
     #[serde(default)]
     pub objective_is_inherited: bool,

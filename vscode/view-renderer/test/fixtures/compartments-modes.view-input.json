@@ -1,0 +1,855 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+    "sourceDomain": "workspace"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     59,
+     14,
+     59,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     60,
+     18,
+     60,
+     22
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     61,
+     14,
+     61,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     61,
+     34,
+     61,
+     39
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     61,
+     47,
+     61,
+     55
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     62,
+     14,
+     62,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     62,
+     29,
+     62,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     63,
+     8,
+     63,
+     45
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     63,
+     25,
+     63,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     63,
+     38,
+     63,
+     44
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     81,
+     9,
+     81,
+     14
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Trips::Modes"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Trips::Modes::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Trips::Modes::::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Trips::Modes::driving"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Trips::Modes::driving::cruising"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Trips::Modes::driving::speed"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Trips::Modes::note"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Trips::Modes::parked"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Trips::Modes::parked::locked"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "Trips::modes"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 7,
+    "ownerQualifiedName": "Trips::Modes",
+    "metaclass": "TransitionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 7,
+    "ownerQualifiedName": "Trips::Modes::",
+    "metaclass": "ReferenceUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 7,
+    "ownerQualifiedName": "Trips::Modes::",
+    "metaclass": "SuccessionAsUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "transitionSource",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "transitionTarget",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "succession",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "succession",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "containment",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "containment",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "succession",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "transition",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "containment",
+    "ordinal": 7
+   }
+  ],
+  "selectedView": {
+   "reference": 9,
+   "kind": "state-transition-view",
+   "name": "modes",
+   "source": 10
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "state-transition-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 0,
+     "presentationKey": "p:1df418a3fa0b83a6ff83e9606f9dc46a7ab36e9efff5f83c5fc1fa69e443e37b",
+     "metaclass": "StateDefinition",
+     "notationRole": "definition",
+     "name": "Modes",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        10
+       ]
+      },
+      {
+       "kind": "states",
+       "provenance": "direct",
+       "members": [
+        7,
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:78f3dade4295eae61cbe8ec17fc355dbeb67f23986ab32352614d2fae1586a01",
+     "metaclass": "TransitionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 7,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        4,
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:486014a6bd9a8390be34aa2fcb45fd600bb2047cae04e0ab5cbf909beb95fa19",
+     "metaclass": "SuccessionAsUsage",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 1,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:837f5ed37b005fbb75e4d9bd9257512b3107bf85f8aede75d60553d4d76c3030",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 1,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:98141a20b07034bb75f4b0178eaa4e417ea6ef5176a2154710067af4c03cf60d",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 1,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:2bdd91168d0dedcf770638b8684f59dfa7dd55459391485ac27bd8cfd859bcfc",
+     "metaclass": "StateUsage",
+     "notationRole": "usage",
+     "name": "parked",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 5,
+     "compartments": [
+      {
+       "kind": "states",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:1422160adb004202e2db8684c0a0bab819566a46907633a3f463ad8edb44c99d",
+     "metaclass": "StateUsage",
+     "notationRole": "usage",
+     "name": "locked",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:aeb42b3e01b948273d0b182aafc28d487451e76192cdb2e5fb02cd8b186dc34d",
+     "metaclass": "StateUsage",
+     "notationRole": "usage",
+     "name": "driving",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 2,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        9
+       ]
+      },
+      {
+       "kind": "states",
+       "provenance": "direct",
+       "members": [
+        8
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:c1f04300b982cdce35559dea90fd1f09ea89e6b9706897aea598f9c9ffee94f0",
+     "metaclass": "StateUsage",
+     "notationRole": "usage",
+     "name": "cruising",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:be61fe649f80933a5b33754f059553d4aa0f8a7332f41e6d71fb24a39e71bcba",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "speed",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:85d7d5be2129eed235ff7b5c1a324ac04de73efa454b1ee26c93ff8473b6d714",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "note",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 20,
+     "source": 1,
+     "kind": "transitionSource",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 21,
+     "source": 1,
+     "kind": "transitionTarget",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 22,
+     "source": 2,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 23,
+     "source": 2,
+     "kind": "succession",
+     "target": {
+      "status": "resolved",
+      "node": 5
+     },
+     "provenance": "authored",
+     "navigation": 9
+    }
+   ],
+   "edges": [
+    {
+     "reference": 13,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 27,
+     "source": 7,
+     "target": 5,
+     "origin": 1,
+     "kind": "transition",
+     "provenance": "implied",
+     "navigation": 8
+    },
+    {
+     "reference": 17,
+     "source": 1,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 18,
+     "source": 1,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 19,
+     "source": 1,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 26,
+     "source": 7,
+     "target": 5,
+     "origin": 2,
+     "kind": "succession",
+     "provenance": "implied",
+     "navigation": 8
+    },
+    {
+     "reference": 14,
+     "source": 0,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 28,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 15,
+     "source": 0,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 2
+    },
+    {
+     "reference": 24,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 25,
+     "source": 7,
+     "target": 9,
+     "origin": 9,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 16,
+     "source": 0,
+     "target": 10,
+     "origin": 10,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    }
+   ],
+   "metadata": {
+    "states": [
+     0,
+     5,
+     6,
+     7,
+     8
+    ],
+    "initialNodes": [],
+    "finalNodes": []
+   },
+   "scene": {
+    "kind": "state-transition",
+    "frame": {
+     "id": "state-machine",
+     "label": "Modes",
+     "navigation": 0
+    },
+    "vertices": [
+     {
+      "id": "state-0",
+      "label": "parked",
+      "kind": "state",
+      "navigation": 5,
+      "node": 5
+     },
+     {
+      "id": "state-1",
+      "label": "locked",
+      "kind": "state",
+      "navigation": 6,
+      "node": 6
+     },
+     {
+      "id": "state-2",
+      "label": "driving",
+      "kind": "state",
+      "navigation": 2,
+      "node": 7
+     },
+     {
+      "id": "state-3",
+      "label": "cruising",
+      "kind": "state",
+      "navigation": 4,
+      "node": 8
+     }
+    ],
+    "transitions": [
+     {
+      "id": "transition-0",
+      "label": null,
+      "source": 2,
+      "target": 0,
+      "trigger": {
+       "status": "absent"
+      },
+      "guard": {
+       "status": "absent"
+      },
+      "effect": {
+       "status": "absent"
+      },
+      "provenance": "implied",
+      "navigation": 8,
+      "origin": 1
+     }
+    ]
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "modes",
+   "shortName": null,
+   "qualifiedName": "Trips::modes",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+    "range": [
+     81,
+     9,
+     81,
+     14
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "StateTransitionView",
+    "shortName": "stv",
+    "qualifiedName": "StandardViewDefinitions::StateTransitionView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      52,
+      19,
+      52,
+      38
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Modes",
+      "shortName": null,
+      "qualifiedName": "Trips::Modes",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "range": [
+        59,
+        14,
+        59,
+        19
+       ]
+      }
+     },
+     "path": "Modes"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

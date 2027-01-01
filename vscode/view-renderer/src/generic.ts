@@ -384,6 +384,33 @@ export function compartmentsOf(projection: Projection, node: ProductNode): { kin
   });
 }
 
+/** The compartments that say who takes part in a case, before its objective. */
+const PARTICIPANTS: ReadonlySet<string> = new Set(["subject", "actors", "stakeholders"]);
+
+/**
+ * `compartments` with the objective of the case `node` in an `objective` compartment (8.2.3.22),
+ * after its subject and its actors. The text of an objective is a documentation and wraps like one.
+ */
+export function withObjective(node: ProductNode, compartments: readonly SceneCompartment[]): SceneCompartment[] {
+  if (!node.objective) return [...compartments];
+  const inherited = node.objectiveIsInherited ? [run("^", "memberType")] : [];
+  const lines = node.objectiveIsName ? [[...inherited, run(node.objective, "member")]] : documentationLines([node.objective]).map((line, index) => (index === 0 && node.objectiveIsInherited ? [run(`^ ${line[0].text}`, "docText")] : line));
+  const objective: SceneCompartment = { title: "objective", lines };
+  const leading = compartments.filter(({ title }) => PARTICIPANTS.has(title ?? ""));
+  return [...leading, objective, ...compartments.filter((compartment) => !leading.includes(compartment))];
+}
+
+/**
+ * The view inside a box that other compartments come before is a compartment too, with a title
+ * (`action-flow-compartment`, 8.2.3.17; `state-transition-compartment`, 8.2.3.18), or its steps
+ * would read as members of the compartment above them. Right under the name it needs none: the box
+ * is then `name-compartment`, `action-flow-view` (8.2.3.17, Annex A Figure 67).
+ */
+export function withGraphicalCompartment(draft: SceneNode, title: string): SceneNode {
+  if (draft.children.length === 0 || draft.compartments.length === 0) return draft;
+  return { ...draft, compartments: [...draft.compartments, { title, lines: [] }] };
+}
+
 /** The shape painter a notation role is drawn with by default. */
 export function shapeForRole(node: ProductNode): string {
   switch (node.notationRole) {

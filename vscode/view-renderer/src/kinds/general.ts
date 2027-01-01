@@ -40,7 +40,8 @@
 //
 // Everything here is read from typed product facts: exposed roots, ownership, compartments,
 // notation roles, membership edges and relationship edges. Nothing is inferred from names.
-import { MEMBERSHIP_EDGE_KINDS, compartmentsOf, declaredRelationships, draftNode, drawnEdgeKind, edgeElementNodes, edgeId, flowLabel, identificationLine, isPrefixAnnotation, memberLine, metadataLines, nodeId, prefixKeywords, withoutBoxesDrawnAsEdges } from "../generic.ts";
+import { MEMBERSHIP_EDGE_KINDS, compartmentsOf, declaredRelationships, draftNode, drawnEdgeKind, edgeElementNodes, edgeId, flowLabel, identificationLine, isPrefixAnnotation, memberLine, metadataLines, nodeId, prefixKeywords, withObjective, withoutBoxesDrawnAsEdges } from "../generic.ts";
+import { isUseCase } from "../notations/use-case.ts";
 import type { Point } from "../geometry.ts";
 import type { ProductEdge, ProductNode } from "../input.ts";
 import type { BuildContext, EdgeNotation, EdgePainter, MeasureContext, PaintContext, RendererModule, ShapePainter } from "../registry.ts";
@@ -278,6 +279,8 @@ export function generalContent(context: BuildContext): SceneContent {
     }
     const notation = registry.element(node, context);
     const content = hideInherited && node.objectiveIsInherited ? { ...node, objective: undefined } : node;
+    // The notation of a use case puts the objective in its own shape; the other cases have it here.
+    if (content.objective && !isUseCase(node)) draft.compartments = withObjective(content, draft.compartments);
     const decorated = notation ? notation.decorate(draft, content, item.index, nodeContext) : draft;
     // The text of an objective is a requirement's (8.3.22.4), so it stays with the texts.
     const isText = ({ title }: SceneCompartment) => title === "doc" || (title === "objective" && !node.objectiveIsName);

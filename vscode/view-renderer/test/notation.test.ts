@@ -46,6 +46,7 @@ describe("states (8.2.3.18)", () => {
       ["doc", ["The modes of the station, from switch-on to the first report. Only one is active at a time."]],
       ["attributes", ["samples : Integer"]],
       ["parts", ["ref station : Station"]],
+      ["state transition", []],
     ]);
     const { svg } = await renderView(fixture("station-modes"), { registry, theme: "light", measure: measurer });
     expect(svg).toContain(">The modes of the station, from switch-on to the first<");

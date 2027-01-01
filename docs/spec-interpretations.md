@@ -365,6 +365,12 @@ Decisions (2027-01-01):
 - **The subject, the actors and the objective** stay in compartments. Figure 67 draws the subject as a
   parameter on the border, which the grammar allows too; the `subject` and `actors` compartments
   also say what each is bound to.
+- **The steps** come right under the name when the box has nothing else, as in Figure 67. After
+  another compartment they are in an `action flow` compartment of their own
+  (`action-flow-compartment`, 8.2.3.17; Table 15 draws one after `attributes`), or they would read as
+  members of the one above. Nested states do the same with `state transition` (8.2.3.18).
+- **The objective** of any case is in an `objective` compartment (8.2.3.22), here and in a General
+  View, with its documentation, or its name when it has none; `^` marks an inherited one.
 - **The result** of a calculation or a case is an `out` parameter on the border: its
   `ReturnParameterMembership` fixes the direction.
 - **An unnamed `include checkTyres;`** is shown as `«include use case» checkTyres`, the name its

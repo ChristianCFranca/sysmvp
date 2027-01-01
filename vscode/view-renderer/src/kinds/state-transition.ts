@@ -21,7 +21,7 @@
 // The product names each vertex's node (`StateVertex.node`) and each transition's origin node
 // (`StateTransition.origin`); this module places by those indexes and never matches by name.
 import type { ProductNode, Projection } from "../input.ts";
-import { compartmentsOf, documentationLines, draftNode, identification, isPrefixAnnotation, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels, valueText } from "../generic.ts";
+import { compartmentsOf, documentationLines, draftNode, identification, isPrefixAnnotation, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels, valueText, withGraphicalCompartment } from "../generic.ts";
 import type { BuildContext, RendererModule, ShapePainter } from "../registry.ts";
 import { boxPainter, isProse, nodeGroup, wrappingBox, type BoxStyle } from "../paint/shapes.ts";
 import { attrs } from "../paint/svg.ts";
@@ -229,7 +229,7 @@ export function stateTransitionContent(context: BuildContext): SceneContent {
       if (lines.length > 0) compartments.push({ title: kind, lines });
     }
     draft.compartments = compartments;
-    return decorate(draft, index);
+    return decorate(withGraphicalCompartment(draft, "state transition"), index);
   };
 
   const sceneNodes = projection.exposedRoots.filter((root) => nodes[root].notationRole !== "annotation").map((root) => box(root));
