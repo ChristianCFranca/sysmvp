@@ -13,17 +13,17 @@
 //   `terminate-node` circled cross, `fork-node`/`join-node` bar, `decision-node`/`merge-node`
 //   diamond. Start and done are the `start` and `done` features every action inherits
 //   (Actions::Action::start/done), recognised by that identity, not by name.
-// - `send-action-node` and `accept-action-node` with their flag glyph and expression line
-//   (`to target`, `: PayloadType`, `via port`) from the product's send/accept relationships;
-//   `assign-action-node` with `target :=`.
+// - `send-action-node`, `accept-action-node` and `assign-action-node` with their flag glyph
+//   (send/accept) and expression line from `node.actionText` (falling back to the product's
+//   `sendTarget`/`assignTarget` relationships when absent).
 // - `aflow-succession`: dashed with an open head and the guard as `[guard]`; `else-branch`
 //   labelled `else`. 8.2.3.16 `flow`: solid with a filled head, between parameters;
 //   `succession-flow`: dashed with a filled head. Binding connections as the core's `=` line.
 //
-// Not drawn yet: `perform-actions-swimlanes` (the product carries no allocation lanes), loop and
-// if bodies (`loop-body`, `then-body`) and the payload of a send action (the product carries the
-// payload type and the target only).
-import { compartmentsOf, drawnEdgeKind, edgeElementNodes, edgeId, identification, identificationLine, keywordLine, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, prefixKeywords, shapeForRole, typeLabels, valueText, withGraphicalCompartment, withObjective } from "../generic.ts";
+// Not drawn yet: `perform-actions-swimlanes` (the product carries no allocation lanes) and loop /
+// if condition and body compartments (`while-condition`, `until-condition`, `for-iterator`,
+// `loop-body`, `if-condition`, `then-body`, `else-body`).
+import { compartmentsOf, declaredRelationships, drawnEdgeKind, edgeElementNodes, edgeId, identification, identificationLine, keywordLine, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, payloadLabels, prefixKeywords, shapeForRole, typeLabels, valueText, withGraphicalCompartment, withObjective } from "../generic.ts";
 import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, MeasureContext, PaintContext, PortPainter, RendererModule, ShapeMetrics, ShapePainter } from "../registry.ts";
 import { run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneEdgeLabel, type SceneNode, type ScenePort, type Side, type TextLine } from "../scene.ts";
@@ -101,13 +101,17 @@ function targetLabel(context: BuildContext, target: BuildContext["projection"]["
 }
 
 /**
- * `to target`, `scene : Scene via port` or `target :=`: the expression line of a send, accept or
- * assign node. An accept node repeats what its declaration writes after `accept`, whatever it
- * waits for: a payload, `after 60 [s]`, `at noon`, `when level > limit` (8.2.3.17
- * `accept-action-expression = AcceptParameterPart`).
+ * The expression line of a send, accept or assign node (8.2.3.17): repeats the authored text from
+ * `node.actionText` when the product provides it (payload / `via` / `to`, accept trigger or payload,
+ * assignment target and value), and falls back to `sendTarget` / `assignTarget` otherwise.
  */
 function expressionLine(index: number, node: ProductNode, context: BuildContext): TextLine | undefined {
-  if (node.metaclass === "AcceptActionUsage") return node.actionText === undefined ? undefined : [run(valueText(node.actionText), "type")];
+  if (
+    (node.metaclass === "AcceptActionUsage" || node.metaclass === "SendActionUsage" || node.metaclass === "AssignmentActionUsage") &&
+    node.actionText !== undefined
+  ) {
+    return [run(valueText(node.actionText), "type")];
+  }
   const facts = new Map<string, string>();
   for (const relationship of context.projection.relationships) {
     if (relationship.source !== index || facts.has(relationship.kind)) continue;
@@ -136,10 +140,15 @@ function actionNameLine(node: ProductNode): TextLine | undefined {
   return line;
 }
 
-function pinOf(node: ProductNode, index: number, direction: "in" | "out" | "inout"): ScenePort {
+function pinOf(node: ProductNode, index: number, direction: "in" | "out" | "inout", context: BuildContext, hasBoundValueEdge: boolean): ScenePort {
   const types = typeLabels(node);
-  const label: TextLine = [run(identification(node), "port")];
+  const naming = node.nameIsImplied ? declaredRelationships(context, index).find(({ symbol }) => symbol === ":>>") : undefined;
+  const label: TextLine = naming
+    ? [run(":>> ", "portType"), run(naming.label, "port")]
+    : [run(identification(node), "port")];
   if (types.length > 0) label.push(run(" : ", "portType"), run(types.join(", "), "portType"));
+  if (node.multiplicity) label.push(run(` ${node.multiplicity}`, "portType"));
+  if (node.valuePart && !hasBoundValueEdge) label.push(run(` ${valueText(node.valuePart)}`, "portType"));
   return { id: nodeId(index), shape: "af-pin", side: PIN_SIDES[direction], direction, label, ref: { node: index } };
 }
 
@@ -149,14 +158,23 @@ function guardLabel(guard: string | null): SceneEdgeLabel[] {
   return [{ line: guard === "else" ? [run("else", "edgeKeyword")] : [run(`[${guard}]`, "edgeLabel")] }];
 }
 
-/** `name : Type` of a named or typed flow; nothing for an anonymous one. */
-function flowLabel(node: ProductNode | undefined): SceneEdgeLabel[] {
+/**
+ * `name : Type of Payload`, `name of Payload`, or `Payload` (8.2.3.16 `flow-label`); nothing for
+ * a plain anonymous flow without payload or typing.
+ */
+function flowLabel(context: BuildContext, originIndex: number): SceneEdgeLabel[] {
+  const node = context.projection.nodes[originIndex];
   if (!node) return [];
   const types = node.typing.status === "resolved" || node.typing.status === "partial" ? node.typing.types.map((type) => type.label) : [];
   const line: TextLine = [];
   const name = identification(node);
   if (name) line.push(run(name, "edgeLabel"));
   if (types.length > 0) line.push(run(`${name ? " : " : ""}${types.join(", ")}`, "edgeLabel"));
+  const payload = payloadLabels(context.product, originIndex);
+  if (payload.length > 0) {
+    if (line.length > 0) line.push(run(" of ", "edgeKeyword"));
+    line.push(run(payload.join(", "), "edgeLabel"));
+  }
   return line.length > 0 ? [{ line }] : [];
 }
 
@@ -174,6 +192,9 @@ export function buildActionFlow(context: BuildContext): SceneContent {
   const metadata = projection.kind === "action-flow-view" ? projection.metadata : { actions: [], controlNodes: [] };
   const flowNodes = new Set<number>([...metadata.actions, ...metadata.controlNodes]);
   const edgeElements = edgeElementNodes(projection.edges);
+  const boundValueOrigins = new Set<number>(
+    projection.edges.filter((edge) => edge.kind === "bind").map((edge) => edge.origin),
+  );
   const children = new Map<number, number[]>();
   nodes.forEach((node, index) => {
     if (node.owner === null) return;
@@ -281,7 +302,7 @@ export function buildActionFlow(context: BuildContext): SceneContent {
       if (isParameterOf(child, index)) {
         shown.add(child);
         if (!nodes[child].name) continue;
-        draft.ports.push(pinOf(nodes[child], child, parameterDirection(nodes[child])!));
+        draft.ports.push(pinOf(nodes[child], child, parameterDirection(nodes[child])!, context, boundValueOrigins.has(child)));
         drawn.set(child, nodeId(child));
       } else if (hasFlow(child)) {
         shown.add(child);
@@ -363,7 +384,13 @@ export function buildActionFlow(context: BuildContext): SceneContent {
     if (MEMBERSHIP_EDGE_KINDS.has(edge.kind)) return;
     const source = attach(edge.source);
     const target = attach(edge.target);
-    if (!source || !target || source === target) return;
+    const isSelfSuccession =
+      edge.kind === "succession" &&
+      edge.source === edge.target &&
+      drawn.has(edge.source) &&
+      source !== undefined &&
+      controlled.has(source);
+    if (!source || !target || (source === target && !isSelfSuccession)) return;
     // `actor :>> driver = trip::driver;` binds two parameters. An actor is a line of its
     // compartment, not a parameter on the border, and that line already says `= trip::driver`.
     if (edge.kind === "bind" && edge.origin === edge.source && !drawn.has(edge.source)) return;
@@ -379,7 +406,7 @@ export function buildActionFlow(context: BuildContext): SceneContent {
     }
     if (style) {
       const origin = nodes[edge.origin];
-      const labels = edge.kind === "succession" ? guardLabel(origin?.successionGuard ?? null) : flowLabel(origin);
+      const labels = edge.kind === "succession" ? guardLabel(origin?.successionGuard ?? null) : flowLabel(context, edge.origin);
       sceneEdges.push({ ...draft, style, labels });
       return;
     }
