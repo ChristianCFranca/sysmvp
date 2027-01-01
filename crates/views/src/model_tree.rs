@@ -1,14 +1,15 @@
 //! The model tree document: what each namespace declares, labelled for a reader.
 
-mod statement;
-
 use sysml_query::resolved_slice::{
-    DocumentId, ElementKind, PublishedModel, SymbolToken, TreeContent, TreeElement,
+    ElementKind, PublishedModel, SymbolToken, SyntaxPhrase, SyntaxStatement, TreeContent,
+    TreeElement,
 };
 
 use crate::model_tree_wire::{ModelTreeNode, ModelTreeProject, ModelTreeRow, ModelTreeRowsResult};
 use crate::trace::{digest, source};
-use statement::Statement;
+
+/// The characters of a comment or expression a row has room for.
+const MAX_LABEL: usize = 120;
 
 /// The language-server request that answers [`crate::model_tree_wire::ModelTreeParams`].
 pub const MODEL_TREE_METHOD: &str = "spec42/modelTree";
@@ -58,32 +59,26 @@ fn content(everything: bool) -> TreeContent {
 }
 
 fn rows(model: &PublishedModel, elements: &[TreeElement]) -> Vec<ModelTreeRow> {
-    let mut authored = Authored {
-        model,
-        reached: None,
-    };
     elements
         .iter()
-        .filter_map(|element| row(model, element, &mut authored))
+        .zip(model.tree().statements(elements))
+        .filter_map(|(element, statement)| row(model, element, statement))
         .collect()
 }
 
 fn row(
     model: &PublishedModel,
     element: &TreeElement,
-    authored: &mut Authored<'_>,
+    statement: SyntaxStatement<'_>,
 ) -> Option<ModelTreeRow> {
     // `satisfy r by p` has the effective name of `r`, and says more than that.
     let takes_name = element.is_named || element.kind != ElementKind::SatisfyRequirementUsage;
     let name = element.name.as_deref().filter(|_| takes_name);
-    let Statement { label, detail } = match name {
-        Some(name) => Statement {
-            label: name.to_owned(),
-            detail: None,
-        },
-        None => statement::read(
-            element.kind,
-            authored.declaration(element).unwrap_or_default(),
+    let (label, detail) = match name {
+        Some(name) => (name.to_owned(), None),
+        None => (
+            shortened(&statement.label),
+            statement.detail.as_ref().map(shortened),
         ),
     };
     let conjugation = if element.is_conjugated { "~" } else { "" };
@@ -109,10 +104,7 @@ fn row(
             .collect(),
         is_named: element.location.range != element.declaration_range,
         is_reference: element.is_reference,
-        is_message: element.kind == ElementKind::FlowConnectionUsage
-            && authored
-                .declaration(element)
-                .is_some_and(statement::is_message),
+        is_message: statement.is_message,
         view: (element.kind == ElementKind::ViewUsage && element.is_named)
             .then(|| model.qualified_name(element.identity).map(str::to_owned))
             .flatten(),
@@ -121,37 +113,24 @@ fn row(
     })
 }
 
-/// Reads declarations from their sources. The members of an element follow each other, so a level
-/// is read in one pass over its file.
-struct Authored<'a> {
-    model: &'a PublishedModel,
-    /// The line reached in a document, and its offset.
-    reached: Option<(DocumentId, u32, usize)>,
+fn shortened(phrase: &SyntaxPhrase<'_>) -> String {
+    cut(phrase.to_string(), MAX_LABEL)
 }
 
-impl<'a> Authored<'a> {
-    /// The text from the start of a declaration to the end of its file.
-    fn declaration(&mut self, element: &TreeElement) -> Option<&'a str> {
-        let document = element.location.document;
-        let start = element.declaration_range.start;
-        let text = self.model.source_text(document)?;
-        let (mut line, mut offset) = match self.reached {
-            Some((reached, line, offset)) if reached == document && line <= start.line => {
-                (line, offset)
-            }
-            _ => (0, 0),
-        };
-        while line < start.line {
-            offset += text[offset..].find('\n')? + 1;
-            line += 1;
-        }
-        self.reached = Some((document, line, offset));
-        let mut units = 0;
-        let column = text[offset..].char_indices().find(|(_, character)| {
-            let is_start = units >= start.character;
-            units += character.len_utf16() as u32;
-            is_start
-        });
-        Some(&text[offset + column?.0..])
+fn cut(text: String, length: usize) -> String {
+    match text.char_indices().nth(length) {
+        Some((end, _)) => format!("{}…", text[..end].trim_end()),
+        None => text,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::cut;
+
+    #[test]
+    fn a_long_label_is_cut_between_characters() {
+        assert_eq!(cut("éé éé".to_owned(), 3), "éé…");
+        assert_eq!(cut("éé".to_owned(), 2), "éé");
     }
 }

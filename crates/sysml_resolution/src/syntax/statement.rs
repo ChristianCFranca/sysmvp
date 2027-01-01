@@ -1,117 +1,161 @@
-//! What an element without a name is called: what its author wrote, without the words its icon
+//! What an element without a name is called: what its author wrote, without the words its kind
 //! already says.
+//!
+//! Like the cursor queries, these are lexical answers about SysML text. They borrow the words of
+//! the source and copy none.
 
-use sysml_query::resolved_slice::ElementKind;
+use std::fmt;
 
-/// The characters of a comment or expression a row has room for.
-const MAX_LABEL: usize = 120;
+use sysml_contract::ElementKind;
 
+/// How a declaration reads to someone who already knows its kind.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(super) struct Statement {
-    pub label: String,
-    pub detail: Option<String>,
+pub struct SyntaxStatement<'a> {
+    /// What the author wrote, without the words its kind says: `a.b to c` for a `connect`.
+    pub label: SyntaxPhrase<'a>,
+    /// What comes second: the ends of a flow with a payload, the element that satisfies, the
+    /// marks before a connector (`#refinement`).
+    pub detail: Option<SyntaxPhrase<'a>>,
+    /// Whether the author declared a flow with the keyword `message`.
+    pub is_message: bool,
 }
 
-/// Reads the statement at the start of `source`.
-pub(super) fn read(kind: ElementKind, source: &str) -> Statement {
-    use ElementKind as K;
-    let statement = |label: String, detail: Option<String>| Statement {
-        label: if label.is_empty() {
-            kind.as_str().to_owned()
-        } else {
-            shortened(label)
-        },
-        detail: detail.filter(|detail| !detail.is_empty()).map(shortened),
-    };
-    if matches!(
-        kind,
-        K::Documentation | K::Comment | K::TextualRepresentation
-    ) {
-        return statement(comment_body(source), None);
+/// Words of a source. It displays as one line, with a space where the source has blank space or a
+/// comment.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SyntaxPhrase<'a> {
+    words: Vec<Word<'a>>,
+}
+
+impl fmt::Display for SyntaxPhrase<'_> {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        for (index, word) in self.words.iter().enumerate() {
+            if word.is_apart && index > 0 {
+                formatter.write_str(" ")?;
+            }
+            formatter.write_str(word.text)?;
+        }
+        Ok(())
     }
+}
+
+/// A name, a symbol or another character, and whether blank space or a comment precedes it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct Word<'a> {
+    text: &'a str,
+    is_apart: bool,
+}
+
+/// A word after a space.
+const fn apart(text: &str) -> Word<'_> {
+    Word {
+        text,
+        is_apart: true,
+    }
+}
+
+/// A word that follows the one before it.
+const fn joined(text: &str) -> Word<'_> {
+    Word {
+        text,
+        is_apart: false,
+    }
+}
+
+/// Reads the declaration of an element of `kind` that starts where `source` does.
+pub fn statement_at(kind: ElementKind, source: &str) -> SyntaxStatement<'_> {
+    use ElementKind as K;
     let (words, body) = words(source);
     let after = |keywords: &[&str]| {
         words
             .iter()
             .position(|word| keywords.contains(&word.text))
-            .map(|index| &words[index + 1..])
+            .map(|index| words[index + 1..].to_vec())
     };
-    let whole = || spelled(&words);
-    // `#refinement dependency from a to b`: the icon says the kind, not the keyword.
+    let whole = || words.clone();
+    // `#refinement dependency from a to b`: the kind is not said twice.
     let marks = || {
         let end = words
             .iter()
             .position(|word| is_connector_keyword(word.text));
-        Some(spelled(&words[..end.unwrap_or(0)])).filter(|marks| marks.starts_with('#'))
+        Some(words[..end.unwrap_or(0)].to_vec())
+            .filter(|marks| marks.first().is_some_and(|word| word.text == "#"))
     };
-    match kind {
+    let (label, detail) = match kind {
+        K::Documentation | K::Comment | K::TextualRepresentation => (comment_body(source), None),
         K::ConnectionUsage | K::InterfaceUsage | K::Connector | K::AllocationUsage => {
-            match after(&["connect", "allocate"])
-                .map(spelled)
-                .or_else(|| ends_declared_in(body))
-            {
-                Some(ends) => statement(ends, marks()),
-                None => statement(whole(), None),
+            match after(&["connect", "allocate"]).or_else(|| ends_declared_in(body)) {
+                Some(ends) => (ends, marks()),
+                None => (whole(), None),
             }
         }
         K::BindingConnectorAsUsage | K::BindingConnector => {
-            statement(after(&["bind", "of"]).map_or_else(whole, spelled), marks())
+            (after(&["bind", "of"]).unwrap_or_else(whole), marks())
         }
-        K::Dependency => statement(
+        K::Dependency => (
             after(&["from"])
                 .or_else(|| after(&["dependency"]))
-                .map_or_else(whole, spelled),
+                .unwrap_or_else(whole),
             marks(),
         ),
-        K::TransitionUsage => statement(after(&["transition"]).map_or_else(whole, spelled), None),
-        K::Import => statement(after(&["import"]).map_or_else(whole, spelled), None),
+        K::TransitionUsage => (after(&["transition"]).unwrap_or_else(whole), None),
+        K::Import => (after(&["import"]).unwrap_or_else(whole), None),
         K::FlowConnectionUsage | K::SuccessionFlowUsage => {
-            let ends = after(&["from"])
-                .or_else(|| after(&["flow", "message"]))
-                .map_or_else(whole, spelled);
-            let payload = after(&["of"]).map(|rest| {
-                let end = rest.iter().position(|word| word.text == "from");
-                spelled(&rest[..end.unwrap_or(rest.len())])
+            let ends = after(&["from"]);
+            let payload = after(&["of"]).map(|mut payload| {
+                let end = payload.iter().position(|word| word.text == "from");
+                payload.truncate(end.unwrap_or(payload.len()));
+                payload
             });
             match payload {
-                Some(payload) => {
-                    let has_ends = after(&["from"]).is_some();
-                    statement(payload, has_ends.then_some(ends))
-                }
-                None => statement(ends, None),
+                Some(payload) => (payload, ends),
+                None => (
+                    ends.or_else(|| after(&["flow", "message"]))
+                        .unwrap_or_else(whole),
+                    None,
+                ),
             }
         }
-        K::SatisfyRequirementUsage => {
-            let Some(start) = words.iter().position(|word| word.text == "satisfy") else {
-                return statement(whole(), None);
-            };
-            let by = words.iter().position(|word| word.text == "by");
-            let negated = start > 0 && words[start - 1].text == "not";
-            let requirement = unqualified(&words[start + 1..by.unwrap_or(words.len())]);
-            let not = if negated { "not " } else { "" };
-            statement(
-                format!("{not}satisfy {requirement}").trim_end().to_owned(),
-                by.map(|by| format!("by {}", unqualified(&words[by + 1..]))),
-            )
-        }
-        _ => statement(whole(), None),
+        K::SatisfyRequirementUsage => satisfaction(&words).unwrap_or_else(|| (whole(), None)),
+        _ => (whole(), None),
+    };
+    SyntaxStatement {
+        label: SyntaxPhrase {
+            words: if label.is_empty() {
+                vec![apart(kind.as_str())]
+            } else {
+                label
+            },
+        },
+        detail: detail
+            .filter(|words| !words.is_empty())
+            .map(|words| SyntaxPhrase { words }),
+        is_message: kind == K::FlowConnectionUsage && is_message(&words),
     }
 }
 
-/// Whether the declaration at the start of `source` has the keyword `message`.
-pub(super) fn is_message(source: &str) -> bool {
-    words(source)
-        .0
+/// `assert not satisfy P::r by Q::e` is `not satisfy r`, `by e`.
+fn satisfaction<'a>(words: &[Word<'a>]) -> Option<(Vec<Word<'a>>, Option<Vec<Word<'a>>>)> {
+    let start = words.iter().position(|word| word.text == "satisfy")?;
+    let by = words.iter().position(|word| word.text == "by");
+    let is_negated = start > 0 && words[start - 1].text == "not";
+    let first = if is_negated { start - 1 } else { start };
+    let mut label = words[first..=start].to_vec();
+    label.extend(unqualified(&words[start + 1..by.unwrap_or(words.len())]));
+    let satisfier = by.map(|by| {
+        let mut satisfier = vec![words[by]];
+        satisfier.extend(unqualified(&words[by + 1..]));
+        satisfier
+    });
+    Some((label, satisfier))
+}
+
+/// Whether a flow is declared with the keyword `message`.
+fn is_message(words: &[Word<'_>]) -> bool {
+    words
         .iter()
         .find(|word| matches!(word.text, "message" | "flow"))
         .is_some_and(|word| word.text == "message")
-}
-
-fn shortened(text: String) -> String {
-    match text.char_indices().nth(MAX_LABEL) {
-        Some((end, _)) => format!("{}…", text[..end].trim_end()),
-        None => text,
-    }
 }
 
 /// Whether a word starts the declaration that marks such as `#refinement` stand before.
@@ -130,32 +174,19 @@ fn is_connector_keyword(word: &str) -> bool {
     )
 }
 
-/// A name, a symbol or a run of other characters, and whether blank space or a comment precedes it.
-struct Word<'a> {
-    text: &'a str,
-    is_apart: bool,
-}
-
-fn spelled(words: &[Word<'_>]) -> String {
-    let mut text = String::new();
-    for word in words {
-        if word.is_apart && !text.is_empty() {
-            text.push(' ');
-        }
-        text.push_str(word.text);
-    }
-    text
-}
-
-/// The words without the namespaces before the last `::`.
-fn unqualified(words: &[Word<'_>]) -> String {
+/// The words without the namespaces before the last `::`, after a space.
+fn unqualified<'a>(words: &[Word<'a>]) -> Vec<Word<'a>> {
     let start = words.iter().rposition(|word| word.text == "::");
-    spelled(&words[start.map_or(0, |start| start + 1)..])
+    let mut name = words[start.map_or(0, |start| start + 1)..].to_vec();
+    if let Some(first) = name.first_mut() {
+        first.is_apart = true;
+    }
+    name
 }
 
 /// What the ends in the body of a connector reference, spelled as `connect` spells it:
 /// `{ end #original ::> a; end #derive ::> b; }` is `a to b`. None when an end references nothing.
-fn ends_declared_in(body: &str) -> Option<String> {
+fn ends_declared_in(body: &str) -> Option<Vec<Word<'_>>> {
     let mut rest = body.strip_prefix('{')?;
     let mut depth = 1;
     let mut ends = Vec::new();
@@ -173,15 +204,29 @@ fn ends_declared_in(body: &str) -> Option<String> {
         }
         rest = &terminator[1..];
     }
-    match ends.as_slice() {
-        [] | [_] => None,
-        [source, target] => Some(format!("{source} to {target}")),
-        _ => Some(format!("({})", ends.join(", "))),
+    let is_binary = match ends.len() {
+        0 | 1 => return None,
+        count => count == 2,
+    };
+    let mut list = Vec::new();
+    for (index, end) in ends.into_iter().enumerate() {
+        match (is_binary, index) {
+            (_, 0) => {}
+            (true, _) => list.push(apart("to")),
+            (false, _) => list.push(joined(",")),
+        }
+        list.extend(end);
     }
+    if !is_binary {
+        list[0].is_apart = false;
+        list.insert(0, apart("("));
+        list.push(joined(")"));
+    }
+    Some(list)
 }
 
-/// The feature after `::>` or `references`.
-fn referenced(end: &[Word<'_>]) -> Option<String> {
+/// The feature after `::>` or `references`, after a space.
+fn referenced<'a>(end: &[Word<'a>]) -> Option<Vec<Word<'a>>> {
     let start = end
         .iter()
         .position(|word| matches!(word.text, "::>" | "references"))?;
@@ -191,7 +236,9 @@ fn referenced(end: &[Word<'_>]) -> Option<String> {
         .windows(2)
         .position(|pair| !is_separator(&pair[0]) && !is_separator(&pair[1]))
         .map_or(path.len(), |last| last + 1);
-    Some(spelled(&path[..length])).filter(|path| !path.is_empty())
+    let mut path = path[..length].to_vec();
+    path.first_mut()?.is_apart = true;
+    Some(path)
 }
 
 /// The words of a statement up to its `;` or its body, and the source from there.
@@ -254,10 +301,10 @@ fn quoted_length(text: &str, quote: char) -> usize {
     text.len()
 }
 
-/// The text between the marks of the first comment of `source`, on one line.
-fn comment_body(source: &str) -> String {
+/// The words between the marks of the first comment of `source`.
+fn comment_body(source: &str) -> Vec<Word<'_>> {
     let Some(start) = source.find("/*") else {
-        return String::new();
+        return Vec::new();
     };
     let body = &source[start + 2..];
     let body = body.find("*/").map_or(body, |end| &body[..end]);
@@ -266,8 +313,8 @@ fn comment_body(source: &str) -> String {
             let line = line.trim();
             line.strip_prefix('*').unwrap_or(line).split_whitespace()
         })
-        .collect::<Vec<_>>()
-        .join(" ")
+        .map(apart)
+        .collect()
 }
 
 #[cfg(test)]
@@ -409,30 +456,42 @@ mod tests {
             (K::ConnectionUsage, "connect 'open", "'open", ""),
         ] {
             let detail = Some(detail.to_owned()).filter(|detail| !detail.is_empty());
-            let expected = Statement {
-                label: label.to_owned(),
+            let read = statement_at(kind, source);
+            assert_eq!(read.label.to_string(), label, "{source}");
+            assert_eq!(
+                read.detail.map(|detail| detail.to_string()),
                 detail,
-            };
-            assert_eq!(read(kind, source), expected, "{source}");
+                "{source}"
+            );
         }
     }
 
     #[test]
     fn a_message_is_a_flow_declared_with_its_keyword() {
-        for (source, expected) in [
-            ("message of m : M from a to b;", true),
-            ("ref #mark message warn;", true),
-            ("flow message from a to b;", false),
-            ("flow of M from a to b;", false),
+        for (kind, source, expected) in [
+            (
+                ElementKind::FlowConnectionUsage,
+                "message of m : M from a to b;",
+                true,
+            ),
+            (
+                ElementKind::FlowConnectionUsage,
+                "ref #mark message warn;",
+                true,
+            ),
+            (
+                ElementKind::FlowConnectionUsage,
+                "flow message from a to b;",
+                false,
+            ),
+            (
+                ElementKind::FlowConnectionUsage,
+                "flow of M from a to b;",
+                false,
+            ),
+            (ElementKind::PartUsage, "part message;", false),
         ] {
-            assert_eq!(is_message(source), expected, "{source}");
+            assert_eq!(statement_at(kind, source).is_message, expected, "{source}");
         }
-    }
-
-    #[test]
-    fn a_long_statement_is_cut_between_characters() {
-        let Statement { label, .. } =
-            read(ElementKind::Comment, &format!("/* {} */", "é".repeat(300)));
-        assert_eq!(label.chars().count(), MAX_LABEL + 1);
     }
 }

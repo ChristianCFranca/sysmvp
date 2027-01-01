@@ -685,11 +685,13 @@ mod closure_targets;
 mod cursor;
 mod imports;
 mod outline;
+mod statement;
 mod token_categories;
 mod type_slot;
 
 pub use closure_targets::PackageTargets;
 pub use cursor::{SyntaxToken, SyntaxUnitLiteral};
+pub use statement::{statement_at, SyntaxPhrase, SyntaxStatement};
 pub use sysml_contract::{ImportScope, SyntaxOutlineKind};
 pub use type_slot::{type_slot_before, SyntaxTypeRelation, SyntaxTypeSlot};
 
