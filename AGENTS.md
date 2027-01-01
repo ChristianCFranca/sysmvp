@@ -252,9 +252,6 @@ While working and when finishing:
 - Release preparation runs `scripts/changelog-draft.sh`, which lists the `Breaking:` and
   `Changelog:` trailers and the subjects of the remaining commits since the last `v*` tag, and
   edits the result into the `## [x.y.z]` section the release workflow publishes.
-  GitHub's squash merge can move a `Co-authored-by:` line into a paragraph of its own, which hides
-  the trailers above it from the script: also search the commit messages for `^Changelog:` and
-  `^Breaking:`.
 - Move reusable lessons into this file as enduring repository policy, or into the authoritative
   design document when they are lasting properties of the system. Do not preserve them in a
   completed investigation or progress tracker.

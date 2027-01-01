@@ -140,7 +140,7 @@ if wants lint; then
   fi
 
   step "Reference tooling"
-  python3 -m unittest tools/sysml_reference/test_tools.py scripts/test_stress_publication.py scripts/test_benchmark_editor.py scripts/test_ci_scope.py
+  python3 -m unittest tools/sysml_reference/test_tools.py scripts/test_stress_publication.py scripts/test_benchmark_editor.py scripts/test_ci_scope.py scripts/test_changelog_draft.py
   python3 conformance/test_conformance.py
 fi
 
