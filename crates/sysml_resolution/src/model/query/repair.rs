@@ -499,6 +499,7 @@ impl<D> SemanticModel<D> {
                 excluded,
                 excludes_anonymous_performs: false,
                 first_scope: FirstScopePolicy::OwnedThenInherited,
+                document: None,
             },
             &mut candidates,
             &mut ResolutionWork::default(),

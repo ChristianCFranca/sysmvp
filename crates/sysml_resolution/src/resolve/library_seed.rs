@@ -2,6 +2,7 @@
 
 use crate::lower::storage::SemanticModelStorage;
 use crate::model::DeclarationId;
+use crate::model::DocumentIdx;
 use crate::resolve::results::ResolutionStatus;
 use source_identity::SourceRole;
 
@@ -16,8 +17,20 @@ use source_identity::SourceRole;
 /// `ambiguous_import_target`. Excluding these from the name index makes an anchor name behave like
 /// every other shadowed library package name.
 ///
-/// The result is sorted ascending for `binary_search` in `build_direct_name_index`.
-pub(crate) fn shadowed_library_roots(storage: &SemanticModelStorage) -> Vec<DeclarationId> {
+/// That holds for the workspace only. A library document keeps reading the library's own root: the
+/// `private import Actions::Action;` of the standard `Calculations` names the standard `Actions`,
+/// whatever the workspace calls its packages (SysML 7.5.5: the global namespace always contains
+/// the model libraries, and clause 9 fixes their content).
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
+pub(crate) struct ShadowedLibraryRoots {
+    /// Sorted ascending for `binary_search` in `build_direct_name_index`.
+    pub(crate) roots: Box<[DeclarationId]>,
+    /// The documents that are not workspace sources, sorted ascending. Empty when nothing is
+    /// shadowed, since no lookup then depends on who asks.
+    pub(crate) library_documents: Box<[DocumentIdx]>,
+}
+
+pub(crate) fn shadowed_library_roots(storage: &SemanticModelStorage) -> ShadowedLibraryRoots {
     let mut workspace_root_names: Vec<&str> = storage
         .declarations
         .iter()
@@ -37,7 +50,7 @@ pub(crate) fn shadowed_library_roots(storage: &SemanticModelStorage) -> Vec<Decl
     workspace_root_names.sort_unstable();
     workspace_root_names.dedup();
     if workspace_root_names.is_empty() {
-        return Vec::new();
+        return ShadowedLibraryRoots::default();
     }
 
     let mut shadowed: Vec<DeclarationId> = storage
@@ -60,7 +73,26 @@ pub(crate) fn shadowed_library_roots(storage: &SemanticModelStorage) -> Vec<Decl
         .filter_map(|(index, _)| DeclarationId::from_index(index).ok())
         .collect();
     shadowed.sort_unstable();
-    shadowed
+    if shadowed.is_empty() {
+        return ShadowedLibraryRoots::default();
+    }
+    let mut library_documents: Vec<DocumentIdx> = storage
+        .declarations
+        .iter()
+        .filter(|declaration| declaration.owner.is_none())
+        .map(|declaration| declaration.document)
+        .filter(|document| {
+            storage
+                .document(*document)
+                .is_some_and(|document| document.role != SourceRole::Workspace)
+        })
+        .collect();
+    library_documents.sort_unstable();
+    library_documents.dedup();
+    ShadowedLibraryRoots {
+        roots: shadowed.into_boxed_slice(),
+        library_documents: library_documents.into_boxed_slice(),
+    }
 }
 
 /// What a settled library build hands to the publications that follow it.

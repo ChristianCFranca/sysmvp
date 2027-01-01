@@ -9,6 +9,7 @@ use crate::lower::facts::DeclarationFacts;
 use crate::lower::facts::MembershipRecord;
 use crate::model::DeclarationId;
 use crate::model::DeclarationKind;
+use crate::model::DocumentIdx;
 use crate::model::MembershipKind;
 use crate::model::NameId;
 use crate::model::ReferenceKind;
@@ -70,10 +71,13 @@ pub(crate) struct NameIndex {
     pub(crate) ranges: Box<[CandidateRange]>,
     pub(crate) candidates: Box<[DeclarationId]>,
     /// Standard-library roots a workspace root of the same name shadows, by name, sorted. They
-    /// are not ordinary candidates (see [`build_direct_name_index`]); only a global qualification
-    /// `$::Name::member` reaches them, and only through a member (see
-    /// [`NameIndex::shadowed_root_candidates`]).
+    /// are not ordinary candidates (see [`build_direct_name_index`]); from the workspace only a
+    /// global qualification `$::Name::member` reaches them, and only through a member (see
+    /// [`NameIndex::shadowed_root_candidates`]). A library document reads them as its own roots
+    /// (see [`NameIndex::library_root_candidates`]).
     pub(crate) shadowed_roots: Box<[(NameId, DeclarationId)]>,
+    /// The documents that are not workspace sources, sorted; empty when no root is shadowed.
+    pub(crate) library_documents: Box<[DocumentIdx]>,
 }
 
 /// Effective member enumeration for every lexical scope, including the root scope.
@@ -238,6 +242,7 @@ impl NameIndex {
         }
         let mut merged = Self::build(entries)?;
         merged.shadowed_roots = self.shadowed_roots;
+        merged.library_documents = self.library_documents;
         Ok(merged)
     }
 
@@ -253,6 +258,21 @@ impl NameIndex {
         self.shadowed_roots[start..end]
             .iter()
             .map(|(_, root)| *root)
+    }
+
+    /// The library root a reference written in a library document names with `name`, when a
+    /// workspace root of the same name shadows it for the workspace. A workspace package named
+    /// `Actions` is no reason for the standard `Calculations` to lose the `Actions::Action` it
+    /// imports, so what a library reference means does not depend on the workspace.
+    pub(crate) fn library_root_candidates(
+        &self,
+        document: DocumentIdx,
+        name: NameId,
+    ) -> Vec<DeclarationId> {
+        if self.library_documents.binary_search(&document).is_err() {
+            return Vec::new();
+        }
+        self.shadowed_root_candidates(name).collect()
     }
 
     pub(crate) fn build(
@@ -290,6 +310,7 @@ impl NameIndex {
             ranges: ranges.into_boxed_slice(),
             candidates: candidates.into_boxed_slice(),
             shadowed_roots: Box::default(),
+            library_documents: Box::default(),
         })
     }
 
@@ -682,8 +703,8 @@ pub(crate) fn build_direct_name_index(
     public_only: Option<&MembershipIndex>,
     // Standard-library root declarations a workspace root of the same name shadows: kept in storage
     // for role-filtered library-anchor resolution, but excluded here so a bare `import <Name>::*`
-    // over the workspace package does not resolve to both and report ambiguous. Sorted ascending.
-    excluded: &[DeclarationId],
+    // over the workspace package does not resolve to both and report ambiguous.
+    shadowed: Option<&crate::resolve::library_seed::ShadowedLibraryRoots>,
 ) -> Result<NameIndex, ResolutionError> {
     let mut entries = Vec::new();
     let mut shadowed_roots = Vec::new();
@@ -696,7 +717,7 @@ pub(crate) fn build_direct_name_index(
         if public_only.is_some_and(|memberships| !memberships.is_public(declaration_id)) {
             continue;
         }
-        if excluded.binary_search(&declaration_id).is_ok() {
+        if shadowed.is_some_and(|shadowed| shadowed.roots.binary_search(&declaration_id).is_ok()) {
             if let (None, Some(name)) = (declaration.owner, declaration.name.resolved()) {
                 shadowed_roots.push((name, declaration_id));
             }
@@ -747,6 +768,9 @@ pub(crate) fn build_direct_name_index(
     shadowed_roots.sort_unstable();
     shadowed_roots.dedup();
     index.shadowed_roots = shadowed_roots.into_boxed_slice();
+    if let Some(shadowed) = shadowed {
+        index.library_documents = shadowed.library_documents.clone();
+    }
     Ok(index)
 }
 
@@ -1180,6 +1204,9 @@ pub(crate) struct LookupTarget {
     /// An owned Redefinition is scoped from the general Types of its owning Type, excluding
     /// that Type's owned memberships. Other reference kinds use owned-before-inherited lookup.
     pub(crate) first_scope: FirstScopePolicy,
+    /// The document that writes the name, when it is not that of the first scope: a top-level
+    /// element looks its names up in the global namespace, which is no declaration.
+    pub(crate) document: Option<DocumentIdx>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -1224,6 +1251,7 @@ pub(crate) fn lookup_lexical_into(
         excluded,
         excludes_anonymous_performs,
         first_scope,
+        document,
     } = target;
     let select_tier = |raw: &[DeclarationId], out: &mut Vec<DeclarationId>| {
         let compatible = raw
@@ -1258,8 +1286,20 @@ pub(crate) fn lookup_lexical_into(
     let mut filtered = Vec::new();
     let mut merged: Vec<DeclarationId> = Vec::new();
     let mut is_first_scope = true;
+    let document = document.or_else(|| {
+        owner
+            .and_then(|scope| declarations.get(scope.index()))
+            .map(|scope| scope.document)
+    });
     loop {
         record_lookup(work)?;
+        if let (None, Some(document)) = (owner, document) {
+            let library_roots = indexes.direct_names.library_root_candidates(document, name);
+            if !library_roots.is_empty() {
+                select_tier(&library_roots, candidates);
+                return Ok(NameTier::Owned);
+            }
+        }
         if !is_first_scope || first_scope == FirstScopePolicy::OwnedThenInherited {
             let mut direct = indexes.direct_names.candidates(owner, name);
             if visible(direct, &mut filtered) {

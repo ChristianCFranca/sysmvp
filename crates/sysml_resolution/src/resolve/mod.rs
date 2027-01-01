@@ -102,8 +102,8 @@ pub(crate) struct ResolutionStartingState<'a> {
     /// Standard-library root declarations a workspace root of the same name shadows. They stay in
     /// storage for role-filtered anchor resolution but must not be bare-name lexical candidates, or
     /// an explicit `import <Name>::*` over the workspace package resolves to both and is reported
-    /// ambiguous. Sorted ascending. See [`build_direct_name_index`].
-    pub shadowed_library_roots: &'a [DeclarationId],
+    /// ambiguous. See [`build_direct_name_index`].
+    pub shadowed_library_roots: Option<&'a crate::resolve::library_seed::ShadowedLibraryRoots>,
     /// The canonical owned end collection, sorted by owner, whose positions the provisional
     /// positional end redefinitions pair.
     pub owned_end_features: &'a [OwnedEndRecord],
@@ -2851,20 +2851,28 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
     let mut first_segment_tier = NameTier::None;
     if rooted {
         record_lookup(scratch.work)?;
-        scratch
-            .candidates
-            .extend_from_slice(indexes.exported_names.candidates(None, segments[0]));
         // Global qualification (KerML 8.2.3.5; SysML 7.5.5 Root Namespaces): `$::` starts in the
         // global namespace, which holds the top-level elements of every root namespace, the model
         // libraries included. A workspace package `Parts` therefore does not remove the library's
         // `Parts` from it. When more segments follow, every homonymous root is a candidate
         // owner: `$::Parts::parts` resolves when exactly one of them has `parts` and is ambiguous
         // when more than one does. The bare `$::Parts` keeps the workspace root, as unqualified
-        // lookup does, since naming the package alone cannot tell the roots apart.
-        if segments.len() > 1 {
+        // lookup does, since naming the package alone cannot tell the roots apart. Written in a
+        // library document, it names the library's own root alone.
+        let library_roots = indexes
+            .exported_names
+            .library_root_candidates(source.document, segments[0]);
+        if library_roots.is_empty() {
             scratch
                 .candidates
-                .extend(indexes.exported_names.shadowed_root_candidates(segments[0]));
+                .extend_from_slice(indexes.exported_names.candidates(None, segments[0]));
+            if segments.len() > 1 {
+                scratch
+                    .candidates
+                    .extend(indexes.exported_names.shadowed_root_candidates(segments[0]));
+            }
+        } else {
+            scratch.candidates.extend(library_roots);
         }
     } else {
         // When the first segment is also the last (a plain unqualified reference), the winning
@@ -2963,6 +2971,7 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
                 } else {
                     FirstScopePolicy::OwnedThenInherited
                 },
+                document: Some(source.document),
             },
             scratch.candidates,
             scratch.work,
@@ -3158,6 +3167,7 @@ pub(crate) fn resolve_member_access_reference_with_path<R: ResolutionReferenceFa
                 excluded: None,
                 excludes_anonymous_performs: false,
                 first_scope: FirstScopePolicy::OwnedThenInherited,
+                document: Some(source.document),
             },
             scratch.candidates,
             scratch.work,

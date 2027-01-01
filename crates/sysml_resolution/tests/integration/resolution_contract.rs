@@ -4053,6 +4053,78 @@ fn a_workspace_root_colliding_with_the_library_falls_back_to_a_full_solve() {
     );
 }
 
+/// What a library document says does not depend on the names of the workspace's packages (SysML
+/// 7.5.5: the global namespace always contains the model libraries). Every way a library document
+/// can reach another library root is tried, against a workspace root of that name with and without
+/// a member of the same name.
+#[test]
+fn a_library_reads_its_own_roots_when_a_workspace_package_shares_their_name() {
+    let user = [
+        "package User { private import Lib::Wheel; part def Car :> Wheel; }",
+        "package User { private import Lib::*; part def Car :> Wheel; }",
+        "package User { private import Lib::**; part def Car :> Wheel; }",
+        "package User { public import Lib::Wheel; part def Car :> User::Wheel; }",
+        "package User { alias Round for Lib::Wheel; part def Car :> Round; }",
+        "package User { part def Car :> Lib::Wheel; }",
+        "package User { part def Car :> $::Lib::Wheel; }",
+        "package User { package Inner { part def Car :> Lib::Wheel; } }",
+        "part def Car :> Lib::Wheel;",
+    ];
+    for library_user in user {
+        for shadow in [
+            "package Lib;",
+            "package Lib { part def Intruder; }",
+            "package Lib { part def Wheel; }",
+        ] {
+            for kind in [SourceKind::StandardLibrary, SourceKind::Library] {
+                let published = build(
+                    BuildRequest::new(
+                        vec![
+                            SourceInput::new(
+                                "memory://lib.sysml",
+                                LIBRARY_SOURCE.to_string(),
+                                SourceKind::StandardLibrary,
+                            ),
+                            SourceInput::new("memory://user.sysml", library_user.to_string(), kind),
+                            SourceInput::new(
+                                "memory://workspace.sysml",
+                                shadow.to_string(),
+                                SourceKind::Workspace,
+                            ),
+                        ],
+                        ConstructionSchedule::Sequential,
+                        "contract-v1",
+                    )
+                    .expect("request"),
+                )
+                .expect("build");
+                let wheel = symbol_named(&published, "memory://lib.sysml", "Lib::Wheel");
+                let subtypes = symbols(
+                    published.direct_subtypes(wheel, SpecializationScope::Subclassification),
+                );
+                assert_eq!(
+                    subtypes.len(),
+                    1,
+                    "`{library_user}` ({kind:?}) beside `{shadow}` must specialize the library's Wheel"
+                );
+            }
+        }
+    }
+}
+
+/// The workspace keeps the other reading: its own `Lib` is what its names mean.
+#[test]
+fn a_workspace_reads_its_own_root_when_a_library_package_shares_its_name() {
+    let (seeded, unseeded) = seeded_and_unseeded(
+        "package Lib { part def Wheel; } package W { private import Lib::*; part def Car :> Wheel; part def Van :> Lib::Wheel; }",
+    );
+    assert_eq!(seeded, unseeded);
+    assert!(
+        !seeded.contains("unresolved_") && !seeded.contains("ambiguous_"),
+        "the workspace root answers the workspace's names: {seeded}"
+    );
+}
+
 /// The library leaves `Missing` unresolved. A workspace that then declares a root by that name
 /// would newly satisfy the library's own reference, so its outcomes cannot be reused.
 #[test]
