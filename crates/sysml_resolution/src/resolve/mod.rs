@@ -1054,10 +1054,12 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
             .extend(unnamed_result_parameters(declarations, membership_records)?);
         for reference in references.iter().filter(|reference| {
             reference.kind() == ReferenceKind::Redefinition
-                || (reference.kind().names_performed_action()
-                    && declarations
-                        .get(reference.source().index())
-                        .is_some_and(|source| source.kind == DeclarationKind::PerformActionUsage))
+                || names::is_named_by(
+                    declarations,
+                    declaration_facts,
+                    reference.source(),
+                    reference.kind(),
+                )
         }) {
             effective_scope_candidates.insert(reference.source());
         }
@@ -1676,8 +1678,10 @@ pub(crate) fn resolve_dense_with_limit<R: ResolutionReferenceFact>(
 ///
 /// SysML `PerformActionUsage::namingFeature` overrides the delegate: a perform usage whose
 /// `performedAction` is another action (`perform Pkg::a;`) is named by that action, and only
-/// otherwise by its first Redefinition. That is what lets `perform action :>> a { ... }` in a
-/// specializing part find the inherited, anonymous `perform Pkg::a;`.
+/// otherwise by its first Redefinition. An `include` and an `exhibit` are perform usages too, and
+/// `ConstraintUsage::namingFeature` does the same for `require`, `assume`, `frame` and `verify`.
+/// That is what lets `perform action :>> a { ... }` in a specializing part find the inherited,
+/// anonymous `perform Pkg::a;`.
 /// The anonymous ReferenceUsages a `variant <feature>;` member introduces (SysML
 /// `VariantReference`): owned through a VariantMembership and naming no element of their own.
 /// Only these take their name from the feature they reference; a typed variant such as
@@ -1794,10 +1798,12 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
             {
                 variant_reference.get_mut(source)
             }
-            kind if kind.names_performed_action()
-                && declarations
-                    .get(source)
-                    .is_some_and(|source| source.kind == DeclarationKind::PerformActionUsage) =>
+            kind if names::is_named_by(
+                declarations,
+                declaration_facts,
+                reference.source(),
+                kind,
+            ) =>
             {
                 performed_action.get_mut(source)
             }
@@ -1854,7 +1860,17 @@ fn derive_effective_names<R: ResolutionReferenceFact>(
             match (performed_action[index], variant_reference[index]) {
                 (Some(reference_index), _) => (
                     Some(reference_index),
-                    EffectiveNameProvenance::PerformedAction,
+                    if matches!(
+                        declaration.kind,
+                        DeclarationKind::AssumeConstraintUsage
+                            | DeclarationKind::RequireConstraintUsage
+                            | DeclarationKind::Frame
+                            | DeclarationKind::VerifyRequirement
+                    ) {
+                        EffectiveNameProvenance::RequirementConstraint
+                    } else {
+                        EffectiveNameProvenance::PerformedAction
+                    },
                 ),
                 (None, Some(reference_index)) => (
                     Some(reference_index),
@@ -2842,10 +2858,9 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
                     .conforms_to(sysml_contract::ElementKind::Type)
             })
         });
-    // The reference that names a perform usage's performed action does not see anonymous perform
-    // usages, which are named by what they perform (see `is_anonymous_perform`).
-    let excludes_anonymous_performs = reference.kind().names_performed_action()
-        && source.kind == DeclarationKind::PerformActionUsage;
+    // The reference that names an anonymous usage (`perform a;`, `include u;`, `require c;`) does
+    // not see the usages that are named in the same way (see `NameIndex::named_by_reference`).
+    let excludes_usages_named_by_reference = reference.kind().names_usage(source.kind);
     scratch.candidates.clear();
     scratch.next_candidates.clear();
     let mut first_segment_tier = NameTier::None;
@@ -2959,7 +2974,7 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
             LookupTarget {
                 domain: first_segment_domain,
                 excluded,
-                excludes_anonymous_performs,
+                excludes_usages_named_by_reference,
                 // KerML 8.2.3.5.1 starts a redefinedFeature lookup from the owning Type's
                 // general Types. Excluding just the source Feature still admits its siblings:
                 // same-named redefinitions would shadow that target, including anonymous
@@ -3018,10 +3033,10 @@ pub(crate) fn resolve_reference<R: ResolutionReferenceFact>(
             .candidates
             .retain(|candidate| *candidate != excluded);
     }
-    if excludes_anonymous_performs {
+    if excludes_usages_named_by_reference {
         scratch
             .candidates
-            .retain(|candidate| !names::is_anonymous_perform(declarations, *candidate));
+            .retain(|candidate| !indexes.direct_names.is_named_by_reference(*candidate));
     }
     let status = status_from_candidates(scratch.candidates, scratch.ambiguous_candidates)?;
     // A simple name whose only candidates came from one scope's imports keeps that provenance on
@@ -3165,7 +3180,7 @@ pub(crate) fn resolve_member_access_reference_with_path<R: ResolutionReferenceFa
             LookupTarget {
                 domain: DeclarationDomain::Any,
                 excluded: None,
-                excludes_anonymous_performs: false,
+                excludes_usages_named_by_reference: false,
                 first_scope: FirstScopePolicy::OwnedThenInherited,
                 document: Some(source.document),
             },

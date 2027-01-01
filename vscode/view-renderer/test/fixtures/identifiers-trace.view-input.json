@@ -256,7 +256,16 @@
     {
      "upper": 0,
      "lower": 1,
-     "kind": "frame"
+     "kind": "frame",
+     "source": {
+      "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+      "range": [
+       10,
+       41,
+       10,
+       53
+      ]
+     }
     }
    ]
   },

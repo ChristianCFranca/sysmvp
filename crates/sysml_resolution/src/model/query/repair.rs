@@ -497,7 +497,7 @@ impl<D> SemanticModel<D> {
             LookupTarget {
                 domain: DeclarationDomain::Any,
                 excluded,
-                excludes_anonymous_performs: false,
+                excludes_usages_named_by_reference: false,
                 first_scope: FirstScopePolicy::OwnedThenInherited,
                 document: None,
             },

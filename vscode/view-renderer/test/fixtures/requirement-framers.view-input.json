@@ -596,7 +596,7 @@
      "presentationKey": "p:4778f87d53066ed59565b496cfaef140ca6a38f7b8fe2c99493e01560bb1b6b5",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "sleepingHouse",
      "typing": {
       "status": "absent"
      },
@@ -608,7 +608,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 15,
@@ -648,7 +649,7 @@
      "presentationKey": "p:ade77cdb355ed3b79e0018db8abb651b6ffdc989d1d9069e0da217ae15961b5b",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "cold",
      "typing": {
       "status": "absent"
      },
@@ -660,7 +661,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 13,
@@ -694,7 +696,7 @@
      "presentationKey": "p:1b7897efe7f0005371662586f78eae99a9ad5a5579fd8bf010e89c8bf45bdc52",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "cold",
      "typing": {
       "status": "absent"
      },
@@ -706,7 +708,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 4,
@@ -740,7 +743,7 @@
      "presentationKey": "p:f3bc9f69da81183a09619efb9a2ac2942ceca868b80d545616ae19571b11030a",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "cold",
      "typing": {
       "status": "absent"
      },
@@ -752,7 +755,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 6,
@@ -786,7 +790,7 @@
      "presentationKey": "p:c3e9a82af692eaca6cf5f73cd59918c20ff19c3549f20caf341f37eb67d8287b",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "cold",
      "typing": {
       "status": "absent"
      },
@@ -798,7 +802,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 8,
@@ -879,7 +884,7 @@
      "presentationKey": "p:5cdf3f367bd7da0af6239f1836522768b8596288f47222618ef33930d5cf0f56",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "sleepingHouse",
      "typing": {
       "status": "absent"
      },
@@ -891,7 +896,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 3,
@@ -944,7 +950,7 @@
      "presentationKey": "p:734a081057fd839c38b0e113c473b573f79f6aca9a0239e9b581588465813c69",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "cold",
      "typing": {
       "status": "absent"
      },
@@ -956,7 +962,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     }
    ],
    "relationships": [

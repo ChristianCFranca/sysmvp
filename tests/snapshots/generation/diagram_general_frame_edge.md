@@ -45,18 +45,18 @@ package Kettle {
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (path (named (kind package) (name "Kettle")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle::Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle::Model::Need"))) (kind requirement-def) (membership (kind owning) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Model")) (named (kind requirement-def) (name "Need")) (anonymous (kind frame) (ordinal 0))))) (kind frame) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (referenceSubsetting (reference "burnt")))))
+    (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Model")) (named (kind requirement-def) (name "Need")) (anonymous (kind frame) (ordinal 0))))) (kind frame) (membership (kind feature) (visibility default)) (effective-identification (name "burnt") (short-name absent) (provenance requirement-constraint)) (authored (membership (kind feature) (visibility default)) (relationships (referenceSubsetting (reference "burnt")))))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle::Model::Safety"))) (kind concern-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle::Model::burnt"))) (kind concern) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Safety")))))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle::Model::direct"))) (kind requirement) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Model")) (named (kind requirement) (name "direct")) (anonymous (kind frame) (ordinal 0))))) (kind frame) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (referenceSubsetting (reference "burnt")))))
+    (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Model")) (named (kind requirement) (name "direct")) (anonymous (kind frame) (ordinal 0))))) (kind frame) (membership (kind feature) (visibility default)) (effective-identification (name "burnt") (short-name absent) (provenance requirement-constraint)) (authored (membership (kind feature) (visibility default)) (relationships (referenceSubsetting (reference "burnt")))))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle::Model::inherited"))) (kind requirement) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Need")))))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle::Model::ownConcern"))) (kind requirement) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle::Model::ownConcern::c"))) (kind frame) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Safety")))))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle::Model::ownSubset"))) (kind requirement) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle::Model::ownSubset::c"))) (kind frame) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (subsetting (reference "burnt")))))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle::Model::parents"))) (kind viewpoint) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Model")) (named (kind viewpoint) (name "parents")) (anonymous (kind frame) (ordinal 0))))) (kind frame) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (referenceSubsetting (reference "burnt")))))
+    (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (path (named (kind package) (name "Kettle")) (named (kind package) (name "Model")) (named (kind viewpoint) (name "parents")) (anonymous (kind frame) (ordinal 0))))) (kind frame) (membership (kind feature) (visibility default)) (effective-identification (name "burnt") (short-name absent) (provenance requirement-constraint)) (authored (membership (kind feature) (visibility default)) (relationships (referenceSubsetting (reference "burnt")))))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle::frames"))) (kind view) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "GeneralView")))))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (path (named (kind package) (name "Kettle")) (named (kind view) (name "frames")) (anonymous (kind expose) (ordinal 0))))) (kind expose) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (viewExpose (reference "Model")))))
   )
@@ -1352,7 +1352,8 @@ package Kettle {
         "featureDirection": null,
         "metaclass": "ConcernUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "burnt",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 3,
         "presentationKey": "p:f20f61a706cb735638d66132c3025c071ceadbf041d40108b2c2efe0a6ebfb86",
@@ -1404,7 +1405,8 @@ package Kettle {
         "featureDirection": null,
         "metaclass": "ConcernUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "burnt",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 5,
         "presentationKey": "p:1a74c09a228bd39ab9d3fff97a28eed5f615ba0bc8c3f57bc85f776c1f3609bb",
@@ -1496,7 +1498,8 @@ package Kettle {
         "featureDirection": null,
         "metaclass": "ConcernUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "burnt",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 9,
         "presentationKey": "p:50f23198d744df88aaf11c451f98b74b10ba68e94bae16f47bedc46cdf5bf053",
@@ -1567,7 +1570,8 @@ package Kettle {
         "featureDirection": null,
         "metaclass": "ConcernUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "burnt",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 12,
         "presentationKey": "p:488d62c8e74c0c2ae07afbee72b425d23f7b0a2fac078ec83b6319c0ff4819d4",

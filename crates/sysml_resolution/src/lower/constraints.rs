@@ -1083,7 +1083,8 @@ impl SemanticModelBuilder {
                 .span;
             self.push_reference(PendingReference {
                 source: declaration,
-                kind: ReferenceKind::Subsetting,
+                // `ownedRelationship += OwnedReferenceSubsetting` (BNF `RequirementConstraintUsage`).
+                kind: ReferenceKind::References,
                 document,
                 local: target,
                 flags: RelationshipFlags::default(),

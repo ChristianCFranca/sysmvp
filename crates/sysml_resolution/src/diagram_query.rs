@@ -1864,16 +1864,7 @@ impl PublishedResolution {
                         });
                     }
                 }
-                // An unnamed `include u;` is shown with the name of `u`: its naming feature is the
-                // action it performs (`PerformActionUsage::namingFeature`, SysML 8.3.17.14).
-                let named = self
-                    .include_by_reference(entry.identity)
-                    .and_then(|include| match include.target {
-                        RelationshipTarget::Resolved(included) => Some(included),
-                        _ => None,
-                    })
-                    .unwrap_or(entry.identity);
-                let identification = usable_value(self.effective_identification(named));
+                let identification = usable_value(self.effective_identification(entry.identity));
                 let requirement_constraint_kind = self
                     .model
                     .declaration_of(entry.identity)

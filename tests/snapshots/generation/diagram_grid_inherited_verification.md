@@ -52,10 +52,10 @@ package Verify {
     (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (qualified-name "Verify::Cases"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (qualified-name "Verify::Cases::TunnelTest"))) (kind verification-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (qualified-name "Verify::Cases::TunnelTest::objective"))) (kind objective-requirement) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (path (named (kind package) (name "Verify")) (named (kind package) (name "Cases")) (named (kind verification-def) (name "TunnelTest")) (named (kind objective-requirement) (name "objective")) (anonymous (kind verify-requirement) (ordinal 0))))) (kind verify-requirement) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (verifyRequirementTarget (reference "Requirements::range")))))
+    (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (path (named (kind package) (name "Verify")) (named (kind package) (name "Cases")) (named (kind verification-def) (name "TunnelTest")) (named (kind objective-requirement) (name "objective")) (anonymous (kind verify-requirement) (ordinal 0))))) (kind verify-requirement) (membership (kind feature) (visibility default)) (effective-identification (name "range") (short-name "R-1") (provenance requirement-constraint)) (authored (membership (kind feature) (visibility default)) (relationships (verifyRequirementTarget (reference "Requirements::range")))))
     (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (qualified-name "Verify::Cases::benchTest"))) (kind verification) (membership (kind feature) (visibility default)) (facts (short-name "V-2")))
     (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (qualified-name "Verify::Cases::benchTest::objective"))) (kind objective-requirement) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (path (named (kind package) (name "Verify")) (named (kind package) (name "Cases")) (named (kind verification) (name "benchTest")) (named (kind objective-requirement) (name "objective")) (anonymous (kind verify-requirement) (ordinal 0))))) (kind verify-requirement) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (verifyRequirementTarget (reference "Requirements::accuracy")))))
+    (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (path (named (kind package) (name "Verify")) (named (kind package) (name "Cases")) (named (kind verification) (name "benchTest")) (named (kind objective-requirement) (name "objective")) (anonymous (kind verify-requirement) (ordinal 0))))) (kind verify-requirement) (membership (kind feature) (visibility default)) (effective-identification (name "accuracy") (short-name "R-2") (provenance requirement-constraint)) (authored (membership (kind feature) (visibility default)) (relationships (verifyRequirementTarget (reference "Requirements::accuracy")))))
     (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (qualified-name "Verify::Cases::longTunnelTest"))) (kind verification) (membership (kind feature) (visibility default)) (facts (short-name "V-3")) (authored (membership (kind feature) (visibility default)) (relationships (subsetting (reference "tunnelTest")))))
     (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (qualified-name "Verify::Cases::tunnelTest"))) (kind verification) (membership (kind feature) (visibility default)) (facts (short-name "V-1")) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "TunnelTest")))))
     (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (qualified-name "Verify::Requirements"))) (kind package) (membership (kind owning) (visibility default)))
@@ -992,11 +992,13 @@ package Verify {
         "featureDirection": null,
         "metaclass": "RequirementUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "accuracy",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": null,
         "presentationKey": "p:3408b85e2ae37a092fbcc0f0a538adfd7023b63aac7be1a4f9d642cf6002faa1",
         "reference": 11,
+        "shortName": "R-2",
         "source": 8,
         "stateSubaction": null,
         "successionGuard": null,
@@ -1011,11 +1013,13 @@ package Verify {
         "featureDirection": null,
         "metaclass": "RequirementUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "range",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": null,
         "presentationKey": "p:eff8df4946e2be5bc752514d8e48e17eeb803b2d781a65a0418d83fcb1e23c2d",
         "reference": 10,
+        "shortName": "R-1",
         "source": 3,
         "stateSubaction": null,
         "successionGuard": null,

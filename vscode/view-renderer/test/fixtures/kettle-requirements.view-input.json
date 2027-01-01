@@ -2616,7 +2616,7 @@
      "presentationKey": "p:86abbdfca0e933742960e04a96bb65dd11cfd6433600bd7550d9b0a12e9a7362",
      "metaclass": "RequirementUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "boilTimeLimit",
      "typing": {
       "status": "absent"
      },
@@ -2628,7 +2628,9 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "shortName": "SYS-1"
     },
     {
      "reference": 4,
@@ -2889,8 +2891,7 @@
       "claimHolds": null,
       "reasons": [
        "'kettle.boilTime' has no value",
-       "'kettle.mode' has no value",
-       "comparing the enumerated value 'Mode::normal' is not supported"
+       "'kettle.mode' has no value"
       ]
      }
     }

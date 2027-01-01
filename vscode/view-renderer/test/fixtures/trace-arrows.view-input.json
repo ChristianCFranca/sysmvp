@@ -477,25 +477,25 @@
    {
     "kind": "relationship",
     "source": 12,
-    "relationshipKind": "subsetting",
+    "relationshipKind": "reference-subsetting",
     "ordinal": 12
    },
    {
     "kind": "relationship",
     "source": 12,
-    "relationshipKind": "subsetting",
+    "relationshipKind": "reference-subsetting",
     "ordinal": 14
    },
    {
     "kind": "relationship",
     "source": 12,
-    "relationshipKind": "subsetting",
+    "relationshipKind": "referenceSubsetting",
     "ordinal": 38
    },
    {
     "kind": "relationship",
     "source": 12,
-    "relationshipKind": "subsetting",
+    "relationshipKind": "referenceSubsetting",
     "ordinal": 42
    },
    {
@@ -602,7 +602,7 @@
      "presentationKey": "p:55bc0232c5eedb41204c324a788e9061c1bd634e5a3e7d030057bf5d258d7efd",
      "metaclass": "ConstraintUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "cold",
      "typing": {
       "status": "absent"
      },
@@ -615,6 +615,7 @@
      "stateSubaction": null,
      "successionGuard": null,
      "featureDirection": null,
+     "nameIsImplied": true,
      "requirementConstraintKind": "assumption"
     },
     {
@@ -622,7 +623,7 @@
      "presentationKey": "p:dcb7623a8ca7b1a255d00797bb80420d262515af4a803ff19e38509fd62c88d7",
      "metaclass": "ConstraintUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "shutOff",
      "typing": {
       "status": "absent"
      },
@@ -643,6 +644,8 @@
      "stateSubaction": null,
      "successionGuard": null,
      "featureDirection": null,
+     "nameIsImplied": true,
+     "shortName": "R-1",
      "requirementConstraintKind": "requirement"
     },
     {
@@ -841,7 +844,7 @@
      "presentationKey": "p:01437a74b962377efde8b68a9d27d8ad9091d8a7b7650621bfbdc142d22f1d3b",
      "metaclass": "ExhibitStateUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "heating",
      "typing": {
       "status": "absent"
      },
@@ -861,7 +864,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 8,
@@ -1147,7 +1151,7 @@
     {
      "reference": 43,
      "source": 2,
-     "kind": "subsetting",
+     "kind": "referenceSubsetting",
      "target": {
       "status": "resolved",
       "node": 0
@@ -1158,7 +1162,7 @@
     {
      "reference": 44,
      "source": 3,
-     "kind": "subsetting",
+     "kind": "referenceSubsetting",
      "target": {
       "status": "resolved",
       "node": 6
@@ -1281,7 +1285,7 @@
      "source": 2,
      "target": 0,
      "origin": 2,
-     "kind": "subsetting",
+     "kind": "reference-subsetting",
      "provenance": "authored",
      "navigation": 18
     },
@@ -1299,7 +1303,7 @@
      "source": 3,
      "target": 6,
      "origin": 3,
-     "kind": "subsetting",
+     "kind": "reference-subsetting",
      "provenance": "authored",
      "navigation": 16
     },

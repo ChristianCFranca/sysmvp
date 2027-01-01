@@ -51,7 +51,7 @@ const TRAILING = ["metadata", "members"];
 /** A constraint member: its expression when anonymous, else `name : Type`. */
 function constraintLine(context: BuildContext, index: number, inherited: boolean): TextLine {
   const node = context.projection.nodes[index];
-  const expression = node.name ? undefined : (node.requiredConstraintText ?? node.assumedConstraintText);
+  const expression = node.name && !node.nameIsImplied ? undefined : (node.requiredConstraintText ?? node.assumedConstraintText);
   if (!expression) return memberLine(context, index, inherited);
   return [...(inherited ? [run("^", "memberType")] : []), run(expression, "constraintText")];
 }

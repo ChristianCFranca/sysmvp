@@ -78,7 +78,7 @@ function referenceKeyword(member: ProductNode, edge: ProductEdge, named: Product
     if (member.metaclass === "PerformActionUsage") return "perform";
     if (member.metaclass === "ExhibitStateUsage") return "exhibit";
   }
-  if (member.name || !(edge.kind === "reference-subsetting" || edge.kind === "subsetting")) return undefined;
+  if ((member.name && !member.nameIsImplied) || !(edge.kind === "reference-subsetting" || edge.kind === "subsetting")) return undefined;
   const requirement = named.metaclass === "RequirementUsage";
   if (requirement && member.requirementConstraintKind === "requirement") return "require";
   const constraint = requirement || named.metaclass === "ConstraintUsage";

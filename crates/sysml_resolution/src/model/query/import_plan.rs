@@ -525,7 +525,7 @@ impl ResolvedSemanticModel {
                 LookupTarget {
                     domain: DeclarationDomain::Any,
                     excluded: None,
-                    excludes_anonymous_performs: false,
+                    excludes_usages_named_by_reference: false,
                     first_scope: FirstScopePolicy::OwnedThenInherited,
                     document: None,
                 },

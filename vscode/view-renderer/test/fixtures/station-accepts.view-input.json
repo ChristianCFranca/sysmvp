@@ -1108,6 +1108,12 @@
    },
    {
     "kind": "relationship",
+    "source": 33,
+    "relationshipKind": "typing",
+    "ordinal": 110
+   },
+   {
+    "kind": "relationship",
     "source": 34,
     "relationshipKind": "containment",
     "ordinal": 1
@@ -1349,7 +1355,13 @@
      "notationRole": "reference-usage",
      "name": "reading",
      "typing": {
-      "status": "absent"
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 9,
+        "label": "Reading"
+       }
+      ]
      },
      "owner": 6,
      "source": 17,
@@ -2065,7 +2077,7 @@
    ],
    "relationships": [
     {
-     "reference": 112,
+     "reference": 113,
      "source": 8,
      "kind": "typing",
      "target": {
@@ -2285,7 +2297,7 @@
      "navigation": 10
     },
     {
-     "reference": 113,
+     "reference": 114,
      "source": 31,
      "kind": "typing",
      "target": {
@@ -2338,6 +2350,17 @@
      },
      "provenance": "authored",
      "navigation": 19
+    },
+    {
+     "reference": 107,
+     "source": 7,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 9
+     },
+     "provenance": "authored",
+     "navigation": 18
     }
    ],
    "edges": [
@@ -2351,7 +2374,7 @@
      "navigation": 11
     },
     {
-     "reference": 107,
+     "reference": 108,
      "source": 8,
      "target": 21,
      "origin": 21,
@@ -2369,7 +2392,7 @@
      "navigation": 48
     },
     {
-     "reference": 108,
+     "reference": 109,
      "source": 8,
      "target": 22,
      "origin": 22,
@@ -2396,7 +2419,7 @@
      "navigation": 0
     },
     {
-     "reference": 109,
+     "reference": 110,
      "source": 8,
      "target": 25,
      "origin": 25,
@@ -2414,7 +2437,7 @@
      "navigation": 2
     },
     {
-     "reference": 110,
+     "reference": 111,
      "source": 8,
      "target": 27,
      "origin": 27,
@@ -2432,7 +2455,7 @@
      "navigation": 0
     },
     {
-     "reference": 111,
+     "reference": 112,
      "source": 8,
      "target": 9,
      "origin": 9,

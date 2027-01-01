@@ -78,6 +78,11 @@ pub(crate) struct NameIndex {
     pub(crate) shadowed_roots: Box<[(NameId, DeclarationId)]>,
     /// The documents that are not workspace sources, sorted; empty when no root is shadowed.
     pub(crate) library_documents: Box<[DocumentIdx]>,
+    /// The anonymous usages that what they reference names (`perform a;`, `include u;`, `exhibit
+    /// s;`, `require c;`...), sorted. Each carries the name of its target in its own scope. The
+    /// reference that names the target must not find such a usage: it would find itself, or a
+    /// sibling that references the same element, and the name would then depend on itself.
+    pub(crate) named_by_reference: Box<[DeclarationId]>,
 }
 
 /// Effective member enumeration for every lexical scope, including the root scope.
@@ -243,6 +248,7 @@ impl NameIndex {
         let mut merged = Self::build(entries)?;
         merged.shadowed_roots = self.shadowed_roots;
         merged.library_documents = self.library_documents;
+        merged.named_by_reference = self.named_by_reference;
         Ok(merged)
     }
 
@@ -258,6 +264,10 @@ impl NameIndex {
         self.shadowed_roots[start..end]
             .iter()
             .map(|(_, root)| *root)
+    }
+
+    pub(crate) fn is_named_by_reference(&self, entry: DeclarationId) -> bool {
+        self.named_by_reference.binary_search(&entry).is_ok()
     }
 
     /// The library root a reference written in a library document names with `name`, when a
@@ -311,6 +321,7 @@ impl NameIndex {
             candidates: candidates.into_boxed_slice(),
             shadowed_roots: Box::default(),
             library_documents: Box::default(),
+            named_by_reference: Box::default(),
         })
     }
 
@@ -708,12 +719,23 @@ pub(crate) fn build_direct_name_index(
 ) -> Result<NameIndex, ResolutionError> {
     let mut entries = Vec::new();
     let mut shadowed_roots = Vec::new();
+    let mut named_by_reference = Vec::new();
     entries
         .try_reserve(declarations.len())
         .map_err(|_| ResolutionError::Capacity)?;
     for (index, declaration) in declarations.iter().enumerate() {
         let declaration_id =
             DeclarationId::from_index(index).map_err(|_| ResolutionError::Capacity)?;
+        if declaration.name == crate::lower::facts::DeclaredName::Absent
+            && is_named_by(
+                declarations,
+                declaration_facts,
+                declaration_id,
+                ReferenceKind::References,
+            )
+        {
+            named_by_reference.push(declaration_id);
+        }
         if public_only.is_some_and(|memberships| !memberships.is_public(declaration_id)) {
             continue;
         }
@@ -768,6 +790,7 @@ pub(crate) fn build_direct_name_index(
     shadowed_roots.sort_unstable();
     shadowed_roots.dedup();
     index.shadowed_roots = shadowed_roots.into_boxed_slice();
+    index.named_by_reference = named_by_reference.into_boxed_slice();
     if let Some(shadowed) = shadowed {
         index.library_documents = shadowed.library_documents.clone();
     }
@@ -1198,9 +1221,9 @@ pub(crate) struct LookupTarget {
     pub(crate) domain: DeclarationDomain,
     /// A declaration that is not in its own scope for this reference, if any.
     pub(crate) excluded: Option<DeclarationId>,
-    /// Anonymous perform usages are not in scope for this reference. See
-    /// [`is_anonymous_perform`].
-    pub(crate) excludes_anonymous_performs: bool,
+    /// Anonymous usages named by what they reference are not in scope for this reference. See
+    /// [`NameIndex::named_by_reference`].
+    pub(crate) excludes_usages_named_by_reference: bool,
     /// An owned Redefinition is scoped from the general Types of its owning Type, excluding
     /// that Type's owned memberships. Other reference kinds use owned-before-inherited lookup.
     pub(crate) first_scope: FirstScopePolicy,
@@ -1215,14 +1238,20 @@ pub(crate) enum FirstScopePolicy {
     InheritedOnly,
 }
 
-/// An anonymous perform usage is named by the action it performs (SysML
-/// `PerformActionUsage::namingFeature`), so it carries that action's name in its own scope. The
-/// reference that names the performed action must not find such a usage: it would find itself,
-/// or a sibling `perform` of the same action, and the name would then depend on itself.
-pub(crate) fn is_anonymous_perform(declarations: &[Declaration], entry: DeclarationId) -> bool {
-    declarations.get(entry.index()).is_some_and(|declaration| {
-        declaration.kind == DeclarationKind::PerformActionUsage
-            && matches!(declaration.name, crate::lower::facts::DeclaredName::Absent)
+/// Whether the reference of kind `reference` that `source` owns names `source` when it declares no
+/// name (see [`ReferenceKind::names_usage`]).
+pub(crate) fn is_named_by(
+    declarations: &[Declaration],
+    declaration_facts: Option<&[DeclarationFacts]>,
+    source: DeclarationId,
+    reference: ReferenceKind,
+) -> bool {
+    declarations.get(source.index()).is_some_and(|declaration| {
+        reference.names_usage(declaration.kind)
+            && (declaration.kind != DeclarationKind::UseCaseUsage
+                || declaration_facts
+                    .and_then(|facts| facts.get(source.index()))
+                    .is_some_and(|facts| facts.is_included_use_case))
     })
 }
 
@@ -1249,7 +1278,7 @@ pub(crate) fn lookup_lexical_into(
     let LookupTarget {
         domain,
         excluded,
-        excludes_anonymous_performs,
+        excludes_usages_named_by_reference,
         first_scope,
         document,
     } = target;
@@ -1273,7 +1302,8 @@ pub(crate) fn lookup_lexical_into(
     // excluded declaration does not shadow the tiers below it.
     let hidden = |entry: DeclarationId| {
         excluded == Some(entry)
-            || (excludes_anonymous_performs && is_anonymous_perform(declarations, entry))
+            || (excludes_usages_named_by_reference
+                && indexes.direct_names.is_named_by_reference(entry))
     };
     let visible = |raw: &[DeclarationId], scratch: &mut Vec<DeclarationId>| -> bool {
         if !raw.iter().copied().any(hidden) {
@@ -1328,7 +1358,7 @@ pub(crate) fn lookup_lexical_into(
                     inherited = &merged;
                 }
             }
-            if excludes_anonymous_performs && visible(inherited, &mut filtered) {
+            if excludes_usages_named_by_reference && visible(inherited, &mut filtered) {
                 inherited = &filtered;
             }
             if !inherited.is_empty() {
@@ -1339,7 +1369,7 @@ pub(crate) fn lookup_lexical_into(
         if let Some(imports) = indexes.effective_imports {
             record_lookup(work)?;
             let mut imported = imports.candidates(owner, name);
-            if excludes_anonymous_performs && visible(imported, &mut filtered) {
+            if excludes_usages_named_by_reference && visible(imported, &mut filtered) {
                 imported = &filtered;
             }
             if !imported.is_empty() {

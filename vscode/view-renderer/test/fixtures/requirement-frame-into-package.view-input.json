@@ -251,7 +251,7 @@
      "presentationKey": "p:4778f87d53066ed59565b496cfaef140ca6a38f7b8fe2c99493e01560bb1b6b5",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "sleepingHouse",
      "typing": {
       "status": "absent"
      },
@@ -263,7 +263,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 0,
@@ -325,7 +326,7 @@
      "presentationKey": "p:5cdf3f367bd7da0af6239f1836522768b8596288f47222618ef33930d5cf0f56",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "sleepingHouse",
      "typing": {
       "status": "absent"
      },
@@ -337,7 +338,8 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true
     },
     {
      "reference": 3,

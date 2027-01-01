@@ -61,7 +61,7 @@ package Trace {
     (declaration (id (node (document "memory://snapshot/diagram_traceability_general.md") (qualified-name "Trace::componentNeed"))) (kind requirement) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_traceability_general.md") (qualified-name "Trace::roadTest"))) (kind verification) (membership (kind feature) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_traceability_general.md") (qualified-name "Trace::roadTest::objective"))) (kind objective-requirement) (membership (kind feature) (visibility default)))
-    (declaration (id (node (document "memory://snapshot/diagram_traceability_general.md") (path (named (kind package) (name "Trace")) (named (kind verification) (name "roadTest")) (named (kind objective-requirement) (name "objective")) (anonymous (kind verify-requirement) (ordinal 0))))) (kind verify-requirement) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (verifyRequirementTarget (reference "systemNeed")))))
+    (declaration (id (node (document "memory://snapshot/diagram_traceability_general.md") (path (named (kind package) (name "Trace")) (named (kind verification) (name "roadTest")) (named (kind objective-requirement) (name "objective")) (anonymous (kind verify-requirement) (ordinal 0))))) (kind verify-requirement) (membership (kind feature) (visibility default)) (effective-identification (name "systemNeed") (short-name absent) (provenance requirement-constraint)) (authored (membership (kind feature) (visibility default)) (relationships (verifyRequirementTarget (reference "systemNeed")))))
     (declaration (id (node (document "memory://snapshot/diagram_traceability_general.md") (qualified-name "Trace::selected"))) (kind view) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "GeneralView")))))
     (declaration (id (node (document "memory://snapshot/diagram_traceability_general.md") (path (named (kind package) (name "Trace")) (named (kind view) (name "selected")) (anonymous (kind expose) (ordinal 0))))) (kind expose) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (viewExpose (reference "systemNeed")))))
     (declaration (id (node (document "memory://snapshot/diagram_traceability_general.md") (path (named (kind package) (name "Trace")) (named (kind view) (name "selected")) (anonymous (kind expose) (ordinal 1))))) (kind expose) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (viewExpose (reference "componentNeed")))))
@@ -1320,7 +1320,8 @@ package Trace {
         "featureDirection": null,
         "metaclass": "RequirementUsage",
         "multiplicity": null,
-        "name": null,
+        "name": "systemNeed",
+        "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 5,
         "presentationKey": "p:6853ca57551b0152a1774e351d27144f81174145f88beb62c70105070d03fc4e",

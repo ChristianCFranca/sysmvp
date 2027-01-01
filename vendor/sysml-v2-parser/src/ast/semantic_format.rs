@@ -1079,6 +1079,13 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                                 self.writer.write_str("none")?;
                             }
                             self.writer.write_str(") ")?;
+                            if !frame.value.references.is_empty() {
+                                self.write_single_target_subsettings(
+                                    "references",
+                                    &frame.value.references,
+                                )?;
+                                self.writer.write_char(' ')?;
+                            }
                             self.write_requirement_body(&frame.value.body)?;
                             self.writer.write_char(')')?;
                         }

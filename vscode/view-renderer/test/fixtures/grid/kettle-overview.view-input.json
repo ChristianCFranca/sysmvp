@@ -1540,7 +1540,7 @@
      "presentationKey": "p:6b7ce6890799c44dc62c732e5b029a3678b4cf32b0881b9a52c165a9042d109c",
      "metaclass": "RequirementUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "autoShutOff",
      "typing": {
       "status": "absent"
      },
@@ -1552,7 +1552,9 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "shortName": "SYS-02"
     },
     {
      "reference": 3,
@@ -1578,7 +1580,7 @@
      "presentationKey": "p:1dcbc67e95bcebb2591bceb8116c41a9f4cee8342341b66592924cd5796becaa",
      "metaclass": "RequirementUsage",
      "notationRole": "usage",
-     "name": null,
+     "name": "heaterPower",
      "typing": {
       "status": "absent"
      },
@@ -1590,7 +1592,9 @@
      "conjugated": false,
      "stateSubaction": null,
      "successionGuard": null,
-     "featureDirection": null
+     "featureDirection": null,
+     "nameIsImplied": true,
+     "shortName": "SYS-01"
     },
     {
      "reference": 10,
