@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.15.1] - 2027-01-01
+
+The editor colours the short name the same way on every element.
+
+### Editor
+
+- The short name of an element, such as `<'UC-01'>`, has the same colour on every kind of element. On a
+  use case, a concern, a case or a definition it took the colour of the name, and the name had none.
+
 ## [0.15.0] - 2026-12-31
 
 The diagrams show the short name of every element. A generator plugin needs to be rebuilt.
