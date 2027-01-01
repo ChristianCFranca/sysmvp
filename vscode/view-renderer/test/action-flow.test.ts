@@ -231,4 +231,71 @@ describe("action flow view", () => {
       for (const edge of bindings) expect(pinIds.has(edge.source) && pinIds.has(edge.target), edge.id).toBe(true);
     });
   });
+
+  describe("details, expressions, flow labels, self-loops and pins", () => {
+    it("renders inout cross-hierarchy bindings without crashing in either orientation", async () => {
+      const input = fixture("action-flow-details");
+      for (const orientation of ["horizontal", "vertical"] as const) {
+        const { layout, scene: built, svg } = await renderView(input, { registry, measure: measurer, theme: "light", orientation });
+        expect(svg, orientation).not.toMatch(/NaN|Infinity|undefined/);
+        expect(layout.edges, orientation).toHaveLength(built.edges.length);
+      }
+    });
+
+    it("labels flows with their payload type (8.2.3.16 flow-label)", () => {
+      const view = scene("action-flow-details");
+      const labels = (style: string) =>
+        view.edges
+          .filter((edge) => edge.style === style)
+          .map((edge) => edge.labels.map((label) => text(label.line)).join(""));
+      expect(labels("af-flow").sort()).toEqual(["", "Payload", "named of Payload"]);
+      expect(labels("af-succession-flow")).toEqual(["sf of Payload"]);
+    });
+
+    it("shows full send and assign expressions from actionText (8.2.3.17)", () => {
+      const fulfilment = scene("action-flow-fulfilment");
+      const send = [...walkNodes(fulfilment.nodes)].find((node) => node.shape === "af-send");
+      expect(send?.header.map(text)).toEqual(["«send action»", "notify", "invoice to customer"]);
+
+      const view = scene("action-flow-details");
+      const sends = [...walkNodes(view.nodes)]
+        .filter((node) => node.shape === "af-send")
+        .map((node) => node.header.map(text));
+      expect(sends).toEqual([
+        ["«send action»", "prepare.cmd to target"],
+        ["«send action»", "prepare.cmd via tx"],
+        ["«send action»", "prepare.cmd via tx to target"],
+      ]);
+      const assigns = [...walkNodes(view.nodes)]
+        .filter((node) => node.header[0] && text(node.header[0]) === "«assign»")
+        .map((node) => node.header.map(text));
+      expect(assigns).toEqual([
+        ["«assign»", "count := count + 1"],
+        ["«assign»", "box.temp := 37.5"],
+      ]);
+    });
+
+    it("keeps explicit self-loop successions between an action's out and in control ports", async () => {
+      const input = fixture("action-flow-details");
+      const view = buildScene(input, registry);
+      const retry = byName(view, "retry", input);
+      const selfLoops = view.edges.filter((edge) => edge.style === "af-succession" && edge.source === `${retry.id}:out` && edge.target === `${retry.id}:in`);
+      expect(selfLoops).toHaveLength(1);
+
+      const { layout } = await renderView(input, { registry, measure: measurer, theme: "light" });
+      const placedLoop = layout.edges.find((edge) => edge.edge.id === selfLoops[0].id);
+      expect(placedLoop?.points.length).toBeGreaterThanOrEqual(2);
+    });
+
+    it("shows pin multiplicity, literal defaults and implied :>> redefinitions (8.2.3.17, Table 5)", () => {
+      const input = fixture("action-flow-details");
+      const view = scene("action-flow-details");
+      const pins = byName(view, "Pipeline", input)
+        .ports.filter((port) => port.shape === "af-pin")
+        .map((port) => text(port.label ?? []));
+      expect(pins).toContain(":>> input");
+      expect(pins).toContain("items : Payload [0..*]");
+      expect(pins).toContain("retries : Integer default = 1");
+    });
+  });
 });

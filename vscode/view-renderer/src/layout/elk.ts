@@ -59,16 +59,23 @@ export function defaultLayoutOptions(context: MeasureContext, bend = context.tok
 }
 
 /**
- * Lays the graph out. ELK 0.12's network simplex placement throws ("NEdge must have a source and
- * target NNode specified") on some graphs with an edge into a nested node, such as a relationship
- * to an element inside a drawn package. Its other placement strategy handles them, so the drawing
- * is a little less even there instead of missing.
+ * Lays the graph out. ELK 0.12's network simplex placement throws on some graphs with edges into
+ * nested nodes: "NEdge must have a source and target NNode specified" (e.g. a relationship into a
+ * drawn package) and "Cannot read properties of undefined (reading 'd')" (e.g. cross-hierarchy
+ * bindings to north/inout ports under INCLUDE_CHILDREN with FIXED_ORDER/FIXED_SIDE constraints).
+ * Brandes-Koepf handles both, so the drawing degrades slightly in alignment instead of failing.
  */
 async function placed(graph: ElkNode): Promise<ElkNode> {
   try {
     return await new ELK().layout(graph);
   } catch (error) {
-    if (!String(error).includes("NEdge must have a source and target")) throw error;
+    const message = String(error);
+    const isKnownSimplexCrash =
+      message.includes("NEdge must have a source and target") ||
+      message.includes("Cannot read properties of undefined");
+    if (!isKnownSimplexCrash || graph.layoutOptions?.["elk.layered.nodePlacement.strategy"] === "BRANDES_KOEPF") {
+      throw error;
+    }
     return new ELK().layout({ ...graph, layoutOptions: { ...graph.layoutOptions, "elk.layered.nodePlacement.strategy": "BRANDES_KOEPF" } });
   }
 }

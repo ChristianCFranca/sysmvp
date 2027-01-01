@@ -24,6 +24,7 @@ const FIXTURES = [
   ["kettle-requirements", "vscode/view-renderer/test/models/requirements", "KettleRequirements::requirements"],
   ["dependency-keywords", "vscode/view-renderer/test/models/dependencies", "Dependencies::trace"],
   ["action-flow-fulfilment", "vscode/view-renderer/test/models/action-flow", "ActionFlow::fulfilment"],
+  ["action-flow-details", "vscode/view-renderer/test/models/action-flow-details", "ActionFlowDetails::details"],
   ["case-flows-use-case", "vscode/view-renderer/test/models/case-flows", "FerryCases::crossing"],
   ["case-flows-use-case-actions", "vscode/view-renderer/test/models/case-flows", "FerryCases::evacuation"],
   ["case-flows-case", "vscode/view-renderer/test/models/case-flows", "FerryCases::inquiry"],
