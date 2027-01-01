@@ -747,7 +747,7 @@
    "nodes": [
     {
      "reference": 1,
-     "presentationKey": "p:e4ce3e7c462dc9bf36d69debb097617a1c12496ac28c1ce10b97ae9327d6acf1",
+     "presentationKey": "p:be6000ffcd9af82eba9ce891bfc09ee827a1f229d51cf52aa76a64a581d14b24",
      "metaclass": "OccurrenceDefinition",
      "notationRole": "definition",
      "name": "BorrowBook",
@@ -790,7 +790,7 @@
     },
     {
      "reference": 23,
-     "presentationKey": "p:353004cdda9a693fd20d69699ccb42b18fcefe5538146962d7528f568eb50c0c",
+     "presentationKey": "p:4a3aa6ccd0a1c4c7537982f92e8b6b77165c701e5f6ad3bfdb36019e6a2207cc",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -809,7 +809,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:ae1febcd908b1bfe0c25eae5ff5f827d58637f223abc89ec7b8ab9d78645efa6",
+     "presentationKey": "p:8344f7ea614acb3ba7ca8f3150b8a6be12e5e4fc357d2b978ef581cd61d25ed6",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "book",
@@ -837,7 +837,7 @@
     },
     {
      "reference": 24,
-     "presentationKey": "p:2ddf65fb1febd4575dfe0b4d9999cf61b019794fb68ed0ed5a0d3679907c3cfa",
+     "presentationKey": "p:8ef4ee792e2fc43a61189e87db445d4250508d8e14fb2acac2b24929e97baa48",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -864,7 +864,7 @@
     },
     {
      "reference": 26,
-     "presentationKey": "p:90a3838b7e3cbcaa2c9b05ae7aaa9fac93d9e72e3f9b6004e7cfccaee23ce2ff",
+     "presentationKey": "p:0fd215aa1f1e5dac9f8ea1d67d08337fe398ae486a396763146ab6cd7529513a",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -883,7 +883,7 @@
     },
     {
      "reference": 25,
-     "presentationKey": "p:654358920ada30b6a19be4fc059ce4e97511aca995fb48b0bfbdac474a65361d",
+     "presentationKey": "p:0950f93e4fd1e9ac7161854293b713d374778406a0b0ac7947c2b1739b641c89",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -910,7 +910,7 @@
     },
     {
      "reference": 27,
-     "presentationKey": "p:794267549cd2d5280b454cd80e57714e86dce1c5309ba575fe92a581b9bbee50",
+     "presentationKey": "p:4bb78751362ecedb04dee2e78f197bc8619352029898cabe9bc6c5a86f3f19fa",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -929,7 +929,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:d9783eafe0f25ddd65e2f60b6b45926d43678a6cf5a51d1be269107a1515af7f",
+     "presentationKey": "p:ccc4c518457daacff7d04525c224adbfb398244d1613e2def9a37b1185d735c8",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "request",
@@ -957,7 +957,7 @@
     },
     {
      "reference": 30,
-     "presentationKey": "p:f1f661691ddf084a803a4ab0dec94739dda12c3f96dff768ba9f7c91b18a9c35",
+     "presentationKey": "p:b470e00573261a01a883e4826ff6e659399c7bc631e57b9f3df724924c316b8c",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -984,7 +984,7 @@
     },
     {
      "reference": 32,
-     "presentationKey": "p:40328893a1257f605c7e56096c18e952d9fd425197ab4df30c3e7f4d72669e5e",
+     "presentationKey": "p:56660fd3e5a0cb3a0cd1742503cded0bbcfb88b14894fad16e6a4a34654c6d23",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1003,7 +1003,7 @@
     },
     {
      "reference": 31,
-     "presentationKey": "p:c40d2d1befc1e0353d99a09f8758996cc1abfb96de70e7aa7fcefb06c5735330",
+     "presentationKey": "p:a36b9aa09cf64f09be62b5d60ce413938dc64e9025944b15879162b6faafd5ab",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1030,7 +1030,7 @@
     },
     {
      "reference": 33,
-     "presentationKey": "p:05440feef5a43f5b3d96832127f778fde366897d4b33d07fb1555eff16827721",
+     "presentationKey": "p:2fe23b4462fa11f87f31c80a8ccac2f6b76e213043ee42a29b9b5738753d6dfb",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1049,7 +1049,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:1851a3b4f27b78f8e70dee33db51f007edb25c835c14c5f4102747e2e9ecfb7d",
+     "presentationKey": "p:213ff5c2ec58c33138c79e0503247863c8421e747280817db44f65ea99b1347e",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "desk",
@@ -1108,7 +1108,7 @@
     },
     {
      "reference": 28,
-     "presentationKey": "p:e780c771c885aecc5aafb2c05efa302ba828785d98c8758577a7b36cd2a22742",
+     "presentationKey": "p:a2445df32a25633318ccb18a28796ba045c77a8c4b11c774a8b336d3fe6ac843",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": null,
@@ -1127,7 +1127,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:da39ee8800283ace65653afbe3528e543ae1bb2e2042a90de4556579584f5f47",
+     "presentationKey": "p:64934869c941e0ce478d61ab9bf5caa1589c06b3896d837402599cee76907e94",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "bookHanded",
@@ -1146,7 +1146,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:50ff42423112fc3007aa35d2e62ffbb0ee6944dee290d67eb36723977e51aad7",
+     "presentationKey": "p:86bfa65d4ec417e47564f8c848adf09096086f6f96bcff7436e50d67548fb6d6",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "requestTaken",
@@ -1165,7 +1165,7 @@
     },
     {
      "reference": 29,
-     "presentationKey": "p:9387effe75b2a68b3b51d155dd3d3e66d1570d2ec0f50cf244c85bb40ecb55c8",
+     "presentationKey": "p:4c097957e061f3de0e74a682bd3412f32cbb4cc026e08f19ed49397077bf5ed7",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1184,7 +1184,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:e851202b9db8b77609848c72e27f2acbab133df3c9b84f7197bc817fcd6a9302",
+     "presentationKey": "p:f6033119104df2a70758e077c8097dd32c43d1f1759bcb02199cdd36d6c0913a",
      "metaclass": "PerformActionUsage",
      "notationRole": "usage",
      "name": "stampBook",
@@ -1203,7 +1203,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:65f856cbe11882c4c1575f8f6afb4f42426a4de924281a664fcca0a6b28fcc3a",
+     "presentationKey": "p:d7d02e04eb2bf60b24df32f981d780f6f5c09e67b2f09c5cac774f9f4b2f4c41",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "openedForTheDay",
@@ -1222,7 +1222,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:b5548ee875afed63935221070e663a2aed7ce5c4f85795a3446ae17d6f47916f",
+     "presentationKey": "p:09a1167c66cd5b4ecfda64302c94a832db60603f5e83524fc2dd131aa667ac4e",
      "metaclass": "PerformActionUsage",
      "notationRole": "usage",
      "name": "countVisitors",
@@ -1241,7 +1241,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:71917e38d49d8184df2edc063df92396185befd6a5a905420fa6ac9e224930f4",
+     "presentationKey": "p:ec68f93ebb5c39e61d006cadeb41c65ddc39c8b6095a013c54c5f9408c1e107e",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "reader",
@@ -1280,7 +1280,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:6bdbe57d2e00a2e12fe9cc1a89b4a4119a60f9d5984fbf57a15b4c211b3fc557",
+     "presentationKey": "p:1b7e6db85c7a12662ca160af03505aa14e27c0b57047cd9bf8e94c770054d440",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "bookChosen",
@@ -1299,7 +1299,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:3e2bc12b61f65ffc869b245e4b11504afdece8f8ee0e81778ecb54df79819e21",
+     "presentationKey": "p:7088423fef472058bbec47df7bc522ca8dfccab4f8381fa411ba605d35279efc",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "requestMade",
@@ -1318,7 +1318,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:e333343937e6d668b3eba7feb56b02db36d90d8e69285ece425f34a7feb1c869",
+     "presentationKey": "p:1f89e6a1c6f49ab9a5218d4851098f36c82b012a6b99e8f1bea5069545762d72",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "bookReceived",
@@ -1337,7 +1337,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:c8fb28b9a55b4172d7a415de7cac85a95ad8649485fb48cac2471cfb5cb7722e",
+     "presentationKey": "p:bfeba07906544ec09146e12f3ca270d34ec05ae9914de5de5e20fdac774fc987",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "returnPlanned",

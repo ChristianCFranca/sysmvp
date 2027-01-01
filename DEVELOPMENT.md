@@ -506,9 +506,7 @@ Semantic diagnostic codes and mapping behavior are covered by focused tests in
 
 ## Examples and domain libraries
 
-Example workspaces are versioned as a Git submodule at the **repository root**:
-
-- `examples/` → [elan8/sysml-examples](https://github.com/elan8/sysml-examples)
+Example workspaces live in `examples/` at the **repository root**.
 
 Elan8 domain libraries are **bundled inside the SysMVP server binary** as a **KPAR** archive. Pins live in [`config/libraries/`](config/libraries) (`domain.json`). CI fetches or packs them with `scripts/fetch-kpar-libraries-bundle.sh` before building.
 
@@ -530,8 +528,8 @@ cargo run -p server --no-default-features --bin sysmvp -- bundle ../sysml-domain
   --exclude .git --exclude docs --exclude scripts --exclude examples --exclude model/Examples.sysml
 ```
 
-The root `examples/` submodule holds the models that tests, snapshots and the view renderer's
-fixtures read. The fork's extension does not ship or list it.
+The root `examples/` folder holds the models that tests, snapshots and the view renderer's
+fixtures read. The extension does not ship or list it.
 
 ## Testing the Extension Manually
 

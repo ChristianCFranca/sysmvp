@@ -70,12 +70,6 @@ if needs_wasm && ! rustup target list --installed | grep -q '^wasm32-unknown-unk
   exit 2
 fi
 
-if git submodule status --recursive | grep -q '^-'; then
-  echo "error: repository submodules are not initialized" >&2
-  echo "initialize them explicitly with: git submodule update --init --recursive" >&2
-  exit 2
-fi
-
 stdlib_version="$(node -p "require('./config/standard-library.json').version")"
 domain_version="$(node -p "require('./config/libraries/domain.json').version")"
 

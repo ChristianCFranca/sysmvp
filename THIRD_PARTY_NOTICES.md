@@ -39,6 +39,12 @@ The fork vendors [elan8/sysml-v2-parser](https://github.com/elan8/sysml-v2-parse
 (c) 2026 elan8) at the revision recorded in `vendor/upstream.toml`, plus the fork's own commits. Its
 license is `vendor/sysml-v2-parser/LICENSE`.
 
+## Example models (`examples`)
+
+The example models come from [elan8/sysml-examples](https://github.com/elan8/sysml-examples) (MIT,
+Copyright (c) 2026 Elan8) at revision `708d1398bad1cf8afee7df77b2159f4704fd62a0`, with changes made here. Their license is
+`examples/LICENSE`.
+
 ## The fork's view renderer (`vscode/view-renderer`)
 
 The fork's Views panel bundles these packages into `media/fork-view/` of the VS Code extension.

@@ -296,7 +296,7 @@
    "nodes": [
     {
      "reference": 5,
-     "presentationKey": "p:91e2df14e794563d4580bf2fcea4b2023d9ccd8694656a573920321adf65f070",
+     "presentationKey": "p:b4e34b13558a3bbed4601d80cac344a1365ac66ca0541daeb32973716bf2d5ef",
      "metaclass": "Package",
      "notationRole": "namespace",
      "name": "Wiring",
@@ -338,7 +338,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:3f5f495810d272a2d6224b96509961619fa88fed8dac3479798c3efcb3a43856",
+     "presentationKey": "p:cece9a551759379d00b7f27ed54c8a665a857673d407bb5a524c2e75c051b6d2",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": null,
@@ -357,7 +357,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:57a29d41905d55a3c26705fc4e1e3f31a8a183a65f854eac05c240c1ed0be26f",
+     "presentationKey": "p:7a37dfaeb95c7988b41e095fb91e0b866139a2c8b055d2d5406e93b5f1a06942",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "lamps",
@@ -390,7 +390,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:667968af17c6f06c150a307d10284d46b1fa691473a80a9810c442006d8da9d2",
+     "presentationKey": "p:2b0150d85b656b848013165bf8aac9be3fcdcb8fa4efbd541b6960e51d779e20",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "powerIn",
@@ -415,7 +415,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:7af3080571a97a427040af736b7cbf01176ea70bd2670c497fcae229f46b09c4",
+     "presentationKey": "p:0a030e519e6d726dd4988b2edd010bc14f8baad940526441b79e68988b1fdabb",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "supply",
@@ -448,7 +448,7 @@
     },
     {
      "reference": 1,
-     "presentationKey": "p:fb40408596574432ca69f5b9ea554695ef150d59e735d2b6ab885650d500cc93",
+     "presentationKey": "p:669033a2f344b09bcfda3bbd3c0ee7269ebefca2a19c442baa0e8e71f8ef8b0d",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "powerOut",
@@ -473,7 +473,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:eb419dc3d88382c2a5eb6678ecd037d6a14738d6a81cd7c22742c51fba3ee187",
+     "presentationKey": "p:217585194bd9284ab707e991553790b61f87fa4e1481fbb63162581c06cb9b70",
      "metaclass": "PartDefinition",
      "notationRole": "definition",
      "name": "Fuse",

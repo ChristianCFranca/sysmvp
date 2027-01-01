@@ -73,7 +73,7 @@ Review when Christian asks. Report; do not fix.
 
 - Read `crates/sysml_query/AGENTS.md` and `vendor/sysml-v2-parser/AGENTS.md` before working in those
   folders. Some agents load only the root file, and cut it at 24,000 bytes: keep this one shorter.
-- A fresh clone needs `git submodule update --init --recursive`, `scripts/fetch-stdlib-bundle.sh`,
+- A fresh clone needs `scripts/fetch-stdlib-bundle.sh`,
   `scripts/fetch-kpar-libraries-bundle.sh` and
   `vendor/sysml-v2-parser/scripts/fetch-sysml-v2-release.sh`. Builds never download these.
 - Name packages together in one Cargo command (`cargo build -p A -p B`). Alternating single-package

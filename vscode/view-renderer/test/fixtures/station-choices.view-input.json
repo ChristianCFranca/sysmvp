@@ -492,7 +492,7 @@
    "nodes": [
     {
      "reference": 11,
-     "presentationKey": "p:1008710355453e1773eb13717bd87cbfbaadb713a77633371d1113593c041e72",
+     "presentationKey": "p:a21b729f764dde06ffa2d0b9552eb0c0e4e6643a9e9b68240358a4d241ec0be6",
      "metaclass": "EnumerationDefinition",
      "notationRole": "definition",
      "name": "Site",
@@ -520,7 +520,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:839bc50667677fe43e01a5a275e984041fbea93c5a4a5158b9f8856e2067b2ae",
+     "presentationKey": "p:a0719bde5298514860a51ef34b8bebeddc0a1cdadbff6f5b728424dd679a7b30",
      "metaclass": "EnumerationUsage",
      "notationRole": "usage",
      "name": "harbour",
@@ -547,7 +547,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:e0495448722c878a07ce35fb02443e8841a73c5448df431eb90d0004e737f372",
+     "presentationKey": "p:d77e2ef2c43094b1b7b3cdd21469e73d6ce35091e5ee497fe1e180f7d7a8789e",
      "metaclass": "EnumerationUsage",
      "notationRole": "usage",
      "name": "harbour",
@@ -566,7 +566,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:84ab7587c53ee6e352ae85980eed1be34961f4054cdd8ad1f813e423c597e34b",
+     "presentationKey": "p:0854fd61f5ebc6041b73d29971fc16a120d85a88641ee40ed087e30bc3cece32",
      "metaclass": "EnumerationUsage",
      "notationRole": "usage",
      "name": "airfield",
@@ -593,7 +593,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:a23571757a44a4fd060772b5df5ae0a6bf4caab6777df5cd1acd63ac2c10c8bc",
+     "presentationKey": "p:3e44666f86935d8b474553370b193b546d60b55d8d06a7ff6176c0a83f6a4d4d",
      "metaclass": "EnumerationUsage",
      "notationRole": "usage",
      "name": "airfield",
@@ -612,7 +612,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:f24a4cbf43e508a0893ab774dcbc837bf0458b4e87b872986c3ef37f4c4defa4",
+     "presentationKey": "p:3292c158a0d5631ac16de215eb1a688d8cadaa88d668d03183f5fa0a0756dbb5",
      "metaclass": "PartDefinition",
      "notationRole": "definition",
      "name": "SensorChoice",
@@ -647,7 +647,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:80a0fdc51faef6b41aa2f2f7f612074d5c170105e1f3fa90b96cb6c5bd21897a",
+     "presentationKey": "p:011d502d0235e2fdbafb815f9b33ea55edd1a240ec848248f339b90ddf6a6598",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "rain",
@@ -680,7 +680,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:0c75e6e33f962491d97c44882c24c512fcdf06ea029023e58d5df764a21873eb",
+     "presentationKey": "p:60e67272cee7a4e7ee5c711fbfca45b613a18ae19717a1c5d6d92c5bc04d7ee7",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "readings",
@@ -713,7 +713,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:cb59d116240589378087205487d1aaa1fb0dd215dd86ab05656b9faa1bb9bfec",
+     "presentationKey": "p:aa00f1f66936a9bfaf93823a570ef858813e595123f366323e8b3fbd2d70fca6",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "reading",
@@ -738,7 +738,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:f61aa791fac4a266d64a66a30d4b59c525a006623be7b35e4c6952473aeea95d",
+     "presentationKey": "p:31998a448549edc8a321bad4f3e6d59af59d37f800c894371f93189364938192",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "wind",
@@ -782,7 +782,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:77cf8af9f9507b84d1b186489aae086b3edba0dcfcb982e33ee726419852271c",
+     "presentationKey": "p:aa347350abccc852611b03d7f793713e44c8b165b84b03058d823c496a9bb3d6",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "ultrasonic",
@@ -818,7 +818,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:ed8ad30d655156902d264a9548cb27631146989b316d45ba92982fe56779b317",
+     "presentationKey": "p:2b6fed8c00464e3e55d87548310fddbec574fce2044050fb24fc7992574a2665",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "readings",
@@ -851,7 +851,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:cd5d5242c5bc0a7caf9714fce594f55e820997cba857e8596b6762722451a302",
+     "presentationKey": "p:d3075de4c0d196839dbcc039c50ee8a686592fac2f8d49107a3ed6e1948d8a22",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "reading",
@@ -876,7 +876,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:7d096581ffb9e832b8d5d8715515533290de21b2870dd189aa901146dd11ed8d",
+     "presentationKey": "p:2462047a54775dfdd71450c941c0255881b8561245a577f2ebb77adb1a92e4fb",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "cup",
@@ -912,7 +912,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:96ea364bffde7e237726b15ab0fe413c3101521fdbf98276c2279c6e9133027d",
+     "presentationKey": "p:63b8cfaca76b39053a73c035613bc23390a6c41dd177f3fb640bd0a5293c8592",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "readings",
@@ -945,7 +945,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:f00270a8d3a69e324e014db0a72a8f682cf757085a884e03397fab41067f64c0",
+     "presentationKey": "p:2cd7ac147e3ed0a899a100ebb882c4c6396814b84c48592ad063d942b3a35d2f",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "reading",
@@ -970,7 +970,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:f969f63c6691e0558a89cfd3d03b8fcfd3f38b03b965b47e62010694b787e6e4",
+     "presentationKey": "p:d1347b681943cc82adffc95c2872f3e8a0d7c31ada43a8ba631a216c76b9c9c8",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "readings",
@@ -1003,7 +1003,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:d1bcd9c6c7f3b11ae5ad63cf6d28740cd21d94526c09e5ef7cb8cd881e7c1194",
+     "presentationKey": "p:235463d9a2a0a643bc8825c5109f3d85583f3c1120e05d475ad59308736f3942",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "reading",
@@ -1028,7 +1028,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:34959080ad57ecad9653f1f88a06168cfa0cec6ef388e5a4fb5505385ad050db",
+     "presentationKey": "p:232e37d5c2e57fa2dc1fad661a05578bd7a352dba996cc92b47de86438891125",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "site",
@@ -1062,7 +1062,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:49e4c8d0c2dd4752e06b5411b7dc5f82653c8e8e05002c6f08f669fa17f083c2",
+     "presentationKey": "p:e58f45092f9841d4e2ddbf6436accb7ce90955904f0c8350763846f3c5440470",
      "metaclass": "EnumerationUsage",
      "notationRole": "usage",
      "name": "harbour",
@@ -1089,7 +1089,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:5e6d20800c804d911172627eb34918800b2330f049c2030214cb33dffe40415d",
+     "presentationKey": "p:9d42efd84fbd6951291293d97442b014f3c290c839e97b1d6126a8874d8dbf11",
      "metaclass": "EnumerationUsage",
      "notationRole": "usage",
      "name": "harbour",
@@ -1108,7 +1108,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:62441798c57e82875a74b6d193b25954eacb81f750048b7352a57ac51d9c670c",
+     "presentationKey": "p:bb5811916c78d0b2e389e7fd6fcab767898a3de70f3291c6b4a3cc0e72d59b2e",
      "metaclass": "EnumerationUsage",
      "notationRole": "usage",
      "name": "airfield",
@@ -1135,7 +1135,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:162ba102d85f539225ba77d4d409624fe3f068e2db82c932fb24bdac4cd4bf98",
+     "presentationKey": "p:2e8c7f5395b5e32ad692621f10c7a254f8beea6e87d66eb2a11add071a0189f5",
      "metaclass": "EnumerationUsage",
      "notationRole": "usage",
      "name": "airfield",

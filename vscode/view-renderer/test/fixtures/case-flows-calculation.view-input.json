@@ -348,7 +348,7 @@
    "nodes": [
     {
      "reference": 0,
-     "presentationKey": "p:533637488c699c31ae58a18f02bdab83a9feb7e068ca6b44a638909fd33c58fd",
+     "presentationKey": "p:66407c32a7328d74e4bf371615767b08a313bdbcd4ea4678cca823c0f0f63244",
      "metaclass": "CalculationDefinition",
      "notationRole": "definition",
      "name": "FuelUse",
@@ -391,7 +391,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:5d5a4dd0bd76027dd7c2e145ac0e2a0e1c8535b41251574857e4c9bd56dc1527",
+     "presentationKey": "p:6b7e60b7b1f033a13f1e6dcd6f4e51efde4f21c37a7ac77ceb8b39ec097002b0",
      "metaclass": "BindingConnectorAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -410,7 +410,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:09cc013264d39155d836096adb86468266503d64b1b63aad169ec6d7960451a8",
+     "presentationKey": "p:fd8844c8b54c96ac5d1ad2bbfd5e3f5b823c4fbe2f066b7948bac07f0061eada",
      "metaclass": "BindingConnectorAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -429,7 +429,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:1a2f9b32c9bd67f7e1fa33405159ebb9e2682b8a76913a297c46ee8f62416069",
+     "presentationKey": "p:54cbf0d78ca53a348d613781bd149c6b02917695231bb5486c986e5b013a141c",
      "metaclass": "CalculationUsage",
      "notationRole": "usage",
      "name": "scale",
@@ -457,7 +457,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:255af86b3a6df541e32877837f3780603de7016b20e7b7947ff63e082365fd78",
+     "presentationKey": "p:3987a9a8eacfe8023f351636880f7c42f133cd6f9a53d7bf70d9d1c8af8e2f92",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "burnt",
@@ -482,7 +482,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:d4c5c3ee618b2972d5ac410d2ac0a6d5ca34140511bedc4ac8069149da73346e",
+     "presentationKey": "p:d1752a51f7abbf28822a96ad3a919578e068e4eeca45bdfd5878b034b3216a50",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "length",
@@ -507,7 +507,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:02f5d2ae2ef42d3cec3bad8d6ebf44a10e5a05e2e5db4afb0c4593e6692ab1ec",
+     "presentationKey": "p:da72e63cec95e5f4875e754eccdd5984aee63cbd2cac79bd9c85abc35b455aeb",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "litres",
@@ -532,7 +532,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:bd93fe5035641ad5c30eed3e8471ac7b4f20cba05e0727d06e2c1381d290ffd3",
+     "presentationKey": "p:c3cbb9846fe02360b26de63fae5c071b8ca2ef56d7c93ec615261430e0dea439",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "distance",

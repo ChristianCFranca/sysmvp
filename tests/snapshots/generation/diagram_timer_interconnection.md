@@ -43,7 +43,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:93a8570e4fa53ed08dc11036adf2b91525ddda5c51ca5a10aeab207fea6553ce") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:01ca70b319b1c8844ed58cf0ea4d4e3265137967d1d0e6f87319f13344d044b9") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/examples/timer/KitchenTimer.sysml") (qualified-name "KitchenTimer"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/examples/timer/KitchenTimer.sysml") (path (named (kind package) (name "KitchenTimer")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "Root package for the kitchen timer teaching example. "))))
@@ -359,7 +359,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
     (declaration (id (node (document "memory://snapshot/examples/timer/Views.sysml") (qualified-name "TimerViews::connections"))) (kind view) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "InterconnectionView")))))
     (declaration (id (node (document "memory://snapshot/examples/timer/Views.sysml") (path (named (kind package) (name "TimerViews")) (named (kind view) (name "connections")) (anonymous (kind expose) (ordinal 0))))) (kind expose) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (viewExpose (reference "KitchenTimer::timerInstance")))))
     (declaration (id (node (document "memory://snapshot/examples/timer/Views.sysml") (qualified-name "TimerViews::structure"))) (kind view) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "GeneralView")) (filterMetadataTest (reference "SysML::PartUsage")) (filterMetadataTest (reference "SysML::PartDefinition")) (filterMetadataTest (reference "SysML::PortUsage")) (filterMetadataTest (reference "SysML::PortDefinition")))))
-    (declaration (id (node (document "memory://snapshot/examples/timer/Views.sysml") (path (named (kind package) (name "TimerViews")) (named (kind view) (name "structure")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "Structure only: parts and ports on timerInstance.\nFilters follow SysML 7.26 (filter @SysML::Kind); Spec42 evaluates them on expose.\n"))))
+    (declaration (id (node (document "memory://snapshot/examples/timer/Views.sysml") (path (named (kind package) (name "TimerViews")) (named (kind view) (name "structure")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "Structure only: parts and ports on timerInstance.\nFilters follow SysML 7.26 (filter @SysML::Kind); SysMVP evaluates them on expose.\n"))))
     (declaration (id (node (document "memory://snapshot/examples/timer/Views.sysml") (path (named (kind package) (name "TimerViews")) (named (kind view) (name "structure")) (anonymous (kind expose) (ordinal 0))))) (kind expose) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (viewExpose (reference "KitchenTimer::timerInstance")))))
     (declaration (id (node (document "memory://snapshot/examples/timer/Views.sysml") (qualified-name "TimerViews::timerStateMachine"))) (kind view) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "StateTransitionView")))))
     (declaration (id (node (document "memory://snapshot/examples/timer/Views.sysml") (path (named (kind package) (name "TimerViews")) (named (kind view) (name "timerStateMachine")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "Timer modes: Idle, Running, Paused, Expired and transitions. "))))
@@ -8983,7 +8983,7 @@ Repository sources are loaded byte-for-byte from the paths declared in META.
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:ff0796a6b63859fac1de97c8c721e99c020ab340608fb99378918a692fc029b6",
+  "modelDigest": "blake3:ea2603013ae88925144f92c84d8975e61c86a7e68d9ac39f0e60c6e4e08ebe81",
   "documents": [
     {
       "uri": "memory://snapshot/examples/timer/KitchenTimer.sysml",

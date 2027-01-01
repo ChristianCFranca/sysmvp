@@ -332,7 +332,7 @@
    "nodes": [
     {
      "reference": 1,
-     "presentationKey": "p:cb196edf6b235548850ba3d97f6928e65cbe9e6cb8e7f520eaf4b73e23901dde",
+     "presentationKey": "p:d5f9844dfbab049e9d4f0d21f4f7e11002a3d99c6aa4a20b882f370d046328c4",
      "metaclass": "CaseDefinition",
      "notationRole": "definition",
      "name": "Inquiry",
@@ -374,7 +374,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:77187c2ba46e9123f9e478114c3e20cc0b3596840b21b72cd9154c00cc355598",
+     "presentationKey": "p:c27870d359e27234e8ce2aa803162879187e8be2720189fea598d01c6434471f",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "done",
@@ -399,7 +399,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:cea3b2a1e3fe21955802fe27b6958ffe6e5335318a0ef7ed6b2c4f1a0a5414ec",
+     "presentationKey": "p:33d1c1b59ac75204271748f927d08207670ae93396fdd850ff0a35b004c28422",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "start",
@@ -424,7 +424,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:35429af29e8ee6650fe3e0079ad636f8bab7b152e77b1a43653538859cbfd649",
+     "presentationKey": "p:1267c4a3a80071aad5752bb71c1951c1442d645ca69fb4bf281deb935ec4dbe4",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -443,7 +443,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:88344be418ccede0e69184da24409015e3877ac5416b39ec7c6365e6bf133dd6",
+     "presentationKey": "p:581015054ecaf8c4f9c173bd14facd9d9e1452826c0862b8005caebea6c349e8",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -462,7 +462,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:fb918623f861523287a76b49be8819280784d207fca19484d18473cdd736c925",
+     "presentationKey": "p:d7b07ade604678e495d37cdc45588d1b5127f8b96abdc8593709c6a658349177",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "interview",
@@ -481,7 +481,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:c830b13b765a7bfb14b671433f32b50ec9d98da7189fa1e3490390f8a4b4b7ca",
+     "presentationKey": "p:9cdb76bd6d3a69ca403aa93d1835914cad087b1df18b6f419c912d47be1a9030",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "ferry",

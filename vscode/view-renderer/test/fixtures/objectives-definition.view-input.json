@@ -192,7 +192,7 @@
    "nodes": [
     {
      "reference": 0,
-     "presentationKey": "p:a52a3124020a22c7ff9129f2f4e4d856518d4cef2d66459abbd8a9a14a27b1af",
+     "presentationKey": "p:a388589b2a749471330d519f427fb9349b0f11fa6871cc5b0662127ef9d84d3e",
      "metaclass": "UseCaseDefinition",
      "notationRole": "definition",
      "name": "BuyTicket",
@@ -227,7 +227,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:9bf115ea7dd78a10ea79279619d5179638aeb087557ca5a30ddc4e2f9383fde1",
+     "presentationKey": "p:d9ca403950c30f988bb163191d2181b9798382a77a3dfa10ae784e395fa03b22",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "traveller",
@@ -252,7 +252,7 @@
     },
     {
      "reference": 1,
-     "presentationKey": "p:7ca9f273d4736db61cba3a23338c8eed9ddde2232eb5fdb32da1d079bdeab2bd",
+     "presentationKey": "p:9554b58c60f537b0e9f314d6c4f773db7fc8cde07fb72e2d8461be083c8a2e6e",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "machine",
@@ -277,7 +277,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:769d803fec2e3568ce39605bba126944eee850353513a24172fa8f8abd91a515",
+     "presentationKey": "p:12c4c5ec73f6b7e2e265077c45f8a596357247d2115d9f1581ce319680354669",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "buyTicket",
@@ -319,7 +319,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:64e9a69c06e5811db4ae052949195df4187041a0f1e8f2738ceeb1c0fa2931e5",
+     "presentationKey": "p:1339cd1b91f924d3ec836a481efb08aba598f8812bd1d25ab4aca4e06dbbb70b",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "traveller",
@@ -344,7 +344,7 @@
     },
     {
      "reference": 1,
-     "presentationKey": "p:ba571c1464b54b74609693654ff10e166a7f31d9b1c9351911ab2d3fd5aaee3e",
+     "presentationKey": "p:3b4b28589ebaf2cfc6cd51d067860a7bbe29c4edebf1f9b61025bd518cc87a7e",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "machine",
