@@ -144,8 +144,11 @@ export function payloadLabels(product: DiagramProduct, flow: number): string[] {
   return relatedLabels(product, flow, "flowPayloadType", "payload");
 }
 
-/** `name : FlowType of Payload`, `name of Payload`, or `Payload` (8.2.3.16 `flow-label`). */
-export function flowLabel(context: BuildContext, flow: number): TextLine {
+/**
+ * What a flow's declaration says, `name : FlowType of Payload` and each shorter form: `: FlowType`,
+ * `name of Payload`, or `Payload` alone (8.2.3.16 `flow-label`). Empty when it says nothing.
+ */
+export function flowDeclaration(context: BuildContext, flow: number): TextLine {
   const node = context.projection.nodes[flow];
   const line: TextLine = [];
   const types = node ? typeLabels(node) : [];
@@ -157,8 +160,14 @@ export function flowLabel(context: BuildContext, flow: number): TextLine {
     if (line.length > 0) line.push(run(" of ", "edgeKeyword"));
     line.push(run(payload.join(", "), "edgeLabel"));
   }
-  if (line.length === 0) line.push(run(`«${keywordOf(node?.metaclass ?? "FlowUsage")}»`, "edgeKeyword"));
   return line;
+}
+
+/** The flow's declaration, or its keyword when that says nothing. */
+export function flowLabel(context: BuildContext, flow: number): TextLine {
+  const line = flowDeclaration(context, flow);
+  if (line.length > 0) return line;
+  return [run(`«${keywordOf(context.projection.nodes[flow]?.metaclass ?? "FlowUsage")}»`, "edgeKeyword")];
 }
 
 /** What an event that has no name of its own stands for: `event braking;` (8.3.9.2). */
@@ -277,6 +286,21 @@ const VALUE_MAX_LENGTH = 48;
 export function valueText(valuePart: string): string {
   const characters = [...valuePart];
   return characters.length <= VALUE_MAX_LENGTH ? valuePart : `${characters.slice(0, VALUE_MAX_LENGTH - 1).join("").trimEnd()}…`;
+}
+
+/**
+ * The text of an action node (`payload via sender to receiver`, `target := value`) in lines of a
+ * readable length, broken between words. It is never cut: what comes last is the receiver, half of
+ * the `send-action-expression` (8.2.3.17). A longer word has a line of its own.
+ */
+export function actionTextLines(text: string): string[] {
+  const lines: string[] = [];
+  for (const word of text.match(/\S+\s*/g) ?? []) {
+    const last = lines.at(-1);
+    if (last !== undefined && [...(last + word).trimEnd()].length <= VALUE_MAX_LENGTH) lines[lines.length - 1] = last + word;
+    else lines.push(word);
+  }
+  return lines.map((line) => line.trimEnd());
 }
 
 /**

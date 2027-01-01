@@ -297,5 +297,40 @@ describe("action flow view", () => {
       expect(pins).toContain("items : Payload [0..*]");
       expect(pins).toContain("retries : Integer default = 1");
     });
+
+    it("breaks a long expression into lines and never drops its end: the receiver, the port (8.2.3.17)", () => {
+      const nodes = [...walkNodes(scene("action-flow-long-expressions").nodes)];
+      const expressions = nodes
+        .filter((node) => node.shape === "af-send" || node.shape === "af-accept" || (node.header[0] && text(node.header[0]) === "«assign»"))
+        .map((node) => node.header.map(text).filter((line) => !/^«.*»$|^(sendReading|relay|await)$/.test(line)));
+      expect(expressions).toEqual([
+        ["new Reading(temperature = measuredTemperature,", "pressure = 1.0, humidity = 0.5) to groundStation"],
+        ["new Reading(measuredTemperature, 1.0, 0.5) via", "downlinkOfTheGroundStation to groundStation"],
+        ["confirmationOfTheReading : Receipt via", "downlinkOfTheGroundStation"],
+        ["average := (measuredTemperature +", "measuredTemperature + average) / 3.0"],
+      ]);
+    });
+
+    it("breaks a long entry, do and exit action of a state the same way (8.2.3.18)", () => {
+      const reporting = [...walkNodes(scene("action-flow-long-subactions").nodes)].find((node) => node.header.some((line) => text(line) === "Reporting"));
+      const lines = reporting?.compartments.flatMap((compartment) => compartment.lines.map(text)) ?? [];
+      expect(lines.slice(0, 5)).toEqual([
+        "entry assign average := (average + average + average +",
+        "  average + average) / 5.0",
+        "do action report send new Reading(temperature = average, pressure =",
+        "  1.0, humidity = 0.5) to groundStation",
+        "exit send new Reading(average, 1.0, 0.5) to groundStation",
+      ]);
+    });
+
+    it("tells the type of a flow from its payload, named or not (8.2.3.16 flow-label)", () => {
+      const labels = (style: string) =>
+        scene("action-flow-flow-labels")
+          .edges.filter((edge) => edge.style === style)
+          .map((edge) => edge.labels.map((label) => text(label.line)).join(""))
+          .sort();
+      expect(labels("af-flow")).toEqual([": Transfer", ": Transfer of Payload", "Payload", "typed1 : Transfer", "typed2 : Transfer of Payload"]);
+      expect(labels("af-succession-flow")).toEqual([": Transfer"]);
+    });
   });
 });

@@ -23,7 +23,7 @@
 // Not drawn yet: `perform-actions-swimlanes` (the product carries no allocation lanes) and loop /
 // if condition and body compartments (`while-condition`, `until-condition`, `for-iterator`,
 // `loop-body`, `if-condition`, `then-body`, `else-body`).
-import { compartmentsOf, declaredRelationships, drawnEdgeKind, edgeElementNodes, edgeId, identification, identificationLine, keywordLine, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, payloadLabels, prefixKeywords, shapeForRole, typeLabels, valueText, withGraphicalCompartment, withObjective } from "../generic.ts";
+import { actionTextLines, compartmentsOf, declaredRelationships, drawnEdgeKind, edgeElementNodes, edgeId, flowDeclaration, identification, identificationLine, keywordLine, keywordOf, MEMBERSHIP_EDGE_KINDS, memberLine, nodeId, prefixKeywords, shapeForRole, typeLabels, valueText, withGraphicalCompartment, withObjective } from "../generic.ts";
 import type { ProductNode } from "../input.ts";
 import type { BuildContext, EdgePainter, MeasureContext, PaintContext, PortPainter, RendererModule, ShapeMetrics, ShapePainter } from "../registry.ts";
 import { run, type SceneCompartment, type SceneContent, type SceneEdge, type SceneEdgeLabel, type SceneNode, type ScenePort, type Side, type TextLine } from "../scene.ts";
@@ -101,16 +101,16 @@ function targetLabel(context: BuildContext, target: BuildContext["projection"]["
 }
 
 /**
- * The expression line of a send, accept or assign node (8.2.3.17): repeats the authored text from
+ * The expression lines of a send, accept or assign node (8.2.3.17): repeats the authored text from
  * `node.actionText` when the product provides it (payload / `via` / `to`, accept trigger or payload,
  * assignment target and value), and falls back to `sendTarget` / `assignTarget` otherwise.
  */
-function expressionLine(index: number, node: ProductNode, context: BuildContext): TextLine | undefined {
+function expressionLines(index: number, node: ProductNode, context: BuildContext): TextLine[] {
   if (
     (node.metaclass === "AcceptActionUsage" || node.metaclass === "SendActionUsage" || node.metaclass === "AssignmentActionUsage") &&
     node.actionText !== undefined
   ) {
-    return [run(valueText(node.actionText), "type")];
+    return actionTextLines(node.actionText).map((line) => [run(line, "type")]);
   }
   const facts = new Map<string, string>();
   for (const relationship of context.projection.relationships) {
@@ -127,7 +127,7 @@ function expressionLine(index: number, node: ProductNode, context: BuildContext)
       if (facts.has("assignTarget")) line.push(run(facts.get("assignTarget")!, "type"), run(" := …", "type"));
       break;
   }
-  return line.length > 0 ? line : undefined;
+  return line.length > 0 ? [line] : [];
 }
 
 /** `name : Type [m]` when the action has a name or a type; nothing for an anonymous action. */
@@ -158,23 +158,9 @@ function guardLabel(guard: string | null): SceneEdgeLabel[] {
   return [{ line: guard === "else" ? [run("else", "edgeKeyword")] : [run(`[${guard}]`, "edgeLabel")] }];
 }
 
-/**
- * `name : Type of Payload`, `name of Payload`, or `Payload` (8.2.3.16 `flow-label`); nothing for
- * a plain anonymous flow without payload or typing.
- */
-function flowLabel(context: BuildContext, originIndex: number): SceneEdgeLabel[] {
-  const node = context.projection.nodes[originIndex];
-  if (!node) return [];
-  const types = node.typing.status === "resolved" || node.typing.status === "partial" ? node.typing.types.map((type) => type.label) : [];
-  const line: TextLine = [];
-  const name = identification(node);
-  if (name) line.push(run(name, "edgeLabel"));
-  if (types.length > 0) line.push(run(`${name ? " : " : ""}${types.join(", ")}`, "edgeLabel"));
-  const payload = payloadLabels(context.product, originIndex);
-  if (payload.length > 0) {
-    if (line.length > 0) line.push(run(" of ", "edgeKeyword"));
-    line.push(run(payload.join(", "), "edgeLabel"));
-  }
+/** The `flow-label` of 8.2.3.16; nothing for a flow whose declaration says nothing. */
+function flowLabels(context: BuildContext, flow: number): SceneEdgeLabel[] {
+  const line = flowDeclaration(context, flow);
   return line.length > 0 ? [{ line }] : [];
 }
 
@@ -287,8 +273,7 @@ export function buildActionFlow(context: BuildContext): SceneContent {
       header.push(keywordLine(node, prefixKeywords(context.projection, index), ACTION_KEYWORDS[node.metaclass] ?? keywordOf(node.metaclass)));
       const name = actionNameLine(node);
       if (name) header.push(name);
-      const expression = expressionLine(index, node, context);
-      if (expression) header.push(expression);
+      header.push(...expressionLines(index, node, context));
       if (node.metaclass === "AcceptActionUsage") shape = "af-accept";
       else if (node.metaclass === "SendActionUsage") shape = "af-send";
     } else {
@@ -406,7 +391,7 @@ export function buildActionFlow(context: BuildContext): SceneContent {
     }
     if (style) {
       const origin = nodes[edge.origin];
-      const labels = edge.kind === "succession" ? guardLabel(origin?.successionGuard ?? null) : flowLabel(context, edge.origin);
+      const labels = edge.kind === "succession" ? guardLabel(origin?.successionGuard ?? null) : flowLabels(context, edge.origin);
       sceneEdges.push({ ...draft, style, labels });
       return;
     }

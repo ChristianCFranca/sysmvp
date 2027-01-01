@@ -1,0 +1,940 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ScalarValues.kerml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     90,
+     14,
+     90,
+     23
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     91,
+     11,
+     91,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     91,
+     27,
+     91,
+     35
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     92,
+     18,
+     92,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     92,
+     28,
+     92,
+     32
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     93,
+     8,
+     93,
+     88
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     93,
+     21,
+     93,
+     28
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     93,
+     33,
+     93,
+     40
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     93,
+     43,
+     93,
+     50
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     93,
+     53,
+     93,
+     60
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     93,
+     63,
+     93,
+     70
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     93,
+     73,
+     93,
+     80
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     94,
+     18,
+     94,
+     24
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     94,
+     56,
+     94,
+     63
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     94,
+     100,
+     94,
+     113
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     95,
+     8,
+     95,
+     66
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     95,
+     30,
+     95,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     95,
+     52,
+     95,
+     65
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     98,
+     9,
+     98,
+     23
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Receiver"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Reporting"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Reporting::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Reporting::::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Reporting::::::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Reporting::average"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Reporting::groundStation"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::Reporting::report"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "ActionFlowDetails::longSubactions"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ScalarValues::Real"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 5,
+    "ownerQualifiedName": "ActionFlowDetails::Reporting",
+    "metaclass": "AssignmentActionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 15,
+    "ownerQualifiedName": "ActionFlowDetails::Reporting",
+    "metaclass": "SendActionUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 6,
+    "ownerQualifiedName": "ActionFlowDetails::Reporting::",
+    "metaclass": "ReferenceUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 6,
+    "ownerQualifiedName": "ActionFlowDetails::Reporting::::",
+    "metaclass": "Feature",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 6,
+    "ownerQualifiedName": "ActionFlowDetails::Reporting::::::",
+    "metaclass": "ReferenceUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "containment",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "assignTarget",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "containment",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "expressionOperand",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "expressionOperand",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "expressionOperand",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "expressionOperand",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "expressionOperand",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "expressionOperand",
+    "ordinal": 20
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "sendTarget",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 3,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 4,
+    "relationshipKind": "containment",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 5,
+    "relationshipKind": "typing",
+    "ordinal": 26
+   },
+   {
+    "kind": "relationship",
+    "source": 6,
+    "relationshipKind": "typing",
+    "ordinal": 35
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "expressionOperand",
+    "ordinal": 29
+   },
+   {
+    "kind": "relationship",
+    "source": 7,
+    "relationshipKind": "sendTarget",
+    "ordinal": 31
+   }
+  ],
+  "selectedView": {
+   "reference": 8,
+   "kind": "state-transition-view",
+   "name": "longSubactions",
+   "source": 18
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "state-transition-view",
+   "exposedRoots": [
+    0
+   ],
+   "nodes": [
+    {
+     "reference": 1,
+     "presentationKey": "p:43f69a286f75cdbbb2f01e728dfd5ee0477e82e1bdb7727573f2a636c87994d6",
+     "metaclass": "StateDefinition",
+     "notationRole": "definition",
+     "name": "Reporting",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        8,
+        7
+       ]
+      },
+      {
+       "kind": "actions",
+       "provenance": "direct",
+       "members": [
+        3,
+        2,
+        1
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:442855e9f13b24b93e03cf7ddcd8095e5b7df097864204332fddecbdbe31945a",
+     "metaclass": "SendActionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 15,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": "exit",
+     "successionGuard": null,
+     "featureDirection": null,
+     "actionText": "new Reading(average, 1.0, 0.5) to groundStation"
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:b81659276d2aad4560db7e47ea0ed54a269ff1de1262542cc3c83ae70ad5e907",
+     "metaclass": "SendActionUsage",
+     "notationRole": "usage",
+     "name": "report",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 12,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": "do",
+     "successionGuard": null,
+     "featureDirection": null,
+     "actionText": "new Reading(temperature = average, pressure = 1.0, humidity = 0.5) to groundStation"
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:e9de7ff012f07bcffb072e6b362b5ef83b27441505caa80a41341a74910869de",
+     "metaclass": "AssignmentActionUsage",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 0,
+     "source": 5,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        4
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": "entry",
+     "successionGuard": null,
+     "featureDirection": null,
+     "actionText": "average := (average + average + average + average + average) / 5.0"
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:247797b069a379bcfe5f02ebf4e4a55b56e2494d7e9f1d8e113eb9d4c7b77e50",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 3,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "members",
+       "provenance": "direct",
+       "members": [
+        5
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:ca48cce0210fc138eeb128370f9c631afdccda7d7ed55420ce9e86cad1484a55",
+     "metaclass": "Feature",
+     "notationRole": "unsupported",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 4,
+     "source": 6,
+     "compartments": [
+      {
+       "kind": "attributes",
+       "provenance": "direct",
+       "members": [
+        6
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 14,
+     "presentationKey": "p:5d4f99e5af1f77d2bea2fd1a901299eaca32377134915777189c775692b2dd32",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 5,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:c2964ccee1d39748a488ddfe02e1bf1455ee9d679dabe44dbcac3b8491bcbc2a",
+     "metaclass": "AttributeUsage",
+     "notationRole": "usage",
+     "name": "average",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 9,
+        "label": "Real"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:dfde2008600321d0c9b368000e48fd317849e2ba09afd5ddbaa112d48846a9ae",
+     "metaclass": "ReferenceUsage",
+     "notationRole": "reference-usage",
+     "name": "groundStation",
+     "typing": {
+      "status": "resolved",
+      "types": [
+       {
+        "reference": 0,
+        "label": "Receiver"
+       }
+      ]
+     },
+     "owner": 0,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": "in",
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": "in"
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 20,
+     "source": 3,
+     "kind": "assignTarget",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 22,
+     "source": 3,
+     "kind": "expressionOperand",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 7
+    },
+    {
+     "reference": 23,
+     "source": 3,
+     "kind": "expressionOperand",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 8
+    },
+    {
+     "reference": 24,
+     "source": 3,
+     "kind": "expressionOperand",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 25,
+     "source": 3,
+     "kind": "expressionOperand",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 10
+    },
+    {
+     "reference": 26,
+     "source": 3,
+     "kind": "expressionOperand",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 11
+    },
+    {
+     "reference": 27,
+     "source": 1,
+     "kind": "expressionOperand",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 16
+    },
+    {
+     "reference": 28,
+     "source": 1,
+     "kind": "sendTarget",
+     "target": {
+      "status": "resolved",
+      "node": 8
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 31,
+     "source": 7,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 9
+     },
+     "provenance": "authored",
+     "navigation": 4
+    },
+    {
+     "reference": 33,
+     "source": 2,
+     "kind": "expressionOperand",
+     "target": {
+      "status": "resolved",
+      "node": 7
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 34,
+     "source": 2,
+     "kind": "sendTarget",
+     "target": {
+      "status": "resolved",
+      "node": 8
+     },
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 32,
+     "source": 8,
+     "kind": "typing",
+     "target": {
+      "status": "resolved",
+      "reference": 0
+     },
+     "provenance": "authored",
+     "navigation": 2
+    }
+   ],
+   "edges": [
+    {
+     "reference": 15,
+     "source": 0,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 5
+    },
+    {
+     "reference": 21,
+     "source": 3,
+     "target": 4,
+     "origin": 4,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 29,
+     "source": 4,
+     "target": 5,
+     "origin": 5,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 30,
+     "source": 5,
+     "target": 6,
+     "origin": 6,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 6
+    },
+    {
+     "reference": 16,
+     "source": 0,
+     "target": 1,
+     "origin": 1,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 17,
+     "source": 0,
+     "target": 7,
+     "origin": 7,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 3
+    },
+    {
+     "reference": 18,
+     "source": 0,
+     "target": 2,
+     "origin": 2,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 19,
+     "source": 0,
+     "target": 8,
+     "origin": 8,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 1
+    }
+   ],
+   "metadata": {
+    "states": [
+     0
+    ],
+    "initialNodes": [],
+    "finalNodes": []
+   },
+   "scene": {
+    "kind": "state-transition",
+    "frame": {
+     "id": "state-machine",
+     "label": "Reporting",
+     "navigation": 0
+    },
+    "vertices": [],
+    "transitions": []
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "longSubactions",
+   "shortName": null,
+   "qualifiedName": "ActionFlowDetails::longSubactions",
+   "source": {
+    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+    "range": [
+     98,
+     9,
+     98,
+     23
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "StateTransitionView",
+    "shortName": "stv",
+    "qualifiedName": "StandardViewDefinitions::StateTransitionView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      52,
+      19,
+      52,
+      38
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Reporting",
+      "shortName": null,
+      "qualifiedName": "ActionFlowDetails::Reporting",
+      "source": {
+       "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+       "range": [
+        90,
+        14,
+        90,
+        23
+       ]
+      }
+     },
+     "path": "Reporting"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 1,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 1
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

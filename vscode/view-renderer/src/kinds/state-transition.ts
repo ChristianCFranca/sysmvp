@@ -21,7 +21,7 @@
 // The product names each vertex's node (`StateVertex.node`) and each transition's origin node
 // (`StateTransition.origin`); this module places by those indexes and never matches by name.
 import type { ProductNode, Projection } from "../input.ts";
-import { compartmentsOf, documentationLines, draftNode, identification, isPrefixAnnotation, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels, valueText, withGraphicalCompartment } from "../generic.ts";
+import { actionTextLines, compartmentsOf, documentationLines, draftNode, identification, isPrefixAnnotation, keywordOf, memberLine, nameLine, prefixKeywords, typeLabels, withGraphicalCompartment } from "../generic.ts";
 import type { BuildContext, RendererModule, ShapePainter } from "../registry.ts";
 import { boxPainter, isProse, nodeGroup, wrappingBox, type BoxStyle } from "../paint/shapes.ts";
 import { attrs } from "../paint/svg.ts";
@@ -70,16 +70,17 @@ export function vertexNodes(scene: StateScene): { byNode: Map<number, VertexMatc
 /**
  * `entry lockDoor : LockDoor`, or for an accept, send or assignment action its own declaration:
  * `entry assign count := 0`, `do action report : Report send r to base` (8.2.3.18
- * `state-subaction-declaration`), or `entry action` when only its body is written. `undefined`
- * for an empty `entry;`, which only starts the initial succession.
+ * `state-subaction-declaration`), or `entry action` when only its body is written. Nothing
+ * for an empty `entry;`, which only starts the initial succession. A long declaration continues on
+ * further lines, indented.
  */
-function subactionLine(node: ProductNode): TextLine | undefined {
+function subactionLines(node: ProductNode): TextLine[] {
   const types = typeLabels(node);
   const line: TextLine = [run(`${node.stateSubaction} `, "keyword")];
   const name = identification(node);
   const isNamed = name !== "" || types.length > 0;
   if (!isNamed && node.actionText === undefined) {
-    return node.metaclass === "PerformActionUsage" ? [...line, run("action", "keyword")] : undefined;
+    return node.metaclass === "PerformActionUsage" ? [[...line, run("action", "keyword")]] : [];
   }
   if (isNamed) {
     // `ActionNodeUsageDeclaration = 'action' UsageDeclaration?` (8.2.2.17.2).
@@ -88,9 +89,11 @@ function subactionLine(node: ProductNode): TextLine | undefined {
     if (types.length > 0) line.push(run(" : ", "memberType"), run(types.join(", "), "memberType"));
   }
   if (node.actionText !== undefined) {
-    line.push(run(`${isNamed ? " " : ""}${keywordOf(node.metaclass)} `, "keyword"), run(valueText(node.actionText), "member"));
+    const [first = "", ...rest] = actionTextLines(node.actionText);
+    line.push(run(`${isNamed ? " " : ""}${keywordOf(node.metaclass)} `, "keyword"), run(first, "member"));
+    return [line, ...rest.map((text): TextLine => [run(`  ${text}`, "member")])];
   }
-  return line;
+  return [line];
 }
 
 const SUBACTION_ORDER = ["entry", "do", "exit"];
@@ -189,8 +192,8 @@ export function stateTransitionContent(context: BuildContext): SceneContent {
         draft.children.push(box(child));
         listed.add(child);
       } else if (childNode.stateSubaction) {
-        const line = subactionLine(childNode);
-        if (line) subactions.push({ order: SUBACTION_ORDER.indexOf(childNode.stateSubaction), line });
+        const order = SUBACTION_ORDER.indexOf(childNode.stateSubaction);
+        for (const line of subactionLines(childNode)) subactions.push({ order, line });
         listed.add(child);
       } else if (childNode.metaclass === "SuccessionAsUsage") {
         // A succession between states is an edge; it never becomes a feature line.
