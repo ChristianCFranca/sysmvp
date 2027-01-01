@@ -75,7 +75,7 @@ function factsOf(projection: Projection): UseCaseFacts {
   return facts;
 }
 
-const isUseCase = (node: ProductNode) => node.metaclass in USE_CASE_KEYWORDS;
+export const isUseCase = (node: ProductNode) => node.metaclass in USE_CASE_KEYWORDS;
 
 /**
  * The role of a use case parameter drawn beside its use case. An included use case keeps its

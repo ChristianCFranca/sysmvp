@@ -300,7 +300,7 @@ pub struct DiagramNode {
     #[serde(default)]
     #[ts(optional)]
     pub required_constraint_text: Option<String>,
-    /// A use case's objective for its `objective` compartment: the objective's documentation,
+    /// A case's objective for its `objective` compartment: the objective's documentation,
     /// else its name.
     #[serde(default)]
     #[ts(optional)]
@@ -309,7 +309,7 @@ pub struct DiagramNode {
     #[serde(default)]
     #[ts(optional)]
     pub objective_is_name: Option<bool>,
-    /// `true` when the use case takes its objective from an element it specializes, such as its
+    /// `true` when the case takes its objective from an element it specializes, such as its
     /// definition.
     #[serde(default)]
     #[ts(optional)]

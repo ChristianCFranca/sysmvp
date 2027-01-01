@@ -21,7 +21,7 @@ describe("state transition view", () => {
     expect(machine.shape).toBe(STATE_SHAPES.stateDefinition);
     expect(text(machine.header[0])).toBe("«state def»");
     // The attribute the guard reads stays a feature line; transitions and successions do not.
-    expect(machine.compartments.map((compartment) => compartment.title)).toEqual(["attributes"]);
+    expect(machine.compartments.map((compartment) => compartment.title)).toEqual(["attributes", "state transition"]);
     expect(machine.compartments[0].lines.map(text)).toEqual(["doorClosed : Boolean"]);
   });
 
@@ -39,8 +39,7 @@ describe("state transition view", () => {
 
   it("lists entry, do and exit actions in one compartment, in that order", () => {
     const running = named(scene.nodes, "running")!;
-    expect(running.compartments).toHaveLength(1);
-    expect(running.compartments[0].title).toBeUndefined();
+    expect(running.compartments.map(({ title }) => title)).toEqual([undefined, "state transition"]);
     expect(running.compartments[0].lines.map(text)).toEqual(["entry lockDoor : LockDoor", "do agitate : Agitate", "exit unlockDoor : UnlockDoor"]);
     // A nested machine: its own initial pseudostate and states.
     expect(running.children.map((child) => child.shape)).toEqual([STATE_SHAPES.initial, STATE_SHAPES.state, STATE_SHAPES.state]);

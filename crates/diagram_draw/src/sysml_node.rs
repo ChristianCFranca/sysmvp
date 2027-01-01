@@ -281,7 +281,7 @@ pub fn collect_compartments(
 
     let mut collapsible_sections = Vec::new();
     let mut objective_section = None;
-    // A use case's objective compartment (SysML Table 23): its documentation, one line each.
+    // A case's objective compartment (SysML Table 23): its documentation, one line each.
     if let Some(objective) = attributes.get("objective").and_then(Value::as_str) {
         let items: Vec<DetailItem> = objective
             .lines()

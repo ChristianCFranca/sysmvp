@@ -131,14 +131,14 @@ pub struct DiagramSatisfaction {
     pub reasons: Box<[String]>,
 }
 
-/// What the `objective` compartment of a use case says.
+/// What the `objective` compartment of a case says.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DiagramObjective {
     pub identity: SymbolId,
     /// The texts of its own `doc` comments that say something, in authored order. Without one, the
     /// compartment shows its name.
     pub documentation: Box<[crate::TextId]>,
-    /// Whether the use case declares no objective and this is the one of an element it
+    /// Whether the case declares no objective and this is the one of an element it
     /// specializes, such as its definition.
     pub is_inherited: bool,
 }
@@ -164,8 +164,8 @@ pub struct DiagramElement {
     pub name_is_implied: bool,
     /// The authored result expression of an anonymous required constraint in a General View.
     pub required_constraint_text: Option<Box<str>>,
-    /// A use case's objective, as its `objective` compartment shows it in a General View
-    /// (SysML Table 23).
+    /// The objective of a case, as its `objective` compartment shows it in a General View and in an
+    /// Action Flow View (SysML 8.2.3.22, Table 23).
     pub objective: Option<DiagramObjective>,
     /// The effective short name (`<'SYS-01'>`), drawn before the name in a name compartment
     /// (`definition-name-with-alias`, `usage-name-with-alias`). A requirement's ID (SysML 7.21.2).
@@ -1473,10 +1473,10 @@ impl PublishedResolution {
             };
             let mut has_members = false;
             for child in &children {
-                // A use case's objective is drawn in its `objective` compartment, not as a node,
+                // A case's objective is drawn in its `objective` compartment, not as a node,
                 // unless a tree has a box for what it holds, as for a concern it frames.
-                if view_entry.kind() == DiagramViewKind::General
-                    && is_use_case(
+                if draws_objectives(view_entry.kind())
+                    && is_case(
                         all.get(&owner)
                             .map_or(ElementKind::Package, |entry| entry.kind),
                     )
@@ -1904,10 +1904,8 @@ impl PublishedResolution {
                         && identification.as_ref().is_some_and(|identification| {
                             matches!(identification.name, crate::EffectiveName::Resolved(_))
                         }),
-                    objective: if view_entry.kind() == DiagramViewKind::General
-                        && is_use_case(entry.kind)
-                    {
-                        self.use_case_objective(entry.identity)
+                    objective: if draws_objectives(view_entry.kind()) && is_case(entry.kind) {
+                        self.case_objective(entry.identity)
                     } else {
                         None
                     },
@@ -4362,7 +4360,7 @@ impl PublishedResolution {
 
     /// The objective `case` declares, else the one it inherits from the model: every case also has
     /// one from the library, which says nothing about it.
-    fn use_case_objective(&self, case: SymbolId) -> Option<DiagramObjective> {
+    fn case_objective(&self, case: SymbolId) -> Option<DiagramObjective> {
         let declaration = self.model.declaration_of(case)?;
         let own = self
             .model
@@ -4573,6 +4571,11 @@ fn is_declaration_structure(kind: ElementKind) -> bool {
 
 fn is_case(kind: ElementKind) -> bool {
     kind.conforms_to(ElementKind::CaseDefinition) || kind.conforms_to(ElementKind::CaseUsage)
+}
+
+/// The views whose boxes have compartments and can show a case.
+fn draws_objectives(view: DiagramViewKind) -> bool {
+    matches!(view, DiagramViewKind::General | DiagramViewKind::ActionFlow)
 }
 
 fn is_use_case(kind: ElementKind) -> bool {

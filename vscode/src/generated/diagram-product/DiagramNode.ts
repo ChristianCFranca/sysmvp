@@ -21,7 +21,7 @@ nameIsImplied?: boolean,
  */
 requiredConstraintText?: string,
 /**
- * A use case's objective for its `objective` compartment: the objective's documentation,
+ * A case's objective for its `objective` compartment: the objective's documentation,
  * else its name.
  */
 objective?: string,
@@ -30,7 +30,7 @@ objective?: string,
  */
 objectiveIsName?: boolean,
 /**
- * `true` when the use case takes its objective from an element it specializes, such as its
+ * `true` when the case takes its objective from an element it specializes, such as its
  * definition.
  */
 objectiveIsInherited?: boolean,
