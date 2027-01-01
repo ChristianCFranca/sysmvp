@@ -72,6 +72,12 @@ macro_rules! ast_traversal {
                 self.visit_declaration_name_state(state);
             }
 
+            /// Called for the short name of a declaration, the `NAME` between `<` and `>`; the
+            /// default treats it as any other declaration name.
+            fn visit_short_name(&mut self, name: &$($mutability)? DeclarationName) {
+                self.visit_declaration_name(name);
+            }
+
             /// Visits the explicit lexical validity of a declaration name.
             fn visit_declaration_name_state(&mut self, state: &$($mutability)? DeclarationNameState) {
                 match state {
@@ -2022,7 +2028,7 @@ macro_rules! ast_traversal {
         pub fn walk_identification<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Identification) {
             let Identification { short_name, name } = node;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
@@ -2288,7 +2294,7 @@ macro_rules! ast_traversal {
         pub fn walk_qualified_identification<V: $Visitor>(visitor: &mut V, node: &$($mutability)? QualifiedIdentification) {
             let QualifiedIdentification { short_name, name } = node;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_namespace_name(inner);
@@ -2912,7 +2918,7 @@ macro_rules! ast_traversal {
                 visitor.visit_declaration_name(inner);
             }
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
@@ -2956,7 +2962,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let ExhibitState { direction, is_derived, is_abstract, is_reference, is_individual, name, short_name, state_reference, typing, multiplicity, subsets, redefines, references, body_modifier, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = direction {
                 visitor.visit_in_out_value(inner);
@@ -3007,7 +3013,7 @@ macro_rules! ast_traversal {
                 visitor.visit_declaration_name(inner);
             }
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
@@ -3178,7 +3184,7 @@ macro_rules! ast_traversal {
                 visitor.visit_declaration_name(inner);
             }
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
@@ -3676,7 +3682,7 @@ macro_rules! ast_traversal {
                 visitor.visit_declaration_name(inner);
             }
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
@@ -3734,7 +3740,7 @@ macro_rules! ast_traversal {
                 visitor.visit_declaration_name(inner);
             }
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
@@ -3867,7 +3873,7 @@ macro_rules! ast_traversal {
                 visitor.visit_declaration_name(inner);
             }
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
@@ -4070,7 +4076,7 @@ macro_rules! ast_traversal {
                 visitor.visit_usage_extension_keyword(inner);
             }
             visitor.visit_end_decl_introducer(introducer);
-            if let Some(inner) = short_name { visitor.visit_declaration_name(inner); }
+            if let Some(inner) = short_name { visitor.visit_short_name(inner); }
             visitor.visit_end_identity(identity);
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
@@ -4139,7 +4145,7 @@ macro_rules! ast_traversal {
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
-            if let Some(inner) = short_name { visitor.visit_declaration_name(inner); }
+            if let Some(inner) = short_name { visitor.visit_short_name(inner); }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
             }
@@ -4371,7 +4377,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let MetadataUsage { name, short_name, type_reference, about_targets, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
@@ -4507,7 +4513,7 @@ macro_rules! ast_traversal {
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
-            if let Some(inner) = short_name { visitor.visit_declaration_name(inner); }
+            if let Some(inner) = short_name { visitor.visit_short_name(inner); }
             if let Some(inner) = occurrence_reference {
                 visitor.visit_qualified_reference(inner);
             }
@@ -4798,7 +4804,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let AssertConstraintMember { declaration_name, short_name, target, typing, multiplicity, subsets, redefines, references, body, is_negated, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = declaration_name {
                 visitor.visit_declaration_name(inner);
@@ -4905,7 +4911,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let SuccessionUsage { succession_keyword_span, name, short_name, type_name, multiplicity, source, source_multiplicity, target, target_multiplicity, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = succession_keyword_span {
                 visitor.visit_span(inner);
@@ -4971,7 +4977,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let Bind { binding_name, binding_short_name, binding_type, binding_multiplicity, left, left_multiplicity, right, right_multiplicity, body } = &$($mutability)? node.value;
             if let Some(inner) = binding_short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = binding_name {
                 visitor.visit_declaration_name(inner);
@@ -5001,7 +5007,7 @@ macro_rules! ast_traversal {
                 InterfaceUsage::TypedConnect { prefix, name, short_name, typing, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, part, body } => {
                     visitor.visit_occurrence_usage_prefix(prefix);
                     if let Some(inner) = short_name {
-                        visitor.visit_declaration_name(inner);
+                        visitor.visit_short_name(inner);
                     }
                     if let Some(inner) = name {
                         visitor.visit_declaration_name(inner);
@@ -5042,7 +5048,7 @@ macro_rules! ast_traversal {
                 InterfaceUsage::Declaration { prefix, name, short_name, typing, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, body } => {
                     visitor.visit_occurrence_usage_prefix(prefix);
                     if let Some(inner) = short_name {
-                        visitor.visit_declaration_name(inner);
+                        visitor.visit_short_name(inner);
                     }
                     if let Some(inner) = name {
                         visitor.visit_declaration_name(inner);
@@ -5191,7 +5197,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let BindingConnectorUsage { all, name, short_name, multiplicity, uses_of_keyword, uses_bind_keyword, left, right, body } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             let _ = all;
             if let Some(inner) = name {
@@ -5529,7 +5535,7 @@ macro_rules! ast_traversal {
             let InOutDecl { direction, kind, is_reference, is_var, name, short_name, subsets, type_name, multiplicity, multiplicity_modifiers, redefines, value, body, membership } = &$($mutability)? node.value;
             visitor.visit_membership(membership);
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             visitor.visit_in_out_value(direction);
             if let Some(inner) = kind {
@@ -5707,7 +5713,7 @@ macro_rules! ast_traversal {
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
-            if let Some(inner) = short_name { visitor.visit_declaration_name(inner); }
+            if let Some(inner) = short_name { visitor.visit_short_name(inner); }
             if let Some(inner) = type_name {
                 visitor.visit_qualified_reference(inner);
             }
@@ -6022,7 +6028,7 @@ macro_rules! ast_traversal {
             let FirstStmt { membership, succession_name, succession_short_name, succession_type, succession_multiplicity, first, first_multiplicity, then, then_multiplicity, body } = &$($mutability)? node.value;
             visitor.visit_membership(membership);
             if let Some(inner) = succession_short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = succession_name {
                 visitor.visit_declaration_name(inner);
@@ -6270,7 +6276,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let AllocationUsage { name, short_name, typing, subsets, redefines, references, source, target, nary_ends, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
@@ -6500,7 +6506,7 @@ macro_rules! ast_traversal {
                 visitor.visit_span(inner);
             }
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = direction {
                 visitor.visit_in_out_value(inner);
@@ -6549,7 +6555,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let Transition { name, short_name, source, is_initial, accept, guard, effect, target, body } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
@@ -6727,7 +6733,7 @@ macro_rules! ast_traversal {
             let StakeholderMember { membership, declaration_name, short_name, target, type_name, is_redefinition } = &$($mutability)? node.value;
             visitor.visit_membership(membership);
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = declaration_name {
                 visitor.visit_declaration_name(inner);
@@ -6759,7 +6765,7 @@ macro_rules! ast_traversal {
                 visitor.visit_declaration_name(inner);
             }
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
@@ -6937,7 +6943,7 @@ macro_rules! ast_traversal {
                 visitor.visit_declaration_name(inner);
             }
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
@@ -6988,7 +6994,7 @@ macro_rules! ast_traversal {
                 visitor.visit_single_target_subsetting(inner);
             }
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = multiplicity {
                 visitor.visit_multiplicity(inner);
@@ -7007,7 +7013,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let EnumerationUsage { name, short_name, typing, multiplicity, subsets, redefines, references, value, body, is_end, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
@@ -7100,7 +7106,7 @@ macro_rules! ast_traversal {
                 visitor.visit_declaration_name(inner);
             }
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
@@ -7126,7 +7132,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let ConcernUsage { name, short_name, is_abstract, is_individual, typing, multiplicity, subsets, redefines, references, body, is_definition, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
@@ -7176,7 +7182,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let CaseUsage { name, short_name, typing, multiplicity, subsets, redefines, references, is_abstract, is_variation, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
@@ -7225,7 +7231,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let AnalysisCaseUsage { prefix, name, short_name, typing, subsets, redefines, references, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             visitor.visit_occurrence_usage_prefix(prefix);
             if let Some(inner) = name {
@@ -7271,7 +7277,7 @@ macro_rules! ast_traversal {
             let VerificationCaseUsage { name, short_name, typing, multiplicity, subsets, redefines, references, is_abstract, is_variation, body, membership } = &$($mutability)? node.value;
             let _ = is_variation;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
@@ -7303,7 +7309,7 @@ macro_rules! ast_traversal {
             let UseCaseUsage { name, short_name, typing, is_abstract, is_variation, multiplicity, subsets, redefines, references, body, membership } = &$($mutability)? node.value;
             let _ = is_variation;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
@@ -7474,7 +7480,7 @@ macro_rules! ast_traversal {
             let ReturnRef { membership, name, short_name, multiplicity, value, body } = &$($mutability)? node.value;
             visitor.visit_membership(membership);
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
@@ -7657,7 +7663,7 @@ macro_rules! ast_traversal {
                 visitor.visit_declaration_name(inner);
             }
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             for inner in extension_keywords {
                 visitor.visit_usage_extension_keyword(inner);
@@ -7715,7 +7721,7 @@ macro_rules! ast_traversal {
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
-            if let Some(inner) = short_name { visitor.visit_declaration_name(inner); }
+            if let Some(inner) = short_name { visitor.visit_short_name(inner); }
             for inner in references {
                 visitor.visit_single_target_subsetting(inner);
             }
@@ -7974,7 +7980,7 @@ macro_rules! ast_traversal {
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
-            if let Some(inner) = short_name { visitor.visit_declaration_name(inner); }
+            if let Some(inner) = short_name { visitor.visit_short_name(inner); }
             if let Some(inner) = type_name {
                 visitor.visit_qualified_reference(inner);
             }
@@ -8246,7 +8252,7 @@ macro_rules! ast_traversal {
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
-            if let Some(inner) = short_name { visitor.visit_declaration_name(inner); }
+            if let Some(inner) = short_name { visitor.visit_short_name(inner); }
             if let Some(inner) = typing {
                 visitor.visit_typing_relationship(inner);
             }
@@ -8374,7 +8380,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let ViewpointUsage { name, short_name, typing, subsets, redefines, references, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
@@ -8401,7 +8407,7 @@ macro_rules! ast_traversal {
             visitor.visit_span(&$($mutability)? node.span);
             let RenderingUsage { is_abstract, name, short_name, type_name, typing, multiplicity, multiplicity_modifiers, subsets, redefines, references, value, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             let _ = is_abstract;
             if let Some(inner) = name {
@@ -8585,7 +8591,7 @@ macro_rules! ast_traversal {
             }
             let _ = is_all;
             if let Some(inner) = short_name {
-                visitor.visit_declaration_name(inner);
+                visitor.visit_short_name(inner);
             }
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);

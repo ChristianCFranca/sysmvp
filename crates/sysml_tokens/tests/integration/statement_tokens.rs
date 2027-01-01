@@ -3,7 +3,7 @@
 
 use sysml_tokens::{
     ast_semantic_ranges, semantic_tokens_full, TYPE_DEFINITION, TYPE_ENUM_VALUE, TYPE_KEYWORD,
-    TYPE_NAMES, TYPE_PROPERTY, TYPE_RELATIONSHIP, TYPE_TYPE, TYPE_USAGE,
+    TYPE_NAMES, TYPE_PROPERTY, TYPE_RELATIONSHIP, TYPE_STRING, TYPE_TYPE, TYPE_USAGE,
 };
 
 /// Token types for `content`, as `(line, word, type)` in document order.
@@ -244,7 +244,7 @@ fn named_assign_and_terminate_headers_keep_precise_roles_in_definitions_and_usag
             statement,
             &[
                 ("action", TYPE_KEYWORD),
-                (short, TYPE_USAGE),
+                (short, TYPE_STRING),
                 (name, TYPE_USAGE),
                 ("Work", TYPE_TYPE),
                 (keyword, TYPE_KEYWORD),
@@ -255,6 +255,6 @@ fn named_assign_and_terminate_headers_keep_precise_roles_in_definitions_and_usag
     assert_line(
         source,
         "action def <work>",
-        &[("work", TYPE_DEFINITION), ("Work", TYPE_DEFINITION)],
+        &[("work", TYPE_STRING), ("Work", TYPE_DEFINITION)],
     );
 }

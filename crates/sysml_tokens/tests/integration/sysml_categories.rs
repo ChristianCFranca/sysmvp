@@ -3,8 +3,8 @@
 
 use sysml_tokens::{
     legend_token_types, semantic_tokens_for_text, TYPE_COMMENT, TYPE_DEFINITION, TYPE_DOC,
-    TYPE_ENUM_VALUE, TYPE_KEYWORD, TYPE_METADATA, TYPE_NAMES, TYPE_OPERATOR, TYPE_RELATIONSHIP,
-    TYPE_REQUIREMENT, TYPE_TYPE, TYPE_USAGE,
+    TYPE_ENUM_VALUE, TYPE_KEYWORD, TYPE_METADATA, TYPE_NAMES, TYPE_NAMESPACE, TYPE_OPERATOR,
+    TYPE_RELATIONSHIP, TYPE_REQUIREMENT, TYPE_STRING, TYPE_TYPE, TYPE_USAGE,
 };
 
 /// `(line, text, type)` for every token of `content`.
@@ -90,7 +90,7 @@ fn requirements_and_relationship_keywords() {
     let content = "package P {\n    part def Vehicle;\n    requirement def <'R1'> MassReq;\n    concern def Safety;\n    requirement massReq : MassReq;\n    part v : Vehicle;\n    satisfy massReq by v;\n    part def Car specializes Vehicle;\n}\n";
     let t = tokens(content);
     assert_type(&t, 2, "MassReq", TYPE_REQUIREMENT);
-    assert_type(&t, 2, "'R1'", TYPE_REQUIREMENT);
+    assert_type(&t, 2, "'R1'", TYPE_STRING);
     assert_type(&t, 4, "massReq", TYPE_REQUIREMENT);
     assert_type(&t, 6, "satisfy", TYPE_RELATIONSHIP);
     assert_type(&t, 7, "specializes", TYPE_RELATIONSHIP);
@@ -192,7 +192,7 @@ fn both_brackets_of_a_short_name_are_operators() {
             "line {line}; all tokens: {t:?}"
         );
     }
-    assert_type(&t, 1, "'CONC-01'", TYPE_REQUIREMENT);
+    assert_type(&t, 1, "'CONC-01'", TYPE_STRING);
 }
 
 #[test]
@@ -202,4 +202,93 @@ fn both_comparison_directions_are_operators() {
     assert_eq!(angles_on(&t, 3), [("<", TYPE_OPERATOR)]);
     assert_eq!(angles_on(&t, 4), [(">", TYPE_OPERATOR)]);
     assert_eq!(angles_on(&t, 5), [("<", TYPE_OPERATOR)]);
+}
+
+/// A short name looks the same on every kind of element, quoted or not, and never takes the
+/// colour of the name beside it.
+#[test]
+fn a_short_name_is_a_string_on_every_kind_of_element() {
+    let kinds = [
+        ("package", TYPE_NAMESPACE),
+        ("part def", TYPE_DEFINITION),
+        ("part", TYPE_USAGE),
+        ("attribute def", TYPE_DEFINITION),
+        ("attribute", TYPE_USAGE),
+        ("item def", TYPE_DEFINITION),
+        ("item", TYPE_USAGE),
+        ("port def", TYPE_DEFINITION),
+        ("port", TYPE_USAGE),
+        ("occurrence def", TYPE_DEFINITION),
+        ("occurrence", TYPE_USAGE),
+        ("enum def", TYPE_DEFINITION),
+        ("connection def", TYPE_DEFINITION),
+        ("connection", TYPE_USAGE),
+        ("interface def", TYPE_DEFINITION),
+        ("interface", TYPE_USAGE),
+        ("allocation def", TYPE_DEFINITION),
+        ("allocation", TYPE_USAGE),
+        ("flow def", TYPE_DEFINITION),
+        ("action def", TYPE_DEFINITION),
+        ("action", TYPE_USAGE),
+        ("state def", TYPE_DEFINITION),
+        ("state", TYPE_USAGE),
+        ("constraint def", TYPE_DEFINITION),
+        ("constraint", TYPE_USAGE),
+        ("calc def", TYPE_DEFINITION),
+        ("calc", TYPE_USAGE),
+        ("requirement def", TYPE_REQUIREMENT),
+        ("requirement", TYPE_REQUIREMENT),
+        ("concern def", TYPE_REQUIREMENT),
+        ("concern", TYPE_REQUIREMENT),
+        ("case def", TYPE_DEFINITION),
+        ("case", TYPE_USAGE),
+        ("use case def", TYPE_DEFINITION),
+        ("use case", TYPE_USAGE),
+        ("analysis def", TYPE_DEFINITION),
+        ("analysis", TYPE_USAGE),
+        ("verification def", TYPE_DEFINITION),
+        ("verification", TYPE_USAGE),
+        ("view def", TYPE_DEFINITION),
+        ("view", TYPE_USAGE),
+        ("viewpoint def", TYPE_DEFINITION),
+        ("viewpoint", TYPE_USAGE),
+        ("rendering def", TYPE_DEFINITION),
+        ("rendering", TYPE_USAGE),
+        ("metadata def", TYPE_METADATA),
+    ];
+    let mut wrong = Vec::new();
+    for (keyword, expected) in kinds {
+        for id in ["'ID-01'", "ID01"] {
+            let content = format!("package P {{\n    {keyword} <{id}> element;\n}}\n");
+            let t = tokens(&content);
+            for (text, expected) in [(id, TYPE_STRING), ("element", expected)] {
+                let actual = type_of(&t, 1, text).map(|ty| TYPE_NAMES[ty as usize]);
+                if actual != Some(TYPE_NAMES[expected as usize]) {
+                    wrong.push(format!("{keyword} <{id}>: `{text}` is {actual:?}"));
+                }
+            }
+        }
+    }
+    assert!(wrong.is_empty(), "{wrong:#?}");
+}
+
+/// Members of a body, whose declarations the parser reads by other paths than a package's.
+#[test]
+fn a_short_name_is_a_string_inside_a_body() {
+    let content = "package P {\n    use case def U {\n        subject <'S-1'> station : Station;\n        actor <'A-1'> pilot : Pilot;\n        objective <'O-1'> goal;\n    }\n    action def A {\n        in <'I-1'> speed : Real;\n    }\n    enum def E {\n        enum <'E-1'> red;\n    }\n    requirement <'R-1'>;\n}\n";
+    let t = tokens(content);
+    for (line, id) in [
+        (2, "'S-1'"),
+        (3, "'A-1'"),
+        (4, "'O-1'"),
+        (7, "'I-1'"),
+        (10, "'E-1'"),
+        (12, "'R-1'"),
+    ] {
+        assert_type(&t, line, id, TYPE_STRING);
+    }
+    assert_type(&t, 2, "station", TYPE_USAGE);
+    assert_type(&t, 3, "pilot", TYPE_USAGE);
+    assert_type(&t, 7, "speed", TYPE_USAGE);
+    assert_type(&t, 10, "red", TYPE_ENUM_VALUE);
 }

@@ -43,6 +43,9 @@ fn token_index(role: SyntaxRole) -> u32 {
         SyntaxRole::Requirement => TYPE_REQUIREMENT,
         SyntaxRole::Metadata => TYPE_METADATA,
         SyntaxRole::EnumeratedValue => TYPE_ENUM_VALUE,
+        // Nearly every short name is written as a quoted name, which the lexer already paints as
+        // a string; an unquoted one looks the same.
+        SyntaxRole::ShortName => TYPE_STRING,
         SyntaxRole::Documentation => TYPE_DOC,
     }
 }

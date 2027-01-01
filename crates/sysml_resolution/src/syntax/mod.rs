@@ -286,10 +286,10 @@ impl ParsedSource {
     /// Every span the grammar gives a role, in source order.
     ///
     /// The coarse roles of the token-range collector come first. The SysML categories
-    /// (definition, usage, requirement, metadata, enum value, `doc`) then refine them: a
-    /// category on exactly the span of an earlier role replaces that role, and any other
-    /// category span is added. Category spans keep their true multi-line extent, which a `doc`
-    /// body needs.
+    /// (definition, usage, requirement, metadata, enum value, short name, `doc`) then refine
+    /// them: a category on exactly the span of an earlier role replaces that role, and any
+    /// other category span is added. Category spans keep their true multi-line extent, which a
+    /// `doc` body needs.
     pub fn token_roles(&self) -> Vec<(SyntaxRange, SyntaxRole)> {
         let mut roles: Vec<(SyntaxRange, SyntaxRole)> =
             token_ranges::semantic_token_roles(self.inner(), self.source())
@@ -675,6 +675,8 @@ pub enum SyntaxRole {
     Metadata,
     /// The declared name of an enumerated value.
     EnumeratedValue,
+    /// The short name of any declared element, the `'R-01'` of `<'R-01'>`.
+    ShortName,
     /// A `doc` element, keyword through comment body. Only its comment text is repainted.
     Documentation,
 }
