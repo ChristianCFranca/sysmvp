@@ -361,8 +361,8 @@ impl SemanticModelBuilder {
     /// passengers : Person[0..4];`, `actor driver : Person { doc /* ... */ }`, `actor #B a;`)
     /// found in a use-case-family body (`kind` `CaseActor`) or a requirement-family body (`kind`
     /// `RequirementActor`): ownership, the
-    /// `ActorMembership`'s visibility, a `FeatureTyping` reference to the declared type, its
-    /// value, and the `#Tag` extension keywords. The bare untyped form (`actor environment;`)
+    /// `ActorMembership`'s visibility, the typings and other specializations of its
+    /// `UsageDeclaration`, its value, and the `#Tag` extension keywords. The bare untyped form (`actor environment;`)
     /// authors no type, so it contributes the declaration and its membership and no typing
     /// reference.
     pub(crate) fn lower_actor_usage(
@@ -372,8 +372,9 @@ impl SemanticModelBuilder {
         kind: DeclarationKind,
         node: &Node<ActorUsage>,
     ) -> Result<(), ConstructionError> {
-        let name = self.intern_declaration_name(document, node.value.name)?;
-        let short_name = self.intern_short_name(document, node.value.short_name)?;
+        let usage = &node.value.declaration.value;
+        let name = self.intern_declaration_name(document, usage.identification.name)?;
+        let short_name = self.intern_short_name(document, usage.identification.short_name)?;
         let declaration = self.push_typed_declaration(
             document,
             Some(owner),
@@ -382,7 +383,12 @@ impl SemanticModelBuilder {
             node.span,
             DeclarationFacts {
                 short_name,
-                multiplicity: multiplicity_facts(node.value.multiplicity.as_ref()),
+                modifiers: DeclarationModifiers {
+                    ordered: usage.multiplicity_modifiers.is_ordered(),
+                    nonunique: !usage.multiplicity_modifiers.is_unique(),
+                    ..DeclarationModifiers::default()
+                },
+                multiplicity: multiplicity_facts(usage.multiplicity.as_ref()),
                 ..DeclarationFacts::none()
             },
         )?;
@@ -395,26 +401,7 @@ impl SemanticModelBuilder {
             )?,
             node.value.membership.span,
         )?;
-        if let Some(type_name) = node.value.type_name {
-            let span = self.documents[document.index()]
-                .parsed
-                .qualified_reference(type_name)
-                .ok_or(ConstructionError::InvalidParserReference)?
-                .metadata
-                .span;
-            self.push_reference(PendingReference {
-                source: declaration,
-                kind: ReferenceKind::FeatureTyping,
-                document,
-                local: type_name,
-                flags: RelationshipFlags::default(),
-                span,
-                import: None,
-            })?;
-        }
-        if let Some(relationship) = &node.value.redefines {
-            self.lower_subsetting_relationship(document, declaration, relationship)?;
-        }
+        self.lower_usage_declaration_clauses(document, declaration, usage, false, None)?;
         let family = if kind == DeclarationKind::RequirementActor {
             UnsupportedFamily::RequirementDefinitionMember
         } else {

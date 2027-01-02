@@ -430,13 +430,13 @@ impl SemanticModelBuilder {
         let family = UnsupportedFamily::StateDefinitionMember;
         if let TransitionEffect::Accept {
             payload,
-            type_name,
+            typing,
             via,
             ..
         }
         | TransitionEffect::Send {
             payload,
-            type_name,
+            typing,
             via,
             ..
         } = effect
@@ -446,19 +446,19 @@ impl SemanticModelBuilder {
                 _ => None,
             };
             let payload = self.expression_text(document, payload);
-            let payload = self.typed_payload_text(document, &payload, *type_name);
+            let payload = self.typed_payload_text(document, &payload, typing.as_ref());
             self.declaration_facts[declaration.index()].action_node_text =
                 Some(self.action_node_text(document, Some(payload), via.as_ref(), to));
         }
         match effect {
             TransitionEffect::Accept {
                 payload,
-                type_name,
+                typing,
                 via,
                 body,
             } => {
-                self.lower_payload_type(document, declaration, *type_name)?;
-                if type_name.is_none() {
+                self.lower_payload_types(document, declaration, typing.as_ref())?;
+                if typing.is_none() {
                     self.lower_accept_payload_expression(document, declaration, family, payload)?;
                 }
                 if let Some(via) = via {
@@ -476,13 +476,13 @@ impl SemanticModelBuilder {
             }
             TransitionEffect::Send {
                 payload,
-                type_name,
+                typing,
                 via,
                 to,
                 body,
             } => {
-                self.lower_payload_type(document, declaration, *type_name)?;
-                if type_name.is_none() {
+                self.lower_payload_types(document, declaration, typing.as_ref())?;
+                if typing.is_none() {
                     self.lower_constraint_expression(document, declaration, family, payload)?;
                 }
                 if let Some(via) = via {
@@ -759,14 +759,13 @@ impl SemanticModelBuilder {
         match &node.value.effect {
             None => {}
             Some(TransitionEffect::Perform {
-                type_name: Some(type_name),
+                typing: Some(typing),
                 ..
             }) => {
-                self.push_action_binding_reference(
+                self.lower_typing_relationship(
                     document,
                     effect_action.expect("an authored effect always creates its action"),
-                    ReferenceKind::FeatureTyping,
-                    *type_name,
+                    typing,
                 )?;
                 self.lower_state_action_effect(
                     document,
@@ -785,9 +784,7 @@ impl SemanticModelBuilder {
                     expression,
                 )?;
             }
-            Some(TransitionEffect::Perform {
-                type_name: None, ..
-            })
+            Some(TransitionEffect::Perform { typing: None, .. })
             | Some(TransitionEffect::Accept { .. })
             | Some(TransitionEffect::Send { .. })
             | Some(TransitionEffect::Assign { .. }) => {
@@ -1051,25 +1048,14 @@ impl SemanticModelBuilder {
             Visibility::Default,
             span,
         )?;
-        if let Some(type_name) = clause.and_then(|clause| clause.type_name) {
-            let type_span = self.documents[document.index()]
-                .parsed
-                .qualified_reference(type_name)
-                .ok_or(ConstructionError::InvalidParserReference)?
-                .metadata
-                .span;
-            self.push_reference(PendingReference {
-                source: trigger_payload_parameter,
-                kind: ReferenceKind::FeatureTyping,
+        if let Some(typing) = clause.and_then(|clause| clause.typing.as_ref()) {
+            self.lower_typing_relationship_impl(
                 document,
-                local: type_name,
-                flags: RelationshipFlags {
-                    direction: Some(ParameterDirection::InOut),
-                    ..RelationshipFlags::default()
-                },
-                span: type_span,
-                import: None,
-            })?;
+                trigger_payload_parameter,
+                typing,
+                false,
+                Some(ParameterDirection::InOut),
+            )?;
         }
 
         self.lower_value_assignment(

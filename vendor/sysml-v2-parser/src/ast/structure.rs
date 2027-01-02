@@ -2230,9 +2230,9 @@ pub struct SuccessionUsage {
     /// Type of the succession usage itself (BNF `UsageDeclaration`'s `FeatureSpecializationPart`),
     /// e.g. `HappensJustBefore` in the unnamed `succession : HappensJustBefore first a then b;`
     /// (GH-92.3, `Vehicle Example/VehicleIndividuals.sysml:49`). Mirrors
-    /// `FirstStmt::succession_type`'s identical field for the sibling action-body `first`-embedded
+    /// `FirstStmt::succession_typing`'s identical field for the sibling action-body `first`-embedded
     /// form.
-    pub type_name: Option<QualifiedReferenceId>,
+    pub typing: Option<Node<TypingRelationship>>,
     /// Multiplicity of the succession feature itself, e.g. `[seBeforeNum]`.
     pub multiplicity: Option<Node<Multiplicity>>,
     pub source: Node<Expression>,
@@ -2285,8 +2285,9 @@ pub struct Bind {
     pub binding_name: Option<DeclarationName>,
     /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
     pub binding_short_name: Option<DeclarationName>,
-    /// Type of the binding connector itself, e.g. `binding ab1 : AB bind a = b;`.
-    pub binding_type: Option<QualifiedReferenceId>,
+    /// Types of the binding connector itself, e.g. `binding ab1 : AB bind a = b;` or
+    /// `binding ab1 : AB, CD bind a = b;`.
+    pub binding_typing: Option<Node<TypingRelationship>>,
     /// Multiplicity of the binding connector feature itself, e.g. `binding [1] bind ...`
     /// (Systems Library `Domain Libraries/Geometry/ShapeItems.sysml`).
     pub binding_multiplicity: Option<Node<Multiplicity>>,

@@ -2436,7 +2436,7 @@ port def AirPort {
             assert_eq!(decl.value.direction, sysml_v2_parser::ast::InOut::Out);
             // SysMVP Gap 45 fallout: the authored `:>` is a subsets clause, no longer folded
             // into `type_name`.
-            assert!(decl.value.type_name.is_none());
+            assert!(decl.value.typing.is_none());
             assert!(decl.value.subsets.is_some());
         }
         other => panic!("expected InOutDecl, got {:?}", other),

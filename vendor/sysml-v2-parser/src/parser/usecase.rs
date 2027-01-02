@@ -40,15 +40,18 @@ mod use_case_member_tests {
         assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
         assert_eq!(
             node.value
+                .declaration
+                .value
+                .identification
                 .name
                 .map(|n| crate::parser::lex::name_bytes(src, n)),
             Some(&b"environment"[..])
         );
-        assert!(node.value.type_name.is_none());
+        assert!(node.value.declaration.value.typing.is_none());
 
         let (_, node) = actor_usage(input("actor passenger [0..4];")).expect("actor with mult");
-        assert!(node.value.type_name.is_none());
-        assert!(node.value.multiplicity.is_some());
+        assert!(node.value.declaration.value.typing.is_none());
+        assert!(node.value.declaration.value.multiplicity.is_some());
 
         assert!(
             actor_usage(input("actor ;")).is_ok(),
@@ -984,27 +987,8 @@ fn actor_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ActorUsage>> {
     let (input, _) = ws_and_notes(input)?;
     let (input, extension_keywords) =
         crate::parser::occurrence_prefix::usage_extension_keywords(input);
-    // `Identification = ( '<' declaredShortName '>' )? ( declaredName )?` (SysML BNF 42), reached
-    // through `ActorUsage : PartUsage = 'actor' Usage`, so both halves are optional and either
-    // may be written alone.
-    let (input, identity) = crate::parser::lex::identification_before(input, &[b"redefines"])?;
-    let short_name = identity.short_name;
-    let n = identity.name;
-    let (input, leading_redefines) = crate::parser::usage::optional_redefinition(input)?;
-    // The typing is optional: `actor environment;` / `actor passenger [0..4];` (OMG spec
-    // Annex A; sysmvp Gap 46). Identification may also be empty.
-    let (input, type_name) = opt(preceded(
-        preceded(ws_and_notes, tag(&b":"[..])),
-        preceded(ws_and_notes, qualified_reference),
-    ))
-    .parse(input)?;
-    let (input, multiplicity) = opt(multiplicity_node).parse(input)?;
-    let (input, trailing_redefines) = if leading_redefines.is_none() {
-        crate::parser::usage::optional_redefinition(input)?
-    } else {
-        (input, None)
-    };
-    let redefines = leading_redefines.or(trailing_redefines);
+    let (input, _) = ws_and_notes(input)?;
+    let (input, declaration) = crate::parser::usage::usage_declaration_before(input, &[])?;
     // `ActorUsage : PartUsage = 'actor' Usage`, whose `UsageDeclaration ValuePart?` gives an
     // actor a value: `actor user = UseSystem::user;`.
     let (input, value) = opt(preceded(
@@ -1019,12 +1003,8 @@ fn actor_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ActorUsage>> {
             start,
             input,
             ActorUsage {
-                name: n,
-                short_name,
                 extension_keywords,
-                type_name,
-                redefines,
-                multiplicity,
+                declaration: Box::new(declaration),
                 value: value.map(Box::new),
                 body,
                 membership: Membership::actor(visibility, visibility_span),
@@ -1136,12 +1116,15 @@ mod membership_tests {
         assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
         assert_eq!(
             node.value
+                .declaration
+                .value
+                .identification
                 .name
                 .map(|n| crate::parser::lex::name_bytes(src, n)),
             Some(&b"passengers"[..])
         );
-        let _type_reference = node.value.type_name;
-        assert!(node.value.multiplicity.is_some());
+        assert!(node.value.declaration.value.typing.is_some());
+        assert!(node.value.declaration.value.multiplicity.is_some());
     }
 
     #[test]

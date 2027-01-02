@@ -330,6 +330,23 @@ Both were reported as unresolved.
 A value that only names a constraint or a calculation is that usage, not its result: `constraint x : Limit
 = other;` binds no Boolean.
 
+### Lists of types
+
+A usage may have several types (SysML 2.0 8.2.2.6.5, `Typings = TypedBy ( ',' FeatureTyping )*`), and
+the grammar gives that list to every usage that has a `UsageDeclaration` or a `PayloadFeature`. Until
+2027-01-02 a few usages took one type and refused the comma as a syntax error: `actor x : A, B;`, the
+parameters `in`, `out` and `inout`, the payload of `accept`, `do action x : A, B` in a transition, and
+the declaration of a `succession` or a `binding`. An actor also takes every specialization that other
+usages take, such as `actor x :> y;`.
+
+Some usages accept the list as text and then refuse it by a rule of their own, which is unchanged: a
+constraint, calculation, requirement, case or view has one definition (`invalid_usage_type`), and so
+has an end of a connection (`association_end_type_not_one`). `metadata x : A, B;` stays a syntax error,
+because `MetadataUsageDeclaration` takes a single `OwnedFeatureTyping` (8.2.2.27).
+
+Fixture, each form with a valid list and with a second type that nothing declares:
+[usage_type_lists](../tests/snapshots/conformance/usage_type_lists.md).
+
 ### The name of an unnamed `return`
 
 `calc def F { return : Item; }` gives its result no name. The result has to redefine the result of

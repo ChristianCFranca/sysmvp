@@ -51,7 +51,7 @@ fn collect_semantic_ranges_send_payload(
 ) {
     use sysml_v2_parser::ast::SendPayload as SP;
     match payload {
-        SP::Typed(clause) => collect_semantic_ranges_payload_clause(clause, out),
+        SP::Typed(clause) => collect_semantic_ranges_payload_clause(ctx, clause, out),
         SP::Expression(expression) => {
             push_word_token(ctx.source, &expression.span, "", SyntaxRole::Property, out);
         }
@@ -1133,6 +1133,7 @@ fn collect_semantic_ranges_flow_usage(
 }
 
 fn collect_semantic_ranges_payload_clause(
+    ctx: &RangeCtx<'_>,
     clause: &PayloadClause,
     out: &mut Vec<(SyntaxRange, SyntaxRole)>,
 ) {
@@ -1140,18 +1141,19 @@ fn collect_semantic_ranges_payload_clause(
         span_to_source_range(clause.name.span()),
         SyntaxRole::Property,
     ));
-    if let Some(ref span) = clause.type_span {
-        out.push((span_to_source_range(span), SyntaxRole::Type));
+    for target in clause.typing.iter().flat_map(|typing| &typing.value.target) {
+        push_reference(ctx, *target, SyntaxRole::Type, out);
     }
 }
 
 fn collect_semantic_ranges_transition_accept(
+    ctx: &RangeCtx<'_>,
     accept: &TransitionAccept,
     out: &mut Vec<(SyntaxRange, SyntaxRole)>,
 ) {
     match accept {
         TransitionAccept::Payload(clause, _via) => {
-            collect_semantic_ranges_payload_clause(clause, out)
+            collect_semantic_ranges_payload_clause(ctx, clause, out)
         }
         TransitionAccept::Shorthand(expr, _via) => {
             out.push((span_to_source_range(&expr.span), SyntaxRole::Property));
@@ -1180,6 +1182,7 @@ fn collect_semantic_ranges_then_stmt(
 }
 
 fn collect_semantic_ranges_transition(
+    ctx: &RangeCtx<'_>,
     transition: &sysml_v2_parser::Node<Transition>,
     out: &mut Vec<(SyntaxRange, SyntaxRole)>,
 ) {
@@ -1194,7 +1197,7 @@ fn collect_semantic_ranges_transition(
         out.push((span_to_source_range(&source.span), SyntaxRole::Property));
     }
     if let Some(ref accept) = value.accept {
-        collect_semantic_ranges_transition_accept(accept, out);
+        collect_semantic_ranges_transition_accept(ctx, accept, out);
     }
     out.push((
         span_to_source_range(&value.target.span),
@@ -1272,7 +1275,7 @@ fn collect_semantic_ranges_state_def_body_element(
             out.push((span_to_source_range(&node.span), SyntaxRole::Property))
         }
         SDBE::StateUsage(state_usage) => collect_semantic_ranges_state_usage(ctx, state_usage, out),
-        SDBE::Transition(transition) => collect_semantic_ranges_transition(transition, out),
+        SDBE::Transition(transition) => collect_semantic_ranges_transition(ctx, transition, out),
         SDBE::Then(then_stmt) => collect_semantic_ranges_then_stmt(ctx, &then_stmt.value, out),
         SDBE::Ref(ref_decl) => collect_semantic_ranges_ref_decl(ref_decl, out),
         SDBE::PortUsage(port) => collect_semantic_ranges_port_usage(ctx, port, out),
@@ -1761,7 +1764,7 @@ fn collect_semantic_ranges_action_usage(
         out.push((span_to_source_range(span), SyntaxRole::Type));
     }
     if let Some(ref accept) = usage.accept {
-        collect_semantic_ranges_transition_accept(accept, out);
+        collect_semantic_ranges_transition_accept(ctx, accept, out);
     }
     if let Some(ref send) = usage.send {
         collect_semantic_ranges_send_payload(ctx, send, out);
@@ -1832,8 +1835,12 @@ fn collect_semantic_ranges_in_out(
     {
         out.push((span_to_source_range(name.span()), SyntaxRole::Property));
     }
-    if let Some(type_name) = declaration.type_name {
-        push_reference(ctx, type_name, SyntaxRole::Type, out);
+    for target in declaration
+        .typing
+        .iter()
+        .flat_map(|typing| &typing.value.target)
+    {
+        push_reference(ctx, *target, SyntaxRole::Type, out);
     }
     for relationship in [&declaration.subsets, &declaration.redefines]
         .into_iter()
@@ -2273,7 +2280,7 @@ fn collect_semantic_ranges_action_def_body_element(
         | ADBE::WhileStmt(_)
         | ADBE::LoopStmt(_)
         | ADBE::IfStmt(_) => {}
-        ADBE::Transition(transition) => collect_semantic_ranges_transition(transition, out),
+        ADBE::Transition(transition) => collect_semantic_ranges_transition(ctx, transition, out),
         ADBE::Annotating(member) => collect_semantic_ranges_annotating(member, out),
         ADBE::MetadataKeywordUsage(mk_node) => {
             collect_semantic_ranges_metadata_keyword_usage(ctx, mk_node, out);
@@ -2417,7 +2424,7 @@ fn collect_semantic_ranges_action_usage_body_element(
         | AUBE::WhileStmt(_)
         | AUBE::LoopStmt(_)
         | AUBE::IfStmt(_) => {}
-        AUBE::Transition(transition) => collect_semantic_ranges_transition(transition, out),
+        AUBE::Transition(transition) => collect_semantic_ranges_transition(ctx, transition, out),
         AUBE::Annotating(member) => collect_semantic_ranges_annotating(member, out),
         AUBE::MetadataKeywordUsage(mk_node) => {
             collect_semantic_ranges_metadata_keyword_usage(ctx, mk_node, out);

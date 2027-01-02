@@ -1541,7 +1541,7 @@ fn emit_ref_body(w: &mut EmitWriter<'_>, path: &str, body: &RefBody) -> Result<(
 pub(crate) fn emit_bind(w: &mut EmitWriter<'_>, path: &str, bind: &Bind) -> Result<(), EmitError> {
     if bind.binding_name.is_some()
         || bind.binding_short_name.is_some()
-        || bind.binding_type.is_some()
+        || bind.binding_typing.is_some()
         || bind.binding_multiplicity.is_some()
     {
         w.push_str("binding");
@@ -1557,9 +1557,8 @@ pub(crate) fn emit_bind(w: &mut EmitWriter<'_>, path: &str, bind: &Bind) -> Resu
             w.push_char(' ');
             w.push_declaration_name("binding/name", name)?;
         }
-        if let Some(ty) = &bind.binding_type {
-            w.push_str(" : ");
-            w.push_qualified_reference("binding type", *ty)?;
+        if let Some(typing) = &bind.binding_typing {
+            emit_typing_clause(w, &typing.value)?;
         }
         w.push_char(' ');
     }

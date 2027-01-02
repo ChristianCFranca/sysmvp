@@ -1,15 +1,19 @@
 //! Shared parsers for accept/send payload clauses and transition accept triggers.
 
 use crate::ast::{
-    ActionUsage, Expression, Node, PayloadClause, SendPayload, TransitionAccept, TriggerKind,
+    ActionUsage, Expression, Node, PayloadClause, SendPayload, Span, TransitionAccept, TriggerKind,
+    TypingRelationship, TypingSpelling,
 };
 use crate::parser::action::action_usage_body;
 use crate::parser::expr::expression;
 use crate::parser::feature_value::feature_value_part;
 use crate::parser::lex::{
-    name, qualified_reference, starts_with_any_keyword, starts_with_keyword, ws1, ws_and_notes,
+    name, qualified_reference, starts_with_any_keyword, starts_with_keyword, typed_by_operator,
+    ws1, ws_and_notes,
 };
 use crate::parser::node_from_to;
+use crate::parser::span_from_to;
+use crate::parser::usage::{typing_node, typing_targets};
 use crate::parser::with_span;
 use crate::parser::Input;
 use nom::branch::alt;
@@ -22,6 +26,7 @@ use nom::Parser;
 /// Required typed payload: `name : qualified_name`.
 pub(crate) fn typed_payload_clause(input: Input<'_>) -> IResult<Input<'_>, PayloadClause> {
     let (input, name) = name(input)?;
+    let before_typing = input;
     let (input, _) = preceded(ws_and_notes, tag(&b":"[..])).parse(input)?;
     let (input, (type_span, type_name)) =
         preceded(ws_and_notes, with_span(qualified_reference)).parse(input)?;
@@ -29,11 +34,31 @@ pub(crate) fn typed_payload_clause(input: Input<'_>) -> IResult<Input<'_>, Paylo
         input,
         PayloadClause {
             name,
-            type_name: Some(type_name),
+            typing: Some(typing_node(
+                span_from_to(before_typing, input),
+                false,
+                vec![type_name],
+                TypingSpelling::Operator,
+            )),
             type_span: Some(type_span),
             value: None,
         },
     ))
+}
+
+/// `Typings` of an accept payload, with the span of the type names alone.
+fn payload_typing(input: Input<'_>) -> IResult<Input<'_>, (Span, Node<TypingRelationship>)> {
+    let before = input;
+    let (input, spelling) = preceded(ws_and_notes, typed_by_operator).parse(input)?;
+    let (input, (type_span, (is_conjugated, targets))) =
+        preceded(ws_and_notes, with_span(typing_targets)).parse(input)?;
+    let typing = typing_node(
+        span_from_to(before, input),
+        is_conjugated,
+        targets,
+        spelling,
+    );
+    Ok((input, (type_span, typing)))
 }
 
 /// BNF `TriggerKind` (§6 G8): `at` | `when` | `after`. The trailing `ws1` keeps identifiers that
@@ -114,11 +139,8 @@ fn accept_parameter_part(
     }
     let payload_name = name(input).ok().map(|(_, value)| value);
     let (input, expr_node) = expression(input)?;
-    let (input, type_suffix) = opt(preceded(
-        preceded(ws_and_notes, tag(&b":"[..])),
-        preceded(ws_and_notes, with_span(qualified_reference)),
-    ))
-    .parse(input)?;
+    // `PayloadFeature` is typed by the same `Typings` as any usage, so it takes a list of types.
+    let (input, type_suffix) = opt(payload_typing).parse(input)?;
     // `PayloadFeature` takes a `ValuePart` only after a specialization, so a bare `accept x = y`
     // stays malformed.
     let (input, value) = if type_suffix.is_some() {
@@ -131,7 +153,7 @@ fn accept_parameter_part(
         preceded(ws1, expression),
     ))
     .parse(input)?;
-    if let (Expression::FeatureRef(_), Some(name), Some((type_span, type_name))) =
+    if let (Expression::FeatureRef(_), Some(name), Some((type_span, typing))) =
         (&expr_node.value, payload_name, type_suffix)
     {
         return Ok((
@@ -139,7 +161,7 @@ fn accept_parameter_part(
             TransitionAccept::Payload(
                 PayloadClause {
                     name,
-                    type_name: Some(type_name),
+                    typing: Some(typing),
                     type_span: Some(type_span),
                     value: value.map(Box::new),
                 },
@@ -292,7 +314,8 @@ mod tests {
         assert!(rest.fragment().is_empty());
         assert_eq!(
             payload
-                .type_name
+                .typing
+                .and_then(|typing| typing.value.target.first().copied())
                 .and_then(|id| crate::parser::usage::reference_text(source, id))
                 .as_deref(),
             Some("$::Signals::Command")

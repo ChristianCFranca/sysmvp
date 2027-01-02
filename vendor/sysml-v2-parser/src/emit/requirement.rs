@@ -1188,25 +1188,7 @@ fn emit_actor_usage(
         super::structure::emit_extension_keywords(w, path, &a.extension_keywords)?;
         w.trim_trailing_space();
     }
-    if a.short_name.is_some() {
-        w.push_char(' ');
-        w.push_short_name_prefix(&format!("{path}/actor/short_name"), a.short_name)?;
-        w.trim_trailing_space();
-    }
-    if let Some(name) = a.name {
-        w.push_char(' ');
-        w.push_declaration_name(&format!("{path}/actor/name"), name)?;
-    }
-    if let Some(type_name) = a.type_name {
-        w.push_str(" : ");
-        w.push_qualified_reference(&format!("{path}/actor/type"), type_name)?;
-    }
-    if let Some(mult) = &a.multiplicity {
-        emit_multiplicity(w, &mult.value)?;
-    }
-    if let Some(redefines) = &a.redefines {
-        emit_subsetting_clause(w, &redefines.value)?;
-    }
+    super::behavior::emit_usage_declaration(w, path, &a.declaration.value)?;
     if let Some(value) = &a.value {
         super::expr::emit_feature_value(w, value)?;
     }

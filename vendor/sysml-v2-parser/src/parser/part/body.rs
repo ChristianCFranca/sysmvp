@@ -1130,7 +1130,7 @@ mod par_002_nested_def_tests {
                         .map(|n| crate::parser::lex::name_bytes(source, n)),
                     Some(&b"s"[..])
                 );
-                assert!(stmt.value.succession_type.is_none());
+                assert!(stmt.value.succession_typing.is_none());
             }
             other => panic!("expected FirstStmt, got {other:?}"),
         }
@@ -1150,7 +1150,7 @@ mod par_002_nested_def_tests {
                         .map(|n| crate::parser::lex::name_bytes(source, n)),
                     Some(&b"s1"[..])
                 );
-                assert!(stmt.value.succession_type.is_some());
+                assert!(stmt.value.succession_typing.is_some());
             }
             other => panic!("expected FirstStmt, got {other:?}"),
         }

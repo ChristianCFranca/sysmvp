@@ -944,40 +944,54 @@ fn transition_effect_body(
     .parse(input)
 }
 
-/// Optional `: Type` suffix on an effect payload/declaration.
+/// Optional `: Type` suffix on a `send` payload, a shorthand the grammar does not have.
 fn transition_effect_type_suffix(
     input: Input<'_>,
-) -> IResult<Input<'_>, Option<crate::ast::QualifiedReferenceId>> {
-    opt(preceded(
+) -> IResult<Input<'_>, Option<Node<crate::ast::TypingRelationship>>> {
+    let before = input;
+    let (input, type_name) = opt(preceded(
         preceded(ws_and_notes, tag(&b":"[..])),
         preceded(ws_and_notes, qualified_reference),
     ))
-    .parse(input)
+    .parse(input)?;
+    let typing = type_name.map(|type_name| {
+        crate::parser::usage::typing_node(
+            crate::parser::span_from_to(before, input),
+            false,
+            vec![type_name],
+            crate::ast::TypingSpelling::Operator,
+        )
+    });
+    Ok((input, typing))
 }
 
 /// `do action` effect: `action` UsageDeclaration? (`{` ActionBodyItem* `}`)? — SysML v2
 /// `TransitionPerformActionUsage`, e.g. `do action powerUp : PowerUp;` or `do action { in x; }`.
 fn transition_effect_perform(input: Input<'_>) -> IResult<Input<'_>, TransitionEffect> {
     let (input, _) = preceded(tag(&b"action"[..]), ws1).parse(input)?;
-    let (input, action_name) = opt(name).parse(input)?;
-    let (input, type_name) = transition_effect_type_suffix(input)?;
+    let (input, action_name) = if crate::parser::lex::starts_specialization_word(input) {
+        (input, None)
+    } else {
+        opt(name).parse(input)?
+    };
+    let (input, typing) = crate::parser::usage::optional_typing_node(input)?;
     let (input, body) = transition_effect_body(input)?;
     Ok((
         input,
         TransitionEffect::Perform {
             name: action_name,
-            type_name,
+            typing,
             body,
         },
     ))
 }
 
-/// `do accept` effect: `accept` payload (`:` type)? (`via` expr)?, e.g.
+/// `do accept` effect: `accept` payload (`:` type (`,` type)*)? (`via` expr)?, e.g.
 /// `do accept Ack via commPort`.
 fn transition_effect_accept(input: Input<'_>) -> IResult<Input<'_>, TransitionEffect> {
     let (input, _) = preceded(tag(&b"accept"[..]), ws1).parse(input)?;
     let (input, payload) = expression(input)?;
-    let (input, type_name) = transition_effect_type_suffix(input)?;
+    let (input, typing) = crate::parser::usage::optional_typing_node(input)?;
     let (input, via) = opt(preceded(
         preceded(ws_and_notes, tag(&b"via"[..])),
         preceded(ws1, expression),
@@ -988,7 +1002,7 @@ fn transition_effect_accept(input: Input<'_>) -> IResult<Input<'_>, TransitionEf
         input,
         TransitionEffect::Accept {
             payload,
-            type_name,
+            typing,
             via,
             body,
         },
@@ -1000,7 +1014,7 @@ fn transition_effect_accept(input: Input<'_>) -> IResult<Input<'_>, TransitionEf
 fn transition_effect_send(input: Input<'_>) -> IResult<Input<'_>, TransitionEffect> {
     let (input, _) = preceded(tag(&b"send"[..]), ws1).parse(input)?;
     let (input, payload) = expression(input)?;
-    let (input, type_name) = transition_effect_type_suffix(input)?;
+    let (input, typing) = transition_effect_type_suffix(input)?;
     let (input, via) = opt(preceded(
         preceded(ws_and_notes, tag(&b"via"[..])),
         preceded(ws1, expression),
@@ -1016,7 +1030,7 @@ fn transition_effect_send(input: Input<'_>) -> IResult<Input<'_>, TransitionEffe
         input,
         TransitionEffect::Send {
             payload,
-            type_name,
+            typing,
             via,
             to,
             body,

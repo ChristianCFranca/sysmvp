@@ -1739,30 +1739,19 @@ impl SemanticModelBuilder {
             Visibility::Default,
             node.span,
         )?;
-        if let Some(type_name) = node.value.type_name {
-            let span = self.documents[document.index()]
-                .parsed
-                .qualified_reference(type_name)
-                .ok_or(ConstructionError::InvalidParserReference)?
-                .metadata
-                .span;
-            let direction = Some(match node.value.direction {
+        if let Some(typing) = &node.value.typing {
+            let direction = match node.value.direction {
                 InOut::In => ParameterDirection::In,
                 InOut::Out => ParameterDirection::Out,
                 InOut::InOut => ParameterDirection::InOut,
-            });
-            self.push_reference(PendingReference {
-                source: declaration,
-                kind: ReferenceKind::FeatureTyping,
+            };
+            self.lower_typing_relationship_impl(
                 document,
-                local: type_name,
-                flags: RelationshipFlags {
-                    direction,
-                    ..RelationshipFlags::default()
-                },
-                span,
-                import: None,
-            })?;
+                declaration,
+                typing,
+                false,
+                Some(direction),
+            )?;
         }
         if let Some(relationship) = &node.value.subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
@@ -1786,7 +1775,7 @@ impl SemanticModelBuilder {
             );
             self.lower_calc_expression(document, endpoints.expression, family, &expression)?;
         }
-        Ok(())
+        self.lower_action_def_body(document, declaration, &node.value.body)
     }
 
     /// Lowers a calc-body `return` declaration (BNF `ReturnDecl`, e.g. `return : Type = a + b;`

@@ -346,6 +346,22 @@ pub(crate) fn reference_list_text(input: Input<'_>, ids: &[QualifiedReferenceId]
 pub(crate) fn typings(input: Input<'_>) -> IResult<Input<'_>, TypingsResult> {
     let before = input;
     let (input, spelling) = preceded(ws_and_notes, typed_by_operator).parse(input)?;
+    let (input, (first_conjugated, targets)) = typing_targets(input)?;
+    Ok((
+        input,
+        (
+            span_from_to(before, input),
+            first_conjugated,
+            targets,
+            spelling,
+        ),
+    ))
+}
+
+/// The comma-separated types of [`typings`], after its operator.
+pub(crate) fn typing_targets(
+    input: Input<'_>,
+) -> IResult<Input<'_>, (bool, Vec<QualifiedReferenceId>)> {
     let (input, (first_conjugated, first)) =
         preceded(ws_and_notes, conjugated_qualified_name).parse(input)?;
     let (input, rest) = many0(preceded(
@@ -357,14 +373,19 @@ pub(crate) fn typings(input: Input<'_>) -> IResult<Input<'_>, TypingsResult> {
     for (_, target) in rest {
         targets.push(target);
     }
+    Ok((input, (first_conjugated, targets)))
+}
+
+/// [`optional_typings`] as the node the AST keeps.
+pub(crate) fn optional_typing_node(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Option<Node<TypingRelationship>>> {
+    let (input, result) = optional_typings(input)?;
     Ok((
         input,
-        (
-            span_from_to(before, input),
-            first_conjugated,
-            targets,
-            spelling,
-        ),
+        result.map(|(span, is_conjugated, targets, spelling)| {
+            typing_node(span, is_conjugated, targets, spelling)
+        }),
     ))
 }
 

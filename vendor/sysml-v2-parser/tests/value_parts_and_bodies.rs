@@ -57,3 +57,66 @@ fn a_value_is_refused_where_the_grammar_has_none() {
         assert!(sysml_v2_parser::parse(&source).is_err(), "{member}");
     }
 }
+
+/// `Typings = TypedBy ( ',' FeatureTyping )*` (SysML 2.0 8.2.2.6.5) gives every usage a list of
+/// types. These usages parsed a single type of their own and refused the list.
+#[test]
+fn a_list_of_types_survives_a_round_trip() {
+    let members = [
+        "requirement def R { actor x : A, B; }",
+        "use case def U { actor x : A, B; }",
+        "use case def U { actor x defined by A, B; }",
+        "use case def U { actor : A, B; }",
+        "use case def U { actor <s> x : A, B [0..4] ordered :> q = y { attribute n; } }",
+        "use case def U { actor x ::> y; }",
+        "action def D { in x : A, B; }",
+        "action def D { in : A, B; }",
+        "action def D { out x defined by A, B; }",
+        "action def D { inout x : A, B [0..*] nonunique = y; }",
+        "action def D { in :>> x : A, B; }",
+        "action def D { in action x : A, B; }",
+        "constraint def C { in x : A, B; }",
+        "port def P { in x : A, B; }",
+        "action def D { accept x : A, B; }",
+        "action def D { accept x defined by A, B via p; }",
+        "action def D { accept x : A, B = y via p; }",
+        "state def S { transition t first a accept x : A, B then b; }",
+        "state def S { transition t first a do accept x : A, B via p then b; }",
+        "state def S { transition t first a do action x : A, B then b; }",
+        "state def S { transition t first a do action : A, B then b; }",
+        "state def S { entry accept x : A, B; }",
+        "action def D { succession x : A, B first a then b; }",
+        "action def D { succession : A, B first a then b; }",
+        "action def D { succession defined by A, B first a then b; }",
+        "part def P { succession x : A, B first a then b; }",
+        "part def P { binding x : A, B bind a = b; }",
+        "part def P { binding : A, B bind a = b; }",
+        "part def P { binding defined by A, B bind a = b; }",
+    ];
+    for member in members {
+        let source = format!("package P {{ {member} }}");
+        let document =
+            sysml_v2_parser::parse(&source).unwrap_or_else(|e| panic!("{member}: {e:?}"));
+        let emitted =
+            sysml_v2_parser::emit_sysml(&document).unwrap_or_else(|e| panic!("{member}: {e:?}"));
+        let words = |text: &str| text.split_whitespace().collect::<String>();
+        assert_eq!(words(&emitted), words(&source), "{member}");
+    }
+}
+
+/// A list needs a type after every comma, and `MetadataUsageDeclaration` (8.2.2.27) takes one
+/// `OwnedFeatureTyping`, never a list.
+#[test]
+fn a_list_of_types_is_refused_where_the_grammar_has_none() {
+    for member in [
+        "use case def U { actor x : A,; }",
+        "action def D { in x : A,; }",
+        "action def D { accept x : A,; }",
+        "action def D { succession x : A, first a then b; }",
+        "part def P { binding x : A, bind a = b; }",
+        "metadata x : A, B;",
+    ] {
+        let source = format!("package P {{ {member} }}");
+        assert!(sysml_v2_parser::parse(&source).is_err(), "{member}");
+    }
+}

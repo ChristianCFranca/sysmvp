@@ -445,7 +445,7 @@ pub(crate) fn allocate_(input: Input<'_>) -> IResult<Input<'_>, Node<Allocate>> 
 type BindingPrefix = (
     Option<DeclarationName>,
     Option<DeclarationName>,
-    Option<crate::ast::QualifiedReferenceId>,
+    Option<Node<crate::ast::TypingRelationship>>,
     Option<Node<crate::ast::Multiplicity>>,
 );
 
@@ -455,26 +455,27 @@ fn binding_prefix(input: Input<'_>) -> IResult<Input<'_>, BindingPrefix> {
     let (input, short_name) = crate::parser::lex::short_name_prefix(input)?;
     let (peek, _) = ws_and_notes(input)?;
     let frag = peek.fragment();
-    let (input, binding_name) = if starts_with_keyword(frag, b"bind") || frag.starts_with(b"[") {
+    let (input, binding_name) = if starts_with_keyword(frag, b"bind")
+        || frag.starts_with(b"[")
+        || (frag.starts_with(b":") && !frag.starts_with(b":>"))
+        || crate::parser::lex::starts_specialization_word(peek)
+    {
         (input, None)
     } else {
         let (input, parsed_name) = preceded(ws_and_notes, name).parse(input)?;
         (input, Some(parsed_name))
     };
-    let (peek, _) = ws_and_notes(input)?;
-    let (input, binding_type) =
-        if peek.fragment().starts_with(b":") && !peek.fragment().starts_with(b":>") {
-            let (input, _) = preceded(ws_and_notes, tag(&b":"[..])).parse(input)?;
-            let (input, type_name) = preceded(ws_and_notes, qualified_reference).parse(input)?;
-            (input, Some(type_name))
-        } else {
-            (input, None)
-        };
+    let (input, binding_typing) = crate::parser::usage::optional_typing_node(input)?;
     let (input, binding_multiplicity) =
         opt(preceded(ws_and_notes, multiplicity_node)).parse(input)?;
     Ok((
         input,
-        (short_name, binding_name, binding_type, binding_multiplicity),
+        (
+            short_name,
+            binding_name,
+            binding_typing,
+            binding_multiplicity,
+        ),
     ))
 }
 
@@ -486,7 +487,7 @@ pub(crate) fn bind_(input: Input<'_>) -> IResult<Input<'_>, Node<Bind>> {
     let start = input;
     let (input, _) = ws_and_notes(input)?;
     let (input, prefix) = opt(binding_prefix).parse(input)?;
-    let (binding_short_name, binding_name, binding_type, binding_multiplicity) =
+    let (binding_short_name, binding_name, binding_typing, binding_multiplicity) =
         prefix.unwrap_or((None, None, None, None));
     let (input, _) = preceded(ws_and_notes, tag(&b"bind"[..])).parse(input)?;
     let (input, _) = ws1(input)?;
@@ -511,7 +512,7 @@ pub(crate) fn bind_(input: Input<'_>) -> IResult<Input<'_>, Node<Bind>> {
             Bind {
                 binding_name,
                 binding_short_name,
-                binding_type,
+                binding_typing,
                 binding_multiplicity,
                 left,
                 left_multiplicity,
@@ -2485,7 +2486,7 @@ mod gh48_bind_prefix_and_multiplicity_tests {
         let (rest, node) = bind_(input("bind a = b;")).expect("bind a = b;");
         assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
         assert!(node.value.binding_name.is_none());
-        assert!(node.value.binding_type.is_none());
+        assert!(node.value.binding_typing.is_none());
         assert!(node.value.binding_multiplicity.is_none());
     }
 
@@ -2503,7 +2504,7 @@ mod gh48_bind_prefix_and_multiplicity_tests {
                 .map(|n| crate::parser::lex::name_bytes(source, n)),
             Some(&b"ab"[..])
         );
-        assert!(node.value.binding_type.is_none());
+        assert!(node.value.binding_typing.is_none());
     }
 
     /// GH-48 Gap 2a: `binding <name> : <Type> bind a = b;` -- named and typed binding connector
@@ -2519,7 +2520,7 @@ mod gh48_bind_prefix_and_multiplicity_tests {
                 .map(|n| crate::parser::lex::name_bytes(source, n)),
             Some(&b"ab1"[..])
         );
-        assert!(node.value.binding_type.is_some());
+        assert!(node.value.binding_typing.is_some());
     }
 
     /// GH-48 Gap 2b: per-endpoint multiplicity on `bind`'s own two operands, plus an anonymous

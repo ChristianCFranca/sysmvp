@@ -1578,6 +1578,9 @@ impl SemanticModelBuilder {
             Visibility::Default,
             node.span,
         )?;
+        if let Some(typing) = &node.value.binding_typing {
+            self.lower_typing_relationship(document, declaration, typing)?;
+        }
         self.lower_satisfy_operand(
             document,
             declaration,

@@ -64,7 +64,7 @@ fn transition_accept_retained_with_spans() {
     match typed {
         TransitionAccept::Payload(p, via) => {
             assert_eq!(root.declaration_name(p.name), Some("evt"));
-            assert!(p.type_name.is_some());
+            assert!(p.typing.is_some());
             assert!(p.name.span().len > 0);
             assert!(p.type_span.is_some());
             assert!(via.is_none(), "fixture has no `via` clause on this trigger");
@@ -107,7 +107,7 @@ fn send_payload_on_control_node_action() {
                 root.decoded_declaration_name(p.name).as_deref(),
                 Some("message")
             );
-            assert!(p.type_name.is_some());
+            assert!(p.typing.is_some());
             assert!(p.name.span().len > 0);
             assert!(p.type_span.is_some());
         }

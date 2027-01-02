@@ -133,5 +133,5 @@ fn gh92_3_unnamed_typed_succession_in_part_usage_body() {
     });
     let succ = succ.expect("expected a SuccessionUsage element");
     assert!(succ.name.is_none());
-    assert!(succ.type_name.is_some());
+    assert!(succ.typing.is_some());
 }

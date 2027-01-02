@@ -12,8 +12,8 @@ use crate::parser::constraint::constraint_def_body;
 use crate::parser::expr::path_expression;
 use crate::parser::flow::flow_usage_member;
 use crate::parser::lex::{
-    name, qualified_reference, recover_body_element, reference_path, starts_with_keyword,
-    visibility_prefix, ws1, ws_and_notes,
+    name, recover_body_element, reference_path, starts_with_keyword, visibility_prefix, ws1,
+    ws_and_notes,
 };
 use crate::parser::node_from_to;
 use crate::parser::occurrence_prefix::{
@@ -693,6 +693,7 @@ fn succession_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Successio
             || starts_with_keyword(frag, b"flow")
             || frag.starts_with(b"[")
             || (frag.starts_with(b":") && !frag.starts_with(b":>") && !frag.starts_with(b":>>"))
+            || crate::parser::lex::starts_specialization_word(peek)
         {
             (input, None)
         } else {
@@ -701,19 +702,12 @@ fn succession_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Successio
         }
     };
     // GH-92.3: optional `: Type` clause on the succession usage itself, mirroring
-    // `action::succession_prefix`'s identical `succession_type` handling for the sibling
+    // `action::succession_prefix`'s identical `succession_typing` handling for the sibling
     // action-body `first`-embedded form.
-    let (input, type_name) = if succession_keyword_span.is_none() {
+    let (input, typing) = if succession_keyword_span.is_none() {
         (input, None)
     } else {
-        let (peek, _) = ws_and_notes(input)?;
-        if peek.fragment().starts_with(b":") && !peek.fragment().starts_with(b":>") {
-            let (input, _) = preceded(ws_and_notes, tag(&b":"[..])).parse(input)?;
-            let (input, type_name) = preceded(ws_and_notes, qualified_reference).parse(input)?;
-            (input, Some(type_name))
-        } else {
-            (input, None)
-        }
+        crate::parser::usage::optional_typing_node(input)?
     };
     let (input, multiplicity) = opt(preceded(ws_and_notes, multiplicity_parser)).parse(input)?;
     let (input, _) = opt(preceded(ws_and_notes, preceded(tag(&b"first"[..]), ws1))).parse(input)?;
@@ -734,7 +728,7 @@ fn succession_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Successio
                 succession_keyword_span,
                 name,
                 short_name,
-                type_name,
+                typing,
                 multiplicity,
                 source,
                 source_multiplicity,

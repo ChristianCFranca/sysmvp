@@ -43,9 +43,8 @@ pub(crate) fn emit_inout_decl(
     if let Some(subsets) = &decl.subsets {
         emit_subsetting_clause(w, &subsets.value)?;
     }
-    if let Some(type_name) = decl.type_name {
-        w.push_str(" : ");
-        w.push_qualified_reference(path, type_name)?;
+    if let Some(typing) = &decl.typing {
+        emit_typing_clause(w, &typing.value)?;
     }
     if let Some(multiplicity) = &decl.multiplicity {
         emit_multiplicity(w, &multiplicity.value)?;
@@ -361,9 +360,8 @@ fn emit_payload_clause(
     payload: &crate::ast::PayloadClause,
 ) -> Result<(), EmitError> {
     w.push_declaration_name(&format!("{path}/name"), payload.name)?;
-    if let Some(ty) = payload.type_name {
-        w.push_str(" : ");
-        w.push_qualified_reference(path, ty)?;
+    if let Some(typing) = &payload.typing {
+        emit_typing_clause(w, &typing.value)?;
     }
     if let Some(value) = &payload.value {
         emit_feature_value(w, value)?;
@@ -1340,19 +1338,14 @@ pub(crate) fn emit_transition_effect(
     effect: &crate::ast::TransitionEffect,
 ) -> Result<(), EmitError> {
     match effect {
-        crate::ast::TransitionEffect::Perform {
-            name,
-            type_name,
-            body,
-        } => {
+        crate::ast::TransitionEffect::Perform { name, typing, body } => {
             w.push_str("action");
             if let Some(n) = *name {
                 w.push_char(' ');
                 w.push_declaration_name(&format!("{path}/name"), n)?;
             }
-            if let Some(ty) = type_name {
-                w.push_str(" : ");
-                w.push_qualified_reference(path, *ty)?;
+            if let Some(typing) = typing {
+                emit_typing_clause(w, &typing.value)?;
             }
             if let Some(body) = body {
                 emit_action_def_body(w, path, body)?;
@@ -1360,15 +1353,14 @@ pub(crate) fn emit_transition_effect(
         }
         crate::ast::TransitionEffect::Accept {
             payload,
-            type_name,
+            typing,
             via,
             body,
         } => {
             w.push_str("accept ");
             emit_expression(w, &payload.value)?;
-            if let Some(ty) = type_name {
-                w.push_str(" : ");
-                w.push_qualified_reference(path, *ty)?;
+            if let Some(typing) = typing {
+                emit_typing_clause(w, &typing.value)?;
             }
             if let Some(v) = via {
                 w.push_str(" via ");
@@ -1380,16 +1372,15 @@ pub(crate) fn emit_transition_effect(
         }
         crate::ast::TransitionEffect::Send {
             payload,
-            type_name,
+            typing,
             via,
             to,
             body,
         } => {
             w.push_str("send ");
             emit_expression(w, &payload.value)?;
-            if let Some(ty) = type_name {
-                w.push_str(" : ");
-                w.push_qualified_reference(path, *ty)?;
+            if let Some(typing) = typing {
+                emit_typing_clause(w, &typing.value)?;
             }
             if let Some(v) = via {
                 w.push_str(" via ");
@@ -1641,7 +1632,7 @@ pub(crate) fn emit_first_stmt(
     emit_visibility(w, first.membership.visibility);
     if first.succession_name.is_some()
         || first.succession_short_name.is_some()
-        || first.succession_type.is_some()
+        || first.succession_typing.is_some()
         || first.succession_multiplicity.is_some()
     {
         w.push_str("succession ");
@@ -1657,9 +1648,9 @@ pub(crate) fn emit_first_stmt(
             w.push_declaration_name(&format!("{path}/succession-name"), name)?;
             w.push_char(' ');
         }
-        if let Some(ty) = first.succession_type {
-            w.push_str(": ");
-            w.push_qualified_reference("first succession type", ty)?;
+        if let Some(typing) = &first.succession_typing {
+            w.trim_trailing_space();
+            emit_typing_clause(w, &typing.value)?;
             w.push_char(' ');
         }
     }
@@ -2040,9 +2031,9 @@ pub(crate) fn emit_succession_usage(
         w.push_declaration_name(&format!("{path}/name"), name)?;
         w.push_char(' ');
     }
-    if let Some(type_name) = succ.type_name {
-        w.push_str(": ");
-        w.push_qualified_reference("succession usage type", type_name)?;
+    if let Some(typing) = &succ.typing {
+        w.trim_trailing_space();
+        emit_typing_clause(w, &typing.value)?;
         w.push_char(' ');
     }
     w.push_str("first ");

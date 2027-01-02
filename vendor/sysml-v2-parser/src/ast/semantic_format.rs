@@ -1735,10 +1735,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 self.writer.write_str("(payload (name ")?;
                 self.write_name(payload.name)?;
                 self.writer.write_str(") (type ")?;
-                match payload.type_name {
-                    Some(reference) => self.write_reference(reference)?,
-                    None => self.writer.write_str("none")?,
-                }
+                self.write_type_list(payload.typing.as_ref())?;
                 // Written only when present, so payloads without a value keep their projection.
                 if let Some(value) = &payload.value {
                     self.writer.write_str(") (value ")?;
@@ -1792,35 +1789,25 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
 
     fn write_transition_effect(&mut self, effect: &super::TransitionEffect) -> io::Result<()> {
         match effect {
-            super::TransitionEffect::Perform {
-                name,
-                type_name,
-                body,
-            } => {
+            super::TransitionEffect::Perform { name, typing, body } => {
                 self.writer.write_str("(perform (name ")?;
                 self.write_optional_name(*name)?;
                 self.writer.write_str(") (type ")?;
-                match type_name {
-                    Some(reference) => self.write_reference(*reference)?,
-                    None => self.writer.write_str("none")?,
-                }
+                self.write_type_list(typing.as_ref())?;
                 self.writer.write_str(") (body ")?;
                 self.write_optional_transition_effect_body(body)?;
                 self.writer.write_str("))")
             }
             super::TransitionEffect::Accept {
                 payload,
-                type_name,
+                typing,
                 via,
                 body,
             } => {
                 self.writer.write_str("(accept (payload ")?;
                 self.write_expression(payload)?;
                 self.writer.write_str(") (type ")?;
-                match type_name {
-                    Some(reference) => self.write_reference(*reference)?,
-                    None => self.writer.write_str("none")?,
-                }
+                self.write_type_list(typing.as_ref())?;
                 self.writer.write_str(") (via ")?;
                 if let Some(via) = via {
                     self.write_expression(via)?;
@@ -1833,7 +1820,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             }
             super::TransitionEffect::Send {
                 payload,
-                type_name,
+                typing,
                 via,
                 to,
                 body,
@@ -1841,10 +1828,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 self.writer.write_str("(send (payload ")?;
                 self.write_expression(payload)?;
                 self.writer.write_str(") (type ")?;
-                match type_name {
-                    Some(reference) => self.write_reference(*reference)?,
-                    None => self.writer.write_str("none")?,
-                }
+                self.write_type_list(typing.as_ref())?;
                 self.writer.write_str(") (via ")?;
                 if let Some(via) = via {
                     self.write_expression(via)?;
@@ -2271,6 +2255,11 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_str("(first ")?;
         // Written only when authored, so existing statements keep their projection.
         self.write_authored_visibility(&statement.membership)?;
+        if statement.succession_typing.is_some() {
+            self.writer.write_str("(type ")?;
+            self.write_type_list(statement.succession_typing.as_ref())?;
+            self.writer.write_str(") ")?;
+        }
         self.writer.write_str("(source ")?;
         self.write_expression(&statement.first)?;
         self.writer.write_str(") (target ")?;
@@ -3611,11 +3600,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                     None => self.writer.write_str("none")?,
                 }
                 self.writer.write_str(") (type ")?;
-                if let Some(reference) = declaration.value.type_name {
-                    self.write_reference(reference)?;
-                } else {
-                    self.writer.write_str("none")?;
-                }
+                self.write_type_list(declaration.value.typing.as_ref())?;
                 self.writer.write_str(") (multiplicity ")?;
                 self.write_multiplicity_clause(declaration.value.multiplicity.as_ref())?;
                 self.writer.write_str(") ")?;
@@ -5841,6 +5826,18 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_str("))")
     }
 
+    /// The type of a clause that usually names one type: that reference alone. A list or a
+    /// conjugated type is written as the whole typing, so no target is lost.
+    fn write_type_list(&mut self, typing: Option<&Node<TypingRelationship>>) -> io::Result<()> {
+        let Some(typing) = typing else {
+            return self.writer.write_str("none");
+        };
+        match typing.value.target.as_slice() {
+            [only] if !typing.value.is_conjugated => self.write_reference(*only),
+            _ => self.write_typing(&typing.value),
+        }
+    }
+
     /// The three nested case usages (`use case`, `case`, `verification`) are the same declaration
     /// shape under different keywords, so they project through one writer. The type and subsets
     /// targets are named rather than reduced to a marker because the declaration's tail used to
@@ -6584,6 +6581,11 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.write_optional_name(usage.name)?;
         self.writer.write_str(") (short-name ")?;
         self.write_optional_name(usage.short_name)?;
+        // Written only when present, so untyped successions keep their projection.
+        if usage.typing.is_some() {
+            self.writer.write_str(") (type ")?;
+            self.write_type_list(usage.typing.as_ref())?;
+        }
         self.writer.write_str("))")
     }
 
@@ -7871,19 +7873,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
     }
 
     fn write_actor_usage(&mut self, actor: &super::ActorUsage) -> io::Result<()> {
-        self.writer.write_str("(actor (name ")?;
-        self.write_optional_name(actor.name)?;
-        self.writer.write_str(") (short-name ")?;
-        self.write_optional_name(actor.short_name)?;
-        self.writer.write_str(") (type ")?;
-        match actor.type_name {
-            Some(reference) => self.write_reference(reference)?,
-            None => self.writer.write_str("none")?,
-        }
-        self.writer.write_str(") ")?;
-        self.write_optional_subsetting("redefines", actor.redefines.as_ref())?;
-        self.writer.write_str(" (multiplicity ")?;
-        self.write_multiplicity_clause(actor.multiplicity.as_ref())?;
+        self.writer.write_str("(actor (declaration ")?;
+        self.write_usage_declaration(&actor.declaration.value)?;
         self.writer.write_char(')')?;
         // Written only when present, so actors without a value keep
         // their projection.
