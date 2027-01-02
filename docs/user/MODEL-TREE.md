@@ -63,7 +63,7 @@ where more than 50 are side by side. While a filter is on, the funnel is full an
   they are declared as parts.
 - **Imports, comments and successions** is apart from the kinds. It adds `import`, `expose`, `doc`,
   comments, `first ... then`, annotations such as `@Safety`, and the `entry;` of a state. With a filter
-  on, it adds only those of the elements you chose.
+  on, it adds only those of the elements you chose. **Metadata** shows the annotations without it.
 - The search finds what the filter leaves, and the cursor is followed to the nearest item it leaves.
 - To see everything again, uncheck the kinds or click **Show Every Kind** at the top of the list.
 

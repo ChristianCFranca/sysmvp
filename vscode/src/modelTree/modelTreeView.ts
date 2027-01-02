@@ -179,6 +179,8 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
   async show(content: ModelTreeContent): Promise<void> {
     this.content = content;
     this.publishContent();
+    // The tree may hide the row of the cursor, or have it again.
+    this.placed = undefined;
     this.schedule(0);
     await this.state.update(CONTENT_KEY, content);
   }
@@ -275,7 +277,11 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
     try {
       const { path: found } = await this.handles.client.sendRequest<ModelTreePathResult>(MODEL_TREE_PATH_METHOD, params);
       const item = found && this.itemAt(found);
-      if (!isCurrent() || !item) return;
+      if (!isCurrent()) return;
+      if (!item) {
+        this.followed = undefined;
+        return;
+      }
       if (!item.isLibrary) this.lastProject = item.project.projectUri;
       if (idOf(item) !== this.followed) await this.reveal(item);
     } catch (error) {

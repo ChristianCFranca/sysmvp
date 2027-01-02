@@ -15,21 +15,21 @@ const LAST_LINE = 0x7fffffff;
 const uriOf = (places: Place[]) => vscode.Uri.from({ scheme: SCHEME, path: "/row", query: JSON.stringify(places) });
 
 /** The files of a project, whole. */
-export function placeOfProject({ rows }: ModelTreeProject): vscode.Uri {
-  return uriOf([...new Set(rows.map(({ source }) => source.uri))].map((file) => ({ file })));
+export function placeOfProject({ files }: ModelTreeProject): vscode.Uri {
+  return uriOf(files.map(({ uri }) => ({ file: uri })));
 }
 
 /** The declaration of a row. What a file says outside its declarations, such as an `import` at its
- * top, counts for the row at the top it is next to: no other row stands for it. */
+ * top, counts for the one it is next to: no other row stands for it. */
 export function placeOfRow(row: ModelTreeRow, project: ModelTreeProject, isRoot: boolean): vscode.Uri {
   const file = row.source.uri;
-  if (!isRoot) return uriOf([{ file, extent: row.extent }]);
-  const siblings = project.rows.filter(({ source }) => source.uri === file);
-  const index = siblings.findIndex(({ token }) => token === row.token);
-  const next = siblings[index + 1]?.extent;
-  const [line, character] = index > 0 ? row.extent : [0, 0];
-  const [endLine, endCharacter] = next ?? [LAST_LINE, 0];
-  return uriOf([{ file, extent: [line, character, endLine, endCharacter] }]);
+  const { extent } = row;
+  const starts = (isRoot && project.files.find(({ uri }) => uri === file)?.starts) || [];
+  const index = starts.findIndex(([line, character]) => line === extent[0] && character === extent[1]);
+  if (index < 0) return uriOf([{ file, extent }]);
+  const start = index > 0 ? starts[index] : [0, 0];
+  const end = starts[index + 1] ?? [LAST_LINE, 0];
+  return uriOf([{ file, extent: [start[0], start[1], end[0], end[1]] }]);
 }
 
 function isInside({ line, character }: vscode.Position, [startLine, startCharacter, endLine, endCharacter]: Extent): boolean {

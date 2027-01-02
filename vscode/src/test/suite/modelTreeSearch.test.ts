@@ -4,7 +4,7 @@ import type { ModelTreeProject } from "../../generated/model-tree/ModelTreeProje
 import type { ModelTreeRow } from "../../generated/model-tree/ModelTreeRow";
 import { SEARCH_DELAY_MS, searchModelTree, type ElementItem, type Result, type SearchedTree } from "../../modelTree/modelTreeSearch";
 
-const PROJECT: ModelTreeProject = { projectUri: "file:///w/kettle", modelDigest: "1", rows: [], hasLibraries: true };
+const PROJECT: ModelTreeProject = { projectUri: "file:///w/kettle", modelDigest: "1", rows: [], hasLibraries: true, files: [] };
 
 function item(label: string, owner?: ElementItem, more: Partial<ModelTreeRow> = {}, isLibrary = false): ElementItem {
   const row: ModelTreeRow = {

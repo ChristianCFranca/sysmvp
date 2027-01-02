@@ -1430,8 +1430,8 @@ impl PublishedResolution {
     }
 
     /// Whether the publication holds a file of the workspace.
-    pub fn tree_has_sources(&self) -> bool {
-        self.model.tree_has_sources()
+    pub fn tree_sources(&self) -> Box<[DocumentId]> {
+        self.model.tree_sources()
     }
 
     /// Whether the publication holds a library beside the workspace.

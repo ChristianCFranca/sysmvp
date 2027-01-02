@@ -11,7 +11,11 @@ import type { TraceMapHostMessage, TraceMapWebviewMessage } from "../../traceMap
 const TEXT = "package P {\n  part first;\n  part second;\n  part third;\n}\n";
 
 /** The panel on a document whose server names the element of each line. */
-async function openPanel(answer?: (params: TraceFocusParams) => TraceFocusResult | Promise<TraceFocusResult>) {
+async function openPanel(
+  answer?: (params: TraceFocusParams) => TraceFocusResult | Promise<TraceFocusResult>,
+  /** What happens before the panel is ready. */
+  before?: (map: TraceMapView, file: vscode.Uri) => Promise<void>,
+) {
   const document = await vscode.workspace.openTextDocument({ language: "sysml", content: TEXT });
   const editor = await vscode.window.showTextDocument(document);
   editor.selection = new vscode.Selection(1, 7, 1, 7);
@@ -87,6 +91,7 @@ async function openPanel(answer?: (params: TraceFocusParams) => TraceFocusResult
     await settle();
   };
   const shown = () => messages.flatMap((message) => (message.type === "focus" ? [`${message.cause} ${message.focus.element.token}`] : []));
+  await before?.(map, document.uri);
   await send({ type: "ready" });
   return { map, document, editor, requests, messages, shown, send, moveTo, setVisible, modelChanged, byLine };
 }
@@ -173,6 +178,19 @@ describe("TraceMapView", () => {
     assert.deepStrictEqual(panel.shown(), ["cursor first"]);
     await panel.setVisible(true);
     assert.deepStrictEqual(panel.shown(), ["cursor first", "cursor third"]);
+  });
+
+  it("shows the element another view asked for when the cursor was not read before", async () => {
+    panel = await openPanel(undefined, (map, file) => map.showElement({ modelUri: file.toString() }, "third"));
+    assert.deepStrictEqual(panel.shown(), ["cursor third"]);
+    await panel.setVisible(false);
+    // A move right before the command, and then the panel opens.
+    panel.editor.selection = new vscode.Selection(1, 7, 1, 7);
+    await panel.map.showElement({ modelUri: panel.document.uri.toString() }, "second");
+    await panel.setVisible(true);
+    assert.deepStrictEqual(panel.shown(), ["cursor third", "cursor second"]);
+    await panel.moveTo(1);
+    assert.strictEqual(panel.shown().at(-1), "cursor first");
   });
 
   it("names the element asked for that is no longer declared", async () => {

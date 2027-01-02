@@ -9,7 +9,7 @@ use crate::model::resolver::SemanticModel;
 use crate::model::span::document_range;
 use crate::model::{DeclarationId, DeclarationKind, ReferenceKind};
 use crate::tree_query::{TreeContent, TreeElement, TreeKind, TreePath};
-use crate::{FeatureDirection, SymbolId, TextPosition};
+use crate::{DocumentId, FeatureDirection, SymbolId, TextPosition};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Standing {
@@ -42,12 +42,15 @@ impl<D> SemanticModel<D> {
             .any(|id| self.is_root(id, true))
     }
 
-    /// Whether the publication holds a file of the workspace.
-    pub(crate) fn tree_has_sources(&self) -> bool {
+    /// The files of the workspace, those that declare nothing included.
+    pub(crate) fn tree_sources(&self) -> Box<[DocumentId]> {
         self.storage
             .documents
             .iter()
-            .any(|document| document.role == SourceRole::Workspace)
+            .enumerate()
+            .filter(|(_, document)| document.role == SourceRole::Workspace)
+            .filter_map(|(index, _)| DocumentId::from_index(index))
+            .collect()
     }
 
     /// The members of one element in source order, or `None` when the symbol is not declared.
@@ -217,7 +220,12 @@ impl<D> SemanticModel<D> {
         let Some(standing) = self.standing(id) else {
             return false;
         };
-        if standing == Standing::Support && !content.support {
+        // `@Safety;` is how an author applies metadata, and who asks for it wants to see that.
+        let is_asked_for = || {
+            content.kinds.contains(TreeKind::Metadata)
+                && self.tree_kind(id) == Some(TreeKind::Metadata)
+        };
+        if standing == Standing::Support && !content.support && !is_asked_for() {
             return false;
         }
         // What owns a chosen element shows where it is.
@@ -230,19 +238,19 @@ impl<D> SemanticModel<D> {
 
     /// Whether a declaration is of a kind asked for, or supports one that is.
     fn is_chosen(&self, id: DeclarationId, standing: Standing, content: TreeContent) -> bool {
-        let subject = match standing {
-            Standing::Declaration => Some(id),
-            Standing::Support => self
-                .storage
-                .declaration(id)
-                .and_then(|declaration| declaration.owner),
-        };
-        content.kinds.is_empty()
-            || subject
-                .and_then(|id| {
-                    TreeKind::of(self.trace_kind(id)?, self.effective_membership_role(id))
-                })
+        let is_wanted = |id| {
+            self.tree_kind(id)
                 .is_some_and(|kind| content.kinds.contains(kind))
+        };
+        let supported = || match standing {
+            Standing::Declaration => None,
+            Standing::Support => self.storage.declaration(id)?.owner,
+        };
+        content.kinds.is_empty() || is_wanted(id) || supported().is_some_and(is_wanted)
+    }
+
+    fn tree_kind(&self, id: DeclarationId) -> Option<TreeKind> {
+        TreeKind::of(self.trace_kind(id)?, self.effective_membership_role(id))
     }
 
     /// What a declaration is for a reader, or `None` for what the language implies and the parts

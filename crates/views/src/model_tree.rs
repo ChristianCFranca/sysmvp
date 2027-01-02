@@ -6,8 +6,8 @@ use sysml_query::resolved_slice::{
 };
 
 use crate::model_tree_wire::{
-    ModelTreeContent, ModelTreeElementResult, ModelTreeKind, ModelTreeNode, ModelTreePath,
-    ModelTreePathParams, ModelTreeProject, ModelTreeRow, ModelTreeRowsResult,
+    ModelTreeContent, ModelTreeElementResult, ModelTreeFile, ModelTreeKind, ModelTreeNode,
+    ModelTreePath, ModelTreePathParams, ModelTreeProject, ModelTreeRow, ModelTreeRowsResult,
 };
 use crate::trace::{digest, source};
 
@@ -35,7 +35,36 @@ pub fn model_tree(
         model_digest: digest(model),
         rows: rows(model, &model.tree().roots(false, content(shown))),
         has_libraries: model.tree().has_libraries(),
+        files: files(model, shown),
     }
+}
+
+fn files(model: &PublishedModel, shown: &ModelTreeContent) -> Vec<ModelTreeFile> {
+    let tree = model.tree();
+    // No filter by kind lists an import at the top, and then it is beside the rows.
+    let support = shown.everything && shown.kinds.is_empty();
+    let roots = tree.roots(
+        false,
+        TreeContent {
+            support,
+            ..TreeContent::default()
+        },
+    );
+    tree.sources()
+        .iter()
+        .map(|document| ModelTreeFile {
+            uri: model
+                .document_identity(*document)
+                .unwrap_or_default()
+                .to_owned(),
+            starts: roots
+                .iter()
+                .filter(|root| root.location.document == *document)
+                .map(|root| root.declaration_range.start)
+                .map(|start| [start.line, start.character])
+                .collect(),
+        })
+        .collect()
 }
 
 /// The level below one node of the tree.

@@ -9,7 +9,8 @@ pub struct TreeContent {
     /// Also lists what only supports the others: imports, exposures, comments and documentation,
     /// successions, annotations and the `entry;` of a state.
     pub support: bool,
-    /// Lists only these kinds, what owns them, and what supports them.
+    /// Lists only these kinds, what owns them, and what supports them. Metadata includes its
+    /// annotations.
     pub kinds: TreeKinds,
 }
 

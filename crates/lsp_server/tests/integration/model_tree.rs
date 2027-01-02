@@ -914,6 +914,106 @@ fn a_tree_of_some_kinds_keeps_what_owns_them_and_what_supports_them() {
 }
 
 #[test]
+fn metadata_shows_where_it_is_declared_and_where_it_is_applied() {
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/sysmvp-lsp-tests/metadata.sysml";
+    let text = "package P {
+    metadata def Safety;
+    metadata def Status { attribute level; }
+    part engine {
+        doc /* Hot. */
+        @Safety;
+        @Status { level = 1; }
+        metadata marked : Safety;
+        part valve { metadata Safety; }
+    }
+    #Safety part jug;
+    part lid;
+}";
+    session.did_open(uri, text, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    let mut list = |everything, kinds: &'static [&'static str]| {
+        let shown = Shown { everything, kinds };
+        let project = tree(&mut session, shown)["projects"][0].clone();
+        let top = project["rows"].as_array().unwrap().clone();
+        paths(&mut session, &project, &[], &top, shown)
+            .iter()
+            .map(|path| {
+                let row = path.last().unwrap();
+                let start = row["extent"].as_array().unwrap();
+                let line = text.lines().nth(start[0].as_u64().unwrap() as usize);
+                let from = start[1].as_u64().unwrap() as usize;
+                let text = line.unwrap()[from..].trim_end_matches([' ', '{', ';']);
+                format!(
+                    "{}{text}",
+                    if row["isContext"] == true {
+                        "(in) "
+                    } else {
+                        ""
+                    }
+                )
+            })
+            .collect::<Vec<_>>()
+    };
+    // What owns a row comes after it.
+    let applied = [
+        "metadata def Safety",
+        "metadata def Status { attribute level; }",
+        "@Safety",
+        "@Status { level = 1; }",
+        "metadata marked : Safety",
+        "metadata Safety; }",
+        "(in) part valve { metadata Safety; }",
+        "(in) part engine",
+        "#Safety part jug",
+        "(in) #Safety part jug",
+        "(in) package P",
+    ];
+    assert_eq!(list(false, &["metadata"]), applied);
+    // Everything adds the documentation and imports of what is chosen, and here it has none.
+    assert_eq!(list(true, &["metadata"]), applied);
+    // Another kind has them only when asked for everything.
+    assert!(!list(false, &["parts"]).iter().any(|row| row == "@Safety"));
+    assert!(list(true, &["parts"]).iter().any(|row| row == "@Safety"));
+    assert!(!list(false, &[]).iter().any(|row| row == "@Safety"));
+}
+
+#[test]
+fn a_project_says_what_its_files_declare_whatever_the_filter() {
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    for (name, text) in [
+        (
+            "a",
+            "import Q::*;\npackage P { requirement def R; }\npackage Q { part jug; }",
+        ),
+        ("b", "part loose;"),
+        ("c", "package {{{"),
+    ] {
+        let uri = format!("file:///c:/sysmvp-lsp-tests/{name}.sysml");
+        session.did_open(&uri, text, 1);
+        session.wait_for_diagnostics_version(&uri, 1);
+    }
+    let mut files = |everything, kinds| {
+        let project = tree(&mut session, Shown { everything, kinds })["projects"][0].clone();
+        let files = project["files"].as_array().unwrap().clone();
+        assert_eq!(files.len(), 3, "{project}");
+        let uri = project["rows"][0]["source"]["uri"].clone();
+        assert_eq!(files[0]["uri"], uri, "{project}");
+        (
+            project["rows"].as_array().unwrap().len(),
+            files[0]["starts"].clone(),
+        )
+    };
+    let rows = json!([[1, 0], [2, 0]]);
+    assert_eq!(files(false, &["requirements"]), (1, rows.clone()));
+    assert_eq!(files(true, &["requirements"]), (1, rows.clone()));
+    assert_eq!(files(false, &[]).1, rows);
+    assert_eq!(files(true, &[]).1, json!([[0, 0], [1, 0], [2, 0]]));
+}
+
+#[test]
 fn a_row_says_how_far_its_declaration_goes_and_how_to_refer_to_it() {
     let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
     session.initialize_default("model_tree");

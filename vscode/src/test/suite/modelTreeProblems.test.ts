@@ -6,6 +6,7 @@ import { ModelTreeProblems, placeOfProject, placeOfRow } from "../../modelTree/m
 
 const A = "file:///w/kettle/a.sysml";
 const B = "file:///w/kettle/b.sysml";
+const C = "file:///w/kettle/c.sysml";
 
 function row(token: string, uri: string, extent: ModelTreeRow["extent"]): ModelTreeRow {
   return {
@@ -17,21 +18,22 @@ function row(token: string, uri: string, extent: ModelTreeRow["extent"]): ModelT
 const { Error: E, Warning: W, Information: I } = vscode.DiagnosticSeverity;
 
 describe("Model tree problems", () => {
-  // a.sysml: an import, a package P with a part, a comment, a package Q. b.sysml: a package R.
+  // a.sysml: an import, a package P with a part, a comment, a package Q. b.sysml: a package R. c.sysml: nothing that reads.
   const P = row("P", A, [1, 0, 5, 1]);
   const Q = row("Q", A, [8, 0, 9, 1]);
   const R = row("R", B, [0, 0, 9, 1]);
-  const project: ModelTreeProject = { projectUri: "file:///w/kettle", modelDigest: "1", rows: [P, Q, R], hasLibraries: false };
+  const project: ModelTreeProject = { projectUri: "file:///w/kettle", modelDigest: "1", rows: [P, Q, R], hasLibraries: false,
+    files: [{ uri: A, starts: [[1, 0], [8, 0]] }, { uri: B, starts: [[0, 0]] }, { uri: C, starts: [] }] };
   const jug = row("jug", A, [2, 2, 3, 8]);
 
-  function marks(reported: Record<string, [vscode.DiagnosticSeverity, number, number][]>) {
+  function marks(reported: Record<string, [vscode.DiagnosticSeverity, number, number][]>, shown = project) {
     const problems = new ModelTreeProblems((file) =>
       (reported[file.toString()] ?? []).map(([severity, line, character]) => new vscode.Diagnostic(new vscode.Range(line, character, line, character + 1), "x", severity)));
     const mark = (uri: vscode.Uri) => {
       const decoration = problems.provideFileDecoration(uri);
       return decoration && `${decoration.badge} ${decoration.tooltip} ${(decoration.color as { id: string }).id}`;
     };
-    const all = { P: mark(placeOfRow(P, project, true)), jug: mark(placeOfRow(jug, project, false)), Q: mark(placeOfRow(Q, project, true)), R: mark(placeOfRow(R, project, true)), project: mark(placeOfProject(project)) };
+    const all = { P: mark(placeOfRow(P, shown, true)), jug: mark(placeOfRow(jug, shown, false)), Q: mark(placeOfRow(Q, shown, true)), R: mark(placeOfRow(R, shown, true)), project: mark(placeOfProject(shown)) };
     problems.dispose();
     return all;
   }
@@ -56,6 +58,18 @@ describe("Model tree problems", () => {
       P: "2 1 error, 1 warning list.errorForeground", jug: undefined, Q: "1 1 warning list.warningForeground", R: undefined,
       project: "3 1 error, 2 warnings list.errorForeground",
     });
+  });
+
+  it("leaves the problems of what a filter hides to the project", () => {
+    for (const [rows, problem] of [[[P], [E, 8, 4]], [[Q], [E, 2, 4]], [[R], [E, 8, 4]]] as [ModelTreeRow[], [vscode.DiagnosticSeverity, number, number]][]) {
+      const label = rows[0].label as "P" | "Q" | "R";
+      const all = marks({ [A]: [problem] }, { ...project, rows });
+      assert.deepStrictEqual([all[label], all.project], [undefined, "1 1 error list.errorForeground"], label);
+    }
+  });
+
+  it("counts a file that declares nothing for its project", () => {
+    assert.strictEqual(marks({ [C]: [[E, 0, 0]] }).project, "1 1 error list.errorForeground");
   });
 
   it("has room for two characters", () => {

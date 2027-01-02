@@ -284,7 +284,12 @@ impl<'a> TreeQueries<'a> {
 
     /// Whether the publication holds a file of the workspace.
     pub fn has_sources(&self) -> bool {
-        self.model.inner.tree_has_sources()
+        !self.sources().is_empty()
+    }
+
+    /// The files of the workspace, those that declare nothing included.
+    pub fn sources(&self) -> Box<[DocumentId]> {
+        self.model.inner.tree_sources()
     }
 
     /// The members of one element in source order, or `None` when it is not declared.

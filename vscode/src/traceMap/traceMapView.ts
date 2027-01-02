@@ -161,8 +161,8 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
     return { anchor: { modelUri: uri.toString(), ...(this.projectUri ? { projectUri: this.projectUri } : {}) }, position };
   }
 
-  /** Brings the map up to date with the cursor and the model, if it shows. */
-  private async sync(): Promise<void> {
+  /** Reads where the cursor is, and counts a move of it. */
+  private noticeCursor(): ReturnType<TraceMapView["cursor"]> {
     const cursor = this.cursor();
     if (cursor) {
       const place = placeOf(cursor.anchor.modelUri, cursor.position);
@@ -172,6 +172,12 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
       }
       this.lastCursor = place;
     }
+    return cursor;
+  }
+
+  /** Brings the map up to date with the cursor and the model, if it shows. */
+  private async sync(): Promise<void> {
+    const cursor = this.noticeCursor();
     if (!this.ready || !this.view?.visible) return;
     const { cursor: moves, model } = this.changes;
     const moved = cursor && !this.pinned && this.followed.cursor !== moves;
@@ -262,7 +268,8 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
   /** Shows the trace of an element that another view names, now or once the panel shows. */
   async showElement(anchor: Anchor, token: string): Promise<void> {
     this.wanted = { anchor, token, cause: "cursor" };
-    // The element comes before the cursor, which the reader left for it.
+    // The element comes before the cursor, which the reader left for it, a move still unseen too.
+    this.noticeCursor();
     this.followed.cursor = this.changes.cursor;
     if (this.ready && this.view?.visible) await this.trace(this.wanted);
   }

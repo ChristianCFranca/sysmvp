@@ -68,6 +68,17 @@ pub struct ModelTreeProject {
     pub rows: Vec<ModelTreeRow>,
     /// Whether `sysmvp/modelTreeRows` has libraries to list for this project.
     pub has_libraries: bool,
+    /// Every file of the project, whatever its kinds.
+    pub files: Vec<ModelTreeFile>,
+}
+
+/// How the rows at the top of a tree share a file, those that a filter hides included.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct ModelTreeFile {
+    pub uri: String,
+    /// The line and character where each of them starts, in order.
+    pub starts: Vec<[u32; 2]>,
 }
 
 /// `sysmvp/modelTreeRows` parameters: the next level below one node.

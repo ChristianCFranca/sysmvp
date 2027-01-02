@@ -23,7 +23,7 @@ function row(label: string, more: Partial<ModelTreeRow> = {}): ModelTreeRow {
 }
 
 function project(name: string, rows: ModelTreeRow[], hasLibraries = false): ModelTreeProject {
-  return { projectUri: `file:///w/${name}`, modelDigest: "1", rows, hasLibraries };
+  return { projectUri: `file:///w/${name}`, modelDigest: "1", rows, hasLibraries, files: [] };
 }
 
 /** The tree over a server that answers what `server` holds, or throws it. */
@@ -537,6 +537,31 @@ describe("Model tree", () => {
       await untouched;
       await wait();
       assert.strictEqual(panel.revealed.length, moves);
+      panel.tree.dispose();
+    });
+
+    it("has the row of the cursor again once the filter that hid it is gone", async () => {
+      await place(1, 8);
+      const panel = follower();
+      const { path } = panel.server;
+      await panel.settle();
+      await wait();
+      const [top] = await panel.tree.getChildren();
+      await panel.tree.open({ kind: "element", project: top.project, parent: top, row: panel.jug, isRoot: false, isLibrary: false });
+      const P = row("P", { kind: "Package", hasMembers: true });
+      const filter = async (kinds: ModelTreeParams["content"]["kinds"], found: typeof path) => {
+        panel.server.path = found;
+        panel.view.selection = [];
+        await panel.tree.show({ everything: false, kinds });
+        await panel.settle();
+        await wait();
+        const [left] = panel.view.selection;
+        return left?.kind === "element" ? left.row.label : undefined;
+      };
+      assert.strictEqual(await filter(["ports"], () => ({ projectUri: "file:///w/kettle", isLibrary: false, rows: [P] })), "P");
+      assert.strictEqual(await filter([], path), "jug");
+      assert.strictEqual(await filter(["views"], () => null), undefined);
+      assert.strictEqual(await filter([], path), "jug");
       panel.tree.dispose();
     });
 

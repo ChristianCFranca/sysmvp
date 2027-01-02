@@ -21,7 +21,7 @@ export const KINDS: readonly { kind: ModelTreeKind; label: string; glyph: Glyph;
   { kind: "calculations", label: "Calculations and constraints", glyph: "calculation" },
   { kind: "cases", label: "Analysis and verification cases", glyph: "verification" },
   { kind: "views", label: "Views", glyph: "view", description: "with viewpoints and renderings" },
-  { kind: "metadata", label: "Metadata", glyph: "metadata" },
+  { kind: "metadata", label: "Metadata", glyph: "metadata", description: "with annotations" },
 ];
 
 /** The filter in a few words, or none when the tree shows every kind. */
