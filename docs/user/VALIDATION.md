@@ -122,6 +122,25 @@ One mistake can make later analysis fail too. SysMVP reports such cascades by th
 - **Each participant in a cycle is reported.** Every declaration in a specialization cycle gets its own `specialization_cycle` error, so the cycle can be broken at any of them.
 - **Fix the earliest error first when recovery dominates.** When a document's report is mostly parser recovery, `sysmvp check` adds advice to fix the earliest error in each file first; that usually removes the rest.
 
+## Actors bound to the wrong thing
+
+An `include` binds each actor of the included use case to an actor of the use case around it. `reference_value_type_mismatch` marks an actor whose value has a type unrelated to its own:
+
+```sysml
+include deliverEnergy {
+    subject station;
+    actor :>> vehicle = chargeVehicle::driver;
+}
+```
+
+```text
+The value has type Charging::Driver, but actor 'vehicle' expects Charging::Vehicle, and neither type specializes the other.
+```
+
+Most often the value names the wrong actor: here, `chargeVehicle::vehicle` was meant. If one thing really plays both roles, give it both types or make one type specialize the other.
+
+It is a warning because SysML accepts the model: two definitions are not disjoint unless the model says so. SysMVP does not report an actor or a value without a type, or types where one specializes the other.
+
 ## Connection and port diagnostics
 
 SysML v2 allows logical **part-to-part** `connect` statements (for example `connect navigation to system` between part usages). SysMVP does **not** emit `connection_endpoint_not_port` when both endpoints are part-like.
