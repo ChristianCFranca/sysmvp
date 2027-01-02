@@ -8,7 +8,7 @@ This page is generated from SysMVP product configuration so the docs stay aligne
 
 | | |
 | --- | --- |
-| Extension version | `0.16.0` |
+| Extension version | `0.16.1` |
 | Releases | [ChristianCFranca/sysmvp](https://github.com/ChristianCFranca/sysmvp/releases) (no Marketplace build) |
 | Source | [ChristianCFranca/sysmvp](https://github.com/ChristianCFranca/sysmvp), started from [elan8/spec42](https://github.com/elan8/spec42) |
 

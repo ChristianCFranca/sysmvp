@@ -9,6 +9,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.1] - 2027-01-02
+
+The Model tree gets a search, a filter by kind, error marks and a menu. The former name `spec42` is no
+longer accepted anywhere, so read the next section if you ever used it.
+
+### Breaking: the name `spec42` is gone
+
+SysMVP no longer brings changes from Spec42, and everything is now called `sysmvp`. Nothing warns about a
+former name that is still in use.
+
+- **Command.** Type `sysmvp`; the `spec42` alias is gone.
+- **Project file and settings.** Rename `spec42.toml` to `sysmvp.toml`, and settings that start with
+  `spec42.` or `sysml-language-server.` to `sysmvp.`.
+- **Models that draw a matrix.** The library `Spec42ViewRenderings` is now `SysMVPViewRenderings`. Replace
+  the name wherever a model uses it.
+- **Environment variables and user folder.** `SPEC42_*` is now `SYSMVP_*`. The data and config folder moved
+  from `Elan8/spec42` to `ChristianCFranca/sysmvp`: move your `config.toml` there if you have one.
+- **Keyboard shortcuts.** Command ids are now `sysmvp.*`, so bind custom shortcuts again. Side bar views may
+  return to their default place once.
+- **Generator plugins.** Modules import `sysmvp` and export `sysmvp_*`, and the ABI compatibility token
+  changed. Rebuild them.
+
+### Model tree
+
+- Search: click the magnifier or press `Ctrl+F` in the tree to find any element by name, ID, kind or owner.
+- Filter: the funnel shows only the kinds you choose, such as requirements, parts or use cases.
+- Errors and warnings are marked on the element that has them, up to its package.
+- Right-click an item to open it in the Traceability Tree, create a view of it or copy its qualified name.
+- Rest the pointer on an item to read its `doc`, such as the text of a requirement.
+
+### Other changes
+
+- The Help links open SysMVP's own documentation.
+
 ## [0.16.0] - 2027-01-01
 
 The side bar shows the model as a tree that follows the cursor, and the Action Flow View draws and checks
