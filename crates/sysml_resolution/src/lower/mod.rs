@@ -3410,7 +3410,7 @@ impl SemanticModelBuilder {
                 direction,
             )?;
         }
-        if let Some((relationship, _)) = &usage.subsets {
+        if let Some(relationship) = &usage.subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
         for relationship in [usage.redefines.as_ref(), usage.intersects.as_ref()]

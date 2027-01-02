@@ -665,9 +665,6 @@ fn default_reference_usage_inner(
     // typing, and trailing relationships (SysML BNF 424--426).
     let (input, header) = feature_usage_header(input)?;
     let typing_span = header.typing.as_ref().map(|typing| typing.span);
-    let leading_value = header
-        .subsetting_value
-        .map(crate::parser::feature_value::wrap_bind_expression);
     let (input, value) =
         opt(preceded(ws_and_notes, crate::parser::feature_value_part)).parse(input)?;
     let (input, body) = attribute_body(input)?;
@@ -686,7 +683,7 @@ fn default_reference_usage_inner(
                 references: header.references,
                 crosses: header.crosses,
                 intersects: header.intersects,
-                value: value.or(leading_value),
+                value,
                 multiplicity: header.multiplicity,
                 multiplicity_modifiers: header.multiplicity_modifiers,
                 typing_span,
@@ -852,9 +849,9 @@ pub(crate) fn attribute_def(input: Input<'_>) -> IResult<Input<'_>, Node<Attribu
     let (input, mods) = feature_modifiers(input)?;
     let (input, leading_clauses) = specialization_clauses(input)?;
     let leading_subset = leading_clauses.subsets;
-    let (typing_span, typing, leading_value) = if typing.is_none() {
+    let (typing_span, typing) = if typing.is_none() {
         leading_subset
-            .map(|(rel, value)| {
+            .map(|rel| {
                 // A leading `:>` subset clause with no separate `:` typing doubles as this
                 // attribute def's type (existing behavior); it's a subclassification-shaped
                 // target. Reuses the SubsettingRelationship node's own span, which does cover
@@ -869,17 +866,15 @@ pub(crate) fn attribute_def(input: Input<'_>) -> IResult<Input<'_>, Node<Attribu
                         rel.value.target,
                         crate::ast::TypingSpelling::Operator,
                     )),
-                    value,
                 )
             })
-            .unwrap_or((typing_span, typing, None))
+            .unwrap_or((typing_span, typing))
     } else {
-        (typing_span, typing, None)
+        (typing_span, typing)
     };
     let (input, value) =
         nom::combinator::opt(preceded(ws_and_notes, crate::parser::feature_value_part))
             .parse(input)?;
-    let value = value.or(leading_value.map(crate::parser::feature_value::wrap_bind_expression));
     let value_span = value.as_ref().map(|node| node.span);
     let (input, _) = specialization_clauses(input)?;
     let (input, mods) = feature_modifiers_after(mods, input)?;
@@ -963,7 +958,6 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
         /// pattern as `PrefixRedefines`/`PrefixReferences` for `:>>`/`::>`.
         PrefixSubsets {
             subsets: Node<SubsettingRelationship>,
-            subsets_value: Option<Node<crate::ast::Expression>>,
         },
     }
 
@@ -1052,10 +1046,7 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
                 // prefix of `:>>`.
                 map(
                     preceded(ws_and_notes, crate::parser::usage::subsetting),
-                    |(subsets, subsets_value)| AttributeUsageHead::PrefixSubsets {
-                        subsets,
-                        subsets_value,
-                    },
+                    |subsets| AttributeUsageHead::PrefixSubsets { subsets },
                 ),
                 map(name, |name| AttributeUsageHead::Named { name: Some(name) }),
             ))
@@ -1070,7 +1061,6 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
         redefines,
         head_references,
         head_subsets,
-        head_subsets_value,
         mods0,
     ) = match usage_head {
         AttributeUsageHead::PrefixRedefines {
@@ -1092,7 +1082,6 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
                 Some(redefines),
                 None,
                 None,
-                None,
                 mods0,
             )
         }
@@ -1112,14 +1101,10 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
                 None,
                 Some(references),
                 None,
-                None,
                 mods0,
             )
         }
-        AttributeUsageHead::PrefixSubsets {
-            subsets,
-            subsets_value,
-        } => {
+        AttributeUsageHead::PrefixSubsets { subsets } => {
             let (input, pre_typing_mods) = feature_modifiers(input)?;
             let (input, typing_result) = optional_typings(input)?;
             let (typing_span, typing) = typing_result
@@ -1135,7 +1120,6 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
                 None,
                 None,
                 Some(subsets),
-                subsets_value,
                 mods0,
             )
         }
@@ -1160,7 +1144,6 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
                 None,
                 None,
                 None,
-                None,
                 mods0,
             )
         }
@@ -1175,11 +1158,6 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
         (input, typing_span, typing)
     };
     let (input, mods) = feature_modifiers_after(mods0, input)?;
-    let leading_subsets_value = leading_clauses
-        .subsets
-        .as_ref()
-        .and_then(|(_, value)| value.clone())
-        .or(head_subsets_value);
     let (input, value) =
         nom::combinator::opt(preceded(ws_and_notes, crate::parser::feature_value_part))
             .parse(input)?;
@@ -1195,11 +1173,8 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
         trailing_clauses.redefines,
     );
     let subsets = merge_groups(
-        merge_groups(
-            head_subsets,
-            leading_clauses.subsets.map(|(target, _)| target),
-        ),
-        trailing_clauses.subsets.map(|(target, _)| target),
+        merge_groups(head_subsets, leading_clauses.subsets),
+        trailing_clauses.subsets,
     );
     let references = head_references
         .into_iter()
@@ -1211,8 +1186,6 @@ pub(crate) fn attribute_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
         trailing_clauses.crosses,
     );
     let intersects = trailing_clauses.intersects.or(leading_clauses.intersects);
-    let value =
-        value.or(leading_subsets_value.map(crate::parser::feature_value::wrap_bind_expression));
     let (input, body) = attribute_body(input)?;
     Ok((
         input,

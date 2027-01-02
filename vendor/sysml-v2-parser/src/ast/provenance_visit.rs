@@ -271,7 +271,7 @@ impl Visitor for ProvenanceValidator<'_> {
             FeatureSpecialization::Typing(_)
             | FeatureSpecialization::ReferenceSubsetting(_)
             | FeatureSpecialization::CrossSubsetting(_) => None,
-            FeatureSpecialization::Subsetting { relationship, .. } => {
+            FeatureSpecialization::Subsetting(relationship) => {
                 Some((relationship, SubsettingKind::Subsets, "subsetting"))
             }
             FeatureSpecialization::Redefinition(relationship) => {

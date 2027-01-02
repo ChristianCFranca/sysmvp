@@ -561,7 +561,7 @@ fn gh86_1_send_typed_payload_still_works() {
     match send.send.as_ref().expect("expected a send payload") {
         sysml_v2_parser::ast::SendPayload::Typed(p) => {
             assert_eq!(doc.declaration_name(p.name), Some("payload"));
-            assert!(p.type_name.is_some());
+            assert!(p.typing.is_some());
         }
         other => panic!("expected a Typed payload, got {other:?}"),
     }

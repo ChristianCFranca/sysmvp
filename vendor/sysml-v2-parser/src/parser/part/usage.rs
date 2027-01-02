@@ -99,9 +99,7 @@ fn part_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<PartUsage>> {
                 typing: header.typing,
                 multiplicity: header.multiplicity,
                 multiplicity_modifiers: header.multiplicity_modifiers,
-                subsets: header
-                    .subsets
-                    .map(|relationship| (relationship, header.subsetting_value)),
+                subsets: header.subsets,
                 redefines: header.redefines,
                 references: header.references,
                 crosses: header.crosses,
@@ -445,7 +443,7 @@ pub(crate) fn allocate_(input: Input<'_>) -> IResult<Input<'_>, Node<Allocate>> 
 type BindingPrefix = (
     Option<DeclarationName>,
     Option<DeclarationName>,
-    Option<crate::ast::QualifiedReferenceId>,
+    Option<Node<crate::ast::TypingRelationship>>,
     Option<Node<crate::ast::Multiplicity>>,
 );
 
@@ -455,26 +453,27 @@ fn binding_prefix(input: Input<'_>) -> IResult<Input<'_>, BindingPrefix> {
     let (input, short_name) = crate::parser::lex::short_name_prefix(input)?;
     let (peek, _) = ws_and_notes(input)?;
     let frag = peek.fragment();
-    let (input, binding_name) = if starts_with_keyword(frag, b"bind") || frag.starts_with(b"[") {
+    let (input, binding_name) = if starts_with_keyword(frag, b"bind")
+        || frag.starts_with(b"[")
+        || (frag.starts_with(b":") && !frag.starts_with(b":>"))
+        || crate::parser::lex::starts_specialization_word(peek)
+    {
         (input, None)
     } else {
         let (input, parsed_name) = preceded(ws_and_notes, name).parse(input)?;
         (input, Some(parsed_name))
     };
-    let (peek, _) = ws_and_notes(input)?;
-    let (input, binding_type) =
-        if peek.fragment().starts_with(b":") && !peek.fragment().starts_with(b":>") {
-            let (input, _) = preceded(ws_and_notes, tag(&b":"[..])).parse(input)?;
-            let (input, type_name) = preceded(ws_and_notes, qualified_reference).parse(input)?;
-            (input, Some(type_name))
-        } else {
-            (input, None)
-        };
+    let (input, binding_typing) = crate::parser::usage::optional_typing_node(input)?;
     let (input, binding_multiplicity) =
         opt(preceded(ws_and_notes, multiplicity_node)).parse(input)?;
     Ok((
         input,
-        (short_name, binding_name, binding_type, binding_multiplicity),
+        (
+            short_name,
+            binding_name,
+            binding_typing,
+            binding_multiplicity,
+        ),
     ))
 }
 
@@ -486,7 +485,7 @@ pub(crate) fn bind_(input: Input<'_>) -> IResult<Input<'_>, Node<Bind>> {
     let start = input;
     let (input, _) = ws_and_notes(input)?;
     let (input, prefix) = opt(binding_prefix).parse(input)?;
-    let (binding_short_name, binding_name, binding_type, binding_multiplicity) =
+    let (binding_short_name, binding_name, binding_typing, binding_multiplicity) =
         prefix.unwrap_or((None, None, None, None));
     let (input, _) = preceded(ws_and_notes, tag(&b"bind"[..])).parse(input)?;
     let (input, _) = ws1(input)?;
@@ -511,7 +510,7 @@ pub(crate) fn bind_(input: Input<'_>) -> IResult<Input<'_>, Node<Bind>> {
             Bind {
                 binding_name,
                 binding_short_name,
-                binding_type,
+                binding_typing,
                 binding_multiplicity,
                 left,
                 left_multiplicity,
@@ -1024,11 +1023,7 @@ fn interface_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InterfaceU
     } else {
         (input, None)
     };
-    let value = value
-        .or(header
-            .subsetting_value
-            .map(crate::parser::feature_value::wrap_bind_expression))
-        .map(Box::new);
+    let value = value.map(Box::new);
     let (input, _) = ws_and_notes(input)?;
     if input.fragment().starts_with(b"connect") {
         let (input, _) = tag(&b"connect"[..]).parse(input)?;
@@ -1184,7 +1179,6 @@ pub(crate) fn part_ref_usage(input: Input<'_>) -> IResult<Input<'_>, Node<RefDec
         usage_ordered_modifier(crate::ast::MultiplicityModifiers::default(), input)?;
     let (input, subsets) =
         opt(preceded(ws_and_notes, crate::parser::usage::subsetting)).parse(input)?;
-    let subsets = subsets.map(|(target, _value)| target);
     let (input, references) = many0(crate::parser::usage::reference_subsetting).parse(input)?;
     let (input, value) = opt(preceded(
         preceded(ws_and_notes, tag(&b"="[..])),
@@ -2271,10 +2265,7 @@ mod short_name_tests {
             Some(1)
         );
         assert_eq!(
-            node.value
-                .subsets
-                .as_ref()
-                .map(|(n, _)| n.value.target.len()),
+            node.value.subsets.as_ref().map(|n| n.value.target.len()),
             Some(1)
         );
     }
@@ -2485,7 +2476,7 @@ mod gh48_bind_prefix_and_multiplicity_tests {
         let (rest, node) = bind_(input("bind a = b;")).expect("bind a = b;");
         assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
         assert!(node.value.binding_name.is_none());
-        assert!(node.value.binding_type.is_none());
+        assert!(node.value.binding_typing.is_none());
         assert!(node.value.binding_multiplicity.is_none());
     }
 
@@ -2503,7 +2494,7 @@ mod gh48_bind_prefix_and_multiplicity_tests {
                 .map(|n| crate::parser::lex::name_bytes(source, n)),
             Some(&b"ab"[..])
         );
-        assert!(node.value.binding_type.is_none());
+        assert!(node.value.binding_typing.is_none());
     }
 
     /// GH-48 Gap 2a: `binding <name> : <Type> bind a = b;` -- named and typed binding connector
@@ -2519,7 +2510,7 @@ mod gh48_bind_prefix_and_multiplicity_tests {
                 .map(|n| crate::parser::lex::name_bytes(source, n)),
             Some(&b"ab1"[..])
         );
-        assert!(node.value.binding_type.is_some());
+        assert!(node.value.binding_typing.is_some());
     }
 
     /// GH-48 Gap 2b: per-endpoint multiplicity on `bind`'s own two operands, plus an anonymous

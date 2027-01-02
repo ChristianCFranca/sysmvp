@@ -39,9 +39,7 @@ fn usage_declaration_with_identification<'a>(
                 typing: header.typing,
                 multiplicity: header.multiplicity,
                 multiplicity_modifiers: header.multiplicity_modifiers,
-                subsets: header
-                    .subsets
-                    .map(|relationship| (relationship, header.subsetting_value)),
+                subsets: header.subsets,
                 redefines: header.redefines,
                 references: header.references,
                 crosses: header.crosses,
@@ -163,7 +161,7 @@ pub(crate) fn ref_prefix(input: Input<'_>) -> IResult<Input<'_>, RefPrefix> {
 
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub(crate) struct SpecializationClauses {
-    pub subsets: Option<(Node<SubsettingRelationship>, Option<Node<Expression>>)>,
+    pub subsets: Option<Node<SubsettingRelationship>>,
     pub redefines: Option<Node<SubsettingRelationship>>,
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     pub crosses: Vec<Node<crate::ast::SingleTargetSubsetting>>,
@@ -177,10 +175,6 @@ pub(crate) struct UsageHeader {
     /// `typed by`, `defined by`), conjugation, span, and every target -- not just the first.
     pub typing: Option<Node<TypingRelationship>>,
     pub subsets: Option<Node<SubsettingRelationship>>,
-    /// Optional `= expression` written as part of a `Subsettings` clause. The shared grammar
-    /// consumes this before the ordinary `FeatureValue` position, so callers that own a typed
-    /// value must carry it forward rather than silently losing the expression.
-    pub subsetting_value: Option<Node<Expression>>,
     pub redefines: Option<Node<SubsettingRelationship>>,
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     pub crosses: Vec<Node<crate::ast::SingleTargetSubsetting>>,
@@ -346,6 +340,22 @@ pub(crate) fn reference_list_text(input: Input<'_>, ids: &[QualifiedReferenceId]
 pub(crate) fn typings(input: Input<'_>) -> IResult<Input<'_>, TypingsResult> {
     let before = input;
     let (input, spelling) = preceded(ws_and_notes, typed_by_operator).parse(input)?;
+    let (input, (first_conjugated, targets)) = typing_targets(input)?;
+    Ok((
+        input,
+        (
+            span_from_to(before, input),
+            first_conjugated,
+            targets,
+            spelling,
+        ),
+    ))
+}
+
+/// The comma-separated types of [`typings`], after its operator.
+pub(crate) fn typing_targets(
+    input: Input<'_>,
+) -> IResult<Input<'_>, (bool, Vec<QualifiedReferenceId>)> {
     let (input, (first_conjugated, first)) =
         preceded(ws_and_notes, conjugated_qualified_name).parse(input)?;
     let (input, rest) = many0(preceded(
@@ -357,14 +367,19 @@ pub(crate) fn typings(input: Input<'_>) -> IResult<Input<'_>, TypingsResult> {
     for (_, target) in rest {
         targets.push(target);
     }
+    Ok((input, (first_conjugated, targets)))
+}
+
+/// [`optional_typings`] as the node the AST keeps.
+pub(crate) fn optional_typing_node(
+    input: Input<'_>,
+) -> IResult<Input<'_>, Option<Node<TypingRelationship>>> {
+    let (input, result) = optional_typings(input)?;
     Ok((
         input,
-        (
-            span_from_to(before, input),
-            first_conjugated,
-            targets,
-            spelling,
-        ),
+        result.map(|(span, is_conjugated, targets, spelling)| {
+            typing_node(span, is_conjugated, targets, spelling)
+        }),
     ))
 }
 
@@ -512,43 +527,21 @@ pub(crate) fn subsetting_relationship_node(
     )
 }
 
-/// Subsettings: `:>` / `subsets` target, with optional `= expression` value.
-pub(crate) fn subsetting(
-    input: Input<'_>,
-) -> IResult<Input<'_>, (Node<SubsettingRelationship>, Option<Node<Expression>>)> {
-    subsetting_clause(input, true)
-}
-
-/// [`subsetting`] for a declaration whose `ValuePart` the caller parses itself.
-pub(crate) fn subsetting_before_value(
-    input: Input<'_>,
-) -> IResult<Input<'_>, Node<SubsettingRelationship>> {
-    subsetting_clause(input, false).map(|(input, (relationship, _))| (input, relationship))
-}
-
-/// `takes_value: false` leaves a trailing `= expr` for a caller that owns the declaration's
-/// `ValuePart` as a [`crate::ast::FeatureValue`].
-fn subsetting_clause(
-    input: Input<'_>,
-    takes_value: bool,
-) -> IResult<Input<'_>, (Node<SubsettingRelationship>, Option<Node<Expression>>)> {
+/// Subsettings: `:>` / `subsets` targets.
+///
+/// A `= expr` written right after the clause is not part of it: `UsageCompletion = ValuePart?
+/// UsageBody` (§8.2.2.6.2) gives the value to the usage, so the clause leaves it in place for the
+/// declaration that owns the [`crate::ast::FeatureValue`].
+pub(crate) fn subsetting(input: Input<'_>) -> IResult<Input<'_>, Node<SubsettingRelationship>> {
     let before = input;
     let (input, spelling) =
         preceded(ws_and_notes, crate::parser::lex::spelled_subset_operator).parse(input)?;
     let (input, target) = preceded(ws_and_notes, specialization_targets).parse(input)?;
-    let (input, value) = if takes_value {
-        opt(preceded(
-            preceded(ws_and_notes, tag(&b"="[..])),
-            preceded(ws_and_notes, expression),
-        ))
-        .parse(input)?
-    } else {
-        (input, None)
-    };
     let span = span_from_to(before, input);
-    let node =
-        spelled_subsetting_relationship_node(target, SubsettingKind::Subsets, spelling, span);
-    Ok((input, (node, value)))
+    Ok((
+        input,
+        spelled_subsetting_relationship_node(target, SubsettingKind::Subsets, spelling, span),
+    ))
 }
 
 /// Redefinitions: `:>>` / `redefines` target.
@@ -701,41 +694,14 @@ pub(crate) fn merge_into(
 pub(crate) fn specialization_clauses(
     input: Input<'_>,
 ) -> IResult<Input<'_>, SpecializationClauses> {
-    specialization_clauses_with(input, true)
-}
-
-/// [`specialization_clauses`] for a declaration whose `ValuePart` the caller parses itself: a
-/// `:> target = expr` leaves the `= expr` in place (`action second :> stepB = other;`).
-pub(crate) fn specialization_clauses_before_value(
-    input: Input<'_>,
-) -> IResult<Input<'_>, SpecializationClauses> {
-    specialization_clauses_with(input, false)
-}
-
-fn specialization_clauses_with(
-    input: Input<'_>,
-    subsetting_takes_value: bool,
-) -> IResult<Input<'_>, SpecializationClauses> {
     // Clauses accumulate directly: collecting them first would allocate on a path the grammar
     // re-enters speculatively for every usage and definition header.
     let mut out = SpecializationClauses::default();
     let mut input = input;
     loop {
         let (after_ws, _) = ws_and_notes(input)?;
-        if let Ok((rest, (relationship, value))) =
-            subsetting_clause(after_ws, subsetting_takes_value)
-        {
-            match &mut out.subsets {
-                Some((existing, existing_value)) => {
-                    merge_clause(existing, relationship);
-                    // A `subsets x = expr` value belongs to the clause that wrote it; keep the
-                    // first, since a second value would be a redefinition of the same feature.
-                    if existing_value.is_none() {
-                        *existing_value = value;
-                    }
-                }
-                slot @ None => *slot = Some((relationship, value)),
-            }
+        if let Ok((rest, relationship)) = subsetting(after_ws) {
+            merge_into(&mut out.subsets, relationship);
             input = rest;
         } else if let Ok((rest, value)) = redefinition(after_ws) {
             merge_into(&mut out.redefines, value);
@@ -763,20 +729,6 @@ fn specialization_clauses_with(
 pub(crate) fn feature_specializations(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Vec<crate::ast::FeatureSpecialization>> {
-    feature_specializations_with(input, true)
-}
-
-/// Ordered `FeatureSpecialization`s for an owner whose `ValuePart` follows the declaration.
-pub(crate) fn feature_specializations_before_value(
-    input: Input<'_>,
-) -> IResult<Input<'_>, Vec<crate::ast::FeatureSpecialization>> {
-    feature_specializations_with(input, false)
-}
-
-fn feature_specializations_with(
-    input: Input<'_>,
-    subsetting_takes_value: bool,
-) -> IResult<Input<'_>, Vec<crate::ast::FeatureSpecialization>> {
     let mut input = input;
     let mut out = Vec::new();
     loop {
@@ -796,13 +748,8 @@ fn feature_specializations_with(
             );
             out.push(crate::ast::FeatureSpecialization::Typing(relationship));
             input = after_typing;
-        } else if let Ok((rest, (relationship, value))) =
-            subsetting_clause(after_ws, subsetting_takes_value)
-        {
-            out.push(crate::ast::FeatureSpecialization::Subsetting {
-                relationship,
-                value,
-            });
+        } else if let Ok((rest, relationship)) = subsetting(after_ws) {
+            out.push(crate::ast::FeatureSpecialization::Subsetting(relationship));
             input = rest;
         } else if let Ok((rest, relationship)) = reference_subsetting(after_ws) {
             out.push(crate::ast::FeatureSpecialization::ReferenceSubsetting(
@@ -962,12 +909,8 @@ fn merge_clauses(
     first: SpecializationClauses,
     second: SpecializationClauses,
 ) -> SpecializationClauses {
-    let subsets = match (first.subsets, second.subsets) {
-        (Some((a, av)), Some((b, bv))) => merge_groups(Some(a), Some(b)).map(|r| (r, av.or(bv))),
-        (a, b) => a.or(b),
-    };
     SpecializationClauses {
-        subsets,
+        subsets: merge_groups(first.subsets, second.subsets),
         redefines: merge_groups(first.redefines, second.redefines),
         references: append_single_target_subsettings(first.references, second.references),
         crosses: append_single_target_subsettings(first.crosses, second.crosses),
@@ -984,15 +927,7 @@ fn merge_usage_header(
     // Clauses may be written both before and after the typing (`:> a : T :> b`). The two groups
     // are the same relationship for the same feature, so they merge on the same grounds as a
     // repeat within one group -- see `specialization_clauses`.
-    let (leading_subsets, leading_subsetting_value) = match leading.subsets {
-        Some((relationship, value)) => (Some(relationship), value),
-        None => (None, None),
-    };
-    let (trailing_subsets, trailing_subsetting_value) = match trailing.subsets {
-        Some((relationship, value)) => (Some(relationship), value),
-        None => (None, None),
-    };
-    let subsets = merge_groups(leading_subsets, trailing_subsets);
+    let subsets = merge_groups(leading.subsets, trailing.subsets);
     let redefines = merge_groups(leading.redefines, trailing.redefines);
     let references = append_single_target_subsettings(leading.references, trailing.references);
     let crosses = append_single_target_subsettings(leading.crosses, trailing.crosses);
@@ -1001,7 +936,6 @@ fn merge_usage_header(
     UsageHeader {
         typing,
         subsets,
-        subsetting_value: leading_subsetting_value.or(trailing_subsetting_value),
         redefines,
         references,
         crosses,
@@ -1125,15 +1059,15 @@ mod tests {
     }
 
     #[test]
-    fn subsetting_accepts_keyword_alias_with_value() {
+    fn subsetting_accepts_keyword_alias_and_leaves_the_value() {
         let input = span_input("subsets wheel = rearWheel[1];");
-        let (_, (target, value)) = subsetting(input).expect("subsetting");
+        let (rest, target) = subsetting(input).expect("subsetting");
         assert_eq!(
             rel_target_kind(input, &target),
             ("wheel".to_string(), SubsettingKind::Subsets)
         );
         assert!(!target.value.is_implied);
-        assert!(value.is_some());
+        assert!(rest.fragment().trim_ascii_start().starts_with(b"= rear"));
     }
 
     /// A clause kind written twice names further targets of the same relationship; both survive,
@@ -1148,7 +1082,7 @@ mod tests {
             clauses
                 .subsets
                 .as_ref()
-                .map(|(rel, _)| rel_target_kind(input, rel)),
+                .map(|rel| rel_target_kind(input, rel)),
             Some(("base, latest".to_string(), SubsettingKind::Subsets))
         );
         assert_eq!(
@@ -1169,7 +1103,7 @@ mod tests {
             clauses
                 .subsets
                 .as_ref()
-                .map(|(rel, _)| rel_target_kind(input, rel)),
+                .map(|rel| rel_target_kind(input, rel)),
             Some(("electricGrid.outlets".to_string(), SubsettingKind::Subsets))
         );
         assert_eq!(
@@ -1190,7 +1124,7 @@ mod tests {
             clauses
                 .subsets
                 .as_ref()
-                .map(|(rel, _)| rel_target_kind(input, rel)),
+                .map(|rel| rel_target_kind(input, rel)),
             Some((
                 "CoordinateTransformation, List".to_string(),
                 SubsettingKind::Subsets
@@ -1206,7 +1140,7 @@ mod tests {
         let context = crate::parser::span::ParseContext::new();
         let input = context.input(source.as_bytes());
         let (_, clauses) = specialization_clauses(input).expect("specialization clauses");
-        let (rel, _value) = clauses.subsets.expect("subsets clause");
+        let rel = clauses.subsets.expect("subsets clause");
         assert_eq!(
             rel.value.target.len(),
             2,
@@ -1321,7 +1255,7 @@ mod tests {
             clauses
                 .subsets
                 .as_ref()
-                .map(|(target, _)| rel_target_kind(input, target)),
+                .map(|target| rel_target_kind(input, target)),
             Some(("a".to_string(), SubsettingKind::Subsets))
         );
         assert_eq!(

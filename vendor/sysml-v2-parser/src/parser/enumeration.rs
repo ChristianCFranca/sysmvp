@@ -61,9 +61,7 @@ fn enumerated_value(input: Input<'_>) -> IResult<Input<'_>, Node<EnumeratedValue
                 typing: header.typing,
                 multiplicity: header.multiplicity,
                 multiplicity_modifiers: header.multiplicity_modifiers,
-                subsets: header
-                    .subsets
-                    .map(|subsets| (subsets, header.subsetting_value)),
+                subsets: header.subsets,
                 redefines: header.redefines,
                 references: header.references,
                 crosses: header.crosses,
@@ -200,9 +198,7 @@ pub(crate) fn enum_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Enumeratio
                 redefines: header.redefines,
                 references: header.references,
                 multiplicity: header.multiplicity,
-                value: value.or(header
-                    .subsetting_value
-                    .map(crate::parser::feature_value::wrap_bind_expression)),
+                value,
                 body,
                 is_end,
                 membership: Membership::feature(visibility, visibility_span),

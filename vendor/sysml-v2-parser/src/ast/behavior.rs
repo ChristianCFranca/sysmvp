@@ -178,7 +178,7 @@ pub struct UsageDeclaration {
     pub typing: Option<Node<TypingRelationship>>,
     pub multiplicity: Option<Node<Multiplicity>>,
     pub multiplicity_modifiers: MultiplicityModifiers,
-    pub subsets: Option<(Node<SubsettingRelationship>, Option<Node<Expression>>)>,
+    pub subsets: Option<Node<SubsettingRelationship>>,
     pub redefines: Option<Node<SubsettingRelationship>>,
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     pub crosses: Vec<Node<crate::ast::SingleTargetSubsetting>>,
@@ -288,7 +288,9 @@ pub struct InOutDecl {
     /// `:>` subsets clause (`out voltage :> ISQ::electricPotential = ...;`, sysmvp evsample;
     /// Gap 45 fallout). Previously the `:>` spelling was silently folded into `type_name`.
     pub subsets: Option<Node<crate::ast::SubsettingRelationship>>,
-    pub type_name: Option<QualifiedReferenceId>,
+    /// `Typings = TypedBy ( ',' FeatureTyping )*` (SysML 2.0 8.2.2.6.5), every type kept:
+    /// `in x : A, B;`.
+    pub typing: Option<Node<crate::ast::TypingRelationship>>,
     /// Multiplicity clause (BNF `MultiplicityPart`). May precede the typing (`in
     /// transitionLinkSource[1]: StateAction :>> ...`, Systems Library `States.sysml`) or follow
     /// it (`inout replacementValues : Anything[0..*] nonunique;`, `Actions.sysml`); the parser
@@ -336,7 +338,10 @@ pub enum InOut {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct PayloadClause {
     pub name: DeclarationName,
-    pub type_name: Option<QualifiedReferenceId>,
+    /// `Typings = TypedBy ( ',' FeatureTyping )*` (SysML 2.0 8.2.2.6.5), every type kept:
+    /// `accept x : A, B`.
+    pub typing: Option<Node<crate::ast::TypingRelationship>>,
+    /// Span of the type name or names, without the `:` operator.
     pub type_span: Option<Span>,
     /// `ValuePart` of an accept payload (`PayloadFeature = Identification?
     /// PayloadFeatureSpecializationPart ValuePart?`): `accept y : Item = expected;`.
@@ -345,7 +350,7 @@ pub struct PayloadClause {
 
 impl PartialEq for PayloadClause {
     fn eq(&self, other: &Self) -> bool {
-        self.name == other.name && self.type_name == other.type_name && self.value == other.value
+        self.name == other.name && self.typing == other.typing && self.value == other.value
     }
 }
 
@@ -408,20 +413,20 @@ pub enum TransitionEffect {
     /// 1917-1919), so `do action { ... }` retains a body without inventing a declaration name.
     Perform {
         name: Option<DeclarationName>,
-        type_name: Option<QualifiedReferenceId>,
+        typing: Option<Node<crate::ast::TypingRelationship>>,
         body: Option<ActionDefBody>,
     },
-    /// `accept` payload (`:` type)? (`via` expr)?
+    /// `accept` payload (`:` type (`,` type)*)? (`via` expr)?
     Accept {
         payload: Node<Expression>,
-        type_name: Option<QualifiedReferenceId>,
+        typing: Option<Node<crate::ast::TypingRelationship>>,
         via: Option<Node<Expression>>,
         body: Option<ActionDefBody>,
     },
     /// `send` payload (`:` type)? ((`via` expr)? (`to` expr)? | `to` expr)
     Send {
         payload: Node<Expression>,
-        type_name: Option<QualifiedReferenceId>,
+        typing: Option<Node<crate::ast::TypingRelationship>>,
         via: Option<Node<Expression>>,
         to: Option<Node<Expression>>,
         body: Option<ActionDefBody>,
@@ -678,8 +683,8 @@ pub enum FlowUsageKind {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct PayloadFeature {
     pub name: Option<DeclarationName>,
-    pub type_name: Option<QualifiedReferenceId>,
-    pub type_is_conjugated: bool,
+    /// Every type of the clause: `of x : Fuel, Inspectable` (`Typings`, §8.2.2.6.5).
+    pub typing: Option<Node<TypingRelationship>>,
     pub multiplicity: Option<Node<Multiplicity>>,
     /// `ValuePart` of the named alternative (`PayloadFeature = Identification?
     /// PayloadFeatureSpecializationPart ValuePart? | ...`): `of fuelCommand : FuelCommand =
@@ -766,8 +771,9 @@ pub struct FirstStmt {
     pub succession_name: Option<DeclarationName>,
     /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
     pub succession_short_name: Option<DeclarationName>,
-    /// Type of the succession itself, e.g. `succession s1 : AB first a then b;`.
-    pub succession_type: Option<QualifiedReferenceId>,
+    /// Types of the succession itself, e.g. `succession s1 : AB first a then b;` or
+    /// `succession s1 : AB, CD first a then b;`.
+    pub succession_typing: Option<Node<crate::ast::TypingRelationship>>,
     /// Multiplicity of the succession feature itself, e.g. `succession [seBeforeNum] first ...`.
     pub succession_multiplicity: Option<Node<Multiplicity>>,
     pub first: Node<Expression>,

@@ -17,8 +17,7 @@ use crate::parser::definition_prefix::{parse_definition_prefix, DefinitionPrefix
 use crate::parser::expr::{expression, path_expression};
 use crate::parser::feature_value::feature_value_part;
 use crate::parser::lex::{
-    name, qualified_reference, starts_with_any_keyword, starts_with_keyword, take_until_terminator,
-    ws1, ws_and_notes,
+    name, starts_with_any_keyword, starts_with_keyword, take_until_terminator, ws1, ws_and_notes,
 };
 use crate::parser::node_from_to;
 use crate::parser::part::bind_;
@@ -216,11 +215,8 @@ fn action_ref_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<crate::ast
     // `:>` subsets, independent of the `:>>` redefinition above: `derived ref action deferred :
     // ActionUsage :> Metadata::metadataItems;`. Without this the clause reached the
     // skip-to-terminator below and was swallowed whole.
-    let (input, subsets) = opt(preceded(
-        ws_and_notes,
-        crate::parser::usage::subsetting_before_value,
-    ))
-    .parse(input)?;
+    let (input, subsets) =
+        opt(preceded(ws_and_notes, crate::parser::usage::subsetting)).parse(input)?;
     let (input, references) =
         nom::multi::many0(crate::parser::usage::reference_subsetting).parse(input)?;
     // The whole `ValuePart` (`=`, `:=`, `default`, `default :=`), as the part-body route keeps
@@ -482,11 +478,7 @@ fn in_out_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InOutDecl>> {
         // Optional trailing `: Type` between the redefinition target and the value, e.g.
         // `out attribute :>> a_out : AccelerationValue = Acceleration(dt, tm, tp);`
         // (Systems Library-adjacent Analysis Examples/Dynamics.sysml:64, GH-86).
-        let (input, type_name) = opt(preceded(
-            preceded(ws_and_notes, tag(&b":"[..])),
-            preceded(ws_and_notes, qualified_reference),
-        ))
-        .parse(input)?;
+        let (input, typing) = crate::parser::usage::optional_typing_node(input)?;
         let (input, multiplicity) = opt(preceded(ws_and_notes, multiplicity_node)).parse(input)?;
         let (input, modifiers) = multiplicity_modifier_slots(input)?;
         let (input, value) = opt(feature_value_part).parse(input)?;
@@ -505,7 +497,7 @@ fn in_out_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InOutDecl>> {
                     // `in :>> target` redefines; it declares no `Identification` of its own.
                     short_name: None,
                     subsets: None,
-                    type_name,
+                    typing,
                     multiplicity,
                     multiplicity_modifiers: modifiers,
                     redefines: Some(redefines),
@@ -586,14 +578,7 @@ fn in_out_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InOutDecl>> {
             Ok((i, node)) => (i, Some(node)),
             Err(_) => (input, None),
         };
-        let (input, type_name) = nom::combinator::opt(map(
-            (
-                preceded(ws_and_notes, tag(&b":"[..])),
-                preceded(ws_and_notes, qualified_reference),
-            ),
-            |(_, tn)| tn,
-        ))
-        .parse(input)?;
+        let (input, typing) = crate::parser::usage::optional_typing_node(input)?;
         let (input, trailing_multiplicity) = if leading_multiplicity.is_none() {
             opt(preceded(ws_and_notes, multiplicity_node)).parse(input)?
         } else {
@@ -608,17 +593,10 @@ fn in_out_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InOutDecl>> {
         let (input, redefines) = opt(preceded(ws_and_notes, redefinition)).parse(input)?;
         // The typing may trail the redefinition target: `in enclosingItem :>> 'frame' :
         // SpatialItem[1];` (Domain Libraries `SpatialItems.sysml`).
-        let (input, type_name) = if type_name.is_none() && redefines.is_some() {
-            opt(map(
-                (
-                    preceded(ws_and_notes, tag(&b":"[..])),
-                    preceded(ws_and_notes, qualified_reference),
-                ),
-                |(_, tn)| tn,
-            ))
-            .parse(input)?
+        let (input, typing) = if typing.is_none() && redefines.is_some() {
+            crate::parser::usage::optional_typing_node(input)?
         } else {
-            (input, type_name)
+            (input, typing)
         };
         let (input, trailing_multiplicity) =
             if trailing_multiplicity.is_none() && leading_multiplicity.is_none() {
@@ -646,7 +624,7 @@ fn in_out_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InOutDecl>> {
                 name: param_name,
                 short_name,
                 subsets,
-                type_name,
+                typing,
                 multiplicity: leading_multiplicity.or(trailing_multiplicity),
                 multiplicity_modifiers: modifiers,
                 redefines,
@@ -1423,12 +1401,12 @@ pub(crate) fn action_def(input: Input<'_>) -> IResult<Input<'_>, Node<ActionDef>
 /// `succession stateSequencing first ...` (name, no type), and
 /// `sysml/src/examples/Simple Tests/ConnectionTest.sysml`'s `succession s first a then b;` /
 /// `succession s1 : AB first a then b;` (name, and name + type).
-/// `(short name, name, type, multiplicity)` of a parsed `succession` prefix, all `None` when
+/// `(short name, name, typing, multiplicity)` of a parsed `succession` prefix, all `None` when
 /// absent. The short name is the `<...>` half of the `UsageDeclaration`'s `Identification`.
 type SuccessionPrefix = (
     Option<crate::ast::DeclarationName>,
     Option<crate::ast::DeclarationName>,
-    Option<crate::ast::QualifiedReferenceId>,
+    Option<Node<crate::ast::TypingRelationship>>,
     Option<Node<Multiplicity>>,
 );
 
@@ -1445,21 +1423,14 @@ fn succession_prefix(input: Input<'_>) -> IResult<Input<'_>, SuccessionPrefix> {
     let (input, succession_name) = if starts_with_keyword(frag, b"first")
         || frag.starts_with(b"[")
         || (frag.starts_with(b":") && !frag.starts_with(b":>") && !frag.starts_with(b":>>"))
+        || crate::parser::lex::starts_specialization_word(peek)
     {
         (input, None)
     } else {
         let (input, parsed_name) = preceded(ws_and_notes, name).parse(input)?;
         (input, Some(parsed_name))
     };
-    let (peek, _) = ws_and_notes(input)?;
-    let (input, succession_type) =
-        if peek.fragment().starts_with(b":") && !peek.fragment().starts_with(b":>") {
-            let (input, _) = preceded(ws_and_notes, tag(&b":"[..])).parse(input)?;
-            let (input, type_name) = preceded(ws_and_notes, qualified_reference).parse(input)?;
-            (input, Some(type_name))
-        } else {
-            (input, None)
-        };
+    let (input, succession_typing) = crate::parser::usage::optional_typing_node(input)?;
     let (input, succession_multiplicity) =
         opt(preceded(ws_and_notes, multiplicity_node)).parse(input)?;
     Ok((
@@ -1467,7 +1438,7 @@ fn succession_prefix(input: Input<'_>) -> IResult<Input<'_>, SuccessionPrefix> {
         (
             short_name,
             succession_name,
-            succession_type,
+            succession_typing,
             succession_multiplicity,
         ),
     ))
@@ -1588,7 +1559,7 @@ fn first_stmt_inner(input: Input<'_>) -> IResult<Input<'_>, Node<FirstStmt>> {
     let (input, (visibility_span, visibility)) = crate::parser::lex::visibility_prefix(input)?;
     let (input, _) = ws_and_notes(input)?;
     let (input, succession) = opt(succession_prefix).parse(input)?;
-    let (succession_short_name, succession_name, succession_type, succession_multiplicity) =
+    let (succession_short_name, succession_name, succession_typing, succession_multiplicity) =
         succession.unwrap_or((None, None, None, None));
     let (input, _) = preceded(ws_and_notes, tag(&b"first"[..])).parse(input)?;
     let (input, _) = ws1(input)?;
@@ -1620,7 +1591,7 @@ fn first_stmt_inner(input: Input<'_>) -> IResult<Input<'_>, Node<FirstStmt>> {
                 membership: crate::ast::Membership::feature(visibility, visibility_span),
                 succession_name,
                 succession_short_name,
-                succession_type,
+                succession_typing,
                 succession_multiplicity,
                 first: first_expr,
                 first_multiplicity,
@@ -2961,7 +2932,7 @@ pub(crate) fn action_usage(input: Input<'_>) -> IResult<Input<'_>, Node<ActionUs
     };
     // Feature-style header: typing, multiplicity, ordered/nonunique, subsets/redefines.
     // Plain `usage_header` drops `[0..*]` (Systems Library `performedActions`).
-    let (input, leading) = crate::parser::usage::specialization_clauses_before_value(input)?;
+    let (input, leading) = crate::parser::usage::specialization_clauses(input)?;
     let (input, leading_type_result) = crate::parser::usage::optional_typings(input)?;
     let (input, multiplicity) =
         nom::combinator::opt(crate::parser::usage::multiplicity_node).parse(input)?;
@@ -2977,7 +2948,7 @@ pub(crate) fn action_usage(input: Input<'_>) -> IResult<Input<'_>, Node<ActionUs
     };
     // The trailing clauses stop before a `= expr`: that is this usage's `ValuePart`, parsed
     // below, not part of a subsetting.
-    let (input, trailing) = crate::parser::usage::specialization_clauses_before_value(input)?;
+    let (input, trailing) = crate::parser::usage::specialization_clauses(input)?;
     let type_result = leading_type_result.or(trailing_type_result);
     let (input, type_result) = match type_result {
         Some(type_result) => (input, Some(type_result)),
@@ -2985,11 +2956,7 @@ pub(crate) fn action_usage(input: Input<'_>) -> IResult<Input<'_>, Node<ActionUs
     };
     let (type_ref_span, type_name, typing) =
         crate::parser::usage::typing_reference_fields_from_result(type_result);
-    let subsets = trailing
-        .subsets
-        .clone()
-        .or(leading.subsets.clone())
-        .map(|(target, _)| target);
+    let subsets = trailing.subsets.clone().or(leading.subsets.clone());
     let redefines = trailing.redefines.clone().or(leading.redefines.clone());
     let references = crate::parser::usage::append_single_target_subsettings(
         leading.references,
@@ -3131,7 +3098,7 @@ mod in_out_decl_tests {
                 .map(|n| crate::parser::lex::name_bytes(source, n)),
             Some(&b"transitionLinkSource"[..])
         );
-        assert!(node.value.type_name.is_some());
+        assert!(node.value.typing.is_some());
         let redefines = node.value.redefines.as_ref().expect("redefines");
         assert_eq!(redefines.value.target.len(), 1);
     }
@@ -3146,7 +3113,7 @@ mod in_out_decl_tests {
         .expect("multiplicity before typing");
         assert!(rest.fragment().is_empty(), "rest: {:?}", rest.fragment());
         assert!(node.value.multiplicity.is_some());
-        assert!(node.value.type_name.is_some());
+        assert!(node.value.typing.is_some());
         let redefines = node.value.redefines.as_ref().expect("redefines");
         assert_eq!(redefines.value.target.len(), 2);
     }
@@ -3164,7 +3131,7 @@ mod in_out_decl_tests {
             in_out_decl(input("in seq[1..*] nonunique ordered;")).expect("untyped modifiers");
         assert!(!node.value.multiplicity_modifiers.is_unique());
         assert!(node.value.multiplicity_modifiers.is_ordered());
-        assert!(node.value.type_name.is_none());
+        assert!(node.value.typing.is_none());
     }
 
     /// Systems Library `Actions.sysml`: `default <expr>` value clause plus a retained `{ ... }`
@@ -3296,7 +3263,7 @@ mod control_node_gap_tests {
         match node.value {
             ActionDefBodyElement::FirstStmt(f) => {
                 assert_eq!(f.value.succession_name, None);
-                assert_eq!(f.value.succession_type, None);
+                assert_eq!(f.value.succession_typing, None);
                 assert!(f.value.then.is_some());
             }
             other => panic!("expected FirstStmt, got {other:?}"),
@@ -3318,7 +3285,7 @@ mod control_node_gap_tests {
                         .map(|n| crate::parser::lex::name_bytes(source, n)),
                     Some(&b"s"[..])
                 );
-                assert_eq!(f.value.succession_type, None);
+                assert_eq!(f.value.succession_typing, None);
             }
             other => panic!("expected FirstStmt, got {other:?}"),
         }
@@ -3341,7 +3308,9 @@ mod control_node_gap_tests {
                 );
                 assert_eq!(
                     f.value
-                        .succession_type
+                        .succession_typing
+                        .as_ref()
+                        .and_then(|typing| typing.value.target.first().copied())
                         .and_then(|id| crate::parser::usage::reference_text(source, id))
                         .as_deref(),
                     Some("AB")

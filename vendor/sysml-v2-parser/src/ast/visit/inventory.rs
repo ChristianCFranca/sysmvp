@@ -2928,11 +2928,7 @@ macro_rules! ast_traversal {
             }
             visitor.visit_multiplicity_modifiers(multiplicity_modifiers);
             if let Some(inner) = subsets {
-                let (tuple_0, tuple_1) = inner;
-                visitor.visit_subsetting_relationship(tuple_0);
-                if let Some(inner) = tuple_1 {
-                    visitor.visit_expression(inner);
-                }
+                visitor.visit_subsetting_relationship(inner);
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
@@ -3197,11 +3193,7 @@ macro_rules! ast_traversal {
             }
             visitor.visit_multiplicity_modifiers(multiplicity_modifiers);
             if let Some(inner) = subsets {
-                let (tuple_0, tuple_1) = inner;
-                visitor.visit_subsetting_relationship(tuple_0);
-                if let Some(inner) = tuple_1 {
-                    visitor.visit_expression(inner);
-                }
+                visitor.visit_subsetting_relationship(inner);
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
@@ -3886,11 +3878,7 @@ macro_rules! ast_traversal {
             }
             visitor.visit_multiplicity_modifiers(multiplicity_modifiers);
             if let Some(inner) = subsets {
-                let (tuple_0, tuple_1) = inner;
-                visitor.visit_subsetting_relationship(tuple_0);
-                if let Some(inner) = tuple_1 {
-                    visitor.visit_expression(inner);
-                }
+                visitor.visit_subsetting_relationship(inner);
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
@@ -4454,11 +4442,8 @@ macro_rules! ast_traversal {
                 visitor.visit_multiplicity(inner);
             }
             visitor.visit_multiplicity_modifiers(multiplicity_modifiers);
-            if let Some((relationship, expression)) = subsets {
-                visitor.visit_subsetting_relationship(relationship);
-                if let Some(expression) = expression {
-                    visitor.visit_expression(expression);
-                }
+            if let Some(inner) = subsets {
+                visitor.visit_subsetting_relationship(inner);
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
@@ -4915,7 +4900,7 @@ macro_rules! ast_traversal {
         pub fn walk_succession_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<SuccessionUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let SuccessionUsage { succession_keyword_span, name, short_name, type_name, multiplicity, source, source_multiplicity, target, target_multiplicity, body, membership } = &$($mutability)? node.value;
+            let SuccessionUsage { succession_keyword_span, name, short_name, typing, multiplicity, source, source_multiplicity, target, target_multiplicity, body, membership } = &$($mutability)? node.value;
             if let Some(inner) = short_name {
                 visitor.visit_short_name(inner);
             }
@@ -4925,8 +4910,8 @@ macro_rules! ast_traversal {
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
-            if let Some(inner) = type_name {
-                visitor.visit_qualified_reference(inner);
+            if let Some(inner) = typing {
+                visitor.visit_typing_relationship(inner);
             }
             if let Some(inner) = multiplicity {
                 visitor.visit_multiplicity(inner);
@@ -4981,15 +4966,15 @@ macro_rules! ast_traversal {
         pub fn walk_bind<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<Bind>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let Bind { binding_name, binding_short_name, binding_type, binding_multiplicity, left, left_multiplicity, right, right_multiplicity, body } = &$($mutability)? node.value;
+            let Bind { binding_name, binding_short_name, binding_typing, binding_multiplicity, left, left_multiplicity, right, right_multiplicity, body } = &$($mutability)? node.value;
             if let Some(inner) = binding_short_name {
                 visitor.visit_short_name(inner);
             }
             if let Some(inner) = binding_name {
                 visitor.visit_declaration_name(inner);
             }
-            if let Some(inner) = binding_type {
-                visitor.visit_qualified_reference(inner);
+            if let Some(inner) = binding_typing {
+                visitor.visit_typing_relationship(inner);
             }
             if let Some(inner) = binding_multiplicity {
                 visitor.visit_multiplicity(inner);
@@ -5539,7 +5524,7 @@ macro_rules! ast_traversal {
         pub fn walk_in_out_decl<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<InOutDecl>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let InOutDecl { direction, kind, is_reference, is_var, name, short_name, subsets, type_name, multiplicity, multiplicity_modifiers, redefines, value, body, membership } = &$($mutability)? node.value;
+            let InOutDecl { direction, kind, is_reference, is_var, name, short_name, subsets, typing, multiplicity, multiplicity_modifiers, redefines, value, body, membership } = &$($mutability)? node.value;
             visitor.visit_membership(membership);
             if let Some(inner) = short_name {
                 visitor.visit_short_name(inner);
@@ -5559,8 +5544,8 @@ macro_rules! ast_traversal {
             if let Some(inner) = subsets {
                 visitor.visit_subsetting_relationship(inner);
             }
-            if let Some(inner) = type_name {
-                visitor.visit_qualified_reference(inner);
+            if let Some(inner) = typing {
+                visitor.visit_typing_relationship(inner);
             }
             if let Some(inner) = multiplicity {
                 visitor.visit_multiplicity(inner);
@@ -5592,10 +5577,10 @@ macro_rules! ast_traversal {
         }
 
         pub fn walk_payload_clause<V: $Visitor>(visitor: &mut V, node: &$($mutability)? PayloadClause) {
-            let PayloadClause { name, type_name, type_span, value } = node;
+            let PayloadClause { name, typing, type_span, value } = node;
             visitor.visit_declaration_name(name);
-            if let Some(inner) = type_name {
-                visitor.visit_qualified_reference(inner);
+            if let Some(inner) = typing {
+                visitor.visit_typing_relationship(inner);
             }
             if let Some(inner) = type_span {
                 visitor.visit_span(inner);
@@ -5659,21 +5644,21 @@ macro_rules! ast_traversal {
 
         pub fn walk_transition_effect<V: $Visitor>(visitor: &mut V, node: &$($mutability)? TransitionEffect) {
             match node {
-                TransitionEffect::Perform { name, type_name, body } => {
+                TransitionEffect::Perform { name, typing, body } => {
                     if let Some(inner) = name {
                         visitor.visit_declaration_name(inner);
                     }
-                    if let Some(inner) = type_name {
-                        visitor.visit_qualified_reference(inner);
+                    if let Some(inner) = typing {
+                        visitor.visit_typing_relationship(inner);
                     }
                     if let Some(inner) = body {
                         visitor.visit_action_def_body(inner);
                     }
                 }
-                TransitionEffect::Accept { payload, type_name, via, body } => {
+                TransitionEffect::Accept { payload, typing, via, body } => {
                     visitor.visit_expression(payload);
-                    if let Some(inner) = type_name {
-                        visitor.visit_qualified_reference(inner);
+                    if let Some(inner) = typing {
+                        visitor.visit_typing_relationship(inner);
                     }
                     if let Some(inner) = via {
                         visitor.visit_expression(inner);
@@ -5682,10 +5667,10 @@ macro_rules! ast_traversal {
                         visitor.visit_action_def_body(inner);
                     }
                 }
-                TransitionEffect::Send { payload, type_name, via, to, body } => {
+                TransitionEffect::Send { payload, typing, via, to, body } => {
                     visitor.visit_expression(payload);
-                    if let Some(inner) = type_name {
-                        visitor.visit_qualified_reference(inner);
+                    if let Some(inner) = typing {
+                        visitor.visit_typing_relationship(inner);
                     }
                     if let Some(inner) = via {
                         visitor.visit_expression(inner);
@@ -5960,14 +5945,13 @@ macro_rules! ast_traversal {
         pub fn walk_payload_feature<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<PayloadFeature>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let PayloadFeature { name, type_name, type_is_conjugated, multiplicity, value } = &$($mutability)? node.value;
+            let PayloadFeature { name, typing, multiplicity, value } = &$($mutability)? node.value;
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
-            if let Some(inner) = type_name {
-                visitor.visit_qualified_reference(inner);
+            if let Some(inner) = typing {
+                visitor.visit_typing_relationship(inner);
             }
-            let _ = type_is_conjugated;
             if let Some(inner) = multiplicity {
                 visitor.visit_multiplicity(inner);
             }
@@ -6035,7 +6019,7 @@ macro_rules! ast_traversal {
         pub fn walk_first_stmt<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<FirstStmt>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let FirstStmt { membership, succession_name, succession_short_name, succession_type, succession_multiplicity, first, first_multiplicity, then, then_multiplicity, body } = &$($mutability)? node.value;
+            let FirstStmt { membership, succession_name, succession_short_name, succession_typing, succession_multiplicity, first, first_multiplicity, then, then_multiplicity, body } = &$($mutability)? node.value;
             visitor.visit_membership(membership);
             if let Some(inner) = succession_short_name {
                 visitor.visit_short_name(inner);
@@ -6043,8 +6027,8 @@ macro_rules! ast_traversal {
             if let Some(inner) = succession_name {
                 visitor.visit_declaration_name(inner);
             }
-            if let Some(inner) = succession_type {
-                visitor.visit_qualified_reference(inner);
+            if let Some(inner) = succession_typing {
+                visitor.visit_typing_relationship(inner);
             }
             if let Some(inner) = succession_multiplicity {
                 visitor.visit_multiplicity(inner);
@@ -6196,10 +6180,7 @@ macro_rules! ast_traversal {
             if let Some(inner) = typing { visitor.visit_typing_relationship(inner); }
             if let Some(inner) = multiplicity { visitor.visit_multiplicity(inner); }
             visitor.visit_multiplicity_modifiers(multiplicity_modifiers);
-            if let Some((relationship, value)) = subsets {
-                visitor.visit_subsetting_relationship(relationship);
-                if let Some(value) = value { visitor.visit_expression(value); }
-            }
+            if let Some(inner) = subsets { visitor.visit_subsetting_relationship(inner); }
             if let Some(inner) = redefines { visitor.visit_subsetting_relationship(inner); }
             for inner in references { visitor.visit_single_target_subsetting(inner); }
             for inner in crosses { visitor.visit_single_target_subsetting(inner); }
@@ -7693,25 +7674,11 @@ macro_rules! ast_traversal {
         pub fn walk_actor_usage<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<ActorUsage>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let ActorUsage { name, short_name, extension_keywords, type_name, redefines, multiplicity, value, body, membership } = &$($mutability)? node.value;
-            if let Some(inner) = name {
-                visitor.visit_declaration_name(inner);
-            }
-            if let Some(inner) = short_name {
-                visitor.visit_short_name(inner);
-            }
+            let ActorUsage { extension_keywords, declaration, value, body, membership } = &$($mutability)? node.value;
             for inner in extension_keywords {
                 visitor.visit_usage_extension_keyword(inner);
             }
-            if let Some(inner) = type_name {
-                visitor.visit_qualified_reference(inner);
-            }
-            if let Some(inner) = redefines {
-                visitor.visit_subsetting_relationship(inner);
-            }
-            if let Some(inner) = multiplicity {
-                visitor.visit_multiplicity(inner);
-            }
+            visitor.visit_usage_declaration(declaration);
             if let Some(inner) = value {
                 visitor.visit_feature_value(inner);
             }
@@ -8664,13 +8631,10 @@ macro_rules! ast_traversal {
         pub fn walk_feature_specialization<V: $Visitor>(visitor: &mut V, node: &$($mutability)? FeatureSpecialization) {
             match node {
                 FeatureSpecialization::Typing(inner) => visitor.visit_typing_relationship(inner),
-                FeatureSpecialization::Subsetting { relationship, value } => {
-                    visitor.visit_subsetting_relationship(relationship);
-                    if let Some(value) = value { visitor.visit_expression(value); }
-                }
                 FeatureSpecialization::ReferenceSubsetting(inner)
                 | FeatureSpecialization::CrossSubsetting(inner) => visitor.visit_single_target_subsetting(inner),
-                FeatureSpecialization::Redefinition(inner) => visitor.visit_subsetting_relationship(inner),
+                FeatureSpecialization::Subsetting(inner)
+                | FeatureSpecialization::Redefinition(inner) => visitor.visit_subsetting_relationship(inner),
             }
         }
 

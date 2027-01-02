@@ -205,7 +205,7 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.typing {
             self.lower_typing_relationship(document, declaration, relationship)?;
         }
-        if let Some((relationship, _)) = &node.value.subsets {
+        if let Some(relationship) = &node.value.subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
         if let Some(relationship) = &node.value.redefines {
@@ -394,7 +394,7 @@ impl SemanticModelBuilder {
         if let Some(relationship) = &node.value.typing {
             self.lower_typing_relationship(document, declaration, relationship)?;
         }
-        if let Some((relationship, _)) = &node.value.subsets {
+        if let Some(relationship) = &node.value.subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
         for relationship in [
@@ -1578,6 +1578,9 @@ impl SemanticModelBuilder {
             Visibility::Default,
             node.span,
         )?;
+        if let Some(typing) = &node.value.binding_typing {
+            self.lower_typing_relationship(document, declaration, typing)?;
+        }
         self.lower_satisfy_operand(
             document,
             declaration,

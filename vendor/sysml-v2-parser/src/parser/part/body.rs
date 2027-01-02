@@ -546,9 +546,7 @@ fn connection_usage_member_inner(
     let multiplicity = header.multiplicity;
     let modifiers = header.multiplicity_modifiers;
     let clauses = crate::parser::usage::SpecializationClauses {
-        subsets: header
-            .subsets
-            .map(|relationship| (relationship, header.subsetting_value)),
+        subsets: header.subsets,
         redefines: header.redefines,
         references: header.references,
         crosses: header.crosses,
@@ -1130,7 +1128,7 @@ mod par_002_nested_def_tests {
                         .map(|n| crate::parser::lex::name_bytes(source, n)),
                     Some(&b"s"[..])
                 );
-                assert!(stmt.value.succession_type.is_none());
+                assert!(stmt.value.succession_typing.is_none());
             }
             other => panic!("expected FirstStmt, got {other:?}"),
         }
@@ -1150,7 +1148,7 @@ mod par_002_nested_def_tests {
                         .map(|n| crate::parser::lex::name_bytes(source, n)),
                     Some(&b"s1"[..])
                 );
-                assert!(stmt.value.succession_type.is_some());
+                assert!(stmt.value.succession_typing.is_some());
             }
             other => panic!("expected FirstStmt, got {other:?}"),
         }

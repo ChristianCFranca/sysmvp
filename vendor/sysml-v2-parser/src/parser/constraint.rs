@@ -505,9 +505,6 @@ fn calc_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<CalcUsage>> {
     // `calc name …` fails once the space was consumed (validation `10c`).
     let (input, identification) = identification(input)?;
     let (input, header) = feature_usage_header(input)?;
-    let subsetting_value = header
-        .subsetting_value
-        .map(crate::parser::feature_value::wrap_bind_expression);
     let (input, value) = opt(preceded(
         ws_and_notes,
         crate::parser::feature_value::feature_value_part,
@@ -528,7 +525,7 @@ fn calc_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<CalcUsage>> {
                 subsets: header.subsets,
                 redefines: header.redefines.map(|clause| clause.value.target),
                 references: header.references,
-                value: subsetting_value.or(value),
+                value,
                 body,
                 membership: Membership::feature(visibility, visibility_span),
             },
@@ -1502,7 +1499,6 @@ fn owned_cross_feature(
     let (input, multiplicity_modifiers) = crate::parser::usage::multiplicity_modifier_slots(input)?;
     let (input, subsets) =
         opt(preceded(ws_and_notes, crate::parser::usage::subsetting)).parse(input)?;
-    let subsets = subsets.map(|(target, _value)| target);
     if name_str.is_none()
         && multiplicity.is_none()
         && subsets.is_none()

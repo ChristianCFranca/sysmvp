@@ -87,6 +87,15 @@ fn own_port_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PortBodyEl
         map(crate::parser::occurrence_body::occurrence_usage, |usage| {
             PortBodyElement::OccurrenceUsage(Box::new(usage))
         }),
+        // `UsageBody = DefinitionBody`, whose `NonOccurrenceUsageMember` alternative reaches
+        // `ReferenceUsage`. Give the complete named reference-usage parser first refusal before
+        // `in_out_decl`: both accept a leading direction, but only `part_ref_usage` retains the
+        // required `ref`, comma-separated typings, and nested usage body (`in ref y: A, B { ...
+        // }`). The shared full parser below still owns anonymous and kind-keyworded refs.
+        map(
+            crate::parser::part::part_ref_usage,
+            PortBodyElement::RefDecl,
+        ),
         map(in_out_decl, PortBodyElement::InOutDecl),
         map(
             crate::parser::body::annotating_member,
@@ -104,15 +113,6 @@ fn own_port_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PortBodyEl
             PortBodyElement::PartUsage(Box::new(usage))
         }),
         map(item_usage, PortBodyElement::ItemUsage),
-        // `UsageBody = DefinitionBody`, whose `NonOccurrenceUsageMember` alternative reaches
-        // `ReferenceUsage`. Give the complete named reference-usage parser first refusal before
-        // `in_out_decl`: both accept a leading direction, but only `part_ref_usage` retains the
-        // required `ref`, comma-separated typings, and nested usage body (`in ref y: A, B { ...
-        // }`). The shared full parser below still owns anonymous and kind-keyworded refs.
-        map(
-            crate::parser::part::part_ref_usage,
-            PortBodyElement::RefDecl,
-        ),
         // After `port_usage` so `ref port …` reaches the kind-keyword form, exactly as in
         // `port_def_body_element`. `ref_decl` owns the keyword-less `ref` members the Systems
         // Library writes inside a `ref port … { … }` body.
@@ -241,9 +241,7 @@ fn port_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<PortUsage>> {
                 typing: header.typing,
                 multiplicity: header.multiplicity,
                 multiplicity_modifiers: header.multiplicity_modifiers,
-                subsets: header
-                    .subsets
-                    .map(|relationship| (relationship, header.subsetting_value)),
+                subsets: header.subsets,
                 redefines: header.redefines,
                 references: header.references,
                 crosses: header.crosses,

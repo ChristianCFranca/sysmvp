@@ -617,29 +617,37 @@ impl SemanticModelBuilder {
             .parsed
             .declaration_name(clause.name)
             .unwrap_or_default();
-        self.typed_payload_text(document, name, clause.type_name)
+        self.typed_payload_text(document, name, clause.typing.as_ref())
     }
 
-    /// `payload : Type`, or the payload alone when it writes no type.
+    /// `payload : Type, Other`, or the payload alone when it writes no type.
     pub(crate) fn typed_payload_text(
         &self,
         document: DocumentIdx,
         payload: &str,
-        type_name: Option<sysml_v2_parser::QualifiedReferenceId>,
+        typing: Option<&Node<sysml_v2_parser::ast::TypingRelationship>>,
     ) -> Box<str> {
-        let type_name = type_name.and_then(|id| {
-            self.documents[document.index()]
-                .parsed
-                .qualified_reference(id)
-        });
-        match type_name {
-            Some(type_name) => format!("{payload} : {}", type_name.authored_text()).into(),
-            None => payload.into(),
-        }
+        let Some(typing) = typing else {
+            return payload.into();
+        };
+        let conjugation = if typing.value.is_conjugated { "~" } else { "" };
+        let types = typing
+            .value
+            .target
+            .iter()
+            .filter_map(|id| {
+                self.documents[document.index()]
+                    .parsed
+                    .qualified_reference(*id)
+            })
+            .map(|reference| reference.authored_text())
+            .collect::<Vec<_>>()
+            .join(", ");
+        format!("{payload} : {conjugation}{types}").into()
     }
 
-    /// Resolves a `PayloadClause`'s optional `: Type` suffix (`accept name : Type`/`send name :
-    /// Type`) as an `AcceptPayloadType` reference, resolved through the same
+    /// Resolves each type of a `PayloadClause`'s optional `: Type` suffix (`accept name : Type,
+    /// Other`/`send name : Type`) as an `AcceptPayloadType` reference, resolved through the same
     /// Subclassification/FeatureTyping `DeclarationDomain::Type` lexical lookup fixed point as
     /// `FeatureTyping` -- the payload names a type, exactly like an ordinary parameter's type
     /// annotation.
@@ -649,33 +657,39 @@ impl SemanticModelBuilder {
         declaration: DeclarationId,
         clause: &sysml_v2_parser::ast::PayloadClause,
     ) -> Result<(), ConstructionError> {
-        self.lower_payload_type(document, declaration, clause.type_name)
+        self.lower_payload_types(
+            document,
+            declaration,
+            ReferenceKind::AcceptPayloadType,
+            clause.typing.as_ref(),
+        )
     }
 
-    pub(crate) fn lower_payload_type(
+    /// Every type of a payload clause, as references of `kind` from `declaration`.
+    pub(crate) fn lower_payload_types(
         &mut self,
         document: DocumentIdx,
         declaration: DeclarationId,
-        type_name: Option<sysml_v2_parser::QualifiedReferenceId>,
+        kind: ReferenceKind,
+        typing: Option<&Node<sysml_v2_parser::ast::TypingRelationship>>,
     ) -> Result<(), ConstructionError> {
-        let Some(type_name) = type_name else {
-            return Ok(());
-        };
-        let span = self.documents[document.index()]
-            .parsed
-            .qualified_reference(type_name)
-            .ok_or(ConstructionError::InvalidParserReference)?
-            .metadata
-            .span;
-        self.push_reference(PendingReference {
-            source: declaration,
-            kind: ReferenceKind::AcceptPayloadType,
-            document,
-            local: type_name,
-            flags: RelationshipFlags::default(),
-            span,
-            import: None,
-        })?;
+        for target in typing.into_iter().flat_map(|typing| &typing.value.target) {
+            let span = self.documents[document.index()]
+                .parsed
+                .qualified_reference(*target)
+                .ok_or(ConstructionError::InvalidParserReference)?
+                .metadata
+                .span;
+            self.push_reference(PendingReference {
+                source: declaration,
+                kind,
+                document,
+                local: *target,
+                flags: RelationshipFlags::default(),
+                span,
+                import: None,
+            })?;
+        }
         Ok(())
     }
 
@@ -1013,22 +1027,8 @@ impl SemanticModelBuilder {
             Visibility::Default,
             node.span,
         )?;
-        if let Some(type_name) = node.value.succession_type {
-            let span = self.documents[document.index()]
-                .parsed
-                .qualified_reference(type_name)
-                .ok_or(ConstructionError::InvalidParserReference)?
-                .metadata
-                .span;
-            self.push_reference(PendingReference {
-                source: declaration,
-                kind: ReferenceKind::FeatureTyping,
-                document,
-                local: type_name,
-                flags: RelationshipFlags::default(),
-                span,
-                import: None,
-            })?;
+        if let Some(typing) = &node.value.succession_typing {
+            self.lower_typing_relationship(document, declaration, typing)?;
         }
         self.lower_succession_end(
             document,
@@ -1108,6 +1108,10 @@ impl SemanticModelBuilder {
             Visibility::Default,
             node.span,
         )?;
+        if let Some(succession) = succession {
+            let usage = &succession.declaration.value;
+            self.lower_usage_declaration_clauses(document, declaration, usage, false, None)?;
+        }
         let span = self.documents[document.index()]
             .parsed
             .qualified_reference(node.value.first)
@@ -2349,7 +2353,9 @@ impl SemanticModelBuilder {
             Visibility::Default,
             span,
         )?;
-        self.lower_payload_feature_typing(document, parameter, clause.type_name)?;
+        if let Some(typing) = &clause.typing {
+            self.lower_typing_relationship(document, parameter, typing)?;
+        }
         self.lower_value_assignment(document, parameter, family, clause.value.as_deref())
     }
 
@@ -2474,23 +2480,12 @@ impl SemanticModelBuilder {
             value,
         )?;
         for payload in payloads {
-            if let Some(type_name) = payload.value.feature.value.type_name {
-                let span = self.documents[document.index()]
-                    .parsed
-                    .qualified_reference(type_name)
-                    .ok_or(ConstructionError::InvalidParserReference)?
-                    .metadata
-                    .span;
-                self.push_reference(PendingReference {
-                    source: declaration,
-                    kind: ReferenceKind::FlowPayloadType,
-                    document,
-                    local: type_name,
-                    flags: RelationshipFlags::default(),
-                    span,
-                    import: None,
-                })?;
-            }
+            self.lower_payload_types(
+                document,
+                declaration,
+                ReferenceKind::FlowPayloadType,
+                payload.value.feature.value.typing.as_ref(),
+            )?;
             self.lower_flow_payload_feature(document, declaration, payload)?;
         }
         if let Some(endpoints) = endpoints {
@@ -2543,41 +2538,18 @@ impl SemanticModelBuilder {
             Visibility::Default,
             feature.span,
         )?;
-        self.lower_payload_feature_typing(document, declaration, feature.value.type_name)?;
+        self.lower_payload_types(
+            document,
+            declaration,
+            ReferenceKind::FeatureTyping,
+            feature.value.typing.as_ref(),
+        )?;
         self.lower_value_assignment(
             document,
             declaration,
             UnsupportedFamily::ActionUsageMember,
             feature.value.value.as_deref(),
         )
-    }
-
-    /// The typing of a payload whose owner already holds the authored payload type.
-    fn lower_payload_feature_typing(
-        &mut self,
-        document: DocumentIdx,
-        payload: DeclarationId,
-        type_name: Option<sysml_v2_parser::QualifiedReferenceId>,
-    ) -> Result<(), ConstructionError> {
-        let Some(type_name) = type_name else {
-            return Ok(());
-        };
-        let span = self.documents[document.index()]
-            .parsed
-            .qualified_reference(type_name)
-            .ok_or(ConstructionError::InvalidParserReference)?
-            .metadata
-            .span;
-        self.push_reference(PendingReference {
-            source: payload,
-            kind: ReferenceKind::FeatureTyping,
-            document,
-            local: type_name,
-            flags: RelationshipFlags::default(),
-            span,
-            import: None,
-        })?;
-        Ok(())
     }
 
     /// Lowers a SysML `succession` usage (BNF `SuccessionUsage`: `'succession' UsageDeclaration?
@@ -2621,22 +2593,8 @@ impl SemanticModelBuilder {
             )?,
             node.value.membership.span,
         )?;
-        if let Some(type_name) = node.value.type_name {
-            let span = self.documents[document.index()]
-                .parsed
-                .qualified_reference(type_name)
-                .ok_or(ConstructionError::InvalidParserReference)?
-                .metadata
-                .span;
-            self.push_reference(PendingReference {
-                source: declaration,
-                kind: ReferenceKind::FeatureTyping,
-                document,
-                local: type_name,
-                flags: RelationshipFlags::default(),
-                span,
-                import: None,
-            })?;
+        if let Some(typing) = &node.value.typing {
+            self.lower_typing_relationship(document, declaration, typing)?;
         }
         self.lower_succession_end(
             document,

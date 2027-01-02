@@ -233,12 +233,8 @@ fn emit_body_expression_bare(
             super::structure::emit_multiplicity(w, &multiplicity.value)?;
         }
         super::structure::emit_multiplicity_modifiers(w, &declaration.multiplicity_modifiers);
-        if let Some((subsets, value)) = &declaration.subsets {
+        if let Some(subsets) = &declaration.subsets {
             super::structure::emit_subsetting_clause(w, &subsets.value)?;
-            if let Some(value) = value {
-                w.push_str(" = ");
-                emit_expression(w, &value.value)?;
-            }
         }
         super::structure::emit_usage_declaration_relationships(w, declaration)?;
         match &parameter.value.terminator {

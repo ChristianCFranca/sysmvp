@@ -1086,24 +1086,14 @@ pub enum UseCaseDefBodyElement {
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct ActorUsage {
-    /// `None` for the anonymous `actor : Type;` form.
-    pub name: Option<DeclarationName>,
-    /// `Identification`'s `( '<' declaredShortName '>' )?`. `ActorUsage : PartUsage =
-    /// 'actor' Usage` (SysML BNF 1512) reaches it through `UsageDeclaration`, so
-    /// `actor <a> operator : Person;` is legal; it previously reached recovery.
-    pub short_name: Option<DeclarationName>,
     /// `UsageExtensionKeyword*` between `actor` and the `Usage` (SysML BNF `ActorUsage :
     /// PartUsage = 'actor' UsageExtensionKeyword* Usage`), e.g. `actor #B a;`
     /// (SemanticMetadata_valid.sysml).
     pub extension_keywords: Vec<Node<crate::ast::UsageExtensionKeyword>>,
-    /// `None` for the bare untyped form `actor environment;` / `actor passenger [0..4];`
-    /// (OMG spec Annex A; sysmvp Gap 46).
-    pub type_name: Option<QualifiedReferenceId>,
-    /// The actor's authored redefinition, including anonymous `actor :>> user;`.
-    pub redefines: Option<Node<SubsettingRelationship>>,
-    /// Optional multiplicity after the type, e.g. `[0..4]` in `actor passengers : Person[0..4];`
-    /// (validation `18-Use Case`).
-    pub multiplicity: Option<Node<Multiplicity>>,
+    /// The `UsageDeclaration` of the `Usage` an actor is: `actor driver : Person, Operator;`,
+    /// `actor passengers : Person[0..4];`, the untyped `actor environment;`, the anonymous
+    /// `actor : Person;` and `actor :>> user;`, and every other specialization a usage may write.
+    pub declaration: Box<Node<crate::ast::UsageDeclaration>>,
     /// `ValuePart` of the `Usage` an actor is (`ActorUsage : PartUsage = 'actor' Usage`), e.g.
     /// `actor user = UseSystem::user;` (Simple Tests/UseCaseTest.sysml).
     pub value: Option<Box<Node<crate::ast::FeatureValue>>>,

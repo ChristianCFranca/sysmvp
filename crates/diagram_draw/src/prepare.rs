@@ -1500,24 +1500,24 @@ fn select_root(scene: &Value) -> Option<String> {
     root_ids.into_iter().next()
 }
 
-/// The name at the end of the first relationship of a kind that an element has, as a projected node
-/// or a library/model reference. The `flowPayloadType` of a flow or message is the item it carries
-/// (SysML 8.2.3.13, 8.2.3.25), and the `referenceSubsetting` of an event the occurrence it stands
-/// for (8.3.9.2).
-fn related_name(
+/// The names at the end of the relationships of a kind that an element has, each a projected node or
+/// a library/model reference, joined as the types of an element are (`A & B`). The
+/// `flowPayloadType`s of a flow or message are the types of the item it carries (SysML 8.2.3.13,
+/// 8.2.3.25), and the `referenceSubsetting` of an event the occurrence it stands for (8.3.9.2).
+fn related_names(
     kind: &str,
     origin: u64,
     relationships: &[Value],
     raw_nodes: &[Value],
     references: &[Value],
 ) -> Option<String> {
-    relationships
+    let names = relationships
         .iter()
-        .find(|relationship| {
+        .filter(|relationship| {
             field(relationship, "source").as_u64() == Some(origin)
                 && field(relationship, "kind") == kind
         })
-        .and_then(|relationship| {
+        .filter_map(|relationship| {
             let target = field(relationship, "target");
             field(target, "node")
                 .as_u64()
@@ -1532,7 +1532,9 @@ fn related_name(
                         .and_then(|name| name.rsplit("::").next().map(str::to_owned))
                 })
         })
-        .filter(|item| !item.is_empty())
+        .filter(|name| !name.is_empty())
+        .collect::<Vec<_>>();
+    (!names.is_empty()).then(|| names.join(" & "))
 }
 
 fn is_part_metaclass(metaclass: &str) -> bool {
@@ -1951,7 +1953,7 @@ fn interconnection_scene_from_typed_projection(
                     .and_then(|origin| field(origin, "name").as_str())
                     .filter(|name| !name.trim().is_empty());
                 let item = origin.and_then(|origin| {
-                    related_name(
+                    related_names(
                         "flowPayloadType",
                         origin,
                         relationships,
@@ -3316,7 +3318,7 @@ fn prepare_typed_diagram_product(input: &Value) -> Option<Result<Value, String>>
         &nodes,
         projection_nodes,
         |kind, node| {
-            related_name(
+            related_names(
                 kind,
                 node as u64,
                 as_array(field(projection, "relationships")),
@@ -3395,6 +3397,29 @@ fn composite_unless_ref(metaclass: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// `flow of x : Fuel, Inspectable`: the label shows every type of the item, as a typed element
+    /// does, and a flow with one type keeps its label.
+    #[test]
+    fn a_flow_is_labelled_with_every_type_of_its_item() {
+        let nodes = [
+            json!({"name": "f"}),
+            json!({"name": "Fuel"}),
+            json!({"name": "g"}),
+        ];
+        let references = [json!({"qualifiedName": "Lib::Inspectable"})];
+        let payload = |source: u64, target: Value| json!({"kind": "flowPayloadType", "source": source, "target": target});
+        let relationships = [
+            payload(0, json!({"node": 1})),
+            payload(0, json!({"reference": 0})),
+            payload(2, json!({"node": 1})),
+        ];
+        let label =
+            |flow| related_names("flowPayloadType", flow, &relationships, &nodes, &references);
+        assert_eq!(label(0).as_deref(), Some("Fuel & Inspectable"));
+        assert_eq!(label(2).as_deref(), Some("Fuel"));
+        assert_eq!(label(1), None);
+    }
 
     #[test]
     fn general_view_uses_names_and_effective_directions_from_the_product() {
