@@ -29,7 +29,7 @@ fn read_table(
     )
 }
 
-fn open_table_session(
+pub(super) fn open_table_session(
     stdlib: &Path,
     path: &Path,
     text: &str,
@@ -60,7 +60,7 @@ fn open_table_session_with(
     (session, uri)
 }
 
-fn refusal_code(response: &serde_json::Value) -> &str {
+pub(super) fn refusal_code(response: &serde_json::Value) -> &str {
     response["error"]["data"]["code"]
         .as_str()
         .unwrap_or_else(|| panic!("a typed refusal: {response}"))
@@ -1443,7 +1443,7 @@ fn ports_are_connected_by_a_chosen_interface_definition() {
     assert_eq!(refusal_code(&response), "not-connectable");
 }
 
-fn standard_library_fixture(root: &Path) {
+pub(super) fn standard_library_fixture(root: &Path) {
     let systems = root.join("SysML_Systems_Library-2.0.0");
     std::fs::create_dir_all(&systems).expect("standard-library root");
     std::fs::write(

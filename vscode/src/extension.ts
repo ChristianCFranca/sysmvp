@@ -96,8 +96,8 @@ export function activate(context: vscode.ExtensionContext): void {
 
   registerExplorerCommands(context, handles);
   registerLibraryCommands(context, libraryWebviewProvider, handles);
-  registerForkView(context, handles);
-  registerModelTree(context, handles);
+  const elementInViews = registerForkView(context, handles);
+  registerModelTree(context, handles, elementInViews);
   registerTraceMap(context, handles);
   registerTraceView(context, handles);
 

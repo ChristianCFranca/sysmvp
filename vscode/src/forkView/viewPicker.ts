@@ -136,19 +136,25 @@ export function searchViews(views: readonly ForkViewOption[], query: string): Vi
     .sort((a, b) => b.score - a.score || a.view.name.length - b.view.name.length || collator.compare(a.view.name, b.view.name));
 }
 
-/** One row of the package tree. A package lists its packages, then its views, by name; a view
- * hoisted out of a package that holds only it carries that package as `context`. `path` is the
- * qualified name of the innermost package of the group. */
+/** One row of the package tree. A package lists its packages, then its views, by name. `path` is
+ * the qualified name of the innermost package of the group. */
 export type PickerTreeNode =
   | { type: "package"; path: string; label: string; count: number; children: PickerTreeNode[] }
-  | { type: "view"; view: ForkViewOption; context?: string };
+  | { type: "view"; view: ForkViewOption };
+
+/** Between the packages of a path, as the Traceability Tree writes one. */
+const PATH_SEPARATOR = " › ";
+
+/** The packages that own a view, outermost first, for the lists that do not show them as groups. */
+export function packagePath(view: Pick<ForkViewOption, "namespaces">): string {
+  return view.namespaces.map(({ name }) => name).join(PATH_SEPARATOR);
+}
 
 type Trie = { name: string; qualifiedName: string; packages: Map<string, Trie>; views: ForkViewOption[] };
 
-/** The views grouped by the namespaces that own them, as the model declares them. A chain of
- * packages that hold nothing but the next one reads as one group (`A::B`); a package with a
- * single view and no packages is not a group, its view stands in its place. Groups are
- * identified by qualified name. */
+/** The views grouped by the namespaces that own them, as the model declares them: a view is
+ * always below its package, also when it is the only one. A chain of packages that hold nothing
+ * but the next one reads as one group (`A › B`). Groups are identified by qualified name. */
 export function buildTree(views: readonly ForkViewOption[]): PickerTreeNode[] {
   const root: Trie = { name: "", qualifiedName: "", packages: new Map(), views: [] };
   for (const view of views) {
@@ -182,13 +188,20 @@ function children(node: Trie): PickerTreeNode[] {
       group = [...group.packages.values()][0];
       labels.push(group.name);
     }
-    const label = labels.join("::");
-    if (group.packages.size === 0 && group.views.length === 1) views.push({ type: "view", view: group.views[0], context: label });
-    else packages.push({ type: "package", path: group.qualifiedName, label, count: count(group), children: children(group) });
+    packages.push({ type: "package", path: group.qualifiedName, label: labels.join(PATH_SEPARATOR), count: count(group), children: children(group) });
   }
   packages.sort((a, b) => collator.compare(a.label, b.label));
   views.sort((a, b) => collator.compare(a.view.name, b.view.name));
   return [...packages, ...views];
+}
+
+/** Up to this many views, every group starts open. */
+const OPEN_ALL_GROUPS = 24;
+
+/** Whether a group is open before its reader opens or closes it. In a long list only these are:
+ * one that leads to the view on screen, and one whose single view would cost a click to see. */
+export function opensAtFirst(group: Extract<PickerTreeNode, { type: "package" }>, total: number, current: ForkViewOption | undefined): boolean {
+  return total <= OPEN_ALL_GROUPS || group.count === 1 || (!!current && ancestorPaths(current).includes(group.path));
 }
 
 /** The groups that lead to a view, as `buildTree` paths: the groups to open to show it. */

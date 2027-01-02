@@ -36,6 +36,7 @@ import {
 import { logError } from "../logger";
 import { isClientNotRunningError, isPendingAnalysisError } from "../providers/lspModelProvider";
 import { createViewAt } from "../forkView/createView";
+import type { ElementInViews, ViewedElement } from "../forkView/elementInViews";
 import { openDeclaration } from "../providers/openDeclaration";
 import { SHOW_TRACE_COMMAND, type Anchor } from "../traceMap/traceMapView";
 import { chooseContent, hiddenInWords, kindsInWords } from "./modelTreeFilter";
@@ -501,7 +502,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
       "element",
       row.isNamed ? "named" : "",
       isSupport(row) ? "" : "traced",
-      isSupport(row) || isLibrary || /^(View|Viewpoint|Rendering)(Definition|Usage)$/.test(row.kind) ? "" : "viewable",
+      isViewable(item) ? "viewable" : "",
       row.view !== null && !isLibrary ? "view" : "",
     ].filter(Boolean).join(" ");
     shown.command = { command: "sysmvp.modelTree.open", title: "Go to Declaration", arguments: [item] };
@@ -554,7 +555,53 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
     const [line, character] = item.row.source.range;
     await createViewAt(vscode.Uri.parse(item.row.source.uri), new vscode.Position(line, character));
   }
+
+  async showInView(item: ModelTreeItem | undefined, views: ElementInViews): Promise<void> {
+    if (item?.kind !== "element") return;
+    // The Views panel shows the project of the active editor.
+    if ((this.projects?.length ?? 0) > 1) await this.open(item, false);
+    await this.withViews(() => views.show(viewed(item), () => this.createView(item)));
+  }
+
+  async addToView(item: ModelTreeItem | undefined, views: ElementInViews): Promise<void> {
+    if (item?.kind === "element") await this.withViews(() => views.add(viewed(item)));
+  }
+
+  private async withViews(act: () => Promise<void>): Promise<void> {
+    try {
+      await act();
+    } catch (error) {
+      void vscode.window.showErrorMessage(`SysMVP could not read the views: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
 }
+
+const URI_LIST = "text/uri-list";
+
+/** Lets a row be taken to the Views panel. Nothing is dropped on the tree itself. */
+export class ModelTreeDrag implements vscode.TreeDragAndDropController<ModelTreeItem> {
+  readonly dropMimeTypes: readonly string[] = [];
+  readonly dragMimeTypes: readonly string[] = [URI_LIST];
+
+  /** @param drag receives the element that a view can take, or none, at the start of every drag. */
+  constructor(private readonly drag: (element: ViewedElement | undefined) => void) {}
+
+  handleDrag([item]: readonly ModelTreeItem[], data: vscode.DataTransfer): void {
+    const isElement = item?.kind === "element";
+    // VS Code does not say when a drag ended without a drop, so each one replaces the last.
+    this.drag(isElement && isViewable(item) ? viewed(item) : undefined);
+    if (!isElement) return;
+    // An editor the row is dropped on opens the file. Without this it would look for the address
+    // that the row has for its marks.
+    data.set(URI_LIST, new vscode.DataTransferItem(item.row.source.uri));
+  }
+}
+
+const viewed = ({ row, project }: ElementItem): ViewedElement => ({ projectUri: project.projectUri, token: row.token, label: labelOf(row) });
+
+/** Whether a view can show the element: those of the libraries and the views themselves are left out. */
+const isViewable = ({ row, isLibrary }: ElementItem) =>
+  !isSupport(row) && !isLibrary && !/^(View|Viewpoint|Rendering)(Definition|Usage)$/.test(row.kind);
 
 const soon = () => new Promise((resolve) => setTimeout(resolve, REFRESH_DELAY_MS));
 
@@ -571,9 +618,13 @@ function iconPath(glyph: Glyph, form: Form): { light: vscode.Uri; dark: vscode.U
   return found;
 }
 
-export function registerModelTree(context: vscode.ExtensionContext, handles: LspClientHandles): void {
+export function registerModelTree(context: vscode.ExtensionContext, handles: LspClientHandles, views: ElementInViews): void {
   const tree = new ModelTreeView(context.workspaceState, handles);
-  const view = vscode.window.createTreeView(MODEL_TREE_VIEW_ID, { treeDataProvider: tree, showCollapseAll: true });
+  const view = vscode.window.createTreeView(MODEL_TREE_VIEW_ID, {
+    treeDataProvider: tree,
+    showCollapseAll: true,
+    dragAndDropController: new ModelTreeDrag((element) => views.drag(element)),
+  });
   tree.attach(view);
   const problems = new ModelTreeProblems((file) => handles.client.diagnostics?.get(file) ?? []);
   const command = (name: string, run: (item?: ModelTreeItem) => Promise<void>) => vscode.commands.registerCommand(`sysmvp.modelTree.${name}`, run);
@@ -595,6 +646,8 @@ export function registerModelTree(context: vscode.ExtensionContext, handles: Lsp
     command("changeFilter", () => tree.filter()),
     command("showTrace", (item) => tree.showTrace(item)),
     command("createView", (item) => tree.createView(item)),
+    command("showInView", (item) => tree.showInView(item, views)),
+    command("addToView", (item) => tree.addToView(item, views)),
     command("copyQualifiedName", (item) => tree.copyQualifiedName(item)),
     command("search", () => tree.openSearch()),
     command("follow", () => tree.choose("following", true)),

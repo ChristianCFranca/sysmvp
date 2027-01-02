@@ -673,6 +673,39 @@ impl<D> SemanticModel<D> {
             .collect()
     }
 
+    /// Whether one more `expose` would change what `view` is, and not only what it shows. A Grid
+    /// View without a rendering is a table, or with two `expose` a matrix whose rows are from the
+    /// first and whose columns are from the second. `axesByExpose` arranges a matrix in that way
+    /// too.
+    pub(super) fn is_arranged_by_exposes(&self, view: SymbolId) -> bool {
+        let named = |name| {
+            self.library_element(name)
+                .and_then(|element| self.symbol_id(element))
+        };
+        let count = self.view_exposure_groups(view).len();
+        match self.view_rendering(view).answer {
+            crate::QueryAnswer::Resolved(None) => {
+                matches!(count, 1 | 2)
+                    && named("StandardViewDefinitions::GridView")
+                        .is_some_and(|grid| self.typed_by_definition(view, grid))
+            }
+            crate::QueryAnswer::Resolved(Some(rendering)) => {
+                count > 0
+                    && named("SysMVPViewRenderings::axesByExpose").is_some_and(|axes| {
+                        matches!(
+                            self.all_supertypes(
+                                rendering.referenced_rendering,
+                                crate::SpecializationScope::FeatureSpecialization,
+                            )
+                            .answer,
+                            crate::QueryAnswer::Resolved(general) if general.contains(&axes)
+                        )
+                    })
+            }
+            _ => false,
+        }
+    }
+
     /// Whether `view` is typed by `definition`, directly or through a definition that
     /// specializes it.
     fn typed_by_definition(&self, view: SymbolId, definition: SymbolId) -> bool {

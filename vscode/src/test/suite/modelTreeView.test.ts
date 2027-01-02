@@ -11,7 +11,8 @@ import type { ModelTreeRowsParams } from "../../generated/model-tree/ModelTreeRo
 import type { ModelTreeSearchParams } from "../../generated/model-tree/ModelTreeSearchParams";
 import type { ModelTreeSearchResult } from "../../generated/model-tree/ModelTreeSearchResult";
 import { MODEL_TREE_ELEMENT_METHOD, MODEL_TREE_METHOD, MODEL_TREE_PATH_METHOD, MODEL_TREE_SEARCH_METHOD } from "../../generated/model-tree/schemaVersion";
-import { FOLLOW_DELAY_MS, MAX_OPENED, ModelTreeView, REFRESH_DELAY_MS, type ModelTreeItem } from "../../modelTree/modelTreeView";
+import { FOLLOW_DELAY_MS, MAX_OPENED, MODEL_TREE_VIEW_ID, ModelTreeDrag, ModelTreeView, REFRESH_DELAY_MS, type ModelTreeItem } from "../../modelTree/modelTreeView";
+import { TREE_DRAG_TYPE } from "../../forkView/viewFocus";
 
 const PENDING = new ResponseError(LSPErrorCodes.ContentModified, "content modified");
 
@@ -278,6 +279,24 @@ describe("Model tree", () => {
     assert.strictEqual(await vscode.env.clipboard.readText(), "before");
     await panel.tree.copyQualifiedName(items[0]);
     assert.strictEqual(await vscode.env.clipboard.readText(), "P::'Hot Jug'");
+    panel.tree.dispose();
+  });
+
+  it("gives the element of a dragged row to the views, and its file to an editor", async () => {
+    // VS Code names what a drag carries after the tree it is from.
+    assert.strictEqual(TREE_DRAG_TYPE, `application/vnd.code.tree.${MODEL_TREE_VIEW_ID.toLowerCase()}`);
+    const panel = openTree({ top: [project("kettle", [row("jug"), row("v", { kind: "ViewUsage", view: "P::v" })], true)], rows: () => [] });
+    const dragged: unknown[] = [];
+    const drag = new ModelTreeDrag((element) => dragged.push(element));
+    const files: Array<string | undefined> = [];
+    for (const item of await panel.tree.getChildren()) {
+      const data = new vscode.DataTransfer();
+      drag.handleDrag([item], data);
+      files.push(await data.get("text/uri-list")?.asString());
+    }
+    // What no view can show takes the place of the element that was dragged before it.
+    assert.deepStrictEqual(dragged, [{ projectUri: "file:///w/kettle", token: "jug", label: "jug" }, undefined, undefined]);
+    assert.deepStrictEqual(files, ["file:///w/kettle/m.sysml", "file:///w/kettle/m.sysml", undefined]);
     panel.tree.dispose();
   });
 

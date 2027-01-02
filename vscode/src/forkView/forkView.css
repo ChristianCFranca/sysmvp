@@ -2,8 +2,8 @@
    the toolbar follows the editor's theme variables, the canvas the drawing's theme. */
 html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
 body { display: flex; flex-direction: column; font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); color: var(--vscode-foreground); background: var(--vscode-sideBar-background, var(--vscode-editor-background)); }
-body[data-drawing-theme="light"] { --fv-dot: rgba(4, 3, 22, 0.16); --fv-highlight: #2563eb; --fv-highlight-fill: rgba(37, 99, 235, 0.06); }
-body[data-drawing-theme="dark"] { --fv-dot: rgba(235, 235, 235, 0.12); --fv-highlight: #58a6ff; --fv-highlight-fill: rgba(88, 166, 255, 0.08); }
+body[data-drawing-theme="light"] { --fv-dot: rgba(4, 3, 22, 0.16); --fv-highlight: #2563eb; --fv-highlight-fill: rgba(37, 99, 235, 0.06); --fv-focus: #c2410c; --fv-focus-fill: rgba(194, 65, 12, 0.08); }
+body[data-drawing-theme="dark"] { --fv-dot: rgba(235, 235, 235, 0.12); --fv-highlight: #58a6ff; --fv-highlight-fill: rgba(88, 166, 255, 0.08); --fv-focus: #ffa657; --fv-focus-fill: rgba(255, 166, 87, 0.1); }
 
 .fv-toolbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 6px 8px; }
 .fv-toolbar button { background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border: none; border-radius: 2px; padding: 3px 9px; cursor: pointer; line-height: 16px; }
@@ -105,6 +105,24 @@ body { position: relative; }
 }
 .fv-stage .vr-edge.fv-hot text { font-weight: 600; }
 .fv-stage .vr-edge.fv-hot rect { stroke: var(--fv-highlight); stroke-width: 1.5px; }
+
+/* Focus: what the reader looked for in the Model tree. Its colour is not that of the hover, which
+   moves over the same drawing. */
+.fv-stage .fv-focus { fill: var(--fv-focus-fill); stroke: var(--fv-focus); stroke-width: 3px; pointer-events: none; }
+.fv-stage .vr-edge.fv-focused path:not(.fv-hit), .fv-stage .vr-edge.fv-focused line, .fv-stage .vr-edge.fv-focused polyline, .fv-stage .vr-edge.fv-focused polygon {
+  stroke: var(--fv-focus); stroke-width: 3px;
+}
+.fv-stage .vr-edge.fv-focused text { font-weight: 600; }
+
+/* While an element is dragged from the Model tree. */
+.fv-drop {
+  position: absolute; z-index: 9; left: 6px; right: 6px; bottom: 6px; box-sizing: border-box; padding: 10px 14px; text-align: center; line-height: 1.5; pointer-events: none;
+  color: var(--vscode-foreground); background: var(--vscode-editorWidget-background, var(--vscode-editor-background)); border: 2px dashed var(--vscode-focusBorder, #007fd4); border-radius: 6px;
+}
+.fv-drop[hidden] { display: none; }
+.fv-drop.fv-over { border-style: solid; box-shadow: 0 0 0 100vmax var(--vscode-editorGroup-dropBackground, rgba(83, 89, 93, 0.3)); }
+.fv-drop.fv-over .fv-before, .fv-drop:not(.fv-over) .fv-dropping { display: none; }
+.fv-drop kbd { padding: 1px 5px; border: 1px solid var(--vscode-keybindingLabel-border, var(--vscode-panel-border)); border-radius: 3px; background: var(--vscode-keybindingLabel-background, transparent); font: inherit; font-size: 0.92em; }
 
 /* The Columns window, under the table it changes. */
 .fv-columns {

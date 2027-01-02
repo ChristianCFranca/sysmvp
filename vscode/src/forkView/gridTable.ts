@@ -117,6 +117,7 @@ table.fg-table { border-collapse: separate; border-spacing: 0; font-size: 11.5px
 .fg-arrow[data-to="row"] { border-left-width: 0; border-right: 5px solid currentColor; }
 .fg-arrow[data-to="column"] { border-top-width: 0; border-bottom: 5px solid currentColor; }
 .fg-summary .fg-unmet-count { color: var(--fg-unmet-text); background: var(--fg-unmet-fill); border-radius: 3px; padding: 0 5px; }
+.fg-table .fg-focused { outline: 2px solid var(--fv-focus); outline-offset: -2px; background: var(--fv-focus-fill); }
 .fg-table .fg-gap { background: var(--fg-gap-fill); }
 .fg-gap .fg-label, .fg-gap .fg-id, td.fg-count.fg-gap, tfoot td.fg-gap { color: var(--fg-gap-text); }
 .fg-table .fg-hot-row td, .fg-table .fg-hot-row th, .fg-table .fg-hot-col { background: var(--fg-cross); }
@@ -194,6 +195,9 @@ export class GridTable {
   private shown: GridSelection = { rows: [] };
   private hot: { cell?: HTMLElement; row?: HTMLElement; cells: HTMLElement[] } = { cells: [] };
 
+  /** The nodes that `focus` pointed out. */
+  private focused: ReadonlySet<number> = new Set();
+
   private readonly root: HTMLElement;
   private readonly navigate: (node: number) => void;
   private readonly goToColumn: (key: string) => void;
@@ -237,6 +241,28 @@ export class GridTable {
     this.search.value = this.state().query;
     this.renderHead();
     this.renderBody();
+  }
+
+  /** Whether the table on screen names the element of `node` or marks its relationship. */
+  has(node: number): boolean {
+    return this.scroll.querySelector(`[data-node="${node}"]`) !== null;
+  }
+
+  /** Points out the rows, columns and marks of `nodes`, and returns them. Only the next `focus`
+   * takes the marks away: they stay as the reader sorts and filters. */
+  focus(nodes: readonly number[]): HTMLElement[] {
+    this.focused = new Set(nodes);
+    return this.markFocused();
+  }
+
+  private markFocused(): HTMLElement[] {
+    const marked: HTMLElement[] = [];
+    for (const block of this.scroll.querySelectorAll<HTMLElement>("[data-node]")) {
+      const isFocused = this.focused.has(Number(block.dataset.node));
+      block.classList.toggle("fg-focused", isFocused);
+      if (isFocused) marked.push(block);
+    }
+    return marked;
   }
 
   /** Says in one line what happened to the table; `undefined` takes the last one away. */
@@ -307,6 +333,7 @@ export class GridTable {
     this.clearHot();
     if (model.content.layout === "matrix") this.renderMatrix(model.content);
     else this.renderTable(model.content);
+    this.markFocused();
   }
 
   private matches(entry: GridEntry, query: string): boolean {

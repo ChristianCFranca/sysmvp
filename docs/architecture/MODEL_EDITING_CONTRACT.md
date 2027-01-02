@@ -39,7 +39,7 @@ range, display text or a row index.
 | `Delete(element)` | `DeleteDeclaration { declaration }` | refused (`referenced`) while anything outside the declaration refers to it or its members |
 | `AddUsage { owner, kind, typed_by }` | `InsertMember { owner, member: Usage { kind, typed_by } }` | a `part`, `port` or `attribute` usage named by the value, last in the owner, typed by the chosen definition; refused as `not-ownable` where the owner's kind cannot own it and `wrong-type` where the definition cannot type it; a `;` owner gains a body |
 | `Connect { from, to, interface }` | `InsertMember { owner, member: Connect }` | `connect a.p to b.q;`, or `interface : I connect a.p to b.q;` when typed by an interface definition (`UsageKind::Interface`; else `wrong-type`), between two port or part usages given as occurrence paths, in the last element the paths share, each end a feature chain from it; with no shared element, in the nearest namespace owning both roots. Refused as `not-connectable` for other ends, when one end contains the other, or for an interface between ends that are not both ports |
-| `AddExpose { view, element }` | `InsertMember { owner: view, member: Expose }` | `expose X;` in the view's body, `X` spelled from the nearest namespace owning both; refused as `filtered` when the view's filters exclude the element, `already-exposed`, or (host) `absent` for a default view |
+| `AddExpose { view, element }` | `InsertMember { owner: view, member: Expose }` | `expose X;` in the view's body, `X` spelled from the nearest namespace owning both; refused as `filtered` when the view's filters exclude the element, `already-exposed`, `ambiguous` when the element or what holds it has no name of its own, `arranged-by-exposes` in a Grid View whose number of `expose` says what it is (table or matrix), or (host) `absent` for a default view. A package is added as `expose P::*;`, and its members are not checked against the filters |
 | `AddSatisfy { requirement, by }` | `InsertMember { owner, member: Satisfy }` | `satisfy R by X;`, last in the nearest namespace that owns both ends, each spelled by its qualified name relative to that namespace; refused (`wrong-end`) unless `R` is a requirement and `X` a feature |
 | `FeatureValue { owner, feature }` | `Expression { expression }` | a value written on `owner` itself; an inherited value is refused |
 | `AddView { subject, view }` | `InsertAfter { sibling, member: View }` | a `view` of one `SuggestedView` right after the subject, in its namespace, named by the value or `<subject><Suffix>` (numbered when taken); refused as `not-suggested` when the view does not fit the subject's kind or has nothing to show, and `view-exists` when an equivalent view exists |
@@ -236,6 +236,12 @@ a publication containing the element can answer, so nothing predicts it. The cli
 that qualified name, the client prepares `{ "kind": "exposeElement", "qualifiedName" }` and says
 why: the view does not expose it (and **Expose in View** applies that target), the filters exclude
 it, or a default view does not show it. **Show in Source** opens the `created` location.
+
+The Model tree addresses an element by its symbol token: `{ "kind": "exposeToken", "token" }` is the same
+target. `sysmvp/elementViews` answers, for a token, the catalog views that draw the element, each with the
+presentation keys of its nodes (those of its members, for a package the view exposes as `P::*`). The client
+uses it for **Show in View**, and after **Add to Current View** to highlight the element or to say that the
+view exposes it without drawing it.
 
 A refusal is an LSP error with `data: { code, message }`.
 

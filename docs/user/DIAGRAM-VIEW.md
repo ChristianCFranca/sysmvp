@@ -22,9 +22,13 @@ Views come from `view` usages typed by a standard view definition (for example `
 `InterconnectionView`) with `expose` clauses that name the model elements to include.
 
 Click the view name in the toolbar, or press `/`, to search every view by name, package or kind.
-Views are grouped by the packages that own them. Pin the ones you use with the star; the last
+Each view is inside the package that owns it. Packages that hold nothing but the next one share a
+line, as in `Vehicle › Views › Structure`, and a package with a single view is already open. Pin the ones you use with the star; the last
 ones you opened are listed first. **Follow** opens the views that show the element at the
 editor's cursor.
+
+From the [Model tree](MODEL-TREE.md#finding-an-element-in-the-views), **Show in View** opens a view that
+shows an element, with the element highlighted.
 
 To read or change a view's text, use the **Go to declaration** button in the toolbar, or press `F12`:
 the editor opens where the view is declared, with its name selected. Each view in the list has the
@@ -277,6 +281,10 @@ The Views panel draws the model; the SysML text is the one place you change it. 
 add a part or a `satisfy`, or declare a new view in the editor, and every view, table and matrix
 that shows it refreshes once analysis of the changed text finishes. Views are laid out
 automatically each time they are drawn.
+
+To show one more element in the view on screen, you can leave the `expose` to SysMVP: choose **Add to
+Current View** on the element in the [Model tree](MODEL-TREE.md#adding-an-element-to-a-view), or drag it
+from there to the drawing with `Shift` held.
 
 ## Reading a traceability matrix
 

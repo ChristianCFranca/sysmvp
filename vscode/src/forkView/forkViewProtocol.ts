@@ -47,6 +47,10 @@ export type ForkViewThemePreference = "auto" | "light" | "dark";
 /** The reading direction a reader chose for a view; `null` keeps the view kind's own. */
 export type ForkViewOrientation = "horizontal" | "vertical";
 
+/** An element of the model to point out in the view of `handle`: `name` is what the reader knows
+ * it by, `keys` the `presentationKey` of each node that stands for it. */
+export type ForkViewFocus = { handle: string; name: string; keys: string[] };
+
 /** What the panel tells the webview. */
 export type ForkViewHostMessage =
   | { type: "render"; catalog: ForkViewCatalog; selectedHandle: string; input: ForkViewInput; orientation: ForkViewOrientation | null }
@@ -57,6 +61,10 @@ export type ForkViewHostMessage =
   | { type: "failed"; catalog: ForkViewCatalog; selectedHandle: string; text: string }
   | { type: "catalog"; catalog: ForkViewCatalog }
   | { type: "follow"; follow: ForkViewFollow }
+  | { type: "focus"; focus: ForkViewFocus }
+  /** The reader took this element from the Model tree and can drop it on the view; `null`: what was
+   * taken cannot be dropped. */
+  | { type: "drag"; name: string | null }
   | { type: "status"; text: string; busy: boolean }
   | { type: "theme"; theme: ForkViewThemePreference }
   /** `sysmvp.views.backgroundGrid`: whether the dots behind a drawing show. */
@@ -96,4 +104,10 @@ export type ForkViewWebviewMessage =
   /** Shows where the declared column at `index` is, counted among the declared ones. */
   | { type: "goToColumn"; index: number }
   | { type: "openSource"; source: SourceRef }
+  /** The reader turned to this panel. */
+  | { type: "used" }
+  /** What was taken from the Model tree was dropped on the view. */
+  | { type: "drop" }
+  /** Nothing on screen stands for the element that `focus` named. */
+  | { type: "focusMissing"; name: string }
   | { type: "error"; text: string };

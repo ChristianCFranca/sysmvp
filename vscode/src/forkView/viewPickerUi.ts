@@ -3,10 +3,8 @@
 // showing the element at the editor's cursor. Search and grouping live in viewPicker.ts.
 import type { ViewKind } from "../generated/diagram-product/ViewKind";
 import type { ForkViewCatalog, ForkViewFollow, ForkViewOption } from "./forkViewProtocol";
-import { ancestorPaths, buildTree, kindLabel, searchViews, type PickerTreeNode } from "./viewPicker";
+import { buildTree, kindLabel, opensAtFirst, packagePath, searchViews, type PickerTreeNode } from "./viewPicker";
 
-/** Up to this many views, every group starts open; past it only those leading to the open view. */
-const OPEN_ALL_GROUPS = 24;
 /** Recent views listed, not counting the open one. */
 const RECENT_LISTED = 5;
 
@@ -68,10 +66,8 @@ export function createViewPicker(host: ViewPickerHost) {
   const byHandle = () => new Map(catalog.views.map((view) => [view.handle, view]));
   const selectedView = () => catalog.views.find((view) => view.handle === selected);
 
-  function groupOpen(path: string): boolean {
-    if (path in groups) return groups[path];
-    const current = selectedView();
-    return catalog.views.length <= OPEN_ALL_GROUPS || (!!current && ancestorPaths(current).includes(path));
+  function groupOpen(group: Extract<PickerTreeNode, { type: "package" }>): boolean {
+    return groups[group.path] ?? opensAtFirst(group, catalog.views.length, selectedView());
   }
 
   function showButton(): void {
@@ -146,9 +142,9 @@ export function createViewPicker(host: ViewPickerHost) {
     if (sections) out.push({ type: "heading", text: `All views (${views.size})` });
     const walk = (nodes: PickerTreeNode[], depth: number) => {
       for (const node of nodes) {
-        if (node.type === "view") out.push({ type: "view", view: node.view, depth, context: node.context });
+        if (node.type === "view") out.push({ type: "view", view: node.view, depth });
         else {
-          const open = groupOpen(node.path);
+          const open = groupOpen(node);
           out.push({ type: "group", node, depth, open });
           if (open) walk(node.children, depth + 1);
         }
@@ -157,10 +153,6 @@ export function createViewPicker(host: ViewPickerHost) {
     walk(buildTree(catalog.views), 0);
     if (catalog.views.length === 0) out.push({ type: "empty", text: "The model declares no views." });
     return out;
-  }
-
-  function packagePath(view: ForkViewOption): string {
-    return view.namespaces.map((namespace) => namespace.name).join("::");
   }
 
   function markedName(name: string, marks: Array<[number, number]> = []): DocumentFragment {
@@ -205,6 +197,7 @@ export function createViewPicker(host: ViewPickerHost) {
         const count = document.createElement("span");
         count.className = "fv-count";
         count.textContent = String(row.node.count);
+        element.title = row.node.label;
         element.append(chevron, label, count);
         element.addEventListener("click", () => toggleGroup(row.node.path, !row.open));
       } else {

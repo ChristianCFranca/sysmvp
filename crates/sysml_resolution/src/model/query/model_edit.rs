@@ -39,7 +39,8 @@ pub enum EditTarget {
         /// The definition the usage is typed by, when one was chosen.
         typed_by: Option<SymbolId>,
     },
-    /// An `expose` of `element` in `view`, so that the view shows it.
+    /// An `expose` of `element` in `view`, so that the view shows it: of its members, as
+    /// `expose P::*`, when it is a package.
     AddExpose { view: SymbolId, element: SymbolId },
     /// A `connect from to to;` member between two features in context. Each end is an occurrence
     /// path from a view root to the connected port or part, as an interconnection view draws it.
@@ -99,6 +100,9 @@ pub enum EditRefusal {
     Filtered,
     /// The view already exposes the element.
     AlreadyExposed,
+    /// The view takes its rows from one `expose` and its columns from the next, so another one
+    /// would change what it is.
+    ArrangedByExposes,
     /// The chosen type is not a definition a usage of the requested kind can be typed by.
     WrongType,
     /// A connection end is not a port or part usage, or one end contains the other.
@@ -124,6 +128,7 @@ impl EditRefusal {
             Self::NotOwnable => "not-ownable",
             Self::Filtered => "filtered",
             Self::AlreadyExposed => "already-exposed",
+            Self::ArrangedByExposes => "arranged-by-exposes",
             Self::WrongType => "wrong-type",
             Self::NotConnectable => "not-connectable",
         }
@@ -146,6 +151,9 @@ impl EditRefusal {
             }
             (Self::Ambiguous, EditTarget::AddRequirement { .. }) => {
                 "The view exposes the members of more than one namespace. Add the element in the source."
+            }
+            (Self::Ambiguous, EditTarget::AddExpose { .. }) => {
+                "Only an element with a name of its own can be exposed. This one, or what holds it, has no name or shares it."
             }
             (Self::Ambiguous, _) => {
                 "More than one declaration could carry this change. Edit it in the source."
@@ -174,6 +182,9 @@ impl EditRefusal {
             }
             (Self::Filtered, _) => "The view's filters exclude the element, so exposing it would not show it.",
             (Self::AlreadyExposed, _) => "The view already exposes the element.",
+            (Self::ArrangedByExposes, _) => {
+                "In this Grid View the number of `expose` statements says whether it is a table or a matrix, with its rows and its columns. Add the element in the text of the view."
+            }
             (Self::Absent, EditTarget::AddExpose { .. }) => {
                 "The view has no declaration in the model to add an exposure to."
             }
@@ -503,7 +514,7 @@ pub enum NewMember {
     },
     /// The two ends, spelled as references from the owner.
     Satisfy { requirement: Box<str>, by: Box<str> },
-    /// The exposed element, spelled as a reference from the view.
+    /// The exposed element, or the members of it, spelled as a reference from the view.
     Expose { element: Box<str> },
     /// The two ends, spelled as feature chains from the owner.
     Connect {
@@ -798,27 +809,56 @@ impl<D> SemanticModel<D> {
                 else {
                     return Err(EditRefusal::Unresolved);
                 };
-                if exposed.elements.contains(&element) {
+                // A package alone is an empty folder: what a view shows of it is its members.
+                let is_package = matches!(
+                    self.storage
+                        .declaration(element_declaration)
+                        .map(|d| d.kind),
+                    Some(DeclarationKind::Package | DeclarationKind::LibraryPackage)
+                );
+                let shown = if is_package {
+                    &exposed.namespaces
+                } else {
+                    &exposed.elements
+                };
+                if shown.contains(&element) {
                     return Err(EditRefusal::AlreadyExposed);
                 }
-                match self.view_selection(view, element).answer {
-                    crate::QueryAnswer::Resolved(selection) => match selection.outcome {
-                        crate::ViewSelectionOutcome::Included => {}
-                        crate::ViewSelectionOutcome::Excluded => return Err(EditRefusal::Filtered),
-                        crate::ViewSelectionOutcome::Indeterminate(_) => {
-                            return Err(EditRefusal::Incomplete)
-                        }
-                    },
-                    _ => return Err(EditRefusal::Incomplete),
+                if self.is_arranged_by_exposes(view) {
+                    return Err(EditRefusal::ArrangedByExposes);
                 }
+                // What the filters make of the members of a package depends on each of them.
+                if !is_package {
+                    match self.view_selection(view, element).answer {
+                        crate::QueryAnswer::Resolved(selection) => match selection.outcome {
+                            crate::ViewSelectionOutcome::Included => {}
+                            crate::ViewSelectionOutcome::Excluded => {
+                                return Err(EditRefusal::Filtered)
+                            }
+                            crate::ViewSelectionOutcome::Indeterminate(_) => {
+                                return Err(EditRefusal::Incomplete)
+                            }
+                        },
+                        _ => return Err(EditRefusal::Incomplete),
+                    }
+                }
+                // Nothing else may have the name, or the view would show more than was asked.
+                if self.symbol_element_qualified_name(element).is_none() {
+                    return Err(EditRefusal::Ambiguous);
+                }
+                let name = self
+                    .reference_spelling(view_declaration, element_declaration)
+                    .ok_or(EditRefusal::Ambiguous)?;
                 Ok(EditPlan::InsertMember {
                     owner: self
                         .declaration_extent(view_declaration)
                         .ok_or(EditRefusal::Incomplete)?,
                     member: NewMember::Expose {
-                        element: self
-                            .reference_spelling(view_declaration, element_declaration)
-                            .ok_or(EditRefusal::Ambiguous)?,
+                        element: if is_package {
+                            format!("{name}::*").into_boxed_str()
+                        } else {
+                            name
+                        },
                     },
                     created: None,
                 })
