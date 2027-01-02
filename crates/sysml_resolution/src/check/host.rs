@@ -2002,13 +2002,22 @@ impl<D> SemanticModel<D> {
         feature: DeclarationId,
     ) -> Option<DeclarationId> {
         let actual = self.most_specific_types(&actual.iter().copied().collect());
-        let expected = self.most_specific_types(&self.authored_feature_types(feature)?);
+        let expected = self.most_specific_authored_types(feature)?;
         let related = expected.iter().any(|expected| {
             actual
                 .iter()
                 .any(|actual| self.types_may_be_related(*actual, *expected))
         });
         expected.first().copied().filter(|_| !related)
+    }
+
+    /// The types a feature was given, without those another of them specializes. `None` when they are
+    /// not settled.
+    pub(crate) fn most_specific_authored_types(
+        &self,
+        feature: DeclarationId,
+    ) -> Option<BTreeSet<DeclarationId>> {
+        Some(self.most_specific_types(&self.authored_feature_types(feature)?))
     }
 
     /// `types` without those another of them specializes.

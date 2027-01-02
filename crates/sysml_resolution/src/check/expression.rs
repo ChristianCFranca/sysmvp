@@ -774,11 +774,19 @@ impl<D> SemanticModel<D> {
                 .iter()
                 .any(|actual| self.types_are_disjoint(*actual, *expected))
             {
-                // The library type every part has is disjoint first; name the one the actor was given.
+                // Every part also has library types, which are disjoint from a data value too. Name a
+                // type the actor was given when one of those is disjoint itself.
                 let given = self
                     .is_actor(receiver)
-                    .then(|| self.unrelated_expected_type(actual, receiver))
-                    .flatten();
+                    .then(|| self.most_specific_authored_types(receiver))
+                    .flatten()
+                    .and_then(|given| {
+                        given.into_iter().find(|given| {
+                            actual
+                                .iter()
+                                .any(|actual| self.types_are_disjoint(*actual, *given))
+                        })
+                    });
                 return Some(ValueTypeConflict {
                     severity: DiagnosticSeverity::Error,
                     actual: ValueType::Types(actual.into()),
