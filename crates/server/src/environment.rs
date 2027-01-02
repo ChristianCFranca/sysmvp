@@ -627,8 +627,7 @@ mod tests {
 
     use super::*;
     use crate::stdlib::{
-        save_managed_metadata, standard_library_paths_from_data_dir, DEFAULT_STDLIB_CONTENT_PATH,
-        EMBEDDED_STDLIB_REPO,
+        save_managed_metadata, standard_library_paths_from_data_dir, EMBEDDED_STDLIB_REPO,
     };
 
     /// Serializes tests that mutate `APPDATA` (global process environment).
