@@ -524,10 +524,12 @@ impl<D> SemanticModel<D> {
         receiver: DeclarationId,
         conflict: &ValueTypeConflict,
     ) -> Box<str> {
+        let is_actor = self.is_actor(receiver);
+        let noun = if is_actor { "actor" } else { "feature" };
         let receiver = self
             .effective_name(receiver)
             .or_else(|| self.effective_short_name(receiver))
-            .map(|name| format!("feature '{name}'"))
+            .map(|name| format!("{noun} '{name}'"))
             .unwrap_or_else(|| "the receiving feature".into());
         let expected = self
             .symbol_id(conflict.expected)
@@ -551,6 +553,11 @@ impl<D> SemanticModel<D> {
         // A warning is a conflict this check could not rule out, not one it proved.
         if conflict.severity == DiagnosticSeverity::Warning {
             return match (actual, expected) {
+                (Some(actual), Some(expected)) if is_actor => format!(
+                    "The value {actual}, but {receiver} expects {expected}, and neither type \
+                     specializes the other."
+                )
+                .into(),
                 (Some(actual), Some(expected)) => format!(
                     "The value {actual}, which is not proven to conform to {expected}, as \
                      {receiver} expects."
@@ -601,7 +608,8 @@ impl<D> SemanticModel<D> {
             || self
                 .storage
                 .declaration_facts(receiver)
-                .is_some_and(|facts| facts.modifiers.reference);
+                .is_some_and(|facts| facts.modifiers.reference)
+            || self.is_actor(receiver);
         // Datatype bindings retain the scalar refinement and measurement policies below.
         reference
             && !self
@@ -612,6 +620,10 @@ impl<D> SemanticModel<D> {
                     self.kind_of(*target)
                         .is_some_and(|kind| element_kind(kind).conforms_to(ElementKind::DataType))
                 })
+    }
+
+    fn is_actor(&self, feature: DeclarationId) -> bool {
+        self.effective_membership_role(feature) == Some(crate::MembershipRole::Actor)
     }
 
     /// Compare a reference in its canonical featuring context, including inherited self.
@@ -728,6 +740,10 @@ impl<D> SemanticModel<D> {
     /// error. Anything else that does not conform -- narrowing to a specialization, or a
     /// classifier with no specialization path that could still classify the same instance --
     /// is reported as a warning, as for unproven scalar refinements.
+    ///
+    /// An actor is bound to the "corresponding", "appropriate" actor of the use case around it
+    /// (SysML 7.25.1 and 7.25.3), which often has a more general type, so narrowing is not reported
+    /// there: only a value none of whose types is related to a type of the actor.
     fn static_value_type_conflict(
         &self,
         actual: &[DeclarationId],
@@ -758,13 +774,21 @@ impl<D> SemanticModel<D> {
                 .iter()
                 .any(|actual| self.types_are_disjoint(*actual, *expected))
             {
+                // The library type every part has is disjoint first; name the one the actor was given.
+                let given = self
+                    .is_actor(receiver)
+                    .then(|| self.unrelated_expected_type(actual, receiver))
+                    .flatten();
                 return Some(ValueTypeConflict {
                     severity: DiagnosticSeverity::Error,
                     actual: ValueType::Types(actual.into()),
-                    expected: *expected,
+                    expected: given.unwrap_or(*expected),
                 });
             }
             warning.get_or_insert(*expected);
+        }
+        if self.is_actor(receiver) {
+            warning = warning.and_then(|_| self.unrelated_expected_type(actual, receiver));
         }
         warning.map(|expected| ValueTypeConflict {
             severity: DiagnosticSeverity::Warning,

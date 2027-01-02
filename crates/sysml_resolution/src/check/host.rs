@@ -1994,6 +1994,23 @@ impl<D> SemanticModel<D> {
         (!left.is_empty() && !right.is_empty() && !related).then_some((left, right))
     }
 
+    /// The type a feature was given that no type in `actual` is comparable with, when that holds for
+    /// every type it was given. `None` for a feature without an authored type.
+    pub(crate) fn unrelated_expected_type(
+        &self,
+        actual: &[DeclarationId],
+        feature: DeclarationId,
+    ) -> Option<DeclarationId> {
+        let actual = self.most_specific_types(&actual.iter().copied().collect());
+        let expected = self.most_specific_types(&self.authored_feature_types(feature)?);
+        let related = expected.iter().any(|expected| {
+            actual
+                .iter()
+                .any(|actual| self.types_may_be_related(*actual, *expected))
+        });
+        expected.first().copied().filter(|_| !related)
+    }
+
     /// `types` without those another of them specializes.
     fn most_specific_types(&self, types: &BTreeSet<DeclarationId>) -> BTreeSet<DeclarationId> {
         types

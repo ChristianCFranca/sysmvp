@@ -276,6 +276,16 @@ Decisions (2027-01-01):
   no constraint states. We read compatible as: one type specializes the other. 7.25.3 binds the
   subject only "by default", so a subject with a value is judged by the type of the value. Fixture:
   [include_subject_type](../tests/snapshots/conformance/include_subject_type.md).
+- **An actor bound to a value of an unrelated type** (`actor :>> vehicle = prepareTrip::driver`) is a
+  **warning**, `reference_value_type_mismatch` (2027-01-02). The actors of the included use case "may
+  be bound to corresponding actor parameters" (7.25.1) and "should be explicitly bound to appropriate
+  actors" (7.25.3, p. 148), which no constraint states, and nothing stops one thing from being a
+  `Vehicle` and a `Driver`. Only types of which neither specializes the other are reported, so an
+  actor `Car` bound to a `Vehicle` is not. An actor without a type, a value without one, and a value
+  that also has the type expected are not reported either. The rule holds for every actor: of a use
+  case, of any other case and of a requirement. A data type (`= 3`) is an **error**: a part and a
+  data value share no instance (KerML 1.0 7.4.6.1). Fixture:
+  [actor_value_type](../tests/snapshots/conformance/actor_value_type.md).
 
 Two more warnings came from the same model and hold for any usage. Both models are valid, and the
 pilot accepts them:

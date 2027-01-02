@@ -1186,7 +1186,7 @@ const CATALOG: &[DiagnosticCatalogEntry] = &[
     DiagnosticCatalogEntry {
         code: "reference_value_type_mismatch",
         severity: "error",
-        meaning: "A reference value does not conform to the receiving feature's effective type. It is an error when the types provably share no instance (a class and a data type, or disjoint types) and a warning otherwise.",
+        meaning: "A reference value does not conform to the receiving feature's effective type. It is an error when the types provably share no instance (a class and a data type, or disjoint types) and a warning otherwise. An actor is reported only when no type of the value and no type of the actor specializes the other: SysML 7.25.3 asks for the appropriate actor, and no constraint states it.",
         typical_fix: "Use a compatible value and qualify a reference if a local declaration shadows its intended target.",
         editor_quick_fixes: None,
     },
