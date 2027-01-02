@@ -70,9 +70,9 @@ pub use sysml_resolution::{
     TableRendering, TextId, TextPosition, TextRange, TraceDepth, TraceElement, TraceFocus,
     TraceGap, TraceGeneral, TraceGeneralKind, TraceKind, TraceLateral, TraceLateralRole,
     TraceLevel, TraceNeighbour, TraceReach, TraceRelation, TraceScope, TraceSide, TraceTarget,
-    TraceTie, TraceType, TraceViewChoice, TreeContent, TreeElement, TreePath, TreeRendering,
-    TriggerKind, TypeDerivedElementCollection, TypeDerivedFactCollection, TypeDerivedFactKind,
-    TypeDerivedFactOutcome, TypeDerivedFactPrerequisite, TypeDerivedFactValue,
+    TraceTie, TraceType, TraceViewChoice, TreeContent, TreeElement, TreeKind, TreeKinds, TreePath,
+    TreeRendering, TriggerKind, TypeDerivedElementCollection, TypeDerivedFactCollection,
+    TypeDerivedFactKind, TypeDerivedFactOutcome, TypeDerivedFactPrerequisite, TypeDerivedFactValue,
     TypeDerivedRelationshipCollection, TypeFeaturingCheckKind, TypeFeaturingCheckOutcome,
     TypeFeaturingCheckPrerequisite, TypeReference, UnitResolution, UnsupportedConstruct,
     UnsupportedConstructId, UsageKind, ValueKind, VerificationOutcome, VerificationRequirement,
@@ -284,7 +284,12 @@ impl<'a> TreeQueries<'a> {
 
     /// Whether the publication holds a file of the workspace.
     pub fn has_sources(&self) -> bool {
-        self.model.inner.tree_has_sources()
+        !self.sources().is_empty()
+    }
+
+    /// The files of the workspace, those that declare nothing included.
+    pub fn sources(&self) -> Box<[DocumentId]> {
+        self.model.inner.tree_sources()
     }
 
     /// The members of one element in source order, or `None` when it is not declared.

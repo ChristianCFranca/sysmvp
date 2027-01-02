@@ -49,14 +49,41 @@ fn result(response: Value) -> Value {
     response["result"].clone()
 }
 
-fn tree(session: &mut TestSession, everything: bool) -> Value {
-    result(session.request("sysmvp/modelTree", json!({ "everything": everything })))
+/// What a tree is asked to list.
+#[derive(Clone, Copy)]
+struct Shown {
+    everything: bool,
+    kinds: &'static [&'static str],
 }
 
-fn rows(session: &mut TestSession, project: &Value, below: Value, everything: bool) -> Vec<Value> {
+impl From<bool> for Shown {
+    fn from(everything: bool) -> Self {
+        let kinds = &[];
+        Self { everything, kinds }
+    }
+}
+
+fn content(shown: impl Into<Shown>) -> Value {
+    let Shown { everything, kinds } = shown.into();
+    json!({ "everything": everything, "kinds": kinds })
+}
+
+fn tree(session: &mut TestSession, everything: impl Into<Shown>) -> Value {
+    result(session.request(
+        "sysmvp/modelTree",
+        json!({ "content": content(everything) }),
+    ))
+}
+
+fn rows(
+    session: &mut TestSession,
+    project: &Value,
+    below: Value,
+    everything: impl Into<Shown>,
+) -> Vec<Value> {
     let answer = result(session.request(
         "sysmvp/modelTreeRows",
-        json!({ "projectUri": project["projectUri"], "below": below, "everything": everything }),
+        json!({ "projectUri": project["projectUri"], "below": below, "content": content(everything) }),
     ));
     assert_eq!(answer["modelDigest"], project["modelDigest"]);
     answer["rows"].as_array().expect("rows").clone()
@@ -66,8 +93,9 @@ fn members(
     session: &mut TestSession,
     project: &Value,
     row: &Value,
-    everything: bool,
+    everything: impl Into<Shown>,
 ) -> Vec<Value> {
+    let everything = everything.into();
     let below = json!({ "node": "element", "token": row["token"] });
     let members = rows(session, project, below, everything);
     assert_eq!(row["hasMembers"], !members.is_empty(), "{row}");
@@ -79,9 +107,10 @@ fn outline(
     session: &mut TestSession,
     project: &Value,
     level: &[Value],
-    everything: bool,
+    everything: impl Into<Shown>,
     depth: usize,
 ) -> String {
+    let everything = everything.into();
     let mut text = String::new();
     for row in level {
         let source = source_at(row);
@@ -341,11 +370,16 @@ fn a_tree_follows_the_model() {
     );
 }
 
-fn path(session: &mut TestSession, uri: &str, at: (u64, u64), everything: bool) -> Value {
+fn path(
+    session: &mut TestSession,
+    uri: &str,
+    at: (u64, u64),
+    everything: impl Into<Shown>,
+) -> Value {
     let (line, character) = at;
     result(session.request(
         "sysmvp/modelTreePath",
-        json!({ "modelUri": uri, "line": line, "character": character, "everything": everything }),
+        json!({ "modelUri": uri, "line": line, "character": character, "content": content(everything) }),
     ))["path"]
         .clone()
 }
@@ -356,8 +390,9 @@ fn paths(
     project: &Value,
     above: &[Value],
     level: &[Value],
-    everything: bool,
+    everything: impl Into<Shown>,
 ) -> Vec<Vec<Value>> {
+    let everything = everything.into();
     let mut all = Vec::new();
     for row in level {
         let path = [above, std::slice::from_ref(row)].concat();
@@ -495,7 +530,7 @@ fn each_project_has_its_own_tree_and_libraries() {
     let uri = members[0]["source"]["uri"].as_str().unwrap();
     for project in projects {
         let params = json!({ "modelUri": uri, "projectUri": project["projectUri"], "line": 0,
-            "character": scalars.find("Real").unwrap(), "everything": false });
+            "character": scalars.find("Real").unwrap(), "content": content(false) });
         let found = result(session.request("sysmvp/modelTreePath", params))["path"].clone();
         assert_eq!(found["projectUri"], project["projectUri"]);
         assert_eq!(found["isLibrary"], true);
@@ -504,7 +539,7 @@ fn each_project_has_its_own_tree_and_libraries() {
     // A search finds it once, after what the projects declare.
     let found = result(session.request(
         "sysmvp/modelTreeSearch",
-        json!({ "query": "a", "everything": false }),
+        json!({ "query": "a", "content": content(false) }),
     ));
     let labels = found["matches"].as_array().unwrap().iter().map(|found| {
         let rows = found["rows"].as_array().unwrap();
@@ -526,7 +561,7 @@ fn each_project_has_its_own_tree_and_libraries() {
     // Without one it is a project the tree shows, and not the folder of both.
     session.did_open(uri, scalars, 1);
     session.barrier();
-    let params = json!({ "modelUri": uri, "line": 0, "character": 0, "everything": false });
+    let params = json!({ "modelUri": uri, "line": 0, "character": 0, "content": content(false) });
     let found = result(session.request("sysmvp/modelTreePath", params))["path"].clone();
     assert_eq!(found["projectUri"], projects[0]["projectUri"]);
 }
@@ -586,14 +621,18 @@ fn a_project_that_cannot_be_read_says_why() {
     let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
     session.initialize_with_root("model_tree", &url::Url::from_directory_path(&root).unwrap());
     session.barrier();
-    let answer = session.request_once("sysmvp/modelTree", json!({ "everything": false }));
+    let answer = session.request_once("sysmvp/modelTree", json!({ "content": content(false) }));
     let message = answer["error"]["message"].as_str().expect("an error");
     assert!(message.contains("sysmvp.toml"), "{message}");
 }
 
 /// The matches of a search: the path of each with its owners, and how many there are.
-fn search(session: &mut TestSession, query: &str, everything: bool) -> (Vec<String>, u64) {
-    let params = json!({ "query": query, "everything": everything });
+fn search(
+    session: &mut TestSession,
+    query: &str,
+    everything: impl Into<Shown>,
+) -> (Vec<String>, u64) {
+    let params = json!({ "query": query, "content": content(everything) });
     let answer = result(session.request("sysmvp/modelTreeSearch", params));
     let matches = answer["matches"].as_array().unwrap().iter().map(|found| {
         let rows = found["rows"].as_array().unwrap().iter();
@@ -685,7 +724,7 @@ fn a_search_says_how_many_it_leaves_out_and_puts_the_best_first() {
 
 fn documentation(session: &mut TestSession, project: &Value, token: &Value) -> Value {
     let params = json!({ "projectUri": project["projectUri"], "token": token });
-    result(session.request("sysmvp/modelTreeDocumentation", params))["text"].clone()
+    result(session.request("sysmvp/modelTreeElement", params))["documentation"].clone()
 }
 
 #[test]
@@ -758,4 +797,252 @@ fn the_documentation_of_an_element_is_its_own_and_reads_without_margins() {
         documentation(&mut session, &project, &json!("gone")),
         Value::Null
     );
+}
+
+#[test]
+fn a_tree_of_some_kinds_keeps_what_owns_them_and_what_supports_them() {
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/sysmvp-lsp-tests/kettle.sysml";
+    session.did_open(uri, MODEL, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    let mut list = |everything, kinds: &'static [&'static str]| {
+        let shown = Shown { everything, kinds };
+        let project = tree(&mut session, shown)["projects"][0].clone();
+        let top = project["rows"].as_array().unwrap().clone();
+        let all = paths(&mut session, &project, &[], &top, shown);
+        let mut listed: Vec<_> = all
+            .iter()
+            .map(|path| {
+                let labels: Vec<_> = path
+                    .iter()
+                    .map(|row| row["label"].as_str().unwrap())
+                    .collect();
+                let row = path.last().unwrap();
+                let is_requirement = row["kind"].as_str().unwrap().contains("Requirement");
+                if kinds == ["requirements"] {
+                    assert_eq!(row["isContext"], !is_requirement, "{row}");
+                } else if kinds.is_empty() {
+                    assert_eq!(row["isContext"], false, "{row}");
+                }
+                labels.join("/")
+            })
+            .collect();
+        listed.sort();
+        listed
+    };
+    assert_eq!(
+        list(false, &["requirements"]),
+        ["Kettle", "Kettle/quick", "Kettle/satisfy quick"]
+    );
+    assert_eq!(list(false, &["packages"]), ["Kettle"]);
+    assert_eq!(
+        list(false, &["people"]),
+        ["Kettle", "Kettle/serve", "Kettle/serve/person"]
+    );
+    // A redefinition without a kind has that of what it redefines. What owns it is not chosen.
+    assert_eq!(
+        list(false, &["attributes"]),
+        [
+            "Kettle",
+            "Kettle/Jug",
+            "Kettle/Jug/mass",
+            "Kettle/Mass",
+            "Kettle/Mode",
+            "Kettle/Mode/off",
+            "Kettle/Mode/on",
+            "Kettle/kettle",
+            "Kettle/kettle/light",
+            "Kettle/kettle/light/mass",
+        ]
+    );
+    assert_eq!(
+        list(false, &["views", "use-cases"]),
+        ["Kettle", "Kettle/serve", "Kettle/shape"]
+    );
+    // Imports and comments show with what they support, and not beside it.
+    assert_eq!(
+        list(true, &["views"]),
+        ["Kettle", "Kettle/shape", "Kettle/shape/expose kettle"]
+    );
+    assert!(list(true, &["packages"]).contains(&"Kettle/A kettle.".to_owned()));
+    assert!(list(false, &["metadata"]).is_empty());
+    // Every kind together leaves out only what has none.
+    let all = list(false, &[]);
+    let chosen = list(
+        false,
+        &[
+            "packages",
+            "parts",
+            "items",
+            "attributes",
+            "ports",
+            "connections",
+            "flows",
+            "actions",
+            "states",
+            "calculations",
+            "requirements",
+            "use-cases",
+            "cases",
+            "people",
+            "views",
+            "metadata",
+        ],
+    );
+    let left: Vec<_> = all.iter().filter(|row| !chosen.contains(row)).collect();
+    assert_eq!(left, ["Kettle/quick/s"]);
+
+    let shown = Shown {
+        everything: false,
+        kinds: &["requirements"],
+    };
+    // The cursor and the search go by what the tree shows.
+    let line = MODEL
+        .lines()
+        .position(|line| line.contains("port inlet"))
+        .unwrap() as u64;
+    assert_eq!(
+        path(&mut session, uri, (line, 14), shown)["rows"]
+            .as_array()
+            .unwrap()
+            .len(),
+        1
+    );
+    assert_eq!(search(&mut session, "spout", shown).1, 0);
+    assert_eq!(search(&mut session, "quick", shown).1, 2);
+}
+
+#[test]
+fn metadata_shows_where_it_is_declared_and_where_it_is_applied() {
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/sysmvp-lsp-tests/metadata.sysml";
+    let text = "package P {
+    metadata def Safety;
+    metadata def Status { attribute level; }
+    part engine {
+        doc /* Hot. */
+        @Safety;
+        @Status { level = 1; }
+        metadata marked : Safety;
+        part valve { metadata Safety; }
+    }
+    #Safety part jug;
+    part lid;
+}";
+    session.did_open(uri, text, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    let mut list = |everything, kinds: &'static [&'static str]| {
+        let shown = Shown { everything, kinds };
+        let project = tree(&mut session, shown)["projects"][0].clone();
+        let top = project["rows"].as_array().unwrap().clone();
+        paths(&mut session, &project, &[], &top, shown)
+            .iter()
+            .map(|path| {
+                let row = path.last().unwrap();
+                let start = row["extent"].as_array().unwrap();
+                let line = text.lines().nth(start[0].as_u64().unwrap() as usize);
+                let from = start[1].as_u64().unwrap() as usize;
+                let text = line.unwrap()[from..].trim_end_matches([' ', '{', ';']);
+                format!(
+                    "{}{text}",
+                    if row["isContext"] == true {
+                        "(in) "
+                    } else {
+                        ""
+                    }
+                )
+            })
+            .collect::<Vec<_>>()
+    };
+    // What owns a row comes after it.
+    let applied = [
+        "metadata def Safety",
+        "metadata def Status { attribute level; }",
+        "@Safety",
+        "@Status { level = 1; }",
+        "metadata marked : Safety",
+        "metadata Safety; }",
+        "(in) part valve { metadata Safety; }",
+        "(in) part engine",
+        "#Safety part jug",
+        "(in) #Safety part jug",
+        "(in) package P",
+    ];
+    assert_eq!(list(false, &["metadata"]), applied);
+    // Everything adds the documentation and imports of what is chosen, and here it has none.
+    assert_eq!(list(true, &["metadata"]), applied);
+    // Another kind has them only when asked for everything.
+    assert!(!list(false, &["parts"]).iter().any(|row| row == "@Safety"));
+    assert!(list(true, &["parts"]).iter().any(|row| row == "@Safety"));
+    assert!(!list(false, &[]).iter().any(|row| row == "@Safety"));
+}
+
+#[test]
+fn a_project_says_what_its_files_declare_whatever_the_filter() {
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    for (name, text) in [
+        (
+            "a",
+            "import Q::*;\npackage P { requirement def R; }\npackage Q { part jug; }",
+        ),
+        ("b", "part loose;"),
+        ("c", "package {{{"),
+    ] {
+        let uri = format!("file:///c:/sysmvp-lsp-tests/{name}.sysml");
+        session.did_open(&uri, text, 1);
+        session.wait_for_diagnostics_version(&uri, 1);
+    }
+    let mut files = |everything, kinds| {
+        let project = tree(&mut session, Shown { everything, kinds })["projects"][0].clone();
+        let files = project["files"].as_array().unwrap().clone();
+        assert_eq!(files.len(), 3, "{project}");
+        let uri = project["rows"][0]["source"]["uri"].clone();
+        assert_eq!(files[0]["uri"], uri, "{project}");
+        (
+            project["rows"].as_array().unwrap().len(),
+            files[0]["starts"].clone(),
+        )
+    };
+    let rows = json!([[1, 0], [2, 0]]);
+    assert_eq!(files(false, &["requirements"]), (1, rows.clone()));
+    assert_eq!(files(true, &["requirements"]), (1, rows.clone()));
+    assert_eq!(files(false, &[]).1, rows);
+    assert_eq!(files(true, &[]).1, json!([[0, 0], [1, 0], [2, 0]]));
+}
+
+#[test]
+fn a_row_says_how_far_its_declaration_goes_and_how_to_refer_to_it() {
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/sysmvp-lsp-tests/names.sysml";
+    let text = "package 'Hot Things' {
+    part def Jug {
+        part <L> lid; part same; part same;
+    }
+    part a : Jug; part b : Jug;
+    connect a to b;
+}";
+    session.did_open(uri, text, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    let project = tree(&mut session, false)["projects"][0].clone();
+    let package = project["rows"][0].clone();
+    assert_eq!(package["extent"], json!([0, 0, 6, 1]));
+    let rows = members(&mut session, &project, &package, false);
+    assert_eq!(rows[0]["extent"], json!([1, 4, 3, 5]));
+    let parts = members(&mut session, &project, &rows[0], false);
+    for (row, expected) in [
+        (&package, json!("'Hot Things'")),
+        (&rows[0], json!("'Hot Things'::Jug")),
+        (&parts[0], json!("'Hot Things'::Jug::lid")),
+        // Two elements share the name, and the connection has none.
+        (&parts[2], Value::Null),
+        (&rows[3], Value::Null),
+    ] {
+        let params = json!({ "projectUri": project["projectUri"], "token": row["token"] });
+        let answer = result(session.request("sysmvp/modelTreeElement", params));
+        assert_eq!(answer["qualifiedName"], expected, "{row}");
+    }
 }

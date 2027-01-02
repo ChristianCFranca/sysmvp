@@ -40,6 +40,14 @@ isMessage: boolean,
  */
 view: string | null, hasMembers: boolean,
 /**
+ * Whether the element is of none of the kinds asked for, and shows only where one is.
+ */
+isContext: boolean,
+/**
  * The name, or the declaration when the element has none.
  */
-source: SourceRef, };
+source: SourceRef,
+/**
+ * The whole declaration, in the same file and as `source` writes a range.
+ */
+extent: [number, number, number, number], };

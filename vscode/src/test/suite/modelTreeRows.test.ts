@@ -7,7 +7,7 @@ import { alphabetically, descriptionOf, iconOf, kindInWords, labelOf, unwrapped 
 function row(kind: string, label: string, more: Partial<ModelTreeRow> = {}): ModelTreeRow {
   return {
     token: label, kind, role: null, label, detail: null, shortName: null, types: [], isNamed: true, isReference: false, isMessage: false,
-    view: null, hasMembers: false, source: { uri: "file:///m.sysml", range: [0, 0, 0, 1] }, ...more,
+    view: null, hasMembers: false, isContext: false, source: { uri: "file:///m.sysml", range: [0, 0, 0, 1] }, extent: [0, 0, 0, 1], ...more,
   };
 }
 

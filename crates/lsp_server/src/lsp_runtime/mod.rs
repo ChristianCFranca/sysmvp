@@ -31,9 +31,9 @@ use crate::session::state::ServerState;
 use crate::session::{RuntimeConfig, WorkspaceHandle};
 use crate::views::dto;
 use ::views::model_tree_wire::{
-    ModelTreeDocumentationParams, ModelTreeDocumentationResult, ModelTreeParams,
-    ModelTreePathParams, ModelTreePathResult, ModelTreeResult, ModelTreeRowsParams,
-    ModelTreeRowsResult, ModelTreeSearchParams, ModelTreeSearchResult,
+    ModelTreeElementParams, ModelTreeElementResult, ModelTreeParams, ModelTreePathParams,
+    ModelTreePathResult, ModelTreeResult, ModelTreeRowsParams, ModelTreeRowsResult,
+    ModelTreeSearchParams, ModelTreeSearchResult,
 };
 use ::views::trace_wire::{
     TraceFocusParams, TraceFocusResult, TraceLevelsParams, TraceLevelsResult,
@@ -1091,7 +1091,7 @@ impl Backend {
                 projects.push(::views::model_tree::model_tree(
                     model,
                     root.into(),
-                    params.everything,
+                    &params.content,
                 ));
             }
         }
@@ -1117,7 +1117,7 @@ impl Backend {
         Ok(::views::model_tree::model_tree_rows(
             state.session.current(),
             &params.below,
-            params.everything,
+            &params.content,
         ))
     }
 
@@ -1136,15 +1136,15 @@ impl Backend {
         Ok(state)
     }
 
-    async fn sysmvp_model_tree_documentation(
+    async fn sysmvp_model_tree_element(
         &self,
-        params: ModelTreeDocumentationParams,
-    ) -> Result<ModelTreeDocumentationResult> {
+        params: ModelTreeElementParams,
+    ) -> Result<ModelTreeElementResult> {
         let state = self.model_tree_project(&params.project_uri)?;
-        let model = state.session.current();
-        Ok(ModelTreeDocumentationResult {
-            text: ::views::model_tree::model_tree_documentation(model, &params.token),
-        })
+        Ok(::views::model_tree::model_tree_element(
+            state.session.current(),
+            &params.token,
+        ))
     }
 
     async fn sysmvp_model_tree_path(
@@ -1407,8 +1407,8 @@ pub async fn run(config: Arc<SysmvpConfig>, server_name: &str) {
         Backend::sysmvp_model_tree_path,
     )
     .custom_method(
-        ::views::model_tree::MODEL_TREE_DOCUMENTATION_METHOD,
-        Backend::sysmvp_model_tree_documentation,
+        ::views::model_tree::MODEL_TREE_ELEMENT_METHOD,
+        Backend::sysmvp_model_tree_element,
     )
     .custom_method(
         ::views::model_tree_search::MODEL_TREE_SEARCH_METHOD,

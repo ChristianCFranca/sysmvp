@@ -2,14 +2,161 @@
 
 use crate::{ElementKind, FeatureDirection, MembershipRole, SourceLocation, SymbolId, TextRange};
 
-/// Which members a tree lists.
+/// Which elements a tree lists: what a modeller names or relates, and what `self` adds or leaves
+/// out.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub struct TreeContent {
+    /// Also lists what only supports the others: imports, exposures, comments and documentation,
+    /// successions, annotations and the `entry;` of a state.
+    pub support: bool,
+    /// Lists only these kinds, what owns them, and what supports them. Metadata includes its
+    /// annotations.
+    pub kinds: TreeKinds,
+}
+
+impl TreeContent {
+    pub const EVERYTHING: Self = Self {
+        support: true,
+        kinds: TreeKinds(0),
+    };
+}
+
+/// The kinds a reader tells apart, each with its definitions and usages.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub enum TreeContent {
-    /// What a modeller names or relates.
-    Declarations,
-    /// Also what only supports it: imports, exposures, comments and documentation, successions,
-    /// annotations and the `entry;` of a state.
-    Everything,
+pub enum TreeKind {
+    Packages,
+    Parts,
+    /// Items and occurrences.
+    Items,
+    /// Attributes and enumerations.
+    Attributes,
+    Ports,
+    /// What relates two elements of the structure: connections, interfaces, bindings,
+    /// allocations and dependencies.
+    Connections,
+    /// Flows and messages.
+    Flows,
+    /// Actions and what controls them.
+    Actions,
+    /// States and transitions.
+    States,
+    /// Calculations and constraints.
+    Calculations,
+    /// Requirements and concerns, and what satisfies them.
+    Requirements,
+    UseCases,
+    /// Analysis and verification cases, and cases of no other kind.
+    Cases,
+    /// Actors and stakeholders, whatever they are declared as.
+    People,
+    /// Views, viewpoints and renderings.
+    Views,
+    Metadata,
+}
+
+/// A set of kinds. An empty one stands for all of them, those without a [`TreeKind`] included.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub struct TreeKinds(u32);
+
+impl TreeKinds {
+    pub fn is_empty(self) -> bool {
+        self.0 == 0
+    }
+
+    pub fn contains(self, kind: TreeKind) -> bool {
+        self.0 & (1 << kind as u32) != 0
+    }
+}
+
+impl FromIterator<TreeKind> for TreeKinds {
+    fn from_iter<I: IntoIterator<Item = TreeKind>>(kinds: I) -> Self {
+        Self(
+            kinds
+                .into_iter()
+                .fold(0, |set, kind| set | (1 << kind as u32)),
+        )
+    }
+}
+
+impl TreeKind {
+    /// The kind of an element, or `None` for a parameter or a KerML element.
+    pub(crate) fn of(kind: ElementKind, role: Option<MembershipRole>) -> Option<Self> {
+        use ElementKind as K;
+        if matches!(
+            role,
+            Some(MembershipRole::Actor | MembershipRole::Stakeholder)
+        ) {
+            return Some(Self::People);
+        }
+        Some(match kind {
+            K::Namespace | K::Package | K::LibraryPackage => Self::Packages,
+            K::PartDefinition | K::PartUsage => Self::Parts,
+            K::ItemDefinition | K::ItemUsage | K::OccurrenceDefinition | K::OccurrenceUsage => {
+                Self::Items
+            }
+            K::AttributeDefinition
+            | K::AttributeUsage
+            | K::EnumerationDefinition
+            | K::EnumerationUsage => Self::Attributes,
+            K::PortDefinition | K::PortUsage => Self::Ports,
+            K::ConnectionDefinition
+            | K::ConnectionUsage
+            | K::InterfaceDefinition
+            | K::InterfaceUsage
+            | K::AllocationDefinition
+            | K::AllocationUsage
+            | K::BindingConnectorAsUsage
+            | K::BindingConnector
+            | K::Connector
+            | K::Dependency => Self::Connections,
+            K::FlowConnectionDefinition | K::FlowConnectionUsage | K::SuccessionFlowUsage => {
+                Self::Flows
+            }
+            K::ActionDefinition
+            | K::ActionUsage
+            | K::PerformActionUsage
+            | K::AcceptActionUsage
+            | K::SendActionUsage
+            | K::AssignmentActionUsage
+            | K::TerminateActionUsage
+            | K::IfActionUsage
+            | K::WhileLoopActionUsage
+            | K::ForLoopActionUsage
+            | K::ControlNode
+            | K::DecisionNode
+            | K::MergeNode
+            | K::ForkNode
+            | K::JoinNode => Self::Actions,
+            K::StateDefinition | K::StateUsage | K::ExhibitStateUsage | K::TransitionUsage => {
+                Self::States
+            }
+            K::CalculationDefinition
+            | K::CalculationUsage
+            | K::ConstraintDefinition
+            | K::ConstraintUsage
+            | K::AssertConstraintUsage => Self::Calculations,
+            K::RequirementDefinition
+            | K::RequirementUsage
+            | K::ConcernDefinition
+            | K::ConcernUsage
+            | K::SatisfyRequirementUsage => Self::Requirements,
+            K::UseCaseDefinition | K::UseCaseUsage => Self::UseCases,
+            K::CaseDefinition
+            | K::CaseUsage
+            | K::AnalysisCaseDefinition
+            | K::AnalysisCaseUsage
+            | K::VerificationCaseDefinition
+            | K::VerificationCaseUsage => Self::Cases,
+            K::ViewDefinition
+            | K::ViewUsage
+            | K::ViewpointDefinition
+            | K::ViewpointUsage
+            | K::RenderingDefinition
+            | K::RenderingUsage => Self::Views,
+            K::MetadataDefinition | K::MetadataUsage | K::MetadataFeature => Self::Metadata,
+            _ => return None,
+        })
+    }
 }
 
 /// Where a tree lists an element.
@@ -50,4 +197,6 @@ pub struct TreeElement {
     pub declaration_range: TextRange,
     /// Whether the tree lists a member of this element.
     pub has_members: bool,
+    /// Whether the element is of none of the kinds asked for, and shows only where one is.
+    pub is_context: bool,
 }
