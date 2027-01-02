@@ -82,7 +82,7 @@ package Binary {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f809dfc71c740e828be18bfedb021626313d785089e3a0f8f27be15507f3790a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:61ab5a93cb92436b62cc7a18b745ff54838e799cc84abe4cb3576cf954c031f1") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_binary_allocation_and_connection_usage.md") (qualified-name "Binary"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_binary_allocation_and_connection_usage.md") (qualified-name "Binary::A"))) (kind part-def) (membership (kind owning) (visibility default)))

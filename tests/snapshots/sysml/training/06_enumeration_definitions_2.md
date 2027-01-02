@@ -104,7 +104,7 @@ package 'Enumeration Definitions-2' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9e2fdedf4157b4027ffbb50a773e5437e35189fa9c1960716a46ee58852c2632"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9383e9162aae131fdc55fedfe68b28d1fc0282e2af42674347a5e58c732a0cb4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/06_enumeration_definitions_2.md") (qualified-name "Enumeration Definitions-2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/06_enumeration_definitions_2.md") (path (named (kind package) (name "Enumeration Definitions-2")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

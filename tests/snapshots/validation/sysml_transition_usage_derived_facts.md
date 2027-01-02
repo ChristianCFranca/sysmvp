@@ -46,7 +46,7 @@ package TransitionFacts {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f82c299c36fc5dffebeb881ea98b9d32baa06b723f188ce3c77e8e362139b3c2") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:47b0925987dbabce23bc969664aa4dd41d5dc8951799679b05b2f54ae599f0da") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_transition_usage_derived_facts.md") (qualified-name "TransitionFacts"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_transition_usage_derived_facts.md") (qualified-name "TransitionFacts::Signal"))) (kind attribute-def) (membership (kind owning) (visibility default)))

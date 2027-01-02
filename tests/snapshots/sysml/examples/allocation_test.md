@@ -72,7 +72,7 @@ package AllocationTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:296b385bcc1b37baa90a940f765c3ebbec9dcd1bfaa9f87e6cf6ee668cd4aae6"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d74dbab6d0ea06db34e0163064a8aceef29e1e250f62f0c2965673f2b4133ef3"))
   (declarations
     (declaration (id (node (document "memory://snapshot/allocation_test.md") (qualified-name "AllocationTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/allocation_test.md") (path (named (kind package) (name "AllocationTest")) (anonymous (kind allocate) (ordinal 0))))) (kind allocate) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (allocateSource (reference "l::component")) (allocateTarget (reference "p::assembly::element")))))

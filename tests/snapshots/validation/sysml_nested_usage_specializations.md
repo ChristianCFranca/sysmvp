@@ -172,7 +172,7 @@ package Nested {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fe5273fe8dadcb18ce6ed9c0b646b4f561d191751cb9709c9793386a7efdb8a8") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2ef8709beebc1845a58f1b8ebd5be1e34ed628ed3e5c2c5a9f661f55b92308fa") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_nested_usage_specializations.md") (qualified-name "Nested"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_nested_usage_specializations.md") (qualified-name "Nested::Assembly"))) (kind part-def) (membership (kind owning) (visibility default)))

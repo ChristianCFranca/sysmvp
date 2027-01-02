@@ -712,7 +712,7 @@ standard library package QuantityCalculations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:39c7e1da1344fd377feb85d7422284f7542f5d48b04fd116545a3cd9dbf057fa"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d1cec01a3c86684779858b08245f54a491d46bf74d1fc608dbd334e0ab75300a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/quantity_calculations.md") (qualified-name "QuantityCalculations"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/quantity_calculations.md") (path (named (kind library-package) (name "QuantityCalculations")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package package defines calculations for the construction of and computations on ScalarQuantityValues.\n"))))

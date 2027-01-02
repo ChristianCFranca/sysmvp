@@ -24,7 +24,7 @@ package DependencyCoverage {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8570d732a3a04fb2dd484cf5ba20c02608951f16d419ad9212e7023c34b27b63"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:135bc032ba1275440dac0383decdd8f409aa807c3b8a7a90e3c81b22bd5a5d45"))
   (declarations
     (declaration (id (node (document "memory://snapshot/dependency_endpoints.md") (qualified-name "DependencyCoverage"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/dependency_endpoints.md") (path (named (kind package) (name "DependencyCoverage")) (anonymous (kind dependency) (ordinal 0))))) (kind dependency) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (dependencyClient (reference "Source")) (dependencySupplier (reference "Target")))))

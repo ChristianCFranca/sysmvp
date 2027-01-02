@@ -5,10 +5,10 @@ use crate::snapshot::validation::HostValidationReport;
 
 /// Typed result of projecting a workspace.
 ///
-/// Replaces the previous opaque `Vec<Spec42Artifact>` JSON blobs so embedders
+/// Replaces the previous opaque `Vec<SysmvpArtifact>` JSON blobs so embedders
 /// can work directly with Rust structs and choose their own persistence format.
 #[derive(Debug, Clone)]
-pub struct Spec42ProjectionOutput {
+pub struct SysmvpProjectionOutput {
     pub metadata: HostArtifactMetadata,
     pub validation_report: HostValidationReport,
 }

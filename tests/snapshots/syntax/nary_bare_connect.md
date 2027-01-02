@@ -27,7 +27,7 @@ package Connections {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9b32fb8010a0d4928b8f9b6ab739e25635ef1c58e7d7ace43762210d14ee0a4e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7fb6f689450441c216fd62f930c29236d1ac97608ff0df836189c7dc0b18b7c4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/nary_bare_connect.md") (qualified-name "Connections"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/nary_bare_connect.md") (qualified-name "Connections::A"))) (kind part-def) (membership (kind owning) (visibility default)))

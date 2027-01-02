@@ -142,7 +142,7 @@ package VehicleRequirementDerivation {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a80a84a71bd5c03ed48d777e58b67bfd84a55066d2f99e20d3bad377cc00daf7"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f168e3a9c42c5439730d9751fb7051540f5829fa50a28d948eceabb2e41fcf7b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vehicle_requirement_derivation.md") (qualified-name "VehicleRequirementDerivation"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/vehicle_requirement_derivation.md") (path (named (kind package) (name "VehicleRequirementDerivation")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "RequirementDerivation") (import (shape namespace) (recursive false))))))

@@ -31,7 +31,7 @@ package Flow {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:91595fcd7adb0441ba2a12aea536c849d85f4e4629fd637ec13f239e7d610f59"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3f2f322a5d224629c17eaf8f3f9b5db54c1f5de669026034d9ab5d0934fc1a02"))
   (declarations
     (declaration (id (node (document "memory://snapshot/then_action_implied_successions.md") (qualified-name "Flow"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/then_action_implied_successions.md") (qualified-name "Flow::Fulfil"))) (kind action-def) (membership (kind owning) (visibility default)))

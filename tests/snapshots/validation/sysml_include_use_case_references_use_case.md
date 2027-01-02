@@ -67,7 +67,7 @@ package IncludeTargets {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:93ed115128805b7958feec60083068c933316ead2cce431475c411b8d240d706") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:605a86d64d02a17f965be7daca6aed6e57a016a0dfba381323ed1ff04406f4c6") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_include_use_case_references_use_case.md") (qualified-name "IncludeTargets"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_include_use_case_references_use_case.md") (qualified-name "IncludeTargets::U"))) (kind use-case-def) (membership (kind owning) (visibility default)))

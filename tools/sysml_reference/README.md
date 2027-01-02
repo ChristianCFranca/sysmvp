@@ -47,6 +47,6 @@ cargo test -p server --test integration cli_model_export_preserves_authored_item
 ```
 
 The audit checks the metaclass and property facts used by the pilot. The snapshot and CLI
-test check Spec42 behavior; pull-request CI already runs them with the full snapshot corpus
+test check SysMVP behavior; pull-request CI already runs them with the full snapshot corpus
 and the `cli_ai_tools` integration tests. The semantic redefinition fixture uses the explicit
 `ref attribute :>>` spelling supported by the parser pin.

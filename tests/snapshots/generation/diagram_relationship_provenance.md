@@ -47,7 +47,7 @@ package ProvenanceExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:01bbce4d805c388be2382bcd7d87105d428e4471829d0ec736c2c2ce8068957b") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5a842345766234d42eaec4888c838c1bfb54bbf1c87c6be9eacc0b9a991b7400") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_relationship_provenance.md") (qualified-name "ProvenanceExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_relationship_provenance.md") (path (named (kind package) (name "ProvenanceExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -304,7 +304,7 @@ package ProvenanceExample {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:35f5051b6e311b3d650336062f4e73570e2de5041df3a9d911dc6fbe7d186930",
+  "modelDigest": "blake3:6ac08d141a6192ceee9a5f0930ef46668e06a5b51ee60e6b90aa18cafb6eaa60",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_relationship_provenance.md",
@@ -433,7 +433,7 @@ package ProvenanceExample {
         "name": "Child",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:e194145dcebc4d31c6e13a2e6b2d52d4a9d19a1177fdebde2bf4c1ceb189fcaf",
+        "presentationKey": "p:85e22b07b512e096ad6f42a5cf3b70d26b35776329f5b8064ddb6bd3ef2564bd",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -452,7 +452,7 @@ package ProvenanceExample {
         "name": "mass",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:802ba17126dbb1af3bb3d798c434b11858b38719a5fb1496fae415510f31fba1",
+        "presentationKey": "p:e55b71ac8789eb164c91d972f7625d8ddc37e6fe46a24fa1447210f064b793fb",
         "reference": 2,
         "source": 2,
         "stateSubaction": null,

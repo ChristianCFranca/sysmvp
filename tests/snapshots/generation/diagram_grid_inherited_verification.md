@@ -45,7 +45,7 @@ package Verify {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d4e5693f600eb3e0d60171381f1466e5aa20cfa09ac34bcca6b0583daee37dd7") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f2ec30cf0bf7d060a644440ad7320b3a201aabf711bf69a9d0fff2de27d1b562") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (qualified-name "Verify"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_grid_inherited_verification.md") (path (named (kind package) (name "Verify")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -529,7 +529,7 @@ package Verify {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:3566f1ed01de41e6a3d938e39c48a063d724d40cd2a94950c26c1f4d74431e82",
+  "modelDigest": "blake3:fd847e4a5ab18d4b32618efff3204c70034b80b6ebf58653389d047ca95b61d8",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_grid_inherited_verification.md",
@@ -869,7 +869,7 @@ package Verify {
         "name": "range",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:a8bc69c216cfed81793cdccd940b0b4240dc9b6bdcc81d42703146c19756c2af",
+        "presentationKey": "p:45521d9239dc14b14e1e2984a9eff22fae198b51c21d1bf6b6ad9b7999fe856d",
         "reference": 7,
         "shortName": "R-1",
         "source": 0,
@@ -889,7 +889,7 @@ package Verify {
         "name": "accuracy",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:a718ad8b2e00963433f5a6c07be346bad82d39c044572ea2a32962302a7baa48",
+        "presentationKey": "p:17ac2089d57f71ced2782a178f58e4e033e087f607eaed0e528357ec3e9d46b8",
         "reference": 6,
         "shortName": "R-2",
         "source": 1,
@@ -909,7 +909,7 @@ package Verify {
         "name": "untested",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:67ae947448c659b262d1b714f3274aaf9c19ca42b006e3f57e92c4dd7495f38e",
+        "presentationKey": "p:20fe2e43bd4392a56df9913ca69f88450498369eaaf97b76da3d4b2061d05f7d",
         "reference": 8,
         "shortName": "R-3",
         "source": 2,
@@ -929,7 +929,7 @@ package Verify {
         "name": "tunnelTest",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:79f86f957bc8bd267e151c19c4a74d75b3938a31fbc816ebca032f5077de7983",
+        "presentationKey": "p:923527df40eb6dbfbaf9684eb1105986b678150c86e59a6c8d7135648a1b2f36",
         "reference": 5,
         "shortName": "V-1",
         "source": 5,
@@ -955,7 +955,7 @@ package Verify {
         "name": "longTunnelTest",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:6f369f5e2e45a6a7a551be0b7f05ceba16d255e2cbcc4932483f450e5403c085",
+        "presentationKey": "p:32b6c676a3069bbd743d32ca9c5bbb78b33a350591ced5b37e73be7a46fd38f6",
         "reference": 4,
         "shortName": "V-3",
         "source": 10,
@@ -975,7 +975,7 @@ package Verify {
         "name": "benchTest",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:2a752e039ab0807840329c111670eb4b42b442453cd381d3d5872cec097fcb02",
+        "presentationKey": "p:4539f68a33f61333df452c6b9583c6245c349cb1939f07800e794f57cb6dc2da",
         "reference": 2,
         "shortName": "V-2",
         "source": 7,
@@ -996,7 +996,7 @@ package Verify {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:3408b85e2ae37a092fbcc0f0a538adfd7023b63aac7be1a4f9d642cf6002faa1",
+        "presentationKey": "p:87e7b485bc5d4e11bd8abcd2290537241ce36603cdee75cc0d52d714873849c8",
         "reference": 11,
         "shortName": "R-2",
         "source": 8,
@@ -1017,7 +1017,7 @@ package Verify {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:eff8df4946e2be5bc752514d8e48e17eeb803b2d781a65a0418d83fcb1e23c2d",
+        "presentationKey": "p:27b8d563342fc2e189c61e623c33e861d8ba82975f73d971114df622f12ca699",
         "reference": 10,
         "shortName": "R-1",
         "source": 3,

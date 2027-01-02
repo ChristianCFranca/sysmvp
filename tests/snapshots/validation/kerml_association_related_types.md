@@ -83,7 +83,7 @@ package Associations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f56e8cc2d0f4fb66ee3ee5432e4bb815cfe8d9cc2e8873c6238419a6d36c6df7"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:441688b7fdb3dde1e4e8879916c4325a953295060d7b8dfb4009b91656bc9002"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_association_related_types.md") (qualified-name "Associations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_association_related_types.md") (qualified-name "Associations::Binary"))) (kind kerml-association) (membership (kind owning) (visibility default)))

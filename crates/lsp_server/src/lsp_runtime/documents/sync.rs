@@ -3,7 +3,7 @@ use super::*;
 pub(crate) async fn did_open(
     client: &Client,
     handle: &WorkspaceHandle,
-    _config: &Arc<Spec42Config>,
+    _config: &Arc<SysmvpConfig>,
     runtime_config: &Arc<std::sync::OnceLock<RuntimeConfig>>,
     params: DidOpenTextDocumentParams,
     discover_workspace: bool,
@@ -190,7 +190,7 @@ pub(crate) async fn did_open(
 pub(crate) async fn did_change(
     client: &Client,
     handle: &WorkspaceHandle,
-    _config: &Arc<Spec42Config>,
+    _config: &Arc<SysmvpConfig>,
     runtime_config: &Arc<std::sync::OnceLock<RuntimeConfig>>,
     params: DidChangeTextDocumentParams,
 ) {
@@ -262,7 +262,7 @@ pub(crate) async fn did_change(
 pub(crate) async fn did_close(
     client: &Client,
     handle: &WorkspaceHandle,
-    config: &Arc<Spec42Config>,
+    config: &Arc<SysmvpConfig>,
     runtime_config: &Arc<std::sync::OnceLock<RuntimeConfig>>,
     params: DidCloseTextDocumentParams,
 ) {
@@ -312,7 +312,7 @@ pub(crate) async fn did_close(
 pub(crate) async fn did_change_watched_files(
     client: &Client,
     handle: &WorkspaceHandle,
-    _config: &Arc<Spec42Config>,
+    _config: &Arc<SysmvpConfig>,
     runtime_config: &Arc<std::sync::OnceLock<RuntimeConfig>>,
     params: DidChangeWatchedFilesParams,
 ) {
@@ -488,7 +488,7 @@ pub(crate) async fn did_change_watched_files(
 pub(crate) async fn did_change_configuration(
     client: &Client,
     handle: &WorkspaceHandle,
-    config: &Arc<Spec42Config>,
+    config: &Arc<SysmvpConfig>,
     runtime_config: &Arc<std::sync::OnceLock<RuntimeConfig>>,
     params: DidChangeConfigurationParams,
 ) {
@@ -505,13 +505,13 @@ pub(crate) async fn did_change_configuration(
     start_source_discovery(client, handle, runtime_config, readiness_token);
 }
 
-/// The server's section of the settings a client pushes: `sysmvp`, or `spec42`, its former name.
+/// The server's section of the settings a client pushes: `sysmvp`.
 pub(crate) fn client_settings(settings: &serde_json::Value) -> Option<&serde_json::Value> {
-    settings.get("sysmvp").or_else(|| settings.get("spec42"))
+    settings.get("sysmvp")
 }
 
 pub(crate) fn configured_library_paths(
-    config: &Spec42Config,
+    config: &SysmvpConfig,
     runtime_config: &Arc<std::sync::OnceLock<RuntimeConfig>>,
     params: &DidChangeConfigurationParams,
 ) -> Vec<Url> {

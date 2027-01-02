@@ -131,7 +131,7 @@ package 'Verification Case Definition Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8a72bfdb4eef6f338bdfb0bd9d169f68bf44793a80c06a2c6616fc7494d91332"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c62ee157bcb59ea35d55ef7b09e8d07187b75d2fe240973ea95eebbc1b5a9475"))
   (declarations
     (declaration (id (node (document "memory://snapshot/34_verification_case_definition_example.md") (qualified-name "Verification Case Definition Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/34_verification_case_definition_example.md") (qualified-name "Verification Case Definition Example::Vehicle"))) (kind part-def) (membership (kind owning) (visibility default)))

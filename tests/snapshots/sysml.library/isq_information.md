@@ -2524,7 +2524,7 @@ standard library package ISQInformation {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ca892b79e33bac784a23ac3cc2cd3674e5525d5f6e63ed3e845afdb9abbd5c83"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3bf7a973fc822baf59475030ee35fcfeecfc9de2269bef4c8739aca2790a0843"))
   (declarations
     (declaration (id (node (document "memory://snapshot/isq_information.md") (qualified-name "ISQInformation"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/isq_information.md") (path (named (kind library-package) (name "ISQInformation")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "International System of Quantities and Units\nGenerated on 2025-03-13T15:00:05Z from standard IEC-80000-13:2008 \"Information science and technology\"\nsee also https://www.iso.org/obp/ui/#iso:std:iec:80000:-13:ed-1:v1:en\n\nNote 1: In documentation comments, AsciiMath notation (see http://asciimath.org/) is used for mathematical concepts,\nwith Greek letters in Unicode encoding. In running text, AsciiMath is placed between backticks.\nNote 2: For vector and tensor quantities currently the unit and quantity value type for their (scalar) magnitude is \ndefined, as well as their typical Cartesian 3d VectorMeasurementReference (i.e. coordinate system) \nor TensorMeasurementReference.\n"))))

@@ -34,7 +34,7 @@ package Conjugations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:65990c01069d26824153a4ae145544ce1ab89210b178039223a9de23da7ca3d7"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d1f682b6fb92575be10bdf923cef8dc979e65a9c50af34c209b3b89767ad2992"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_at_most_one_conjugator.md") (qualified-name "Conjugations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_at_most_one_conjugator.md") (qualified-name "Conjugations::A"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

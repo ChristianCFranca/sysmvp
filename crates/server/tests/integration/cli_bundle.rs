@@ -16,7 +16,7 @@ fn bundle_and_unbundle_use_project_metadata_defaults_end_to_end() {
     .expect("write project metadata");
     fs::write(source.join("Example.sysml"), "package Example {}").expect("write source");
 
-    let binary = env!("CARGO_BIN_EXE_spec42");
+    let binary = env!("CARGO_BIN_EXE_sysmvp");
     let bundled = Command::new(binary)
         .current_dir(temp.path())
         .args([
@@ -135,7 +135,7 @@ fn bundle_rejects_a_directory_without_project_metadata() {
     fs::create_dir_all(&source).expect("create source");
     fs::write(source.join("Example.sysml"), "package Example {}").expect("write source");
 
-    let result = Command::new(env!("CARGO_BIN_EXE_spec42"))
+    let result = Command::new(env!("CARGO_BIN_EXE_sysmvp"))
         .current_dir(temp.path())
         .args(["bundle", source.to_str().expect("utf-8 source")])
         .output()

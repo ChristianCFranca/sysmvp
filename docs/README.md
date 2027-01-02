@@ -1,8 +1,7 @@
-# Spec42 Documentation
+# SysMVP Documentation
 
-Reference docs inherited from upstream [Spec42](https://github.com/elan8/spec42). They describe
-upstream's behavior; what the fork changes (its own Views panel, Grid View, stricter validation,
-removed features) is in [`FORK.md`](../FORK.md) and the [README](../README.md).
+SysMVP started from [Spec42](https://github.com/elan8/spec42), and so did these documents. What
+changed since is in [`FORK.md`](../FORK.md).
 
 ## User docs
 
@@ -44,5 +43,5 @@ removed features) is in [`FORK.md`](../FORK.md) and the [README](../README.md).
 | Conformance matrix | [reference/CONFORMANCE-MATRIX.md](reference/CONFORMANCE-MATRIX.md) (from [conformance-metadata.json](reference/conformance-metadata.json)) |
 | SysML/KerML textual syntax inventory | [reference/TEXTUAL-SYNTAX-INVENTORY.md](reference/TEXTUAL-SYNTAX-INVENTORY.md) (`scripts/generate-textual-syntax-inventory.mjs`) |
 | SysML notation inventory | [reference/SYSML-NOTATION-INVENTORY.md](reference/SYSML-NOTATION-INVENTORY.md) (`scripts/generate-notation-inventory.mjs`) |
-| What's included (Spec42 + bundled library versions) | [reference/WHATS-INCLUDED.md](reference/WHATS-INCLUDED.md) (`scripts/sync-docs-meta.mjs`) |
+| What's included (SysMVP + bundled library versions) | [reference/WHATS-INCLUDED.md](reference/WHATS-INCLUDED.md) (`scripts/sync-docs-meta.mjs`) |
 | Domain libraries (KPAR package/file tree) | [reference/DOMAIN-LIBRARIES.md](reference/DOMAIN-LIBRARIES.md) (`scripts/sync-docs-meta.mjs`) |

@@ -37,7 +37,7 @@ package Model { part def Owned; }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:822ba6d7e0322b52fe74d54ace5cf86d2b9e0cf29af2559e3c463151af07094d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c70eb7468622da9bd1d752f170eb82e325c15d3a691ef35a584efd17559b6752"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_namespace_derived_elements.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_namespace_derived_elements.md") (qualified-name "Model::Owned"))) (kind part-def) (membership (kind owning) (visibility default)))

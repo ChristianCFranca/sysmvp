@@ -163,7 +163,7 @@ package '15_01-Constants' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:03d46d679c19a9611b7f2f0471205943df33d8002f248c57b8905be6af053092"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:79b537406a512405959ce4c654d3fe880a44562ab794bc258f8771831d6f6ae7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/15_01_constants.md") (qualified-name "15_01-Constants"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/15_01_constants.md") (path (named (kind package) (name "15_01-Constants")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "MeasurementReferences") (import (shape namespace) (recursive false))))))

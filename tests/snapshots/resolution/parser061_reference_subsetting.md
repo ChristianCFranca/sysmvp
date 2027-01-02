@@ -155,7 +155,7 @@ package Parser061References {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0c1dfc9c33b7fff3b8bb36518c7ece0ad5c4f22381e66d227641a2ea09e7b102"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:dd01c1e31786b3c8c4e14a28ab8d2d89f6528a978c0901c6cd31f12d7a168abb"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser061_reference_subsetting.md") (qualified-name "Parser061References"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser061_reference_subsetting.md") (qualified-name "Parser061References::actionBase"))) (kind action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))

@@ -79,7 +79,7 @@ package Invalid {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:d9ecd00873d63fb555be011195c9b3fc9807a1ad86110edb9a73e3d86ab0cf9d") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:5057b6e3a28abfefd0328ed6d664cbb150a641fe95d67ee04f36165e3e333a83") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/invalid.sysml") (qualified-name "Invalid"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/invalid.sysml") (path (named (kind package) (name "Invalid")) (anonymous (kind dependency) (ordinal 0))))) (kind dependency) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (dependencyClient (reference "vehicle")) (dependencySupplier (reference "engine")))))

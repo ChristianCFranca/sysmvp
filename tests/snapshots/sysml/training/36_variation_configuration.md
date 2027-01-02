@@ -104,7 +104,7 @@ package 'Variation Configuration' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1fc1ed9e10b55746436e3dbaa6a85460ae737847da3eb1b49d9c1011bfd1215f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9c2108d3894910d815ec00bee2fa1f3ebd196e959474375adcb00e310cedee89"))
   (declarations
     (declaration (id (node (document "memory://snapshot/36_variation_configuration.md") (qualified-name "Variation Configuration"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/36_variation_configuration.md") (path (named (kind package) (name "Variation Configuration")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Variation Usages") (import (shape namespace) (recursive false))))))

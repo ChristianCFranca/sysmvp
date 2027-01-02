@@ -137,7 +137,7 @@ package ActionTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:06e9384f41fb3953d447ad82f89de17c2191d27b5e5c2f330538bb13a63f81be"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6a639c465476280573b44a21227c3d23f5324163b9f87b5511baaa64a6f3de03"))
   (declarations
     (declaration (id (node (document "memory://snapshot/action_test.md") (qualified-name "ActionTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/action_test.md") (qualified-name "ActionTest::A"))) (kind action-def) (membership (kind owning) (visibility default)))

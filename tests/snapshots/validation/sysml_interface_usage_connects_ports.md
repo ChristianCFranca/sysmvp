@@ -74,7 +74,7 @@ package InterfaceEnds {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0a19d11ad230d936dfcd25ce69ca161954f7e7cf0652710858fab563affddb10") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cf6539d5e36440bab5ce24ce0e8504f948db719ceb0af5721465ad8ef0ef5a78") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_interface_usage_connects_ports.md") (qualified-name "InterfaceEnds"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_interface_usage_connects_ports.md") (qualified-name "InterfaceEnds::If"))) (kind interface-def) (membership (kind owning) (visibility default)))

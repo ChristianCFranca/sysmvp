@@ -1403,7 +1403,7 @@ fn expression_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Expression>> {
                 continue;
             }
             // KerML dot shorthands for body-expression operators: `x.{in xx; xx + 1}` is the
-            // `collect` sugar and `x.?{in xx; cond}` the `select` sugar (spec42
+            // `collect` sugar and `x.?{in xx; cond}` the `select` sugar (sysmvp
             // `kerml/expressions.md`). Checked before plain member access, whose `.` + name
             // parse would otherwise fail on the `{`.
             if next.fragment().starts_with(b".{") || next.fragment().starts_with(b".?{") {

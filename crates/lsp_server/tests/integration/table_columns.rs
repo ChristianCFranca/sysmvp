@@ -108,7 +108,7 @@ impl Table {
         std::fs::write(&path, text).expect("model source");
         let uri = url::Url::from_file_path(&path).unwrap().to_string();
         let root_uri = url::Url::from_directory_path(root.path()).unwrap();
-        let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+        let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
         session.request("initialize", json!({
             "processId": null, "rootUri": root_uri,
             "capabilities": { "workspace": { "applyEdit": true, "workspaceEdit": { "documentChanges": true } } }
@@ -130,7 +130,7 @@ impl Table {
     fn address(&mut self, name: &str) -> Value {
         let catalog = self
             .session
-            .request("spec42/diagramViews", json!({ "modelUri": self.uri }));
+            .request("sysmvp/diagramViews", json!({ "modelUri": self.uri }));
         let view = catalog["result"]["views"]
             .as_array()
             .unwrap_or_else(|| panic!("views: {catalog}"))
@@ -146,7 +146,7 @@ impl Table {
 
     fn columns(&mut self, view: &str) -> Value {
         let address = self.address(view);
-        let answer = self.session.request("spec42/tableColumns", address);
+        let answer = self.session.request("sysmvp/tableColumns", address);
         assert_eq!(answer["result"]["state"], "ready", "{answer}");
         answer["result"]["columns"].clone()
     }
@@ -171,7 +171,7 @@ impl Table {
 
     fn preview(&mut self, view: &str, scope: &str, picks: &[Pick]) -> Value {
         let request = self.edit_request(view, scope, picks, false);
-        let answer = self.session.request("spec42/tableColumnsEdit", request);
+        let answer = self.session.request("sysmvp/tableColumnsEdit", request);
         assert!(answer["error"].is_null(), "{answer}");
         answer["result"].clone()
     }
@@ -213,7 +213,7 @@ impl Table {
         let request = self.edit_request(view, scope, picks, true);
         let (answer, edit) = self
             .session
-            .request_with_workspace_edit("spec42/tableColumnsEdit", request);
+            .request_with_workspace_edit("sysmvp/tableColumnsEdit", request);
         assert_eq!(answer["result"]["edit"]["state"], "applied", "{answer}");
         let edit = edit.expect("one workspace edit");
         let mut edits = edit["documentChanges"][0]["edits"]
@@ -413,7 +413,7 @@ fn a_syntax_error_of_a_library_does_not_stop_an_edit() {
     let broken = format!("{}part def part def;\n", table.text);
     table.change(&broken);
     let address = table.address("cases");
-    let answer = table.session.request("spec42/tableColumns", address);
+    let answer = table.session.request("sysmvp/tableColumns", address);
     assert_eq!(answer["result"]["state"], "syntax-error", "{answer}");
     assert_eq!(answer["result"]["at"]["uri"], table.uri, "{answer}");
 }
@@ -582,7 +582,7 @@ fn a_file_that_does_not_parse_is_named_instead_of_edited() {
         .unwrap();
     table.change(&broken);
     let address = table.address("cases");
-    let answer = table.session.request("spec42/tableColumns", address);
+    let answer = table.session.request("sysmvp/tableColumns", address);
     assert_eq!(answer["result"]["state"], "syntax-error", "{answer}");
     assert_eq!(answer["result"]["at"]["uri"], table.uri);
     assert_eq!(answer["result"]["at"]["range"][0], line);
@@ -643,7 +643,7 @@ fn a_column_that_something_refers_to_moves_but_keeps_its_name() {
     ];
     for picks in [&renamed[..], &renamed[..1]] {
         let request = table.edit_request("cases", "rendering", picks, false);
-        let answer = table.session.request("spec42/tableColumnsEdit", request);
+        let answer = table.session.request("sysmvp/tableColumnsEdit", request);
         assert_eq!(answer["error"]["data"]["code"], "referenced", "{answer}");
     }
 }

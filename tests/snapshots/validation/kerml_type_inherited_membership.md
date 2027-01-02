@@ -37,7 +37,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:17ff0a815e16e7537c0059c777729d83a5709f7dec60a584958ece51852c985d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6bcd72166f1bdeb32f87ceba497534acea9c4e9e27fccdd0a0b769b4bf8606fb"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_inherited_membership.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_inherited_membership.md") (qualified-name "Model::Child"))) (kind kerml-type) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Parent")))))

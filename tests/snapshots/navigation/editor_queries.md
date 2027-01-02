@@ -35,7 +35,7 @@ probe editor_queries.md 10 17 rename=Base
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:33cd369062af127e077eda882baf4e862e4286b445b5218bb0bc6f687f9a7c2d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:355e54b955da53af94d4ebfca89a63cbbadcad191d6bde7092ba1253f6be32b1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/editor_queries.md") (qualified-name "Types"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/editor_queries.md") (qualified-name "Types::Base"))) (kind part-def) (membership (kind owning) (visibility default)))

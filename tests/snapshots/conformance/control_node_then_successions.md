@@ -325,7 +325,7 @@ package ControlNodeThenSuccessions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:56f80cacbeed28cb3784fa32508b798eede9ff1e2dd0d1c27c7ef446cad0336e") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ea15f3f05a3942b5497118b579c1c7930c3e296f2a5efe3190edbacbf6d50ef2") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/control_node_then_successions.md") (qualified-name "ControlNodeThenSuccessions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/control_node_then_successions.md") (path (named (kind package) (name "ControlNodeThenSuccessions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Boolean") (import (shape membership) (recursive false))))))

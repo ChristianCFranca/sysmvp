@@ -114,7 +114,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:69212e8b0e5575a850674730b19ad1441b6c148eca1e1b001a9761a202c8f3d1") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0ade10be70c5ece9bad0858298e036cf4b23785b2370459680059bc7bc70c23d") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/dotted_specialization_inherited_scope.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/dotted_specialization_inherited_scope.md") (qualified-name "P::GenerateTorque"))) (kind action-def) (membership (kind owning) (visibility default)))

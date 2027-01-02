@@ -75,7 +75,7 @@ package MetaclassGeneralization {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8c95cd15053ef00c1fef132467b5aa00d563579917b946091c324534131bbf19") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e7f89080c1ee0a0dc10e965412a77f8d9b5c1b6cad60050cf60ef4d193f0302f") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_library_specialization_metaclass_generalization.md") (qualified-name "MetaclassGeneralization"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_library_specialization_metaclass_generalization.md") (qualified-name "MetaclassGeneralization::Act"))) (kind action-def) (membership (kind owning) (visibility default)))

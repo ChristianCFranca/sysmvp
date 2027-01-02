@@ -4,11 +4,11 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "uri": "file:///sysmvp/examples/webshop/Views.sysml",
     "sourceDomain": "workspace"
    },
    {
-    "uri": "file:///spec42/examples/webshop/WebShopBehavior.sysml",
+    "uri": "file:///sysmvp/examples/webshop/WebShopBehavior.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -1404,7 +1404,7 @@
    "nodes": [
     {
      "reference": 7,
-     "presentationKey": "p:5b6b63d6b95fbb4e2f4192ecea2396542cb524453d116fdca300530a29591853",
+     "presentationKey": "p:66597de637c7a38f9335838c6bd9c5cc509a6612ea4799e44bbe03556e311478",
      "metaclass": "StateDefinition",
      "notationRole": "definition",
      "name": "OrderLifecycleStateMachine",
@@ -1443,7 +1443,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:6fe263fc4d451b3ed10e6e54b941e650757f4d4d1a9e9151e712d56e7b2f2b8e",
+     "presentationKey": "p:cb4dd18e8e2524124fc564de166571e790f15d0055f6c8ac9adf4da275a833a6",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": "fail_payment",
@@ -1479,7 +1479,7 @@
     },
     {
      "reference": 41,
-     "presentationKey": "p:079b7aa6cf961973bda5562a2646a1bae25a62928b036562c74b36745667b6ec",
+     "presentationKey": "p:5749d1a48b583c00699a261297d0a3d03555b8f4ccfbd9caf330143ca59503f3",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1498,7 +1498,7 @@
     },
     {
      "reference": 39,
-     "presentationKey": "p:2808111445d7093523eb7122551a007fe8636023a27cb2f7d36f6b87187f910d",
+     "presentationKey": "p:46907d8988e1ca29f260f312cdfe1a98ea9b51a7aa9d9cce46620afdd0c4163a",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -1526,7 +1526,7 @@
     },
     {
      "reference": 42,
-     "presentationKey": "p:ee1fef7f60311141adf14d7856b7243f3c94b9db7d9ef85d6d138f6112b50b04",
+     "presentationKey": "p:a31b70c39dd69b45cb3215ea59a4cfde4642e01dbc8d1c3d05ce789339ab64d5",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1545,7 +1545,7 @@
     },
     {
      "reference": 40,
-     "presentationKey": "p:0a576824d68d8fea47e22295ab318f44ce8cc4870e1120086c340ebf658eebdc",
+     "presentationKey": "p:0eaee5b5c302622fd273eba2c1ccee832060344acf4ddad686b90da88614d96b",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1564,7 +1564,7 @@
     },
     {
      "reference": 40,
-     "presentationKey": "p:1cc0211ceea0658f581a111b69f94336719acb94a11ec26c5574e39a100d80a7",
+     "presentationKey": "p:f0c359e1222e3f80e9af1f90d8d5fc49d4bb6f86129a7846ebacac3035f82634",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1583,7 +1583,7 @@
     },
     {
      "reference": 40,
-     "presentationKey": "p:161e2e91aa9da83c5651ae0ae2c718be46831315013d1a2947990d28f430d6a3",
+     "presentationKey": "p:bbc6593b18ee0ab59a2f38a86377435546318da0af0d32e54c0be7f6cbcd40b1",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1602,7 +1602,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:c30d8ff415181133f529d992177d04b6ee0a0720a23e50323c65d75634d132d8",
+     "presentationKey": "p:de6fe75a4c24f36d482547211a7b54d1aa13aa535ed73894876710ca5cfb7138",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": "to_completed",
@@ -1638,7 +1638,7 @@
     },
     {
      "reference": 45,
-     "presentationKey": "p:efd977541db842ca129e66756fb4605d9d1363058eefde235008fb35f8edacc2",
+     "presentationKey": "p:c1775af2489d4be991666766549e3d575738c0356b9ebec172c37a9c9d894da8",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1657,7 +1657,7 @@
     },
     {
      "reference": 43,
-     "presentationKey": "p:66be8ca1990add21bfa1c17e3507e93d887df5a431296d098543c10126bea42f",
+     "presentationKey": "p:7788d34c030e87aa1f975841bf803c77565a92acc66187bd66132b178cd3dcf3",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -1685,7 +1685,7 @@
     },
     {
      "reference": 46,
-     "presentationKey": "p:22e8cfa594a823b5c21f4c656c3d6f20dd8a71d42f87fd46e75adb707097d87e",
+     "presentationKey": "p:e2c9e3ade8ff4f3268d6874e13f847d1b5dba0ae4074a080420c673e7d03ce61",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1704,7 +1704,7 @@
     },
     {
      "reference": 44,
-     "presentationKey": "p:23e69bab10000b65d8d4cd828ac5772ad5a2bec90aae552478ee9aced68c5163",
+     "presentationKey": "p:f9fb2306d0383236751dca50913c24e18568240b5c95872b14a13b4086110032",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1723,7 +1723,7 @@
     },
     {
      "reference": 44,
-     "presentationKey": "p:fd0885e20e9a4e466e2c803461105b80a441e4df18d8297dd5f902cb8fab3282",
+     "presentationKey": "p:a644e8550008736c2409cd21ccf5a796953388e51276bf8e35a01ca1b44ed898",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1742,7 +1742,7 @@
     },
     {
      "reference": 44,
-     "presentationKey": "p:3bed9a6d21859579df2da2e1d5067ae734813cf861706f3344808c797078ebd1",
+     "presentationKey": "p:2f1eb5f246074f27912642d9d11a4957d423f3d8347bfbad55031bc3fc0d767d",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1761,7 +1761,7 @@
     },
     {
      "reference": 21,
-     "presentationKey": "p:60f5986fb3a5883969995e2160170fa5165778122bf03d71be9bb77f8eb46b36",
+     "presentationKey": "p:55539adb7d0da19572b85781ad3610910c2f45dc1c95cc43f89844385deaf47e",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": "to_fulfilled",
@@ -1797,7 +1797,7 @@
     },
     {
      "reference": 49,
-     "presentationKey": "p:6ddd3a1e91633ceff1f3bc77058d50de907e6cd5361312892737bdf04f473c13",
+     "presentationKey": "p:5396e471f59b7cd4ff57436f571a2b0e297dd304c7427f53df517688ae66c678",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1816,7 +1816,7 @@
     },
     {
      "reference": 47,
-     "presentationKey": "p:e9f3922af74883acf49624948abae14d014691a5ba87f200e5921cf07e92ba89",
+     "presentationKey": "p:3477bc4535977266182c3722c593a69b689b98d4d19fefad2cea42ea0f2f4ece",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -1844,7 +1844,7 @@
     },
     {
      "reference": 50,
-     "presentationKey": "p:b62ff5c582d3654cc6b3afa6a11d9532b964132850e24be09a6615d280fc69f9",
+     "presentationKey": "p:76a07f1186a0b2899909129c88d71779b5840f70cb479c88112fcf7a4a078533",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1863,7 +1863,7 @@
     },
     {
      "reference": 48,
-     "presentationKey": "p:57e16cc5cc5480ab00e6e36ef6806b296b1800b667ede30103598885e51f3a33",
+     "presentationKey": "p:f36074d5ad5415d77e66470b41deda26bdc9f0e7eb40cf78b0098c2049dff06a",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1882,7 +1882,7 @@
     },
     {
      "reference": 48,
-     "presentationKey": "p:90febf2f8ad46e57a3ef2386bb207a046c7b7ba29e4ec6e2dc96508c8c84c4e6",
+     "presentationKey": "p:c54dd30a7deb2bed740b54bb9620459588776544dc9dfaac5d9a49bcdced6686",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1901,7 +1901,7 @@
     },
     {
      "reference": 48,
-     "presentationKey": "p:37541f48d4d51b020ff00bd8fb1da0e23db06e9181c94cec13ee3c48df612c75",
+     "presentationKey": "p:128e0634459c037c1f7d541808c7f0e543972c8fca34d1e5a4d0ab96a3391a29",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1920,7 +1920,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:0788aef7fc369b74b8bee1d82bd0583453cdaa8667f818ae3bbc61e4cab184cf",
+     "presentationKey": "p:ddee2ff88f722b8d51552672768b3f37dbb0bdbacc008dfef84fee58266c8fe7",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": "fail_inventory",
@@ -1956,7 +1956,7 @@
     },
     {
      "reference": 37,
-     "presentationKey": "p:2a58c2e05dde940fdd918f8c286360b038a654f9fcead0e0699f09da9f943346",
+     "presentationKey": "p:7dddd8c2446977d56363849476041559b65a682c78073d720a40a405994e6e5c",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1975,7 +1975,7 @@
     },
     {
      "reference": 35,
-     "presentationKey": "p:21bfa54bfdb65dcd837bbf5c2f2e0dd01d57d2f652ecfcea09b0fb7c86504020",
+     "presentationKey": "p:e7d421c9472fb6f8230c6398baabad2ad7df57bee60b518ec96770c76850366f",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -2003,7 +2003,7 @@
     },
     {
      "reference": 38,
-     "presentationKey": "p:fcf4723a4ed6013bd48a52a026fef79bd70b9445e4f2634354394c86d83d431a",
+     "presentationKey": "p:9ab2367babd8a24cf9756c3dc35194bd84e43fd6428a1514f7fe36f452b91701",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2022,7 +2022,7 @@
     },
     {
      "reference": 36,
-     "presentationKey": "p:3303e5791e5177024033e08181baaf5d8693aff080f9376f597c7e845afd8d65",
+     "presentationKey": "p:928b10fc686fcfbcaffcf415e1bc1a3cc20630657488738b7e5ad857952e6920",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2041,7 +2041,7 @@
     },
     {
      "reference": 36,
-     "presentationKey": "p:2091394a6ea7cecdc69172e0f95175a4fb4377c4072ad3146ecefb223cc038aa",
+     "presentationKey": "p:e89b3ab3aa1de794a453ac21f54e1e0e116f69c76fb43128cdff5e1f444b0f7d",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2060,7 +2060,7 @@
     },
     {
      "reference": 36,
-     "presentationKey": "p:f6a12897286893fc653f5468d09e111dc38d81632a59ba6c7d75ccbf34252e70",
+     "presentationKey": "p:91eea9ad5695cd09ca773b2f2f7f61589e76b0b7475b9ca5ada56343bbac3dd9",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2079,7 +2079,7 @@
     },
     {
      "reference": 25,
-     "presentationKey": "p:99798bc28db2f61e2934b9faee380aa3f610fb0587b912bb186056604978094e",
+     "presentationKey": "p:33fd0be8a984c2b2492c4e7c070b90139ce2e505c58af9750cd2aad51aae371f",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": "to_payment_pending",
@@ -2115,7 +2115,7 @@
     },
     {
      "reference": 57,
-     "presentationKey": "p:034e8cf677b5fe1d36681b05844dc6c95116cf07ade361e7a819c3742d04e2bd",
+     "presentationKey": "p:da95fb26756d5361d6be4e68baf7a7a8e1008101464daa40437b3247580550c6",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2134,7 +2134,7 @@
     },
     {
      "reference": 55,
-     "presentationKey": "p:a6503082d9efd1e94feacf37396a32180b26f53f08c8a5691966aedabe1d25e6",
+     "presentationKey": "p:b131c488c9e12fece4d106ab9ba36349cf133f477b6e1e1edee28772ff72fd8d",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -2162,7 +2162,7 @@
     },
     {
      "reference": 58,
-     "presentationKey": "p:b06c5bd4e0fa204c677554255e38decc4420b5f75a1895941443d1e5287ce972",
+     "presentationKey": "p:cb7fa56cb7da86f7904a1ed0be3060f0fa40b16c196fe2387836d0c63c2b8ed8",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2181,7 +2181,7 @@
     },
     {
      "reference": 56,
-     "presentationKey": "p:fafd2c71b1663241a2b8d09ed10d48aa0b069617df95524dce5ae36feb818982",
+     "presentationKey": "p:b94f3ff22e2b4760c00e4025d2f5fbc34e549fe4fa52f625513c9ef7f6218ca6",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2200,7 +2200,7 @@
     },
     {
      "reference": 56,
-     "presentationKey": "p:8a4297a247bbbaeede3cd7cd99b6f0bbc864c9408d463748582750c95f360b02",
+     "presentationKey": "p:c77baab4332a5a5f58f03f28450c418e70045d824de4a91d46eb913556d2c149",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2219,7 +2219,7 @@
     },
     {
      "reference": 56,
-     "presentationKey": "p:a1c3b7854eabe8adfdbbb3eba85c28f764bc22262d9e951286cd73104780dec3",
+     "presentationKey": "p:def9d9e2638ad45ede071b3a669d332680910dfd9a2e2c8554e55fcda8148c72",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2238,7 +2238,7 @@
     },
     {
      "reference": 23,
-     "presentationKey": "p:c99174283548bc6abcd03882d0e3f06db0cb17de4951ec66176a492f6a5fe2f3",
+     "presentationKey": "p:5820e2af11a82d2f6082f75406a29937e08cad6b992edbd26c7ec441c71a3ccc",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": "to_paid",
@@ -2274,7 +2274,7 @@
     },
     {
      "reference": 53,
-     "presentationKey": "p:a367fcb6394287f4ee98d7b10518e41a102ebe7b7ec711152a444623ad932e33",
+     "presentationKey": "p:15a82661d1c033c19c8ca26d32e7c38553ebb78790f5fb84fd72ac2dc9da7b24",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2293,7 +2293,7 @@
     },
     {
      "reference": 51,
-     "presentationKey": "p:360dc239ec1285c9261af373678be13f9ec649682e59c17527b773a2ff982d81",
+     "presentationKey": "p:a2c0a18c59a91abe41121baf030b91378877ce9260f4b32a7481c08778a34405",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -2321,7 +2321,7 @@
     },
     {
      "reference": 54,
-     "presentationKey": "p:2673c40d73d40c5a961ba30e2d2b368ea71225df861153fd477b24e6d6417819",
+     "presentationKey": "p:25a3436cf977d4d9ebc4fa74883b3ac93662127131c27be1bbd96dd6bf533103",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2340,7 +2340,7 @@
     },
     {
      "reference": 52,
-     "presentationKey": "p:46640c4be846aaa28cb66f7328e3cea2c63e47a7f90ce0022a827b45c23fe977",
+     "presentationKey": "p:2e5c22bf38315cfc3fb71fe775ec4a58bc49d7e2a424ef56f547138679a5c68d",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2359,7 +2359,7 @@
     },
     {
      "reference": 52,
-     "presentationKey": "p:a5b428a5598980bd29afa828356cd9e994185a09169b650cb4dad7a3d641b257",
+     "presentationKey": "p:f57e04c1142395b7191762d800d985803d2ac75464b26b00682a0dbc8a330aad",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2378,7 +2378,7 @@
     },
     {
      "reference": 52,
-     "presentationKey": "p:42b12d7d5a11b5da302a6e807298cf8fe58aeec820c5486027606f58d2e38560",
+     "presentationKey": "p:08452693f8e0da23a339d7224d45065390a4d20bec8aecb2a99f76f8b21c7d93",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2397,7 +2397,7 @@
     },
     {
      "reference": 34,
-     "presentationKey": "p:9da4d5c33429a9fd005836098c0b06e3146b3286c2d9e94ecaf087f7f4967780",
+     "presentationKey": "p:9a3a5a9dfa32e4eb88c76d1970196de6b5f6f55e8a6eee417990b7ad0985682e",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2416,7 +2416,7 @@
     },
     {
      "reference": 33,
-     "presentationKey": "p:53e133a3704917fb5b63750386f9c437457ce3aacd4dc85fc9a3d995cc44069c",
+     "presentationKey": "p:691ddd5e517aed98b695d3ff5c414833e32d4f6eaa494307d55c8dc9f91e7c5b",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2435,7 +2435,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:9c8cf92d2b73c885f1994243239fb114e86c9671b4db6e5e1451adf6f54d3ec8",
+     "presentationKey": "p:869329d7ed7fb3eb2826995a42e2e8b407778b55b591545b5e4e9f317587d0d9",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "paymentPending",
@@ -2460,7 +2460,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:53d27d9050d518b4b5674b72d09c5b739ac46b0414db40f16bde2aaf95ab4249",
+     "presentationKey": "p:ffbbed2f706bed603658a2e80b8466b0c6dc94141cfe86fd86a6e289ba477f40",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "paid",
@@ -2485,7 +2485,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:60818d487b8113691cdebaa870812dc554315da5420d50e4d0d4938fe1bee8f8",
+     "presentationKey": "p:ebbf09c216d0808332097052097bb90c6e59bf21d122a9c9fe80d5a1764cd4f2",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "failed",
@@ -2510,7 +2510,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:ddf03803b613d4702a38913a0bfa15b6fa8912daeef2919a0c542f01731e300d",
+     "presentationKey": "p:73e7a2098d62fd56abf575a83303f726a89960574e5868f5debf30ca5f13ad54",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "created",
@@ -2535,7 +2535,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:08700c6b3018c14dad027cfea54651ed71c2a51d4a2e7594b2e6cd4908384165",
+     "presentationKey": "p:e50c28eb247d24e487154dc1fd7213032f1ad9d9a7a8f2bf52784b957707bc2f",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "completed",
@@ -2560,7 +2560,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:559784fce0edcf804d289ef1c73c48d74a1688d1589aa512cf17cd1cb1218834",
+     "presentationKey": "p:692a1615e8544ee9ce012ae190e252431925fe05c81a4bdc067b51f740bef21a",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "fulfilled",
@@ -3663,7 +3663,7 @@
        "status": "accept",
        "label": "PaymentAuthorized",
        "target": {
-        "id": "element/v163:file:///spec42/examples/webshop/WebShopBehavior.sysml7:packagen15:WebShopBehavior1:08:item-defn17:PaymentAuthorized1:0",
+        "id": "element/v163:file:///sysmvp/examples/webshop/WebShopBehavior.sysml7:packagen15:WebShopBehavior1:08:item-defn17:PaymentAuthorized1:0",
         "label": "PaymentAuthorized"
        },
        "navigation": 25
@@ -3687,7 +3687,7 @@
        "status": "accept",
        "label": "PaymentDeclined",
        "target": {
-        "id": "element/v163:file:///spec42/examples/webshop/WebShopBehavior.sysml7:packagen15:WebShopBehavior1:08:item-defn15:PaymentDeclined1:0",
+        "id": "element/v163:file:///sysmvp/examples/webshop/WebShopBehavior.sysml7:packagen15:WebShopBehavior1:08:item-defn15:PaymentDeclined1:0",
         "label": "PaymentDeclined"
        },
        "navigation": 40
@@ -3711,7 +3711,7 @@
        "status": "accept",
        "label": "ShipmentConfirmed",
        "target": {
-        "id": "element/v163:file:///spec42/examples/webshop/WebShopBehavior.sysml7:packagen15:WebShopBehavior1:08:item-defn17:ShipmentConfirmed1:0",
+        "id": "element/v163:file:///sysmvp/examples/webshop/WebShopBehavior.sysml7:packagen15:WebShopBehavior1:08:item-defn17:ShipmentConfirmed1:0",
         "label": "ShipmentConfirmed"
        },
        "navigation": 35
@@ -3735,7 +3735,7 @@
        "status": "accept",
        "label": "InventoryReserved",
        "target": {
-        "id": "element/v163:file:///spec42/examples/webshop/WebShopBehavior.sysml7:packagen15:WebShopBehavior1:08:item-defn17:InventoryReserved1:0",
+        "id": "element/v163:file:///sysmvp/examples/webshop/WebShopBehavior.sysml7:packagen15:WebShopBehavior1:08:item-defn17:InventoryReserved1:0",
         "label": "InventoryReserved"
        },
        "navigation": 30
@@ -3759,7 +3759,7 @@
        "status": "accept",
        "label": "InventoryRejected",
        "target": {
-        "id": "element/v163:file:///spec42/examples/webshop/WebShopBehavior.sysml7:packagen15:WebShopBehavior1:08:item-defn17:InventoryRejected1:0",
+        "id": "element/v163:file:///sysmvp/examples/webshop/WebShopBehavior.sysml7:packagen15:WebShopBehavior1:08:item-defn17:InventoryRejected1:0",
         "label": "InventoryRejected"
        },
        "navigation": 45
@@ -3783,7 +3783,7 @@
        "status": "accept",
        "label": "PaymentRequested",
        "target": {
-        "id": "element/v163:file:///spec42/examples/webshop/WebShopBehavior.sysml7:packagen15:WebShopBehavior1:08:item-defn16:PaymentRequested1:0",
+        "id": "element/v163:file:///sysmvp/examples/webshop/WebShopBehavior.sysml7:packagen15:WebShopBehavior1:08:item-defn16:PaymentRequested1:0",
         "label": "PaymentRequested"
        },
        "navigation": 20
@@ -3809,7 +3809,7 @@
    "shortName": null,
    "qualifiedName": "WebShopViews::orderLifecycle",
    "source": {
-    "uri": "file:///spec42/examples/webshop/Views.sysml",
+    "uri": "file:///sysmvp/examples/webshop/Views.sysml",
     "range": [
      23,
      9,
@@ -3846,7 +3846,7 @@
       "shortName": null,
       "qualifiedName": "WebShopBehavior::OrderLifecycleStateMachine",
       "source": {
-       "uri": "file:///spec42/examples/webshop/WebShopBehavior.sysml",
+       "uri": "file:///sysmvp/examples/webshop/WebShopBehavior.sysml",
        "range": [
         18,
         14,

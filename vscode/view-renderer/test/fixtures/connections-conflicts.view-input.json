@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -444,7 +444,7 @@
    "nodes": [
     {
      "reference": 0,
-     "presentationKey": "p:6affe61f6f95692798f0a23fe14f7f16bf6192c049545ed41f48fa6d6ea03969",
+     "presentationKey": "p:c1d9db5b9a71d9b58b06c6dd0ed9f633b66d7f06f98ddf4527f4a4e29d109442",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
      "name": "childSafety",
@@ -475,7 +475,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:438e51c9b18c4703bd91ca0ff33452b065cca3a350a44f028ac9c77f3089b49f",
+     "presentationKey": "p:00ea2db52ab47b89452d1fd6afa41c5e863f2ad180e6e7ea50da60f5334fefb0",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -494,7 +494,7 @@
     },
     {
      "reference": 1,
-     "presentationKey": "p:a6f40b48616bcd948519a24770536955bc0b8127bbcf6e588c983bc531435e39",
+     "presentationKey": "p:38241a749440998c6a4c17ae8cdfd7878eb8483af94bc12f9f02e365945371b7",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
      "name": "fastBoiling",
@@ -525,7 +525,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:13eca966cb5ff7f0794667bba24da21ccbe6349ea689d7794941e0574adb2200",
+     "presentationKey": "p:be6281391da27b3e4f1c2c98d5b3fc8f6f999fb3896564040e2980c387339c01",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -544,7 +544,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:bd22d23fdd4f631f2d4fd01d137242fd252bf8a2c4a2a48758b95fe0f90f64c4",
+     "presentationKey": "p:bb1219390758c361f86c3bee7000291bd16cf2e2091ca199aa17138b0a7404a2",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
      "name": "quietMorning",
@@ -575,7 +575,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:48c179b3cda0795f3289e088ca98b9cf8031dddcdd9c0816f7ebff80fd781ca5",
+     "presentationKey": "p:5bdbef14b261ed63fc80cd8e6dec9a24f55b80abca0b4fcd05ab299281c56712",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -594,7 +594,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:a23d3f0e47e743c6765a72011935e11586d9ed592f536e273acfdce01c8aef08",
+     "presentationKey": "p:ee1535e98989a077654d955f33761945655e04ce3bce5608cb4ff83654541ef6",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
      "name": "longLife",
@@ -625,7 +625,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:b0c26ca30a166932290313011e758311c4fd2c8a857badfa58c28b1d292622a8",
+     "presentationKey": "p:1e44b740f7731c66bf6aba996af88e1ee2b810a8c2417aed0fb0d1e421affed9",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -644,7 +644,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:acc470c8f254900131873558bfe693047fd04dee20dba2681eb5ec4863b999c9",
+     "presentationKey": "p:da1ab804d1550ca842975f2824b29319eebee51073b81341c33ba9316d1a901e",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
      "name": "lowPrice",
@@ -675,7 +675,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:2ecdccb09366db412671be35219abaafdfd251ede2140bec11d0fa0cf21134cc",
+     "presentationKey": "p:93164f1f8ab521f8cbb7cfa63fc594acbf1012b62dbc37cdd3433331efb093d1",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -694,7 +694,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:b7c6dd052d6b6160da3e4cf53f7ca12cd5e1d95d2e942d7d8bbd4cfd33c75b1d",
+     "presentationKey": "p:6b1b62464c2790cd199246978b8b47b8195614322e0b5c821decd0aa346dd2df",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": "speedNoise",
@@ -722,7 +722,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:0799903e629220ca1300fab144166f15d03ef08021429b4201f19a69b2e7f546",
+     "presentationKey": "p:84a350a688ed2fa77ba6d4bc63a9d841953c430d589f6350db3688375e2c4108",
      "metaclass": "MetadataUsage",
      "notationRole": "annotation",
      "name": null,
@@ -742,7 +742,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:768cce00d12d5316f3f387f71d8edbc3a417437591eea337d09477b85566db3b",
+     "presentationKey": "p:ef7d76575cc5755ba0ffa74f48d9cfa9f45260c96f909fa2ffea24fe2be7d0c8",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": "speedSafetyPrice",
@@ -770,7 +770,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:d361d2842ca1648e0bd1b6dea98b6761c6473b164d2fe08d5354b88744bec558",
+     "presentationKey": "p:00a67ec7b40b21861291c5d497b62ccee64c886c7cb3b5a5aa196d6ae52b7477",
      "metaclass": "MetadataUsage",
      "notationRole": "annotation",
      "name": null,
@@ -990,7 +990,7 @@
    "shortName": null,
    "qualifiedName": "KettleConflicts::conflictMap",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
     "range": [
      86,
      9,
@@ -1027,7 +1027,7 @@
       "shortName": null,
       "qualifiedName": "KettleConflicts::Concerns",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/conflicts/KettleConflicts.sysml",
        "range": [
         21,
         12,

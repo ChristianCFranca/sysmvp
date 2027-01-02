@@ -180,93 +180,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "spec42-conformance-artifact_paths"
-version = "0.1.0"
-dependencies = [
- "spec42-generator-sdk",
-]
-
-[[package]]
-name = "spec42-conformance-diagnostics"
-version = "0.1.0"
-dependencies = [
- "spec42-generator-sdk",
-]
-
-[[package]]
-name = "spec42-conformance-empty"
-version = "0.1.0"
-dependencies = [
- "spec42-generator-sdk",
-]
-
-[[package]]
-name = "spec42-conformance-error_guest"
-version = "0.1.0"
-dependencies = [
- "spec42-generator-sdk",
-]
-
-[[package]]
-name = "spec42-conformance-find_all"
-version = "0.1.0"
-dependencies = [
- "spec42-generator-sdk",
-]
-
-[[package]]
-name = "spec42-conformance-query_all"
-version = "0.1.0"
-dependencies = [
- "spec42-generator-sdk",
-]
-
-[[package]]
-name = "spec42-conformance-requirement-traceability-csv"
-version = "0.1.0"
-dependencies = [
- "spec42-generator-sdk",
-]
-
-[[package]]
-name = "spec42-conformance-requirement_instances_csv"
-version = "0.1.0"
-dependencies = [
- "spec42-generator-sdk",
-]
-
-[[package]]
-name = "spec42-conformance-requirement_verification_csv"
-version = "0.1.0"
-dependencies = [
- "spec42-generator-sdk",
-]
-
-[[package]]
-name = "spec42-conformance-requirements_csv"
-version = "0.1.0"
-dependencies = [
- "spec42-generator-sdk",
-]
-
-[[package]]
-name = "spec42-generator-protocol"
-version = "0.13.0"
-dependencies = [
- "postcard-schema",
- "serde",
-]
-
-[[package]]
-name = "spec42-generator-sdk"
-version = "0.13.0"
-dependencies = [
- "postcard",
- "serde",
- "spec42-generator-protocol",
-]
-
-[[package]]
 name = "spin"
 version = "0.9.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -301,6 +214,93 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "sysmvp-conformance-artifact_paths"
+version = "0.1.0"
+dependencies = [
+ "sysmvp-generator-sdk",
+]
+
+[[package]]
+name = "sysmvp-conformance-diagnostics"
+version = "0.1.0"
+dependencies = [
+ "sysmvp-generator-sdk",
+]
+
+[[package]]
+name = "sysmvp-conformance-empty"
+version = "0.1.0"
+dependencies = [
+ "sysmvp-generator-sdk",
+]
+
+[[package]]
+name = "sysmvp-conformance-error_guest"
+version = "0.1.0"
+dependencies = [
+ "sysmvp-generator-sdk",
+]
+
+[[package]]
+name = "sysmvp-conformance-find_all"
+version = "0.1.0"
+dependencies = [
+ "sysmvp-generator-sdk",
+]
+
+[[package]]
+name = "sysmvp-conformance-query_all"
+version = "0.1.0"
+dependencies = [
+ "sysmvp-generator-sdk",
+]
+
+[[package]]
+name = "sysmvp-conformance-requirement-traceability-csv"
+version = "0.1.0"
+dependencies = [
+ "sysmvp-generator-sdk",
+]
+
+[[package]]
+name = "sysmvp-conformance-requirement_instances_csv"
+version = "0.1.0"
+dependencies = [
+ "sysmvp-generator-sdk",
+]
+
+[[package]]
+name = "sysmvp-conformance-requirement_verification_csv"
+version = "0.1.0"
+dependencies = [
+ "sysmvp-generator-sdk",
+]
+
+[[package]]
+name = "sysmvp-conformance-requirements_csv"
+version = "0.1.0"
+dependencies = [
+ "sysmvp-generator-sdk",
+]
+
+[[package]]
+name = "sysmvp-generator-protocol"
+version = "0.16.0"
+dependencies = [
+ "postcard-schema",
+ "serde",
+]
+
+[[package]]
+name = "sysmvp-generator-sdk"
+version = "0.16.0"
+dependencies = [
+ "postcard",
+ "serde",
+ "sysmvp-generator-protocol",
 ]
 
 [[package]]

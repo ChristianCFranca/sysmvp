@@ -63,7 +63,7 @@ package Verification {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:31860e00f0b19d3d5ee74480822f92d501c9128a843720cd24dc99bd8769caed"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:03a0c4a7933476386ddc98654190194f0a873f01f3800e3b65ff391c4b83ab82"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_requirement_verification_membership_owning_type.md") (qualified-name "Verification"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_requirement_verification_membership_owning_type.md") (qualified-name "Verification::Bad"))) (kind part-def) (membership (kind owning) (visibility default)))

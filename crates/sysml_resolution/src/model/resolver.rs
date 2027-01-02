@@ -129,11 +129,11 @@ use crate::DiagnosticCategory;
 use crate::FeatureDerivedRelationshipCollection;
 #[cfg(test)]
 use crate::LibrarySpecializationAnchorBranch;
-#[cfg(test)]
-use spec42_constraint_manifest::LibrarySpecializationPredicate;
 use sysml_contract::PublicationCompleteness;
 #[cfg(test)]
 use sysml_v2_parser::ast::Span;
+#[cfg(test)]
+use sysmvp_constraint_manifest::LibrarySpecializationPredicate;
 
 pub(crate) mod details;
 
@@ -497,7 +497,7 @@ mod tests {
         let manifest_path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../..")
             .join("specifications/constraint_manifest.toml");
-        let manifest = spec42_constraint_manifest::ConstraintManifest::load_toml(&manifest_path)
+        let manifest = sysmvp_constraint_manifest::ConstraintManifest::load_toml(&manifest_path)
             .expect("load typed manifest for generated-row drift test");
         let mut expected = manifest
             .specifications

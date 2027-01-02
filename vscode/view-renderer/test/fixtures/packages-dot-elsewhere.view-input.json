@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -369,7 +369,7 @@
    "nodes": [
     {
      "reference": 6,
-     "presentationKey": "p:0a8e7194e6979de9bbbe5bc7ced6d87dea5eeed0317f55fef67ee9b6b9f6eff7",
+     "presentationKey": "p:18d3ae39f69c685b45547f03f73c89209bac232c14fffdb0bb99547638e0874b",
      "metaclass": "Package",
      "notationRole": "namespace",
      "name": "Wishes",
@@ -399,7 +399,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:8318cb0150890dd9997e1045c666d82d5e225a7fcacad5b2ef33455efdcbb2aa",
+     "presentationKey": "p:79beeb1126c61939cd3fa0dea4028a2af4d21cf14df77d217afb1cbe915903a4",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
      "name": "cheapFrame",
@@ -418,7 +418,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:76845fa40f92d47ce06c414f357862df2f0ea9cb25e92403293f79f7328b9165",
+     "presentationKey": "p:c6c7950bada49f6d27c57df9298d7debf6fd1d36f0a30629fa27a90698c62ef4",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
      "name": "lightFrame",
@@ -437,7 +437,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:9d913f9e76a66b17a1e482b61bf68f566f80822b419483fbe0565467481a57f6",
+     "presentationKey": "p:d0b583b82f9449b4357b57774fec95b0f97003938ebc463e229f6266df5365c0",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
      "name": "quickRepair",
@@ -456,7 +456,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:2234c4c9086717d69daafccc88344fb7d470e61adcf5242d3be0a29f6e0f4fcb",
+     "presentationKey": "p:d6435d8d74e6a2c6260771bf9beb44fb7a9dc5d06f7ee4855ecedfd7339db7fc",
      "metaclass": "ConcernUsage",
      "notationRole": "usage",
      "name": "strongFrame",
@@ -475,7 +475,7 @@
     },
     {
      "reference": 0,
-     "presentationKey": "p:b7989098bfa33f94b0c9e67647230cbe338e3afba54ef83674333ac2473903ee",
+     "presentationKey": "p:ee36dce1a11f4f122239be5ba93143b15bc6523e6b2590c5b42dc35f02e9ed80",
      "metaclass": "Package",
      "notationRole": "namespace",
      "name": "Found",
@@ -503,7 +503,7 @@
     },
     {
      "reference": 1,
-     "presentationKey": "p:6eb2d4ab0bae1c487764ee533eb83617e0d2213161746e660f9c1d7fdddab18d",
+     "presentationKey": "p:e8f742e159ddaa156374333ed9929efd49edbcd7eaa39e3f949e374e62aeada7",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": "tubes",
@@ -530,7 +530,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:9bc46023b9adf39f5c48ca684febd6f512ea7779f51c725aefea2b11456365a3",
+     "presentationKey": "p:109cf9f78b916cfb4f5b3ee8156d7923252e6a75f4aa04268827c64e6de0de3f",
      "metaclass": "MetadataUsage",
      "notationRole": "annotation",
      "name": null,
@@ -550,7 +550,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:3e87704a40baf25062c23b234092e0532a13802301b6eaec45942f7fa2684be0",
+     "presentationKey": "p:b21343da7c42d18747ef0fac6de2f6ff36f99b2885e70c0e831390bf197e5f20",
      "metaclass": "ConnectionUsage",
      "notationRole": "usage",
      "name": "welds",
@@ -577,7 +577,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:8faf48ce052ece137714a027bd022ca0198f84ffab70b75f757bb56a3f0d328a",
+     "presentationKey": "p:8a672d8ae8bb1a584139ef0d424db5807b5f0247c837fa445e06a3e1db36d128",
      "metaclass": "MetadataUsage",
      "notationRole": "annotation",
      "name": null,
@@ -803,7 +803,7 @@
    "shortName": null,
    "qualifiedName": "BikeWorkshop::dotElsewhere",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
     "range": [
      50,
      9,
@@ -840,7 +840,7 @@
       "shortName": null,
       "qualifiedName": "BikeWorkshop::Wishes",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
        "range": [
         26,
         12,
@@ -866,7 +866,7 @@
       "shortName": null,
       "qualifiedName": "BikeWorkshop::TradeOffs::Found",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/packages/BikeWorkshop.sysml",
        "range": [
         41,
         16,

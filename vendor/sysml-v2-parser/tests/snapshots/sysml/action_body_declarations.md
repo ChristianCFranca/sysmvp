@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "Attribute, calc, event-occurrence, and nested action-def declarations inside action def/usage bodies dispatch through their typed productions (spec42 Gap 33; the opaque ActionBodyDecl fallback is retired), including an event occurrence carrying its multiplicity before the typing."))
+(snapshot (type semantic) (description "Attribute, calc, event-occurrence, and nested action-def declarations inside action def/usage bodies dispatch through their typed productions (sysmvp Gap 33; the opaque ActionBodyDecl fallback is retired), including an event occurrence carrying its multiplicity before the typing."))
 ~~~
 # SOURCE
 ~~~sysml

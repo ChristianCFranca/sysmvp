@@ -1,6 +1,6 @@
 # META
 ~~~ini
-description=Members without authored visibility of a part usage or part definition are public, so `public import <usage>::*` and `public import <Definition>::*` bring them into scope (spec42 issue #231)
+description=Members without authored visibility of a part usage or part definition are public, so `public import <usage>::*` and `public import <Definition>::*` bring them into scope (sysmvp issue #231)
 type=file
 require_no_diagnostics=true
 require_complete_publication=true
@@ -35,7 +35,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c916e6ecee70f0849becc0cc74374942189d57cfad4473516b90c9beeb0a939a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:bd2193f1a53aac73895ce620d20b11c2bdc53575763e2c727d9b14183c2238da"))
   (declarations
     (declaration (id (node (document "memory://snapshot/import_default_visibility_members.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/import_default_visibility_members.md") (qualified-name "P::Car"))) (kind part-def) (membership (kind owning) (visibility default)))

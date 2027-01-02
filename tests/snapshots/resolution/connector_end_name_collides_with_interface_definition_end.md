@@ -1,6 +1,6 @@
 # META
 ~~~ini
-description=A named interface usage's connector-endpoint feature chain resolves the sibling part it names, not the interface definition's own same-named `end` feature (spec42#130): `interface def LESInterface` naming its abstract end `launchEscapeSystem` -- an ordinary authoring idiom, matching the part it is meant to connect -- must not shadow the sibling `part launchEscapeSystem` a usage of it actually connects
+description=A named interface usage's connector-endpoint feature chain resolves the sibling part it names, not the interface definition's own same-named `end` feature (elan8/spec42#130): `interface def LESInterface` naming its abstract end `launchEscapeSystem` -- an ordinary authoring idiom, matching the part it is meant to connect -- must not shadow the sibling `part launchEscapeSystem` a usage of it actually connects
 type=file
 ~~~
 # SOURCE
@@ -67,7 +67,7 @@ package ConnectorEndCollision {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:6a9cfd545fec6bc76aed5274c793317de4d85f84bd9b6cec328c0d78ec417622"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:bd24d3f74838024e922396b03100af34905ecfa2116a098b6d4af552ac400768"))
   (declarations
     (declaration (id (node (document "memory://snapshot/connector_end_name_collides_with_interface_definition_end.md") (qualified-name "ConnectorEndCollision"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connector_end_name_collides_with_interface_definition_end.md") (qualified-name "ConnectorEndCollision::APort"))) (kind port-def) (membership (kind owning) (visibility default)))

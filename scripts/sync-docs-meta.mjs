@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Sync Spec42 generated reference pages from product truth.
+ * Sync SysMVP generated reference pages from product truth.
  *
  * Sources:
- *   - vscode/package.json (Spec42 version)
+ *   - vscode/package.json (SysMVP version)
  *   - config/standard-library.json
  *   - config/libraries/*.json
  *   - bundled KPAR artifacts in .cache/ (downloaded from GitHub releases when missing)
@@ -94,7 +94,7 @@ async function downloadFile(url, destPath) {
 }
 
 async function ensureKparArtifact(library) {
-  const overrideVariable = `SPEC42_DOCS_${library.id.toUpperCase()}_KPAR`;
+  const overrideVariable = `SYSMVP_DOCS_${library.id.toUpperCase()}_KPAR`;
   const overridePath = process.env[overrideVariable];
   if (overridePath) {
     const resolvedOverride = path.resolve(overridePath);
@@ -320,7 +320,7 @@ function renderDomainPage(meta, tree, project) {
     "# Domain libraries",
     "",
     "Elan8 domain libraries provide reusable SysML v2 **vocabulary** for things in the system.",
-    "This overview is generated from the bundled KPAR artifact so it matches what Spec42 ships.",
+    "This overview is generated from the bundled KPAR artifact so it matches what SysMVP ships.",
     "",
     `| | |`,
     `| --- | --- |`,
@@ -338,7 +338,7 @@ function renderDomainPage(meta, tree, project) {
   ];
   lines.push(
     "",
-    "## In Spec42",
+    "## In SysMVP",
     "",
     "- Open the **Library** view to search and browse these symbols.",
     "- See [Projects and libraries](../user/LIBRARIES.md) for custom paths and Sysand.",
@@ -354,15 +354,15 @@ function renderWhatsIncluded(meta) {
     "",
     "# What's included",
     "",
-    "This page is generated from Spec42 product configuration so the docs stay aligned with the extension release.",
+    "This page is generated from SysMVP product configuration so the docs stay aligned with the extension release.",
     "",
-    "## Spec42",
+    "## SysMVP",
     "",
     `| | |`,
     `| --- | --- |`,
-    `| Extension version | \`${meta.spec42Version}\` |`,
+    `| Extension version | \`${meta.sysmvpVersion}\` |`,
     `| Releases | [ChristianCFranca/sysmvp](https://github.com/ChristianCFranca/sysmvp/releases) (no Marketplace build) |`,
-    `| Source | [ChristianCFranca/sysmvp](https://github.com/ChristianCFranca/sysmvp), a fork of [elan8/spec42](https://github.com/elan8/spec42) |`,
+    `| Source | [ChristianCFranca/sysmvp](https://github.com/ChristianCFranca/sysmvp), started from [elan8/spec42](https://github.com/elan8/spec42) |`,
     "",
     "## Bundled libraries",
     "",
@@ -392,7 +392,7 @@ const libraries = loadKparLibraries();
 
 const meta = {
   generatedAt: new Date().toISOString(),
-  spec42Version: packageJson.version,
+  sysmvpVersion: packageJson.version,
   standardLibrary: {
     version: standardLibrary.version,
     repo: standardLibrary.repo,

@@ -1,6 +1,6 @@
 # Sandboxed model generation
 
-Spec42 can run a language-neutral core WebAssembly module against the same immutable semantic
+SysMVP can run a language-neutral core WebAssembly module against the same immutable semantic
 snapshot used by its normal workspace engine:
 
 ```sh
@@ -21,24 +21,24 @@ workspace engine.
 
 The public contract is the core WebAssembly ABI specified in [ABI.md](./ABI.md), which is
 complete enough to implement a guest in any language without reading the Rust SDK. A module
-imports only two functions from the `spec42` module:
+imports only two functions from the `sysmvp` module:
 
 - `query`: deterministic, read-only semantic queries encoded with Postcard;
 - `diagnostic`: bounded logs and element-associated diagnostics.
 
-It exports `memory`, `spec42_abi_version`, `spec42_alloc`, and `spec42_generate`. Arguments
+It exports `memory`, `sysmvp_abi_version`, `sysmvp_alloc`, and `sysmvp_generate`. Arguments
 after CLI `--` are passed verbatim. The entrypoint returns a Postcard-encoded result containing
 a list of records with a UTF-8 `file_path` and binary `contents`. Modules requiring WASI,
 filesystem, sockets, environment variables, clocks, random, or subprocess imports fail
 compatibility checking because those imports are never linked.
 
-`spec42_abi_version` reports a structural fingerprint of the wire schema. Because Postcard is
+`sysmvp_abi_version` reports a structural fingerprint of the wire schema. Because Postcard is
 positional and carries no field names or version marker, a guest built against a different
 revision would otherwise misread every payload rather than fail; the host compares the
 fingerprint and refuses a mismatched module before running it.
 
 Any language or toolchain that can produce the required core WebAssembly imports and exports can
-implement this contract. Pass the resulting core module directly to Spec42; no metadata or
+implement this contract. Pass the resulting core module directly to SysMVP; no metadata or
 post-processing step is required. Toolchains must not introduce WASI imports because this host does
 not link them.
 
@@ -51,7 +51,7 @@ prefixes, backslashes, and NUL. The initial policy is:
 - duplicate returned paths are an invocation failure;
 - unowned or locally modified files conflict unless `--force` is explicit;
 - files absent from the current generation are never deleted;
-- `.spec42-generator-manifest.json` records generator, model, API, Spec42, and artifact hashes;
+- `.sysmvp-generator-manifest.json` records generator, model, API, SysMVP, and artifact hashes;
 - output containing symlinks is refused rather than traversed.
 
 Artifacts remain in memory until the guest succeeds. Commit copies the existing tree to a private
@@ -91,6 +91,6 @@ same bytes on every host architecture. Reproducibility is guaranteed per Wasmtim
 | 14 | artifact path, output limit, conflict, symlink, commit-policy failure, or a source file that changed while generating |
 | 15 | `--check` found byte differences |
 
-JSON reports include snapshot and module digests, API and Spec42 versions, query count, output
+JSON reports include snapshot and module digests, API and SysMVP versions, query count, output
 totals, runtime, fuel consumed, diagnostics, and per-path operation classes. The manifest and digest
 inputs contain no current time, random value, environment value, or machine-specific output path.

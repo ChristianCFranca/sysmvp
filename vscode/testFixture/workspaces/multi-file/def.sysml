@@ -1,3 +1,3 @@
-package Spec42MultiFileDefinitions {
-    part def Spec42SmokeWidget;
+package SysmvpMultiFileDefinitions {
+    part def SysmvpSmokeWidget;
 }

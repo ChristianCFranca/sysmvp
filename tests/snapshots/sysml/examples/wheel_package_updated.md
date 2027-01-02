@@ -182,7 +182,7 @@ package 'Wheel Package - Updated' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2c85cfca2e0cef8810786330e1f9c2ee15d6fb53dccd5bb4cd0e94308e8eda53"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:10474769cdd7a811bfcfe9842a5b939c0039e11e59c19a075df2615875e8eb80"))
   (declarations
     (declaration (id (node (document "memory://snapshot/wheel_package_updated.md") (qualified-name "Wheel Package - Updated"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/wheel_package_updated.md") (path (named (kind package) (name "Wheel Package - Updated")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "Example from the SysML 1.6 spec, subclause 8.4.1 Wheel Hub Assembly.\n"))))

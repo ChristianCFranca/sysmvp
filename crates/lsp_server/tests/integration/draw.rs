@@ -63,11 +63,11 @@ fn draw_params(product: serde_json::Value) -> serde_json::Value {
 }
 
 #[test]
-fn spec42_draw_returns_native_svg_and_echoes_identity() {
+fn sysmvp_draw_returns_native_svg_and_echoes_identity() {
     let mut session = TestSession::new();
     session.initialize_default("draw-test");
 
-    let response = session.request("spec42/draw", draw_params(sequence_product()));
+    let response = session.request("sysmvp/draw", draw_params(sequence_product()));
     assert!(response.get("error").is_none(), "LSP response: {response}");
     let result = &response["result"];
     assert_eq!(result["modelDigest"], "blake3:test-digest");
@@ -81,14 +81,14 @@ fn spec42_draw_returns_native_svg_and_echoes_identity() {
 }
 
 #[test]
-fn spec42_draw_declines_when_legacy_engine_is_requested() {
+fn sysmvp_draw_declines_when_legacy_engine_is_requested() {
     let mut session =
-        TestSession::new_with_env(&[("SPEC42_LAYOUT_ENGINE", std::path::Path::new("legacy"))]);
+        TestSession::new_with_env(&[("SYSMVP_LAYOUT_ENGINE", std::path::Path::new("legacy"))]);
     session.initialize_default("draw-legacy-test");
 
-    let response = session.request("spec42/draw", draw_params(sequence_product()));
+    let response = session.request("sysmvp/draw", draw_params(sequence_product()));
     let error = response.get("error").unwrap_or_else(|| {
-        panic!("SPEC42_LAYOUT_ENGINE=legacy must decline spec42/draw: {response}")
+        panic!("SYSMVP_LAYOUT_ENGINE=legacy must decline sysmvp/draw: {response}")
     });
     let message = error["message"].as_str().unwrap_or_default();
     assert!(
@@ -98,7 +98,7 @@ fn spec42_draw_declines_when_legacy_engine_is_requested() {
 }
 
 #[test]
-fn spec42_draw_renders_browser_view() {
+fn sysmvp_draw_renders_browser_view() {
     let mut session = TestSession::new();
     session.initialize_default("draw-catalog-test");
     let mut product = sequence_product();
@@ -106,7 +106,7 @@ fn spec42_draw_renders_browser_view() {
     product["projection"]["kind"] = serde_json::json!("browser-view");
     product["projection"]["metadata"] = serde_json::json!({ "roots": [0] });
 
-    let response = session.request("spec42/draw", draw_params(product));
+    let response = session.request("sysmvp/draw", draw_params(product));
     assert!(response.get("error").is_none(), "LSP response: {response}");
     let result = &response["result"];
     assert_eq!(result["engine"], "native");

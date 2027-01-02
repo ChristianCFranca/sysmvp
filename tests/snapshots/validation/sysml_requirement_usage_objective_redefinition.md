@@ -44,7 +44,7 @@ package Redefinition {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0bf3f7d5695c1eec724bd8ba81cc25847713e030165477a04fff20c2df2d1f6f") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a826560899526c79410be7f47be56b087ae7210cc88a72099e1c5fe8d52279be") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_requirement_usage_objective_redefinition.md") (qualified-name "Redefinition"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_requirement_usage_objective_redefinition.md") (qualified-name "Redefinition::Base"))) (kind case-def) (membership (kind owning) (visibility default)))

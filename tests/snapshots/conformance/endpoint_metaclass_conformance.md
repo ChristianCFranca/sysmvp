@@ -72,7 +72,7 @@ package EndpointKinds {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:69683af94ad5d136c5aee881b8903f0e118813adafeb8b57b26b24d254adc70d") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d66b099e02f9049c8a0a040b0b3ea5d1045e3377cbc1c38c5527af305e59a682") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/endpoint_metaclass_conformance.md") (qualified-name "EndpointKinds"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/endpoint_metaclass_conformance.md") (qualified-name "EndpointKinds::Assessment"))) (kind metadata-def) (membership (kind owning) (visibility default)))

@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -844,7 +844,7 @@
    "nodes": [
     {
      "reference": 14,
-     "presentationKey": "p:658eb4c258b5b15efc286c5e12fa546eed9db8f25d8f959b95a89aa0071f4c8a",
+     "presentationKey": "p:0c22a5e93d0cf42f9c951a481506bc61b8743b0def8001d3caed833742aa8123",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "spareGasket",
@@ -880,7 +880,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:050ece5407ac9f248e582a8d260638728707a22bf6c82d2f487fd7261cef3372",
+     "presentationKey": "p:39e4e1bdcc9881e1ddc76980822e1fa9fa518b6533545e4783414cfa76c2f963",
      "metaclass": "RequirementUsage",
      "notationRole": "usage",
      "name": "thin",
@@ -927,7 +927,7 @@
     },
     {
      "reference": 34,
-     "presentationKey": "p:fcce507b18921a65a4fd67f24fe1bd0972d4d1173197f3cc6458b9325a13f148",
+     "presentationKey": "p:a1ef68342c9e5ed1cf50b42716358eb9ceefd48f29c9a557a3bd198f2017c22e",
      "metaclass": "ConstraintUsage",
      "notationRole": "usage",
      "name": null,
@@ -948,7 +948,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:e69da34f1ab756aa5c1d6050d51a9f826a3770f14fa51bfdf04aa8790daf0a14",
+     "presentationKey": "p:c3e62ed1a123669b6f6e949c3583f52a1cd4f6c70c57e4c7934c38260ab54613",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "component",
@@ -973,7 +973,7 @@
     },
     {
      "reference": 33,
-     "presentationKey": "p:b48a10128acfe5c45911621b5aed1935341fbe301af00798ec739b4d9da625c1",
+     "presentationKey": "p:c2324427b4f826b704a0496b5c98b80646247e7ca98512c461ffc22dbc29f46f",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "limit",
@@ -994,7 +994,7 @@
     },
     {
      "reference": 31,
-     "presentationKey": "p:80dac73831530b9ad86f5e2d31a6351a7281c5f2a05a346acef039f5d14ab64d",
+     "presentationKey": "p:cb9078cb87aa7af29d1d52295e9a7a2c7184490cb1bf4c8b3fb7eb63b383f0c7",
      "metaclass": "SatisfyRequirementUsage",
      "notationRole": "usage",
      "name": null,
@@ -1020,7 +1020,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:feb85cf001c174e6171e5fc41a820ef654ba9d98c078b9ab7879dc59c3456788",
+     "presentationKey": "p:96cf9006f6b2d97bd1274f9feb2f949df8822415b11f28ac546eaf8eb4e20628",
      "metaclass": "SatisfyRequirementUsage",
      "notationRole": "usage",
      "name": "soft",
@@ -1074,7 +1074,7 @@
     },
     {
      "reference": 34,
-     "presentationKey": "p:5029ecfe0108fac7b1db01d0151a5e7279d7246bc545c6c1942246516f335604",
+     "presentationKey": "p:dea5af0b61a716e762a6e26fdc2761c4b6c413fc8301b4f5e6a31541f3873e01",
      "metaclass": "ConstraintUsage",
      "notationRole": "usage",
      "name": null,
@@ -1095,7 +1095,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:717f80bed76c5998fc28c7eb148e33692f584de673a37ba632a1cdb91be6256f",
+     "presentationKey": "p:b84427ccf267b416a85a1ce5a689f4447534343d661fab1063635c36581c7e28",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "component",
@@ -1120,7 +1120,7 @@
     },
     {
      "reference": 32,
-     "presentationKey": "p:4b745d67b7ae09aadc3723438ac11fb7e33ddb9b31f6463e1629e189b66c2a68",
+     "presentationKey": "p:3a2bdfa988005131a9a998a349761d9f659b6c2450aad8919bf6815118457827",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "limit",
@@ -1141,7 +1141,7 @@
     },
     {
      "reference": 1,
-     "presentationKey": "p:4a53734e3a794a6abc9f835c86adb7fd8511ccd81acca4c6aa5d3682698ab2ab",
+     "presentationKey": "p:596f6f1785fad5eee2619c1600c77c75c08e1a89686c178e2142c7cb2ed97e38",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "mass",
@@ -1166,7 +1166,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:0c744946f139b9eb97d90ea7e66c72278bff4b6436a53763680e5ff17583e84a",
+     "presentationKey": "p:662e32b2b089db53cfd0831343edc9f915347141704d6930812d2de7f1d5b3bb",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "casing",
@@ -1214,7 +1214,7 @@
     },
     {
      "reference": 26,
-     "presentationKey": "p:22f85a9132bf4932c8975d85104032f380b0af3beccb7062f14ed553a8257e88",
+     "presentationKey": "p:f9e1120affbbd539426cf41685c833b985abe798d4c09cd0e752b1b667395964",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "mass",
@@ -1235,7 +1235,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:ca3eb7b747a5ca12763bf998da5d2243323009c942c486a0448374b2b33b203c",
+     "presentationKey": "p:c4224188d0d97767789e5bb063295ba6eafbcfb1127284090fd52036c0f1f47a",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "rotor",
@@ -1275,7 +1275,7 @@
     },
     {
      "reference": 29,
-     "presentationKey": "p:347fa3cfbde0ebb738890a9aea35341564512e0bf818c53ca46706e68673e362",
+     "presentationKey": "p:d67048577c3b4eb63255198688b944f6133bb3dcf6894cb458e7f532c2e4263e",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "mass",
@@ -1296,7 +1296,7 @@
     },
     {
      "reference": 30,
-     "presentationKey": "p:7887e6b18a41e3de3d5471a496c4ea368b2606b295a1a95c1b611fdd01fb17b6",
+     "presentationKey": "p:2ac05fa4f6bf55b99a79c211f28aa9813f6232390393faf3ccc0822f0a87cc89",
      "metaclass": "SatisfyRequirementUsage",
      "notationRole": "usage",
      "name": null,
@@ -1322,7 +1322,7 @@
     },
     {
      "reference": 27,
-     "presentationKey": "p:244255aeb9a7d3e55366462a540f644df821f2d4199a5da691074b50eb001707",
+     "presentationKey": "p:f11628b15d68024b60d3c613314ea9a7e6500a898952e31817b28a62d6e1d51b",
      "metaclass": "SatisfyRequirementUsage",
      "notationRole": "usage",
      "name": null,
@@ -1348,7 +1348,7 @@
     },
     {
      "reference": 28,
-     "presentationKey": "p:b4e0a3aaf6cecea22678d8b55babef699e7ab843d5080024c2b9a6e6d4bbec72",
+     "presentationKey": "p:0c57f44f41427a8bea397ba816e51c73565b32dffc47a52ca095cca161ee791d",
      "metaclass": "SatisfyRequirementUsage",
      "notationRole": "usage",
      "name": null,
@@ -1374,7 +1374,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:7f7edd1eef9fe315d24c212055c8f7c707fd78e2cbe96f5b91f196ac8c3b8e46",
+     "presentationKey": "p:ad772ad5cbd566ac93f76db826ce6744736a1c8ba5bda5c9c9d2628229840749",
      "metaclass": "PartDefinition",
      "notationRole": "definition",
      "name": "Flange",
@@ -1409,7 +1409,7 @@
     },
     {
      "reference": 23,
-     "presentationKey": "p:c91a4f94878fb678d6ae3083a694ae7993af52eb0facc69e9e1f56a3d8cad49e",
+     "presentationKey": "p:297a4a160f5decb5de6205cddfbf213af331c4a980fccd88d51ff5ad69a8f9a8",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "mass",
@@ -1430,7 +1430,7 @@
     },
     {
      "reference": 24,
-     "presentationKey": "p:be4fcecca86a40feb1659a3ff854a806311dcd0f9abc38db51705c5ec297d4e1",
+     "presentationKey": "p:4b045187e0aa89f8e7da1e071a1b6c90cec659dab91b75b3d22f594b9a0cde9b",
      "metaclass": "SatisfyRequirementUsage",
      "notationRole": "usage",
      "name": null,
@@ -1456,7 +1456,7 @@
     },
     {
      "reference": 25,
-     "presentationKey": "p:7cb6c2abcfee4cc2bb0f1cbbabd4716c93e183b6236aad7182debb23e90a4361",
+     "presentationKey": "p:b891953ab2eacdb7624fe113a60e615a510a3638802123f540b4a4c62ebc41f6",
      "metaclass": "SatisfyRequirementUsage",
      "notationRole": "usage",
      "name": null,
@@ -1909,7 +1909,7 @@
    "shortName": null,
    "qualifiedName": "PumpSatisfies::compartments",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
     "range": [
      40,
      9,
@@ -1946,7 +1946,7 @@
       "shortName": null,
       "qualifiedName": "PumpSatisfies::Design::Flange",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
        "range": [
         15,
         17,
@@ -1972,7 +1972,7 @@
       "shortName": null,
       "qualifiedName": "PumpSatisfies::Design::casing",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
        "range": [
         20,
         13,
@@ -1998,7 +1998,7 @@
       "shortName": null,
       "qualifiedName": "PumpSatisfies::Design::spareGasket",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/satisfies/PumpSatisfies.sysml",
        "range": [
         32,
         13,

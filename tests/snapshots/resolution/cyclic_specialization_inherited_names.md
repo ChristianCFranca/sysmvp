@@ -29,7 +29,7 @@ package CyclicSpecialization {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:92a9abd37132c350a9ad85f7a39d1c2582e8e55ed100eff8f2fb44dc6484afbc"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4b009208b20a46fab5dc57d0022ebbdd27f9d0b30e38a122b2fc3eb3b3421a44"))
   (declarations
     (declaration (id (node (document "memory://snapshot/cyclic_specialization_inherited_names.md") (qualified-name "CyclicSpecialization"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/cyclic_specialization_inherited_names.md") (qualified-name "CyclicSpecialization::A"))) (kind part-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "C")))))

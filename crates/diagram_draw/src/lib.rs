@@ -1,8 +1,8 @@
-//! Native Rust SVG drawing for Spec42 diagram views (spec42 #176 / #181).
+//! Native Rust SVG drawing for SysMVP diagram views (elan8/spec42#176 / #181).
 //!
 //! Every shipped view prepares and draws in this crate. General, Interconnection, Action-Flow,
 //! and State-Transition also lay out through elkrs. Sequence, Browser, Grid, and Geometry skip
-//! ELK. Headless export (`crates/server`) and the interactive webview (`spec42/draw` on
+//! ELK. Headless export (`crates/server`) and the interactive webview (`sysmvp/draw` on
 //! `lsp_server`) both call [`pipeline`].
 
 pub mod action_flow;

@@ -1,6 +1,6 @@
 // The window that declares a view of an element's traceability: how much of Why, How and Related
-// it shows. The server says what the whole trace holds (`spec42/traceScope`) and writes the view
-// (`spec42/traceView`); the webview presents the choice.
+// it shows. The server says what the whole trace holds (`sysmvp/traceScope`) and writes the view
+// (`sysmvp/traceView`); the webview presents the choice.
 import * as vscode from "vscode";
 import type { LspClientHandles } from "../activation/lspClient";
 import type { TraceScopeParams } from "../generated/traceability-map/TraceScopeParams";
@@ -16,7 +16,7 @@ import type { TraceViewHostMessage, TraceViewRequest, TraceViewWebviewMessage } 
 /** The command that opens the window: the server's Create View refactoring and the Traceability
  * Tree run it with the document the element was read from, the element's token and, for a library
  * document, the project it is read for. */
-export const CREATE_TRACE_VIEW_COMMAND = "spec42.traceability.createView";
+export const CREATE_TRACE_VIEW_COMMAND = "sysmvp.traceability.createView";
 
 /** Quiet time after the model changes before the trace is read again. */
 export const REFRESH_DELAY_MS = 150;
@@ -172,7 +172,7 @@ export class TraceViewWindow implements vscode.Disposable {
         try {
           const { view } = await this.handles.client.sendRequest<TraceViewResult>(TRACE_VIEW_METHOD, params);
           if (current()) this.dispose();
-          await vscode.commands.executeCommand("spec42.diagram.showView", view);
+          await vscode.commands.executeCommand("sysmvp.diagram.showView", view);
           return;
         } catch (error) {
           if (!current()) return;
@@ -254,7 +254,7 @@ export function registerTraceView(context: vscode.ExtensionContext, handles: Lsp
         return open.panel.reveal();
       }
       const media = vscode.Uri.joinPath(context.extensionUri, "media", "trace-view");
-      const panel = vscode.window.createWebviewPanel("spec42TraceView", "Traceability view", vscode.ViewColumn.Active, {
+      const panel = vscode.window.createWebviewPanel("sysmvpTraceView", "Traceability view", vscode.ViewColumn.Active, {
         enableScripts: true,
         localResourceRoots: [media],
         retainContextWhenHidden: true,

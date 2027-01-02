@@ -118,7 +118,7 @@ package '13b-Safety and Security Features Element Group' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:79ea50579ebd42df77f9f251dbe269a4b81a743eef509f29a28014c1fd665f0c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0286d3baf4c8a7244b9f07e48cc1c540f423cef5e654eb18f67fed1bb000438f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/13b_safety_and_security_features_element_group.md") (qualified-name "13b-Safety and Security Features Element Group"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/13b_safety_and_security_features_element_group.md") (qualified-name "13b-Safety and Security Features Element Group::Safety & Security Features"))) (kind package) (membership (kind owning) (visibility default)))

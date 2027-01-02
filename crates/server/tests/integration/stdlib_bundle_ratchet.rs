@@ -15,9 +15,9 @@
 #![cfg(feature = "embed-stdlib")]
 
 use crate::common::with_isolated_data_dir;
-use spec42::cli::Cli;
-use spec42::perform_doctor;
-use spec42::stdlib::EMBEDDED_STDLIB_ARCHIVE;
+use sysmvp::cli::Cli;
+use sysmvp::perform_doctor;
+use sysmvp::stdlib::EMBEDDED_STDLIB_ARCHIVE;
 use workspace::{
     EngineBuilder, HostContext, HostFilesystemProvider, SourceKind, ValidationTiming,
     WorkspaceLoadRequest,

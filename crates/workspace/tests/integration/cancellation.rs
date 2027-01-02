@@ -6,7 +6,7 @@ use std::time::Duration;
 use sysml_query::source::{SourceAuthority, SourceError, SourceLoadReport};
 use tempfile::tempdir;
 use workspace::{
-    CancellationToken, EngineBuilder, HostContext, Spec42Engine, WorkspaceLoadRequest,
+    CancellationToken, EngineBuilder, HostContext, SysmvpEngine, WorkspaceLoadRequest,
 };
 use workspace::{SourceKind, SourceProvider};
 
@@ -56,7 +56,7 @@ impl SourceProvider for SlowDocumentProvider {
     }
 }
 
-fn test_engine(cache: &tempfile::TempDir) -> Spec42Engine {
+fn test_engine(cache: &tempfile::TempDir) -> SysmvpEngine {
     EngineBuilder::default()
         .cache_dir(cache.path().to_path_buf())
         .no_stdlib(true)

@@ -138,7 +138,7 @@ package VehicleDefinitions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7ad04ebf3a17726e04e39ebab51a76683a0696e73a47a63789acab87e8481062"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:94ab84d94dbbb496a6918add756c9779e84f018ed507d8dd47aed6ddf0472c5d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vehicle_definitions.md") (qualified-name "VehicleDefinitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/vehicle_definitions.md") (path (named (kind package) (name "VehicleDefinitions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "Example vehicle definitions model.\n"))))

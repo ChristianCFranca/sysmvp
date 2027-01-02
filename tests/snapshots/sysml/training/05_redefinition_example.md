@@ -42,7 +42,7 @@ package 'Redefinition Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fb58b0defcf50adb69a20715d3a09b4e63359e2a064e3f47e921c07f87e2f96d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f9e8b1062da181fc50799708df5b35375304d771eaa13a457c512a77a16f1dfd"))
   (declarations
     (declaration (id (node (document "memory://snapshot/05_redefinition_example.md") (qualified-name "Redefinition Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/05_redefinition_example.md") (qualified-name "Redefinition Example::BigEngine"))) (kind part-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Engine")))))

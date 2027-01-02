@@ -38,7 +38,7 @@ package 'Documentation Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:52ff8fdb098b9ea0cb3ae8b4ddd16b813c3679c7d7f5fc33706554f09952f423"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7929883167c36313316aa9ef34ef90f551c8406a5c2059d823e99255cacd8a04"))
   (declarations
     (declaration (id (node (document "memory://snapshot/01_documentation_example.md") (qualified-name "Documentation Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/01_documentation_example.md") (path (named (kind package) (name "Documentation Example")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This is documentation of the owning \npackage.\n"))))

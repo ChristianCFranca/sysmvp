@@ -1,4 +1,4 @@
-//! Shared data types for Spec42's core WebAssembly generator ABI.
+//! Shared data types for SysMVP's core WebAssembly generator ABI.
 //!
 //! The executable ABI is intentionally small: one Postcard query import plus
 //! a diagnostic import. Generated artifacts are returned from the guest entrypoint.
@@ -216,7 +216,7 @@ pub enum Metaclass {
     Succession,
     Invariant,
     MetadataFeature,
-    /// A value this Spec42 produced that the enumeration above does not name.
+    /// A value this SysMVP produced that the enumeration above does not name.
     ///
     /// Carrying it explicitly means a guest can tell "I have never heard of this"
     /// apart from "I forgot to handle this", which a bare string cannot express.
@@ -378,7 +378,7 @@ impl Metaclass {
         }
     }
 
-    /// Maps a Spec42-internal spelling onto this enumeration.
+    /// Maps a SysMVP-internal spelling onto this enumeration.
     pub fn parse(value: &str) -> Self {
         match value {
             "ActionDefinition" => Self::ActionDefinition,
@@ -545,7 +545,7 @@ impl std::fmt::Display for Metaclass {
 
 /// Kind of a semantic relationship between two elements.
 ///
-/// Mirrors the closed enumeration Spec42 uses internally, which was previously flattened to a
+/// Mirrors the closed enumeration SysMVP uses internally, which was previously flattened to a
 /// string purely to cross the ABI boundary.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize, Schema)]
 pub enum RelationshipKind {
@@ -625,7 +625,7 @@ pub enum RelationshipKind {
     VerifyRequirementTarget,
     Verify,
     NotSatisfy,
-    /// A value this Spec42 produced that the enumeration above does not name.
+    /// A value this SysMVP produced that the enumeration above does not name.
     ///
     /// Carrying it explicitly means a guest can tell "I have never heard of this"
     /// apart from "I forgot to handle this", which a bare string cannot express.
@@ -717,7 +717,7 @@ impl RelationshipKind {
         }
     }
 
-    /// Maps a Spec42-internal spelling onto this enumeration.
+    /// Maps a SysMVP-internal spelling onto this enumeration.
     pub fn parse(value: &str) -> Self {
         match value {
             "containment" => Self::Containment,
@@ -815,7 +815,7 @@ impl std::fmt::Display for RelationshipKind {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Schema)]
 pub struct ModelInfo {
     pub model_digest: String,
-    pub spec42_version: String,
+    pub sysmvp_version: String,
     pub semantic_api_version: String,
 }
 
@@ -1185,7 +1185,7 @@ pub enum DiagramSemanticReference {
         ordinal: u32,
         source_domain: DiagramSourceDomain,
     },
-    /// A view the model does not author: the default view Spec42 offers for a workspace document,
+    /// A view the model does not author: the default view SysMVP offers for a workspace document,
     /// which exposes the document's named top-level members. Its kind is the view summary's.
     DefaultView { document: String },
 }
@@ -2041,7 +2041,7 @@ mod tests {
             checked_in,
             contract_manifest(),
             "\n{} is stale; regenerate it with\n    \
-             cargo run -p spec42-generator-protocol --example abi-manifest > docs/generation/generator-abi.json\n",
+             cargo run -p sysmvp-generator-protocol --example abi-manifest > docs/generation/generator-abi.json\n",
             path.display(),
         );
     }
@@ -2052,7 +2052,7 @@ mod tests {
     #[test]
     fn the_wire_schema_fingerprint_is_pinned() {
         assert_eq!(
-            SCHEMA_FINGERPRINT, 0xc25fc1ebee05d9b2,
+            SCHEMA_FINGERPRINT, 0x214464999b4a2eaa,
             "the generator wire schema changed; every guest must be rebuilt"
         );
     }
@@ -2060,7 +2060,7 @@ mod tests {
     #[test]
     fn the_compatibility_token_is_pinned() {
         assert_eq!(
-            COMPATIBILITY_TOKEN, 0xa886ca50e4316289,
+            COMPATIBILITY_TOKEN, 0xfba6d678316dbf63,
             "the generator ABI contract changed; every guest must be rebuilt"
         );
     }

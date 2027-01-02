@@ -21,7 +21,7 @@ pub use path::{
     ArtifactPath, ArtifactPathError, MAX_ARTIFACT_PATH_BYTES, MAX_ARTIFACT_SEGMENT_BYTES,
     RESERVED_MANIFEST_NAME,
 };
-pub use spec42_generator_protocol::{
+pub use sysmvp_generator_protocol::{
     DiagramBrowserMembers, DiagramBrowserRow, DiagramEdge, DiagramEdgeKind, DiagramElement,
     DiagramElementTable, DiagramIncompleteReason, DiagramMembership, DiagramRelationship,
     DiagramRelationshipTarget, DiagramRendering, DiagramRenderingKind, DiagramSemanticReference,

@@ -239,7 +239,7 @@ standard library package StateSpaceRepresentation {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e5901d9ef97549d481dcc90a2dc9391e4371d55512e225240e7440852be5ceed"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8cd7c75fe5c6ab8581ee663181fe2fcddde5c2155df6b6dda92790c83f8b309b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/state_space_representation.md") (qualified-name "StateSpaceRepresentation"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/state_space_representation.md") (path (named (kind library-package) (name "StateSpaceRepresentation")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package provides a model of the foundational state-space system representation, \ncommonly used in control systems.\n"))))

@@ -103,7 +103,7 @@ package SourceSuccessions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:ed12674a167f85d85aaf1bb66b83a18cb92dc8e11385cd76db8540e9eddaa357") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:25fefe76cc0fe9a4bc025a61635d7946a3e123e7c5e3e7f712a51555e97c31a9") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/source_successions.md") (qualified-name "SourceSuccessions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/source_successions.md") (qualified-name "SourceSuccessions::CardId"))) (kind item-def) (membership (kind owning) (visibility default)))

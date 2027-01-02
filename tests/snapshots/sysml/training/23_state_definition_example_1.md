@@ -50,7 +50,7 @@ package 'State Definition Example-1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c22c6ef6be8623e3a663c31befb17f3abc3683e5e02313dffa1dabf4f5384667"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9ba1efaf70ef4a578d90fe71e6a1d2b26fd630207ca5fa785e4925bc202b8130"))
   (declarations
     (declaration (id (node (document "memory://snapshot/23_state_definition_example_1.md") (qualified-name "State Definition Example-1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/23_state_definition_example_1.md") (qualified-name "State Definition Example-1::VehicleOffSignal"))) (kind attribute-def) (membership (kind owning) (visibility default)))

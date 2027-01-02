@@ -1,6 +1,6 @@
 //! Exports authoritative workspace satisfy statements without reconstructing their semantics.
 
-use spec42_generator_sdk::{export, model, Artifact, Guest};
+use sysmvp_generator_sdk::{export, model, Artifact, Guest};
 use model::{RelationshipProvenance, SatisfyEndpoint, SatisfyPolarity};
 
 struct RequirementTraceabilityCsv;

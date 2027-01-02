@@ -33,7 +33,7 @@ package Workshop {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4f08ecf6503d5c276d5a56ebb5b80bffeafcca14b177f3b497e7d6b29a155668") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:263a69cd6d22e0f7329be384f2de1fe108adc0be18cc6643ceceaeeafd98eee5") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Workshop"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Workshop")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -610,7 +610,7 @@ package Workshop {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:63b1f08f266d9724c7c1b3d7076e8b358bea69644a2dc03605950f84dd9f0905",
+  "modelDigest": "blake3:44dfa9bc136dcf4c6eb659f724448d3537a55f1727a24dea5e83e9f9a8bb445d",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -910,7 +910,7 @@ package Workshop {
         "name": "Tandem",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:ac5a445551de827cabf1a5537cdb2a1ec31edd8009c013d426cc63d3d82de48e",
+        "presentationKey": "p:c79803ae1f77bff62d85f400257c41fa61f04c60fc381abad70bd28b2de6a26a",
         "reference": 2,
         "source": 5,
         "stateSubaction": null,
@@ -937,7 +937,7 @@ package Workshop {
         "name": "rear",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:0aee3fab99004d36245ce0d7088c4d638a604e5f9c2f683bb0d8dcfb3115db50",
+        "presentationKey": "p:412b299fe1cf7c7dc86e4870d5a33506015347032d0e6df2ef356798ae54682d",
         "reference": 4,
         "source": 8,
         "stateSubaction": null,
@@ -962,7 +962,7 @@ package Workshop {
         "name": "pedals",
         "notationRole": "usage",
         "owner": 1,
-        "presentationKey": "p:a2cfc0facd5bac0f3ae5dcb630837c29ad04e5b2495cc9683a1247573a26c0fa",
+        "presentationKey": "p:0a2b2fa731f1d21b07f6b28d043424b96477d21d206613649083f76bee0d0c15",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -989,7 +989,7 @@ package Workshop {
         "name": "front",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:89c4adb9166b347e2b0e4a2e6a8d2ed6dcd8ea747ce877422ff349cab9fadc5e",
+        "presentationKey": "p:ace17bc24babf192923d8275637544082ee56c98dfc995bccabb7db948a05e61",
         "reference": 3,
         "source": 6,
         "stateSubaction": null,
@@ -1014,7 +1014,7 @@ package Workshop {
         "name": "pedals",
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:d6c8aca2259d2653c76361d9996a480cec80b048e59ba5d4cfb01cfa4d70ccb7",
+        "presentationKey": "p:53a04ff8795c7e9c02d4339c3470dc6294ef1658cdcc152a013ac44ea193b86e",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -1041,7 +1041,7 @@ package Workshop {
         "name": "Unicycle",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:f5a168679fe77c051955a6be8451f3a6dec80fc750595d9c86443c3d42a28ed0",
+        "presentationKey": "p:eef33c814bbef367110310045795bbc2fde0ae2cd56fcbf6b60378b2c46a87b3",
         "reference": 5,
         "source": 1,
         "stateSubaction": null,
@@ -1061,7 +1061,7 @@ package Workshop {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 5,
-        "presentationKey": "p:f08c8f69982188371f413028149b861a353579b9fe3d98e9c340592d16da6caa",
+        "presentationKey": "p:82e7e147e4683602ec6eab904e0c9b0b8d0f645f2281afa6db2aa307e5ff3435",
         "reference": 8,
         "source": 3,
         "stateSubaction": null,

@@ -1,4 +1,4 @@
-// Renders a view input (`spec42 diagram <model> --view <name> --format view-input`) to SVG.
+// Renders a view input (`sysmvp diagram <model> --view <name> --format view-input`) to SVG.
 //   node src/cli.ts <view-input.json> [--theme light|dark] [--orientation horizontal|vertical] [--embed-fonts] [--csv] [--event-names] [--event name] [-o out.svg]
 // A Grid View, or any view that `asElementTable` renders, is a table: it is written as an SVG of the table, or with --csv as CSV. The names of
 // all the events of a Sequence View come with --event-names, and --event marks the others against

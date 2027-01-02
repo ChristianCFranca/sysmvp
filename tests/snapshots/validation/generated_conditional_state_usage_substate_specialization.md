@@ -35,7 +35,7 @@ package StateUsageSubstateSpecialization {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4ae5c9ca45cccae9dd101e2f17cb86c6c191b9c1316087e67175a01946f3d1e0") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6fbdd2154336868187de76e2cb269995fdaa05833105ece67e21adf616c8d7c6") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_conditional_state_usage_substate_specialization.md") (qualified-name "StateUsageSubstateSpecialization"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_conditional_state_usage_substate_specialization.md") (qualified-name "StateUsageSubstateSpecialization::machine"))) (kind state) (membership (kind feature) (visibility default)) (facts (modifiers parallel)))

@@ -1,8 +1,8 @@
 [package]
-name = "spec42-generator-protocol"
+name = "sysmvp-generator-protocol"
 version.workspace = true
 edition.workspace = true
-description = "Core WebAssembly ABI data types for Spec42 generators"
+description = "Core WebAssembly ABI data types for SysMVP generators"
 license.workspace = true
 
 [dependencies]

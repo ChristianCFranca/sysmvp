@@ -182,7 +182,7 @@ package SequencesExecution {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:27ee11ccf8395385f72839e2d7f8538a87dc70a53a4c06b30aa9dc8e4cf6dde6"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:00910b51fe4ecd7601719cc49725836face9b77b041601369198c0db49362c94"))
   (declarations
     (declaration (id (node (document "memory://snapshot/a_3_6_sequences.md") (qualified-name "SequencesExecution"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/a_3_6_sequences.md") (path (named (kind package) (name "SequencesExecution")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text ""))))

@@ -45,7 +45,7 @@ feature f2 subsets do, step;
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:71bc273757a730818334f20af81b652150a2ccf9a320b834b4662f1c352ac9c7"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:225e4de7d56b54347d41e7fb417992d26a046021e88084b6e444a19ffb096707"))
   (declarations
     (declaration (id (node (document "memory://snapshot/subsets_keyword_names.md") (qualified-name "f1"))) (kind kerml-feature) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (redefinition (reference "step")))))
     (declaration (id (node (document "memory://snapshot/subsets_keyword_names.md") (qualified-name "f2"))) (kind kerml-feature) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (subsetting (reference "do")) (subsetting (reference "step")))))

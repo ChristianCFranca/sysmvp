@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -547,7 +547,7 @@
    "nodes": [
     {
      "reference": 2,
-     "presentationKey": "p:12510d7f3c6c22a7d83321a10857e2705b08c01aed32f86ec7d68db2d00100b6",
+     "presentationKey": "p:349f4f8dceb3f630b6ca6d6f46abac13abb26911e1ec11ebf5b3a4eae5de46eb",
      "metaclass": "ActionDefinition",
      "notationRole": "definition",
      "name": "Report",
@@ -593,7 +593,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:f5fec3a08cf3f130543965225ab4bcab416ca028cfccaa96a1c4adee45e80a8f",
+     "presentationKey": "p:8283e95c85c82045eea02cade1a7d94ed8a62737a305237da507726cd6850a31",
      "metaclass": "SendActionUsage",
      "notationRole": "usage",
      "name": "sendReading",
@@ -613,7 +613,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:2d4c1bec830ee356de56450a7e60e8f0865d5d7010334de3e3a6a2b2990d7c97",
+     "presentationKey": "p:7186201ef5d086940cfaaae2e766230fde4aa53a67a7e32850879152e6d0d999",
      "metaclass": "SendActionUsage",
      "notationRole": "usage",
      "name": "relay",
@@ -633,7 +633,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:fadcb1ed9d29d65137493228774ec9c2fe8ce0600ff98fcf3429f4e77c529b60",
+     "presentationKey": "p:a880f31cd374069d43f48af65463710fe3f7eb4e63bd92de98702ad20342c382",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "await",
@@ -661,7 +661,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:a269c2870c80daa4730ae7d0e41d0477fb217aa7df3242fe564876c847e783fe",
+     "presentationKey": "p:1c53c70249792556cfd3cb504cde499ec46da3c29e2eef1c4d846a44432bc9fa",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "confirmationOfTheReading",
@@ -686,7 +686,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:68cecfb6a6f6dfd6083e22b63f418908b08257491928e4cf116d5f4cb5434b07",
+     "presentationKey": "p:790869e80dbe771527fb6147b6b447ab43772adca05294b5b8023f27970f9839",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "downlinkOfTheGroundStation",
@@ -705,7 +705,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:201c6f596679899f1ec928dc7fec8771b0abeb29d78221751737e540fae7fff1",
+     "presentationKey": "p:9a7151d53a67035e157c4fcec85267595f478a1a797ba2195ea848d44ab3b984",
      "metaclass": "AssignmentActionUsage",
      "notationRole": "usage",
      "name": null,
@@ -733,7 +733,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:f35324e72165b02ec471e998de060d84420a9f50be96e3378b47a436fce8ff5a",
+     "presentationKey": "p:34e99b16285eeb6bae7606def463fbe70c0893abb4bcf5e11ba8838427faba50",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -760,7 +760,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:54b46a4a411eab399608974f9e9a16b7c1c23766e43d9ef9333acb0bb3711ff7",
+     "presentationKey": "p:a2a65dac882bddc59ff6ec742e2bb3494d79c5c667d22ede312335e82230cdce",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -787,7 +787,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:2b97d64235db269c9278de28f1611f2a514f29908892d55b03f2359d8b8235fd",
+     "presentationKey": "p:2587929cadca438845c7b289565ab18a8410e30a99236e99d708b0eea53a425c",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -806,7 +806,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:1b24a12bc89d4349b7c8a0c6efafa1b1c60a2c9df811827de30094ba8c0f9f7a",
+     "presentationKey": "p:e2f914aaa5b8b91bb7cc3c4de777fb876ae4948a7eb5cac50a20dd6ea2713b28",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "average",
@@ -831,7 +831,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:2cb481cd66e9ae852d5b0a413acd110313b5f72dd82611dec74ab40c33aadca6",
+     "presentationKey": "p:859490438afa06b2de0dadd080419aad3f5b5b68569ce59d8ebc48a45c3c61c0",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "groundStation",
@@ -856,7 +856,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:f8c85bd2531e229cdfc46b31666d39dd9e902043e05522a5e5efe061c5303695",
+     "presentationKey": "p:f3bfda9e693d12c2eae3481a3154ffff38ceb241cb1d27db520352f263429175",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "measuredTemperature",
@@ -1206,7 +1206,7 @@
    "shortName": null,
    "qualifiedName": "ActionFlowDetails::longExpressions",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
     "range": [
      86,
      9,
@@ -1243,7 +1243,7 @@
       "shortName": null,
       "qualifiedName": "ActionFlowDetails::Report",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/action-flow-details/ActionFlowDetails.sysml",
        "range": [
         75,
         15,

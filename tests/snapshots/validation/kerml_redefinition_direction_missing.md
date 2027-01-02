@@ -322,7 +322,7 @@ package DirectionLost {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b36fccd6b126dcd26dbcdc6ca8a11f0230ee4c0e4ea31054a4ab3a36911f0ca1") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dda338ba72a0a271e02e4e958b367e213b1bbfd9f13fc5ed1891d23259b03725") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_redefinition_direction_missing.md") (qualified-name "DirectionLost"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_redefinition_direction_missing.md") (path (named (kind package) (name "DirectionLost")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

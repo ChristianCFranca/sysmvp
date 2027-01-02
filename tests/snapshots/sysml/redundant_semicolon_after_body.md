@@ -64,7 +64,7 @@ package Stray {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7b4fe50e6e0891b7d9e615e6f03b358882e026713e43ef6fbb3a38ab2af077cd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8a2c68b63b48ecdb33a1fde363f1854382942ccef721e70e49e2df251f318f3c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/redundant_semicolon_after_body.md") (qualified-name "Stray"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/redundant_semicolon_after_body.md") (path (named (kind package) (name "Stray")) (anonymous (kind default-reference) (ordinal 0))))) (kind default-reference) (membership (kind feature) (visibility default)))

@@ -34,7 +34,7 @@ package Model { classifier Base; classifier Derived disjoint from Base; }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:19f0411f5a80dc04e823320809b4133ffc4d662536343287fb068cd185ae480f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a568d08927611d71eb7250b95049fb0c356cefa358e188d148f59137a6958000"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_disjoining.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_disjoining.md") (qualified-name "Model::Base"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

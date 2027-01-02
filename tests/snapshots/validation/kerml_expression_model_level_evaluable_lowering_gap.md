@@ -36,7 +36,7 @@ package Evaluable {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a699af54bf25ed21fdc27ba37d35b00e75bfa82fd19f9583f79b868f0a06cb51") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8690f332000309968ed97e37e56f8dbb9b790f6b001925c4d906acc3192e3f72") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_expression_model_level_evaluable_lowering_gap.md") (qualified-name "Evaluable"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_expression_model_level_evaluable_lowering_gap.md") (qualified-name "Evaluable::Limits"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

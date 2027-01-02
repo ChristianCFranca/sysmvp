@@ -53,7 +53,7 @@ package GeneralSubsetting {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3c56d7decd6202f0ce9445e633dddaa3624ba27826714b1adea3692429f72810") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:aab4dcf731aeef910bfbe0f9fa99dfb3ada771c5a09409b5cfd82a04d5653b7c") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_general_authored_subsetting.md") (qualified-name "GeneralSubsetting"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_authored_subsetting.md") (path (named (kind package) (name "GeneralSubsetting")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -390,7 +390,7 @@ package GeneralSubsetting {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:5196ae6a362effbde98d019467e0a0a04798da0f0f4a16cf3d2ff336f5559eed",
+  "modelDigest": "blake3:98deecaf950fb28bbc9633c15f29465d8976993c7177f6796791d290567c9a7a",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_general_authored_subsetting.md",
@@ -793,7 +793,7 @@ package GeneralSubsetting {
         "name": "bareModule",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:686ea25c45b01388bfd6cbd108ce69fe1f4c59a56f9c640c100fe57d3ef9f20f",
+        "presentationKey": "p:f9f6e2975d692d2136263b7265892183c4122c5518f3d6b690ae046c7d7ce40d",
         "reference": 7,
         "source": 12,
         "stateSubaction": null,
@@ -827,7 +827,7 @@ package GeneralSubsetting {
         "name": "RacingChassis",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:3080382cc121eabe91de8bab28036c3bd778f47f095fee606f77027ff855ebbb",
+        "presentationKey": "p:0ff8345a39b257e5ea4969036d6c342bac29cb4a2f72ecd688e56a1308b25628",
         "reference": 3,
         "source": 8,
         "stateSubaction": null,
@@ -846,7 +846,7 @@ package GeneralSubsetting {
         "name": "frontWheel",
         "notationRole": "usage",
         "owner": 1,
-        "presentationKey": "p:3cb2eb0d0203cb1d332fcb1367b5781d1bb922f9b2ff937df94bd7f160d7ce8c",
+        "presentationKey": "p:55ef5a6f382631f2254205b07ac87b2720faba85357b8065831678d0368d2beb",
         "reference": 4,
         "source": 10,
         "stateSubaction": null,
@@ -865,7 +865,7 @@ package GeneralSubsetting {
         "name": "spareWheel",
         "notationRole": "usage",
         "owner": 1,
-        "presentationKey": "p:24b73674c33eb12ea8a78b29e2bcbc1325bccc95eb46ba6ffcdddf14c8f8d8f1",
+        "presentationKey": "p:674abc96e158e45de506601b7d2fcfa00b3423c23ded3c764c0cc14de64a46a2",
         "reference": 2,
         "source": 6,
         "stateSubaction": null,
@@ -884,7 +884,7 @@ package GeneralSubsetting {
         "name": "Wheel",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:2c5b8970ba658349126bc46d18464b42a8094a4cf68cfea1b4e3a88f7b50c538",
+        "presentationKey": "p:7d72b8d6dbd1a88a11187a0cd5cb10cb7ee95c5b93a05ff76f06eb7b48efc209",
         "reference": 6,
         "source": 0,
         "stateSubaction": null,
@@ -912,7 +912,7 @@ package GeneralSubsetting {
         "name": "Chassis",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:8576a19aa8c825c629262a4b8417fb9bcb998b88538ed782116eb8b2bc3beffb",
+        "presentationKey": "p:13ca8ead9d555db6552a2fd5bb730a2ee6787ef5b3aeb792c5eefbc17024ce41",
         "reference": 0,
         "source": 3,
         "stateSubaction": null,
@@ -931,7 +931,7 @@ package GeneralSubsetting {
         "name": "frontWheel",
         "notationRole": "usage",
         "owner": 5,
-        "presentationKey": "p:ecfbab1eb8c5d852aa502e9c5b55d38f032a9e4c16d8dd584b1b4cc36114b22f",
+        "presentationKey": "p:92f6b23894ba2182c1c13bd6103c49ca6adb78c5171e3016c32b90ea7a2b95f4",
         "reference": 1,
         "source": 4,
         "stateSubaction": null,
@@ -956,7 +956,7 @@ package GeneralSubsetting {
         "name": "spareWheel",
         "notationRole": "usage",
         "owner": 5,
-        "presentationKey": "p:9ecce7506bca6429b1add750f20fd4d0304d065d4849d09be56c6e1fd7f399e5",
+        "presentationKey": "p:0f5445ab79f129564c19434f14db7b6c03e02d85eb7270a3075cd712d5ef3bf9",
         "reference": 2,
         "source": 6,
         "stateSubaction": null,
@@ -975,7 +975,7 @@ package GeneralSubsetting {
         "name": "RoadWheel",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:38139cb811416c74c47965314eeed6321aab573253625875b1740e1566fc4646",
+        "presentationKey": "p:6c39c8482161c67f5aa740ec3127d83749086e88d8cab3768569b866bd547b48",
         "reference": 5,
         "source": 1,
         "stateSubaction": null,

@@ -39,7 +39,7 @@ package FeaturingContext {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a645fc75016964c8c8c2c5a9736f09653324c2992c0c7ea72d4af4a7aadd3355") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8df42f098aa39fb3dde420facef8ae8202dc23567118b01a7e3c213028f2eac9") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/reference_featuring_context.md") (qualified-name "FeaturingContext"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/reference_featuring_context.md") (qualified-name "FeaturingContext::Child"))) (kind part-def) (membership (kind owning) (visibility default)))

@@ -33,7 +33,7 @@ package StateExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:855ff5b80c1d999659c2b1e4e615521f3ee463f30a95d9ff788531edfcfc9fb0") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:36a746f60e5cb68e4075ef0e1816a7fa10c596efd9e0d8961ea8264662835abb") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_state_transition_complete.md") (qualified-name "StateExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_state_transition_complete.md") (path (named (kind package) (name "StateExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -432,7 +432,7 @@ package StateExample {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:40cc2caa718ac848271edf479180c9d0e7f974b91598b967f142b463aadcf11d",
+  "modelDigest": "blake3:9b309c59977fe5ffc39eb866421c365efdbbd3e22d1c20db3987b6943617f184",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_state_transition_complete.md",
@@ -1013,7 +1013,7 @@ package StateExample {
         "name": "Machine",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:0639116c7b7a460ba4d3a6e7d3100baa2769253aae9301d7b9fca16da16ae433",
+        "presentationKey": "p:4d7fd519e11f13498ecda91093b05db870530d35a0c3545aea535a4e9bfe57f1",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -1035,7 +1035,7 @@ package StateExample {
         "name": "done",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:726625c7ba5ce945a049494710faa11e8fb65cd850c3b64e7af1bbe0006584f0",
+        "presentationKey": "p:b9c989b6bbc1865e66e77810e17f0daa992d05b8b4890242d98792b4a47dfd5f",
         "reference": 10,
         "source": 11,
         "stateSubaction": null,
@@ -1077,7 +1077,7 @@ package StateExample {
         "name": "finish",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:b70a2e8f4cc56eff46e9cafb905634e17f78e1e88803dc3023dabc753d58d285",
+        "presentationKey": "p:ec6eb2bfb09bd5aca69a5f4264c86c6a41f6e65000ee696a1043ebae34615b05",
         "reference": 2,
         "source": 6,
         "stateSubaction": null,
@@ -1096,7 +1096,7 @@ package StateExample {
         "name": null,
         "notationRole": "unsupported",
         "owner": 2,
-        "presentationKey": "p:e40a78cb467aa18e06602ccadcac6c45a4f5d8a7e4afbe0fabc7c82db2442aac",
+        "presentationKey": "p:260e959b096939d45c8fdc2e1daeb022fa9179e082f626c530fe092811afab6e",
         "reference": 15,
         "source": 5,
         "stateSubaction": null,
@@ -1124,7 +1124,7 @@ package StateExample {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 2,
-        "presentationKey": "p:00c9667ee160fe3993cc9924ecfa72ff3a1c194694ad6a60180cd812df71a436",
+        "presentationKey": "p:293a330cd8744a46b9295bdf5a260ae4df61c72564df040e2c0fea1f9bb2a533",
         "reference": 13,
         "source": 5,
         "stateSubaction": null,
@@ -1143,7 +1143,7 @@ package StateExample {
         "name": null,
         "notationRole": "reference-usage",
         "owner": 4,
-        "presentationKey": "p:ae9fa08e4379f64d998a541b9d9a1d94744b82bbb51da3ef9270a6c2cceeba54",
+        "presentationKey": "p:ee55feaa242cb00fcaa5b336fe88f5f4e32db13328423a75afa84e0f8d6bac1b",
         "reference": 16,
         "source": 5,
         "stateSubaction": null,
@@ -1162,7 +1162,7 @@ package StateExample {
         "name": null,
         "notationRole": "reference-usage",
         "owner": 2,
-        "presentationKey": "p:afd0d0bad44119c8b6f011823be45b21019cc81a6769d14ffff75473a5c25c3e",
+        "presentationKey": "p:b222a22886f32d0e38b650296f737eaa291f5be165d98af69b9f4ab0c69323b9",
         "reference": 14,
         "source": 5,
         "stateSubaction": null,
@@ -1181,7 +1181,7 @@ package StateExample {
         "name": null,
         "notationRole": "reference-usage",
         "owner": 2,
-        "presentationKey": "p:96b82f2000726e01c26f01c4cc91e55062914a0e1c00f6d7bddfa46ec4d9afe3",
+        "presentationKey": "p:e906ecd6cba45062324f8dd0e0aacee3ad6799df3f44e5305ae63f42eecb3c01",
         "reference": 14,
         "source": 5,
         "stateSubaction": null,
@@ -1200,7 +1200,7 @@ package StateExample {
         "name": null,
         "notationRole": "reference-usage",
         "owner": 2,
-        "presentationKey": "p:229d3cde721c795cd1515a42e85a453b745ab178bb42500c2407f2a6495a7ff4",
+        "presentationKey": "p:e5aacd4a911c5106b9d4722fed2f096db0491cb6761cd8415a85ab857cddf48f",
         "reference": 14,
         "source": 5,
         "stateSubaction": null,
@@ -1219,7 +1219,7 @@ package StateExample {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:6df3a93f3cb39dd569e18f1fc9d15ec126aba166712cfcfa75a93868f4c5da66",
+        "presentationKey": "p:fbc7c88171c86ff106ba0aeb5cfc4b65973d30bdafe98904bbcb899c7ca24d24",
         "reference": 12,
         "source": 2,
         "stateSubaction": null,
@@ -1238,7 +1238,7 @@ package StateExample {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:e386944a622c83b2435cc9b9813ebe82096bb68f5c79b3d6cc697ef047fd46d0",
+        "presentationKey": "p:b9790bee4c22d504d4ca32e2ce375578ca2d3bd9af796f2adc6e4f176c6fb2d9",
         "reference": 11,
         "source": 1,
         "stateSubaction": "entry",
@@ -1257,7 +1257,7 @@ package StateExample {
         "name": "idle",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:ae04bebfc5e16b3a664eb809aab8b4f6ea81280a4c1853f2f7a9f36e4eeca440",
+        "presentationKey": "p:4df8f38ed8ca6e6cf0b718c0e12a28955fec7b3ab5dab5506d4e7c50ddba86cf",
         "reference": 4,
         "source": 4,
         "stateSubaction": null,

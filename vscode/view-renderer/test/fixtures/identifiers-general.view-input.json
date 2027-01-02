@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -599,7 +599,7 @@
    "nodes": [
     {
      "reference": 0,
-     "presentationKey": "p:4bff2941a45cc4939697238c1a578043ec7c8f6c06687d8fd95797229adacc4c",
+     "presentationKey": "p:20354c839ab801f8b2777ba57d0edffdf8e27d049586b4ab0e912714db3662e7",
      "metaclass": "UseCaseDefinition",
      "notationRole": "definition",
      "name": "BuyTicket",
@@ -620,7 +620,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:b9e489d8a559a8b8dea2821eb24a4e2bac06bd85e803e8cf49d04884431767c6",
+     "presentationKey": "p:71fa34269a990c882772d14dcd09ced83b11963658ae8025791d0a2ec61ff717",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": null,
@@ -640,7 +640,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:42de0157b5941faa0570b6028a31030a99f4079bd552cd1b82c7241fc5d6db1a",
+     "presentationKey": "p:60a766431b64bbd91fd682687a0c9fe10733c32f362bcd99743fced0c1798c73",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "kiosk",
@@ -688,7 +688,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:621dbe99c2a2be685499527fc061b0adb09ebb384ea9403ae7df763839106203",
+     "presentationKey": "p:62328922dc775b98456a2cc6f8ef656ed4418f1c358c91456eecaebf96cc3adc",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "printer",
@@ -714,7 +714,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:522961fcdddc0ce8a94f6a3e6db027de0f3cda7f54471f4acf36b8307509d9a1",
+     "presentationKey": "p:1a37be48060bf16e48f5a7ad75fccec076bc965f3b72ac30ed523b94b3933e0e",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "slot",
@@ -734,7 +734,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:d7d3b9671791d7e2186ef03097a147835da380a2d73073d1cff3f7106c6de035",
+     "presentationKey": "p:f783eb1aeaac1259140cdc3f61b6f9e81df75bf3928b9d19e285d68d077f87eb",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "mass",
@@ -754,7 +754,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:f11d6c0842becb319e79d199fcc24ea2c10b75f43fa552c43f38c72668b871c6",
+     "presentationKey": "p:5f7d6b915bc4468aaea35af817cc8a19b77f188d12d275cad0cc5a6adda0e8ca",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "modes",
@@ -783,7 +783,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:eada5dca9acf6125f73868531eed071c37ee71e359745d186c64a3f5e9e63bc5",
+     "presentationKey": "p:22ce0b799eb79b4ff180b29de3768876b8cbe4a5670a2e97ef1115445602484c",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": null,
@@ -811,7 +811,7 @@
     },
     {
      "reference": 22,
-     "presentationKey": "p:9747ce545b6d2d324fa0620fb517b49dd7253fb3d4a7af1e8664985c8f3667e4",
+     "presentationKey": "p:8f6ad05200fddf8f16f064758e603e499ae03fb46824e5fe5e1f2088ae46ece5",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -830,7 +830,7 @@
     },
     {
      "reference": 21,
-     "presentationKey": "p:0965bf70640bbef800483cc8114f44aaa5644a23f8f6788d221cb6845b8be528",
+     "presentationKey": "p:5d624f540f7ce6fc2236fa8d6655febeb7f533d30068fbe1142ea09b3295225c",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -849,7 +849,7 @@
     },
     {
      "reference": 21,
-     "presentationKey": "p:4d3f9f6426d31f7ba043c2a6b7561925c1ba9420295e82f2363116c51b5e5dc2",
+     "presentationKey": "p:3c0614ec06163544214e74c86a88b0b9da4af28cf49aedabdadc5c4b6e0b3f6d",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -868,7 +868,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:ee010d6a0edd3bf0f2b8b20e5e08f245baff897f68d8c3200ca73f13fca6de33",
+     "presentationKey": "p:ba2d8136ffec36730f3f0f0a347ee1784b61f5c6c6bcd008641afddfcecb224e",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "idle",
@@ -888,7 +888,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:342d65e0991f0460b8f8af1d7790c2e7ebd3236ad7881dc5ce03f15d4b7fa376",
+     "presentationKey": "p:9e12793e8f6c1f2b9b24cab7d5efad70c29f40f74ecc759568078117de24a0b7",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "selling",
@@ -908,7 +908,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:d1f19715ba60fe63e4769147da55d50a35a7e0469bf11bcb59ef007930987415",
+     "presentationKey": "p:13abd9baaf55b8d868c8c565598dad42bdac270b5c20f0a6fad4ec932c1217ef",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "sell",
@@ -937,7 +937,7 @@
     },
     {
      "reference": 23,
-     "presentationKey": "p:b1632422bf058f2cc769dbcdcba1f37ae272072df79152e8b2e2ca698915440d",
+     "presentationKey": "p:25c0268bef9d1cad9318026de21bc6a06d9a0217c40e2653518608c2e66812f8",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -956,7 +956,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:8a2fe5f461673261ab06ce49a000da3dbf73a4da4f338cbd46f4d4e0c9cfee1b",
+     "presentationKey": "p:2f1abe9edde23abd573662efd640deb75f5cb3d7eca405b2819d145a5210dc56",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "pay",
@@ -976,7 +976,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:9fd19549dad2b1ceb6ee3449f282254542b36ee28b59cb3eaf039b1f87d77c4b",
+     "presentationKey": "p:e37e13ac74b45fcbef830a4ff32ceb3e8cb34c196246608e750d8df1bb50985e",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "choose",
@@ -996,7 +996,7 @@
     },
     {
      "reference": 1,
-     "presentationKey": "p:20a107002938f71b0567778033b5878055671fe67893cfc2dd8af84514507e54",
+     "presentationKey": "p:b2b83c3f297f251d836c47a6720d891a445f2a668085c1ec5f46d7082a91dacc",
      "metaclass": "Package",
      "notationRole": "namespace",
      "name": "Hardware",
@@ -1024,7 +1024,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:64b128ef3f4e3bdf188327d046a102268663d7219957333bbc0f8c87da686abb",
+     "presentationKey": "p:97213e5d66898677d7d0c18256320dbe74daba499286916d416a494daef1635c",
      "metaclass": "PartDefinition",
      "notationRole": "definition",
      "name": "Printer",
@@ -1043,7 +1043,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:367f10a31c980745361086d2879d4c8153c024186ee5f9c590d15cb66328c388",
+     "presentationKey": "p:6bbf450d85c3890a73d6e35322de9b283fb2042b578e1589bf8c6dd4deb1ccec",
      "metaclass": "PartDefinition",
      "notationRole": "definition",
      "name": "Machine",
@@ -1085,7 +1085,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:f5d4e18a866308bb3ca3050e1a7b0a51dbab12625127d0f1f05c029d9055f324",
+     "presentationKey": "p:f47429a87dce17877ec9770db67a60793e005c1b3248de72f3c6e480a2bc7922",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "printer",
@@ -1111,7 +1111,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:8e1c99ccd39a0c2d189dc14ada0e8e53ff85a11b77b49d87bdb420c18cc06f7a",
+     "presentationKey": "p:63288afb4ee4e29a32ae240e344e4c196eefaed554bedae76d15dcdf917d8377",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "slot",
@@ -1131,7 +1131,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:d33ca94bea9cd75b3642495f567d5d87bd1f27d24068228737ba74c47aad387c",
+     "presentationKey": "p:e2826970331fefb7827972f1a351db969e7440031717b50b767c9b7a905f765c",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "mass",
@@ -1151,7 +1151,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:c8b04472bf8271e5eeb51e18ff3db15ad21c6a5e6f6604fd81e666fa3ad2dd79",
+     "presentationKey": "p:6937ee369a2ecff0d6a66b256fd09cf7b728dc273b721c8d83f4298817e45ae2",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "buyTicket",
@@ -1524,7 +1524,7 @@
    "shortName": null,
    "qualifiedName": "Kiosk::everything",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
     "range": [
      24,
      9,
@@ -1561,7 +1561,7 @@
       "shortName": "P-1",
       "qualifiedName": "Kiosk::Hardware",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         1,
         20,
@@ -1587,7 +1587,7 @@
       "shortName": "D-1",
       "qualifiedName": "Kiosk::Machine",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         2,
         21,
@@ -1613,7 +1613,7 @@
       "shortName": "M-0",
       "qualifiedName": "Kiosk::kiosk",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         7,
         17,
@@ -1639,7 +1639,7 @@
       "shortName": "M-9",
       "qualifiedName": "Kiosk::",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         8,
         4,
@@ -1665,7 +1665,7 @@
       "shortName": null,
       "qualifiedName": "Kiosk::BuyTicket",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         10,
         17,
@@ -1691,7 +1691,7 @@
       "shortName": "UC-1",
       "qualifiedName": "Kiosk::buyTicket",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         11,
         22,
@@ -1717,7 +1717,7 @@
       "shortName": "F-0",
       "qualifiedName": "Kiosk::sell",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         12,
         19,
@@ -1743,7 +1743,7 @@
       "shortName": "S-0",
       "qualifiedName": "Kiosk::modes",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         17,
         18,

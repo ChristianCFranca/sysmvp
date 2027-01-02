@@ -6,7 +6,7 @@ license.workspace = true
 description = "Typed diagram view projections normalized for drawing"
 
 [dependencies]
-spec42-generator-protocol = { path = "../generator_protocol" }
+sysmvp-generator-protocol = { path = "../generator_protocol" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 ts-rs = { workspace = true }

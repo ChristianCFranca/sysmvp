@@ -107,7 +107,7 @@ package MassRollup2 {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:d313c8be1044b45da708b4c91ef74164d885766d89cf03691f3d20f0657a48b0"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:a11e86b908e52d359699793092c1fc6cc47dd3fe1220ddf0d9bcd7f39433ef69"))
   (declarations
     (declaration (id (node (document "memory://snapshot/fuzz_crash_unclosed_package.md") (qualified-name "MassRollup2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/fuzz_crash_unclosed_package.md") (path (named (kind package) (name "MassRollup2")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "NumericalFunctions") (import (shape namespace) (recursive false))))))

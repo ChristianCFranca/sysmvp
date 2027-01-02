@@ -33,7 +33,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:07e56f401e3c90b26346a222523947d1bcbe988d438d076ab81aeb240800d63b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:685a31a8cdbddd7a52b03c1b99a9704455bfa11fa9923a533629a271c264f99a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/fuzz_binding_name_before_mult.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/fuzz_binding_name_before_mult.md") (path (named (kind package) (name "P")) (anonymous (kind bind) (ordinal 0))))) (kind bind) (membership (kind feature) (visibility default)) (facts (multiplicity (lower 5) (upper 5))) (authored (membership (kind feature) (visibility default)) (relationships (bindSource (reference "a")) (bindTarget (reference "c")))))

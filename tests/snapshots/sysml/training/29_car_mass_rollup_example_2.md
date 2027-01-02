@@ -122,7 +122,7 @@ package 'Car Mass Rollup 1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:421841b0105308e3e832c79fdf73bc531f8eeb96a94ed710cf8244b73747b694"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b23755d924c2cfac9363cd0f75db52c3dba0932594fe48e2b6e69d68d560bd74"))
   (declarations
     (declaration (id (node (document "memory://snapshot/29_car_mass_rollup_example_2.md") (qualified-name "Car Mass Rollup 1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/29_car_mass_rollup_example_2.md") (path (named (kind package) (name "Car Mass Rollup 1")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

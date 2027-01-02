@@ -373,7 +373,7 @@ standard library package States {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:549852506f5fb6e6e1af125e51cf996ec5402d39f06ec82cae6348709c441f54"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3fe1bbfee8e51ab50f945398532aa7d726626f0ff3d065cb3f62d9eb868a09d5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/states.md") (qualified-name "States"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/states.md") (path (named (kind library-package) (name "States")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for states and related behavioral elements in the\nSysML language.\n"))))

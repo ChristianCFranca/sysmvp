@@ -38,7 +38,7 @@ package SequenceUnresolved {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b7491928848194a87b7f879f19171573973e651dab851c2ba681e7fb71276484") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7b602a9b21453b47277ddab46ea52d088481c312e58b1276c0e245c2d508ac6a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_sequence_unresolved_endpoint.md") (qualified-name "SequenceUnresolved"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_sequence_unresolved_endpoint.md") (path (named (kind package) (name "SequenceUnresolved")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -295,7 +295,7 @@ package SequenceUnresolved {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:31de93dbf03d60e78d3cec8d1462e1ceaab46f5b52f5235564bb22c39ab59a19",
+  "modelDigest": "blake3:1cb020db04625894e10e3f6b0a4b8d461b5e95db60175a5a77021065017560ba",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_sequence_unresolved_endpoint.md",
@@ -660,7 +660,7 @@ package SequenceUnresolved {
         "name": "Interaction",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:e03d0347dada3ecb83664be4c803fd3eb2e71614ff77038f7e12487334aa6a5f",
+        "presentationKey": "p:d309f65b5157977b8371dbddfe0df9d7042fdcc2a27f9f1deb1d48ea62658877",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -688,7 +688,7 @@ package SequenceUnresolved {
         "name": "delivery",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:bc76643d8a626b94b8835e7e3c716f821330462582d98cc2c47e44faa8aa81fe",
+        "presentationKey": "p:f2db60b831742a5d53d10f272b9ff7a7fad6b1102407c0e8090110f163e1c408",
         "reference": 1,
         "source": 5,
         "stateSubaction": null,
@@ -715,7 +715,7 @@ package SequenceUnresolved {
         "name": null,
         "notationRole": "unsupported",
         "owner": 1,
-        "presentationKey": "p:1dc56c0bd071425be240ab27ead056ad74ca83d943b1b6a06bd522405f4fc542",
+        "presentationKey": "p:00a1fdab8de80ce24df07d228e89703c0098fa499cd05bd8f432a4dcea20258a",
         "reference": 8,
         "source": 6,
         "stateSubaction": null,
@@ -734,7 +734,7 @@ package SequenceUnresolved {
         "name": null,
         "notationRole": "unsupported",
         "owner": 2,
-        "presentationKey": "p:d68c39573daef4bb53e4e112c59a6a031d072eaf2eefe7953f35d1be7b73bd1a",
+        "presentationKey": "p:9e78a70f632681cab88b95d28df0344ad73026d4df3318a8f553c53bbd59e726",
         "reference": 10,
         "source": 6,
         "stateSubaction": null,
@@ -761,7 +761,7 @@ package SequenceUnresolved {
         "name": null,
         "notationRole": "unsupported",
         "owner": 1,
-        "presentationKey": "p:36a672d622c1d55783e808fb16e3435d13422769b5e0c155b97ac1848ae21dd0",
+        "presentationKey": "p:ec3fd715962269ecb3f343648273f91f6cb63cee901bf4fa441fb556d729d008",
         "reference": 9,
         "source": 7,
         "stateSubaction": null,
@@ -780,7 +780,7 @@ package SequenceUnresolved {
         "name": null,
         "notationRole": "unsupported",
         "owner": 4,
-        "presentationKey": "p:d6cef02fcaf13e2a2a6f73441deb95b17bbd0d47479506fde9133d345d03e649",
+        "presentationKey": "p:a259c412ed562d6242f4554b28e71c1d7cd57027b6022cb57f3ef88290018f70",
         "reference": 11,
         "source": 7,
         "stateSubaction": null,
@@ -807,7 +807,7 @@ package SequenceUnresolved {
         "name": "sender",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:5f70b387604db5907dc43259592bf6947fdc483fde5829517f21e3c98fcd9260",
+        "presentationKey": "p:3dc28afdbc5d3a7008492b780e7a1a729c28fc058caaab83083d19e3441c6568",
         "reference": 5,
         "source": 1,
         "stateSubaction": null,
@@ -826,7 +826,7 @@ package SequenceUnresolved {
         "name": "sent",
         "notationRole": "usage",
         "owner": 6,
-        "presentationKey": "p:188c867e5d3b10015be5d73cf786589c465537ca533d4f16ce2f303ce626778f",
+        "presentationKey": "p:b79a5c9fee4a6b333a1d4d34e4d7a04602d453e899342fdf118c2f438026316d",
         "reference": 6,
         "source": 2,
         "stateSubaction": null,
@@ -853,7 +853,7 @@ package SequenceUnresolved {
         "name": "receiver",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:2fb373abe1acc62741c50bae4466ac1d27e9a7ca1c4c237cf30f32fa638ac5c1",
+        "presentationKey": "p:7f8da70bf7c454334e2003fd1c646f708312c921caaf89f8ab31516eecf4ff23",
         "reference": 3,
         "source": 3,
         "stateSubaction": null,
@@ -872,7 +872,7 @@ package SequenceUnresolved {
         "name": "received",
         "notationRole": "usage",
         "owner": 8,
-        "presentationKey": "p:d0cb6ff19fe8dcc79bae650678737a45eb6027ad35532c7ffbfe785a1a3186d2",
+        "presentationKey": "p:af8eece755b56f3d21cb300fc3cede785f8c6052a5c92b6a0625bc530eaeabb2",
         "reference": 4,
         "source": 4,
         "stateSubaction": null,

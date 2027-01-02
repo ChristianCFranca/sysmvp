@@ -34,7 +34,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e13a6f0d7e70c2acbc78518e075c047cc19c171f523905690f6964b47e131f18"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:09af8705b55745679a3d211236f8392ccacc3f3cc7180c09e11a4d4d1f8653e5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_behavior_step.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_behavior_step.md") (qualified-name "Model::Performer"))) (kind kerml-behavior) (membership (kind owning) (visibility default)))

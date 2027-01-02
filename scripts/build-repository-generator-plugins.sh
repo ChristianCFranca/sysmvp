@@ -23,7 +23,7 @@ root_native="$(to_native_path "$root")"
 # info too; without this remap a macOS-built guest and a Linux-built guest differ in bytes.
 cargo_home_native="$(to_native_path "${CARGO_HOME:-$HOME/.cargo}")"
 
-RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${root_native}=/spec42 --remap-path-prefix=${sysroot}=/rustc-toolchain --remap-path-prefix=${cargo_home_native}=/cargo-home" \
+RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=${root_native}=/sysmvp --remap-path-prefix=${sysroot}=/rustc-toolchain --remap-path-prefix=${cargo_home_native}=/cargo-home" \
   cargo build \
   --manifest-path "$root/generator-plugins/Cargo.toml" \
   --release \

@@ -25,7 +25,7 @@ type=file
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:77d576ef106164da7dc68f1c772b90c29d54b44b8baeeaaae019a47356391ceb"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:527728ad043bba32093e97f00e5845064a8b70c24c5e001276a709f64c75ba94"))
   (declarations
   )
   (references

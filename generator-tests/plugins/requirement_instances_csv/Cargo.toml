@@ -1,5 +1,5 @@
 [package]
-name = "spec42-conformance-requirement_instances_csv"
+name = "sysmvp-conformance-requirement_instances_csv"
 version = "0.1.0"
 edition = "2021"
 publish = false
@@ -8,4 +8,4 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-spec42-generator-sdk = { workspace = true }
+sysmvp-generator-sdk = { workspace = true }

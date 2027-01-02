@@ -134,7 +134,7 @@ package 'Metadata Example-1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:046662b60e905a8cb9a6184043d76113d1d951f711423f4bbfc0ce425b1290a9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:97ad7c892bbd2664ec5db042005eb69e5e9c408aa20c41b2da28936c11194844"))
   (declarations
     (declaration (id (node (document "memory://snapshot/39_metadata_example_1.md") (qualified-name "Metadata Example-1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/39_metadata_example_1.md") (path (named (kind package) (name "Metadata Example-1")) (anonymous (kind metadata) (ordinal 0))))) (kind metadata) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (featureTyping (reference "SafetyFeature")) (metadataAnnotationAbout (reference "vehicle::interior::seatBelt")) (metadataAnnotationAbout (reference "vehicle::interior::driverAirBag")) (metadataAnnotationAbout (reference "vehicle::bodyAssy::bumper")))))

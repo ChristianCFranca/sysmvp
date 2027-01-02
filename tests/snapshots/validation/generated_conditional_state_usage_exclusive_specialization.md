@@ -35,7 +35,7 @@ package StateUsageExclusiveSpecialization {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:397af6bbaaa4c2a3bdc58cdd50f763f91d7df87cb862bcf403abcdcb9dd2dbfb") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d629910d1ec87bfe75366c561fb4e255f79e7c67ffd064035fb809801519ac8f") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_conditional_state_usage_exclusive_specialization.md") (qualified-name "StateUsageExclusiveSpecialization"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_conditional_state_usage_exclusive_specialization.md") (qualified-name "StateUsageExclusiveSpecialization::Machine"))) (kind state-def) (membership (kind owning) (visibility default)))

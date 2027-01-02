@@ -91,7 +91,7 @@ package 'Variation Usages' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:635c0341950d0785f8aff654d4a732b5d7de712ac5e444e001a23007ae6f1048"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:68467e1470b0d2aa30113076f4ef4424594414b7231400224b525c38e9ee9c47"))
   (declarations
     (declaration (id (node (document "memory://snapshot/36_variation_usages.md") (qualified-name "Variation Usages"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/36_variation_usages.md") (path (named (kind package) (name "Variation Usages")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Variation Definitions") (import (shape namespace) (recursive false))))))

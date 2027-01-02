@@ -42,7 +42,7 @@ package Demo {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3617ad2b944c7d4defa2616a1653d339f0bae1529a5a877ce3bc5fc8ac1b2998"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e62db4047d56f24c1be5ebb3e79344da7f574114b1592fc751a52f62f4e8ef97"))
   (declarations
     (declaration (id (node (document "memory://snapshot/bare_succession_definition_bodies.md") (qualified-name "Demo"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/bare_succession_definition_bodies.md") (qualified-name "Demo::ItemSequence"))) (kind item-def) (membership (kind owning) (visibility default)))

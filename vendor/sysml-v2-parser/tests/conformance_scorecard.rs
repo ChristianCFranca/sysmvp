@@ -282,7 +282,7 @@ fn write_scorecard(
     "L3_semantics": {{
       "claimed": false,
       "status": "not_claimed",
-      "note": "Name resolution, typing, and KerML/SysML well-formedness are Spec42 / other-tool scope."
+      "note": "Name resolution, typing, and KerML/SysML well-formedness are SysMVP / other-tool scope."
     }}
   }}
 }}
@@ -364,7 +364,7 @@ Status: **{l2_status}**
 
 Status: **not_claimed**
 
-Name resolution, typing, and KerML/SysML well-formedness remain Spec42 / other-tool scope.
+Name resolution, typing, and KerML/SysML well-formedness remain SysMVP / other-tool scope.
 "#,
         parser_version = parser_version,
         tag = target.release_tag,

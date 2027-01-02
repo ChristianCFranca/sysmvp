@@ -625,7 +625,7 @@ standard library package StatePerformances {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d2a1f3454ef868a1dec3b4636a6c4f32e4f78a7cf27b7810177e4216c0893187"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:97d34c4831282bdc46f63cb0857fa80f24f68b0225d2a5c6bcc7bed84a368f91"))
   (declarations
     (declaration (id (node (document "memory://snapshot/state_performances.md") (qualified-name "StatePerformances"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/state_performances.md") (path (named (kind library-package) (name "StatePerformances")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package contains a library model of the semantics of state-based behavior,\nincluding the performance of (behavioral) states and the transitions between them.\n"))))

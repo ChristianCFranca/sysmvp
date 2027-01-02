@@ -107,7 +107,7 @@ package MassRkllup2 {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:5c0ac41defd4f7f4c351b32721352d526403e8c6b564a9af133516518e793f62"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:1b74d04b5fa58ef94210656332a66d8a9f2b2dd5f1bef867a50318e31213f7da"))
   (declarations
     (declaration (id (node (document "memory://snapshot/fuzz_crash_1.md") (qualified-name "MassRkllup2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/fuzz_crash_1.md") (path (named (kind package) (name "MassRkllup2")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "NumericalFunctions") (import (shape namespace) (recursive false))))))

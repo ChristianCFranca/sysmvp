@@ -66,7 +66,7 @@ package VerifyTargets {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e8d83c99cc5bcd8e940d16b410e64eaf73514f736c1e4f584d38071f424290d9") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:431921d7dfb50ef6a3c20390ab7ddefb9fa512f2a151ae12c91ff043a277e07b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_verify_targets_requirement.md") (qualified-name "VerifyTargets"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_verify_targets_requirement.md") (qualified-name "VerifyTargets::Bad"))) (kind verification-def) (membership (kind owning) (visibility default)))

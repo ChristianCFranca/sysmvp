@@ -47,7 +47,7 @@ package Branches {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:71f61ebd064c40dc9928f568a86d2c51d40afd21b2019b275471d6e9494e1588") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:62c810e404337d97db1b3c05b5903668a29101c9dac9171875813e8239c71cd4") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/if_else_shorthand_needs_shorthand_then.md") (qualified-name "Branches"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/if_else_shorthand_needs_shorthand_then.md") (qualified-name "Branches::A"))) (kind action-def) (membership (kind owning) (visibility default)))

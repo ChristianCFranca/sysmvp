@@ -3,10 +3,10 @@
 //! An example rather than a binary so that guests depending on this crate never build it.
 //!
 //! ```sh
-//! cargo run -p spec42-generator-protocol --example abi-manifest \
+//! cargo run -p sysmvp-generator-protocol --example abi-manifest \
 //!     > docs/generation/generator-abi.json
 //! ```
 
 fn main() {
-    print!("{}", spec42_generator_protocol::contract_manifest());
+    print!("{}", sysmvp_generator_protocol::contract_manifest());
 }

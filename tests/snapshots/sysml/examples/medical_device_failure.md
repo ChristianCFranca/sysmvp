@@ -97,7 +97,7 @@ package MedicalDeviceFailure {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e7fcae56aad0159a9634836fd9ad7460442b6bdcc66108cd18338271005cb00c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a0171458199a7c4f08139897dc7f6e145542234df6c69e9966333e0c90f595d5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/medical_device_failure.md") (qualified-name "MedicalDeviceFailure"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/medical_device_failure.md") (path (named (kind package) (name "MedicalDeviceFailure")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "CauseAndEffect") (import (shape namespace) (recursive false))))))

@@ -37,7 +37,7 @@ package Membership {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cca01f8800cb8bf908e9d4718f8f36554a493c51f33af1c7b03a1b76740c3f1a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9a37c6b1dc4b8d069f53bee2b1ae0d2c731a0944b0d8b63ce4df11b94bf16af0") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_general_reference_membership.md") (qualified-name "Membership"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_reference_membership.md") (path (named (kind package) (name "Membership")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -296,7 +296,7 @@ package Membership {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:406a5b33c836d169768f0a815c741c93947507a005da7b753db8afb2a48ebb46",
+  "modelDigest": "blake3:14321ea8b3a1b8a099435b200b135401e79025b74908ffbf317e0c315c9c72f4",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_general_reference_membership.md",
@@ -586,7 +586,7 @@ package Membership {
         "name": "Vehicle",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:17fa0aee6b6b77b2da13b2ad2176cf227b4c715dfb45efd30d0054b33ee2efb2",
+        "presentationKey": "p:d789934cf2bfb0993c153b4e54907464544fdd5ea0ff66dce43683b3dcf60847",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -605,7 +605,7 @@ package Membership {
         "name": "owned",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:ea36b153e3ac0f6899186ccbbce9f2dec3835440dedb75c15ede882800e8942d",
+        "presentationKey": "p:f008df5911e0d041e5749c40b55ff68dda45771e9f4a89be80e17f52d9643b4c",
         "reference": 4,
         "source": 1,
         "stateSubaction": null,
@@ -633,7 +633,7 @@ package Membership {
         "name": "borrowed",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:768a802550094923cb91bb7a3bce1bafcffcabd327e2d1950b2886febcaa2bb6",
+        "presentationKey": "p:90e749897f39e69a984417039ba2038340c02150ec05aa7c87f5e3ec617b809a",
         "reference": 2,
         "source": 5,
         "stateSubaction": null,
@@ -661,7 +661,7 @@ package Membership {
         "name": "forwarded",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:9fce8381c52286eba133c08730260f17bdd3d3c209d86641db700254fc5fa5eb",
+        "presentationKey": "p:10a0d30c279237a81249eaa5232438e980364025b73c9e2d3feb0e071ca6b21f",
         "reference": 3,
         "source": 7,
         "stateSubaction": null,
@@ -680,7 +680,7 @@ package Membership {
         "name": "socket",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:a2e07b9c16933e544917d746bd8942b49438f61eada7a974af26fcbb0a5eb4bf",
+        "presentationKey": "p:a3268389ae3b134bee0bc7e33b69f469527ca26f43a037751fb05a55aa201a01",
         "reference": 5,
         "source": 3,
         "stateSubaction": null,

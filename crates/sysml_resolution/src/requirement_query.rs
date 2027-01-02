@@ -6,8 +6,8 @@
 
 use crate::SymbolId;
 
-pub use spec42_constraint_manifest::RequirementDerivedFactKind;
 pub use sysml_contract::{RequirementDerivedFactCollection, RequirementDerivedFactPrerequisite};
+pub use sysmvp_constraint_manifest::RequirementDerivedFactKind;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum RequirementDerivedFactOutcome {

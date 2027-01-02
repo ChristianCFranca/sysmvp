@@ -1,4 +1,4 @@
-//! `spec42/traceScope` and `spec42/traceView`: what a view of an element's trace can show, for a
+//! `sysmvp/traceScope` and `sysmvp/traceView`: what a view of an element's trace can show, for a
 //! person to choose, and the edit that declares the view in the model.
 
 use std::sync::Arc;
@@ -12,7 +12,7 @@ use super::Backend;
 use crate::session::snapshot::ServerStateSnapshot;
 
 impl Backend {
-    pub(super) async fn spec42_trace_scope(
+    pub(super) async fn sysmvp_trace_scope(
         &self,
         params: TraceScopeParams,
     ) -> Result<TraceScopeResult> {
@@ -25,7 +25,7 @@ impl Backend {
         .map_err(|_| Error::internal_error())
     }
 
-    pub(super) async fn spec42_trace_view(
+    pub(super) async fn sysmvp_trace_view(
         &self,
         params: TraceViewParams,
     ) -> Result<TraceViewResult> {

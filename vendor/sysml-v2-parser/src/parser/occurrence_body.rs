@@ -1082,7 +1082,7 @@ mod membership_tests {
 
     /// BNF places the multiplicity directly after the identification, before the typing part:
     /// `event occurrence zeroCrossingEvents[0..*] : ZeroCrossingEventDef` (Domain Libraries/
-    /// Analysis/StateSpaceRepresentation.sysml). Surfaced by spec42 Gap 33 once action bodies
+    /// Analysis/StateSpaceRepresentation.sysml). Surfaced by sysmvp Gap 33 once action bodies
     /// dispatched `event` members through `occurrence_usage`.
     #[test]
     fn occurrence_usage_retains_multiplicity_authored_before_the_typing() {

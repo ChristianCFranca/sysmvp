@@ -45,7 +45,7 @@ package Ambiguity {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:233d0527684a490df5259c60a136d1e36f7b3bd18b15d527330219aa9a71ea02") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:efe1f3451d5edb97805381e0ef434e0dd97a5f406d09678b24a52fe8076a338a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/ambiguous_unit_symbol.md") (qualified-name "Ambiguity"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/ambiguous_unit_symbol.md") (path (named (kind package) (name "Ambiguity")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "SI") (import (shape namespace) (recursive false))))))

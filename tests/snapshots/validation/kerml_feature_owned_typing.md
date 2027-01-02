@@ -43,7 +43,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f92e5a157c79aa55d4e0eb2d9bcc189ab7df45c639e7d900bdb5bb058261ce57"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c3c0d104b181ada11c9f6949d00ad48a5837ad5a89e448ae2654d66b99a432db"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_owned_typing.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_owned_typing.md") (qualified-name "Model::Mass"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

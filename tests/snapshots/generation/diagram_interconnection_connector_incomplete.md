@@ -54,7 +54,7 @@ package ConnectorIncomplete {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c055b456b5c5a7b71e771efd51179d86452ca6fd0f4d7de6a9197c87b6d03760") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0052d7fd2329b40407b84539158bba3e2df7906006922d472f172357f76b0575") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_interconnection_connector_incomplete.md") (qualified-name "ConnectorIncomplete"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_interconnection_connector_incomplete.md") (path (named (kind package) (name "ConnectorIncomplete")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -235,7 +235,7 @@ package ConnectorIncomplete {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:3fcc4e274a5a7b292d484095151cc90825ab3f76f17f3fa9a4ee48cd2aac12be",
+  "modelDigest": "blake3:47087378740202c286a2a46771ca98649916fe371e5f8f6012c008da617b079b",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_interconnection_connector_incomplete.md",
@@ -429,7 +429,7 @@ package ConnectorIncomplete {
         "name": "Assembly",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:d665bc3004e66c4a18fdea0ea7a080507927de81ff6c121094238c62cb064bd0",
+        "presentationKey": "p:cb1721c3fc052419c7460ae5200b6e87e834b72a7168768929647b787cc2481e",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -448,7 +448,7 @@ package ConnectorIncomplete {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:57f2e0843d57d0d3c4e70ef80e34174bd9465af9ad716138f2220f75987a1222",
+        "presentationKey": "p:bee8d3ac8c38d2a3d3a09fc6e6eda408325bc2d685b0e2ec96fd259b99147f50",
         "reference": 4,
         "source": 2,
         "stateSubaction": null,
@@ -467,7 +467,7 @@ package ConnectorIncomplete {
         "name": "input",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:a134db7594df63875b0bdbf64083f415c844773ecc34ab089bf25952e210e751",
+        "presentationKey": "p:5a3d49bd32c1d1154dd52b6b56e26599cad9bff8b6e0479f77a0713870ff4665",
         "reference": 2,
         "source": 1,
         "stateSubaction": null,

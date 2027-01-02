@@ -75,7 +75,7 @@ package '1d-Parts Tree with Reference' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:88f1f34bcea9d8ccaeab85af38e7e8d3ed73c6a2ac2512e150c2fa8712de7dd9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6c71b19b73197a7b65eb41a8f33dc029fa4a1ab9ee32b271fe787371feb50ccd"))
   (declarations
     (declaration (id (node (document "memory://snapshot/1d_parts_tree_with_reference.md") (qualified-name "1d-Parts Tree with Reference"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/1d_parts_tree_with_reference.md") (qualified-name "1d-Parts Tree with Reference::Definitions"))) (kind package) (membership (kind owning) (visibility default)))

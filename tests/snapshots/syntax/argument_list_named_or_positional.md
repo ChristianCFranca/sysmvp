@@ -53,7 +53,7 @@ package Arguments {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:afd89e033339703b80e6045d45f9f0d85378e95d63f2b480d2bb88a4269cb936") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:d8e363d76ef2f9a55e6137e4d94ca7b638bd7b095b7e3969817a532f5d168326") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/argument_list_named_or_positional.md") (qualified-name "Arguments"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/argument_list_named_or_positional.md") (path (named (kind package) (name "Arguments")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

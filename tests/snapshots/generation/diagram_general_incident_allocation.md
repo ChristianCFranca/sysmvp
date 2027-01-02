@@ -47,7 +47,7 @@ package Deployment {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e25bbbee0535dd8ea36ce518253f7a8e9a30a9210220ff042d12850b61e5ac28") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dda55bfdabee845858d02fd25a21e9fa49059240f9be9bb3f23f09e268c13a0f") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_general_incident_allocation.md") (qualified-name "Deployment"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_incident_allocation.md") (path (named (kind package) (name "Deployment")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -633,7 +633,7 @@ package Deployment {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:5141219810d78eb9848d46b444aeee979022c73a7f26917cbddf4c15871e4c84",
+  "modelDigest": "blake3:1d5432472ac3d3068b609b2ecade5761e43fc6c5bc58aa3874c928bfc0393a1b",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_general_incident_allocation.md",
@@ -919,7 +919,7 @@ package Deployment {
         "name": "workerA",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:568d42228ae16486e8e1329a09a3c6717b0a42e99dcbe97ae42fc9261b8b86c8",
+        "presentationKey": "p:237b510bcfbbba0e1a535f7b3922213371ec2b3ca0a456e95450b117702f87b4",
         "reference": 4,
         "source": 0,
         "stateSubaction": null,
@@ -944,7 +944,7 @@ package Deployment {
         "name": "workerB",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:b07e676c2d91914a53bc94fc6287a91d0e27f2ac31bbf8f6a3af3092a7b559af",
+        "presentationKey": "p:19a3faa6071e498c9a15d544c60cf8eaf4451286b7a62bba25e3bce5a496a50d",
         "reference": 5,
         "source": 2,
         "stateSubaction": null,
@@ -969,7 +969,7 @@ package Deployment {
         "name": "cpu",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:e6831313dc8e17958f654f954ec1085534ade736914e973a1c07e8716d0b790e",
+        "presentationKey": "p:d344b6b74a0be6dd38b0b3f096d9611798224ebebe6c36ab09776cbf6800cff5",
         "reference": 2,
         "source": 4,
         "stateSubaction": null,
@@ -994,7 +994,7 @@ package Deployment {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:41ae79576397467ffd0497522da771c24a6421305aff3d7d7463eaeb53f381a0",
+        "presentationKey": "p:f98402759ff8837bcafe4e654689d869352238d0d7343661ed0fba40081ddfc0",
         "reference": 7,
         "source": 6,
         "stateSubaction": null,
@@ -1013,7 +1013,7 @@ package Deployment {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:cc57a60127b13617e82ec7b3ac52bc81d7e3264cb623fbf6e2445a6390cdc6b3",
+        "presentationKey": "p:0f99f6ca500813f00173ea518b16c9710b05fa39aae9483ca2cea0ab4cbb5e82",
         "reference": 8,
         "source": 9,
         "stateSubaction": null,

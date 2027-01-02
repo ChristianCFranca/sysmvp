@@ -9,11 +9,11 @@ fn read_table(
     uri: &str,
 ) -> (serde_json::Value, serde_json::Value, serde_json::Value) {
     use serde_json::json;
-    let catalog = session.request("spec42/diagramViews", json!({ "modelUri": uri }));
+    let catalog = session.request("sysmvp/diagramViews", json!({ "modelUri": uri }));
     let view = &catalog["result"]["views"][0];
     let digest = &catalog["result"]["modelDigest"];
     let projection = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         json!({ "modelUri": uri, "handle": view["handle"], "expectedModelDigest": digest }),
     );
     let product: serde_json::Value = serde_json::from_str(
@@ -49,7 +49,7 @@ fn open_table_session_with(
     std::fs::write(path, text).expect("model source");
     let uri = url::Url::from_file_path(path).unwrap().to_string();
     let root_uri = url::Url::from_directory_path(path.parent().unwrap()).unwrap();
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib)]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib)]);
     session.request("initialize", json!({
         "processId": null, "rootUri": root_uri, "initializationOptions": options,
         "capabilities": { "workspace": { "applyEdit": true, "workspaceEdit": { "documentChanges": true } } }
@@ -98,7 +98,7 @@ fn requirement_documentation_table_edit_changes_only_the_authored_body() {
     let (handle, digest, table) = read_table(&mut session, &uri);
     let rows = table["rows"].as_array().expect("table rows");
     let row = |name| rows.iter().position(|row| row["cells"][1] == name).unwrap();
-    let method = "spec42/modelEdit";
+    let method = "sysmvp/modelEdit";
     let mut params = json!({
         "projectUri": uri, "modelDigest": digest, "viewHandle": handle,
         "target": { "kind": "documentation", "row": row("Brake 🧪") },
@@ -106,7 +106,7 @@ fn requirement_documentation_table_edit_changes_only_the_authored_body() {
 
     // Affordances are the planner's answers: the library row and the ambiguous row are absent.
     let affordances = session.request(
-        "spec42/modelEditAffordances",
+        "sysmvp/modelEditAffordances",
         json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle }),
     );
     let targets = affordances["result"]["targets"]
@@ -274,7 +274,7 @@ fn requirement_table_value_edit_replaces_one_authored_expression() {
     assert_eq!(rows[row("Calculated")]["cells"][threshold], "3");
 
     let affordances = session.request(
-        "spec42/modelEditAffordances",
+        "sysmvp/modelEditAffordances",
         json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle }),
     );
     let value = |row, column| json!({ "kind": "featureValue", "row": row, "column": column });
@@ -287,7 +287,7 @@ fn requirement_table_value_edit_replaces_one_authored_expression() {
     assert!(!targets.contains(&value(row("Derived"), threshold)));
     assert!(!targets.contains(&value(limit, column("both"))));
 
-    let method = "spec42/modelEdit";
+    let method = "sysmvp/modelEdit";
     let mut params = json!({
         "projectUri": uri, "modelDigest": digest, "viewHandle": handle,
         "target": value(limit, threshold),
@@ -379,7 +379,7 @@ fn table_name_edit_renames_the_element_and_its_references() {
     let (handle, digest, table) = read_table(&mut session, &uri);
     let rows = table["rows"].as_array().expect("table rows");
     let row = |name| rows.iter().position(|row| row["cells"][1] == name).unwrap();
-    let method = "spec42/modelEdit";
+    let method = "sysmvp/modelEdit";
     let mut params = json!({
         "projectUri": uri, "modelDigest": digest, "viewHandle": handle,
         "target": { "kind": "name", "row": row("Speed") },
@@ -444,7 +444,7 @@ fn table_identifier_edit_changes_inserts_and_removes_short_names() {
     let (handle, digest, table) = read_table(&mut session, &uri);
     let rows = table["rows"].as_array().expect("table rows");
     let row = |name| rows.iter().position(|row| row["cells"][1] == name).unwrap();
-    let method = "spec42/modelEdit";
+    let method = "sysmvp/modelEdit";
     let edit = |row: usize, value: Option<&str>| {
         let mut params = json!({
             "projectUri": uri, "modelDigest": digest, "viewHandle": handle,
@@ -456,7 +456,7 @@ fn table_identifier_edit_changes_inserts_and_removes_short_names() {
         params
     };
     let affordances = session.request(
-        "spec42/modelEditAffordances",
+        "sysmvp/modelEditAffordances",
         json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle }),
     );
     assert!(affordances["result"]["targets"]
@@ -555,7 +555,7 @@ fn table_rows_are_added_to_the_exposed_package_and_deleted_when_unreferenced() {
         "}\n",
     );
     let (mut session, uri) = open_table_session(stdlib.path(), &path, text, 1);
-    let catalog = session.request("spec42/diagramViews", json!({ "modelUri": uri }));
+    let catalog = session.request("sysmvp/diagramViews", json!({ "modelUri": uri }));
     let digest = catalog["result"]["modelDigest"].clone();
     let views = catalog["result"]["views"].as_array().unwrap();
     let handle = |name: &str| {
@@ -567,18 +567,18 @@ fn table_rows_are_added_to_the_exposed_package_and_deleted_when_unreferenced() {
     };
     let (table, named, empty) = (handle("table"), handle("named"), handle("empty"));
     let projection = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         json!({ "modelUri": uri, "handle": table, "expectedModelDigest": digest }),
     );
     let product: serde_json::Value =
         serde_json::from_str(projection["result"]["productJson"].as_str().unwrap()).unwrap();
     let rows = product["elementTable"]["rows"].as_array().unwrap();
     let row = |name| rows.iter().position(|row| row["cells"][1] == name).unwrap();
-    let method = "spec42/modelEdit";
+    let method = "sysmvp/modelEdit";
     let params = |handle: &serde_json::Value, target: serde_json::Value| json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle, "target": target });
     let affordances = |session: &mut TestSession, handle: &serde_json::Value| {
         session.request(
-            "spec42/modelEditAffordances",
+            "sysmvp/modelEditAffordances",
             json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle }),
         )["result"]["targets"]
             .clone()
@@ -664,7 +664,7 @@ fn satisfaction_matrix_cells_add_and_remove_satisfy_members() {
         "    part def Battery;\n",
         "    view matrix : StandardViewDefinitions::GridView {\n",
         "        expose Requirements::*; expose vehicle; expose charger; expose Battery;\n",
-        "        render Spec42ViewRenderings::asSatisfactionMatrix;\n",
+        "        render SysMVPViewRenderings::asSatisfactionMatrix;\n",
         "    }\n",
         "}\n",
     );
@@ -675,7 +675,7 @@ fn satisfaction_matrix_cells_add_and_remove_satisfy_members() {
         1,
         json!({ "libraryPaths": [renderings] }),
     );
-    let catalog = session.request("spec42/diagramViews", json!({ "modelUri": uri }));
+    let catalog = session.request("sysmvp/diagramViews", json!({ "modelUri": uri }));
     let digest = catalog["result"]["modelDigest"].clone();
     let handle = catalog["result"]["views"]
         .as_array()
@@ -685,7 +685,7 @@ fn satisfaction_matrix_cells_add_and_remove_satisfy_members() {
         .expect("matrix view")["handle"]
         .clone();
     let projection = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         json!({ "modelUri": uri, "handle": handle, "expectedModelDigest": digest }),
     );
     let product: serde_json::Value = serde_json::from_str(
@@ -719,7 +719,7 @@ fn satisfaction_matrix_cells_add_and_remove_satisfy_members() {
         |row: usize, column: usize| json!({ "kind": "matrixCell", "row": row, "column": column });
 
     let affordances = session.request(
-        "spec42/modelEditAffordances",
+        "sysmvp/modelEditAffordances",
         json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle }),
     );
     let offered = affordances["result"]["targets"]
@@ -737,7 +737,7 @@ fn satisfaction_matrix_cells_add_and_remove_satisfy_members() {
             "projectUri": uri, "modelDigest": digest, "viewHandle": handle,
             "target": cell(row, column), "value": "",
         });
-        let (response, edit) = session.request_with_workspace_edit("spec42/modelEdit", params);
+        let (response, edit) = session.request_with_workspace_edit("sysmvp/modelEdit", params);
         assert_eq!(response["result"]["state"], "applied", "{response}");
         edit.expect("workspace edit")["documentChanges"][0]["edits"][0].clone()
     };
@@ -779,7 +779,7 @@ fn general_view_nodes_rename_add_usages_and_delete() {
         "}\n",
     );
     let (mut session, uri) = open_table_session(stdlib.path(), &path, text, 1);
-    let catalog = session.request("spec42/diagramViews", json!({ "modelUri": uri }));
+    let catalog = session.request("sysmvp/diagramViews", json!({ "modelUri": uri }));
     let digest = catalog["result"]["modelDigest"].clone();
     let handle = catalog["result"]["views"]
         .as_array()
@@ -789,7 +789,7 @@ fn general_view_nodes_rename_add_usages_and_delete() {
         .expect("structure view")["handle"]
         .clone();
     let projection = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         json!({ "modelUri": uri, "handle": handle, "expectedModelDigest": digest }),
     );
     let product: serde_json::Value = serde_json::from_str(
@@ -810,7 +810,7 @@ fn general_view_nodes_rename_add_usages_and_delete() {
     let (car, engine, spare, vehicle) = (key("Car"), key("Engine"), key("Spare"), key("Vehicle"));
 
     let affordances = session.request(
-        "spec42/modelEditAffordances",
+        "sysmvp/modelEditAffordances",
         json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle }),
     );
     let offered = affordances["result"]["targets"]
@@ -823,7 +823,7 @@ fn general_view_nodes_rename_add_usages_and_delete() {
     assert!(offered.contains(&json!({ "kind": "deleteNode", "node": spare })));
     assert!(!offered.contains(&json!({ "kind": "deleteNode", "node": engine })));
 
-    let method = "spec42/modelEdit";
+    let method = "sysmvp/modelEdit";
     let edit = |target: serde_json::Value, value: &str| {
         json!({
             "projectUri": uri, "modelDigest": digest, "viewHandle": handle,
@@ -900,7 +900,7 @@ fn edits_report_what_they_created_and_views_can_expose_it() {
         "}\n",
     );
     let (mut session, uri) = open_table_session(stdlib.path(), &path, text, 1);
-    let catalog = session.request("spec42/diagramViews", json!({ "modelUri": uri }));
+    let catalog = session.request("sysmvp/diagramViews", json!({ "modelUri": uri }));
     let digest = catalog["result"]["modelDigest"].clone();
     let views = catalog["result"]["views"].as_array().unwrap().clone();
     let handle = |name: &str| {
@@ -912,7 +912,7 @@ fn edits_report_what_they_created_and_views_can_expose_it() {
     };
     let narrow = handle("narrow");
     let projection = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         json!({ "modelUri": uri, "handle": narrow, "expectedModelDigest": digest }),
     );
     let product: serde_json::Value =
@@ -933,7 +933,7 @@ fn edits_report_what_they_created_and_views_can_expose_it() {
         }
         params
     };
-    let method = "spec42/modelEdit";
+    let method = "sysmvp/modelEdit";
     let (response, _) = session.request_with_workspace_edit(
         method,
         params(
@@ -999,7 +999,7 @@ fn diagram_usages_are_typed_by_a_chosen_definition() {
         "}\n",
     );
     let (mut session, uri) = open_table_session(stdlib.path(), &path, text, 1);
-    let catalog = session.request("spec42/diagramViews", json!({ "modelUri": uri }));
+    let catalog = session.request("sysmvp/diagramViews", json!({ "modelUri": uri }));
     let digest = catalog["result"]["modelDigest"].clone();
     let handle = catalog["result"]["views"]
         .as_array()
@@ -1009,7 +1009,7 @@ fn diagram_usages_are_typed_by_a_chosen_definition() {
         .expect("structure view")["handle"]
         .clone();
     let projection = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         json!({ "modelUri": uri, "handle": handle, "expectedModelDigest": digest }),
     );
     let product: serde_json::Value =
@@ -1025,7 +1025,7 @@ fn diagram_usages_are_typed_by_a_chosen_definition() {
     };
     let types = |session: &mut TestSession, usage: &str| {
         session.request(
-            "spec42/modelEditTypes",
+            "sysmvp/modelEditTypes",
             json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle, "usage": usage }),
         )["result"]["types"]
             .clone()
@@ -1052,7 +1052,7 @@ fn diagram_usages_are_typed_by_a_chosen_definition() {
         })
     };
     let inserted = |session: &mut TestSession, params| {
-        let (response, edit) = session.request_with_workspace_edit("spec42/modelEdit", params);
+        let (response, edit) = session.request_with_workspace_edit("sysmvp/modelEdit", params);
         assert_eq!(response["result"]["state"], "applied", "{response}");
         edit.expect("workspace edit")["documentChanges"][0]["edits"][0]["newText"].clone()
     };
@@ -1084,7 +1084,7 @@ fn diagram_usages_are_typed_by_a_chosen_definition() {
         "        attribute mass : Mass;\n"
     );
     let (response, edit) = session.request_with_workspace_edit(
-        "spec42/modelEdit",
+        "sysmvp/modelEdit",
         add("Car", "attribute", "m", "Vehicle::Wheel"),
     );
     assert!(edit.is_none());
@@ -1114,7 +1114,7 @@ fn interconnection_ports_are_connected_in_their_shared_context() {
         "}\n",
     );
     let (mut session, uri) = open_table_session(stdlib.path(), &path, text, 1);
-    let catalog = session.request("spec42/diagramViews", json!({ "modelUri": uri }));
+    let catalog = session.request("sysmvp/diagramViews", json!({ "modelUri": uri }));
     let digest = catalog["result"]["modelDigest"].clone();
     let handle = catalog["result"]["views"]
         .as_array()
@@ -1124,7 +1124,7 @@ fn interconnection_ports_are_connected_in_their_shared_context() {
         .expect("wiring view")["handle"]
         .clone();
     let projection = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         json!({ "modelUri": uri, "handle": handle, "expectedModelDigest": digest }),
     );
     let product: serde_json::Value =
@@ -1145,7 +1145,7 @@ fn interconnection_ports_are_connected_in_their_shared_context() {
     let (output, input, engine, drive) = (key("output"), key("input"), key("engine"), key("drive"));
 
     let affordances = session.request(
-        "spec42/modelEditAffordances",
+        "sysmvp/modelEditAffordances",
         json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle }),
     );
     let offered = affordances["result"]["targets"]
@@ -1165,7 +1165,7 @@ fn interconnection_ports_are_connected_in_their_shared_context() {
         })
     };
     let (response, edit) =
-        session.request_with_workspace_edit("spec42/modelEdit", connect(&output, &input));
+        session.request_with_workspace_edit("sysmvp/modelEdit", connect(&output, &input));
     assert_eq!(response["result"]["state"], "applied", "{response}");
     assert_eq!(
         edit.expect("workspace edit")["documentChanges"][0]["edits"],
@@ -1176,7 +1176,7 @@ fn interconnection_ports_are_connected_in_their_shared_context() {
     );
     // An end cannot contain the other.
     let (response, edit) =
-        session.request_with_workspace_edit("spec42/modelEdit", connect(&drive, &output));
+        session.request_with_workspace_edit("sysmvp/modelEdit", connect(&drive, &output));
     assert!(edit.is_none());
     assert_eq!(refusal_code(&response), "not-connectable");
 }
@@ -1204,7 +1204,7 @@ fn a_drawn_connection_is_deleted_through_the_usage_that_declares_it() {
         "}\n",
     );
     let (mut session, uri) = open_table_session(stdlib.path(), &path, text, 1);
-    let catalog = session.request("spec42/diagramViews", json!({ "modelUri": uri }));
+    let catalog = session.request("sysmvp/diagramViews", json!({ "modelUri": uri }));
     let digest = catalog["result"]["modelDigest"].clone();
     let handle = catalog["result"]["views"]
         .as_array()
@@ -1214,7 +1214,7 @@ fn a_drawn_connection_is_deleted_through_the_usage_that_declares_it() {
         .expect("wiring view")["handle"]
         .clone();
     let projection = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         json!({ "modelUri": uri, "handle": handle, "expectedModelDigest": digest }),
     );
     let product: serde_json::Value =
@@ -1230,7 +1230,7 @@ fn a_drawn_connection_is_deleted_through_the_usage_that_declares_it() {
     let declared_by =
         nodes[connection["origin"].as_u64().unwrap() as usize]["presentationKey"].clone();
     let affordances = session.request(
-        "spec42/modelEditAffordances",
+        "sysmvp/modelEditAffordances",
         json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle }),
     );
     let delete = json!({ "kind": "deleteNode", "node": declared_by });
@@ -1242,7 +1242,7 @@ fn a_drawn_connection_is_deleted_through_the_usage_that_declares_it() {
         "{affordances}"
     );
     let (response, edit) = session.request_with_workspace_edit(
-        "spec42/modelEdit",
+        "sysmvp/modelEdit",
         json!({
             "projectUri": uri, "modelDigest": digest, "viewHandle": handle,
             "target": delete, "value": "",
@@ -1284,7 +1284,7 @@ fn view_layouts_are_filed_under_the_project_root_and_moved_nodes_are_drawn_there
     )
     .unwrap();
     let uri = url::Url::from_file_path(&path).unwrap().to_string();
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
     session.request("initialize", json!({
         "processId": null, "rootUri": url::Url::from_directory_path(root.path()).unwrap(),
         "capabilities": { "workspace": { "applyEdit": true, "workspaceEdit": { "documentChanges": true } } }
@@ -1292,7 +1292,7 @@ fn view_layouts_are_filed_under_the_project_root_and_moved_nodes_are_drawn_there
     session.notify("initialized", json!({}));
     session.did_open(&uri, text, 1);
     session.wait_for_publications(&[&uri]);
-    let catalog = session.request("spec42/diagramViews", json!({ "modelUri": uri }));
+    let catalog = session.request("sysmvp/diagramViews", json!({ "modelUri": uri }));
     let digest = catalog["result"]["modelDigest"].clone();
     let handle = catalog["result"]["views"]
         .as_array()
@@ -1302,13 +1302,13 @@ fn view_layouts_are_filed_under_the_project_root_and_moved_nodes_are_drawn_there
         .unwrap_or_else(|| panic!("structure view in {catalog}"))["handle"]
         .clone();
     let projection = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         json!({ "modelUri": uri, "handle": handle, "expectedModelDigest": digest }),
     );
     let product: serde_json::Value =
         serde_json::from_str(projection["result"]["productJson"].as_str().unwrap()).unwrap();
     let layout = session.request(
-        "spec42/viewLayout",
+        "sysmvp/viewLayout",
         json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle }),
     );
     let layout = &layout["result"];
@@ -1316,7 +1316,7 @@ fn view_layouts_are_filed_under_the_project_root_and_moved_nodes_are_drawn_there
         root.path()
             .canonicalize()
             .unwrap()
-            .join(".spec42/layout/structure/Vehicle.sysml.json"),
+            .join(".sysmvp/layout/structure/Vehicle.sysml.json"),
     )
     .unwrap();
     assert_eq!(layout["file"], json!(expected), "{layout}");
@@ -1338,7 +1338,7 @@ fn view_layouts_are_filed_under_the_project_root_and_moved_nodes_are_drawn_there
 
     let draw = |session: &mut TestSession, positions: serde_json::Value| {
         session.request(
-            "spec42/draw",
+            "sysmvp/draw",
             json!({
                 "modelDigest": digest, "viewHandle": handle, "presentationRevision": 1,
                 "product": product, "positions": positions,
@@ -1383,7 +1383,7 @@ fn ports_are_connected_by_a_chosen_interface_definition() {
         "}\n",
     );
     let (mut session, uri) = open_table_session(stdlib.path(), &path, text, 1);
-    let catalog = session.request("spec42/diagramViews", json!({ "modelUri": uri }));
+    let catalog = session.request("sysmvp/diagramViews", json!({ "modelUri": uri }));
     let digest = catalog["result"]["modelDigest"].clone();
     let handle = catalog["result"]["views"]
         .as_array()
@@ -1393,7 +1393,7 @@ fn ports_are_connected_by_a_chosen_interface_definition() {
         .expect("wiring view")["handle"]
         .clone();
     let projection = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         json!({ "modelUri": uri, "handle": handle, "expectedModelDigest": digest }),
     );
     let product: serde_json::Value =
@@ -1408,7 +1408,7 @@ fn ports_are_connected_by_a_chosen_interface_definition() {
             .clone()
     };
     let types = session.request(
-        "spec42/modelEditTypes",
+        "sysmvp/modelEditTypes",
         json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle, "usage": "interface" }),
     );
     assert_eq!(
@@ -1423,14 +1423,14 @@ fn ports_are_connected_by_a_chosen_interface_definition() {
         })
     };
     let (response, edit) =
-        session.request_with_workspace_edit("spec42/modelEdit", connect("Plant::ShaftLink"));
+        session.request_with_workspace_edit("sysmvp/modelEdit", connect("Plant::ShaftLink"));
     assert_eq!(response["result"]["state"], "applied", "{response}");
     assert_eq!(
         edit.unwrap()["documentChanges"][0]["edits"][0]["newText"],
         "        interface : ShaftLink connect engine.output to gearbox.input;\n"
     );
     let (response, edit) =
-        session.request_with_workspace_edit("spec42/modelEdit", connect("Plant::Shaft"));
+        session.request_with_workspace_edit("sysmvp/modelEdit", connect("Plant::Shaft"));
     assert!(edit.is_none());
     assert_eq!(refusal_code(&response), "wrong-type");
     // An interface connects ports, not parts.
@@ -1438,7 +1438,7 @@ fn ports_are_connected_by_a_chosen_interface_definition() {
         "projectUri": uri, "modelDigest": digest, "viewHandle": handle, "value": "",
         "target": { "kind": "connect", "from": key("engine"), "to": key("gearbox"), "typedBy": "Plant::ShaftLink" },
     });
-    let (response, edit) = session.request_with_workspace_edit("spec42/modelEdit", parts);
+    let (response, edit) = session.request_with_workspace_edit("sysmvp/modelEdit", parts);
     assert!(edit.is_none());
     assert_eq!(refusal_code(&response), "not-connectable");
 }
@@ -1498,7 +1498,7 @@ fn diagram_views_returns_the_webshop_catalog_over_the_lsp() {
         .expect("Views.sysml URI")
         .to_string();
 
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
     let root_uri = url::Url::from_directory_path(&webshop).expect("workspace root URI");
     session.initialize_with_root("diagram-views-test", &root_uri);
     let models = open_workspace_models(&mut session, &webshop);
@@ -1522,7 +1522,7 @@ fn diagram_views_returns_the_webshop_catalog_over_the_lsp() {
     );
 
     let response = session.request(
-        "spec42/diagramViews",
+        "sysmvp/diagramViews",
         serde_json::json!({ "modelUri": views_uri }),
     );
     assert!(response.get("error").is_none(), "LSP response: {response}");
@@ -1572,7 +1572,7 @@ fn diagram_views_returns_the_webshop_catalog_over_the_lsp() {
         .find(|view| view["name"] == "checkoutPipeline")
         .unwrap_or_else(|| panic!("checkoutPipeline view: {response}"));
     let diagram = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         serde_json::json!({
             "modelUri": views_uri,
             "handle": pipeline["handle"],
@@ -1599,7 +1599,7 @@ fn diagram_views_returns_the_webshop_catalog_over_the_lsp() {
     assert_eq!(product["modelDigest"], response["result"]["modelDigest"]);
 
     let stale = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         serde_json::json!({
             "modelUri": views_uri,
             "handle": pipeline["handle"],
@@ -1632,7 +1632,7 @@ fn diagram_presentation_keys_survive_range_changes_and_fresh_session() {
         .unwrap()
         .to_string();
     let read_keys = |session: &mut TestSession| {
-        let catalog = session.request("spec42/diagramViews", serde_json::json!({"modelUri":uri}));
+        let catalog = session.request("sysmvp/diagramViews", serde_json::json!({"modelUri":uri}));
         let view = catalog["result"]["views"]
             .as_array()
             .unwrap()
@@ -1640,7 +1640,7 @@ fn diagram_presentation_keys_survive_range_changes_and_fresh_session() {
             .find(|view| view["name"] == "structure")
             .unwrap();
         let response = session.request(
-            "spec42/diagram",
+            "sysmvp/diagram",
             serde_json::json!({"modelUri":uri,
             "handle":view["handle"],"expectedModelDigest":catalog["result"]["modelDigest"]}),
         );
@@ -1666,7 +1666,7 @@ fn diagram_presentation_keys_survive_range_changes_and_fresh_session() {
         assert!(keys.iter().all(|key| !key.is_empty()));
         (product.model_digest, keys)
     };
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
     session.initialize_with_root("presentation-range", &root_uri);
     let models = open_workspace_models(&mut session, &root);
     let uris = models
@@ -1695,7 +1695,7 @@ fn diagram_presentation_keys_survive_range_changes_and_fresh_session() {
     );
     drop(session);
 
-    let mut fresh = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    let mut fresh = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
     fresh.initialize_with_root("presentation-fresh", &root_uri);
     for (model_uri, text) in &models {
         fresh.did_open(
@@ -1721,7 +1721,7 @@ fn sequence_products_survive_live_anonymous_nested_and_recovery_edits() {
     let workspace = tempfile::tempdir().unwrap();
     let path = workspace.path().join("Model.sysml");
     let uri = url::Url::from_file_path(&path).unwrap().to_string();
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
     session.initialize_with_root(
         "sequence-live-edits",
         &url::Url::from_directory_path(workspace.path()).unwrap(),
@@ -1750,7 +1750,7 @@ fn sequence_products_survive_live_anonymous_nested_and_recovery_edits() {
         }
         session.wait_for_publications(&[&uri]);
         session.barrier();
-        let catalog = session.request("spec42/diagramViews", serde_json::json!({"modelUri": uri}));
+        let catalog = session.request("sysmvp/diagramViews", serde_json::json!({"modelUri": uri}));
         let view = catalog["result"]["views"]
             .as_array()
             .unwrap()
@@ -1759,7 +1759,7 @@ fn sequence_products_survive_live_anonymous_nested_and_recovery_edits() {
             .expect("selected view survives the edit");
         let digest = catalog["result"]["modelDigest"].clone();
         let response = session.request(
-            "spec42/diagram",
+            "sysmvp/diagram",
             serde_json::json!({
                 "modelUri": uri, "handle": view["handle"], "expectedModelDigest": digest,
             }),
@@ -1795,7 +1795,7 @@ fn sequence_products_survive_live_anonymous_nested_and_recovery_edits() {
         if let Some(previous) = previous_digest {
             assert_ne!(digest, previous, "each edit publishes a new identity");
             let stale = session.request(
-                "spec42/diagram",
+                "sysmvp/diagram",
                 serde_json::json!({
                     "modelUri": uri, "handle": view["handle"], "expectedModelDigest": previous,
                 }),
@@ -1820,7 +1820,7 @@ fn diagram_presentation_selects_and_draws_closed_sources_on_one_publication() {
     let uri = url::Url::from_file_path(root.join("Views.sysml"))
         .unwrap()
         .to_string();
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
     session.initialize_with_root(
         "diagram-presentation-test",
         &url::Url::from_directory_path(&root).unwrap(),
@@ -1858,7 +1858,7 @@ fn diagram_presentation_selects_and_draws_closed_sources_on_one_publication() {
     assert_eq!(product["selectedView"]["kind"], selected["kind"]);
     let known = serde_json::json!({"modelDigest":result["modelDigest"],"selection":result["selection"],"expanded":[]});
     let unchanged = session.request_once(
-        "spec42/diagramPresentation",
+        "sysmvp/diagramPresentation",
         request(
             result["selection"].clone(),
             known.clone(),
@@ -1878,13 +1878,13 @@ fn diagram_presentation_selects_and_draws_closed_sources_on_one_publication() {
         .unwrap();
     let selection = serde_json::json!({"kind":other["kind"],"reference":other["reference"]});
     let switched = session.request_once(
-        "spec42/diagramPresentation",
+        "sysmvp/diagramPresentation",
         request(selection, known.clone(), serde_json::json!([])),
     );
     assert_eq!(switched["result"]["state"], "ready", "{switched}");
     assert_eq!(switched["result"]["selectedHandle"], other["handle"]);
     let expanded = session.request_once(
-        "spec42/diagramPresentation",
+        "sysmvp/diagramPresentation",
         request(
             result["selection"].clone(),
             known.clone(),
@@ -1898,7 +1898,7 @@ fn diagram_presentation_selects_and_draws_closed_sources_on_one_publication() {
     let mut removed = result["selection"].clone();
     removed["reference"]["qualifiedName"] = "NoLongerAuthored".into();
     let fallback = session.request_once(
-        "spec42/diagramPresentation",
+        "sysmvp/diagramPresentation",
         request(removed, known.clone(), serde_json::json!(["old-view-row"])),
     );
     assert_eq!(fallback["result"]["state"], "ready", "{fallback}");
@@ -1948,7 +1948,7 @@ fn diagram_presentation_offers_the_default_view_of_a_document_without_views() {
             .unwrap()
             .to_string()
     };
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
     session.initialize_with_root(
         "diagram-default-view-test",
         &url::Url::from_directory_path(&root).unwrap(),
@@ -2002,7 +2002,7 @@ fn diagram_presentation_offers_the_default_view_of_a_document_without_views() {
         "expanded": [],
     });
     let unchanged = session.request_once(
-        "spec42/diagramPresentation",
+        "sysmvp/diagramPresentation",
         request("model.sysml", result["selection"].clone(), known),
     );
     assert_eq!(unchanged["result"]["state"], "unchanged", "{unchanged}");
@@ -2031,7 +2031,7 @@ fn adding_the_default_view_to_the_model_declares_an_equivalent_authored_view() {
     let uri = url::Url::from_file_path(root.join("model.sysml"))
         .unwrap()
         .to_string();
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
     // The action is a versioned document edit, which the client must support.
     session.initialize_with_root_and_capabilities(
         "diagram-add-default-view-test",
@@ -2056,13 +2056,13 @@ fn adding_the_default_view_to_the_model_declares_an_equivalent_authored_view() {
         "textDocument/codeAction",
         serde_json::json!({"textDocument":{"uri":uri},
             "range":{"start":{"line":0,"character":0},"end":{"line":0,"character":0}},
-            "context":{"diagnostics":[],"only":["source.spec42.addDefaultView"]}}),
+            "context":{"diagnostics":[],"only":["source.sysmvp.addDefaultView"]}}),
     );
     let actions = actions["result"].as_array().expect("code actions");
     let [action] = actions.as_slice() else {
         panic!("one add-default-view action: {actions:?}");
     };
-    assert_eq!(action["kind"], "source.spec42.addDefaultView");
+    assert_eq!(action["kind"], "source.sysmvp.addDefaultView");
     let document = &action["edit"]["documentChanges"][0];
     assert_eq!(document["textDocument"]["version"], 1);
     let [edit] = document["edits"].as_array().unwrap().as_slice() else {
@@ -2131,7 +2131,7 @@ fn diagram_presentation_reports_a_view_no_standard_view_definition_types() {
     let uri = url::Url::from_file_path(root.join("model.sysml"))
         .unwrap()
         .to_string();
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
     session.initialize_with_root(
         "diagram-nonstandard-view-test",
         &url::Url::from_directory_path(&root).unwrap(),
@@ -2182,7 +2182,7 @@ fn diagram_presentation_lists_the_namespaces_that_own_each_view() {
     let uri = url::Url::from_file_path(root.join("model.sysml"))
         .unwrap()
         .to_string();
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
     session.initialize_with_root(
         "diagram-view-namespaces-test",
         &url::Url::from_directory_path(&root).unwrap(),

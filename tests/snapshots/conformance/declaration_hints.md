@@ -52,7 +52,7 @@ package Declarations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:22ca0f3217afe51a8671935032a7f5441d40b57ffd4e9e80dc13d1b87dc4983d"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:e8e47f527d76ab45e6c0dc2fb208ad7487e76a06ca966bfb8bbc6bd79c41a1c3"))
   (declarations
     (declaration (id (node (document "memory://snapshot/declaration_hints.md") (qualified-name "Declarations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/declaration_hints.md") (qualified-name "Declarations::Redefines"))) (kind part-def) (membership (kind owning) (visibility default)))

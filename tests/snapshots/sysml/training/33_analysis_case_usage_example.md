@@ -129,7 +129,7 @@ package 'Analysis Case Usage Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5ece4ae2cf1dbdffc9d6f2598ea387827d9d2742e8eceb102bb87641da1aa8cd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f8941864e50212a3201ef86fb0b7f4dd9d4992855a3ff25c871f3f36df049740"))
   (declarations
     (declaration (id (node (document "memory://snapshot/33_analysis_case_usage_example.md") (qualified-name "Analysis Case Usage Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/33_analysis_case_usage_example.md") (path (named (kind package) (name "Analysis Case Usage Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Analysis Case Definition Example") (import (shape namespace) (recursive false))))))

@@ -46,7 +46,7 @@ package Occurrences {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a81250190c903b3f564ee617e8a89668fc41a984855d969102d672b95098b340"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:08246f0688cb94bc0b7a8ec53fbe0f030843c9dd9898358c08abb7cec5f81eab"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_is_portion.md") (qualified-name "Occurrences"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_occurrence_usage_is_portion.md") (qualified-name "Occurrences::Event"))) (kind occurrence-def) (membership (kind owning) (visibility default)))

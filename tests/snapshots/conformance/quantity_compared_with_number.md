@@ -179,7 +179,7 @@ package Zero {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e16ae842d0f34b3a5e8bb99bd90894601b7dd730bc2762931debbebef89062b8") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:40e733e4bad7267aac663ddd325da7c62875501f0b9772c7677d165aa4b60f0d") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/definitions.sysml") (qualified-name "Definitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/definitions.sysml") (path (named (kind package) (name "Definitions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))

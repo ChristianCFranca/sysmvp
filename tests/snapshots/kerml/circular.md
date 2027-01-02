@@ -48,7 +48,7 @@ package Circular {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:42336a5218ac298919acef3284d8c3362984f08614b0f2fa0ce787aeacb34085"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:907879bb5cd3d281cc142483e0a3a2c4d8da2d7f29dc8443757666c947f24bfa"))
   (declarations
     (declaration (id (node (document "memory://snapshot/circular.md") (qualified-name "Circular"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/circular.md") (qualified-name "Circular::A"))) (kind class-def) (membership (kind owning) (visibility default)))

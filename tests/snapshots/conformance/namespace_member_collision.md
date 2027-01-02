@@ -33,7 +33,7 @@ package Separate {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:07482dda321a68e43961ecd2a57c5703ffa3a01e31881731155d717163c4bc44"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e52b4f5ed12ffb01ec5c4cbdd327413d139a987e44201346f917db5786b26384"))
   (declarations
     (declaration (id (node (document "memory://snapshot/namespace_member_collision.md") (qualified-name "Collides"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/namespace_member_collision.md") (qualified-name "Collides::Distinct"))) (kind part-def) (membership (kind owning) (visibility default)))

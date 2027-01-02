@@ -269,7 +269,7 @@ standard library package SampledFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e4928e1ce2706fa708690d942a6d79258791f975ad76a1e02dbb626d1508e51b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7e3c9b5a594cc28435ade557b5df498a28e935c706a8520b7770817663af9ce3"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sampled_functions.md") (qualified-name "SampledFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/sampled_functions.md") (path (named (kind library-package) (name "SampledFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package provides a library model of discretely sampled mathematical functions.\n"))))

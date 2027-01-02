@@ -306,7 +306,7 @@ standard library package TransitionPerformances {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c148df36eb4343c1eebf2c05c8432afdcf9bab9cb69c2f8eea8fdaa84d595629"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b086131120a56f4de980d49751bddc827a0ac8b40ac84e7ce7ae6b49853179b7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/transition_performances.md") (qualified-name "TransitionPerformances"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/transition_performances.md") (path (named (kind library-package) (name "TransitionPerformances")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package contains a library model of the semantics of conditional transitions between occurrences, \nincluding the performance of specified Behaviors when the transition occurs.\n"))))

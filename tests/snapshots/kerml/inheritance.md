@@ -46,7 +46,7 @@ package Inheritance {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:404019ab236e5a2fca226768a091cd73f73da86fe9d67a9179e273e86fb1076b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:279af2d9dddf3a7529e7fb23f10f7e7e6a7410122f119a327c5996f548894f51"))
   (declarations
     (declaration (id (node (document "memory://snapshot/inheritance.md") (qualified-name "Inheritance"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/inheritance.md") (qualified-name "Inheritance::A"))) (kind class-def) (membership (kind owning) (visibility default)))

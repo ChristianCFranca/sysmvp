@@ -58,7 +58,7 @@ package Model { classifier Base; classifier Derived unions Base; classifier Part
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:42cbc742e90be80180260c8867afa39db770fb04307f7f67e900502bb52aa5e5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0f1d164acfda7f08b71e3c5a7edc3885ea6cf47b1f3c2516e66bc2f68bed9261"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_unioning.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_unioning.md") (qualified-name "Model::Base"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

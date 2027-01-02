@@ -361,7 +361,7 @@ package FlowEnds {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:24e88802f3158dd9e5e1ef55316c2470a0eccbb6033ffc33cbbebadf387365e5") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1b70b9aa124fff4711ebaff411fdba0f59880cf3cf9d63ae06eff6a539bb914d") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/flow_end_item_types.md") (qualified-name "FlowEnds"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/flow_end_item_types.md") (path (named (kind package) (name "FlowEnds")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StateSpaceRepresentation") (import (shape namespace) (recursive false))))))

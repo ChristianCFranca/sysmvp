@@ -28,7 +28,7 @@ package EmptyExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ee7704873c71deae1efdf6e9f54ebc4f0427336ecd579352778c9fd3dd9ef723") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:32e3c80034d8c8b2b52b4c7a9425fa9596ef4db8058d1280f84939823601995c") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_empty_valid.md") (qualified-name "EmptyExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_empty_valid.md") (path (named (kind package) (name "EmptyExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -117,7 +117,7 @@ package EmptyExample {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:40ffa7d1acd89d8af5c1bae71094bced0ab302a7de9a4f3d72208d309f1a6186",
+  "modelDigest": "blake3:e62029635289fbcd54b3b5ce85945bc5bec2c03d711571c019324a6c97daaef2",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_empty_valid.md",

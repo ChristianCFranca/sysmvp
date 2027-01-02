@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -803,7 +803,7 @@
    "nodes": [
     {
      "reference": 2,
-     "presentationKey": "p:1c4b44cea326671378eb0229beb2fbf06a1005fabadc505c143087037b8202b0",
+     "presentationKey": "p:67351b0008d863949c39b2aef054ff2bd3e24cea49cdbd62df8e8c18606aa7c2",
      "metaclass": "UseCaseDefinition",
      "notationRole": "definition",
      "name": "CrossRiver",
@@ -854,7 +854,7 @@
     },
     {
      "reference": 23,
-     "presentationKey": "p:2ae18bb1273800eda0c290a272091e6b381c5bd442dbd2106221ffb48d0475a9",
+     "presentationKey": "p:a40493298c8414befe64ee3ca06cd071050e57f89d54618db03ecb816f1b6ee4",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "done",
@@ -882,7 +882,7 @@
     },
     {
      "reference": 24,
-     "presentationKey": "p:f892955f9bc7bfcd6a24de961bfa0e275712469dfbf9c39e7e42a44ef94ea9fb",
+     "presentationKey": "p:812416882547d37d50136a231ba4d351706d278aac265633452630d813e60a2f",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "start",
@@ -910,7 +910,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:52be1939a88dd0441abc2f997ce614b0f645abab67024f4eb466fb75611eb283",
+     "presentationKey": "p:1ac389e007fd7572eed68021677f0baa091be8400e3630e3cb6f746ebde9496d",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "traveller",
@@ -935,7 +935,7 @@
     },
     {
      "reference": 25,
-     "presentationKey": "p:045c8d3e52114dcdf7ce6fa66ca4b00bac53b07311027d7934e1b2ee2c508c90",
+     "presentationKey": "p:26ae5801a57fa83c676454dd23081f26a73768debfbb8449e1ba83387e44ff7c",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -954,7 +954,7 @@
     },
     {
      "reference": 26,
-     "presentationKey": "p:4bd42c573bdfa5f5f505b182511b974870d9065255cb598d5de3956c533b56b9",
+     "presentationKey": "p:5e29880f750de5feb948186484036f607646bb48e0ee2fc1aa3b21f7b746111a",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -973,7 +973,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:28fdabf27b2138cbe9045105b7255078d02c091c268f34c8188b4062f2a8d93a",
+     "presentationKey": "p:98249a3787998e8f9cbd0d61a0d4de2c6c314f1f9f401f2fa97cb7345df58bec",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "ferry",
@@ -998,7 +998,7 @@
     },
     {
      "reference": 27,
-     "presentationKey": "p:c324d48e817c8f7b55f75a06b9b1bdb6aa1850846f8b2b90c0094802856025dd",
+     "presentationKey": "p:9c5f18701b91d6f83bac28dc7699a45799376fe2df8a29589269a53c5e2fa46c",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "payFare",
@@ -1036,7 +1036,7 @@
     },
     {
      "reference": 28,
-     "presentationKey": "p:bc96c669029951fd1e2e6348e06923bfd67c4a5205eaeba0ff76586cea0fb833",
+     "presentationKey": "p:f47598894ccf2d55afb5ae1a1df658b6691501eb99575a3d01f1bafb8ca39060",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "traveller",
@@ -1057,7 +1057,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:f78d513c01d70d73768ec9629f4344b2b367e370089c3f881019f99792c5b956",
+     "presentationKey": "p:bc1992cfce56c1bfc7a1617a7f0f7e8999d01b6beaab8eea2dd650fed05f5b87",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "ferry",
@@ -1076,7 +1076,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:0587e1d941ded8afafa74c7b009391a78e26aac7bce6938417bd6e147edac790",
+     "presentationKey": "p:90a8438dd9d5a8b83a1538b87a82abfbc5e908323fbc08b9dffd8a287aecaeec",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "sail",
@@ -1112,7 +1112,7 @@
     },
     {
      "reference": 23,
-     "presentationKey": "p:a958e8f8c4c631d1f860f6cf4240a766f1753e0c91237f97ce0be0904ca9b39c",
+     "presentationKey": "p:19cad8c3da8b35a161cabd44e0c334c44294cf4a2bb2cf77cee1506fcc19905b",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "done",
@@ -1140,7 +1140,7 @@
     },
     {
      "reference": 24,
-     "presentationKey": "p:bbc4bb47c1705f01412582cf13011e4dc63102bc863f27338dd232411cb9bd00",
+     "presentationKey": "p:762733b4afcafc433b9819eb1aaf2844dcfc3f297bd69c8602e73437bcdebffe",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "start",
@@ -1168,7 +1168,7 @@
     },
     {
      "reference": 30,
-     "presentationKey": "p:d0bb9d9c80300d78b1d10bef4b38de102e480d1663053c6cfbecdf218bc05a6d",
+     "presentationKey": "p:4adfcc1274e935a7e91082be266acbebbf32e229ae982044e0208cf9f1bbf54b",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1187,7 +1187,7 @@
     },
     {
      "reference": 31,
-     "presentationKey": "p:0bc0f4b4494f8a7e5aaa27551d9ed3b906257f7b00340ce815afc443b137d78f",
+     "presentationKey": "p:db116d501489dd2cbc8ac98768f203cdf2181544cae05db68d6eacfae84f0608",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1206,7 +1206,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:213b65167038cb3a72c1a761ab4c9a9ca4d7f7d4c41f292366741d575b5a0122",
+     "presentationKey": "p:e4012dc3e3daba441f30b7c5c3cd5734a0349990b81048cd13852da3fce27f62",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "moor",
@@ -1225,7 +1225,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:ca3f35d36a9cf2784fcb00a14c65ee1f32ef1a880f5f65889f1a40f71ed3dc13",
+     "presentationKey": "p:15f551941b09e3c76a9856681be653ad81dfabbd6459a9c292a00cfb223b0535",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "castOff",
@@ -1244,7 +1244,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:f05adce603c5040d1903f1fb96715b9249978dd45a81da6c45e970eea5034f74",
+     "presentationKey": "p:a2fa7d5430b9bc6dfed56a98c1f1bdc3a7649601ceb04ce174b00672dad52ed4",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "board",
@@ -1287,7 +1287,7 @@
     },
     {
      "reference": 29,
-     "presentationKey": "p:6581f8eeda51808ece14e966cb252084f1f63bf765f01016f1b19a2239f56a83",
+     "presentationKey": "p:d0baafb0d1a7dcf4cbb847716cbdf6062a6ef3924942f81f5724f43d54e8bddd",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "traveller",
@@ -1308,7 +1308,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:c53eb5a3644a8abe99a2af516ab419bb9bf1049bd2b900146feba4f5cc769514",
+     "presentationKey": "p:119705e29f290a86d1b8345a4b9d4b92d31df88b03743a7f28072953296b0d58",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "ferry",
@@ -1807,7 +1807,7 @@
    "shortName": null,
    "qualifiedName": "FerryCases::crossing",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
     "range": [
      100,
      9,
@@ -1844,7 +1844,7 @@
       "shortName": null,
       "qualifiedName": "FerryCases::CrossRiver",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
        "range": [
         19,
         17,

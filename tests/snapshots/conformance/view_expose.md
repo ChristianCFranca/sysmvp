@@ -69,7 +69,7 @@ package Exposing {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7aa7c925df3525b4cfd4493d0cfca8facc506d7774ecb07d9f2d0340355b8285"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:256c085d7605dbddf59166f053ec07b8b3f6c8204b713428e5f97d511d410a29"))
   (declarations
     (declaration (id (node (document "memory://snapshot/view_expose.md") (qualified-name "Exposing"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/view_expose.md") (qualified-name "Exposing::Concerns"))) (kind viewpoint-def) (membership (kind owning) (visibility default)))

@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
-description = "Protocol-neutral SysML editor language services for Spec42 hosts"
+description = "Protocol-neutral SysML editor language services for SysMVP hosts"
 
 [dependencies]
 sysml_query = { path = "../sysml_query" }

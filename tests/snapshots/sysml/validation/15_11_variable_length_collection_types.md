@@ -180,7 +180,7 @@ package '15_11-Variable Length Collection Types' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:efc56c1de52ca468b525e5fc3cb9e09028d7081379530281d3045961f1f4938a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2b3b855a7f3e08d999d6cbe0889c4c4b313dd907ed6a5bb7c2674250dfafb36a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/15_11_variable_length_collection_types.md") (qualified-name "15_11-Variable Length Collection Types"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/15_11_variable_length_collection_types.md") (path (named (kind package) (name "15_11-Variable Length Collection Types")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

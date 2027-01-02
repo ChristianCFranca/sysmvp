@@ -15,7 +15,7 @@ fi
 cd "${repo_root}"
 version="$(node -p "require('./config/standard-library.json').version")"
 repo="$(node -p "require('./config/standard-library.json').repo")"
-out="${SPEC42_STDLIB_KPAR_DIR:-${repo_root}/.cache/sysml-stdlib-kpar-${version}}"
+out="${SYSMVP_STDLIB_KPAR_DIR:-${repo_root}/.cache/sysml-stdlib-kpar-${version}}"
 
 kpar_cache_is_valid() {
   local count=0

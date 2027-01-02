@@ -1,4 +1,4 @@
-//! `spec42/modelEdit` and `spec42/modelEditAffordances`: edits requested from a rendered view.
+//! `sysmvp/modelEdit` and `sysmvp/modelEditAffordances`: edits requested from a rendered view.
 //!
 //! The host maps a view address to an [`EditTarget`] through the generator model the view was
 //! projected from, asks the language service to plan and materialize it, and applies the result
@@ -41,7 +41,7 @@ pub(super) enum ViewEditTarget {
         node: String,
         usage: NodeUsage,
         /// The qualified name of the definition the usage is typed by, from
-        /// `spec42/modelEditTypes`; omit for an untyped usage.
+        /// `sysmvp/modelEditTypes`; omit for an untyped usage.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         typed_by: Option<String>,
     },
@@ -56,7 +56,7 @@ pub(super) enum ViewEditTarget {
     Connect {
         from: String,
         to: String,
-        /// The qualified name of an interface definition, from `spec42/modelEditTypes` with
+        /// The qualified name of an interface definition, from `sysmvp/modelEditTypes` with
         /// `usage: "interface"`; omit for a plain `connect`.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         typed_by: Option<String>,
@@ -85,7 +85,7 @@ pub(super) enum NodeUsage {
     Part,
     Port,
     Attribute,
-    /// Only for `spec42/modelEditTypes`: the interface definitions a connection can be typed by.
+    /// Only for `sysmvp/modelEditTypes`: the interface definitions a connection can be typed by.
     Interface,
 }
 
@@ -121,7 +121,7 @@ pub(super) struct ViewSuggestionsParams {
     project_uri: Url,
 }
 
-/// `spec42/viewSuggestions`: elements of a model to suggest views of, each where Create View is
+/// `sysmvp/viewSuggestions`: elements of a model to suggest views of, each where Create View is
 /// offered for it.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -190,7 +190,7 @@ pub(super) struct ModelEditAffordances {
 }
 
 impl Backend {
-    pub(super) async fn spec42_model_edit(
+    pub(super) async fn sysmvp_model_edit(
         &self,
         params: ModelEditParams,
     ) -> Result<ModelEditResult> {
@@ -299,7 +299,7 @@ impl Backend {
         }
     }
 
-    pub(super) async fn spec42_model_edit_types(
+    pub(super) async fn sysmvp_model_edit_types(
         &self,
         params: ModelEditTypesParams,
     ) -> Result<ModelEditTypes> {
@@ -315,7 +315,7 @@ impl Backend {
         })
     }
 
-    pub(super) async fn spec42_view_suggestions(
+    pub(super) async fn sysmvp_view_suggestions(
         &self,
         params: ViewSuggestionsParams,
     ) -> Result<ViewSuggestions> {
@@ -344,7 +344,7 @@ impl Backend {
         })
     }
 
-    pub(super) async fn spec42_model_edit_affordances(
+    pub(super) async fn sysmvp_model_edit_affordances(
         &self,
         params: ViewAddress,
     ) -> Result<ModelEditAffordances> {
@@ -607,7 +607,7 @@ impl ViewContext {
     /// one where it shows none. Other relationship kinds, and cells that show a relationship
     /// that is not authored as a `satisfy`, are not toggled.
     fn matrix_target(&self, row: usize, column: usize) -> Result<EditTarget> {
-        use spec42_generator_protocol::{
+        use sysmvp_generator_protocol::{
             DiagramMatrixRelationship, RelationshipKind, RelationshipProvenance,
         };
         let matrix = self.matrix.as_ref().ok_or_else(|| {

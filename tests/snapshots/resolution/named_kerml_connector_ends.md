@@ -53,7 +53,7 @@ package Demo {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c2c49d758eb5f036960c0ad1ba4fa318257771ddf1ed70657005f4d11b79e547"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4fb51473471c549e0a0b39527b786ec32e0d09275c4b4af0ecf61013410e9f74"))
   (declarations
     (declaration (id (node (document "memory://snapshot/named_kerml_connector_ends.md") (qualified-name "Demo"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/named_kerml_connector_ends.md") (qualified-name "Demo::Context"))) (kind class-def) (membership (kind owning) (visibility default)))

@@ -33,7 +33,7 @@ package Annotated {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:de4c805f824b8550cfc3312579b5795069144d391b06cfe5de0841a50122b0c2"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:223bc303ed1665a2185684eb8e3fda17261096a0abdcb5a6cf2c05c6a74e9e4b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/coverage_metadata.md") (qualified-name "Annotated"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/coverage_metadata.md") (path (named (kind package) (name "Annotated")) (anonymous (kind metadata) (ordinal 0))))) (kind metadata) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (featureTyping (reference "Classified")) (metadataAnnotation (reference "Classified")) (metadataAnnotationAbout (reference "Annotated")))))

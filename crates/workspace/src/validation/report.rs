@@ -37,7 +37,7 @@ pub(super) fn build_advice(
     });
     if should_suggest_library_roots {
         advice.push(
-            "Configure SysML library roots: ensure the standard library is available (bundled materialization, or pass `--stdlib-path` / `SPEC42_STDLIB_PATH` / `--library-path` explicitly)."
+            "Configure SysML library roots: ensure the standard library is available (bundled materialization, or pass `--stdlib-path` / `SYSMVP_STDLIB_PATH` / `--library-path` explicitly)."
                 .to_string(),
         );
     }
@@ -58,7 +58,7 @@ mod tests {
             uri: Url::parse("file:///demo.sysml").expect("uri"),
             range: TextRange::new(TextPosition::new(0, 0), TextPosition::new(0, 1)),
             severity,
-            source: "spec42".to_string(),
+            source: "sysmvp".to_string(),
             code: code.to_string(),
             message: "message".to_string(),
             unresolved_reference_target: None,

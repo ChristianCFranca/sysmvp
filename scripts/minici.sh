@@ -70,22 +70,16 @@ if needs_wasm && ! rustup target list --installed | grep -q '^wasm32-unknown-unk
   exit 2
 fi
 
-if git submodule status --recursive | grep -q '^-'; then
-  echo "error: repository submodules are not initialized" >&2
-  echo "initialize them explicitly with: git submodule update --init --recursive" >&2
-  exit 2
-fi
-
 stdlib_version="$(node -p "require('./config/standard-library.json').version")"
 domain_version="$(node -p "require('./config/libraries/domain.json').version")"
 
-export SPEC42_STDLIB_VERSION="$stdlib_version"
-export SPEC42_STDLIB_KPAR_DIR="${SPEC42_STDLIB_KPAR_DIR:-$root/.cache/sysml-stdlib-kpar-$stdlib_version}"
-export SPEC42_DOMAIN_LIBRARIES_VERSION="$domain_version"
-export SPEC42_KPAR_LIBRARY_BUNDLE_DOMAIN="${SPEC42_KPAR_LIBRARY_BUNDLE_DOMAIN:-$root/.cache/elan8-domain-libraries-$domain_version.kpar}"
+export SYSMVP_STDLIB_VERSION="$stdlib_version"
+export SYSMVP_STDLIB_KPAR_DIR="${SYSMVP_STDLIB_KPAR_DIR:-$root/.cache/sysml-stdlib-kpar-$stdlib_version}"
+export SYSMVP_DOMAIN_LIBRARIES_VERSION="$domain_version"
+export SYSMVP_KPAR_LIBRARY_BUNDLE_DOMAIN="${SYSMVP_KPAR_LIBRARY_BUNDLE_DOMAIN:-$root/.cache/elan8-domain-libraries-$domain_version.kpar}"
 
-require_path "$SPEC42_STDLIB_KPAR_DIR" "bash scripts/fetch-stdlib-bundle.sh"
-require_path "$SPEC42_KPAR_LIBRARY_BUNDLE_DOMAIN" "bash scripts/fetch-kpar-libraries-bundle.sh"
+require_path "$SYSMVP_STDLIB_KPAR_DIR" "bash scripts/fetch-stdlib-bundle.sh"
+require_path "$SYSMVP_KPAR_LIBRARY_BUNDLE_DOMAIN" "bash scripts/fetch-kpar-libraries-bundle.sh"
 
 build_repository_plugins() {
   step "Repository generator guests"
@@ -124,13 +118,14 @@ if wants lint; then
   node scripts/generate-textual-syntax-inventory.mjs --check
   node scripts/sync-generator-abi.mjs --check
   node scripts/sync-docs-meta.mjs --check
-  cargo build -p diagram_product -p views -p lsp_server -p spec42-generator-protocol --bins --examples
+  node scripts/check-product-name.mjs
+  cargo build -p diagram_product -p views -p lsp_server -p sysmvp-generator-protocol --bins --examples
   "$bin_dir/diagram_bindings" --check
   "$bin_dir/view_bindings" --check
   "$bin_dir/examples/editor_status_bindings" --check
   "$bin_dir/examples/diagram_presentation_bindings" --check
 
-  abi_manifest="$(mktemp "${TMPDIR:-/tmp}/spec42-generator-abi.XXXXXX")"
+  abi_manifest="$(mktemp "${TMPDIR:-/tmp}/sysmvp-generator-abi.XXXXXX")"
   trap 'rm -f "$abi_manifest"' EXIT
   "$bin_dir/examples/abi-manifest" >"$abi_manifest"
   if ! cmp -s "$abi_manifest" docs/generation/generator-abi.json; then
@@ -185,7 +180,7 @@ if wants tests-server; then
 
   step "Generator conformance"
   scripts/build-generator-plugins.sh
-  cargo build -p server -p generator_conformance -p spec42-snapshot --bins
+  cargo build -p server -p generator_conformance -p sysmvp-snapshot --bins
   "$bin_dir/generator-conformance"
   if [[ "${CI:-false}" == "true" ]]; then
     git diff --exit-code generator-tests/golden
@@ -194,26 +189,26 @@ if wants tests-server; then
   # The whole integration binary, not a list of modules: it covers the generator CLI, the agent
   # CLI surfaces, the diagram smoke tests and the shipped-artifact ratchet (issue #135: the pinned
   # KPAR bundle unpacks completely and publishes with its reviewed diagnostic inventory).
-  # SPEC42_STDLIB_KPAR_DIR is already required above.
-  # Most of these tests set SPEC42_DATA_DIR and load a cold standard library behind one process-wide
+  # SYSMVP_STDLIB_KPAR_DIR is already required above.
+  # Most of these tests set SYSMVP_DATA_DIR and load a cold standard library behind one process-wide
   # lock; one process per test lets them run side by side.
   step "Server integration tests"
   cargo test --config "target.'cfg(all())'.runner=['python3', '$root/scripts/test-isolated.py']" \
     -p server --test integration
 
   step "Generator smoke test"
-  "$bin_dir/spec42" --no-stdlib generate \
-    generator-plugins/target/wasm32-unknown-unknown/release/spec42_example_generator.wasm \
+  "$bin_dir/sysmvp" --no-stdlib generate \
+    generator-plugins/target/wasm32-unknown-unknown/release/sysmvp_example_generator.wasm \
     vscode/testFixture/workspaces/multi-file/def.sysml --output target/generator-smoke -- target=rust
-  "$bin_dir/spec42" --no-stdlib generate \
-    generator-plugins/target/wasm32-unknown-unknown/release/spec42_example_generator.wasm \
+  "$bin_dir/sysmvp" --no-stdlib generate \
+    generator-plugins/target/wasm32-unknown-unknown/release/sysmvp_example_generator.wasm \
     vscode/testFixture/workspaces/multi-file/def.sysml --output target/generator-smoke --check -- target=rust
 
   # Release snapshots retain an explicit unsupported result for argument execution. Exercise
   # the same authored fixtures in debug too, where operand-scope drift is an assertion failure.
   step "Debug expression operand scopes"
-  "$bin_dir/spec42-snapshot" check --fixture resolution/indexed_member_access.md
-  "$bin_dir/spec42-snapshot" check --fixture resolution/indexed_geometry_expressions.md
+  "$bin_dir/sysmvp-snapshot" check --fixture resolution/indexed_member_access.md
+  "$bin_dir/sysmvp-snapshot" check --fixture resolution/indexed_geometry_expressions.md
 fi
 
 if wants snapshots; then

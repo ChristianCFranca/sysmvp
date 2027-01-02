@@ -74,7 +74,7 @@ package Roles {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a4febf66a4db2a98a3b56fd023276b2387490658f00b0b3ba7c76019702bfc91"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:93a459e7403ec8a5fb998d428fcba373b40a17967b5d4d1b1e995e2d08e2fb7d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_case_usage_only_one_objective.md") (qualified-name "Roles"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_case_usage_only_one_objective.md") (qualified-name "Roles::Bad"))) (kind case) (membership (kind feature) (visibility default)))

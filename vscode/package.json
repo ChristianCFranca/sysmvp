@@ -252,12 +252,12 @@
     ],
     "commands": [
       {
-        "command": "spec42.forkView.open",
+        "command": "sysmvp.forkView.open",
         "title": "Open Views (side bar)",
         "category": "SysMVP"
       },
       {
-        "command": "spec42.forkView.openInEditor",
+        "command": "sysmvp.forkView.openInEditor",
         "title": "Open View in Editor",
         "category": "SysMVP",
         "icon": "$(link-external)"
@@ -278,53 +278,53 @@
         "category": "SysML"
       },
       {
-        "command": "spec42.diagram.open",
+        "command": "sysmvp.diagram.open",
         "title": "Open Views",
         "icon": "$(type-hierarchy-sub)",
         "category": "SysMVP"
       },
       {
-        "command": "spec42.createView",
+        "command": "sysmvp.createView",
         "title": "Create View...",
         "category": "SysMVP"
       },
       {
-        "command": "spec42.modelTree.open",
+        "command": "sysmvp.modelTree.open",
         "title": "Go to Declaration",
         "category": "SysMVP"
       },
       {
-        "command": "spec42.modelTree.openView",
+        "command": "sysmvp.modelTree.openView",
         "title": "Open View",
         "icon": "$(type-hierarchy-sub)",
         "category": "SysMVP"
       },
       {
-        "command": "spec42.modelTree.sortAlphabetically",
+        "command": "sysmvp.modelTree.sortAlphabetically",
         "title": "Sort Alphabetically",
         "icon": "$(sort-precedence)",
         "category": "SysMVP"
       },
       {
-        "command": "spec42.modelTree.sortByPosition",
+        "command": "sysmvp.modelTree.sortByPosition",
         "title": "Sort by Position in File",
         "icon": "$(list-flat)",
         "category": "SysMVP"
       },
       {
-        "command": "spec42.modelTree.showEverything",
+        "command": "sysmvp.modelTree.showEverything",
         "title": "Show Imports, Comments and Successions",
         "icon": "$(filter)",
         "category": "SysMVP"
       },
       {
-        "command": "spec42.modelTree.showDeclarations",
+        "command": "sysmvp.modelTree.showDeclarations",
         "title": "Hide Imports, Comments and Successions",
         "icon": "$(filter-filled)",
         "category": "SysMVP"
       },
       {
-        "command": "spec42.modelTree.follow",
+        "command": "sysmvp.modelTree.follow",
         "title": "Follow the Cursor",
         "icon": {
           "light": "./media/icons/follow-off-light.svg",
@@ -333,7 +333,7 @@
         "category": "SysMVP"
       },
       {
-        "command": "spec42.modelTree.stopFollowing",
+        "command": "sysmvp.modelTree.stopFollowing",
         "title": "Stop Following the Cursor",
         "icon": {
           "light": "./media/icons/follow-on-light.svg",
@@ -342,13 +342,13 @@
         "category": "SysMVP"
       },
       {
-        "command": "spec42.help.openReference",
+        "command": "sysmvp.help.openReference",
         "title": "Help: SysML v2 Quick Reference",
         "icon": "$(book)",
         "category": "SysMVP"
       },
       {
-        "command": "spec42.status.showActions",
+        "command": "sysmvp.status.showActions",
         "title": "Status: Show Actions",
         "icon": "$(list-selection)",
         "category": "SysMVP"
@@ -450,99 +450,99 @@
     "menus": {
       "editor/context": [
         {
-          "command": "spec42.createView",
+          "command": "sysmvp.createView",
           "when": "editorLangId == sysml",
           "group": "1_modification@9"
         }
       ],
       "view/item/context": [
         {
-          "command": "spec42.modelTree.openView",
-          "when": "view == spec42ModelTree && viewItem == view",
+          "command": "sysmvp.modelTree.openView",
+          "when": "view == sysmvpModelTree && viewItem == view",
           "group": "inline"
         }
       ],
       "view/title": [
         {
-          "command": "spec42.modelTree.sortAlphabetically",
-          "when": "view == spec42ModelTree && !spec42.modelTree.alphabetical",
+          "command": "sysmvp.modelTree.sortAlphabetically",
+          "when": "view == sysmvpModelTree && !sysmvp.modelTree.alphabetical",
           "group": "navigation@1"
         },
         {
-          "command": "spec42.modelTree.sortByPosition",
-          "when": "view == spec42ModelTree && spec42.modelTree.alphabetical",
+          "command": "sysmvp.modelTree.sortByPosition",
+          "when": "view == sysmvpModelTree && sysmvp.modelTree.alphabetical",
           "group": "navigation@1"
         },
         {
-          "command": "spec42.modelTree.showEverything",
-          "when": "view == spec42ModelTree && !spec42.modelTree.everything",
+          "command": "sysmvp.modelTree.showEverything",
+          "when": "view == sysmvpModelTree && !sysmvp.modelTree.everything",
           "group": "navigation@2"
         },
         {
-          "command": "spec42.modelTree.showDeclarations",
-          "when": "view == spec42ModelTree && spec42.modelTree.everything",
+          "command": "sysmvp.modelTree.showDeclarations",
+          "when": "view == sysmvpModelTree && sysmvp.modelTree.everything",
           "group": "navigation@2"
         },
         {
-          "command": "spec42.modelTree.follow",
-          "when": "view == spec42ModelTree && !spec42.modelTree.following",
+          "command": "sysmvp.modelTree.follow",
+          "when": "view == sysmvpModelTree && !sysmvp.modelTree.following",
           "group": "navigation@3"
         },
         {
-          "command": "spec42.modelTree.stopFollowing",
-          "when": "view == spec42ModelTree && spec42.modelTree.following",
+          "command": "sysmvp.modelTree.stopFollowing",
+          "when": "view == sysmvpModelTree && sysmvp.modelTree.following",
           "group": "navigation@3"
         },
         {
           "command": "sysml.library.refresh",
-          "when": "view == spec42Library",
+          "when": "view == sysmvpLibrary",
           "group": "navigation"
         },
         {
-          "command": "spec42.forkView.openInEditor",
-          "when": "view == spec42ForkView",
+          "command": "sysmvp.forkView.openInEditor",
+          "when": "view == sysmvpForkView",
           "group": "navigation@0"
         }
       ],
       "commandPalette": [
         {
-          "command": "spec42.modelTree.open",
+          "command": "sysmvp.modelTree.open",
           "when": "false"
         },
         {
-          "command": "spec42.modelTree.openView",
+          "command": "sysmvp.modelTree.openView",
           "when": "false"
         },
         {
-          "command": "spec42.modelTree.sortAlphabetically",
+          "command": "sysmvp.modelTree.sortAlphabetically",
           "when": "false"
         },
         {
-          "command": "spec42.modelTree.sortByPosition",
+          "command": "sysmvp.modelTree.sortByPosition",
           "when": "false"
         },
         {
-          "command": "spec42.modelTree.showEverything",
+          "command": "sysmvp.modelTree.showEverything",
           "when": "false"
         },
         {
-          "command": "spec42.modelTree.showDeclarations",
+          "command": "sysmvp.modelTree.showDeclarations",
           "when": "false"
         },
         {
-          "command": "spec42.modelTree.follow",
+          "command": "sysmvp.modelTree.follow",
           "when": "false"
         },
         {
-          "command": "spec42.modelTree.stopFollowing",
+          "command": "sysmvp.modelTree.stopFollowing",
           "when": "false"
         },
         {
-          "command": "spec42.forkView.open",
+          "command": "sysmvp.forkView.open",
           "when": "false"
         },
         {
-          "command": "spec42.createView",
+          "command": "sysmvp.createView",
           "when": "editorLangId == sysml"
         },
         {
@@ -595,7 +595,7 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "spec42",
+          "id": "sysmvp",
           "title": "SysMVP",
           "icon": "design/logo.svg"
         }
@@ -609,41 +609,41 @@
       ]
     },
     "views": {
-      "spec42": [
+      "sysmvp": [
         {
-          "id": "spec42ModelTree",
+          "id": "sysmvpModelTree",
           "name": "Model"
         },
         {
-          "id": "spec42Help",
+          "id": "sysmvpHelp",
           "name": "Help",
-          "when": "config.sysmvp.sidebar.showOriginal || config.spec42.sidebar.showOriginal"
+          "when": "config.sysmvp.sidebar.showOriginal"
         },
         {
-          "id": "spec42Library",
+          "id": "sysmvpLibrary",
           "name": "Library",
           "type": "webview",
           "contextualTitle": "SysML Library",
-          "when": "config.sysmvp.sidebar.showOriginal || config.spec42.sidebar.showOriginal"
+          "when": "config.sysmvp.sidebar.showOriginal"
         }
       ],
       "sysmlInspectorContainer": [
         {
           "type": "webview",
-          "id": "spec42ForkView",
+          "id": "sysmvpForkView",
           "name": "Views",
           "contextualTitle": "SysMVP Views"
         },
         {
           "type": "webview",
-          "id": "spec42TraceabilityMap",
+          "id": "sysmvpTraceabilityMap",
           "name": "Traceability Tree"
         }
       ]
     },
     "languageModelTools": [
       {
-        "name": "spec42_check",
+        "name": "sysmvp_check",
         "toolReferenceName": "sysmvpCheck",
         "displayName": "SysMVP check",
         "modelDescription": "Run the same validation pipeline as `sysmvp check`. Returns error and warning counts plus diagnostic codes. Use when validating SysML v2 or KerML models before edits or CI.",
@@ -666,7 +666,7 @@
         }
       },
       {
-        "name": "spec42_doctor",
+        "name": "sysmvp_doctor",
         "toolReferenceName": "sysmvpDoctor",
         "displayName": "SysMVP doctor",
         "modelDescription": "Report the SysMVP environment: standard library, config/data dirs, library paths, and Sysand detection (same as `sysmvp doctor`). Run before blaming unresolved imports on model text.",
@@ -680,7 +680,7 @@
         }
       },
       {
-        "name": "spec42_model_export",
+        "name": "sysmvp_model_export",
         "toolReferenceName": "sysmvpModelExport",
         "displayName": "SysMVP model export",
         "modelDescription": "Validate the path and return error and warning counts plus a read-only, schema-versioned JSON export of the model's resolved structure: workspace elements with their relationship families, resolved expression trees and metadata annotations, connectors, and a publication envelope. Bounded by max-nodes.",
@@ -707,7 +707,7 @@
         }
       },
       {
-        "name": "spec42_explain_diagnostic",
+        "name": "sysmvp_explain_diagnostic",
         "toolReferenceName": "sysmvpExplainDiagnostic",
         "displayName": "SysMVP explain diagnostic",
         "modelDescription": "Catalog entry for a SysMVP diagnostic code (severity, meaning, typical fix). Optionally pass path and line to list matching instances from a check run.",
@@ -743,11 +743,11 @@
     ],
     "viewsWelcome": [
       {
-        "view": "spec42ModelTree",
-        "contents": "Open a folder with .sysml or .kerml files to see its packages and elements here.\nSysMVP checks SysML v2 and KerML as you type and draws the views your model declares.\n[Open Views](command:spec42.diagram.open)\n[Validate Model](command:sysml.validateModel)\n[Get Started Walkthrough](command:workbench.action.openWalkthrough?%22ChristianCFranca.sysmvp%23sysmvp.gettingStarted%22)\nLibrary and help commands are in the Command Palette under SysMVP. To show the original Help and Library panels here, turn on [sysmvp.sidebar.showOriginal](command:workbench.action.openSettings?%22sysmvp.sidebar.showOriginal%22)."
+        "view": "sysmvpModelTree",
+        "contents": "Open a folder with .sysml or .kerml files to see its packages and elements here.\nSysMVP checks SysML v2 and KerML as you type and draws the views your model declares.\n[Open Views](command:sysmvp.diagram.open)\n[Validate Model](command:sysml.validateModel)\n[Get Started Walkthrough](command:workbench.action.openWalkthrough?%22ChristianCFranca.sysmvp%23sysmvp.gettingStarted%22)\nLibrary and help commands are in the Command Palette under SysMVP. To show the original Help and Library panels here, turn on [sysmvp.sidebar.showOriginal](command:workbench.action.openSettings?%22sysmvp.sidebar.showOriginal%22)."
       },
       {
-        "view": "spec42Library",
+        "view": "sysmvpLibrary",
         "contents": "The SysML standard library and the Elan8 domain libraries are bundled with the language server.\\n\\n- Run [Manage Custom Libraries](command:sysml.library.managePaths)\\n- Run [Standard Library Information](command:sysml.library.showStdLibStatus)\\n- Run [Domain Libraries Information](command:sysml.library.showDomainLibrariesStatus)"
       }
     ],
@@ -847,66 +847,6 @@
           "type": "boolean",
           "default": false,
           "description": "Enable verbose runtime logging for troubleshooting in production installs."
-        },
-        "spec42.serverPath": {
-          "type": "string",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.serverPath#`. The old name still works."
-        },
-        "spec42.libraryPaths": {
-          "type": "array",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.libraryPaths#`. The old name still works."
-        },
-        "spec42.disabledLibraries": {
-          "type": "array",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.disabledLibraries#`. The old name still works."
-        },
-        "spec42.kparLibraryPaths": {
-          "type": "object",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.kparLibraryPaths#`. The old name still works."
-        },
-        "spec42.development.diagnoseLibraryPaths": {
-          "type": "boolean",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.development.diagnoseLibraryPaths#`. The old name still works."
-        },
-        "spec42.views.theme": {
-          "type": "string",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.views.theme#`. The old name still works."
-        },
-        "spec42.sidebar.showOriginal": {
-          "type": "boolean",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.sidebar.showOriginal#`. The old name still works."
-        },
-        "spec42.statusBar.enabled": {
-          "type": "boolean",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.statusBar.enabled#`. The old name still works."
-        },
-        "spec42.performanceLogging.enabled": {
-          "type": "boolean",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.performanceLogging.enabled#`. The old name still works."
-        },
-        "spec42.semanticTokens.debug": {
-          "type": "boolean",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.semanticTokens.debug#`. The old name still works."
-        },
-        "spec42.inlayHints.evaluatedValues": {
-          "type": "boolean",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.inlayHints.evaluatedValues#`. The old name still works."
-        },
-        "spec42.inlayHints.implicitTypes": {
-          "type": "boolean",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.inlayHints.implicitTypes#`. The old name still works."
-        },
-        "spec42.workspace.maxFilesPerPattern": {
-          "type": "number",
-          "markdownDeprecationMessage": "This setting has no effect."
-        },
-        "spec42.debug": {
-          "type": "boolean",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.debug#`. The old name still works."
-        },
-        "spec42.logging.verbose": {
-          "type": "boolean",
-          "markdownDeprecationMessage": "Renamed to `#sysmvp.logging.verbose#`. The old name still works."
         }
       }
     },
@@ -976,7 +916,7 @@
           {
             "id": "sysmvp.views",
             "title": "Declare a view and see it",
-            "description": "A view is part of the model. Add one, for example `view structure : StandardViewDefinitions::GeneralView { expose MyPackage::**; }`, then open the Views panel. Click an element to jump to its declaration; press `/` to search every view.\n[Open Views](command:spec42.diagram.open)",
+            "description": "A view is part of the model. Add one, for example `view structure : StandardViewDefinitions::GeneralView { expose MyPackage::**; }`, then open the Views panel. Click an element to jump to its declaration; press `/` to search every view.\n[Open Views](command:sysmvp.diagram.open)",
             "media": {
               "image": {
                 "light": "media/walkthrough/views-light.png",
@@ -987,7 +927,7 @@
               "altText": "Use cases of a bike rental with riders, docks and a payment provider"
             },
             "completionEvents": [
-              "onCommand:spec42.diagram.open"
+              "onCommand:sysmvp.diagram.open"
             ]
           },
           {
@@ -1031,7 +971,7 @@
     "build:fork-view-webview": "node scripts/build-fork-view-webview.js",
     "build:trace-map-webview": "node scripts/build-trace-map-webview.js",
     "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:fork-view-webview && npm run build:trace-map-webview",
-    "test:lm-cli-unit": "tsc -p ./ && node --test out/test/suite/spec42Cli.test.js",
+    "test:lm-cli-unit": "tsc -p ./ && node --test out/test/suite/sysmvpCli.test.js",
     "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/forkViewPicker.test.js out/test/suite/columnsModel.test.js out/test/suite/traceTree.test.js out/test/suite/traceViewChoice.test.js out/test/suite/modelTreeRows.test.js",
     "typecheck": "tsc -p ./ --noEmit",
     "watch": "tsc -watch -p ./",

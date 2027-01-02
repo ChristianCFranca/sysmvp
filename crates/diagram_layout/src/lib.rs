@@ -1,6 +1,6 @@
-//! Native layout for the neutral ELK JSON graph emitted by Spec42's diagram builders.
+//! Native layout for the neutral ELK JSON graph emitted by SysMVP's diagram builders.
 //!
-//! Spec42 authors edges on the root graph and requests root-relative edge coordinates. The pinned
+//! SysMVP authors edges on the root graph and requests root-relative edge coordinates. The pinned
 //! `elkrs` revision can publish intra-container edges on their lowest common ancestor, so this
 //! crate restores that observable contract before returning a result.
 
@@ -18,7 +18,7 @@ pub enum LayoutError {
     InvalidJson(String),
     #[error("ELK graph root must be a JSON object")]
     InvalidRoot,
-    #[error("nested input node {node_id:?} contains edges; Spec42 authors edges on the root")]
+    #[error("nested input node {node_id:?} contains edges; SysMVP authors edges on the root")]
     NestedInputEdges { node_id: Option<String> },
     #[error("elkrs layout failed: {0}")]
     Engine(String),
@@ -78,7 +78,7 @@ fn reject_nested_input_edges(node: &Value, is_root: bool) -> Result<(), LayoutEr
 ///
 /// elkrs does not error on this: it silently disambiguates by renaming the second occurrence
 /// (observed appending an underscore, e.g. `"duplicate"` -> `"duplicate_"`), which would return
-/// Spec42 an edge under an id it never authored rather than failing loudly. `normalize_output`'s
+/// SysMVP an edge under an id it never authored rather than failing loudly. `normalize_output`'s
 /// own duplicate-id check only catches an id collision that survives unchanged into elkrs'
 /// output, so it never fires for this case — this check is required, not redundant with it.
 fn reject_duplicate_input_edge_ids(input: &Value) -> Result<(), LayoutError> {
@@ -271,7 +271,7 @@ mod tests {
 
     /// Unlike `rejects_duplicate_output_edge_ids` (which feeds already-laid-out JSON directly to
     /// `normalize_output`), this authors the duplicate id in the *input* and runs the full elkrs
-    /// pipeline, confirming the end-to-end contract Spec42 actually relies on: two root edges
+    /// pipeline, confirming the end-to-end contract SysMVP actually relies on: two root edges
     /// sharing an id are always caught, however elkrs happens to echo them back.
     #[test]
     fn rejects_duplicate_root_authored_edge_ids_end_to_end() {

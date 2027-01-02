@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "Multiplicity and short names authored on declaration kinds previously missing an AST field or a parser slot survive parsing and typed emission: `ref`, `subject`, both `actor` spellings, and a namespace-level calculation usage (spec42 Gap 53)."))
+(snapshot (type semantic) (description "Multiplicity and short names authored on declaration kinds previously missing an AST field or a parser slot survive parsing and typed emission: `ref`, `subject`, both `actor` spellings, and a namespace-level calculation usage (sysmvp Gap 53)."))
 ~~~
 # SOURCE
 ~~~sysml

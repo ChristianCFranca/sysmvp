@@ -5240,7 +5240,7 @@ standard library package ISQThermodynamics {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a0eaa35b8a1b386d89ceb1023edf2a28c9da4f88a7db901ee3dd19b78cd8d1aa"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:83a89cab9b3ee53c5c8e42adcdf776c7a573d4b86a996f10a318302fcdb95f24"))
   (declarations
     (declaration (id (node (document "memory://snapshot/isq_thermodynamics.md") (qualified-name "ISQThermodynamics"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/isq_thermodynamics.md") (path (named (kind library-package) (name "ISQThermodynamics")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "International System of Quantities and Units\nGenerated on 2025-03-13T15:00:05Z from standard ISO-80000-5:2019 \"Thermodynamics\"\nsee also https://www.iso.org/standard/64976.html\n\nNote 1: In documentation comments, AsciiMath notation (see http://asciimath.org/) is used for mathematical concepts,\nwith Greek letters in Unicode encoding. In running text, AsciiMath is placed between backticks.\nNote 2: For vector and tensor quantities currently the unit and quantity value type for their (scalar) magnitude is \ndefined, as well as their typical Cartesian 3d VectorMeasurementReference (i.e. coordinate system) \nor TensorMeasurementReference.\n"))))

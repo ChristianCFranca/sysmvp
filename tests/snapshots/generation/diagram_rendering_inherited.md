@@ -30,7 +30,7 @@ package Renderings {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:92161aa6cf7237a255f9edbf780db74941fab68038df14551d62b8bbdadc83f0") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5c51e44b763431d83846654ba38d8e80905ba7a6e2b4018b6b7e3371a05fbcb9") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_rendering_inherited.md") (qualified-name "Renderings"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_rendering_inherited.md") (path (named (kind package) (name "Renderings")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -233,7 +233,7 @@ package Renderings {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:71b28a372ddd237fd0adbad8d0540c0c518d2b4dff1cbe880b5cd5a41f70dbc6",
+  "modelDigest": "blake3:e7d45f7049a934abb6074ddf1481a4880735f0261c86301025ff04c61b85c81a",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_rendering_inherited.md",
@@ -317,7 +317,7 @@ package Renderings {
         "name": "assembly",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:7bcfdb3cfdf8473d76b6d7b2a66a97543031101fd17e8f9fe28ce61255421947",
+        "presentationKey": "p:f0126c997332a26bb8b0f2de6163466649d974c88a3bf3cfbe7c8ac5df89af75",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,

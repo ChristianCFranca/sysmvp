@@ -110,7 +110,7 @@ package 'Individuals and Time Slices' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5c9193807cbe075cba261b9ef0f222eb93d57a041604209f83ae98102a9a1dec"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4fa03460e80b9a09bd6c0c7de2aacc09f333c5e6e23101fc1d08a1eab16e5dc9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/28_individuals_and_time_slices.md") (qualified-name "Individuals and Time Slices"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/28_individuals_and_time_slices.md") (path (named (kind package) (name "Individuals and Time Slices")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Individuals and Snapshots Example") (import (shape namespace) (recursive false))))))

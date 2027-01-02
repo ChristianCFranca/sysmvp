@@ -2,12 +2,12 @@
 
 The fork's view renderer. It draws one SysML v2 view from two server outputs and nothing else:
 
-- the **diagram product** of the view (`spec42/diagramPresentation`, or `spec42 diagram --format json`):
+- the **diagram product** of the view (`sysmvp/diagramPresentation`, or `sysmvp diagram --format json`):
   the canonical projection of the exposed elements, with typing, compartments, edges and sources;
-- the **view specification** (`spec42/viewSpecification`, crate `views`): what the view usage
+- the **view specification** (`sysmvp/viewSpecification`, crate `views`): what the view usage
   exposes, filters and renders, and what the filters excluded or could not decide.
 
-`spec42 diagram <path> --view <Pkg::view> --format view-input` writes both as one file.
+`sysmvp diagram <path> --view <Pkg::view> --format view-input` writes both as one file.
 
 The renderer lays out and paints. It never evaluates a filter, resolves a name or decides
 membership: the product and the specification are already the semantic answer (`AGENTS.md`,
@@ -138,19 +138,19 @@ npm ci
 npm run typecheck        # renderer, tests and the VS Code webview
 npm test                 # determinism, geometry invariants, theme parity, golden SVGs
 npm run update-goldens   # after an intended visual change; review every changed SVG
-npm run update-fixtures  # after a product or specification change (needs target/debug/spec42)
+npm run update-fixtures  # after a product or specification change (needs target/debug/sysmvp)
 npm run render -- test/fixtures/webshop-connections.view-input.json --theme dark -o out.svg
 npm run render -- test/fixtures/grid/kettle-needs.view-input.json --csv   # a Grid View as CSV
 ```
 
-Fixtures are `spec42 diagram --format view-input` outputs of `examples/` models and of
-`test/models/`, with machine paths replaced by `file:///spec42/...` and `file:///stdlib/...`.
+Fixtures are `sysmvp diagram --format view-input` outputs of `examples/` models and of
+`test/models/`, with machine paths replaced by `file:///sysmvp/...` and `file:///stdlib/...`.
 Add a fixture for each case your module handles (`scripts/update-fixtures.mjs`, `FIXTURES`), and
 its golden. In CI a missing golden fails the run.
 
 ## Editor
 
-`vscode/src/forkView/` hosts the renderer in a webview (command **Spec42: Open View (Fork
+`vscode/src/forkView/` hosts the renderer in a webview (command **SysMVP: Open View (Fork
 Renderer)**). The extension host asks the server for the product and the specification; the
 webview lays out, paints, follows the editor's light or dark theme, opens a declaration on click
 and exports a self-contained SVG with the fonts embedded. `npm run build:fork-view-webview` in

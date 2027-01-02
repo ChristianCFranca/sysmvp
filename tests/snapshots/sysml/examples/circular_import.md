@@ -45,7 +45,7 @@ package CircularImport {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7a504098825c304e1501d47c4d0a2e4212610292dfcc3ef309e62402f9c39064"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ae8eb2396719d0089d89cee42398637e398fd2550abe2ceb7c1d98c2773aaa87"))
   (declarations
     (declaration (id (node (document "memory://snapshot/circular_import.md") (qualified-name "CircularImport"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/circular_import.md") (qualified-name "CircularImport::P1"))) (kind package) (membership (kind owning) (visibility default)))

@@ -70,7 +70,7 @@ package Ends {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3efdbb508c3ca5b3353f5afac1dfe4e3a245c1d8d9ad4b7d9255f22d5bdce1f1"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:065047a37061c36b9e61dfe62435ff81165684e3c2c83546a6dc22f45f0060a9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_redefinition_end_mismatch.md") (qualified-name "Ends"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_redefinition_end_mismatch.md") (qualified-name "Ends::Base"))) (kind kerml-association) (membership (kind owning) (visibility default)) (facts (modifiers abstract)))

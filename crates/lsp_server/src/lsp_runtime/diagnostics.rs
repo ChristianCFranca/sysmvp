@@ -14,13 +14,13 @@ use crate::session::state::supports_semantic_queries;
 use crate::session::{RuntimeConfig, WorkspaceHandle};
 use crate::views::dto::PublicationChangedNotificationDto;
 
-/// `spec42/publicationChanged`: sent to the client after each workspace publication rebuild,
+/// `sysmvp/publicationChanged`: sent to the client after each workspace publication rebuild,
 /// once its diagnostics have been republished (see [`publish_workspace_diagnostics`]).
 pub(crate) struct PublicationChanged;
 
 impl Notification for PublicationChanged {
     type Params = PublicationChangedNotificationDto;
-    const METHOD: &'static str = "spec42/publicationChanged";
+    const METHOD: &'static str = "sysmvp/publicationChanged";
 }
 
 fn perf_logging_enabled(runtime_config: &Arc<std::sync::OnceLock<RuntimeConfig>>) -> bool {
@@ -30,7 +30,7 @@ fn perf_logging_enabled(runtime_config: &Arc<std::sync::OnceLock<RuntimeConfig>>
         .perf_logging_enabled
 }
 
-/// `spec42.development.diagnoseLibraryPaths` — development-only opt-in to include library
+/// `sysmvp.development.diagnoseLibraryPaths` — development-only opt-in to include library
 /// paths in the workspace-wide diagnostics sweep. See that setting's description and the
 /// comment on the exclusion below.
 fn diagnose_library_paths_enabled(
@@ -55,7 +55,7 @@ pub(crate) async fn publish_document_diagnostics(
     // DEVELOPMENT.md's performance checks), this only diagnoses the single document
     // that was just opened/changed. That cost is the same regardless of library
     // classification, so there's no performance reason to suppress it here — and doing so
-    // meant editing a library file directly (e.g. via `spec42.kparLibraryPaths` local-dev
+    // meant editing a library file directly (e.g. via `sysmvp.kparLibraryPaths` local-dev
     // overrides) never showed diagnostics at all, even though hover still flagged
     // unresolved references for the same file.
     if !supports_semantic_queries(snap.session.lifecycle())
@@ -176,7 +176,7 @@ pub(crate) async fn publish_workspace_diagnostics(
         // See DEVELOPMENT.md's performance checks. `publish_document_diagnostics` still
         // diagnoses individual library files when they're actually opened/edited (no exclusion
         // there — see its comment), so this only affects the *background* cross-file sweep. The
-        // `spec42.development.diagnoseLibraryPaths` opt-in trades that guardrail for full
+        // `sysmvp.development.diagnoseLibraryPaths` opt-in trades that guardrail for full
         // coverage while developing a library through a local override.
         crate::session::state::workspace_sweep_targets(
             &*snap,
@@ -444,7 +444,7 @@ mod tests {
         ));
     }
 
-    /// The `spec42/publicationChanged` payload serializes to the camelCase wire shape the VS Code
+    /// The `sysmvp/publicationChanged` payload serializes to the camelCase wire shape the VS Code
     /// diagram panel matches on (`modelDigest`, `semanticStateVersion`).
     #[test]
     fn publication_changed_notification_serializes_to_camel_case() {
@@ -457,6 +457,6 @@ mod tests {
             json,
             serde_json::json!({ "modelDigest": "blake3:abc123", "semanticStateVersion": 7 })
         );
-        assert_eq!(PublicationChanged::METHOD, "spec42/publicationChanged");
+        assert_eq!(PublicationChanged::METHOD, "sysmvp/publicationChanged");
     }
 }

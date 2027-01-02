@@ -66,7 +66,7 @@ const ATTRIBUTE_BODY_STARTERS: &[&[u8]] = &[
     b"class",
     b"end",
     // KerML classifier-keyword family dispatched via `kerml_classifier_structured`
-    // (spec42 Gap 38).
+    // (sysmvp Gap 38).
     b"classifier",
     b"struct",
     b"datatype",
@@ -104,7 +104,7 @@ const METADATA_BODY_STARTERS: &[&[u8]] = &[
     b"derived",
     b"item",
     b"abstract",
-    // Structured members shared with `attribute_body_element` (spec42 Gap 40).
+    // Structured members shared with `attribute_body_element` (sysmvp Gap 40).
     b"part",
     b"connect",
     b"assert",
@@ -352,7 +352,7 @@ fn own_attribute_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
             AttributeBodyElement::KermlConnector(Box::new(n))
         }),
         // The KerML classifier-keyword family (`class`, `struct`, `classifier`, `datatype`,
-        // `assoc`, `behavior`, ...) nested in a type body (spec42 Gap 38).
+        // `assoc`, `behavior`, ...) nested in a type body (sysmvp Gap 38).
         map(crate::parser::package::kerml_classifier_structured, |n| {
             AttributeBodyElement::KermlClassifier(Box::new(n))
         }),
@@ -372,7 +372,7 @@ fn own_attribute_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<Attri
         // prefixing the next member) -- see the OMG spec Annex `14c-Language Extensions.sysml`
         // FMEA library example, which uses both extensively.
         // Members `PartUsageBodyElement`/`PartDefBodyElement` already reach that this shared
-        // body silently dropped to `Other` (spec42 Gap 49a): named/multiplicity-qualified
+        // body silently dropped to `Other` (sysmvp Gap 49a): named/multiplicity-qualified
         // binds, named/typed connections, nested calcs, and plain (non-`assert`) constraints
         // (Geometry `ShapeItems.sysml`, Quantities and Units `Time.sysml`, Systems Library
         // `Items.sysml`). `calc_def_required` before `calc_usage` for the usual bare-`def`
@@ -475,7 +475,7 @@ pub(crate) fn attribute_feature_binding(
     let (_, target_spelling) = name(input)?;
     let target_bytes = crate::parser::lex::name_bytes(input, target_spelling);
     // The prefixed forms take the same comma-separated multi-target list as every other
-    // `:>>`/`:>` clause (`:>> A::x, B::y { ... }`, Quantities and Units `SI.kerml`; spec42
+    // `:>>`/`:>` clause (`:>> A::x, B::y { ... }`, Quantities and Units `SI.kerml`; sysmvp
     // Gap 49b); the unprefixed binding keeps its single name-reference.
     let (input, targets) = if prefix.is_some() {
         crate::parser::usage::specialization_targets(input)?
@@ -1319,7 +1319,7 @@ fn own_metadata_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<Attrib
             default_reference_usage,
             AttributeBodyElement::DefaultReferenceUsage,
         ),
-        // The same structured members `attribute_body_element` already dispatches (spec42
+        // The same structured members `attribute_body_element` already dispatches (sysmvp
         // Gap 40): previously this narrower grammar dropped e.g. `ref self : MetadataItem
         // redefines Metaobject::self, Item::self;` (Systems Library `Metadata.sysml`) to
         // recovery. Each member is parsed through its own production.
@@ -1399,7 +1399,7 @@ mod attribute_body_tests {
             .collect()
     }
 
-    /// Spec42 Gap 49b: the bare `:>>`/`:>` shorthand (no `attribute` keyword) accepts the same
+    /// SysMVP Gap 49b: the bare `:>>`/`:>` shorthand (no `attribute` keyword) accepts the same
     /// comma-separated multi-target list as every other redefinition clause (`SI.kerml`'s
     /// `kelvin` member).
     #[test]
@@ -1412,7 +1412,7 @@ mod attribute_body_tests {
         assert!(node.value.name.is_none());
     }
 
-    /// Spec42 Gap 40: `metadata def` bodies dispatch the same structured members as other
+    /// SysMVP Gap 40: `metadata def` bodies dispatch the same structured members as other
     /// attribute-shaped bodies instead of dropping them to opaque capture (`ref self :
     /// MetadataItem redefines Metaobject::self, Item::self;`, Systems Library `Metadata.sysml`).
     #[test]
@@ -1435,7 +1435,7 @@ mod attribute_body_tests {
         ));
     }
 
-    /// Spec42 Gap 38: KerML classifier-keyword declarations (other than `class`, which stays on
+    /// SysMVP Gap 38: KerML classifier-keyword declarations (other than `class`, which stays on
     /// `class_def`) nested inside an attribute-shaped body dispatch to the typed
     /// `KermlClassifierDecl` production.
     #[test]

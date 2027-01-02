@@ -36,7 +36,7 @@ package ImportTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7e1d3208b4e7e03c0909a4e69017b6723589ffc6426d2548e636059d118588b0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9fcfc14b7c76da6c041ed3628a20dc50cdbf5123c7c252337b390a8a96b8bab8"))
   (declarations
     (declaration (id (node (document "memory://snapshot/import_test.md") (qualified-name "ImportTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/import_test.md") (qualified-name "ImportTest::Pkg1"))) (kind package) (membership (kind owning) (visibility default)))

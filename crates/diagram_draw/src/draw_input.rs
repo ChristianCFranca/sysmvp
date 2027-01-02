@@ -1,4 +1,4 @@
-//! JSON dispatcher used by the native drawing path (spec42 #176 / #181).
+//! JSON dispatcher used by the native drawing path (elan8/spec42#176 / #181).
 //!
 //! Callers that already have laid-out JSON (parity fixtures) can render directly. Headless
 //! export instead runs [`crate::pipeline`]: visualization payload → prepare → elkrs layout

@@ -20,7 +20,7 @@ fn cli_model_export_preserves_authored_item_abstractness() {
             "package Pilot { abstract item def AbstractItem; item def ConcreteItem; }",
         )
         .unwrap();
-        let output = run_spec42_json(&["model-export", path.to_str().unwrap(), "--format", "json"]);
+        let output = run_sysmvp_json(&["model-export", path.to_str().unwrap(), "--format", "json"]);
         assert_eq!(output["projection"]["envelope"]["complete"], true);
         let elements = output["projection"]["elements"].as_array().unwrap();
         for (name, modifiers) in [
@@ -54,7 +54,7 @@ fn cli_model_export_serializes_contextual_unbound_input_names_and_tokens() {
             }",
         )
         .unwrap();
-        let output = run_spec42_json(&["model-export", path.to_str().unwrap(), "--format", "json"]);
+        let output = run_sysmvp_json(&["model-export", path.to_str().unwrap(), "--format", "json"]);
         let elements = output["projection"]["elements"].as_array().unwrap();
         let element = |name: &str| {
             elements
@@ -101,7 +101,7 @@ fn cli_model_export_serializes_complete_connector_paths() {
         }",
         )
         .unwrap();
-        let output = run_spec42_json(&["model-export", path.to_str().unwrap(), "--format", "json"]);
+        let output = run_sysmvp_json(&["model-export", path.to_str().unwrap(), "--format", "json"]);
         let connectors = output["projection"]["connectors"].as_array().unwrap();
         assert_eq!(connectors.len(), 1);
         for end in connectors[0]["ends"].as_array().unwrap() {
@@ -138,7 +138,7 @@ fn cli_model_export_distinguishes_connections_between_shared_port_definitions() 
         }",
         )
         .unwrap();
-        let output = run_spec42_json(&["model-export", path.to_str().unwrap(), "--format", "json"]);
+        let output = run_sysmvp_json(&["model-export", path.to_str().unwrap(), "--format", "json"]);
         let connectors = output["projection"]["connectors"].as_array().unwrap();
         assert_eq!(connectors.len(), 2);
         for (connector, names) in connectors.iter().zip([["c", "a"], ["d", "b"]]) {
@@ -180,7 +180,7 @@ fn cli_diagram_warns_when_a_filter_excludes_the_exposed_root() {
                 ),
             )
             .unwrap();
-            let output = Command::new(spec42_bin())
+            let output = Command::new(sysmvp_bin())
                 .args([
                     "diagram",
                     path.to_str().unwrap(),
@@ -233,7 +233,7 @@ fn cli_diagram_warns_when_a_filter_is_not_evaluated() {
                 ),
             )
             .unwrap();
-            let output = Command::new(spec42_bin())
+            let output = Command::new(sysmvp_bin())
                 .args([
                     "diagram",
                     path.to_str().unwrap(),
@@ -255,10 +255,10 @@ fn cli_diagram_warns_when_a_filter_is_not_evaluated() {
     });
 }
 
-fn spec42_bin() -> PathBuf {
-    std::env::var_os("CARGO_BIN_EXE_spec42")
+fn sysmvp_bin() -> PathBuf {
+    std::env::var_os("CARGO_BIN_EXE_sysmvp")
         .map(PathBuf::from)
-        .expect("CARGO_BIN_EXE_spec42 (run via cargo test)")
+        .expect("CARGO_BIN_EXE_sysmvp (run via cargo test)")
 }
 
 #[test]
@@ -269,7 +269,7 @@ fn cli_model_export_serializes_state_membership_and_trigger_kind() {
         // Semantic ownership and expression trees are pinned in state_ports_and_trigger_exports.md.
         // This check protects the JSON boundary's additional optional vocabulary fields.
         std::fs::write(&path, "package P { state def Controller { attribute enabled : ScalarValues::Boolean; entry; then idle; state idle { entry action start; do action run; exit action stop; } state active; transition change first idle accept when enabled then active; } }").unwrap();
-        let output = run_spec42_json(&["model-export", path.to_str().unwrap(), "--format", "json"]);
+        let output = run_sysmvp_json(&["model-export", path.to_str().unwrap(), "--format", "json"]);
         let elements = output["projection"]["elements"].as_array().unwrap();
         for (name, role) in [("start", "entry"), ("run", "do"), ("stop", "exit")] {
             let element = elements
@@ -291,14 +291,14 @@ fn cli_model_export_serializes_state_membership_and_trigger_kind() {
     });
 }
 
-fn run_spec42_json(args: &[&str]) -> Value {
-    let output = Command::new(spec42_bin())
+fn run_sysmvp_json(args: &[&str]) -> Value {
+    let output = Command::new(sysmvp_bin())
         .args(args)
         .output()
-        .expect("spec42 subprocess");
+        .expect("sysmvp subprocess");
     assert!(
         output.status.success(),
-        "spec42 failed: status={} stderr={}",
+        "sysmvp failed: status={} stderr={}",
         output.status,
         String::from_utf8_lossy(&output.stderr)
     );
@@ -308,7 +308,7 @@ fn run_spec42_json(args: &[&str]) -> Value {
 #[test]
 fn cli_explain_diagnostic_returns_catalog_entry() {
     with_isolated_data_dir(|| {
-        let cli = run_spec42_json(&[
+        let cli = run_sysmvp_json(&[
             "explain-diagnostic",
             "--code",
             "unresolved_type_reference",
@@ -338,7 +338,7 @@ fn cli_model_export_admits_operator_signatures_without_function_imports() {
         // serialization, where function packages are not explicitly imported.
         std::fs::write(&path, "package P { private import ScalarValues::*; attribute n : Natural = 11 - 1; attribute valid : Natural = 11 + 1; }").unwrap();
         let exported =
-            run_spec42_json(&["model-export", path.to_str().unwrap(), "--format", "json"]);
+            run_sysmvp_json(&["model-export", path.to_str().unwrap(), "--format", "json"]);
         // Integer -> Natural is related narrowing that the static checker cannot prove,
         // so it is reported as a warning; `11 + 1` stays Natural and is clean.
         assert_eq!(exported["summary"]["error_count"], 0);
@@ -364,7 +364,7 @@ fn cli_model_export_emits_the_typed_projection() {
         let path_str = path.display().to_string();
 
         // No `--max-nodes`: the default is unbounded, so this is the whole workspace.
-        let full = run_spec42_json(&["model-export", &path_str, "--format", "json"]);
+        let full = run_sysmvp_json(&["model-export", &path_str, "--format", "json"]);
 
         assert_eq!(
             full.get("summary")
@@ -422,7 +422,7 @@ fn cli_model_export_emits_the_typed_projection() {
         );
 
         // `--max-nodes` bounds the element list and records the truncation.
-        let bounded = run_spec42_json(&[
+        let bounded = run_sysmvp_json(&[
             "model-export",
             &path_str,
             "--max-nodes",

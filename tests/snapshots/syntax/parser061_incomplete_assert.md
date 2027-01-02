@@ -43,7 +43,7 @@ part def T {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:936cc744213304088220c1cf0270b100831ab6904e5da658bb9c505fae84137b"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:aef3e3843ba9a998ce1aaf631445ef47f62926152bd788cbc93d12c58ab171aa"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser061_incomplete_assert.md") (qualified-name "T"))) (kind part-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser061_incomplete_assert.md") (path (named (kind part-def) (name "T")) (anonymous (kind assert-constraint) (ordinal 0))))) (kind assert-constraint) (membership (kind feature) (visibility default)))

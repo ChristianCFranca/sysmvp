@@ -39,7 +39,7 @@ package TypedFeatureScope {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c24d29080fd5bdd5a27643b9bff35efff5b60eed26fe1c37a4ce221c1fd67e69"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c077fa9be3d44cc516a0d25e3b6b9aaf6bdcb440f941bc9eff1a4e553851f2ba"))
   (declarations
     (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/typed_feature_implicit_redefinition_scope.md") (qualified-name "TypedFeatureScope::Carrier"))) (kind connection-def) (membership (kind owning) (visibility default)))

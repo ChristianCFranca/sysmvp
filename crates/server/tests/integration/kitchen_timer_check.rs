@@ -1,10 +1,10 @@
-//! Smoke test: `perform_check` on a bundled example (same engine as `spec42 check` / MCP `spec42_check`).
+//! Smoke test: `perform_check` on a bundled example (same engine as `sysmvp check` / MCP `sysmvp_check`).
 
 use std::path::PathBuf;
 
 use crate::common::with_isolated_data_dir;
-use spec42::cli::{CheckArgs, Cli, OutputFormat};
-use spec42::perform_check;
+use sysmvp::cli::{CheckArgs, Cli, OutputFormat};
+use sysmvp::perform_check;
 
 #[test]
 fn kitchen_timer_example_validates() {

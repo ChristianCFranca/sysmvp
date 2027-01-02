@@ -44,7 +44,7 @@ package Demo {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c5483415a33cf338b21273ea295bb9f694f3037c4485dd1d4deae4349b2df2fc") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9a198b1f011b249b3602c52ee3a8fbb0049dbe94df74ce47533983bdd342ddec") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/conditional_specialization_scope.md") (qualified-name "Demo"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/conditional_specialization_scope.md") (qualified-name "Demo::Bounded"))) (kind attribute-def) (membership (kind owning) (visibility default)))

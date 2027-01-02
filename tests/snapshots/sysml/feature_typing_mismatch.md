@@ -32,7 +32,7 @@ part p : Foo;
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:69616a9ed858fa22b9be32592261f75103bb3f5c62bf7c6913841a1eaa354447"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a5ea499e443e2cdf397b7923a66469750752f3ad0901006048d35f0597f64040"))
   (declarations
     (declaration (id (node (document "memory://snapshot/feature_typing_mismatch.md") (qualified-name "Foo"))) (kind attribute-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/feature_typing_mismatch.md") (qualified-name "p"))) (kind part) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Foo")))))

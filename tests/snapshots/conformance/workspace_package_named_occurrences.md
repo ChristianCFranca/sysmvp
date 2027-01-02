@@ -39,7 +39,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ec17ef118612f6eaa99b2536f0020d30385128c15cac701d915b690c5bcfd19d") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9ad2f6e90d7b075fd04961118d57be578f8692fba19c6825b728e6037386e245") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/workspace_package_named_occurrences.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/workspace_package_named_occurrences.md") (qualified-name "Model::M"))) (kind metadata-def) (membership (kind owning) (visibility default)))

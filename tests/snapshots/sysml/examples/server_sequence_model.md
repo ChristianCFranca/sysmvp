@@ -108,7 +108,7 @@ package ServerSequenceModel {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0c5b8f7b6bacb19552a78b136bf5411f3ea6d8a5ae50772a48f697c26bb788cc"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f5425ed1428551f6da6e5e7151a14aea1f0bf4d396f9a01024f56911d4fb7b48"))
   (declarations
     (declaration (id (node (document "memory://snapshot/server_sequence_model.md") (qualified-name "ServerSequenceModel"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/server_sequence_model.md") (path (named (kind package) (name "ServerSequenceModel")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::String") (import (shape membership) (recursive false))))))

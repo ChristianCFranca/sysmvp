@@ -172,7 +172,7 @@ package AnonymousUsageHeads {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ed45eb91f7d20fccb5e461a35e7f525d766a2ba56e0ce0aec5da854180b1d49c") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7a50383ef66123819df44bac636349740f83c2bd20e396f7a1e687465f7d816a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/anonymous_usage_heads.md") (qualified-name "AnonymousUsageHeads"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/anonymous_usage_heads.md") (qualified-name "AnonymousUsageHeads::Bus"))) (kind part-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Vehicle")))))

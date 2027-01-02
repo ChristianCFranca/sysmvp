@@ -36,7 +36,7 @@ package CompositeOwnerSpecializations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c9b728456666e887572b864a18884b0925829c57d076f5bb0bffd101204361b4") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9957c0d7fe8cdd82d0ef337423d65b3d2cf6e6222f82feaf658e3376196465e3") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_conditional_composite_owner_specializations.md") (qualified-name "CompositeOwnerSpecializations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_conditional_composite_owner_specializations.md") (qualified-name "CompositeOwnerSpecializations::Vehicle"))) (kind part-def) (membership (kind owning) (visibility default)))

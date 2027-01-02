@@ -31,7 +31,7 @@ package AliasImport {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7982b418013ac3e999a634d1707b1101c50b4091095172aed596c3f0060b46cc"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:277655100ed536ed5d4b8075b693a95c5474f044bf347e429149788f2e7b86bf"))
   (declarations
     (declaration (id (node (document "memory://snapshot/alias_import.md") (qualified-name "AliasImport"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/alias_import.md") (qualified-name "AliasImport::Definitions"))) (kind package) (membership (kind owning) (visibility default)))

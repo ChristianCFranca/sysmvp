@@ -59,7 +59,7 @@ package Constraints {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:97267c783a347269ad8312265c7a3764fd06aa17af7f2d4ff4c0d5da30c22331"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5f8ada7b60e32d352059293015f7bd7162abc1a32bca45290e6c64acef48efac"))
   (declarations
     (declaration (id (node (document "memory://snapshot/constraint_boolean_expression.md") (qualified-name "Constraints"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/constraint_boolean_expression.md") (qualified-name "Constraints::Counted"))) (kind constraint-def) (membership (kind owning) (visibility default)))

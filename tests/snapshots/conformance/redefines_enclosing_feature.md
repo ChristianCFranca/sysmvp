@@ -151,7 +151,7 @@ package RedefinesEnclosing {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:73baac7b45130daab8f79cf629896a7cda13d9eb2e82ba72c17d9c9cddbfc0e3") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ef344f20591f96406d2dea35d3e2b3018757bbcfa36d57548d28eb84577ca5b2") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/redefines_enclosing_feature.md") (qualified-name "RedefinesEnclosing"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/redefines_enclosing_feature.md") (qualified-name "RedefinesEnclosing::Car"))) (kind part-def) (membership (kind owning) (visibility default)))

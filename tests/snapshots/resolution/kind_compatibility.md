@@ -339,7 +339,7 @@ package Kinds {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:bb8f9ac009731c6077add47304523f115be3ca555265a7a7966136ff61ff609a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7d80a44cf9d2a38795c63e3952a0aa34e6edc283b775015578b178f335eb362c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kind_compatibility.md") (qualified-name "Kinds"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kind_compatibility.md") (qualified-name "Kinds::Brake"))) (kind part-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Braking")))))

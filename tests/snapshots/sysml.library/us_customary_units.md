@@ -4940,7 +4940,7 @@ standard library package <USCU> USCustomaryUnits {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a62c26265e5810c82bbaef78569b8606c4815058ae2ff8a479d4eaa2401c7327"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9518f53788ed26eb710827d6b3cac3616404754451cacf1de03e477691c4f75e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/us_customary_units.md") (qualified-name "USCustomaryUnits"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (short-name "USCU") (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/us_customary_units.md") (path (named (kind library-package) (name "USCustomaryUnits")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "Measurement unit declarations generated from NIST SP811 Appendix B\n\nSee https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8\n"))))

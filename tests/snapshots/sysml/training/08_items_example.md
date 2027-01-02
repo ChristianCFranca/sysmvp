@@ -59,7 +59,7 @@ package 'Items Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7278ef8ba9eee0ab341534bc8f69ef547325a4e2a60c25c13eea65e1c56c607a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:061007f27cdc24945bb38a86f496e47df79f6f01ea798179f8c91db34cabea1a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/08_items_example.md") (qualified-name "Items Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/08_items_example.md") (path (named (kind package) (name "Items Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

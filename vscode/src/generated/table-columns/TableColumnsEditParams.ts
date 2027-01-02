@@ -3,7 +3,7 @@ import type { TableColumnChoice } from "./TableColumnChoice";
 import type { TableColumnsScope } from "./TableColumnsScope";
 
 /**
- * `spec42/tableColumnsEdit` parameters: every column the table is to have, in order.
+ * `sysmvp/tableColumnsEdit` parameters: every column the table is to have, in order.
  */
 export type TableColumnsEditParams = { projectUri: string, modelDigest: string, viewHandle: string, scope: TableColumnsScope, columns: Array<TableColumnChoice>,
 /**

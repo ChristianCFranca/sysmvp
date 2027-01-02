@@ -3064,7 +3064,7 @@ package SimpleVehicleModel{
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d1db7f0b3ec3eb1f8d4f0a52a016def5004343f029f258b301488fa1bfef3ddd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0734d05ba773189bf0e86d8c586a809cdb5f9a8392a56a6f305967d58c5f1e06"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sys_ml_v2_spec_annex_a_simple_vehicle_model.md") (qualified-name "SimpleVehicleModel"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sys_ml_v2_spec_annex_a_simple_vehicle_model.md") (path (named (kind package) (name "SimpleVehicleModel")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility public)) (authored (membership (kind import) (visibility public)) (relationships (namespaceImport (reference "Definitions") (import (shape namespace) (recursive false))))))

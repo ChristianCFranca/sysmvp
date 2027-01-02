@@ -103,7 +103,7 @@ package BodyRecovery {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:9993dae76af3fb99521a6414537e2f91fc502428f3b8c50ce76cc47deeec579b"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:a56c56a88413371fdaffd66aa47334160cab99d3e53ee04f657f1c1aa782c2e9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_action_definition_variant_recovery.md") (qualified-name "BodyRecovery"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_action_definition_variant_recovery.md") (qualified-name "BodyRecovery::A"))) (kind action-def) (membership (kind owning) (visibility default)))

@@ -17,7 +17,7 @@ context menu; persisted layout follows. Behaviour views are out of scope.
 | Syntax checks | `sysml_resolution::syntax` (`SyntaxService`) | whether a value is exactly one expression; whether edited text parses cleanly |
 | Materialization | `language_service::model_editing` | the current authored text and the `TextEditDto`s that apply a new value |
 | View addressing | `generator_api` (`diagram_table_rows`) | the identities a table row or cell shows |
-| Host | `lsp_server` (`spec42/modelEdit`, `spec42/modelEditAffordances`) | staleness, read-only files, document versions, `workspace/applyEdit` |
+| Host | `lsp_server` (`sysmvp/modelEdit`, `sysmvp/modelEditAffordances`) | staleness, read-only files, document versions, `workspace/applyEdit` |
 | Client | `vscode` | gestures to requests; refusal and refresh presentation |
 
 Each decision has one owner. Whether an edit is possible, and why not, is decided only by the
@@ -61,7 +61,7 @@ name of the full one, it starts at the root namespace, `$::P::x` (KerML 8.2.3.5)
 name resolution.
 
 `UsageKind::typed_by` is the one rule for which definitions type a usage of a kind; the candidate
-list (`usage_types`, served as `spec42/modelEditTypes`) and the planner's check both use it. A
+list (`usage_types`, served as `sysmvp/modelEditTypes`) and the planner's check both use it. A
 specialized definition with its own usage keyword (a `view def` is a `part def`) is not offered.
 
 ### Refusals
@@ -120,7 +120,7 @@ authored view that already shows it that way:
 | Subject | `SuggestedView` | View |
 |---|---|---|
 | Package holding requirements | `RequirementsTable` | Grid View, `expose P::*`, `render Views::asElementTable` |
-| Package holding requirements and both ends of a `satisfy` (`Spec42ViewRenderings` is bundled and admitted by default) | `SatisfactionMatrix` | Grid View, `expose P::**`, `render Spec42ViewRenderings::asSatisfactionMatrix` |
+| Package holding requirements and both ends of a `satisfy` (`SysMVPViewRenderings` is bundled and admitted by default) | `SatisfactionMatrix` | Grid View, `expose P::**`, `render SysMVPViewRenderings::asSatisfactionMatrix` |
 | Package holding definitions or usages, none a requirement | `ContentsTable` | Grid View, `expose P::*`, `render Views::asElementTable` |
 | Package `P` with an element that a matrix relationship relates to one in package `Q` (`Q` may be `P`) | `TraceabilityMatrix { with: Q }` | Grid View, `expose P::*`, `expose Q::*`; `::**` for a package where a relationship ends below its members |
 | Package | `PackageContents` | General View, `expose P::*` |
@@ -142,17 +142,17 @@ members it shows.
 
 A view of an element's traceability is a target of its own, `AddTraceView`, because the reader chooses
 its content first. The code action, and the button of the Traceability Tree, run
-`spec42.traceability.createView`, which opens the window. `spec42/traceScope` answers what the trace
+`sysmvp.traceability.createView`, which opens the window. `sysmvp/traceScope` answers what the trace
 holds, as the levels of each element on each side and nothing else about it, so the window counts
-without asking again. `spec42/traceView` applies the edit for one `modelDigest`; a stale one is refused
+without asking again. `sysmvp/traceView` applies the edit for one `modelDigest`; a stale one is refused
 and the window reads the model again. The trace is the one the Traceability Tree follows
 (`trace_reach`, `crates/sysml_resolution/src/model/query/trace/scope.rs`).
 
-The editor offers each view as a `refactor.spec42.createView` code action on the subject's
-declared name: **Create View** applies the `AddView` edit, then runs `spec42.diagram.showView` with
+The editor offers each view as a `refactor.sysmvp.createView` code action on the subject's
+declared name: **Create View** applies the `AddView` edit, then runs `sysmvp.diagram.showView` with
 the new view's qualified name; **Open View** runs only that command. A diagram node's affordances
 include `{ "kind": "createView", "node" }` where views fit its element, and the client requests the
-same code action at the node's source. `spec42/viewSuggestions` (`{ projectUri }`) lists up to six
+same code action at the node's source. `sysmvp/viewSuggestions` (`{ projectUri }`) lists up to six
 top-level elements, and members of top-level packages, that a view fits and none shows yet, with
 the range of each one's name, for the Views panel of a model without authored views.
 
@@ -189,12 +189,12 @@ itself, but tells the client which nodes the menu offers as ends.
 ### Editability
 
 The view product is a read-only projection and does not say what is editable.
-`spec42/modelEditAffordances` returns the view addresses the planner accepts, by running the same
+`sysmvp/modelEditAffordances` returns the view addresses the planner accepts, by running the same
 planner without a value. The client offers only those.
 
 ### Protocol
 
-`spec42/modelEdit` has two phases:
+`sysmvp/modelEdit` has two phases:
 
 - **prepare** (no `value`): `{ "state": "ready", "text", "documentUri" }`, or a refusal.
 - **apply** (with `value`): `{ "state": "applied" }` after the editor applied the workspace edit, or
@@ -215,12 +215,12 @@ addressed like `modelEdit` by project, model digest and view handle, and refused
 | Plan | `sysml_resolution` (`edits().plan_table_columns`) | where the columns are declared: the view's `render`, the `rendering` it names, who else uses that one, whether a library owns it, which columns something else refers to |
 | Syntax | `sysml_resolution::syntax` (`rendering_starting_at`) | the body of a rendering, its members and the comments that belong to each |
 | Materialization | `language_service::table_columns` | the text, with every kept column byte for byte as it was, and the reasons a title cannot be written |
-| Host and wire | `lsp_server`, `views::table_columns_wire` | `spec42/tableColumns`, `spec42/tableColumnsEdit` |
+| Host and wire | `lsp_server`, `views::table_columns_wire` | `sysmvp/tableColumns`, `sysmvp/tableColumnsEdit` |
 | Client | `vscode/src/forkView` (`columnsModel`, `columnsWindow`) | the choice a person has not applied yet, and its preview |
 
-- `spec42/tableColumns` answers `ready` with the document, or `syntax-error` with the place, since a
+- `sysmvp/tableColumns` answers `ready` with the document, or `syntax-error` with the place, since a
   file that does not parse has columns the model cannot see.
-- `spec42/tableColumnsEdit` names each column by its place among the declared ones or by the `id` of
+- `sysmvp/tableColumnsEdit` names each column by its place among the declared ones or by the `id` of
   an option. Without `apply` it answers with the text before and after and writes nothing.
 - `scope: "rendering"` changes the rendering where it is declared. `scope: "view"` writes the columns
   into the view's own `render` and leaves the rendering as it is; it is the only one for a rendering

@@ -142,7 +142,7 @@ package ConnectionTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:65e0294a3b2870ca6100893b7cfffec204d70608d76f8f091ae91a2545dc654b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a1c68e11c21fc73e06c79cef4ad4f68663bdd2df1aa83557cf7d2a40e2e0f0d0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/connection_test.md") (qualified-name "ConnectionTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connection_test.md") (path (named (kind package) (name "ConnectionTest")) (anonymous (kind connection) (ordinal 0))))) (kind connection) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "C")))))

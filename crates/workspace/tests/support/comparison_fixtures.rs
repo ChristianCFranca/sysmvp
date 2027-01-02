@@ -7,10 +7,10 @@ use std::sync::Arc;
 use tempfile::TempDir;
 use workspace::{
     path_to_file_url, EngineBuilder, HostContext, HostWorkspaceSnapshot, InMemoryProvider,
-    SourceDocument, SourceKind, Spec42Engine, WorkspaceLoadRequest,
+    SourceDocument, SourceKind, SysmvpEngine, WorkspaceLoadRequest,
 };
 
-pub fn test_engine(cache: &TempDir) -> Spec42Engine {
+pub fn test_engine(cache: &TempDir) -> SysmvpEngine {
     EngineBuilder::default()
         .cache_dir(cache.path().to_path_buf())
         .no_stdlib(true)
@@ -32,7 +32,7 @@ pub fn memory_document(path: &std::path::Path, content: &str) -> SourceDocument 
 }
 
 pub fn load_snapshot(
-    engine: &Spec42Engine,
+    engine: &SysmvpEngine,
     cache: &TempDir,
     filename: &str,
     content: &str,

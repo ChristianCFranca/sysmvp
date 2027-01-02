@@ -56,7 +56,7 @@ package Ends {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4befc38f914a4b2733d3a1c29b379b27a1a3103c4eb79a93daa7c2adf79f7024"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ced9521e349d2797222fe9893fb34e0344b49b64af21f5db6f7fd9542c3a7602"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_end_multiplicity.md") (qualified-name "Ends"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_end_multiplicity.md") (qualified-name "Ends::Multiplicities"))) (kind kerml-association) (membership (kind owning) (visibility default)))

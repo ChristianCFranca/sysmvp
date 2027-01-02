@@ -179,7 +179,7 @@ standard library package Cases {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:bc916a8a65aefd63adc9a34874c12a578c31b187e380d93e507b2979d0daac4f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e6e2cfb33634c62219fd48cbe0365057f6b5b0d36b938a95e8e334ccd5345db0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/cases.md") (qualified-name "Cases"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/cases.md") (path (named (kind library-package) (name "Cases")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for cases and related behavioral elements \nin the SysML language.\n"))))

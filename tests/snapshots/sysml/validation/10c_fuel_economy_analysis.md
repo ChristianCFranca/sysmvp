@@ -300,7 +300,7 @@ package '10c-Fuel Economy Analysis' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:91d8604cf2cb463e7f0b751a2769da1701cc2ac3d1f94525ff0c67fec34728c8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e984afc35775af1031dd5b6bf7e430d193e07cc3b249d73e2a28a4553834c6ce"))
   (declarations
     (declaration (id (node (document "memory://snapshot/10c_fuel_economy_analysis.md") (qualified-name "10c-Fuel Economy Analysis"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/10c_fuel_economy_analysis.md") (path (named (kind package) (name "10c-Fuel Economy Analysis")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

@@ -73,7 +73,7 @@ package AssignTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c5512d8055887b30ee7f9e8b4286cc5982bb4a664f9aa20b875595587b473c3c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b0a22c8a6b9cc8b92b5f358731a2918ddf74d8a617681ef7daa1e64fede8e286"))
   (declarations
     (declaration (id (node (document "memory://snapshot/assign_seq_index.md") (qualified-name "AssignTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/assign_seq_index.md") (qualified-name "AssignTest::A"))) (kind action-def) (membership (kind owning) (visibility default)))

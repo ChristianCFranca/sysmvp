@@ -127,7 +127,7 @@ package ReservedNames {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:faf0b7c2d1efdaccd35f74368c08dc5a56ff981427e69aa1b2c0721cba63a3c1"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:502ed1f1869d70700f531eb55a2ad0429598b0db47faf435b660458bd236f015"))
   (declarations
     (declaration (id (node (document "memory://snapshot/issue230_parser_names.md") (qualified-name "ReservedNames"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/issue230_parser_names.md") (path (named (kind package) (name "ReservedNames")) (malformed-name (kind attribute) (ordinal 0))))) (kind attribute) (membership (kind feature) (visibility default)))

@@ -81,7 +81,7 @@ package TradeStudyTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6e0c87a71edf054e93060545f9d4c5199b946a03e8e38a59274f68525e57fc4d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:363b5b95466628ad4d66a7e2500bf42535c61e879f6e9f6b2b7f04c1863b81f3"))
   (declarations
     (declaration (id (node (document "memory://snapshot/trade_study_test.md") (qualified-name "TradeStudyTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/trade_study_test.md") (path (named (kind package) (name "TradeStudyTest")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

@@ -19,17 +19,17 @@ resolution, in under one second on the review machine.
 Run the bounded scaling workloads in release mode from the repository root:
 
 ```sh
-cargo run --release -p spec42-resolution-benchmark -- \
+cargo run --release -p sysmvp-resolution-benchmark -- \
   --iterations 3 \
   --replacement-builds 5 \
   --query-repetitions 3 \
-  --output /tmp/spec42-resolution-report.json
+  --output /tmp/sysmvp-resolution-report.json
 ```
 
 For an iteration smoke while optimizing one primary workload:
 
 ```sh
-cargo run --release -p spec42-resolution-benchmark -- \
+cargo run --release -p sysmvp-resolution-benchmark -- \
   --model standard-library --iterations 1 --replacement-builds 0 --query-repetitions 1
 ```
 

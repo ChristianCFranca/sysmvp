@@ -8,7 +8,7 @@ use crate::session::ServerState;
 
 use language_service::{CompletionItemDto, CompletionItemKindDto, WorkspaceSnapshot};
 
-const COMPLETION_RESOLVE_DATA_KEY: &str = "spec42Completion";
+const COMPLETION_RESOLVE_DATA_KEY: &str = "sysmvpCompletion";
 
 #[derive(Debug, Clone, serde::Serialize)]
 struct CompletionResolveData {

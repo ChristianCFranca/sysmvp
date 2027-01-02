@@ -39,7 +39,7 @@ package Kettle {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:213ea5124cd425edb8a3a34935a1b2fe9796021f682309ff680cc74072735e28") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:546d0bf8b2b2b4a94a46ca584bffcb159791944e6571241f6a9ce986d4520590") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (qualified-name "Kettle"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_frame_edge.md") (path (named (kind package) (name "Kettle")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -622,7 +622,7 @@ package Kettle {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:b1d51a4462cfb6e6d7cf55e735b469504e007b1ce004525b7f6855cb4131a49a",
+  "modelDigest": "blake3:b76dfc4854c5defb88a5f4a4ad6386c6fbf35e9d1dbd7a6e9f909faefaa51d5a",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_general_frame_edge.md",
@@ -1257,7 +1257,7 @@ package Kettle {
         "name": "Safety",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:cbae1e5fe74953f0439d7b17893d50025dc82228126fec0b1cb57288491992fd",
+        "presentationKey": "p:1693bac727f48c204e9c4a1c08b7bbe4ac3465dfed12099388d96bea4191a148",
         "reference": 2,
         "source": 0,
         "stateSubaction": null,
@@ -1284,7 +1284,7 @@ package Kettle {
         "name": "ownConcern",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:6e2a90d68e6e7ed2f49a6bf1490c70cc33e3357cdbcd6e7fcb5f434d850d8135",
+        "presentationKey": "p:1d4a7130d5f8b4bae2db6661c1e299ac1c6ccedf27aac26d390ea86abeda76e7",
         "reference": 7,
         "source": 14,
         "stateSubaction": null,
@@ -1303,7 +1303,7 @@ package Kettle {
         "name": "c",
         "notationRole": "usage",
         "owner": 1,
-        "presentationKey": "p:657caf1e66de75fa2001861cbe641bca83592f6cd9eccfe2e5c269fcc95d1a70",
+        "presentationKey": "p:ce7e206bdf0a65c0ef5783134028e277e09a33ea9bf1c712e110e95e7b18c74a",
         "reference": 8,
         "source": 15,
         "stateSubaction": null,
@@ -1336,7 +1336,7 @@ package Kettle {
         "name": "direct",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:ac20907d21dce4ce092071f06d6ba563406a4e68e4cae0fdf19d6141a7f62569",
+        "presentationKey": "p:a548a4356233db175198ea11f12dd3869edb4715e319fbd7c9f48070323fc0ee",
         "reference": 4,
         "source": 3,
         "stateSubaction": null,
@@ -1356,7 +1356,7 @@ package Kettle {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:f20f61a706cb735638d66132c3025c071ceadbf041d40108b2c2efe0a6ebfb86",
+        "presentationKey": "p:fae44b0b814c4b6f983a9f5a93059f735ac08218d696f916d7fa2c276a178037",
         "reference": 15,
         "source": 4,
         "stateSubaction": null,
@@ -1383,7 +1383,7 @@ package Kettle {
         "name": "inherited",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:b236a4eaddc7d723f12967134b34420503eadf4f8f4001906d092f8cad58ca03",
+        "presentationKey": "p:e3bcb65ef6c6b7690e4ba738ad521e5fed3c621ddcba54d4dd40099dd7892c85",
         "reference": 6,
         "source": 9,
         "stateSubaction": null,
@@ -1409,7 +1409,7 @@ package Kettle {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 5,
-        "presentationKey": "p:1a74c09a228bd39ab9d3fff97a28eed5f615ba0bc8c3f57bc85f776c1f3609bb",
+        "presentationKey": "p:6519fcf4b4182a6874ffd55493cfc35c9b4d17754875342f7956566b3d7125fd",
         "reference": 14,
         "source": 7,
         "stateSubaction": null,
@@ -1436,7 +1436,7 @@ package Kettle {
         "name": "ownSubset",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:49454b9395497d95e8a12c0c94312bb80657c6d07f50e3a46a7124316bfd2385",
+        "presentationKey": "p:898d73431ef8c24ad620df9e62ac32b381c6e5058f28f1feb9c829edc29fa4fb",
         "reference": 9,
         "source": 17,
         "stateSubaction": null,
@@ -1455,7 +1455,7 @@ package Kettle {
         "name": "c",
         "notationRole": "usage",
         "owner": 7,
-        "presentationKey": "p:4439660ee3528991ef8cab00d331504f75ab9c86323eafc138d4322229da7211",
+        "presentationKey": "p:92a677becffd9ff36dfb9188de73dbc9b1c1a87fb2d5b3777944cf03021b01dd",
         "reference": 10,
         "source": 18,
         "stateSubaction": null,
@@ -1482,7 +1482,7 @@ package Kettle {
         "name": "Need",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:5018902428966de523bd3ba471810610e76badbeccf06098a720fec7fdcd2e32",
+        "presentationKey": "p:954b73b306d74539bd4060aa27e109f0cbe5d86ce5b3d07bdec056b17270be2b",
         "reference": 0,
         "source": 6,
         "stateSubaction": null,
@@ -1502,7 +1502,7 @@ package Kettle {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 9,
-        "presentationKey": "p:50f23198d744df88aaf11c451f98b74b10ba68e94bae16f47bedc46cdf5bf053",
+        "presentationKey": "p:b3b1c311cf3cf6fc113fc99980b5943014bd0ab0f3f525acf35ff53926ed2e7c",
         "reference": 14,
         "source": 7,
         "stateSubaction": null,
@@ -1521,7 +1521,7 @@ package Kettle {
         "name": "burnt",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:8cc961e84c4a0bf874dddb740ec8bbf499afbc224faac3c689e78a5b3aa33837",
+        "presentationKey": "p:1afba7517360de7267e9bd1c4c40c19e23c60a26daba9e1802f71f5749a844f2",
         "reference": 3,
         "source": 1,
         "stateSubaction": null,
@@ -1554,7 +1554,7 @@ package Kettle {
         "name": "parents",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:ec17c35a3ee0c7969482959dad8dc2ea2d709ed59e4d239b460ae64116f6a760",
+        "presentationKey": "p:05d90aac03f267cdd71166b5615b44073937b63aac6261d1e789a6919c1aa982",
         "reference": 11,
         "source": 11,
         "stateSubaction": null,
@@ -1574,7 +1574,7 @@ package Kettle {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 12,
-        "presentationKey": "p:488d62c8e74c0c2ae07afbee72b425d23f7b0a2fac078ec83b6319c0ff4819d4",
+        "presentationKey": "p:b6478dda191b34195f7bc9c1495f50c24828eccd67d1b0752cb05b0d9b9490cb",
         "reference": 16,
         "source": 12,
         "stateSubaction": null,

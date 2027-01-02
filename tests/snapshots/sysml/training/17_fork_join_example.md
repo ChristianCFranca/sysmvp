@@ -89,7 +89,7 @@ package 'Fork Join Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:75a21866a2f5c03a77a3244eb61e89dfa5d2fc98e50021ad03f8dbda01e66fb0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:19ecbb606bf2632f630c90a1718f8dbaea2bb53b3237721a8cfadc63b1a1593f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/17_fork_join_example.md") (qualified-name "Fork Join Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/17_fork_join_example.md") (path (named (kind package) (name "Fork Join Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

@@ -21,7 +21,7 @@ impl Model {
         let workspace = tempfile::tempdir().expect("workspace");
         let file = workspace.path().join("model.sysml");
         std::fs::write(&file, source).expect("model");
-        let snapshot = spec42::host_snapshot::load_snapshot_for_paths(
+        let snapshot = sysmvp::host_snapshot::load_snapshot_for_paths(
             &stdlib_cli(),
             &file,
             Some(workspace.path()),

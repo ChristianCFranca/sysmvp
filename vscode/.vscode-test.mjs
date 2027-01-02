@@ -9,7 +9,7 @@ const serverBinary = path.resolve(
   "..",
   "target",
   "debug",
-  process.platform === "win32" ? "spec42.exe" : "spec42"
+  process.platform === "win32" ? "sysmvp.exe" : "sysmvp"
 );
 
 export default defineConfig({
@@ -22,7 +22,7 @@ export default defineConfig({
   workspaceFolder: path.resolve(__dirname, "testFixture", "workspaces", "single-file"),
   version: vscodeTestVersion,
   env: {
-    SPEC42_SERVER_PATH: process.env.SPEC42_SERVER_PATH || serverBinary,
+    SYSMVP_SERVER_PATH: process.env.SYSMVP_SERVER_PATH || serverBinary,
   },
   mocha: {
     timeout: process.env.CI ? 60000 : 45000,

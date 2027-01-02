@@ -66,7 +66,7 @@ package '15_04-Logical Expressions' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:924bc88bd9bfac1ed6cca8da326d2ccd54cfbe9dd4b54b1cdad0a5b0c1b1ba20"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ea036831c8deab34a7730bc161ce6dfc6601069a6e3f8e703ee3fcc24f230c46"))
   (declarations
     (declaration (id (node (document "memory://snapshot/15_04_logical_expressions.md") (qualified-name "15_04-Logical Expressions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/15_04_logical_expressions.md") (path (named (kind package) (name "15_04-Logical Expressions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

@@ -74,7 +74,7 @@ package KeywordAsName {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:b53a33e58810d54d4899ae0e054408c031c6c3918335693d1e8518e955cc185c"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:ecc9e2f4dfcd065214b92fe9c6d873d74c775dd792f68f337e5a6095993b7fb2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/keyword_as_name.md") (qualified-name "KeywordAsName"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/keyword_as_name.md") (path (named (kind package) (name "KeywordAsName")) (malformed-name (kind alias) (ordinal 0))))) (kind alias) (membership (kind alias) (visibility default)) (authored (membership (kind alias) (visibility default)) (relationships (aliasBinding (reference "SpatialFrame")))))

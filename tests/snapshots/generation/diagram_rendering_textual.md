@@ -36,7 +36,7 @@ package Text {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d28b3aff4cb9efda2934ab5bf7b31f726676e305f449a87718416e10462ca400") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:16bb6e6df57f4ce69903e8d7c5a7a8cb053953514ef0b3d94e3620e4077579c9") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_rendering_textual.md") (qualified-name "Text"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_rendering_textual.md") (path (named (kind package) (name "Text")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -236,7 +236,7 @@ package Text {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:add204a1d86aba8e7e2c488e820af483589bc17b6b78165e22b0253f8713b89c",
+  "modelDigest": "blake3:b52eb596191a87ef8c62c4d31ed6b3c00790ca07f9d0f5735c4c63d9eb70d555",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_rendering_textual.md",
@@ -360,7 +360,7 @@ package Text {
         "name": "Assembly",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:c4945093e77ea2be6d1482b11584fd3394275edfc6a95ff94b2f93b17fd9b62e",
+        "presentationKey": "p:d137c223efd4f259943fe5b33c76e57daf10041e46887487a86c05c586ad757a",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -379,7 +379,7 @@ package Text {
         "name": "nested",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:9fb7c3bd0b0f9bbf27c046e3ea8cd088dd6bfcab2a0be14faf3a100d102c7322",
+        "presentationKey": "p:93209f32c92e86dc90e78bf9c4bec8cccaf0c725e7c240ad7ad95832380aa309",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,

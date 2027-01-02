@@ -61,7 +61,7 @@ package UseCaseTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4baf91777cd5f0f89881d84d99970dd69d02315c7f340d351c0d410fd11c6c12"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a803c257f55feb5615f68f6930ec9c1a9e8b345fd161384704984f6dd5fe86d3"))
   (declarations
     (declaration (id (node (document "memory://snapshot/use_case_test.md") (qualified-name "UseCaseTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/use_case_test.md") (qualified-name "UseCaseTest::System"))) (kind part-def) (membership (kind owning) (visibility default)))

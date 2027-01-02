@@ -572,7 +572,7 @@ pub struct KermlSuccessionEnds {
 /// `Subclassification`, `FeatureTyping`, `Subsetting`, `Redefinition`, `Disjoining`,
 /// `FeatureInverting`, `TypeFeaturing`), e.g. `specialization S subclassifier A specializes
 /// B;`, `typing t typed x by T;`, `subset parent subsets f;`, `disjoining d1 disjoint A from
-/// B;`, `featuring F of y by C;` (spec42 gap 22).
+/// B;`, `featuring F of y by C;` (sysmvp gap 22).
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct KermlRelationshipDecl {

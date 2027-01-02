@@ -392,7 +392,7 @@ standard library package Triggers {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:741a9d834ffe93478146e562acbedc5eb7994f375aa61efef793cde8173d8da0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e3f7a56e7dd549d4eb03f48ae44a378e3cf1d528c923bc204ec74c113dc04ec9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/triggers.md") (qualified-name "Triggers"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/triggers.md") (path (named (kind library-package) (name "Triggers")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package contains functions that return ChangeSignals for triggering\nwhen a Boolean condition changes from false to true, at a specific time\nor after a specific time delay.\n"))))

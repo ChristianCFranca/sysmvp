@@ -43,7 +43,7 @@ engine. This page describes each command. Run `sysmvp --help` for the command li
 | `-V`, `--version` | Print the version (before a command). |
 | `-h`, `--help` | Print help. |
 
-The `SPEC42_CONFIG_DIR`, `SPEC42_DATA_DIR` and `SPEC42_STDLIB_PATH` environment variables relocate
+The `SYSMVP_CONFIG_DIR`, `SYSMVP_DATA_DIR` and `SYSMVP_STDLIB_PATH` environment variables relocate
 the user configuration directory, the data directory and the standard library. See
 [Troubleshooting](TROUBLESHOOTING.md) for how SysMVP resolves the standard library.
 
@@ -202,9 +202,9 @@ sysmvp generate <GENERATOR> <PATH> [options] [-- <GENERATOR_ARGS>...]
 ```
 
 Runs a sandboxed WebAssembly generator, a core module implementing the SysMVP generator ABI, against
-the resolved model and writes the files it produces. For Spec42 0.63.0, rebuild existing
-plugins against the matching [generator contract](../generation/ABI.md) to pick up the
-new compatibility token. Arguments after `--` are passed to the
+the resolved model and writes the files it produces. Rebuild a generator against the
+[generator contract](../generation/ABI.md) of the SysMVP version that runs it: the compatibility
+token must match. Arguments after `--` are passed to the
 generator unchanged.
 
 | Option | Effect |

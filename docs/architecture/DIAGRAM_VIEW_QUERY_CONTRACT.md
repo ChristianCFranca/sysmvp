@@ -65,13 +65,13 @@ negation preserves unresolved, ambiguous and unsupported predicate outcomes.
 | Action flow | Exposed action definitions/usages and control nodes; resolved successions/flows, including the source the lowering settles for a `then` shorthand (SysML 7.17.4); the inherited `start`/`done` where a succession begins or ends at them; directed features (parameters) with their authored direction; the guard of a conditional succession as written, or `else` (`successionGuard`); effects when published | Action/control nodes, start and done nodes, parameters on the boundary of their action, and ordered flow edges. A consumer does not work out the source of a `then` from member order. Unsupported guards or effects are explicit reasons |
 | State transition | Exposed state definitions; states and the states they own; final nodes; initial/succession and transition endpoints; trigger/guard/effect facts; the entry, do and exit action of a state with its role (`stateSubaction`); provenance | State/control nodes, a state's nested states inside it, its state actions, and transition edges with typed trigger, guard, effect, source, and completeness |
 | Sequence | Exposed participants/lifelines, ports included; events, messages and successions; phases; what each event and each phase follows | Lifeline columns, message lines, phases, and the order on the lifelines. No order is fabricated: an open one is drawn as open |
-| Browser | Resolved exposure plus canonical membership facts (owned and inherited) and source identities | Collapsible membership tree rooted at the exposed scope (SysML 9.2.20.2.2): each row's owned members and, for a usage, the members it inherits from its types, siblings in declaration order. The exposed roots' members are projected; deeper branches are projected when the client names them by row key (`spec42/diagram` `expanded`). Each row records its membership (`owned`/`inherited`) and whether its members are `loaded`, `unloaded` or `none`; inherited rows are drawn with the `^` prefix (8.2.3.6). Lowering structure (flow ends and their descendants, value expressions) is not a member to browse. Authored anonymous features remain members; an absent name does not identify lowering structure |
+| Browser | Resolved exposure plus canonical membership facts (owned and inherited) and source identities | Collapsible membership tree rooted at the exposed scope (SysML 9.2.20.2.2): each row's owned members and, for a usage, the members it inherits from its types, siblings in declaration order. The exposed roots' members are projected; deeper branches are projected when the client names them by row key (`sysmvp/diagram` `expanded`). Each row records its membership (`owned`/`inherited`) and whether its members are `loaded`, `unloaded` or `none`; inherited rows are drawn with the `^` prefix (8.2.3.6). Lowering structure (flow ends and their descendants, value expressions) is not a member to browse. Authored anonymous features remain members; an absent name does not identify lowering structure |
 | Grid | Explicit exposed elements; authored relationships between two exposed elements (allocation, dependency, binding, and the General View's specialization family), including relationship usages owned outside the exposed scope | SysML 9.2.20.2.5: a relationship matrix. Rows are the exposed elements at the source ends of those relationships, columns those at the target ends, both in declaration order, and each relationship is a cell naming its edge; an exposed element with no such relationship is neither. The members of exposed elements are not rows. Without any such relationship the grid is an element table with one row per exposed element. With two exposures and no rendering, the exposures are the two axes: the matrix lists every element of each, related or not (`complete`). Labels never create a cell or column |
 | Geometry | Authored or evaluated geometry facts and their source/provenance | Provisional 2D primitives only for authoritative coordinates. Otherwise the exposed elements remain present with typed geometry incompleteness |
 
 ## Explicit degraded states
 
-The VS Code viewer requests `spec42/diagramPresentation`. The backend reads the owning
+The VS Code viewer requests `sysmvp/diagramPresentation`. The backend reads the owning
 session's lifecycle and captures one immutable publication and one generator adapter. It selects
 the requested canonical view reference and produces its catalog and diagram together. Rendering
 does not open source documents. Opening a source belongs exclusively to navigation.
@@ -83,7 +83,7 @@ publication token remain current. A retained product can be reused only when its
 canonical view selection, and expanded browser rows match the current request. Fallback selection
 clears expansion keys from the previous view, and replies report the applied keys.
 
-The client subscribes to `spec42/analysisStatusChanged` before its initial request. That notification
+The client subscribes to `sysmvp/analysisStatusChanged` before its initial request. That notification
 is a wake to read current owner state, including same-digest completions and failures; its payload
 is not a second freshness authority. Readiness is settled before this wake is sent, independently
 of diagnostic fanout. The client coalesces wakes received during a request, rejects superseded
@@ -139,10 +139,10 @@ reason and a drawing diagnostic in the viewer or SVG export. The JSON product re
 
 Schema 15 adds `elementTable` for `asElementTable` and its specializations. Each exposed element
 that passes the view's filters gets one row. The original projection retains the view kind and
-its content. Spec42 supplies Identifier (short name) and Name as leading columns, and
+its content. SysMVP supplies Identifier (short name) and Name as leading columns, and
 Documentation when the table contains requirements or a `doc` that no declared column shows in the
 same row. A rendering's views that specialize the
-standard `columnView` contribute the remaining columns in semantic membership order. Spec42 applies
+standard `columnView` contribute the remaining columns in semantic membership order. SysMVP applies
 a column view that exposes features to what each of them is in the row's element: the feature, one
 that redefines it, or, for a feature of a metadata definition, the entries that redefine it in the
 element's annotations. The cell gives the value alone, or `name = value` when the column exposes
@@ -161,7 +161,7 @@ the same edges for cells between exposed rows and columns. A feature chain must 
 projected occurrence path, so a connection through one usage does not attach to another
 usage of the same type.
 
-The opt-in `Spec42ViewRenderings` library defines relationship matrix renderings for Grid
+The opt-in `SysMVPViewRenderings` library defines relationship matrix renderings for Grid
 views. The projection recognizes specializations of the library's `asRelationshipMatrix`
 usage and requires one relationship choice and one row orientation. The matrix metadata
 selects cells of that relationship family. Target rows transpose the matrix while retaining
@@ -198,7 +198,7 @@ publishes the relationships the library implies for each element (`Parts::parts`
 featuring, inherited redefinitions); those stay available through the semantic query and
 inspection, but the product leaves them out. No drawing reads them, and with the references,
 sources and library documents they pulled in they were most of every product's bytes (schema 6;
-see the CHANGELOG). The language server sends the product as compact JSON; `spec42 diagram
+see the CHANGELOG). The language server sends the product as compact JSON; `sysmvp diagram
 --format json` and checked-in products are pretty-printed. Both are the same JSON value.
 
 Graph endpoints and view-specific metadata use node or relationship indexes rather than repeating
@@ -326,7 +326,7 @@ are outside this standard graphical framing policy.
 
 ## Editor view catalog presentation
 
-The editor's `spec42/diagramViews` response adapts canonical element inspection into two
+The editor's `sysmvp/diagramViews` response adapts canonical element inspection into two
 additional fields: `namespace` is the owning element's qualified name (null for no owner),
 and `source.range` is the declaration span in zero-based LSP coordinates (`startLine`,
 `startCharacter`, `endLine`, `endCharacter`). The adapter uses existing owner and source facts;
@@ -359,18 +359,18 @@ keeps its automatic place. Frames carry the drawn node id, so the client finds a
 presentation key from its frame. Nodes no one moved keep their automatic place, so an element
 added to the model is placed as before. Other view kinds draw as laid out.
 
-`spec42/draw` takes `positions`, by presentation key, and returns each drawn node's frame (box
+`sysmvp/draw` takes `positions`, by presentation key, and returns each drawn node's frame (box
 and drawn parent) by presentation key, from which the client measures a dropped node's new
 place. Presentation keys hash machine-specific document identities, so a saved layout is keyed
-differently: `spec42/viewLayout` answers, for the view on screen, the file its layout is saved in,
+differently: `sysmvp/viewLayout` answers, for the view on screen, the file its layout is saved in,
 the view's key, and each node's **layout key**: the qualified name of the node's view root and the
 name of each element along its occurrence path, `/`-separated (`Plant::drive/engine/output`). A
 node with an unnamed element on its path, or whose key another node of the view shares, has no
 layout key and cannot be saved.
 
 Layouts are saved under the project root (the folder of the nearest `.project.json`, else the
-editor's workspace folder), in `.spec42/layout/` mirroring the declaring document's path:
-`structure/Vehicle.sysml` saves to `.spec42/layout/structure/Vehicle.sysml.json`. A document
+editor's workspace folder), in `.sysmvp/layout/` mirroring the declaring document's path:
+`structure/Vehicle.sysml` saves to `.sysmvp/layout/structure/Vehicle.sysml.json`. A document
 outside every root keeps moved positions for the session only, per project and view. Without a
 manifest, the editor asks before saving there: "Save Here" is remembered for the workspace, and
 "Not Now" keeps positions for the session until the window closes. The file, written with sorted keys and whole-pixel

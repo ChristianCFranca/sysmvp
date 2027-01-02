@@ -44,7 +44,7 @@ package C {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:2275f9bb19656d74997b83194b7b8682447eb5c84b9ea4b82559f4d7e73d7582"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:06608ba534a1f025e37ea9b702934db9a817976915b987efa92ee532bd62c313"))
   (declarations
     (declaration (id (node (document "memory://snapshot/lexical_inner_shadow.md") (qualified-name "A"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/lexical_inner_shadow.md") (qualified-name "A::T"))) (kind part-def) (membership (kind owning) (visibility default)))

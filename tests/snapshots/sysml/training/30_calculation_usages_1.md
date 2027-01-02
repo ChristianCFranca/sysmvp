@@ -162,7 +162,7 @@ package 'Calculation Usages-1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ed3a26714ba4ae0affb62f0ac41e14565843fe0e06a4032a60b308963bd5f2be"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f6c2d2f602b4833e05aaa4e3402a3b60a5692d57b3d8d022a39ca764e0a9e810"))
   (declarations
     (declaration (id (node (document "memory://snapshot/30_calculation_usages_1.md") (qualified-name "Calculation Usages-1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/30_calculation_usages_1.md") (path (named (kind package) (name "Calculation Usages-1")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

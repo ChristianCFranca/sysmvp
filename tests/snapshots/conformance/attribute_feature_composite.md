@@ -82,7 +82,7 @@ package AttributeFeatures {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e76af13693d18996b9a937764eacfdc63a98cccfbb55994faa2b7c8321915404") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2b261454d9a9fa69e49b8e8e4417c0e3766489e6245a92f57104bcaafe3469ff") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/attribute_feature_composite.md") (qualified-name "AttributeFeatures"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/attribute_feature_composite.md") (path (named (kind package) (name "AttributeFeatures")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ShapeItems") (import (shape namespace) (recursive false))))))

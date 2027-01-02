@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Reads a Spec42 performance report JSON and fails if any budget is exceeded.
+// Reads a SysMVP performance report JSON and fails if any budget is exceeded.
 // Usage: node scripts/check-perf-budgets.mjs <report-path>
 import fs from "node:fs";
 import path from "node:path";

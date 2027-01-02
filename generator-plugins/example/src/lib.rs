@@ -1,4 +1,4 @@
-use spec42_generator_sdk::{diagnostics, export, model, Artifact, Guest};
+use sysmvp_generator_sdk::{diagnostics, export, model, Artifact, Guest};
 
 struct ExampleGenerator;
 
@@ -8,7 +8,7 @@ impl Guest for ExampleGenerator {
         let parts = model::find(Some("PartDefinition"))?;
 
         // Deliberately not written into an artifact: `model_digest` includes the engine
-        // version, so embedding it makes generated output differ on every Spec42 release
+        // version, so embedding it makes generated output differ on every SysMVP release
         // and defeats `--check`. Provenance belongs in the manifest, which records it.
         diagnostics::log(
             diagnostics::Level::Debug,

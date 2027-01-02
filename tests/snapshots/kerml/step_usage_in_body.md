@@ -34,7 +34,7 @@ state def SD {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:949fb2fe923a444e9e0cd7024f7bade3d5a759b3c0f375822ed6f79697180f24"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:f2fa5479d8cacbdc26e9bd453167af21bc07a9a09311af682fb04c1363ce2df6"))
   (declarations
     (declaration (id (node (document "memory://snapshot/step_usage_in_body.md") (qualified-name "SD"))) (kind state-def) (membership (kind owning) (visibility default)))
   )

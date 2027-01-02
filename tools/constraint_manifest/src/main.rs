@@ -14,7 +14,7 @@ use clap::{Parser, Subcommand, ValueEnum};
 use quick_xml::events::{BytesStart, Event};
 use quick_xml::{Reader, XmlVersion};
 use sha2::{Digest, Sha256};
-use spec42_constraint_manifest::{
+use sysmvp_constraint_manifest::{
     ActionDerivedFactContract, ActionDerivedFactKind, BindingConnectorCheckContract,
     BindingConnectorCheckKind, ConditionalLibrarySpecializationContract, ConstraintFamily,
     ConstraintManifest, ConstraintManifestEntry, DefinitionUsageDerivedContract,
@@ -34,7 +34,7 @@ use spec42_constraint_manifest::{
 
 #[derive(Debug, Parser)]
 #[command(
-    name = "spec42-constraint-manifest",
+    name = "sysmvp-constraint-manifest",
     about = "Refresh or audit the pinned KerML and SysML constraint manifest"
 )]
 struct Cli {
@@ -2065,7 +2065,7 @@ mod tests {
     use super::*;
 
     const TEST_SPEC: PinnedSpecification = PinnedSpecification {
-        specification_id: spec42_constraint_manifest::SpecificationId::KerML10,
+        specification_id: sysmvp_constraint_manifest::SpecificationId::KerML10,
         rule_id_prefix: "testml-1.0",
         name: "TestML",
         slug: "testml",

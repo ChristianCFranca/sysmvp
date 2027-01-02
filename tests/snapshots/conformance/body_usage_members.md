@@ -218,7 +218,7 @@ package BodyUsageMembers {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:8929b0130905c2738a5e50f9eaec01b881117ad42eee73171c865cceeded0f39") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:fdc8ede11541092301ef93bd4f38d1373d34e0e753875d08cca855fd61f2db43") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/body_usage_members.md") (qualified-name "BodyUsageMembers"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/body_usage_members.md") (path (named (kind package) (name "BodyUsageMembers")) (anonymous (kind bind) (ordinal 0))))) (kind bind) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (bindSource (reference "station::tank::spare")) (bindTarget (reference "station::other::spare")))))

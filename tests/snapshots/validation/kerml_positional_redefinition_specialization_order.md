@@ -48,7 +48,7 @@ package Order {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:55c6849893688623d13e7b4adcc748459aa1abb940f5b60d8d4c29559327e761"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:65bc898b95d2fa46c4b96c01655af4d06ec66d6ba83b9e200e6c092a28db38f4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_positional_redefinition_specialization_order.md") (qualified-name "Order"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_positional_redefinition_specialization_order.md") (qualified-name "Order::Message"))) (kind kerml-behavior) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Perf")))))

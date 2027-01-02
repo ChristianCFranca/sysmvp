@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "Spec42 287: entry/do/exit action NAME semicolon forms declare names; bare NAME forms keep action references, including quoted and qualified references."))
+(snapshot (type semantic) (description "SysMVP 287: entry/do/exit action NAME semicolon forms declare names; bare NAME forms keep action references, including quoted and qualified references."))
 ~~~
 # SOURCE
 ~~~sysml

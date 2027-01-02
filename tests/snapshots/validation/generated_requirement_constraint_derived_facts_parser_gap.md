@@ -47,7 +47,7 @@ package RequirementConstraintDerivedFacts {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c1cb3b149a898b8466f63edeed57a26e7ac8d2c0e52c081029e4151d3c6a8f92") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4e4367081d3ffc746126c1bc24bbebe2dfaa19a473baf9b945995ffd9827ecb4") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_requirement_constraint_derived_facts_parser_gap.md") (qualified-name "RequirementConstraintDerivedFacts"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_requirement_constraint_derived_facts_parser_gap.md") (qualified-name "RequirementConstraintDerivedFacts::Bound"))) (kind constraint-def) (membership (kind owning) (visibility default)))

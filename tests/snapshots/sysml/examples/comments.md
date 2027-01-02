@@ -33,7 +33,7 @@ package Comments {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:10c9223c97aac2807da14524934bddebcb193354881d2a0b2c5800c57607cc55"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ca23706c773140bde4921e387579afa3dfc499325eb556478a967fe0d2f0ee65"))
   (declarations
     (declaration (id (node (document "memory://snapshot/comments.md") (qualified-name "Comments"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/comments.md") (path (named (kind package) (name "Comments")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "Documentation Comment "))))

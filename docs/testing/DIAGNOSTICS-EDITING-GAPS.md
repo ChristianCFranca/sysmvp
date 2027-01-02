@@ -6,10 +6,10 @@ with the corrected output and adds the focused valid/invalid `EXPECTED DIAGNOSTI
 `tests/snapshots/validation/`. Remove an entry when its fix merges; delete this file when it is
 empty.
 
-Classifications: **missing check** (the specification rejects the model and Spec42 is silent),
+Classifications: **missing check** (the specification rejects the model and SysMVP is silent),
 **cascade** (one mistake hides or multiplies others), **location** (right diagnostic, wrong range),
 **optional advice** (no normative rule; a hint would help), **false error** (the specification
-accepts the model and Spec42 rejects it).
+accepts the model and SysMVP rejects it).
 
 ## Candidates
 

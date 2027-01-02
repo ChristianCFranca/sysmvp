@@ -56,7 +56,7 @@ package 'Viewpoint Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:efc3ad6bfc3ce365aa0226105a0662e01e59fa618016a11074589f9b4d3c1bcd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:fa4efe746132ee4258543a5d4d3e3a9736c98b85461922940bfd2dc0952d9b62"))
   (declarations
     (declaration (id (node (document "memory://snapshot/42_viewpoint_example.md") (qualified-name "Viewpoint Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/42_viewpoint_example.md") (qualified-name "Viewpoint Example::IV&V"))) (kind part-def) (membership (kind owning) (visibility default)))

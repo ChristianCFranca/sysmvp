@@ -38,7 +38,7 @@ package Redefinition {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7b13fbb1ba53c42f1525b604e5154c9c271d075dc7144dbdd8ccf1b14c0f5dfa"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a8888ec8889a2177fccb4855df3ef88b2d701d4012ddac77ebe86ac52da5e3ec"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_owned_cross_feature_redefinition_specialization.md") (qualified-name "Redefinition"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_owned_cross_feature_redefinition_specialization.md") (qualified-name "Redefinition::A"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

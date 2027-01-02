@@ -354,7 +354,7 @@ standard library package Clocks {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:29fb342be2705012dfc1430abf9679d1e0401bce8dd93677d66dbcae60b17f79"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a6ec91c08a38c42514e249e085434710f9efce52abeeff8898e8fb545f97bd53"))
   (declarations
     (declaration (id (node (document "memory://snapshot/clocks.md") (qualified-name "Clocks"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/clocks.md") (path (named (kind library-package) (name "Clocks")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package models Clocks that provide an advancing numerical reference \nusable for quantifying the time of an Occurrence.\n"))))

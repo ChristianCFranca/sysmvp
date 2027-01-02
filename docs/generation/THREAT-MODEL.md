@@ -2,7 +2,7 @@
 
 The generator module, its bytes, arguments, returned paths, diagnostic strings, handles, and all
 returned guest values are untrusted. Workspace model sources are trusted only to the same extent as
-normal `spec42 check`; generation introduces no parser or linker.
+normal `sysmvp check`; generation introduces no parser or linker.
 
 ## Protected assets
 
@@ -13,7 +13,7 @@ normal `spec42 check`; generation introduces no parser or linker.
 
 ## Controls
 
-- The linker supplies only `spec42.query` and `spec42.diagnostic`. No WASI,
+- The linker supplies only `sysmvp.query` and `sysmvp.diagnostic`. No WASI,
   network, filesystem, environment, clock, random, secret, or subprocess interfaces are linked.
 - The core ABI validates memory ranges, transfer sizes, UTF-8, Postcard payloads, operation codes,
   and diagnostic levels. The facade validates opaque handles; returned artifacts are validated for

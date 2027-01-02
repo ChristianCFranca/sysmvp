@@ -5,7 +5,7 @@
 #![no_main]
 
 use libfuzzer_sys::fuzz_target;
-use spec42_generator_protocol::{Artifact, ElementDetail, ElementSummary, ModelInfo, Relationship};
+use sysmvp_generator_protocol::{Artifact, ElementDetail, ElementSummary, ModelInfo, Relationship};
 
 fuzz_target!(|data: &[u8]| {
     // The entrypoint result, and each response type a query can carry.

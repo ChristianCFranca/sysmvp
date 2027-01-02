@@ -25,7 +25,7 @@ See the [Domain libraries](../reference/DOMAIN-LIBRARIES.md) reference for the b
 
 ## View renderings
 
-`Spec42ViewRenderings` holds the renderings SysMVP draws as relationship matrices, such as
+`SysMVPViewRenderings` holds the renderings SysMVP draws as relationship matrices, such as
 `asSatisfactionMatrix`. Standard SysML has no matrix rendering, so these are a SysMVP extension:
 they are bundled with SysMVP, versioned with it, and always available, like
 `StandardViewDefinitions`. See [requirement traceability matrices](DIAGRAM-VIEW.md#requirement-traceability-matrices).
@@ -48,8 +48,7 @@ analysis scopes. The configured KerML/SysML standard-library baseline is always 
 explicit standard-library usage constrains that baseline instead of selecting another copy.
 
 Put project settings in `sysmvp.toml` at the project root (the editor workspace folder for a
-manifestless project). A project that still has `spec42.toml`, the former name, and no `sysmvp.toml`
-uses it. SysMVP does not read `syside.toml`.
+manifestless project). SysMVP does not read `syside.toml`.
 
 ```toml
 include = ["model/**", "library/**"]

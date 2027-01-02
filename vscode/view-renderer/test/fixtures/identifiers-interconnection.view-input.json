@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -138,7 +138,7 @@
    "nodes": [
     {
      "reference": 5,
-     "presentationKey": "p:42de0157b5941faa0570b6028a31030a99f4079bd552cd1b82c7241fc5d6db1a",
+     "presentationKey": "p:60a766431b64bbd91fd682687a0c9fe10733c32f362bcd99743fced0c1798c73",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "kiosk",
@@ -179,7 +179,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:621dbe99c2a2be685499527fc061b0adb09ebb384ea9403ae7df763839106203",
+     "presentationKey": "p:62328922dc775b98456a2cc6f8ef656ed4418f1c358c91456eecaebf96cc3adc",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "printer",
@@ -205,7 +205,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:522961fcdddc0ce8a94f6a3e6db027de0f3cda7f54471f4acf36b8307509d9a1",
+     "presentationKey": "p:1a37be48060bf16e48f5a7ad75fccec076bc965f3b72ac30ed523b94b3933e0e",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "slot",
@@ -291,7 +291,7 @@
    "shortName": null,
    "qualifiedName": "Kiosk::inside",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
     "range": [
      36,
      9,
@@ -328,7 +328,7 @@
       "shortName": "M-0",
       "qualifiedName": "Kiosk::kiosk",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/identifiers/Identifiers.sysml",
        "range": [
         7,
         17,

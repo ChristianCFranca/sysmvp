@@ -202,7 +202,7 @@ package OneToOneConnectorsExecution {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9c840753d9d87ddc17abfbb87ce227615a0d68ea0d009d0c9f5d86f89b1c024d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:85bdacbfe99a12dd5686890cc82e2de5d68263dea6c99a0591b0b02aa6e25c2b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/a_3_3_one_to_one_connectors.md") (qualified-name "OneToOneConnectorsExecution"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/a_3_3_one_to_one_connectors.md") (path (named (kind package) (name "OneToOneConnectorsExecution")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text ""))))

@@ -36,7 +36,7 @@ fn assert_current_symbol(session: &mut TestSession, uri: &str, expected: &str) {
 
 #[test]
 fn editor_versions_ignore_stale_changes_advance_no_ops_and_reset_on_reopen() {
-    let uri = "file:///c:/spec42-lsp-tests/editor-versions.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/editor-versions.sysml";
     let mut session = TestSession::new();
     session.initialize_default("editor-versions");
     session.did_open(uri, "part def Initial;", 1);
@@ -73,7 +73,7 @@ fn editor_versions_ignore_stale_changes_advance_no_ops_and_reset_on_reopen() {
 
 #[test]
 fn an_incremental_burst_converges_to_its_final_versioned_diagnostics_and_current_status() {
-    let uri = "file:///c:/spec42-lsp-tests/bounded-editor.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/bounded-editor.sysml";
     let mut session = TestSession::new();
     session.initialize_default("bounded-editor");
     session.did_open(uri, "part def A;", 1);

@@ -41,7 +41,7 @@ state def S {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:0ceff0696a0ee462b1cb4998881875eb81b5204daf08aa8b9940af19de3e991c"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:5cabe2e79c182e3f053d863bc38d100502b0d70ce21a294debf12d2f635d902b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/fuzz_transition_comment_idempotence.md") (qualified-name "j"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/fuzz_transition_comment_idempotence.md") (qualified-name "j::S"))) (kind state-def) (membership (kind owning) (visibility default)))

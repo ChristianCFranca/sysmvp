@@ -1,8 +1,8 @@
 // The Traceability Tree: why the element at the editor's cursor exists and what realizes it.
 //
 // The extension host follows the cursor and asks the server for one element's neighbours
-// (`spec42/traceFocus`), and for one more level when the reader opens a row
-// (`spec42/traceLevels`). The webview keeps the tree and draws it. Nothing is asked while the
+// (`sysmvp/traceFocus`), and for one more level when the reader opens a row
+// (`sysmvp/traceLevels`). The webview keeps the tree and draws it. Nothing is asked while the
 // panel is hidden or collapsed.
 import * as vscode from "vscode";
 import { isSysmlDoc } from "../activation/configBridge";
@@ -21,7 +21,7 @@ import { CREATE_TRACE_VIEW_COMMAND } from "../traceView/traceViewPanel";
 import type { TraceCause, TraceMapHostMessage, TraceMapWebviewMessage } from "./traceMapProtocol";
 
 /** The view's id in package.json. */
-export const TRACE_MAP_VIEW_ID = "spec42TraceabilityMap";
+export const TRACE_MAP_VIEW_ID = "sysmvpTraceabilityMap";
 /** Quiet time after the cursor moves or the model changes before the server is asked. */
 export const SYNC_DELAY_MS = 150;
 

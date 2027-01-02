@@ -112,7 +112,7 @@ const ROUNDTRIP_PASS: &[&str] = &[
 /// but does *not* fail just because most of `examples/` still doesn't roundtrip; that's expected
 /// and tracked as backlog, not a regression.
 const EXAMPLES_ROUNDTRIP_PASS: &[&str] = &[
-    // Promoted by spec42 Gap 42: anonymous `action :>>`/`assert constraint` state/part-body
+    // Promoted by sysmvp Gap 42: anonymous `action :>>`/`assert constraint` state/part-body
     // members now parse and emit without the double-space warts.
     // Promoted by the constraint-body feature declaration (`mass : Real;`): a constraint
     // definition body is a `DefinitionBody`, so it owns usages, not only expressions.
@@ -129,7 +129,7 @@ const EXAMPLES_ROUNDTRIP_PASS: &[&str] = &[
     // Promoted alongside Dynamics.sysml above.
     "Simple Tests/ConstraintTest.sysml",
     "Geometry Examples/CarWithEnvelopingShape.sysml",
-    // Promoted by spec42 Gap 42 (see Turbojet Stage Analysis above).
+    // Promoted by sysmvp Gap 42 (see Turbojet Stage Analysis above).
     "Geometry Examples/CarWithShapeAndCSG.sysml",
     "Geometry Examples/SimpleQuadcopter.sysml",
     "Import Tests/AliasImport.sysml",
@@ -170,12 +170,12 @@ const EXAMPLES_ROUNDTRIP_PASS: &[&str] = &[
     // ConjugationTest is intentionally not a required pass: its `end port` connection/interface
     // members are accepted by the sibling Pilot grammar but not by the pinned 2026-04 textual BNF.
     // The parser retains those members as exact recovery nodes instead of silently dropping the
-    // kind keyword; see `spec42/sysml/examples/conjugation_test.md`.
+    // kind keyword; see `sysmvp/sysml/examples/conjugation_test.md`.
     "Simple Tests/DefaultValueTest.sysml",
     "Simple Tests/DependencyTest.sysml",
     "Simple Tests/FeaturePathTest.sysml",
     "Simple Tests/ImportTest.sysml",
-    // Promoted by spec42 Gap 42 (see Turbojet Stage Analysis above).
+    // Promoted by sysmvp Gap 42 (see Turbojet Stage Analysis above).
     "Simple Tests/IndividualTest.sysml",
     // Promoted by the KerML declaration-grammar work (see ServerSequenceModelOutside above).
     "Simple Tests/ItemTest.sysml",
@@ -190,7 +190,7 @@ const EXAMPLES_ROUNDTRIP_PASS: &[&str] = &[
     // redefinitions, and accept the following AliasMember siblings.
     "Simple Tests/PartTest.sysml",
     "Simple Tests/RootPackageTest.sysml",
-    // Promoted by spec42 Gap 42 (see Turbojet Stage Analysis above).
+    // Promoted by sysmvp Gap 42 (see Turbojet Stage Analysis above).
     "Simple Tests/StateTest.sysml",
     "Simple Tests/TradeStudyTest.sysml",
     // Promoted by the annotating-member coverage: a textual representation was not dispatched

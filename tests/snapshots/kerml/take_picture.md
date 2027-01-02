@@ -72,7 +72,7 @@ behavior TakePicture {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:342abc411c93db544c84ebf252cef9a227cfafb2569114c99238a25d056e2c13"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:92a2b447596fad6ad392b109510c919cb5b7717e8b8c4f3eccd457fd53d1ba25"))
   (declarations
     (declaration (id (node (document "memory://snapshot/take_picture.md") (qualified-name "TakePicture"))) (kind kerml-behavior) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/take_picture.md") (path (named (kind kerml-behavior) (name "TakePicture")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "Camera") (import (shape membership) (recursive false))))))

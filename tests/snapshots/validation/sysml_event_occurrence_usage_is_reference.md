@@ -45,7 +45,7 @@ package Events {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:cd3b45cf4af434fe63308c7fedb59e64821fa9feae696ca887a151c38625d274"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:878047fe83273a1e3e5e5d471be613d51e7aef32437d8bcab875ea002c6073bb"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_event_occurrence_usage_is_reference.md") (qualified-name "Events"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_event_occurrence_usage_is_reference.md") (qualified-name "Events::Performing"))) (kind action-def) (membership (kind owning) (visibility default)))

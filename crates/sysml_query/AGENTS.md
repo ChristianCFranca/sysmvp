@@ -2,7 +2,7 @@
 
 - Observable parser, semantic-construction, resolution, navigation, diagnostics, ordering,
   completeness, and sequential/parallel behavior belongs in `tests/snapshots` and must be exercised
-  by the standalone `spec42-snapshot` tool.
+  by the standalone `sysmvp-snapshot` tool.
 - Do not construct semantic models in `crates/sysml_query/tests` to duplicate pipeline behavior with
   hand-authored cursor positions or expected candidate lists. Facade tests cover only public API
   shape, opacity, dependency boundaries, and compile-time contracts.

@@ -1,6 +1,6 @@
 //! Returns a generator error, which must fail the run without writing anything.
 
-use spec42_generator_sdk::{export, Artifact, Guest};
+use sysmvp_generator_sdk::{export, Artifact, Guest};
 
 struct ErrorGuest;
 

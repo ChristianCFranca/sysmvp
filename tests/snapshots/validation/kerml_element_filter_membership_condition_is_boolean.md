@@ -57,7 +57,7 @@ package Filters {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3e591f38607d3af8f38b300aa4274ae56249f8eb0822fff33d7bf004b5e8d1c9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:67f9a811ab97e8d2ae3b0f046ab1bbab84572c2a61a3cc00f86dd13cf7b37dc2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_element_filter_membership_condition_is_boolean.md") (qualified-name "Filters"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_element_filter_membership_condition_is_boolean.md") (qualified-name "Filters::Accepted"))) (kind package) (membership (kind owning) (visibility default)))

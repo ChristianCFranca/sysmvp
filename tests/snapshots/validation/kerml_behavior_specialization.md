@@ -68,7 +68,7 @@ package Kinds {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9a777db71cca80c00b0604a4a96073bdab2d173f5d20fad33c838950d89f747a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:26173f09618c5beeae9bc3741ec307fbf7ce7d3d5d4779189cf4df3b5ee8c4b0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_behavior_specialization.md") (qualified-name "Kinds"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_behavior_specialization.md") (qualified-name "Kinds::Doing"))) (kind kerml-behavior) (membership (kind owning) (visibility default)))

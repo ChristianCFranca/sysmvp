@@ -17,10 +17,10 @@ const DESIGNATED_CONSUMERS: &[&str] = &[
     "library_catalog",
     "lsp_server",
     "server",
-    "spec42-query-bench",
-    "spec42-resolution-benchmark",
-    "spec42-semantic-benchmark",
-    "spec42-snapshot",
+    "sysmvp-query-bench",
+    "sysmvp-resolution-benchmark",
+    "sysmvp-semantic-benchmark",
+    "sysmvp-snapshot",
     "sysml_diagnostics",
     "sysml_tokens",
     "views",
@@ -30,7 +30,7 @@ const DESIGNATED_CONSUMERS: &[&str] = &[
 /// Consumers that read diagnostics only as published facts and must not carry the reporting
 /// policy crate; hosts that render diagnostics legitimately depend on it.
 const FACADE_ONLY_DIAGNOSTIC_CONSUMERS: &[&str] =
-    &["spec42-resolution-benchmark", "spec42-snapshot"];
+    &["sysmvp-resolution-benchmark", "sysmvp-snapshot"];
 
 /// The authority chain: a crate that no consumer may depend on.
 /// `sysml_contract` is not an authority, but it is on this list for the same reason: the facade
@@ -221,7 +221,7 @@ fn immutable_snapshot_runner_has_an_exact_graph_free_dependency_boundary() {
     let packages = metadata["packages"].as_array().expect("packages array");
     let snapshot = packages
         .iter()
-        .find(|package| package["name"] == "spec42-snapshot")
+        .find(|package| package["name"] == "sysmvp-snapshot")
         .expect("snapshot package");
     snapshot["dependencies"]
         .as_array()
@@ -255,7 +255,7 @@ fn immutable_snapshot_runner_has_an_exact_graph_free_dependency_boundary() {
             "rayon".to_owned(),
             "serde".to_owned(),
             "source_identity".to_owned(),
-            "spec42_constraint_manifest".to_owned(),
+            "sysmvp_constraint_manifest".to_owned(),
             "sysml-v2-parser".to_owned(),
             "sysml_contract".to_owned(),
             "sysml_source".to_owned(),
@@ -264,7 +264,7 @@ fn immutable_snapshot_runner_has_an_exact_graph_free_dependency_boundary() {
     );
 
     let tree = Command::new(env!("CARGO"))
-        .args(["tree", "-p", "spec42-snapshot", "-e", "normal"])
+        .args(["tree", "-p", "sysmvp-snapshot", "-e", "normal"])
         .current_dir(&root)
         .output()
         .expect("run cargo tree");
@@ -1161,7 +1161,7 @@ fn host_crates_keep_their_declared_dependency_sets() {
             "serde_json",
             "session_actor",
             "sha2",
-            "spec42-generator-protocol",
+            "sysmvp-generator-protocol",
             "sysml_diagnostics",
             "sysml_query",
             "sysml_tokens",
@@ -1176,11 +1176,11 @@ fn host_crates_keep_their_declared_dependency_sets() {
             "views",
         ]),
         "lsp_server is the editor host and owns no batch path: it must not depend on \
-         `workspace`; `diagram_layout` is the native layout boundary behind `spec42/layout` \
-         (#119), `diagram_draw` is the native SVG path behind `spec42/draw` (#176) and \
-         `diagram_product` builds the diagram product behind `spec42/diagram` (#212) and \
-         `views` the fork's view specification behind `spec42/viewSpecification`. \
-         `SPEC42_LAYOUT_ENGINE=legacy` declines those requests; there is no client drawing \
+         `workspace`; `diagram_layout` is the native layout boundary behind `sysmvp/layout` \
+         (#119), `diagram_draw` is the native SVG path behind `sysmvp/draw` (#176) and \
+         `diagram_product` builds the diagram product behind `sysmvp/diagram` (#212) and \
+         `views` the fork's view specification behind `sysmvp/viewSpecification`. \
+         `SYSMVP_LAYOUT_ENGINE=legacy` declines those requests; there is no client drawing \
          fallback. `lsp_server` cannot depend on `server` (the launch-only edge runs the other \
          way)"
     );
@@ -1215,7 +1215,7 @@ fn host_crates_keep_their_declared_dependency_sets() {
         ]),
         "server reaches validation through `workspace`; `lsp_server` is the launch-only edge; \
          `diagram_draw` is the native prepare+layout+SVG path for headless export (#176) and \
-         `diagram_product` builds the diagram product for `spec42 diagram` (#212) and `views` \
+         `diagram_product` builds the diagram product for `sysmvp diagram` (#212) and `views` \
          the view specification of `--format view-input`; \
          `diagram_layout`/`elkrs` reach the binary through `diagram_draw` and `lsp_server`"
     );

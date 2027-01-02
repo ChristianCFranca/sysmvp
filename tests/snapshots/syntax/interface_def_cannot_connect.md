@@ -34,7 +34,7 @@ package Interfaces {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:8d13494c4c80f6bb002b03508ece459c93414f1662b3a79e1811f9b8faeba236"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:1bec9707c3ebf7045f4c1534c0334b50b3d935364cbbae7ea890f77b5418c0a9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/interface_def_cannot_connect.md") (qualified-name "Interfaces"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/interface_def_cannot_connect.md") (qualified-name "Interfaces::A"))) (kind part-def) (membership (kind owning) (visibility default)))

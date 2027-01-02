@@ -69,7 +69,7 @@ package 'Action Performance Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:138db7988fa75732e59eca1e27f2f67842810986177837b9f9f18a8bc7f71d92"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b8caadfc2753a942672631b68c3e4098d22567a0bb43476c51a9577a64613f72"))
   (declarations
     (declaration (id (node (document "memory://snapshot/18_action_performance_example.md") (qualified-name "Action Performance Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/18_action_performance_example.md") (path (named (kind package) (name "Action Performance Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Action Decomposition") (import (shape namespace) (recursive false))))))

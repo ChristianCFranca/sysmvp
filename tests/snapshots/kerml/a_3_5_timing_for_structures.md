@@ -909,7 +909,7 @@ package TimingForStructuresExecution3 {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:56151f7378f8c6a4f1557fc0d613c32fce8696e8609bd74eaf5b17f6cff3d021"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4c267feebf2b81b1f21152cf70d07e35696fcec0777216d764392b862833e63a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/a_3_5_timing_for_structures.md") (qualified-name "TimingForStructuresExecution1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/a_3_5_timing_for_structures.md") (path (named (kind package) (name "TimingForStructuresExecution1")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text ""))))

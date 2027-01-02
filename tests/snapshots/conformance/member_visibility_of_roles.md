@@ -162,7 +162,7 @@ package Invalid {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f81e0c7761be28c1c4a02631d13b8a810fbdaf721fc45f7f2f331056e67e5b89") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a0874f2eff40341e7637c8b12906c72605c3ecc51dbe72ff274124f10f82e26a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/definitions.sysml") (qualified-name "Definitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/definitions.sysml") (path (named (kind package) (name "Definitions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

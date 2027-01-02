@@ -81,7 +81,7 @@ package Expressions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:90604955da98a48550a01d3fca711608c27356e12147ce0112089224423d8cfd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0cd9626eb9610a2a80ff324666b74f57b42905facc6ae3bbb9379e02cff31779"))
   (declarations
     (declaration (id (node (document "memory://snapshot/resolved_expression_tree.md") (qualified-name "Expressions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/resolved_expression_tree.md") (qualified-name "Expressions::Vehicle"))) (kind part-def) (membership (kind owning) (visibility default)))

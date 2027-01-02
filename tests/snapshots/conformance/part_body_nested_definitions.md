@@ -58,7 +58,7 @@ package PartBodyDefinitions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:bd634d5dc262968b07bcd795af5453c9c9975168262126cd0ae913aa976c6e20") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0f82ae0a6441fc283ac9736bd0fb32341d92a9ebf9959a178e31f0cb9cb1f614") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/part_body_nested_definitions.md") (qualified-name "PartBodyDefinitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/part_body_nested_definitions.md") (qualified-name "PartBodyDefinitions::Car"))) (kind part-def) (membership (kind owning) (visibility default)))

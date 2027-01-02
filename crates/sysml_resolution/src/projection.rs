@@ -3,7 +3,7 @@
 //! Every other query group answers one question about one element. This one composes them into a
 //! single deterministic answer for a headless consumer -- CI, a script, an agent, the read-only
 //! Python SDK -- that needs the resolved *structure* of a workspace, not just its diagnostics.
-//! `spec42 model-export --format json` serialises it.
+//! `sysmvp model-export --format json` serialises it.
 //!
 //! It adds no analysis and holds nothing new. Each element carries the [`ElementDetails`] the
 //! `inspection().element_details()` query already publishes, plus its resolved expression tree
@@ -16,7 +16,7 @@
 //! What it deliberately is **not**: a write surface (no element mutation -- that is the Babel42
 //! model-repository track), and not the OMG Systems Modeling API JSON (bidirectional,
 //! element-CRUD, standards-compliance -- a separate concern). This projection is read-only and
-//! Spec42-shaped.
+//! SysMVP-shaped.
 //!
 //! Like the other boundary answers ([`PublishedExpression`], [`PublishedConnector`]) it is an
 //! in-process value: elements are named by [`SymbolId`], and a consumer that has to cross a

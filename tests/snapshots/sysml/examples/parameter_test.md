@@ -52,7 +52,7 @@ package ParameterTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4db291d549d742ab6a3602203c9a48820715ae661b2bce55c97d70cf8e399971"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c656d1a4f6b3ceeeb2897e56a66316248dc069e443b45202a44c1dba42efbf69"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parameter_test.md") (qualified-name "ParameterTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parameter_test.md") (qualified-name "ParameterTest::A"))) (kind attribute-def) (membership (kind owning) (visibility default)))

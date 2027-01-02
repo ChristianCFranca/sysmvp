@@ -102,7 +102,7 @@ package ConjugatedDirections {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:cfc84fe1a54b95246bd3a0bf5aac0a2376274d8ffbf594b353040aae2bfd0bd5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4150443d85c2de47782ae40c56e330e8d3bd48d38edd1c7aadb541a7c54b9606"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_redefinition_direction_conformance_conjugated_port.md") (qualified-name "ConjugatedDirections"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_redefinition_direction_conformance_conjugated_port.md") (qualified-name "ConjugatedDirections::Fuel"))) (kind item-def) (membership (kind owning) (visibility default)))

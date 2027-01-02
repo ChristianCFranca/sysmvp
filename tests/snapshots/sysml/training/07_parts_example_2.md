@@ -47,7 +47,7 @@ package 'Parts Example-2' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1e631cf22edf9c1225bb805109a34ba640a19e05f9789e7b9c75cf0bc89aff56"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f84bae51161c2cbb9b432dfa5f9f67504b9f4ba0647fe51c49573a3122add47f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/07_parts_example_2.md") (qualified-name "Parts Example-2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/07_parts_example_2.md") (qualified-name "Parts Example-2::Cylinder"))) (kind part-def) (membership (kind owning) (visibility default)))

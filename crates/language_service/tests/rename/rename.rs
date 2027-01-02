@@ -36,16 +36,16 @@ fn rename_cross_file_updates_definition_and_use() {
 fn rename_cross_file_from_usage_with_long_identity_updates_both_files() {
     let def_path = "rename/long_def.sysml";
     let use_path = "rename/long_use.sysml";
-    let def_content = "package Spec42MultiFileDefinitions { part def Spec42SmokeWidget; }";
-    let use_content = "package Spec42MultiFileUsages { private import Spec42MultiFileDefinitions::*; part 'item' : Spec42SmokeWidget; }";
+    let def_content = "package SysmvpMultiFileDefinitions { part def SysmvpSmokeWidget; }";
+    let use_content = "package SysmvpMultiFileUsages { private import SysmvpMultiFileDefinitions::*; part 'item' : SysmvpSmokeWidget; }";
     let workspace = multi_doc(&[(def_path, def_content), (use_path, use_content)]);
 
     let pos = position_for_within(
         use_content,
-        "part 'item' : Spec42SmokeWidget",
-        "Spec42SmokeWidget",
+        "part 'item' : SysmvpSmokeWidget",
+        "SysmvpSmokeWidget",
     );
-    let edits = apply_rename(&workspace, use_path, pos, "Spec42RenamedSmokeWidget")
+    let edits = apply_rename(&workspace, use_path, pos, "SysmvpRenamedSmokeWidget")
         .expect("valid rename from usage");
 
     assert!(edits.iter().any(|edit| edit.path == def_path));

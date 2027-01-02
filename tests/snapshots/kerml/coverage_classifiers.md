@@ -55,7 +55,7 @@ package ClassifierCoverage {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:737e03ca8987ffcbd3fe45bb60ea1a824ff548617380ce067b74feb1e40c5978"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:597423d1c98c997bb49c5f98a243a95ac94d636da46679bb9088fe9f5067b846"))
   (declarations
     (declaration (id (node (document "memory://snapshot/coverage_classifiers.md") (qualified-name "ClassifierCoverage"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/coverage_classifiers.md") (qualified-name "ClassifierCoverage::A"))) (kind kerml-association) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Relationship")))))

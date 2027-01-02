@@ -1,6 +1,6 @@
 //! Produces no artifacts. Exercises the empty ArtifactSet and `--check` on an empty tree.
 
-use spec42_generator_sdk::{export, Artifact, Guest};
+use sysmvp_generator_sdk::{export, Artifact, Guest};
 
 struct Empty;
 

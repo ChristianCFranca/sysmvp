@@ -30,7 +30,7 @@ package PictureTaking {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0466ad03f9aaa722f989c1a464ce05555f5a74e12552a0198749b4ef3f419e0c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8f42ce20fb48800760710b186f05259933cce8c84d67d6d7739360c87303a550"))
   (declarations
     (declaration (id (node (document "memory://snapshot/picture_taking.md") (qualified-name "PictureTaking"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/picture_taking.md") (qualified-name "PictureTaking::Exposure"))) (kind part-def) (membership (kind owning) (visibility default)))

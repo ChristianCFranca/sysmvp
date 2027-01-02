@@ -53,7 +53,7 @@ package 'State Actions' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:56a25576349ecbf16fe6efebf576afdc1afe094a5a46ccb4a70bdec99e9ff19d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:467e90bc5b20e6ffe74d30b0606390f8764f539ea2c9bfa54584215004368b34"))
   (declarations
     (declaration (id (node (document "memory://snapshot/24_state_actions.md") (qualified-name "State Actions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/24_state_actions.md") (qualified-name "State Actions::Vehicle"))) (kind part-def) (membership (kind owning) (visibility default)))

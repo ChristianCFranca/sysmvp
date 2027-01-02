@@ -236,7 +236,7 @@ package Claims {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4fbd73308b4a235e60b5c8ad531980ca04ed5ce252bd1befaec14e236d1811eb") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:85233a178920b821ef13203b876544a8289cf6bd68feaf5a42b12a4e133c267f") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/invalid.sysml") (qualified-name "Claims"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/invalid.sysml") (path (named (kind package) (name "Claims")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Design") (import (shape namespace) (recursive false))))))

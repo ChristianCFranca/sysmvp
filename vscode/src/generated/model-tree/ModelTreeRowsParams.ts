@@ -2,6 +2,6 @@
 import type { ModelTreeNode } from "./ModelTreeNode";
 
 /**
- * `spec42/modelTreeRows` parameters: the next level below one node.
+ * `sysmvp/modelTreeRows` parameters: the next level below one node.
  */
 export type ModelTreeRowsParams = { projectUri: string, below: ModelTreeNode, everything: boolean, };

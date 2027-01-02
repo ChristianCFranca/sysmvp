@@ -123,7 +123,7 @@ package Grid {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:00800063f8ae3e07ed2f93f18fa3827b973036daebd3ef67ba971ae791f9c154") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:563471ca994066e317256dcb8bdf2b7fd6ed19b51e8f96ace7c1712e2568de1c") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/connection_def_behavior_members.md") (qualified-name "Grid"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connection_def_behavior_members.md") (path (named (kind package) (name "Grid")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

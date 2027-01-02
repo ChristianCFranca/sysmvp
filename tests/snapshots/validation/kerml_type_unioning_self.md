@@ -56,7 +56,7 @@ package Unions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7762be91bd171ffaf8a3b76ae4038788395760785d3f1e247750f02f0504071c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0fbb6a4dc0edffe8322789a07b4570ba717c3e6f8281b3edd4bc03e3a3ae1823"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_unioning_self.md") (qualified-name "Unions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_unioning_self.md") (qualified-name "Unions::A"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

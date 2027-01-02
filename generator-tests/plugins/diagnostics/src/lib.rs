@@ -1,6 +1,6 @@
 //! Emits diagnostics at every level, with a valid handle, an invalid handle and none.
 
-use spec42_generator_sdk::{diagnostics, export, model, Artifact, Guest};
+use sysmvp_generator_sdk::{diagnostics, export, model, Artifact, Guest};
 
 struct Diagnostics;
 

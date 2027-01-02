@@ -4,8 +4,8 @@ use serde_json::json;
 
 fn parity_session(root: &std::path::Path, libraries: &[std::path::PathBuf]) -> TestSession {
     let mut session = TestSession::new_with_env(&[
-        ("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1")),
-        ("SPEC42_LIBRARY_FULL_SCAN", std::path::Path::new("0")),
+        ("SYSMVP_LSP_TEST_NO_STDLIB", std::path::Path::new("1")),
+        ("SYSMVP_LIBRARY_FULL_SCAN", std::path::Path::new("0")),
     ]);
     session.initialize_with_root_and_options(
         "library-admission-parity",
@@ -120,7 +120,7 @@ fn configuration_and_incremental_import_changes_match_fresh_publications() {
     publication(&mut edited, &uri, 1);
     edited.notify(
         "workspace/didChangeConfiguration",
-        json!({"settings":{"spec42":{"libraryPaths":[second]}}}),
+        json!({"settings":{"sysmvp":{"libraryPaths":[second]}}}),
     );
     let start = initial.find("First").unwrap();
     edited.notify("textDocument/didChange", json!({
@@ -213,7 +213,7 @@ fn removing_a_library_role_preserves_workspace_authored_sources_with_restart_par
     publication(&mut edited, &uri, 1);
     edited.notify(
         "workspace/didChangeConfiguration",
-        json!({"settings":{"spec42":{"libraryPaths":[]}}}),
+        json!({"settings":{"sysmvp":{"libraryPaths":[]}}}),
     );
     edited.did_change_full(&uri, "package App; // updated", 2);
     let current = publication(&mut edited, &uri, 2);
@@ -249,8 +249,8 @@ fn loose_documents_select_libraries_without_scanning_unopened_siblings() {
         .to_string();
     let session = || {
         let mut session = TestSession::new_with_env(&[
-            ("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1")),
-            ("SPEC42_LIBRARY_FULL_SCAN", std::path::Path::new("0")),
+            ("SYSMVP_LSP_TEST_NO_STDLIB", std::path::Path::new("1")),
+            ("SYSMVP_LIBRARY_FULL_SCAN", std::path::Path::new("0")),
         ]);
         session.initialize_with_options(
             "loose-library-parity",
@@ -313,7 +313,7 @@ fn library_overlay_restart_parity(rediscover: bool) {
     edited.did_change_full(&library_uri, unsaved, 2);
     publication(&mut edited, &library_uri, 2);
     if rediscover {
-        let config = root.join("spec42.toml");
+        let config = root.join("sysmvp.toml");
         std::fs::write(&config, "include = ['**/*.sysml']").unwrap();
         edited.notify(
             "workspace/didChangeWatchedFiles",
@@ -374,7 +374,7 @@ fn editing_and_closing_a_library_after_root_removal_keeps_its_original_consumer(
     let remove = |session: &mut TestSession| {
         session.notify(
             "workspace/didChangeConfiguration",
-            json!({"settings":{"spec42":{"libraryPaths":[]}}}),
+            json!({"settings":{"sysmvp":{"libraryPaths":[]}}}),
         );
     };
     let mut edited = parity_session(&root, std::slice::from_ref(&library));
@@ -439,7 +439,7 @@ fn library_settings_update_defaults_before_the_first_loose_project_exists() {
         .to_string();
     let open = |library: &std::path::Path| {
         let mut session =
-            TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
+            TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
         session.initialize_with_options(
             "future-project-defaults",
             Some(json!({"libraryPaths":[library],"performanceLogging":{"enabled":true}})),
@@ -450,7 +450,7 @@ fn library_settings_update_defaults_before_the_first_loose_project_exists() {
     let mut changed = open(&old);
     changed.notify(
         "workspace/didChangeConfiguration",
-        json!({"settings":{"spec42":{"libraryPaths":[new]}}}),
+        json!({"settings":{"sysmvp":{"libraryPaths":[new]}}}),
     );
     changed.did_open(&uri, text, 1);
     let current = publication(&mut changed, &uri, 1);
@@ -487,7 +487,7 @@ fn editor_library_defaults_do_not_replace_manifest_owned_project_bindings() {
     publication(&mut changed, &uri, 1);
     changed.notify(
         "workspace/didChangeConfiguration",
-        json!({"settings":{"spec42":{"libraryPaths":[new]}}}),
+        json!({"settings":{"sysmvp":{"libraryPaths":[new]}}}),
     );
     let latest = format!("{text} // unchanged project bindings");
     changed.did_change_full(&uri, &latest, 2);
@@ -522,7 +522,7 @@ fn a_library_inside_the_workspace_keeps_one_identity_for_absolute_and_relative_p
             library.to_string_lossy().into_owned()
         };
         let mut session =
-            TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
+            TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
         session.initialize_with_root_and_options(
             "overlap-regression",
             Some(&url::Url::from_directory_path(&root).unwrap()),
@@ -570,8 +570,8 @@ fn configured_and_unconfigured_library_copies_do_not_split_path_identity() {
         )
         .unwrap();
         let mut session = TestSession::new_with_env(&[
-            ("SPEC42_LSP_TEST_STDLIB", stdlib.path()),
-            ("SPEC42_LIBRARY_FULL_SCAN", std::path::Path::new("0")),
+            ("SYSMVP_LSP_TEST_STDLIB", stdlib.path()),
+            ("SYSMVP_LIBRARY_FULL_SCAN", std::path::Path::new("0")),
         ]);
         let options = if configured {
             json!({"libraryPaths":[copy]})
@@ -621,7 +621,7 @@ fn relative_library_configuration_changes_keep_the_original_editor_root() {
     )
     .unwrap();
     let mut session =
-        TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
+        TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
     session.initialize_with_root_and_options(
         "relative-library-change",
         Some(&url::Url::from_directory_path(&root).unwrap()),
@@ -640,7 +640,7 @@ fn relative_library_configuration_changes_keep_the_original_editor_root() {
     let relative = format!("../{}", new_root.file_name().unwrap().to_str().unwrap());
     session.notify(
         "workspace/didChangeConfiguration",
-        json!({"settings":{"spec42":{"libraryPaths":[relative]}}}),
+        json!({"settings":{"sysmvp":{"libraryPaths":[relative]}}}),
     );
     assert!(session.wait_for_diagnostics(uri.as_str()).is_empty());
 }

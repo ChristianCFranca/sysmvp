@@ -12,7 +12,7 @@ use crate::stdlib::{
 use crate::sysand::{detect_sysand_status, SysandStatus};
 use library_catalog::library::managed::{managed_status as kpar_managed_status, KparLibraryStatus};
 use library_catalog::{HostLibraryRequest, KparLibraryComponent};
-use workspace::{EngineBuilder, Spec42Engine};
+use workspace::{EngineBuilder, SysmvpEngine};
 
 #[cfg(test)]
 use library_catalog::catalog::resolve_stdlib_component_for_test;
@@ -38,7 +38,6 @@ pub struct ResolvedEnvironment {
     pub stdlib_path: Option<PathBuf>,
     pub stdlib_roots: Vec<PathBuf>,
     pub stdlib_source: Option<String>,
-    pub used_legacy_vscode_fallback: bool,
     pub kpar_libraries: Vec<KparLibraryComponent>,
     pub sysand: SysandStatus,
     pub standard_library: StandardLibraryConfig,
@@ -66,7 +65,6 @@ pub struct DoctorReport {
     pub stdlib_roots: Vec<String>,
     pub stdlib_source: Option<String>,
     pub stdlib_source_kind: String,
-    pub used_legacy_vscode_fallback: bool,
     pub sysand: SysandStatus,
     pub standard_library_status: StandardLibraryStatus,
     pub kpar_libraries: Vec<DoctorKparLibrary>,
@@ -81,11 +79,11 @@ pub struct DoctorPathStatus {
 
 pub fn resolve_environment(cli: &Cli) -> Result<ResolvedEnvironment, String> {
     let project_dirs = project_dirs()?;
-    let config_dir = std::env::var_os("SPEC42_CONFIG_DIR")
+    let config_dir = std::env::var_os("SYSMVP_CONFIG_DIR")
         .map(PathBuf::from)
         .map(|path| canonicalize_lossy(path.as_path()))
         .unwrap_or_else(|| project_dirs.config_dir().to_path_buf());
-    let data_dir = std::env::var_os("SPEC42_DATA_DIR")
+    let data_dir = std::env::var_os("SYSMVP_DATA_DIR")
         .map(PathBuf::from)
         .map(|path| canonicalize_lossy(path.as_path()))
         .unwrap_or_else(|| project_dirs.data_local_dir().to_path_buf());
@@ -149,7 +147,6 @@ fn resolve_environment_with_dirs(
         stdlib_path: catalog.stdlib.path.clone(),
         stdlib_roots: catalog.stdlib.roots.clone(),
         stdlib_source: catalog.stdlib.source.clone(),
-        used_legacy_vscode_fallback: catalog.stdlib.used_legacy_vscode_fallback,
         kpar_libraries: catalog.kpar_libraries.clone(),
         sysand,
         standard_library,
@@ -157,14 +154,14 @@ fn resolve_environment_with_dirs(
     })
 }
 
-/// Build a [`Spec42Engine`] from CLI configuration without duplicating catalog resolution.
-pub fn build_engine(cli: &Cli) -> Result<Spec42Engine, String> {
+/// Build a [`SysmvpEngine`] from CLI configuration without duplicating catalog resolution.
+pub fn build_engine(cli: &Cli) -> Result<SysmvpEngine, String> {
     let project_dirs = project_dirs()?;
-    let config_dir = std::env::var_os("SPEC42_CONFIG_DIR")
+    let config_dir = std::env::var_os("SYSMVP_CONFIG_DIR")
         .map(PathBuf::from)
         .map(|path| canonicalize_lossy(path.as_path()))
         .unwrap_or_else(|| project_dirs.config_dir().to_path_buf());
-    let data_dir = std::env::var_os("SPEC42_DATA_DIR")
+    let data_dir = std::env::var_os("SYSMVP_DATA_DIR")
         .map(PathBuf::from)
         .map(|path| canonicalize_lossy(path.as_path()))
         .unwrap_or_else(|| project_dirs.data_local_dir().to_path_buf());
@@ -175,7 +172,7 @@ fn build_engine_with_dirs(
     cli: &Cli,
     config_dir: PathBuf,
     data_dir: PathBuf,
-) -> Result<Spec42Engine, String> {
+) -> Result<SysmvpEngine, String> {
     let explicit_config_path = cli
         .config_path
         .as_ref()
@@ -262,8 +259,6 @@ pub fn build_doctor_report(
         stdlib_source: environment.stdlib_source.clone(),
         stdlib_source_kind: if environment.stdlib_source.as_deref() == Some("managed") {
             "canonical-managed".to_string()
-        } else if environment.used_legacy_vscode_fallback {
-            "compatibility-fallback".to_string()
         } else if environment.stdlib_source.as_deref() == Some("disabled") {
             "disabled".to_string()
         } else if environment.stdlib_source.as_deref() == Some("bundled") {
@@ -271,7 +266,6 @@ pub fn build_doctor_report(
         } else {
             "none".to_string()
         },
-        used_legacy_vscode_fallback: environment.used_legacy_vscode_fallback,
         sysand: environment.sysand.clone(),
         standard_library_status: status,
         kpar_libraries,
@@ -353,17 +347,17 @@ fn resolve_standard_library_config(
         .clone()
         .or_else(|| default_config.standard_library_content_path.clone())
         .unwrap_or(config.content_path);
-    if let Ok(version) = std::env::var("SPEC42_STDLIB_VERSION") {
+    if let Ok(version) = std::env::var("SYSMVP_STDLIB_VERSION") {
         if !version.trim().is_empty() {
             config.version = version;
         }
     }
-    if let Ok(repo) = std::env::var("SPEC42_STDLIB_REPO") {
+    if let Ok(repo) = std::env::var("SYSMVP_STDLIB_REPO") {
         if !repo.trim().is_empty() {
             config.repo = repo;
         }
     }
-    if let Ok(content_path) = std::env::var("SPEC42_STDLIB_CONTENT_PATH") {
+    if let Ok(content_path) = std::env::var("SYSMVP_STDLIB_CONTENT_PATH") {
         if !content_path.trim().is_empty() {
             config.content_path = content_path;
         }
@@ -432,7 +426,7 @@ fn resolve_project_library_paths(
                 .map(|(resource, path)| format!("{resource}={path}")),
         );
     }
-    if let Ok(value) = std::env::var("SPEC42_PROJECT_LIBRARIES") {
+    if let Ok(value) = std::env::var("SYSMVP_PROJECT_LIBRARIES") {
         entries.extend(
             value
                 .split(',')
@@ -472,7 +466,7 @@ fn resolve_disabled_kpar_libraries(
     default_config: &ConfigFile,
 ) -> BTreeSet<String> {
     let mut disabled: BTreeSet<String> = cli.disabled_kpar_libraries.iter().cloned().collect();
-    if let Some(value) = std::env::var_os("SPEC42_DISABLED_KPAR_LIBRARIES") {
+    if let Some(value) = std::env::var_os("SYSMVP_DISABLED_KPAR_LIBRARIES") {
         if let Some(value) = value.to_str() {
             disabled.extend(
                 value
@@ -532,7 +526,7 @@ fn resolve_library_paths(
             .iter()
             .map(|path| canonicalize_lossy(path.as_path()))
             .collect::<Vec<_>>()
-    } else if let Some(value) = std::env::var_os("SPEC42_LIBRARY_PATHS") {
+    } else if let Some(value) = std::env::var_os("SYSMVP_LIBRARY_PATHS") {
         split_paths(&value)
     } else if let Some(paths) = &explicit_config.library_paths {
         paths
@@ -564,7 +558,6 @@ fn resolve_library_paths(
 struct StdlibResolution {
     path: Option<PathBuf>,
     source: Option<String>,
-    used_legacy_vscode_fallback: bool,
 }
 
 #[cfg(test)]
@@ -602,7 +595,6 @@ fn resolve_stdlib_path(
     Ok(StdlibResolution {
         path: component.path,
         source: component.source,
-        used_legacy_vscode_fallback: component.used_legacy_vscode_fallback,
     })
 }
 
@@ -635,8 +627,7 @@ mod tests {
 
     use super::*;
     use crate::stdlib::{
-        save_managed_metadata, standard_library_paths_from_data_dir, DEFAULT_STDLIB_CONTENT_PATH,
-        EMBEDDED_STDLIB_REPO,
+        save_managed_metadata, standard_library_paths_from_data_dir, EMBEDDED_STDLIB_REPO,
     };
 
     /// Serializes tests that mutate `APPDATA` (global process environment).
@@ -784,7 +775,7 @@ mod tests {
             &ConfigFile::default(),
             &ConfigFile::default(),
             &StandardLibraryConfig::default(),
-            &standard_library_paths_from_data_dir(std::env::temp_dir().join("spec42-stdlib-test")),
+            &standard_library_paths_from_data_dir(std::env::temp_dir().join("sysmvp-stdlib-test")),
         )
         .expect("resolve stdlib");
         assert!(resolution.path.is_none());
@@ -801,22 +792,22 @@ mod tests {
         std::fs::create_dir_all(&config_dir).expect("create config dir");
         std::fs::create_dir_all(&data_dir).expect("create data dir");
 
-        let old_config_dir = std::env::var_os("SPEC42_CONFIG_DIR");
-        let old_data_dir = std::env::var_os("SPEC42_DATA_DIR");
-        std::env::set_var("SPEC42_CONFIG_DIR", &config_dir);
-        std::env::set_var("SPEC42_DATA_DIR", &data_dir);
+        let old_config_dir = std::env::var_os("SYSMVP_CONFIG_DIR");
+        let old_data_dir = std::env::var_os("SYSMVP_DATA_DIR");
+        std::env::set_var("SYSMVP_CONFIG_DIR", &config_dir);
+        std::env::set_var("SYSMVP_DATA_DIR", &data_dir);
 
         let mut cli = empty_cli();
         cli.no_stdlib = true;
         let environment = resolve_environment(&cli).expect("environment");
 
         match old_config_dir {
-            Some(value) => std::env::set_var("SPEC42_CONFIG_DIR", value),
-            None => std::env::remove_var("SPEC42_CONFIG_DIR"),
+            Some(value) => std::env::set_var("SYSMVP_CONFIG_DIR", value),
+            None => std::env::remove_var("SYSMVP_CONFIG_DIR"),
         }
         match old_data_dir {
-            Some(value) => std::env::set_var("SPEC42_DATA_DIR", value),
-            None => std::env::remove_var("SPEC42_DATA_DIR"),
+            Some(value) => std::env::set_var("SYSMVP_DATA_DIR", value),
+            None => std::env::remove_var("SYSMVP_DATA_DIR"),
         }
 
         assert_eq!(environment.config_dir, canonicalize_lossy(&config_dir));
@@ -963,52 +954,6 @@ mod tests {
             doctor.standard_library_status.installed_version.as_deref(),
             Some(crate::stdlib::DEFAULT_STDLIB_VERSION)
         );
-    }
-
-    #[cfg(feature = "embed-stdlib")]
-    #[test]
-    fn embedded_stdlib_precedes_legacy_vscode_path() {
-        let _guard = APPDATA_TEST_LOCK.lock().expect("env lock");
-
-        let temp = tempfile::tempdir().expect("temp dir");
-        let data_dir = temp.path().join("data");
-        std::fs::create_dir_all(&data_dir).expect("create data dir");
-
-        let fake_appdata = temp.path().join("Roaming");
-        std::fs::create_dir_all(
-            fake_appdata
-                .join("Code")
-                .join("User")
-                .join("globalStorage")
-                .join("elan8.spec42")
-                .join("standard-library")
-                .join(crate::stdlib::DEFAULT_STDLIB_VERSION)
-                .join(DEFAULT_STDLIB_CONTENT_PATH),
-        )
-        .expect("create legacy vscode path");
-
-        let old_appdata = std::env::var_os("APPDATA");
-        std::env::set_var("APPDATA", &fake_appdata);
-
-        let paths = standard_library_paths_from_data_dir(data_dir);
-        let cli = empty_cli();
-        let resolution = resolve_stdlib_path(
-            &cli,
-            &ConfigFile::default(),
-            &ConfigFile::default(),
-            &StandardLibraryConfig::default(),
-            &paths,
-        )
-        .expect("resolve stdlib");
-
-        match old_appdata {
-            Some(v) => std::env::set_var("APPDATA", v),
-            None => std::env::remove_var("APPDATA"),
-        }
-
-        assert_eq!(resolution.source.as_deref(), Some("bundled"));
-        assert!(!resolution.used_legacy_vscode_fallback);
-        assert!(resolution.path.is_some());
     }
 
     #[cfg(feature = "embed-kpar-libraries")]

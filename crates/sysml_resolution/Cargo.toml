@@ -15,10 +15,10 @@ sysml_contract = { path = "../sysml_contract", features = ["serde"] }
 sysml_source = { path = "../sysml_source" }
 sysml-v2-parser.workspace = true
 serde.workspace = true
-spec42_constraint_manifest = { package = "spec42-constraint-manifest", path = "../../tools/constraint_manifest" }
+sysmvp_constraint_manifest = { package = "sysmvp-constraint-manifest", path = "../../tools/constraint_manifest" }
 
 [build-dependencies]
-spec42_constraint_manifest = { package = "spec42-constraint-manifest", path = "../../tools/constraint_manifest" }
+sysmvp_constraint_manifest = { package = "sysmvp-constraint-manifest", path = "../../tools/constraint_manifest" }
 
 [dev-dependencies]
 insta = { workspace = true }

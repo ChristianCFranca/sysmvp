@@ -61,7 +61,7 @@ package Redefinition {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:68639204fcc5ac2bd597ec1bc378ec934de80f6a30222ad75158203fcacf2ce3"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:fe27a4c4e1a31cd6ed6948472bc68ad951a0388c61b3722eaeb4b7f7cc31dbd5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_end_redefinition.md") (qualified-name "Redefinition"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_end_redefinition.md") (qualified-name "Redefinition::A"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

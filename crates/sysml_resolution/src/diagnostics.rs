@@ -395,7 +395,7 @@ semantic_diagnostic_codes! {
         "This name is visible here only through a filtered import whose condition excludes it.";
     /// A feature chain stops at a member of a Feature that declares no type of its own and gets
     /// its types only from its value Expression (KerML 8.3.3.3.4
-    /// `checkFeatureValuationSpecialization`). Spec42 could not type that value, so it cannot tell
+    /// `checkFeatureValuationSpecialization`). SysMVP could not type that value, so it cannot tell
     /// a missing member from an unknown type; it keeps this a warning instead of an error.
     UnresolvedMemberOfUntypedFeature => "unresolved_member_of_untyped_feature",
         "This member is not found, and the feature before it has no declared type.";

@@ -740,7 +740,7 @@ standard library package Objects {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:efd8f4763c8eb44acd4f50dffb33763edfc1bd28bca1a80539997d79c40c20f7"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:295482e538fdd8d3e90debb0358b60fe7987f7a9fa0c604d720c84f15a9481fb"))
   (declarations
     (declaration (id (node (document "memory://snapshot/objects.md") (qualified-name "Objects"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/objects.md") (path (named (kind library-package) (name "Objects")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines classifiers and features that are related to the typing of objects, including link objects.\n"))))

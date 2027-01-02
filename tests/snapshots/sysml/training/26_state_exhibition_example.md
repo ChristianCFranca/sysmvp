@@ -63,7 +63,7 @@ package 'State Exhibition Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:77a506dfed13d699e291d34cab3fcfe826ce74e65cdaf8caf227daf7ce8fb126"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8bf271884aa5bb7d2baab26900bd3781cddd384cb7cb3687028e1e0b3e66ef69"))
   (declarations
     (declaration (id (node (document "memory://snapshot/26_state_exhibition_example.md") (qualified-name "State Exhibition Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/26_state_exhibition_example.md") (path (named (kind package) (name "State Exhibition Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Transition Actions") (import (shape namespace) (recursive false))))))

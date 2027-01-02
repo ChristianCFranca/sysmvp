@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/states/States.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -1472,7 +1472,7 @@
    "nodes": [
     {
      "reference": 8,
-     "presentationKey": "p:f3ac7f2ef9f3c2a5e9fec3d8f8ee1e8d14ac53d81987923f84b3a3612505475c",
+     "presentationKey": "p:80b9286cab0d0e5629cbf6622666850835aed849f0387c8e00e4a9252eea1152",
      "metaclass": "StateDefinition",
      "notationRole": "definition",
      "name": "WasherCycle",
@@ -1522,7 +1522,7 @@
     },
     {
      "reference": 39,
-     "presentationKey": "p:7c9ddb2902f6276e4ce288df2f18bb1c149950efec81bace14455f9f0d100d5d",
+     "presentationKey": "p:77d5df89005e4f26be8a8e9ee2d4bff32ccbb574d29ef8607b06129a9017a9a8",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "done",
@@ -1550,7 +1550,7 @@
     },
     {
      "reference": 30,
-     "presentationKey": "p:f8c443ce583b8fd566cc848d734279d5da6e33d4f031794e15c7d0f0fec99dea",
+     "presentationKey": "p:d5e4b58a7c2cd2b42477f70e4c481a06c3c2022aa057ca732b9946d7dc0ca113",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": "startCycle",
@@ -1587,7 +1587,7 @@
     },
     {
      "reference": 61,
-     "presentationKey": "p:2d67855c07e45a5d06bc379e7a2a04a3611a21077bcfdf49c4144828abb44bd0",
+     "presentationKey": "p:1a2ddb1815218070107007da82e5393b8075be63ebe36499632e7f8a371caa2d",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1606,7 +1606,7 @@
     },
     {
      "reference": 59,
-     "presentationKey": "p:08acfbd1423f4cd867babb3b3c938ec70f5406ba04d9f17da95cd3be532ef1eb",
+     "presentationKey": "p:baf2518f9c1c47c0159835609456aea971ef44a2fc462a45006bba8599418559",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -1634,7 +1634,7 @@
     },
     {
      "reference": 62,
-     "presentationKey": "p:cbc3d96f6655b205af2301cbd602c2b08c6d63aeed53c5f962ab9e5d05a1946b",
+     "presentationKey": "p:ed9dfc432bed2332db6e6b52a94b5df887a3b278204109096faf133e6b8f4486",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1653,7 +1653,7 @@
     },
     {
      "reference": 32,
-     "presentationKey": "p:dafefec6f498c67114e1a7d87608618ad539f86a1ee42b6b17b0a75f5b127ab2",
+     "presentationKey": "p:7f3c07652059257536f0ca0f7ec5a183f95f43f145f7770f1296dc6f6127b7c9",
      "metaclass": "PerformActionUsage",
      "notationRole": "usage",
      "name": "beep",
@@ -1678,7 +1678,7 @@
     },
     {
      "reference": 60,
-     "presentationKey": "p:024ced2f8ba866c616a1a616ca9eda427a9525f0c1f682b3594b420cdae5156d",
+     "presentationKey": "p:c7e5105c6c499fe3b63afb7ac27e62c597eeb3e847f00995ef668880b1238269",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1697,7 +1697,7 @@
     },
     {
      "reference": 60,
-     "presentationKey": "p:8731224341adf937e7fc965d51abeb540682006effd27ecb55f486b2c2dea843",
+     "presentationKey": "p:833aad8dd9f4ac502c5d37a2548973eedf1aa4b098c8fb196e531ce1e8b527cb",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1716,7 +1716,7 @@
     },
     {
      "reference": 60,
-     "presentationKey": "p:f154629a201aeabfaac5d9df7209bf0a24218b5d8317d2baedc848822d5eebce",
+     "presentationKey": "p:ce58bd0a9680d918ce35b8739bcc6ee7905d0a38db151af4dfa7747f633b6947",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1735,7 +1735,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:92e40c28c99e52663e0d170737b78cdbaf968772c89791262e0fa9cc9f8a32a9",
+     "presentationKey": "p:b33869b83adb78618ae32793c3a5699ef72c6d03a3baca92abee309c69fa716f",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": "fail",
@@ -1771,7 +1771,7 @@
     },
     {
      "reference": 48,
-     "presentationKey": "p:68a1188e4003403c8f8d7e9995d64642c21317a665ad123d4b57e8b6c077f636",
+     "presentationKey": "p:bb35391be336c96638fa37e8f2cb99bf6d7394e7b91063372717e9a29d261dd7",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1790,7 +1790,7 @@
     },
     {
      "reference": 46,
-     "presentationKey": "p:d407297e7c243a218364c67ad5736c487eaadfd89ca676109644621f16967c27",
+     "presentationKey": "p:4692c2688a3ca2479957b7ed93b0c46d4095d5c6ef47794624a7fb10c4267309",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -1818,7 +1818,7 @@
     },
     {
      "reference": 49,
-     "presentationKey": "p:a74a8de638b20c96f7fcb2ba3646b791d5455ab154437e4d3075f664bba0472f",
+     "presentationKey": "p:83a2f43eb3d1dd590a17411171b459f6c20c4e994f0fadd7356a0190b9f746d7",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1837,7 +1837,7 @@
     },
     {
      "reference": 47,
-     "presentationKey": "p:c402a56bc37e2a6f58211ef6ea644fc0c440defea8edc3fcbf30423bdaf8006a",
+     "presentationKey": "p:66b825f9a12a3bae2bcf2486a4329caf2d39c9573f5da91a1b50a270ed0e0093",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1856,7 +1856,7 @@
     },
     {
      "reference": 47,
-     "presentationKey": "p:b894f2729fd5123314e10ae58741ecbc57ed8112d55b9b70e4139a28bb614935",
+     "presentationKey": "p:f643223aabd55271463895265c3a604e7fbde5e849e8a7a5b6a1a01d91107da1",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1875,7 +1875,7 @@
     },
     {
      "reference": 47,
-     "presentationKey": "p:383353a78b231acc272b37e606742268c564508f49eed2968ba3568a0784b27f",
+     "presentationKey": "p:c5e020f10713d1b7fe9dd4d7d4b528b6c1657bb187145c901a25cbccd08b5cfa",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1894,7 +1894,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:c86c3d20f8767a992a4aaa3d3e30bd5c5929dc2b073dc6b7018a112cffc99b45",
+     "presentationKey": "p:68b26f3f460ff3f0a103281ed340e5adf98a191ff79da7d7002ae5c010509325",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": "abort",
@@ -1930,7 +1930,7 @@
     },
     {
      "reference": 44,
-     "presentationKey": "p:68048bbdfa616444ecb3123dd50b1c25fb4cc98b37ea4188dca389480e43dc6b",
+     "presentationKey": "p:a01edd2acab4de027b3666e26b4fe6c6f4e1b714049b27e554aec52b96723006",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1949,7 +1949,7 @@
     },
     {
      "reference": 42,
-     "presentationKey": "p:c4de586a04f8c26e0997ccc6eee5e0255fc9d3f8b800636df32834758f551be6",
+     "presentationKey": "p:c689c7066cf9a65c6f45bd5fe179d9b7795a950cfa57ad406d7c5a5ae0f49496",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -1977,7 +1977,7 @@
     },
     {
      "reference": 45,
-     "presentationKey": "p:79b1c5248059f582ad9ea7a600e681affde777cd495a4650fefbf65c09f93daa",
+     "presentationKey": "p:b5d81528505d0b9b05f4975e4a1d06488f82906ee01550cc9e955d519d18423b",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -1996,7 +1996,7 @@
     },
     {
      "reference": 43,
-     "presentationKey": "p:d365b5c5191fa390c239002f933164a482f5328893c865e39989af6335db315f",
+     "presentationKey": "p:271c6e5ecf1868ede3647616354c33eb70cee5d31fb088c31bce443a5394c65e",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2015,7 +2015,7 @@
     },
     {
      "reference": 43,
-     "presentationKey": "p:14fecb03651a7b85eb9990c75f4eac59af5fc4f9dbc92a0ae75d698da2d82b83",
+     "presentationKey": "p:36004bc852455d0cf0797b2c93b79643b000dff45afc3401209fc1a407b46549",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2034,7 +2034,7 @@
     },
     {
      "reference": 43,
-     "presentationKey": "p:f71f0a56de56a6c206df95c4d416734fffca4ac2d93882cfc258496d27fd0719",
+     "presentationKey": "p:fec3116d14b56265a3365f7aec6b38ce011fd068728a037a3294f87994d42aa2",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2053,7 +2053,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:9349202aa82264a29133daefdcabb104049dd131cb74efb012547591c507fe7e",
+     "presentationKey": "p:ec7ea0a02529efb1d306f372b72b9a9d8539e4dc1e043bbe149cff98fee29e69",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": "finish",
@@ -2089,7 +2089,7 @@
     },
     {
      "reference": 52,
-     "presentationKey": "p:e2b5e8bffac0f7b14a948e2736ded1815f372d9cab7974ac1e9ffbc46ba2999a",
+     "presentationKey": "p:a3abfb46d989697c4086086202fd874f17de47e1bb9167b57cd4eab850eb3248",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2108,7 +2108,7 @@
     },
     {
      "reference": 50,
-     "presentationKey": "p:fdd709a1ae788ff3d71ea6b991ffce3a2402522f160f62b0e177450f08942e92",
+     "presentationKey": "p:2258b5878716575f7010b14b377499d543dbd18fe2d822f198d254d074ff7f2b",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -2136,7 +2136,7 @@
     },
     {
      "reference": 53,
-     "presentationKey": "p:8e24c1e6f20c8769be63314b0dd61c0f640426fb643c98568c8f1f818b9de46a",
+     "presentationKey": "p:69a7b8e64630071ed427e89824b51772104837b50f92bdfceca774219ed0dee7",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2155,7 +2155,7 @@
     },
     {
      "reference": 51,
-     "presentationKey": "p:da523e4001fdb2762901db0f337ea3d19b2cfb7f968e6b7c5ad5a9c6e3452879",
+     "presentationKey": "p:5688d308f4e0fc64595c21d6351a06645eabd04ee585f7b06984eb0dccb3629f",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2174,7 +2174,7 @@
     },
     {
      "reference": 51,
-     "presentationKey": "p:0b706e8a3fcd67e89bcc23ec72af74b29a1c86d976233a68b8109219d11b6cb0",
+     "presentationKey": "p:b58fce1dfc6181157f30dd14c9ad8ddcea40f88c8d9645bdd082cf50d602b1bd",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2193,7 +2193,7 @@
     },
     {
      "reference": 51,
-     "presentationKey": "p:b231199ea0c5125d72557f75464d501eeff83e4f9cde8c04885cad8377c258e4",
+     "presentationKey": "p:e1b91cc37dd2d1a39d46f9eeffdce20d8fcac7f20d983ac760b54a7b5e454c0e",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2212,7 +2212,7 @@
     },
     {
      "reference": 41,
-     "presentationKey": "p:219b428ed125e5aa43ebfb50a6a9891c91d3a6a792f9685c5c6ef74ad3c6a200",
+     "presentationKey": "p:51bc6e21146236fcbf0bf0ac78dda2dd18c02b7deca1a30d0eb106349cc1388f",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2231,7 +2231,7 @@
     },
     {
      "reference": 40,
-     "presentationKey": "p:d27bc50eb5ce770148238679f933ab8243f02d7561e3e2e964a7ab4d4a9239d4",
+     "presentationKey": "p:d020fef89e5ab7b5f0cd87da7c0b979b189bb2cedf691e20fbb4f2ac3ffddf7a",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2250,7 +2250,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:73513139acfc471070325f24d2377cdb983da2e3a33142fd273644b9c4850d56",
+     "presentationKey": "p:a79587fe03ddf62eb82a3416d266b424a1604c3571472a24d8346ec87632ad2b",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "monitoring",
@@ -2279,7 +2279,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:26dc509035df28bd6db087d68ce15b4f74ca9c745ca03f6d006a142f3e0017bc",
+     "presentationKey": "p:bdfc2b56af7d4c464ae87c914dc0d11c492058502851c00dd89f3ce542413cb3",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "doorWatch",
@@ -2298,7 +2298,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:d415bd4d9632ac9639da2342854309929e193db1a89c6361bc446f23a4a622ff",
+     "presentationKey": "p:c002eb3dd7601a8cbb645805c0e53aba4b3d1412306c90d44b613a781c3d3d3d",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "leakWatch",
@@ -2317,7 +2317,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:3d205bddf2da578aa3f6fbb4802c1ec3bac99f3f70b967cccccec63d52324f6b",
+     "presentationKey": "p:8c397dad97a05a5123c1627679f54b1d1eb9d19d6e690b3aa3153cb7c4c95e07",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "idle",
@@ -2336,7 +2336,7 @@
     },
     {
      "reference": 21,
-     "presentationKey": "p:7fefa7ef412696a144aaaa9ecc17f2c8586661086ee96b32964d30d39213c479",
+     "presentationKey": "p:5693d7096ccef65bd4809d3b3ce24a459f42e3b60e2fbb436e97cf68876f2ec3",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "running",
@@ -2373,7 +2373,7 @@
     },
     {
      "reference": 24,
-     "presentationKey": "p:8ba4f421329ac87a02e0d85054cd16ab2b4c54b4d4f38e0779ae9fb9d79290fe",
+     "presentationKey": "p:ff0c8d1f53413f0b6cd10fec8c276a60e0fe8f57007a1e2b1cda3508bd8de686",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": "fillDone",
@@ -2409,7 +2409,7 @@
     },
     {
      "reference": 57,
-     "presentationKey": "p:63a7d054203c2bb0873433fe8ac2b6dfc28490723ccf9c1e75540991afc0123e",
+     "presentationKey": "p:6e9e363eea103ea6c8d4fa51d75faefd387212ff57edd58eb232187282dfcc77",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2428,7 +2428,7 @@
     },
     {
      "reference": 55,
-     "presentationKey": "p:15f07c5c144d781d667b5efcd2d92f00b2b738b9bef670d39c898124911b8558",
+     "presentationKey": "p:d25af7c07843303940d925b77019caf7866a3fe8475c9a7be7ad14e81d905a4d",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -2456,7 +2456,7 @@
     },
     {
      "reference": 58,
-     "presentationKey": "p:e2fd06baa460b527243b8a9fc5381c8a7c801886f89948087bf6c1ccf0741132",
+     "presentationKey": "p:bf5b959c8c585cd7f3dc9a77867530324b9c3bf1b65fe40103b856ff32e74c8f",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2475,7 +2475,7 @@
     },
     {
      "reference": 56,
-     "presentationKey": "p:f61303a082ec73efd5f375cefd10bb922c182783f7cb4c60ebfb3446e04fd68c",
+     "presentationKey": "p:44e8fb2c1b7bbaf471591df0288bc113d893bd78b0de01929cb6a0dc4ff1864b",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2494,7 +2494,7 @@
     },
     {
      "reference": 56,
-     "presentationKey": "p:01cf5292734ee4f087ca34543232984a1a87bee419d25df095fb1d31e0443fd6",
+     "presentationKey": "p:ec3a06b3e5c35de39abd3581004f3405c3422087379967a143623f953d252a93",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2513,7 +2513,7 @@
     },
     {
      "reference": 56,
-     "presentationKey": "p:4562aa50efc0ec825f6a0e115a769d22c98adef6203193f55c03800d02ae49d5",
+     "presentationKey": "p:bba413070c9bba008f9ce6e8066d94bb47306ea12d625316b6d836ab23e25f1c",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2532,7 +2532,7 @@
     },
     {
      "reference": 54,
-     "presentationKey": "p:89dd2ae4bd18991618abb8357f31ec9d88b3393fc842e04a30cb4a3bc3cbc384",
+     "presentationKey": "p:c83915dd2b17a3fd71192bc272a04b2293a24bf8f00b0006162723918d3aa9bc",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2551,7 +2551,7 @@
     },
     {
      "reference": 28,
-     "presentationKey": "p:6cc377034d13d8418829c533561b063058d4169e7f1e1235c768dff781414668",
+     "presentationKey": "p:70e9dbd0478cc7d95a0d94bd0c3333d9591daee7b6c21b5b731943bd20dac750",
      "metaclass": "PerformActionUsage",
      "notationRole": "usage",
      "name": "unlockDoor",
@@ -2576,7 +2576,7 @@
     },
     {
      "reference": 23,
-     "presentationKey": "p:aa9efba4241e6e943091e26ef15e850e55e19e9f7464e3e4f6d141b32cbbeb6e",
+     "presentationKey": "p:866198af97a16912b0586bd7bdc00cc264575fc139256228c431001d56dba759",
      "metaclass": "PerformActionUsage",
      "notationRole": "usage",
      "name": "agitate",
@@ -2601,7 +2601,7 @@
     },
     {
      "reference": 27,
-     "presentationKey": "p:6393d4ba37d29313a40f95c8d4b4987feaf1aba9bef74603b551208011fe161c",
+     "presentationKey": "p:82821cbc4bb37ff6c093f31d4916f6a98e65f54b974514ecfbe69d3279e7dfcf",
      "metaclass": "PerformActionUsage",
      "notationRole": "usage",
      "name": "lockDoor",
@@ -2626,7 +2626,7 @@
     },
     {
      "reference": 26,
-     "presentationKey": "p:9c6e61e1bab49a8d1a213c213a4b0b72f1e6178a94e372391085638bda5cefa4",
+     "presentationKey": "p:85e473a69718a5d71014b703f79be6e127e3be2581e8a2b821ba6b17240cbf88",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "filling",
@@ -2645,7 +2645,7 @@
     },
     {
      "reference": 29,
-     "presentationKey": "p:b89439bd958850928b7ed4ed5035331fe09a171a33a589079d65131624bef5d5",
+     "presentationKey": "p:381261daec64b215659df8c5b7640c7fbef8b93c0ee20c4a05501d886104a594",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "washing",
@@ -2664,7 +2664,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:2aa5ac4c30e75b69a99ddf68bb6f6fb427d1b7bc5bb2222566d18d0f9595de6f",
+     "presentationKey": "p:24842b2c54137fad4c5e940e1cb28e79be944eb1cda91e6e2542c1ff5017c7d9",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "doorClosed",
@@ -3789,7 +3789,7 @@
        "status": "accept",
        "label": "WaterFull",
        "target": {
-        "id": "element/v177:file:///spec42/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn9:WaterFull1:0",
+        "id": "element/v177:file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn9:WaterFull1:0",
         "label": "WaterFull"
        },
        "navigation": 21
@@ -3813,7 +3813,7 @@
        "status": "accept",
        "label": "Fault",
        "target": {
-        "id": "element/v177:file:///spec42/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn5:Fault1:0",
+        "id": "element/v177:file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn5:Fault1:0",
         "label": "Fault"
        },
        "navigation": 46
@@ -3837,7 +3837,7 @@
        "status": "accept",
        "label": "Stop",
        "target": {
-        "id": "element/v177:file:///spec42/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn4:Stop1:0",
+        "id": "element/v177:file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn4:Stop1:0",
         "label": "Stop"
        },
        "navigation": 41
@@ -3861,7 +3861,7 @@
        "status": "accept",
        "label": "CycleDone",
        "target": {
-        "id": "element/v177:file:///spec42/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn9:CycleDone1:0",
+        "id": "element/v177:file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn9:CycleDone1:0",
         "label": "CycleDone"
        },
        "navigation": 36
@@ -3885,7 +3885,7 @@
        "status": "accept",
        "label": "Start",
        "target": {
-        "id": "element/v177:file:///spec42/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn5:Start1:0",
+        "id": "element/v177:file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml7:packagen6:States1:08:item-defn5:Start1:0",
         "label": "Start"
        },
        "navigation": 29
@@ -3915,7 +3915,7 @@
    "shortName": null,
    "qualifiedName": "States::washerCycle",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/states/States.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml",
     "range": [
      47,
      9,
@@ -3952,7 +3952,7 @@
       "shortName": null,
       "qualifiedName": "States::WasherCycle",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/states/States.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/states/States.sysml",
        "range": [
         16,
         14,

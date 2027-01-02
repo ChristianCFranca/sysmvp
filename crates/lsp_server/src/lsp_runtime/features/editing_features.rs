@@ -192,16 +192,16 @@ pub(crate) fn workspace_symbol(
 
 /// The source action that declares the document's default view in the model; the diagram view
 /// requests it by this kind.
-pub(crate) const ADD_DEFAULT_VIEW_KIND: &str = "source.spec42.addDefaultView";
+pub(crate) const ADD_DEFAULT_VIEW_KIND: &str = "source.sysmvp.addDefaultView";
 
 /// The refactoring that declares a view of the element at the cursor, or opens the one that
 /// shows it; the diagram view requests it by this kind.
-pub(crate) const CREATE_VIEW_KIND: &str = "refactor.spec42.createView";
+pub(crate) const CREATE_VIEW_KIND: &str = "refactor.sysmvp.createView";
 /// The client command that selects a view, by qualified name, in the diagram panel.
-const SHOW_VIEW_COMMAND: &str = "spec42.diagram.showView";
+const SHOW_VIEW_COMMAND: &str = "sysmvp.diagram.showView";
 /// The client command that asks how much of an element's trace a view shows, by the document it was
 /// asked in and the element's token.
-const TRACE_VIEW_COMMAND: &str = "spec42.traceability.createView";
+const TRACE_VIEW_COMMAND: &str = "sysmvp.traceability.createView";
 
 pub(crate) fn code_action(
     state: &ServerState,
@@ -223,7 +223,7 @@ pub(crate) fn code_action(
         .get(&uri_norm)
         .and_then(|entry| entry.editor_version());
     let mut actions = Vec::new();
-    const IMPORT_KIND: &str = "source.fixAll.spec42.imports";
+    const IMPORT_KIND: &str = "source.fixAll.sysmvp.imports";
     let wanted = |kind: &str| {
         only.is_none_or(|kinds| {
             kinds.iter().any(|requested| {

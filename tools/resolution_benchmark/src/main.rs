@@ -25,7 +25,7 @@ const REVIEWED_PRIMARY_TARGET_NS: u64 = 1_000_000_000;
 
 #[derive(Debug, Parser)]
 #[command(
-    name = "spec42-resolution-benchmark",
+    name = "sysmvp-resolution-benchmark",
     about = "Record the canonical whole-model resolution performance gate"
 )]
 struct Cli {
@@ -249,7 +249,7 @@ fn main() -> Result<(), String> {
     let report = Report {
         schema_version: 1,
         command: format!(
-            "cargo run --release -p spec42-resolution-benchmark -- {}--iterations {} --replacement-builds {} --query-repetitions {}",
+            "cargo run --release -p sysmvp-resolution-benchmark -- {}--iterations {} --replacement-builds {} --query-repetitions {}",
             cli.model
                 .map(|model| format!("--model {} ", model.name()))
                 .unwrap_or_default(),

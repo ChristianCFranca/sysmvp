@@ -16,9 +16,9 @@ const languageServerReadyTimeoutMs = isCi ? 60000 : 45000;
 /** Structured logs for integration tests — always emitted to the test host console (CI-visible). */
 export function integrationTestLog(phase: string, payload: Record<string, unknown>): void {
   try {
-    console.log(`[spec42-test][${phase}] ${JSON.stringify(payload)}`);
+    console.log(`[sysmvp-test][${phase}] ${JSON.stringify(payload)}`);
   } catch {
-    console.log(`[spec42-test][${phase}]`, payload);
+    console.log(`[sysmvp-test][${phase}]`, payload);
   }
 }
 
@@ -112,10 +112,10 @@ export async function tryReadWorkspaceText(uri: vscode.Uri): Promise<string | un
 function tryResolveServerBinary(extensionPath: string): string {
   const platform = process.platform;
   const arch = process.arch;
-  const binaryName = platform === "win32" ? "spec42.exe" : "spec42";
+  const binaryName = platform === "win32" ? "sysmvp.exe" : "sysmvp";
 
   // Allow CI to override explicitly.
-  const fromEnv = (process.env.SPEC42_SERVER_PATH || "").trim();
+  const fromEnv = (process.env.SYSMVP_SERVER_PATH || "").trim();
   if (fromEnv) {
     return fromEnv;
   }
@@ -209,15 +209,15 @@ export function ownExtension(): vscode.Extension<unknown> | undefined {
 export async function configureServerForTests(options?: {
   forceRestart?: boolean;
 }): Promise<void> {
-  const testExportDir = path.join(os.tmpdir(), "spec42-vscode-test-exports");
+  const testExportDir = path.join(os.tmpdir(), "sysmvp-vscode-test-exports");
   fs.mkdirSync(testExportDir, { recursive: true });
-  process.env.SPEC42_TEST_EXPORT_DIR = testExportDir;
+  process.env.SYSMVP_TEST_EXPORT_DIR = testExportDir;
 
   const extension = ownExtension();
   assert.ok(extension, "SysML Language Server extension should be installed");
 
   const serverPath = tryResolveServerBinary(extension.extensionPath);
-  const envServerPath = (process.env.SPEC42_SERVER_PATH || "").trim();
+  const envServerPath = (process.env.SYSMVP_SERVER_PATH || "").trim();
   if (serverPath !== "sysmvp") {
     assert.ok(
       fs.existsSync(serverPath),

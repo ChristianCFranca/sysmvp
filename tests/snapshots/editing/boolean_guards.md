@@ -74,7 +74,7 @@ package Guards {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5839e2d4138e34cd23e910998d21a48eb9a84f6534759db86450382a036c4455") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:df559322cd01029dd5d95a37fd4ca4191f7cc4796b2fdc6023b68d29e1f94246") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/boolean_guards.md") (qualified-name "Guards"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/boolean_guards.md") (path (named (kind package) (name "Guards")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

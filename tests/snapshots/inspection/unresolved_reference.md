@@ -44,7 +44,7 @@ probe unresolved_reference.md 5 25
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:26ae8e2bf3a50ba3020715b6b695efac399ddbf7a7915daf90253ce03c041dfb"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1ca562f8bb3077f87ffa3e922b9a850fda1ad685b4272e3b23d143f8db083c80"))
   (declarations
     (declaration (id (node (document "memory://snapshot/unresolved_reference.md") (qualified-name "Broken"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/unresolved_reference.md") (qualified-name "Broken::Known"))) (kind part-def) (membership (kind owning) (visibility default)))

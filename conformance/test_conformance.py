@@ -1,4 +1,4 @@
-"""Tests for the ratchet's comparison rules. No network, no Spec42 binary."""
+"""Tests for the ratchet's comparison rules. No network, no SysMVP binary."""
 import unittest
 
 import conformance

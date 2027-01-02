@@ -68,7 +68,7 @@ package Concerns {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:54050403b213de6aaab459f880dcb4a92cf6635d20c4100eeba374f4efa67408"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:84fccf6139163d5869d203ce442b1f5b7dabebe7038e0d644759bbc46f99e7de"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_concern_usage_type.md") (qualified-name "Concerns"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_concern_usage_type.md") (qualified-name "Concerns::Home"))) (kind part-def) (membership (kind owning) (visibility default)))

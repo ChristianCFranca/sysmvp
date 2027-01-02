@@ -1,11 +1,11 @@
-# Spec42 generator ABI
+# SysMVP generator ABI
 
-The wire contract between Spec42 and a generator module. This document is the
+The wire contract between SysMVP and a generator module. This document is the
 specification; `crates/generator_sdk` is one implementation of it, not its definition. A
 guest written in any language that can emit the imports and exports below is equally valid.
 
 <!-- generated:abi-header -->
-Current version: **ABI 7**. Compatibility token: `0xa886ca50e4316289`.
+Current version: **ABI 7**. Compatibility token: `0xfba6d678316dbf63`.
 <!-- /generated:abi-header -->
 
 Expression literals carry an `ExpressionLiteral` with a typed `LiteralValue` (`Boolean`,
@@ -18,21 +18,21 @@ The tables below and `generator-abi.json` are generated from the contract declar
 changing it.
 
 A generator is plain **core WebAssembly** — not a component. No metadata, no
-post-processing, no `wasm-tools` step. Pass the `.wasm` straight to `spec42 generate`.
+post-processing, no `wasm-tools` step. Pass the `.wasm` straight to `sysmvp generate`.
 
 ## Exports the guest must provide
 
 | Export | Signature | Purpose |
 | --- | --- | --- |
 | `memory` | linear memory | All data crosses through this |
-| `spec42_abi_version` | `() -> i64` | Compatibility token (see below) |
-| `spec42_alloc` | `(i32) -> i32` | Allocate `n` bytes, return a pointer |
-| `spec42_generate` | `(i32, i32) -> i64` | Entrypoint |
+| `sysmvp_abi_version` | `() -> i64` | Compatibility token (see below) |
+| `sysmvp_alloc` | `(i32) -> i32` | Allocate `n` bytes, return a pointer |
+| `sysmvp_generate` | `(i32, i32) -> i64` | Entrypoint |
 
 The host validates all four at load time — presence *and* signature — and refuses the
 module otherwise. Memory must be 32-bit.
 
-### `spec42_abi_version`
+### `sysmvp_abi_version`
 
 Returns the compatibility token of the ABI the guest was built against, as a bit pattern in
 an `i64`. The host compares it against its own and refuses the module if they differ, before
@@ -51,7 +51,7 @@ The token covers the **whole** contract, not just the types:
   all: result ordering, defaulting, what a query means, effective-feature shadowing.
 
 Do not compute it yourself: take `COMPATIBILITY_TOKEN` from the protocol crate, or copy the
-constant above and update it when you rebuild against a newer Spec42.
+constant above and update it when you rebuild against a newer SysMVP.
 
 The reason this exists is that Postcard is positional. There is no field name, type tag or
 length prefix to disagree about at runtime: an extra field in a struct shifts every later
@@ -62,13 +62,13 @@ Before 1.0 the rule is deliberately blunt: any breaking change moves the token a
 incompatible guest is refused. Negotiation, and supporting more than one version at once,
 can come later.
 
-### `spec42_alloc`
+### `sysmvp_alloc`
 
 Must return a pointer to `n` writable bytes, and must **not** return `0` — the host treats a
 null result as a contract violation rather than writing over address 0. Signal failure by
 trapping. The host calls this exactly once per run, to pass arguments.
 
-### `spec42_generate`
+### `sysmvp_generate`
 
 Called once. Receives `(args_ptr, args_len)` and returns a packed pointer and length:
 
@@ -85,13 +85,13 @@ anything.
 
 ## Imports the host provides
 
-Both live in the `spec42` module. **Nothing else is linked** — no WASI, filesystem, sockets,
+Both live in the `sysmvp` module. **Nothing else is linked** — no WASI, filesystem, sockets,
 clock, random or environment access. A module importing anything else fails to load, which
 is the mechanism by which generation stays a pure function of the model.
 
 ```
-(import "spec42" "query"      (func (param i32 i32 i32 i32 i32) (result i64)))
-(import "spec42" "diagnostic" (func (param i32 i32 i32 i32 i32)))
+(import "sysmvp" "query"      (func (param i32 i32 i32 i32 i32) (result i64)))
+(import "sysmvp" "diagnostic" (func (param i32 i32 i32 i32 i32)))
 ```
 
 ### `query(operation, request_ptr, request_len, response_ptr, response_capacity) -> i64`
@@ -161,16 +161,16 @@ most likely to be got wrong.
 
 | Buffer | Allocated by | Freed by |
 | --- | --- | --- |
-| Arguments to `spec42_generate` | Host, via `spec42_alloc` | **Guest** — ownership transfers with the call |
+| Arguments to `sysmvp_generate` | Host, via `sysmvp_alloc` | **Guest** — ownership transfers with the call |
 | Query response | Guest, before calling `query` | Guest |
-| Result of `spec42_generate` | Guest | **Nobody** |
+| Result of `sysmvp_generate` | Guest | **Nobody** |
 
 The host never frees guest memory: it reads the result and discards the entire store
 immediately afterwards. Leaking the result buffer is correct and intended — there is no
-`spec42_dealloc`, and a guest that tries to free the result during its own entrypoint has a
+`sysmvp_dealloc`, and a guest that tries to free the result during its own entrypoint has a
 use-after-free.
 
-`args_len` is exactly the length passed to `spec42_alloc`, so a guest whose allocator needs
+`args_len` is exactly the length passed to `sysmvp_alloc`, so a guest whose allocator needs
 the original size to free can rely on it.
 
 ## Encoding
@@ -189,7 +189,7 @@ order below is normative.
 ## Types
 
 ```rust
-struct ModelInfo { model_digest: String, spec42_version: String, semantic_api_version: String }
+struct ModelInfo { model_digest: String, sysmvp_version: String, semantic_api_version: String }
 
 struct ElementSummary {
     handle: String, semantic_id: String, metaclass: Metaclass,
@@ -271,11 +271,11 @@ artifact and are not another identity domain. Do not persist handles or product-
 between runs.
 
 `metaclass` and `kind` are closed enumerations, so a guest can match them exhaustively and
-the compiler will point out variants it has not handled. The mapping from Spec42's internal
+the compiler will point out variants it has not handled. The mapping from SysMVP's internal
 element kinds is itself an exhaustive match with no fallback, so a new internal kind is a
 compile error rather than something that reaches guests unannounced.
 
-Each still carries an `Unrecognized(String)` variant, reachable in exactly one case: Spec42's
+Each still carries an `Unrecognized(String)` variant, reachable in exactly one case: SysMVP's
 parser did not classify the construct either, so there is nothing better to publish than the
 raw spelling. Encountering one means a parser gap, not an ABI gap. Adding a real variant
 moves the compatibility token, so older guests are refused at load rather than silently
@@ -292,7 +292,7 @@ characters `< > : " | ? *`, control characters, trailing dots or spaces, and dev
 as `NUL.txt` — including `COM¹`–`COM³` and `LPT¹`–`LPT³`, since Windows reads those
 superscripts as digits. `:` matters most — on NTFS it opens an alternate data stream, so
 `manifest.json::$DATA` addresses an existing file's default stream. Returning the same path
-twice fails the run, as does colliding with `.spec42-generator-manifest.json`. Contents are
+twice fails the run, as does colliding with `.sysmvp-generator-manifest.json`. Contents are
 written byte for byte.
 
 ## Determinism
@@ -303,17 +303,17 @@ clock, no randomness, no environment, query results are deterministically ordere
 engine pins NaN canonicalization and deterministic relaxed SIMD so floating-point work does
 not vary by host architecture — but it cannot prove a guest is pure. Do not embed
 timestamps, iteration order of a hash map, or `model_digest` (which includes the engine
-version, so it changes on every Spec42 release) in generated output.
+version, so it changes on every SysMVP release) in generated output.
 
 ## Writing a guest
 
 1. Export the four functions above.
-2. Return the fingerprint from `spec42_abi_version`.
+2. Return the fingerprint from `sysmvp_abi_version`.
 3. Decode arguments as a Postcard `Vec<String>`.
 4. Query the model as needed, handling the negative-return resize protocol.
 5. Return a Postcard `Result<Vec<Artifact>, String>` at a packed pointer and length.
 
-For Rust, `spec42-generator-sdk` does all of this; `export!(YourGenerator)` emits the export
+For Rust, `sysmvp-generator-sdk` does all of this; `export!(YourGenerator)` emits the export
 set. See `generator-plugins/example`. For other languages, the table above is the whole
 contract — `crates/generator_conformance` can run its corpus against any module, so a new
 implementation can be checked against the same suite the Rust SDK is.

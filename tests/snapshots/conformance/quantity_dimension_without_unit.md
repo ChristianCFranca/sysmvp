@@ -284,7 +284,7 @@ package Invalid {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:bda66a50fbc30784250cbeaceecc1285cfe3c98baccf39c46ab4325b5af6b762") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e4a51003a262b67d9891220a8778045c106701e34de21b58ca8e68e62254d776") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/definitions.sysml") (qualified-name "Definitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/definitions.sysml") (path (named (kind package) (name "Definitions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))

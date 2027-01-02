@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -766,7 +766,7 @@
    "nodes": [
     {
      "reference": 4,
-     "presentationKey": "p:e1254a579e2d4114ee59a7fc107ba78d778a5d3d1ef78e804d3da668a45af580",
+     "presentationKey": "p:f105b68013f20165191070ee9244f2e247b20aa1e7bc2476077382b772601d5d",
      "metaclass": "OccurrenceDefinition",
      "notationRole": "definition",
      "name": "SmokeAtNight",
@@ -812,7 +812,7 @@
     },
     {
      "reference": 24,
-     "presentationKey": "p:5a343f53de957f30b48fa3af91bfc7f6863edd73b06d1c01646010819adc3e77",
+     "presentationKey": "p:50b71cb89899e0905c790bae6c312fa49aded595deac7fd724b7bf2c1be51f1e",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -831,7 +831,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:a5477a9711e665123b925dc8388fe3272acfb0777e3173aaf22e42f9ff2c9da9",
+     "presentationKey": "p:1b9adc377faf49865464c4b663fd7fc7775ed232b07693d7906e06d8f21547a6",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "call",
@@ -859,7 +859,7 @@
     },
     {
      "reference": 25,
-     "presentationKey": "p:fca1458fb723584a1b10a58a0527cba461a541cf3cb13f48aa1972cf8d5bcad8",
+     "presentationKey": "p:efb92a3445dd771e2d578bea1fb0575ecee3079294c7a2059324fdb2f66d0d2a",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -886,7 +886,7 @@
     },
     {
      "reference": 27,
-     "presentationKey": "p:0c1cb072cd9cfb3dd5c6bc3f7ec0c5fb52b22c388b61af0f1b0ab2cd6359b3a8",
+     "presentationKey": "p:4d88176f015349669c51426fbfe91df8a3715f04641c1d97a78515758ccc40dd",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -905,7 +905,7 @@
     },
     {
      "reference": 26,
-     "presentationKey": "p:8d676390da00336844e7cfaa758642c37a5f9b75f89f2ec7ad13fa721d2c2b78",
+     "presentationKey": "p:bb9845eab494bf9897fe4fa5c05f780656d3786235239bfcb1d77217bde6adf5",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -932,7 +932,7 @@
     },
     {
      "reference": 28,
-     "presentationKey": "p:f9293a8d23dcd2edaf6f6ec634cca67d334b5a5a091171d3d4b9e34cb46ade3c",
+     "presentationKey": "p:7962302c15e463d6bc3e72b36475b11122d5e56e96d5ab2776379da7cc91c3a8",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -951,7 +951,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:0ae57b3c7994aac45c0e11f756515a24202b61d7ec09df8eaf5c3228da810f57",
+     "presentationKey": "p:d76359c4cc424aeb165a99a6629a95a6c183e635c8f9da665ce90475ed3d404c",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "smoke",
@@ -979,7 +979,7 @@
     },
     {
      "reference": 33,
-     "presentationKey": "p:f2e525f00b7e27cc497652705d68b5e7eb14d38d9df0839ddc798f3e2bc4b8d1",
+     "presentationKey": "p:68bbd8a3c708b9e532e6a409fe82fd30e954e847b995f2f20c870466f51769f0",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1006,7 +1006,7 @@
     },
     {
      "reference": 35,
-     "presentationKey": "p:901fa29122b0c6cef84879aa75e35f929fccb94f1f7535aa097ceb333ae283c2",
+     "presentationKey": "p:4e3fe9802163818a31dcfff6b88abb04fa6f2ecaae09c76522b42dc2e1567009",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1025,7 +1025,7 @@
     },
     {
      "reference": 34,
-     "presentationKey": "p:f41907459c49ab213e9ebc701af31d3cecb9aad6c266e11e111a8c9b36369fb0",
+     "presentationKey": "p:a204f036a254c56b02eedd10c707b33f7a7c702541d77b83b7339ba2aaeafeca",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1052,7 +1052,7 @@
     },
     {
      "reference": 36,
-     "presentationKey": "p:3769b0715d39963206d88ae7664d7287f7eb7272551ab4b7c7cb2a4ab23ad05e",
+     "presentationKey": "p:6c5165df64d12bb004b42639db62ddd1b9953c0750b06107683577a9e856e749",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1071,7 +1071,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:1de43ab0e8b3aef99b41e59758c2dc482dd883ed86c52258eeab9e4050155a44",
+     "presentationKey": "p:edc2cc32f787b629404cf92c60fcfd67b69ac97346f929db90e847077b62da0b",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "callOrder",
@@ -1099,7 +1099,7 @@
     },
     {
      "reference": 29,
-     "presentationKey": "p:426e7f97a6560b6e558517ed4f1bce943d4912be0eaf16fce4547273cf369a7f",
+     "presentationKey": "p:45fd033dcce6e28bd3bd4c133866a526571fa7625d4ebee0338535a7570d8c94",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1126,7 +1126,7 @@
     },
     {
      "reference": 31,
-     "presentationKey": "p:3b58e74986c7295018dca04da1e80da6e4dbe3e6716ed16ffe03af0bab80f5c7",
+     "presentationKey": "p:7030b4442222b1d379ff5267d4bb2e339739559d8faec95cb83e15a851b1e7ae",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1145,7 +1145,7 @@
     },
     {
      "reference": 30,
-     "presentationKey": "p:247607c05bb07f776613acbf56e018cb10bc1bcfa22c8e8f87804401e5e18430",
+     "presentationKey": "p:d765774b323f8a4226d99c2c7b0cc8ed29eefbda77b8f410c9fb412d60cf599b",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1172,7 +1172,7 @@
     },
     {
      "reference": 32,
-     "presentationKey": "p:ac034078853a3e85ef1af2560847ed62e83fdcd260a4a102dd30dba8b3a5602a",
+     "presentationKey": "p:0aa5c3b23f586392c8dbc63821e6446a82f4108a2505a3ce94ac4d7ed019c590",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1191,7 +1191,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:cfbc5bc27d452120e055f8e575140e446c0c25a9013ed182e5b12c2547705766",
+     "presentationKey": "p:97d72129ae394d2d21abebdf264315ca8e6dccb32aa5d1686d4ce9db5d279a4c",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "fireStation",
@@ -1227,7 +1227,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:4a4f38111f41279aac076894f56232eca8897510b37ae95b7c3c3d1ebaee55b4",
+     "presentationKey": "p:ff4872b9084df3c45497a5be597f328ab7f7f105aaf1a3a8f6b8c94cdd373604",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "callAnswered",
@@ -1246,7 +1246,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:9ac06ef4913e6cdb1c1eda29ea898fae6dafc9f657fff8d754b36ff7f32547f7",
+     "presentationKey": "p:3804bea429d66d521e53bed8dae07109df7a9c408586aea7153719ef9f19e88e",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "panel",
@@ -1283,7 +1283,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:08061a34a1fca6873052fb7dd282fc290db19723b1394c3bafed0ec68e8cbfd4",
+     "presentationKey": "p:7bdd8042e9e7b1fbb537d759e2162e133b9bf6a82a48c451834d240cc02edb59",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "smokeNoted",
@@ -1302,7 +1302,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:7f0b8d7e952d007fddb3d672afb2799fe3362bafe1b7d465fe53e40536dd401f",
+     "presentationKey": "p:a8955a44673b4dc947255b3a029e0452973f62299808a63544bb347f7ad9273b",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "callOrdered",
@@ -1321,7 +1321,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:d48050504a7280860b6f71c5674ea51f0c5ea064252e6dcef7efe34c5714afe7",
+     "presentationKey": "p:b055126eaf11bd47ce5089fe421de307e4b1e76185050a09c5e0b6ed8b16f080",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "dialler",
@@ -1358,7 +1358,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:0500c2c73358bba9b1d2e60365390721ffe9f5f62a8db12d47a11d72fe58399d",
+     "presentationKey": "p:fd89f51a76ab76be5c56c1bebd2ba1ea2d5744418c415daa8f7cfddb837464f5",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "callPlaced",
@@ -1377,7 +1377,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:a2ce7c751e51e0372e8d0d3d83d5748bcef77fdc5fb3e6dc34fc42ffe85c1b3c",
+     "presentationKey": "p:8d56c0720547949ff6d0a47a7e21aced82b64417a62c73b9af9c5dc35b56ee41",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "orderTaken",
@@ -1396,7 +1396,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:8686040284db7b3018cb7c8fb25a0a251f18849424d6038003e5af339deddf77",
+     "presentationKey": "p:bb53af585f2b6d5e6ec173f17a45d687fb658d4b40cf40a163c1d5d9fb6a87fb",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "detector",
@@ -1432,7 +1432,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:41f2fcb166a4b730ce256b41a7a3f41fd1ff18037c350a1271e03730f3dd4a48",
+     "presentationKey": "p:0ba08684174cda384034deeb2c893081506442dd782e43e171154b40a0399c8c",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "smokeFound",
@@ -2049,7 +2049,7 @@
    "shortName": null,
    "qualifiedName": "AlarmCall::alarmCallView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
     "range": [
      35,
      9,
@@ -2086,7 +2086,7 @@
       "shortName": null,
       "qualifiedName": "AlarmCall::SmokeAtNight",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/AlarmCall.sysml",
        "range": [
         11,
         19,

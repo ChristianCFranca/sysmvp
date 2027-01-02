@@ -72,7 +72,7 @@ package MetadataPrefixedDependencyEdges {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:04f58974884ab00c177891b98727ade31cb60c94c79d83a58edcf8fbada76af3"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e06ace3438e22705df394409e411bc3a98e8b96fb66092811f1280a91b1883e1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/consumer.sysml") (qualified-name "MetadataPrefixedDependencyEdges"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/consumer.sysml") (path (named (kind package) (name "MetadataPrefixedDependencyEdges")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Upstream") (import (shape namespace) (recursive false))))))

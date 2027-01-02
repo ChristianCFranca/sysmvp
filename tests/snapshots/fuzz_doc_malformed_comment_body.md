@@ -39,7 +39,7 @@ alias Foo for Bar {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:232b434e61af6751c54afb1533253422b1fbd4cdb4df3b95bc27fc3655f9afc9"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:dbb93ba0d41b3d92f1f91fcb4b54b53ba6daf77f309801baf9ffde5c120eb24f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/fuzz_doc_malformed_comment_body.md") (qualified-name "Foo"))) (kind alias) (membership (kind alias) (visibility default)) (authored (membership (kind alias) (visibility default)) (relationships (aliasBinding (reference "Bar")))))
   )

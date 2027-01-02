@@ -1,6 +1,6 @@
 //! Visualization payload → prepare → layout → SVG. This is the fully native path
-//! (spec42 #176 / #181): QuickJS is not involved. Headless export omits disclosure so nested
-//! membership stays visible; `spec42/draw` supplies renderer-owned expansion state.
+//! (elan8/spec42#176 / #181): QuickJS is not involved. Headless export omits disclosure so nested
+//! membership stays visible; `sysmvp/draw` supplies renderer-owned expansion state.
 
 use serde_json::Value;
 

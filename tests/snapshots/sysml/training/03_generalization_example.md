@@ -37,7 +37,7 @@ package 'Generalization Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:017c3ffa38765e667836e04c3b1387dda09610df3020b497c18965adca91c92c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:44b15c705408b00df0e614ca5e70ef99443188b54442f6e3aa814f377620afa2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/03_generalization_example.md") (qualified-name "Generalization Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/03_generalization_example.md") (qualified-name "Generalization Example::Engine"))) (kind part-def) (membership (kind owning) (visibility default)))

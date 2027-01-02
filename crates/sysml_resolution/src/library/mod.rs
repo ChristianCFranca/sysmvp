@@ -66,10 +66,10 @@ pub struct LibraryClosureOptions {
 }
 
 /// Packages every closure admits whether or not the workspace names them: the standard view
-/// definitions and Spec42's own matrix renderings, bundled with Spec42. Create View offers the
+/// definitions and SysMVP's own matrix renderings, bundled with SysMVP. Create View offers the
 /// views that fit an element before any view in the model names these packages, so they must be
 /// admitted first. Both are small; `StandardViewDefinitions` brings `Views` with it.
-pub const DEFAULT_SEED_PACKAGES: [&str; 2] = ["StandardViewDefinitions", "Spec42ViewRenderings"];
+pub const DEFAULT_SEED_PACKAGES: [&str; 2] = ["StandardViewDefinitions", "SysMVPViewRenderings"];
 
 impl Default for LibraryClosureOptions {
     fn default() -> Self {
@@ -920,7 +920,7 @@ mod tests {
     }
 
     /// Create View offers views before the model names any view package, so a closure admits the
-    /// standard view definitions and Spec42's matrix renderings by default.
+    /// standard view definitions and SysMVP's matrix renderings by default.
     #[test]
     fn closure_admits_the_view_packages_a_model_has_not_named_yet() {
         let temp = tempfile::tempdir().unwrap();
@@ -932,8 +932,8 @@ mod tests {
         )
         .unwrap();
         fs::write(
-            lib.join("Spec42ViewRenderings.sysml"),
-            "library package Spec42ViewRenderings { rendering asSatisfactionMatrix; }",
+            lib.join("SysMVPViewRenderings.sysml"),
+            "library package SysMVPViewRenderings { rendering asSatisfactionMatrix; }",
         )
         .unwrap();
         fs::write(lib.join("Unused.sysml"), "package Unused { part def X; }").unwrap();
@@ -947,7 +947,7 @@ mod tests {
         let paths = paths(&closure);
         for admitted in [
             "StandardViewDefinitions.sysml",
-            "Spec42ViewRenderings.sysml",
+            "SysMVPViewRenderings.sysml",
         ] {
             assert!(paths.iter().any(|p| p.ends_with(admitted)), "{paths:?}");
         }

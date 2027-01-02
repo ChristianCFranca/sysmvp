@@ -64,7 +64,7 @@ package Checks {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3a787289754bcb8d698b314f1c25a6e785e8d7230b7abef649d89ce328f02f71") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:61bad2c52dccff35316adf9b08b3e521ba3c801df32da842659790d62b21baa1") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Checks"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Checks")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -359,7 +359,7 @@ package Checks {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:0a376acb5d358c5a9869c961d129cef0a347e5199d42009048f9bec7098ddf5f",
+  "modelDigest": "blake3:075370722767d248314e6fd6220d204d5ca545ca5745d9a92fd3d41d17a6392e",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -712,7 +712,7 @@ package Checks {
         "name": "Fatigue",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:c0ed961c6a0be9ebd70a05496a594cf621e883cf752df81661f3987e8b57dca9",
+        "presentationKey": "p:0857ae52cd1422fdcacf90381b80d0da617062a05e393463fffe3af720c374e9",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -731,7 +731,7 @@ package Checks {
         "name": "operator",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:bf39dde64af2f09db4e599caf1bb694365ee05d2d955ebf18e0cf7c58f6aa400",
+        "presentationKey": "p:244694f789e13a7f65816d47e75027bffd7d424fef6cce7c60a50ed67faf68cd",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,
@@ -756,7 +756,7 @@ package Checks {
         "name": null,
         "notationRole": "annotation",
         "owner": 0,
-        "presentationKey": "p:fca033901bdec62f48f68292693d2645df24f14c1d489930e788c08140696df0",
+        "presentationKey": "p:cbf33d8d470fc7acd3f55fbb2ae515f9da490029b7738859e83376aa26ae6f6f",
         "reference": 8,
         "source": 3,
         "stateSubaction": null,
@@ -800,7 +800,7 @@ package Checks {
         "name": "shortShift",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:11c61764b3f1de9cfd31806f4c35b393e9ae1b1e1237a6b759d8f291c5de973e",
+        "presentationKey": "p:28c8d9ade5b69cddf33fdc362694e0ca19abc281ea7993bdc4601587e40e537e",
         "reference": 5,
         "shortName": "R-1",
         "source": 6,
@@ -820,7 +820,7 @@ package Checks {
         "name": null,
         "notationRole": "annotation",
         "owner": 3,
-        "presentationKey": "p:4a3f14be254cae3e126d6043fe49a538736c3c237bef063ba524fdcf0b1e7d5a",
+        "presentationKey": "p:109b0ace4e020ece7e64397634adc9be4ee56e08c6571a101e2864e4c64ad6b6",
         "reference": 9,
         "source": 9,
         "stateSubaction": null,
@@ -847,7 +847,7 @@ package Checks {
         "name": "fatigue",
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:0589d318707f06712b310c88bc897e82ca4419bf79a6e8f3edbe4ca9d9ce1744",
+        "presentationKey": "p:363454f3b5f77e678e976b5d9e27f23bca21907c9e0431d3a0691f9d632562da",
         "reference": 7,
         "source": 7,
         "stateSubaction": null,
@@ -872,7 +872,7 @@ package Checks {
         "name": "operator",
         "notationRole": "usage",
         "owner": 5,
-        "presentationKey": "p:9738ac2fbc7c438daf33c5fc1eeedf6f47e26ea0402b6e9cab8f81db2c0f2f65",
+        "presentationKey": "p:200359dfcf31ac7e8ddf6844ad224a933b5e2aae4325068e127e066661e29a7d",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,
@@ -898,7 +898,7 @@ package Checks {
         "notationRole": "annotation",
         "owner": 3,
         "prefixKeyword": "sysReq",
-        "presentationKey": "p:7a3c322e42023f4fcf57b23cf256e75df0d796145cca84bc8dde9c914bab7206",
+        "presentationKey": "p:f6299ae7c5cf4cecf169d970ce1b97a3784010dcd5f00772fbef065a5b85a5f5",
         "reference": 10,
         "source": 4,
         "stateSubaction": null,

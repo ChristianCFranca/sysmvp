@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -429,7 +429,7 @@
    "nodes": [
     {
      "reference": 9,
-     "presentationKey": "p:fea507f870ba4f2a8a939e9b483743e2faa75dce7c1d9b45e613daeff2ee9eb7",
+     "presentationKey": "p:89cddc7cc22be78398b1eb30abc5ff8e0d601125dbb7f72af4e8549ee236a7e8",
      "metaclass": "RequirementUsage",
      "notationRole": "usage",
      "name": "shutOff",
@@ -467,7 +467,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:c4b02c0c7cf9b3a403b144eb4d83845c6c7c42579f9a77c75d4d3d0de59d524d",
+     "presentationKey": "p:4dda1dcb21cbd8c164fcb15c0d79be0a4e4fb45fd1d536e05e66ccaa710f07d0",
      "metaclass": "RequirementUsage",
      "notationRole": "usage",
      "name": "signal",
@@ -498,7 +498,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:bfe147a55ff6906c2a795080820bf8a18716537d0055e007d87ab96afd3ff8bf",
+     "presentationKey": "p:1266ddb51ef0d7c770a38f2046a125e5c87009927204c7383c3ddf48a92a8e66",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -517,7 +517,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:40a732388dc80a62af965bfce12ad57c9b8d169a70bbfcc63a1d2cbae16bbb3a",
+     "presentationKey": "p:5365b76dd657d7671257164c5d9a03a252f9b1297379ace38027f0299522a47f",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -536,7 +536,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:09dba9443b84f4080f0085016204ffa854a0777f369f4763dd584d951fac26fa",
+     "presentationKey": "p:9b0d7bfcb003f44839e5e786fa15a55395a4a3da4fca5b018f71ca05a4ec0846",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "base",
@@ -577,7 +577,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:488f34351fa3aca1ad20d96b99c42029c619dc008cc8bbe010a65fa89b20b788",
+     "presentationKey": "p:c5ab3558238e83fbe7cf5a639a78f2ad2719700d967859b08db920cbb35aa8e4",
      "metaclass": "ExhibitStateUsage",
      "notationRole": "usage",
      "name": "heating",
@@ -605,7 +605,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:b41db25e2d87c8d7fa439c49580e1b318801e3d74668a131281c8fd4b71f460a",
+     "presentationKey": "p:a3a151852a24efc1d45570925799df13f78b1fd2533d8b48c0ed7415882060a9",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "on",
@@ -624,7 +624,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:55e8040d64ae14f3cef0e89ced5e004c250c27fd7c889fb2edba50b4f90a90fb",
+     "presentationKey": "p:75c2f4cf09c9d5c134959ea9f99eeb7b669f7d8c6200b06642cef0916ff3cfa4",
      "metaclass": "PerformActionUsage",
      "notationRole": "usage",
      "name": "boil",
@@ -653,7 +653,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:f9ed5d410d145abad9cc5f660d138aae7a4f8894ae8b16ca0489f170eb6fe76e",
+     "presentationKey": "p:c5ca8c40dde79ea0b10369a2176d8db56b2c2ee4ef488dff8689400f7dee6338",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "heat",
@@ -672,7 +672,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:2a4b58082bc76c7d57006ad47db175cce645d5af5687799cb4ac49ca951adc4b",
+     "presentationKey": "p:4dea6e2f52d3a3b79abae8e989f25e495f351be0500a77a90f69e707c57969f7",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "stop",
@@ -691,7 +691,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:5feb911ab8a42bc245954bf8b06fb5f9b55c56adad763f4d816b84693dd35820",
+     "presentationKey": "p:7dbeb1701f8d4b96115e8648ee506cf39c7ef075436f73906514f79ae72cc616",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "power",
@@ -716,7 +716,7 @@
     },
     {
      "reference": 1,
-     "presentationKey": "p:fb0124422da6379abcb8b6c8beadb427fe3b38be381beba413799c7f2d5d49ac",
+     "presentationKey": "p:a4f03f1051e9942e3fb62ef463f5eb9856de3ae3d5f296c32e23d342dcc8699e",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "boil",
@@ -744,7 +744,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:100722593d1f944e0b81299359a1b36ecd83b84b1b69369c7cc7824f41a908eb",
+     "presentationKey": "p:29949e8adec9f151dc40358ce2bf474a025bbd8f8a2165982527ba17b9fc6759",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "heat",
@@ -763,7 +763,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:92f9e00f590939c23effbe26b35529f4812f6534819fcb6b57bf54c95fa9c24a",
+     "presentationKey": "p:a20c08e53fab1dfc8a452ae74c558bce1cd2b929650fa18c218f4c79ddb859d1",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "stop",
@@ -782,7 +782,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:9897feeeb502cad587c27becb6b7f21a6c8ba6f04ffc8bc64e9564c4ac0b0056",
+     "presentationKey": "p:fce4bfb689623f405e7d3c850029930ebe9f311b846d5b8405cd6921d0ad279c",
      "metaclass": "SatisfyRequirementUsage",
      "notationRole": "usage",
      "name": null,
@@ -1002,7 +1002,7 @@
    "shortName": null,
    "qualifiedName": "KettleTrace::withCompartments",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
     "range": [
      53,
      9,
@@ -1049,7 +1049,7 @@
    "compartments": true,
    "elements": [
     {
-     "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+     "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
      "range": [
       8,
       24,
@@ -1058,7 +1058,7 @@
      ]
     },
     {
-     "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+     "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
      "range": [
       18,
       11,
@@ -1067,7 +1067,7 @@
      ]
     },
     {
-     "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+     "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
      "range": [
       21,
       13,
@@ -1082,7 +1082,7 @@
      "lower": 2,
      "kind": "perform",
      "source": {
-      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
       "range": [
        21,
        20,
@@ -1096,7 +1096,7 @@
      "lower": 1,
      "kind": "satisfy",
      "source": {
-      "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+      "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
       "range": [
        25,
        4,
@@ -1116,7 +1116,7 @@
       "shortName": "R-1",
       "qualifiedName": "KettleTrace::shutOff",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
        "range": [
         8,
         24,
@@ -1142,7 +1142,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::boil",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
        "range": [
         18,
         11,
@@ -1168,7 +1168,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::kettle::base",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/trace/Trace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/trace/Trace.sysml",
        "range": [
         21,
         13,

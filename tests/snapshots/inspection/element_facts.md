@@ -73,7 +73,7 @@ probe element_facts.md 24 32
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5d554c55b0d5f864fcff40b3e41c5c8a7068bdf3a96cb4dc7772bd82b7f25ad6"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fa5d17f6a449c1dd8cb13fa2153d38f81bad03ecfea330b2e60542ea776917a2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/element_facts.md") (qualified-name "Facts"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/element_facts.md") (path (named (kind package) (name "Facts")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "What this package is for. "))))

@@ -1,12 +1,12 @@
 [package]
-name = "spec42-snapshot"
+name = "sysmvp-snapshot"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
 
 [[bin]]
-name = "spec42-snapshot"
+name = "sysmvp-snapshot"
 path = "src/main.rs"
 
 [dependencies]
@@ -16,7 +16,7 @@ serde.workspace = true
 serde_json.workspace = true
 toml.workspace = true
 tempfile.workspace = true
-spec42_constraint_manifest = { package = "spec42-constraint-manifest", path = "../constraint_manifest" }
+sysmvp_constraint_manifest = { package = "sysmvp-constraint-manifest", path = "../constraint_manifest" }
 generator_api = { path = "../../crates/generator_api" }
 generator_host = { path = "../../crates/generator_host" }
 diagram_product = { path = "../../crates/diagram_product" }

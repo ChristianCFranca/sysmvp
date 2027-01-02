@@ -74,7 +74,7 @@ package FlowItems {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0c2bf0d9c0da32eac9200fdf00c50f9e5e4621e80245da38b81be5ab6a52df7e") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1c19a40400528f5d7439d8b57d3f4f6aa0cea2c8f782ef686d8a0efc10a71676") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/flow_item_type.md") (qualified-name "FlowItems"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/flow_item_type.md") (qualified-name "FlowItems::Diesel"))) (kind item-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Fuel")))))

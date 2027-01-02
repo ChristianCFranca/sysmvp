@@ -47,7 +47,7 @@ package Trace {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:352dd4f16f6e0d5d2bc0c148a44a10471080aba8f8d9d81fcef8db448b5799c9") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ab9b81e8e76936104535a1253e77861104fcf687da873406600e76cd2dd86a0c") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Trace"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Trace")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -585,7 +585,7 @@ package Trace {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:39561b674e576184d1b1dcb9a324f8a5bfc0c7542df74323608a8dcc2c961277",
+  "modelDigest": "blake3:718d9149bbf07ad1057455a073c4981b21e519b0770d63b6f682d8ff5e4dbe80",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -1011,7 +1011,7 @@ package Trace {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:612d697a3c56e931a38d46089bd1f90ca34fec6aa3e1527a26e31f969861ea8e",
+        "presentationKey": "p:0e4d79bfecb46ce922b2448e12faa9400663ea4721627f26149edc2e1c473a98",
         "reference": 11,
         "source": 15,
         "stateSubaction": null,
@@ -1030,7 +1030,7 @@ package Trace {
         "name": "controller",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:45526f0c0b3321aa967696f6cb7886b0e6e62ff8b9aac2631b1e45be42e0e00a",
+        "presentationKey": "p:3f968da244249d622f48652e487b4f607ee9ae2f5e99b5df0c5240b054f7ff78",
         "reference": 1,
         "source": 3,
         "stateSubaction": null,
@@ -1049,7 +1049,7 @@ package Trace {
         "name": "panel",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:4dce2117f0f74efa20d57635aacf57da888225430d05c4251bff387e1581ca6e",
+        "presentationKey": "p:2f523e97e8a3f6e0f3306b96ace4e1ccbea60aa409294bedc25fb9ee34e788ff",
         "reference": 4,
         "source": 4,
         "stateSubaction": null,
@@ -1068,7 +1068,7 @@ package Trace {
         "name": "spare",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:2e609b71929e7e49112de92b94a4c271dedf78315e0fd3f4e898068d5851302d",
+        "presentationKey": "p:4d81061c7a68be2faa8fd2ea6525edc4cfb542ad10057cd2675271f04e26d24a",
         "reference": 7,
         "source": 5,
         "stateSubaction": null,
@@ -1087,7 +1087,7 @@ package Trace {
         "name": "report",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:00e4298544918f1b694d71a78659fe4423293cf2058836a282dd637090f82610",
+        "presentationKey": "p:9b08cf9e45e79b7744a4748e4f226728cb20557b4c53b3857e95d30a3e6c2284",
         "reference": 6,
         "source": 2,
         "stateSubaction": null,
@@ -1106,7 +1106,7 @@ package Trace {
         "name": "dispatch",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:b19bd92a3cbae0518f38108be108429a2995eb12a25bdb1348d949afc7943df1",
+        "presentationKey": "p:6c3f07c97278449712cac17076a78f3e5b0dfd38cb69dbb1b4a2d4a91bd4e653",
         "reference": 2,
         "source": 1,
         "stateSubaction": null,
@@ -1125,7 +1125,7 @@ package Trace {
         "name": "register",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:4a89806246c647f8470eb2a4c71b2990727ce70c8ca31065afcf46b2d88bb01d",
+        "presentationKey": "p:2cafb396357baeb32657f1991e7d2e1340148f17c756c7bccdd7688d9340822e",
         "reference": 5,
         "source": 0,
         "stateSubaction": null,
@@ -1144,7 +1144,7 @@ package Trace {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:5f26e65577023702e28c0eb68b8f163e5eb1729efd194fb6aa57662d777b08df",
+        "presentationKey": "p:0ca42c01148505e2446172ed20e5802cf2a1680882791f96705bee7ed951279a",
         "reference": 8,
         "source": 6,
         "stateSubaction": null,
@@ -1163,7 +1163,7 @@ package Trace {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:d100acfc21a689b843299c737adf280d166a07a70b97b7c10208c92d3236e3bd",
+        "presentationKey": "p:4482ec9132355bf3b65bc59a73f1f31d3a6813010bc637c619bd196908b6b9fb",
         "reference": 9,
         "source": 9,
         "stateSubaction": null,
@@ -1182,7 +1182,7 @@ package Trace {
         "name": null,
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:154ccc74b20cc62bbbad24175bee9dd25a4c6e09ea050567702b624063357d46",
+        "presentationKey": "p:91f5a6a09f4f8b3e7b9aa4caccdb0afa56f260a379b8668e74292444ed8aed8c",
         "reference": 10,
         "source": 12,
         "stateSubaction": null,

@@ -102,7 +102,7 @@ package ApolloItemSubsettingRepro {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:bd4b7045adecc94e1351e5d3aa72460d84dd1f7b348dcfb6582df93647ac397a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ea0702b5a88653d732282667ce453b6afea56d32229b377bde3697978f76acca"))
   (declarations
     (declaration (id (node (document "memory://snapshot/item_usage_subsetting_after_brace_body.md") (qualified-name "ApolloItemSubsettingRepro"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/item_usage_subsetting_after_brace_body.md") (qualified-name "ApolloItemSubsettingRepro::Concern"))) (kind item-def) (membership (kind owning) (visibility default)))

@@ -55,7 +55,7 @@ package TimerGrid {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:ed85a3178a19e33d9bcaffe934ec7ba9a98028405d2a89ecd7879b1e7ff58cc6") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:cdabf79ba33e4143184e1c18a2925e2d1ef518f2b0ce39ed28804459991ca9e5") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_timer_grid.md") (qualified-name "TimerGrid"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_timer_grid.md") (path (named (kind package) (name "TimerGrid")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -8832,7 +8832,7 @@ package TimerGrid {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:a43aedce3bf1dbbdb1cf90e6fe8952246ae15273a1f4401df197a064440d43e0",
+  "modelDigest": "blake3:25921479d9a8b5d81b67f6d1ae0731301e1dd8e37a905ccd41c3831e83848c89",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_timer_grid.md",
@@ -8939,7 +8939,7 @@ package TimerGrid {
         "name": "timerInstance",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:009f747ae0a57a0f1843b03b5ddffe1eee7d1549e786c375b1bc92a19280a651",
+        "presentationKey": "p:77ca36d3570c83a0c2a87f1e4864108927393685631d8ed54c0cd827bea5f3bc",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,

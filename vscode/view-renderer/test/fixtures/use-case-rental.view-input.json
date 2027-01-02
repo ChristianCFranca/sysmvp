@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -578,7 +578,7 @@
    "nodes": [
     {
      "reference": 9,
-     "presentationKey": "p:4e4c27d88f4c8e08be949300a0a2ec98b3de0ac55b4c6d9f82cf80ae864aab17",
+     "presentationKey": "p:b291f6a83ef49a4476b05a0991357cabd40dd771982769460830fac2b9f3e6b5",
      "metaclass": "UseCaseDefinition",
      "notationRole": "definition",
      "name": "RentBike",
@@ -613,7 +613,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:2691fb51a59dd07ce0b6ecf40c7ccddee99ff0a28c85bab29c4a9599d786c955",
+     "presentationKey": "p:8aead54bc8efca5a9cdc2f03c72f5600e6043ff02adc20b1339ca49df0d55cd8",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "rider",
@@ -638,7 +638,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:74945b220bb8d5cb86b7612bb3b86bb68a559452654386497313669daf272f8a",
+     "presentationKey": "p:a1b1a76205a1689913e05e294b85a5bf1a627f9384cb5cc57272f59f0e97fcfe",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "dock",
@@ -663,7 +663,7 @@
     },
     {
      "reference": 1,
-     "presentationKey": "p:51d2103e35fcff77180c1105e02db28d745fd75f4767bcdd29e630bc00f11faa",
+     "presentationKey": "p:32e4bff368b8c851a70d9721f027ea540cdd3c7893627e6fef71491b188b9db4",
      "metaclass": "UseCaseDefinition",
      "notationRole": "definition",
      "name": "PayRental",
@@ -699,7 +699,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:995f11d575d804b6e8b4552b0ba4e005d18acf810b524d9603408980591a8686",
+     "presentationKey": "p:55a730fdd93fb04f9c50bb334221d6745f689eded8028a7702a74158ecef055b",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "rider",
@@ -724,7 +724,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:1a5ecb13295b499673a1cf0fd929dd1c383e46ba3cee48cf9f330609e50f98e4",
+     "presentationKey": "p:c1124f69fb6664b1856eeeade80422eec54c21bc93c74d4fa5ae530f227775a6",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "provider",
@@ -749,7 +749,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:dec67026a8ca528d7081b3f46723d0aede1e34ad16383b108282edc8f3434495",
+     "presentationKey": "p:154e09a86cf865312e8a271e619157f085b51460270f25c863a866d62d378202",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "dock",
@@ -774,7 +774,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:619ad113879c261dee74a03ffa9cb8455e2482d609dc387e69ae94a38b6f820c",
+     "presentationKey": "p:baf07a1fbe6f7b813e6c8ea11a594c4e73427ab8059727420f1015b93e839417",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "rent",
@@ -823,7 +823,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:d2920dfe2ce75f5056bdff4e8195cc99e2f04dc7420609f6f494783573b4ea6c",
+     "presentationKey": "p:7c131a7d2770a343f6221d3c40f48681f8c84ecdeaf17798bff885d5106c1447",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "rider",
@@ -848,7 +848,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:c174cab1bd143c11150e7791a8a2166d808d68239332d9ccba7ce8e46fd9e84b",
+     "presentationKey": "p:f674a3a95dab2d095632f148611053bb625ac320210b758641b51e03f89d0345",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "dock",
@@ -867,7 +867,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:7bfd2eb4e70baa6bf0ef3500c162f3afaac3243de5b07ec8d570727f59badce2",
+     "presentationKey": "p:90449a9d0493f24c943715749c2056e705efa9619b07e5f60170c71f8bd4f2cf",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "pay",
@@ -919,7 +919,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:447c6562a9e3da194205dbbde59a415ff38cd5304a9c5239004e4d2372cb8b10",
+     "presentationKey": "p:5a1f109a22d838fe0961a36a9e4a8ba698842b8fef45389b0b91b8b3f72ea43d",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "provider",
@@ -944,7 +944,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:1ee372bab1c31b6e5bc7b05ae013fdb4e5a1ae3fc76d16167fd2d48d2986c54e",
+     "presentationKey": "p:a93e69fbf3aa3ad3ae204b399864f3ffb07fd145e1127f1cb0ccc12b25c7eec8",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "rider",
@@ -965,7 +965,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:8f1757917fcedeb09abbe244e65476e72e10d9178d6b00261ef8013a849dcffe",
+     "presentationKey": "p:fb9c71f371d410f5b0e94c550dbb85ac09e5021459b98e7e5c57ce810d2dd679",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "dock",
@@ -984,7 +984,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:c760016de74deeba0fb3e8c11ff7e3d7ac1727aedbd284d3fb8dd2133b985458",
+     "presentationKey": "p:dc15e5d00bf83c36f3f53284ac49e640eaf9ff51ccf8916539b0a2e75ad0a6e3",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "release",
@@ -1024,7 +1024,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:d903510d17be16d598d57373f3e507e151ec7d4aa7bfd9db623848199ac58751",
+     "presentationKey": "p:7eb8cddf8065d70eac0c87d70893b51670aa8e64ca7cfda05dabfec90dce4ffd",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "rider",
@@ -1049,7 +1049,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:61bcb8d0f9adafc0c227805301749870269afdd34c8c6186fe1ee1af2b90e174",
+     "presentationKey": "p:cabc74dc97675545b5a690040e7355b761a2005f518e5ee29520f810adee84d3",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "dock",
@@ -1404,7 +1404,7 @@
    "shortName": null,
    "qualifiedName": "BikeRental::rental",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
     "range": [
      45,
      9,
@@ -1441,7 +1441,7 @@
       "shortName": null,
       "qualifiedName": "BikeRental::RentBike",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
        "range": [
         8,
         17,
@@ -1467,7 +1467,7 @@
       "shortName": null,
       "qualifiedName": "BikeRental::PayRental",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
        "range": [
         17,
         17,
@@ -1493,7 +1493,7 @@
       "shortName": null,
       "qualifiedName": "BikeRental::rent",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
        "range": [
         36,
         13,
@@ -1519,7 +1519,7 @@
       "shortName": null,
       "qualifiedName": "BikeRental::release",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/use-cases/BikeRental.sysml",
        "range": [
         33,
         13,

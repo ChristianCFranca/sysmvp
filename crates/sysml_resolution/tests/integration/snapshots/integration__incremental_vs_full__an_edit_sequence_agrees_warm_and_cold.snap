@@ -3,26 +3,26 @@ source: crates/sysml_resolution/tests/integration/incremental_vs_full.rs
 expression: report
 ---
 step 0 baseline
-  source blake3:89ec7007eba9121d20d9fca2837f8bb577613369ff6e0309cec390229bafb3bf
-  model blake3:c4af8e475f645dbc4b5f9b9264ddcc4b5f4cb1a7ef7c46116cd969a8bb97542d
+  source blake3:ec064302c7e243ca2369b3643f297d0d5499de2da7c1b185e397fc0a501dde8d
+  model blake3:f03d9ad9601b1ee110164550d2af3dfa7dcbc174648a301ebedf8afb694c3ce8
   codes []
 step 1 comment-only-on-fleet
-  source blake3:1d0acd44b8c385bdfea6f74cf2b42064ba0011f34988e7a7fb957e10b392140b
-  model blake3:28203ab811411411c8e19f5769ba3e17910a3ed2408088943b710ba93e59a7b0
+  source blake3:16dbd9874edaa96b4e84a1103b8ffe260d51fe8f364bf917e7ad3babae0a14f3
+  model blake3:428c629a03f71f3f3de7a1c420cdba02cf35fc3c2986af2b6b6492eb4ea44725
   codes []
 step 2 unresolved-type-on-fleet
-  source blake3:ffec89f44a339788a783d053c65efe18adaaccba56dcf502a1c7fbe9a15eba1a
-  model blake3:2f6cc9ec72fbeb1365c532df42d95c28623d631562dd37e299c598e8998dd4a2
+  source blake3:513203c74f78d39e962cb89b47556c7e75c7c1efb2959dd00704ec6819dad30e
+  model blake3:1e92538059f732e2640d94e9babb7f0c9c993095e081a70ecce6e644f5aa40fe
   codes [missing_library_context, unresolved_type_reference]
 step 3 revert-fleet-to-baseline
-  source blake3:89ec7007eba9121d20d9fca2837f8bb577613369ff6e0309cec390229bafb3bf
-  model blake3:c4af8e475f645dbc4b5f9b9264ddcc4b5f4cb1a7ef7c46116cd969a8bb97542d
+  source blake3:ec064302c7e243ca2369b3643f297d0d5499de2da7c1b185e397fc0a501dde8d
+  model blake3:f03d9ad9601b1ee110164550d2af3dfa7dcbc174648a301ebedf8afb694c3ce8
   codes []
 step 4 add-driver
-  source blake3:8d95a91341a0d6654dccbac2cd2a6b6872063c1b74da57e6d213824617528ebd
-  model blake3:9f3a714bba7a7f54008eb83993c0c7d550bbb29dcf56040d0e8434b571f48f4a
+  source blake3:385778a8b359837ffa2bf4d3b49ecdc14f689c89fcf3983122f52ba3c5d96399
+  model blake3:4176a01babddc3f28ce47acc89efc515539a97cbe2c16e00590faf88ad078945
   codes []
 step 5 remove-driver
-  source blake3:89ec7007eba9121d20d9fca2837f8bb577613369ff6e0309cec390229bafb3bf
-  model blake3:c4af8e475f645dbc4b5f9b9264ddcc4b5f4cb1a7ef7c46116cd969a8bb97542d
+  source blake3:ec064302c7e243ca2369b3643f297d0d5499de2da7c1b185e397fc0a501dde8d
+  model blake3:f03d9ad9601b1ee110164550d2af3dfa7dcbc174648a301ebedf8afb694c3ce8
   codes []

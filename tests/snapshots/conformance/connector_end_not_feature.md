@@ -584,7 +584,7 @@ package ConnectorEndNotFeature {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:361f31ad5ce553d962049d1490df648060a88abb2265684278f092ad45b18f40") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e03c8374fdaffd07cc50e375b18ffb40645800b509a535560f0157dfc9b6ae78") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/connector_end_not_feature.md") (qualified-name "ConnectorEndNotFeature"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connector_end_not_feature.md") (path (named (kind package) (name "ConnectorEndNotFeature")) (anonymous (kind connection) (ordinal 0))))) (kind connection) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (connectorEnd (reference "speed")) (connectorEnd (reference "range")))))

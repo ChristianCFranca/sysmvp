@@ -31,7 +31,7 @@ mod use_case_member_tests {
         crate::parser::span::test_input(text)
     }
 
-    /// Spec42 Gap 46: the typing on an actor declaration is optional (`actor environment;`,
+    /// SysMVP Gap 46: the typing on an actor declaration is optional (`actor environment;`,
     /// `actor passenger [0..4];`, OMG spec Annex A).
     #[test]
     fn actor_usage_accepts_the_untyped_form() {
@@ -56,7 +56,7 @@ mod use_case_member_tests {
         );
     }
 
-    /// Spec42 Gap 45: the directed parameter shorthand dispatches inside use-case-family
+    /// SysMVP Gap 45: the directed parameter shorthand dispatches inside use-case-family
     /// bodies (`in scenario = cityScenario;`).
     #[test]
     fn use_case_body_dispatches_directed_parameters() {
@@ -805,10 +805,10 @@ pub(crate) fn use_case_def_body_element(
             )),
             map(include_use_case, UseCaseDefBodyElement::IncludeUseCase),
             // Full `ref` declarations (`ref use case self : UseCase :>> Case::self;`, Systems
-            // Library `UseCases.sysml`; spec42 Gap 34). `ref_redefinition` first so the bare
+            // Library `UseCases.sysml`; sysmvp Gap 34). `ref_redefinition` first so the bare
             // `ref :>> target { ... }` shorthand keeps its dedicated node; nested in a sub-alt
             // to stay under nom's 21-branch limit. The directed parameter-member shorthand
-            // (`in scenario = cityScenario;`, `out voltage :> ... = ...;`; spec42 Gap 45)
+            // (`in scenario = cityScenario;`, `out voltage :> ... = ...;`; sysmvp Gap 45)
             // rides in the same sub-alt, mirroring `CalcDefBodyElement`'s wiring.
             nom::branch::alt((
                 map(ref_redefinition, UseCaseDefBodyElement::RefRedefinition),
@@ -992,7 +992,7 @@ fn actor_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ActorUsage>> {
     let n = identity.name;
     let (input, leading_redefines) = crate::parser::usage::optional_redefinition(input)?;
     // The typing is optional: `actor environment;` / `actor passenger [0..4];` (OMG spec
-    // Annex A; spec42 Gap 46). Identification may also be empty.
+    // Annex A; sysmvp Gap 46). Identification may also be empty.
     let (input, type_name) = opt(preceded(
         preceded(ws_and_notes, tag(&b":"[..])),
         preceded(ws_and_notes, qualified_reference),

@@ -1,4 +1,4 @@
-//! Stable parser diagnostic code registry for Spec42 and LSP consumers.
+//! Stable parser diagnostic code registry for SysMVP and LSP consumers.
 
 /// Parser-owned diagnostic codes emitted by recovery and validation paths.
 pub const MISSING_TYPE_REFERENCE: &str = "missing_type_reference";
@@ -53,7 +53,7 @@ pub const EXPECTED_END_OF_INPUT: &str = "expected_end_of_input";
 /// All stable codes documented for cross-repo contracts.
 ///
 /// Recovery fallbacks that start with `recovered_` are intentionally omitted here; they are
-/// scope-local editor UX codes, not a fixed Spec42 contract surface.
+/// scope-local editor UX codes, not a fixed SysMVP contract surface.
 pub const DOCUMENTED_CODES: &[&str] = &[
     MISSING_TYPE_REFERENCE,
     INVALID_TYPING_OPERATOR,

@@ -85,7 +85,7 @@ package 'Interface Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:abaa27d515e0d7a2fba8095e910a12c7ab590124f181c1cd980a55d53ddbcce3"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:44312f1cdf817d94a40743c934523cecaf79e16a87c16338d43ac757d05a8b99"))
   (declarations
     (declaration (id (node (document "memory://snapshot/11_interface_example.md") (qualified-name "Interface Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/11_interface_example.md") (path (named (kind package) (name "Interface Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Port Example") (import (shape namespace) (recursive false))))))

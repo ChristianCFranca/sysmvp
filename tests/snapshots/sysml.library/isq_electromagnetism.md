@@ -9803,7 +9803,7 @@ standard library package ISQElectromagnetism {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6c0b070d181c23f376eb071471b04ae736e486577f592813368f50238598104e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2167747cf15cd94c9f7b6f43244b3f91c3954863f914d894b37d8da608417e75"))
   (declarations
     (declaration (id (node (document "memory://snapshot/isq_electromagnetism.md") (qualified-name "ISQElectromagnetism"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/isq_electromagnetism.md") (path (named (kind library-package) (name "ISQElectromagnetism")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "International System of Quantities and Units\nGenerated on 2025-03-13T15:00:05Z from standard IEC-80000-6:2008 \"Electromagnetism\"\nsee also https://www.iso.org/obp/ui/#iso:std:iec:80000:-6:ed-1:v1:en,fr\n\nNote 1: In documentation comments, AsciiMath notation (see http://asciimath.org/) is used for mathematical concepts,\nwith Greek letters in Unicode encoding. In running text, AsciiMath is placed between backticks.\nNote 2: For vector and tensor quantities currently the unit and quantity value type for their (scalar) magnitude is \ndefined, as well as their typical Cartesian 3d VectorMeasurementReference (i.e. coordinate system) \nor TensorMeasurementReference.\n"))))

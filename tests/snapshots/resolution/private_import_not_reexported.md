@@ -56,7 +56,7 @@ package Client {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5b4c796000a2336df647edd87f3491505096219371ce96105616573fb669aed6"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a5afc65a1b985fbcdb76e040605c0c95828b1d7e55bf0ed42deab1ff0a24b60c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/Client.sysml") (qualified-name "Client"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/Client.sysml") (path (named (kind package) (name "Client")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Middle") (import (shape namespace) (recursive false))))))

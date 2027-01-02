@@ -41,7 +41,7 @@ pub(crate) fn emit_constraint_usage(
     // `ConstraintUsage = OccurrenceUsagePrefix 'constraint' …`: the same typed prefix boundary
     // the other migrated families stream through.
     crate::emit::structure::emit_occurrence_usage_prefix(w, path, &usage.prefix)?;
-    // No trailing space for the anonymous body-only form (`constraint { ... }`, spec42
+    // No trailing space for the anonymous body-only form (`constraint { ... }`, sysmvp
     // Gap 49a): the body emits its own leading space.
     w.push_str("constraint");
     if let Some(short_name) = usage.short_name {

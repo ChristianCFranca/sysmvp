@@ -47,7 +47,7 @@ package Probe {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a338bba28bc7dea0674a176a58bc342e91adcfa7d54107f8ea45a4f0874f9674") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d3f16a3a0148d3af349d210228ed3d7d433806120fcc82170e4f56abbe9b1a02") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/workspace_packages_named_like_library_packages_with_their_members.md") (qualified-name "Actions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/workspace_packages_named_like_library_packages_with_their_members.md") (qualified-name "Actions::Action"))) (kind action-def) (membership (kind owning) (visibility default)))

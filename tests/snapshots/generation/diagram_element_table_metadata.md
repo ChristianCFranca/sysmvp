@@ -56,7 +56,7 @@ package Decisions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fcdbfda56ae00e24da0f35a9e397252d3044bc9f2155773d65c0903046b82caa") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d9f0ac527e53a94150fc483a63291fa4e6a75e9b800bcf91af521d2ad5709f1b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_element_table_metadata.md") (qualified-name "Decisions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_element_table_metadata.md") (path (named (kind package) (name "Decisions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -1953,7 +1953,7 @@ package Decisions {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:b34e089ef29f2d6419501ebc62add6438937798395307b7ffe38b15024978c5e",
+  "modelDigest": "blake3:c104f59adcaabe7838e8282cdf75b3b140672d83b839150b2aad930b5efedd2c",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_element_table_metadata.md",
@@ -2229,7 +2229,7 @@ package Decisions {
         "name": "box",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:956ce3c5f14918815c2e1e882eb377f9e68bf116fc4b95b68533151c7b89de33",
+        "presentationKey": "p:a2d940103ae95e795001091e1c736685de2090ee39e58a186b3e70baefbc18ba",
         "reference": 0,
         "source": 3,
         "stateSubaction": null,
@@ -2248,7 +2248,7 @@ package Decisions {
         "name": "mast",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:6615d5be339904f3a5c503f4ddbe19fea7761d2b6070dd1907ab2af471e3a07c",
+        "presentationKey": "p:01a315305c7010b03bb81cab8c1ca93a4d47e776574cd4adbd4c9b8ad2b51c17",
         "reference": 2,
         "source": 1,
         "stateSubaction": null,
@@ -2267,7 +2267,7 @@ package Decisions {
         "name": "cable",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:280fdf670a1830ec8baf73566da4265f1a192503576394e8c4edb5d2b8786dc6",
+        "presentationKey": "p:46fe5b53f0ed050ef8f6d017d62aa9cdb58ea5f7bf870c1f77b6a06bd15efa48",
         "reference": 1,
         "source": 2,
         "stateSubaction": null,
@@ -2286,7 +2286,7 @@ package Decisions {
         "name": "screw",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:ba948e9a6ebbcfd232f155a0069589bf675a9fee28411c1b1386a563d35a1ef5",
+        "presentationKey": "p:ace276bb29548cb63120b369654269935e6ae68517a65597d3cfd46ef88a1bd3",
         "reference": 3,
         "source": 4,
         "stateSubaction": null,
@@ -2305,7 +2305,7 @@ package Decisions {
         "name": "sensor",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:d3157eeca737f8dfa200dbe0064331013acdd352ca172acde177ebd55aa42518",
+        "presentationKey": "p:7d372dacb46c014aa83ac055be017e4f092edd6868007b9082a85c5e9644b98a",
         "reference": 4,
         "source": 0,
         "stateSubaction": null,

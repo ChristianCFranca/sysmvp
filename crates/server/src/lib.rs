@@ -1,4 +1,4 @@
-//! Spec42 CLI and MCP shared implementation.
+//! SysMVP CLI and MCP shared implementation.
 
 pub mod ai_tools;
 pub mod cli;
@@ -98,7 +98,7 @@ pub fn build_model_export(
     }
 }
 
-/// Main CLI dispatcher (without panic handling): used by both the `spec42` binary and tests.
+/// Main CLI dispatcher (without panic handling): used by both the `sysmvp` binary and tests.
 pub async fn run_cli(cli: Cli) -> Result<ExitCode, String> {
     if cli.stdio && cli.command.is_none() {
         return run_lsp(&cli).await;
@@ -569,14 +569,6 @@ fn print_doctor_report(report: &environment::DoctorReport) {
         report.stdlib_source.as_deref().unwrap_or("(none)")
     );
     println!("stdlib source kind: {}", report.stdlib_source_kind);
-    println!(
-        "legacy VS Code fallback: {}",
-        if report.used_legacy_vscode_fallback {
-            "yes"
-        } else {
-            "no"
-        }
-    );
     if report.kpar_libraries.is_empty() {
         println!("kpar libraries: (none)");
     } else {

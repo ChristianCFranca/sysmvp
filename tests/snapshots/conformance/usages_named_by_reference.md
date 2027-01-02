@@ -1112,7 +1112,7 @@ package Repeated {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e80da6b81b8f469763cc921942944d655d1ff3f177534f46db09c768cf38262f") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:88f3affec95a67e750a1f45dae9a008d30762cb59c81fe39b5e8cc8641649402") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/library.sysml") (qualified-name "Library"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/library.sysml") (qualified-name "Library::Nested"))) (kind package) (membership (kind owning) (visibility default)))

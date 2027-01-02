@@ -1,9 +1,9 @@
 //! Smoke tests: config-driven embedded KPAR libraries (domain and view renderings).
 
 use crate::common::with_isolated_data_dir;
-use spec42::cli::{CheckArgs, Cli, OutputFormat};
-use spec42::kpar_libraries::{embedded_archive, embedded_entry};
-use spec42::{perform_check, perform_doctor};
+use sysmvp::cli::{CheckArgs, Cli, OutputFormat};
+use sysmvp::kpar_libraries::{embedded_archive, embedded_entry};
+use sysmvp::{perform_check, perform_doctor};
 use tempfile::TempDir;
 
 const DOMAIN_SMOKE_MODEL: &str = r#"package KparDomainLibrariesSmoke {
@@ -42,9 +42,9 @@ fn empty_cli() -> Cli {
 }
 
 fn doctor_library<'a>(
-    report: &'a spec42::DoctorReport,
+    report: &'a sysmvp::DoctorReport,
     id: &str,
-) -> Option<&'a spec42::environment::DoctorKparLibrary> {
+) -> Option<&'a sysmvp::environment::DoctorKparLibrary> {
     report
         .kpar_libraries
         .iter()
@@ -121,7 +121,7 @@ const RENDERINGS_SMOKE_MODEL: &str = r#"package RenderingsSmoke {
     view requirementsMatrix : StandardViewDefinitions::GridView {
         expose Requirements::**;
         expose car;
-        render Spec42ViewRenderings::asSatisfactionMatrix;
+        render SysMVPViewRenderings::asSatisfactionMatrix;
     }
 }
 "#;

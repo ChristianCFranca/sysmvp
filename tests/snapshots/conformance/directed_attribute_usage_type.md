@@ -304,7 +304,7 @@ package DirectedAttributeUsageType {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2a7a52308407b0593320bc04cd0aad59ce357fc9072373c6b8d1861a19690876") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:146a957c21939c9cb6320d22ddbf8d117aa1550c89a66db52d289bee429859ca") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/directed_attribute_usage_type.md") (qualified-name "DirectedAttributeUsageType"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/directed_attribute_usage_type.md") (path (named (kind package) (name "DirectedAttributeUsageType")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

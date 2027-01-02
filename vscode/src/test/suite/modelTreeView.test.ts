@@ -363,7 +363,7 @@ describe("Model tree", () => {
       await panel.tree.choose("following", false);
       await place(1, 8);
       assert.strictEqual(panel.cursors.length, 1);
-      assert.strictEqual(panel.saved.get("spec42.modelTree.following"), false);
+      assert.strictEqual(panel.saved.get("sysmvp.modelTree.following"), false);
       await panel.tree.choose("following", true);
       await wait();
       assert.deepStrictEqual(panel.revealed.at(-1), ["kettle#P", "kettle#jug"]);

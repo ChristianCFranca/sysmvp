@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -2169,7 +2169,7 @@
    "nodes": [
     {
      "reference": 8,
-     "presentationKey": "p:fe1a60ae72ee8ce23879862203c8437742a6b8158cadfbc51e2ad1a67f247d9d",
+     "presentationKey": "p:c1a6f8cd0211429a55c661d7483f8c360e6a0a3a2d95c326d68b040bb791e01f",
      "metaclass": "StateDefinition",
      "notationRole": "definition",
      "name": "Modes",
@@ -2229,7 +2229,7 @@
     },
     {
      "reference": 64,
-     "presentationKey": "p:05c03b44729232ec4350d2412e72aed734b8de56b3415706b065beb78c4df33a",
+     "presentationKey": "p:de18725bbbef037221c06a5054f4d314b5d570a565a9ba038e460df0e25f63f3",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2265,7 +2265,7 @@
     },
     {
      "reference": 70,
-     "presentationKey": "p:8bfbb70e72d455c731199f19002595f990ece2238b500fd7fe0f68e82889d0f4",
+     "presentationKey": "p:878b53aee0a083708745e735d7122c4a458db0da4503df11c9ad65c090dcf491",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2284,7 +2284,7 @@
     },
     {
      "reference": 66,
-     "presentationKey": "p:36ad221202105c08e1938d3426790498cdb98d81d74b6996c9cb75b27a3a55d0",
+     "presentationKey": "p:9898822d32fb0d8784a8fb6f9280b61c9ef582ace5e6474e35ce5348d3ac17aa",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -2312,7 +2312,7 @@
     },
     {
      "reference": 72,
-     "presentationKey": "p:c0ede61d9b873b0809489b516e54b756497374099b8f2218cd1002f1d9073163",
+     "presentationKey": "p:2c10e1d735cf265f25ea8676276d82e2d7ea92777ce78501ec16d6daa5fa9516",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2331,7 +2331,7 @@
     },
     {
      "reference": 68,
-     "presentationKey": "p:a6051a6eca048d740c67e23160ea8213d60549fc481520bc4109e23a0f9b8e52",
+     "presentationKey": "p:98b69fabf88bc7db2826cbb32687b0225e04b64e53b5190f7b0342e73fdaf771",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2350,7 +2350,7 @@
     },
     {
      "reference": 68,
-     "presentationKey": "p:a0b56eefb8b465ec680d68da387905492b5e296b2a6b3479b0ae51574c173e25",
+     "presentationKey": "p:13c7cec061284f516c9083988c5e1654c12d4395692f90e5e7445306bcf33db5",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2369,7 +2369,7 @@
     },
     {
      "reference": 68,
-     "presentationKey": "p:10c76ffab412a126e39b954bf4d960c738b0ac8b4ece5a0f35a003445614490c",
+     "presentationKey": "p:d539c2584838e0b33ae04e62bb9361e225922b3f86789adeb2b4d7dbc7d149e5",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2388,7 +2388,7 @@
     },
     {
      "reference": 65,
-     "presentationKey": "p:536fabeb445648a91f0c46235ec2f430a2f5049198f13d502a5050d0a98e4193",
+     "presentationKey": "p:8b03eefbf5a7845dad555513742956fcc4b61a38f78756142efbee2486ff62cd",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2424,7 +2424,7 @@
     },
     {
      "reference": 71,
-     "presentationKey": "p:91ee6f678320d722da821fed9ce6c8f464c829b40cd632c9dacca3d919a58535",
+     "presentationKey": "p:d94cd46ee29e7bf6ac4762e69870f84c64392e81cd4c18cf95af45f646842eed",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2443,7 +2443,7 @@
     },
     {
      "reference": 67,
-     "presentationKey": "p:fd14d34dbaf4d145fb29c75e292680c69cba5e1a4e161aa91fa5b288c4069284",
+     "presentationKey": "p:382bba0b9a03ff1ac260b4a862118b8086d5ff8915e7a03d1a9ec36b7cd2b2de",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "accepter",
@@ -2471,7 +2471,7 @@
     },
     {
      "reference": 73,
-     "presentationKey": "p:a54a78b9fcb297753b4f9b211ec6c7ca78cf85cc5f401aeaa5d5b5c66f8e6b36",
+     "presentationKey": "p:ac55785beaf8d6992248a42d8121c2a59ead278342fb050e7598f033b4600003",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2490,7 +2490,7 @@
     },
     {
      "reference": 69,
-     "presentationKey": "p:4c7519508c8af7507bd249ecd1d917f3ead4fa42617730a4aa2f77f47b77bfce",
+     "presentationKey": "p:7692cf78e20e2b62f0ec8fd031a058395ce208dc9ac3bb6a5c4a3ac663ad0551",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2509,7 +2509,7 @@
     },
     {
      "reference": 69,
-     "presentationKey": "p:04a8229fbc2b7e322ed7a66229098c377ce3fea57fcd6263a8a799059237f8ca",
+     "presentationKey": "p:03b956a844939d38a2f35a2e20f16e7491df85ee560e867290c57b0a9060c988",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2528,7 +2528,7 @@
     },
     {
      "reference": 69,
-     "presentationKey": "p:a49cc98ebc20e4ad330ce5cebf9aab312780ad23b2391f6e009c892d38160205",
+     "presentationKey": "p:f602e44103f759ab45d7d620a440c8f12e6895201c02279a18430c0567e299e3",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -2547,7 +2547,7 @@
     },
     {
      "reference": 62,
-     "presentationKey": "p:c76cdee8344c01aa113fad84d9d2b61ec0ab275e99d3ab259d2a01c274416cc2",
+     "presentationKey": "p:384b7405dfd454f636e47daf3ec9cae7314762faab6f2927862d1b7cc955a530",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -2566,7 +2566,7 @@
     },
     {
      "reference": 63,
-     "presentationKey": "p:5f8c95b38c017f54d8fb5f942809293eca317a5ffc9f5e4a987a0ca04fdcc224",
+     "presentationKey": "p:1c39cbaed7492113a62d58ae908ccadcfcbe0cc084dc135d2c4e3505027dcba8",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2585,7 +2585,7 @@
     },
     {
      "reference": 61,
-     "presentationKey": "p:3baf0a5f13a913f4a3aabeb0a5a08e32b3a5abb40b2ef92c91948287bc0ba57c",
+     "presentationKey": "p:25e161ff7b533088f1b552bace5971fcce490daac29c9fb8881bd395838fb3c3",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": null,
@@ -2604,7 +2604,7 @@
     },
     {
      "reference": 22,
-     "presentationKey": "p:fa01ca1f26efb3d95692dbfdfb8709f3b01fa7ebe9a2fcc23787e60032e539eb",
+     "presentationKey": "p:f86f0699837db3fea19acfe7f4179a287db80e5409c81677a74af510a85141b7",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "station",
@@ -2662,7 +2662,7 @@
     },
     {
      "reference": 34,
-     "presentationKey": "p:54cfdd4ca057565c100c139a1004ed8a76c10b9190b10cec0578e6fcfdc0bfb0",
+     "presentationKey": "p:5c8ca05b03582c704c4de91bc21e123b2bd0e2135dbc13ff8b893f121641812f",
      "metaclass": "PerformActionUsage",
      "notationRole": "usage",
      "name": "compose",
@@ -2711,7 +2711,7 @@
     },
     {
      "reference": 55,
-     "presentationKey": "p:e9c73a3d87bfe4da96cde0ef2e693604eac15cbca81af5ff17a340c2658eb20d",
+     "presentationKey": "p:c106b18384dffe43195cbc2ae8bcaba6d75fd48aa3d287f931e62d82ac96b1cc",
      "metaclass": "BindingConnectorAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2730,7 +2730,7 @@
     },
     {
      "reference": 56,
-     "presentationKey": "p:fb1792b0e03fc210b9b860ce3feb3b8e7dfeea896c69c8412700dfdff894f466",
+     "presentationKey": "p:93cb09f3f1e2ec6f5bdb18604bef09cc9c7b22cf6d24222bd16c479dd5bf0e6d",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": null,
@@ -2758,7 +2758,7 @@
     },
     {
      "reference": 57,
-     "presentationKey": "p:8e834aab8efe14312efda7db96b5e03db3bd04570f398d3b1060dcef4be02ea3",
+     "presentationKey": "p:05cf050b6fea42a34c670ef79d45581c0f55f994e40847ebfcdff6d9d94973bb",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -2785,7 +2785,7 @@
     },
     {
      "reference": 59,
-     "presentationKey": "p:85447e66da7530122390e2b1d428445d8ebca0104a1b13400a6081df7a0a6ed4",
+     "presentationKey": "p:186452e077c1c6c1b6a63868473773b20d41e7e24323e2c454e2f77a884e6c4a",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -2804,7 +2804,7 @@
     },
     {
      "reference": 58,
-     "presentationKey": "p:1887d9294df07c5cb781d36c7b478e78e7b8afcd458305c0da5d1de4921bb4e6",
+     "presentationKey": "p:b381253db999bca9aa63e668f72f5fda9ff7e4e40f52ac5d6a34c5b45985aa2c",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -2831,7 +2831,7 @@
     },
     {
      "reference": 60,
-     "presentationKey": "p:99a132fa1134f93dd7bc4f75c2bb503819f1f5e61d1b6bb96b46325431f31a96",
+     "presentationKey": "p:809ab688c604a9bac65bcff183d3023b06f92b200dbe7174e6020cacce8913a9",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -2850,7 +2850,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:a214de86b55a5b1636e7b7727ee63739228e6b8195b5cb2338c41299db8d9998",
+     "presentationKey": "p:08fc33dd47fc3e3ec689261aa60b84ea549c078bb58defb97c3df98abc6849a7",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "check",
@@ -2877,7 +2877,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:31367dc0a42d58b86584d6422bdec859886dd8753a5bdad1f7bbbd5a4f88c7fe",
+     "presentationKey": "p:c2ff613d4018590e3289ed5c77fbbbe24f8d5a54d527e94592e1c3ebe85b2585",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "report",
@@ -2902,7 +2902,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:6c03e38e769c50fba37f41669a064edc51d1933a0f3b3621e9fa1bc8135bdc15",
+     "presentationKey": "p:ece7c1494b9feae612cbb65573f2949e09cec99d5a49921554abca99a9bb9ed7",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "write",
@@ -2935,7 +2935,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:d90231dc593474a2f2a99a48cfebd0760c9203565cf310f7c5082827337398e8",
+     "presentationKey": "p:e5f4c461fcf13c2ef41bae9966906a336781f8f59ee78bc049b09cd70f450194",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "report",
@@ -2954,7 +2954,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:b09b882ad79e162f69714d011e6fd086c9e12284e45aa66209da9f11791886b4",
+     "presentationKey": "p:245774dfd07794b25e84ffff67ab3ddbff320256f1aee6499b574d8081c2ebe0",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "report",
@@ -2979,7 +2979,7 @@
     },
     {
      "reference": 82,
-     "presentationKey": "p:f913d5aea7266ebd8291b7a260b1edd05a2df31c1c0f82832a373ed249714395",
+     "presentationKey": "p:974adb17eaa153031b2b8bddb8a8066fdb295af289822c36bde62afa90f79fad",
      "metaclass": "BindingConnectorAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2998,7 +2998,7 @@
     },
     {
      "reference": 37,
-     "presentationKey": "p:a746a6d44176d504e93d5cefe7df4f962edeba0305a279f18b0d72208d4f31d2",
+     "presentationKey": "p:17e3cc230f4b8c54ba4c63f8ba007146101714c785b4b8a58ae5ed60c1fd1726",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "sensor",
@@ -3031,7 +3031,7 @@
     },
     {
      "reference": 31,
-     "presentationKey": "p:5814788f9d705d4e61d6b1bd42ea359457709e2673d53066bc662fe13bd5c09c",
+     "presentationKey": "p:2f687b56c0ecadfdf3a35bf235c649650c9d5bcf3110ee90a00b99379cc97e37",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "readings",
@@ -3064,7 +3064,7 @@
     },
     {
      "reference": 26,
-     "presentationKey": "p:c0ab4679abf5df5806cc8718d582611e072ad225a5759519dfc5a3ed633d31c6",
+     "presentationKey": "p:6daf1ccdad3bec88709f6af3fb0b2cf88f3dc868c2de78be3fdb8bb09cc72108",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "reading",
@@ -3089,7 +3089,7 @@
     },
     {
      "reference": 36,
-     "presentationKey": "p:8728ef75b2617807e986fed606938c2d4da674327b0819e11611b3b676c3799e",
+     "presentationKey": "p:dc7e36af12c6a43efe89815761bd19576fde6f003c98a4834df348a2695bd3ff",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "reports",
@@ -3122,7 +3122,7 @@
     },
     {
      "reference": 29,
-     "presentationKey": "p:47a5998b210fc1dee312765df67600b31ae6bd42e12c1069eef06969b5918f66",
+     "presentationKey": "p:617c40ebc985a17b8f11fd6f8ee57fd3622aa9c004d24b0c56d57540a535b150",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "report",
@@ -3147,7 +3147,7 @@
     },
     {
      "reference": 35,
-     "presentationKey": "p:fa546b75f5e5f904d00c47d2c66f569dd8b23a00b473b14f5695fcde5211a279",
+     "presentationKey": "p:4a64911da048b867b6ee4911b5c628fb3f2d4fe4140370b805932d388e46d510",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "readings",
@@ -3180,7 +3180,7 @@
     },
     {
      "reference": 26,
-     "presentationKey": "p:b11a63d655bb79a91d8c0d1bfa3000c35c1c602c8909203b4567a147355f84d0",
+     "presentationKey": "p:4bb4cfbc50d957c3a5d58fc3fb4ceaaedc6add2a6c5d5caede5173d4a11555af",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "reading",
@@ -3205,7 +3205,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:1480613c54aea74bdf5a9276f183f12340690936ec9c987733d54569fc993de0",
+     "presentationKey": "p:2fb51d7c7e9ce7128594119bde7a1d6039c57affab21bf11d4f94230facf3315",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "idle",
@@ -3232,7 +3232,7 @@
     },
     {
      "reference": 76,
-     "presentationKey": "p:bf9e66cbb764f33dcea6c00e4cff2a25a9cc435188848f4dbda3fa9d00b22912",
+     "presentationKey": "p:3aeaf2768afe30c063569bd571492036634dc3461798fd9fdcbc2e3224557761",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": null,
@@ -3251,7 +3251,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:fb0ec39644f752e6bdb04c32f5a98adaf5f6fae6c4f03bb222c0eaeb387b4b2a",
+     "presentationKey": "p:dccd56c1786f16c82672601e4c099099dfbc8d0e9a356176111fd1ab19c385ec",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "degraded",
@@ -3279,7 +3279,7 @@
     },
     {
      "reference": 74,
-     "presentationKey": "p:1b7c54e8879388b2b5da0d06484c3aebeee3a37ac76685c3ce71ad4ca23a2a26",
+     "presentationKey": "p:dc9cf7f8593616e22fcd27f05bc3053ba4e99404db58e50d7624bcccf207d074",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": null,
@@ -3299,7 +3299,7 @@
     },
     {
      "reference": 75,
-     "presentationKey": "p:897a906cc6c8e5a6bf9436cf817c2b6c4fd1f3a261d2714cf70b9a3b9ce5b28c",
+     "presentationKey": "p:8fe6caa220752626a3ec0ca8044a2041c6793c41d2b9d249c1576439d9644cf5",
      "metaclass": "PerformActionUsage",
      "notationRole": "usage",
      "name": null,
@@ -3326,7 +3326,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:74a478bcb532793980ed7f93907e2215c2519b0601d197f0eb78402a418e7e61",
+     "presentationKey": "p:fbcd3dfd7a77b9dcb9288160941ac800f4848c820a63a2748fc915327cd4c294",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "raiseFlag",
@@ -3345,7 +3345,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:542ee7ce84e10c7ecd1c8850658ae96cb6d25775679a06c21b40888001240e41",
+     "presentationKey": "p:bf32bf84310cb85bf136e91501537135dbb9398fd1f287c1a125300e9914d1de",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "measuring",
@@ -3384,7 +3384,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:0b390a5ef7802bcf76b252e2e3ecbd42cf80cfb5bd19f73b7bc8f3c06e1a6b3e",
+     "presentationKey": "p:a339d2a9a96b7bbc7b129dc04eb204fdf4b230c696b599ae410cdb6b66599f32",
      "metaclass": "SendActionUsage",
      "notationRole": "usage",
      "name": "notify",
@@ -3404,7 +3404,7 @@
     },
     {
      "reference": 78,
-     "presentationKey": "p:fc9153939a562222de30095d18efac72a026bfe4197e2d2d6c77349c358e3f7b",
+     "presentationKey": "p:3a9c2a009f2fe6ac8b9a776093c6b6fd7d718861cc22eb3af653f60d570c7253",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -3423,7 +3423,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:70ccc89919133777235f641f7867425f10786a4c2ab2013aa237434132e70a6e",
+     "presentationKey": "p:34c5a575c12185c6982277d775d2e6ab4822a217ce0999a67136e8ceab1e6f96",
      "metaclass": "PerformActionUsage",
      "notationRole": "usage",
      "name": "sampling",
@@ -3478,7 +3478,7 @@
     },
     {
      "reference": 83,
-     "presentationKey": "p:9fc205937d995153f776c962a64da70fb338afdb23b2bf82ee28413b2c37e05f",
+     "presentationKey": "p:d5ad0e56f677e9c8fbdb4f4dde5f213ac5cb16510fde4fc5ba078c84419ad713",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": null,
@@ -3498,7 +3498,7 @@
     },
     {
      "reference": 40,
-     "presentationKey": "p:30d66f5125a384ac741508bc5ddeb4ce30c608d22deb697b93d1fc494941f26f",
+     "presentationKey": "p:c7448cf9a9a55f9c13ebdaf518c75f79e908c03c36909f736b9cfda1a5f0d9d1",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "gust",
@@ -3518,7 +3518,7 @@
     },
     {
      "reference": 39,
-     "presentationKey": "p:d76866486279790b5ee3345541a44e0e8b5d75705cfe2297671ab231940c68c2",
+     "presentationKey": "p:409041755d1603ef0f3ffdffcdbd4e9d8f6b3a485e286c00208ba5f1905fec55",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "daily",
@@ -3538,7 +3538,7 @@
     },
     {
      "reference": 44,
-     "presentationKey": "p:25dae9b37362306e938f35deb2a337f0c37cba165447351d8c589c41aa0b901f",
+     "presentationKey": "p:a59f3bc2635015c2cedb6fd560ba56550ca734cd54f8dd67ad60ef46b3ed4e70",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "pause",
@@ -3558,7 +3558,7 @@
     },
     {
      "reference": 42,
-     "presentationKey": "p:a31c511cd3d6906aa58b5424af08ffc38a5cb3b6a4d17ba784f072d357680f26",
+     "presentationKey": "p:5e2405780bbb3dffbdce3adbf7e7bd729810b3faeaa3cf3460ec4ccea98f5c93",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "listen",
@@ -3578,7 +3578,7 @@
     },
     {
      "reference": 46,
-     "presentationKey": "p:d9714ff7c8076633c427bd619440cd443d9dfc67f31a96010a394d42fcd121a9",
+     "presentationKey": "p:c3a94036942dd672afb0dfc1c7ee2b65884312408d53a4884a3bddae42cbff9c",
      "metaclass": "AcceptActionUsage",
      "notationRole": "usage",
      "name": "receive",
@@ -3606,7 +3606,7 @@
     },
     {
      "reference": 47,
-     "presentationKey": "p:153c8227368b9881c113055ab2bac15a68e1df2378e6cc81066cbf6e6f4c66c5",
+     "presentationKey": "p:f58bcebf5906207f3a192384c0bde274826d13586b54e62ba4b8e9f82a30e0db",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "reading",
@@ -3631,7 +3631,7 @@
     },
     {
      "reference": 48,
-     "presentationKey": "p:8d9dda7a0ce4bca281cfec213187126b1fc2d9f49f1de62a035ab00bc802cf19",
+     "presentationKey": "p:03831d0304ef07243161bea83c5d21a423e29874bf685e2debe7aa3446bb5b1a",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "station",
@@ -3689,7 +3689,7 @@
     },
     {
      "reference": 34,
-     "presentationKey": "p:4062983605ad5777acf55c788571fa452843282a36633028d54e5c5ebdf9ba03",
+     "presentationKey": "p:809f93f3c440c10187585ee995798d1b20a6efddc72acd73aec8724003b86c39",
      "metaclass": "PerformActionUsage",
      "notationRole": "usage",
      "name": "compose",
@@ -3738,7 +3738,7 @@
     },
     {
      "reference": 55,
-     "presentationKey": "p:903423e37b2273f3b79a56466484f6cc1b6d56da248789a799eadc5839f5fd5a",
+     "presentationKey": "p:6e295d7ab690218d0793c61ba19a0e02936c85b231a2e249687006113286dca1",
      "metaclass": "BindingConnectorAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -3757,7 +3757,7 @@
     },
     {
      "reference": 56,
-     "presentationKey": "p:ada411f65e2c1733a3ba838c318de349ca0885f875492727580b28b4d6000eff",
+     "presentationKey": "p:b721d8e4259ad0668d2f162025396989a5c6dcb941a853fbef32b872ef32b14f",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": null,
@@ -3785,7 +3785,7 @@
     },
     {
      "reference": 57,
-     "presentationKey": "p:8f97a20794905ec5cf2cd5e660252826a8af3fc9b50242a7181431cc8fe0ae36",
+     "presentationKey": "p:57decf3b219337a58b89641f157bbb6736874a711c0d0b9740a9a824faf69f5f",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -3812,7 +3812,7 @@
     },
     {
      "reference": 59,
-     "presentationKey": "p:8cf46c05f97d05c3f0f7b7c7f8801de67d2f5bcbc92d7422de98c08814a865b2",
+     "presentationKey": "p:a9a457fd139f1c521420f742930324357027ea4e791e3d5123a8ae65aaee1cbe",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -3831,7 +3831,7 @@
     },
     {
      "reference": 58,
-     "presentationKey": "p:b47d21053db479c34c4ecb0bf638eb9252a8751a9f88b3ec8d771993f148939d",
+     "presentationKey": "p:7fc27a6ce3499bfd895ef10b98332b65aeb8ae8ba634dd5f3f3c7226dbd7f83d",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -3858,7 +3858,7 @@
     },
     {
      "reference": 60,
-     "presentationKey": "p:2dbd3639dda1339db76b8c0a724c4f34685716559a6ba327f28d1b2dbeae86bd",
+     "presentationKey": "p:ef468d06e83a05a6ace811523f828c9f09ff6751829c5a73c1c7764d60b21101",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -3877,7 +3877,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:0142b90884901060f992b7078aae205e5b36a6db9474e4e6cf01fc3f77a3c3e3",
+     "presentationKey": "p:f04d05e53d69271561ca276096eb0f8262c27d906d6e6bf55560dcacda19ee0d",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "check",
@@ -3904,7 +3904,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:29be0b154caee6715ca8bc20925eec6105f50759fda1f429c93edde9f5d6ab8c",
+     "presentationKey": "p:45e8d00ae2756d26de23f715afdc1273df912ce7c79d9d0d0730954fbc36fd92",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "report",
@@ -3929,7 +3929,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:df184f046e7ab1f83a7d749c3c955c663c234f09d9594135f6f01eafacd3f9e3",
+     "presentationKey": "p:b9afdff059fc22cfd15d7b177db5f92ddfc0c53d4bc711ace1e4e44346721c67",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "write",
@@ -3962,7 +3962,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:ad89dd47747a1f5a8b8763b8e22af6aceeb10a4b66127efe4cc235d7502c672f",
+     "presentationKey": "p:ef4baa3b58e3f4eb89bbbc8859e051e22b1d38afd301bd439d17dddfda0674a5",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "report",
@@ -3981,7 +3981,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:4c4a63d2a36b770abea1429876d232e876d573b7ad539848fc5aec61f9322fa7",
+     "presentationKey": "p:54619d431f53b9c4c20f9e8b4337711d687da5ed306ab2ea93bcb38cd2d17a95",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "report",
@@ -4006,7 +4006,7 @@
     },
     {
      "reference": 82,
-     "presentationKey": "p:21594b09fc34f2b8b81104e60d7919f489940977e2ff20b0c8a2893c6c7f4f8c",
+     "presentationKey": "p:49cd4d5ce03c3debeedcb53edb47b0035a00c422db28b23a078b13073bcce826",
      "metaclass": "BindingConnectorAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -4025,7 +4025,7 @@
     },
     {
      "reference": 37,
-     "presentationKey": "p:f540cf05c52e726e3719dba066e705be1da8303dcfa28478bb7768e1bc23a961",
+     "presentationKey": "p:8a0f779570a1bd0392378bdc964e9255d6d978a8660497340380082a4a23ea8a",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "sensor",
@@ -4058,7 +4058,7 @@
     },
     {
      "reference": 31,
-     "presentationKey": "p:9d03bb1c1daf35c34ae57669b40978cc4118eb85bc3304aeba49f433bf8683bd",
+     "presentationKey": "p:655af17d32433f6d39dd6fb7cf8a1e60de78461c9e2f25e8259ed5815cbf9ebd",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "readings",
@@ -4091,7 +4091,7 @@
     },
     {
      "reference": 26,
-     "presentationKey": "p:4e1ea1ccbdf94f2de4fb672d3769eb5922e9fbebe553ac907e84d7f8764e5a37",
+     "presentationKey": "p:81c726aaa2b7123b2884eb7478e7bac6d5568487c7a2cc7ced446fdcb9c48e9a",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "reading",
@@ -4116,7 +4116,7 @@
     },
     {
      "reference": 36,
-     "presentationKey": "p:7c7f74f2521ff72288c53656765b99f6c7880701e3bc592dadfe632587992916",
+     "presentationKey": "p:6688586bcb48096594a510d4aadd2035222ac330234cc7993de3753f91a1e776",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "reports",
@@ -4149,7 +4149,7 @@
     },
     {
      "reference": 29,
-     "presentationKey": "p:efc54f0bec6ca1ad531d5aebec7caeac259c88ce49cf0b9a54336e54d4938f58",
+     "presentationKey": "p:d7e6c7d8402a01eef4dd6565bba1cc16a7e5cc74385261e8f11ef5ab98fdefc8",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "report",
@@ -4174,7 +4174,7 @@
     },
     {
      "reference": 35,
-     "presentationKey": "p:b15355003bb3e436bfe9e9dd64197e3a95d9fe8865a314a0a1254abe09ae9473",
+     "presentationKey": "p:d7743a085919927e9df519a28a57bcb9b3d9dba37357cf0405db78dc7ca16ed5",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "readings",
@@ -4207,7 +4207,7 @@
     },
     {
      "reference": 26,
-     "presentationKey": "p:ab5abd2832d0e83161cdfc16985e418d982505edf51252e0ea4f8a73c23808e8",
+     "presentationKey": "p:a2077b82cb2541ac0a03ea1aa7f3b5ad0469d92ed956e8a80568402a768d8dd0",
      "metaclass": "ItemUsage",
      "notationRole": "usage",
      "name": "reading",
@@ -4232,7 +4232,7 @@
     },
     {
      "reference": 45,
-     "presentationKey": "p:96797d76ff41e2deaa0aae287105771d0c9f3d86cd8629dc757bd8a80697fa0a",
+     "presentationKey": "p:dc8f0cf291610c2636dbfbc354b2baf32b742b90e2c64c6fa41ef85aec3b9d5a",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "publish",
@@ -4257,7 +4257,7 @@
     },
     {
      "reference": 43,
-     "presentationKey": "p:13b64e2da3c3ae812cebf71e619c89fa804ae44435a2c78e89ca19bb4a94d3d3",
+     "presentationKey": "p:00fec599c08d302456ff4201ed2815007e41ff98de4b0f4e3c28438d3f9676f4",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "noon",
@@ -4282,7 +4282,7 @@
     },
     {
      "reference": 49,
-     "presentationKey": "p:2905b0753cc2d6bbd69299f593f1dd16a872f72380e975465582a713ebf3eb55",
+     "presentationKey": "p:803987589a01b82a78c0fd60a075356260f50700b7c49c603d8b1a2c76261669",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "wind",
@@ -4307,7 +4307,7 @@
     },
     {
      "reference": 41,
-     "presentationKey": "p:fe389f47a9f5e7fa50f62b145ebe1621961d2d72f2097ab62f2d55f4fed3204d",
+     "presentationKey": "p:a649c381316fcd19903e9c531e05681225f46b03e2f5ef381e0c44d91d1ac1ab",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "limit",
@@ -4332,7 +4332,7 @@
     },
     {
      "reference": 77,
-     "presentationKey": "p:261ba64742b17cd468a146991240991379dd0c631c0c18d128cf8d5b0e63ef78",
+     "presentationKey": "p:9b227f7f0c50ccaa94732335e8f21dcd74f9ee28c7bc53201a682561b46b527a",
      "metaclass": "AssignmentActionUsage",
      "notationRole": "usage",
      "name": null,
@@ -4360,7 +4360,7 @@
     },
     {
      "reference": 79,
-     "presentationKey": "p:62b0402b837c27a3e79aeb876fe53d4df105e426dfe292df18b7c914b7f2ea01",
+     "presentationKey": "p:b51af5a7d7c0107da1273650d64d8a830dc84b844bc1073271fc17c4f0ce5cd5",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -4387,7 +4387,7 @@
     },
     {
      "reference": 80,
-     "presentationKey": "p:6314f18468f08ed52a3a215b6a0d40173c6846a72c07f30747265cd2d880ff96",
+     "presentationKey": "p:68d4bd2b1ba663b1d60fae7de40d123d476637d457c2ee25bc16381937f392f3",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -4414,7 +4414,7 @@
     },
     {
      "reference": 81,
-     "presentationKey": "p:9949bcf1d04bd10b4b163febf052feee427b7608134eac1ca088c7ade4ecd703",
+     "presentationKey": "p:89de4fdc3cf6a799c360aae44ac5b34852e80db1a4cb134bc73d9363f5405f3b",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -4433,7 +4433,7 @@
     },
     {
      "reference": 21,
-     "presentationKey": "p:133da6b1b46d01f2edbc310139b6ed2a25ff047b2b5c68690c0ab140f1c17b79",
+     "presentationKey": "p:7d09c629df1d4ee8f2c9d74d65d712d81d428e29af57a61fc7df703b55fe9511",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "samples",
@@ -5997,7 +5997,7 @@
        "status": "accept",
        "label": "after 10 [min]",
        "target": {
-        "id": "element/v187:file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml7:packagen14:WeatherStation1:09:state-defn5:Modes1:010:transitiona1:013:accept-actiona1:016:kerml-expressiona1:0",
+        "id": "element/v187:file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml7:packagen14:WeatherStation1:09:state-defn5:Modes1:010:transitiona1:013:accept-actiona1:016:kerml-expressiona1:0",
         "label": "after 10 [min]"
        },
        "navigation": 48
@@ -6021,7 +6021,7 @@
        "status": "accept",
        "label": "Reading",
        "target": {
-        "id": "element/v187:file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml7:packagen14:WeatherStation1:08:item-defn7:Reading1:0",
+        "id": "element/v187:file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml7:packagen14:WeatherStation1:08:item-defn7:Reading1:0",
         "label": "Reading"
        },
        "navigation": 53
@@ -6065,7 +6065,7 @@
    "shortName": null,
    "qualifiedName": "WeatherStation::modes",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
     "range": [
      84,
      9,
@@ -6102,7 +6102,7 @@
       "shortName": null,
       "qualifiedName": "WeatherStation::Modes",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
        "range": [
         27,
         14,

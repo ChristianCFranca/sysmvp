@@ -63,7 +63,7 @@ class A {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1045897d541022837d08de5cb90e491cbc4ecb3f0871ba5e5f625ee5eda5c312"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:eb72754ae593b64306807f207f6b8d402ee489fdafce593cd87878c15d5c2999"))
   (declarations
     (declaration (id (node (document "memory://snapshot/bare_redefines_feature.md") (qualified-name "A"))) (kind class-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/bare_redefines_feature.md") (qualified-name "A::innerSpaceDimension"))) (kind kerml-feature) (membership (kind feature) (visibility default)) (facts (multiplicity (lower 1) (upper 1))) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Natural")))))

@@ -51,7 +51,7 @@ package RedefinedParts {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5646d506d01810c3108b92fbcd6ffbd4eaa1c5a9748d5dcdadca82fa90b07541") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:38be3561ed6785e51fbace64c3fb56519ae4274581b9ef0bd14cf77331fa79a4") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "RedefinedParts"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "RedefinedParts")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -540,7 +540,7 @@ package RedefinedParts {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:0a49ec9e9bd4999ba3745bebf22d5c94d6c7b29507bf47c95f7a05c681d2f6d4",
+  "modelDigest": "blake3:9761fdff9eb0d13b6c930e773bb5392493fb3bdac537055edbe311283b291ba0",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -987,7 +987,7 @@ package RedefinedParts {
         "name": "System",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:d6af660c42315388c284537381e059df2d3c82e391332266a1b478dc16ac960d",
+        "presentationKey": "p:3555bf826454f01424fd6e8048a17cc7521e1b32ed5fe01bcecd6cb123cc31ce",
         "reference": 7,
         "source": 6,
         "stateSubaction": null,
@@ -1006,7 +1006,7 @@ package RedefinedParts {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:af3c50874e85a36651870588c9e5d1fac96c3c0e0242678edc6b53a695ed6867",
+        "presentationKey": "p:e6d664b080a6f2c219b1201e14c8403d7e7ca397251c756a6db572f8e7e9a33c",
         "reference": 16,
         "source": 13,
         "stateSubaction": null,
@@ -1039,7 +1039,7 @@ package RedefinedParts {
         "name": "specialized",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:a2674c914eec18ec504d6e8c38ad4831099e1748b23c6fed07277356d15ff42f",
+        "presentationKey": "p:9e164919e090b89d767abc7d095bbde5d0b19d9158de3bea03a3ee940c8de86a",
         "reference": 11,
         "source": 7,
         "stateSubaction": null,
@@ -1065,7 +1065,7 @@ package RedefinedParts {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 2,
-        "presentationKey": "p:ea08a3b867dc813b7db4b63b03e3b0dece4422c750e413a21c88895e6e16048a",
+        "presentationKey": "p:9df1ad12c66ffcfbc4de9834b2a469f10dde5d1af0dd1b548f903e5b2357e920",
         "reference": 14,
         "source": 0,
         "stateSubaction": null,
@@ -1092,7 +1092,7 @@ package RedefinedParts {
         "name": "further",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:aea3725b2dcd117ca93f1202021df97e2275a7d5fb5d221f01387e363520edf8",
+        "presentationKey": "p:84f66033d3f30ebee0eb2c0b908a948b6fb3f2d4e028225d6e5d1f43a5529592",
         "reference": 9,
         "source": 9,
         "stateSubaction": null,
@@ -1118,7 +1118,7 @@ package RedefinedParts {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 4,
-        "presentationKey": "p:c4f3eb7c83f418de83be58d15cb0fd465b16a53bc9f61828f30cec876f7e8902",
+        "presentationKey": "p:4dcd469ba3859288df6d974f663690d2aa390943b2177508e7428e16b68f9100",
         "reference": 15,
         "source": 2,
         "stateSubaction": null,
@@ -1145,7 +1145,7 @@ package RedefinedParts {
         "name": "renamed",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:2a8780b58b6dab8e595ec48a5a7b1f46e081101e6aeaa8bc4d36da95a53e6636",
+        "presentationKey": "p:6f277ee28fb175fc1ec81919779fe826d580f10563cb1977252c92912fb8c6af",
         "reference": 10,
         "source": 11,
         "stateSubaction": null,
@@ -1170,7 +1170,7 @@ package RedefinedParts {
         "name": "replacement",
         "notationRole": "usage",
         "owner": 6,
-        "presentationKey": "p:8a087a32c7ce9f6c8ce9f42f28684f9f2d62ee002cdd5243fabb207ed553af39",
+        "presentationKey": "p:636638ce968c0da8d20b2b161eb1622788e0fcd9a1e276903f5b04f64b1da7a0",
         "reference": 6,
         "source": 4,
         "stateSubaction": null,

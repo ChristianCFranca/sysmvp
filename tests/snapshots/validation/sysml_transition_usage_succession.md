@@ -48,7 +48,7 @@ package Transitions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b6c975932eff7bb6ef66b760f71afc42048f42354774e1f8ad0b07382810594c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:fe95910c2f8dffd8c646849246a9bf88a3c115f7d1c0b68286e4be4002dc0bc7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_transition_usage_succession.md") (qualified-name "Transitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_transition_usage_succession.md") (qualified-name "Transitions::Machine"))) (kind state-def) (membership (kind owning) (visibility default)))

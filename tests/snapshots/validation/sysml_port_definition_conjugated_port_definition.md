@@ -46,7 +46,7 @@ package Ports {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8bd3632bcf616efb0fdec6bddad90c2d1a23a35018dde51b76de3ef4997238c9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5e4b3fa6f5ecc513007086a0ab4ee2b649254787eb10b9434caa4f30b00160df"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_port_definition_conjugated_port_definition.md") (qualified-name "Ports"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_port_definition_conjugated_port_definition.md") (qualified-name "Ports::Signal"))) (kind port-def) (membership (kind owning) (visibility default)))

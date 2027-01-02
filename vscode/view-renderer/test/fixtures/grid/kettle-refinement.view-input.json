@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid/GridTrace.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -181,7 +181,7 @@
    "nodes": [
     {
      "reference": 6,
-     "presentationKey": "p:9533bf73c4367d3561a8e3909d92f6f624bbc35732566e398ce290ce60720ae5",
+     "presentationKey": "p:3a638bb6d25612283002a7d6b905927717a420a111e8dffe0a1c0936970e9c78",
      "metaclass": "Dependency",
      "notationRole": "usage",
      "name": null,
@@ -208,7 +208,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:7b551510bd66217a0dee11adf2c125c235e86edafd2cb9f69bc6e0b73fcbbba1",
+     "presentationKey": "p:04b2abe5b07d477f93df24d1db153ce33ed21880cdfae47aaad1a3edde622b2a",
      "metaclass": "MetadataUsage",
      "notationRole": "annotation",
      "name": null,
@@ -228,7 +228,7 @@
     },
     {
      "reference": 1,
-     "presentationKey": "p:ee277a582cb07d87c58307aa63fa8665e10d009d5d7c745fdd6d3b52131f6cc7",
+     "presentationKey": "p:ce13845c206c318d9c80123cf4b5b548343a2fdeddf621165ce878f33f06ebac",
      "metaclass": "ActionDefinition",
      "notationRole": "definition",
      "name": "Heat",
@@ -247,7 +247,7 @@
     },
     {
      "reference": 0,
-     "presentationKey": "p:5af824dd0196c6a5a20bd96ec8620539122a14ecbdee71c5bd9b77acb1d1f6e8",
+     "presentationKey": "p:6fb1600be9471adb49a46defa434efb00973cf53bf45e48d1835c1beae998f6f",
      "metaclass": "UseCaseDefinition",
      "notationRole": "definition",
      "name": "BoilWater",
@@ -349,7 +349,7 @@
    "shortName": null,
    "qualifiedName": "KettleTrace::TraceViews::functionsToUseCases",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid/GridTrace.sysml",
     "range": [
      89,
      13,
@@ -386,7 +386,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::Design::Heat",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid/GridTrace.sysml",
        "range": [
         42,
         19,
@@ -412,7 +412,7 @@
       "shortName": null,
       "qualifiedName": "KettleTrace::Design::BoilWater",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/grid/GridTrace.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/grid/GridTrace.sysml",
        "range": [
         46,
         21,

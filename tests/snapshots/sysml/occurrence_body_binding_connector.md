@@ -42,7 +42,7 @@ package OccurrenceBindings {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f6a6381218722eb4ed80a4952cb384b1aaa2883294b8df988f0c902b93143897") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4bb8d4a5176c3f1436c2d519506ed2ec95e3cc33e7d1be4f740f87c28abdb3cb") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/occurrence_body_binding_connector.md") (qualified-name "OccurrenceBindings"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/occurrence_body_binding_connector.md") (qualified-name "OccurrenceBindings::Forwarding"))) (kind occurrence-def) (membership (kind owning) (visibility default)))

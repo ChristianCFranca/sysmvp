@@ -52,7 +52,7 @@ package GeometryIndexing {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:62b09c3cf246f081359df7b62ac1114dc71d408b1655d72042a043405eebf763") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7c39de3fe78cb8d0d90dbda238b637f5487cf394670b3b209cc922abe0749408") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/indexed_geometry_expressions.md") (qualified-name "GeometryIndexing"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/indexed_geometry_expressions.md") (path (named (kind package) (name "GeometryIndexing")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

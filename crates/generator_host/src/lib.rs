@@ -1,4 +1,4 @@
-//! Sandboxed runtime for Spec42 core WebAssembly generator modules.
+//! Sandboxed runtime for SysMVP core WebAssembly generator modules.
 
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -16,7 +16,7 @@ use generator_api::{
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use spec42_generator_protocol as protocol;
+use sysmvp_generator_protocol as protocol;
 use thiserror::Error;
 use wasmparser::Parser;
 
@@ -277,7 +277,7 @@ impl GeneratorRuntime {
             let directory = cache_directory.map(Path::to_path_buf).or_else(|| {
                 directories::BaseDirs::new().map(|dirs| {
                     dirs.cache_dir()
-                        .join("spec42")
+                        .join("sysmvp")
                         .join("wasmtime-compilation-cache")
                 })
             });
@@ -404,7 +404,7 @@ impl GeneratorRuntime {
                 category: GeneratorFailureCategory::ApiIncompatible,
                 phase: GenerationPhase::ApiCompatibility,
                 message: format!(
-                    "module does not implement the Spec42 generator ABI v{GENERATOR_ABI_VERSION}: {error}"
+                    "module does not implement the SysMVP generator ABI v{GENERATOR_ABI_VERSION}: {error}"
                 ),
             })?;
         Ok(PreparedGenerator {
@@ -622,11 +622,11 @@ fn validate_module_exports(module: &Module) -> Result<(), String> {
         None => return Err("module does not export `memory`".to_owned()),
     }
 
-    require_function(module, "spec42_abi_version", &[], &[ValType::I64])?;
-    require_function(module, "spec42_alloc", &[ValType::I32], &[ValType::I32])?;
+    require_function(module, "sysmvp_abi_version", &[], &[ValType::I64])?;
+    require_function(module, "sysmvp_alloc", &[ValType::I32], &[ValType::I32])?;
     require_function(
         module,
-        "spec42_generate",
+        "sysmvp_generate",
         &[ValType::I32, ValType::I32],
         &[ValType::I64],
     )
@@ -681,13 +681,13 @@ fn execute_guest(
         )
     })?;
     let alloc = instance
-        .get_typed_func::<i32, i32>(&mut *store, "spec42_alloc")
+        .get_typed_func::<i32, i32>(&mut *store, "sysmvp_alloc")
         .map_err(|error| incompatible(GenerationPhase::GuestInstantiation, error.to_string()))?;
     let generate = instance
-        .get_typed_func::<(i32, i32), i64>(&mut *store, "spec42_generate")
+        .get_typed_func::<(i32, i32), i64>(&mut *store, "sysmvp_generate")
         .map_err(|error| incompatible(GenerationPhase::GuestInstantiation, error.to_string()))?;
     let abi_version = instance
-        .get_typed_func::<(), i64>(&mut *store, "spec42_abi_version")
+        .get_typed_func::<(), i64>(&mut *store, "sysmvp_abi_version")
         .map_err(|error| incompatible(GenerationPhase::GuestInstantiation, error.to_string()))?;
 
     // Before anything else, confirm both sides agree on the wire schema. Postcard payloads
@@ -700,7 +700,7 @@ fn execute_guest(
         return Err(incompatible(
             GenerationPhase::ApiCompatibility,
             format!(
-                "generator was built against an incompatible Spec42 generator ABI \
+                "generator was built against an incompatible SysMVP generator ABI \
                  (generator {reported:#018x}, host {:#018x}); rebuild it against ABI v{}",
                 protocol::COMPATIBILITY_TOKEN,
                 GENERATOR_ABI_VERSION
@@ -725,7 +725,7 @@ fn execute_guest(
     if args_ptr == 0 && args_len != 0 {
         return Err(incompatible(
             GenerationPhase::GuestExecution,
-            "spec42_alloc returned a null pointer",
+            "sysmvp_alloc returned a null pointer",
         ));
     }
     memory
@@ -762,7 +762,7 @@ fn execute_guest(
         .read(&mut *store, output_ptr, &mut output)
         .map_err(|error| incompatible(GenerationPhase::GuestExecution, error.to_string()))?;
     // The guest's result buffer is deliberately not freed: the store is dropped immediately
-    // below, so a `spec42_dealloc` call would only give a completed run another chance to
+    // below, so a `sysmvp_dealloc` call would only give a completed run another chance to
     // trap. That is why the export is not part of the ABI.
     validate_artifact_result_header(&output, artifact_limits.max_files)?;
     let (result, remaining): (Result<Vec<protocol::Artifact>, String>, _) =
@@ -977,7 +977,7 @@ fn handle_query(
     let response = match operation {
         protocol::Operation::Info => encode_result(Ok(protocol::ModelInfo {
             model_digest: state.model.model_digest(),
-            spec42_version: state.model.spec42_version().to_owned(),
+            sysmvp_version: state.model.sysmvp_version().to_owned(),
             semantic_api_version: state.model.semantic_api_version().to_owned(),
         })),
         protocol::Operation::Roots => encode_result(
@@ -1137,7 +1137,7 @@ fn handle_query(
 /// operation code: picking one independently is no longer expressible.
 fn decode_for<Q: protocol::Query>(bytes: &[u8]) -> wasmtime::Result<Q::Request> {
     postcard::from_bytes(bytes)
-        .map_err(|error| AbiViolation::error(format!("invalid Spec42 query request: {error}")))
+        .map_err(|error| AbiViolation::error(format!("invalid SysMVP query request: {error}")))
 }
 
 fn encode_result<T: Serialize>(result: Result<T, String>) -> wasmtime::Result<Vec<u8>> {
@@ -1673,9 +1673,9 @@ mod tests {
     #[test]
     fn abi_violations_report_what_the_guest_got_wrong() {
         let (category, message) =
-            classify_with_backtrace(AbiViolation::error("unknown Spec42 query operation 8"));
+            classify_with_backtrace(AbiViolation::error("unknown SysMVP query operation 8"));
         assert_eq!(category, GeneratorFailureCategory::ApiIncompatible);
-        assert_eq!(message, "unknown Spec42 query operation 8");
+        assert_eq!(message, "unknown SysMVP query operation 8");
     }
 
     #[test]

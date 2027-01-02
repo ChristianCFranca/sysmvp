@@ -182,7 +182,7 @@ package '7b-Variant Configurations' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:627dad233ebdb388aa4cbeb9970d9df0c479c991b51cfe3b3e48e7879a3a48a0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:38dd7aecb6a4385fbb4b15826f16c69fd1aeea139629ee3a1d420d8154c1ff05"))
   (declarations
     (declaration (id (node (document "memory://snapshot/7b_variant_configurations.md") (qualified-name "7b-Variant Configurations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/7b_variant_configurations.md") (path (named (kind package) (name "7b-Variant Configurations")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "RequirementsModel") (import (shape namespace) (recursive false))))))

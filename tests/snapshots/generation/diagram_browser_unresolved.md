@@ -34,7 +34,7 @@ package BrowserNegative {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6a8cbe1dbc4cdf4523d018a222b48e2c8884cb61ad8ec49a9634fa887b291cf4") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9d7f00676e39bcb9a5a848251ece4f3ba34b6fdbb133934522b4f20e85c2d8b7") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_browser_unresolved.md") (qualified-name "BrowserNegative"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_browser_unresolved.md") (path (named (kind package) (name "BrowserNegative")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -136,7 +136,7 @@ package BrowserNegative {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:d0b9fc39fba39a87219bc3c765b3857bc77d4358974fd375bf5758495eaef278",
+  "modelDigest": "blake3:cc74ba15ae743adaf2c83f9336aa1e4ecc184899898c38dcea21a656d1dba2dd",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_browser_unresolved.md",

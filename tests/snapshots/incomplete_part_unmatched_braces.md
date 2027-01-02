@@ -33,7 +33,7 @@ package AyPkpowerTrain {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:0c2d67e08e6f5d3e43b5bee6f6b630ee6e80f874121b9a1595f708cd970a1473"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:01b287a68d520b933a3f4c0a76fb5392645b3b40b72257c448bfabe3333d7842"))
   (declarations
     (declaration (id (node (document "memory://snapshot/incomplete_part_unmatched_braces.md") (qualified-name "AyPkpowerTrain"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/incomplete_part_unmatched_braces.md") (qualified-name "AyPkpowerTrain::engine"))) (kind part) (membership (kind feature) (visibility default)))

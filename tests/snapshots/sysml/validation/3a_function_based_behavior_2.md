@@ -121,7 +121,7 @@ package '3a-Function-based Behavior-2' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a814b12ba1956755dd06c62220a638890bfbb577830f4fc869edf8e79f720f0f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e0dfa03a20d9a2f47186afb866fd36a2df0142dea08a7c5cac48dbf43e36f110"))
   (declarations
     (declaration (id (node (document "memory://snapshot/3a_function_based_behavior_2.md") (qualified-name "3a-Function-based Behavior-2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/3a_function_based_behavior_2.md") (path (named (kind package) (name "3a-Function-based Behavior-2")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility public)) (authored (membership (kind import) (visibility public)) (relationships (namespaceImport (reference "Definitions") (import (shape namespace) (recursive false))))))

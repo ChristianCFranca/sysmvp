@@ -146,7 +146,7 @@ package InheritedEnds {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0fa1ecb323b52dfcc4d96748b502752ff04232ae3037ec3fa8e0b7dc386c4f3d") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:19719688468505a4517f3773d280308c104e5fae80f675ec39d90c8f8d7f988d") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "InheritedEnds"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "InheritedEnds::Face"))) (kind port-def) (membership (kind owning) (visibility default)))

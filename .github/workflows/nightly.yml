@@ -47,8 +47,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
-        with:
-          submodules: recursive
 
       - name: Install Rust
         run: rustup toolchain install
@@ -59,15 +57,15 @@ jobs:
       - name: Prepare SysML stdlib bundle
         run: |
           VERSION=$(node -p "require('./config/standard-library.json').version")
-          echo "SPEC42_STDLIB_VERSION=${VERSION}" >> $GITHUB_ENV
-          echo "SPEC42_STDLIB_KPAR_DIR=${{ github.workspace }}/.cache/sysml-stdlib-kpar-${VERSION}" >> $GITHUB_ENV
+          echo "SYSMVP_STDLIB_VERSION=${VERSION}" >> $GITHUB_ENV
+          echo "SYSMVP_STDLIB_KPAR_DIR=${{ github.workspace }}/.cache/sysml-stdlib-kpar-${VERSION}" >> $GITHUB_ENV
 
       - name: Restore SysML stdlib bundle cache
         uses: actions/cache/restore@v5
         id: stdlib-cache
         with:
-          path: .cache/sysml-stdlib-kpar-${{ env.SPEC42_STDLIB_VERSION }}
-          key: sysml-stdlib-${{ env.SPEC42_STDLIB_VERSION }}
+          path: .cache/sysml-stdlib-kpar-${{ env.SYSMVP_STDLIB_VERSION }}
+          key: sysml-stdlib-${{ env.SYSMVP_STDLIB_VERSION }}
 
       - name: Fetch SysML stdlib bundle
         if: steps.stdlib-cache.outputs.cache-hit != 'true'
@@ -77,22 +75,22 @@ jobs:
         if: steps.stdlib-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v5
         with:
-          path: .cache/sysml-stdlib-kpar-${{ env.SPEC42_STDLIB_VERSION }}
-          key: sysml-stdlib-${{ env.SPEC42_STDLIB_VERSION }}
+          path: .cache/sysml-stdlib-kpar-${{ env.SYSMVP_STDLIB_VERSION }}
+          key: sysml-stdlib-${{ env.SYSMVP_STDLIB_VERSION }}
 
       - name: Prepare KPAR library bundles
         run: |
           DOMAIN_VERSION=$(node -p "require('./config/libraries/domain.json').version")
-          echo "SPEC42_DOMAIN_LIBRARIES_VERSION=${DOMAIN_VERSION}" >> $GITHUB_ENV
-          echo "SPEC42_KPAR_LIBRARY_BUNDLE_DOMAIN=${{ github.workspace }}/.cache/elan8-domain-libraries-${DOMAIN_VERSION}.kpar" >> $GITHUB_ENV
+          echo "SYSMVP_DOMAIN_LIBRARIES_VERSION=${DOMAIN_VERSION}" >> $GITHUB_ENV
+          echo "SYSMVP_KPAR_LIBRARY_BUNDLE_DOMAIN=${{ github.workspace }}/.cache/elan8-domain-libraries-${DOMAIN_VERSION}.kpar" >> $GITHUB_ENV
 
       - name: Restore KPAR library bundles cache
         uses: actions/cache/restore@v5
         id: kpar-libraries-cache
         with:
           path: |
-            .cache/elan8-domain-libraries-${{ env.SPEC42_DOMAIN_LIBRARIES_VERSION }}.kpar
-          key: kpar-libraries-domain-${{ env.SPEC42_DOMAIN_LIBRARIES_VERSION }}
+            .cache/elan8-domain-libraries-${{ env.SYSMVP_DOMAIN_LIBRARIES_VERSION }}.kpar
+          key: kpar-libraries-domain-${{ env.SYSMVP_DOMAIN_LIBRARIES_VERSION }}
 
       - name: Fetch KPAR library bundles
         if: steps.kpar-libraries-cache.outputs.cache-hit != 'true'
@@ -103,21 +101,21 @@ jobs:
         uses: actions/cache/save@v5
         with:
           path: |
-            .cache/elan8-domain-libraries-${{ env.SPEC42_DOMAIN_LIBRARIES_VERSION }}.kpar
-          key: kpar-libraries-domain-${{ env.SPEC42_DOMAIN_LIBRARIES_VERSION }}
+            .cache/elan8-domain-libraries-${{ env.SYSMVP_DOMAIN_LIBRARIES_VERSION }}.kpar
+          key: kpar-libraries-domain-${{ env.SYSMVP_DOMAIN_LIBRARIES_VERSION }}
 
       - name: Clone SysML-v2-Release
-        run: git clone --depth 1 --branch "$SPEC42_STDLIB_VERSION" https://github.com/Systems-Modeling/SysML-v2-Release.git sysml-v2-release
+        run: git clone --depth 1 --branch "$SYSMVP_STDLIB_VERSION" https://github.com/Systems-Modeling/SysML-v2-Release.git sysml-v2-release
 
       # A report, not a gate: it covers the KerML examples and the models of the embedded library's
       # release. Every PR checks the SysML examples against the reviewed findings, in the
       # "Conformance ratchet" job of conformance.yml.
       - name: Report OMG corpus diagnostics
         env:
-          SPEC42_DATA_DIR: ${{ runner.temp }}/omg-corpus-spec42
+          SYSMVP_DATA_DIR: ${{ runner.temp }}/omg-corpus-sysmvp
         run: |
-          cargo build --locked -p server --bin spec42
-          node scripts/report-omg-corpus.mjs target/debug/spec42 sysml-v2-release "$RUNNER_TEMP/omg-corpus-report"
+          cargo build --locked -p server --bin sysmvp
+          node scripts/report-omg-corpus.mjs target/debug/sysmvp sysml-v2-release "$RUNNER_TEMP/omg-corpus-report"
           cat "$RUNNER_TEMP/omg-corpus-report/summary.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload OMG corpus diagnostic inventory

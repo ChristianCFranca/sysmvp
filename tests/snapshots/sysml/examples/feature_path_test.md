@@ -67,7 +67,7 @@ package Q {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:60918c3c97d0b661e3161fc92b53f64e8bdf09ded3be16c882d9fd0336038edd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:94a9d40db8f4d1be7706be4053a249cbc63c0031a428e1b33a203f242d83b2ee"))
   (declarations
     (declaration (id (node (document "memory://snapshot/feature_path_test.md") (qualified-name "Q"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/feature_path_test.md") (qualified-name "Q::A"))) (kind part-def) (membership (kind owning) (visibility default)))

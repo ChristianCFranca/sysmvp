@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -569,7 +569,7 @@
    "nodes": [
     {
      "reference": 18,
-     "presentationKey": "p:d5851622a2d2c03547de906d580e38e36e741bbeecd6da382b88d6e3ff7dfe5e",
+     "presentationKey": "p:c9368477b2fd21c1c5def04547800dff220ae1277ed66b49933c182022504283",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "drivetrain",
@@ -611,7 +611,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:fea78f010090f6417a38fbe25a6ccadaaaf36b4949eb3cc186fab32280e29420",
+     "presentationKey": "p:da4fd2ec13fdf1d30d1a4a6b01b9531610959a0f819bdcdb5d99c257c6c3fe59",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "motor",
@@ -644,7 +644,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:c6404ae69318e134cbaa95fd2f48b13231d7afd8cb5ed79070ff216fbfb549d7",
+     "presentationKey": "p:d140adaf29a6519b40e5991577e57005622ac52e02f7d06fc3b16eb86254e19e",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "shaft",
@@ -669,7 +669,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:f7c03d109a0e26d58347e537f9a2b4c7da2510e62479627c557988a4d59e6b29",
+     "presentationKey": "p:920c67c836b65da087322510c1cbdb8baf641df260f8baf890c3d8f39579e581",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "wheel",
@@ -702,7 +702,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:71cfa0ae348d4cac6a3716842c561d1c8e45e5f0ebaa389085fd79be36b702cc",
+     "presentationKey": "p:b9ac664d553d59e093370e3046a019db4a576e64543c09c4bc8df4247f5cb846",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "hub",
@@ -727,7 +727,7 @@
     },
     {
      "reference": 1,
-     "presentationKey": "p:d9e285248e3e6c515411637e8c71e3f79141545791f5906f7800499a2e7d8cc1",
+     "presentationKey": "p:5b7a5d2c382d4fbca1fd65d84df0dbc9de8d79670459a377d57316fa2f021a10",
      "metaclass": "InterfaceUsage",
      "notationRole": "usage",
      "name": "drive",
@@ -768,7 +768,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:40db1c4cfc6135640553c71f3c02720fd097cec2b229696156469a3ebf60ece2",
+     "presentationKey": "p:073094417bfef8e92beb2099319f479f8ead8b7e0abb2719ce34ade8d6dac8d3",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": null,
@@ -787,7 +787,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:04609f24183b78ac34a9b2cb85c3792d169b5b074d27080ba523732b872e1b10",
+     "presentationKey": "p:954b29e127ba7313bf32d7bcb0d71413b994bf74a360f022b07abf2b019eeb1b",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "driven",
@@ -806,7 +806,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:36231df95c4c135aa7baaa86161f7962faf96a9e5bd2668cbcfe46a5372e1143",
+     "presentationKey": "p:8b227e4291c9a837d2a6c8f6e3cdf0da1009a4dbe38e6096932b2556821489aa",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "driver",
@@ -825,7 +825,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:e2708b62dc57ed58931f342c7b611bbc59c516c24cd260f61808d4f3c21f609c",
+     "presentationKey": "p:758be4f4063455a146f0ca3691d8cfa2b03a1793fb5a84eeb59d22a42a4b6005",
      "metaclass": "InterfaceUsage",
      "notationRole": "usage",
      "name": "regen",
@@ -866,7 +866,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:c91c031bde50197326525aea88cbae4d822b8fd329d8b530d3328bfeb1396364",
+     "presentationKey": "p:7a45655fc6add26cf7f4869dd8ecc1d09aa4842a8ec12921e093b2278826fed8",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": null,
@@ -885,7 +885,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:ee8204ae71fff2837312f0d7df928b638237cdfcd3aebac006e62775a9a8f292",
+     "presentationKey": "p:7534a36211a67e4c45ff4735ee5a880ee9e02c1877a9e513589c719d1093c47f",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "driven",
@@ -904,7 +904,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:aa8740458a7fb3e4ce0b6fe53bfaa6425953a89591a0a4aa424c7a9ccc9c37e7",
+     "presentationKey": "p:5941f90754a5d1a8f6b05f6a33340f9a92d75d010268d0d60bf706875a0265f2",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "driver",
@@ -1305,7 +1305,7 @@
    "shortName": null,
    "qualifiedName": "HybridDrive::links",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
     "range": [
      36,
      9,
@@ -1342,7 +1342,7 @@
       "shortName": null,
       "qualifiedName": "HybridDrive::drivetrain",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/parallel-interfaces/HybridDrive.sysml",
        "range": [
         34,
         9,

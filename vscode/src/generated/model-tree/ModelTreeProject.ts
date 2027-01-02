@@ -3,7 +3,7 @@ import type { ModelTreeRow } from "./ModelTreeRow";
 
 export type ModelTreeProject = {
 /**
- * The root of the project, which names it in `spec42/modelTreeRows`.
+ * The root of the project, which names it in `sysmvp/modelTreeRows`.
  */
 projectUri: string,
 /**
@@ -15,6 +15,6 @@ modelDigest: string,
  */
 rows: Array<ModelTreeRow>,
 /**
- * Whether `spec42/modelTreeRows` has libraries to list for this project.
+ * Whether `sysmvp/modelTreeRows` has libraries to list for this project.
  */
 hasLibraries: boolean, };

@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type recovery) (description "Spec42 issue 230: SysML 8.2.2.1.2 reserved words require unrestricted declaration names, Import in 8.2.2.5.1 requires an explicit VisibilityIndicator, and CalculationBody in 8.2.2.16 does not terminate its result expression with a semicolon. Diagnose each offending token while preserving quoted names, a typed bare import and its target, explicit imports, valid constraint results, and later declarations."))
+(snapshot (type recovery) (description "SysMVP issue 230: SysML 8.2.2.1.2 reserved words require unrestricted declaration names, Import in 8.2.2.5.1 requires an explicit VisibilityIndicator, and CalculationBody in 8.2.2.16 does not terminate its result expression with a semicolon. Diagnose each offending token while preserving quoted names, a typed bare import and its target, explicit imports, valid constraint results, and later declarations."))
 ~~~
 # SOURCE
 ~~~sysml

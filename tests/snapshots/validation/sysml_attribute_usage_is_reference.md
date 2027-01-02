@@ -46,7 +46,7 @@ package Attributes {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c7b15d095ecac1fd4baffc29f21be71554729d8846778e977c2e1d3deda1f06d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:75f0e9c6504fe829d3512ce693ca5194072ea38f3dfbfe8d4473895ac87c4fce"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_attribute_usage_is_reference.md") (qualified-name "Attributes"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_attribute_usage_is_reference.md") (qualified-name "Attributes::Holder"))) (kind part-def) (membership (kind owning) (visibility default)))

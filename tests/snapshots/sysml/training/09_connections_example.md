@@ -60,7 +60,7 @@ package 'Connections Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9e80c094dc5e9dd2f6ef6b3df194d9913d6048c559753c4482f370292a37c7ea"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8f21906d512bf14b26855246a11fe510005936d70c0c610836655e3186af2580"))
   (declarations
     (declaration (id (node (document "memory://snapshot/09_connections_example.md") (qualified-name "Connections Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/09_connections_example.md") (qualified-name "Connections Example::Hub"))) (kind part-def) (membership (kind owning) (visibility default)))

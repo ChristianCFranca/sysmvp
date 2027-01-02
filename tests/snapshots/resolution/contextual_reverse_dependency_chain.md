@@ -93,7 +93,7 @@ package ReverseChain {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:43480deb2a8447545de9a3e80e904e2f5f702a31866ea2abe010d482994010a2") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:75f1b0e27c5fc92f5f4db99cbc124b1751fbdfb58fd8a93c3308e5a1910ddffd") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/contextual_reverse_dependency_chain.md") (qualified-name "ReverseChain"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/contextual_reverse_dependency_chain.md") (path (named (kind package) (name "ReverseChain")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

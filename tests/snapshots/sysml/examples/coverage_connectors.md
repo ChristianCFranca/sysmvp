@@ -58,7 +58,7 @@ part def System {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:23cb4a6e070d5d2bfd006b1538c2fcb0e2e7f5fa1853543ba6526d1a03e509cb"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:bcad4e14fdbdaee9eca34c4f07fc629dea41277dcb38ad428c92049cbe2b31ce"))
   (declarations
     (declaration (id (node (document "memory://snapshot/coverage_connectors.md") (qualified-name "A"))) (kind part-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/coverage_connectors.md") (qualified-name "A::p1"))) (kind port) (membership (kind feature) (visibility default)))

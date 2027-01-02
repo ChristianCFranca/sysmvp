@@ -44,7 +44,7 @@ package P { attribute def Show { part 'frame' : Frame; attribute def Frame; } }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3d2330d2187edbc482c2ce619bd900e3637c20107c909d239b3afbc96779767d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:400ccfd74bde1e1245bc0a370e5615667bd651d744ca7120e8d965f1367740d4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/issue230_nested_part_control.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/issue230_nested_part_control.md") (qualified-name "P::Show"))) (kind attribute-def) (membership (kind owning) (visibility default)))

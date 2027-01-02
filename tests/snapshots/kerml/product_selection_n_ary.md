@@ -193,7 +193,7 @@ package ProductSelection_N_ary {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6f2ed581fca883e392ea7a71502fc906ceda4ba608994bb9a7ed2cf662647d8a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:00aacaa8b12b22915689eb31b4e7c92374e8e87e0fe084d041efe0635399c2fd"))
   (declarations
     (declaration (id (node (document "memory://snapshot/product_selection_n_ary.md") (qualified-name "ProductSelection_N_ary"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/product_selection_n_ary.md") (qualified-name "ProductSelection_N_ary::Account"))) (kind class-def) (membership (kind owning) (visibility default)))

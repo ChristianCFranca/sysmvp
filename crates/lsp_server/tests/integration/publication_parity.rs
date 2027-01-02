@@ -1,9 +1,9 @@
 //! The batch CLI host and the LSP must publish the same multi-document project.
 use super::harness::{next_id, read_message, read_response, send_message, spawn_server_with_env};
 use serde_json::{json, Value};
-use spec42::cli::{CheckArgs, Cli, OutputFormat};
 use std::collections::BTreeMap;
 use sysml_diagnostics::DiagnosticSeverity;
+use sysmvp::cli::{CheckArgs, Cli, OutputFormat};
 
 #[test]
 fn clean_saved_project_remains_clean_through_editor_and_watcher_lifecycles() {
@@ -35,7 +35,7 @@ fn clean_saved_project_remains_clean_through_editor_and_watcher_lifecycles() {
         stdio: false,
         command: None,
     };
-    let (report, _) = spec42::perform_check_with_publication(
+    let (report, _) = sysmvp::perform_check_with_publication(
         &cli,
         &CheckArgs {
             path: root.clone(),
@@ -50,7 +50,7 @@ fn clean_saved_project_remains_clean_through_editor_and_watcher_lifecycles() {
     assert_eq!(report.summary.error_count, 0);
     assert_eq!(report.summary.warning_count, 0);
     let mut session =
-        TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
+        TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
     session.initialize_with_root(
         "saved-source-parity",
         &url::Url::from_directory_path(&root).unwrap(),
@@ -143,7 +143,7 @@ fn shared_library_edits_in_multiple_workspace_roots_preserve_clean_diagnostics()
             consumers.push((path, text));
         }
         let mut session =
-            TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
+            TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
         let mut folders = vec![
             json!({"uri":url::Url::from_directory_path(&a).unwrap(),"name":"a"}),
             json!({"uri":url::Url::from_directory_path(&b).unwrap(),"name":"b"}),
@@ -319,7 +319,7 @@ fn cli_and_lsp_publish_the_same_multifile_diagnostics_in_both_orders() {
             command: None,
         };
         // This is the CLI check command's host entry point, including filesystem admission.
-        let (report, model) = spec42::perform_check_with_publication(
+        let (report, model) = sysmvp::perform_check_with_publication(
             &cli,
             &CheckArgs {
                 path: root.clone(),
@@ -361,7 +361,7 @@ fn cli_and_lsp_publish_the_same_multifile_diagnostics_in_both_orders() {
             (document.uri.clone(), diagnostics)
         }).collect();
         let mut server =
-            spawn_server_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
+            spawn_server_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
         let mut stdin = server.stdin.take().unwrap();
         let mut stdout = server.stdout.take().unwrap();
         let id = next_id();
@@ -391,7 +391,7 @@ fn cli_and_lsp_publish_the_same_multifile_diagnostics_in_both_orders() {
                     );
                 }
             }
-            if message["method"] == "spec42/publicationChanged" && actual.len() == expected.len() {
+            if message["method"] == "sysmvp/publicationChanged" && actual.len() == expected.len() {
                 assert!(message["params"]["modelDigest"]
                     .as_str()
                     .is_some_and(|digest| !digest.is_empty()));

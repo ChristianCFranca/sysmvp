@@ -67,7 +67,7 @@ def main():
     root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot-bin", type=Path,
-                        default=root / "target/release" / ("spec42-snapshot.exe" if os.name == "nt" else "spec42-snapshot"))
+                        default=root / "target/release" / ("sysmvp-snapshot.exe" if os.name == "nt" else "sysmvp-snapshot"))
     lsp = parser.add_mutually_exclusive_group(required=True)
     lsp.add_argument("--lsp-test-bin", type=Path)
     lsp.add_argument("--lsp-artifacts", type=Path, help="Cargo --message-format=json output from the --no-run LSP integration build")

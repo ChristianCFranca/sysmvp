@@ -108,7 +108,7 @@ package '17a-Sequence-Modeling' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4c430febbb56099e8af6e89af8a120ac8ed1e99ff1dd07e01b56c0fe7be9ad43"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2671cbbcb7795cedede68d88bb7d8cbb01344501aabc0fb412232230b0fb5d04"))
   (declarations
     (declaration (id (node (document "memory://snapshot/17a_sequence_modeling.md") (qualified-name "17a-Sequence-Modeling"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/17a_sequence_modeling.md") (path (named (kind package) (name "17a-Sequence-Modeling")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

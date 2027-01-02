@@ -49,7 +49,7 @@ pub(crate) fn relationship_body(
 
 /// A full `RelationshipBody` member: the shared annotation subset plus owned related elements
 /// (`dependency z to x, y { feature e; }`; BNF `RelationshipBody`'s `ownedRelatedElement`,
-/// spec42 Gap 37). `relationship_body_element` stays annotation-only because ref bodies reuse it
+/// sysmvp Gap 37). `relationship_body_element` stays annotation-only because ref bodies reuse it
 /// for their annotation tail.
 fn relationship_body_member(input: Input<'_>) -> IResult<Input<'_>, Node<RelationshipBodyElement>> {
     let start = input;

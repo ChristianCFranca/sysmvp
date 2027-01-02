@@ -73,7 +73,7 @@ package '15_02-Basic Value Properties' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7d2eaba0c70675bfdf87f1f6c5d03b04c758dff32e4f0d6817754b860dd31d2e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:33b6ae08f192027b773a2158aa6334edd8ecd6d85d22bd8f21346f1b9242f022"))
   (declarations
     (declaration (id (node (document "memory://snapshot/15_02_basic_value_properties.md") (qualified-name "15_02-Basic Value Properties"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/15_02_basic_value_properties.md") (path (named (kind package) (name "15_02-Basic Value Properties")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

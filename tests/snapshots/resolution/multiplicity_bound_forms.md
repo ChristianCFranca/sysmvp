@@ -27,7 +27,7 @@ package Bounds {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:50b215c93c81988aeec3c0a4848a3068da56077492ae408e55830be4714331be"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3539c389a4b9191b84e9e332bc80e7514c5db2f2b50ef34937c0e25e5b874250"))
   (declarations
     (declaration (id (node (document "memory://snapshot/multiplicity_bound_forms.md") (qualified-name "Bounds"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/multiplicity_bound_forms.md") (qualified-name "Bounds::Car"))) (kind part-def) (membership (kind owning) (visibility default)))

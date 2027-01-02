@@ -83,7 +83,7 @@ package Demo {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:32fb1f792f13398fe9256f80fe09a2e36ceec4bac55f98c2fac0fb5b90b3cff0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:af16e628d2515816029c17d62bb2fadfba8e0c8886922da1ce05cfd3e8682e1b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/calculation_redefinition_target_scope.md") (qualified-name "Demo"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/calculation_redefinition_target_scope.md") (qualified-name "Demo::Base"))) (kind calc-def) (membership (kind owning) (visibility default)))

@@ -99,7 +99,7 @@ package HSUVRequirements {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ddc992b8ecf10894bfe3c674d6d634b778ff530f69218128739b71f40b2a751f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:2ccdd01e55d9038d82984bca5bd6a9b21cf4974121c4bfe9fab089e5d5f6d392"))
   (declarations
     (declaration (id (node (document "memory://snapshot/hsuvrequirements.md") (qualified-name "HSUVRequirements"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/hsuvrequirements.md") (path (named (kind package) (name "HSUVRequirements")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Requirements") (import (shape namespace) (recursive false))))))

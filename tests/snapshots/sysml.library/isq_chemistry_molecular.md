@@ -5235,7 +5235,7 @@ standard library package ISQChemistryMolecular {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5570c848588ca6de17ffc4c0a79873b22458a91fbbf49a317f79b3159a59dc2c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:33f9dd4e9853229da49225e72463903e80b9808486325af52fa8b1cb725e74b0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/isq_chemistry_molecular.md") (qualified-name "ISQChemistryMolecular"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/isq_chemistry_molecular.md") (path (named (kind library-package) (name "ISQChemistryMolecular")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "International System of Quantities and Units\nGenerated on 2025-03-13T15:00:05Z from standard ISO-80000-9:2019 \"Physical chemistry and molecular physics\"\nsee also https://www.iso.org/standard/64979.html\n\nNote 1: In documentation comments, AsciiMath notation (see http://asciimath.org/) is used for mathematical concepts,\nwith Greek letters in Unicode encoding. In running text, AsciiMath is placed between backticks.\nNote 2: For vector and tensor quantities currently the unit and quantity value type for their (scalar) magnitude is \ndefined, as well as their typical Cartesian 3d VectorMeasurementReference (i.e. coordinate system) \nor TensorMeasurementReference.\n"))))

@@ -83,7 +83,7 @@ package CarWithEnvelopingShape {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9316f291f67f0bd3236e57d468ed5eb54780618221ede17e43935ce13706626b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c9e1f4b34434e038af2bfb204acb13ae97024e2beff11b9f7d080321ac612996"))
   (declarations
     (declaration (id (node (document "memory://snapshot/car_with_enveloping_shape.md") (qualified-name "CarWithEnvelopingShape"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/car_with_enveloping_shape.md") (path (named (kind package) (name "CarWithEnvelopingShape")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ShapeItems::Box") (import (shape membership) (recursive false))))))

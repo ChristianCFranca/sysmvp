@@ -1,6 +1,6 @@
 //! Allocations per element for each benchmark case.
 //!
-//! Wall time is divan's job (`cargo bench -p spec42-query-bench`). This binary answers the other
+//! Wall time is divan's job (`cargo bench -p sysmvp-query-bench`). This binary answers the other
 //! half of the representation question: how many heap allocations one case performs, and how many
 //! that is per element it produced. A counting global allocator is the only way to state that as a
 //! measurement rather than an estimate, and it cannot share a binary with divan's own profiler --
@@ -14,11 +14,11 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use clap::Parser;
 use serde::Serialize;
-use spec42_query_bench::{
+use sysml_query::resolved_slice::QueryAnswer;
+use sysmvp_query_bench::{
     cold_build, completion_position, navigation_position, outcome_len, view_outcome_len,
     warm_relink, Corpus, Fixture,
 };
-use sysml_query::resolved_slice::QueryAnswer;
 
 /// A pass-through allocator that counts allocations and bytes.
 ///
@@ -65,7 +65,7 @@ struct Measurement {
 }
 
 #[derive(Parser)]
-#[command(name = "spec42-query-bench-allocations")]
+#[command(name = "sysmvp-query-bench-allocations")]
 struct Cli {
     /// Write pretty JSON to this path instead of stdout.
     #[arg(long)]
@@ -215,7 +215,7 @@ fn main() -> Result<(), String> {
     }
     let report = Report {
         schema_version: 1,
-        benchmark: "spec42-query-bench-allocations",
+        benchmark: "sysmvp-query-bench-allocations",
         corpus: CorpusMetadata {
             digest: corpus.digest.clone(),
             library_documents: corpus.library.len(),
@@ -260,7 +260,7 @@ fn environment() -> Environment {
             &["status", "--porcelain", "--untracked-files=normal"],
         )
         .map(|status| !status.is_empty()),
-        build_profile: env!("SPEC42_BENCH_BUILD_PROFILE"),
+        build_profile: env!("SYSMVP_BENCH_BUILD_PROFILE"),
     }
 }
 

@@ -44,7 +44,7 @@ package 'Action Shorthand Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:559f91829eb413830ca50fe2380afda3402a7bd39a52b1df45d7c1a99e44f843"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:14e4a554c186be1b672affc9118e6b64e0194b4724a4a3024d81b7bfb8c33622"))
   (declarations
     (declaration (id (node (document "memory://snapshot/14_action_shorthand_example.md") (qualified-name "Action Shorthand Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/14_action_shorthand_example.md") (qualified-name "Action Shorthand Example::Focus"))) (kind action-def) (membership (kind owning) (visibility default)))

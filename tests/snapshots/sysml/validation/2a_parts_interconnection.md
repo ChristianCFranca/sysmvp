@@ -312,7 +312,7 @@ package '2a-Parts Interconnection' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c39b1474e963d678bd433147817bd6ac1df5add57e7f11edcc7d6691766ab10a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d64db7c570df1f752a281d251838f1aa72095417cfd291b13bdeb758ca2f1cfe"))
   (declarations
     (declaration (id (node (document "memory://snapshot/2a_parts_interconnection.md") (qualified-name "2a-Parts Interconnection"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/2a_parts_interconnection.md") (path (named (kind package) (name "2a-Parts Interconnection")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility public)) (authored (membership (kind import) (visibility public)) (relationships (namespaceImport (reference "Definitions") (import (shape namespace) (recursive false))))))

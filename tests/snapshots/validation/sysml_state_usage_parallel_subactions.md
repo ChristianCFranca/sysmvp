@@ -81,7 +81,7 @@ package States {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0dae125fa27046afe42d1aecfeeadd2e25430c9d387d4887683dddefaff4ca9e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d10d03e46bfb8c8553eb6d05b1f2b5f1881bf1afa9cb8756250b2f5e8e7dd525"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_state_usage_parallel_subactions.md") (qualified-name "States::Holder"))) (kind part-def) (membership (kind owning) (visibility default)))

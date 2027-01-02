@@ -46,7 +46,7 @@ probe unicode_editor_positions.md 0 53 hover
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3df112c2ecc006b99b20b379222c15dc31f890c4dd1f671f82b7f9cb9bbd09d7"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:47f9f8aa43a25ed5d6686afa09ba2832448d7b7c64e4e25b96e535468141b549"))
   (declarations
     (declaration (id (node (document "memory://snapshot/unicode_editor_positions.md") (qualified-name "Broken"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/unicode_editor_positions.md") (path (named (kind package) (name "Broken")) (anonymous (kind comment) (ordinal 0))))) (kind comment) (membership (kind owning) (visibility default)) (documentation (comment (text "é😀 "))))

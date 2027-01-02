@@ -55,7 +55,7 @@ package RelationshipCoverage {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness unsupported-syntax) (has-evaluation false) (source-digest "blake3:7279919351832d6153dad5cd482622d4a70f2731733e59dc6523de8a0084bb19"))
+  (publication (phase resolved) (completeness unsupported-syntax) (has-evaluation false) (source-digest "blake3:c6e6a1b613489efa4e49c9c45a7a86df7724c93c1d2f4629a84cbef66baa3972"))
   (declarations
     (declaration (id (node (document "memory://snapshot/coverage_relationships.md") (qualified-name "RelationshipCoverage"))) (kind package) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (explicitRelationshipEndpoint (reference "A")) (explicitRelationshipEndpoint (reference "B")) (explicitRelationshipEndpoint (reference "C")) (explicitRelationshipEndpoint (reference "D")) (explicitRelationshipEndpoint (reference "f")) (explicitRelationshipEndpoint (reference "B")) (explicitRelationshipEndpoint (reference "g")) (explicitRelationshipEndpoint (reference "A")) (explicitRelationshipEndpoint (reference "parent")) (explicitRelationshipEndpoint (reference "f")) (explicitRelationshipEndpoint (reference "child")) (explicitRelationshipEndpoint (reference "parent")) (explicitRelationshipEndpoint (reference "f")) (explicitRelationshipEndpoint (reference "g")))))
     (declaration (id (node (document "memory://snapshot/coverage_relationships.md") (qualified-name "RelationshipCoverage::A"))) (kind kerml-type) (membership (kind owning) (visibility default)))

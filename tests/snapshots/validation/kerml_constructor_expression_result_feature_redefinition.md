@@ -51,7 +51,7 @@ package Constructors {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9ae8d94c99c9e5b7a9793e8507990c5723d8f5d87f14890c71626b2b57285f48"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4324801b370cd84adbf26c5bc29a5a92b31ab71491c2e56bf0c48581f10cb3ed"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_constructor_expression_result_feature_redefinition.md") (qualified-name "Constructors"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_constructor_expression_result_feature_redefinition.md") (qualified-name "Constructors::Holder"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

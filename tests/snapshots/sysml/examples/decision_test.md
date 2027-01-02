@@ -40,7 +40,7 @@ action def DecisionTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c219aa00cf968f55e682264a9d973acd3b7402a67cebf810bf8cf30df2b9f4e9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e4003d25b6afe68eb4c9d31e3ca15e29c3e72a6c199cc27ac2fa8f5a9428e4a0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/decision_test.md") (qualified-name "DecisionTest"))) (kind action-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/decision_test.md") (path (named (kind action-def) (name "DecisionTest")) (anonymous (kind then-continuation) (ordinal 0))))) (kind then-continuation) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (thenTarget (reference "A1")))))

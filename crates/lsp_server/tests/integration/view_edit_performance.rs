@@ -83,7 +83,7 @@ fn view_edit_costs() {
     std::fs::write(&path, &text).unwrap();
     let uri = url::Url::from_file_path(&path).unwrap().to_string();
     let root_uri = url::Url::from_directory_path(root.path()).unwrap();
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
     session.request("initialize", json!({
         "processId": null, "rootUri": root_uri,
         "capabilities": { "workspace": { "applyEdit": true, "workspaceEdit": { "documentChanges": true } } }
@@ -91,7 +91,7 @@ fn view_edit_costs() {
     session.notify("initialized", json!({}));
     session.did_open(&uri, &text, 1);
     session.wait_for_publications(&[&uri]);
-    let catalog = session.request("spec42/diagramViews", json!({ "modelUri": uri }));
+    let catalog = session.request("sysmvp/diagramViews", json!({ "modelUri": uri }));
     let digest = catalog["result"]["modelDigest"].clone();
     let handle = catalog["result"]["views"]
         .as_array()
@@ -102,7 +102,7 @@ fn view_edit_costs() {
         .clone();
     let started = Instant::now();
     let projection = session.request(
-        "spec42/diagram",
+        "sysmvp/diagram",
         json!({ "modelUri": uri, "handle": handle, "expectedModelDigest": digest }),
     );
     let diagram = started.elapsed();
@@ -113,7 +113,7 @@ fn view_edit_costs() {
     // The webview hands the product back to be laid out and drawn.
     let started = Instant::now();
     let drawn = session.request(
-        "spec42/draw",
+        "sysmvp/draw",
         json!({
             "modelDigest": digest, "viewHandle": handle, "presentationRevision": 1,
             "product": product, "width": 1200, "height": 800,
@@ -124,7 +124,7 @@ fn view_edit_costs() {
     let all: Vec<String> = (0..nodes).map(|index| format!("n:{index}")).collect();
     let started = Instant::now();
     let opened = session.request(
-        "spec42/draw",
+        "sysmvp/draw",
         json!({
             "modelDigest": digest, "viewHandle": handle, "presentationRevision": 2,
             "product": product, "width": 1200, "height": 800,
@@ -145,7 +145,7 @@ fn view_edit_costs() {
     for _ in 0..3 {
         let started = Instant::now();
         let response = session.request(
-            "spec42/modelEditAffordances",
+            "sysmvp/modelEditAffordances",
             json!({ "projectUri": uri, "modelDigest": digest, "viewHandle": handle }),
         );
         affordances.push(started.elapsed());

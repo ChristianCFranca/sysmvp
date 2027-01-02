@@ -42,7 +42,7 @@ package AcceptActionSpecializations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d4ea429e8ede2037874fbebe01b55556e513961a0ae623410a22e1f68774ef2a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f0b49b31160b712543e73d824db47b8f6dfa3d1ce636598e6b8f0540ec18efda") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_conditional_accept_action_specializations.md") (qualified-name "AcceptActionSpecializations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_conditional_accept_action_specializations.md") (qualified-name "AcceptActionSpecializations::Message"))) (kind item-def) (membership (kind owning) (visibility default)))

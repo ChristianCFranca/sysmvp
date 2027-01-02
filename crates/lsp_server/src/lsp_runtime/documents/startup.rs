@@ -2,7 +2,7 @@ use super::*;
 
 pub(crate) async fn initialize(
     projects: &ProjectRegistry,
-    config: &Arc<Spec42Config>,
+    config: &Arc<SysmvpConfig>,
     server_name: &str,
     runtime_config: &Arc<std::sync::OnceLock<RuntimeConfig>>,
     params: InitializeParams,
@@ -188,8 +188,8 @@ pub(super) async fn run_startup_scan(
     if !handle.library_scan_is_current(&token) {
         return;
     }
-    let parallel = util::env_flag_enabled("SPEC42_PARALLEL_STARTUP_PARSE", true)
-        && entries.len() >= util::env_usize("SPEC42_PARALLEL_STARTUP_PARSE_MIN_FILES", 10);
+    let parallel = util::env_flag_enabled("SYSMVP_PARALLEL_STARTUP_PARSE", true)
+        && entries.len() >= util::env_usize("SYSMVP_PARALLEL_STARTUP_PARSE_MIN_FILES", 10);
     let parse = Instant::now();
     let syntax_services = services.clone();
     let workspace_entries = match tokio::task::spawn_blocking(move || {
@@ -441,7 +441,7 @@ mod readiness_tests {
                     input.read_exact(&mut body).await.unwrap();
                     let response: serde_json::Value = serde_json::from_slice(&body).unwrap();
                     match response["method"].as_str() {
-                        Some("spec42/semanticIndexReady") => saw_ready = true,
+                        Some("sysmvp/semanticIndexReady") => saw_ready = true,
                         Some("textDocument/publishDiagnostics") => {
                             assert!(saw_ready, "diagnostics preceded readiness: {response}");
                             assert_eq!(response["params"]["uri"], uri.as_str());

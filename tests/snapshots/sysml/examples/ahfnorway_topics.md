@@ -496,7 +496,7 @@ package AHFNorway {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9b0bd8cac9db05bfb84d77f25898d024be993f43e6ef34bf3130e1deaa9b20e2"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b83ec954bd0b0b94c9bab95728539bbb432ee7c2a4b7ddb869743f102b8d47e5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/ahfnorway_topics.md") (qualified-name "AHFNorway"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/ahfnorway_topics.md") (path (named (kind package) (name "AHFNorway")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This is the Norwegian use-case for Arrowhead Framework "))))

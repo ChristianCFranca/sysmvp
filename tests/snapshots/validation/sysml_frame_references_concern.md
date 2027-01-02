@@ -68,7 +68,7 @@ package FrameTargets {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8dc80aa3591e43db2d6928a3106d55898ff5dd8a9d45c3f920c5c7b8084f7022") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8f1aa1efde135409090708e87a43bc25159fe922546cd4ab4e7573c3f93e434d") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_frame_references_concern.md") (qualified-name "FrameTargets"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_frame_references_concern.md") (qualified-name "FrameTargets::Bad"))) (kind requirement-def) (membership (kind owning) (visibility default)))

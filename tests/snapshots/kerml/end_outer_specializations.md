@@ -161,7 +161,7 @@ assoc JustOutsideOf specializes OutsideOf {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2f8e092b56919726b138629e8721c8a3ecfddcb533351add4228dc2c897bbdf8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e4056cbd3f6a6434b9119a2722a4a4fd109b6c2d7bd081c75d1d70b12602eeda"))
   (declarations
     (declaration (id (node (document "memory://snapshot/end_outer_specializations.md") (qualified-name "HappensDuring"))) (kind kerml-association) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "HappensLink")))))
     (declaration (id (node (document "memory://snapshot/end_outer_specializations.md") (qualified-name "HappensDuring::shorterOccurrence"))) (kind kerml-feature) (membership (kind feature) (visibility default)) (facts (modifiers end)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Occurrence")) (redefinition (reference "sourceOccurrence")) (crossSubsetting (reference "longerOccurrence::timeEnclosedOccurrences")))))

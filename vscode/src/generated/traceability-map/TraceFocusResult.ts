@@ -2,7 +2,7 @@
 import type { TraceFocusDocument } from "./TraceFocusDocument";
 
 /**
- * `spec42/traceFocus` result.
+ * `sysmvp/traceFocus` result.
  */
 export type TraceFocusResult = {
 /**

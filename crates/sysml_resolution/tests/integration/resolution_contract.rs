@@ -292,7 +292,7 @@ fn every_multiplicity_carrying_declaration_publishes_it() {
 /// Every declaration kind whose parser node carries a `short_name` publishes it.
 ///
 /// Nine lowerings dropped the `<short>` spelling even though their nodes had the field. The
-/// corpus never exercises these seven keywords with a short name, so `spec42-snapshot` cannot
+/// corpus never exercises these seven keywords with a short name, so `sysmvp-snapshot` cannot
 /// pin them and this table is the only coverage.
 #[test]
 fn every_short_name_carrying_declaration_publishes_it() {
@@ -4266,7 +4266,7 @@ fn derived_element_documentation_filters_canonical_typed_forms() {
 
 /// Comment, documentation, and textual-representation bodies publish the text KerML 8.2.3.3.2
 /// note 1 defines, not the authored bytes: the continuation `*` and the indentation before it
-/// are removed, while line structure (paragraphs, list items) survives -- spec42 issue #210.
+/// are removed, while line structure (paragraphs, list items) survives -- sysmvp issue #210.
 #[test]
 fn derived_element_documentation_publishes_processed_comment_bodies() {
     let source = "package Model {\n    view overview {\n        doc /* The system consists of the airframe\n             * and the flight controller.\n             *\n             * - patrol\n             * - search */\n        comment /*\n           * first\n           *   indented\n           */\n        language \"Alf\" /*\n            *  x = 1;\n            */\n    }\n}";
@@ -4818,7 +4818,7 @@ fn metadata_annotations_publish_form_about_and_body_values() {
     assert_eq!(orphan.form, MetadataAnnotationForm::Usage);
 }
 
-/// Spec42 issue #201 (L-06): a `comment`'s `Identification` used to be read nowhere -- only its
+/// SysMVP issue #201 (L-06): a `comment`'s `Identification` used to be read nowhere -- only its
 /// `locale` and body text were interned as a `DocumentationRecord` keyed by the *owner*
 /// declaration -- so a named comment never became a real, referenceable declaration, and a later
 /// `metadata ... about aboutP;` reference had no `aboutP` to resolve to.
@@ -4850,7 +4850,7 @@ fn named_comment_resolves_as_a_metadata_about_target() {
     );
 }
 
-/// Spec42 issue #201 (L-07): `metadata m : Tag;` nested inside an `item`/`attribute` body parses
+/// SysMVP issue #201 (L-07): `metadata m : Tag;` nested inside an `item`/`attribute` body parses
 /// as `AnnotatingMember::MetadataAnnotation` (`lower_metadata_annotation`), a different lowering
 /// path than the identical syntax at package/part/action body level (`lower_metadata_usage`).
 /// Only the latter pushed a `FeatureTyping` reference, so `family(id, Typing)` -- and so
@@ -4896,7 +4896,7 @@ fn metadata_annotation_nested_in_an_item_body_exports_resolved_typing() {
     ));
 }
 
-/// Spec42 issue #201 (L-08): a `MetadataBodyUsage` (`order = 1;` inside a metadata usage body)
+/// SysMVP issue #201 (L-08): a `MetadataBodyUsage` (`order = 1;` inside a metadata usage body)
 /// used to publish with an empty name and a qualified name ending in `::`, even though the
 /// redefinition it authors resolves fine -- the token `order` is both the redefinition target
 /// and, per this fix, the declaration's own name, matching what an export consumer needs to find

@@ -106,7 +106,7 @@ package FuncSpec {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f086e4add91549a788c2066082904e32a93a611ddb151f07ba7e26a28540d25c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2c173e26ef372650e0db867ac20ff9286d56b80a74bace85c84953a13cc26996"))
   (declarations
     (declaration (id (node (document "memory://snapshot/function_specialization.md") (qualified-name "FuncSpec"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/function_specialization.md") (qualified-name "FuncSpec::F"))) (kind kerml-function) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Base::G")))))

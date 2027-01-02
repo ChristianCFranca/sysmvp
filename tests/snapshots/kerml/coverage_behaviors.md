@@ -65,7 +65,7 @@ package BehaviorCoverage {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:60cd5c4b8d55644780e57b4bd6c4152baa3899dd7c7951cce015495cc1a54628"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:afc598577930651f72a6cf935750bb60f303d8be3eb468a6f10a7951ed7aea56"))
   (declarations
     (declaration (id (node (document "memory://snapshot/coverage_behaviors.md") (qualified-name "BehaviorCoverage"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/coverage_behaviors.md") (qualified-name "BehaviorCoverage::Action1"))) (kind kerml-behavior) (membership (kind owning) (visibility default)))

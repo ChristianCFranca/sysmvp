@@ -34,7 +34,7 @@ package Model { classifier Base; classifier Derived specializes Base; }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9c2018b4c468ec52d16baabd5d2223ee8dab2cc27f50f0fd70a16dabffc0f3cd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:2e039b241d9ffbba6d1bf93eb35c58d4a866147dda230424b478efc8503dd671"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_specialization.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_specialization.md") (qualified-name "Model::Base"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

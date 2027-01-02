@@ -74,7 +74,7 @@ package Ends {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:4a351adecf5853362bf1714b26d97cb85f1c653a3119bb1ecf9cf9caed06628e"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:7d0a3cc4d1cdba339d9de9854a053cacade8396c61817b0bf8ea704bfd94e44a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/structural_end_features.md") (qualified-name "Ends"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/structural_end_features.md") (qualified-name "Ends::Association"))) (kind kerml-association) (membership (kind owning) (visibility default)))

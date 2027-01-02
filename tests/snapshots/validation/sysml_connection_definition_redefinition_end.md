@@ -73,7 +73,7 @@ package EndRedefinition {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:82b65ddcf98a3ace2f76b3992178ca3d89eb492d0cec2619cf93b5a72a844632") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d05e406d2242f2d32b38cde5c7096b64c198ce0a5ba85dfd4a15178c5417cd19") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_connection_definition_redefinition_end.md") (qualified-name "EndRedefinition"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_connection_definition_redefinition_end.md") (qualified-name "EndRedefinition::A"))) (kind part-def) (membership (kind owning) (visibility default)))

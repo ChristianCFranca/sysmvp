@@ -59,7 +59,7 @@ package VariabilityTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b60606b8ef9ac9089778efeb0a3f45b01c3f744a1bd9c96046dfa0bba506c72d"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:34e0efc6b478c89d65fdaafbf0a9c479e9288d9cc63deea5984c9b5827d1f642"))
   (declarations
     (declaration (id (node (document "memory://snapshot/variability_test.md") (qualified-name "VariabilityTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/variability_test.md") (qualified-name "VariabilityTest::A"))) (kind action-def) (membership (kind owning) (visibility default)) (facts (modifiers variation) (implied-modifiers abstract)))

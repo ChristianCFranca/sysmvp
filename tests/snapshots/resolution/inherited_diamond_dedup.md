@@ -28,7 +28,7 @@ package Diamond {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:4161dac243cf691c56143b880c7fd7c91589cd03c3fc914b61c17be927ab9ad8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0e20785dbced24629b7ed5b62fe1f050e0bd28b257a2e8ac9c09f1936e1e7daf"))
   (declarations
     (declaration (id (node (document "memory://snapshot/inherited_diamond_dedup.md") (qualified-name "Diamond"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/inherited_diamond_dedup.md") (qualified-name "Diamond::Base"))) (kind part-def) (membership (kind owning) (visibility default)))

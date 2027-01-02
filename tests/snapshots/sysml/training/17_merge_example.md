@@ -66,7 +66,7 @@ package 'Merge Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:64590ada8e30a8aee9f94dc88928d784593515a8c77367b0affd141aa9c08a37"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:94e4fc0ba49355a086f9825605c1ec9018414f0395544de723711e62cca01e9c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/17_merge_example.md") (qualified-name "Merge Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/17_merge_example.md") (qualified-name "Merge Example::Display"))) (kind action-def) (membership (kind owning) (visibility default)))

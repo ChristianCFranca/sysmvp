@@ -44,7 +44,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:bf995632649d7cba41dca292a084af1250a870738627e15a24bf822dda281b7a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:355f58cc4dd13b2a48acecb36f22a415fb5de8a7437d1339bca3f670395099e8"))
   (declarations
     (declaration (id (node (document "memory://snapshot/alpha.sysml") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/alpha.sysml") (qualified-name "P::Engine"))) (kind part-def) (membership (kind owning) (visibility default)))

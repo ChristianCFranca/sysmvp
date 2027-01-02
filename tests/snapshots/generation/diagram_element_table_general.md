@@ -68,7 +68,7 @@ package RequirementsTable {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ba7754b0a43cd3b2662308dd57b9f4e081f9e8968a24f49f6f4fd51917a0906c") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:151581cd69dbd8dbf9a7124d40c118f52c04e7640a98c6b583ac87c18c31b9ca") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_element_table_general.md") (qualified-name "RequirementsTable"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_element_table_general.md") (path (named (kind package) (name "RequirementsTable")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -528,7 +528,7 @@ package RequirementsTable {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:08c19fc97578523a60bd302c049e792d0d1bd8d0c6e04a9459f63a16bf6a8903",
+  "modelDigest": "blake3:cdc1753f1a941a8bef32e388639573b7dd6a2982337aebdd585483c46da39137",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_element_table_general.md",
@@ -658,7 +658,7 @@ package RequirementsTable {
         "name": "Temperature",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:913a7c3a7ac2c95e0bc12eb7705d04e40b0c649b64b564f2c4bc224dc3346a83",
+        "presentationKey": "p:0b9e7e802610fffac0f7735cd5a69d1580d8299f37f39a460940521d1a051a7a",
         "reference": 0,
         "shortName": "REQ-01",
         "source": 0,

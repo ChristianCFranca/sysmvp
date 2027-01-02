@@ -1,8 +1,8 @@
-//! Browser, Grid, and Geometry drawing (spec42 #181).
+//! Browser, Grid, and Geometry drawing (elan8/spec42#181).
 //!
 //! Port of `views/standard-views-render.ts`. These views are tables / an indented membership
 //! tree / a labelled 2D placeholder — they do not go through elkrs. Geometry stays a
-//! provisional preview: Spec42 does not yet extract model-authored spatial coordinates.
+//! provisional preview: SysMVP does not yet extract model-authored spatial coordinates.
 
 use std::collections::HashSet;
 

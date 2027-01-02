@@ -7,7 +7,7 @@ use serde_json::json;
 
 use super::harness::TestSession;
 
-const KIND: &str = "refactor.spec42.createView";
+const KIND: &str = "refactor.sysmvp.createView";
 /// How the title ends that offers a view of an element's trace.
 const TRACE: &str = ": General View of its traceability...";
 
@@ -52,7 +52,7 @@ impl Model {
         std::fs::write(&path, text).expect("model source");
         let uri = url::Url::from_file_path(&path).unwrap().to_string();
         let root_uri = url::Url::from_directory_path(root.path()).unwrap();
-        let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+        let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
         let initialized = session.request("initialize", json!({
             "processId": null, "rootUri": root_uri,
             "initializationOptions": { "libraryPaths": library_paths },
@@ -191,7 +191,7 @@ impl Model {
         self.session
             .did_change_full(&self.uri, &self.text, self.version);
         self.session.wait_for_publications(&[&self.uri]);
-        assert_eq!(action["command"]["command"], "spec42.diagram.showView");
+        assert_eq!(action["command"]["command"], "sysmvp.diagram.showView");
         let view = action["command"]["arguments"][0]
             .as_str()
             .unwrap()
@@ -203,7 +203,7 @@ impl Model {
     fn product(&mut self, view: &str) -> serde_json::Value {
         let catalog = self
             .session
-            .request("spec42/diagramViews", json!({ "modelUri": self.uri }));
+            .request("sysmvp/diagramViews", json!({ "modelUri": self.uri }));
         let digest = catalog["result"]["modelDigest"].clone();
         let name = view.rsplit("::").next().unwrap();
         let handle = catalog["result"]["views"]
@@ -214,7 +214,7 @@ impl Model {
             .unwrap_or_else(|| panic!("view {view} in {catalog}"))["handle"]
             .clone();
         let projection = self.session.request(
-            "spec42/diagram",
+            "sysmvp/diagram",
             json!({ "modelUri": self.uri, "handle": handle, "expectedModelDigest": digest }),
         );
         serde_json::from_str(projection["result"]["productJson"].as_str().unwrap()).unwrap()
@@ -736,7 +736,7 @@ fn a_taken_name_is_numbered_and_the_matrix_renders_from_its_library() {
         concat!(
             "    view requirementsMatrix : StandardViewDefinitions::GridView {\n",
             "        expose Requirements::**;\n",
-            "        render Spec42ViewRenderings::asSatisfactionMatrix;\n",
+            "        render SysMVPViewRenderings::asSatisfactionMatrix;\n",
             "    }\n",
         )
     );
@@ -787,7 +787,7 @@ fn a_model_suggests_views_of_its_top_level_elements_until_they_have_them() {
     let names = |model: &mut Model| {
         let response = model
             .session
-            .request("spec42/viewSuggestions", json!({ "projectUri": model.uri }));
+            .request("sysmvp/viewSuggestions", json!({ "projectUri": model.uri }));
         response["result"]["subjects"]
             .as_array()
             .unwrap_or_else(|| panic!("suggestions: {response}"))
@@ -1257,7 +1257,7 @@ const TRACE_MODEL: &str = "package Kettle {
 }
 ";
 
-/// What `spec42/traceScope` says of the element named `name`, with the digest it says it for.
+/// What `sysmvp/traceScope` says of the element named `name`, with the digest it says it for.
 fn trace_scope(model: &mut Model, name: &str) -> (serde_json::Value, serde_json::Value) {
     let arguments = model
         .actions(name)
@@ -1270,7 +1270,7 @@ fn trace_scope(model: &mut Model, name: &str) -> (serde_json::Value, serde_json:
         })
         .unwrap_or_else(|| panic!("a traceability view of {name}"));
     let response = model.session.request(
-        "spec42/traceScope",
+        "sysmvp/traceScope",
         json!({ "modelUri": arguments[0], "at": { "by": "element", "token": arguments[1] } }),
     );
     let result = &response["result"];
@@ -1293,7 +1293,7 @@ fn trace_view(
     }
     let (response, edit) = model
         .session
-        .request_with_workspace_edit("spec42/traceView", params);
+        .request_with_workspace_edit("sysmvp/traceView", params);
     let inserted = edit.map(|edit| {
         edit["documentChanges"][0]["edits"][0]["newText"]
             .as_str()

@@ -887,7 +887,7 @@ pub struct PackageTargets {
 /// closure. `attribute conversionFactor = RationalFunctions::rat(1, 100);` names
 /// `RationalFunctions` in no typing clause and no import; without this walk its package is never
 /// admitted and the reference is `unresolved_reference` for a document that is, in fact, part of
-/// the model (spec42#129).
+/// the model (elan8/spec42#129).
 ///
 /// Not exhaustive of every [`Expression`] shape -- `_ => {}` covers the rest. A shape this walk
 /// does not descend into (`Index`/`Bracket` operands, `Select`/collection-operator bodies, ...)
@@ -995,7 +995,7 @@ mod tests {
         );
     }
 
-    /// `render Spec42ViewRenderings::asSatisfactionMatrix;`, as Create View writes it, has no
+    /// `render SysMVPViewRenderings::asSatisfactionMatrix;`, as Create View writes it, has no
     /// import: the rendering library is admitted only if the render target seeds its package.
     #[test]
     fn a_view_render_target_seeds_its_package() {
@@ -1055,7 +1055,7 @@ mod tests {
         );
     }
 
-    /// spec42#129: `RationalFunctions::rat(1, 100)` names `RationalFunctions` in a value
+    /// elan8/spec42#129: `RationalFunctions::rat(1, 100)` names `RationalFunctions` in a value
     /// expression, not a typing clause and not an import. Before this walk, a document reachable
     /// only this way was never admitted and the reference was `unresolved_reference` for a
     /// package that is, in fact, part of the model.

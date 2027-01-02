@@ -118,7 +118,7 @@ package Vehicle {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:17c8562b173b052f0b6caa9652a4bea52b9735c77d0d367121690e73ade103a2") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5b4974ed54a4a2a6a005a03d5a14d635bf68b1d6ee15e2894471279bcf3b9be3") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/package_shadows_library.md") (qualified-name "Vehicle"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/package_shadows_library.md") (path (named (kind package) (name "Vehicle")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))

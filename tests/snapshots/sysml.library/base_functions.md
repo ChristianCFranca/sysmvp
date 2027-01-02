@@ -374,7 +374,7 @@ standard library package BaseFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4262f6ba3943b5c95ecea4b8b5f38e07a6e07fac4b50d309333637fe53560f86"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ad8109872822b1eb51843da5f32099e2bd6950001c29381ed0b835241da2ef30"))
   (declarations
     (declaration (id (node (document "memory://snapshot/base_functions.md") (qualified-name "BaseFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/base_functions.md") (path (named (kind library-package) (name "BaseFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines a basic set of functions defined on all kinds of values. \nMost correspond to similarly named operators in the KerML expression syntax.\n"))))

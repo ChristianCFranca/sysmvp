@@ -222,7 +222,7 @@ package ConstraintTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:10c30b505ee3933dcf6ed53e1173a2f6c310623a3e7342a333a255815c593e10"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:269e797a9f0a5b804c041eda4046ae54df155e0d6b49ff69c3defa0d359282a8"))
   (declarations
     (declaration (id (node (document "memory://snapshot/constraint_test.md") (qualified-name "ConstraintTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/constraint_test.md") (path (named (kind package) (name "ConstraintTest")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ISQ::MassValue") (import (shape membership) (recursive false))))))

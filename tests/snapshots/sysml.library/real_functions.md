@@ -608,7 +608,7 @@ standard library package RealFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:35b50dfa325b2df20a717060bd628b1414ee4881fe05a4ccaac8c5524a7952f2"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8b740c42293402945dc1964401acdeecd5f1b5854f0a0c38efca135b97566d79"))
   (declarations
     (declaration (id (node (document "memory://snapshot/real_functions.md") (qualified-name "RealFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/real_functions.md") (path (named (kind library-package) (name "RealFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines Functions on Real values, including concrete specializations of the \ngeneral arithmetic and comparison operations.\n"))))

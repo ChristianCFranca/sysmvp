@@ -25,7 +25,7 @@ feature x : Integer;
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:457cdb59b8eb091603c091cedc9c4f5e6a5ac1c5503dbd01ad2e04551235347f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:bc5e4ec1a23ef9afbb60aca9b5d42cd25147a756cc6920716e17153512356f68"))
   (declarations
     (declaration (id (node (document "memory://snapshot/feature_typing.md") (qualified-name "x"))) (kind kerml-feature) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Integer")))))
   )

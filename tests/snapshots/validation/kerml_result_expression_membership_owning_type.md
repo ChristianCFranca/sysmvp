@@ -53,7 +53,7 @@ package Results {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0d5b3772f3e437ebce5d72ac99736542d53133d2e9df4632fdae8ee763408a43"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ea56d8d6188de7af1a240d756d10cd6919e064fba4490fa4f3af9252ea5c1a2e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_result_expression_membership_owning_type.md") (qualified-name "Results"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_result_expression_membership_owning_type.md") (qualified-name "Results::Computing"))) (kind kerml-function) (membership (kind owning) (visibility default)))

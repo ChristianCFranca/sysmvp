@@ -7,9 +7,9 @@
 #   bash scripts/fetch-kpar-libraries-bundle.sh domain other   # several ids
 #
 # Resolution order per library:
-#   1. Existing usable .kpar at SPEC42_KPAR_LIBRARY_BUNDLE_<ID> or .cache/<artifact>
+#   1. Existing usable .kpar at SYSMVP_KPAR_LIBRARY_BUNDLE_<ID> or .cache/<artifact>
 #   2. GitHub release asset
-#   3. SPEC42_KPAR_LIBRARY_SOURCE_DIR_<ID>
+#   3. SYSMVP_KPAR_LIBRARY_SOURCE_DIR_<ID>
 #   4. Sibling path from pack.siblingRelative
 #
 # A library whose pack.siblingRelative is inside this repository is skipped: the build packs it.
@@ -82,7 +82,7 @@ process.exit(1);
 ' "${id}" "${expr}"
 }
 
-# Pack exactly as the library's own release does: `spec42 bundle` of the checkout, with the
+# Pack exactly as the library's own release does: `sysmvp bundle` of the checkout, with the
 # config's `pack.archivePrefix` and `pack.exclude` (the library catalog build script reads the same
 # fields).
 pack_library() {
@@ -107,7 +107,7 @@ pack_library() {
     echo "Cannot bundle ${id}: ${project_file} version ${project_version} does not match pinned version ${version}." >&2
     exit 1
   fi
-  local command=(cargo run --quiet -p server --no-default-features --bin spec42 -- bundle "${source_dir}" --output "${out}")
+  local command=(cargo run --quiet -p server --no-default-features --bin sysmvp -- bundle "${source_dir}" --output "${out}")
   local archive_prefix
   archive_prefix="$(library_field "${id}" "c.pack.archivePrefix || ''")"
   if [[ -n "${archive_prefix}" ]]; then
@@ -138,8 +138,8 @@ fetch_one() {
     return 0
   fi
 
-  local env_bundle="SPEC42_KPAR_LIBRARY_BUNDLE_$(upper_id "${id}")"
-  local env_source="SPEC42_KPAR_LIBRARY_SOURCE_DIR_$(upper_id "${id}")"
+  local env_bundle="SYSMVP_KPAR_LIBRARY_BUNDLE_$(upper_id "${id}")"
+  local env_source="SYSMVP_KPAR_LIBRARY_SOURCE_DIR_$(upper_id "${id}")"
   local out="${!env_bundle:-${repo_root}/.cache/${artifact}}"
 
   mkdir -p "$(dirname "${out}")"

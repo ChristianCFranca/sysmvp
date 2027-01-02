@@ -21,7 +21,7 @@ export interface ViewInput {
 
 export class ViewInputError extends Error {}
 
-/** Accepts a parsed `spec42 diagram --format view-input` document or the editor's equivalent. */
+/** Accepts a parsed `sysmvp diagram --format view-input` document or the editor's equivalent. */
 export function parseViewInput(value: unknown): ViewInput {
   if (typeof value !== "object" || value === null) throw new ViewInputError("The view input is not an object.");
   const input = value as Partial<ViewInput>;

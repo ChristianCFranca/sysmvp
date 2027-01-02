@@ -88,7 +88,7 @@ package Views {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:0da5b9f48065c722b2d01a209d903b5b431d65922d7717d2d17110b138e1042e"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:47b7bc6f13e998ee292e2d7520f1078709d6f720055c0aa2f658931f2a77dfa3"))
   (declarations
     (declaration (id (node (document "memory://snapshot/view_conformance.md") (qualified-name "Views"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/view_conformance.md") (qualified-name "Views::Concerns"))) (kind viewpoint-def) (membership (kind owning) (visibility default)))

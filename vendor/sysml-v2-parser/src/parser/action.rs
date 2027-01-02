@@ -561,7 +561,7 @@ fn in_out_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InOutDecl>> {
         // Action definitions generally include the type (e.g. `out videoStream : String;`),
         // but accepting the shorthand here prevents recovery errors in common models.
         // `:>` is a subsets clause, retained as such (`out voltage :> ISQ::electricPotential =
-        // ...;`, spec42 evsample); it was previously folded into `type_name`, erasing the
+        // ...;`, sysmvp evsample); it was previously folded into `type_name`, erasing the
         // authored relationship kind. Parsed inline (not via `usage::subsetting`) so the `=`
         // value stays on the declaration's own `FeatureValue` clause below.
         let subsets_start = input;
@@ -832,7 +832,7 @@ fn then_or_else_target(input: Input<'_>) -> IResult<Input<'_>, ThenTarget> {
             }),
             |(span, accept)| ThenTarget::Accept(Node::new(span, accept)),
         ),
-        // `then send new S() to b;` (spec42 gap 30): the same control-node parse the
+        // `then send new S() to b;` (sysmvp gap 30): the same control-node parse the
         // standalone `send ...;` statement uses, kept as its own variant so the send shape is
         // distinguishable from a bare feature reference.
         map(then_send_target, |a| ThenTarget::Send(Box::new(a))),
@@ -2946,7 +2946,7 @@ pub(crate) fn action_usage(input: Input<'_>) -> IResult<Input<'_>, Node<ActionUs
     // (`then action accept engineOff : EngineOff;` in `3a-Function-based Behavior-3.sysml`).
     // But `action send typed by T;` names the usage `send` — only treat accept/send as payload
     // starters when the following token is not a usage-declaration continuation.
-    // spec42 Gap 42: a leading `:>`/`:>>` specialization clause also stands in for the name
+    // sysmvp Gap 42: a leading `:>`/`:>>` specialization clause also stands in for the name
     // (`action :>> subactions :> middle { ... }`, Systems Library `States.sysml`) -- the
     // clauses themselves are picked up by `specialization_clauses` below, mirroring
     // `attribute_usage`'s `PrefixRedefines`/`PrefixSubsets` heads.
@@ -3473,7 +3473,7 @@ mod control_node_gap_tests {
         assert!(matches!(node.value, ActionUsageBodyElement::LoopStmt(_)));
     }
 
-    /// Spec42 Gap 33: `attribute`/`calc`/`event`/nested `action def` members in action bodies
+    /// SysMVP Gap 33: `attribute`/`calc`/`event`/nested `action def` members in action bodies
     /// dispatch through their typed productions instead of the retired opaque `ActionBodyDecl`.
     #[test]
     fn action_def_body_dispatches_declarations_to_typed_productions() {
@@ -3525,7 +3525,7 @@ mod control_node_gap_tests {
         ));
     }
 
-    /// Spec42 Gap 33: the nested `action def`'s full declaration is retained (formerly flattened
+    /// SysMVP Gap 33: the nested `action def`'s full declaration is retained (formerly flattened
     /// to an opaque keyword/text pair).
     #[test]
     fn nested_action_def_retains_its_declaration() {

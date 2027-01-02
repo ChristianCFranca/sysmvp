@@ -79,7 +79,7 @@ package MultiplicityTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:eaee44614e092b0bc2d21e6c9b5d7e83ecd90286e111fde90cc1069f5fef7481"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:240b658d117b8dfea36294c1b2724b1b99a6e9edb6b836343fb7c0c8e2dcb668"))
   (declarations
     (declaration (id (node (document "memory://snapshot/multiplicity_test.md") (qualified-name "MultiplicityTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/multiplicity_test.md") (qualified-name "MultiplicityTest::A"))) (kind attribute-def) (membership (kind owning) (visibility default)))

@@ -42,7 +42,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1f54c5eb3d1311e778be3d289c27569a3179d61ccf6a32a647c0455345ac31c0"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a0fee504aa6fbb0a13a4f0809752d77e3fbe6694b90eaca4a82222a21ef37873"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_invocation_expression_behavior_result_specialization.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_invocation_expression_behavior_result_specialization.md") (qualified-name "Model::Computing"))) (kind kerml-function) (membership (kind owning) (visibility default)))

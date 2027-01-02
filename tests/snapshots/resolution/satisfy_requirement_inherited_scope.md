@@ -54,7 +54,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:11a86fbe7ec00a26ff2d4639b0af2bbceb424f04a87bb01e89ece70927c736fa") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:02388880296e7566fcc4078915489f93d1c78f21f8bc2a7daab9d35fce0c9f2e") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/satisfy_requirement_inherited_scope.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/satisfy_requirement_inherited_scope.md") (qualified-name "P::MassRequirement"))) (kind requirement-def) (membership (kind owning) (visibility default)))

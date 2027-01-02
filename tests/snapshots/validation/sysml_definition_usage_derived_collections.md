@@ -156,7 +156,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:71ae1d3fd7471c9386e057524d5ca033acd523665e106b0342364802b8e95a12"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:584adc121b6ae491f3fba37a9df93a3f626a505a5bbf59726f6d48bf18637c94"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_definition_usage_derived_collections.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_definition_usage_derived_collections.md") (qualified-name "Model::Vehicle"))) (kind part-def) (membership (kind owning) (visibility default)))

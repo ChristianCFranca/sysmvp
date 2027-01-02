@@ -112,7 +112,7 @@ package Reflective {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1f082811cafac32cc87f8b9c3d8888066455035d745ef7794b5bcf0022f537c8") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0659739208a2c414765247355f590f1dfbed92f3f42662767dc2f75222ba207d") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_view_filter_abstract_syntax.md") (qualified-name "Reflective"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_view_filter_abstract_syntax.md") (qualified-name "Reflective::Whole"))) (kind part-def) (membership (kind owning) (visibility default)))

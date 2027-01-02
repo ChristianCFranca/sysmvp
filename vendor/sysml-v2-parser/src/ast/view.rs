@@ -293,7 +293,7 @@ pub enum CalcDefBodyElement {
     /// The scope had no arm for it at all: `flow a.y to b.x1;` fell through to the terminal
     /// bare-expression fallback and was shredded into four unrelated members -- `'flow';`,
     /// `a.y;`, `'to';`, `b.x1;` -- with no diagnostic, and a round trip wrote all four back out
-    /// (spec42 Gap 61). Modelled by the same [`crate::ast::FlowUsage`] node the SysML sibling
+    /// (sysmvp Gap 61). Modelled by the same [`crate::ast::FlowUsage`] node the SysML sibling
     /// scopes already use, because `FlowUsage` (SysML BNF 825) and KerML `Flow` share this
     /// surface syntax and its typed endpoint pair.
     FlowUsage(Box<Node<crate::ast::FlowUsage>>),
@@ -317,7 +317,7 @@ pub enum CalcDefBodyElement {
     /// OwnedRedefinition`. The same node
     /// [`crate::ast::OccurrenceBodyElement::AttributeUsage`] and
     /// [`crate::ast::ConstraintDefBodyElement::AttributeUsage`] already carry it in, from the
-    /// same `redefinition_feature_binding` parser (spec42 Gap 61).
+    /// same `redefinition_feature_binding` parser (sysmvp Gap 61).
     AttributeUsage(Box<Node<crate::ast::AttributeUsage>>),
     /// `assert constraint { ... }` member inside a type body (`ScalarValues.kerml`).
     AssertConstraint(Box<Node<crate::ast::AssertConstraintMember>>),
@@ -927,7 +927,7 @@ pub struct ViewpointUsage {
     pub short_name: Option<DeclarationName>,
     /// Every authored typing target in source order (`Typings`, SysML 8.2.2.6.5).
     pub typing: Option<Node<crate::ast::TypingRelationship>>,
-    /// `:>` subsets clause (spec42 gap 25), mirroring [`ViewUsage::subsets`]. Previously parsed
+    /// `:>` subsets clause (sysmvp gap 25), mirroring [`ViewUsage::subsets`]. Previously parsed
     /// by the shared usage header and discarded.
     pub subsets: Option<Node<SubsettingRelationship>>,
     /// `:>>` redefines clause, mirroring [`ViewUsage::redefines`].

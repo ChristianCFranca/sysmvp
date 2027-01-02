@@ -74,7 +74,7 @@ part def Camera {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b629193c0f4e1742aee09ba116291d9cfd45c99fe56f55ae8286f5f59ef13490"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3388d0e909d6dbd71abde2d46aa7bc7450fd35a09c7c26aa56e69858e729092b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/camera.md") (qualified-name "Camera"))) (kind part-def) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/camera.md") (path (named (kind part-def) (name "Camera")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "PictureTaking") (import (shape namespace) (recursive false))))))

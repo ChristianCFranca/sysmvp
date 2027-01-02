@@ -302,7 +302,7 @@ package Advice {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:40c9e30af15c158344d74f681755425d09a7c1d39a4d4424c4efebe65e7c30a8") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5afbbb5bd6dd0bd07cd6abfe6f6e717da18d877fba3877ee13430229edb1ab18") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/advice.sysml") (qualified-name "Advice"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/advice.sysml") (path (named (kind package) (name "Advice")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Definitions") (import (shape namespace) (recursive false))))))

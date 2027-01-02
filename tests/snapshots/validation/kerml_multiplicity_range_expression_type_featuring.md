@@ -53,7 +53,7 @@ package Ranges {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:51d34a9e6fbf62dc8d58eae1bbd8c319b26e2682c5d6b2120775f0ba8147cd47"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e7582c59445216fdda60d1315b0199441dd9464342d19289b5853fa5af588b9b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_multiplicity_range_expression_type_featuring.md") (qualified-name "Ranges"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_multiplicity_range_expression_type_featuring.md") (qualified-name "Ranges::Vehicle"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

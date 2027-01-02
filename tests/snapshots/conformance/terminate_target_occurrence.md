@@ -234,7 +234,7 @@ package TerminateTargetOccurrence {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:46307f9029f2730dcd0d3622ec8220f87e3c36edef020632eafbb007b093c56a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4205ccc95348ff3d45ba48065db69cb1c9381047664aa375a6c004ec64858c5e") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/terminate_target_occurrence.md") (qualified-name "TerminateTargetOccurrence"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/terminate_target_occurrence.md") (path (named (kind package) (name "TerminateTargetOccurrence")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

@@ -61,7 +61,7 @@ package Access {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f011166268f232f9b9a6c3c830d9f59da8d01c3b5502d4865966172558d93857"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:75e9549a19b504701a867136a1cae2f8a60f936a308d6d288e827a4d6b7e364d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_subsetting_featuring_types_connector_end.md") (qualified-name "Access"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_subsetting_featuring_types_connector_end.md") (qualified-name "Access::Engine"))) (kind part-def) (membership (kind owning) (visibility default)))

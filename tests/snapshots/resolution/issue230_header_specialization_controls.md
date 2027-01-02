@@ -38,7 +38,7 @@ package Subjects {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9b14a09cd1a73840e7122400c0ed85a7460836a6f61e609b0adf5a624a5e7170"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:77812baa5d77b8e1f6f6a9686ec77c9edb7843a86be226c60b64fe0feb2bcad1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/issue230_header_specialization_controls.md") (qualified-name "Features"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/issue230_header_specialization_controls.md") (qualified-name "Features::C"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

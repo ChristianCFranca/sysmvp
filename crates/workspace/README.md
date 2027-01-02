@@ -1,6 +1,6 @@
 # workspace
 
-Protocol-neutral source admission and immutable publication ownership for Spec42 hosts.
+Protocol-neutral source admission and immutable publication ownership for SysMVP hosts.
 
 The workspace layer resolves configured libraries, captures a coherent source set, and publishes
 one `Arc<PublishedModel>` for that exact input identity. It does not own semantic rules, maintain a

@@ -9,4 +9,4 @@
 # `cargo snapshot check` / `cargo snapshot update`: the snapshot tool builds every fixture's
 # publication, so it runs in release; the debug profile is 10-30x slower on this workload.
 [alias]
-snapshot = "run --release -p spec42-snapshot --"
+snapshot = "run --release -p sysmvp-snapshot --"

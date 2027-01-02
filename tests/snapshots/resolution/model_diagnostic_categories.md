@@ -87,7 +87,7 @@ package Demo {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ffa33364cc240ee1c6e8e89ebc4533ca0163fee65f17c5218bc07cc397a25759"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3bb95ede8281c84b265e8d30421a1d90921181b7cd7cea9b9add520eb3d1e444"))
   (declarations
     (declaration (id (node (document "memory://snapshot/model_diagnostic_categories.md") (qualified-name "Demo"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model_diagnostic_categories.md") (path (named (kind package) (name "Demo")) (anonymous (kind bare-connect) (ordinal 0))))) (kind bare-connect) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (connectorEnd (reference "controller")) (connectorEnd (reference "sensor")))))

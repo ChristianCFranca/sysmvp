@@ -92,7 +92,7 @@ pub struct ProjectUsage {
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
 pub struct Meta {
-    /// Maps logical source path to archive entry path (identical for Spec42 packs).
+    /// Maps logical source path to archive entry path (identical for SysMVP packs).
     pub index: BTreeMap<String, String>,
     pub created: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]

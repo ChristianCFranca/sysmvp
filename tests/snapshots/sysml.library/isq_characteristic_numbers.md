@@ -3407,7 +3407,7 @@ standard library package ISQCharacteristicNumbers {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:30fdc2aa1e379ec714cf02e586adf26cae9e194900dbfb165ade77686b680837"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a5ae22c2eef76496a1c89c41280e175529d3cfd0e2ae414c64adc025360a60ce"))
   (declarations
     (declaration (id (node (document "memory://snapshot/isq_characteristic_numbers.md") (qualified-name "ISQCharacteristicNumbers"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/isq_characteristic_numbers.md") (path (named (kind library-package) (name "ISQCharacteristicNumbers")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "International System of Quantities and Units\nGenerated on 2025-03-13T15:00:05Z from standard ISO-80000-11:2019 \"Characteristic numbers\"\nsee also https://www.iso.org/standard/64982.html\n\nNote 1: In documentation comments, AsciiMath notation (see http://asciimath.org/) is used for mathematical concepts,\nwith Greek letters in Unicode encoding. In running text, AsciiMath is placed between backticks.\nNote 2: For vector and tensor quantities currently the unit and quantity value type for their (scalar) magnitude is \ndefined, as well as their typical Cartesian 3d VectorMeasurementReference (i.e. coordinate system) \nor TensorMeasurementReference.\n"))))

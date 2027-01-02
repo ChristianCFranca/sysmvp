@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -358,7 +358,7 @@
    "nodes": [
     {
      "reference": 1,
-     "presentationKey": "p:8444409136d86df18a16997e72261b04c7c885b07d54440374c219219e43947b",
+     "presentationKey": "p:76191c030a13c35f39c191783f3d41b8e806c8fc8472b4a95064c7253d4759d5",
      "metaclass": "VerificationCaseDefinition",
      "notationRole": "definition",
      "name": "StabilityTest",
@@ -401,7 +401,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:121d289ae862b507ab00e49a9ae63ac49c96cecf024177c5e42d1744c97d331a",
+     "presentationKey": "p:ec1ee19853b011cdb57df64028d46b6345f59803eaab5557e4c4c39352be013e",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "done",
@@ -426,7 +426,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:e1206fa2bce783ade711ce5ebdef28f6c4289d5f3f7dd975b9dc82d6d201a9b1",
+     "presentationKey": "p:82a590f782e64844edac20131032a14139c1cf553744be28265e69286f3338d3",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "start",
@@ -451,7 +451,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:8b6237cc5fa7c0f0f1d40f1cb05bbd4baeae94ed7c0823951679bb3d5c6f18a9",
+     "presentationKey": "p:c74fd06102f8ca277bfc879f4c2d9132029c530e68a9fb63f6a4adb05eb3798f",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -470,7 +470,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:766cb20978b679da02e33a378b6937a263529c87a9054330cd672c7667cef774",
+     "presentationKey": "p:066f152938246b33e0a162cc73ad5dba4760a285db0ce7aea0c0d888c9796668",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -489,7 +489,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:a037edefb955c450de44e8024287016210813cc19198198e4a79457e25d6152a",
+     "presentationKey": "p:01edcbd032134ba078aa4e4e4d5e81789e88e943e86623e74c6097df1ebea357",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "tilt",
@@ -508,7 +508,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:052e6668026241395927d6e9b534e2daefae6d94b0f680d9decf01736b5058b9",
+     "presentationKey": "p:aba0f263ec049531271770aedc565d22c5ea1fbe3d06fe0864b344e6ddd87f07",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "measure",
@@ -527,7 +527,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:2c692ede3e41147ac7938cf9da03274db167741bc6e615d07f7fc12d600f7e9b",
+     "presentationKey": "p:50e2bcca69ee04e19c4f6b6b88003e37cd053fffef9443341f1bcb3d6208607b",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "ferry",
@@ -744,7 +744,7 @@
    "shortName": null,
    "qualifiedName": "FerryCases::stabilityTest",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
     "range": [
      104,
      9,
@@ -781,7 +781,7 @@
       "shortName": null,
       "qualifiedName": "FerryCases::StabilityTest",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
        "range": [
         77,
         21,

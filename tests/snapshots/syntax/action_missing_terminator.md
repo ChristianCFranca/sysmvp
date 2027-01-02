@@ -28,7 +28,7 @@ package Actions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:a7aa48b5755c7a76b291c78e2dbce99ca6f0c53ddb0eaa0a6c9f67cf8f9fcd9a"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:57faa64727a70a48bb98c89b057e99a0943e3205a6db6b85da8eb7231b50661a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/action_missing_terminator.md") (qualified-name "Actions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/action_missing_terminator.md") (qualified-name "Actions::Next"))) (kind action-def) (membership (kind owning) (visibility default)))

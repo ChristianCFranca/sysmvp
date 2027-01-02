@@ -84,7 +84,7 @@ package EnumerationTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:96c9aed68f05fe7ca184504e8d4ff98a0b82e3a84dbd908576c947b2ee347e73"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d8f3b91f49e42f911541117e8395d34f0eeb488988d6728b72f5cc2c5f7239b4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/enumeration_test.md") (qualified-name "EnumerationTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/enumeration_test.md") (qualified-name "EnumerationTest::Color"))) (kind attribute-def) (membership (kind owning) (visibility default)))

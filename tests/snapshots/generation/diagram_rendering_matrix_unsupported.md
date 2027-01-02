@@ -2,7 +2,7 @@
 ~~~ini
 description=A matrix that omits its relationship and row orientation choices is explicitly unsupported
 type=generate
-libraries=standard-and-spec42-view-renderings
+libraries=standard-and-sysmvp-view-renderings
 plugin=native:diagram
 viewKind=grid-view
 viewDocument=diagram_rendering_matrix_unsupported.md
@@ -12,7 +12,7 @@ viewQualifiedName=Trace::selected
 ~~~sysml
 package Trace {
     private import StandardViewDefinitions::*;
-    private import Spec42ViewRenderings::*;
+    private import SysMVPViewRenderings::*;
     requirement systemNeed;
     rendering openMatrix :> asRelationshipMatrix;
     view selected : GridView {
@@ -33,11 +33,11 @@ package Trace {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8f870770dd4271eedf1ab0b4d658033838aadf08ebc1a0a77a1369fd31f9c4d1") (admitted (standard-library 94) (library 1)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2be0b7754112f49cbb3214f5afd65b03de115ef8ce732cebec67b5c623616bcc") (admitted (standard-library 94) (library 1)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
-    (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (anonymous (kind import) (ordinal 1))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Spec42ViewRenderings") (import (shape namespace) (recursive false))))))
+    (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (anonymous (kind import) (ordinal 1))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "SysMVPViewRenderings") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::openMatrix"))) (kind rendering) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (subsetting (reference "asRelationshipMatrix")))))
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::selected"))) (kind view) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "GridView")))))
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (named (kind view) (name "selected")) (anonymous (kind expose) (ordinal 0))))) (kind expose) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (viewExpose (reference "systemNeed")))))
@@ -49,11 +49,11 @@ package Trace {
       (authored-target "StandardViewDefinitions")
       (outcome (status resolved) (target (node (document "memory://snapshot/sysml.library/standard_view_definitions.md") (qualified-name "StandardViewDefinitions")))))
     (reference (id (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (anonymous (kind import) (ordinal 1))))) (kind namespaceImport) (ordinal 0))
-      (authored-target "Spec42ViewRenderings")
-      (outcome (status resolved) (target (node (document "memory://snapshot/spec42.library/Spec42ViewRenderings.sysml") (qualified-name "Spec42ViewRenderings")))))
+      (authored-target "SysMVPViewRenderings")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysmvp.library/SysMVPViewRenderings.sysml") (qualified-name "SysMVPViewRenderings")))))
     (reference (id (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::openMatrix"))) (kind subsetting) (ordinal 0))
       (authored-target "asRelationshipMatrix")
-      (outcome (status resolved) (target (node (document "memory://snapshot/spec42.library/Spec42ViewRenderings.sysml") (qualified-name "Spec42ViewRenderings::asRelationshipMatrix")))))
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysmvp.library/SysMVPViewRenderings.sysml") (qualified-name "SysMVPViewRenderings::asRelationshipMatrix")))))
     (reference (id (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::selected"))) (kind featureTyping) (ordinal 0))
       (authored-target "GridView")
       (outcome (status resolved) (target (node (document "memory://snapshot/sysml.library/standard_view_definitions.md") (qualified-name "StandardViewDefinitions::GridView")))))
@@ -65,7 +65,7 @@ package Trace {
       (outcome (status resolved) (target (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::systemNeed")))))
   )
   (relationships
-    (relationship (kind subsetting) (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::openMatrix"))) (target (node (document "memory://snapshot/spec42.library/Spec42ViewRenderings.sysml") (qualified-name "Spec42ViewRenderings::asRelationshipMatrix"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::openMatrix"))) (kind subsetting) (ordinal 0)))
+    (relationship (kind subsetting) (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::openMatrix"))) (target (node (document "memory://snapshot/sysmvp.library/SysMVPViewRenderings.sysml") (qualified-name "SysMVPViewRenderings::asRelationshipMatrix"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::openMatrix"))) (kind subsetting) (ordinal 0)))
     (relationship (kind typing) (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::selected"))) (target (node (document "memory://snapshot/sysml.library/standard_view_definitions.md") (qualified-name "StandardViewDefinitions::GridView"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::selected"))) (kind featureTyping) (ordinal 0)))
     (relationship (kind subsetting) (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (named (kind view) (name "selected")) (anonymous (kind rendering) (ordinal 0))))) (target (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::openMatrix"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (named (kind view) (name "selected")) (anonymous (kind rendering) (ordinal 0))))) (kind subsetting) (ordinal 0)))
     (relationship (kind viewExpose) (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (named (kind view) (name "selected")) (anonymous (kind expose) (ordinal 0))))) (target (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::systemNeed"))) (provenance authored) (authored-reference (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (named (kind view) (name "selected")) (anonymous (kind expose) (ordinal 0))))) (kind viewExpose) (ordinal 0)))
@@ -92,7 +92,6 @@ package Trace {
       (effective-type (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::Occurrence")) (source inherited) (from (node (document "memory://snapshot/sysml.library/occurrences.md") (qualified-name "Occurrences::occurrences"))))
       (effective-type (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::Part")) (source inherited) (from (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::parts"))))
       (effective-type (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::Rendering")) (source inherited) (from (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::renderings"))))
-      (supertype (node (document "memory://snapshot/spec42.library/Spec42ViewRenderings.sysml") (qualified-name "Spec42ViewRenderings::asRelationshipMatrix")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item")) (scopes any))
@@ -105,6 +104,7 @@ package Trace {
       (supertype (node (document "memory://snapshot/sysml.library/parts.md") (qualified-name "Parts::parts")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::Rendering")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::renderings")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysmvp.library/SysMVPViewRenderings.sysml") (qualified-name "SysMVPViewRenderings::asRelationshipMatrix")) (scopes any feature))
       (subtype (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (named (kind view) (name "selected")) (anonymous (kind rendering) (ordinal 0)))) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::selected")))
@@ -144,7 +144,6 @@ package Trace {
       (effective-type (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::Rendering")) (source inherited) (from (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::View::viewRendering"))))
       (effective-type (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::Rendering")) (source inherited) (from (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::renderings"))))
       (supertype (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::openMatrix")) (scopes any feature))
-      (supertype (node (document "memory://snapshot/spec42.library/Spec42ViewRenderings.sysml") (qualified-name "Spec42ViewRenderings::asRelationshipMatrix")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/items.md") (qualified-name "Items::Item")) (scopes any))
@@ -159,6 +158,7 @@ package Trace {
       (supertype (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::Rendering")) (scopes any))
       (supertype (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::View::viewRendering")) (scopes any feature))
       (supertype (node (document "memory://snapshot/sysml.library/views.md") (qualified-name "Views::renderings")) (scopes any feature))
+      (supertype (node (document "memory://snapshot/sysmvp.library/SysMVPViewRenderings.sysml") (qualified-name "SysMVPViewRenderings::asRelationshipMatrix")) (scopes any feature))
     )
     (declaration (id (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::systemNeed")))
       (effective-type (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::Anything")) (source inherited) (from (node (document "memory://snapshot/sysml.library/base.md") (qualified-name "Base::things"))))
@@ -195,13 +195,13 @@ package Trace {
     )
   )
   (query (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (range (start 2 19) (end 2 42)) (probe (position 2 19))
-    (reference (id (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (anonymous (kind import) (ordinal 1))))) (kind namespaceImport) (ordinal 0) (authored-target "Spec42ViewRenderings")
-      (outcome (status resolved) (target (node (document "memory://snapshot/spec42.library/Spec42ViewRenderings.sysml") (qualified-name "Spec42ViewRenderings")))))
+    (reference (id (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (path (named (kind package) (name "Trace")) (anonymous (kind import) (ordinal 1))))) (kind namespaceImport) (ordinal 0) (authored-target "SysMVPViewRenderings")
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysmvp.library/SysMVPViewRenderings.sysml") (qualified-name "SysMVPViewRenderings")))))
     )
   )
   (query (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (range (start 4 28) (end 4 48)) (probe (position 4 28))
     (reference (id (source (node (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (qualified-name "Trace::openMatrix"))) (kind subsetting) (ordinal 0) (authored-target "asRelationshipMatrix")
-      (outcome (status resolved) (target (node (document "memory://snapshot/spec42.library/Spec42ViewRenderings.sysml") (qualified-name "Spec42ViewRenderings::asRelationshipMatrix")))))
+      (outcome (status resolved) (target (node (document "memory://snapshot/sysmvp.library/SysMVPViewRenderings.sysml") (qualified-name "SysMVPViewRenderings::asRelationshipMatrix")))))
     )
   )
   (query (document "memory://snapshot/diagram_rendering_matrix_unsupported.md") (range (start 5 20) (end 5 28)) (probe (position 5 20))
@@ -226,7 +226,7 @@ package Trace {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:ba5442ecba82f0929cb250f4b52c243cdca1d4b79db8ef90693875724c4f810b",
+  "modelDigest": "blake3:fa19bee393b601c90ba0b012277df49bcdd9b78179b9ea255324b215826df3a9",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_rendering_matrix_unsupported.md",
@@ -315,7 +315,7 @@ package Trace {
         "name": "systemNeed",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:1a3c50b98858f69358ebe6b71c64a93827bcd72e143ff74f9b349212d7fce804",
+        "presentationKey": "p:1d83acc367dd2801b6087a9d89b6e02682d3a16507e6434180ae9b9e72a56945",
         "reference": 2,
         "source": 0,
         "stateSubaction": null,

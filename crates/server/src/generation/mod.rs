@@ -142,7 +142,7 @@ pub struct GenerationReport {
     pub publication_obstacles: Vec<String>,
     pub generator_digest: String,
     pub api_version: String,
-    pub spec42_version: String,
+    pub sysmvp_version: String,
     pub validation_errors: usize,
     pub validation_warnings: usize,
     pub model_diagnostics: Vec<ModelDiagnosticRecord>,
@@ -164,7 +164,7 @@ struct GenerationManifest {
     generator_digest: String,
     model_digest: String,
     generator_api_version: String,
-    spec42_version: String,
+    sysmvp_version: String,
     artifacts: BTreeMap<String, String>,
 }
 
@@ -272,7 +272,7 @@ pub fn run_generate(cli: &Cli, args: &GenerateArgs) -> Result<ExitCode, String> 
         .map_err(|error| format!("generator model is unavailable: {error}"))?,
     );
     let model_digest = model.model_digest();
-    let spec42_version = model.spec42_version().to_owned();
+    let sysmvp_version = model.sysmvp_version().to_owned();
     let execution = match runtime.execute_prepared(
         &prepared,
         Arc::clone(&model),
@@ -306,7 +306,7 @@ pub fn run_generate(cli: &Cli, args: &GenerateArgs) -> Result<ExitCode, String> 
         &execution.artifacts,
         &execution.generator_digest,
         &model_digest,
-        &spec42_version,
+        &sysmvp_version,
         previous_manifest.as_ref(),
     );
     let output_plan_started = Instant::now();
@@ -380,7 +380,7 @@ pub fn run_generate(cli: &Cli, args: &GenerateArgs) -> Result<ExitCode, String> 
             .collect(),
         generator_digest: execution.generator_digest,
         api_version: GENERATOR_ABI_VERSION.to_string(),
-        spec42_version,
+        sysmvp_version,
         validation_errors,
         validation_warnings,
         model_diagnostics,
@@ -420,7 +420,7 @@ fn manifest_for(
     artifacts: &ArtifactSet,
     generator_digest: &str,
     model_digest: &str,
-    spec42_version: &str,
+    sysmvp_version: &str,
     retained: Option<&GenerationManifest>,
 ) -> GenerationManifest {
     GenerationManifest {
@@ -428,7 +428,7 @@ fn manifest_for(
         generator_digest: generator_digest.to_owned(),
         model_digest: model_digest.to_owned(),
         generator_api_version: GENERATOR_ABI_VERSION.to_string(),
-        spec42_version: spec42_version.to_owned(),
+        sysmvp_version: sysmvp_version.to_owned(),
         artifacts: retained
             .iter()
             .flat_map(|manifest| manifest.artifacts.clone())
@@ -535,8 +535,8 @@ fn commit_outputs(
     // Staging and the swap both go through the executor, so what production runs is exactly
     // what the fault sweep covers. A unique suffix keeps concurrent runs from colliding.
     let unique = std::process::id();
-    let stage_path = parent.join(format!(".spec42-stage-{unique}"));
-    let backup_root = parent.join(format!(".spec42-backup-{unique}"));
+    let stage_path = parent.join(format!(".sysmvp-stage-{unique}"));
+    let backup_root = parent.join(format!(".sysmvp-backup-{unique}"));
     let manifest_bytes = serde_json::to_vec_pretty(manifest)
         .map_err(|error| format!("failed to encode generation manifest: {error}"))?;
     let staged: Vec<(String, Vec<u8>)> = artifacts
@@ -897,7 +897,7 @@ mod tests {
         fs::create_dir(&output).unwrap();
         fs::write(output.join("keep.txt"), b"keep").unwrap();
         let set = artifacts(&[("nested/a.bin", &[0, 255]), ("b.txt", b"new")]);
-        let manifest = manifest_for(&set, "generator", "model", "spec42", None);
+        let manifest = manifest_for(&set, "generator", "model", "sysmvp", None);
         commit(&output, &set, &manifest).unwrap();
         assert_eq!(fs::read(output.join("keep.txt")).unwrap(), b"keep");
         assert_eq!(fs::read(output.join("nested/a.bin")).unwrap(), [0, 255]);

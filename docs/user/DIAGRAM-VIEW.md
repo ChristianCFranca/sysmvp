@@ -264,7 +264,7 @@ lifelines at the start of each open phase, since a page has no boxes that follow
 
 SysMVP uses the shorthand notation in SysML v2 Table 23 and §8.2.3.25. Definitions use square-cornered boxes and usages use rounded boxes. An actor appears as a stick figure and a subject appears in a separate box labelled `subject`. Plain lines join the parameters to the case. A solid line with an open arrowhead labelled `«include»` points from the including case to the included case. A case can appear on its own when the view shows neither a subject nor actors. A case shows the text of its objective. One that it takes from its definition starts with `^`, and is left to the definition when the view shows that too.
 
-The view's exposes and filters determine which nodes appear. A parameter line or include arrow appears only when the view shows both ends. The [ticket-machine model](https://github.com/elan8/spec42/blob/main/tests/fixtures/use_case_general_view.sysml) contains two General Views you can compare. [OMG SysML v2, Part 1](https://www.omg.org/spec/SysML/2.0/Language/PDF)
+The view's exposes and filters determine which nodes appear. A parameter line or include arrow appears only when the view shows both ends. The [ticket-machine model](https://github.com/ChristianCFranca/sysmvp/blob/main/tests/fixtures/use_case_general_view.sysml) contains two General Views you can compare. [OMG SysML v2, Part 1](https://www.omg.org/spec/SysML/2.0/Language/PDF)
 
 Where a view cannot be drawn completely, the panel reports the reason instead of guessing. Coverage
 per release is tracked in the [conformance matrix](../reference/CONFORMANCE-MATRIX.md), and how
@@ -499,9 +499,9 @@ compartment of the requirement.
 
 ## Requirement traceability matrices
 
-The matrix renderings ship with SysMVP in the `Spec42ViewRenderings` library, so no library
+The matrix renderings ship with SysMVP in the `SysMVPViewRenderings` library, so no library
 path or import is needed. In a Grid view, expose the requirements and the related elements,
-then select a rendering from `Spec42ViewRenderings`, or let **Create View** write the satisfaction
+then select a rendering from `SysMVPViewRenderings`, or let **Create View** write the satisfaction
 matrix of a package that holds both. Where another package satisfies the requirements, **Create
 View** offers the traceability matrix with it.
 

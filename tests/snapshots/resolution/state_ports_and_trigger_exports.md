@@ -46,7 +46,7 @@ package StateExports {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:415b7f9d1a0607a0b9bc48aad962f549249f96f0b256757719bc844c19b99224") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5dda9893b9e1474b5e94dbea6d7d9d7b1e67e5c63b4b8fda399936ce2e845482") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/state_ports_and_trigger_exports.md") (qualified-name "StateExports"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/state_ports_and_trigger_exports.md") (path (named (kind package) (name "StateExports")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

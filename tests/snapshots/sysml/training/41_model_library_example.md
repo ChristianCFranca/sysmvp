@@ -89,7 +89,7 @@ library package 'Model Library Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e37a46fb77ad6f73c763ab684032fe2da8cdae998e1202f0d2bd758afc3e7d0c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3e9d468c9e70756cf0548f52d60778d3f7d383f8122e2e7c0de34b1ff643738b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/41_model_library_example.md") (qualified-name "Model Library Example"))) (kind library-package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/41_model_library_example.md") (path (named (kind library-package) (name "Model Library Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

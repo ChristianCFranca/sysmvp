@@ -130,7 +130,7 @@ package 'Interaction Example-2' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:d42535aa04c1bdc154af4138f42f0b3aa91583e2053fbd72e5bfe03a9a4815ea"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:73b18244c5d639496b880b1745313ac251ef77dd56d9e15e9c2224321ec4fa1a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/27_interaction_example_2.md") (qualified-name "Interaction Example-2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/27_interaction_example_2.md") (path (named (kind package) (name "Interaction Example-2")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Event Occurrence Example") (import (shape namespace) (recursive false))))))

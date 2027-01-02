@@ -39,7 +39,7 @@ probe direct_inherited_features.md 9 15
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b10ba4aa2004c198c115bcf54dd5ca863c9d851909ec8896b26cf87ce72e9cf1"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0b0227c47cdd64ff13b4cff433bec1ee652919dccff9407c749e6a304198c221"))
   (declarations
     (declaration (id (node (document "memory://snapshot/direct_inherited_features.md") (qualified-name "Inheritance"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/direct_inherited_features.md") (qualified-name "Inheritance::Ancestor"))) (kind part-def) (membership (kind owning) (visibility default)))

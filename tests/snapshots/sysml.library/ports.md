@@ -126,7 +126,7 @@ standard library package Ports {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c933abe93970607fe517b114967282b7f39be65cc8ec87e4261d6b40c29ab896"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:874da7e763c4938fb92834402957a4302d27273928654fb41ea90a61f60b4723"))
   (declarations
     (declaration (id (node (document "memory://snapshot/ports.md") (qualified-name "Ports"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/ports.md") (path (named (kind library-package) (name "Ports")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for ports and related structural elements \nin the SysML language.\n"))))

@@ -106,7 +106,7 @@ package 'Decision Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2bcf9ed996bc87657916ba78b20c15ffb23369ef864dff7f0394eb7daaadc85c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:622e547ba6b0929d3682bd9f7d1ab9d9c2e1ec9b46ec402e97a1fce98b735b4a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/17_decision_example.md") (qualified-name "Decision Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/17_decision_example.md") (path (named (kind package) (name "Decision Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

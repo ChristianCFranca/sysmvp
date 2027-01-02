@@ -52,7 +52,7 @@ package Client {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:50868d32184d574fb3f8e5a15af1c0b37dc532ec31fa2dc47cba89da7cb7b74e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:24f4abee7356d48949a442840079cf8e6da2dc20993850f2c71e223e64f241a5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/import_conformance_outcomes.md") (qualified-name "Client"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/import_conformance_outcomes.md") (path (named (kind package) (name "Client")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Source") (import (shape namespace) (recursive false))))))

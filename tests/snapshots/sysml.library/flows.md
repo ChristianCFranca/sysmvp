@@ -522,7 +522,7 @@ standard library package Flows {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fd84b36fec2367f8f48e0c3afbb4eeaa2a7bdbe480a1d6f227ce6fb0493ef686"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ae01cd76885fdf6bcc4c15cb7055f513610fd7f40474566e75567c190b3e930e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/flows.md") (qualified-name "Flows"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/flows.md") (path (named (kind library-package) (name "Flows")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for flows and related behavioral elements \nin the SysML language.\n"))))

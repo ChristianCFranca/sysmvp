@@ -59,7 +59,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3ccc0a5120126a876122bbf542b65a4d02b948f7eee47fdadabc1beee276712d") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d9af03dffa338f514ec238819d9f83c630ac86fb191ef53ebb92f89c953a9cfe") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/accept_payload_parameter.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/accept_payload_parameter.md") (qualified-name "P::Focus"))) (kind action-def) (membership (kind owning) (visibility default)))

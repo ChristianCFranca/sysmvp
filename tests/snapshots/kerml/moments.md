@@ -165,7 +165,7 @@ package Moments {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d6cc955a42b447ef2b188812b33cbe31d5eb008743d8ea5126eafd29d00f45ef"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2186eb2b88d845b0d1c6db82e8958f11b49e6b56ec536fb489204cceba0e3239"))
   (declarations
     (declaration (id (node (document "memory://snapshot/moments.md") (qualified-name "Moments"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/moments.md") (path (named (kind package) (name "Moments")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "Occurrences::Life") (import (shape membership) (recursive false))))))

@@ -44,7 +44,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ce91dd74cb154db7c5dcf30e50cc5a80785e6cc0f7ba5622e26cb150a7f0b22b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1ccf69f28a0a03b8b3980a3b66a4338d79a95c10c68d90857bd5bfca98528196"))
   (declarations
     (declaration (id (node (document "memory://snapshot/implicit_redefinition.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/implicit_redefinition.md") (qualified-name "P::Base"))) (kind part-def) (membership (kind owning) (visibility default)))

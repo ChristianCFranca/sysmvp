@@ -42,7 +42,7 @@ package BrowserProbe {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:638aa0c870ecf7db2ff7b04d8869f338f1e44c4ef124c60f9e98fbca3e6e63dc") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:06654f6e37d6a074cbfffd641c0c1f355a6a23b5636bf162db4e8bc47b106d19") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/structure.kerml") (qualified-name "KernelModel"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/structure.kerml") (qualified-name "KernelModel::Holder"))) (kind class-def) (membership (kind owning) (visibility default)))
@@ -156,7 +156,7 @@ package BrowserProbe {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:2234461f210650fd36a3325d63811e2f179ff9dc114144235a4159821292b930",
+  "modelDigest": "blake3:31782ffa7e0436b649cd81c87690c4804f025374e2d25a9907d2e903fecb2947",
   "documents": [
     {
       "uri": "memory://snapshot/structure.kerml",
@@ -310,7 +310,7 @@ package BrowserProbe {
         "name": "Holder",
         "notationRole": "unsupported",
         "owner": null,
-        "presentationKey": "p:f11e16283f9313cd8a04594aad51b83111aa5b15cb479d4af6776745c3f6d3b9",
+        "presentationKey": "p:fcea104656fb910c6709ef5f59f94ac2136b741a131a71f6c8c5e87a91162788",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -329,7 +329,7 @@ package BrowserProbe {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:c629a3298aa9a7f15d55321f343de1ebef1be2aa8c87ca7bb643b9ca587b67d7",
+        "presentationKey": "p:d6ada2d7fc4c5a745b9d82444cf8c9b17e2f50c436030f04ffd0c39c8691b578",
         "reference": 4,
         "source": 1,
         "stateSubaction": null,

@@ -39,7 +39,7 @@ package Presentation {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d9c09f35ba5003f4802ab0ff0553b0cff5dccbe6a6e82e23389c9b8af61fb744") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5deec3413a1409b696f7ca01dca49ab8a030cb6b43a678eac5f1aaded33495e0") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Presentation"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Presentation")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))
@@ -947,7 +947,7 @@ package Presentation {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:cd851e2165de586a599dcc3045240bad7b8611a1f5d80e53f3220dca09590d9f",
+  "modelDigest": "blake3:58eddd33959fd447c51e663144023b34aa075b45775fccccc1dff70a422e632a",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -1531,7 +1531,7 @@ package Presentation {
         "name": "I",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:8adf2b05d311f6b00621e3d1ac01a7c3e59b56713da38a5816edb3bbe167a62d",
+        "presentationKey": "p:73f1146f1741788342f649f9be84a16b354e44c420c2e1d3b524eef5093fd35d",
         "reference": 5,
         "source": 1,
         "stateSubaction": null,
@@ -1558,7 +1558,7 @@ package Presentation {
         "name": "x",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:a4bc911dc06d04c1effd80c49b77376bd350a2b34618af8a9ebc4e2a480ff92f",
+        "presentationKey": "p:089f3867b67be299b2e246c48f0bb01bcf8dbec348f3d44187e95394554fb13a",
         "reference": 6,
         "source": 2,
         "stateSubaction": null,
@@ -1583,7 +1583,7 @@ package Presentation {
         "name": "o",
         "notationRole": "usage",
         "owner": 1,
-        "presentationKey": "p:4b8164fcbbf7d08d02d2a1107587325aaf69ebd079c7aac8ffa867bfe7d7ec1a",
+        "presentationKey": "p:5d05cfd0610f1ac61f8edffdcd4a18f19559322a2b17ae9ff68227efea59a4d9",
         "reference": 12,
         "source": 0,
         "stateSubaction": null,
@@ -1617,7 +1617,7 @@ package Presentation {
         "name": "y",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:940b1111f3c4791e65b6d022d6358bc1c6147a5da5aad88b47638bf181e7f825",
+        "presentationKey": "p:c64ccaf315c6fc9ce1588cbd32bd62c5113b9fb9217a49866cdf04c269dc0feb",
         "reference": 7,
         "source": 4,
         "stateSubaction": null,
@@ -1642,7 +1642,7 @@ package Presentation {
         "name": "local",
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:6593333f1361d131a354a38cb436d561e73267bbb2f96aef39e9ff62a3be0be3",
+        "presentationKey": "p:dbb0eaee7c1352093d74e3d97d29844c326e99015d611b014cc34df566394f77",
         "reference": 8,
         "source": 6,
         "stateSubaction": null,
@@ -1661,7 +1661,7 @@ package Presentation {
         "name": "o",
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:730f8fdb23ac7717d89c506d8a727d54a19c931324c6b34f2b3c749b24063df0",
+        "presentationKey": "p:1f8c049e139cd4a005f6ff72649cc881fa9acf0e8318a47c92d4f5ced055a5f2",
         "reference": 12,
         "source": 0,
         "stateSubaction": null,
@@ -1688,7 +1688,7 @@ package Presentation {
         "name": "annotated",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:f465a5e0eb9fc85f4581ac11f2923df3fbe85411e1ac8dd5e311b0eaaf661d3c",
+        "presentationKey": "p:09956be6cbbaac3831d2088341f505956b3f2392acb2456d770797768d5210f7",
         "reference": 13,
         "source": 16,
         "stateSubaction": null,
@@ -1715,7 +1715,7 @@ package Presentation {
         "name": null,
         "notationRole": "annotation",
         "owner": 6,
-        "presentationKey": "p:a9a5225cd4f0087c9abba71ad6bd16dc82cff4115a4005fea745f5886f10841a",
+        "presentationKey": "p:08ccb45fcb84e2e7e2dbe47cdd2af53ab84159b1157de08731b66e055dc277ce",
         "reference": 20,
         "source": 17,
         "stateSubaction": null,
@@ -1740,7 +1740,7 @@ package Presentation {
         "name": "text",
         "notationRole": "reference-usage",
         "owner": 7,
-        "presentationKey": "p:587deb43bfb47a6c2e52d45e5e833946d505d30ba25141b02a369f7a5623d476",
+        "presentationKey": "p:c5e6c70ca9833e1e7a2efcc50bd69b84d366d1e734c0d5275adaf2422812c4cc",
         "reference": 15,
         "source": 19,
         "stateSubaction": null,
@@ -1776,7 +1776,7 @@ package Presentation {
         "name": "Child",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:9dcd5f615296ea8cac0ef991f46810ff1ef32423751bc18456a10ead95180250",
+        "presentationKey": "p:64a2392afaea9278def5593e2342e5988b71883bb57088fac0726d0e74d8c0af",
         "reference": 3,
         "source": 7,
         "stateSubaction": null,
@@ -1796,7 +1796,7 @@ package Presentation {
         "nameIsImplied": true,
         "notationRole": "reference-usage",
         "owner": 9,
-        "presentationKey": "p:5b3834ee767cb3bc064be1efd2d144acd477c9176333fe4eaf1cae93d7e6ea27",
+        "presentationKey": "p:00f7f27d453be800fb2af9fed7bfa3b4d0b60740237bbc115ed8a55489169bd3",
         "reference": 18,
         "source": 9,
         "stateSubaction": null,
@@ -1817,7 +1817,7 @@ package Presentation {
         "nameIsImplied": true,
         "notationRole": "reference-usage",
         "owner": 9,
-        "presentationKey": "p:910c72270f81aed724d4e69839e62ac108500cb933cf32e5591ea929ce8c0900",
+        "presentationKey": "p:a22a3711f2d577e757e0b1041fb3f32e7d470fdaf446e9ed2dbeece452b936b6",
         "reference": 19,
         "source": 11,
         "stateSubaction": null,
@@ -1837,7 +1837,7 @@ package Presentation {
         "name": null,
         "notationRole": "unsupported",
         "owner": 9,
-        "presentationKey": "p:74efe4b4decc5c91c89aa25d061e546aa643709b265a8e9fa7886e1340d6c2b9",
+        "presentationKey": "p:70ffb8aedf3e671b9a9994662291d1f9e693046d8bab75a29b6b5cbae52e2bcb",
         "reference": 17,
         "source": 13,
         "stateSubaction": null,

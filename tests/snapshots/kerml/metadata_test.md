@@ -151,7 +151,7 @@ package MetadataTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9c3482b168c4f851c1a11173ab87c7ab87af6bf26ca244661f573ecc80e0af03"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6a4ec7913737078397a6640165e3113c443077452e5817b34a9048670c401d98"))
   (declarations
     (declaration (id (node (document "memory://snapshot/metadata_test.md") (qualified-name "MetadataTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/metadata_test.md") (path (named (kind package) (name "MetadataTest")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "User Defined Extensions") (import (shape namespace) (recursive false))))))

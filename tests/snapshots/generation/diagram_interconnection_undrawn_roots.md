@@ -77,7 +77,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e33e747de591c70d2f7cf72fc1aab4c66d6c9559fafaffa000c180b7a30cf3c2") (admitted (standard-library 1)))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8b8e93e220454e008e0e12917a51f393da6958700486d40e066ec736230569c6") (admitted (standard-library 1)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Model")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -172,7 +172,7 @@ package Model {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:fe7ecff5ebd4be636b1c933162e7594687c34c8d4c5f560676a373964130d885",
+  "modelDigest": "blake3:b43992d1b919d994906ce828d85a3286bc4d94056c21e33c8af2c4e79c9d93fd",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -309,7 +309,7 @@ package Model {
         "name": "Tank",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:911a358b796b9efa2ed1652e113da1c9415596af91641b2852fe49fe6be0f9da",
+        "presentationKey": "p:c0a2f2896fb73486178487548fdccebe6811312579e4af624b9dc15b3bf2d66a",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -328,7 +328,7 @@ package Model {
         "name": "gauge",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:3dcecb87c9dfe7b6702c9dfcb8696aba1e014a3283aa6e2a27601e81f672bef4",
+        "presentationKey": "p:9e8061f7c9d8788e69b6291dfa2cbf8778cc9aa3266189d38af234edec2980b3",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,

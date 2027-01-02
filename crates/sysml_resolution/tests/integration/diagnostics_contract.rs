@@ -209,7 +209,7 @@ fn filter_with_unresolvable_metadata_target_stays_unresolved() {
 fn verify_requirement_bare_reference_surfaces_the_targeted_parser_diagnostic() {
     // Parser `elan8/sysml-v2-parser#139` (elan8/spec42#140): `verify requirement <feature-chain>;`
     // is invalid (the `requirement` keyword needs a declaration), and the parser now recovers it
-    // as `verify_requirement_expects_declaration` with a `verify <chain>;` fix. spec42 passes the
+    // as `verify_requirement_expects_declaration` with a `verify <chain>;` fix. sysmvp passes the
     // parser's code and message through verbatim -- this locks that it does not regress to the
     // generic `recovered_requirement_body_element`.
     let request = sysml_resolution::BuildRequest::new(

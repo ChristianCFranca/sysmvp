@@ -29,7 +29,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ee6173168ba7a985b1a62afebb1752f269a75134181644d7e6da3ebc508dc3c5"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:75bfd6663c1ad21b8b8ef28162ccfd52597f0e0345ca8dd938d73c07cf1a1499"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_select_expression_result_specialization.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_select_expression_result_specialization.md") (qualified-name "Model::selected"))) (kind kerml-feature) (membership (kind feature) (visibility default)) (feature-value (kind bind) (value (node (document "memory://snapshot/kerml_select_expression_result_specialization.md") (path (named (kind package) (name "Model")) (named (kind kerml-feature) (name "selected")) (anonymous (kind kerml-expression) (ordinal 0))))) (result (node (document "memory://snapshot/kerml_select_expression_result_specialization.md") (path (named (kind package) (name "Model")) (named (kind kerml-feature) (name "selected")) (anonymous (kind kerml-expression) (ordinal 0)) (anonymous (kind kerml-feature) (ordinal 0)))))))

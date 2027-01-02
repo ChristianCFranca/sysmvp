@@ -82,7 +82,7 @@ package Mixed {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2a06359c8fed1f778ca0c147773b10127cc435f55e62bb729e222835693fc70c") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:955be04e47fa8ad3c492ed924c8cf6b3cdc5c829e7de6088e0dc5ad15305364b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/port_direction_mixed.md") (qualified-name "Mixed"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/port_direction_mixed.md") (qualified-name "Mixed::ConjugatedEngine"))) (kind part-def) (membership (kind owning) (visibility default)))

@@ -330,7 +330,7 @@ fn the_fuzz_workspace_does_not_reach_the_parser_directly() {
 
 #[test]
 fn the_manifest_scanner_sees_inline_renamed_and_inherited_forms_and_ignores_the_package_name() {
-    let dir = std::env::temp_dir().join(format!("spec42-authority-chain-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("sysmvp-authority-chain-{}", std::process::id()));
     fs::create_dir_all(&dir).unwrap();
     let manifest = dir.join("Cargo.toml");
     fs::write(

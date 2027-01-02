@@ -34,7 +34,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c0f66d2b332b0554a49a548cddcf959df565242573bbf7ee5290d49e24b41a56"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9f465e573893ef0ec0b5f69ea4d23c7d4451c29db019548d3992fcfe651b54e1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagnostic_canonical_order.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagnostic_canonical_order.md") (qualified-name "P::bad_first"))) (kind part) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "MissingFirst")))))

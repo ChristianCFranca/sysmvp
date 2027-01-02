@@ -1,4 +1,4 @@
-//! JSON serialisation of the typed `PublishedModelProjection` for `spec42 model-export
+//! JSON serialisation of the typed `PublishedModelProjection` for `sysmvp model-export
 //! --format json`.
 //!
 //! The projection itself is an in-process value owned by `sysml_query`: elements are `SymbolId`s,

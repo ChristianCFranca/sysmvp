@@ -23,7 +23,7 @@ to exactly one normalized `8.3.*` PDF heading. Missing or ambiguous mappings are
 never guesses or emits a clause without that evidence.
 
 ```sh
-cargo run --locked -p spec42-constraint-manifest -- refresh \
+cargo run --locked -p sysmvp-constraint-manifest -- refresh \
   --kerml /path/to/KerML.xmi \
   --sysml /path/to/SysML.xmi \
   --kerml-pdf /path/to/KerML-formal-26-03-01.pdf \
@@ -34,7 +34,7 @@ cargo run --locked -p spec42-constraint-manifest -- refresh \
 Audit a checked-in manifest against the same explicit inputs:
 
 ```sh
-cargo run --locked -p spec42-constraint-manifest -- audit \
+cargo run --locked -p sysmvp-constraint-manifest -- audit \
   --kerml /path/to/KerML.xmi \
   --sysml /path/to/SysML.xmi \
   --kerml-pdf /path/to/KerML-formal-26-03-01.pdf \
@@ -42,7 +42,7 @@ cargo run --locked -p spec42-constraint-manifest -- audit \
   --manifest specifications/constraint_manifest.toml
 ```
 
-Consumers use the `spec42_constraint_manifest` library API rather than re-parsing or
+Consumers use the `sysmvp_constraint_manifest` library API rather than re-parsing or
 reclassifying manifest entries.
 
 The manifest also preserves closed, officially reported corrections where a pinned XMI

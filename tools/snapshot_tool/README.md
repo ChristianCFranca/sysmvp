@@ -1,6 +1,6 @@
-# Spec42 standalone snapshots
+# SysMVP standalone snapshots
 
-`spec42-snapshot` is the source-to-golden harness for semantic-model snapshots. It is a separate
+`sysmvp-snapshot` is the source-to-golden harness for semantic-model snapshots. It is a separate
 command-line runner, not a Rust integration test and not an `insta` assertion layer.
 
 Each Markdown file is a test case. The runner reads its `# SOURCE` section, builds the opaque
@@ -56,7 +56,7 @@ complete worker batch succeeds.
 
 Run it from the repository root:
 
-`cargo snapshot` is an alias in `.cargo/config.toml` for `cargo run --release -p spec42-snapshot --`;
+`cargo snapshot` is an alias in `.cargo/config.toml` for `cargo run --release -p sysmvp-snapshot --`;
 the tool builds every fixture's publication, and the debug profile is 10-30x slower on that.
 
 ```sh
@@ -530,8 +530,8 @@ sequential/parallel parity.
 A fixture with `type=generate` selects a generator in `META`. Selection is closed: fixtures cannot
 provide filesystem paths. Conformance fixtures run a repository-owned WebAssembly plugin, named in
 the canonical `conformance:<name>` form (the legacy bare name remains accepted). Diagram fixtures
-use `native:diagram`, Spec42's built-in diagram product (`crates/diagram_product`), exactly as the
-LSP and `spec42 diagram` produce it:
+use `native:diagram`, SysMVP's built-in diagram product (`crates/diagram_product`), exactly as the
+LSP and `sysmvp diagram` produce it:
 
 ```markdown
 # META

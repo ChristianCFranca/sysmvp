@@ -207,7 +207,7 @@ package F {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:250b36208a819102f9268cf6140e2ee2e7d6ac69b82133ed1c41f83a2397db8b"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:cf11cf09b6bfcf5a72a943eb0ec3233e4a0e7ba1e357c9705aff688421d96b10"))
   (declarations
     (declaration (id (node (document "memory://snapshot/actor.sysml") (qualified-name "C"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/actor.sysml") (qualified-name "C::C"))) (kind part-def) (membership (kind owning) (visibility default)))

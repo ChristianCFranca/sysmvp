@@ -35,7 +35,7 @@ package GeneratedSpecializationKermlMetadata {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4b3f8f3aa98ec6d6e87f7a2ac59fae1039b61c3de544df2f7d72c2ff795cf587") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4aa95cd6dcd833f8a4d056585e8fa0c46602e2d53de6b2738dbf4e5c15c82fa1") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_library_specialization_kerml_metadata_feature.md") (qualified-name "GeneratedSpecializationKermlMetadata"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_library_specialization_kerml_metadata_feature.md") (qualified-name "GeneratedSpecializationKermlMetadata::Marker"))) (kind kerml-metaclass) (membership (kind owning) (visibility default)))

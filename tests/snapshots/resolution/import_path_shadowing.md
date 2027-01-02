@@ -49,7 +49,7 @@ probe model.sysml 4 18 imports=B fix-imports
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3be3dd882aca5a71a59ee056bdc76613bc11bf15064266dec59dbad3e91c5820"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:5f25f91010d860b47e88b4e3de1cba825ceb869a8164d6baa59fd8f1831b0cb3"))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "A"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "A::B"))) (kind part-def) (membership (kind owning) (visibility default)))

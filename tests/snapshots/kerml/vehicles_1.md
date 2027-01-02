@@ -149,7 +149,7 @@ package Vehicles_1 {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:94509e43094d50c491a22656bfcb20bd5914e13b84402dc803e32ab82f4f5918"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:73b16e66156751e0f004ef3a6792199fb6cd3dda32b8ea64d4abb79d65c3a6a1"))
   (declarations
     (declaration (id (node (document "memory://snapshot/vehicles_1.md") (qualified-name "Vehicles_1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/vehicles_1.md") (path (named (kind package) (name "Vehicles_1")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::String") (import (shape membership) (recursive false))))))

@@ -175,7 +175,7 @@ package TimeVaryingSteps {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c6ae158e1c39a3dfb86dd07c01d7a075be7fc1256352203fdb65605675b19ea8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:402a09f3e6025da09ae9d469c090446ffc17b810ef77502e28ae89c07765df50"))
   (declarations
     (declaration (id (node (document "memory://snapshot/time_varying_steps.md") (qualified-name "TimeVaryingSteps"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/time_varying_steps.md") (qualified-name "TimeVaryingSteps::Camera"))) (kind kerml-structure) (membership (kind owning) (visibility default)))

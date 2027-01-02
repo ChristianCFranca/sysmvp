@@ -27,7 +27,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:fdb055c6ed43dc036f9d2d0725e264c3c07d15ac7aa0390926cc34976c806dce"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b8c854a4310128d440923e455f288882059293020df7050d2eb0a103cbb08b33"))
   (declarations
     (declaration (id (node (document "memory://snapshot/unresolved.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/unresolved.md") (qualified-name "P::engine"))) (kind part) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "MissingEngine")))))

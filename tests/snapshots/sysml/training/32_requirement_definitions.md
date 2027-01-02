@@ -108,7 +108,7 @@ package 'Requirement Definitions' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:426d35b705c02003045d4981955b15b72977b98e39ac02d1de08b8ec8adb51e2"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6a7d6a719242bc738b2870d2d45aeed4b4dddec0271ed067c5aba98337f3032f"))
   (declarations
     (declaration (id (node (document "memory://snapshot/32_requirement_definitions.md") (qualified-name "Requirement Definitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/32_requirement_definitions.md") (path (named (kind package) (name "Requirement Definitions")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))

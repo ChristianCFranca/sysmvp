@@ -2,8 +2,8 @@
 
 use std::fs;
 
-use spec42::cli::{CheckArgs, Cli, OutputFormat};
-use spec42::perform_check;
+use sysmvp::cli::{CheckArgs, Cli, OutputFormat};
+use sysmvp::perform_check;
 use tempfile::TempDir;
 
 #[test]

@@ -19,7 +19,7 @@ package MyPkg {;}
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f1b53c1b427914a7063a3ccb23a1e86a7b9b362dc23ce358d41760b04bc52807"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:05fff84af4af46d770c563795998bf09e9ed58541b1bdfb9b44f94b1d8b0f532"))
   (declarations
     (declaration (id (node (document "memory://snapshot/empty_member_in_package.md") (qualified-name "MyPkg"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/empty_member_in_package.md") (path (named (kind package) (name "MyPkg")) (anonymous (kind default-reference) (ordinal 0))))) (kind default-reference) (membership (kind feature) (visibility default)))

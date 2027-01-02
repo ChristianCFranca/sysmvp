@@ -62,7 +62,7 @@ abstract part def Container {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:2d9646cebd39163276252ce264a393e4b6a9cb9a63ba140699260bae461bbbe2"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:cf08b972e7e251c2910c9e14043ce54c3dcdbf97e1aa3d50785cc193f139092b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/coverage_abstract_defs.md") (qualified-name "AbstractEvent"))) (kind occurrence-def) (membership (kind owning) (visibility default)) (facts (modifiers abstract)))
     (declaration (id (node (document "memory://snapshot/coverage_abstract_defs.md") (qualified-name "AbstractPerson"))) (kind occurrence-def) (membership (kind owning) (visibility default)) (facts (modifiers abstract individual) (individual-multiplicity (node (document "memory://snapshot/coverage_abstract_defs.md") (path (named (kind occurrence-def) (name "AbstractPerson")) (anonymous (kind kerml-multiplicity) (ordinal 0)))))))

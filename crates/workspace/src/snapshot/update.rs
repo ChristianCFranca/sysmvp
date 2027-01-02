@@ -13,11 +13,11 @@ use crate::snapshot::build::{build_workspace_snapshot, HostWorkspaceSnapshot};
 use crate::snapshot::changes::{apply_document_changes, DocumentChanges};
 use crate::snapshot::context::{HostContext, HostPipelinePhase};
 use crate::snapshot::request::WorkspaceLoadRequest;
-use crate::Spec42Engine;
+use crate::SysmvpEngine;
 use sysml_query::source::InMemoryProvider;
 
 pub fn update_workspace_snapshot(
-    engine: &Spec42Engine,
+    engine: &SysmvpEngine,
     previous: &HostWorkspaceSnapshot,
     changes: DocumentChanges,
     request: WorkspaceLoadRequest,

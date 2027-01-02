@@ -108,7 +108,7 @@ export function activate(context: vscode.ExtensionContext): void {
   registerLanguageClientDebugCommands(context, handles);
   registerServerConfigChangeHandler(context, handles.lspModelProvider);
 
-  const helpTreeView = vscode.window.createTreeView("spec42Help", {
+  const helpTreeView = vscode.window.createTreeView("sysmvpHelp", {
     treeDataProvider: new HelpViewProvider(
       context.extension.packageJSON.version,
       context.extensionMode !== vscode.ExtensionMode.Production
@@ -117,13 +117,13 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(helpTreeView);
 
   context.subscriptions.push(
-    vscode.commands.registerCommand("spec42.help.openReference", () => {
+    vscode.commands.registerCommand("sysmvp.help.openReference", () => {
       SysmlReferencePanel.open(context);
     })
   );
 
   context.subscriptions.push(
-    vscode.window.registerWebviewViewProvider("spec42Library", libraryWebviewProvider)
+    vscode.window.registerWebviewViewProvider("sysmvpLibrary", libraryWebviewProvider)
   );
 
   logStartupPhase("activate:complete");

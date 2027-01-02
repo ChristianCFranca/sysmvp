@@ -17,8 +17,8 @@ import {
   TransportKind,
 } from "vscode-languageclient/node";
 import { getOutputChannel, log, logError, logStartupEvent, showChannel } from "../logger";
-import { registerSpec42LmTools } from "../lmTools/spec42LmTools";
-import { runSpec42Json } from "../lmTools/spec42Cli";
+import { registerSysmvpLmTools } from "../lmTools/sysmvpLmTools";
+import { runSysmvpJson } from "../lmTools/sysmvpCli";
 import { SETTINGS_SECTION, settingChanged } from "../settings";
 import type { SysandStatusViewModel } from "../library/libraryStatusViewModel";
 import { LspModelProvider } from "../providers/lspModelProvider";
@@ -137,13 +137,13 @@ function getDevelopmentServerSource(
       "..",
       "target",
       "debug",
-      process.platform === "win32" ? "spec42.exe" : "spec42"
+      process.platform === "win32" ? "sysmvp.exe" : "sysmvp"
     ),
     path.resolve(
       workspaceRoot || ".",
       "target",
       "debug",
-      process.platform === "win32" ? "spec42.exe" : "spec42"
+      process.platform === "win32" ? "sysmvp.exe" : "sysmvp"
     ),
   ];
   return candidates.find((candidate) => fs.existsSync(candidate));
@@ -161,7 +161,7 @@ function prepareDevelopmentServerCommand(
   try {
     fs.mkdirSync(storagePath, { recursive: true });
     const ext = process.platform === "win32" ? ".exe" : "";
-    const staged = path.join(storagePath, `spec42-dev${ext}`);
+    const staged = path.join(storagePath, `sysmvp-dev${ext}`);
     fs.copyFileSync(source, staged);
     return staged;
   } catch (err) {
@@ -233,7 +233,7 @@ export function startLanguageClient(
   logStartupPhase: (phase: string, extra?: Record<string, unknown>) => void,
   logPerf?: (event: string, extra?: Record<string, unknown>) => void
 ): LspClientHandles {
-  const envServerPath = (process.env.SPEC42_SERVER_PATH || "").trim();
+  const envServerPath = (process.env.SYSMVP_SERVER_PATH || "").trim();
   const serverPath = envServerPath || getConfigString("serverPath");
   const libraryPathsRaw = getConfigStringArray("libraryPaths") ?? [];
   const workspaceRoot = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath ?? "";
@@ -311,7 +311,7 @@ export function startLanguageClient(
   }
 
   const readSysandStatus = async (): Promise<SysandStatusViewModel> => {
-    const status = (await runSpec42Json(
+    const status = (await runSysmvpJson(
       serverCommand,
       ["sysand", "status", "--format", "json"],
       workspaceRoot
@@ -320,13 +320,13 @@ export function startLanguageClient(
   };
 
   log("Server command:", serverCommand, "args:", serverArgs, "libraryPaths:", libraryPaths);
-  registerSpec42LmTools(context, {
+  registerSysmvpLmTools(context, {
     serverCommand,
     workspaceRoot,
     libraryPaths,
   });
 
-  if (getConfigBoolean("debug", false) || process.env.SPEC42_LOG_SERVER_COMMAND === "1") {
+  if (getConfigBoolean("debug", false) || process.env.SYSMVP_LOG_SERVER_COMMAND === "1") {
     try {
       // eslint-disable-next-line no-console
       console.log("[SysML] Server command:", serverCommand, "args:", serverArgs);
@@ -454,7 +454,7 @@ export function startLanguageClient(
       if (!capabilities.typeHierarchyProvider &&
           capabilities.experimental?.typeHierarchyProvider === true && documentSelector) {
         hierarchyClient.getFeature("textDocument/prepareTypeHierarchy").register({
-          id: "spec42.experimental.typeHierarchy",
+          id: "sysmvp.experimental.typeHierarchy",
           registerOptions: { documentSelector },
         });
       }
@@ -486,7 +486,7 @@ export function startLanguageClient(
       updateStatusBar(context);
       analysisStatusChanged.fire();
     }),
-    client.onNotification("spec42/publicationChanged", () => updateStatusBar(context))
+    client.onNotification("sysmvp/publicationChanged", () => updateStatusBar(context))
   );
   const clientReadyPromise = client.start().then(() => {
       restartCount = 0;

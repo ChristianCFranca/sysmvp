@@ -119,7 +119,7 @@ package 'Binding Connectors Example-1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:62bb4d34b6c0e835b6486f4bcbbd0c848ea72226872a347fa282d2681cfd65d3"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9d3c80e82bd824e2a2a09829395924b5bd8c6e4542ab8556859ff36fe5162722"))
   (declarations
     (declaration (id (node (document "memory://snapshot/12_binding_connectors_example_1.md") (qualified-name "Binding Connectors Example-1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/12_binding_connectors_example_1.md") (path (named (kind package) (name "Binding Connectors Example-1")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Port Example") (import (shape namespace) (recursive false))))))

@@ -63,7 +63,7 @@ package Crossings {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:190f301471dc7c12532ea1738919f5e4ba5f57f8e6bb79a1e1a19ae2928f04dc"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:55f38d38ece77fab171a6464bb9ee5b200ffd805f9f552aa5ee2f7f753200cfa"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_owned_cross_subsetting.md") (qualified-name "Crossings"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_owned_cross_subsetting.md") (qualified-name "Crossings::Link"))) (kind kerml-association) (membership (kind owning) (visibility default)))

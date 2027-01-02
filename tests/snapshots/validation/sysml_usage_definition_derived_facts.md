@@ -62,7 +62,7 @@ package UsageDefinitions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dfefdbc42d3690c28b76c8934f26d8c8b821734343a1a69fa6f364615a5a3ac1") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:94a6c1a3fec2df5ab445f02f45e7998839a220e22981303f1e3ffdcfa5f4f3da") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_usage_definition_derived_facts.md") (qualified-name "UsageDefinitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_usage_definition_derived_facts.md") (qualified-name "UsageDefinitions::FirstFlight"))) (kind occurrence-def) (membership (kind owning) (visibility default)) (facts (modifiers individual) (individual-multiplicity (node (document "memory://snapshot/sysml_usage_definition_derived_facts.md") (path (named (kind package) (name "UsageDefinitions")) (named (kind occurrence-def) (name "FirstFlight")) (anonymous (kind kerml-multiplicity) (ordinal 0)))))))

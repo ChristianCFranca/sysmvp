@@ -339,7 +339,7 @@ package MassConstraintExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ba29b69454d624a01ffd111d970adf9db5ac0d1f3789182d2138864965174b02"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5b1c746403adaf41e49fcae814b2ec098a22e654cc66edebc7efaa3cff81c49a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/mass_constraint_example.md") (qualified-name "MassConstraintExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/mass_constraint_example.md") (path (named (kind package) (name "MassConstraintExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))

@@ -587,7 +587,7 @@ standard library package Performances {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8c879f7cd08c6681171eb5363013850fe8cf6612ce57a89b70159e6d5ef59189"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3d691934b8781ea2bc7e427c286e58334a68cf3b18a3c5a1bc05dada91b5bbdb"))
   (declarations
     (declaration (id (node (document "memory://snapshot/performances.md") (qualified-name "Performances"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/performances.md") (path (named (kind library-package) (name "Performances")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines classifiers and features that related to the typing of performances and evaluations.\n"))))

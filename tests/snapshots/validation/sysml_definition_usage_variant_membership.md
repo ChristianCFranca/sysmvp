@@ -44,7 +44,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f7d15a0d134f46acc8dac06468a21689ffe7f090f74b4981bf87184a838e90f7"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0878a843a1934382e451da806b0c3bc39cc3646101f68ee156b8354e0bd23fc0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_definition_usage_variant_membership.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_definition_usage_variant_membership.md") (qualified-name "Model::Base"))) (kind part-def) (membership (kind owning) (visibility default)))

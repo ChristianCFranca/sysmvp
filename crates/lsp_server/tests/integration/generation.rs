@@ -1,18 +1,18 @@
 use super::harness::TestSession;
 use base64::Engine as _;
-use spec42_generator_protocol::COMPATIBILITY_TOKEN;
+use sysmvp_generator_protocol::COMPATIBILITY_TOKEN;
 
 fn empty_generator() -> Vec<u8> {
     let packed_result = 2_u64 << 32 | 1024;
     wat::parse_str(format!(
         r#"(module
-          (import "spec42" "query" (func $query (param i32 i32 i32 i32 i32) (result i64)))
-          (import "spec42" "diagnostic" (func $diagnostic (param i32 i32 i32 i32 i32)))
+          (import "sysmvp" "query" (func $query (param i32 i32 i32 i32 i32) (result i64)))
+          (import "sysmvp" "diagnostic" (func $diagnostic (param i32 i32 i32 i32 i32)))
           (memory (export "memory") 1)
           (data (i32.const 1024) "\00\00")
-          (func (export "spec42_abi_version") (result i64) (i64.const {COMPATIBILITY_TOKEN}))
-          (func (export "spec42_alloc") (param i32) (result i32) (i32.const 2048))
-          (func (export "spec42_generate") (param i32 i32) (result i64)
+          (func (export "sysmvp_abi_version") (result i64) (i64.const {COMPATIBILITY_TOKEN}))
+          (func (export "sysmvp_alloc") (param i32) (result i32) (i32.const 2048))
+          (func (export "sysmvp_generate") (param i32 i32) (result i64)
             (i64.const {packed_result})))"#
     ))
     .expect("valid guest")
@@ -37,8 +37,8 @@ fn persistent_generation_reuses_prepared_module_for_one_publication() {
         "modelUri": model_uri,
         "args": []
     });
-    let cold = session.request("spec42/generate", params.clone());
-    let warm = session.request("spec42/generate", params);
+    let cold = session.request("sysmvp/generate", params.clone());
+    let warm = session.request("sysmvp/generate", params);
     assert!(cold.get("error").is_none(), "cold response: {cold}");
     assert!(warm.get("error").is_none(), "warm response: {warm}");
     assert_eq!(cold["result"]["modelDigest"], warm["result"]["modelDigest"]);

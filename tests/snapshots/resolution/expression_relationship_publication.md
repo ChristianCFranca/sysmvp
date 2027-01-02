@@ -31,7 +31,7 @@ package M { part def System { part a; part b; connect a to b; } }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:effcedb87ab3db1bf1446f8b00f036fd7a20bacf57a14109b273ea8b7dd37e21"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9fc21cea5da5933b7ce1098d079904e59359bae64bef0bbecd3b017d8ce750e9"))
   (declarations
     (declaration (id (node (document "memory://snapshot/expression_relationship_publication.md") (qualified-name "M"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/expression_relationship_publication.md") (qualified-name "M::System"))) (kind part-def) (membership (kind owning) (visibility default)))

@@ -76,7 +76,7 @@ package Remaining {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5ca9e01ca0651a406005ecd9c8c92c6ce5e60394cde182dd29491f7b3d620a34"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c2ccc3a292276343e9ff2a314a1430f7c77b579f2e5d79970c28ac901df82536"))
   (declarations
     (declaration (id (node (document "memory://snapshot/connector_end_references_owning_namespace.md") (qualified-name "Remaining"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connector_end_references_owning_namespace.md") (qualified-name "Remaining::Anything"))) (kind kerml-classifier) (membership (kind owning) (visibility default)) (facts (modifiers abstract)))

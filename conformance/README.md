@@ -1,6 +1,6 @@
 # Suíte de conformidade diferencial (fork)
 
-Compara os diagnósticos do Spec42 com os do pilot da OMG (`jupyter-sysml-kernel` 0.64.0) e
+Compara os diagnósticos do SysMVP com os do pilot da OMG (`jupyter-sysml-kernel` 0.64.0) e
 guarda as diferenças numa linha de base versionada. O CI falha se os achados de um PR forem
 diferentes dos da linha de base. A regra do fork é: **nenhum PR aumenta divergência**.
 
@@ -15,7 +15,7 @@ diferentes dos da linha de base. A regra do fork é: **nenhum PR aumenta diverg�
 
 `guide` e `awos` são material do Christian e não entram no repositório público. Rodam só onde
 `CONFORMANCE_GUIDE_DIR` e `CONFORMANCE_AWOS_DIR` apontam para as pastas; oráculo e linha de base
-delas ficam em `$CONFORMANCE_LOCAL_STATE/<suíte>/` (no projeto: `fork-spec42/conformance-local/`).
+delas ficam em `$CONFORMANCE_LOCAL_STATE/<suíte>/` (fora do repositório).
 
 ## Divergências
 
@@ -23,20 +23,20 @@ Mesma linha ±1 conta como "pegou" (`line_tolerance` em `sources.json`).
 
 | Tipo | Significa |
 |---|---|
-| `FN` | o pilot dá erro e o Spec42 não diz nada ali (falso negativo) |
-| `SEV` | o pilot dá erro e o Spec42 só dá warning/info ali (pegou com severidade menor) |
-| `FP_ERROR` | o Spec42 dá erro onde o pilot não diz nada (falso positivo) |
-| `FP_WARNING` | o Spec42 dá warning/info onde o pilot não diz nada |
+| `FN` | o pilot dá erro e o SysMVP não diz nada ali (falso negativo) |
+| `SEV` | o pilot dá erro e o SysMVP só dá warning/info ali (pegou com severidade menor) |
+| `FP_ERROR` | o SysMVP dá erro onde o pilot não diz nada (falso positivo) |
+| `FP_WARNING` | o SysMVP dá warning/info onde o pilot não diz nada |
 | `OWN` | um `FP_WARNING` cujo código é uma regra própria documentada (abaixo); não conta como divergência |
 | `SPEC` | um `FP_ERROR` listado ocorrência por ocorrência em `spec_rules.json`: o modelo do corpus viola a spec e o pilot não checa; não conta como divergência |
 
 Identidade de uma divergência: `(tipo, arquivo, linha, código)`. A mensagem é só informativa.
 Os relatórios trazem também contagens por categoria (código do pilot para FN/SEV, código do
-Spec42 para FP e OWN).
+SysMVP para FP e OWN).
 
 ## Regras próprias (`own_rules.json`)
 
-Avisos que o Spec42 dá de propósito e o pilot não procura: orientação de modelagem ou checagens
+Avisos que o SysMVP dá de propósito e o pilot não procura: orientação de modelagem ou checagens
 que o pilot não faz (dimensão de unidade). Cada entrada traz a base (cláusula ou motivo), um caso
 no corpus de snapshots com `EXPECTED DIAGNOSTICS` e a evidência conferida à mão nas suítes. O
 `compare` recusa entrada sem esses campos ou com caso inexistente.
@@ -103,7 +103,7 @@ direção em porta conjugada, `perform` de case, state e calc).
     python3 conformance/conformance.py fetch
 
     cargo build --release -p server
-    python3 conformance/conformance.py run        # Spec42 em todas as suítes disponíveis
+    python3 conformance/conformance.py run        # SysMVP em todas as suítes disponíveis
     python3 conformance/conformance.py compare    # target/conformance/report.{json,md}
     python3 conformance/conformance.py check      # falha se algo diferir da linha de base
 
@@ -117,7 +117,7 @@ Suítes locais (guia e AWOS):
 
     export CONFORMANCE_GUIDE_DIR=.../guia-srr-sysml/listings-v2
     export CONFORMANCE_AWOS_DIR=.../guia-srr-sysml/awos-model-v2
-    export CONFORMANCE_LOCAL_STATE=.../fork-spec42/conformance-local
+    export CONFORMANCE_LOCAL_STATE=.../conformance-local
 
 O oráculo (`oracle/*.json`) é a saída do pilot já normalizada. Só muda quando muda o pilot, o
 corpus ou o driver; para regerar precisa de Java 21:
@@ -126,7 +126,7 @@ corpus ou o driver; para regerar precisa de Java 21:
 
 ## CI (`.github/workflows/conformance.yml`)
 
-- **Conformance ratchet**: compila o Spec42 em release, roda `run`, `compare` e `check`, e
+- **Conformance ratchet**: compila o SysMVP em release, roda `run`, `compare` e `check`, e
   publica o relatório no resumo do job e como artefato. Em PR, também roda `guard`: a linha de
   base do PR não pode ter divergência que a da base não tenha. Para aceitar uma regressão de
   propósito, o PR precisa do rótulo `conformance-regression-accepted` e de justificativa.

@@ -56,7 +56,7 @@ package Kiosks {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b81b69d0302c2f36a2d7da84134a4e1f274b95c858a75e073de11b86c098e825") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:253740dea0e6df2298ef8ea3787180d07da7628c22f0d3d8a8fb654f815d7875") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_element_table_text_columns.md") (qualified-name "Kiosks"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_element_table_text_columns.md") (path (named (kind package) (name "Kiosks")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -649,7 +649,7 @@ package Kiosks {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:7bb5e30acbb8ec84c358e2df45bad88cc2be6f2885498ce18bae846a7c370c95",
+  "modelDigest": "blake3:dd8ed2f617a5648ea8aa6e47948fdd140e9e27d3fe7c2090294896ceb851469e",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_element_table_text_columns.md",
@@ -1010,7 +1010,7 @@ package Kiosks {
         "name": "quietAtNight",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:ed0f0ceb495012cdbe25b3ecd59f9c77ade76bb4f1911953211f607e402ce572",
+        "presentationKey": "p:05a5eda324bb029f35fdbd5398279397539f34cdef1476b8db0ae53d1304631e",
         "reference": 6,
         "source": 1,
         "stateSubaction": null,
@@ -1038,7 +1038,7 @@ package Kiosks {
         "name": "fast",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:812559f39a15d7327d5ec7d8c95f762a7d2fc6624184e45216b62c025bed6ff6",
+        "presentationKey": "p:e876efd29d760b4e2d564d3a7b60081f0538939d4e5aa665ed436ee884308acd",
         "reference": 1,
         "source": 5,
         "stateSubaction": null,
@@ -1057,7 +1057,7 @@ package Kiosks {
         "name": "undecided",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:33eacc0f525762a81ce6cf73965bf470f29bc74aa7eb9728aabc5d0b62d394f2",
+        "presentationKey": "p:deb2c740e7b5c6c32c5a3af4ed21b694ea3f506419fb044d200b9f314afa8a0b",
         "reference": 7,
         "source": 6,
         "stateSubaction": null,
@@ -1079,7 +1079,7 @@ package Kiosks {
         "name": "Quiet",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:c10b873ed62dfae8f68fbfe7f37c4a3c2258d650d9a040264d5117e22b5aa8ff",
+        "presentationKey": "p:c076a0be80b4b269e98fe8d6bbe363d49de9bd7a77e1e86e2ccc8ff7196583bc",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -1098,7 +1098,7 @@ package Kiosks {
         "name": "mast",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:cc0737ed27ff58ebb19a5c0ec908b9aea113c7642d311cc4d86e60aba31eb051",
+        "presentationKey": "p:2646a3cf32918bafd0891f235c8db38708307b3eede83f26678a97d9af4ae000",
         "reference": 3,
         "source": 8,
         "stateSubaction": null,
@@ -1117,7 +1117,7 @@ package Kiosks {
         "name": "kiosk",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:09d5c031a4628d2caeb59bd252fd2465360e21769c21253c379139a9fb9b59fe",
+        "presentationKey": "p:2a610ac360f296cca9f86e2de79ab7ec0e110f945e8f17dc52c607c9d3a4a7d3",
         "reference": 2,
         "source": 7,
         "stateSubaction": null,
@@ -1136,7 +1136,7 @@ package Kiosks {
         "name": "noise",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:9ce923b3e84d9f5225cee9342d364ee5ca3e3bd8b95d9873a0a07c785fa09313",
+        "presentationKey": "p:77269293ff1a4b9e18279d7602671fca8aa19c8322db93560c2f3e6305b06e41",
         "reference": 4,
         "source": 3,
         "stateSubaction": null,
@@ -1155,7 +1155,7 @@ package Kiosks {
         "name": "queue",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:b31f24ba6802d6a497a40b58fec9dc1b7c744991c45425cfc1dd38c1cf2f4f93",
+        "presentationKey": "p:0bf78e02593cc70215783a1a48019c0cbc29ae7c53e538a4c13a3a29892341d2",
         "reference": 5,
         "source": 4,
         "stateSubaction": null,

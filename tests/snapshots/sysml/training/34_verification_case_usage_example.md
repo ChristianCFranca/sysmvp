@@ -142,7 +142,7 @@ package 'Verification Case Usage Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:78fbec8e36dc62ad5a96ad4700b8e4923bdda5cb8bb23ceeeae3b1ec687c07be"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:627d2d49806380e8bb5fe03034cc4814701bdab30e87c17a3a1c46cd7a778b8d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/34_verification_case_usage_example.md") (qualified-name "Verification Case Usage Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/34_verification_case_usage_example.md") (path (named (kind package) (name "Verification Case Usage Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Verification Case Definition Example") (import (shape namespace) (recursive false))))))

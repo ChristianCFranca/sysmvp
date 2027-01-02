@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -276,7 +276,7 @@
    "nodes": [
     {
      "reference": 4,
-     "presentationKey": "p:13a985da3fb1b4ed24bbaf9f87d79ee25577450d4e0a0bbe73f4a8314e84f105",
+     "presentationKey": "p:7e481f773b3589ed9feb6ae2ac4962e606ed2fcb2e6f2853ae6d95c7f62de3f1",
      "metaclass": "PartDefinition",
      "notationRole": "definition",
      "name": "Station",
@@ -318,7 +318,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:4b277387ce92da48a5beb36e2928674345d29fea9bf220b8f56badfd75232c07",
+     "presentationKey": "p:db3b7c560c4890baa4fc722b734f6513a8271843d2437698a59139776165976b",
      "metaclass": "BindingConnectorAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -337,7 +337,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:fcc4b0af20f1f5a99ec1672e762a641eafdfce5be15fd09c334b810004f453ed",
+     "presentationKey": "p:063d27972e22df97bbca27ded48d7806c9570e9cd8a90e98de95d86b4d48b95f",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "sensor",
@@ -370,7 +370,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:7bdbfdc3fc9de37545c35c81010f7f2eb70f023bef2f48c9e794bf522e240c32",
+     "presentationKey": "p:1ad2a995ac4ffbfed298f8a175323c0f761905c911ca0a6ebf5e62e1fff21031",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "readings",
@@ -395,7 +395,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:98f59a2363e5e32f9553ca3d3d2b7c6484a00e98c6bd3c11e08432409ac4a352",
+     "presentationKey": "p:76c892ed26fed9c1106759137f99ae355def5895282a786210d7f39812563051",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "reports",
@@ -420,7 +420,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:ce2319be72d7a260e20821d4779e475d8bdb49ae09395df15f59e64ee57c7281",
+     "presentationKey": "p:0e0fb2b9bdb864243b0d060ae89f08faeebde6fbe506802ecc03a11c37112eaf",
      "metaclass": "PortUsage",
      "notationRole": "usage",
      "name": "readings",
@@ -611,7 +611,7 @@
    "shortName": null,
    "qualifiedName": "WeatherStation::interior",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
     "range": [
      87,
      9,
@@ -648,7 +648,7 @@
       "shortName": null,
       "qualifiedName": "WeatherStation::Station",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/notation/WeatherStation.sysml",
        "range": [
         75,
         13,

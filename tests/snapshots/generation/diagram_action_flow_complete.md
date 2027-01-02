@@ -28,7 +28,7 @@ package ActionFlowExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2eff32a31771595f9290e5566fe7bd2e032dc54eb40fd08e37366aa34066209d") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:228806efbc3c3e69305586598454d48335f86b5899dd2b77de38d5f29ee16535") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_action_flow_complete.md") (qualified-name "ActionFlowExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_action_flow_complete.md") (path (named (kind package) (name "ActionFlowExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -217,7 +217,7 @@ package ActionFlowExample {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:06cb9c6335375732622d91320f3f4fc61f5e716315f2a9289e313d61f7c4f796",
+  "modelDigest": "blake3:1370f89119554f6f34e5f304d18e8f8bf5ae100f28960a75824d0b9c4bea860a",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_action_flow_complete.md",
@@ -440,7 +440,7 @@ package ActionFlowExample {
         "name": "Process",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:18de045b4e0c476069017514c6d79e537f68ead8ddc8b9e8f77f21a5b3e521fc",
+        "presentationKey": "p:9eaa612429ea342a9dd497096249fc7a9f38f2c6abaa48219d24e5b23e2f2469",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -459,7 +459,7 @@ package ActionFlowExample {
         "name": null,
         "notationRole": "unsupported",
         "owner": 0,
-        "presentationKey": "p:5bcc01a5bec92b34ca85f5088e01d0ca94bf92d21f57c41f3d54d848b41a7211",
+        "presentationKey": "p:cfddd97772aa16d1e965245184e999a63cc74d8f679db686dc05226bd37fb591",
         "reference": 5,
         "source": 3,
         "stateSubaction": null,
@@ -478,7 +478,7 @@ package ActionFlowExample {
         "name": "execute",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:86b4ff2167cb27da75002f42b916fb3fe7fe9982f1db15200d546973d5dfec6e",
+        "presentationKey": "p:eed39f336dd38787c5f7cdb693e87eba0711b73ee6875a237ed0bcab3138b9be",
         "reference": 2,
         "source": 2,
         "stateSubaction": null,
@@ -497,7 +497,7 @@ package ActionFlowExample {
         "name": "prepare",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:77c3a05c305eb1e35ef2f7bd134d53fa2b3b1b5ba41a530e1655d6d8d1ed9755",
+        "presentationKey": "p:72c22ca0b1ca79a6cefb209c2b7ae875fd1c30ab96b888092e0ae81141640ebd",
         "reference": 3,
         "source": 1,
         "stateSubaction": null,

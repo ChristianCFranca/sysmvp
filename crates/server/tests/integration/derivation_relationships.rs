@@ -3,8 +3,8 @@
 //! `baseType` specializes the connection and its ends, and `derivation_relationships` classifies
 //! the ends by what they specialize.
 
-use spec42::host_snapshot::load_snapshot_for_paths;
 use sysml_query::resolved_slice::{DerivationEndpoint, ElementKind, QueryAnswer};
+use sysmvp::host_snapshot::load_snapshot_for_paths;
 
 use crate::common::{stdlib_cli, with_isolated_data_dir};
 

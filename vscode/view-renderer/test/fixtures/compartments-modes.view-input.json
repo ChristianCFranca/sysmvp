@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -296,7 +296,7 @@
    "nodes": [
     {
      "reference": 0,
-     "presentationKey": "p:1df418a3fa0b83a6ff83e9606f9dc46a7ab36e9efff5f83c5fc1fa69e443e37b",
+     "presentationKey": "p:12c1e1488e33aed99e8f634ddef28233c60aa57bb4f5239ae02ee0ebe13e62f1",
      "metaclass": "StateDefinition",
      "notationRole": "definition",
      "name": "Modes",
@@ -331,7 +331,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:78f3dade4295eae61cbe8ec17fc355dbeb67f23986ab32352614d2fae1586a01",
+     "presentationKey": "p:628546e9709a0bcff439025c9e18e775fed012af85b3e4b1547cf9a9b7cc0194",
      "metaclass": "TransitionUsage",
      "notationRole": "usage",
      "name": null,
@@ -359,7 +359,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:486014a6bd9a8390be34aa2fcb45fd600bb2047cae04e0ab5cbf909beb95fa19",
+     "presentationKey": "p:3b43de0548b6c222f04e0e02deafca5f6f6a4a4465c670d1e2120ceb01270b24",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -378,7 +378,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:837f5ed37b005fbb75e4d9bd9257512b3107bf85f8aede75d60553d4d76c3030",
+     "presentationKey": "p:d89db7afe736a9aa324fa7e83116bfa80a6535adc0d849a5b30e24737e8524be",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -397,7 +397,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:98141a20b07034bb75f4b0178eaa4e417ea6ef5176a2154710067af4c03cf60d",
+     "presentationKey": "p:d3891fd3b2eacf0d1f38b1b3c392f07a0ffe24031728dea1c953006045b9b76f",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": null,
@@ -416,7 +416,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:2bdd91168d0dedcf770638b8684f59dfa7dd55459391485ac27bd8cfd859bcfc",
+     "presentationKey": "p:1ee096dc776d3b95f01a5b591d1b8495d29f31f3a3c25fe6ee8873f3e874a656",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "parked",
@@ -443,7 +443,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:1422160adb004202e2db8684c0a0bab819566a46907633a3f463ad8edb44c99d",
+     "presentationKey": "p:5f056948216b508047d9b636e488560520bcfa3998fd9beba9d7918dc3630563",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "locked",
@@ -462,7 +462,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:aeb42b3e01b948273d0b182aafc28d487451e76192cdb2e5fb02cd8b186dc34d",
+     "presentationKey": "p:d6d947d906aee9e2ef7ac1740c2f8568617cd97be52382fb71b95dec6c30e36a",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "driving",
@@ -496,7 +496,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:c1f04300b982cdce35559dea90fd1f09ea89e6b9706897aea598f9c9ffee94f0",
+     "presentationKey": "p:01e80614da3a8a8d90e68420079bf2b699343e0544ccf02c5f083724626dfc61",
      "metaclass": "StateUsage",
      "notationRole": "usage",
      "name": "cruising",
@@ -515,7 +515,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:be61fe649f80933a5b33754f059553d4aa0f8a7332f41e6d71fb24a39e71bcba",
+     "presentationKey": "p:4a47d9e04ca4b88fd12b66009ac15f04e1f5c2691ff474b8576b3c9952874196",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "speed",
@@ -534,7 +534,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:85d7d5be2129eed235ff7b5c1a324ac04de73efa454b1ee26c93ff8473b6d714",
+     "presentationKey": "p:8cf0b4a135246c6ac9d7b08d110eeea62d980c005522f70cc7a2faf16ffcb0f0",
      "metaclass": "AttributeUsage",
      "notationRole": "usage",
      "name": "note",
@@ -786,7 +786,7 @@
    "shortName": null,
    "qualifiedName": "Trips::modes",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
     "range": [
      81,
      9,
@@ -823,7 +823,7 @@
       "shortName": null,
       "qualifiedName": "Trips::Modes",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/compartments/Compartments.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/compartments/Compartments.sysml",
        "range": [
         59,
         14,

@@ -289,7 +289,7 @@ package TimeVaryingFeaturesEnhanced {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:215802589fcf6558839d65deac54fd9e6ae15c92c184d46c0f2082379c8a4190"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8744fc10951377c2403d0c5f6c99d27a63d579e1b73750c52578744bae18f7ce"))
   (declarations
     (declaration (id (node (document "memory://snapshot/time_varying_features_enhanced.md") (qualified-name "TimeVaryingFeaturesEnhanced"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/time_varying_features_enhanced.md") (path (named (kind package) (name "TimeVaryingFeaturesEnhanced")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ExtendedOccurrences") (import (shape namespace) (recursive false))))))

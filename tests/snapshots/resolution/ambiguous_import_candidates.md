@@ -45,7 +45,7 @@ probe ambiguous_import_candidates.md 5 18
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c3db21a27c9a4db53a2f11fad771c514c1fa50306650e1e3c64f9cdf18899e38"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b55a7cc5406fe06c8ee98a050f9c4cdfc3ffe1e93a64a80c9cd87a250cd225ab"))
   (declarations
     (declaration (id (node (document "memory://snapshot/ambiguous_import_candidates.md") (qualified-name "A"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/ambiguous_import_candidates.md") (qualified-name "A::Thing"))) (kind part-def) (membership (kind owning) (visibility default)))

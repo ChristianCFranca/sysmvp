@@ -15,7 +15,7 @@ export class LibraryTreeItem extends vscode.TreeItem {
   ) {
     super(label, vscode.TreeItemCollapsibleState.None);
     this.description = description;
-    this.contextValue = "spec42LibraryAction";
+    this.contextValue = "sysmvpLibraryAction";
     this.iconPath = new vscode.ThemeIcon("book");
     if (commandId) {
       this.command = {

@@ -100,7 +100,7 @@ package Machines {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:60504f549892463f40c24dc3f410e4deb12b95aeabc9b6f2fd91e0369c82d407") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2beb61a55ae0be8a4d20c15d84670f99f40ad3d5a8751c1834992105f8e6354b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/state_machine_shape.md") (qualified-name "Machines"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/state_machine_shape.md") (qualified-name "Machines::FinishesThroughInheritedEndpoints"))) (kind state-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "InheritedEndpoints")))))

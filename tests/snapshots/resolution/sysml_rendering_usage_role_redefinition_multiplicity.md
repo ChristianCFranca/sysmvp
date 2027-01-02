@@ -50,7 +50,7 @@ package RenderMultiplicity {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5ee62250ebedc8412e050b6687f5b8a96b9731d92f98b3f18d7cf9c3afa4e299") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:03c6d751a24607c54b134462674e823cd51e2246f702c2c6adae7e6507580b94") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_rendering_usage_role_redefinition_multiplicity.md") (qualified-name "RenderMultiplicity"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_rendering_usage_role_redefinition_multiplicity.md") (qualified-name "RenderMultiplicity::V"))) (kind view-def) (membership (kind owning) (visibility default)))

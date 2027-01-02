@@ -36,7 +36,7 @@ package DefaultValueTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:eb131bb86852f6ef89b66e96b64a0f2d13dcbfbee73d7b3cf507dce7af3bfdc6"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2772aa1771f52e9701f8d4abebcc98d654111ce9416d1286a07a1b0e3c3fecb8"))
   (declarations
     (declaration (id (node (document "memory://snapshot/default_value_test.md") (qualified-name "DefaultValueTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/default_value_test.md") (qualified-name "DefaultValueTest::V"))) (kind part-def) (membership (kind owning) (visibility default)))

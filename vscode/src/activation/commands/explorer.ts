@@ -23,8 +23,8 @@ export function registerExplorerCommands(context: vscode.ExtensionContext, _hand
       await vscode.commands.executeCommand("workbench.actions.view.problems");
     }),
     vscode.commands.registerCommand("sysml.showTypeHierarchy", () => vscode.commands.executeCommand("editor.showTypeHierarchy")),
-    vscode.commands.registerCommand("spec42.showInheritedAttributeInfo", () => {}),
-    vscode.commands.registerCommand("spec42.showReferencesCount", async (uri: vscode.Uri, position: vscode.Position) => {
+    vscode.commands.registerCommand("sysmvp.showInheritedAttributeInfo", () => {}),
+    vscode.commands.registerCommand("sysmvp.showReferencesCount", async (uri: vscode.Uri, position: vscode.Position) => {
       const targetUri = uri ?? vscode.window.activeTextEditor?.document.uri; const targetPosition = position ?? vscode.window.activeTextEditor?.selection.active;
       if (!targetUri || !targetPosition) return;
       try { const refs = await vscode.commands.executeCommand<vscode.Location[]>("vscode.executeReferenceProvider", targetUri, targetPosition) ?? []; if (refs.length) await vscode.commands.executeCommand("editor.action.showReferences", targetUri, targetPosition, refs); else vscode.window.showInformationMessage("No references found."); }

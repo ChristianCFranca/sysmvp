@@ -3,8 +3,8 @@ schema_version = 1
 [[issue]]
 id = "lowering-gap-binding-connector-satisfy-requirement-endpoints"
 kind = "lowering_gap"
-owner = "spec42-semantic"
-summary = "checkSatisfyRequirementUsageBindingConnector requires exactly one owned BindingConnector relating subjectParameter to another element even when `by` is omitted, but neither the spec nor the Pilot defines it then: the Pilot binds only through the `by` SatisfactionParameter's FeatureValue (UsageAdapter.computeValueConnector), as a member of that parameter rather than of the SatisfyRequirementUsage, and creates none without `by`. spec42 also does not lower the SatisfactionSubjectMember as the usage's subject parameter."
+owner = "sysmvp-semantic"
+summary = "checkSatisfyRequirementUsageBindingConnector requires exactly one owned BindingConnector relating subjectParameter to another element even when `by` is omitted, but neither the spec nor the Pilot defines it then: the Pilot binds only through the `by` SatisfactionParameter's FeatureValue (UsageAdapter.computeValueConnector), as a member of that parameter rather than of the SatisfyRequirementUsage, and creates none without `by`. sysmvp also does not lower the SatisfactionSubjectMember as the usage's subject parameter."
 
 [[issue]]
 id = "normative-specification-gap-constructor-expression-result-default-value-binding-connector"
@@ -33,25 +33,25 @@ summary = "Pinned KerML XMI body for checkStepOwnedPerformanceSpecialization is 
 [[issue]]
 id = "abstract-syntax-nonrepresentable-second-conjugation"
 kind = "abstract_syntax_coverage_gap"
-owner = "spec42-snapshot"
+owner = "sysmvp-snapshot"
 summary = "KerML `ConjugationPart = ( 'conjugates' | '~' ) OwnedConjugation` (BNF 462) admits one owned Conjugation per type declaration, and a Conjugation declared as a body member is owned through an OwningMembership rather than the type's ownedRelationship, so a second owned Conjugation has no concrete-syntax spelling; no executable evidence can be cited yet because the pinned parser reports `classifier Two conjugates A conjugates B;` as unsupported_grammar_form (the unsupported_syntax category, i.e. valid-but-unimplemented) rather than malformed_syntax, so a rejection fixture would misstate the source intent"
 
 [[issue]]
 id = "abstract-syntax-nonrepresentable-second-result-expression"
 kind = "abstract_syntax_coverage_gap"
-owner = "spec42-snapshot"
+owner = "sysmvp-snapshot"
 summary = "KerML `FunctionBodyPart = TypeBodyElement* ( ReturnFeatureMember )* ( ResultExpressionMember )?` admits at most one result expression, as the last member of the body, so a Function or Expression violating validateFunctionResultExpressionMembership or validateExpressionResultExpressionMembership has no textual spelling. The parser rejects `{ 1 2 }` since sysml-v2-parser#214."
 
 [[issue]]
 id = "abstract-syntax-nonrepresentable-variable-end"
 kind = "abstract_syntax_coverage_gap"
-owner = "spec42-snapshot"
+owner = "sysmvp-snapshot"
 summary = "KerML `EndFeaturePrefix` spells only `const? end` and `var` lives in the exclusive BasicFeaturePrefix alternative, so a KerML variable non-constant end feature has no spelling (the parser reports `var end feature` as end_feature_invalid_prefix). SysML is not covered by that argument: an end Usage's isVariable is the derived mayTimeVary, which is true for an end of an occurrence-typed owner such as a connection definition, and EndUsagePrefix has no `constant` slot, so the literal OCL would reject every such end; the Pilot does not enforce validateFeatureEndIsConstant, and the SysML case needs an OMG decision before a violating fixture can be authored"
 
 [[issue]]
 id = "lowering-gap-binding-connector-accept-receiver-endpoints"
 kind = "lowering_gap"
-owner = "spec42-semantic"
+owner = "sysmvp-semantic"
 summary = "checkAcceptActionUsageReceiverBindingConnector binds the AcceptActionUsage's second parameter (`receiver`) to the second parameter of its TriggerInvocationExpression payload argument. `accept when|at|after` now lowers its TriggerInvocationExpression element with its kind, but the accept action still owns no payload or receiver parameter (AcceptParameterPart's PayloadParameterMember / `via` NodeParameterMember), and the expression's second parameter is not owned: the grammar gives a TriggerExpression one ArgumentMember, and the Pilot's addReceiverBinding binds only an owned second parameter (TypeUtil.getOwnedParameterOf(target, 1)), so which Feature the OCL's invocation.parameter->at(2) (an inherited TriggerWhen/At/After::receiver) denotes as a binding end needs a normative decision before it can be lowered."
 
 [[issue]]
@@ -99,25 +99,25 @@ summary = "Pinned SysML XMI bodies for deriveAnalysisCaseDefinitionResultExpress
 [[issue]]
 id = "lowering-gap-flow-payload-feature"
 kind = "lowering_gap"
-owner = "spec42-semantic"
+owner = "sysmvp-semantic"
 summary = "A flow's `of` payload is lowered as a FlowPayloadType reference on the flow, not as the PayloadFeature the flow owns (KerML 8.3.4.9), so Flow::payloadFeature, Flow::payloadType (derived from the payload feature's type) and checkPayloadFeatureRedefinition (the payload feature redefines Transfers::Transfer::payload) have no element to read until the payload feature is minted."
 
 [[issue]]
 id = "lowering-gap-expression-model-level-evaluable"
 kind = "lowering_gap"
-owner = "spec42-semantic"
+owner = "sysmvp-semantic"
 summary = "deriveExpressionIsModelLevelEvaluable reads modelLevelEvaluable over every owned sub-expression, but only a top-level value or result expression and the operands of index and select operators are lowered as Expression elements; arithmetic, comparison and invocation operands are not, so model-level evaluability is decided only for filter conditions (from their classified expression trees) and cannot be published per Expression."
 
 [[issue]]
 id = "lowering-gap-instantiation-argument-values"
 kind = "lowering_gap"
-owner = "spec42-semantic"
+owner = "sysmvp-semantic"
 summary = "An invocation or constructor mints one argument Feature per authored argument, redefining the instantiated type's parameter, but the argument's value Expression is not lowered as that feature's FeatureValue, so deriveInvocationExpressionArgument and deriveConstructorExpressionArgument (the values of the features redefining the instantiated type's inputs or features) have no value to read."
 
 [[issue]]
 id = "semantic-multiplicity-bound-feature-reference-value"
 kind = "semantic_not_implemented"
-owner = "spec42-semantic"
+owner = "sysmvp-semantic"
 summary = "validateMultiplicityRangeBoundResultTypes (KerML 8.3.4.11.2) needs a bound's model-level value, and a bound is only a literal or a feature reference (MultiplicityExpressionMember), so a negative bound can only arrive through a feature whose value is negative (`feature n : Integer = -1; classifier C[n];`); the Pilot reports that bound, but bound evaluation does not yet follow a feature reference to its value, so multiplicity_bound_invalid is not reported for it"
 
 [[issue]]

@@ -3,7 +3,7 @@
     "kind": "failure",
     "category": "outputpolicy",
     "phase": "artifact-validation",
-    "message": "artifact path `.spec42-generator-manifest.json` is reserved by Spec42 or by the filesystem"
+    "message": "artifact path `.sysmvp-generator-manifest.json` is reserved by SysMVP or by the filesystem"
   },
   "artifacts": {},
   "diagnostics": [],

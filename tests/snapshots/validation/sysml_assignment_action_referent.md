@@ -27,7 +27,7 @@ package Actions { action def Procedure { attribute target; assign target := 1; }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9936b3ed904d6d97c59447e1554ee1050754b4f6c1d68f578e6bec914adcbe89"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:387eafce4bf7bfc497b3820c0a545dbb3db8dd4a17ce7f794eb227a40cea3441"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_assignment_action_referent.md") (qualified-name "Actions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_assignment_action_referent.md") (qualified-name "Actions::Procedure"))) (kind action-def) (membership (kind owning) (visibility default)))

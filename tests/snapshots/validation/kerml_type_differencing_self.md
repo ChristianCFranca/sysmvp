@@ -56,7 +56,7 @@ package Differences {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:44c785e8a03f7d7e1335ee3bc787ead106b6c7f185558e56dab533d355c27751"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9186112898766f22b97e53a347a9831faf7e34f04d08865f5dce433df84fcd0c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_differencing_self.md") (qualified-name "Differences"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_differencing_self.md") (qualified-name "Differences::A"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

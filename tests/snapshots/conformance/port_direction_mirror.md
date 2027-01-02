@@ -78,7 +78,7 @@ package Mirror {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c38e94099a12421baa6467889c6a50437bd468be2d7f430d61dc580cac3b1f12") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cc3b9a52ec96af534ef8efdb4940222796abcd3dc4baa62c85409059530d91c7") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/port_direction_mirror.md") (qualified-name "Mirror"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/port_direction_mirror.md") (qualified-name "Mirror::Car"))) (kind part-def) (membership (kind owning) (visibility default)))

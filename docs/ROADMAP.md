@@ -1,4 +1,4 @@
-# Spec42 roadmap
+# SysMVP roadmap
 
 **Target:** 1.0.0
 
@@ -8,7 +8,7 @@ matrix and tests.
 
 ## 1.0 direction
 
-Spec42 1.0 is a local-first SysML v2 editor, validation, CI, and generation tool. One immutable
+SysMVP 1.0 is a local-first SysML v2 editor, validation, CI, and generation tool. One immutable
 semantic publication owns facts and diagnostics for each workspace revision. Editor, CLI, and
 generator consumers use typed queries over that same publication.
 

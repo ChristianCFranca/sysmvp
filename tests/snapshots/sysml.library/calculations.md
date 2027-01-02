@@ -127,7 +127,7 @@ standard library package Calculations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f917d9e8ca3447526bdb2786b1e415ee816ef6efdd89f07e29665bc9ba30d61b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:159017ea68547f2705ec10b45407f7909f7d8f2ac0c1173bc8247860ba4512c8"))
   (declarations
     (declaration (id (node (document "memory://snapshot/calculations.md") (qualified-name "Calculations"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/calculations.md") (path (named (kind library-package) (name "Calculations")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for calculations and related behavioral elements in the\nSysML language.\n"))))

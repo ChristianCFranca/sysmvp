@@ -146,7 +146,7 @@ package ServerSequenceModelOutside {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:455fce6b0d75f5394441e8ed503e5ee664f671fab3127eba7791c1d5a1017145"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:fea9e6f6deac55b5792bf4ca4b623df5497c6c9d35cd7a3fd42c13de995f7a91"))
   (declarations
     (declaration (id (node (document "memory://snapshot/server_sequence_model_outside.md") (qualified-name "ServerSequenceModelOutside"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/server_sequence_model_outside.md") (path (named (kind package) (name "ServerSequenceModelOutside")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility public)) (authored (membership (kind import) (visibility public)) (relationships (namespaceImport (reference "ServerSequenceModel") (import (shape namespace) (recursive false))))))

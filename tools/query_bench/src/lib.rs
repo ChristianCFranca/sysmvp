@@ -85,7 +85,7 @@ impl Corpus {
 
 /// A stable, domain-separated digest over document identities and exact source bytes.
 pub fn corpus_digest(documents: &[CorpusDocument]) -> String {
-    let mut hasher = blake3::Hasher::new_derive_key("spec42.query-benchmark.corpus.v1");
+    let mut hasher = blake3::Hasher::new_derive_key("sysmvp.query-benchmark.corpus.v1");
     for document in documents {
         update_len_prefixed(&mut hasher, document.identity.as_bytes());
         update_len_prefixed(&mut hasher, document.text.as_bytes());

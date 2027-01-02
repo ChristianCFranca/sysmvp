@@ -35,7 +35,7 @@ package Wiring {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9ac23a0a8fcf102c922f55ad7e8ece387a745e3037e23ddee42589088a28b103") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:af5ecb118206e21816b939ccf4f84d4ea59603a2a9a369d2a8d533c94d5fdf95") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_rendering_interconnection_general.md") (qualified-name "Wiring"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_rendering_interconnection_general.md") (path (named (kind package) (name "Wiring")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -330,7 +330,7 @@ package Wiring {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:9860f3c60295406c65813f38775bf2d267d935abe38e607ba536faa6b0fbd565",
+  "modelDigest": "blake3:316f1ab3ab17ebe5c5c4bde369b25df7200246ce8f2adaf87eac72ef71b0e308",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_rendering_interconnection_general.md",
@@ -644,7 +644,7 @@ package Wiring {
         "name": "Assembly",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:a2149dc726f85e7fa2645834b109fcb37fd14091d3de4f233ea0f2e8f02a4eda",
+        "presentationKey": "p:987dd120410c388e1d17448c32b7f4a682b8eabf586bf8c3003a3be27c3e6489",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -663,7 +663,7 @@ package Wiring {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:2eafc659b3103ea6b8bd043f8dc6df041f3fa36e3e6faab8671545261afa5329",
+        "presentationKey": "p:0797d71471296335084457e7902284458553e0ea8179dcac9dbc689b30e1b6d4",
         "reference": 8,
         "source": 5,
         "stateSubaction": null,
@@ -690,7 +690,7 @@ package Wiring {
         "name": "sender",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:573fbb8a7f6fa33b47ba6cb2e0976e63e62aa5d1c1c385ac162905bdbc4988cc",
+        "presentationKey": "p:186bf684c9e324f2f23d08e5fee22298ba1fb9e1b8045bf62cd804cc397321f4",
         "reference": 4,
         "source": 1,
         "stateSubaction": null,
@@ -709,7 +709,7 @@ package Wiring {
         "name": "output",
         "notationRole": "usage",
         "owner": 2,
-        "presentationKey": "p:64cdf76305c5c1fcaa08f4becf7157decdfcec04ed0616d99f024e2ece7139ac",
+        "presentationKey": "p:2d7b7d3b7355f04ff0ab2efbd6e42292bdbb7ab01c39634670b2364d2db27da8",
         "reference": 5,
         "source": 2,
         "stateSubaction": null,
@@ -736,7 +736,7 @@ package Wiring {
         "name": "receiver",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:996f834e0996ced1d5411eacf7a545cc95488e32ad5198db765e5ea1a537b972",
+        "presentationKey": "p:e6e4aaf8b6ccc9c618d8a80557dc26ae4fddfc7029fd87652a0e04e9a38c2f3d",
         "reference": 2,
         "source": 3,
         "stateSubaction": null,
@@ -755,7 +755,7 @@ package Wiring {
         "name": "input",
         "notationRole": "usage",
         "owner": 4,
-        "presentationKey": "p:d90e1a700076d99349d4edc5cb234ae126a0f25b87790036bb0f577c51654aef",
+        "presentationKey": "p:d5d74a345e331da44a91554c9be17b418d3101914272c70979d36295dd4496bc",
         "reference": 3,
         "source": 4,
         "stateSubaction": null,

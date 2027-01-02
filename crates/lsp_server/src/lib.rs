@@ -1,7 +1,7 @@
 //! The editor host: document lifecycle, workspace orchestration, LSP handlers,
 //! DTO assembly and host adapters over the `sysml_query` services. It parses nothing and owns no
 //! semantic state of its own; its `ServerState` holds the facade's `PublicationSession` inside a
-//! `session_actor` mailbox. Used by the spec42 and spec42-pro binaries.
+//! `session_actor` mailbox. Used by the sysmvp binary.
 
 pub mod analysis;
 pub mod common;
@@ -17,7 +17,7 @@ pub mod views;
 // Host contract exports (intended stable composition surface for edition hosts).
 pub use host::config::{
     CapabilityAugmenter, CapabilityMetadata, CapabilityProvider, CustomMethodProvider,
-    CustomRpcContext, CustomRpcProvider, Spec42Config, KERNEL_INTERFACE_VERSION,
+    CustomRpcContext, CustomRpcProvider, SysmvpConfig, KERNEL_INTERFACE_VERSION,
 };
 pub use host::default_config::default_config as default_server_config;
 pub use lsp_runtime::run as run_lsp;

@@ -42,7 +42,7 @@ package Sources {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b40706e2b0af2b90c0868a7a6eaa4943c1f5717649b7b4747fceec637ed4e13c") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:eda7a2053579521697d4422e10e0bf66de1f9330718b71132cd3eeb7089dcb60") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/transition_source_forms.md") (qualified-name "Sources"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/transition_source_forms.md") (qualified-name "Sources::Go"))) (kind attribute-def) (membership (kind owning) (visibility default)))

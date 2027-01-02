@@ -97,7 +97,7 @@ package AcceptPayloadScope {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:17a85c022007952f8c506fc88dc3b3e2c2c866f7926873cda1f3ad944e3fc613") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:faa648f6db0446f140de5b34711878bef5f5713da2d2a2efcb6785666f2a0f69") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/transition_accept_payload_scope.md") (qualified-name "AcceptPayloadScope"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/transition_accept_payload_scope.md") (path (named (kind package) (name "AcceptPayloadScope")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

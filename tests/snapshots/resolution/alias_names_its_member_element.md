@@ -79,7 +79,7 @@ package Negative {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:68f7f9e433f2f3b9e15b8e877fd1107664b8ea52e22791f9e95d24d99a7eb7e1"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8abfad6ba12ebbe72081340b550c9eaea190d681ab0f733171a480c6c1fa4ec3"))
   (declarations
     (declaration (id (node (document "memory://snapshot/alias_names_its_member_element.md") (qualified-name "Catalog"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/alias_names_its_member_element.md") (qualified-name "Catalog::Engine"))) (kind part-def) (membership (kind owning) (visibility default)))

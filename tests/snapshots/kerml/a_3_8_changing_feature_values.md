@@ -672,7 +672,7 @@ package ChangingFeatureValuesExecution {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b5579e1f635b2a1aa4f7093d60d3ffc51312873bb0fcc769c61868cd30313780"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:759b0cba6371e67a947c18a7f5dec47a884a03ff746cbddfe09fdb1560f7fff7"))
   (declarations
     (declaration (id (node (document "memory://snapshot/a_3_8_changing_feature_values.md") (qualified-name "ChangingFeatureValuesExecution"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/a_3_8_changing_feature_values.md") (path (named (kind package) (name "ChangingFeatureValuesExecution")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text ""))))

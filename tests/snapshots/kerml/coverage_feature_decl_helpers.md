@@ -27,7 +27,7 @@ package FeatureDeclCoverage {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f1b65d073cb2d6e70409c11bcd4731a38dbfe80251c5804229b4f34cdc971e95"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:91c5e6d51770fac5a145e83dc732622f964dcede2643dc26cb5bf54665b01820"))
   (declarations
     (declaration (id (node (document "memory://snapshot/coverage_feature_decl_helpers.md") (qualified-name "FeatureDeclCoverage"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/coverage_feature_decl_helpers.md") (qualified-name "FeatureDeclCoverage::Base"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

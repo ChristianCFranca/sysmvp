@@ -32,7 +32,7 @@ y
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:8d7a31261c1634c5c7fbede19f139458259927afbfe9f4fc967c966353cd9c80"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:a6d45efdf7f6dcc6c746226c6b11a0c65d8c74bcb6df28cc5709b2612cbdc24a"))
   (declarations
   )
   (references

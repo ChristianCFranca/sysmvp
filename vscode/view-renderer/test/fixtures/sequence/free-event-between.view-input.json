@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -958,7 +958,7 @@
    "nodes": [
     {
      "reference": 1,
-     "presentationKey": "p:25300924dc9801806284de414e35e837c84bb94cbfca5cb48677e3b4699cc51e",
+     "presentationKey": "p:c084b01f1907aa7b29b2df6780e9b526c45757c6e5fc891e7bb0355aabfa7f61",
      "metaclass": "OccurrenceDefinition",
      "notationRole": "definition",
      "name": "FillTank",
@@ -1004,7 +1004,7 @@
     },
     {
      "reference": 27,
-     "presentationKey": "p:8cd2f9b734444eba8dd1cc112c52bca3f1f838e80eb1fd3780505140d1fdaf49",
+     "presentationKey": "p:f6888b0b437450a5b873d2dd48192bb5937553c75eda6cdab370166086da1304",
      "metaclass": "Documentation",
      "notationRole": "annotation",
      "name": null,
@@ -1023,7 +1023,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:ddf4dd033fe697fa2bd06019da2a3772067473f4f1a43f3271c4e71c1463a392",
+     "presentationKey": "p:e0d646de49c1240e129dcaffa2cf87f93b12fd22ac44d26154fa7e0ecbef7743",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "open",
@@ -1051,7 +1051,7 @@
     },
     {
      "reference": 35,
-     "presentationKey": "p:8f495915eff39a216bfd4e37248b84f82d6baf930c56e4a60098a7a29d9d8fd9",
+     "presentationKey": "p:0ecdd4befdf958f808fcadc1d7585f31e7693dfbdd52bc61ed5a00d2c7703fdc",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1078,7 +1078,7 @@
     },
     {
      "reference": 37,
-     "presentationKey": "p:9729fc7be9f502b36d25864795460ec700239fbe363393fa05195dd730b22503",
+     "presentationKey": "p:78ff4d122b2048336a12b408b43d3ed863a664c20cdffe0b2f867f33521ed238",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1097,7 +1097,7 @@
     },
     {
      "reference": 36,
-     "presentationKey": "p:6683f5fc39ee8e8c7f2295252f8fa14b991568611f333c9ea8daeaaaf5bbbb11",
+     "presentationKey": "p:de6d5c1416f2151a795c7ba108eef13973981753caee7ce983842c9d9d8464ae",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1124,7 +1124,7 @@
     },
     {
      "reference": 38,
-     "presentationKey": "p:5ed3d68186b96856260a621f78ce0e08b7e484acdd5afa29361b68f85301f717",
+     "presentationKey": "p:3afb918e7cdcfe2e6f998ff36f99a448027f18179808a5cde2656946c38df94e",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1143,7 +1143,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:dcebee7aedf7aa2d56b8f9defb74d2eb6a1d2cd405843513b8058559096ca8c0",
+     "presentationKey": "p:560c5763ca2debee801991c02a2b4be654c190daeee8a5619e1d10a102fe1ad8",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "flowRate",
@@ -1171,7 +1171,7 @@
     },
     {
      "reference": 31,
-     "presentationKey": "p:a31deb222dc6bb8be4193fa2566104aab642e4afb8baf87fb09d33e33b34b5d5",
+     "presentationKey": "p:318e9f6d7452bfa21118178d9a2a6bbf2463926e0afaced3d0f3d34b2cf618f8",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1198,7 +1198,7 @@
     },
     {
      "reference": 33,
-     "presentationKey": "p:3ded8fbd90333f68acfd94d1f5ef84b1fb6ddc1bb017fce013e7430d0390c5f5",
+     "presentationKey": "p:95df3af3e68f0052a78b212a2ed7f301d5ab75c24e3baba7dda4513bada76cc2",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1217,7 +1217,7 @@
     },
     {
      "reference": 32,
-     "presentationKey": "p:60552b308b308dbc8da5468f57137ddbc007c6639f860d8ed6919fc5503f630e",
+     "presentationKey": "p:e2b5ab60d0e0ec781fd0c81e8b65445ffea24f61dcd5463fd882183f56c69a77",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1244,7 +1244,7 @@
     },
     {
      "reference": 34,
-     "presentationKey": "p:b91fdb3c9742ebb3a8e8058e2bc665e69843351ff6872acf81912f81fac2dc10",
+     "presentationKey": "p:a05c3e705b463f7e8d9c0563f9b22d4b5afcbd0686821baaa846ad406e650a2d",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1263,7 +1263,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:dae3e8239a1942251d87efc25ae858c64f5c5f304e1efefe3aaa2383a4fb9487",
+     "presentationKey": "p:a2c7755681643d5b1330cdb592eebf19661c1d0581dd84eef5b4754c0df51bc5",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "pressure",
@@ -1291,7 +1291,7 @@
     },
     {
      "reference": 39,
-     "presentationKey": "p:c91ca36ef0318e3bf3abe92587cf44c54c34b3627ec3ef30893cd0947f0d7c68",
+     "presentationKey": "p:efb3411639031c07ed0394d8295e01735e58287d84b052876c89f3589a18d800",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1318,7 +1318,7 @@
     },
     {
      "reference": 41,
-     "presentationKey": "p:7df9b08ace4bb623cd9dcfde3ab909c1d07ce04f42d6866c07f4a2640330c751",
+     "presentationKey": "p:cfa475b6aa94e8ffdbe560c1d8d57193a4f7fc0c0635c4ad79241f666a968cf9",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1337,7 +1337,7 @@
     },
     {
      "reference": 40,
-     "presentationKey": "p:ebfbb9751cfbdbde21d71fb36a10c8fc474ed96cdafd3a4ec8526ea42dfa32a3",
+     "presentationKey": "p:9a803b60578f1651e900b12d986e1c89c17888cad1dcc45160d0573f8bbd941b",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1364,7 +1364,7 @@
     },
     {
      "reference": 42,
-     "presentationKey": "p:14e10b3f8ef6f846ce7043e4a282e3db473f52c19319590c9560b82403453964",
+     "presentationKey": "p:f1c169c51efe26b1d28478b946cf3fa1f3fcdf2ba8bbd53f76180d32312892e0",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1383,7 +1383,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:766da85fe84ee1be887c6d20eb95912afa476e1526496c5dc706fc19322d00f5",
+     "presentationKey": "p:8f2e135fb9bcb5af5ca8db432a558e43c5ade6606ca80e16e85dd84a455ed99b",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "controller",
@@ -1422,7 +1422,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:d9c9227be591a18fc9e1115305de83b2dbf9e995ca705cf9f0b46c49f129c9af",
+     "presentationKey": "p:35f21265efa06609b934a5623eea2fd60bc60c417b645a5d63ecd952c8d14e34",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "flowSettled",
@@ -1441,7 +1441,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:ce68c491e8c3a78a375080821e650caeba73e5e2c4dca998d38deb1441aa5aeb",
+     "presentationKey": "p:054a564bc7f95801a76c41741687b3f14aa700c65a9acded8cc696c5fc4a72a4",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "valveOpened",
@@ -1460,7 +1460,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:e32723b53f565b148d45e8453cb3326ee3b3879570513f93877be292e94dd386",
+     "presentationKey": "p:6a089b5b20da5cffe95a0669dc498cd2f09822a09efe0d9c8d7bfd636435b4a9",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "pressureRead",
@@ -1479,7 +1479,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:808c75d7e54779079282d43a35fba8d2918df0c2f7804f0f2216b55a576c8e92",
+     "presentationKey": "p:2a509cf45d65bbf1dd91bb1e0a92453cbe051de04a36f04dbd60e2e1a326ce1a",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "fillingLogged",
@@ -1498,7 +1498,7 @@
     },
     {
      "reference": 28,
-     "presentationKey": "p:6a1f134608f0a2069c361f585c48e695ee361587c0c0df8d67e56ae3c7383365",
+     "presentationKey": "p:29cef22a6786181410c170dfa88532ec84a4392f03bde30addd3261bdab62be9",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1517,7 +1517,7 @@
     },
     {
      "reference": 29,
-     "presentationKey": "p:4ceaa1a55d2b25cf0f659beb448da02ba58239d140275b4460b68adb6bfa22e7",
+     "presentationKey": "p:fd0b94f6db137a816f5fa6ee12a334c01bf8ad8b49070af1d1496b9242b3182e",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1536,7 +1536,7 @@
     },
     {
      "reference": 30,
-     "presentationKey": "p:6c513a8cd286cf0dd89de801e23b466e07733e338e53bb4cc2715510a37f7b2c",
+     "presentationKey": "p:a04e3368540aa82daf8d0f4c48248a435eb515da8e86d8424ed237ea022f212c",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -1555,7 +1555,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:4b51a813b0b4645d4fad839c1fd1540733d072503a4c7499aa31d9df7ecacff2",
+     "presentationKey": "p:2c3d913322bac62416ce6333ab707476e1b27f12f065b226299203b7a5d8d419",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "pressureSensor",
@@ -1591,7 +1591,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:cc8146751c96135d2a76e465f37feb82bfea1b31bc3e19f3f4de7a18e1720f84",
+     "presentationKey": "p:7d06756730353410c53100ef03f9a28d8e15e13ae5e5ce6f064ec225aa330e39",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "pressureMeasured",
@@ -1610,7 +1610,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:60c4e32743f55955831319334d76c81d35538371d1c3bbcf6794cc722aeaa095",
+     "presentationKey": "p:4e76b390beb3f94944b2cb74e40844e8ee40a9d756497abf0659fd9ddceb1e6f",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "valve",
@@ -1646,7 +1646,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:875ea477c2958e7ad88b2fb95d9685e96c6653661a3316e7318f8d28d05168ad",
+     "presentationKey": "p:36ae74994e92c385f87efa1b8a5b0b9d4089b382c4c679af79af5214d44a7f4a",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "openReceived",
@@ -1665,7 +1665,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:3d268f51ebd6447dc8dffb4f7368d9f0c94fcf9895427d8bd9c7cce1fcad4beb",
+     "presentationKey": "p:34ec446aeb76e91493b9ee061eb26baa0049a16b12a18a0cf4445f0153cfd8fd",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "flowMeter",
@@ -1701,7 +1701,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:0181868344419e7e308248839ca9ddd9e182bf7a282d2a7177270fa3b1c0fcc0",
+     "presentationKey": "p:3923e616f664cab25c5fe9ee8b681e37945e0ee54f724f733266b09e05701934",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "flowMeasured",
@@ -2445,7 +2445,7 @@
    "shortName": null,
    "qualifiedName": "TankFilling::fillTankView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
     "range": [
      38,
      9,
@@ -2482,7 +2482,7 @@
       "shortName": null,
       "qualifiedName": "TankFilling::FillTank",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence-order/TankFilling.sysml",
        "range": [
         12,
         19,

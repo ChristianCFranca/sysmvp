@@ -1,7 +1,7 @@
 /// Mirrors `DiagramTheme` / `NOTATION_THEME_LIGHT` and `NOTATION_THEME_DARK` in
 /// `vscode/diagram-renderer/src/theme.ts`. VS Code CSS-variable tokens cannot be used in a
 /// server-rendered SVG, so the webview maps `vscode-light`/`vscode-dark` body classes onto these
-/// two palettes before calling `spec42/draw`.
+/// two palettes before calling `sysmvp/draw`.
 
 #[derive(Clone, Copy, Debug)]
 pub struct Theme {

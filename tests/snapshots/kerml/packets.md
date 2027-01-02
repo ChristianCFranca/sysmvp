@@ -113,7 +113,7 @@ package Packets {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c46763b08a2ebbab525fb5e0eae800bce20e949a17ddff4ccd09551a12c6f079"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:a228170d7934ae604e81bd1df974822a17e0880244275ece679b7df12121bff2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/packets.md") (path (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/packets.md") (path (anonymous (kind import) (ordinal 1))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "Time::DateTime") (import (shape membership) (recursive false))))))

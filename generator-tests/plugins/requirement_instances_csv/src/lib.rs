@@ -1,6 +1,6 @@
 //! Exports workspace-authored requirement usages and their authoritative typing state.
 
-use spec42_generator_sdk::{export, model, Artifact, Guest};
+use sysmvp_generator_sdk::{export, model, Artifact, Guest};
 
 struct RequirementInstancesCsv;
 

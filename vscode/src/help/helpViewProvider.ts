@@ -38,19 +38,19 @@ export class HelpViewProvider implements vscode.TreeDataProvider<HelpItem> {
       new HelpItem(
         "Open Views panel",
         "type-hierarchy-sub",
-        { command: "spec42.diagram.open", title: "Open Views" }
+        { command: "sysmvp.diagram.open", title: "Open Views" }
       ),
       new HelpItem(
         "Browse or add a library",
         "folder-library",
-        { command: "spec42Library.focus", title: "Show Library View" }
+        { command: "sysmvpLibrary.focus", title: "Show Library View" }
       ),
       new HelpItem(
         "SysML v2 quick reference",
         "book",
-        { command: "spec42.help.openReference", title: "SysML v2 Quick Reference" }
+        { command: "sysmvp.help.openReference", title: "SysML v2 Quick Reference" }
       ),
-      this.documentationItem("overview", "Upstream documentation (Spec42)"),
+      this.documentationItem("overview"),
       this.documentationItem("gettingStarted"),
       this.documentationItem("troubleshooting"),
       this.documentationItem("included"),

@@ -35,7 +35,7 @@ package InvalidMult {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:cc5c9e1665daf7691bc49b7f43bb745668e0c7a200ef1933ba6bb420971bcb83"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:49e842f7baadcc8f5630d047b4b6b555319817b26254cdf9884fa912250e5c96"))
   (declarations
     (declaration (id (node (document "memory://snapshot/invalid_multiplicity.md") (qualified-name "InvalidMult"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/invalid_multiplicity.md") (qualified-name "InvalidMult::AlsoBad"))) (kind kerml-classifier) (membership (kind owning) (visibility default)) (facts (multiplicity (lower unbounded) (upper 5))))

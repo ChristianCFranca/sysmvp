@@ -60,7 +60,7 @@ export function getDomainLibrariesConfig(): DomainLibrariesConfig {
 }
 
 export function isDefaultServerPath(value: string): boolean {
-  return value === "sysmvp" || value === "spec42" || value === "sysml-language-server";
+  return value === "sysmvp";
 }
 
 export function isSysmlDoc(doc: vscode.TextDocument | undefined): boolean {

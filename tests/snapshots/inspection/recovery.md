@@ -49,7 +49,7 @@ probe recovery.md 6 18
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:73d251941fc600f51d31bee8e470a6ffbba8bff9f8c5ccf0967193878ebf17cf"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:6b118c6727c3d68812875c1c225ea77834ab98caf0fb31a3edaa66cbfe41e115"))
   (declarations
     (declaration (id (node (document "memory://snapshot/recovery.md") (qualified-name "Damaged"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/recovery.md") (qualified-name "Damaged::orphan"))) (kind part) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (featureTyping (reference "Known")))))

@@ -48,7 +48,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:32091e7306936654fd358b06e54c69bcdb7a56a3d8960521294e484227f96b52"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c82d261089d4ab4fbb3a3ee9a0622b6af326174f62dac8eaacf7a0f709c51b27"))
   (declarations
     (declaration (id (node (document "memory://snapshot/reference_subsetting_inherited_members.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/reference_subsetting_inherited_members.md") (qualified-name "P::Container"))) (kind class-def) (membership (kind owning) (visibility default)))

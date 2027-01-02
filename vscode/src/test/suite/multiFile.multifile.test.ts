@@ -45,7 +45,7 @@ describe("Multi-file VS Code Flows", () => {
         vscode.commands.executeCommand<vscode.Location[]>(
           "vscode.executeDefinitionProvider",
           useDoc.uri,
-          findPosition(useDoc, "Spec42SmokeWidget")
+          findPosition(useDoc, "SysmvpSmokeWidget")
         ),
       (value) => Array.isArray(value) && value.length > 0,
     );
@@ -111,7 +111,7 @@ describe("Multi-file VS Code Flows", () => {
         vscode.commands.executeCommand<vscode.Location[]>(
           "vscode.executeReferenceProvider",
           useDoc.uri,
-          findPosition(useDoc, "Spec42SmokeWidget")
+          findPosition(useDoc, "SysmvpSmokeWidget")
         ),
       (value) => Array.isArray(value) && value.length >= 2,
     );
@@ -134,10 +134,10 @@ describe("Multi-file VS Code Flows", () => {
     // requests, so a retry asks for a fresh item too.
     let item: vscode.TypeHierarchyItem | undefined;
     await waitFor(
-      "subtypes of Spec42SmokeWidget",
+      "subtypes of SysmvpSmokeWidget",
       async () => {
         const items = await vscode.commands.executeCommand<vscode.TypeHierarchyItem[]>(
-          "vscode.prepareTypeHierarchy", useDoc.uri, findPosition(useDoc, "Spec42SmokeWidget")
+          "vscode.prepareTypeHierarchy", useDoc.uri, findPosition(useDoc, "SysmvpSmokeWidget")
         );
         item = items?.[0];
         return item && vscode.commands.executeCommand<vscode.TypeHierarchyItem[]>(
@@ -146,27 +146,27 @@ describe("Multi-file VS Code Flows", () => {
       },
       subtypes => Boolean(subtypes?.some(subtype => subtype.name === "widget")),
     );
-    assert.strictEqual(item?.name, "Spec42SmokeWidget");
+    assert.strictEqual(item?.name, "SysmvpSmokeWidget");
     assert.ok(item?.uri.fsPath.endsWith("def.sysml"));
   });
 
   it("accepts an import completion and undoes the reference and import together", async function () {
     this.timeout(60000);
     const uri = vscode.Uri.joinPath(getTestWorkspaceFolder().uri, "import-completion.sysml");
-    const original = "package CompletionClient {\n    part widget : Spec42SmokeWid;\n}\n";
+    const original = "package CompletionClient {\n    part widget : SysmvpSmokeWid;\n}\n";
     await vscode.workspace.fs.writeFile(uri, Buffer.from(original));
     const doc = await vscode.workspace.openTextDocument(uri);
     const editor = await vscode.window.showTextDocument(doc);
     try {
       assert.strictEqual(doc.languageId, "sysml");
       await waitForLanguageServerReady(doc);
-      const at = doc.positionAt(original.indexOf("Spec42SmokeWid") + "Spec42SmokeWid".length);
+      const at = doc.positionAt(original.indexOf("SysmvpSmokeWid") + "SysmvpSmokeWid".length);
       editor.selection = new vscode.Selection(at, at);
       await waitFor("resolved import completion", () =>
         vscode.commands.executeCommand<vscode.CompletionList>(
           "vscode.executeCompletionItemProvider", uri, at, undefined, 100
         ), list => Boolean(list?.items.some(item =>
-          (typeof item.label === "string" ? item.label : item.label.label) === "Spec42SmokeWidget"
+          (typeof item.label === "string" ? item.label : item.label.label) === "SysmvpSmokeWidget"
             && item.additionalTextEdits?.length
         )));
       await vscode.commands.executeCommand("editor.action.triggerSuggest");
@@ -180,7 +180,7 @@ describe("Multi-file VS Code Flows", () => {
         }
         return doc.getText();
       }, text =>
-        text === "package CompletionClient {\n    private import Spec42MultiFileDefinitions::Spec42SmokeWidget;\n    part widget : Spec42SmokeWidget;\n}\n");
+        text === "package CompletionClient {\n    private import SysmvpMultiFileDefinitions::SysmvpSmokeWidget;\n    part widget : SysmvpSmokeWidget;\n}\n");
       await vscode.commands.executeCommand("undo");
       await waitFor("completion undone", async () => doc.getText(), text => text === original);
       assert.strictEqual(doc.getText(), original);
@@ -193,7 +193,7 @@ describe("Multi-file VS Code Flows", () => {
   it("applies all missing imports as one undoable workspace edit", async function () {
     this.timeout(60000);
     const uri = vscode.Uri.joinPath(getTestWorkspaceFolder().uri, "import-fix-all.sysml");
-    const original = "package ImportClient {\n    part a : Spec42SmokeWidget;\n    part b : Spec42SmokeWidget;\n}\n";
+    const original = "package ImportClient {\n    part a : SysmvpSmokeWidget;\n    part b : SysmvpSmokeWidget;\n}\n";
     await vscode.workspace.fs.writeFile(uri, Buffer.from(original));
     const doc = await vscode.workspace.openTextDocument(uri);
     await vscode.window.showTextDocument(doc);
@@ -203,13 +203,13 @@ describe("Multi-file VS Code Flows", () => {
       const actions = await waitFor("fix all missing imports", () =>
         vscode.commands.executeCommand<vscode.CodeAction[]>(
           "vscode.executeCodeActionProvider", uri, new vscode.Range(0, 0, 0, 0),
-          "source.fixAll.spec42.imports", 100
+          "source.fixAll.sysmvp.imports", 100
         ), value => Boolean(value?.some(action => action.edit)));
-      const action = actions.find(item => item.kind?.value === "source.fixAll.spec42.imports");
+      const action = actions.find(item => item.kind?.value === "source.fixAll.sysmvp.imports");
       assert.ok(action?.edit);
       assert.strictEqual(await vscode.workspace.applyEdit(action.edit), true);
       assert.strictEqual(doc.getText(),
-        "package ImportClient {\n    private import Spec42MultiFileDefinitions::Spec42SmokeWidget;\n    part a : Spec42SmokeWidget;\n    part b : Spec42SmokeWidget;\n}\n");
+        "package ImportClient {\n    private import SysmvpMultiFileDefinitions::SysmvpSmokeWidget;\n    part a : SysmvpSmokeWidget;\n    part b : SysmvpSmokeWidget;\n}\n");
       await vscode.commands.executeCommand("undo");
       await waitFor("import action undone", async () => doc.getText(), text => text === original);
       assert.strictEqual(doc.getText(), original);
@@ -219,7 +219,7 @@ describe("Multi-file VS Code Flows", () => {
     }
   });
 
-  it("applies the inline hint setting under its current and its former name", async function () {
+  it("applies the inline hint setting", async function () {
     this.timeout(60000);
     const uri = vscode.Uri.joinPath(getTestWorkspaceFolder().uri, "inlay-hints.sysml");
     await vscode.workspace.fs.writeFile(
@@ -227,8 +227,8 @@ describe("Multi-file VS Code Flows", () => {
     const doc = await vscode.workspace.openTextDocument(uri);
     await vscode.window.showTextDocument(doc);
     const key = "inlayHints.evaluatedValues";
-    const set = (section: string, value: boolean | undefined) =>
-      vscode.workspace.getConfiguration(section).update(key, value, vscode.ConfigurationTarget.Global);
+    const set = (value: boolean | undefined) =>
+      vscode.workspace.getConfiguration("sysmvp").update(key, value, vscode.ConfigurationTarget.Global);
     const hintsShown = (label: string, shown: boolean) =>
       waitFor(label, () =>
         vscode.commands.executeCommand<vscode.InlayHint[]>(
@@ -237,13 +237,12 @@ describe("Multi-file VS Code Flows", () => {
     try {
       await waitForLanguageServerReady(doc);
       await hintsShown("hint shown by default", true);
-      await set("spec42", false);
-      await hintsShown("hint hidden by the former name", false);
-      await set("sysmvp", true);
-      await hintsShown("hint shown by the current name", true);
+      await set(false);
+      await hintsShown("hint hidden by the setting", false);
+      await set(true);
+      await hintsShown("hint shown by the setting", true);
     } finally {
-      await set("spec42", undefined);
-      await set("sysmvp", undefined);
+      await set(undefined);
       await vscode.commands.executeCommand("workbench.action.revertAndCloseActiveEditor");
       await vscode.workspace.fs.delete(uri);
     }

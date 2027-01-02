@@ -51,7 +51,7 @@ package Classes {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:397d08092406f3f30fa6088bb7e5966161021e1127fa563077334ccb008e7c40"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:86a5d6354f9dd0139db1fa42cf9639d03175b43d535d527c1d4fb48bcacdedab"))
   (declarations
     (declaration (id (node (document "memory://snapshot/classes.md") (qualified-name "Classes"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/classes.md") (qualified-name "Classes::A"))) (kind class-def) (membership (kind owning) (visibility public)) (facts (short-name "1")))

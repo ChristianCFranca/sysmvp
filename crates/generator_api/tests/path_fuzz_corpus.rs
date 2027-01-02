@@ -17,7 +17,7 @@ fn known_awkward_inputs_are_classified_without_panicking() {
 
     let cases: Vec<&str> = vec![
         // Alternate data streams, reduced to their minimal forms.
-        ".spec42-generator-manifest.json::$DATA",
+        ".sysmvp-generator-manifest.json::$DATA",
         "a:b",
         // Superscript device digits.
         "COM\u{b9}.txt",

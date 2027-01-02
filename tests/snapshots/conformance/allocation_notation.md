@@ -133,7 +133,7 @@ package Invalid {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8e9a6b81fc6b51676b733a5c0d2a44768bd5d2a52e37428393c75c2d0705e592") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:661a5f23927ff23350ee8fc26736f082398b4ca9267e46d3d39e57e537725705") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/definitions.sysml") (qualified-name "Definitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/definitions.sysml") (qualified-name "Definitions::Logical"))) (kind part-def) (membership (kind owning) (visibility default)))

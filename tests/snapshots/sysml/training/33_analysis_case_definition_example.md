@@ -242,7 +242,7 @@ package 'Analysis Case Definition Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3ba500873c5928e85653c4f5bda469121484b570957f62a9103b4bcc6541b58f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4ead534812e76a2e2dd6c6d269ecea12911a9dbda0fc0b3dbb9cd80543321bdb"))
   (declarations
     (declaration (id (node (document "memory://snapshot/33_analysis_case_definition_example.md") (qualified-name "Analysis Case Definition Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/33_analysis_case_definition_example.md") (path (named (kind package) (name "Analysis Case Definition Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

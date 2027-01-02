@@ -79,7 +79,7 @@ package Use {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:50c5ebf65a80e791c35551755973c0c358888c592b86cbb38f019db1d03f028a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:87382d7374f64ab8258ba8dbbef2f03d46015257ca58b153928b0cd4df8e78b4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/A.sysml") (qualified-name "Shared"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/A.sysml") (qualified-name "Shared::Thing"))) (kind part-def) (membership (kind owning) (visibility default)))

@@ -595,7 +595,7 @@ standard library package RationalFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c7fa9f672e9f516d83b50345ee90e3fcbcec88b531bda7407f0549aecec248be"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b9f3122448e344fe24ae9a90af2d08b8f569148042445bb8c989787e27018396"))
   (declarations
     (declaration (id (node (document "memory://snapshot/rational_functions.md") (qualified-name "RationalFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/rational_functions.md") (path (named (kind library-package) (name "RationalFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines Functions on Rational values, including concrete specializations of the \ngeneral arithmetic and comparison operations.\n"))))

@@ -40,7 +40,7 @@ package References {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3c8d7c78e6ccc8a16f73527fc2e9b51e991b0a1bba2236f717bee6660827b78f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b09861676476714c7f18df1f19286a95484e0e85e20aeb35e640be7acfab90d5"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_usage_is_referential.md") (qualified-name "References"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_usage_is_referential.md") (qualified-name "References::Base"))) (kind part-def) (membership (kind owning) (visibility default)))

@@ -1,5 +1,5 @@
 {
- "about": "Spec42 warnings the OMG pilot does not report, kept on purpose. A FP_WARNING with one of these codes is reported as OWN, not as a divergence. Errors are never exempt. Each entry needs the spec clause or the reason it is guidance, a snapshot fixture with an authored EXPECTED DIAGNOSTICS, and the corpus evidence that was checked by hand.",
+ "about": "SysMVP warnings the OMG pilot does not report, kept on purpose. A FP_WARNING with one of these codes is reported as OWN, not as a divergence. Errors are never exempt. Each entry needs the spec clause or the reason it is guidance, a snapshot fixture with an authored EXPECTED DIAGNOSTICS, and the corpus evidence that was checked by hand.",
  "rules": [
   {
    "code": "ambiguous_imported_name",

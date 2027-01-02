@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -687,7 +687,7 @@
    "nodes": [
     {
      "reference": 1,
-     "presentationKey": "p:4613e1fdd0b8fe54ccb6b8a68c4670fc5d47cbb1cfd9540c3237926796aa2a1d",
+     "presentationKey": "p:e87d61299dd326eca33ca802cb520178e882b2e67142eded1ed058bfe3a7325b",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "evacuate",
@@ -731,7 +731,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:51dba572c91563e1501bf1c3b7807716b033d785920096fd68e0e1f35641927e",
+     "presentationKey": "p:30169db4259cb6a9ef440dfae6b09c48733b5cf4875fbbd3cb1e3dd7c1eb141b",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "done",
@@ -759,7 +759,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:b26cd57046ac6df30ef501722e7c295adc2ff28d355ecc8b6913f064e14a6176",
+     "presentationKey": "p:f7536ab225b9b5943b78768c7e7c41935fc20ff13c7ac575152c2e8b474498ae",
      "metaclass": "UseCaseUsage",
      "notationRole": "usage",
      "name": "start",
@@ -787,7 +787,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:8c7aa33a357085a1f3b6f0e8940aaa4c2d425737d114c88ea872a50658ca1405",
+     "presentationKey": "p:a93f4a9a2c8179733f3633ff53a1ea20975fd828d309f389c25b78b83c2336da",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -806,7 +806,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:40781a9d71d6badb088851be10dac9e74fcb27decbebfff5d638376c0553124d",
+     "presentationKey": "p:50631bcf6a88907d3e57db48f3756cc15f1c07761822a909df6bba4cf4aa8f2b",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -825,7 +825,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:b1bafc29e5366d5a70d7091704ed0edb45c925ab90589261d7e530a38832f9db",
+     "presentationKey": "p:2e3eaf9844a0c7941d7c7ab13e377a4a72031a3bf338542f4eaf2af355b9777a",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -844,7 +844,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:118c3f6ed4b294363faadd58f7612cc35db0e441550b068851646dd003551949",
+     "presentationKey": "p:13ae57f5b3186f23f74e468bd5471cdc13ea95c8ee1c3cf97164ff5df25d280a",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -863,7 +863,7 @@
     },
     {
      "reference": 21,
-     "presentationKey": "p:2d25825aa95672a3af9b99d85d0fa9047618bbc56099634942246d53dc0384f2",
+     "presentationKey": "p:d609b3cd4624be8f5ad2c0dac43fa34810e6094b2aef7e5367de9509f6c65bee",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -882,7 +882,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:dcdaa1c69690ed6c9da9d0ccbacd12c04467adb2c575bc7b673dca664c6faca7",
+     "presentationKey": "p:4d280524bc3349918d5dc985430ab57fc529c9916354d2d8fcc29a25a380b857",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -901,7 +901,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:73bc15d7aa67dbc27866789d52f86935f96e804cedcc3bcd2116b2db02141ca9",
+     "presentationKey": "p:2ed8c665549d9780959d701e39ea7e6320806dcbb845df1c3f2b08fb520fa547",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -920,7 +920,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:e514c197df9e128959aabbfde836e9934686c33cd2a069cb9a267276b3a5dde2",
+     "presentationKey": "p:c8214a1e8f3072288243048f82630e2748668bb896761d64b1b7505be47f7cc1",
      "metaclass": "ForkNode",
      "notationRole": "usage",
      "name": "split",
@@ -939,7 +939,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:997caac119d772c40412f02dfc3703fccc360dabcbc97c62851ec0689dfc311f",
+     "presentationKey": "p:7326f706353bbd983851cb1281c75f0e29c08134e3a2764a4336317ee91795f1",
      "metaclass": "JoinNode",
      "notationRole": "usage",
      "name": "gather",
@@ -958,7 +958,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:46c64e124e2c1d6ff174d0794b345c4beed4f2274489e8ce7e4040072617c63b",
+     "presentationKey": "p:ba84cf895efd15d3be1120f0672c0a20eaaaeb8fba126a8ebaa4de248ad51360",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "lowerBoats",
@@ -977,7 +977,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:1fc98c76f6b538c852846de2ecd23241952b1fc2d67379eb59f21fbcb1dc8898",
+     "presentationKey": "p:bdacd0cc9634920f7b7f02be417ee8c7b0957385b28057c4a362e29406583e90",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "soundAlarm",
@@ -996,7 +996,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:531c64252cc61c5a0b4bf0281d932e265c136cc57f69a9b062b9b178ba321b4d",
+     "presentationKey": "p:666f437fc182f2a6a3de184c80de258341f1fe92e98fa6ace61d01ce66a0cbe7",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "headCount",
@@ -1015,7 +1015,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:0d55a59500cafe60707276bcc16a71eb7c20bac69e93cd4f7adaac68bce307d6",
+     "presentationKey": "p:e985dad1b0f51d98d349f8d1d61c2f525cc2a863613bf56b3f80bbfe5e434c38",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "ferry",
@@ -1443,7 +1443,7 @@
    "shortName": null,
    "qualifiedName": "FerryCases::evacuation",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
     "range": [
      101,
      9,
@@ -1480,7 +1480,7 @@
       "shortName": null,
       "qualifiedName": "FerryCases::evacuate",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/case-flows/CaseFlows.sysml",
        "range": [
         41,
         13,

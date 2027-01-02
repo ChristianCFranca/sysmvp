@@ -23,7 +23,7 @@ package NoCatalog {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:673f7da233f65ad5cd32a25bad1583073da9e90498bee6ce821c521ba02b850e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b3333fbba5fc9197c51c9a3bb4c3b08e4d124889ab2e4f5214d3855e01c92b39"))
   (declarations
     (declaration (id (node (document "memory://snapshot/unit_catalog_unavailable.md") (qualified-name "NoCatalog"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/unit_catalog_unavailable.md") (qualified-name "NoCatalog::Vehicle"))) (kind part-def) (membership (kind owning) (visibility default)))

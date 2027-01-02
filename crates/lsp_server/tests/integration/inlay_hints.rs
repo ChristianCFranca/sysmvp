@@ -50,8 +50,8 @@ fn settings(session: &mut TestSession, evaluated_values: bool, implicit_types: b
 #[test]
 fn inlay_hints_show_only_resolved_results_and_follow_settings() {
     let mut session =
-        TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
-    let uri = "file:///c:/spec42-lsp-tests/inlay-hints.sysml";
+        TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
+    let uri = "file:///c:/sysmvp-lsp-tests/inlay-hints.sysml";
     session.initialize_with_options(
         "inlay_hints",
         Some(json!({ "performanceLogging": { "enabled": true } })),
@@ -93,8 +93,8 @@ fn inlay_hints_show_only_resolved_results_and_follow_settings() {
 #[test]
 fn an_inherited_roll_up_read_through_a_part_shows_the_value_that_part_gives_it() {
     let mut session =
-        TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
-    let uri = "file:///c:/spec42-lsp-tests/inlay-hints-roll-up.sysml";
+        TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
+    let uri = "file:///c:/sysmvp-lsp-tests/inlay-hints-roll-up.sysml";
     let model = "package Rollup {
         part def Sensor { attribute cost; }
         part def Design {
@@ -137,7 +137,7 @@ fn inlay_hints_render_resolved_units_and_omit_unresolved_units() {
     let workspace = tempfile::tempdir().expect("test workspace");
     let root = url::Url::from_directory_path(workspace.path()).unwrap();
     let uri = root.join("inlay-hint-units.sysml").unwrap();
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_STDLIB", stdlib.path())]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_STDLIB", stdlib.path())]);
     let model = "package Rollup {
         private import SI::*;
         part def Template {
@@ -175,8 +175,8 @@ fn inlay_hints_render_resolved_units_and_omit_unresolved_units() {
 #[test]
 fn an_inherited_conjugated_port_type_is_hinted_with_its_tilde() {
     let mut session =
-        TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
-    let uri = "file:///c:/spec42-lsp-tests/inlay-hints-conjugated.sysml";
+        TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", std::path::Path::new("1"))]);
+    let uri = "file:///c:/sysmvp-lsp-tests/inlay-hints-conjugated.sysml";
     session.initialize_with_options(
         "inlay_hints_conjugated",
         Some(json!({ "performanceLogging": { "enabled": true } })),

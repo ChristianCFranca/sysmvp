@@ -2,7 +2,7 @@
 import type { TableColumnsEdit } from "./TableColumnsEdit";
 
 /**
- * `spec42/tableColumnsEdit` result.
+ * `sysmvp/tableColumnsEdit` result.
  */
 export type TableColumnsEditResult = {
 /**

@@ -541,7 +541,7 @@ standard library package IntegerFunctions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e7a92a17027cc49d9be93468578ad8f274e30dbb2f450ff14e12f4f69c3eee1e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8703feca22909e334995617c1d61d903e03ce5bfe3f92a39fa302923cc0054bd"))
   (declarations
     (declaration (id (node (document "memory://snapshot/integer_functions.md") (qualified-name "IntegerFunctions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/integer_functions.md") (path (named (kind library-package) (name "IntegerFunctions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines functions on Integer values, including concrete specializations of the \ngeneral arithmetic and comparison operations.\n"))))

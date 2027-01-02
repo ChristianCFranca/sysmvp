@@ -27,7 +27,7 @@ package Demo {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:39f6b1d7f4c6da0cf5307936a003de25c6359adb5d07f5bc001ddd6298913e5b"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:115a882b1144b2048180744cf5fe16e175d892d0c7b258ea806e479e27702c0a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/result_expression_evaluation.md") (qualified-name "Demo"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/result_expression_evaluation.md") (qualified-name "Demo::Add"))) (kind calc-def) (membership (kind owning) (visibility default)))

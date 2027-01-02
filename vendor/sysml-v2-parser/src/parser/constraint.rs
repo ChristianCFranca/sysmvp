@@ -108,7 +108,7 @@ fn constraint_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<Constrain
     let (input, _) = ws_and_notes(input)?;
     // `ConstraintUsageDeclaration`'s `Identification` makes the name optional: the anonymous
     // body-only form `constraint { stateSpace.order == order }` (Domain Libraries
-    // `StateSpaceRepresentation.sysml`; spec42 Gap 49a), the typed `constraint : C;` and the
+    // `StateSpaceRepresentation.sysml`; sysmvp Gap 49a), the typed `constraint : C;` and the
     // short-name-only `constraint <'C1'> : C;` all omit it.
     let (input, name_str) = crate::parser::usage::optional_usage_name(input)?;
     let (input, header) = feature_usage_header(input)?;
@@ -2958,7 +2958,7 @@ mod const_prefix_tests {
         crate::parser::span::test_input(text)
     }
 
-    /// Spec42 Gap 36: `const end [1] feature a;` attaches `const` to the end prefix and the
+    /// SysMVP Gap 36: `const end [1] feature a;` attaches `const` to the end prefix and the
     /// `[1]` to the owned cross feature (KerML BNF 573/592/595), rather than to a second node
     /// wrapping a feature that offered `end` and `const` all over again.
     #[test]

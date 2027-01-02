@@ -4,7 +4,7 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const vscodeTestVersion = process.env.VSCODE_TEST_VERSION || "1.106.0";
-const testOut = process.env.SPEC42_VSCODE_TEST_OUT || "out";
+const testOut = process.env.SYSMVP_VSCODE_TEST_OUT || "out";
 
 export default defineConfig({
   files: [

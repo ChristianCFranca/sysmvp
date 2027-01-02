@@ -15,11 +15,11 @@ use crate::trace::{digest, source};
 const MAX_LABEL: usize = 120;
 
 /// The language-server request that answers [`crate::model_tree_wire::ModelTreeParams`].
-pub const MODEL_TREE_METHOD: &str = "spec42/modelTree";
+pub const MODEL_TREE_METHOD: &str = "sysmvp/modelTree";
 /// The language-server request that answers [`crate::model_tree_wire::ModelTreeRowsParams`].
-pub const MODEL_TREE_ROWS_METHOD: &str = "spec42/modelTreeRows";
+pub const MODEL_TREE_ROWS_METHOD: &str = "sysmvp/modelTreeRows";
 /// The language-server request that answers [`crate::model_tree_wire::ModelTreePathParams`].
-pub const MODEL_TREE_PATH_METHOD: &str = "spec42/modelTreePath";
+pub const MODEL_TREE_PATH_METHOD: &str = "sysmvp/modelTreePath";
 
 /// The top of the tree of one project.
 pub fn model_tree(

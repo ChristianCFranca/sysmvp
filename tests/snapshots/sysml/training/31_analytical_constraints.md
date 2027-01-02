@@ -199,7 +199,7 @@ package 'Analytical Constraints' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:89d3c73dd0fca88bbfdd9306dc22c525b0e530be90608f0d718cef030077f2fb"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ef9a165cb4fdad56c74c55b6056137138f7b46ce5955321700ad13529a99a182"))
   (declarations
     (declaration (id (node (document "memory://snapshot/31_analytical_constraints.md") (qualified-name "Analytical Constraints"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/31_analytical_constraints.md") (path (named (kind package) (name "Analytical Constraints")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))

@@ -21,7 +21,7 @@ package P { state def S { entry { state inner; } } }
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:90e7e7ffb79cad91f04a93db9fbcccf85926b4698ac06a833f4ce8c3e028182c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8b95266039b579e21635fb576f650ce34b7f4b5bb37cfe0713e7469bbf49ca33"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_inline_state_action_body.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_inline_state_action_body.md") (qualified-name "P::S"))) (kind state-def) (membership (kind owning) (visibility default)))

@@ -5,11 +5,11 @@ edition = "2021"
 description = "Language server for SysML v2 (LSP over stdio)"
 
 [[bin]]
-name = "spec42"
+name = "sysmvp"
 path = "src/main.rs"
 
 [lib]
-name = "spec42"
+name = "sysmvp"
 path = "src/lib.rs"
 
 [features]

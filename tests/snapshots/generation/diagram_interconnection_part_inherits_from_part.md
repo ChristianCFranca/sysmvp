@@ -42,7 +42,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ffbd0a8b7139f5a31c9b7087f7097b37a230ec285342fb8ec4e406478f9b595a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:63a6eaf9146778906e0a8c5f66117e3044e26cdd9167ae5078ca6d592a0e4f6c") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Model")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -495,7 +495,7 @@ package Model {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:4aad7ed978c696e382d092486dcef1d59c410d434408251e06e4c233f7222908",
+  "modelDigest": "blake3:c7f45eae1dc316c3b67555a4b091098dac3f4580e2383c7a01ba0d0db7134b1d",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -947,7 +947,7 @@ package Model {
         "name": "travel",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:982dcda03620f6d90d85eb89957820c2e0e6c56efabc91e41be5e433a1d0b05b",
+        "presentationKey": "p:1d1e55b3b6d7e886855c459fb6e027d98d169f9569dce121b1a4f8f862a41634",
         "reference": 10,
         "source": 10,
         "stateSubaction": null,
@@ -966,7 +966,7 @@ package Model {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:659e277cf78f4e550284ffbb5126f10add445a8d12a829a30198721636516f5d",
+        "presentationKey": "p:73784f4a657a59947037782dcbc2bec77fc56eabe1d69fe6a97a041bfdfb531d",
         "reference": 12,
         "source": 7,
         "stateSubaction": null,
@@ -985,7 +985,7 @@ package Model {
         "name": "lid",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:8e65b4ce8bceb79a48858a7efa202379e61f8213ad494f0d42224c70279ac8fb",
+        "presentationKey": "p:fde45ae6f547b4c9ed33b75da6cb38febaa5c0853d14debb163b32de98dce12c",
         "reference": 8,
         "source": 6,
         "stateSubaction": null,
@@ -1012,7 +1012,7 @@ package Model {
         "name": "base",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:ddb39b299b435b20cf32f9d8214c7ba0093c5da516236b8b7ad0b7d99a750fc3",
+        "presentationKey": "p:441d68a8c25d9aca5daa189d028b66befaa178a5003468eaabddab41ba8f2472",
         "reference": 6,
         "source": 4,
         "stateSubaction": null,
@@ -1037,7 +1037,7 @@ package Model {
         "name": "socket",
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:9967d41b6868c1c69bc2a18ed34466cd0233f5f09579b2571a24510d0b6893ce",
+        "presentationKey": "p:493ebfbe4aa74d69edbcba57fb7241dcc9b71b1eeff8bf1ff3483197f6a85a5c",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -1071,7 +1071,7 @@ package Model {
         "nameIsImplied": true,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:3b9edcce1c94c94ec9c8009306eb94a7c600f9337022827be8918a79d05be1f4",
+        "presentationKey": "p:bde22a0c06baac00e21bf465062f384d1f033549475603d08f342e98bc4907b9",
         "reference": 13,
         "source": 12,
         "stateSubaction": null,
@@ -1090,7 +1090,7 @@ package Model {
         "name": "supply",
         "notationRole": "usage",
         "owner": 5,
-        "presentationKey": "p:d83f847c8b25be9af2e981b7c038e5e3923d11f2a81f3d9c33e556330fede8c2",
+        "presentationKey": "p:92ed5b9f4a44bb16ab8849930031bb94db972192680a9e66b6f1311dc7dfbf2d",
         "reference": 2,
         "source": 2,
         "stateSubaction": null,

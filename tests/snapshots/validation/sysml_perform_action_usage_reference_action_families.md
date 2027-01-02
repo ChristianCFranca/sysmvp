@@ -88,7 +88,7 @@ package PerformFamilies {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7170114aa7f5eb02fdcc2c9b4368df1aae77d8f592293562e5f13f4dfe212636") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:345d2327a2e68cf84a4421423f4452aa1fbe232d67bbba3b0d36960238ebf713") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_perform_action_usage_reference_action_families.md") (qualified-name "PerformFamilies"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_perform_action_usage_reference_action_families.md") (qualified-name "PerformFamilies::Area"))) (kind calc-def) (membership (kind owning) (visibility default)))

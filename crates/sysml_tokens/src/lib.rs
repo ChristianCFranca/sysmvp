@@ -315,7 +315,7 @@ pub fn semantic_tokens_full_debug(
     )
 }
 
-/// Parse text and return Spec42 semantic tokens with AST refinement.
+/// Parse text and return SysMVP semantic tokens with AST refinement.
 ///
 /// Hosts (LSP, Babel42, WASM) should call this instead of depending on
 /// `sysml-v2-parser` directly. Uses a partial/editor parse when possible so

@@ -1,4 +1,4 @@
-//! Rust guest SDK for Spec42's core WebAssembly generator ABI.
+//! Rust guest SDK for SysMVP's core WebAssembly generator ABI.
 //!
 //! The full wire contract is specified in `docs/generation/ABI.md`. This crate is one
 //! implementation of it, not the definition — a guest in any language that can produce the
@@ -7,8 +7,8 @@
 #[cfg(target_arch = "wasm32")]
 use serde::{de::DeserializeOwned, Serialize};
 
-pub use spec42_generator_protocol as protocol;
-pub use spec42_generator_protocol::{
+pub use sysmvp_generator_protocol as protocol;
+pub use sysmvp_generator_protocol::{
     Artifact, DiagramViewProjection, DiagramViewSummary, ElementDetail, ElementSummary,
     Multiplicity, Relationship, RelationshipTarget,
 };
@@ -23,7 +23,7 @@ pub trait Guest {
 }
 
 #[cfg(target_arch = "wasm32")]
-#[link(wasm_import_module = "spec42")]
+#[link(wasm_import_module = "sysmvp")]
 unsafe extern "C" {
     fn query(
         operation: i32,
@@ -59,7 +59,7 @@ const fn str_eq(left: &str, right: &str) -> bool {
 // `#[link(wasm_import_module = ...)]` needs a string literal, so the namespace cannot be
 // written as `protocol::IMPORT_MODULE` directly. Fail the build if the two ever disagree.
 const _: () = assert!(
-    str_eq(protocol::IMPORT_MODULE, "spec42"),
+    str_eq(protocol::IMPORT_MODULE, "sysmvp"),
     "the linked import module must match protocol::IMPORT_MODULE"
 );
 
@@ -82,7 +82,7 @@ fn call<Q: protocol::Query>(request: &Q::Request) -> Result<Q::Response, String>
 
 #[cfg(not(target_arch = "wasm32"))]
 fn call<Q: protocol::Query>(_: &Q::Request) -> Result<Q::Response, String> {
-    panic!("Spec42 generator queries are only available in WebAssembly guests")
+    panic!("SysMVP generator queries are only available in WebAssembly guests")
 }
 
 #[cfg(target_arch = "wasm32")]
@@ -119,10 +119,10 @@ fn call_query<T: DeserializeOwned>(operation: i32, request: &impl Serialize) -> 
             // that encodes a field this guest does not know about leaves bytes behind; every
             // later field would decode from the wrong offset and still look valid.
             let (value, rest) = postcard::take_from_bytes::<Result<T, String>>(&response[..length])
-                .map_err(|error| format!("invalid response from Spec42: {error}"))?;
+                .map_err(|error| format!("invalid response from SysMVP: {error}"))?;
             if !rest.is_empty() {
                 return Err(
-                    "Spec42 response contained trailing bytes; host and guest disagree about \
+                    "SysMVP response contained trailing bytes; host and guest disagree about \
                      the wire schema"
                         .to_owned(),
                 );
@@ -133,7 +133,7 @@ fn call_query<T: DeserializeOwned>(operation: i32, request: &impl Serialize) -> 
 }
 
 pub mod model {
-    pub use spec42_generator_protocol::{
+    pub use sysmvp_generator_protocol::{
         ConnectorEnd, ConnectorEndEndpoint, DerivationEndpoint, DerivationRelationship,
         DiagramCompartment, DiagramCompartmentKind, DiagramCompartmentProvenance, DiagramEdge,
         DiagramEdgeKind, DiagramElement, DiagramElementTable, DiagramElementType,
@@ -157,7 +157,7 @@ pub mod model {
     };
 
     use super::call;
-    use spec42_generator_protocol::query;
+    use sysmvp_generator_protocol::query;
 
     pub fn info() -> Result<ModelInfo, String> {
         call::<query::Info>(&())
@@ -225,7 +225,7 @@ pub mod model {
 }
 
 pub mod diagnostics {
-    pub use spec42_generator_protocol::Level;
+    pub use sysmvp_generator_protocol::Level;
 
     #[cfg(target_arch = "wasm32")]
     pub fn log(level: Level, message: &str) {
@@ -234,7 +234,7 @@ pub mod diagnostics {
 
     #[cfg(not(target_arch = "wasm32"))]
     pub fn log(_: Level, _: &str) {
-        panic!("Spec42 diagnostics are only available in WebAssembly guests")
+        panic!("SysMVP diagnostics are only available in WebAssembly guests")
     }
 
     #[cfg(target_arch = "wasm32")]
@@ -255,13 +255,13 @@ pub mod diagnostics {
 
     #[cfg(not(target_arch = "wasm32"))]
     pub fn report(_: Level, _: &str, _: Option<&str>) {
-        panic!("Spec42 diagnostics are only available in WebAssembly guests")
+        panic!("SysMVP diagnostics are only available in WebAssembly guests")
     }
 }
 
 #[doc(hidden)]
 pub fn run_guest<T: Guest>(args_ptr: i32, args_len: i32) -> u64 {
-    // The host allocated this buffer through `spec42_alloc` and hands ownership over; it
+    // The host allocated this buffer through `sysmvp_alloc` and hands ownership over; it
     // never frees it. `args_len` is exactly the length that was allocated.
     let input = unsafe {
         Box::from_raw(core::ptr::slice_from_raw_parts_mut(
@@ -291,18 +291,18 @@ macro_rules! export {
         /// operation numbering and semantic version together. The host refuses to run a
         /// module whose token differs from its own.
         #[unsafe(no_mangle)]
-        pub extern "C" fn spec42_abi_version() -> i64 {
+        pub extern "C" fn sysmvp_abi_version() -> i64 {
             $crate::protocol::COMPATIBILITY_TOKEN as i64
         }
 
         #[unsafe(no_mangle)]
-        pub extern "C" fn spec42_alloc(length: i32) -> i32 {
+        pub extern "C" fn sysmvp_alloc(length: i32) -> i32 {
             let allocation = vec![0_u8; length as usize].into_boxed_slice();
             Box::into_raw(allocation) as *mut u8 as i32
         }
 
         #[unsafe(no_mangle)]
-        pub extern "C" fn spec42_generate(args_ptr: i32, args_len: i32) -> u64 {
+        pub extern "C" fn sysmvp_generate(args_ptr: i32, args_len: i32) -> u64 {
             $crate::run_guest::<$guest>(args_ptr, args_len)
         }
     };

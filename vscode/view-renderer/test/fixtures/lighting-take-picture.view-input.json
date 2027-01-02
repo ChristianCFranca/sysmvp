@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
     "sourceDomain": "workspace"
    },
    {
@@ -533,7 +533,7 @@
    "nodes": [
     {
      "reference": 2,
-     "presentationKey": "p:8d28e38fb6e9fa090f02d5df7a363bb357b4ea61f97bbe5f52146d4af8130156",
+     "presentationKey": "p:10e440ec6d6241f93a1343c2907362278ccdf01606ec0c00fad73022155d8337",
      "metaclass": "ActionDefinition",
      "notationRole": "definition",
      "name": "TakePicture",
@@ -578,7 +578,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:e3c332874a414d8e29c035d31a8d671fde7ba3e9f904322c043c3d0fedf0ffe2",
+     "presentationKey": "p:f20462ff757528bfe0b6d670e5963cf06d6debcf497722a5baffd340a4cfca47",
      "metaclass": "SuccessionFlowUsage",
      "notationRole": "usage",
      "name": null,
@@ -606,7 +606,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:f363798269ac06e35476f23cea3683b466e8f966a3555cd2609a57878d523d6e",
+     "presentationKey": "p:f6fec91488248dcf0c499a9ffcb2b0b6ae0f30ca98b3584a3368a94aa1c3570d",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -633,7 +633,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:9209e6174730da76de3bbcff83db7f888a00e69b27a6d9c62a150175458dce5d",
+     "presentationKey": "p:349a45091f3db3d79be6438d721b5208cf6225a54a83eee8ab9f7f9f9cdb9b7f",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -652,7 +652,7 @@
     },
     {
      "reference": 19,
-     "presentationKey": "p:7756071bf8b902737c9e721139d90783b8e75a08168b4d92fcf8373a347e30f5",
+     "presentationKey": "p:735cef7bb92c73239f0705cfc2823ab7b953fe9d4f11e4b20f2289f5bca60a64",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -679,7 +679,7 @@
     },
     {
      "reference": 21,
-     "presentationKey": "p:3e8e8ad63174c9104436899c73f1170aa3069c510002cccd02b03fca8f7494aa",
+     "presentationKey": "p:af7e380cb9c7cedac0101c54bb170d1c4ae38edc0342ba4d039ff719b7922c3d",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -698,7 +698,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:7692708e9d5f3317c5343caeed36e4777868c52fb2ce8e71fc4829df4a394e9b",
+     "presentationKey": "p:1ee28575fed835cbe49d962f0338fb99495011c88096fac5d01cafc2b22b1ac5",
      "metaclass": "BindingConnectorAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -717,7 +717,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:8150d1502ec584755405203e9ffcaafe80f8c291aaf2a7abb7851b3d10e2ccbe",
+     "presentationKey": "p:462f3b6cc0bb4d19bb7e5f1524a21cafa0bdf73a51c7804e37b1a600d3b836d5",
      "metaclass": "BindingConnectorAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -736,7 +736,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:ff093bfbabee3617b3eae4913442fe8c350a6b21586bc30057ca92156be99ef1",
+     "presentationKey": "p:8b59b5eaeb6733495f592354ebb42d59a0ac4310ac927f7abb22654299de8066",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "focus",
@@ -770,7 +770,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:3b9d44b56ecaf8e63cda0a5d9277330baa0cd39fa8905fa2e9ca43456dd4e1fa",
+     "presentationKey": "p:244e350892ec32de6aca1ab05a61e56a28a668831b84c94a118133f27442de4e",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "image",
@@ -789,7 +789,7 @@
     },
     {
      "reference": 7,
-     "presentationKey": "p:cad946213504d111263715e9d5c6efe2f6f3b15abe05ba0788701a9712f99ef5",
+     "presentationKey": "p:366d4fa299f95e299f123917881fb79a59f1dd65e0a33af3d86c4f6dabbfc66c",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "scene",
@@ -808,7 +808,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:32d03014cf05f48e1399f9e0e036657fec0dc214337233fdd7d7bba386c0f073",
+     "presentationKey": "p:8cb6b776a92eef6ba1182a7a3aa62a7c627418fea939be0112649ddac8f942c2",
      "metaclass": "ActionUsage",
      "notationRole": "usage",
      "name": "shoot",
@@ -842,7 +842,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:065a73ef7e70d9939b55634a8e35cfb38d681b39f7b174061d0a3d5e096c874c",
+     "presentationKey": "p:d80ba0cfa58035d963e82a6b0abf00d619716cb8b08d5f1bde35ab15f065f0a3",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "image",
@@ -861,7 +861,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:5de664a24a0c28167b762791adf555e646f1648fbcb1e1d309624f9874d86cb3",
+     "presentationKey": "p:e8a0c5ac89ef71660481dcace8584fb20b930b7613a21047aa0221654a279b46",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "picture",
@@ -880,7 +880,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:45de9e92c514b65709f91f6fecd75f1103cfd801a3aaa21e9b0836043c2d7ee1",
+     "presentationKey": "p:fb69fd50058ffc53652bd963e1c3da844910c97351c97aa59a99fe40e964310a",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "scene",
@@ -905,7 +905,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:8d1eacb208aea303b802f8e7eed407ebc57bd962653c81a6e8713d88ffc7962f",
+     "presentationKey": "p:61c032cebd1ba593de64afbd98345261ba73fc29c5dcad270cf9a56e550a8715",
      "metaclass": "ReferenceUsage",
      "notationRole": "reference-usage",
      "name": "picture",
@@ -1225,7 +1225,7 @@
    "shortName": null,
    "qualifiedName": "Lighting::takePicture",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
     "range": [
      80,
      9,
@@ -1262,7 +1262,7 @@
       "shortName": null,
       "qualifiedName": "Lighting::TakePicture",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/lighting/Lighting.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/lighting/Lighting.sysml",
        "range": [
         55,
         15,

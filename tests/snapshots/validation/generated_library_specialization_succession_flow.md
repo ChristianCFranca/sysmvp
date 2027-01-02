@@ -39,7 +39,7 @@ package SuccessionFlows {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:20138b557035a6b9a9d8d6a161e6c5d59cf1c574b9b3ef7c4970b1988f1522df") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7327b29ad725e28e3a8fa0a9e108c48ceb3cbcc0d748445b3e50a44eb6b9d253") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/generated_library_specialization_succession_flow.md") (qualified-name "SuccessionFlows"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/generated_library_specialization_succession_flow.md") (qualified-name "SuccessionFlows::Holder"))) (kind part-def) (membership (kind owning) (visibility default)))

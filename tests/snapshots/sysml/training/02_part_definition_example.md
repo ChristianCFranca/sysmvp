@@ -68,7 +68,7 @@ package 'Part Definition Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ccae83d7f5003bb2c0a7b15d719bf68fe1ee3b880ac37e157763df5021d864c8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:9050a1cc1fd313c7c753a1b36cf2b9ffdecca5163d2ecdc250bd87fcf880330e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/02_part_definition_example.md") (qualified-name "Part Definition Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/02_part_definition_example.md") (path (named (kind package) (name "Part Definition Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

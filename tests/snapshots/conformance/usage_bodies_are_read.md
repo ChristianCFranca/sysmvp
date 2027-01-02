@@ -1050,7 +1050,7 @@ package 'stakeholder_subset' { private import Kit::*; requirement def Z { subjec
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:91032ca25dbe94414ea040c0827d0b51582a67d35f877f00c15418f9fac39ce6") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5a55e1f5ee3085589e463b8ee5e0d025cf15c16f5abd445c7f8acdab78850fe8") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/usage_bodies_are_read.md") (qualified-name "Kit"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/usage_bodies_are_read.md") (qualified-name "Kit::Ad"))) (kind allocation-def) (membership (kind owning) (visibility default)))

@@ -51,7 +51,7 @@ package Connectors {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1589bc69d0a73740c33524a03b26f63e3f561458dec86543ba2e9844ebad23ec"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:76cb188abedc215897e336a03d7d9c798d198a09d76dfc151e55796013b3c54a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/connectors.md") (qualified-name "Connectors"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/connectors.md") (qualified-name "Connectors::A"))) (kind class-def) (membership (kind owning) (visibility default)))

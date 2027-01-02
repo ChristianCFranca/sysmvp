@@ -31,7 +31,7 @@ package FeatureInheritance {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:df3dffef3e97a460e8bf1ac3a691fcb5d3726abce776c5765d872900cef918fe"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:3c82870c2b8b66452903bc9f5ab10c0c130f59054c6f6e0fc05f2b0ec6bd1611"))
   (declarations
     (declaration (id (node (document "memory://snapshot/feature_inheritance.md") (qualified-name "FeatureInheritance"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/feature_inheritance.md") (qualified-name "FeatureInheritance::s"))) (kind kerml-feature) (membership (kind feature) (visibility default)))

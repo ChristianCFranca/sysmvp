@@ -1,18 +1,18 @@
 use std::path::{Path, PathBuf};
 
 use generator_host::{GeneratorRuntime, RuntimeOptions};
-use spec42_generator_protocol::COMPATIBILITY_TOKEN;
+use sysmvp_generator_protocol::COMPATIBILITY_TOKEN;
 
 fn generator() -> Vec<u8> {
     wat::parse_str(format!(
         r#"(module
-          (import "spec42" "query" (func $query (param i32 i32 i32 i32 i32) (result i64)))
-          (import "spec42" "diagnostic" (func $diagnostic (param i32 i32 i32 i32 i32)))
+          (import "sysmvp" "query" (func $query (param i32 i32 i32 i32 i32) (result i64)))
+          (import "sysmvp" "diagnostic" (func $diagnostic (param i32 i32 i32 i32 i32)))
           (memory (export "memory") 1)
           (data (i32.const 1024) "\00\00")
-          (func (export "spec42_abi_version") (result i64) (i64.const {COMPATIBILITY_TOKEN}))
-          (func (export "spec42_alloc") (param i32) (result i32) (i32.const 2048))
-          (func (export "spec42_generate") (param i32 i32) (result i64)
+          (func (export "sysmvp_abi_version") (result i64) (i64.const {COMPATIBILITY_TOKEN}))
+          (func (export "sysmvp_alloc") (param i32) (result i32) (i32.const 2048))
+          (func (export "sysmvp_generate") (param i32 i32) (result i64)
             (i64.const 8589935616)))"#
     ))
     .expect("valid guest")

@@ -141,7 +141,7 @@ mod tests {
                 .collect();
             assert_eq!(actual, expected, "typing tokens on line {line}");
         }
-        // A state action names a usage, like a plain `action named : A;` (spec42 #356).
+        // A state action names a usage, like a plain `action named : A;` (elan8/spec42#356).
         let named = source.lines().nth(5).unwrap().find("named").unwrap() as u32;
         assert!(roles.iter().any(|(range, role)| *role == SyntaxRole::Usage
             && range.start_line == 5

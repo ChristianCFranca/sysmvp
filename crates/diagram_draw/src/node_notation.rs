@@ -93,7 +93,7 @@ pub fn resolve_node_chrome(role: NotationRole, opts: ChromeOptions) -> NodeChrom
             is_container: true,
             corner_radius: 8.0,
             // SysML 8.2.3.11: a part that shows its parts is still a solid part symbol; a
-            // dashed outline is the notation of a reference. Only a frame Spec42 adds itself
+            // dashed outline is the notation of a reference. Only a frame SysMVP adds itself
             // to group elements, which is no model element, stays dashed.
             stroke_dasharray: match role {
                 _ if opts.is_package_container => None,

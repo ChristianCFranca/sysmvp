@@ -140,7 +140,7 @@ package '15_05-Unification of Expression and Constraint Definition' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c8e2e67a06406df6792423336ce27db1d9c10546cfd5c5c18f7d7c3dd60a0274"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b679b35f5780bf2bf9105da7387f90bd438c2a66a1c55743b6c7c43797c9b71d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/15_05_unification_of_expression_and_constraint_definition.md") (qualified-name "15_05-Unification of Expression and Constraint Definition"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/15_05_unification_of_expression_and_constraint_definition.md") (path (named (kind package) (name "15_05-Unification of Expression and Constraint Definition")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "15_03-Value Expression") (import (shape namespace) (recursive false))))))

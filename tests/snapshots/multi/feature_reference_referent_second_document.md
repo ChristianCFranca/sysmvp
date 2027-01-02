@@ -51,7 +51,7 @@ package Beta {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dda81a7b81224a4c3ca7c9d5154d9bfa92e7521f2087276e3b724b8e8cd01f12"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0d086a77396fd099f611aa47822618d04a52def90c4eda7f2438a1fb35f4de2d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/alpha.kerml") (qualified-name "Alpha"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/beta.kerml") (qualified-name "Beta"))) (kind package) (membership (kind owning) (visibility default)))

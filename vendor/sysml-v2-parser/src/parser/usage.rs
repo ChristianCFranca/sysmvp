@@ -759,7 +759,7 @@ fn specialization_clauses_with(
 
 /// Parse the ordered alternatives of KerML `FeatureSpecialization+` without merging repeated
 /// clauses. This is the typed component used by migrated owners whose consumers must distinguish
-/// clause count and authored order (spec42 Gap 66).
+/// clause count and authored order (sysmvp Gap 66).
 pub(crate) fn feature_specializations(
     input: Input<'_>,
 ) -> IResult<Input<'_>, Vec<crate::ast::FeatureSpecialization>> {

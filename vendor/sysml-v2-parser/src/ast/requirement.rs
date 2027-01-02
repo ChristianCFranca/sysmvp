@@ -221,7 +221,7 @@ pub struct SubjectDecl {
     /// Authored ordering/uniqueness slots belonging to `MultiplicityPart`.
     pub multiplicity_modifiers: crate::ast::MultiplicityModifiers,
     /// `= expr` / `default expr` value clause (`subject generateTorque default
-    /// engine1.generateTorque;`, OMG spec Annex A; spec42 Gap 35 widened this from a bare
+    /// engine1.generateTorque;`, OMG spec Annex A; sysmvp Gap 35 widened this from a bare
     /// `=`-only `Expression`).
     pub value: Option<Node<crate::ast::FeatureValue>>,
     /// The terminating `UsageBody`, including its delimiters and typed members.
@@ -243,7 +243,7 @@ pub struct RequireConstraint {
     /// the `constraint`-keyword form.
     pub name: Option<DeclarationName>,
     /// Arena-backed target of the keyword-less reference shorthand `require <qualified.name>;`
-    /// / `assume <name>;` (spec42 gap 29): the referenced constraint, resolvable through the
+    /// / `assume <name>;` (sysmvp gap 29): the referenced constraint, resolvable through the
     /// document's qualified-reference table. `None` for the `constraint`-keyword declaration
     /// form, whose `name` declares rather than references.
     pub target: Option<crate::ast::QualifiedReferenceId>,
@@ -1025,12 +1025,12 @@ pub enum UseCaseDefBodyElement {
     IncludeUseCase(Node<IncludeUseCase>),
     RefRedefinition(Node<RefRedefinition>),
     /// Full `ref` declaration (`ref use case self : UseCase :>> Case::self;`, Systems Library
-    /// `UseCases.sysml`; spec42 Gap 34). The bare `ref :>> target { ... }` shorthand stays on
+    /// `UseCases.sysml`; sysmvp Gap 34). The bare `ref :>> target { ... }` shorthand stays on
     /// [`RefRedefinition`].
     Ref(Box<Node<crate::ast::RefDecl>>),
     /// Directed parameter-member shorthand with no kind keyword (`in scenario = cityScenario;`,
     /// `out voltage :> ISQ::electricPotential = ...;`), mirroring
-    /// `ConstraintDefBodyElement`/`CalcDefBodyElement`'s existing wiring (spec42 Gap 45).
+    /// `ConstraintDefBodyElement`/`CalcDefBodyElement`'s existing wiring (sysmvp Gap 45).
     InOutDecl(Box<Node<crate::ast::InOutDecl>>),
     AssertConstraint(Node<crate::ast::AssertConstraintMember>),
     ReturnRef(Node<ReturnRef>),
@@ -1097,7 +1097,7 @@ pub struct ActorUsage {
     /// (SemanticMetadata_valid.sysml).
     pub extension_keywords: Vec<Node<crate::ast::UsageExtensionKeyword>>,
     /// `None` for the bare untyped form `actor environment;` / `actor passenger [0..4];`
-    /// (OMG spec Annex A; spec42 Gap 46).
+    /// (OMG spec Annex A; sysmvp Gap 46).
     pub type_name: Option<QualifiedReferenceId>,
     /// The actor's authored redefinition, including anonymous `actor :>> user;`.
     pub redefines: Option<Node<SubsettingRelationship>>,

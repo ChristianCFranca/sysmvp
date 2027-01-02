@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -409,7 +409,7 @@
    "nodes": [
     {
      "reference": 6,
-     "presentationKey": "p:27d80d47e748a41d01d7a0ba849a0b26e74f70080f1e8ca746d4801698126729",
+     "presentationKey": "p:dc68aa99d97c6b5600a13af4b413fe9aa3e992a1c9967e65cc6fede5c58dcd6f",
      "metaclass": "RequirementUsage",
      "notationRole": "usage",
      "name": "quiet",
@@ -432,7 +432,7 @@
     },
     {
      "reference": 5,
-     "presentationKey": "p:4bdd55fdb04dea92067068658fbab1481884abb473a59e18f3e9ed9dc81d6208",
+     "presentationKey": "p:78aa3c9be35038c6470dde919cc2b538a9f1764246af678611c0fb6703e1f114",
      "metaclass": "RequirementUsage",
      "notationRole": "usage",
      "name": "maxMass",
@@ -455,7 +455,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:0188ff6e30d24d4423e32f3baa9ee243ca69277d1ea1f281613c52959534d14c",
+     "presentationKey": "p:bd52f5205680c2ffee48384f2d77bea20aadf5ff8dcd3caa01adf5e606af4be1",
      "metaclass": "SatisfyRequirementUsage",
      "notationRole": "usage",
      "name": null,
@@ -481,7 +481,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:73837c1e887e6cd2c946a2699814931e309408463ea0b24907f821cb7ec3961b",
+     "presentationKey": "p:3d4b7006672e5bd9a22c5ff0c39c590221b5f4fbe171c10e06eb49c614803736",
      "metaclass": "SatisfyRequirementUsage",
      "notationRole": "usage",
      "name": null,
@@ -507,7 +507,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:4399910159025f8b10488f5899a1ae5360a3895f35b9d5e183d430d5971bfeeb",
+     "presentationKey": "p:8b18e145d6e2fee92dc2aa405717a8c4a26a58e19cd0ec20070f09859b7cf55f",
      "metaclass": "SatisfyRequirementUsage",
      "notationRole": "usage",
      "name": null,
@@ -533,7 +533,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:a1d7c6b36e1375db0052843ba045a5f338705c73ce68843e14ad216b32e7b44a",
+     "presentationKey": "p:3a656896b174d7c16de4fc95c83bc35b17c72d2ad9545881ad452e74b8013637",
      "metaclass": "SatisfyRequirementUsage",
      "notationRole": "usage",
      "name": null,
@@ -559,7 +559,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:66550f238f2d2ac23157c143bb62e6308eb5cc37efb67743faf6a27c6281eeaf",
+     "presentationKey": "p:6c4a2d21092ab11529a7440f26d754dd339655188970791237ff0c20b30257c2",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "heavy",
@@ -584,7 +584,7 @@
     },
     {
      "reference": 3,
-     "presentationKey": "p:9dbc08e25fa02367d222a2d317f3dfad25d2550f69192b75a35c0532081929b3",
+     "presentationKey": "p:9fa03e307ab2f924e97261fa1c886559bdf71537a961c399b1376a53b8b05138",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "light",
@@ -609,7 +609,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:6a4610ba95598e9b1f75a30f4c14188308843afcf4b211e4f5e068512a58f42d",
+     "presentationKey": "p:89810c78992823aed117fa48b7029bae617ff7da306e0e0adbfa93d181226b8b",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "sketch",
@@ -634,7 +634,7 @@
     },
     {
      "reference": 1,
-     "presentationKey": "p:3d7407b65b6c36601b31905067f4aeed4ad81abb0e19fd135c7bb75d41c4fd51",
+     "presentationKey": "p:354ff507e77bbe3888603fa8dc8740745115b6450cd3ed3bd8df3d79dbec259d",
      "metaclass": "PartDefinition",
      "notationRole": "definition",
      "name": "Drone",
@@ -888,7 +888,7 @@
    "shortName": null,
    "qualifiedName": "DroneVerdicts::matrix",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
     "range": [
      50,
      9,
@@ -925,7 +925,7 @@
       "shortName": null,
       "qualifiedName": "DroneVerdicts::Requirements",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
        "range": [
         20,
         12,
@@ -951,7 +951,7 @@
       "shortName": null,
       "qualifiedName": "DroneVerdicts::Design",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/verdicts/DroneVerdicts.sysml",
        "range": [
         7,
         12,

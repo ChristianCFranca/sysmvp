@@ -1,6 +1,6 @@
 # META
 ~~~sexpr
-(snapshot (type semantic) (description "Bare :>>/:> shorthand clauses accept comma-separated multi-target lists like every other redefinition clause (spec42 Gap 49b), and ref declarations no longer consume the redefines keyword as their declared name (spec42 Gap 49d)."))
+(snapshot (type semantic) (description "Bare :>>/:> shorthand clauses accept comma-separated multi-target lists like every other redefinition clause (sysmvp Gap 49b), and ref declarations no longer consume the redefines keyword as their declared name (sysmvp Gap 49d)."))
 ~~~
 # SOURCE
 ~~~sysml

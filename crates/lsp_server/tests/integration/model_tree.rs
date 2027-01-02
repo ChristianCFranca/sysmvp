@@ -50,12 +50,12 @@ fn result(response: Value) -> Value {
 }
 
 fn tree(session: &mut TestSession, everything: bool) -> Value {
-    result(session.request("spec42/modelTree", json!({ "everything": everything })))
+    result(session.request("sysmvp/modelTree", json!({ "everything": everything })))
 }
 
 fn rows(session: &mut TestSession, project: &Value, below: Value, everything: bool) -> Vec<Value> {
     let answer = result(session.request(
-        "spec42/modelTreeRows",
+        "sysmvp/modelTreeRows",
         json!({ "projectUri": project["projectUri"], "below": below, "everything": everything }),
     ));
     assert_eq!(answer["modelDigest"], project["modelDigest"]);
@@ -184,9 +184,9 @@ const SUPPORT: &str = "\
 
 #[test]
 fn a_tree_lists_what_each_element_declares() {
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
     session.initialize_default("model_tree");
-    let uri = "file:///c:/spec42-lsp-tests/kettle.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/kettle.sysml";
     session.did_open(uri, MODEL, 1);
     session.wait_for_diagnostics_version(uri, 1);
     let mut read = |everything| {
@@ -213,9 +213,9 @@ fn a_tree_lists_what_each_element_declares() {
 
 /// The labels of what the package `P` of `text` lists, and of two levels below each.
 fn labels_of(text: &str, everything: bool) -> Vec<String> {
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
     session.initialize_default("model_tree");
-    let uri = "file:///c:/spec42-lsp-tests/p.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/p.sysml";
     session.did_open(uri, text, 1);
     session.wait_for_diagnostics_version(uri, 1);
     let project = tree(&mut session, everything)["projects"][0].clone();
@@ -315,9 +315,9 @@ fn a_message_is_a_flow_declared_with_its_keyword() {
 
 #[test]
 fn a_tree_follows_the_model() {
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
     session.initialize_default("model_tree");
-    let uri = "file:///c:/spec42-lsp-tests/kettle.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/kettle.sysml";
     session.did_open(uri, MODEL, 1);
     session.wait_for_diagnostics_version(uri, 1);
     let before = tree(&mut session, false)["projects"][0].clone();
@@ -344,7 +344,7 @@ fn a_tree_follows_the_model() {
 fn path(session: &mut TestSession, uri: &str, at: (u64, u64), everything: bool) -> Value {
     let (line, character) = at;
     result(session.request(
-        "spec42/modelTreePath",
+        "sysmvp/modelTreePath",
         json!({ "modelUri": uri, "line": line, "character": character, "everything": everything }),
     ))["path"]
         .clone()
@@ -370,9 +370,9 @@ fn paths(
 
 #[test]
 fn the_place_a_row_opens_leads_back_to_it() {
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
     session.initialize_default("model_tree");
-    let uri = "file:///c:/spec42-lsp-tests/kettle.sysml";
+    let uri = "file:///c:/sysmvp-lsp-tests/kettle.sysml";
     session.did_open(uri, MODEL, 1);
     session.wait_for_diagnostics_version(uri, 1);
     for everything in [false, true] {
@@ -459,7 +459,7 @@ fn each_project_has_its_own_tree_and_libraries() {
             std::fs::write(project.join(file), text).unwrap();
         }
     }
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
     session.initialize_with_root("model_tree", &url::Url::from_directory_path(&root).unwrap());
     session.barrier();
     let answer = tree(&mut session, false);
@@ -494,7 +494,7 @@ fn each_project_has_its_own_tree_and_libraries() {
     for project in projects {
         let params = json!({ "modelUri": uri, "projectUri": project["projectUri"], "line": 0,
             "character": scalars.find("Real").unwrap(), "everything": false });
-        let found = result(session.request("spec42/modelTreePath", params))["path"].clone();
+        let found = result(session.request("sysmvp/modelTreePath", params))["path"].clone();
         assert_eq!(found["projectUri"], project["projectUri"]);
         assert_eq!(found["isLibrary"], true);
         assert_eq!(found["rows"][1]["label"], "Real");
@@ -503,7 +503,7 @@ fn each_project_has_its_own_tree_and_libraries() {
     session.did_open(uri, scalars, 1);
     session.barrier();
     let params = json!({ "modelUri": uri, "line": 0, "character": 0, "everything": false });
-    let found = result(session.request("spec42/modelTreePath", params))["path"].clone();
+    let found = result(session.request("sysmvp/modelTreePath", params))["path"].clone();
     assert_eq!(found["projectUri"], projects[0]["projectUri"]);
 }
 
@@ -523,7 +523,7 @@ fn a_project_is_listed_for_its_files_and_not_for_its_rows() {
         std::fs::write(project.join("sysmvp.toml"), config).unwrap();
         std::fs::write(project.join("a.sysml"), text).unwrap();
     }
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
     session.initialize_with_root("model_tree", &url::Url::from_directory_path(&root).unwrap());
     session.barrier();
     for everything in [false, true] {
@@ -559,10 +559,10 @@ fn a_project_that_cannot_be_read_says_why() {
     let root = workspace.path().canonicalize().unwrap();
     std::fs::write(root.join("a.sysml"), "package A;").unwrap();
     std::fs::write(root.join("sysmvp.toml"), "library_paths = 1").unwrap();
-    let mut session = TestSession::new_with_env(&[("SPEC42_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
     session.initialize_with_root("model_tree", &url::Url::from_directory_path(&root).unwrap());
     session.barrier();
-    let answer = session.request_once("spec42/modelTree", json!({ "everything": false }));
+    let answer = session.request_once("sysmvp/modelTree", json!({ "everything": false }));
     let message = answer["error"]["message"].as_str().expect("an error");
     assert!(message.contains("sysmvp.toml"), "{message}");
 }

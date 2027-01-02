@@ -47,7 +47,7 @@ package Multiplicities {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:fedcaf4e84e68da262191a30446ed4ca1d7ba46de54eb0f9f65a220aab372a15"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:b480ba520324234a76eee1688bca9e18fba5677418e6a0bf8d18e426b4c59d1b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/usage_two_multiplicities.md") (qualified-name "Multiplicities"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/usage_two_multiplicities.md") (qualified-name "Multiplicities::Car"))) (kind part-def) (membership (kind owning) (visibility default)))

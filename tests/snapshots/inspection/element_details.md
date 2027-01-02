@@ -72,7 +72,7 @@ probe element_details.md 22 15
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:35d64835668f6ceaa3d6b2329feba5741ca49fc0790fa5740cd8a6179861a45f"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4a144740b6c6d0698e425c68e22ee4d7cd8cbef485c2a06e33da4ee86cd69092"))
   (declarations
     (declaration (id (node (document "memory://snapshot/element_details.md") (qualified-name "Details"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/element_details.md") (qualified-name "Details::Axle"))) (kind part-def) (membership (kind owning) (visibility default)))

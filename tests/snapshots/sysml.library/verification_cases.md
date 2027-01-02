@@ -217,7 +217,7 @@ standard library package VerificationCases {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3de2b3dd1ef690f4760bd8949900d4165ab00ad3d03062a45d1c0bec0574ba27"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:61736ba3832cb7e6ea9360bea73e8d7e5a64091e1e8e03dfda17e7eb84a8ed6e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/verification_cases.md") (qualified-name "VerificationCases"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/verification_cases.md") (path (named (kind library-package) (name "VerificationCases")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for verification cases and related behavioral elements \nin the SysML language.\n"))))

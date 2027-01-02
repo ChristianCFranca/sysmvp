@@ -41,7 +41,7 @@ package Usage {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:74ec0e8dcf41f714bfc6de321f80267ffa8f9b54670a2d5c1363d5e470ef20ba"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:572c8838bf1c0c549b9da0612ad0361c2a5b5f77f403e731fe0dae9c790f2cf3"))
   (declarations
     (declaration (id (node (document "memory://snapshot/Definitions.sysml") (qualified-name "Definitions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/Definitions.sysml") (qualified-name "Definitions::Vehicle"))) (kind part-def) (membership (kind owning) (visibility default)))

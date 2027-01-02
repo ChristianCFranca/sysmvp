@@ -9,13 +9,13 @@ use serde::{Deserialize, Serialize};
 
 use crate::library::bundle::{
     self, discover_library_roots, is_embedded_stdlib_kpar_bundle, is_kpar_bytes,
-    materialize_embedded_stdlib_kpar_bundle, materialize_kpar_bytes, normalize_content_path,
+    materialize_embedded_stdlib_kpar_bundle, materialize_kpar_bytes,
 };
 
-pub const DEFAULT_STDLIB_VERSION: &str = env!("SPEC42_STDLIB_VERSION");
-pub const DEFAULT_STDLIB_REPO: &str = env!("SPEC42_STDLIB_REPO");
-pub const DEFAULT_STDLIB_CONTENT_PATH: &str = env!("SPEC42_STDLIB_CONTENT_PATH");
-pub const DEFAULT_STDLIB_FORMAT: &str = env!("SPEC42_STDLIB_FORMAT");
+pub const DEFAULT_STDLIB_VERSION: &str = env!("SYSMVP_STDLIB_VERSION");
+pub const DEFAULT_STDLIB_REPO: &str = env!("SYSMVP_STDLIB_REPO");
+pub const DEFAULT_STDLIB_CONTENT_PATH: &str = env!("SYSMVP_STDLIB_CONTENT_PATH");
+pub const DEFAULT_STDLIB_FORMAT: &str = env!("SYSMVP_STDLIB_FORMAT");
 /// Recorded in `metadata.toml` when the tree was materialized from the binary-embedded zip.
 pub const EMBEDDED_STDLIB_REPO: &str = "embedded";
 include!(concat!(env!("OUT_DIR"), "/stdlib_projects_registry.rs"));
@@ -105,7 +105,7 @@ pub struct StandardLibraryPaths {
 }
 
 pub fn project_dirs() -> Result<ProjectDirs, String> {
-    ProjectDirs::from("io", "Elan8", "spec42")
+    ProjectDirs::from("io", "ChristianCFranca", "sysmvp")
         .ok_or_else(|| "Could not determine a user config directory for SysMVP.".to_string())
 }
 
@@ -500,48 +500,6 @@ pub fn remove_standard_library(paths: &StandardLibraryPaths) -> Result<bool, Str
     Ok(true)
 }
 
-pub fn legacy_vscode_stdlib_path(config: &StandardLibraryConfig) -> Option<PathBuf> {
-    let base = legacy_vscode_base_dir()?;
-    let exact = base
-        .join(&config.version)
-        .join(normalize_content_path(&config.content_path));
-    if exact.is_dir() {
-        return Some(exact);
-    }
-    let mut discovered = fs::read_dir(&base)
-        .ok()?
-        .filter_map(Result::ok)
-        .map(|entry| {
-            entry
-                .path()
-                .join(normalize_content_path(&config.content_path))
-        })
-        .filter(|path| path.is_dir())
-        .collect::<Vec<_>>();
-    discovered.sort();
-    discovered.pop()
-}
-
-fn legacy_vscode_base_dir() -> Option<PathBuf> {
-    let mut candidates = Vec::new();
-    if let Some(app_data) = std::env::var_os("APPDATA") {
-        candidates.push(PathBuf::from(app_data));
-    }
-    if let Some(user_profile) = std::env::var_os("USERPROFILE") {
-        candidates.push(PathBuf::from(user_profile).join("AppData").join("Roaming"));
-    }
-    candidates
-        .into_iter()
-        .map(|root| {
-            root.join("Code")
-                .join("User")
-                .join("globalStorage")
-                .join("elan8.spec42")
-                .join("standard-library")
-        })
-        .find(|path| path.is_dir())
-}
-
 pub fn install_path_is_ready(path: &Path) -> bool {
     path.is_dir() && !discover_library_roots(path).is_empty()
 }
@@ -586,25 +544,6 @@ mod tests {
         };
         build_kpar(&options, &kpar_path).expect("pack kpar");
         fs::read(&kpar_path).expect("read kpar")
-    }
-
-    #[test]
-    fn legacy_vscode_path_is_computed_from_appdata() {
-        let temp = tempfile::tempdir().expect("temp dir");
-        let base = temp.path().join("Roaming");
-        fs::create_dir_all(
-            base.join("Code")
-                .join("User")
-                .join("globalStorage")
-                .join("elan8.spec42")
-                .join("standard-library")
-                .join(DEFAULT_STDLIB_VERSION)
-                .join(DEFAULT_STDLIB_CONTENT_PATH),
-        )
-        .expect("create vscode path");
-        std::env::set_var("APPDATA", &base);
-        let resolved = legacy_vscode_stdlib_path(&StandardLibraryConfig::default());
-        assert!(resolved.is_some());
     }
 
     #[test]

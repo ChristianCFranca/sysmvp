@@ -325,7 +325,7 @@ fn own_part_def_body_element(input: Input<'_>) -> IResult<Input<'_>, Node<PartDe
             }),
             map(part_def, PartDefBodyElement::PartDef),
             // Nested KerML classifier declarations (`struct`/`classifier`/`datatype`/...,
-            // spec42 Gap 38), keyword-gated so no other member shape is affected.
+            // sysmvp Gap 38), keyword-gated so no other member shape is affected.
             map(crate::parser::package::kerml_classifier_structured, |n| {
                 PartDefBodyElement::KermlClassifier(Box::new(n))
             }),

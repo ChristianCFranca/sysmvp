@@ -64,7 +64,7 @@ package 'Terminate Actions Example-1' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:de08ddfd252b6ad695467fc0b788b82b93b8c8a6ab2f36feb408ff7f62db73c3"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c74576d747a5c482b4d937c50fc7d1f988d84012cc298db208127f9a72779e7e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/19_terminate_actions_example_1.md") (qualified-name "Terminate Actions Example-1"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/19_terminate_actions_example_1.md") (path (named (kind package) (name "Terminate Actions Example-1")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Boolean") (import (shape membership) (recursive false))))))

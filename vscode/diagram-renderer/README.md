@@ -1,26 +1,26 @@
 # Diagram renderer
 
-Interaction layer owned by the VS Code package for Spec42 diagram-generator products.
-Every shipped view is drawn in Rust (`spec42/draw`); this package mounts that SVG and
+Interaction layer owned by the VS Code package for SysMVP diagram-generator products.
+Every shipped view is drawn in Rust (`sysmvp/draw`); this package mounts that SVG and
 keeps zoom, tooltips, and disclosure.
 
 | View | Layout / draw | Module |
 |------|---------------|--------|
-| `general-view` | native (`spec42/draw`) | `renderer.ts` mount |
-| `interconnection-view` | native (`spec42/draw`) | `renderer.ts` mount |
-| `action-flow-view` | native (`spec42/draw`) | `renderer.ts` mount |
-| `state-transition-view` | native (`spec42/draw`) | `renderer.ts` mount |
-| `sequence-view` | native (`spec42/draw`) | `renderer.ts` mount |
-| `browser-view` | native (`spec42/draw`) membership tree | `renderer.ts` mount |
-| `grid-view` | native (`spec42/draw`) table / relationship matrix | `renderer.ts` mount |
-| `geometry-view` | native (`spec42/draw`) provisional 2D scene | `renderer.ts` mount |
+| `general-view` | native (`sysmvp/draw`) | `renderer.ts` mount |
+| `interconnection-view` | native (`sysmvp/draw`) | `renderer.ts` mount |
+| `action-flow-view` | native (`sysmvp/draw`) | `renderer.ts` mount |
+| `state-transition-view` | native (`sysmvp/draw`) | `renderer.ts` mount |
+| `sequence-view` | native (`sysmvp/draw`) | `renderer.ts` mount |
+| `browser-view` | native (`sysmvp/draw`) membership tree | `renderer.ts` mount |
+| `grid-view` | native (`sysmvp/draw`) table / relationship matrix | `renderer.ts` mount |
+| `geometry-view` | native (`sysmvp/draw`) provisional 2D scene | `renderer.ts` mount |
 
-Browser and Grid implement the presentation forms described by SysML v2 §9.2.20. Geometry remains provisional: Spec42 does not yet extract and render model-authored spatial coordinates, shapes, orientation, or 3D viewing parameters. Filtered standard views such as case/requirement-style views are projected through `general-view` with filters preserved by the backend.
+Browser and Grid implement the presentation forms described by SysML v2 §9.2.20. Geometry remains provisional: SysMVP does not yet extract and render model-authored spatial coordinates, shapes, orientation, or 3D viewing parameters. Filtered standard views such as case/requirement-style views are projected through `general-view` with filters preserved by the backend.
 
 The renderer consumes the versioned diagram product that the server builds natively
-(`crates/diagram_product`, served by `spec42/diagram`). Semantic membership and relationships
+(`crates/diagram_product`, served by `sysmvp/diagram`). Semantic membership and relationships
 belong to the typed view projection; this package owns interaction on
-native SVG. Browser hierarchy collapse is renderer-owned presentation state sent to `spec42/draw`
+native SVG. Browser hierarchy collapse is renderer-owned presentation state sent to `sysmvp/draw`
 the same way General View expansion is.
 
 ## Notation-neutral theme
@@ -28,7 +28,7 @@ the same way General View expansion is.
 Diagrams use a single ink color for nodes and edges. Meaning comes from SysML notation (definition vs usage borders, edge markers, dash patterns), not per-element hues. Filter chips in the VS Code UI may still use colors for discoverability; SVG diagram content does not.
 
 Native SVG uses the Rust `LIGHT`/`DARK` palettes. The webview maps VS Code light/dark body classes
-onto those palettes before `spec42/draw`.
+onto those palettes before `sysmvp/draw`.
 
 ### Structure CSS classes (SysML v2 graphical notation)
 
@@ -47,7 +47,7 @@ adapter.
 `src/sysml-node-builder.ts` still owns General View node measurement used by prepare. Native
 drawing lives in `crates/diagram_draw`. Expansion, compartment disclosure, and Browser row
 collapse are renderer-owned presentation state held by `renderVisualization` and sent to
-`spec42/draw` on each redraw.
+`sysmvp/draw` on each redraw.
 
 ### Visual review harness
 

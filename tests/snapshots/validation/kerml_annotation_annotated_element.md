@@ -49,7 +49,7 @@ package Annotations {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8c5229ee19127c3631e0cee4725bc26d6f22b5432d8e64fa0c264beb6d152e93"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8d0be45c32ce8a22f5d39733977c95d65b762451bd87407ef57e04e89fffd05e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_annotation_annotated_element.md") (qualified-name "Annotations"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_annotation_annotated_element.md") (path (named (kind package) (name "Annotations")) (anonymous (kind comment) (ordinal 0))))) (kind comment) (membership (kind owning) (visibility default)) (documentation (comment (text "Thing is annotated by a Comment it does not own. "))) (authored (membership (kind owning) (visibility default)) (relationships (annotation (reference "Thing")))))

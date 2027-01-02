@@ -68,7 +68,7 @@ package 'Transition Actions' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ce11e2011f33388e5e79077024981dce38530bb7162c6157f701f428848c9e5c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:25a446924a672cabe89dc101079be8669659da6a19e64e2a84bfbbd9be03d2f0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/25_transition_actions.md") (qualified-name "Transition Actions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/25_transition_actions.md") (qualified-name "Transition Actions::ControllerStartSignal"))) (kind attribute-def) (membership (kind owning) (visibility default)))

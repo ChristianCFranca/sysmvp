@@ -39,7 +39,7 @@ package Behaviors {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:bc2d250b2d11f6cbc61627d466fb8eab2b48110b0741f46e36fce78f241bb378"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d8ba17c48a10a7bbbb6bc6b1f4ca094045fdfc2e71f89cfcd59f2c30752f9220"))
   (declarations
     (declaration (id (node (document "memory://snapshot/behaviors.md") (qualified-name "Behaviors"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/behaviors.md") (qualified-name "Behaviors::A"))) (kind kerml-behavior) (membership (kind owning) (visibility default)))

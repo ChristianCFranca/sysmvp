@@ -26,7 +26,7 @@ use tower_lsp::jsonrpc::Result;
 use tower_lsp::lsp_types::*;
 use tower_lsp::{Client, LanguageServer, LspService, Server};
 
-use crate::host::config::Spec42Config;
+use crate::host::config::SysmvpConfig;
 use crate::session::state::ServerState;
 use crate::session::{RuntimeConfig, WorkspaceHandle};
 use crate::views::dto;
@@ -71,7 +71,7 @@ fn require_current_analysis(state: &ServerState) -> Result<()> {
 struct Backend {
     client: Client,
     projects: ProjectRegistry,
-    config: Arc<Spec42Config>,
+    config: Arc<SysmvpConfig>,
     start_time: Instant,
     server_name: String,
     /// Write-once startup configuration, set during `initialize` and read
@@ -870,7 +870,7 @@ impl Backend {
         })
     }
 
-    async fn spec42_generate(&self, params: GenerateParams) -> Result<GenerateResult> {
+    async fn sysmvp_generate(&self, params: GenerateParams) -> Result<GenerateResult> {
         let model_uri = Url::parse(&params.model_uri).map_err(|error| {
             tower_lsp::jsonrpc::Error::invalid_params(format!("invalid model URI: {error}"))
         })?;
@@ -905,7 +905,7 @@ impl Backend {
         .map_err(tower_lsp::jsonrpc::Error::invalid_params)
     }
 
-    async fn spec42_state_transition_views(
+    async fn sysmvp_state_transition_views(
         &self,
         params: StateTransitionViewsParams,
     ) -> Result<StateTransitionViewsResult> {
@@ -933,7 +933,7 @@ impl Backend {
             .map_err(tower_lsp::jsonrpc::Error::invalid_params)
     }
 
-    async fn spec42_diagram_views(&self, params: DiagramViewsParams) -> Result<DiagramViewsResult> {
+    async fn sysmvp_diagram_views(&self, params: DiagramViewsParams) -> Result<DiagramViewsResult> {
         let model_uri = Url::parse(&params.model_uri).map_err(|error| {
             tower_lsp::jsonrpc::Error::invalid_params(format!("invalid model URI: {error}"))
         })?;
@@ -958,14 +958,14 @@ impl Backend {
             .map_err(tower_lsp::jsonrpc::Error::invalid_params)
     }
 
-    async fn spec42_diagram_presentation(
+    async fn sysmvp_diagram_presentation(
         &self,
         params: generation::DiagramPresentationParams,
     ) -> Result<generation::DiagramPresentationResult> {
         self.diagram_presentation(params).await
     }
 
-    async fn spec42_diagram(&self, params: DiagramParams) -> Result<DiagramResult> {
+    async fn sysmvp_diagram(&self, params: DiagramParams) -> Result<DiagramResult> {
         let model_uri = Url::parse(&params.model_uri).map_err(|error| {
             tower_lsp::jsonrpc::Error::invalid_params(format!("invalid model URI: {error}"))
         })?;
@@ -997,7 +997,7 @@ impl Backend {
         .map_err(tower_lsp::jsonrpc::Error::invalid_params)
     }
 
-    async fn spec42_view_specification(
+    async fn sysmvp_view_specification(
         &self,
         params: generation::ViewSpecificationParams,
     ) -> Result<generation::ViewSpecificationResult> {
@@ -1059,7 +1059,7 @@ impl Backend {
         Ok((uri, state))
     }
 
-    async fn spec42_trace_focus(&self, params: TraceFocusParams) -> Result<TraceFocusResult> {
+    async fn sysmvp_trace_focus(&self, params: TraceFocusParams) -> Result<TraceFocusResult> {
         let (uri, model) =
             self.trace_publication(&params.model_uri, params.project_uri.as_deref())?;
         Ok(::views::trace::trace_focus(
@@ -1069,7 +1069,7 @@ impl Backend {
         ))
     }
 
-    async fn spec42_trace_levels(&self, params: TraceLevelsParams) -> Result<TraceLevelsResult> {
+    async fn sysmvp_trace_levels(&self, params: TraceLevelsParams) -> Result<TraceLevelsResult> {
         let (_, model) =
             self.trace_publication(&params.model_uri, params.project_uri.as_deref())?;
         Ok(::views::trace::trace_levels(
@@ -1079,7 +1079,7 @@ impl Backend {
         ))
     }
 
-    async fn spec42_model_tree(&self, params: ModelTreeParams) -> Result<ModelTreeResult> {
+    async fn sysmvp_model_tree(&self, params: ModelTreeParams) -> Result<ModelTreeResult> {
         let mut projects = Vec::new();
         for (root, handle) in self.projects.projects() {
             let state = handle.snapshot();
@@ -1108,7 +1108,7 @@ impl Backend {
         }
     }
 
-    async fn spec42_model_tree_rows(
+    async fn sysmvp_model_tree_rows(
         &self,
         params: ModelTreeRowsParams,
     ) -> Result<ModelTreeRowsResult> {
@@ -1129,7 +1129,7 @@ impl Backend {
         ))
     }
 
-    async fn spec42_model_tree_path(
+    async fn sysmvp_model_tree_path(
         &self,
         params: ModelTreePathParams,
     ) -> Result<ModelTreePathResult> {
@@ -1161,10 +1161,10 @@ impl Backend {
         Ok(ModelTreePathResult { path: library })
     }
 
-    async fn spec42_layout(&self, params: LayoutParams) -> Result<LayoutResult> {
+    async fn sysmvp_layout(&self, params: LayoutParams) -> Result<LayoutResult> {
         if legacy_engine_requested() {
             return Err(tower_lsp::jsonrpc::Error::invalid_params(
-                "SPEC42_LAYOUT_ENGINE=legacy: native layout is disabled on this server",
+                "SYSMVP_LAYOUT_ENGINE=legacy: native layout is disabled on this server",
             ));
         }
         let LayoutParams {
@@ -1190,10 +1190,10 @@ impl Backend {
         })
     }
 
-    async fn spec42_draw(&self, params: DrawParams) -> Result<DrawResult> {
+    async fn sysmvp_draw(&self, params: DrawParams) -> Result<DrawResult> {
         if legacy_engine_requested() {
             return Err(tower_lsp::jsonrpc::Error::invalid_params(
-                "SPEC42_LAYOUT_ENGINE=legacy: native drawing is disabled on this server; there \
+                "SYSMVP_LAYOUT_ENGINE=legacy: native drawing is disabled on this server; there \
                  is no client drawing fallback",
             ));
         }
@@ -1299,7 +1299,7 @@ fn make_custom_rpc_handler(
     move |backend: &Backend, params| Box::pin(backend.custom_rpc_method(method_name, params))
 }
 
-pub async fn run(config: Arc<Spec42Config>, server_name: &str) {
+pub async fn run(config: Arc<SysmvpConfig>, server_name: &str) {
     crate::host::logging::init_tracing();
     let (stdin, stdout) = (tokio::io::stdin(), tokio::io::stdout());
     let projects = ProjectRegistry::new(
@@ -1329,66 +1329,66 @@ pub async fn run(config: Arc<Spec42Config>, server_name: &str) {
     .custom_method("sysml/serverStats", Backend::sysml_server_stats)
     .custom_method("sysml/clearCache", Backend::sysml_clear_cache)
     .custom_method("sysml/librarySearch", Backend::sysml_library_search)
-    .custom_method("spec42/generate", Backend::spec42_generate)
-    .custom_method("spec42/diagramViews", Backend::spec42_diagram_views)
+    .custom_method("sysmvp/generate", Backend::sysmvp_generate)
+    .custom_method("sysmvp/diagramViews", Backend::sysmvp_diagram_views)
     .custom_method(
         generation::DIAGRAM_PRESENTATION_METHOD,
-        Backend::spec42_diagram_presentation,
+        Backend::sysmvp_diagram_presentation,
     )
-    .custom_method("spec42/diagram", Backend::spec42_diagram)
+    .custom_method("sysmvp/diagram", Backend::sysmvp_diagram)
     .custom_method(
         generation::VIEW_SPECIFICATION_METHOD,
-        Backend::spec42_view_specification,
+        Backend::sysmvp_view_specification,
     )
     .custom_method(
         ::views::trace::TRACE_FOCUS_METHOD,
-        Backend::spec42_trace_focus,
+        Backend::sysmvp_trace_focus,
     )
     .custom_method(
         ::views::trace::TRACE_LEVELS_METHOD,
-        Backend::spec42_trace_levels,
+        Backend::sysmvp_trace_levels,
     )
     .custom_method(
         ::views::trace::TRACE_SCOPE_METHOD,
-        Backend::spec42_trace_scope,
+        Backend::sysmvp_trace_scope,
     )
     .custom_method(
         ::views::trace::TRACE_VIEW_METHOD,
-        Backend::spec42_trace_view,
+        Backend::sysmvp_trace_view,
     )
     .custom_method(
         ::views::model_tree::MODEL_TREE_METHOD,
-        Backend::spec42_model_tree,
+        Backend::sysmvp_model_tree,
     )
     .custom_method(
         ::views::model_tree::MODEL_TREE_ROWS_METHOD,
-        Backend::spec42_model_tree_rows,
+        Backend::sysmvp_model_tree_rows,
     )
     .custom_method(
         ::views::model_tree::MODEL_TREE_PATH_METHOD,
-        Backend::spec42_model_tree_path,
+        Backend::sysmvp_model_tree_path,
     )
-    .custom_method("spec42/modelEdit", Backend::spec42_model_edit)
+    .custom_method("sysmvp/modelEdit", Backend::sysmvp_model_edit)
     .custom_method(
-        "spec42/modelEditAffordances",
-        Backend::spec42_model_edit_affordances,
+        "sysmvp/modelEditAffordances",
+        Backend::sysmvp_model_edit_affordances,
     )
-    .custom_method("spec42/modelEditTypes", Backend::spec42_model_edit_types)
+    .custom_method("sysmvp/modelEditTypes", Backend::sysmvp_model_edit_types)
     .custom_method(
         ::views::table_columns_wire::TABLE_COLUMNS_METHOD,
-        Backend::spec42_table_columns,
+        Backend::sysmvp_table_columns,
     )
     .custom_method(
         ::views::table_columns_wire::TABLE_COLUMNS_EDIT_METHOD,
-        Backend::spec42_table_columns_edit,
+        Backend::sysmvp_table_columns_edit,
     )
-    .custom_method("spec42/viewSuggestions", Backend::spec42_view_suggestions)
-    .custom_method("spec42/viewLayout", Backend::spec42_view_layout)
-    .custom_method("spec42/layout", Backend::spec42_layout)
-    .custom_method("spec42/draw", Backend::spec42_draw)
+    .custom_method("sysmvp/viewSuggestions", Backend::sysmvp_view_suggestions)
+    .custom_method("sysmvp/viewLayout", Backend::sysmvp_view_layout)
+    .custom_method("sysmvp/layout", Backend::sysmvp_layout)
+    .custom_method("sysmvp/draw", Backend::sysmvp_draw)
     .custom_method(
-        "spec42/stateTransitionViews",
-        Backend::spec42_state_transition_views,
+        "sysmvp/stateTransitionViews",
+        Backend::sysmvp_state_transition_views,
     );
 
     for method in custom_rpc_methods {

@@ -144,7 +144,7 @@ package Types {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness unsupported-syntax) (has-evaluation true) (source-digest "blake3:9e1f4b2b4b524f1aec3142018b62b5c08d614d9fc52107ed2647bd4ed17a01a1"))
+  (publication (phase resolved) (completeness unsupported-syntax) (has-evaluation true) (source-digest "blake3:949acf2a7134477eb39ed392b2a32b23280113c7bac9d821bce35dd1b2bbe632"))
   (declarations
     (declaration (id (node (document "memory://snapshot/types.md") (qualified-name "Types"))) (kind package) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (explicitRelationshipEndpoint (reference "A")) (explicitRelationshipEndpoint (reference "B")) (explicitRelationshipEndpoint (reference "x")) (explicitRelationshipEndpoint (reference "Base::things")) (explicitRelationshipEndpoint (reference "Conjugate1")) (explicitRelationshipEndpoint (reference "Original")) (explicitRelationshipEndpoint (reference "Conjugate2")) (explicitRelationshipEndpoint (reference "Original")))))
     (declaration (id (node (document "memory://snapshot/types.md") (qualified-name "Types::A"))) (kind kerml-type) (membership (kind owning) (visibility default)) (facts (modifiers abstract)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Base::Anything")))))

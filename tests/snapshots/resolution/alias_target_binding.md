@@ -23,7 +23,7 @@ package AliasCoverage {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:606e7d7f6c26622ff8fc334a1e454588dd8b2f162c9fa4d16041b719b10b31d4"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:69aeb33f6adb99af4c6ea8af70fd3378d1d52fb8b0c18ba711c076e404a6245d"))
   (declarations
     (declaration (id (node (document "memory://snapshot/alias_target_binding.md") (qualified-name "AliasCoverage"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/alias_target_binding.md") (qualified-name "AliasCoverage::Device"))) (kind part-def) (membership (kind owning) (visibility default)))

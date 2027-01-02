@@ -1,4 +1,4 @@
-info: model_digest=<present> spec42_version=<present> semantic_api_version=0.5.0
+info: model_digest=<present> sysmvp_version=<present> semantic_api_version=0.5.0
 roots: 1 element(s)
   Coverage [Package] name=Coverage library=false
 find(None): 44 element(s)

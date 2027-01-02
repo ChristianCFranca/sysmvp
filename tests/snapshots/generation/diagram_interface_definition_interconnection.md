@@ -40,7 +40,7 @@ package Handoff {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1a4141c55555d9e18ab9e9b88e4ae76f74260c0d09572937a8c86de9b70a1ceb") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:5a00e38b82f34ade3d9225e76102dff4d888f37232a0ead5333d735168e7b2ba") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Handoff"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Handoff")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -568,7 +568,7 @@ package Handoff {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:32584d43852673e69e6bf8510db4f3df43c8b95a52466fb18f98f9f8ba604e1d",
+  "modelDigest": "blake3:7d5939378d3d1783a0ae2514a06114be31350b80700e6308c1c63c9ebc016037",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -963,7 +963,7 @@ package Handoff {
         "name": "TrayHandoff",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:d701ab73cd6ef3531342ca47a556394437bc2f61a10cfb432fc35b28402bbe40",
+        "presentationKey": "p:51f2f51550e2242fa9dfda7c71b7f74b477cd2708354fd9cead4de1722fa0269",
         "reference": 2,
         "source": 0,
         "stateSubaction": null,
@@ -982,7 +982,7 @@ package Handoff {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:b27a6dd9a9a9557e4d4a576b2cc80b77647654fb04f7dfbe86799ecc96edf74c",
+        "presentationKey": "p:99f84d9f3b1cddf37a39b0ab14413b5e2548111df3543a4b1b1f5e25281ace3b",
         "reference": 10,
         "source": 5,
         "stateSubaction": null,
@@ -1001,7 +1001,7 @@ package Handoff {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:628418c9e97627c8c826d924ad84f2c4717e18621d40f9cdf1e2d2e7a642c0e3",
+        "presentationKey": "p:2c9cbe54589f144921889c05073cca1377ed793c320b3fad46a9bc918fb3c473",
         "reference": 11,
         "source": 9,
         "stateSubaction": null,
@@ -1020,7 +1020,7 @@ package Handoff {
         "name": "decoratorSide",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:6055065b5677241fc411beac17f68fda0b4285638bd57cbd89e63f71f5513143",
+        "presentationKey": "p:716f30bc941c1833a6ff1720ca58401e3be9fd0984ef57bea000ecc4c6778bf1",
         "reference": 5,
         "source": 3,
         "stateSubaction": null,
@@ -1045,7 +1045,7 @@ package Handoff {
         "name": "bakerSide",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:cf0ce142bb535da64a0f1b794065853602840d1e6d0fc799c2231e208e1ed12e",
+        "presentationKey": "p:27d419f551b4a48b6e9a46d941ff61cf7e1e2e3025feeabc01a6f9e978fffb56",
         "reference": 4,
         "source": 1,
         "stateSubaction": null,

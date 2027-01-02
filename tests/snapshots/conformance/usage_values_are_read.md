@@ -1161,7 +1161,7 @@ package 'then_state_v' { private import Kit::*; state def Z { state a; then stat
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:743bfd60ff2c2b67306757723719938ef859aeeeed42924504c17a1e21c86d1e") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2013df626021ca2a9c16c93fd795b8a67e73628c38cc43d223ef8fde59e8700a") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/usage_values_are_read.md") (qualified-name "Kit"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/usage_values_are_read.md") (qualified-name "Kit::Ad"))) (kind allocation-def) (membership (kind owning) (visibility default)))

@@ -178,7 +178,7 @@ package Names {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b882ad9d3669a413712653bfc6cc58f1601cb34c47aca0f4cb5aa0cf31ecd068"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:0e75ede7a1d599e6a7c9188b29ca7700972612f7e7a3f8b232a1dc80838049e3"))
   (declarations
     (declaration (id (node (document "memory://snapshot/anonymous_redefinition_effective_names.md") (qualified-name "Names"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/anonymous_redefinition_effective_names.md") (qualified-name "Names::Base"))) (kind part-def) (membership (kind owning) (visibility default)))

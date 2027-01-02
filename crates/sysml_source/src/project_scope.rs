@@ -15,21 +15,15 @@ fn normalized_path(path: &Path) -> PathBuf {
 
 pub const PROJECT_CONFIG_FILE: &str = "sysmvp.toml";
 
-/// The name [`PROJECT_CONFIG_FILE`] had before. A project that has only this file still uses it.
-pub const FORMER_PROJECT_CONFIG_FILE: &str = "spec42.toml";
-
-/// Whether a file name is one of the names a project's configuration can have.
+/// Whether a file name is the name of a project's configuration.
 pub fn is_project_config_file(name: &std::ffi::OsStr) -> bool {
-    name == PROJECT_CONFIG_FILE || name == FORMER_PROJECT_CONFIG_FILE
+    name == PROJECT_CONFIG_FILE
 }
 
-/// The configuration file of the project rooted at `root`, or `None` when it has none. With both
-/// names present, the current one is the project's configuration and the former one is not read.
+/// The configuration file of the project rooted at `root`, or `None` when it has none.
 pub fn project_config_file(root: &Path) -> Option<PathBuf> {
-    [PROJECT_CONFIG_FILE, FORMER_PROJECT_CONFIG_FILE]
-        .into_iter()
-        .map(|name| root.join(name))
-        .find(|path| path.is_file())
+    let path = root.join(PROJECT_CONFIG_FILE);
+    path.is_file().then_some(path)
 }
 
 /// Project source admission inside an editor discovery ceiling. Installed projects may own
@@ -235,14 +229,16 @@ mod tests {
     use crate::{FilesystemProvider, SourceAuthority, SourceKind, SourceProvider};
 
     #[test]
-    fn a_project_with_only_the_former_config_file_uses_it() {
+    fn only_the_project_config_file_selects_sources() {
         let temp = tempfile::tempdir().unwrap();
         let model = temp.path().join("Model.sysml");
-        std::fs::write(
-            temp.path().join(FORMER_PROJECT_CONFIG_FILE),
-            "exclude = ['Model.sysml']",
-        )
-        .unwrap();
+        let exclusion = "exclude = ['Model.sysml']";
+        std::fs::write(temp.path().join("syside.toml"), exclusion).unwrap();
+        assert!(ProjectSourceScope::load(temp.path())
+            .unwrap()
+            .includes(&model));
+
+        std::fs::write(temp.path().join(PROJECT_CONFIG_FILE), exclusion).unwrap();
         assert!(!ProjectSourceScope::load(temp.path())
             .unwrap()
             .includes(&model));
@@ -250,11 +246,6 @@ mod tests {
             crate::discover_enclosing_project_root(&model),
             Some(std::fs::canonicalize(temp.path()).unwrap())
         );
-
-        std::fs::write(temp.path().join(PROJECT_CONFIG_FILE), "").unwrap();
-        assert!(ProjectSourceScope::load(temp.path())
-            .unwrap()
-            .includes(&model));
     }
 
     #[test]

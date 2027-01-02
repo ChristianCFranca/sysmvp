@@ -2,7 +2,7 @@
 //!
 //! This is a *batch* pipeline over the engine — it walks a directory, publishes once, and
 //! collects the diagnostics the publication settled. It lives in the batch host, not in the
-//! editor host: the LSP never calls it, and `server`'s `spec42 check`/MCP/HTTP surfaces are its
+//! editor host: the LSP never calls it, and `server`'s `sysmvp check`/MCP/HTTP surfaces are its
 //! only production callers.
 //!
 //! There is exactly one report type ([`HostValidationReport`], shared with the snapshot's own
@@ -13,7 +13,7 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use crate::engine::Spec42Engine;
+use crate::engine::SysmvpEngine;
 use crate::snapshot::HostValidationReport;
 
 mod built_workspace;
@@ -43,13 +43,13 @@ pub struct ValidationRequest {
     pub library_paths: Vec<PathBuf>,
     pub parallel_enabled: bool,
     /// When true, skip semantic checks after parse errors and suppress shadowed semantic
-    /// warnings (the `spec42 check` reporting policy).
+    /// warnings (the `sysmvp check` reporting policy).
     pub strict_diagnostics: bool,
 }
 
 /// Validates `request.targets` with `engine`, returning the one report shape.
 pub fn validate_paths(
-    engine: &Spec42Engine,
+    engine: &SysmvpEngine,
     hooks: &[PipelineHook],
     request: ValidationRequest,
 ) -> Result<HostValidationReport, String> {
@@ -60,7 +60,7 @@ pub fn validate_paths(
 /// caller that needs the resolved structure (`model-export`'s typed projection) without a
 /// second build.
 pub fn validate_and_publish_paths(
-    engine: &Spec42Engine,
+    engine: &SysmvpEngine,
     hooks: &[PipelineHook],
     request: ValidationRequest,
 ) -> Result<

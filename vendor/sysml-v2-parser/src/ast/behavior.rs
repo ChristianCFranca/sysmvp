@@ -127,12 +127,12 @@ pub enum ActionDefBodyElement {
     ThenAction(Node<ThenAction>),
     /// `attribute` usage declared inside an action body (BNF `ActionBodyItem` →
     /// `NonBehaviorBodyItem` → `StructureUsageMember`), e.g. `attribute mass = 5;` as a sibling
-    /// of ordinary action statements (spec42 Gap 33; formerly the opaque `ActionBodyDecl`).
+    /// of ordinary action statements (sysmvp Gap 33; formerly the opaque `ActionBodyDecl`).
     AttributeUsage(Box<Node<crate::ast::AttributeUsage>>),
-    /// `calc` usage declared inside an action body (spec42 Gap 33; formerly the opaque
+    /// `calc` usage declared inside an action body (sysmvp Gap 33; formerly the opaque
     /// `ActionBodyDecl`).
     CalcUsage(Box<Node<crate::ast::CalcUsage>>),
-    /// Nested `action def` declaration (spec42 Gap 33; formerly flattened to the opaque
+    /// Nested `action def` declaration (sysmvp Gap 33; formerly flattened to the opaque
     /// `ActionBodyDecl` keeping only the definition's name).
     ActionDef(Box<Node<ActionDef>>),
     /// Keyword-less `name = expr;` feature binding (§6 G26), e.g. `measurement =
@@ -238,7 +238,7 @@ pub enum ThenTarget {
     /// time-trigger forms already supported after a state `transition` (GH-86, Simple Tests/
     /// ActionTest.sysml).
     Accept(Node<TransitionAccept>),
-    /// `then send new S() to b;` — an inline send action (spec42 gap 30, Simple Tests/
+    /// `then send new S() to b;` — an inline send action (sysmvp gap 30, Simple Tests/
     /// ActionTest.sysml). Carries the same `ActionUsage` shape (with `send`/`via`/`to`
     /// clauses) the standalone `send ...;` statement produces.
     Send(Box<Node<ActionUsage>>),
@@ -285,7 +285,7 @@ pub struct InOutDecl {
     pub name: Option<DeclarationName>,
     /// Short name from `< ... >` when present (`Identification`, BNF §8.2.2.2).
     pub short_name: Option<DeclarationName>,
-    /// `:>` subsets clause (`out voltage :> ISQ::electricPotential = ...;`, spec42 evsample;
+    /// `:>` subsets clause (`out voltage :> ISQ::electricPotential = ...;`, sysmvp evsample;
     /// Gap 45 fallout). Previously the `:>` spelling was silently folded into `type_name`.
     pub subsets: Option<Node<crate::ast::SubsettingRelationship>>,
     pub type_name: Option<QualifiedReferenceId>,
@@ -630,13 +630,13 @@ pub enum ActionUsageBodyElement {
     Assign(Node<AssignStmt>),
     ForLoop(Node<ForLoop>),
     ThenAction(Node<ThenAction>),
-    /// `attribute` usage declared inside an action body (spec42 Gap 33); see
+    /// `attribute` usage declared inside an action body (sysmvp Gap 33); see
     /// [`ActionDefBodyElement::AttributeUsage`].
     AttributeUsage(Box<Node<crate::ast::AttributeUsage>>),
-    /// `calc` usage declared inside an action body (spec42 Gap 33); see
+    /// `calc` usage declared inside an action body (sysmvp Gap 33); see
     /// [`ActionDefBodyElement::CalcUsage`].
     CalcUsage(Box<Node<crate::ast::CalcUsage>>),
-    /// Nested `action def` declaration (spec42 Gap 33); see
+    /// Nested `action def` declaration (sysmvp Gap 33); see
     /// [`ActionDefBodyElement::ActionDef`].
     ActionDef(Box<Node<ActionDef>>),
     /// Keyword-less `name = expr;` feature binding (§6 G26), e.g. `measurement =
@@ -1148,14 +1148,14 @@ pub struct AllocationUsage {
     pub short_name: Option<DeclarationName>,
     /// Every authored typing target in source order (`Typings`, SysML 8.2.2.6.5).
     pub typing: Option<Node<crate::ast::TypingRelationship>>,
-    /// `:>` subsets clause (spec42 gap 27), previously parsed by the shared usage header and
+    /// `:>` subsets clause (sysmvp gap 27), previously parsed by the shared usage header and
     /// discarded.
     pub subsets: Option<Node<SubsettingRelationship>>,
     /// `:>>` redefines clause. See `subsets`.
     pub redefines: Option<Node<SubsettingRelationship>>,
     /// Authored reference subsetting (`::>` or `references`).
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
-    /// Typed `allocate <end> to <end>` ends (spec42 gap 27): each end is an optional
+    /// Typed `allocate <end> to <end>` ends (sysmvp gap 27): each end is an optional
     /// multiplicity plus an arena-backed feature chain with an optional `::>`/`references`
     /// end-name split, the same shape connector members use -- previously opaque
     /// `Expression` nodes with the authored end name discarded.
@@ -1244,15 +1244,15 @@ pub enum StateDefBodyElement {
     StateUsage(Node<StateUsage>),
     Transition(Box<Node<Transition>>),
     /// `attribute` usage member (`attribute :>> isTriggerDuring;`, Systems Library
-    /// `States.sysml`; spec42 Gap 42).
+    /// `States.sysml`; sysmvp Gap 42).
     AttributeUsage(Box<Node<crate::ast::AttributeUsage>>),
     /// `action` usage member (`action :>> subactions :> middle { ... }`, `action substates:
-    /// StateAction[0..*] :> stateActions;`; spec42 Gap 42).
+    /// StateAction[0..*] :> stateActions;`; sysmvp Gap 42).
     ActionUsage(Box<Node<ActionUsage>>),
     /// Standalone succession usage (`succession stateSequencing first [0..1] exclusiveStates
-    /// then [0..1] exclusiveStates { ... }`; spec42 Gap 42).
+    /// then [0..1] exclusiveStates { ... }`; sysmvp Gap 42).
     SuccessionUsage(Node<crate::ast::SuccessionUsage>),
-    /// `assert constraint { ... }` member (spec42 Gap 42).
+    /// `assert constraint { ... }` member (sysmvp Gap 42).
     AssertConstraint(Node<crate::ast::AssertConstraintMember>),
     /// `part` usage through `StateBodyItem -> NonBehaviorBodyItem ->
     /// StructureUsageMember -> StructureUsageElement -> PartUsage` (SysML BNF 1200-1205,

@@ -193,7 +193,7 @@ package IncludeSubjectType {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:bac08b222ba4746c6eb01a555b6b7d559913b4132889e0ecdd863e3346661db2") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3f350e105d4b11a37805a95fdc7aefabee8f3c12215e6dce3b3cb79496fd0c79") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/include_subject_type.md") (qualified-name "IncludeSubjectType"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/include_subject_type.md") (qualified-name "IncludeSubjectType::Car"))) (kind part-def) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (specialization (reference "Vehicle")))))

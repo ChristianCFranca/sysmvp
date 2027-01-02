@@ -45,7 +45,7 @@ package Renderings {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ace8298e18ca375497e130445742f4d71854564d7fd438734a2cc91ea5bd20a0") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a00037478c57de948df5643882d7f8d6c5f70682181c464a8767ddb1a671a81b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_rendering_usage_redefinition.md") (qualified-name "Renderings"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_rendering_usage_redefinition.md") (qualified-name "Renderings::TableView"))) (kind view-def) (membership (kind owning) (visibility default)))

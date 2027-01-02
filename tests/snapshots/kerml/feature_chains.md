@@ -52,7 +52,7 @@ package FeatureChains {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7cdc915c7bb49b69da01acb2363231cc00ff2efd140b61665412823b1bfc8f31"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c45320e236752b8a7e2257ce0925535f70e17ca550424b85afe2fef6ddfc0129"))
   (declarations
     (declaration (id (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains"))) (kind package) (membership (kind owning) (visibility default)) (authored (membership (kind owning) (visibility default)) (relationships (explicitRelationshipEndpoint (reference "g::g")) (explicitRelationshipEndpoint (reference "b::f::a")) (explicitRelationshipEndpoint (reference "b::f")) (explicitRelationshipEndpoint (reference "b::a")) (explicitRelationshipEndpoint (reference "g::g")) (explicitRelationshipEndpoint (reference "b::f::a")) (explicitRelationshipEndpoint (reference "b::f::a")) (explicitRelationshipEndpoint (reference "b::a")))))
     (declaration (id (node (document "memory://snapshot/feature_chains.md") (qualified-name "FeatureChains::A"))) (kind kerml-classifier) (membership (kind owning) (visibility default)))

@@ -10,7 +10,7 @@ function spellings(uri: string): string[] {
 
 /** The URIs in `text` that name a place on somebody's machine instead of a placeholder. */
 export function machineUris(text: string): string[] {
-  return (text.match(/file:\/\/[^"]*/g) ?? []).filter((uri) => !/^file:\/\/\/(spec42|stdlib)\//.test(uri));
+  return (text.match(/file:\/\/[^"]*/g) ?? []).filter((uri) => !/^file:\/\/\/(sysmvp|stdlib)\//.test(uri));
 }
 
 /**
@@ -20,7 +20,7 @@ export function machineUris(text: string): string[] {
  */
 export function withStableUris(text: string, repositoryUri: string): string {
   let stable = text;
-  for (const uri of spellings(repositoryUri)) stable = stable.replaceAll(`${uri}/`, "file:///spec42/");
+  for (const uri of spellings(repositoryUri)) stable = stable.replaceAll(`${uri}/`, "file:///sysmvp/");
   // The standard library is read from the user's data directory; keep only its file name.
   stable = stable.replace(/file:\/\/\/[^"]*\/standard-library\/versions\/([^/"]+)\/[^"]*\/([^/"]+\.(?:sysml|kerml))/g, "file:///stdlib/$1/$2");
   const left = machineUris(stable);

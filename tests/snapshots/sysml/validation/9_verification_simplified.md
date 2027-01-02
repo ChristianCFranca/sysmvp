@@ -205,7 +205,7 @@ package '9-Verification-simplified' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1c6d06a2bc4150cbb6ac30406ee26096c6e12046d575c8dd7c69641e69be7b07"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7c2b80fbc5c0d5dbe576e96f30c1bea18108912fea23fcbfad409d405cde5787"))
   (declarations
     (declaration (id (node (document "memory://snapshot/9_verification_simplified.md") (qualified-name "9-Verification-simplified"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/9_verification_simplified.md") (path (named (kind package) (name "9-Verification-simplified")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "VerificationCases") (import (shape namespace) (recursive false))))))

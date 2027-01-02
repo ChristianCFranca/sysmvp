@@ -72,7 +72,7 @@ package StructuredControlTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:026ca958f48659b671fe17690bd240901511b3280a577532da8eb6cb73d710fe"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b7a5c8337da6221bc1f66b7914432cda011163f8c49ab02f48937f600febf40e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/structured_control_test.md") (qualified-name "StructuredControlTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/structured_control_test.md") (path (named (kind package) (name "StructuredControlTest")) (anonymous (kind action) (ordinal 0))))) (kind action) (membership (kind feature) (visibility default)) (facts (modifiers composite)))

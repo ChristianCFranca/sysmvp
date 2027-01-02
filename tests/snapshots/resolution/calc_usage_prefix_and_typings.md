@@ -56,7 +56,7 @@ package Calcs {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8dcb46ee63d65bc70d06cf76a9b0dcc8dd842681190e463f74cb61f0e455afde"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:aa3ad967eb750e7c5686a0517a0198b4df316fe36b4bd81dc510943a670c7271"))
   (declarations
     (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/calc_usage_prefix_and_typings.md") (qualified-name "Calcs::C1"))) (kind calc-def) (membership (kind owning) (visibility default)))

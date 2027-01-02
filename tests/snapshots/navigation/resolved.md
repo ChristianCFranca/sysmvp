@@ -22,7 +22,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:e631ba3b59e106eba88b7b55b5d0bbbdfd88093bacd96f6c01f5d7dbfdfda6e9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:403195808bab66d7ab8f057b90d46dbeb15dfa2f0168e1f57b7254e7215364ca"))
   (declarations
     (declaration (id (node (document "memory://snapshot/resolved.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/resolved.md") (qualified-name "P::Engine"))) (kind part-def) (membership (kind owning) (visibility default)))

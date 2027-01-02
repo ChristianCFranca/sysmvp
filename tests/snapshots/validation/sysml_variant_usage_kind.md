@@ -68,7 +68,7 @@ package Variants {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b016c1a95b1c494237abd2494691dda0d2d741e2e260e49f0089cc5fd32477a9"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:14cc4ae6c04c04128cd43fa168b81679539b15b9c97af18b005087e3eb747d0a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_variant_usage_kind.md") (qualified-name "Variants"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_variant_usage_kind.md") (qualified-name "Variants::Engine"))) (kind part-def) (membership (kind owning) (visibility default)))

@@ -195,7 +195,7 @@ impl MembershipIndex {
                 Visibility::Private => EffectiveVisibility::Private,
                 Visibility::Protected => EffectiveVisibility::Protected,
                 // KerML/SysML: a membership without authored visibility is public, whatever kind
-                // of namespace owns it; only an import defaults to private (spec42 issue #231).
+                // of namespace owns it; only an import defaults to private (sysmvp issue #231).
                 Visibility::Default if membership.kind == MembershipKind::Import => {
                     EffectiveVisibility::Private
                 }

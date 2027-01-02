@@ -60,7 +60,7 @@ package U {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d71a6fa9a8ed8c98043c36fca15382b67ead9fb8fe3891ca2ce448d0891206f9") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2fe04cf661cfed30172837d31ecb10c57d452e4f66a1157b7c6aeaef99449e3b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/unit_conversion.md") (qualified-name "U"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/unit_conversion.md") (path (named (kind package) (name "U")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))

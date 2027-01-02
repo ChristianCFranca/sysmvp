@@ -153,7 +153,7 @@ standard library package StandardViewDefinitions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:8409330db264d9f32d6ad691f84832074f455b174238af2ef63a3500a9fd5cbc"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:721325584f33fd7d1c91a160238e18fffa733f6e81bde8a83681fe2dfa2e5f37"))
   (declarations
     (declaration (id (node (document "memory://snapshot/standard_view_definitions.md") (qualified-name "StandardViewDefinitions"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/standard_view_definitions.md") (path (named (kind library-package) (name "StandardViewDefinitions")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the standard view definitions for the SysML language.\n"))))

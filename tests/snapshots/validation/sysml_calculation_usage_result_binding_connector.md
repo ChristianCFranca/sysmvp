@@ -42,7 +42,7 @@ package Constraints {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:2f94c59c7307ffd0e22fcbbc6f51689da300ed3b6ef6260df8b18153d4cd817e"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a1e4e35d583c3b23446341f093b43727f94cf91904d66f6af34fbe108a33e6ce"))
   (declarations
     (declaration (id (node (document "memory://snapshot/sysml_calculation_usage_result_binding_connector.md") (qualified-name "Constraints"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/sysml_calculation_usage_result_binding_connector.md") (qualified-name "Constraints::Box"))) (kind part-def) (membership (kind owning) (visibility default)))

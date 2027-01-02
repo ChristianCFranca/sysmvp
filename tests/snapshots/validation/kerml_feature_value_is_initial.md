@@ -58,7 +58,7 @@ package Values {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:27e3c05d4a1aec026ade565daef9ce8e5ca1e04e09fe5ebddb2c30b3e746d6a8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b9195bc4c9295ffd7cacfd50f82a3f9f2611b268dbd30378a1d0de3f483b473e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_feature_value_is_initial.md") (qualified-name "Values"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_feature_value_is_initial.md") (qualified-name "Values::Happening"))) (kind class-def) (membership (kind owning) (visibility default)))

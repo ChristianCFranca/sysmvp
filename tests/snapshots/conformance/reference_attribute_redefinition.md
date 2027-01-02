@@ -48,7 +48,7 @@ package ReferenceRedefinitionProbe {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:abbe384ca1f5a05e1d430c55db32b8f371e9af18f355ec8ddb2638655210918f") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f37483050cb4b926e2c8c445b638fc5ee46aff2013b3f10419ee66a0f25f254b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/reference_attribute_redefinition.md") (qualified-name "ReferenceRedefinitionProbe"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/reference_attribute_redefinition.md") (qualified-name "ReferenceRedefinitionProbe::Base"))) (kind part-def) (membership (kind owning) (visibility default)))

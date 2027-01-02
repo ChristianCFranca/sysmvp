@@ -43,7 +43,7 @@ package Watching {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:04a1e11cb86537f2621631fe8c2008b3db01d3da843790b669ac6aeb9ad0f663") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:30e0b684921a0061769d391d8c5dba0e1d5115854966a222d918086393d4327b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/model.sysml") (qualified-name "Watching"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/model.sysml") (path (named (kind package) (name "Watching")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "SI") (import (shape namespace) (recursive false))))))
@@ -1102,7 +1102,7 @@ package Watching {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:90284e09803095c9a64d3aa8ce303a05151bf5ec6195e7d5681f5d8d178b72eb",
+  "modelDigest": "blake3:25ec3b3b308b7c1c3a103c18d82b50e4b231553b65bba2014e56f7329adb67bc",
   "documents": [
     {
       "uri": "memory://snapshot/model.sysml",
@@ -1795,7 +1795,7 @@ package Watching {
         "name": "Watch",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:17dc9df149ba5e88721b622672628c963bc853cd62830f364db0b8c79e67d7e8",
+        "presentationKey": "p:43efe2150024fc5b4c54ee5f5ffe75a5e81e916c804a4a24c4619aeae7706d17",
         "reference": 3,
         "source": 2,
         "stateSubaction": null,
@@ -1815,7 +1815,7 @@ package Watching {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:7dc4a9aae2599e441ffeaa1b284d241020db3c5d86985d9028b6a10c30ab0cff",
+        "presentationKey": "p:fe573a7ec31e905ff004e56c36b3f7dd846ad78efc59bf7fc11bf26e539e9836",
         "reference": 18,
         "source": 18,
         "stateSubaction": null,
@@ -1835,7 +1835,7 @@ package Watching {
         "name": "high",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:1f883adb93845205f487a054cb382e3901858ed1ffb28467e43d8049d9321668",
+        "presentationKey": "p:b51d97d0156c467da76e9493746f287f9166a8c8a530c0d1048ce8041b4cd75e",
         "reference": 6,
         "source": 11,
         "stateSubaction": null,
@@ -1855,7 +1855,7 @@ package Watching {
         "name": "daily",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:65bd3c08a94f68758165d0c394fcac90f1c8dfde2effe15b003659ae48fed869",
+        "presentationKey": "p:1d7c77ca1a581fcd7830659b110d1dcbc4e13f1fa414518d6b4014a31423e52c",
         "reference": 5,
         "source": 10,
         "stateSubaction": null,
@@ -1883,7 +1883,7 @@ package Watching {
         "name": "named",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:4c926e763074955bc6e31bc0a64f23f38c03c4c3d86d187ad5e392aac3b2231f",
+        "presentationKey": "p:ddf9b5b087653fcfd8c49beb45d8e5d6df6c4e1a70398590a3029dc8aa144e0b",
         "reference": 8,
         "source": 12,
         "stateSubaction": null,
@@ -1902,7 +1902,7 @@ package Watching {
         "name": "reading",
         "notationRole": "reference-usage",
         "owner": 4,
-        "presentationKey": "p:bd9d040d9410dfb5b9e63d59e82bbbd6976cd3a124ebbd5d95ad6355f63d05a7",
+        "presentationKey": "p:8aa413c6fdaa8304f51f973a8f5f9b66773e001e2ebfb379f831309ce6e7c148",
         "reference": 9,
         "source": 13,
         "stateSubaction": null,
@@ -1928,7 +1928,7 @@ package Watching {
         "name": "pause",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:99074ad15f29a011ee5d06df854cd590c812e7ddf7a806c57eb10d7fa5f79109",
+        "presentationKey": "p:b7d13c4af28363c89be890ea59fcbaff0b144b17fc3db6368ce2a301b1e354c3",
         "reference": 11,
         "source": 9,
         "stateSubaction": null,
@@ -1948,7 +1948,7 @@ package Watching {
         "name": "typed",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:e835b3ca8df2351370c0dff3f2662260ebfc01298a2ce5abea04ffeaa9f1101b",
+        "presentationKey": "p:db3aefd8492a8c2f68ab29add81c42d4005335c6aa0828d7e5722193710f7522",
         "reference": 14,
         "source": 16,
         "stateSubaction": null,
@@ -1978,7 +1978,7 @@ package Watching {
         "name": "readings",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:04063087d6b46b793bbc6fb71140e6967566d8ecda7f45ff4ebe1e740473deea",
+        "presentationKey": "p:9f6237474fba97fa545e53afd0cd6d029ea25c98fd9d9b2c56af8d41d4220c33",
         "reference": 13,
         "source": 3,
         "stateSubaction": null,
@@ -2003,7 +2003,7 @@ package Watching {
         "name": "reading",
         "notationRole": "usage",
         "owner": 8,
-        "presentationKey": "p:af28075b105288e9f751fec4f994a81647b04db7a4eb3fc17519e01bacdbc464",
+        "presentationKey": "p:649fdd0fe224820065a37d4d68a65172ca6ea9eb896d7b14f97a108139ff0cd0",
         "reference": 2,
         "source": 0,
         "stateSubaction": null,
@@ -2028,7 +2028,7 @@ package Watching {
         "name": "publish",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:f721952ebfd9a18487d0291ce77f84efe1ae08102516da22521dca8735e123b1",
+        "presentationKey": "p:6c3c8b2b8a074ea4beaceae4e7d0d295193779ee43dc90a7fa9ddfc160cd236e",
         "reference": 12,
         "source": 19,
         "stateSubaction": null,
@@ -2047,7 +2047,7 @@ package Watching {
         "name": "noon",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:a18f036874872a8efd0ad85649a21e800d6ba60de30d2edb91513a04440974f1",
+        "presentationKey": "p:751700a5fb8f99f0cf2ad2d1eda516ff02d4eced2559bcab2fd2c164d5ed78a0",
         "reference": 10,
         "source": 7,
         "stateSubaction": null,
@@ -2072,7 +2072,7 @@ package Watching {
         "name": "limit",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:6556f427bfb5b54ec656bccca697245b1c08c1cb3da788a9647a2bd2ebe44871",
+        "presentationKey": "p:09f80ce574db64f07bf072093b6fbe8b2ef755c2f643a168be8c150771775700",
         "reference": 7,
         "source": 5,
         "stateSubaction": null,

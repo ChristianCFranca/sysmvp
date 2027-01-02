@@ -42,7 +42,7 @@ package Fleet {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6ae9f28ac230ac59b7b4d3f8c525e1cc500e0023e210a9ef1f33818b80e38e2a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:6597f39c610f9588d94ad40744326b29243e84ae20240a197e61b427a889dc27") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_general_specialization_tree.md") (qualified-name "Fleet"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_specialization_tree.md") (path (named (kind package) (name "Fleet")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -344,7 +344,7 @@ package Fleet {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:7fcb2fc2a5a10fc25f2eb43721c33d117909b65ff94c61de96f02a80dd73be7d",
+  "modelDigest": "blake3:55a83141e592b2525d0fa8bb1dc82aab4c99a29f69e9eb200ace7a0e4a78f517",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_general_specialization_tree.md",
@@ -686,7 +686,7 @@ package Fleet {
         "name": "ElectricCar",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:0c2e22f9f123693515c8bc9ece500095a4e83d253056e02d04d36aa2779625b3",
+        "presentationKey": "p:9a1f7751e6b2400180304ef169a757d58699b1da0647e69a8eeb911ba66b53f0",
         "reference": 1,
         "source": 11,
         "stateSubaction": null,
@@ -705,7 +705,7 @@ package Fleet {
         "name": "RailVehicle",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:74394da973fdf123f922fe6e591711a3f0ae959234b531260dbe83d83b0edea5",
+        "presentationKey": "p:2a81cef8deed117189d9eac15bc6379bc01d12d5f3ce5940ce44a1458bbc6aa3",
         "reference": 2,
         "source": 3,
         "stateSubaction": null,
@@ -724,7 +724,7 @@ package Fleet {
         "name": "RoadVehicle",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:8e32de388b6d4ed2968180e6bea51388aef674c4679e9990126b6dab16d75e82",
+        "presentationKey": "p:d3e836695a6e9e0222603fb78fc7ade7150881c74c61dff6640b947f04aabffa",
         "reference": 3,
         "source": 1,
         "stateSubaction": null,
@@ -743,7 +743,7 @@ package Fleet {
         "name": "Car",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:ee128eeec32bbea468bda802931a68244c12bd493b2b416817ee2d5c47165045",
+        "presentationKey": "p:75993e7ce96ba0d2f00fd5ff257fda8a313a5a62657e71652312ffd5a9f69341",
         "reference": 0,
         "source": 5,
         "stateSubaction": null,
@@ -762,7 +762,7 @@ package Fleet {
         "name": "Tram",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:50ded8993524b11905c2b50620deef06d4ee7c33325c528f45e377138111c949",
+        "presentationKey": "p:f703afbae7786931c24c950df5a3249303f67de72cb4894d9e1a3e9ac1723f20",
         "reference": 4,
         "source": 9,
         "stateSubaction": null,
@@ -781,7 +781,7 @@ package Fleet {
         "name": "Truck",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:f2dde49f51fbb1255d5a4e7c7f187902aee4d1d942e0e1dc3b8f0357d8c79c22",
+        "presentationKey": "p:f45a4b229b910ee215295d87616349dd700903cdafc3d08d28033746af591630",
         "reference": 5,
         "source": 7,
         "stateSubaction": null,
@@ -800,7 +800,7 @@ package Fleet {
         "name": "Vehicle",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:0a4b98da44a50268bce29be423774a8069880e98684dd6968034aacea49178af",
+        "presentationKey": "p:2cd211930ce463998af011a2bd4c86c540e720927f062efc42431e325cc01ba9",
         "reference": 6,
         "source": 0,
         "stateSubaction": null,

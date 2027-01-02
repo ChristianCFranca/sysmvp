@@ -44,7 +44,7 @@ package Names {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:aeb403c430a5a2af80d6e34dcfe2448c83a75867b728cf293260e459c787dc74"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:15ded1294a4be3e0c99d264194af1006411e23ce07d011ae269d4ff2ca4bd0d2"))
   (declarations
     (declaration (id (node (document "memory://snapshot/quoted_name_invalid_escape.md") (qualified-name "Names"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/quoted_name_invalid_escape.md") (path (named (kind package) (name "Names")) (malformed-name (kind part-def) (ordinal 0))))) (kind part-def) (membership (kind owning) (visibility default)))

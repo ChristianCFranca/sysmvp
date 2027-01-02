@@ -52,7 +52,7 @@ package 'Use Case Definition Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:08d14b5ad047da6e970341c2534e4913a55c4ad29443c7a72d3c510ca30a3128"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:84d35facf87f99c836b6ac7fbd800f8f912ff9945d4fdb096b3bf19434fe0ca0"))
   (declarations
     (declaration (id (node (document "memory://snapshot/35_use_case_definition_example.md") (qualified-name "Use Case Definition Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/35_use_case_definition_example.md") (qualified-name "Use Case Definition Example::Enter Vehicle"))) (kind use-case-def) (membership (kind owning) (visibility default)))

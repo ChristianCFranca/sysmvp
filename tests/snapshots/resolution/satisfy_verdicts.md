@@ -352,7 +352,7 @@ package EnumeratedValues {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b6d1bd1fb3e6e85eb19a8c3e85049e9c7eb341602a91da029fd4a140184e9415") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ce01651ca54fc3c449447e7b6c310a4641e43217094c7ff990968e1cdbf7bd2b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/satisfy_verdicts.md") (qualified-name "Claims"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/satisfy_verdicts.md") (path (named (kind package) (name "Claims")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "Design") (import (shape namespace) (recursive false))))))

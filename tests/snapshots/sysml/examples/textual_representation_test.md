@@ -64,7 +64,7 @@ package TextualRepresentationTest {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:f034309e493e7975504875030f169f4363d638cb629c8f958db40078cd9c7420"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:76172f6f8b6795911fbb5f13545ac8af8d8b725c6a41ae01fdc47db8ea4435ca"))
   (declarations
     (declaration (id (node (document "memory://snapshot/textual_representation_test.md") (qualified-name "TextualRepresentationTest"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/textual_representation_test.md") (path (named (kind package) (name "TextualRepresentationTest")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

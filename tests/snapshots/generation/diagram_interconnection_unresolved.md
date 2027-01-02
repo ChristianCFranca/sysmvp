@@ -34,7 +34,7 @@ package InterconnectionNegative {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:bd0d4f7c1c9c4fa5dc5dc4ff06e79f047639cfa6dc547734da226ecad17c3d6b") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dbdf7850efabbc47e3d3cbbde6605a88371bf2d550107352e659813dde4003e6") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_interconnection_unresolved.md") (qualified-name "InterconnectionNegative"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_interconnection_unresolved.md") (path (named (kind package) (name "InterconnectionNegative")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -136,7 +136,7 @@ package InterconnectionNegative {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:f8b57960a647b11445f69fd0b46d67d6c208b2532889d6e97c51f5047308479f",
+  "modelDigest": "blake3:261fef292297f3948342c02690d1683dade2371145e8f38ce7e8d72536ed22a4",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_interconnection_unresolved.md",

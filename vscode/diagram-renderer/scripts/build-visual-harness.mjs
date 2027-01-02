@@ -57,7 +57,7 @@ function collectProductCases() {
 
 const HTML = `<!doctype html>
 <meta charset="utf-8">
-<title>spec42 diagram visual harness</title>
+<title>sysmvp diagram visual harness</title>
 <style>
   :root { color-scheme: light; --harness-bg: #ffffff; --harness-fg: #111827; --harness-muted: #6b7280; --harness-line: #e5e7eb; }
   :root[data-harness-theme="dark"] { color-scheme: dark; --harness-bg: #1e1e1e; --harness-fg: #e5e5e5; --harness-muted: #a3a3a3; --harness-line: #3a3a3a; }
@@ -87,7 +87,7 @@ async function main() {
     format: "iife",
     target: "es2020",
     sourcemap: false,
-    define: { __SPEC42_PRODUCT_CASES__: JSON.stringify(productCases) },
+    define: { __SYSMVP_PRODUCT_CASES__: JSON.stringify(productCases) },
     logLevel: "info",
   });
   writeFileSync(join(outDir, "index.html"), HTML);

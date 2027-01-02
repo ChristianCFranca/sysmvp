@@ -1,4 +1,4 @@
-//! `spec42/tableColumns` and `spec42/tableColumnsEdit`: the columns of a table, for a person to
+//! `sysmvp/tableColumns` and `sysmvp/tableColumnsEdit`: the columns of a table, for a person to
 //! choose, and the edit that writes the choice in the model.
 
 use language_service::table_columns::{ColumnChoice, ColumnsScope};
@@ -79,7 +79,7 @@ impl Table {
 }
 
 impl Backend {
-    pub(super) async fn spec42_table_columns(
+    pub(super) async fn sysmvp_table_columns(
         &self,
         params: TableColumnsParams,
     ) -> Result<TableColumnsResult> {
@@ -122,7 +122,7 @@ impl Backend {
         .await
     }
 
-    pub(super) async fn spec42_table_columns_edit(
+    pub(super) async fn sysmvp_table_columns_edit(
         &self,
         params: TableColumnsEditParams,
     ) -> Result<TableColumnsEditResult> {

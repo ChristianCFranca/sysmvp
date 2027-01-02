@@ -60,7 +60,7 @@ package Remaining {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f2f86f61f942ebdcad4c1981ccade7297f3cdbc64355a8ba91b2d55f68d38ffc") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ff26e0cd6a576362bddbb229f43c7892fec4b49b1abc9aac8ac29850edd76505") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/ref_decl_kind_inherits_usage_members.md") (qualified-name "Remaining"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/ref_decl_kind_inherits_usage_members.md") (qualified-name "Remaining::Box"))) (kind item-def) (membership (kind owning) (visibility default)))

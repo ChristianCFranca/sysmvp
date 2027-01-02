@@ -55,7 +55,7 @@ package MassedThings {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:037001e7c30607782a08a60a0be2e62d35d65d9e3aa0078e062151e00865a5c4"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4251accbd500849aa150693f4aaa32306b025e9a1f40212ab6db3fd55e679166"))
   (declarations
     (declaration (id (node (document "memory://snapshot/massed_things.md") (path (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))
     (declaration (id (node (document "memory://snapshot/massed_things.md") (qualified-name "MassedThings"))) (kind package) (membership (kind owning) (visibility default)))

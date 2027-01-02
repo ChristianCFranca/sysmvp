@@ -143,7 +143,7 @@ package Two {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:15fd7a1df1e515742a2730af388a77520407c3f49ece8aa7a7f333a0cc227af7") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:7cb0f013d90222335d201c8eb2a161b9439fd8ec587c630cac8968691c148e05") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/definition.sysml") (qualified-name "Definition"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/definition.sysml") (qualified-name "Definition::ReturnsDefinition"))) (kind calc-def) (membership (kind owning) (visibility default)))

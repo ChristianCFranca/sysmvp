@@ -198,7 +198,7 @@ fn lsp_publishes_diagnostics_for_loose_file_on_did_open() {
     .expect("write ScalarValues library");
 
     let lib_path = lib_dir.canonicalize().expect("canonical lib path");
-    let loose_uri = "file:///c:/spec42-lsp-tests/outside-workspace/loose.sysml";
+    let loose_uri = "file:///c:/sysmvp-lsp-tests/outside-workspace/loose.sysml";
     let loose_text = r#"
         package P {
             private import ScalarValues::Real;
@@ -408,7 +408,6 @@ fn lsp_workspace_scan_clears_unresolved_for_wildcard_imported_workspace_types() 
 /// Validates workspace awareness against the official OMG SysML v2 repo.
 const SYSML_V2_RELEASE_DIR_ENV: &str = "SYSML_V2_RELEASE_DIR";
 const SYSML_STD_LIB_DIR_ENV: &str = "SYSML_STD_LIB_DIR";
-const PINNED_STDLIB_CONFIG_RAW: &str = include_str!("../../../../config/standard-library.json");
 
 fn is_si_sysml_path(path: &str) -> bool {
     path.ends_with("/Domain%20Libraries/Quantities%20and%20Units/SI.sysml")
@@ -447,34 +446,7 @@ fn resolve_sysml_library_root_for_tests() -> Option<PathBuf> {
         }
     }
 
-    if let Some(default_path) = legacy_vscode_stdlib_fallback_path() {
-        if default_path.is_dir() {
-            return Some(default_path);
-        }
-    }
     None
-}
-
-fn legacy_vscode_stdlib_fallback_path() -> Option<PathBuf> {
-    #[derive(serde::Deserialize)]
-    struct PinnedStdlibConfig {
-        version: String,
-        #[serde(rename = "contentPath")]
-        content_path: String,
-    }
-
-    let config: PinnedStdlibConfig = serde_json::from_str(PINNED_STDLIB_CONFIG_RAW).ok()?;
-    let app_data = std::env::var_os("APPDATA")?;
-    Some(
-        PathBuf::from(app_data)
-            .join("Code")
-            .join("User")
-            .join("globalStorage")
-            .join("elan8.spec42")
-            .join("standard-library")
-            .join(config.version)
-            .join(config.content_path),
-    )
 }
 
 #[test]
@@ -483,7 +455,7 @@ fn lsp_workspace_scan_sysml_release() {
         Some(v) => PathBuf::from(v),
         None => {
             assert!(
-                std::env::var_os("SPEC42_REQUIRE_SYSML_RELEASE").is_none(),
+                std::env::var_os("SYSMVP_REQUIRE_SYSML_RELEASE").is_none(),
                 "the required release-scan gate must set {SYSML_V2_RELEASE_DIR_ENV}"
             );
             eprintln!(
@@ -582,14 +554,10 @@ fn lsp_library_search_si_file_has_rich_symbol_coverage() {
     let library_root = match resolve_sysml_library_root_for_tests() {
         Some(v) => v,
         None => {
-            let fallback = legacy_vscode_stdlib_fallback_path()
-                .map(|p| p.display().to_string())
-                .unwrap_or_else(|| "<not available>".to_string());
             eprintln!(
-                "Skipping lsp_library_search_si_file_has_rich_symbol_coverage: set {} (sysml.library root) or {} (SysML-v2-Release root); fallback path not found: {}",
+                "Skipping lsp_library_search_si_file_has_rich_symbol_coverage: set {} (sysml.library root) or {} (SysML-v2-Release root)",
                 SYSML_STD_LIB_DIR_ENV,
-                SYSML_V2_RELEASE_DIR_ENV,
-                fallback
+                SYSML_V2_RELEASE_DIR_ENV
             );
             return;
         }

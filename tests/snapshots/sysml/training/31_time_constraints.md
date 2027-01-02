@@ -169,7 +169,7 @@ package 'Time Constraints' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1c78641419fb3e7d0f09e2d97ed1106fe0ad58957ef16e6e68803622d7984123"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:4e42b6dfdf81f1d455826077d58fca3d0eb22c384076a701ae269b4ab867535a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/31_time_constraints.md") (qualified-name "Time Constraints"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/31_time_constraints.md") (path (named (kind package) (name "Time Constraints")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ISQ::TemperatureValue") (import (shape membership) (recursive false))))))

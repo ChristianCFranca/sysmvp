@@ -177,7 +177,7 @@ package MultipleTyping {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f124e246d47db25524da617e1ba9fa3b0300be858e9755f70400e08f23d0bf53") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e3ffc9cc2cb76c01d840bcb484eea48de72652d73100ccffb1a0ed9ff2943436") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/usage_type_multiple_typing.md") (qualified-name "MultipleTyping"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/usage_type_multiple_typing.md") (path (named (kind package) (name "MultipleTyping")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::Real") (import (shape membership) (recursive false))))))

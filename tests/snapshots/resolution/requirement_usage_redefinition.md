@@ -67,7 +67,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c00fa8db3b70f268769f3f42fa0ed16b0d29625acb9b3a957e99612c3c3b1818") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e77103e6e1c455d77a258728bd6fb68cefa8f83fb20b0f32010138cc092a0977") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/requirement_usage_redefinition.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/requirement_usage_redefinition.md") (path (named (kind package) (name "P")) (anonymous (kind satisfy) (ordinal 0))))) (kind satisfy) (membership (kind feature) (visibility default)) (authored (membership (kind feature) (visibility default)) (relationships (satisfySource (reference "vehicleSpecification")) (satisfyTarget (reference "v")))))

@@ -167,7 +167,7 @@ package Ambiguity {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:ad0ff65bdb9981fc023cbc512ed8ce9d1b6884c1835eabc5cf74a18520731a71"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:73a1065fa0ef3b0ad55cd1cc2169a81baaa487d75d8bdd2b8e185d3ab59aec96"))
   (declarations
     (declaration (id (node (document "memory://snapshot/ambiguous_imported_name.md") (qualified-name "Ambiguity"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/ambiguous_imported_name.md") (qualified-name "Ambiguity::A"))) (kind package) (membership (kind owning) (visibility default)))

@@ -1,6 +1,6 @@
 # Examples
 
-The five example workspaces live in the `examples/` submodule of the repository ([elan8/sysml-examples](https://github.com/elan8/sysml-examples)). The fork's extension does not bundle them: clone the submodule (`git submodule update --init examples`) and open a folder.
+The five example workspaces live in the [`examples/`](../../examples) folder of the repository. The extension does not bundle them: clone or download the repository and open one of the folders.
 
 ## timer ⭐ — Start here
 

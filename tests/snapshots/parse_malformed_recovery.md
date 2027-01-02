@@ -28,7 +28,7 @@ package Foo {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:870b8492ce16ec9b2b2e22c89d8dfc2ddb62a3daae41a0c36e34bb7fc77961d5"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:58c9f50e28c08eb1a5d447e6129fb523bc3be366b97aea0043d9f2d3cc88c2bd"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parse_malformed_recovery.md") (qualified-name "Foo"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parse_malformed_recovery.md") (qualified-name "Foo::Bar"))) (kind part-def) (membership (kind owning) (visibility default)))

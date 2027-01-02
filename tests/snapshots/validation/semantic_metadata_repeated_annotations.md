@@ -52,7 +52,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:500f224776410892a5b17563e4a9f876feff4ca9a2b85b3e7fac8c742df81966") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:0b3eae481a38d9a958eeda203c6a4895b53b34897cfa02fb887c35c8ad222f8b") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/semantic_metadata_repeated_annotations.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/semantic_metadata_repeated_annotations.md") (path (named (kind package) (name "Model")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "Metaobjects::SemanticMetadata") (import (shape membership) (recursive false))))))

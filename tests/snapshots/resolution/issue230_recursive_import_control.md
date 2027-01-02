@@ -36,7 +36,7 @@ package Model { private import Lib::**; part def Orbit { ref primary : Celestial
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:dc4ce6c9e9dbae85189fd420fb3b44ace41ab2a5935f9ab2ddae4ec7638a1bd7"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:782debc5f152689b6de93d9736e458ca4ac7c64f81658ef2e62030d80c28a649"))
   (declarations
     (declaration (id (node (document "memory://snapshot/Library.sysml") (qualified-name "Lib"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/Library.sysml") (qualified-name "Lib::Nested"))) (kind package) (membership (kind owning) (visibility default)))

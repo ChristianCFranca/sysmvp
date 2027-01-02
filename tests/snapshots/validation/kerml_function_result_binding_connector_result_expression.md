@@ -40,7 +40,7 @@ package Functions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:e43be390e30585f2edb9f865784ceeaa4e35f14958319a66344c1126407e05e2"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a4116c8c404a1ae8c2a3003e3aa1b77291a6d39537e4777b5911cf058f0eeafa"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_function_result_binding_connector_result_expression.md") (qualified-name "Functions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_function_result_binding_connector_result_expression.md") (qualified-name "Functions::Identity"))) (kind kerml-function) (membership (kind owning) (visibility default)))

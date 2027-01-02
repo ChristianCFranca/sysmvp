@@ -1,6 +1,6 @@
-//! Conformance and benchmark harness for the Spec42 generator ABI.
+//! Conformance and benchmark harness for the SysMVP generator ABI.
 //!
-//! Three jobs: prove the ABI behaves as specified, catch behavioural change as Spec42
+//! Three jobs: prove the ABI behaves as specified, catch behavioural change as SysMVP
 //! evolves, and quantify the cost of changes over time. See `docs/generation/CONFORMANCE.md`.
 
 pub mod case;

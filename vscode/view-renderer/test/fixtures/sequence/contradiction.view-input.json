@@ -4,7 +4,7 @@
   "modelDigest": "fixture",
   "documents": [
    {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/TrainDoors.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/TrainDoors.sysml",
     "sourceDomain": "workspace"
    }
   ],
@@ -972,7 +972,7 @@
    "nodes": [
     {
      "reference": 1,
-     "presentationKey": "p:6369d58c315126f3cb9508cb895e1f098423c4d6f7ed1144e26091b3857e04e8",
+     "presentationKey": "p:f5695071e110843d4e32e8d39a9efcf6e0ec62ccb37b20279394cb7a2e796ac4",
      "metaclass": "OccurrenceDefinition",
      "notationRole": "definition",
      "name": "Departure",
@@ -1011,7 +1011,7 @@
     },
     {
      "reference": 2,
-     "presentationKey": "p:94e5240fa06b7007ec529ed2d1d5d591f0a30b2b255c500787cdcdbb699602b8",
+     "presentationKey": "p:07b72d6d21b33f82dab87d37b0b09782b45654768f30e24dcb69b142f5dc129a",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "close",
@@ -1039,7 +1039,7 @@
     },
     {
      "reference": 29,
-     "presentationKey": "p:336e097d798d83bea48c5652521538a91a0861a2bd081495aed532bf23ae36cd",
+     "presentationKey": "p:833914557233f1c9ce535376c6d0c4cd893fd42cab9e16a3ea1865851e95bff9",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1066,7 +1066,7 @@
     },
     {
      "reference": 31,
-     "presentationKey": "p:b09007f00cc28f613c4f4f8ff57e1421a10bf6f741c9f34dfaf29562e79b7d8a",
+     "presentationKey": "p:6d7e54bc7738c85dd9b84bd0a21f2a936656a127de141f5864e58449955b74a6",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1085,7 +1085,7 @@
     },
     {
      "reference": 30,
-     "presentationKey": "p:47fbe7cc52d683220d0ef17c57ca52229801c0c6548e44c7df8e1e29a8c153e6",
+     "presentationKey": "p:6382c42d094c076f161e72a84c72f0137131205785c5057ee8803095d9f6e69c",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1112,7 +1112,7 @@
     },
     {
      "reference": 32,
-     "presentationKey": "p:d52fc9b522bacac515dd3a6be17353b88f8fec39c2fc4e6cc4e58fcec2f6fea0",
+     "presentationKey": "p:f96f6294b79c0ea3d6ba66df791e5b5c2903547876e24813e9bb90a274c1d59e",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1131,7 +1131,7 @@
     },
     {
      "reference": 4,
-     "presentationKey": "p:732f43c98bf6bf060b8f4189748732a3719bcf96f011630f745cd1273594a07b",
+     "presentationKey": "p:c42f1c8ff63ec3c8420b13b51dfea8998347bb9534230e5ff4f20e1454d99c05",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "closed",
@@ -1159,7 +1159,7 @@
     },
     {
      "reference": 33,
-     "presentationKey": "p:00b53c0c7b6ffae8e053450ae644dc91e86ad0fbc36ef53e07754a89ee2bf399",
+     "presentationKey": "p:21e14d106d734767d64e46a98f2713ea329ffc75d351e22915cd1601f562255b",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1186,7 +1186,7 @@
     },
     {
      "reference": 35,
-     "presentationKey": "p:8f15f759664fe2b808e1dd91d57a446cdcfe865fbfe58a1866ea110c8d09e59d",
+     "presentationKey": "p:556f29a6f9a4226a2bcb8b28bb95602564521afe111025818ae0354a5090ae9a",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1205,7 +1205,7 @@
     },
     {
      "reference": 34,
-     "presentationKey": "p:e025c4c7989cd15bb0d05b95a2a0a7eb015b06077137ec3bf6d0dd06e04f35c0",
+     "presentationKey": "p:742ca3ceb876b51be57a9e98116b2209c970f21b5909dcc2a5093961311421de",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1232,7 +1232,7 @@
     },
     {
      "reference": 36,
-     "presentationKey": "p:bec6a6d445bc2f5524783f8266710f4364b567101ed63a33ce4676badd06c64a",
+     "presentationKey": "p:8bc7ad77926d6754fe158b47b95b484eea178e9638b21c296b5f1243966ba923",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1251,7 +1251,7 @@
     },
     {
      "reference": 18,
-     "presentationKey": "p:1348573a64a8e8d6e795b9f964a4d7314f1d8eeb9164e39ac63defa75e856ab7",
+     "presentationKey": "p:a313557916b776bca7ef1c7e55de5aa9fd984eedc25b90dc67b9d7e429496415",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "release",
@@ -1279,7 +1279,7 @@
     },
     {
      "reference": 38,
-     "presentationKey": "p:fabafd1da35bdcffc33704d46ac1b9dc4e6b3370b924735dc0b6ac75ac9a8812",
+     "presentationKey": "p:6319d36c0a8a8055a72e93ba29b93a081247ba60ee44ef742db9e002a57dd102",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1306,7 +1306,7 @@
     },
     {
      "reference": 40,
-     "presentationKey": "p:b85ea080c11261cfdd2420e37d61fb77453019d166917643397f8f976d90233c",
+     "presentationKey": "p:1ad21130738e557af3cd3728640a48960e5314b85d8cdea4475a0966c4af7337",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1325,7 +1325,7 @@
     },
     {
      "reference": 39,
-     "presentationKey": "p:b9090cb9474bc278f829fd154e85fc670f3111d04c368d39e5af0a8395ccab1e",
+     "presentationKey": "p:35449fbb16b3f8666c09ff17ec851a9ddb7e61fa6a143f41e9034f34a1635f96",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1352,7 +1352,7 @@
     },
     {
      "reference": 41,
-     "presentationKey": "p:043a82be0483896a9ac1269d4e00cc8cb41a6545604da2936636d34806c28678",
+     "presentationKey": "p:802aaf3c33cc4aace621d804ae7e493cb473a99569c9ebda21c97cd3fef405e7",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1371,7 +1371,7 @@
     },
     {
      "reference": 20,
-     "presentationKey": "p:df2be486440a6aeeacb995f3e9569fc7dc47bd3cfbc7fccf4ff31c3d2ba7d554",
+     "presentationKey": "p:8f20ff939f5d51732b477a5faea5c8f4fc34c0215491d60ef86df0e50fc01c95",
      "metaclass": "FlowUsage",
      "notationRole": "usage",
      "name": "request",
@@ -1399,7 +1399,7 @@
     },
     {
      "reference": 42,
-     "presentationKey": "p:ddc083e4f4ddaa13a83c8b24aaf35be2055f6d5116e6e26b1d06e4d9b63f997f",
+     "presentationKey": "p:39365b8feb32c76652b0ca9c1b5cd4def44c49130a3946444fbd1c384ff1b0fa",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1426,7 +1426,7 @@
     },
     {
      "reference": 44,
-     "presentationKey": "p:661f49ba37887b15be0a1d7dc60af6f6195c4482571d66207c7d56afb61ffc7e",
+     "presentationKey": "p:cd2ab256a73171022bf5ee5531bbc2d54f5fdfc99281de9619f38e62b0688bf1",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1445,7 +1445,7 @@
     },
     {
      "reference": 43,
-     "presentationKey": "p:0398406c486982456407db8bb3f4ca372ddfe9f5c4d61bdf09017747ded7040a",
+     "presentationKey": "p:09aba2b733f3268e4e2e06ff4fe744c1f335af4962c2acddceb0c88dac85602e",
      "metaclass": "FlowEnd",
      "notationRole": "unsupported",
      "name": null,
@@ -1472,7 +1472,7 @@
     },
     {
      "reference": 45,
-     "presentationKey": "p:96c81532ece5c9e3cd2e46b1e2f6d95ac0495ea71b4f8b0f137e9eaf3261c04b",
+     "presentationKey": "p:c01514c2bacac2fc8a16c922f11cc1f760e99b907dcf74b4c61f7c7bdbcfd8a6",
      "metaclass": "Feature",
      "notationRole": "unsupported",
      "name": null,
@@ -1491,7 +1491,7 @@
     },
     {
      "reference": 12,
-     "presentationKey": "p:6c50b2944f0ef6eba14931879cb580d2986ceacdc3535aec36e8ca78379dd880",
+     "presentationKey": "p:1a431e0524e002b197c71738fe3f362d3864958383099e92e1501d9b02c31a9c",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "doors",
@@ -1528,7 +1528,7 @@
     },
     {
      "reference": 14,
-     "presentationKey": "p:cad5d30f0afa6f9baca967f23b909ed51b032a1b3bc4eca8262edb97ae01e125",
+     "presentationKey": "p:ffb695944919605722812a75c3337b273265e5bdb52b5d84fb85e1e193c5c8cc",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "closeStarted",
@@ -1547,7 +1547,7 @@
     },
     {
      "reference": 13,
-     "presentationKey": "p:3b185396cd551561a183d57bcbefb0b285551a22317a396c6399d1315b6da7fd",
+     "presentationKey": "p:a31631f56fbdbfbe80ab9fcda49d81917816429f5403876207775e46fba38245",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "closeFinished",
@@ -1566,7 +1566,7 @@
     },
     {
      "reference": 15,
-     "presentationKey": "p:e13c06248f5b1afe5ef9b7dec7bbfec6d576513160287734e3ca96ab239c8500",
+     "presentationKey": "p:954adf2bb88a11ede47930626ea7f44186b6582d39dd8d00d95039f2896c2b33",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "driver",
@@ -1603,7 +1603,7 @@
     },
     {
      "reference": 16,
-     "presentationKey": "p:adbb27f2214aa765c586d457717752522e52d031b0d4d262391d020cd0544f88",
+     "presentationKey": "p:a7f6d9d69ab654f4b04a5286f57571556912276ba56bb5736b60bd26645cc905",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "departureAsked",
@@ -1622,7 +1622,7 @@
     },
     {
      "reference": 17,
-     "presentationKey": "p:61636517e92bfb2e08df084609ddc92627865206bfd85e0e1ae5eeee3c936f77",
+     "presentationKey": "p:c5d4259ff5b48e5c241ce2d0b1c10a7d75651754b823e32f031936909aabc65f",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "tractionAllowed",
@@ -1641,7 +1641,7 @@
     },
     {
      "reference": 6,
-     "presentationKey": "p:54431356a83ad118e1391f91d1d5439c0c213610c9adce04af0f85d8da19d4f2",
+     "presentationKey": "p:f1ffe877029f71dd851c47d26ba717ec2876d6d160b027793d182c71c7c19890",
      "metaclass": "PartUsage",
      "notationRole": "usage",
      "name": "control",
@@ -1680,7 +1680,7 @@
     },
     {
      "reference": 9,
-     "presentationKey": "p:e34a8edbdb133487bf6f87be0faf95768fe3e70762fb437eaac90fe4e4efed0b",
+     "presentationKey": "p:fe98b6820b03fcee367ec29e8094ed9b16b5c4b761ad2823738cac5425db106f",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "closedNoted",
@@ -1699,7 +1699,7 @@
     },
     {
      "reference": 8,
-     "presentationKey": "p:cb87982dde97e31b848a9f1f02eb246dac7769d970081b1afa1d399a1c5cee46",
+     "presentationKey": "p:28ea0e942ba0c93e6cfefddcd5765fd21aa59c38afcd8f677d903ca2a13241f6",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "closeOrdered",
@@ -1718,7 +1718,7 @@
     },
     {
      "reference": 10,
-     "presentationKey": "p:08252c1d7bfed63803b956bd491ab1bd571fa2822dd39eca8c09235703700260",
+     "presentationKey": "p:b050e8fef3bd935f01678c7f2594c447a74fb8072f3051ee3f0daa3ed7aa936e",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "requestTaken",
@@ -1737,7 +1737,7 @@
     },
     {
      "reference": 11,
-     "presentationKey": "p:2d467bf36521a4751e298a50f8d4c4eaa35c3d92abf0cab302efa8ce2b518ea4",
+     "presentationKey": "p:2b0cf32665ab597d30161ab45d5b9bd205fe434a8f3a2ce97028e7f1c8d3dd68",
      "metaclass": "OccurrenceUsage",
      "notationRole": "usage",
      "name": "tractionReleased",
@@ -1756,7 +1756,7 @@
     },
     {
      "reference": 37,
-     "presentationKey": "p:8f26ce17efe969bebfefe79d44aa4993068b868e659ce194363d2204adf757b9",
+     "presentationKey": "p:3ce8c463b296277fcb0cdf59a029f46eea4549f6f71ebc086fe1a1a99c2bdd5e",
      "metaclass": "SuccessionAsUsage",
      "notationRole": "unsupported",
      "name": null,
@@ -2579,7 +2579,7 @@
    "shortName": null,
    "qualifiedName": "TrainDoors::departureView",
    "source": {
-    "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/TrainDoors.sysml",
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/TrainDoors.sysml",
     "range": [
      37,
      9,
@@ -2616,7 +2616,7 @@
       "shortName": null,
       "qualifiedName": "TrainDoors::Departure",
       "source": {
-       "uri": "file:///spec42/vscode/view-renderer/test/models/sequence/TrainDoors.sysml",
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/sequence/TrainDoors.sysml",
        "range": [
         11,
         19,

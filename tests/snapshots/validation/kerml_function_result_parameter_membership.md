@@ -66,7 +66,7 @@ package Functions {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:79542504b89f3d803bb3e6734caca2652db763d7b3cbf0364aa978176eed8e35"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b229bbc6387ba5270697412e97003527937b2bc8e0cffd5d8c6c606ff44e4b11"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_function_result_parameter_membership.md") (qualified-name "Functions"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_function_result_parameter_membership.md") (qualified-name "Functions::None"))) (kind kerml-function) (membership (kind owning) (visibility default)))

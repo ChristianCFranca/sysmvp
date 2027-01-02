@@ -36,7 +36,7 @@ package Metaclasses {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d4b34b952e8e6f6decc582e8f7dfff18fc402c4596b280f9942aed2b7ec61778") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1cb4c7ad37fabeb708ef317969ec52f22817b46f911a6895346d907434acd1df") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_metadata_feature_metaclass_normative_gap.md") (qualified-name "Metaclasses"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_metadata_feature_metaclass_normative_gap.md") (qualified-name "Metaclasses::Approval"))) (kind kerml-metaclass) (membership (kind owning) (visibility default)))

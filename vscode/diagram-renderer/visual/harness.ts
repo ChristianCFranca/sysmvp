@@ -2,7 +2,7 @@
  * Chrome visual-review harness entry point.
  *
  * Native views (General, Interconnection, Sequence, Action-Flow, State-Transition) are drawn by
- * `spec42/draw` in the language server; this harness has no LSP client, so those cases show an
+ * `sysmvp/draw` in the language server; this harness has no LSP client, so those cases show an
  * inert placeholder. Browser / grid / geometry still render locally.
  *
  *   harness.html?case=<id>&theme=light|dark[&w=<px>&h=<px>][&chrome=0]
@@ -20,9 +20,9 @@ interface ProductCase {
   product: Record<string, unknown>;
 }
 
-declare const __SPEC42_PRODUCT_CASES__: ProductCase[];
+declare const __SYSMVP_PRODUCT_CASES__: ProductCase[];
 
-const productCases: ProductCase[] = typeof __SPEC42_PRODUCT_CASES__ === "undefined" ? [] : __SPEC42_PRODUCT_CASES__;
+const productCases: ProductCase[] = typeof __SYSMVP_PRODUCT_CASES__ === "undefined" ? [] : __SYSMVP_PRODUCT_CASES__;
 
 interface ResolvedCase {
   id: string;
@@ -104,7 +104,7 @@ async function main(): Promise<void> {
   }
 
   if (!caseId) {
-    caption.textContent = "spec42 diagram visual corpus";
+    caption.textContent = "sysmvp diagram visual corpus";
     renderIndex(host, theme);
     document.documentElement.setAttribute("data-visual-ready", "1");
     return;
@@ -134,7 +134,7 @@ async function main(): Promise<void> {
   if (isNativeDiagramView(resolved.prepared.view)) {
     const empty = document.createElement("div");
     empty.className = "incomplete";
-    empty.textContent = "native view — open in VS Code or `spec42 diagrams export`";
+    empty.textContent = "native view — open in VS Code or `sysmvp diagrams export`";
     host.appendChild(empty);
     document.documentElement.setAttribute("data-visual-ready", "1");
     return;

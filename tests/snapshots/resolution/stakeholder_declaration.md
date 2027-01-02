@@ -57,7 +57,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:7f4d6c09ca1f88f8d3721f6509ac0df0a9ac7d1fbbe942c4418f58d17399935c") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c0d33ff4811d597c9cf3b906afb3cf007f247c4a9a835fca8019c263efc79bce") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/stakeholder_declaration.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/stakeholder_declaration.md") (qualified-name "P::C"))) (kind concern-def) (membership (kind owning) (visibility default)))

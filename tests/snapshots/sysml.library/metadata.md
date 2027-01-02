@@ -116,7 +116,7 @@ doc
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:394bf6c7b8dfe58d3b9892a0a6147e92efe8883bf88dfd02771b645607778d0a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:012751286ba7178e0a6f1338230b8c21ba1b6f2b897e02c58161e1d75f28dc4e"))
   (declarations
     (declaration (id (node (document "memory://snapshot/metadata.md") (qualified-name "Metadata"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/metadata.md") (path (named (kind library-package) (name "Metadata")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for metadata definitions and related \nmetadata annotations in the SysML language.\n"))))

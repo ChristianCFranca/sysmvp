@@ -55,7 +55,7 @@ package 'Conditional Succession Example-2' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d1cc03fde13762b527bc1677adc00eb781c0633475e54b1183c2d69e7f3d6aa8"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:bcb7ec3e7bff574721417b7c7c2b2c7d77952b8483aa3c3b37af9705fc138baf"))
   (declarations
     (declaration (id (node (document "memory://snapshot/16_conditional_succession_example_2.md") (qualified-name "Conditional Succession Example-2"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/16_conditional_succession_example_2.md") (qualified-name "Conditional Succession Example-2::Focus"))) (kind action-def) (membership (kind owning) (visibility default)))

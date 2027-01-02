@@ -8,7 +8,7 @@ use workspace::{validate_paths, ValidationRequest};
 fn test_engine(
     cache: &tempfile::TempDir,
     library_paths: Vec<std::path::PathBuf>,
-) -> workspace::Spec42Engine {
+) -> workspace::SysmvpEngine {
     workspace::EngineBuilder::default()
         .cache_dir(cache.path().to_path_buf())
         .no_stdlib(true)

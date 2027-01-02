@@ -2,7 +2,7 @@
 
 Runs a corpus of WebAssembly plugins against fixed SysML models and compares the result with
 committed goldens. It exists to prove the ABI behaves as [specified](./ABI.md), to catch
-behavioural change as Spec42 evolves, and to quantify what a change costs.
+behavioural change as SysMVP evolves, and to quantify what a change costs.
 
 ```sh
 scripts/build-generator-plugins.sh                          # once, and after editing a plugin
@@ -77,10 +77,10 @@ the regression detector and timing is context. Asserting a duration would make t
 flaky rather than informative.
 
 `fuel_consumed` is a function of the plugin binary, the Wasmtime version and the host's
-responses. It moving is meaningful: with an unchanged plugin, it means Spec42 changed how
+responses. It moving is meaningful: with an unchanged plugin, it means SysMVP changed how
 much work guests do.
 
-Goldens deliberately exclude `model_digest` and `spec42_version`. `model_digest` includes
+Goldens deliberately exclude `model_digest` and `sysmvp_version`. `model_digest` includes
 the engine version, so embedding it would make every golden churn on every release — which
 is also why corpus plugins must never write it into an artifact.
 
@@ -95,7 +95,7 @@ change that caused it. CI runs the corpus and fails on any uncommitted golden di
 
 Add a crate to `generator-tests/plugins/`, list it in that workspace's `members`, and give it
 a case. Plugins must be deterministic: no clock, no randomness, no iteration order of a hash
-map, and nothing derived from the Spec42 version.
+map, and nothing derived from the SysMVP version.
 
 Some failure modes cannot be produced through the Rust SDK, because `export!` always emits a
 correct module — a stale compatibility token, a bad pointer, an unknown operation code. Those
@@ -104,7 +104,7 @@ instead, which assemble modules at test time rather than committing opaque binar
 
 ## The subprocess layer
 
-`crates/server/tests/generator_cli.rs` drives the real `spec42` binary. The in-process corpus
+`crates/server/tests/generator_cli.rs` drives the real `sysmvp` binary. The in-process corpus
 structurally cannot see above `GeneratorRuntime`, so exit codes, the output transaction, the
 manifest, `--check`/`--dry-run`/`--force`, symlink refusal and cross-process determinism live
 here. That gap is not hypothetical: an output-root escape and a reserved-name alias both

@@ -347,13 +347,13 @@ dependencies = [
 
 [[package]]
 name = "generator_api"
-version = "0.13.0"
+version = "0.16.0"
 dependencies = [
  "language_service",
  "serde",
  "sha2",
- "spec42-generator-protocol",
  "sysml_query",
+ "sysmvp-generator-protocol",
  "thiserror",
  "unicode-normalization",
 ]
@@ -584,7 +584,7 @@ dependencies = [
 
 [[package]]
 name = "language_service"
-version = "0.13.0"
+version = "0.16.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -912,43 +912,11 @@ checksum = "8ed6a63f02c8539c91a8685a86f4099661ba3da017932f6ebbea6de3f0fa7c90"
 
 [[package]]
 name = "source_identity"
-version = "0.13.0"
+version = "0.16.0"
 dependencies = [
  "blake3",
  "serde",
  "thiserror",
-]
-
-[[package]]
-name = "spec42-constraint-manifest"
-version = "0.13.0"
-dependencies = [
- "clap",
- "quick-xml",
- "serde",
- "serde_json",
- "sha2",
- "toml",
-]
-
-[[package]]
-name = "spec42-fuzz"
-version = "0.0.0"
-dependencies = [
- "generator_api",
- "language_service",
- "libfuzzer-sys",
- "postcard",
- "spec42-generator-protocol",
- "sysml_query",
-]
-
-[[package]]
-name = "spec42-generator-protocol"
-version = "0.13.0"
-dependencies = [
- "postcard-schema",
- "serde",
 ]
 
 [[package]]
@@ -1032,7 +1000,7 @@ dependencies = [
 
 [[package]]
 name = "sysml_contract"
-version = "0.13.0"
+version = "0.16.0"
 dependencies = [
  "serde",
  "source_identity",
@@ -1040,7 +1008,7 @@ dependencies = [
 
 [[package]]
 name = "sysml_query"
-version = "0.13.0"
+version = "0.16.0"
 dependencies = [
  "sysml_contract",
  "sysml_resolution",
@@ -1048,21 +1016,21 @@ dependencies = [
 
 [[package]]
 name = "sysml_resolution"
-version = "0.13.0"
+version = "0.16.0"
 dependencies = [
  "hashbrown",
  "rayon",
  "serde",
  "source_identity",
- "spec42-constraint-manifest",
  "sysml-v2-parser",
  "sysml_contract",
  "sysml_source",
+ "sysmvp-constraint-manifest",
 ]
 
 [[package]]
 name = "sysml_source"
-version = "0.13.0"
+version = "0.16.0"
 dependencies = [
  "globset",
  "ignore",
@@ -1071,6 +1039,38 @@ dependencies = [
  "sysml_contract",
  "toml",
  "url",
+]
+
+[[package]]
+name = "sysmvp-constraint-manifest"
+version = "0.16.0"
+dependencies = [
+ "clap",
+ "quick-xml",
+ "serde",
+ "serde_json",
+ "sha2",
+ "toml",
+]
+
+[[package]]
+name = "sysmvp-fuzz"
+version = "0.0.0"
+dependencies = [
+ "generator_api",
+ "language_service",
+ "libfuzzer-sys",
+ "postcard",
+ "sysml_query",
+ "sysmvp-generator-protocol",
+]
+
+[[package]]
+name = "sysmvp-generator-protocol"
+version = "0.16.0"
+dependencies = [
+ "postcard-schema",
+ "serde",
 ]
 
 [[package]]

@@ -95,7 +95,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:7393cd0be7a24f032cc3bb0d8cf11cf41585e125dcf1d003b8a94d2dd1ca9c68") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation true) (source-digest "blake3:4df4193917d5b663aed97c5aece21a9ee6d7570c699375cf012d27e3a95df164") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/names_imports.md") (qualified-name "Lib"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/names_imports.md") (qualified-name "Lib::Hidden"))) (kind part-def) (membership (kind owning) (visibility private)))

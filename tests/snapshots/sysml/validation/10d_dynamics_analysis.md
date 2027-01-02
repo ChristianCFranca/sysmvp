@@ -284,7 +284,7 @@ package '10d-Dynamics Analysis' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:62582fae18a83127e34f9e5c2c4cc725fc05141bfb75482a23193c3ce1095a07"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1b112e0f23fd8a16f4d8089ac16de06802d36b0611658748e65872ad37aaacd4"))
   (declarations
     (declaration (id (node (document "memory://snapshot/10d_dynamics_analysis.md") (qualified-name "10d-Dynamics Analysis"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/10d_dynamics_analysis.md") (path (named (kind package) (name "10d-Dynamics Analysis")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ISQ") (import (shape namespace) (recursive false))))))

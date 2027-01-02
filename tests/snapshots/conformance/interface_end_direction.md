@@ -123,7 +123,7 @@ package InterfaceEnds {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:810932820a2db6cb09e345a591a882321d625798b62182152b6c5ab5fdfca6bc") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:91eb848eb72593b8a1855b44f96fcb4b94c1b4e7196f6b5782b0a165251003a1") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/interface_end_direction.md") (qualified-name "InterfaceEnds"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/interface_end_direction.md") (qualified-name "InterfaceEnds::Car"))) (kind part-def) (membership (kind owning) (visibility default)))

@@ -95,7 +95,7 @@ package AcceptPayloadUnresolved {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:be111a831ef0ce4d984c54ecc68146716345e96dcf724dd339600c3c9d23da3a") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a01d21cbb463a00f6692b790f30d5ba79a5249950ad598e66fe84c2037048a53") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/transition_accept_payload_unresolved.md") (qualified-name "AcceptPayloadUnresolved"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/transition_accept_payload_unresolved.md") (path (named (kind package) (name "AcceptPayloadUnresolved")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

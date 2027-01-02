@@ -33,7 +33,7 @@ package DirectTypingExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:78f38058673ad8477a65a6518a7312ad8b8e06c3234b0aa1dcecb5caf7fc1078") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:31e52022e0c213d354abc71dac791d51daa32b81d502b6ff28ef7014119c48b6") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_direct_typing.md") (qualified-name "DirectTypingExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_direct_typing.md") (path (named (kind package) (name "DirectTypingExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -230,7 +230,7 @@ package DirectTypingExample {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:250cd8abe6055ff19f8591b55a1bcc8fab33fd87a1e3221fa8ed3be066683595",
+  "modelDigest": "blake3:35c2093ece415803126b9853bb0e94dc697ba711501fed7533996128201ca82d",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_direct_typing.md",
@@ -409,7 +409,7 @@ package DirectTypingExample {
         "name": "root",
         "notationRole": "usage",
         "owner": null,
-        "presentationKey": "p:8e0beb0da57d2c0946f8fa94b45521c877e03c1c0be6bd7178b619a7206a722c",
+        "presentationKey": "p:13d4c52ccfced0293a4660ff153b0558a47d99f4893c47f2460dda05136f8ad2",
         "reference": 4,
         "source": 3,
         "stateSubaction": null,
@@ -434,7 +434,7 @@ package DirectTypingExample {
         "name": "typedChild",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:86e1044e7af30fd6c4d7964eeefaa3b5fd5237652792b12b6bc2d063bb080faf",
+        "presentationKey": "p:e5f9e8cafd67e09d6de57a6d8af4094933d7e9f3267491e9b5ec3b32171308e4",
         "reference": 1,
         "source": 0,
         "stateSubaction": null,
@@ -459,7 +459,7 @@ package DirectTypingExample {
         "name": "untypedChild",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:b5973fa882b1301a9949bfc02a2782ce722fd2bcf30f564579d140b0541ed527",
+        "presentationKey": "p:3f68923f929082f75517750f1699ac3530ae220774fd989b32437246be82466b",
         "reference": 2,
         "source": 2,
         "stateSubaction": null,

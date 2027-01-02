@@ -28,7 +28,7 @@ package GeneralExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9f0c29d35310de05c0b0b725df02f9ca1707783512ea28066a3c976d8c39916e") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:ed2254215a572f930466b96cb23ae3a96c1293c8eec382361c63f814c1dbade9") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_general_complete.md") (qualified-name "GeneralExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_general_complete.md") (path (named (kind package) (name "GeneralExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -145,7 +145,7 @@ package GeneralExample {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:436bbb982420d8876be9a3347cf7b50599ed4fdf229be80b9093ce6ace587e69",
+  "modelDigest": "blake3:e494e0eeb88d98bfcd60602b2b97819b5bad3eb7b5f2bf412a1a4d16c09f093d",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_general_complete.md",
@@ -254,7 +254,7 @@ package GeneralExample {
         "name": "System",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:a171c609eefb424d781888c817a7748d4507075248ede37e5d392b9194631fb6",
+        "presentationKey": "p:ecc0c44a3cb0b3a9e272ad9df880f1ad28937b069de1ad1e4d241b28022f6061",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -273,7 +273,7 @@ package GeneralExample {
         "name": "child",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:6b98e3808eaf0d8e3760fc4f1e1158cb068013eb204f50a71fe92e0726cc4960",
+        "presentationKey": "p:6359ebc47f131ad00b9cb8c342ea63c6e68beaaefffe345c7f66163be5c292f8",
         "reference": 1,
         "source": 1,
         "stateSubaction": null,

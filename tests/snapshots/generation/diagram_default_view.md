@@ -37,7 +37,7 @@ part def Trailer;
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:dbfdbf3a558ffa87fc518ceb2f65bbc624cbd24f8612e5cd5b3284116cf95db7") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:91b60268a34a4527379dc74a94c6c82b294588b0e5efa5d7069ed886e296bf2c") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_default_view.md") (qualified-name "Catalog"))) (kind library-package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_default_view.md") (qualified-name "Catalog::Battery"))) (kind part-def) (membership (kind owning) (visibility default)))
@@ -346,7 +346,7 @@ part def Trailer;
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:daf407744f452ba663a72d1b54322ace12fdb49a90942e8b6136ba4b9ef9a9f0",
+  "modelDigest": "blake3:41db807aab6d8fd2871c5ff89af6aa4300e640506f86b891596e846242c486d8",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_default_view.md",
@@ -714,7 +714,7 @@ part def Trailer;
         "name": "Catalog",
         "notationRole": "namespace",
         "owner": null,
-        "presentationKey": "p:0eea0bac00f9026c5e676001095eaf0b2ceb00c71496dbf153a6ca4cffadbf3f",
+        "presentationKey": "p:59869c85339578d861f266d64977a5e2b13f3e531881756713ad34d4be05d23e",
         "reference": 0,
         "source": 10,
         "stateSubaction": null,
@@ -733,7 +733,7 @@ part def Trailer;
         "name": "Battery",
         "notationRole": "definition",
         "owner": 0,
-        "presentationKey": "p:63472ccfbda660f798c4f6f76b376c0d1a08eb47edcd2913fd622fad0c92e5bf",
+        "presentationKey": "p:3398004d8967a81cc47e550d4f61f51d4f5fc37799fc3889dc333d11021cc679",
         "reference": 1,
         "source": 11,
         "stateSubaction": null,
@@ -762,7 +762,7 @@ part def Trailer;
         "name": "Vehicle",
         "notationRole": "namespace",
         "owner": null,
-        "presentationKey": "p:8955b3eb3a2d3d3eea77152cb99c7d51f56bac5c3424b055c31e9e975101ed23",
+        "presentationKey": "p:75e9de8d480b30b956fc27b9c3eb5c7c9e1bfaeaef3eb2f0326de8130fcfbc11",
         "reference": 3,
         "source": 0,
         "stateSubaction": null,
@@ -789,7 +789,7 @@ part def Trailer;
         "name": "Configurations",
         "notationRole": "namespace",
         "owner": 2,
-        "presentationKey": "p:3a6ddf776e27e3abc1efd3fdb7638b41f9a77528cfc5daf6733fa6a0f79af4ac",
+        "presentationKey": "p:79885562c761d3c6903cbbce61c59505cc601c1ce0e4be561b4ed2588b05e7f2",
         "reference": 4,
         "source": 4,
         "stateSubaction": null,
@@ -817,7 +817,7 @@ part def Trailer;
         "name": "car",
         "notationRole": "usage",
         "owner": 3,
-        "presentationKey": "p:943b724c3499f5feefa45e0bb70f4904f6cfc86884ad7fbcb44fc4cbb79e5d35",
+        "presentationKey": "p:6b4b21f3f45747a97ff7c82f8a6bd8155db348abdadb9f22767c0a1310d0fbbe",
         "reference": 5,
         "source": 5,
         "stateSubaction": null,
@@ -836,7 +836,7 @@ part def Trailer;
         "name": "engine",
         "notationRole": "usage",
         "owner": 4,
-        "presentationKey": "p:57706dd81b0ef1d9060fecf2cd766c8101df3c259dcd3b261aaa5bce69218def",
+        "presentationKey": "p:b29973736c13dc08df28d4cc0d0e29ca01e78078c77bce8c5475d5a996bab78e",
         "reference": 6,
         "source": 6,
         "stateSubaction": null,
@@ -861,7 +861,7 @@ part def Trailer;
         "name": "wheels",
         "notationRole": "usage",
         "owner": 4,
-        "presentationKey": "p:63ba693e9c8106dfe8e36b72f020cc4fe3bd174339a1f640156e40623554ed4a",
+        "presentationKey": "p:526f581ab8b1071c22d0986cdf5961359e86d4c4fcc473a6047df33d7e9cfcfa",
         "reference": 7,
         "source": 8,
         "stateSubaction": null,
@@ -886,7 +886,7 @@ part def Trailer;
         "name": "Wheel",
         "notationRole": "definition",
         "owner": 2,
-        "presentationKey": "p:174438ac88179387abe0eec17db5b11226e4091403c28053d1671dd7f9fc15a5",
+        "presentationKey": "p:c79c7f1c352f54a80c2a15e7168326b3231e8438f6686a438460387d340e21ad",
         "reference": 9,
         "source": 3,
         "stateSubaction": null,
@@ -905,7 +905,7 @@ part def Trailer;
         "name": "Engine",
         "notationRole": "definition",
         "owner": 2,
-        "presentationKey": "p:104e8ded8b5df15eddd6ca841fa9bd7db26596c384fe3b87a2d15f766fe33268",
+        "presentationKey": "p:335ff3d4512debd6357c86df5e5ec1054567584a1c465dbc38cd6dcad65a995c",
         "reference": 8,
         "source": 2,
         "stateSubaction": null,
@@ -924,7 +924,7 @@ part def Trailer;
         "name": "Trailer",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:5c2dd116e3fc92a346d99493b52dc6b820f5e4f1f70b30e30eb475a438fdf7ce",
+        "presentationKey": "p:ccf1751d4e5062b909c3475c9c2db54a3e30bd7f231dc09fe29df16d4232aaa6",
         "reference": 2,
         "source": 12,
         "stateSubaction": null,

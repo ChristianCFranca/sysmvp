@@ -44,7 +44,7 @@ jobs:
         with:
           workflow: conformance.yml
 
-  spec42-vs-oracle:
+  sysmvp-vs-oracle:
     name: Conformance ratchet
     needs: scope
     if: needs.scope.outputs.docs-only != 'true'
@@ -53,7 +53,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          submodules: recursive
           fetch-depth: 0
 
       - uses: ./.github/actions/prepare-rust-ci
@@ -68,10 +67,10 @@ jobs:
       - name: Fetch pinned pilot corpora
         run: python3 conformance/conformance.py fetch --corpora-only
 
-      - name: Build Spec42 (release)
+      - name: Build SysMVP (release)
         run: cargo build --release --locked -p server
 
-      - name: Run Spec42 on the suites
+      - name: Run SysMVP on the suites
         run: python3 conformance/conformance.py run
 
       - name: Compare with the pilot oracle
@@ -104,7 +103,7 @@ jobs:
           path: |
             target/conformance/report.json
             target/conformance/report.md
-            target/conformance/spec42/
+            target/conformance/sysmvp/
 
   oracle-reproducible:
     name: Pilot oracle is reproducible

@@ -41,7 +41,7 @@ package Model {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:b11c4ef07d2924972cd81149fde46bbaedd1051e80d1e5bfb5894d534970e3cd"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:c2efc68aa643a3e8de864e5483fdca6af89e83e450a7e624baeffd0255eb1dce"))
   (declarations
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_feature_membership.md") (qualified-name "Model"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/kerml_type_owned_feature_membership.md") (qualified-name "Model::Container"))) (kind kerml-type) (membership (kind owning) (visibility default)))

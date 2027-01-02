@@ -354,7 +354,7 @@ package TimeVaryingCarDriver {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3d17ba13b4aae9bb622c9d3b14394a87080b76365e0c5c47c467babc52e303d4"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:730a888ccd36c1b4d3eecc831f80ce79e56f34ffe0c4d4795738b142e7c75ecd"))
   (declarations
     (declaration (id (node (document "memory://snapshot/time_varying_car_driver.md") (qualified-name "TimeVaryingCarDriver"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/time_varying_car_driver.md") (path (named (kind package) (name "TimeVaryingCarDriver")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "ScalarValues") (import (shape namespace) (recursive false))))))

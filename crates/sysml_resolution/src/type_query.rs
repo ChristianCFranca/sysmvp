@@ -6,13 +6,13 @@
 
 use crate::inspection::RelationshipProvenance;
 use crate::SymbolId;
-pub use spec42_constraint_manifest::TypeDerivedFactKind;
-pub use spec42_constraint_manifest::TypeFeaturingCheckKind;
 pub use sysml_contract::{
     Conformance, ConformanceObstacle, SpecializationScope, SubsettingConformance,
     TypeDerivedElementCollection, TypeDerivedFactCollection, TypeDerivedFactPrerequisite,
     TypeDerivedRelationshipCollection, TypeFeaturingCheckOutcome, TypeFeaturingCheckPrerequisite,
 };
+pub use sysmvp_constraint_manifest::TypeDerivedFactKind;
+pub use sysmvp_constraint_manifest::TypeFeaturingCheckKind;
 
 /// One canonical value of an exact Type derived-fact query.
 #[derive(Debug, Clone, PartialEq, Eq)]

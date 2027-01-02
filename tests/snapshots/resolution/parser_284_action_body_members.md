@@ -64,7 +64,7 @@ package Bodies284 {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:88b5ca5c3a293392f1e2522011ba2cffc52b7767cc2f6d7df71ec63eab2e877c"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7228b2bc8792533d7738221f5a4f14e6a76e89e97e0dc9b8ad63a12126005904"))
   (declarations
     (declaration (id (node (document "memory://snapshot/parser_284_action_body_members.md") (qualified-name "Bodies284"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/parser_284_action_body_members.md") (qualified-name "Bodies284::A"))) (kind action-def) (membership (kind owning) (visibility default)))

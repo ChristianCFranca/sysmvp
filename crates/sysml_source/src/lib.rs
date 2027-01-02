@@ -12,7 +12,7 @@
 mod project_scope;
 pub use project_scope::{
     is_project_config_file, project_config_file, workspace_source_selected, ProjectSourceScope,
-    FORMER_PROJECT_CONFIG_FILE, PROJECT_CONFIG_FILE,
+    PROJECT_CONFIG_FILE,
 };
 
 use std::fmt;

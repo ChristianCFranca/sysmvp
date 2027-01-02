@@ -5,8 +5,8 @@
 use std::path::{Path, PathBuf};
 
 use crate::common::with_isolated_data_dir;
-use spec42::cli::{CheckArgs, Cli, OutputFormat};
-use spec42::perform_check;
+use sysmvp::cli::{CheckArgs, Cli, OutputFormat};
+use sysmvp::perform_check;
 
 fn example_workspaces() -> Vec<PathBuf> {
     let examples = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../examples");

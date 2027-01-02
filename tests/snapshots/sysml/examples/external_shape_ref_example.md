@@ -139,7 +139,7 @@ package ExternalShapeRefExample {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d3a2c8eb136fc2db76fc5937029bda3ac18c5f7ed1176c1810e4db522a48b441"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:9c7793e14d4083b564c99f1cf7de4ba9d802649f33cd493c1a8452c167a0bc03"))
   (declarations
     (declaration (id (node (document "memory://snapshot/external_shape_ref_example.md") (qualified-name "ExternalShapeRefExample"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/external_shape_ref_example.md") (path (named (kind package) (name "ExternalShapeRefExample")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (membershipImport (reference "ScalarValues::String") (import (shape membership) (recursive false))))))

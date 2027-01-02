@@ -53,7 +53,7 @@ package Redefines {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:7a41ccec82bc536c187dd0065351835c6c2e58c585d8eda2aace196ad8f05227"))
+  (publication (phase resolved) (completeness complete) (has-evaluation false) (source-digest "blake3:aad99e8b297610310a58e22e41c961698c11c6b51f9c118a466ed921c86ac87b"))
   (declarations
     (declaration (id (node (document "memory://snapshot/redefinition_excludes_itself.md") (qualified-name "Redefines"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/redefinition_excludes_itself.md") (qualified-name "Redefines::Base"))) (kind part-def) (membership (kind owning) (visibility default)))

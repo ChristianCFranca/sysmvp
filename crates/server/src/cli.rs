@@ -72,7 +72,7 @@ pub enum Command {
 
 #[derive(Debug, Clone, Args)]
 pub struct GenerateArgs {
-    /// Core WebAssembly module implementing the Spec42 generator ABI.
+    /// Core WebAssembly module implementing the SysMVP generator ABI.
     pub generator: PathBuf,
     /// SysML/KerML file or workspace directory.
     pub path: PathBuf,

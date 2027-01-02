@@ -42,7 +42,7 @@ package P {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:f89c0d94a889f4b773530bca4b50a2d3d0fe01cc1b343590ae10731976912bf5"))
+  (publication (phase resolved) (completeness parse-recovery) (has-evaluation false) (source-digest "blake3:6b7a479e3a71651cd2c9ed32b178f2a8ec8d4cb4653065fb8148fce3d1565569"))
   (declarations
     (declaration (id (node (document "memory://snapshot/binding_connector_bind_kw.md") (qualified-name "P"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/binding_connector_bind_kw.md") (qualified-name "P::C"))) (kind class-def) (membership (kind owning) (visibility default)))

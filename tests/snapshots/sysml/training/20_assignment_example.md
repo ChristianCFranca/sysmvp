@@ -149,7 +149,7 @@ package 'For Loop Example' {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:f75b8dc1f49046bb59e640bb7cbeef06f540b40c91812f268e08074de75cb01a"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:b0c451792c18b499e7b0993fc13170d3ee94ab62737b69ecf1d537e4c567131c"))
   (declarations
     (declaration (id (node (document "memory://snapshot/20_assignment_example.md") (qualified-name "For Loop Example"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/20_assignment_example.md") (path (named (kind package) (name "For Loop Example")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "SequenceFunctions") (import (shape namespace) (recursive false))))))

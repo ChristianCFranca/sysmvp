@@ -58,7 +58,7 @@ package Resolution {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:1df758e37136505c3c4871aeba030131d5886bfab6887f36904fc64a005c3136"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:8dd4f6fc4b53a5854fa251a23b019fac33a4e157448b3b0ce0c753fcdc7bae7a"))
   (declarations
     (declaration (id (node (document "memory://snapshot/owned_expression_and_satisfy_paths.md") (qualified-name "Requirements"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/owned_expression_and_satisfy_paths.md") (qualified-name "Requirements::Requirement"))) (kind requirement-def) (membership (kind owning) (visibility default)))

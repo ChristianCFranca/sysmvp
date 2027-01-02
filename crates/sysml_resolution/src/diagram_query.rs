@@ -3387,7 +3387,7 @@ impl PublishedResolution {
             .filter(|entry| ancestors.contains(&entry.identity))
             .filter_map(|entry| {
                 self.qualified_name(entry.identity)?
-                    .strip_prefix("Spec42ViewRenderings::")
+                    .strip_prefix("SysMVPViewRenderings::")
             })
             .collect::<BTreeSet<_>>();
         if matrix_choices.contains("asRelationshipMatrix") {
@@ -5141,7 +5141,7 @@ fn connector_end_incomplete_reason(target: &DiagramRelationshipTarget) -> Diagra
 
 /// The General View edge kind for one specialization-family relationship, or `None` for a
 /// relationship kind the view does not draw as a line (`typeFeaturing`,
-/// unions, and the rest). The names match `spec42_generator_protocol::RelationshipKind` so the
+/// unions, and the rest). The names match `sysmvp_generator_protocol::RelationshipKind` so the
 /// renderer applies the SysML 8.2.3.6 glyph for each.
 fn general_specialization_edge_kind(kind: DiagramRelationshipKind) -> Option<&'static str> {
     match kind {

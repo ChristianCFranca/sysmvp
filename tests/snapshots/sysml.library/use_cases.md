@@ -147,7 +147,7 @@ standard library package UseCases {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:a8dc5ba9484a6fc3a40f90a07b7781017fc56a8e268b915a70f40d927c19a663"))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:c556cc3b32848cdd9dd10f2b5bacbc08190ba642b83aa64ed65ff15044b2fcc8"))
   (declarations
     (declaration (id (node (document "memory://snapshot/use_cases.md") (qualified-name "UseCases"))) (kind library-package) (membership (kind owning) (visibility default)) (facts (modifiers standard)))
     (declaration (id (node (document "memory://snapshot/use_cases.md") (path (named (kind library-package) (name "UseCases")) (anonymous (kind documentation) (ordinal 0))))) (kind documentation) (membership (kind owning) (visibility default)) (documentation (doc (text "This package defines the base types for use cases and related behavioral elements in the SysML language.\n"))))

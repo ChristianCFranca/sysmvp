@@ -38,7 +38,7 @@ package Tree {
 # SMG
 ~~~sexpr
 (semantic-model
-  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:d6b0e72e48d603ac3865f2bf245be7b0dc049a3a1e64d36a23e54584113c825f") (admitted (standard-library 94)))
+  (publication (phase resolved) (completeness complete) (has-evaluation true) (source-digest "blake3:3467994af31ca7515a4511eca8f3356cc9cfa462523878639cbac5395663556e") (admitted (standard-library 94)))
   (declarations
     (declaration (id (node (document "memory://snapshot/diagram_rendering_tree_relationships.md") (qualified-name "Tree"))) (kind package) (membership (kind owning) (visibility default)))
     (declaration (id (node (document "memory://snapshot/diagram_rendering_tree_relationships.md") (path (named (kind package) (name "Tree")) (anonymous (kind import) (ordinal 0))))) (kind import) (membership (kind import) (visibility private)) (authored (membership (kind import) (visibility private)) (relationships (namespaceImport (reference "StandardViewDefinitions") (import (shape namespace) (recursive false))))))
@@ -402,7 +402,7 @@ package Tree {
 ~~~json
 {
   "schemaVersion": 17,
-  "modelDigest": "blake3:a6e15608295bb487d8cd3d2c838b6d44e3c209932e1f0ceccc9b3f7b909fe8b5",
+  "modelDigest": "blake3:e18948dd62dd8a06440579f0aa21a6e2c0dcaaf59d4ed300e0949bfae1ce0885",
   "documents": [
     {
       "uri": "memory://snapshot/diagram_rendering_tree_relationships.md",
@@ -774,7 +774,7 @@ package Tree {
         "name": "Assembly",
         "notationRole": "definition",
         "owner": null,
-        "presentationKey": "p:2a76455d14c41b4b5356f756a895673d570e86beb5529b5edcde55c4096ae0d2",
+        "presentationKey": "p:7ee8a61e36b1483f8ad04e03bb604b266f76a5805aaa492a5dcc32708fd46030",
         "reference": 0,
         "source": 0,
         "stateSubaction": null,
@@ -793,7 +793,7 @@ package Tree {
         "name": "link",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:8a488e22013599b65a42c5f7d83951a49ff3c8cdf627aa86e8dd1e6e50765b1b",
+        "presentationKey": "p:6dc160b42d47374a035a3222937d1a5472d6e71065701f1ceb0d7ae6a4dcf0bf",
         "reference": 4,
         "source": 3,
         "stateSubaction": null,
@@ -812,7 +812,7 @@ package Tree {
         "name": "need",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:2c39831882e50988d20906e995435e40cbbcb8de56e63741e9928d6df229f4fe",
+        "presentationKey": "p:27e4a31b6097ab49b29d677305b5b0aae82e2179cb2462317e74b513d0dececb",
         "reference": 5,
         "source": 6,
         "stateSubaction": null,
@@ -837,7 +837,7 @@ package Tree {
         "name": "controller",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:6537b233d17460f85c9cf164132af282a0ce68462186b710e4dbafd3cb582267",
+        "presentationKey": "p:9bce1285abbbe1e360c099aec1491bdbb37200c029a6dcf4cde3242d739f2b48",
         "reference": 3,
         "source": 2,
         "stateSubaction": null,
@@ -856,7 +856,7 @@ package Tree {
         "name": "chassis",
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:90ce4996f46a2f837fef4b810a4f878878c3bc09c92097c897b05d68b3603a68",
+        "presentationKey": "p:e0fb9724eac6e04db8cbbac8eb7c28fd6b3eb5400b1ec4bc0c6e8219503583bd",
         "reference": 2,
         "source": 1,
         "stateSubaction": null,
@@ -875,7 +875,7 @@ package Tree {
         "name": null,
         "notationRole": "usage",
         "owner": 0,
-        "presentationKey": "p:e9c43b648a1e906eb39903744614f617f6cb164b1878104bfc373c4d8495d2d7",
+        "presentationKey": "p:f8fefe5af68e66e3f1d3893121b82e4af6800da4de1495edb5db6283e64d1e98",
         "reference": 9,
         "satisfaction": {
           "claimHolds": null,

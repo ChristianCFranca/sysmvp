@@ -1344,18 +1344,18 @@ mod library_label_tests {
     #[test]
     fn a_library_is_named_by_its_managed_id_or_its_folder() {
         let roots = [
-            "file:///data/spec42/kpar-libraries/domain/versions/0.10.0",
-            "file:///data/spec42/kpar-libraries/renderings/versions/1.0.0",
+            "file:///data/sysmvp/kpar-libraries/domain/versions/0.10.0",
+            "file:///data/sysmvp/kpar-libraries/renderings/versions/1.0.0",
             "file:///work/libs/My%20Parts",
         ]
         .map(|root| Url::parse(root).unwrap());
         let label = |document: &str| library_label_under(&roots, document);
         assert_eq!(
-            label("file:///data/spec42/kpar-libraries/domain/versions/0.10.0/model/Elan8.sysml"),
+            label("file:///data/sysmvp/kpar-libraries/domain/versions/0.10.0/model/Elan8.sysml"),
             "Elan8 domain"
         );
         assert_eq!(
-            label("file:///data/spec42/kpar-libraries/renderings/versions/1.0.0/Spec42ViewRenderings.sysml"),
+            label("file:///data/sysmvp/kpar-libraries/renderings/versions/1.0.0/SysMVPViewRenderings.sysml"),
             "SysMVP renderings"
         );
         assert_eq!(

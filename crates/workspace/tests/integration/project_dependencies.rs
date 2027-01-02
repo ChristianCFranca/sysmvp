@@ -21,7 +21,7 @@ fn installed_sysand_sources_and_source_scope_are_admitted_by_the_batch_loader() 
     )
     .unwrap();
     std::fs::write(root.join("scratch/Draft.sysml"), "package Draft;").unwrap();
-    std::fs::write(root.join("spec42.toml"), "exclude = ['scratch/**']").unwrap();
+    std::fs::write(root.join("sysmvp.toml"), "exclude = ['scratch/**']").unwrap();
     std::fs::write(
         root.join(".sysand/lib/types/Types.sysml"),
         "package Types { part def Item; }",
@@ -109,7 +109,7 @@ fn write_project(root: &std::path::Path, resource: &str, version: &str) {
     .expect("write manifest");
 }
 
-fn embedded_engine(root: &std::path::Path) -> workspace::Spec42Engine {
+fn embedded_engine(root: &std::path::Path) -> workspace::SysmvpEngine {
     EngineBuilder::default()
         .cache_dir(root.join("cache"))
         .embed_standard_library()
@@ -117,7 +117,7 @@ fn embedded_engine(root: &std::path::Path) -> workspace::Spec42Engine {
         .expect("engine")
 }
 
-fn candidate_root(engine: &workspace::Spec42Engine, resource: &str) -> std::path::PathBuf {
+fn candidate_root(engine: &workspace::SysmvpEngine, resource: &str) -> std::path::PathBuf {
     engine
         .library_catalog()
         .dependency_candidates
@@ -130,7 +130,7 @@ fn candidate_root(engine: &workspace::Spec42Engine, resource: &str) -> std::path
 }
 
 fn load_with_candidate_documents(
-    engine: &workspace::Spec42Engine,
+    engine: &workspace::SysmvpEngine,
     model: &std::path::Path,
     roots: &[std::path::PathBuf],
 ) -> Result<std::sync::Arc<workspace::HostWorkspaceSnapshot>, workspace::WorkspaceError> {

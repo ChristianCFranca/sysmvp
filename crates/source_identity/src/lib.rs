@@ -1,4 +1,4 @@
-//! Typed content identities and source manifests shared across Spec42 crates.
+//! Typed content identities and source manifests shared across SysMVP crates.
 //!
 //! `Blake3Digest` is the raw 32-byte digest. `ContentDigest`, `RootDigest`, and `ArtifactKey`
 //! are distinct newtypes over it so that digests computed in one identity domain can never be
@@ -261,12 +261,12 @@ macro_rules! digest_newtype {
     };
 }
 
-digest_newtype!(ContentDigest, "spec42.source_identity.content.v1");
-digest_newtype!(RootDigest, "spec42.source_identity.root.v1");
-digest_newtype!(ArtifactKey, "spec42.cache.artifact_key.v1");
-digest_newtype!(PublicationModelDigest, "spec42.publication.model.v3");
-digest_newtype!(LibraryStratumKey, "spec42.library.stratum.v5");
-digest_newtype!(LibraryListingKey, "spec42.library.listing.v3");
+digest_newtype!(ContentDigest, "sysmvp.source_identity.content.v1");
+digest_newtype!(RootDigest, "sysmvp.source_identity.root.v1");
+digest_newtype!(ArtifactKey, "sysmvp.cache.artifact_key.v1");
+digest_newtype!(PublicationModelDigest, "sysmvp.publication.model.v3");
+digest_newtype!(LibraryStratumKey, "sysmvp.library.stratum.v5");
+digest_newtype!(LibraryListingKey, "sysmvp.library.listing.v3");
 
 /// Evaluation configuration committed into a publication identity.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -494,7 +494,7 @@ pub struct SourceManifestEntry {
 }
 
 impl SourceManifestEntry {
-    const DOMAIN: &'static str = "spec42.cache.source_manifest.entry.v2";
+    const DOMAIN: &'static str = "sysmvp.cache.source_manifest.entry.v2";
 
     /// The per-entry leaf digest: a domain-separated, length-prefixed commitment to every
     /// identity-relevant field. `path_hint` is deliberately excluded.

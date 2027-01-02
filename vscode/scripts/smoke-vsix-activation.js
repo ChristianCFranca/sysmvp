@@ -115,10 +115,10 @@ function resolveVsix(input, cwd) {
 
 function writeSmokeTestHost(tempDir) {
   const pkg = {
-    name: "spec42-vsix-smoke-host",
+    name: "sysmvp-vsix-smoke-host",
     version: "0.0.1",
     private: true,
-    publisher: "spec42",
+    publisher: "sysmvp",
     engines: {
       vscode: "^1.106.0",
     },
@@ -131,10 +131,10 @@ async function sleep(ms) {
 }
 
 async function run() {
-  const extensionId = process.env.SPEC42_SMOKE_EXTENSION_ID || "ChristianCFranca.sysmvp";
-  const docPath = process.env.SPEC42_SMOKE_DOC;
+  const extensionId = process.env.SYSMVP_SMOKE_EXTENSION_ID || "ChristianCFranca.sysmvp";
+  const docPath = process.env.SYSMVP_SMOKE_DOC;
   if (!docPath) {
-    throw new Error("SPEC42_SMOKE_DOC is required.");
+    throw new Error("SYSMVP_SMOKE_DOC is required.");
   }
 
   const doc = await vscode.workspace.openTextDocument(vscode.Uri.file(docPath));
@@ -190,9 +190,9 @@ async function main() {
     throw new Error(`Smoke-test document does not exist: ${docPath}`);
   }
 
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "spec42-vsix-smoke-"));
-  const tempExtensionsDir = fs.mkdtempSync(path.join(os.tmpdir(), "spec42-vsix-exts-"));
-  const tempUserDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "spec42-vsix-user-"));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "sysmvp-vsix-smoke-"));
+  const tempExtensionsDir = fs.mkdtempSync(path.join(os.tmpdir(), "sysmvp-vsix-exts-"));
+  const tempUserDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "sysmvp-vsix-user-"));
   writeSmokeTestHost(tempDir);
 
   const vscodeExecutablePath = await downloadAndUnzipVSCode(vscodeTestVersion);
@@ -211,11 +211,11 @@ async function main() {
 
   const extensionTestsEnv = {
     ...process.env,
-    SPEC42_SMOKE_EXTENSION_ID: extensionId,
-    SPEC42_SMOKE_DOC: docPath,
+    SYSMVP_SMOKE_EXTENSION_ID: extensionId,
+    SYSMVP_SMOKE_DOC: docPath,
   };
   if (serverPath) {
-    extensionTestsEnv.SPEC42_SERVER_PATH = serverPath;
+    extensionTestsEnv.SYSMVP_SERVER_PATH = serverPath;
   }
 
   await runTests({
