@@ -132,7 +132,9 @@ Click the **V** in the activity bar and read the project by its packages, not by
 element has the icon and the colour of its kind, also the `connect`, `flow` and `satisfy` that have no
 name. Click one and the editor goes to its declaration. Move the cursor and the tree goes to the
 element under it. Rest the pointer on a requirement to read its text, and press `Ctrl+F` to find any
-element by its name, ID, kind or owner.
+element by its name, ID, kind or owner. Filter the tree to see only requirements, parts or use cases.
+Errors are marked up to the package they are in, and the menu of an item opens its Traceability Tree,
+creates a view of it or copies its qualified name.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/ChristianCFranca/sysmvp/HEAD/vscode/media/marketplace/model-tree-light.png" alt="The Model tree of a kettle beside its source. The package Design is open and lists the bindings, connections and flows of the part kettle. The connection clicked is at the cursor in the editor" width="880" />

@@ -186,7 +186,7 @@ pub use traceability::{
     SatisfactionObstacle, SatisfactionVerdict, SatisfyEndpoint, SatisfyPolarity,
     SatisfyRelationship,
 };
-pub use tree_query::{TreeContent, TreeElement, TreePath};
+pub use tree_query::{TreeContent, TreeElement, TreeKind, TreeKinds, TreePath};
 pub use type_query::{
     Conformance, ConformanceObstacle, EffectiveType, EffectiveTypeOrigin, RequirementUsageTyping,
     SpecializationScope, SubsettingConformance, TypeDerivedElementCollection,

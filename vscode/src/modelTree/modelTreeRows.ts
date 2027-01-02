@@ -74,6 +74,10 @@ const GLYPH_OF_ROLE: Readonly<Record<string, Glyph>> = {
 /** Roles a row names, because neither the name nor the kind says them. */
 const NAMED_ROLES = new Set(["subject", "actor", "stakeholder", "objective", "entry", "do", "exit"]);
 
+/** What supports an element and is none itself: it traces to nothing and no view draws it. */
+const SUPPORT = new Set(["Import", "Expose", "Comment", "Documentation", "TextualRepresentation", "SuccessionAsUsage", "Alias"]);
+export const isSupport = ({ kind }: Pick<ModelTreeRow, "kind">) => SUPPORT.has(kind);
+
 /** KerML classifiers, which define as a SysML definition does. */
 const CLASSIFIERS = new Set([
   "Type", "Classifier", "Class", "Structure", "Association", "AssociationStructure", "DataType", "Metaclass", "Behavior",

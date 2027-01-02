@@ -9,17 +9,17 @@ const PROJECT: ModelTreeProject = { projectUri: "file:///w/kettle", modelDigest:
 function item(label: string, owner?: ElementItem, more: Partial<ModelTreeRow> = {}, isLibrary = false): ElementItem {
   const row: ModelTreeRow = {
     token: label, kind: "PartUsage", role: null, label, detail: null, shortName: null, types: [], isNamed: true, isReference: false,
-    isMessage: false, view: null, hasMembers: false, source: { uri: "file:///w/kettle/m.sysml", range: [3, 0, 3, 1] }, ...more,
+    isMessage: false, view: null, hasMembers: false, isContext: false, source: { uri: "file:///w/kettle/m.sysml", range: [3, 0, 3, 1] }, extent: [3, 0, 3, 1], ...more,
   };
   return { kind: "element", project: PROJECT, parent: owner, row, isRoot: !owner, isLibrary };
 }
 
 /** An open search over a tree that answers with `found`, and the hands of its reader. */
-function openSearch(found: (query: string) => ElementItem[] | Promise<ElementItem[]>, { total, hidesSupport = true }: { total?: number; hidesSupport?: boolean } = {}) {
+function openSearch(found: (query: string) => ElementItem[] | Promise<ElementItem[]>, { total, hidden }: { total?: number; hidden?: string } = {}) {
   const value = new vscode.EventEmitter<string>();
   const active = new vscode.EventEmitter<readonly Result[]>();
   const accepted = new vscode.EventEmitter<void>();
-  const hidden = new vscode.EventEmitter<void>();
+  const closed = new vscode.EventEmitter<void>();
   let results: readonly Result[] = [];
   const pick = {
     value: "", title: "", placeholder: "", busy: false, selectedItems: [] as Result[],
@@ -30,16 +30,16 @@ function openSearch(found: (query: string) => ElementItem[] | Promise<ElementIte
       pick.selectedItems = first ? [first] : [];
       active.fire(pick.selectedItems);
     },
-    onDidChangeValue: value.event, onDidChangeActive: active.event, onDidAccept: accepted.event, onDidHide: hidden.event,
+    onDidChangeValue: value.event, onDidChangeActive: active.event, onDidAccept: accepted.event, onDidHide: closed.event,
     show: () => undefined,
-    hide: () => hidden.fire(),
+    hide: () => closed.fire(),
     dispose: () => undefined,
   };
   const asked: string[] = [];
   const selected: string[] = [];
   const gone: string[] = [];
   const tree: SearchedTree = {
-    hidesSupport,
+    hidden,
     search: async (query, isWanted) => {
       asked.push(query);
       const items = await found(query);
@@ -86,8 +86,8 @@ describe("Model tree search", () => {
     for (const [found, options, title] of [
       [() => [jug], { total: 1234 }, "The first 1 of 1,234 elements. Write another word to narrow them."],
       [() => [jug], {}, "1 element"],
-      [() => [], {}, "No element found. Imports, comments and successions are hidden."],
-      [() => [], { hidesSupport: false }, "No element found."],
+      [() => [], { hidden: "Comments are hidden." }, "No element found. Comments are hidden."],
+      [() => [], {}, "No element found."],
       [() => Promise.reject(new Error("Analysis failed")), {}, "Analysis failed"],
     ] as [() => ElementItem[] | Promise<ElementItem[]>, object, string][]) {
       const search = openSearch(found, options);

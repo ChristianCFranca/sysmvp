@@ -10,15 +10,15 @@ import type { ModelTreeRow } from "../../generated/model-tree/ModelTreeRow";
 import type { ModelTreeRowsParams } from "../../generated/model-tree/ModelTreeRowsParams";
 import type { ModelTreeSearchParams } from "../../generated/model-tree/ModelTreeSearchParams";
 import type { ModelTreeSearchResult } from "../../generated/model-tree/ModelTreeSearchResult";
-import { MODEL_TREE_DOCUMENTATION_METHOD, MODEL_TREE_METHOD, MODEL_TREE_PATH_METHOD, MODEL_TREE_SEARCH_METHOD } from "../../generated/model-tree/schemaVersion";
-import { FOLLOW_DELAY_MS, ModelTreeView, REFRESH_DELAY_MS, type ModelTreeItem } from "../../modelTree/modelTreeView";
+import { MODEL_TREE_ELEMENT_METHOD, MODEL_TREE_METHOD, MODEL_TREE_PATH_METHOD, MODEL_TREE_SEARCH_METHOD } from "../../generated/model-tree/schemaVersion";
+import { FOLLOW_DELAY_MS, MAX_OPENED, ModelTreeView, REFRESH_DELAY_MS, type ModelTreeItem } from "../../modelTree/modelTreeView";
 
 const PENDING = new ResponseError(LSPErrorCodes.ContentModified, "content modified");
 
 function row(label: string, more: Partial<ModelTreeRow> = {}): ModelTreeRow {
   return {
     token: label, kind: "PartUsage", role: null, label, detail: null, shortName: null, types: [], isNamed: true, isReference: false,
-    isMessage: false, view: null, hasMembers: false, source: { uri: "file:///w/kettle/m.sysml", range: [3, 0, 3, 1] }, ...more,
+    isMessage: false, view: null, hasMembers: false, isContext: false, source: { uri: "file:///w/kettle/m.sysml", range: [3, 0, 3, 1] }, extent: [3, 0, 3, 1], ...more,
   };
 }
 
@@ -40,6 +40,7 @@ function openTree(
     search?: (params: ModelTreeSearchParams) => ModelTreeSearchResult;
     /** The `doc` of the element a token names. */
     doc?: (token: string) => string | null;
+    name?: (token: string) => string | null;
   },
   visible = true,
 ) {
@@ -67,7 +68,10 @@ function openTree(
           return { path };
         }
         if (method === MODEL_TREE_SEARCH_METHOD) return server.search!(params as ModelTreeSearchParams);
-        if (method === MODEL_TREE_DOCUMENTATION_METHOD) return { text: server.doc!((params as { token: string }).token) };
+        if (method === MODEL_TREE_ELEMENT_METHOD) {
+          const { token } = params as { token: string };
+          return { documentation: server.doc?.(token) ?? null, qualifiedName: server.name?.(token) ?? null };
+        }
         return { modelDigest: "1", rows: server.rows(params as ModelTreeRowsParams) };
       },
     },
@@ -222,10 +226,58 @@ describe("Model tree", () => {
     assert.deepStrictEqual((await panel.shown()).map(({ label }) => label), ["b", "a"]);
     await panel.tree.choose("alphabetical", true);
     assert.deepStrictEqual((await panel.shown()).map(({ label }) => label), ["a", "b"]);
-    await panel.tree.choose("everything", true);
+    await panel.tree.show({ everything: true, kinds: [] });
     await panel.settle();
-    assert.deepStrictEqual(panel.asked.map(({ everything }) => everything), [false, true]);
-    assert.deepStrictEqual([...panel.saved.values()], [true, true]);
+    assert.deepStrictEqual(panel.asked.map(({ content }) => content), [{ everything: false, kinds: [] }, { everything: true, kinds: [] }]);
+    assert.deepStrictEqual([...panel.saved.values()], [true, { everything: true, kinds: [] }]);
+    panel.tree.dispose();
+  });
+
+  it("says what the filter leaves and opens the way to it", async () => {
+    const server = { top: [project("kettle", [row("P", { hasMembers: true }), row("jug", { hasMembers: true })], true)], problems: ["car is not valid"], rows: () => [] };
+    const panel = openTree(server);
+    await panel.settle();
+    assert.strictEqual(panel.view.message, "car is not valid");
+    const [closed] = await panel.shown();
+    server.top = [project("kettle", [row("P", { hasMembers: true, isContext: true }), row("jug", { hasMembers: true })], true)];
+    await panel.tree.show({ everything: false, kinds: ["parts"] });
+    await panel.settle();
+    assert.strictEqual(panel.view.message, "car is not valid\nOnly parts.");
+    const [way, jug] = await panel.shown();
+    const { Collapsed, Expanded } = vscode.TreeItemCollapsibleState;
+    assert.deepStrictEqual([closed, way, jug].map(({ collapsibleState }) => collapsibleState), [Collapsed, Expanded, Collapsed]);
+    assert.notStrictEqual(closed.id, way.id, "VS Code would keep it closed");
+    server.top = [project("kettle", Array.from({ length: MAX_OPENED + 1 }, (_, index) => row(`P${index}`, { hasMembers: true, isContext: true })))];
+    await panel.tree.show({ everything: false, kinds: ["parts"] });
+    await panel.settle();
+    assert.ok((await panel.shown()).every(({ collapsibleState }) => collapsibleState === Collapsed), "a long level stays closed");
+    server.top = [project("kettle", [], true)];
+    await panel.tree.show({ everything: false, kinds: ["ports", "flows"] });
+    await panel.settle();
+    assert.strictEqual(panel.view.message, "car is not valid\nOnly ports and flows: the model has none.");
+    panel.tree.dispose();
+  });
+
+  it("offers in the menu of a row what it can do with it", async () => {
+    const panel = openTree({
+      top: [project("kettle", [
+        row("jug"), row("a to b", { kind: "ConnectionUsage", isNamed: false }), row("v", { kind: "ViewUsage", view: "P::v" }),
+        row("text", { kind: "Comment", isNamed: false }),
+      ], true)],
+      rows: () => [row("SI", { kind: "LibraryPackage" })],
+      name: (token) => (token === "jug" ? "P::'Hot Jug'" : null),
+    });
+    const items = await panel.tree.getChildren();
+    const libraries = items.at(-1)!;
+    const [library] = await panel.tree.getChildren(libraries);
+    assert.deepStrictEqual([...items, library].map((item) => panel.tree.getTreeItem(item).contextValue), [
+      "element named traced viewable", "element traced viewable", "element named traced view", "element", undefined, "element named traced",
+    ]);
+    await vscode.env.clipboard.writeText("before");
+    await panel.tree.copyQualifiedName(items[1]);
+    assert.strictEqual(await vscode.env.clipboard.readText(), "before");
+    await panel.tree.copyQualifiedName(items[0]);
+    assert.strictEqual(await vscode.env.clipboard.readText(), "P::'Hot Jug'");
     panel.tree.dispose();
   });
 
@@ -320,7 +372,7 @@ describe("Model tree", () => {
     isPending = false;
     const found = await answer;
     assert.ok(queries.length > 1, "an analysis in progress is waited for");
-    assert.deepStrictEqual(queries.at(-1), { query: "jug", everything: false });
+    assert.deepStrictEqual(queries.at(-1), { query: "jug", content: { everything: false, kinds: [] } });
     assert.strictEqual(found?.total, 7);
     assert.strictEqual(found.items.length, 2);
     for (const item of found.items) await panel.tree.select(item);
@@ -344,7 +396,7 @@ describe("Model tree", () => {
         await vscode.commands.executeCommand("workbench.action.closeAllEditors");
         const panel = openTree({ top: [project("kettle", [item])], rows: () => [] });
         const [shown] = await panel.shown();
-        assert.strictEqual(shown.contextValue, item.view ? "view" : undefined);
+        assert.strictEqual(/\bview\b/.test(shown.contextValue!), item.view !== null);
         await vscode.commands.executeCommand(shown.command!.command, ...shown.command!.arguments!);
         const editor = vscode.window.activeTextEditor;
         assert.strictEqual(editor?.document.uri.toString(), file.toString());

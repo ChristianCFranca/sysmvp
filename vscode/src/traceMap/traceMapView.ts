@@ -22,6 +22,8 @@ import type { TraceCause, TraceMapHostMessage, TraceMapWebviewMessage } from "./
 
 /** The view's id in package.json. */
 export const TRACE_MAP_VIEW_ID = "sysmvpTraceabilityMap";
+/** The command that shows the trace of an element another view names. */
+export const SHOW_TRACE_COMMAND = "sysmvp.traceMap.showElement";
 /** Quiet time after the cursor moves or the model changes before the server is asked. */
 export const SYNC_DELAY_MS = 150;
 
@@ -29,7 +31,8 @@ export const SYNC_DELAY_MS = 150;
 const ANALYSIS_WAIT_MS = 30_000;
 
 /** The document a trace was read from: what tells the server which project to answer for. */
-type Anchor = Pick<TraceFocusParams, "modelUri" | "projectUri">;
+export type Anchor = Pick<TraceFocusParams, "modelUri" | "projectUri">;
+type Wanted = { anchor: Anchor; token: string; cause: TraceCause };
 
 export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposable {
   private readonly disposables: vscode.Disposable[] = [];
@@ -48,7 +51,7 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
   private placed: string | undefined;
   private placing = 0;
   /** The element the reader asked to trace, until the server answers. */
-  private wanted: string | undefined;
+  private wanted: Wanted | undefined;
   private waiting = false;
   private lastCursor = "";
   private timer: ReturnType<typeof setTimeout> | undefined;
@@ -113,7 +116,7 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
       case "ready":
         // A new page shows nothing yet, whatever the last one did.
         this.ready = true;
-        if (!this.shown) this.followed.cursor = 0;
+        if (!this.shown && !this.wanted) this.followed.cursor = 0;
         this.followed.model = 0;
         return this.schedule(0);
       case "refresh":
@@ -128,7 +131,7 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
       case "open":
         return this.open(message.source, message.name);
       case "trace":
-        return this.trace(message.token);
+        return this.shown && this.trace({ anchor: this.shown.anchor, token: message.token, cause: "panel" });
       case "levels":
         return this.levels(message);
       case "createView":
@@ -256,18 +259,25 @@ export class TraceMapView implements vscode.WebviewViewProvider, vscode.Disposab
   // What the reader asks for
   // ---------------------------------------------------------------------------------------------
 
-  private async trace(token: string): Promise<void> {
-    if (!this.shown) return;
-    const { anchor } = this.shown;
+  /** Shows the trace of an element that another view names, now or once the panel shows. */
+  async showElement(anchor: Anchor, token: string): Promise<void> {
+    this.wanted = { anchor, token, cause: "cursor" };
+    // The element comes before the cursor, which the reader left for it.
+    this.followed.cursor = this.changes.cursor;
+    if (this.ready && this.view?.visible) await this.trace(this.wanted);
+  }
+
+  private async trace(wanted: Wanted): Promise<void> {
+    const { anchor, token, cause } = wanted;
     const model = this.changes.model;
-    this.wanted = token;
+    this.wanted = wanted;
     try {
       const result = await this.ask(anchor, { by: "element", token });
       if (!result) return;
       this.wanted = undefined;
       if (!result.focus) return this.post({ type: "missing", token });
       this.followed.model = model;
-      this.show(anchor, result, "panel");
+      this.show(anchor, result, cause);
       const { element, relation } = result.focus;
       await this.open(relation?.source ?? element.source, element.name !== null);
     } catch (error) {
@@ -361,6 +371,9 @@ export function registerTraceMap(context: vscode.ExtensionContext, handles: LspC
   const map = new TraceMapView(context.extensionUri, handles);
   context.subscriptions.push(
     map,
+    vscode.commands.registerCommand(SHOW_TRACE_COMMAND, async (anchor: Anchor, token: string) => {
+      await Promise.all([map.showElement(anchor, token), vscode.commands.executeCommand(`${TRACE_MAP_VIEW_ID}.focus`)]);
+    }),
     vscode.window.registerWebviewViewProvider(TRACE_MAP_VIEW_ID, map, { webviewOptions: { retainContextWhenHidden: true } }),
   );
 }

@@ -9,12 +9,43 @@ use ts_rs::TS;
 
 use crate::wire::SourceRef;
 
+/// What a tree lists.
+#[derive(Debug, Clone, PartialEq, Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct ModelTreeContent {
+    /// Also list imports, comments, documentation, successions and annotations.
+    pub everything: bool,
+    /// List only these kinds and what owns them. Empty for every kind.
+    pub kinds: Vec<ModelTreeKind>,
+}
+
+/// The kinds a reader tells apart, each with its definitions and usages.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, TS)]
+#[serde(rename_all = "kebab-case")]
+pub enum ModelTreeKind {
+    Packages,
+    Parts,
+    Items,
+    Attributes,
+    Ports,
+    Connections,
+    Flows,
+    Actions,
+    States,
+    Calculations,
+    Requirements,
+    UseCases,
+    Cases,
+    People,
+    Views,
+    Metadata,
+}
+
 /// `sysmvp/modelTree` parameters: the top of the tree of every open project.
 #[derive(Debug, Clone, PartialEq, Deserialize, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 pub struct ModelTreeParams {
-    /// Also list imports, comments, documentation, successions and annotations.
-    pub everything: bool,
+    pub content: ModelTreeContent,
 }
 
 /// `sysmvp/modelTree` result. A folder without a model file of its own is left out.
@@ -45,7 +76,7 @@ pub struct ModelTreeProject {
 pub struct ModelTreeRowsParams {
     pub project_uri: String,
     pub below: ModelTreeNode,
-    pub everything: bool,
+    pub content: ModelTreeContent,
 }
 
 #[derive(Debug, Clone, PartialEq, Deserialize, TS)]
@@ -78,7 +109,7 @@ pub struct ModelTreePathParams {
     /// Zero-based position in `modelUri`, in UTF-16 units.
     pub line: u32,
     pub character: u32,
-    pub everything: bool,
+    pub content: ModelTreeContent,
 }
 
 /// `sysmvp/modelTreePath` result.
@@ -99,21 +130,24 @@ pub struct ModelTreePath {
     pub rows: Vec<ModelTreeRow>,
 }
 
-/// `sysmvp/modelTreeDocumentation` parameters: the documentation of one element of a project.
+/// `sysmvp/modelTreeElement` parameters: what a reader asks about one element of a project.
 #[derive(Debug, Clone, PartialEq, Deserialize, TS)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
-pub struct ModelTreeDocumentationParams {
+pub struct ModelTreeElementParams {
     pub project_uri: String,
     pub token: String,
 }
 
-/// `sysmvp/modelTreeDocumentation` result.
+/// `sysmvp/modelTreeElement` result.
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
-pub struct ModelTreeDocumentationResult {
+pub struct ModelTreeElementResult {
     /// What the author wrote in the `doc` of the element, or in the element when it is a comment
     /// itself. `null` when there is none.
-    pub text: Option<String>,
+    pub documentation: Option<String>,
+    /// The name that names exactly this element from anywhere in the model, as a reference or an
+    /// import writes it. `null` when it has no name or shares it.
+    pub qualified_name: Option<String>,
 }
 
 /// `sysmvp/modelTreeSearch` parameters: the elements of every open project that `query` describes.
@@ -123,7 +157,7 @@ pub struct ModelTreeSearchParams {
     /// Words in any order and letter case, with `::` or spaces between them. An element matches
     /// when its name, its kind or what owns it has each word, and its name or kind has one.
     pub query: String,
-    pub everything: bool,
+    pub content: ModelTreeContent,
 }
 
 /// `sysmvp/modelTreeSearch` result.
@@ -161,6 +195,10 @@ pub struct ModelTreeRow {
     /// What opens a view usage in the Views panel.
     pub view: Option<String>,
     pub has_members: bool,
+    /// Whether the element is of none of the kinds asked for, and shows only where one is.
+    pub is_context: bool,
     /// The name, or the declaration when the element has none.
     pub source: SourceRef,
+    /// The whole declaration, in the same file and as `source` writes a range.
+    pub extent: [u32; 4],
 }

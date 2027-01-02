@@ -153,6 +153,28 @@ describe("TraceMapView", () => {
     assert.deepStrictEqual(panel.shown(), ["cursor first", "panel third", "model third"]);
   });
 
+  it("shows the element another view asks for, also while pinned, and then follows the cursor", async () => {
+    panel = await openPanel();
+    const anchor = { modelUri: panel.document.uri.toString(), projectUri: "file:///w" };
+    await panel.map.showElement(anchor, "third");
+    assert.deepStrictEqual(panel.shown(), ["cursor first", "cursor third"]);
+    assert.deepStrictEqual(panel.requests.at(-1), { ...anchor, at: { by: "element", token: "third" } });
+    assert.strictEqual(vscode.window.activeTextEditor?.selection.active.line, 3);
+    await panel.moveTo(1);
+    await panel.send({ type: "pin", pinned: true });
+    await panel.map.showElement(anchor, "second");
+    assert.deepStrictEqual(panel.shown().slice(2), ["cursor first", "cursor second"]);
+  });
+
+  it("shows the element another view asked for before the panel was open", async () => {
+    panel = await openPanel();
+    await panel.setVisible(false);
+    await panel.map.showElement({ modelUri: panel.document.uri.toString() }, "third");
+    assert.deepStrictEqual(panel.shown(), ["cursor first"]);
+    await panel.setVisible(true);
+    assert.deepStrictEqual(panel.shown(), ["cursor first", "cursor third"]);
+  });
+
   it("names the element asked for that is no longer declared", async () => {
     panel = await openPanel((params) => (params.at.by === "element" ? { modelDigest: "1", focus: null } : (panel?.byLine ?? (() => ({ modelDigest: "1", focus: null })))(params)));
     await panel.moveTo(2);

@@ -13,8 +13,8 @@ export type ElementItem = Extract<ModelTreeItem, { kind: "element" }>;
 export interface SearchedTree {
   /** The elements that `query` describes, the best first, or none when a newer query took over. */
   search(query: string, isWanted: () => boolean): Promise<{ items: ElementItem[]; total: number } | undefined>;
-  /** Whether the tree hides what only supports an element, which the search then does not find. */
-  readonly hidesSupport: boolean;
+  /** What the tree hides, in a sentence. The search does not find it. */
+  readonly hidden: string | undefined;
   /** Selects the row of an item and leaves the keyboard where it is. */
   select(item: ElementItem): Promise<void>;
   /** Puts the keyboard in the declaration of an item. */
@@ -34,9 +34,9 @@ export function placeInWords(item: ElementItem): string {
   return [descriptionOf(item.row), owners.join("::"), file].filter(Boolean).join("  ");
 }
 
-function statusOf(found: number, total: number, hidesSupport: boolean): string {
+function statusOf(found: number, total: number, hidden: string | undefined): string {
   const count = (elements: number) => `${elements.toLocaleString("en")} ${elements === 1 ? "element" : "elements"}`;
-  if (total === 0) return hidesSupport ? "No element found. Imports, comments and successions are hidden." : "No element found.";
+  if (total === 0) return ["No element found.", hidden].filter(Boolean).join(" ");
   return found < total ? `The first ${found} of ${count(total)}. Write another word to narrow them.` : count(total);
 }
 
@@ -70,7 +70,7 @@ export async function searchModelTree(tree: SearchedTree, pick = vscode.window.c
       hasMoved = false;
       if (going) clearTimeout(going);
       pick.items = results;
-      pick.title = query.trim() ? `${title}: ${statusOf(found.items.length, found.total, tree.hidesSupport)}` : title;
+      pick.title = query.trim() ? `${title}: ${statusOf(found.items.length, found.total, tree.hidden)}` : title;
       answered = query;
       if (isAccepted) accept(found.items[0]);
     } catch (error) {

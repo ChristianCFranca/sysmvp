@@ -12,8 +12,9 @@ import * as path from "node:path";
 import * as vscode from "vscode";
 import { isSysmlDoc } from "../activation/configBridge";
 import type { LspClientHandles } from "../activation/lspClient";
-import type { ModelTreeDocumentationParams } from "../generated/model-tree/ModelTreeDocumentationParams";
-import type { ModelTreeDocumentationResult } from "../generated/model-tree/ModelTreeDocumentationResult";
+import type { ModelTreeContent } from "../generated/model-tree/ModelTreeContent";
+import type { ModelTreeElementParams } from "../generated/model-tree/ModelTreeElementParams";
+import type { ModelTreeElementResult } from "../generated/model-tree/ModelTreeElementResult";
 import type { ModelTreeParams } from "../generated/model-tree/ModelTreeParams";
 import type { ModelTreePath } from "../generated/model-tree/ModelTreePath";
 import type { ModelTreePathParams } from "../generated/model-tree/ModelTreePathParams";
@@ -26,7 +27,7 @@ import type { ModelTreeRowsResult } from "../generated/model-tree/ModelTreeRowsR
 import type { ModelTreeSearchParams } from "../generated/model-tree/ModelTreeSearchParams";
 import type { ModelTreeSearchResult } from "../generated/model-tree/ModelTreeSearchResult";
 import {
-  MODEL_TREE_DOCUMENTATION_METHOD,
+  MODEL_TREE_ELEMENT_METHOD,
   MODEL_TREE_METHOD,
   MODEL_TREE_PATH_METHOD,
   MODEL_TREE_ROWS_METHOD,
@@ -34,9 +35,13 @@ import {
 } from "../generated/model-tree/schemaVersion";
 import { logError } from "../logger";
 import { isClientNotRunningError, isPendingAnalysisError } from "../providers/lspModelProvider";
+import { createViewAt } from "../forkView/createView";
 import { openDeclaration } from "../providers/openDeclaration";
+import { SHOW_TRACE_COMMAND, type Anchor } from "../traceMap/traceMapView";
+import { chooseContent, hiddenInWords, kindsInWords } from "./modelTreeFilter";
 import { iconSvg, type Form, type Glyph } from "./modelTreeIcons";
-import { alphabetically, descriptionOf, iconOf, kindInWords, labelOf, unwrapped } from "./modelTreeRows";
+import { ModelTreeProblems, placeOfProject, placeOfRow } from "./modelTreeProblems";
+import { alphabetically, descriptionOf, iconOf, isSupport, kindInWords, labelOf, unwrapped } from "./modelTreeRows";
 import { searchModelTree, type ElementItem, type SearchedTree } from "./modelTreeSearch";
 
 /** The view's id in package.json. */
@@ -49,8 +54,14 @@ export const FOLLOW_DELAY_MS = 150;
 /** How long an opened row or a search waits for an analysis in progress. */
 const ANALYSIS_WAIT_MS = 30_000;
 
-/** The reader's choices. Each is a context key too, for the buttons of the view. */
-const DEFAULTS = { alphabetical: false, everything: false, following: true };
+/** How many elements of one level a filter opens. Each is a request, and past this the level itself is long to read. */
+export const MAX_OPENED = 50;
+
+/** Where the filter is kept. */
+const CONTENT_KEY = "sysmvp.modelTree.content";
+
+/** The reader's other choices. Each is a context key too, for the buttons of the view. */
+const DEFAULTS = { alphabetical: false, following: true };
 type Option = keyof typeof DEFAULTS;
 const OPTIONS = Object.keys(DEFAULTS) as Option[];
 const optionKey = (option: Option) => `sysmvp.modelTree.${option}`;
@@ -58,7 +69,7 @@ const optionKey = (option: Option) => `sysmvp.modelTree.${option}`;
 export type ModelTreeItem =
   | { kind: "project"; project: ModelTreeProject }
   | { kind: "libraries"; project: ModelTreeProject; parent: ModelTreeItem | undefined }
-  | { kind: "element"; project: ModelTreeProject; parent: ModelTreeItem | undefined; row: ModelTreeRow; isRoot: boolean; isLibrary: boolean };
+  | { kind: "element"; project: ModelTreeProject; parent: ModelTreeItem | undefined; row: ModelTreeRow; isRoot: boolean; isLibrary: boolean; isOpened?: boolean };
 
 /** Names an item for as long as its element is declared, across answers of the server. */
 function idOf(item: ModelTreeItem): string {
@@ -69,7 +80,9 @@ function idOf(item: ModelTreeItem): string {
     case "libraries":
       return `${projectUri}#libraries`;
     case "element":
-      return `${projectUri}#${item.row.token}`;
+      // VS Code keeps what the reader opened by its name, and a filter opens the way to what it
+      // leaves: that is another item.
+      return `${projectUri}#${item.row.token}${item.row.isContext ? "#context" : ""}`;
   }
 }
 
@@ -80,6 +93,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
   private readonly changed = new vscode.EventEmitter<void>();
   readonly onDidChangeTreeData = this.changed.event;
   private readonly options: Record<Option, boolean>;
+  private content: ModelTreeContent;
   /** The last answer, or none before the first. */
   private projects: readonly ModelTreeProject[] | undefined;
   private readonly firstAnswer: Promise<void>;
@@ -108,6 +122,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
     this.firstAnswer = new Promise((resolve) => (this.answered = resolve));
     this.options = { ...DEFAULTS };
     for (const option of OPTIONS) this.options[option] = state.get(optionKey(option), DEFAULTS[option]);
+    this.content = { everything: false, kinds: [], ...state.get<Partial<ModelTreeContent>>(CONTENT_KEY, {}) };
     this.disposables.push(
       this.changed,
       handles.onAnalysisStatusChanged(() => this.schedule()),
@@ -132,6 +147,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
   attach(view: vscode.TreeView<ModelTreeItem>): void {
     this.view = view;
     for (const option of OPTIONS) this.publish(option);
+    this.publishContent();
     this.disposables.push(
       view.onDidChangeVisibility(({ visible }) => {
         if (!visible) return;
@@ -145,14 +161,31 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
   async choose(option: Option, value: boolean): Promise<void> {
     this.options[option] = value;
     this.publish(option);
-    if (option === "everything") this.schedule(0);
-    else if (option === "alphabetical") this.changed.fire();
+    if (option === "alphabetical") this.changed.fire();
     else {
       this.followed = undefined;
       this.placed = undefined;
       this.scheduleFollow(0);
     }
     await this.state.update(optionKey(option), value);
+  }
+
+  /** Asks what the tree shows. */
+  async filter(): Promise<void> {
+    const content = await chooseContent(this.content, (glyph) => iconPath(glyph, "definition"));
+    if (content) await this.show(content);
+  }
+
+  async show(content: ModelTreeContent): Promise<void> {
+    this.content = content;
+    this.publishContent();
+    this.schedule(0);
+    await this.state.update(CONTENT_KEY, content);
+  }
+
+  private publishContent(): void {
+    const { everything, kinds } = this.content;
+    void vscode.commands.executeCommand("setContext", "sysmvp.modelTree.filtered", everything || kinds.length > 0);
   }
 
   private publish(option: Option): void {
@@ -175,14 +208,16 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
 
   private async refresh(): Promise<void> {
     const ticket = ++this.ticket;
-    const { everything } = this.options;
+    const { content } = this;
     try {
       await this.handles.clientReadyPromise;
-      const { projects, problems } = await this.handles.client.sendRequest<ModelTreeResult>(MODEL_TREE_METHOD, { everything } satisfies ModelTreeParams);
+      const { projects, problems } = await this.handles.client.sendRequest<ModelTreeResult>(MODEL_TREE_METHOD, { content } satisfies ModelTreeParams);
       if (ticket !== this.ticket) return;
       this.isStale = false;
-      this.say(problems.join("\n") || undefined);
-      this.show(projects);
+      const kinds = kindsInWords(content.kinds);
+      const isEmptied = projects.every(({ rows }) => rows.length === 0);
+      this.say([...problems, ...(kinds ? [`Only ${kinds}${isEmptied ? ": the model has none" : ""}.`] : [])].join("\n") || undefined);
+      this.receive(projects);
     } catch (error) {
       // While an analysis runs the server has no answer, and its end wakes the tree again.
       if (ticket !== this.ticket || isPendingAnalysisError(error)) return;
@@ -190,11 +225,11 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
         logError("Model tree request failed", error);
         this.say(error instanceof Error ? error.message : String(error));
       }
-      if (!this.projects) this.show([]);
+      if (!this.projects) this.receive([]);
     }
   }
 
-  private show(projects: readonly ModelTreeProject[]): void {
+  private receive(projects: readonly ModelTreeProject[]): void {
     this.projects = projects;
     this.answered();
     this.changed.fire();
@@ -235,7 +270,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
       ...(this.lastProject ? { projectUri: this.lastProject } : {}),
       line,
       character: isEmptyOrWhitespace ? character : Math.max(character, firstNonWhitespaceCharacterIndex),
-      everything: this.options.everything,
+      content: this.content,
     };
     try {
       const { path: found } = await this.handles.client.sendRequest<ModelTreePathResult>(MODEL_TREE_PATH_METHOD, params);
@@ -278,8 +313,8 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
   // Searching
   // ---------------------------------------------------------------------------------------------
 
-  get hidesSupport(): boolean {
-    return !this.options.everything;
+  get hidden(): string | undefined {
+    return hiddenInWords(this.content);
   }
 
   /** Opens the search. When it ends without a choice, the tree goes back to where it was. */
@@ -304,7 +339,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
 
   async search(query: string, isWanted: () => boolean): Promise<{ items: ElementItem[]; total: number } | undefined> {
     await this.firstAnswer;
-    const params: ModelTreeSearchParams = { query, everything: this.options.everything };
+    const params: ModelTreeSearchParams = { query, content: this.content };
     const found = await this.ask<ModelTreeSearchResult>(MODEL_TREE_SEARCH_METHOD, params, isWanted);
     // The server knows of a new project before the tree does.
     const isNew = ({ projectUri }: ModelTreePath) => !this.projects?.some((open) => open.projectUri === projectUri);
@@ -356,7 +391,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
 
   /** The level below an element or the libraries. */
   private async rows(project: ModelTreeProject, below: ModelTreeRowsParams["below"]): Promise<ModelTreeRow[]> {
-    const params: ModelTreeRowsParams = { projectUri: project.projectUri, below, everything: this.options.everything };
+    const params: ModelTreeRowsParams = { projectUri: project.projectUri, below, content: this.content };
     try {
       return (await this.ask<ModelTreeRowsResult>(MODEL_TREE_ROWS_METHOD, params))?.rows ?? [];
     } catch (error) {
@@ -425,7 +460,8 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
     isLibrary: boolean,
   ): ModelTreeItem[] {
     const ordered = this.options.alphabetical ? alphabetically(rows) : rows;
-    return ordered.map((row) => ({ kind: "element", project, parent, row, isRoot, isLibrary }));
+    const isShort = rows.filter(({ isContext }) => isContext).length <= MAX_OPENED;
+    return ordered.map((row) => ({ kind: "element", project, parent, row, isRoot, isLibrary, isOpened: row.isContext && !isLibrary && isShort }));
   }
 
   getTreeItem(item: ModelTreeItem): vscode.TreeItem {
@@ -435,6 +471,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
       const shown = new vscode.TreeItem(path.posix.basename(vscode.Uri.parse(projectUri).path), Expanded);
       shown.id = idOf(item);
       shown.iconPath = new vscode.ThemeIcon("root-folder");
+      shown.resourceUri = placeOfProject(item.project);
       return shown;
     }
     if (item.kind === "libraries") {
@@ -446,13 +483,21 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
     const { row, isRoot, isLibrary } = item;
     const file = fileOf(row);
     const label = labelOf(row);
-    const shown = new vscode.TreeItem(label, row.hasMembers ? Collapsed : None);
+    const shown = new vscode.TreeItem(label, row.hasMembers ? (item.isOpened ? Expanded : Collapsed) : None);
     shown.id = idOf(item);
     // No file is a level of the tree, so the top says which one declares it.
     shown.description = [descriptionOf(row), isRoot ? file : ""].filter(Boolean).join("  ");
     shown.accessibilityInformation = { label: `${label}, ${kindInWords(row.kind)}` };
     shown.iconPath = this.iconOf(item);
-    shown.contextValue = row.view !== null && !isLibrary ? "view" : undefined;
+    if (!isLibrary) shown.resourceUri = placeOfRow(row, item.project, isRoot);
+    // What its menu offers: see `view/item/context` in package.json.
+    shown.contextValue = [
+      "element",
+      row.isNamed ? "named" : "",
+      isSupport(row) ? "" : "traced",
+      isSupport(row) || isLibrary || /^(View|Viewpoint|Rendering)(Definition|Usage)$/.test(row.kind) ? "" : "viewable",
+      row.view !== null && !isLibrary ? "view" : "",
+    ].filter(Boolean).join(" ");
     shown.command = { command: "sysmvp.modelTree.open", title: "Go to Declaration", arguments: [item] };
     return shown;
   }
@@ -464,13 +509,44 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
     const about = `${labelOf(row)}\n${kindInWords(row.kind)}, ${fileOf(row)}:${row.source.range[0] + 1}`;
     shown.tooltip = about;
     try {
-      const params: ModelTreeDocumentationParams = { projectUri: project.projectUri, token: row.token };
-      const text = (await this.ask<ModelTreeDocumentationResult>(MODEL_TREE_DOCUMENTATION_METHOD, params, () => !token.isCancellationRequested))?.text;
+      const text = (await this.ofElement(row, project, () => !token.isCancellationRequested))?.documentation;
       if (text) shown.tooltip = `${about}\n\n${unwrapped(text)}`;
     } catch (error) {
       if (!isPendingAnalysisError(error) && !isClientNotRunningError(error)) logError("Model tree request failed", error);
     }
     return shown;
+  }
+
+  private ofElement({ token }: ModelTreeRow, { projectUri }: ModelTreeProject, isWanted?: () => boolean): Promise<ModelTreeElementResult | undefined> {
+    return this.ask<ModelTreeElementResult>(MODEL_TREE_ELEMENT_METHOD, { projectUri, token } satisfies ModelTreeElementParams, isWanted);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // The menu of a row
+  // ---------------------------------------------------------------------------------------------
+
+  async copyQualifiedName(item: ModelTreeItem | undefined): Promise<void> {
+    if (item?.kind !== "element") return;
+    try {
+      const name = (await this.ofElement(item.row, item.project))?.qualifiedName;
+      if (!name) return void vscode.window.showInformationMessage(`No name refers only to ${labelOf(item.row)}: it, or what it is in, shares its name or has none.`);
+      await vscode.env.clipboard.writeText(name);
+      vscode.window.setStatusBarMessage(`Copied ${name}`, 3000);
+    } catch (error) {
+      void vscode.window.showErrorMessage(`SysMVP could not read the name: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+
+  async showTrace(item: ModelTreeItem | undefined): Promise<void> {
+    if (item?.kind !== "element") return;
+    const anchor: Anchor = { modelUri: item.row.source.uri, projectUri: item.project.projectUri };
+    await vscode.commands.executeCommand(SHOW_TRACE_COMMAND, anchor, item.row.token);
+  }
+
+  async createView(item: ModelTreeItem | undefined): Promise<void> {
+    if (item?.kind !== "element") return;
+    const [line, character] = item.row.source.range;
+    await createViewAt(vscode.Uri.parse(item.row.source.uri), new vscode.Position(line, character));
   }
 }
 
@@ -493,10 +569,13 @@ export function registerModelTree(context: vscode.ExtensionContext, handles: Lsp
   const tree = new ModelTreeView(context.workspaceState, handles);
   const view = vscode.window.createTreeView(MODEL_TREE_VIEW_ID, { treeDataProvider: tree, showCollapseAll: true });
   tree.attach(view);
+  const problems = new ModelTreeProblems((file) => handles.client.diagnostics?.get(file) ?? []);
   const command = (name: string, run: (item?: ModelTreeItem) => Promise<void>) => vscode.commands.registerCommand(`sysmvp.modelTree.${name}`, run);
   context.subscriptions.push(
     tree,
     view,
+    problems,
+    vscode.window.registerFileDecorationProvider(problems),
     command("open", (item) => tree.open(item)),
     command("openView", async (item) => {
       if (item?.kind !== "element" || item.row.view === null) return;
@@ -506,8 +585,11 @@ export function registerModelTree(context: vscode.ExtensionContext, handles: Lsp
     }),
     command("sortAlphabetically", () => tree.choose("alphabetical", true)),
     command("sortByPosition", () => tree.choose("alphabetical", false)),
-    command("showEverything", () => tree.choose("everything", true)),
-    command("showDeclarations", () => tree.choose("everything", false)),
+    command("filter", () => tree.filter()),
+    command("changeFilter", () => tree.filter()),
+    command("showTrace", (item) => tree.showTrace(item)),
+    command("createView", (item) => tree.createView(item)),
+    command("copyQualifiedName", (item) => tree.copyQualifiedName(item)),
     command("search", () => tree.openSearch()),
     command("follow", () => tree.choose("following", true)),
     command("stopFollowing", () => tree.choose("following", false)),

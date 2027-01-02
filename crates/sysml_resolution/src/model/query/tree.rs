@@ -8,8 +8,16 @@ use crate::model::element_kind::element_kind;
 use crate::model::resolver::SemanticModel;
 use crate::model::span::document_range;
 use crate::model::{DeclarationId, DeclarationKind, ReferenceKind};
-use crate::tree_query::{TreeContent, TreeElement, TreePath};
+use crate::tree_query::{TreeContent, TreeElement, TreeKind, TreePath};
 use crate::{FeatureDirection, SymbolId, TextPosition};
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Standing {
+    /// A modeller names it or relates others with it.
+    Declaration,
+    /// It only supports the others.
+    Support,
+}
 
 impl<D> SemanticModel<D> {
     /// The elements no other one owns: those of the workspace, or those of its libraries.
@@ -190,6 +198,7 @@ impl<D> SemanticModel<D> {
                 .child_declarations(id)
                 .iter()
                 .any(|member| self.tree_lists(*member, content)),
+            is_context: !self.is_chosen(id, self.standing(id)?, content),
         })
     }
 
@@ -203,15 +212,48 @@ impl<D> SemanticModel<D> {
                 .is_some_and(|facts| facts.short_name.resolved().is_some())
     }
 
-    /// Whether `content` covers a declaration. What the language implies and the parts of an
-    /// expression are nobody's declarations.
+    /// Whether `content` covers a declaration.
     fn tree_lists(&self, id: DeclarationId, content: TreeContent) -> bool {
+        let Some(standing) = self.standing(id) else {
+            return false;
+        };
+        if standing == Standing::Support && !content.support {
+            return false;
+        }
+        // What owns a chosen element shows where it is.
+        self.is_chosen(id, standing, content)
+            || self
+                .child_declarations(id)
+                .iter()
+                .any(|member| self.tree_lists(*member, content))
+    }
+
+    /// Whether a declaration is of a kind asked for, or supports one that is.
+    fn is_chosen(&self, id: DeclarationId, standing: Standing, content: TreeContent) -> bool {
+        let subject = match standing {
+            Standing::Declaration => Some(id),
+            Standing::Support => self
+                .storage
+                .declaration(id)
+                .and_then(|declaration| declaration.owner),
+        };
+        content.kinds.is_empty()
+            || subject
+                .and_then(|id| {
+                    TreeKind::of(self.trace_kind(id)?, self.effective_membership_role(id))
+                })
+                .is_some_and(|kind| content.kinds.contains(kind))
+    }
+
+    /// What a declaration is for a reader, or `None` for what the language implies and the parts
+    /// of an expression, which are nobody's declarations.
+    fn standing(&self, id: DeclarationId) -> Option<Standing> {
         use ElementKind as K;
         let (Some(declaration), Some(facts)) = (
             self.storage.declaration(id),
             self.storage.declaration_facts(id),
         ) else {
-            return false;
+            return None;
         };
         // `transition first a accept s then b;` owns a succession and parameters nobody wrote,
         // and its row reads its trigger and its effect already.
@@ -222,10 +264,10 @@ impl<D> SemanticModel<D> {
             || facts.is_transition_link
             || facts.transition_feature_role.is_some();
         if is_part_of_transition && self.effective_name(id).is_none() {
-            return false;
+            return None;
         }
         let supports = match element_kind(declaration.kind) {
-            K::ConjugatedPortDefinition | K::FlowEnd | K::MultiplicityRange => return false,
+            K::ConjugatedPortDefinition | K::FlowEnd | K::MultiplicityRange => return None,
             K::Expression
             | K::BooleanExpression
             | K::LiteralExpression
@@ -240,7 +282,7 @@ impl<D> SemanticModel<D> {
             | K::Feature
                 if self.effective_name(id).is_none() =>
             {
-                return false
+                return None
             }
             K::Import | K::Expose | K::Documentation | K::Comment | K::TextualRepresentation => {
                 true
@@ -255,6 +297,10 @@ impl<D> SemanticModel<D> {
             ),
             _ => false,
         };
-        !supports || content == TreeContent::Everything
+        Some(if supports {
+            Standing::Support
+        } else {
+            Standing::Declaration
+        })
     }
 }

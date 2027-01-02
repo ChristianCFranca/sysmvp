@@ -318,15 +318,30 @@
         "category": "SysMVP"
       },
       {
-        "command": "sysmvp.modelTree.showEverything",
-        "title": "Show Imports, Comments and Successions",
+        "command": "sysmvp.modelTree.filter",
+        "title": "Filter...",
         "icon": "$(filter)",
         "category": "SysMVP"
       },
       {
-        "command": "sysmvp.modelTree.showDeclarations",
-        "title": "Hide Imports, Comments and Successions",
+        "command": "sysmvp.modelTree.changeFilter",
+        "title": "Change the Filter...",
         "icon": "$(filter-filled)",
+        "category": "SysMVP"
+      },
+      {
+        "command": "sysmvp.modelTree.showTrace",
+        "title": "Show in Traceability Tree",
+        "category": "SysMVP"
+      },
+      {
+        "command": "sysmvp.modelTree.createView",
+        "title": "Create View...",
+        "category": "SysMVP"
+      },
+      {
+        "command": "sysmvp.modelTree.copyQualifiedName",
+        "title": "Copy Qualified Name",
         "category": "SysMVP"
       },
       {
@@ -472,8 +487,28 @@
       "view/item/context": [
         {
           "command": "sysmvp.modelTree.openView",
-          "when": "view == sysmvpModelTree && viewItem == view",
+          "when": "view == sysmvpModelTree && viewItem =~ /\\bview\\b/",
           "group": "inline"
+        },
+        {
+          "command": "sysmvp.modelTree.openView",
+          "when": "view == sysmvpModelTree && viewItem =~ /\\bview\\b/",
+          "group": "1_show@1"
+        },
+        {
+          "command": "sysmvp.modelTree.showTrace",
+          "when": "view == sysmvpModelTree && viewItem =~ /\\btraced\\b/",
+          "group": "1_show@2"
+        },
+        {
+          "command": "sysmvp.modelTree.createView",
+          "when": "view == sysmvpModelTree && viewItem =~ /\\bviewable\\b/",
+          "group": "2_create@1"
+        },
+        {
+          "command": "sysmvp.modelTree.copyQualifiedName",
+          "when": "view == sysmvpModelTree && viewItem =~ /\\bnamed\\b/",
+          "group": "3_copy@1"
         }
       ],
       "view/title": [
@@ -493,13 +528,13 @@
           "group": "navigation@1"
         },
         {
-          "command": "sysmvp.modelTree.showEverything",
-          "when": "view == sysmvpModelTree && !sysmvp.modelTree.everything",
+          "command": "sysmvp.modelTree.filter",
+          "when": "view == sysmvpModelTree && !sysmvp.modelTree.filtered",
           "group": "navigation@2"
         },
         {
-          "command": "sysmvp.modelTree.showDeclarations",
-          "when": "view == sysmvpModelTree && sysmvp.modelTree.everything",
+          "command": "sysmvp.modelTree.changeFilter",
+          "when": "view == sysmvpModelTree && sysmvp.modelTree.filtered",
           "group": "navigation@2"
         },
         {
@@ -541,11 +576,23 @@
           "when": "false"
         },
         {
-          "command": "sysmvp.modelTree.showEverything",
+          "command": "sysmvp.modelTree.filter",
           "when": "false"
         },
         {
-          "command": "sysmvp.modelTree.showDeclarations",
+          "command": "sysmvp.modelTree.changeFilter",
+          "when": "false"
+        },
+        {
+          "command": "sysmvp.modelTree.showTrace",
+          "when": "false"
+        },
+        {
+          "command": "sysmvp.modelTree.createView",
+          "when": "false"
+        },
+        {
+          "command": "sysmvp.modelTree.copyQualifiedName",
           "when": "false"
         },
         {

@@ -125,7 +125,7 @@ pub fn model_tree_search(
     params: &ModelTreeSearchParams,
 ) -> ModelTreeSearchResult {
     let query = Query::new(&params.query);
-    let content = content(params.everything);
+    let content = content(&params.content);
     let mut found: Vec<(bool, Rank, usize, SymbolId)> = Vec::new();
     if !query.words.is_empty() {
         // Every project that uses a library reads the same file, and the first one speaks for it.
