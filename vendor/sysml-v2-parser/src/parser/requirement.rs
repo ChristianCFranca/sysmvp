@@ -754,12 +754,7 @@ fn subject_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<SubjectDecl>>
     let (input, header) = parse_feature_usage_header(input)?;
     // `= expr`, `default expr`, and `default = expr` all land on the shared `FeatureValue`
     // clause (`subject generateTorque default engine1.generateTorque;`, OMG spec Annex A).
-    let subsetting_value = header
-        .subsetting_value
-        .map(crate::parser::feature_value::wrap_bind_expression);
-    let (input, explicit_value) =
-        opt(crate::parser::feature_value::feature_value_part).parse(input)?;
-    let value = subsetting_value.or(explicit_value);
+    let (input, value) = opt(crate::parser::feature_value::feature_value_part).parse(input)?;
     // `SubjectUsage` completes through `UsageBody = DefinitionBody` (SysML textual BNF 1419,
     // 305-315; Pilot `SysML.xtext` 2053, 592-605). The body is part of this member's syntax,
     // so retain it rather than parsing a constraint-body surrogate and discarding its members.
@@ -869,15 +864,14 @@ fn require_constraint_member(input: Input<'_>) -> IResult<Input<'_>, Node<Requir
     // reference form directly after its `OwnedReferenceSubsetting` (`assume c1 [0..*];`,
     // RequirementTest.sysml). The part is `FeatureSpecialization* MultiplicityPart?
     // FeatureSpecialization*`; only the declared form has a `ValuePart`.
-    let (input, mut specializations) =
-        crate::parser::usage::feature_specializations_before_value(input)?;
+    let (input, mut specializations) = crate::parser::usage::feature_specializations(input)?;
     let (input, multiplicity) = opt(preceded(
         ws_and_notes,
         crate::parser::usage::multiplicity_node,
     ))
     .parse(input)?;
     let input = if multiplicity.is_some() {
-        let (input, trailing) = crate::parser::usage::feature_specializations_before_value(input)?;
+        let (input, trailing) = crate::parser::usage::feature_specializations(input)?;
         specializations.extend(trailing);
         input
     } else {

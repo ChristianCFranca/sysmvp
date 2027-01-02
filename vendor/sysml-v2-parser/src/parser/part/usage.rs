@@ -99,9 +99,7 @@ fn part_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<PartUsage>> {
                 typing: header.typing,
                 multiplicity: header.multiplicity,
                 multiplicity_modifiers: header.multiplicity_modifiers,
-                subsets: header
-                    .subsets
-                    .map(|relationship| (relationship, header.subsetting_value)),
+                subsets: header.subsets,
                 redefines: header.redefines,
                 references: header.references,
                 crosses: header.crosses,
@@ -1025,11 +1023,7 @@ fn interface_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<InterfaceU
     } else {
         (input, None)
     };
-    let value = value
-        .or(header
-            .subsetting_value
-            .map(crate::parser::feature_value::wrap_bind_expression))
-        .map(Box::new);
+    let value = value.map(Box::new);
     let (input, _) = ws_and_notes(input)?;
     if input.fragment().starts_with(b"connect") {
         let (input, _) = tag(&b"connect"[..]).parse(input)?;
@@ -1185,7 +1179,6 @@ pub(crate) fn part_ref_usage(input: Input<'_>) -> IResult<Input<'_>, Node<RefDec
         usage_ordered_modifier(crate::ast::MultiplicityModifiers::default(), input)?;
     let (input, subsets) =
         opt(preceded(ws_and_notes, crate::parser::usage::subsetting)).parse(input)?;
-    let subsets = subsets.map(|(target, _value)| target);
     let (input, references) = many0(crate::parser::usage::reference_subsetting).parse(input)?;
     let (input, value) = opt(preceded(
         preceded(ws_and_notes, tag(&b"="[..])),
@@ -2272,10 +2265,7 @@ mod short_name_tests {
             Some(1)
         );
         assert_eq!(
-            node.value
-                .subsets
-                .as_ref()
-                .map(|(n, _)| n.value.target.len()),
+            node.value.subsets.as_ref().map(|n| n.value.target.len()),
             Some(1)
         );
     }

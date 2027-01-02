@@ -92,6 +92,13 @@ fn a_list_of_types_survives_a_round_trip() {
         "part def P { binding x : A, B bind a = b; }",
         "part def P { binding : A, B bind a = b; }",
         "part def P { binding defined by A, B bind a = b; }",
+        "part def P { flow of x : A, B from p.a to q.b; }",
+        "part def P { flow of x defined by A, B from p.a to q.b; }",
+        "part def P { flow f of x : A, B [1..2] = y from p.a to q.b; }",
+        "part def P { flow of A from p.a to q.b; }",
+        "part def P { succession flow of x : A, B from p.a to q.b; }",
+        "part def P { message of x : A, B from p to q; }",
+        "part def P { message m of x : A, B; }",
     ];
     for member in members {
         let source = format!("package P {{ {member} }}");
@@ -116,6 +123,82 @@ fn a_list_of_types_is_refused_where_the_grammar_has_none() {
         "part def P { binding x : A, bind a = b; }",
         "metadata x : A, B;",
     ] {
+        let source = format!("package P {{ {member} }}");
+        assert!(sysml_v2_parser::parse(&source).is_err(), "{member}");
+    }
+}
+
+/// The value after a subsetting belongs to the usage (`UsageCompletion = ValuePart? UsageBody`,
+/// SysML 2.0 8.2.2.6.2). The subsetting clause took it, where nothing that reads the value of the
+/// usage looked for it.
+#[test]
+fn a_value_after_a_subsetting_is_the_value_of_the_usage() {
+    let members = [
+        ("part x :> w", ""),
+        ("part x : A :> w", ""),
+        ("part x :> w, z", ""),
+        ("part x subsets w", ""),
+        ("part x :> w :>> z", ""),
+        ("attribute x :> w", ""),
+        ("attribute :> w", ""),
+        ("item x :> w", ""),
+        ("port x :> w", ""),
+        ("action x :> w", ""),
+        ("state x :> w", ""),
+        ("calc x :> w", ""),
+        ("constraint x :> w", ""),
+        ("requirement x :> w", ""),
+        ("concern x :> w", ""),
+        ("use case x :> w", ""),
+        ("view x :> w", ""),
+        ("rendering x :> w", ""),
+        ("occurrence x :> w", ""),
+        ("ref x :> w", ""),
+        ("enum x :> w", ""),
+        ("flow x :> w", ""),
+        ("part def P { perform action x :> w", "}"),
+        ("part def P { exhibit state x :> w", "}"),
+        ("part def P { assert constraint x :> w", "}"),
+        ("use case def U { include use case x :> w", "}"),
+        ("requirement def R { subject x :> w", "}"),
+        ("requirement def R { actor x :> w", "}"),
+        ("requirement def R { stakeholder x :> w", "}"),
+        ("action def D { in x :> w", "}"),
+    ];
+    for (member, close) in members {
+        for operator in ["=", ":=", "default ="] {
+            let source = format!("package P {{ {member} {operator} y; {close} }}");
+            let document =
+                sysml_v2_parser::parse(&source).unwrap_or_else(|e| panic!("{source}: {e:?}"));
+            let mut values = Values::default();
+            sysml_v2_parser::ast::visit::walk_root_namespace(&mut values, &document.root);
+            assert_eq!(values.0, 1, "{source}");
+            let emitted = sysml_v2_parser::emit_sysml(&document)
+                .unwrap_or_else(|e| panic!("{source}: {e:?}"));
+            let words = |text: &str| text.split_whitespace().collect::<String>();
+            assert_eq!(words(&emitted), words(&source), "{source}");
+        }
+    }
+}
+
+#[derive(Default)]
+struct Values(usize);
+
+impl sysml_v2_parser::ast::visit::Visitor for Values {
+    fn visit_feature_value(
+        &mut self,
+        node: &sysml_v2_parser::ast::Node<sysml_v2_parser::ast::FeatureValue>,
+    ) {
+        self.0 += 1;
+        sysml_v2_parser::ast::visit::walk_feature_value(self, node);
+    }
+}
+
+/// An allocation has no `ValuePart` (`AllocationUsageDeclaration`), and the value ends the
+/// declaration, so no specialization follows it.
+#[test]
+fn a_value_after_a_subsetting_is_refused_where_the_grammar_has_none() {
+    for member in ["allocation x :> w = y;", "part x :> w = y :> z;"] {
         let source = format!("package P {{ {member} }}");
         assert!(sysml_v2_parser::parse(&source).is_err(), "{member}");
     }

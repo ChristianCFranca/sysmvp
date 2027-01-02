@@ -452,7 +452,7 @@ impl SemanticModelBuilder {
                 None,
             )?;
         }
-        if let Some((relationship, _)) = &node.value.subsets {
+        if let Some(relationship) = &node.value.subsets {
             self.lower_subsetting_relationship(document, declaration, relationship)?;
         }
         if let Some(relationship) = &node.value.redefines {

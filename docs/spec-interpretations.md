@@ -318,6 +318,12 @@ verification, case, constraint, concern, viewpoint or stakeholder usage, and on 
 body (`ActionBody`), and a `stakeholder` is a usage like any other, with multiplicity,
 specializations, value and body.
 
+The value after a subsetting, `part x :> y = z;`, is the value of the usage as well, not part of the
+clause. Until 2027-01-02 it was read as part of the clause in almost every usage and then dropped, so a
+name that nothing declares passed without a word. An `allocation`, which has no `ValuePart`, took such a
+value only there and now refuses it as it does everywhere else. Fixture:
+[values_after_subsetting](../tests/snapshots/conformance/values_after_subsetting.md).
+
 Still a syntax error, because the grammar has no `ValuePart` there: the forms that only name an
 element (`require c = x`, `assert c = x`, `render r = x`), an `allocation x = y allocate a to b`, and a
 payload without a type (`accept x = y`; `PayloadFeature` wants a specialization before the value). The
@@ -337,7 +343,11 @@ the grammar gives that list to every usage that has a `UsageDeclaration` or a `P
 2027-01-02 a few usages took one type and refused the comma as a syntax error: `actor x : A, B;`, the
 parameters `in`, `out` and `inout`, the payload of `accept`, `do action x : A, B` in a transition, and
 the declaration of a `succession` or a `binding`. An actor also takes every specialization that other
-usages take, such as `actor x :> y;`.
+usages take, such as `actor x :> y;`. The payload of a flow or a message, `flow of x : A, B from ...`,
+took the list and read only its first type, so a second type that nothing declares went unnoticed.
+
+`of x : A, B` carries one thing that is both, so `flow_item_type_incompatible` is given only when none
+of the types is related to what an end of the flow holds.
 
 Some usages accept the list as text and then refuse it by a rule of their own, which is unchanged: a
 constraint, calculation, requirement, case or view has one definition (`invalid_usage_type`), and so
@@ -345,7 +355,8 @@ has an end of a connection (`association_end_type_not_one`). `metadata x : A, B;
 because `MetadataUsageDeclaration` takes a single `OwnedFeatureTyping` (8.2.2.27).
 
 Fixture, each form with a valid list and with a second type that nothing declares:
-[usage_type_lists](../tests/snapshots/conformance/usage_type_lists.md).
+[usage_type_lists](../tests/snapshots/conformance/usage_type_lists.md). Payloads against the ends of
+their flow: [flow_item_type](../tests/snapshots/conformance/flow_item_type.md).
 
 ### The name of an unnamed `return`
 

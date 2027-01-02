@@ -338,7 +338,7 @@ impl SemanticModelBuilder {
                         direction,
                     )?;
                 }
-                FeatureSpecialization::Subsetting { relationship, .. }
+                FeatureSpecialization::Subsetting(relationship)
                 | FeatureSpecialization::Redefinition(relationship) => {
                     self.lower_subsetting_relationship(document, declaration, relationship)?;
                 }

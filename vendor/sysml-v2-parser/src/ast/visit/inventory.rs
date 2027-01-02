@@ -2928,11 +2928,7 @@ macro_rules! ast_traversal {
             }
             visitor.visit_multiplicity_modifiers(multiplicity_modifiers);
             if let Some(inner) = subsets {
-                let (tuple_0, tuple_1) = inner;
-                visitor.visit_subsetting_relationship(tuple_0);
-                if let Some(inner) = tuple_1 {
-                    visitor.visit_expression(inner);
-                }
+                visitor.visit_subsetting_relationship(inner);
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
@@ -3197,11 +3193,7 @@ macro_rules! ast_traversal {
             }
             visitor.visit_multiplicity_modifiers(multiplicity_modifiers);
             if let Some(inner) = subsets {
-                let (tuple_0, tuple_1) = inner;
-                visitor.visit_subsetting_relationship(tuple_0);
-                if let Some(inner) = tuple_1 {
-                    visitor.visit_expression(inner);
-                }
+                visitor.visit_subsetting_relationship(inner);
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
@@ -3886,11 +3878,7 @@ macro_rules! ast_traversal {
             }
             visitor.visit_multiplicity_modifiers(multiplicity_modifiers);
             if let Some(inner) = subsets {
-                let (tuple_0, tuple_1) = inner;
-                visitor.visit_subsetting_relationship(tuple_0);
-                if let Some(inner) = tuple_1 {
-                    visitor.visit_expression(inner);
-                }
+                visitor.visit_subsetting_relationship(inner);
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
@@ -4454,11 +4442,8 @@ macro_rules! ast_traversal {
                 visitor.visit_multiplicity(inner);
             }
             visitor.visit_multiplicity_modifiers(multiplicity_modifiers);
-            if let Some((relationship, expression)) = subsets {
-                visitor.visit_subsetting_relationship(relationship);
-                if let Some(expression) = expression {
-                    visitor.visit_expression(expression);
-                }
+            if let Some(inner) = subsets {
+                visitor.visit_subsetting_relationship(inner);
             }
             if let Some(inner) = redefines {
                 visitor.visit_subsetting_relationship(inner);
@@ -5960,14 +5945,13 @@ macro_rules! ast_traversal {
         pub fn walk_payload_feature<V: $Visitor>(visitor: &mut V, node: &$($mutability)? Node<PayloadFeature>) {
             visitor.enter_node(&$($mutability)? node.span);
             visitor.visit_span(&$($mutability)? node.span);
-            let PayloadFeature { name, type_name, type_is_conjugated, multiplicity, value } = &$($mutability)? node.value;
+            let PayloadFeature { name, typing, multiplicity, value } = &$($mutability)? node.value;
             if let Some(inner) = name {
                 visitor.visit_declaration_name(inner);
             }
-            if let Some(inner) = type_name {
-                visitor.visit_qualified_reference(inner);
+            if let Some(inner) = typing {
+                visitor.visit_typing_relationship(inner);
             }
-            let _ = type_is_conjugated;
             if let Some(inner) = multiplicity {
                 visitor.visit_multiplicity(inner);
             }
@@ -6196,10 +6180,7 @@ macro_rules! ast_traversal {
             if let Some(inner) = typing { visitor.visit_typing_relationship(inner); }
             if let Some(inner) = multiplicity { visitor.visit_multiplicity(inner); }
             visitor.visit_multiplicity_modifiers(multiplicity_modifiers);
-            if let Some((relationship, value)) = subsets {
-                visitor.visit_subsetting_relationship(relationship);
-                if let Some(value) = value { visitor.visit_expression(value); }
-            }
+            if let Some(inner) = subsets { visitor.visit_subsetting_relationship(inner); }
             if let Some(inner) = redefines { visitor.visit_subsetting_relationship(inner); }
             for inner in references { visitor.visit_single_target_subsetting(inner); }
             for inner in crosses { visitor.visit_single_target_subsetting(inner); }
@@ -8650,13 +8631,10 @@ macro_rules! ast_traversal {
         pub fn walk_feature_specialization<V: $Visitor>(visitor: &mut V, node: &$($mutability)? FeatureSpecialization) {
             match node {
                 FeatureSpecialization::Typing(inner) => visitor.visit_typing_relationship(inner),
-                FeatureSpecialization::Subsetting { relationship, value } => {
-                    visitor.visit_subsetting_relationship(relationship);
-                    if let Some(value) = value { visitor.visit_expression(value); }
-                }
                 FeatureSpecialization::ReferenceSubsetting(inner)
                 | FeatureSpecialization::CrossSubsetting(inner) => visitor.visit_single_target_subsetting(inner),
-                FeatureSpecialization::Redefinition(inner) => visitor.visit_subsetting_relationship(inner),
+                FeatureSpecialization::Subsetting(inner)
+                | FeatureSpecialization::Redefinition(inner) => visitor.visit_subsetting_relationship(inner),
             }
         }
 

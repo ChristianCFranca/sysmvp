@@ -81,12 +81,8 @@ pub(crate) fn emit_part_usage(
         }
         emit_multiplicity_modifiers(w, &usage.multiplicity_modifiers);
     }
-    if let Some((subsets, subset_value)) = &usage.subsets {
+    if let Some(subsets) = &usage.subsets {
         emit_subsetting_clause(w, &subsets.value)?;
-        if let Some(expr) = subset_value {
-            w.push_str(" = ");
-            emit_expression(w, &expr.value)?;
-        }
     }
     if !target_only {
         if let Some(redefines) = &usage.redefines {
@@ -105,15 +101,7 @@ pub(crate) fn emit_part_usage(
         emit_multiplicity_modifiers(w, &usage.multiplicity_modifiers);
     }
     if let Some(value) = &usage.value {
-        // Avoid double-emitting when subsets already carried `= expr`.
-        if usage
-            .subsets
-            .as_ref()
-            .and_then(|(_, v)| v.as_ref())
-            .is_none()
-        {
-            emit_feature_value(w, value)?;
-        }
+        emit_feature_value(w, value)?;
     }
     emit_part_usage_body(w, path, &usage.body)
 }
@@ -802,12 +790,8 @@ pub(crate) fn emit_port_usage(
         emit_multiplicity(w, &mult.value)?;
     }
     emit_multiplicity_modifiers(w, &usage.multiplicity_modifiers);
-    if let Some((subsets, subset_value)) = &usage.subsets {
+    if let Some(subsets) = &usage.subsets {
         emit_subsetting_clause(w, &subsets.value)?;
-        if let Some(expr) = subset_value {
-            w.push_str(" = ");
-            emit_expression(w, &expr.value)?;
-        }
     }
     if !target_only {
         if let Some(redefines) = &usage.redefines {
@@ -820,14 +804,7 @@ pub(crate) fn emit_port_usage(
         emit_subsetting_clause(w, &intersects.value)?;
     }
     if let Some(value) = &usage.value {
-        if usage
-            .subsets
-            .as_ref()
-            .and_then(|(_, v)| v.as_ref())
-            .is_none()
-        {
-            emit_feature_value(w, value)?;
-        }
+        emit_feature_value(w, value)?;
     }
     emit_port_body(w, path, &usage.body)
 }
@@ -1848,6 +1825,14 @@ pub(crate) fn emit_typing_clause(
         crate::ast::TypingSpelling::DefinedBy => w.push_str(" defined by "),
         crate::ast::TypingSpelling::TypedBy => w.push_str(" typed by "),
     }
+    emit_typing_targets(w, typing)
+}
+
+/// The types of a typing clause, without the operator before them.
+pub(crate) fn emit_typing_targets(
+    w: &mut EmitWriter<'_>,
+    typing: &TypingRelationship,
+) -> Result<(), EmitError> {
     if typing.is_conjugated {
         w.push_char('~');
     }
@@ -2273,12 +2258,8 @@ pub(crate) fn emit_enum_def(
                             emit_multiplicity(w, &multiplicity.value)?;
                         }
                         emit_multiplicity_modifiers(w, &value.multiplicity_modifiers);
-                        if let Some((subsets, subset_value)) = &value.subsets {
+                        if let Some(subsets) = &value.subsets {
                             emit_subsetting_clause(w, &subsets.value)?;
-                            if let Some(expression) = subset_value {
-                                w.push_str(" = ");
-                                emit_expression(w, &expression.value)?;
-                            }
                         }
                         if let Some(redefines) = &value.redefines {
                             emit_subsetting_clause(w, &redefines.value)?;
@@ -2297,14 +2278,7 @@ pub(crate) fn emit_enum_def(
                             emit_subsetting_clause(w, &intersects.value)?;
                         }
                         if let Some(initializer) = &value.value {
-                            if value
-                                .subsets
-                                .as_ref()
-                                .and_then(|(_, expression)| expression.as_ref())
-                                .is_none()
-                            {
-                                emit_feature_value(w, initializer)?;
-                            }
+                            emit_feature_value(w, initializer)?;
                         }
                         emit_part_usage_body(w, path, &value.body)?;
                     }
@@ -2482,12 +2456,8 @@ pub(crate) fn emit_connection_usage(
         emit_multiplicity(w, &mult.value)?;
     }
     emit_multiplicity_modifiers(w, &usage.multiplicity_modifiers);
-    if let Some((subsets, subset_value)) = &usage.subsets {
+    if let Some(subsets) = &usage.subsets {
         emit_subsetting_clause(w, &subsets.value)?;
-        if let Some(expr) = subset_value {
-            w.push_str(" = ");
-            emit_expression(w, &expr.value)?;
-        }
     }
     if let Some(clause) = &usage.redefines {
         emit_subsetting_clause(w, &clause.value)?;
@@ -2498,14 +2468,7 @@ pub(crate) fn emit_connection_usage(
         emit_subsetting_clause(w, &clause.value)?;
     }
     if let Some(value) = &usage.value {
-        if usage
-            .subsets
-            .as_ref()
-            .and_then(|(_, v)| v.as_ref())
-            .is_none()
-        {
-            emit_feature_value(w, value)?;
-        }
+        emit_feature_value(w, value)?;
     }
     if let Some(connector) = &usage.connector {
         w.push_str(" connect ");

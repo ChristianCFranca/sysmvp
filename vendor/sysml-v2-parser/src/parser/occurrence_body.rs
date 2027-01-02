@@ -313,10 +313,7 @@ fn occurrence_usage_tail(
     // Specializations therefore end before the body. A speculative post-body `:>>` previously
     // stole the next anonymous feature binding from this enclosing occurrence body, then failed
     // when that sibling's `=` was not a terminator for the nested occurrence.
-    let subsets = trailing_clauses
-        .subsets
-        .map(|(name, _filter)| name)
-        .or_else(|| leading_clauses.subsets.map(|(name, _filter)| name));
+    let subsets = trailing_clauses.subsets.or(leading_clauses.subsets);
     let redefines = trailing_clauses.redefines.or(leading_clauses.redefines);
     let references = crate::parser::usage::append_single_target_subsettings(
         leading_clauses.references,

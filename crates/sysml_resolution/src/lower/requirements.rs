@@ -890,7 +890,7 @@ impl SemanticModelBuilder {
             if let Some(relationship) = &usage.value.typing {
                 self.lower_typing_relationship(document, included, relationship)?;
             }
-            if let Some((relationship, _)) = &usage.value.subsets {
+            if let Some(relationship) = &usage.value.subsets {
                 self.lower_subsetting_relationship(document, included, relationship)?;
             }
             if let Some(relationship) = &usage.value.redefines {

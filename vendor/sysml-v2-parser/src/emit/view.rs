@@ -478,15 +478,8 @@ pub(crate) fn emit_feature_specializations(
             crate::ast::FeatureSpecialization::Typing(typing) => {
                 emit_typing_clause(w, &typing.value)?
             }
-            crate::ast::FeatureSpecialization::Subsetting {
-                relationship,
-                value,
-            } => {
+            crate::ast::FeatureSpecialization::Subsetting(relationship) => {
                 emit_subsetting_clause(w, &relationship.value)?;
-                if let Some(value) = value {
-                    w.push_str(" = ");
-                    emit_expression(w, &value.value)?;
-                }
             }
             crate::ast::FeatureSpecialization::ReferenceSubsetting(relationship) => {
                 super::structure::emit_single_target_subsettings(

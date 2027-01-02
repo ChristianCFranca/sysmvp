@@ -345,7 +345,7 @@ pub(crate) fn walk_part_def_body_element_type_refs(
                         .value
                         .subsets
                         .as_ref()
-                        .map(|(relationship, _)| &relationship.value),
+                        .map(|relationship| &relationship.value),
                 ),
                 out,
             );
@@ -368,7 +368,7 @@ pub(crate) fn walk_part_usage_type_refs(
         subsetting_target(document, part_usage.redefines.as_deref()),
         out,
     );
-    if let Some((subsets, _)) = &part_usage.subsets {
+    if let Some(subsets) = &part_usage.subsets {
         for target in &subsets.value.target {
             push_optional_type_reference(reference_text(document, Some(*target)).as_deref(), out);
         }
@@ -443,7 +443,7 @@ pub(crate) fn walk_port_usage_type_refs(
     );
     push_single_target_references(document, &port_usage.references, out);
     push_single_target_references(document, &port_usage.crosses, out);
-    if let Some((subsets, _)) = &port_usage.subsets {
+    if let Some(subsets) = &port_usage.subsets {
         for target in &subsets.value.target {
             push_optional_type_reference(reference_text(document, Some(*target)).as_deref(), out);
         }

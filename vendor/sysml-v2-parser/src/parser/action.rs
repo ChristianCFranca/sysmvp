@@ -215,11 +215,8 @@ fn action_ref_decl_inner(input: Input<'_>) -> IResult<Input<'_>, Node<crate::ast
     // `:>` subsets, independent of the `:>>` redefinition above: `derived ref action deferred :
     // ActionUsage :> Metadata::metadataItems;`. Without this the clause reached the
     // skip-to-terminator below and was swallowed whole.
-    let (input, subsets) = opt(preceded(
-        ws_and_notes,
-        crate::parser::usage::subsetting_before_value,
-    ))
-    .parse(input)?;
+    let (input, subsets) =
+        opt(preceded(ws_and_notes, crate::parser::usage::subsetting)).parse(input)?;
     let (input, references) =
         nom::multi::many0(crate::parser::usage::reference_subsetting).parse(input)?;
     // The whole `ValuePart` (`=`, `:=`, `default`, `default :=`), as the part-body route keeps
@@ -2935,7 +2932,7 @@ pub(crate) fn action_usage(input: Input<'_>) -> IResult<Input<'_>, Node<ActionUs
     };
     // Feature-style header: typing, multiplicity, ordered/nonunique, subsets/redefines.
     // Plain `usage_header` drops `[0..*]` (Systems Library `performedActions`).
-    let (input, leading) = crate::parser::usage::specialization_clauses_before_value(input)?;
+    let (input, leading) = crate::parser::usage::specialization_clauses(input)?;
     let (input, leading_type_result) = crate::parser::usage::optional_typings(input)?;
     let (input, multiplicity) =
         nom::combinator::opt(crate::parser::usage::multiplicity_node).parse(input)?;
@@ -2951,7 +2948,7 @@ pub(crate) fn action_usage(input: Input<'_>) -> IResult<Input<'_>, Node<ActionUs
     };
     // The trailing clauses stop before a `= expr`: that is this usage's `ValuePart`, parsed
     // below, not part of a subsetting.
-    let (input, trailing) = crate::parser::usage::specialization_clauses_before_value(input)?;
+    let (input, trailing) = crate::parser::usage::specialization_clauses(input)?;
     let type_result = leading_type_result.or(trailing_type_result);
     let (input, type_result) = match type_result {
         Some(type_result) => (input, Some(type_result)),
@@ -2959,11 +2956,7 @@ pub(crate) fn action_usage(input: Input<'_>) -> IResult<Input<'_>, Node<ActionUs
     };
     let (type_ref_span, type_name, typing) =
         crate::parser::usage::typing_reference_fields_from_result(type_result);
-    let subsets = trailing
-        .subsets
-        .clone()
-        .or(leading.subsets.clone())
-        .map(|(target, _)| target);
+    let subsets = trailing.subsets.clone().or(leading.subsets.clone());
     let redefines = trailing.redefines.clone().or(leading.redefines.clone());
     let references = crate::parser::usage::append_single_target_subsettings(
         leading.references,

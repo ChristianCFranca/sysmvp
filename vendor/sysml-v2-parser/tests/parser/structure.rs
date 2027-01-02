@@ -1272,7 +1272,7 @@ part def Carrier {
             .value
             .subsets
             .as_ref()
-            .map(|(relationship, _)| relationship.value.target.len()),
+            .map(|relationship| relationship.value.target.len()),
         Some(1)
     );
     assert_eq!(
@@ -1327,7 +1327,7 @@ part def Carrier {
             .value
             .subsets
             .as_ref()
-            .map(|(relationship, _)| relationship.value.target.len()),
+            .map(|relationship| relationship.value.target.len()),
         Some(1)
     );
 }
@@ -1374,7 +1374,7 @@ part def Carrier {
             .value
             .subsets
             .as_ref()
-            .map(|(relationship, _)| relationship.value.target.len()),
+            .map(|relationship| relationship.value.target.len()),
         Some(1)
     );
 }
@@ -1416,7 +1416,7 @@ part def Carrier {
             .value
             .subsets
             .as_ref()
-            .map(|(relationship, _)| relationship.value.target.len()),
+            .map(|relationship| relationship.value.target.len()),
         Some(2)
     );
     assert_eq!(
@@ -2171,7 +2171,7 @@ part def Carrier {
             .value
             .subsets
             .as_ref()
-            .map(|(relationship, _)| relationship.value.target.len()),
+            .map(|relationship| relationship.value.target.len()),
         Some(1)
     );
 }
@@ -2225,7 +2225,7 @@ part def Carrier {
             .value
             .subsets
             .as_ref()
-            .map(|(relationship, _)| relationship.value.target.len()),
+            .map(|relationship| relationship.value.target.len()),
         Some(1)
     );
 }
@@ -2267,7 +2267,7 @@ part def Carrier {
             .value
             .subsets
             .as_ref()
-            .map(|(relationship, _)| relationship.value.target.len()),
+            .map(|relationship| relationship.value.target.len()),
         Some(2)
     );
     assert_eq!(

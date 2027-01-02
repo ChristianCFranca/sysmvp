@@ -163,12 +163,8 @@ pub(crate) fn emit_usage_declaration(
         emit_multiplicity(w, &multiplicity.value)?;
     }
     emit_multiplicity_modifiers(w, &declaration.multiplicity_modifiers);
-    if let Some((subsets, value)) = &declaration.subsets {
+    if let Some(subsets) = &declaration.subsets {
         emit_subsetting_clause(w, &subsets.value)?;
-        if let Some(value) = value {
-            w.push_str(" = ");
-            emit_expression(w, &value.value)?;
-        }
     }
     super::structure::emit_usage_declaration_relationships(w, declaration)?;
     Ok(())
@@ -217,12 +213,8 @@ fn emit_for_variable_declaration(
         emit_multiplicity(w, &multiplicity.value)?;
     }
     emit_multiplicity_modifiers(w, &declaration.multiplicity_modifiers);
-    if let Some((subsets, value)) = &declaration.subsets {
+    if let Some(subsets) = &declaration.subsets {
         emit_subsetting_clause(w, &subsets.value)?;
-        if let Some(value) = value {
-            w.push_str(" = ");
-            emit_expression(w, &value.value)?;
-        }
     }
     super::structure::emit_usage_declaration_relationships(w, declaration)?;
     Ok(())
@@ -1444,12 +1436,8 @@ pub(crate) fn emit_flow_usage(
                 emit_multiplicity(w, &multiplicity.value)?;
             }
             emit_multiplicity_modifiers(w, &declaration.multiplicity_modifiers);
-            if let Some((subsets, value)) = &declaration.subsets {
+            if let Some(subsets) = &declaration.subsets {
                 emit_subsetting_clause(w, &subsets.value)?;
-                if let Some(value) = value {
-                    w.push_str(" = ");
-                    emit_expression(w, &value.value)?;
-                }
             }
             super::structure::emit_usage_declaration_relationships(w, declaration)?;
             if let Some(value) = value {
@@ -1460,15 +1448,15 @@ pub(crate) fn emit_flow_usage(
                 let feature = &payload.value.feature.value;
                 if let Some(n) = feature.name {
                     w.push_declaration_name(&format!("{path}/payload[{index}]"), n)?;
-                    if feature.type_name.is_some() || feature.multiplicity.is_some() {
-                        w.push_str(" : ");
-                    }
                 }
-                if let Some(ty) = feature.type_name {
-                    if feature.type_is_conjugated {
-                        w.push_char('~');
+                if let Some(typing) = &feature.typing {
+                    if feature.name.is_some() {
+                        emit_typing_clause(w, &typing.value)?;
+                    } else {
+                        // `PayloadFeature = ... | OwnedFeatureTyping`: a payload without a name is
+                        // its type alone, with no typing operator.
+                        super::structure::emit_typing_targets(w, &typing.value)?;
                     }
-                    w.push_qualified_reference(path, ty)?;
                 }
                 if let Some(mult) = &feature.multiplicity {
                     emit_multiplicity(w, &mult.value)?;
@@ -1698,12 +1686,8 @@ pub(crate) fn emit_guarded_succession(
             emit_multiplicity(w, &multiplicity.value)?;
         }
         emit_multiplicity_modifiers(w, &declaration.multiplicity_modifiers);
-        if let Some((subsets, value)) = &declaration.subsets {
+        if let Some(subsets) = &declaration.subsets {
             emit_subsetting_clause(w, &subsets.value)?;
-            if let Some(value) = value {
-                w.push_str(" = ");
-                emit_expression(w, &value.value)?;
-            }
         }
         super::structure::emit_usage_declaration_relationships(w, declaration)?;
         w.push_char(' ');

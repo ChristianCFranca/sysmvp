@@ -1108,52 +1108,7 @@ impl<D> SemanticModel<D> {
             }
             let payloads = self.authored_references(id, &[ReferenceKind::FlowPayloadType]);
             let before = diagnostics.len();
-            for (payload_reference_id, payload_reference) in payloads.iter().copied() {
-                let Some(payload) = self.settled_target(payload_reference_id) else {
-                    continue;
-                };
-                let mut unrelated_ends = Vec::new();
-                for end in self
-                    .settled_targets(id, &[ReferenceKind::FlowSource, ReferenceKind::FlowTarget])
-                {
-                    if !self.holds_flow_payload(end) {
-                        continue;
-                    }
-                    let end_types = self.types.effective_types(end);
-                    if end_types.is_empty() {
-                        continue;
-                    }
-                    // Every type of the end constrains what it holds, so the payload must be
-                    // comparable with each of them; the implicit library base types (`Item`)
-                    // are comparable with any item payload and never decide this alone.
-                    let related = end_types
-                        .iter()
-                        .all(|(end_type, _)| self.types_may_be_related(payload, *end_type));
-                    if !related && !unrelated_ends.contains(&end) {
-                        unrelated_ends.push(end);
-                    }
-                }
-                let Some(first) = unrelated_ends.first().copied() else {
-                    continue;
-                };
-                let mut diagnostic = self.reference_message_diagnostic(
-                    payload_reference,
-                    DiagnosticCode::FlowItemTypeIncompatible,
-                    DiagnosticSeverity::Warning,
-                    format!(
-                        "Flow payload '{}' is unrelated to the type of '{}' at this flow's end.",
-                        self.display_name(payload),
-                        self.known_name(first)
-                    ),
-                    None,
-                )?;
-                diagnostic.related = unrelated_ends
-                    .iter()
-                    .map(|end| self.related_declaration(*end, RELATED_FLOW_END))
-                    .collect::<Result<Vec<_>, _>>()?
-                    .into_boxed_slice();
-                diagnostics.push(diagnostic);
-            }
+            self.collect_unrelated_payload(id, &payloads, diagnostics)?;
             if diagnostics.len() == before {
                 self.collect_unrelated_flow_ends(id, &payloads, diagnostics)?;
             }
@@ -1162,6 +1117,84 @@ impl<D> SemanticModel<D> {
             }
         }
         Ok(reported)
+    }
+
+    /// Reports a flow whose `of` types are all unrelated to what one of its ends holds.
+    ///
+    /// `of x : A, B` carries one thing that is both, so an end that holds an `A` can hold it. A
+    /// type that did not resolve has its own diagnostic and may be the one that fits.
+    fn collect_unrelated_payload(
+        &self,
+        flow: DeclarationId,
+        payloads: &[(AuthoredReferenceId, &AuthoredReference)],
+        diagnostics: &mut Vec<Diagnostic>,
+    ) -> Result<(), ResolutionError> {
+        let Some(payload_types) = self.flow_payload_types(payloads) else {
+            return Ok(());
+        };
+        let Some((_, payload_reference)) = payloads.first() else {
+            return Ok(());
+        };
+        let mut unrelated_ends = Vec::new();
+        for end in self.settled_targets(
+            flow,
+            &[ReferenceKind::FlowSource, ReferenceKind::FlowTarget],
+        ) {
+            if !self.holds_flow_payload(end) {
+                continue;
+            }
+            let end_types = self.types.effective_types(end);
+            if end_types.is_empty() {
+                continue;
+            }
+            // Every type of the end constrains what it holds, so the payload must be comparable
+            // with each of them; the implicit library base types (`Item`) are comparable with any
+            // item payload and never decide this alone.
+            let related = end_types.iter().all(|(end_type, _)| {
+                payload_types
+                    .iter()
+                    .any(|payload| self.types_may_be_related(*payload, *end_type))
+            });
+            if !related && !unrelated_ends.contains(&end) {
+                unrelated_ends.push(end);
+            }
+        }
+        let Some(first) = unrelated_ends.first().copied() else {
+            return Ok(());
+        };
+        let names = payload_types
+            .iter()
+            .map(|payload| format!("'{}'", self.display_name(*payload)))
+            .collect::<Vec<_>>()
+            .join(", ");
+        let mut diagnostic = self.reference_message_diagnostic(
+            payload_reference,
+            DiagnosticCode::FlowItemTypeIncompatible,
+            DiagnosticSeverity::Warning,
+            format!(
+                "Flow payload {names} is unrelated to the type of '{}' at this flow's end.",
+                self.known_name(first)
+            ),
+            None,
+        )?;
+        diagnostic.related = unrelated_ends
+            .iter()
+            .map(|end| self.related_declaration(*end, RELATED_FLOW_END))
+            .collect::<Result<Vec<_>, _>>()?
+            .into_boxed_slice();
+        diagnostics.push(diagnostic);
+        Ok(())
+    }
+
+    /// The types written after `of`, or `None` when one of them did not resolve.
+    fn flow_payload_types(
+        &self,
+        payloads: &[(AuthoredReferenceId, &AuthoredReference)],
+    ) -> Option<Vec<DeclarationId>> {
+        payloads
+            .iter()
+            .map(|(reference, _)| self.settled_target(*reference))
+            .collect()
     }
 
     /// Reports a streaming or succession flow whose source and target items have unrelated types.
@@ -1229,16 +1262,13 @@ impl<D> SemanticModel<D> {
                     != Conformance::DoesNotConform
             })
         };
-        let payload_is_both =
-            payloads
-                .iter()
-                .any(|(payload_id, _)| match self.settled_target(*payload_id) {
-                    Some(payload) => {
-                        specializes_an_end(payload, &source_types)
-                            && specializes_an_end(payload, &target_types)
-                    }
-                    None => true,
-                });
+        let payload_is_both = self.flow_payload_types(payloads).is_none_or(|types| {
+            [&source_types, &target_types].into_iter().all(|ends| {
+                types
+                    .iter()
+                    .any(|payload| specializes_an_end(*payload, ends))
+            })
+        });
         if payload_is_both {
             return Ok(());
         }

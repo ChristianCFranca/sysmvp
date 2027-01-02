@@ -28,7 +28,8 @@ package OccurrenceBodyBind {
 (parsed-document
   (name-language sysml)
   (references
+    (reference r0 (scope relative) (span (offset 89) (line 3) (column 35) (len 7)) (segments (segment 0 (token "Binding") (name "Binding") (separator none) (span (offset 89) (line 3) (column 35) (len 7)))))
   )
-  (root (package (visibility none) (name "OccurrenceBodyBind") (body brace (occurrence (prefix (direction none) (derived false) (variance none) (constant false) (reference false) (individual false) (portion none) (extensions)) (declaration "Transfer") (short-name none) (target none) (body brace (bind))))))
+  (root (package (visibility none) (name "OccurrenceBodyBind") (body brace (occurrence (prefix (direction none) (derived false) (variance none) (constant false) (reference false) (individual false) (portion none) (extensions)) (declaration "Transfer") (short-name none) (target none) (body brace (bind (type (ref r0))))))))
 )
 ~~~

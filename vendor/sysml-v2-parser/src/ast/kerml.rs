@@ -365,10 +365,7 @@ pub struct KermlFeature {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum FeatureSpecialization {
     Typing(Node<crate::ast::TypingRelationship>),
-    Subsetting {
-        relationship: Node<crate::ast::SubsettingRelationship>,
-        value: Option<Node<crate::ast::Expression>>,
-    },
+    Subsetting(Node<crate::ast::SubsettingRelationship>),
     ReferenceSubsetting(Node<crate::ast::SingleTargetSubsetting>),
     CrossSubsetting(Node<crate::ast::SingleTargetSubsetting>),
     Redefinition(Node<crate::ast::SubsettingRelationship>),

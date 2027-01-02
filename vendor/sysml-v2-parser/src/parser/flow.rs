@@ -15,7 +15,7 @@ use crate::parser::definition_prefix::{parse_definition_prefix, DefinitionPrefix
 use crate::parser::lex::{name, starts_with_keyword, visibility_prefix, ws1, ws_and_notes};
 use crate::parser::node_from_to;
 use crate::parser::usage::{
-    conjugated_qualified_name, multiplicity_node, optional_typings,
+    conjugated_qualified_name, multiplicity_node, optional_typing_node, typing_node,
     usage_declaration_without_identification,
 };
 use crate::parser::Input;
@@ -96,10 +96,7 @@ fn payload_clause(input: Input<'_>) -> IResult<Input<'_>, Node<FlowPayloadClause
 fn payload_feature(input: Input<'_>) -> IResult<Input<'_>, Node<PayloadFeature>> {
     let start = input;
     if let Ok((after_name, feature_name)) = preceded(ws_and_notes, name).parse(input) {
-        if let Ok((after_typing, Some((_, is_conjugated, targets, _)))) =
-            optional_typings(after_name)
-        {
-            let type_name = targets.first().copied();
+        if let Ok((after_typing, Some(typing))) = optional_typing_node(after_name) {
             let (rest, multiplicity) =
                 nom::combinator::opt(preceded(ws_and_notes, multiplicity_node))
                     .parse(after_typing)?;
@@ -116,8 +113,7 @@ fn payload_feature(input: Input<'_>) -> IResult<Input<'_>, Node<PayloadFeature>>
                     rest,
                     PayloadFeature {
                         name: Some(feature_name),
-                        type_name,
-                        type_is_conjugated: is_conjugated,
+                        typing: Some(typing),
                         multiplicity,
                         value: value.map(Box::new),
                     },
@@ -126,9 +122,15 @@ fn payload_feature(input: Input<'_>) -> IResult<Input<'_>, Node<PayloadFeature>>
         }
     }
     // Bare type reference: no explicit feature name.
-    let (input, (is_conjugated, target)) =
-        preceded(ws_and_notes, conjugated_qualified_name).parse(input)?;
-    let type_name = Some(target);
+    let (input, _) = ws_and_notes(input)?;
+    let type_start = input;
+    let (input, (is_conjugated, target)) = conjugated_qualified_name(input)?;
+    let typing = typing_node(
+        crate::parser::span_from_to(type_start, input),
+        is_conjugated,
+        vec![target],
+        crate::ast::TypingSpelling::Operator,
+    );
     let (input, multiplicity) =
         nom::combinator::opt(preceded(ws_and_notes, multiplicity_node)).parse(input)?;
     Ok((
@@ -138,8 +140,7 @@ fn payload_feature(input: Input<'_>) -> IResult<Input<'_>, Node<PayloadFeature>>
             input,
             PayloadFeature {
                 name: None,
-                type_name,
-                type_is_conjugated: is_conjugated,
+                typing: Some(typing),
                 multiplicity,
                 value: None,
             },

@@ -533,9 +533,7 @@ fn state_ref_inner(input: Input<'_>) -> IResult<Input<'_>, Node<RefDecl>> {
         (input, None)
     };
     let redefines = leading_redefines.or(trailing_redefines);
-    let (input, subsets) = opt(preceded(ws_and_notes, subsetting))
-        .parse(input)
-        .map(|(input, clause)| (input, clause.map(|(relationship, _value)| relationship)))?;
+    let (input, subsets) = opt(preceded(ws_and_notes, subsetting)).parse(input)?;
     let (input, references) =
         nom::multi::many0(crate::parser::usage::reference_subsetting).parse(input)?;
 

@@ -457,7 +457,12 @@ impl SemanticModelBuilder {
                 via,
                 body,
             } => {
-                self.lower_payload_types(document, declaration, typing.as_ref())?;
+                self.lower_payload_types(
+                    document,
+                    declaration,
+                    ReferenceKind::AcceptPayloadType,
+                    typing.as_ref(),
+                )?;
                 if typing.is_none() {
                     self.lower_accept_payload_expression(document, declaration, family, payload)?;
                 }
@@ -481,7 +486,12 @@ impl SemanticModelBuilder {
                 to,
                 body,
             } => {
-                self.lower_payload_types(document, declaration, typing.as_ref())?;
+                self.lower_payload_types(
+                    document,
+                    declaration,
+                    ReferenceKind::AcceptPayloadType,
+                    typing.as_ref(),
+                )?;
                 if typing.is_none() {
                     self.lower_constraint_expression(document, declaration, family, payload)?;
                 }

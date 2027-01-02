@@ -825,12 +825,7 @@ fn view_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ViewUsage>> {
             nom::error::ErrorKind::Verify,
         )));
     }
-    // The shared header consumes a `= expr` written directly after a `Subsettings` clause; it is
-    // this usage's `ValuePart`, so it lands on the same `FeatureValue` field.
-    let subsetting_value = header
-        .subsetting_value
-        .map(crate::parser::feature_value::wrap_bind_expression);
-    let (input, explicit_value) = opt(preceded(
+    let (input, value) = opt(preceded(
         ws_and_notes,
         crate::parser::feature_value::feature_value_part,
     ))
@@ -852,7 +847,7 @@ fn view_usage_inner(input: Input<'_>) -> IResult<Input<'_>, Node<ViewUsage>> {
                 redefines: header.redefines,
                 multiplicity: header.multiplicity,
                 multiplicity_modifiers: header.multiplicity_modifiers,
-                value: subsetting_value.or(explicit_value),
+                value,
                 body,
                 membership: Membership::feature(visibility, visibility_span),
             },
@@ -935,9 +930,6 @@ pub(crate) fn rendering_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Rende
         .typing
         .as_ref()
         .and_then(|typing| typing.value.target.first().copied());
-    let subsetting_value = header
-        .subsetting_value
-        .map(crate::parser::feature_value::wrap_bind_expression);
     // Optional value clause: `= columnView.viewRendering` (Systems Library `Views.sysml`).
     let (input, value) = opt(crate::parser::feature_value::feature_value_part).parse(input)?;
     let (input, body) = rendering_usage_body(input)?;
@@ -957,7 +949,7 @@ pub(crate) fn rendering_usage(input: Input<'_>) -> IResult<Input<'_>, Node<Rende
                 subsets: header.subsets,
                 redefines: header.redefines,
                 references: header.references,
-                value: subsetting_value.or(value),
+                value,
                 body,
                 membership: Membership::feature(visibility, visibility_span),
             },

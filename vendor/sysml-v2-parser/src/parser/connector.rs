@@ -126,10 +126,7 @@ pub(crate) fn end_decl(input: Input<'_>) -> IResult<Input<'_>, Node<EndDecl>> {
     // A declared end uses the same FeatureSpecializationPart as a reference usage. Keep the
     // reference target (::>) and ordinary subsets (:>) on their distinct relationships.
     let (input, header) = feature_usage_header(input)?;
-    if header.subsetting_value.is_some()
-        || header.intersects.is_some()
-        || header.multiplicity_modifiers.is_authored()
-    {
+    if header.intersects.is_some() || header.multiplicity_modifiers.is_authored() {
         return Err(nom::Err::Error(nom::error::Error::new(
             input,
             nom::error::ErrorKind::Verify,
@@ -303,9 +300,7 @@ pub(crate) fn ref_decl(input: Input<'_>) -> IResult<Input<'_>, Node<RefDecl>> {
         let mut references = Vec::new();
         loop {
             let (after_ws, _) = ws_and_notes(input)?;
-            if let Ok((rest, relationship)) =
-                crate::parser::usage::subsetting_before_value(after_ws)
-            {
+            if let Ok((rest, relationship)) = crate::parser::usage::subsetting(after_ws) {
                 crate::parser::usage::merge_into(&mut subsets, relationship);
                 input = rest;
             } else if let Ok((rest, relationship)) = redefinition(after_ws) {

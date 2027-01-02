@@ -304,7 +304,7 @@ pub struct ConnectionUsageMember {
     pub multiplicity_modifiers: crate::ast::MultiplicityModifiers,
     /// `Subsettings` (`:>` / `subsets`), with the default expression the shared clause parser
     /// retains.
-    pub subsets: Option<(Node<SubsettingRelationship>, Option<Node<Expression>>)>,
+    pub subsets: Option<Node<SubsettingRelationship>>,
     /// `Redefinitions` (`:>>` / `redefines`).
     pub redefines: Option<Node<SubsettingRelationship>>,
     /// `References` (`::>` / `references`).
@@ -592,7 +592,7 @@ pub struct PartUsage {
     /// spelling and its exact span. See [`MultiplicityModifiers`](crate::ast::MultiplicityModifiers).
     pub multiplicity_modifiers: crate::ast::MultiplicityModifiers,
     /// Optional `subsets` feature and value expression.
-    pub subsets: Option<(Node<SubsettingRelationship>, Option<Node<Expression>>)>,
+    pub subsets: Option<Node<SubsettingRelationship>>,
     /// Redefines target, e.g. `frontAxleAssembly` or `vehicle1::mass`.
     pub redefines: Option<Node<SubsettingRelationship>>,
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
@@ -1367,7 +1367,7 @@ pub struct PortUsage {
     /// spelling and its exact span. See [`MultiplicityModifiers`](crate::ast::MultiplicityModifiers).
     pub multiplicity_modifiers: crate::ast::MultiplicityModifiers,
     /// Subsets feature and optional value expression.
-    pub subsets: Option<(Node<SubsettingRelationship>, Option<Node<Expression>>)>,
+    pub subsets: Option<Node<SubsettingRelationship>>,
     pub redefines: Option<Node<SubsettingRelationship>>,
     /// References target after `::>` / `references`.
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
@@ -2018,7 +2018,7 @@ pub struct EnumeratedValue {
     pub multiplicity_modifiers: MultiplicityModifiers,
     /// `subsets` plus its grammar-owned optional `= expression` value.  The pair keeps the value
     /// attached to the relationship slot that owns it rather than duplicating a feature value.
-    pub subsets: Option<(Node<SubsettingRelationship>, Option<Node<Expression>>)>,
+    pub subsets: Option<Node<SubsettingRelationship>>,
     pub redefines: Option<Node<SubsettingRelationship>>,
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     pub crosses: Vec<Node<crate::ast::SingleTargetSubsetting>>,

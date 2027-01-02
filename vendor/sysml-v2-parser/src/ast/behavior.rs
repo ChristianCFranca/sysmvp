@@ -178,7 +178,7 @@ pub struct UsageDeclaration {
     pub typing: Option<Node<TypingRelationship>>,
     pub multiplicity: Option<Node<Multiplicity>>,
     pub multiplicity_modifiers: MultiplicityModifiers,
-    pub subsets: Option<(Node<SubsettingRelationship>, Option<Node<Expression>>)>,
+    pub subsets: Option<Node<SubsettingRelationship>>,
     pub redefines: Option<Node<SubsettingRelationship>>,
     pub references: Vec<Node<crate::ast::SingleTargetSubsetting>>,
     pub crosses: Vec<Node<crate::ast::SingleTargetSubsetting>>,
@@ -683,8 +683,8 @@ pub enum FlowUsageKind {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct PayloadFeature {
     pub name: Option<DeclarationName>,
-    pub type_name: Option<QualifiedReferenceId>,
-    pub type_is_conjugated: bool,
+    /// Every type of the clause: `of x : Fuel, Inspectable` (`Typings`, §8.2.2.6.5).
+    pub typing: Option<Node<TypingRelationship>>,
     pub multiplicity: Option<Node<Multiplicity>>,
     /// `ValuePart` of the named alternative (`PayloadFeature = Identification?
     /// PayloadFeatureSpecializationPart ValuePart? | ...`): `of fuelCommand : FuelCommand =

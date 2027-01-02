@@ -1118,15 +1118,7 @@ fn collect_semantic_ranges_flow_usage(
             if let Some(name) = feature.name {
                 out.push((span_to_source_range(name.span()), SyntaxRole::Property));
             }
-            if let Some(reference) = feature
-                .type_name
-                .and_then(|id| ctx.document.qualified_reference(id))
-            {
-                out.push((
-                    span_to_source_range(&reference.metadata.span),
-                    SyntaxRole::Type,
-                ));
-            }
+            push_view_typing_ranges(ctx, feature.typing.as_deref(), out);
         }
     }
     collect_semantic_ranges_definition_body(ctx, &flow.value.body, out);

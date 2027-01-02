@@ -546,9 +546,7 @@ fn connection_usage_member_inner(
     let multiplicity = header.multiplicity;
     let modifiers = header.multiplicity_modifiers;
     let clauses = crate::parser::usage::SpecializationClauses {
-        subsets: header
-            .subsets
-            .map(|relationship| (relationship, header.subsetting_value)),
+        subsets: header.subsets,
         redefines: header.redefines,
         references: header.references,
         crosses: header.crosses,

@@ -657,13 +657,20 @@ impl SemanticModelBuilder {
         declaration: DeclarationId,
         clause: &sysml_v2_parser::ast::PayloadClause,
     ) -> Result<(), ConstructionError> {
-        self.lower_payload_types(document, declaration, clause.typing.as_ref())
+        self.lower_payload_types(
+            document,
+            declaration,
+            ReferenceKind::AcceptPayloadType,
+            clause.typing.as_ref(),
+        )
     }
 
+    /// Every type of a payload clause, as references of `kind` from `declaration`.
     pub(crate) fn lower_payload_types(
         &mut self,
         document: DocumentIdx,
         declaration: DeclarationId,
+        kind: ReferenceKind,
         typing: Option<&Node<sysml_v2_parser::ast::TypingRelationship>>,
     ) -> Result<(), ConstructionError> {
         for target in typing.into_iter().flat_map(|typing| &typing.value.target) {
@@ -675,7 +682,7 @@ impl SemanticModelBuilder {
                 .span;
             self.push_reference(PendingReference {
                 source: declaration,
-                kind: ReferenceKind::AcceptPayloadType,
+                kind,
                 document,
                 local: *target,
                 flags: RelationshipFlags::default(),
@@ -2473,23 +2480,12 @@ impl SemanticModelBuilder {
             value,
         )?;
         for payload in payloads {
-            if let Some(type_name) = payload.value.feature.value.type_name {
-                let span = self.documents[document.index()]
-                    .parsed
-                    .qualified_reference(type_name)
-                    .ok_or(ConstructionError::InvalidParserReference)?
-                    .metadata
-                    .span;
-                self.push_reference(PendingReference {
-                    source: declaration,
-                    kind: ReferenceKind::FlowPayloadType,
-                    document,
-                    local: type_name,
-                    flags: RelationshipFlags::default(),
-                    span,
-                    import: None,
-                })?;
-            }
+            self.lower_payload_types(
+                document,
+                declaration,
+                ReferenceKind::FlowPayloadType,
+                payload.value.feature.value.typing.as_ref(),
+            )?;
             self.lower_flow_payload_feature(document, declaration, payload)?;
         }
         if let Some(endpoints) = endpoints {
@@ -2542,41 +2538,18 @@ impl SemanticModelBuilder {
             Visibility::Default,
             feature.span,
         )?;
-        self.lower_payload_feature_typing(document, declaration, feature.value.type_name)?;
+        self.lower_payload_types(
+            document,
+            declaration,
+            ReferenceKind::FeatureTyping,
+            feature.value.typing.as_ref(),
+        )?;
         self.lower_value_assignment(
             document,
             declaration,
             UnsupportedFamily::ActionUsageMember,
             feature.value.value.as_deref(),
         )
-    }
-
-    /// The typing of a payload whose owner already holds the authored payload type.
-    fn lower_payload_feature_typing(
-        &mut self,
-        document: DocumentIdx,
-        payload: DeclarationId,
-        type_name: Option<sysml_v2_parser::QualifiedReferenceId>,
-    ) -> Result<(), ConstructionError> {
-        let Some(type_name) = type_name else {
-            return Ok(());
-        };
-        let span = self.documents[document.index()]
-            .parsed
-            .qualified_reference(type_name)
-            .ok_or(ConstructionError::InvalidParserReference)?
-            .metadata
-            .span;
-        self.push_reference(PendingReference {
-            source: payload,
-            kind: ReferenceKind::FeatureTyping,
-            document,
-            local: type_name,
-            flags: RelationshipFlags::default(),
-            span,
-            import: None,
-        })?;
-        Ok(())
     }
 
     /// Lowers a SysML `succession` usage (BNF `SuccessionUsage`: `'succession' UsageDeclaration?

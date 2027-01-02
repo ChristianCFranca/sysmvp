@@ -305,6 +305,23 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         write!(self.writer, "({kind})")
     }
 
+    /// A `binding` member. Its types are written only when present, so a plain `bind a = b;` keeps
+    /// its marker.
+    fn write_bind_member(&mut self, first: &mut bool, bind: &super::Bind) -> io::Result<()> {
+        self.write_item_prefix(first)?;
+        self.write_bind_content(bind)
+    }
+
+    fn write_bind_content(&mut self, bind: &super::Bind) -> io::Result<()> {
+        self.writer.write_str("(bind")?;
+        if let Some(typing) = &bind.binding_typing {
+            self.writer.write_str(" (type ")?;
+            self.write_type_list(Some(typing))?;
+            self.writer.write_char(')')?;
+        }
+        self.writer.write_char(')')
+    }
+
     /// [`Self::write_marker`] for a member that may be written behind a visibility.
     fn write_prefixed_marker(
         &mut self,
@@ -587,15 +604,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             self.writer.write_str(") ")?;
             self.write_multiplicity_modifiers(&declaration.multiplicity_modifiers)?;
             self.writer.write_str(" (subsets ")?;
-            if let Some((relationship, value)) = &declaration.subsets {
-                self.write_subsetting(&relationship.value)?;
-                self.writer.write_str(" (value ")?;
-                if let Some(value) = value {
-                    self.write_expression(value)?;
-                } else {
-                    self.writer.write_str("none")?;
-                }
-                self.writer.write_char(')')?;
+            if let Some(subsets) = &declaration.subsets {
+                self.write_subsetting(&subsets.value)?;
             } else {
                 self.writer.write_str("none")?;
             }
@@ -2187,8 +2197,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         PartDefBodyElement::NamespaceMember(member) => {
                             self.write_namespace_member(member, &mut first)?;
                         }
-                        PartDefBodyElement::Bind(_bind) => {
-                            self.write_marker(&mut first, "bind")?;
+                        PartDefBodyElement::Bind(bind) => {
+                            self.write_bind_member(&mut first, &bind.value)?;
                         }
                         PartDefBodyElement::AliasDef(alias) => {
                             self.write_item_prefix(&mut first)?;
@@ -2302,15 +2312,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
             self.writer.write_str(") ")?;
             self.write_multiplicity_modifiers(&declaration.multiplicity_modifiers)?;
             self.writer.write_str(" (subsets ")?;
-            if let Some((relationship, value)) = &declaration.subsets {
-                self.write_subsetting(&relationship.value)?;
-                self.writer.write_str(" (value ")?;
-                if let Some(value) = value {
-                    self.write_expression(value)?;
-                } else {
-                    self.writer.write_str("none")?;
-                }
-                self.writer.write_char(')')?;
+            if let Some(subsets) = &declaration.subsets {
+                self.write_subsetting(&subsets.value)?;
             } else {
                 self.writer.write_str("none")?;
             }
@@ -2574,15 +2577,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_str(") ")?;
         self.write_multiplicity_modifiers(&declaration.multiplicity_modifiers)?;
         self.writer.write_str(" (subsets ")?;
-        if let Some((subsets, value)) = &declaration.subsets {
+        if let Some(subsets) = &declaration.subsets {
             self.write_subsetting(&subsets.value)?;
-            self.writer.write_str(" (value ")?;
-            if let Some(value) = value {
-                self.write_expression(value)?;
-            } else {
-                self.writer.write_str("none")?;
-            }
-            self.writer.write_char(')')?;
         } else {
             self.writer.write_str("none")?;
         }
@@ -2615,15 +2611,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_str(") ")?;
         self.write_multiplicity_modifiers(&declaration.multiplicity_modifiers)?;
         self.writer.write_str(" (subsets ")?;
-        if let Some((subsets, value)) = &declaration.subsets {
+        if let Some(subsets) = &declaration.subsets {
             self.write_subsetting(&subsets.value)?;
-            self.writer.write_str(" (value ")?;
-            if let Some(value) = value {
-                self.write_expression(value)?;
-            } else {
-                self.writer.write_str("none")?;
-            }
-            self.writer.write_char(')')?;
         } else {
             self.writer.write_str("none")?;
         }
@@ -3009,19 +2998,10 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                     self.write_typing(&typing.value)?;
                     self.writer.write_char(')')?;
                 }
-                super::FeatureSpecialization::Subsetting {
-                    relationship,
-                    value,
-                } => {
+                super::FeatureSpecialization::Subsetting(relationship) => {
                     self.writer.write_str("(subsetting ")?;
                     self.write_subsetting(&relationship.value)?;
-                    self.writer.write_str(" (value ")?;
-                    if let Some(value) = value {
-                        self.write_expression(value)?;
-                    } else {
-                        self.writer.write_str("none")?;
-                    }
-                    self.writer.write_str("))")?;
+                    self.writer.write_char(')')?;
                 }
                 super::FeatureSpecialization::ReferenceSubsetting(relationship) => {
                     self.writer.write_str("(reference-subsetting ")?;
@@ -3646,7 +3626,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 self.write_ref_declaration(&declaration.value)
             }
             ActionDefBodyElement::Perform(perform) => self.write_perform(&perform.value),
-            ActionDefBodyElement::Bind(_bind) => self.writer.write_str("(bind)"),
+            ActionDefBodyElement::Bind(bind) => self.write_bind_content(&bind.value),
             ActionDefBodyElement::FlowUsage(flow) => self.write_flow_usage(&flow.value),
             ActionDefBodyElement::GuardedSuccession(succession) => {
                 self.write_guarded_succession(&succession.value)
@@ -3770,15 +3750,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 self.writer.write_str(") ")?;
                 self.write_multiplicity_modifiers(&d.multiplicity_modifiers)?;
                 self.writer.write_str(" (subsets ")?;
-                if let Some((relationship, value)) = &d.subsets {
-                    self.write_subsetting(&relationship.value)?;
-                    self.writer.write_str(" (value ")?;
-                    if let Some(value) = value {
-                        self.write_expression(value)?;
-                    } else {
-                        self.writer.write_str("none")?;
-                    }
-                    self.writer.write_char(')')?;
+                if let Some(subsets) = &d.subsets {
+                    self.write_subsetting(&subsets.value)?;
                 } else {
                     self.writer.write_str("none")?;
                 }
@@ -3827,17 +3800,25 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_str("(name ")?;
         self.write_optional_name(payload.name)?;
         self.writer.write_str(") (type ")?;
-        if let Some(ty) = payload.type_name {
-            self.write_reference(ty)?;
-        } else {
-            self.writer.write_str("none")?;
+        let typing = payload.typing.as_ref().map(|typing| &typing.value);
+        match typing {
+            Some(typing) => {
+                for (index, target) in typing.target.iter().enumerate() {
+                    if index > 0 {
+                        self.writer.write_char(' ')?;
+                    }
+                    self.write_reference(*target)?;
+                }
+            }
+            None => self.writer.write_str("none")?,
         }
         self.writer.write_str(") (conjugated ")?;
-        self.writer.write_str(if payload.type_is_conjugated {
-            "true"
-        } else {
-            "false"
-        })?;
+        self.writer
+            .write_str(if typing.is_some_and(|typing| typing.is_conjugated) {
+                "true"
+            } else {
+                "false"
+            })?;
         self.writer.write_str(") (multiplicity ")?;
         self.write_multiplicity_clause(payload.multiplicity.as_ref())?;
         self.writer.write_char(')')?;
@@ -4357,16 +4338,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_str(") ")?;
         self.write_multiplicity_modifiers(&usage.multiplicity_modifiers)?;
         self.writer.write_str(" (subsets ")?;
-        if let Some((subsets, value)) = &usage.subsets {
-            self.writer.write_str("(clause ")?;
+        if let Some(subsets) = &usage.subsets {
             self.write_subsetting(&subsets.value)?;
-            self.writer.write_str(" (value ")?;
-            if let Some(value) = value {
-                self.write_expression(value)?;
-            } else {
-                self.writer.write_str("none")?;
-            }
-            self.writer.write_str("))")?;
         } else {
             self.writer.write_str("none")?;
         }
@@ -4630,8 +4603,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         super::ActionUsageBodyElement::InOutDecl(_member) => {
                             self.write_marker(&mut first, "in-out-declaration")?;
                         }
-                        super::ActionUsageBodyElement::Bind(_member) => {
-                            self.write_marker(&mut first, "bind")?;
+                        super::ActionUsageBodyElement::Bind(bind) => {
+                            self.write_bind_member(&mut first, &bind.value)?;
                         }
                         super::ActionUsageBodyElement::FlowUsage(member) => {
                             self.write_item_prefix(&mut first)?;
@@ -4835,8 +4808,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                         super::PartUsageBodyElement::PortUsage(member) => {
                             self.write_port_usage_member(&mut first, &member.value)?;
                         }
-                        super::PartUsageBodyElement::Bind(_member) => {
-                            self.write_marker(&mut first, "bind")?;
+                        super::PartUsageBodyElement::Bind(bind) => {
+                            self.write_bind_member(&mut first, &bind.value)?;
                         }
                         // A nested `ref` projects the same way, so an owner cannot hide what
                         // its nested declarations hold either.
@@ -5274,8 +5247,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 self.write_item_prefix(first)?;
                 self.write_kerml_classifier(&declaration.value)?;
             }
-            super::AttributeBodyElement::Bind(_member) => {
-                self.write_marker(first, "bind")?;
+            super::AttributeBodyElement::Bind(bind) => {
+                self.write_bind_member(first, &bind.value)?;
             }
             super::AttributeBodyElement::Connection(member) => {
                 self.write_item_prefix(first)?;
@@ -6547,7 +6520,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 self.write_item_prefix(first)?;
                 self.write_flow_usage(&usage.value)
             }
-            super::OccurrenceBodyElement::Bind(_) => self.write_marker(first, "bind"),
+            super::OccurrenceBodyElement::Bind(bind) => self.write_bind_member(first, &bind.value),
             super::OccurrenceBodyElement::SuccessionUsage(member) => {
                 self.write_succession_usage(first, &member.value)
             }
@@ -7468,15 +7441,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                             self.writer.write_str(") ")?;
                             self.write_multiplicity_modifiers(&value.multiplicity_modifiers)?;
                             self.writer.write_str(" (subsets ")?;
-                            if let Some((subsets, expression)) = &value.subsets {
+                            if let Some(subsets) = &value.subsets {
                                 self.write_subsetting(&subsets.value)?;
-                                self.writer.write_str(" (value ")?;
-                                if let Some(expression) = expression {
-                                    self.write_expression(expression)?;
-                                } else {
-                                    self.writer.write_str("none")?;
-                                }
-                                self.writer.write_char(')')?;
                             } else {
                                 self.writer.write_str("none")?;
                             }
@@ -7805,16 +7771,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_str(") ")?;
         self.write_multiplicity_modifiers(&usage.multiplicity_modifiers)?;
         self.writer.write_str(" (subsets ")?;
-        if let Some((subsets, value)) = &usage.subsets {
-            self.writer.write_str("(clause ")?;
+        if let Some(subsets) = &usage.subsets {
             self.write_subsetting(&subsets.value)?;
-            self.writer.write_str(" (value ")?;
-            if let Some(value) = value {
-                self.write_expression(value)?;
-            } else {
-                self.writer.write_str("none")?;
-            }
-            self.writer.write_str("))")?;
         } else {
             self.writer.write_str("none")?;
         }
@@ -7941,16 +7899,8 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
         self.writer.write_str(") ")?;
         self.write_multiplicity_modifiers(&usage.multiplicity_modifiers)?;
         self.writer.write_str(" (subsets ")?;
-        if let Some((subsets, value)) = &usage.subsets {
-            self.writer.write_str("(clause ")?;
+        if let Some(subsets) = &usage.subsets {
             self.write_subsetting(&subsets.value)?;
-            self.writer.write_str(" (value ")?;
-            if let Some(value) = value {
-                self.write_expression(value)?;
-            } else {
-                self.writer.write_str("none")?;
-            }
-            self.writer.write_str("))")?;
         } else {
             self.writer.write_str("none")?;
         }
@@ -8532,7 +8482,7 @@ impl<'document, 'labels, 'output, 'writer, W: io::Write + ?Sized>
                 self.write_item_prefix(first)?;
                 self.write_perform(&perform.value)
             }
-            PackageBodyElement::Bind(_bind) => self.write_marker(first, "bind"),
+            PackageBodyElement::Bind(bind) => self.write_bind_member(first, &bind.value),
             PackageBodyElement::BindingConnectorUsage(_binding) => {
                 self.write_marker(first, "binding-connector-usage")
             }
