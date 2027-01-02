@@ -8,7 +8,7 @@
 // A connection declared with a keyword of the model's own (`#conflict connection`) keeps the
 // symbol of a connection and says the keyword in its label, as the specification's own example
 // writes `«connection»`: without it, a conflict would read as any other connection.
-import { keywordLine, nodeId, prefixKeywords, typeLabels } from "../generic.ts";
+import { keywordLine, nodeId, prefixKeywords, relationshipNameLine, typeLabels } from "../generic.ts";
 import type { ProductEdge, Projection } from "../input.ts";
 import type { EdgeNotation, PaintContext, PortPainter, RendererModule, ShapePainter } from "../registry.ts";
 import { run, type SceneNode, type TextLine } from "../scene.ts";
@@ -28,9 +28,7 @@ export function connectionLabelLines(projection: Projection, index: number): Tex
   const lines: TextLine[] = [];
   if (keywords.length > 0) lines.push([run(keywordLine(node, keywords)[0].text, "edgeKeyword")]);
   const types = typeLabels(node);
-  const declaration: TextLine = [];
-  if (node.shortName) declaration.push(run(`<${node.shortName}>${node.name ? " " : ""}`, "edgeKeyword"));
-  if (node.name) declaration.push(run(node.name, "edgeLabel"));
+  const declaration = relationshipNameLine(node);
   if (types.length > 0) declaration.push(run(`${declaration.length > 0 ? " " : ""}: ${types.join(", ")}`, "edgeKeyword"));
   if (declaration.length > 0) lines.push(declaration);
   return lines;
