@@ -6,7 +6,8 @@ import type { ForkViewHostMessage, ForkViewWebviewMessage } from "../../forkView
 import type { DiagramProduct } from "../../generated/diagram-product/DiagramProduct";
 import { TABLE_COLUMNS_EDIT_METHOD, TABLE_COLUMNS_METHOD } from "../../generated/table-columns/schemaVersion";
 import type { DiagramPresentationParams, DiagramPresentationResult, DiagramViewChoice } from "../../generated/diagram-presentation";
-import { DIAGRAM_PRESENTATION_METHOD } from "../../generated/diagram-presentation";
+import { DIAGRAM_PRESENTATION_METHOD, ELEMENT_VIEWS_METHOD } from "../../generated/diagram-presentation";
+import { ElementInViews, MODEL_EDIT_METHOD } from "../../forkView/elementInViews";
 
 const URI = "file:///model.sysml";
 const RANGE = { startLine: 0, startCharacter: 0, endLine: 0, endCharacter: 1 };
@@ -39,7 +40,7 @@ function ready(digest: string, selected: DiagramViewChoice, views = [selected]):
 }
 
 /** A panel whose server answers with `answer`; `analysed` tells it the model changed. */
-function openPanel(answer: () => DiagramPresentationResult, columns?: (method: string, params: unknown) => unknown, specification: unknown = null) {
+function openPanel(answer: () => DiagramPresentationResult, other?: (method: string, params: unknown) => unknown, specification: unknown = null, onDrop?: (host: ForkViewHost) => Promise<void>) {
   const messages: ForkViewHostMessage[] = [];
   const requests: DiagramPresentationParams[] = [];
   const names: Array<string | undefined> = [];
@@ -68,7 +69,7 @@ function openPanel(answer: () => DiagramPresentationResult, columns?: (method: s
   const handles = {
     client: {
       sendRequest: async (method: string, params: DiagramPresentationParams) => {
-        if (columns && (method === TABLE_COLUMNS_METHOD || method === TABLE_COLUMNS_EDIT_METHOD)) return columns(method, params);
+        if (other && [TABLE_COLUMNS_METHOD, TABLE_COLUMNS_EDIT_METHOD, ELEMENT_VIEWS_METHOD, MODEL_EDIT_METHOD].includes(method)) return other(method, params);
         const result = answer();
         if (method !== DIAGRAM_PRESENTATION_METHOD) {
           return { modelDigest: result.state === "ready" ? result.modelDigest : "", specification, error: null };
@@ -80,7 +81,7 @@ function openPanel(answer: () => DiagramPresentationResult, columns?: (method: s
     clientReadyPromise: Promise.resolve(),
     onAnalysisStatusChanged: analysis.event,
   } as unknown as LspClientHandles;
-  const host = new ForkViewHost(surface, vscode.Uri.file("/extension"), state, handles, () => undefined);
+  const host = new ForkViewHost(surface, vscode.Uri.file("/extension"), state, handles, () => undefined, onDrop);
   /** The next message that says what the panel shows, after `act`. */
   const shown = (act: () => void) =>
     new Promise<ForkViewHostMessage>((resolve) => {
@@ -309,6 +310,182 @@ describe("ForkViewHost", () => {
       assert.strictEqual(document.getText(editor.selection), "frame c;");
     } finally {
       panel.host.dispose();
+    }
+  });
+
+  const element = { projectUri: "file:///", token: "t:lid", label: "lid" };
+  const settled = async <T>(read: () => T | undefined, what: string): Promise<T> => {
+    for (let wait = 0; wait < 100; wait += 1) {
+      const found = read();
+      if (found !== undefined) return found;
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+    throw new Error(`nothing happened: ${what}`);
+  };
+  /** Runs `act` while every warning is kept, and dismissed. */
+  const warned = async (act: (warnings: string[]) => Promise<void>) => {
+    const { showWarningMessage } = vscode.window;
+    const warnings: string[] = [];
+    (vscode.window as { showWarningMessage: unknown }).showWarningMessage = async (text: string) => void warnings.push(text);
+    try {
+      await act(warnings);
+    } finally {
+      (vscode.window as { showWarningMessage: unknown }).showWarningMessage = showWarningMessage;
+    }
+  };
+
+  it("opens a view on an element, which it points out once the view is drawn", async () => {
+    const [first, second] = [view("first"), view("second")];
+    let selected = first;
+    const asked: unknown[] = [];
+    const panel = openPanel(() => ready("one", selected, [first, second]), (_method, params) => {
+      asked.push(params);
+      return { modelDigest: "one", views: [{ view: second, nodes: ["k1", "k2"] }] };
+    });
+    try {
+      await panel.open();
+      assert.deepStrictEqual(asked, [], "nothing waits to be pointed out");
+      selected = second;
+      panel.host.show({ kind: second.kind, reference: second.reference }, element);
+      const focus = await settled(() => panel.messages.find((message) => message.type === "focus"), "focus");
+      assert.deepStrictEqual(focus, { type: "focus", focus: { handle: second.handle, name: "lid", keys: ["k1", "k2"] } });
+      assert.strictEqual(panel.messages.at(-2)?.type, "render", "the view is on its way before the element");
+      assert.deepStrictEqual(asked, [{ projectUri: "file:///", token: "t:lid", viewHandle: second.handle }]);
+      // The next drawing of the same view keeps it, and asks nothing.
+      await panel.analysed();
+      assert.strictEqual(asked.length, 1);
+    } finally {
+      panel.host.dispose();
+    }
+  });
+
+  it("adds an element to the view on screen and points it out in the model that has it", async () => {
+    let digest = "one";
+    const edits: unknown[] = [];
+    const panel = openPanel(() => ready(digest, view("only")), (method, params) => {
+      if (method === ELEMENT_VIEWS_METHOD) return { modelDigest: digest, views: [{ view: view("only"), nodes: ["k"] }] };
+      edits.push(params);
+      return { state: "applied" };
+    });
+    try {
+      assert.strictEqual(panel.host.drawn, undefined);
+      await panel.open();
+      await panel.host.addElement(element);
+      const { handle } = view("only");
+      assert.deepStrictEqual(edits, [
+        { projectUri: panel.requests[0].projectUri, modelDigest: "one", viewHandle: handle, target: { kind: "exposeToken", token: "t:lid" }, value: "" },
+      ]);
+      // The model that was on screen is drawn once more before the new one is there.
+      await panel.analysed();
+      const focused = () => panel.messages.find((message) => message.type === "focus");
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      assert.strictEqual(focused(), undefined);
+      digest = "two";
+      await panel.analysed();
+      await settled(focused, "focus");
+    } finally {
+      panel.host.dispose();
+    }
+  });
+
+  it("says why an element was not added, or that the view does not draw it", async () => {
+    let digest = "one";
+    let refusal: object | undefined = { code: -32602, message: "The view's filters exclude the element.", data: { code: "filtered" } };
+    let nodes: string[] = [];
+    const panel = openPanel(() => ready(digest, view("only")), (method) => {
+      if (method === ELEMENT_VIEWS_METHOD) return { modelDigest: digest, views: nodes.length > 0 ? [{ view: view("only"), nodes }] : [] };
+      if (refusal) throw refusal;
+      return { state: "applied" };
+    });
+    try {
+      await panel.open();
+      await warned(async (warnings) => {
+        await panel.host.addElement(element);
+        assert.deepStrictEqual(warnings.splice(0), ["lid was not added to only. The view's filters exclude the element."]);
+        refusal = { code: -32602, message: "The element is no longer in the model.", data: { code: "unresolved" } };
+        await panel.host.addElement(element);
+        assert.match(warnings.splice(0).join(), /not in the project of this view/);
+        refusal = { code: -32801, message: "content modified" };
+        await panel.host.addElement(element);
+        assert.match(warnings.splice(0).join(), /The model changed meanwhile/);
+
+        // It is there already: it is pointed out.
+        refusal = { code: -32602, message: "The view already exposes the element.", data: { code: "already-exposed" } };
+        nodes = ["k"];
+        await panel.host.addElement(element);
+        await settled(() => panel.messages.find((message) => message.type === "focus"), "focus");
+        assert.deepStrictEqual(warnings, []);
+
+        refusal = undefined;
+        nodes = [];
+        await panel.host.addElement(element);
+        digest = "two";
+        await panel.analysed();
+        assert.strictEqual(await settled(() => warnings[0], "warning"), "only now exposes lid, but does not draw it.");
+      });
+    } finally {
+      panel.host.dispose();
+    }
+  });
+
+  it("offers the views that show an element, and adds what is dropped on the panel it is dropped on", async () => {
+    const [first, second] = [view("a first"), view("second")];
+    let views = [second, first];
+    const shown: Array<[string, string]> = [];
+    const edits: Array<{ viewHandle: string }> = [];
+    const answer = (method: string, params: unknown) => {
+      if (method === ELEMENT_VIEWS_METHOD) return { modelDigest: "one", views: views.map((found) => ({ view: found, nodes: ["k"] })) };
+      edits.push(params as { viewHandle: string });
+      return { state: "applied" };
+    };
+    let elements: ElementInViews;
+    const drop = (host: ForkViewHost) => elements.drop(host);
+    const [left, right] = [first, second].map((drawn) => openPanel(() => ready("one", drawn, [first, second]), answer, null, drop));
+    elements = new ElementInViews(
+      { all: () => [left.host, right.host], current: () => right.host, show: async (chosen, { label }) => void shown.push([chosen.name, label]) },
+      { client: { sendRequest: async (method: string, params: unknown) => answer(method, params) }, clientReadyPromise: Promise.resolve() } as unknown as LspClientHandles,
+    );
+    const window = vscode.window as unknown as Record<"showQuickPick" | "showInformationMessage", unknown>;
+    const { showQuickPick, showInformationMessage } = window;
+    const offered: string[][] = [];
+    const told: unknown[][] = [];
+    window.showQuickPick = async (items: Array<{ label: string }>) => {
+      offered.push(items.map(({ label }) => label));
+      return items[1];
+    };
+    window.showInformationMessage = async (...parts: unknown[]) => {
+      told.push(parts);
+      return parts.at(-1);
+    };
+    const never = async () => assert.fail("no view is created");
+    try {
+      await left.open();
+      await right.open();
+      // The one on screen comes first, and then by name.
+      await elements.show(element, never);
+      assert.deepStrictEqual(offered, [["second", "a first"]]);
+      views = [second];
+      await elements.show(element, never);
+      assert.deepStrictEqual(shown, [["a first", "lid"], ["second", "lid"]]);
+      assert.strictEqual(offered.length, 1, "one view needs no choice");
+
+      views = [];
+      await elements.show(element, never);
+      assert.deepStrictEqual(told, [["No view shows lid.", "Create View...", "Add to Current View"]]);
+      assert.deepStrictEqual(edits.map(({ viewHandle }) => viewHandle), [second.handle]);
+
+      elements.drag(element);
+      assert.deepStrictEqual([left, right].map((panel) => panel.messages.at(-1)), [{ type: "drag", name: "lid" }, { type: "drag", name: "lid" }]);
+      left.send({ type: "drop" });
+      await settled(() => edits[1], "drop");
+      assert.strictEqual(edits[1].viewHandle, first.handle);
+      // Nothing is left of the drag.
+      await elements.drop(left.host);
+      assert.strictEqual(edits.length, 2);
+    } finally {
+      Object.assign(window, { showQuickPick, showInformationMessage });
+      left.host.dispose();
+      right.host.dispose();
     }
   });
 

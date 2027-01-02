@@ -26,7 +26,8 @@ import {
 import { ColumnsWindow } from "./columnsWindow.ts";
 import { GridTable } from "./gridTable.ts";
 import { SequencePane, type SequencePlace } from "./sequencePane.ts";
-import type { ForkViewCatalog, ForkViewHostMessage, ForkViewInput, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
+import type { ForkViewCatalog, ForkViewFocus, ForkViewHostMessage, ForkViewInput, ForkViewThemePreference, ForkViewWebviewMessage } from "./forkViewProtocol";
+import { focusNodes, TREE_DRAG_TYPE } from "./viewFocus";
 import { createViewPicker, type PickerState } from "./viewPickerUi";
 
 declare function acquireVsCodeApi(): {
@@ -291,6 +292,7 @@ function paint(): void {
   stage.innerHTML = rendered.paint({ theme: drawingTheme() });
   addEdgeHitAreas();
   hovered = undefined;
+  showFocus();
   sequence.painted();
   sequence.follow(view, canvas.getBoundingClientRect());
 }
@@ -311,6 +313,9 @@ async function redraw(place: SequencePlace): Promise<void> {
   view.y += before.y - after.y;
   applyTransform();
 }
+
+/** The last view asked for, until it is on screen. */
+let drawing: Promise<void> = Promise.resolve();
 
 async function render(message: Extract<ForkViewHostMessage, { type: "render" }>): Promise<void> {
   picker.setCatalog(message.catalog, message.selectedHandle);
@@ -343,6 +348,7 @@ function clearDrawing(text: string): void {
   rendered = undefined;
   grid = undefined;
   clearHover();
+  clearFocus();
   stage.replaceChildren();
   showControls("scene");
   enableViewButtons(false);
@@ -376,6 +382,8 @@ async function draw(next: NonNullable<typeof lastRender>, refit = false): Promis
       showControls("table");
       lastTable = { handle: next.handle, model };
       gridTable.show(model, next.handle);
+      if (focus?.handle !== next.handle) clearFocus();
+      showFocus();
       // Only a table that a rendering describes has columns to declare.
       const { content } = model;
       columnsWindow.show(input.product.elementTable && content.layout === "table" ? { handle: next.handle, name: viewName, table: content } : undefined);
@@ -391,6 +399,7 @@ async function draw(next: NonNullable<typeof lastRender>, refit = false): Promis
     grid = undefined;
     showControls(input.product.projection.kind === "sequence-view" ? "sequence" : "scene");
     const newView = drawnHandle !== next.handle;
+    if (focus?.handle !== next.handle) clearFocus();
     drawnHandle = next.handle;
     lastRender = next;
     rendered = drawing;
@@ -488,11 +497,12 @@ function clearHover(): void {
   hovered = undefined;
 }
 
-function outline(target: Element, svg: SVGSVGElement, end = false): void {
+function outline(target: Element, svg: SVGSVGElement, kind?: "end" | "focus"): void {
   const box = (target as SVGGraphicsElement).getBBox();
-  const pad = end ? 2 : 3;
+  const end = kind === "end";
+  const pad = end ? 2 : kind === "focus" ? 5 : 3;
   const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-  rect.setAttribute("class", end ? "fv-outline fv-end" : "fv-outline");
+  rect.setAttribute("class", kind === "focus" ? "fv-focus" : end ? "fv-outline fv-end" : "fv-outline");
   rect.setAttribute("x", String(box.x - pad));
   rect.setAttribute("y", String(box.y - pad));
   rect.setAttribute("width", String(box.width + 2 * pad));
@@ -535,12 +545,129 @@ function setHover(target: Element | undefined): void {
     for (const end of [edgeEnd(target.getAttribute("data-source")), edgeEnd(target.getAttribute("data-target"))]) {
       // The ends are lit lighter than the line, so the connection stays what stands out: only the
       // port's own square (its first shape) is outlined, not its name beside it.
-      if (end?.classList.contains("vr-port")) outline(end.querySelector(":scope > rect") ?? end, svg, true);
+      if (end?.classList.contains("vr-port")) outline(end.querySelector(":scope > rect") ?? end, svg, "end");
     }
     return;
   }
   outline(target, svg);
 }
+
+// Focus: what the reader looked for in the Model tree stays pointed out until a click, Escape or
+// another view.
+let focus: ForkViewFocus | undefined;
+
+function clearFocus(): void {
+  focus = undefined;
+  showFocus();
+}
+
+/** Points the focused element out in the view on screen, and returns what stands for it there. */
+function showFocus(): Element[] {
+  stage.querySelectorAll(".fv-focus").forEach((mark) => mark.remove());
+  stage.querySelectorAll(".fv-focused").forEach((element) => element.classList.remove("fv-focused"));
+  const nodes = focus && focus.handle === drawnHandle ? lastRender?.input.product.projection.nodes : undefined;
+  const keys = focus?.keys ?? [];
+  if (grid) return gridTable.focus(nodes ? focusNodes(nodes, keys, (node) => gridTable.has(node)) : []);
+  const svg = stage.querySelector("svg");
+  if (!nodes || !svg) return [];
+  // A box names itself on the lines that only say something of it, as its type.
+  const drawn = (node: number) => {
+    const all = [...stage.querySelectorAll(`[data-node="${node}"]`)];
+    const shapes = all.filter((element) => !element.classList.contains("vr-edge"));
+    return shapes.length > 0 ? shapes : all;
+  };
+  const targets = focusNodes(nodes, keys, (node) => drawn(node).length > 0).flatMap(drawn);
+  for (const target of targets) {
+    if (target.classList.contains("vr-edge")) target.classList.add("fv-focused");
+    else outline(target, svg, "focus");
+  }
+  return targets;
+}
+
+/** Points an element out and brings it on screen, at a size that can be read. */
+function focusOn(next: ForkViewFocus): void {
+  focus = next;
+  const targets = showFocus();
+  if (targets.length === 0) {
+    focus = undefined;
+    vscode.postMessage({ type: "focusMissing", name: next.name });
+    return;
+  }
+  if (grid) return targets[0].scrollIntoView({ block: "center", inline: "nearest" });
+  const bounds = canvas.getBoundingClientRect();
+  const boxes = targets.map((target) => target.getBoundingClientRect());
+  const left = Math.min(...boxes.map((box) => box.left)) - bounds.left;
+  const top = Math.min(...boxes.map((box) => box.top)) - bounds.top;
+  const width = Math.max(...boxes.map((box) => box.right)) - bounds.left - left;
+  const height = Math.max(...boxes.map((box) => box.bottom)) - bounds.top - top;
+  // Never larger than what shows the whole element with some room around it.
+  const room = Math.min((bounds.width * 0.8) / Math.max(1, width), (bounds.height * 0.8) / Math.max(1, height));
+  const scale = Math.max(view.scale, Math.min(READABLE_SCALE, view.scale * room));
+  const isInside = left >= 0 && top >= 0 && left + width <= bounds.width && top + height <= bounds.height;
+  if (isInside && scale === view.scale) return;
+  const [x, y] = [left + width / 2, top + height / 2];
+  zoomAt(x, y, scale);
+  view.x += bounds.width / 2 - x;
+  view.y += bounds.height / 2 - y;
+  applyTransform();
+}
+
+// Dropping an element of the Model tree on the view adds it. VS Code hands a drag over to a panel
+// only while Shift is held, so the panel says so as soon as the drag starts.
+const DROP_HINT_MS = 8000;
+const dropHint = document.getElementById("fv-drop") as HTMLElement;
+let dropTimer: ReturnType<typeof setTimeout> | undefined;
+
+function hideDropHint(): void {
+  if (dropTimer) clearTimeout(dropTimer);
+  dropTimer = undefined;
+  dropHint.hidden = true;
+  dropHint.classList.remove("fv-over");
+}
+
+function showDropHint(name: string): void {
+  hideDropHint();
+  const part = (tag: string, ...content: Array<string | Node>) => {
+    const made = document.createElement(tag);
+    made.append(...content);
+    return made;
+  };
+  const before = part("span", "Hold ", part("kbd", "Shift"), " and drop here");
+  before.className = "fv-before";
+  const over = part("span", "Drop");
+  over.className = "fv-dropping";
+  dropHint.replaceChildren(before, over, " to add ", part("b", name), " to ", part("b", viewName));
+  dropHint.hidden = false;
+  // Nothing says when the drag ended elsewhere.
+  dropTimer = setTimeout(hideDropHint, DROP_HINT_MS);
+}
+
+const fromTree = (event: DragEvent) => event.dataTransfer?.types.includes(TREE_DRAG_TYPE) === true;
+for (const type of ["dragenter", "dragover"] as const) {
+  document.addEventListener(type, (event) => {
+    if (!fromTree(event) || !drawnHandle) return;
+    event.preventDefault();
+    event.dataTransfer!.dropEffect = "copy";
+    if (dropTimer) clearTimeout(dropTimer);
+    dropHint.hidden = false;
+    dropHint.classList.add("fv-over");
+  });
+}
+document.addEventListener("dragleave", (event) => {
+  if (!event.relatedTarget) hideDropHint();
+});
+document.addEventListener("drop", (event) => {
+  hideDropHint();
+  if (!fromTree(event) || !drawnHandle) return;
+  event.preventDefault();
+  vscode.postMessage({ type: "drop" });
+});
+// The pointer moves over the panel again once the drag is over.
+document.addEventListener("pointermove", () => dropHint.hidden || hideDropHint());
+gridRoot.addEventListener("click", (event) => {
+  if ((event.target as Element).closest("[data-node]")) clearFocus();
+});
+window.addEventListener("focus", () => vscode.postMessage({ type: "used" }));
 
 stage.addEventListener("pointerover", (event) => {
   if (press?.dragging) return;
@@ -585,6 +712,7 @@ function endPress(event: PointerEvent, click: boolean): void {
   canvas.classList.remove("fv-dragging");
   if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
   if (wasDrag || !click) return;
+  clearFocus();
   const target = (event.target as Element).closest<SVGElement>("[data-node], [data-declared], [data-link]");
   if (sequence.click(event.target as Element)) return;
   const { node, declared, link } = target?.dataset ?? {};
@@ -671,16 +799,20 @@ new MutationObserver(() => {
 
 document.addEventListener("keydown", (event) => {
   const picking = document.getElementById("fv-popover")?.hidden === false;
-  if (event.key === "Escape" && !picking && !event.defaultPrevented && columnsWindow.escape()) event.preventDefault();
+  if (event.key !== "Escape" || picking || event.defaultPrevented) return;
+  if (columnsWindow.escape()) event.preventDefault();
+  else clearFocus();
 });
 
 window.addEventListener("message", (event: MessageEvent<ForkViewHostMessage>) => {
   const message = event.data;
-  if (message.type === "render") void render(message);
+  if (message.type === "render") drawing = render(message);
   else if (message.type === "empty") showEmpty(message.text);
   else if (message.type === "failed") showFailed(message);
   else if (message.type === "catalog") picker.setCatalog(message.catalog);
   else if (message.type === "follow") picker.setFollow(message.follow);
+  else if (message.type === "drag") showDropHint(message.name);
+  else if (message.type === "focus") void drawing.then(() => focusOn(message.focus));
   else if (message.type === "columns" || message.type === "columnsEdit") columnsWindow.receive(message);
   else if (message.type === "exportPng") void exportPng(message.transparent);
   else if (message.type === "backgroundGrid") showBackgroundGrid(message.shown);

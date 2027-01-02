@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -11,9 +11,12 @@ use generator_host::{
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
-use sysml_query::resolved_slice::{PublicationModelDigest, PublishedModel};
+use sysml_query::resolved_slice::{
+    ElementKind, PublicationModelDigest, PublishedModel, SymbolId, SymbolToken, TreeContent,
+};
 
 pub(crate) const DIAGRAM_PRESENTATION_METHOD: &str = "sysmvp/diagramPresentation";
+pub(crate) const ELEMENT_VIEWS_METHOD: &str = "sysmvp/elementViews";
 /// The fork view renderer's frame input: the specification document of one catalog view.
 pub(crate) use views::wire::{ViewSpecificationParams, ViewSpecificationResult};
 pub(crate) use views::VIEW_SPECIFICATION_METHOD;
@@ -297,6 +300,39 @@ pub(crate) enum DiagramPresentationResult {
     },
 }
 
+/// `sysmvp/elementViews` parameters: the views that draw one element.
+#[derive(Debug, Deserialize, ts_rs::TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub(crate) struct ElementViewsParams {
+    /// The root of the project, as the Model tree names it.
+    pub project_uri: String,
+    /// The element, by its symbol token.
+    pub token: String,
+    /// Look in this view only.
+    #[serde(default)]
+    #[ts(optional)]
+    pub view_handle: Option<String>,
+}
+
+/// `sysmvp/elementViews` result, for one model state.
+#[derive(Debug, Serialize, ts_rs::TS)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct ElementViewsResult {
+    pub model_digest: String,
+    /// In the order of the catalog. Empty for an element that is no longer declared.
+    pub views: Vec<ElementViewChoice>,
+}
+
+#[derive(Debug, Serialize, ts_rs::TS)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct ElementViewChoice {
+    pub view: DiagramViewChoice,
+    /// The `presentationKey` of each node of its product that stands for the element: one for
+    /// each place it has in the view. For a package with no node of its own, as `expose P::*`
+    /// leaves it, those of its members.
+    pub nodes: Vec<String>,
+}
+
 pub(crate) fn diagram_presentation_typescript() -> String {
     use ts_rs::TS;
     let config = ts_rs::Config::new();
@@ -311,6 +347,9 @@ pub(crate) fn diagram_presentation_typescript() -> String {
         KnownDiagramProduct::decl(&config),
         DiagramPresentationParams::decl(&config),
         DiagramPresentationResult::decl(&config),
+        ElementViewsParams::decl(&config),
+        ElementViewsResult::decl(&config),
+        ElementViewChoice::decl(&config),
     ];
     let mut output =
         String::from("// Generated from the Rust diagram presentation protocol. Do not edit.\n");
@@ -320,6 +359,10 @@ pub(crate) fn diagram_presentation_typescript() -> String {
     output.push_str(&format!(
         "export const DIAGRAM_PRESENTATION_METHOD = {} as const;\n",
         serde_json::to_string(DIAGRAM_PRESENTATION_METHOD).expect("method name serializes")
+    ));
+    output.push_str(&format!(
+        "export const ELEMENT_VIEWS_METHOD = {} as const;\n",
+        serde_json::to_string(ELEMENT_VIEWS_METHOD).expect("method name serializes")
     ));
     output
         .lines()
@@ -460,6 +503,22 @@ pub(crate) struct GeneratorService {
     /// the same dependency-complete publication identity lets a catalog handle be consumed by a
     /// subsequent generator request without turning handles into a second semantic identity.
     models: Mutex<HashMap<PublicationModelDigest, Arc<GeneratorModelView>>>,
+}
+
+/// The members of `element` when it is a package, and none otherwise.
+fn members_of_package(publication: &PublishedModel, element: SymbolId) -> BTreeSet<SymbolId> {
+    let tree = publication.tree();
+    let is_package = tree
+        .path_to(element, TreeContent::EVERYTHING)
+        .and_then(|path| path.elements.last().map(|last| last.kind))
+        .is_some_and(|kind| matches!(kind, ElementKind::Package | ElementKind::LibraryPackage));
+    let members = is_package.then(|| tree.members(element, TreeContent::EVERYTHING));
+    members
+        .flatten()
+        .unwrap_or_default()
+        .iter()
+        .map(|member| member.identity)
+        .collect()
 }
 
 impl GeneratorService {
@@ -827,6 +886,54 @@ impl GeneratorService {
     ) -> Result<DiagramViewsResult, String> {
         let model = self.model_for(publication)?;
         Self::diagram_views_for(&model)
+    }
+
+    /// The views that draw the element `token` names, each with its nodes. A view that cannot be
+    /// projected draws nothing, and leaves the others their answer.
+    pub(crate) fn element_views(
+        &self,
+        publication: Arc<PublishedModel>,
+        params: &ElementViewsParams,
+    ) -> Result<ElementViewsResult, String> {
+        let token = SymbolToken::from_encoded(params.token.as_str());
+        let element = publication.resolve_token(&token);
+        let members = element.map_or_else(BTreeSet::new, |element| {
+            members_of_package(&publication, element)
+        });
+        let model = self.model_for(publication)?;
+        let catalog = Self::diagram_views_for(&model)?;
+        let wanted = |view: &DiagramViewChoice| {
+            params
+                .view_handle
+                .as_ref()
+                .is_none_or(|handle| *handle == view.handle)
+        };
+        let views = element.map_or_else(Vec::new, |element| {
+            catalog
+                .views
+                .into_iter()
+                .filter(wanted)
+                .filter_map(|view| {
+                    let drawn = model.diagram_nodes(&view.handle).unwrap_or_default();
+                    let keys = |stands_for: &dyn Fn(&[SymbolId]) -> bool| -> Vec<String> {
+                        drawn
+                            .iter()
+                            .filter(|node| stands_for(&node.path))
+                            .map(|node| node.presentation_key.clone())
+                            .collect()
+                    };
+                    let mut nodes = keys(&|path| path.last() == Some(&element));
+                    if nodes.is_empty() {
+                        nodes = keys(&|path| matches!(path, [member] if members.contains(member)));
+                    }
+                    (!nodes.is_empty()).then_some(ElementViewChoice { view, nodes })
+                })
+                .collect()
+        });
+        Ok(ElementViewsResult {
+            model_digest: catalog.model_digest,
+            views,
+        })
     }
 
     fn diagram_views_for(model: &GeneratorModelView) -> Result<DiagramViewsResult, String> {

@@ -34,6 +34,8 @@ pub(super) enum ViewEditTarget {
     /// why an element is not shown: it can be exposed, or it is refused as `filtered`,
     /// `already-exposed`, or `absent` for a view not declared in the model.
     ExposeElement { qualified_name: String },
+    /// The same for the element that a symbol token names, as the Model tree has it.
+    ExposeToken { token: String },
     /// The element a diagram node shows, renamed. `node` is the node's presentation key.
     RenameNode { node: String },
     /// A new usage as the last member of the element a diagram node shows.
@@ -561,6 +563,15 @@ impl ViewContext {
                     element: self.resolve(qualified_name)?,
                 });
             }
+            ViewEditTarget::ExposeToken { token } => {
+                let token = sysml_query::resolved_slice::SymbolToken::from_encoded(token.as_str());
+                return Ok(EditTarget::AddExpose {
+                    view: self.view.ok_or_else(undeclared_view)?,
+                    element: self.publication.resolve_token(&token).ok_or_else(|| {
+                        refusal("unresolved", "The element is no longer in the model.")
+                    })?,
+                });
+            }
             ViewEditTarget::DeleteNode { node: key } => return Ok(EditTarget::Delete(node(key)?)),
             ViewEditTarget::Connect { from, to, typed_by } => {
                 return Ok(EditTarget::Connect {
@@ -673,6 +684,7 @@ fn edit_target(
         ViewEditTarget::MatrixCell { .. }
         | ViewEditTarget::RenameNode { .. }
         | ViewEditTarget::ExposeElement { .. }
+        | ViewEditTarget::ExposeToken { .. }
         | ViewEditTarget::DeleteNode { .. }
         | ViewEditTarget::Connect { .. }
         | ViewEditTarget::ConnectFrom { .. }

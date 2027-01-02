@@ -28,6 +28,7 @@ import type { ViewSpecificationResult } from "../generated/view-specification/Vi
 import { VIEW_SPECIFICATION_METHOD } from "../generated/view-specification/schemaVersion";
 import { SETTINGS_SECTION, getSetting, settingChanged } from "../settings";
 import { createViewInEditor } from "./createView";
+import { ElementInViews, MODEL_EDIT_METHOD, viewsOf, type ViewedElement } from "./elementInViews";
 import { ViewFollower } from "./forkViewFollow";
 import type {
   ForkViewCatalog,
@@ -140,6 +141,11 @@ export class ForkViewHost implements vscode.Disposable {
   /** An analysis finished while the surface was hidden: refresh when it is shown again. */
   private stale = false;
   private ready = false;
+  /** When the reader last used this panel, by `performance.now()`. */
+  private usedAt = 0;
+  /** The element to highlight once the view is drawn. One that was just added is in the model that
+   * follows `after`, the digest of the one without it. */
+  private pendingFocus: { element: ViewedElement; after?: string } | undefined;
   private pendingView: { qualifiedName: string; refreshes: number } | undefined;
   private disposed = false;
   private readonly follower: ViewFollower;
@@ -150,6 +156,7 @@ export class ForkViewHost implements vscode.Disposable {
     private readonly state: vscode.Memento,
     private readonly handles: LspClientHandles,
     private readonly onDispose: () => void,
+    private readonly onDrop: (host: ForkViewHost) => Promise<void> = async () => undefined,
   ) {
     surface.webview.html = this.html();
     this.follower = new ViewFollower(handles, (follow) => this.post({ type: "follow", follow }));
@@ -183,6 +190,8 @@ export class ForkViewHost implements vscode.Disposable {
   /** Shows the authored view with this qualified name: at once when listed, else once a
    * refresh lists it, as after Create View declared it. */
   showView(qualifiedName: string): void {
+    this.usedAt = performance.now();
+    this.pendingFocus = undefined;
     this.pendingView = { qualifiedName, refreshes: 0 };
     if (this.ready) this.scheduleRefresh();
   }
@@ -192,10 +201,82 @@ export class ForkViewHost implements vscode.Disposable {
     return this.selection;
   }
 
-  /** Shows what another surface shows. */
-  show(selection: DiagramSelection): void {
+  /** Shows what another surface shows, or the view that the reader chose for `element`, which is
+   * then highlighted. */
+  show(selection: DiagramSelection, element?: ViewedElement): void {
     this.selection = selection;
+    this.pendingFocus = element && { element };
+    if (element) {
+      this.usedAt = performance.now();
+      this.pendingView = undefined;
+    }
     if (this.ready) this.scheduleRefresh();
+  }
+
+  get isVisible(): boolean {
+    return this.surface.visible;
+  }
+
+  get lastUsed(): number {
+    return this.usedAt;
+  }
+
+  /** The view on screen, when one is drawn. */
+  get drawn(): DiagramViewChoice | undefined {
+    return this.address && this.views.find((view) => view.handle === this.address?.viewHandle);
+  }
+
+  /** Says on the drawing that `element` can be dropped there. */
+  expectDrop(element: ViewedElement): void {
+    if (this.drawn) this.post({ type: "drag", name: element.label });
+  }
+
+  /** Writes an `expose` of `element` in the view on screen, which then shows where it is. */
+  async addElement(element: ViewedElement): Promise<void> {
+    const { address, drawn } = this;
+    if (!address || !drawn) return;
+    try {
+      const params = { ...address, target: { kind: "exposeToken", token: element.token }, value: "" };
+      const answer = await this.handles.client.sendRequest<{ state: string }>(MODEL_EDIT_METHOD, params);
+      if (answer.state !== "applied") return;
+      this.pendingFocus = { element, after: address.modelDigest };
+      vscode.window.setStatusBarMessage(`Added ${element.label} to ${drawn.name}`, 5000);
+      this.scheduleRefresh();
+    } catch (error) {
+      await this.explainRefusal(error, element, drawn);
+    }
+  }
+
+  private async explainRefusal(error: unknown, element: ViewedElement, view: DiagramViewChoice): Promise<void> {
+    const { code, data, message } = error as { code?: unknown; data?: { code?: unknown }; message?: string };
+    if (code === CONTENT_MODIFIED) {
+      return void vscode.window.showWarningMessage(`The model changed meanwhile. Add ${element.label} to ${view.name} again.`);
+    }
+    if (data?.code === "already-exposed") {
+      this.pendingFocus = { element };
+      vscode.window.setStatusBarMessage(`${view.name} already exposes ${element.label}`, 5000);
+      return this.scheduleRefresh();
+    }
+    const reason = data?.code === "unresolved" ? "The element is not in the project of this view." : message ?? String(error);
+    const go = "Go to the View";
+    const choice = await vscode.window.showWarningMessage(`${element.label} was not added to ${view.name}. ${reason}`, go);
+    if (choice === go) await this.openView(view);
+  }
+
+  /** Highlights the element that waits for the view on screen. */
+  private async focusPending(): Promise<void> {
+    const { pendingFocus: pending, address, drawn } = this;
+    if (!pending || !address || !drawn || pending.after === address.modelDigest) return;
+    const { element, after } = pending;
+    const { modelDigest, views } = await viewsOf(this.handles.client, element, address.viewHandle);
+    // A newer model is drawn next, and its nodes are the ones to find.
+    if (this.pendingFocus !== pending || this.address !== address || modelDigest !== address.modelDigest) return;
+    this.pendingFocus = undefined;
+    const keys = views.flatMap(({ nodes }) => nodes);
+    if (keys.length > 0) return this.post({ type: "focus", focus: { handle: address.viewHandle, name: element.label, keys } });
+    const go = "Go to the View";
+    const message = `${drawn.name} ${after === undefined ? "exposes" : "now exposes"} ${element.label}, but does not draw it.`;
+    void vscode.window.showWarningMessage(message, go).then((choice) => (choice === go ? this.openView(drawn) : undefined));
   }
 
   private scheduleRefresh(): void {
@@ -221,6 +302,7 @@ export class ForkViewHost implements vscode.Disposable {
         const view = this.views.find((candidate) => candidate.handle === message.handle);
         if (!view) return;
         this.pendingView = undefined;
+        this.pendingFocus = undefined;
         this.selection = { kind: view.kind, reference: view.reference };
         return this.refresh();
       }
@@ -271,6 +353,15 @@ export class ForkViewHost implements vscode.Disposable {
       }
       case "openSource":
         return this.open(message.source);
+      case "used":
+        this.usedAt = performance.now();
+        return;
+      case "drop":
+        this.usedAt = performance.now();
+        return this.onDrop(this);
+      case "focusMissing":
+        void vscode.window.showInformationMessage(`${message.name} is in this view, but nothing on screen stands for it now.`);
+        return;
       case "error":
         void vscode.window.showErrorMessage(`SysMVP view: ${message.text}`);
         return;
@@ -427,13 +518,14 @@ export class ForkViewHost implements vscode.Disposable {
           this.follower.update(projectUri, result.modelDigest, result.views);
           await this.remember(selected);
           if (!current()) return;
-          return this.post({
+          this.post({
             type: "render",
             catalog: this.catalog(),
             selectedHandle: result.selectedHandle,
             input: { product, specification: specification.specification, specificationError: specification.error },
             orientation: this.state.get<Record<string, ForkViewOrientation>>(ORIENTATION_STATE, {})[viewKey(selected)] ?? null,
           });
+          return this.focusPending();
         }
       }
     } catch (error) {
@@ -542,6 +634,7 @@ export class ForkViewHost implements vscode.Disposable {
 </header>
 <div id="fv-status" class="fv-status" role="status"></div>
 <main id="fv-canvas" class="fv-canvas" tabindex="0"><div id="fv-stage" class="fv-stage"></div></main>
+<div id="fv-drop" class="fv-drop" hidden></div>
 <div id="fv-about" class="fv-about" aria-live="polite" hidden></div>
 <main id="fv-grid" hidden></main>
 <section id="fv-columns-window" class="fv-columns" role="dialog" aria-label="Columns" hidden></section>
@@ -561,9 +654,15 @@ function webviewOptions(extensionUri: vscode.Uri): vscode.WebviewOptions {
 /** The "Views" entry of the SysMVP side bar, drawn by the fork's renderer. */
 class ForkSideBarView implements vscode.WebviewViewProvider, vscode.Disposable {
   private host: ForkViewHost | undefined;
-  private pendingView: string | undefined;
+  /** What to show once the view is opened for the first time. */
+  private pending: ((host: ForkViewHost) => void) | undefined;
 
-  constructor(private readonly extensionUri: vscode.Uri, private readonly state: vscode.Memento, private readonly handles: LspClientHandles) {}
+  constructor(
+    private readonly extensionUri: vscode.Uri,
+    private readonly state: vscode.Memento,
+    private readonly handles: LspClientHandles,
+    private readonly onDrop: (host: ForkViewHost) => Promise<void>,
+  ) {}
 
   resolveWebviewView(view: vscode.WebviewView): void {
     view.webview.options = webviewOptions(this.extensionUri);
@@ -576,20 +675,22 @@ class ForkSideBarView implements vscode.WebviewViewProvider, vscode.Disposable {
       onDidDispose: view.onDidDispose,
       setViewName: (name) => (view.description = name),
     };
-    this.host = new ForkViewHost(surface, this.extensionUri, this.state, this.handles, () => (this.host = undefined));
-    if (this.pendingView) this.host.showView(this.pendingView);
-    this.pendingView = undefined;
+    this.host = new ForkViewHost(surface, this.extensionUri, this.state, this.handles, () => (this.host = undefined), this.onDrop);
+    this.pending?.(this.host);
+    this.pending = undefined;
+  }
+
+  get panel(): ForkViewHost | undefined {
+    return this.host;
   }
 
   get shown(): DiagramSelection | null {
     return this.host?.shown ?? null;
   }
 
-  async open(qualifiedName?: string): Promise<void> {
-    if (qualifiedName) {
-      if (this.host) this.host.showView(qualifiedName);
-      else this.pendingView = qualifiedName;
-    }
+  async open(act?: (host: ForkViewHost) => void): Promise<void> {
+    if (this.host) act?.(this.host);
+    else if (act) this.pending = act;
     await vscode.commands.executeCommand(`${FORK_VIEW_ID}.focus`);
   }
 
@@ -601,9 +702,25 @@ class ForkSideBarView implements vscode.WebviewViewProvider, vscode.Disposable {
 /** Registers the Views side bar and its commands: `sysmvp.forkView.open` and `sysmvp.diagram.open`
  * (the side bar), `sysmvp.diagram.showView` (the side bar on one view, the command the server's
  * Create View refactoring runs), `sysmvp.createView` (Create View at the editor's cursor) and
- * `sysmvp.forkView.openInEditor` (one editor panel, revealed again when it is open). */
-export function registerForkView(context: vscode.ExtensionContext, handles: LspClientHandles): void {
-  const sideBar = new ForkSideBarView(context.extensionUri, context.workspaceState, handles);
+ * `sysmvp.forkView.openInEditor` (one editor panel, revealed again when it is open). Returns what
+ * the Model tree does with the views. */
+export function registerForkView(context: vscode.ExtensionContext, handles: LspClientHandles): ElementInViews {
+  const onDrop = (host: ForkViewHost): Promise<void> => elements.drop(host);
+  const sideBar = new ForkSideBarView(context.extensionUri, context.workspaceState, handles, onDrop);
+  const all = (): ForkViewHost[] => [sideBar.panel, panel?.host].filter((host): host is ForkViewHost => host !== undefined);
+  const elements = new ElementInViews(
+    {
+      all,
+      current: () => all().filter((host) => host.isVisible && host.drawn).sort((a, b) => b.lastUsed - a.lastUsed)[0],
+      show: async (view, element) => {
+        // A view that is on screen stays where it is.
+        const shown = all().find((host) => host.isVisible && host.drawn?.handle === view.handle);
+        const show = (host: ForkViewHost) => host.show({ kind: view.kind, reference: view.reference }, element);
+        return shown ? show(shown) : sideBar.open(show);
+      },
+    },
+    handles,
+  );
   let panel: { reveal(): void; host: ForkViewHost } | undefined;
   context.subscriptions.push(
     sideBar,
@@ -611,7 +728,7 @@ export function registerForkView(context: vscode.ExtensionContext, handles: LspC
     vscode.commands.registerCommand("sysmvp.forkView.open", () => sideBar.open()),
     vscode.commands.registerCommand("sysmvp.diagram.open", () => sideBar.open()),
     vscode.commands.registerCommand("sysmvp.diagram.showView", (qualifiedName: unknown) =>
-      sideBar.open(typeof qualifiedName === "string" ? qualifiedName : undefined)),
+      sideBar.open(typeof qualifiedName === "string" ? (host) => host.showView(qualifiedName) : undefined)),
     vscode.commands.registerCommand("sysmvp.createView", () => createViewInEditor()),
     vscode.commands.registerCommand("sysmvp.forkView.openInEditor", () => {
       // The view of the side bar, where the button is, not the one last remembered.
@@ -636,10 +753,11 @@ export function registerForkView(context: vscode.ExtensionContext, handles: LspC
       const host = new ForkViewHost(surface, context.extensionUri, context.workspaceState, handles, () => {
         panel = undefined;
         webviewPanel.dispose();
-      });
+      }, onDrop);
       if (shown) host.show(shown);
       panel = { reveal: () => webviewPanel.reveal(vscode.ViewColumn.Beside), host };
     }),
     { dispose: () => panel?.host.dispose() },
   );
+  return elements;
 }

@@ -13,6 +13,7 @@ mod diagnostics;
 mod diagram_views;
 mod draw;
 mod editor_versions;
+mod element_views;
 mod experimental_capabilities;
 mod experimental_requests;
 mod feature_inspector;

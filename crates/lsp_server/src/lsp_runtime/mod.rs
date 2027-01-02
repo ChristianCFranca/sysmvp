@@ -1373,6 +1373,10 @@ pub async fn run(config: Arc<SysmvpConfig>, server_name: &str) {
         generation::DIAGRAM_PRESENTATION_METHOD,
         Backend::sysmvp_diagram_presentation,
     )
+    .custom_method(
+        generation::ELEMENT_VIEWS_METHOD,
+        Backend::sysmvp_element_views,
+    )
     .custom_method("sysmvp/diagram", Backend::sysmvp_diagram)
     .custom_method(
         generation::VIEW_SPECIFICATION_METHOD,

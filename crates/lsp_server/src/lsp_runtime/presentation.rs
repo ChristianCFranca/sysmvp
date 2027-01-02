@@ -5,7 +5,9 @@ use sysml_query::publication::{AnalysisStatus, SessionLifecycle};
 use tower_lsp::jsonrpc::Result;
 use tower_lsp::lsp_types::Url;
 
-use super::generation::{DiagramPresentationParams, DiagramPresentationResult};
+use super::generation::{
+    DiagramPresentationParams, DiagramPresentationResult, ElementViewsParams, ElementViewsResult,
+};
 use super::Backend;
 use crate::session::ServerState;
 
@@ -110,6 +112,20 @@ impl Backend {
                 message,
             }),
         )
+    }
+
+    pub(super) async fn sysmvp_element_views(
+        &self,
+        params: ElementViewsParams,
+    ) -> Result<ElementViewsResult> {
+        let state = self.model_tree_project(&params.project_uri)?;
+        let publication = Arc::clone(state.session.current());
+        let service = Arc::clone(&self.generator_service);
+        // Every view is projected, which is too much work for the runtime.
+        tokio::task::spawn_blocking(move || service.element_views(publication, &params))
+            .await
+            .map_err(|_| tower_lsp::jsonrpc::Error::internal_error())?
+            .map_err(tower_lsp::jsonrpc::Error::invalid_params)
     }
 }
 

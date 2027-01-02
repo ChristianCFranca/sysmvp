@@ -3,19 +3,19 @@ import { describe, it } from "node:test";
 import type { DiagramProduct } from "../../generated/diagram-product/DiagramProduct";
 import type { ViewKind } from "../../generated/diagram-product/ViewKind";
 import type { ForkViewOption } from "../../forkView/forkViewProtocol";
-import { ancestorPaths, buildTree, followedElement, matchView, searchViews, ShownIndex, shownElements, type PickerTreeNode } from "../../forkView/viewPicker";
+import { ancestorPaths, buildTree, followedElement, matchView, opensAtFirst, searchViews, ShownIndex, shownElements, type PickerTreeNode } from "../../forkView/viewPicker";
 
 function view(name: string, kind: ViewKind, ...packages: string[]): ForkViewOption {
   const namespaces = packages.map((_, index) => ({ name: packages[index], qualifiedName: packages.slice(0, index + 1).join("::") }));
   return { handle: `h:${name}`, key: `${kind}:${name}`, name, kind, namespaces };
 }
 
-/** The tree as text: `+` a group with its count, `-` a view with its context. */
+/** The tree as text: `+` a group with its count, `-` a view. */
 function outline(nodes: PickerTreeNode[], depth = 0): string[] {
   return nodes.flatMap((node) =>
     node.type === "package"
       ? [`${"  ".repeat(depth)}+ ${node.label} (${node.count})`, ...outline(node.children, depth + 1)]
-      : [`${"  ".repeat(depth)}- ${node.view.name}${node.context ? ` [${node.context}]` : ""}`],
+      : [`${"  ".repeat(depth)}- ${node.view.name}`],
   );
 }
 
@@ -30,7 +30,7 @@ describe("fork view picker", () => {
     view("Gate Overview", "general-view"),
   ];
 
-  it("groups views by their owning packages, not by kind", () => {
+  it("puts every view below its package, not its kind, also the only one of a package", () => {
     assert.deepEqual(outline(buildTree(portao)), [
       "+ PortaoEletronico (6)",
       "  + 00_Context (2)",
@@ -39,16 +39,34 @@ describe("fork view picker", () => {
       "  + 30_Behavior (2)",
       "    - estadosPortao",
       "    - fluxoAbertura",
-      // A package holding one view, directly or through a chain of packages, is not a group.
-      "  - ibdPortao [40_Architecture::Logical]",
-      "  - requisitos [60_SystemRequirements]",
+      "  + 40_Architecture › Logical (1)",
+      "    - ibdPortao",
+      "  + 60_SystemRequirements (1)",
+      "    - requisitos",
+      // Only a view that no package owns is at the top.
       "- Gate Overview",
     ]);
   });
 
+  it("gives a package a row of its own when it has views besides those of the package in it", () => {
+    const views = [view("story", "sequence-view", "Context", "Story"), view("context", "general-view", "Context")];
+    assert.deepEqual(outline(buildTree(views)), ["+ Context (2)", "  + Story (1)", "    - story", "  - context"]);
+  });
+
+  it("opens every group of a short list, and in a long one those with a single view and those of the view on screen", () => {
+    const many = Array.from({ length: 30 }, (_, index) => view(`v${index}`, "general-view", "Many"));
+    const current = view("current", "general-view", "Outer", "Inner");
+    const views = [...many, current, view("other", "general-view", "Outer", "Inner"), view("top", "general-view", "Outer"), view("alone", "general-view", "Alone")];
+    const open = (total: number, on?: ForkViewOption) =>
+      buildTree(views).flatMap((node) => (node.type === "package" && opensAtFirst(node, total, on) ? [node.label] : []));
+    assert.deepEqual(open(24), ["Alone", "Many", "Outer"]);
+    assert.deepEqual(open(views.length), ["Alone"]);
+    assert.deepEqual(open(views.length, current), ["Alone", "Outer"]);
+  });
+
   it("merges a chain of packages that hold only the next one", () => {
     const views = [view("a", "general-view", "Root", "Mid", "Leaf"), view("b", "general-view", "Root", "Mid", "Leaf")];
-    assert.deepEqual(outline(buildTree(views)), ["+ Root::Mid::Leaf (2)", "  - a", "  - b"]);
+    assert.deepEqual(outline(buildTree(views)), ["+ Root › Mid › Leaf (2)", "  - a", "  - b"]);
     const [group] = buildTree(views);
     assert.equal(group.type === "package" && group.path, "Root::Mid::Leaf");
     assert.deepEqual(ancestorPaths(views[0]), ["Root", "Root::Mid", "Root::Mid::Leaf"]);
@@ -61,7 +79,7 @@ describe("fork view picker", () => {
       view("z", "general-view", "B", "Views"),
       view("w", "general-view", "B", "Views"),
     ];
-    assert.deepEqual(outline(buildTree(views)), ["+ A::Views (2)", "  - x", "  - y", "+ B::Views (2)", "  - w", "  - z"]);
+    assert.deepEqual(outline(buildTree(views)), ["+ A › Views (2)", "  - x", "  - y", "+ B › Views (2)", "  - w", "  - z"]);
   });
 
   it("orders numbered packages as numbers", () => {

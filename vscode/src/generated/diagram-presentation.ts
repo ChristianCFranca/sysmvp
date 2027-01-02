@@ -27,4 +27,30 @@ export type DiagramPresentationResult = { "state": "updating", semanticStateVers
  * why it draws nothing.
  */
 nonstandardViews: Array<NonstandardViewChoice>, } | { "state": "ready", semanticStateVersion: string, modelDigest: string, views: Array<DiagramViewChoice>, nonstandardViews: Array<NonstandardViewChoice>, selectedHandle: string, selection: DiagramSelection, productJson: string, expanded: Array<string>, durationUs: number, } | { "state": "view-failed", semanticStateVersion: string, modelDigest: string, views: Array<DiagramViewChoice>, nonstandardViews: Array<NonstandardViewChoice>, selectedHandle: string, selection: DiagramSelection, message: string, };
+export type ElementViewsParams = {
+/**
+ * The root of the project, as the Model tree names it.
+ */
+projectUri: string,
+/**
+ * The element, by its symbol token.
+ */
+token: string,
+/**
+ * Look in this view only.
+ */
+viewHandle?: string, };
+export type ElementViewsResult = { modelDigest: string,
+/**
+ * In the order of the catalog. Empty for an element that is no longer declared.
+ */
+views: Array<ElementViewChoice>, };
+export type ElementViewChoice = { view: DiagramViewChoice,
+/**
+ * The `presentationKey` of each node of its product that stands for the element: one for
+ * each place it has in the view. For a package with no node of its own, as `expose P::*`
+ * leaves it, those of its members.
+ */
+nodes: Array<string>, };
 export const DIAGRAM_PRESENTATION_METHOD = "sysmvp/diagramPresentation" as const;
+export const ELEMENT_VIEWS_METHOD = "sysmvp/elementViews" as const;

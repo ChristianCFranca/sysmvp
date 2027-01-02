@@ -340,6 +340,16 @@
         "category": "SysMVP"
       },
       {
+        "command": "sysmvp.modelTree.showInView",
+        "title": "Show in View",
+        "category": "SysMVP"
+      },
+      {
+        "command": "sysmvp.modelTree.addToView",
+        "title": "Add to Current View",
+        "category": "SysMVP"
+      },
+      {
         "command": "sysmvp.modelTree.copyQualifiedName",
         "title": "Copy Qualified Name",
         "category": "SysMVP"
@@ -496,9 +506,19 @@
           "group": "1_show@1"
         },
         {
+          "command": "sysmvp.modelTree.showInView",
+          "when": "view == sysmvpModelTree && viewItem =~ /\\bviewable\\b/",
+          "group": "1_show@2"
+        },
+        {
           "command": "sysmvp.modelTree.showTrace",
           "when": "view == sysmvpModelTree && viewItem =~ /\\btraced\\b/",
-          "group": "1_show@2"
+          "group": "1_show@3"
+        },
+        {
+          "command": "sysmvp.modelTree.addToView",
+          "when": "view == sysmvpModelTree && viewItem =~ /\\bviewable\\b/",
+          "group": "2_create@2"
         },
         {
           "command": "sysmvp.modelTree.createView",
@@ -589,6 +609,14 @@
         },
         {
           "command": "sysmvp.modelTree.createView",
+          "when": "false"
+        },
+        {
+          "command": "sysmvp.modelTree.showInView",
+          "when": "false"
+        },
+        {
+          "command": "sysmvp.modelTree.addToView",
           "when": "false"
         },
         {
@@ -1038,7 +1066,7 @@
     "build:trace-map-webview": "node scripts/build-trace-map-webview.js",
     "compile": "npm run typecheck && tsc -p ./ && npm run build:extension && npm run build:fork-view-webview && npm run build:trace-map-webview",
     "test:lm-cli-unit": "tsc -p ./ && node --test out/test/suite/sysmvpCli.test.js",
-    "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/forkViewPicker.test.js out/test/suite/columnsModel.test.js out/test/suite/traceTree.test.js out/test/suite/traceViewChoice.test.js out/test/suite/modelTreeRows.test.js",
+    "test:diagram-unit": "tsc -p ./ && node --test out/test/suite/forkViewPicker.test.js out/test/suite/columnsModel.test.js out/test/suite/traceTree.test.js out/test/suite/traceViewChoice.test.js out/test/suite/modelTreeRows.test.js out/test/suite/viewFocus.test.js",
     "typecheck": "tsc -p ./ --noEmit",
     "watch": "tsc -watch -p ./",
     "test": "vscode-test",
