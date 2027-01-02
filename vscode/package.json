@@ -331,7 +331,7 @@
       },
       {
         "command": "sysmvp.modelTree.showTrace",
-        "title": "Show in Traceability Tree",
+        "title": "Open Traceability Tree",
         "category": "SysMVP"
       },
       {

@@ -48,7 +48,7 @@ Right-click an item:
 
 | Command | Result |
 | --- | --- |
-| **Show in Traceability Tree** | The [Traceability Tree](TRACEABILITY-TREE.md) goes to the element, also while it is pinned. |
+| **Open Traceability Tree** | The [Traceability Tree](TRACEABILITY-TREE.md) opens at the element, when it is closed or pinned. Open and not pinned, it follows a click on the item. |
 | **Create View...** | It lists the views that fit the element and writes the one you choose in the model. |
 | **Copy Qualified Name** | It copies the name to write in an `import` or a reference from another package, such as `KettleDesign::Jug`, with quotes where the language needs them. |
 | **Open View**, on a view | The Views panel draws it. |
