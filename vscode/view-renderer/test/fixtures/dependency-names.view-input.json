@@ -1,0 +1,1886 @@
+{
+ "product": {
+  "schemaVersion": 17,
+  "modelDigest": "fixture",
+  "documents": [
+   {
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependency-names/DependencyNames.sysml",
+    "sourceDomain": "workspace"
+   },
+   {
+    "uri": "file:///stdlib/2026-04/ModelingMetadata.sysml",
+    "sourceDomain": "standard-library"
+   }
+  ],
+  "sources": [
+   {
+    "document": 0,
+    "range": [
+     5,
+     13,
+     5,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     6,
+     13,
+     6,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     7,
+     13,
+     7,
+     20
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     8,
+     20,
+     8,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     9,
+     17,
+     9,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     10,
+     15,
+     10,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     11,
+     13,
+     11,
+     19
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     12,
+     13,
+     12,
+     17
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     14,
+     15,
+     14,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     14,
+     39,
+     14,
+     52
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     14,
+     56,
+     14,
+     68
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     4,
+     15,
+     59
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     29,
+     15,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     15,
+     46,
+     15,
+     58
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     16,
+     4,
+     16,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     16,
+     5,
+     16,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     16,
+     36,
+     16,
+     50
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     16,
+     56,
+     16,
+     67
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     16,
+     71,
+     16,
+     83
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     4,
+     17,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     5,
+     17,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     16,
+     17,
+     61
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     32,
+     17,
+     43
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     17,
+     47,
+     17,
+     60
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     4,
+     18,
+     38
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     15,
+     18,
+     26
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     18,
+     30,
+     18,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     16,
+     21,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     36,
+     21,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     21,
+     46,
+     21,
+     50
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     22,
+     15,
+     22,
+     25
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     22,
+     31,
+     22,
+     37
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     22,
+     41,
+     22,
+     45
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     4,
+     23,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     15,
+     23,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     23,
+     25,
+     23,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     4,
+     24,
+     30
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     15,
+     24,
+     21
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     24,
+     25,
+     24,
+     29
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     4,
+     25,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     5,
+     25,
+     15
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     16,
+     25,
+     42
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     27,
+     25,
+     33
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     25,
+     37,
+     25,
+     41
+    ]
+   },
+   {
+    "document": 0,
+    "range": [
+     27,
+     9,
+     27,
+     14
+    ]
+   }
+  ],
+  "references": [
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::Camera"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::CapturePhoto"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::ColorProfile"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::JpegStandard"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::Lens"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::Picture"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::PictureFormat"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::TakePicture"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::formatFromStandard"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::opticalFit"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::sold together"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::stepsOfCapture"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::stepsOfCapture::"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 0,
+    "qualifiedName": "DependencyNames::trace"
+   },
+   {
+    "kind": "qualified-name",
+    "document": 1,
+    "qualifiedName": "ModelingMetadata::Refinement"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 11,
+    "ownerQualifiedName": "DependencyNames",
+    "metaclass": "Dependency",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 21,
+    "ownerQualifiedName": "DependencyNames",
+    "metaclass": "Dependency",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 24,
+    "ownerQualifiedName": "DependencyNames",
+    "metaclass": "Dependency",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 33,
+    "ownerQualifiedName": "DependencyNames",
+    "metaclass": "Dependency",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 36,
+    "ownerQualifiedName": "DependencyNames",
+    "metaclass": "Dependency",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 41,
+    "ownerQualifiedName": "DependencyNames",
+    "metaclass": "Dependency",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 19,
+    "ownerQualifiedName": "DependencyNames::",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 39,
+    "ownerQualifiedName": "DependencyNames::",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "source-anchor",
+    "source": 14,
+    "ownerQualifiedName": "DependencyNames::stepsOfCapture",
+    "metaclass": "MetadataUsage",
+    "sourceDomain": "workspace"
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "containment",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 2
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 7
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 0,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 13
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 1,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 14
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "dependency",
+    "ordinal": 4
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "dependency",
+    "ordinal": 5
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "dependency",
+    "ordinal": 6
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "dependency",
+    "ordinal": 8
+   },
+   {
+    "kind": "relationship",
+    "source": 2,
+    "relationshipKind": "dependency",
+    "ordinal": 9
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "dependency",
+    "ordinal": 0
+   },
+   {
+    "kind": "relationship",
+    "source": 8,
+    "relationshipKind": "dependency",
+    "ordinal": 12
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "dependency",
+    "ordinal": 1
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "dependency",
+    "ordinal": 3
+   },
+   {
+    "kind": "relationship",
+    "source": 9,
+    "relationshipKind": "dependency",
+    "ordinal": 10
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 31
+   },
+   {
+    "kind": "relationship",
+    "source": 10,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 32
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 21
+   },
+   {
+    "kind": "relationship",
+    "source": 11,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 22
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 24
+   },
+   {
+    "kind": "relationship",
+    "source": 12,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 25
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "containment",
+    "ordinal": 11
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "dependencyClient",
+    "ordinal": 26
+   },
+   {
+    "kind": "relationship",
+    "source": 13,
+    "relationshipKind": "dependencySupplier",
+    "ordinal": 27
+   },
+   {
+    "kind": "relationship",
+    "source": 14,
+    "relationshipKind": "metadataAnnotation",
+    "ordinal": 28
+   }
+  ],
+  "selectedView": {
+   "reference": 15,
+   "kind": "general-view",
+   "name": "trace",
+   "source": 44
+  },
+  "completeness": {
+   "status": "complete",
+   "reasons": []
+  },
+  "projection": {
+   "kind": "general-view",
+   "exposedRoots": [
+    0,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "nodes": [
+    {
+     "reference": 9,
+     "presentationKey": "p:26b68f37e0f9794045e6c7a4df520af50e15239b05679c4de36b33ae44764805",
+     "metaclass": "ActionDefinition",
+     "notationRole": "definition",
+     "name": "TakePicture",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 5,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 17,
+     "presentationKey": "p:538f234a8aef277f468cdc9ac17a78e79434ae2a73f61e01d551aa8218f8e342",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 11,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "D-02"
+    },
+    {
+     "reference": 18,
+     "presentationKey": "p:bd8749b0c40877971d7339e7e6ca8a5e77afc39bcd3b8863b68e9c6307435a57",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 21,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        3
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 23,
+     "presentationKey": "p:5591faeab1dd617532b445a1c8ae88993fcb4fc9ec8cdb5d1e9f5d2d56eb0ca0",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 2,
+     "source": 19,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "refinement"
+    },
+    {
+     "reference": 19,
+     "presentationKey": "p:b1323bf764badf49642001bc7d8ed326e804d805c81a7917400aee6c7b98929c",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 24,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 20,
+     "presentationKey": "p:f15920a02a8d879319b4d0ee2dd4f551c16eae595e1a9e07241873eaa2b211c7",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 33,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 21,
+     "presentationKey": "p:899f5e75a9e5cac859072fe7cab6e25dbdd60ec5fdc786d0ccf691b3fa828882",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 36,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 22,
+     "presentationKey": "p:752517090546de35a15ff49e5bb7e600bc6a08514058335dd7e5e47a6c9d70b8",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 41,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        8
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 24,
+     "presentationKey": "p:55b59513538aa1b50d69bf792893c720cd83d7d93fbe3b54b9aa0bb495ccf0da",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 7,
+     "source": 39,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "refinement"
+    },
+    {
+     "reference": 11,
+     "presentationKey": "p:24ae46cb4f756e2f4e9e472c6f9d95754823872e384088f5592db8d61c143881",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": "opticalFit",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 30,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 12,
+     "presentationKey": "p:ab9adbcb9692e525d77a7955cc1468b9ac787071386955ec6ceea90e8c4ed8ea",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": "sold together",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 27,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 13,
+     "presentationKey": "p:83e5138e4cfd079e7695b25143690f9d94c7fc80998566419cb6c7d6f669ff60",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": "stepsOfCapture",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 16,
+     "compartments": [
+      {
+       "kind": "metadata",
+       "provenance": "direct",
+       "members": [
+        12
+       ]
+      }
+     ],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "shortName": "D-03"
+    },
+    {
+     "reference": 25,
+     "presentationKey": "p:62a0bcde2a4969f26c21b41ecb3ed6b67148b5b12d4adde46dbe0b8b88412a2f",
+     "metaclass": "MetadataUsage",
+     "notationRole": "annotation",
+     "name": null,
+     "typing": {
+      "status": "absent"
+     },
+     "owner": 11,
+     "source": 14,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null,
+     "prefixKeyword": "refinement"
+    },
+    {
+     "reference": 10,
+     "presentationKey": "p:6217eb428875030f66bce477856d071f506c304a7c445c5584c03182d014bc1a",
+     "metaclass": "Dependency",
+     "notationRole": "usage",
+     "name": "formatFromStandard",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 8,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 3,
+     "presentationKey": "p:e4a5edaf0176e84486e5dcad9604f34a884d4502ca771b98ab80e191aceba90d",
+     "metaclass": "UseCaseDefinition",
+     "notationRole": "definition",
+     "name": "CapturePhoto",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 4,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 8,
+     "presentationKey": "p:ff2eee7ddbc0a5d0f58cf1add203c27428fdbb094f4ca47165fa70323ef336f8",
+     "metaclass": "RequirementDefinition",
+     "notationRole": "definition",
+     "name": "PictureFormat",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 3,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 4,
+     "presentationKey": "p:eb2093df54671edd77bf08211a77365b30e307177bce021b9eab81c2dca195ff",
+     "metaclass": "ItemDefinition",
+     "notationRole": "definition",
+     "name": "ColorProfile",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 1,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 5,
+     "presentationKey": "p:3232f33464b035b16a140052743853200b8503df894150585e39f75aa3bfbef3",
+     "metaclass": "ItemDefinition",
+     "notationRole": "definition",
+     "name": "JpegStandard",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 0,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 7,
+     "presentationKey": "p:a33f4d273e444b149f0eb0c3430155eeae1310cd34f6543bb8907fcac7e24436",
+     "metaclass": "ItemDefinition",
+     "notationRole": "definition",
+     "name": "Picture",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 2,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 6,
+     "presentationKey": "p:a9d70028fac4468605f34c6f2b82932ad65c1982123bc485a88afe67ea8d15c0",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "Lens",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 7,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    },
+    {
+     "reference": 2,
+     "presentationKey": "p:3fa17ef9fdba8994829fe3b7f72d1645a00c36de0b97f461d2369e24fa1525df",
+     "metaclass": "PartDefinition",
+     "notationRole": "definition",
+     "name": "Camera",
+     "typing": {
+      "status": "absent"
+     },
+     "owner": null,
+     "source": 6,
+     "compartments": [],
+     "multiplicity": null,
+     "direction": null,
+     "conjugated": false,
+     "stateSubaction": null,
+     "successionGuard": null,
+     "featureDirection": null
+    }
+   ],
+   "relationships": [
+    {
+     "reference": 28,
+     "source": 1,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 15
+     },
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 34,
+     "source": 1,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 16
+     },
+     "provenance": "authored",
+     "navigation": 13
+    },
+    {
+     "reference": 29,
+     "source": 2,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 0
+     },
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 35,
+     "source": 2,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 15
+     },
+     "provenance": "authored",
+     "navigation": 23
+    },
+    {
+     "reference": 40,
+     "source": 3,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 16
+     },
+     "provenance": "authored",
+     "navigation": 20
+    },
+    {
+     "reference": 30,
+     "source": 4,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 0
+     },
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 36,
+     "source": 4,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 18
+     },
+     "provenance": "authored",
+     "navigation": 26
+    },
+    {
+     "reference": 31,
+     "source": 5,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 20
+     },
+     "provenance": "authored",
+     "navigation": 34
+    },
+    {
+     "reference": 37,
+     "source": 5,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 19
+     },
+     "provenance": "authored",
+     "navigation": 35
+    },
+    {
+     "reference": 32,
+     "source": 6,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 20
+     },
+     "provenance": "authored",
+     "navigation": 37
+    },
+    {
+     "reference": 38,
+     "source": 6,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 19
+     },
+     "provenance": "authored",
+     "navigation": 38
+    },
+    {
+     "reference": 33,
+     "source": 7,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 20
+     },
+     "provenance": "authored",
+     "navigation": 42
+    },
+    {
+     "reference": 39,
+     "source": 7,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 19
+     },
+     "provenance": "authored",
+     "navigation": 43
+    },
+    {
+     "reference": 41,
+     "source": 8,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 16
+     },
+     "provenance": "authored",
+     "navigation": 40
+    },
+    {
+     "reference": 54,
+     "source": 9,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 20
+     },
+     "provenance": "authored",
+     "navigation": 31
+    },
+    {
+     "reference": 55,
+     "source": 9,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 19
+     },
+     "provenance": "authored",
+     "navigation": 32
+    },
+    {
+     "reference": 56,
+     "source": 10,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 20
+     },
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 57,
+     "source": 10,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 19
+     },
+     "provenance": "authored",
+     "navigation": 29
+    },
+    {
+     "reference": 59,
+     "source": 11,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 0
+     },
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 60,
+     "source": 11,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 14
+     },
+     "provenance": "authored",
+     "navigation": 18
+    },
+    {
+     "reference": 61,
+     "source": 12,
+     "kind": "metadataAnnotation",
+     "target": {
+      "status": "resolved",
+      "reference": 16
+     },
+     "provenance": "authored",
+     "navigation": 15
+    },
+    {
+     "reference": 52,
+     "source": 13,
+     "kind": "dependencyClient",
+     "target": {
+      "status": "resolved",
+      "node": 15
+     },
+     "provenance": "authored",
+     "navigation": 9
+    },
+    {
+     "reference": 53,
+     "source": 13,
+     "kind": "dependencySupplier",
+     "target": {
+      "status": "resolved",
+      "node": 17
+     },
+     "provenance": "authored",
+     "navigation": 10
+    }
+   ],
+   "edges": [
+    {
+     "reference": 47,
+     "source": 15,
+     "target": 16,
+     "origin": 1,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 12
+    },
+    {
+     "reference": 49,
+     "source": 0,
+     "target": 15,
+     "origin": 2,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 22
+    },
+    {
+     "reference": 26,
+     "source": 2,
+     "target": 3,
+     "origin": 3,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 19
+    },
+    {
+     "reference": 50,
+     "source": 0,
+     "target": 18,
+     "origin": 4,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 25
+    },
+    {
+     "reference": 42,
+     "source": 20,
+     "target": 19,
+     "origin": 5,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 34
+    },
+    {
+     "reference": 43,
+     "source": 20,
+     "target": 19,
+     "origin": 6,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 37
+    },
+    {
+     "reference": 44,
+     "source": 20,
+     "target": 19,
+     "origin": 7,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 42
+    },
+    {
+     "reference": 27,
+     "source": 7,
+     "target": 8,
+     "origin": 8,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 39
+    },
+    {
+     "reference": 45,
+     "source": 20,
+     "target": 19,
+     "origin": 9,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 31
+    },
+    {
+     "reference": 46,
+     "source": 20,
+     "target": 19,
+     "origin": 10,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 28
+    },
+    {
+     "reference": 51,
+     "source": 0,
+     "target": 14,
+     "origin": 11,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 17
+    },
+    {
+     "reference": 58,
+     "source": 11,
+     "target": 12,
+     "origin": 12,
+     "kind": "containment",
+     "provenance": "authored",
+     "navigation": 14
+    },
+    {
+     "reference": 48,
+     "source": 15,
+     "target": 17,
+     "origin": 13,
+     "kind": "dependency",
+     "provenance": "authored",
+     "navigation": 9
+    }
+   ],
+   "metadata": {
+    "roots": [
+     0,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   "scene": {
+    "kind": "general"
+   }
+  }
+ },
+ "specification": {
+  "schemaVersion": 2,
+  "view": {
+   "name": "trace",
+   "shortName": null,
+   "qualifiedName": "DependencyNames::trace",
+   "source": {
+    "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependency-names/DependencyNames.sysml",
+    "range": [
+     27,
+     9,
+     27,
+     14
+    ]
+   }
+  },
+  "definitions": [
+   {
+    "name": "GeneralView",
+    "shortName": "gv",
+    "qualifiedName": "StandardViewDefinitions::GeneralView",
+    "source": {
+     "uri": "file:///stdlib/2026-04/StandardViewDefinitions.sysml",
+     "range": [
+      6,
+      18,
+      6,
+      29
+     ]
+    }
+   }
+  ],
+  "rendering": {
+   "status": "none"
+  },
+  "exposures": [
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "JpegStandard",
+      "shortName": null,
+      "qualifiedName": "DependencyNames::JpegStandard",
+      "source": {
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependency-names/DependencyNames.sysml",
+       "range": [
+        5,
+        13,
+        5,
+        25
+       ]
+      }
+     },
+     "path": "JpegStandard"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "ColorProfile",
+      "shortName": null,
+      "qualifiedName": "DependencyNames::ColorProfile",
+      "source": {
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependency-names/DependencyNames.sysml",
+       "range": [
+        6,
+        13,
+        6,
+        25
+       ]
+      }
+     },
+     "path": "ColorProfile"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Picture",
+      "shortName": null,
+      "qualifiedName": "DependencyNames::Picture",
+      "source": {
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependency-names/DependencyNames.sysml",
+       "range": [
+        7,
+        13,
+        7,
+        20
+       ]
+      }
+     },
+     "path": "Picture"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "PictureFormat",
+      "shortName": null,
+      "qualifiedName": "DependencyNames::PictureFormat",
+      "source": {
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependency-names/DependencyNames.sysml",
+       "range": [
+        8,
+        20,
+        8,
+        33
+       ]
+      }
+     },
+     "path": "PictureFormat"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "CapturePhoto",
+      "shortName": null,
+      "qualifiedName": "DependencyNames::CapturePhoto",
+      "source": {
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependency-names/DependencyNames.sysml",
+       "range": [
+        9,
+        17,
+        9,
+        29
+       ]
+      }
+     },
+     "path": "CapturePhoto"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "TakePicture",
+      "shortName": null,
+      "qualifiedName": "DependencyNames::TakePicture",
+      "source": {
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependency-names/DependencyNames.sysml",
+       "range": [
+        10,
+        15,
+        10,
+        26
+       ]
+      }
+     },
+     "path": "TakePicture"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Camera",
+      "shortName": null,
+      "qualifiedName": "DependencyNames::Camera",
+      "source": {
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependency-names/DependencyNames.sysml",
+       "range": [
+        11,
+        13,
+        11,
+        19
+       ]
+      }
+     },
+     "path": "Camera"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   },
+   {
+    "target": {
+     "status": "resolved",
+     "element": {
+      "name": "Lens",
+      "shortName": null,
+      "qualifiedName": "DependencyNames::Lens",
+      "source": {
+       "uri": "file:///sysmvp/vscode/view-renderer/test/models/dependency-names/DependencyNames.sysml",
+       "range": [
+        12,
+        13,
+        12,
+        17
+       ]
+      }
+     },
+     "path": "Lens"
+    },
+    "wildcard": false,
+    "recursive": false,
+    "candidates": 1,
+    "selected": 1,
+    "exposed": 1,
+    "filters": []
+   }
+  ],
+  "filters": [],
+  "selection": {
+   "candidates": 8,
+   "excluded": 0,
+   "undecided": 0,
+   "exposed": 8
+  },
+  "obstacles": []
+ },
+ "specificationError": null
+}

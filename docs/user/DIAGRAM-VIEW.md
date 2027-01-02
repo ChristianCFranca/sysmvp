@@ -352,6 +352,10 @@ with a line to each of three or more. A connection with a keyword is drawn whene
 elements it connects, and its label says the keyword. The table lists one connection per row, with the
 elements it joins under **Connects** and its `doc` under **Doc**.
 
+A `dependency` is a dashed arrow with its name, if you gave it one (`dependency formatFromStandard from
+pictureFormat to JpegStandard;`), under its keyword, if it has one (`«#refinement»`). Two dependencies
+between the same elements are two arrows when their names or keywords differ.
+
 To choose the elements instead, filter the `expose` statements:
 
 ```sysml

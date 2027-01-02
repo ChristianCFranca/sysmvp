@@ -215,6 +215,15 @@ export function identificationLine(node: ProductNode): TextLine {
   return line;
 }
 
+/** `<shortName> name` of a relationship, as the label of its line, or nothing when it has neither
+ * (`rel-name = Identification`, 8.2.3.2). */
+export function relationshipNameLine(node: ProductNode): TextLine {
+  const line: TextLine = [];
+  if (node.shortName) line.push(run(`<${node.shortName}>${node.name ? " " : ""}`, "edgeKeyword"));
+  if (node.name) line.push(run(node.name, "edgeLabel"));
+  return line;
+}
+
 /** `<shortName> name : Type [m]`, the name line of a box (8.2.3.6 `definition-name-with-alias`,
  * `usage-name-with-alias`). */
 export function nameLine(node: ProductNode): TextLine {

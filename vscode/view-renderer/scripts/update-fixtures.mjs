@@ -24,6 +24,8 @@ const FIXTURES = [
   ["filters-unknown", "vscode/view-renderer/test/models/filters", "Filters::unknown"],
   ["kettle-requirements", "vscode/view-renderer/test/models/requirements", "KettleRequirements::requirements"],
   ["dependency-keywords", "vscode/view-renderer/test/models/dependencies", "Dependencies::trace"],
+  ["dependency-names", "vscode/view-renderer/test/models/dependency-names", "DependencyNames::trace"],
+  ["dependency-names-ends", "vscode/view-renderer/test/models/dependency-names", "DependencyNames::severalEnds"],
   ["action-flow-fulfilment", "vscode/view-renderer/test/models/action-flow", "ActionFlow::fulfilment"],
   ["action-flow-details", "vscode/view-renderer/test/models/action-flow-details", "ActionFlowDetails::details"],
   ["action-flow-long-expressions", "vscode/view-renderer/test/models/action-flow-details", "ActionFlowDetails::longExpressions"],

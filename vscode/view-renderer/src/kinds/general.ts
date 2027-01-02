@@ -349,9 +349,14 @@ export function generalContent(context: BuildContext): SceneContent {
     const notation = registry.edge(edge, context);
     const decorated = notation ? notation.decorate(draft, edge, index, context) : draft;
     // Two connections that say who they are stay two lines, even between the same elements, and
-    // each flow is a line of its own.
-    const named = edge.kind === "flow" || (edge.kind === "connector" && decorated !== null && decorated.labels.length > 0);
-    const key = `${edge.kind}:${source}>${target}${named ? `:${edge.origin}` : ""}`;
+    // each flow is a line of its own. So is each dependency with a name, and one without a name is a
+    // line apart from those with other keywords, which one line for both would leave unsaid.
+    const origin = nodes[edge.origin];
+    const named = edge.kind === "flow"
+      || (edge.kind === "connector" && decorated !== null && decorated.labels.length > 0)
+      || (edge.kind === "dependency" && Boolean(origin.name || origin.shortName));
+    const keywords = edge.kind === "dependency" ? prefixKeywords(projection, edge.origin).map((keyword) => `#${keyword}`).join("") : "";
+    const key = `${edge.kind}:${source}>${target}${named ? `:${edge.origin}` : keywords}`;
     if (seen.has(key)) return;
     seen.add(key);
     if (decorated) sceneEdges.push(decorated);
