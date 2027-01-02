@@ -3,7 +3,7 @@
 use source_identity::SourceRole;
 use sysml_contract::ElementKind;
 
-use crate::lower::facts::ParameterDirection;
+use crate::lower::facts::{AnnotationForm, ParameterDirection};
 use crate::model::element_kind::element_kind;
 use crate::model::resolver::SemanticModel;
 use crate::model::span::document_range;
@@ -108,6 +108,24 @@ impl<D> SemanticModel<D> {
                 }
             }
         }
+    }
+
+    /// The text of an element that is a comment, or of the documentation it owns.
+    pub(crate) fn tree_documentation(&self, symbol: SymbolId) -> Box<[&str]> {
+        let Some(id) = self.declaration_of(symbol) else {
+            return Box::default();
+        };
+        let owner = self.storage.declaration(id).and_then(|it| it.owner);
+        let own = owner
+            .into_iter()
+            .flat_map(|owner| self.documentation_records(owner))
+            .filter(|record| record.element == id);
+        let owned = self
+            .documentation_records(id)
+            .filter(|record| record.form == AnnotationForm::Documentation);
+        own.chain(owned)
+            .filter_map(|record| self.storage.symbol(record.text))
+            .collect()
     }
 
     fn path_to(&self, innermost: DeclarationId, content: TreeContent) -> Option<TreePath> {

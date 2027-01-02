@@ -691,7 +691,7 @@ mod type_slot;
 
 pub use closure_targets::PackageTargets;
 pub use cursor::{SyntaxToken, SyntaxUnitLiteral};
-pub use statement::{comment_at, comment_text, statement_at, SyntaxPhrase, SyntaxStatement};
+pub use statement::{statement_at, SyntaxPhrase, SyntaxStatement};
 pub use sysml_contract::{ImportScope, SyntaxOutlineKind};
 pub use type_slot::{type_slot_before, SyntaxTypeRelation, SyntaxTypeSlot};
 

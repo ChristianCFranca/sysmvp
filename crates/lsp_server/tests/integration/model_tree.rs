@@ -433,7 +433,9 @@ fn each_project_has_its_own_tree_and_libraries() {
     let workspace = tempfile::tempdir().unwrap();
     let root = workspace.path().canonicalize().unwrap();
     let library = tempfile::tempdir().unwrap();
-    let scalars = "library package Scalars { attribute def Real; }";
+    // The transition and what it accepts are declared at one place.
+    let scalars = "library package Scalars { attribute def Real; item def Ping; state def Mode { \
+         state one; state two; transition signed first one accept sign : Ping then two; } }";
     std::fs::write(library.path().join("Scalars.sysml"), scalars).unwrap();
     let config = format!("library_paths = {}", json!([library.path()]));
     std::fs::write(root.join("sysmvp.toml"), &config).unwrap();
@@ -519,6 +521,8 @@ fn each_project_has_its_own_tree_and_libraries() {
         ]
     );
     assert_eq!(found["total"], 5);
+    let (labels, total) = search(&mut session, "sign", false);
+    assert_eq!(total, 2, "{labels:?}");
     // Without one it is a project the tree shows, and not the folder of both.
     session.did_open(uri, scalars, 1);
     session.barrier();
@@ -706,6 +710,13 @@ fn the_documentation_of_an_element_is_its_own_and_reads_without_margins() {
     }
     part def Empty { doc /* */ }
     comment about Plain /* Elsewhere. */
+    requirement def Starred {
+        doc /* *Note*: holds water
+             * at 100 C. */
+        doc /*
+             */
+        comment /* */
+    }
 }";
     session.did_open(uri, text, 1);
     session.wait_for_diagnostics_version(uri, 1);
@@ -719,6 +730,8 @@ fn the_documentation_of_an_element_is_its_own_and_reads_without_margins() {
         json!(long),
         Value::Null,
         json!("Elsewhere."),
+        // Only the lines after the first have a margin.
+        json!("*Note*: holds water\nat 100 C."),
     ]) {
         let found = documentation(&mut session, &project, &row["token"]);
         assert_eq!(found, expected, "{row}");
@@ -733,6 +746,14 @@ fn the_documentation_of_an_element_is_its_own_and_reads_without_margins() {
         documentation(&mut session, &project, &long[1]["token"]),
         "A comment."
     );
+    // One with no text has none to read, in whatever form it is written.
+    let empty = members(&mut session, &project, &rows[3], true);
+    let starred = members(&mut session, &project, &rows[5], true);
+    assert_eq!(starred.len(), 3);
+    for row in [&empty[0], &starred[1], &starred[2]] {
+        let found = documentation(&mut session, &project, &row["token"]);
+        assert_eq!(found, Value::Null, "{row}");
+    }
     assert_eq!(
         documentation(&mut session, &project, &json!("gone")),
         Value::Null

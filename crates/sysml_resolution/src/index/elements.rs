@@ -401,7 +401,11 @@ impl<D> SemanticModel<D> {
         })
     }
 
-    pub(crate) fn documentation(&self, id: DeclarationId) -> Box<[Documentation]> {
+    /// The comments, documentation and textual representations one element owns.
+    pub(crate) fn documentation_records(
+        &self,
+        id: DeclarationId,
+    ) -> impl Iterator<Item = &crate::lower::facts::DocumentationRecord> {
         slice_range(
             &self.facts.documentation_order,
             &self.facts.documentation,
@@ -409,41 +413,46 @@ impl<D> SemanticModel<D> {
         )
         .iter()
         .map(|index| &self.storage.documentation[*index as usize])
-        .filter_map(|record| {
-            let body_source = (|| {
-                let declaration = self.storage.declaration(record.element)?;
-                let document = self.document_handle(declaration.document)?;
-                let range =
-                    document_range(&self.storage, declaration.document, &record.body_span).ok()?;
-                Some(SourceLocation {
-                    document,
-                    range,
-                    role: OccurrenceRole::Declaration,
+    }
+
+    pub(crate) fn documentation(&self, id: DeclarationId) -> Box<[Documentation]> {
+        self.documentation_records(id)
+            .filter_map(|record| {
+                let body_source = (|| {
+                    let declaration = self.storage.declaration(record.element)?;
+                    let document = self.document_handle(declaration.document)?;
+                    let range =
+                        document_range(&self.storage, declaration.document, &record.body_span)
+                            .ok()?;
+                    Some(SourceLocation {
+                        document,
+                        range,
+                        role: OccurrenceRole::Declaration,
+                    })
+                })();
+                Some(Documentation {
+                    form: match record.form {
+                        crate::lower::facts::AnnotationForm::Documentation => {
+                            AnnotationForm::Documentation
+                        }
+                        crate::lower::facts::AnnotationForm::Comment => AnnotationForm::Comment,
+                        crate::lower::facts::AnnotationForm::TextualRepresentation => {
+                            AnnotationForm::TextualRepresentation
+                        }
+                    },
+                    locale: record
+                        .locale
+                        .and_then(|id| self.storage.symbol(id))
+                        .map(Into::into),
+                    language: record
+                        .language
+                        .and_then(|id| self.storage.symbol(id))
+                        .map(Into::into),
+                    text: crate::TextId::from_index(record.text.index())?,
+                    body_source,
                 })
-            })();
-            Some(Documentation {
-                form: match record.form {
-                    crate::lower::facts::AnnotationForm::Documentation => {
-                        AnnotationForm::Documentation
-                    }
-                    crate::lower::facts::AnnotationForm::Comment => AnnotationForm::Comment,
-                    crate::lower::facts::AnnotationForm::TextualRepresentation => {
-                        AnnotationForm::TextualRepresentation
-                    }
-                },
-                locale: record
-                    .locale
-                    .and_then(|id| self.storage.symbol(id))
-                    .map(Into::into),
-                language: record
-                    .language
-                    .and_then(|id| self.storage.symbol(id))
-                    .map(Into::into),
-                text: crate::TextId::from_index(record.text.index())?,
-                body_source,
             })
-        })
-        .collect()
+            .collect()
     }
 
     pub(crate) fn authored_value(&self, id: DeclarationId) -> Option<AuthoredValue> {

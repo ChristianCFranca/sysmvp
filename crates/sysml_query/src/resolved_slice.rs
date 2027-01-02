@@ -86,7 +86,7 @@ pub use sysml_resolution::{
 pub use sysml_resolution::source::RootDigest;
 /// Provenance of an admitted source; the one enum the source authority defines.
 pub use sysml_resolution::source::SourceKind;
-pub use sysml_resolution::syntax::{comment_text, SyntaxPhrase, SyntaxStatement};
+pub use sysml_resolution::syntax::{SyntaxPhrase, SyntaxStatement};
 /// The schema version [`PublishedModel::projection`] is recorded under.
 pub use sysml_resolution::MODEL_PROJECTION_SCHEMA_VERSION;
 pub use sysml_resolution::{EffectiveIdentification, EffectiveName, EffectiveNameProvenance};
@@ -314,6 +314,11 @@ impl<'a> TreeQueries<'a> {
         self.model.inner.tree_visit(libraries, content, visit);
     }
 
+    /// The text of an element that is a comment, or of the documentation it owns.
+    pub fn documentation(&self, symbol: SymbolId) -> Box<[&'a str]> {
+        self.model.inner.tree_documentation(symbol)
+    }
+
     /// Reads how elements are declared, for those without a name.
     pub fn statements(&self) -> TreeStatements<'a> {
         TreeStatements {
@@ -336,11 +341,6 @@ impl<'a> TreeStatements<'a> {
     pub fn of(&mut self, element: &TreeElement) -> SyntaxStatement<'a> {
         let source = self.declaration(element).unwrap_or_default();
         sysml_resolution::syntax::statement_at(element.kind, source)
-    }
-
-    /// The text of an element that is a comment or documentation, without its line margins.
-    pub fn comment(&mut self, element: &TreeElement) -> Option<String> {
-        sysml_resolution::syntax::comment_at(self.declaration(element)?)
     }
 
     /// The text from the start of a declaration to the end of its file.

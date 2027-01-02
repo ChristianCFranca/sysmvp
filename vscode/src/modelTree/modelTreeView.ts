@@ -285,11 +285,17 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
   /** Opens the search. When it ends without a choice, the tree goes back to where it was. */
   async openSearch(): Promise<void> {
     if (!this.view?.visible) await vscode.commands.executeCommand(`${MODEL_TREE_VIEW_ID}.focus`);
+    const { followed } = this;
     const before = this.view?.selection[0];
     this.led += 1;
     try {
       const isChosen = await searchModelTree(this);
-      if (!isChosen && before?.kind === "element" && idOf(before) !== this.followed) await this.select(before);
+      if (!isChosen && before?.kind === "element") {
+        const now = this.view?.selection[0];
+        if (!now || idOf(now) !== idOf(before)) await this.select(before);
+        // The reader may have left the row of the cursor, and only the cursor leads back to it.
+        this.followed = followed;
+      }
     } finally {
       this.led -= 1;
       this.scheduleFollow(0);
@@ -300,6 +306,10 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
     await this.firstAnswer;
     const params: ModelTreeSearchParams = { query, everything: this.options.everything };
     const found = await this.ask<ModelTreeSearchResult>(MODEL_TREE_SEARCH_METHOD, params, isWanted);
+    // The server knows of a new project before the tree does.
+    const isNew = ({ projectUri }: ModelTreePath) => !this.projects?.some((open) => open.projectUri === projectUri);
+    const deadline = Date.now() + ANALYSIS_WAIT_MS;
+    while (this.isStale && found?.matches.some(isNew) && isWanted() && !this.disposed && Date.now() < deadline) await soon();
     return found && { items: found.matches.flatMap((match) => this.itemAt(match) ?? []), total: found.total };
   }
 
@@ -364,7 +374,7 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
         return await this.handles.client.sendRequest<Answer>(method, params);
       } catch (error) {
         if (!isPendingAnalysisError(error) || Date.now() >= deadline) throw error;
-        await new Promise((resolve) => setTimeout(resolve, REFRESH_DELAY_MS));
+        await soon();
       }
     }
     return undefined;
@@ -448,14 +458,14 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
   }
 
   /** Writes the tooltip of a row when the pointer rests on it: what it is and its `doc`. */
-  async resolveTreeItem(shown: vscode.TreeItem, item: ModelTreeItem): Promise<vscode.TreeItem> {
+  async resolveTreeItem(shown: vscode.TreeItem, item: ModelTreeItem, token: vscode.CancellationToken): Promise<vscode.TreeItem> {
     if (item.kind !== "element") return shown;
     const { row, project } = item;
     const about = `${labelOf(row)}\n${kindInWords(row.kind)}, ${fileOf(row)}:${row.source.range[0] + 1}`;
     shown.tooltip = about;
     try {
       const params: ModelTreeDocumentationParams = { projectUri: project.projectUri, token: row.token };
-      const text = (await this.ask<ModelTreeDocumentationResult>(MODEL_TREE_DOCUMENTATION_METHOD, params))?.text;
+      const text = (await this.ask<ModelTreeDocumentationResult>(MODEL_TREE_DOCUMENTATION_METHOD, params, () => !token.isCancellationRequested))?.text;
       if (text) shown.tooltip = `${about}\n\n${unwrapped(text)}`;
     } catch (error) {
       if (!isPendingAnalysisError(error) && !isClientNotRunningError(error)) logError("Model tree request failed", error);
@@ -463,6 +473,8 @@ export class ModelTreeView implements vscode.TreeDataProvider<ModelTreeItem>, Se
     return shown;
   }
 }
+
+const soon = () => new Promise((resolve) => setTimeout(resolve, REFRESH_DELAY_MS));
 
 const fileOf = (row: ModelTreeRow) => path.posix.basename(vscode.Uri.parse(row.source.uri).path);
 

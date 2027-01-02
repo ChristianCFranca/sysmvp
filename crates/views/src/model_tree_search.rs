@@ -1,6 +1,6 @@
 //! The search of the model tree: the elements a few words describe, over every open project.
 
-use std::collections::HashSet;
+use std::collections::HashMap;
 
 use sysml_query::resolved_slice::{MembershipRole, PublishedModel, SymbolId, TreeElement};
 
@@ -128,8 +128,8 @@ pub fn model_tree_search(
     let content = content(params.everything);
     let mut found: Vec<(bool, Rank, usize, SymbolId)> = Vec::new();
     if !query.words.is_empty() {
-        // Every project that uses a library reads the same file.
-        let mut libraries = HashSet::new();
+        // Every project that uses a library reads the same file, and the first one speaks for it.
+        let mut libraries = HashMap::new();
         for (index, (_, model)) in projects.iter().enumerate() {
             let tree = model.tree();
             for is_library in [false, true] {
@@ -144,7 +144,7 @@ pub fn model_tree_search(
                     };
                     let is_new = !is_library || projects.len() == 1 || {
                         let file = model.document_identity(element.location.document);
-                        libraries.insert((file, element.declaration_range))
+                        *libraries.entry(file).or_insert(index) == index
                     };
                     if is_new {
                         found.push((is_library, rank, index, element.identity));

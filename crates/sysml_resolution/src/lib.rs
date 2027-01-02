@@ -1475,6 +1475,11 @@ impl PublishedResolution {
         self.model.tree_visit(libraries, content, visit);
     }
 
+    /// The text of an element that is a comment, or of the documentation it owns.
+    pub fn tree_documentation(&self, symbol: SymbolId) -> Box<[&str]> {
+        self.model.tree_documentation(symbol)
+    }
+
     /// Workspace requirement derivation connections in canonical declaration order.
     pub fn derivation_relationships(&self) -> QueryOutcome<Box<[DerivationRelationship]>> {
         self.model.derivation_relationships()

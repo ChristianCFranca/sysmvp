@@ -77,23 +77,13 @@ pub fn model_tree_path(
 
 /// What the author wrote about the element that `token` names, or in it when it is a comment.
 pub fn model_tree_documentation(model: &PublishedModel, token: &str) -> Option<String> {
-    use ElementKind::{Comment, Documentation, TextualRepresentation};
     let symbol = model.resolve_token(&SymbolToken::from_encoded(token))?;
-    let tree = model.tree();
-    let path = tree.path_to(symbol, TreeContent::Everything)?;
-    let element = path.elements.last()?;
-    let mut statements = tree.statements();
-    if matches!(
-        element.kind,
-        Comment | Documentation | TextualRepresentation
-    ) {
-        return statements.comment(element);
-    }
-    let texts: Vec<_> = tree
-        .members(symbol, TreeContent::Everything)?
+    let texts: Vec<_> = model
+        .tree()
+        .documentation(symbol)
         .iter()
-        .filter(|member| member.kind == Documentation)
-        .filter_map(|member| statements.comment(member))
+        // A list may start with an indented item.
+        .map(|text| text.trim_end().trim_start_matches(['\r', '\n']))
         .filter(|text| !text.is_empty())
         .collect();
     (!texts.is_empty()).then(|| texts.join("\n\n"))

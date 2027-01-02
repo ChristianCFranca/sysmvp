@@ -9,8 +9,8 @@ use std::borrow::Cow;
 use std::collections::BTreeMap;
 
 use sysml_query::resolved_slice::{
-    comment_text, EditPlan, EditTarget, NewMember, PublishedModel, SourceLocation, TextPosition,
-    TextRange, SHOW_COMPARTMENTS,
+    EditPlan, EditTarget, NewMember, PublishedModel, SourceLocation, TextPosition, TextRange,
+    SHOW_COMPARTMENTS,
 };
 use url::Url;
 
@@ -259,7 +259,7 @@ fn edit_in<W: WorkspaceSnapshot>(
         }
         EditPlan::DocumentationBody { body } => {
             let authored = sources.slice(body)?;
-            let current = comment_text(authored);
+            let current = documentation_text(authored);
             let replacements = value
                 .map(|text| documentation_body(sources, body, authored, text))
                 .transpose()?
@@ -590,6 +590,25 @@ fn deletion_range(text: &str, range: TextRange) -> TextRange {
     }
 }
 
+/// The documentation as the modeller reads it: without the comment's line margins.
+fn documentation_text(body: &str) -> String {
+    let lines = body.split('\n').collect::<Vec<_>>();
+    if lines.len() == 1 {
+        return body.trim().to_owned();
+    }
+    lines
+        .iter()
+        .map(|line| {
+            let line = line.trim_start();
+            let line = line.strip_prefix('*').unwrap_or(line);
+            line.strip_prefix(' ').unwrap_or(line).trim_end()
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+        .trim_matches('\n')
+        .to_owned()
+}
+
 /// Spell `text` as the body of the `doc` comment whose current body is `authored`, keeping its
 /// layout: a one-line body stays on its line, and a multi-line body keeps its margin.
 fn documentation_body<W: WorkspaceSnapshot>(
@@ -606,7 +625,7 @@ fn documentation_body<W: WorkspaceSnapshot>(
     }
     let text = text.replace("\r\n", "\n").replace('\r', "\n");
     let text = text.trim();
-    if text == comment_text(authored) {
+    if text == documentation_text(authored) {
         return Ok(authored.to_owned());
     }
     if !authored.contains('\n') && !text.contains('\n') {
@@ -639,4 +658,18 @@ fn documentation_body<W: WorkspaceSnapshot>(
     spelled.push('\n');
     spelled.push_str(&indent);
     Ok(spelled)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::documentation_text;
+
+    #[test]
+    fn documentation_text_drops_comment_margins() {
+        assert_eq!(documentation_text(" One line. "), "One line.");
+        assert_eq!(
+            documentation_text("\n     * First.\n     *\n     * Third.\n     "),
+            "First.\n\nThird."
+        );
+    }
 }

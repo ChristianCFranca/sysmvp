@@ -248,13 +248,51 @@ describe("Model tree", () => {
     assert.ok(shown.every(({ tooltip }) => tooltip === undefined));
     assert.deepStrictEqual(asked, []);
     const tooltips: unknown[] = [];
-    for (const [index, item] of items.entries()) tooltips.push((await panel.tree.resolveTreeItem(shown[index], item)).tooltip);
+    for (const [index, item] of items.entries()) tooltips.push((await panel.tree.resolveTreeItem(shown[index], item, new vscode.CancellationTokenSource().token)).tooltip);
     assert.deepStrictEqual(tooltips, [
       "R-1  quick\nrequirement usage, m.sysml:4\n\nIt shall be quick.\n\nReally.",
       "plain\npart usage, m.sysml:4",
       "lost\npart usage, m.sysml:4",
       undefined,
     ]);
+    panel.tree.dispose();
+  });
+
+  it("stops asking for the doc of a row the pointer left", async () => {
+    let asked = 0;
+    const panel = openTree({ top: [project("kettle", [row("jug")])], rows: () => [], doc: () => { asked += 1; throw PENDING; } });
+    const [item] = await panel.tree.getChildren();
+    const pointer = new vscode.CancellationTokenSource();
+    const resolved = panel.tree.resolveTreeItem(panel.tree.getTreeItem(item), item, pointer.token);
+    await panel.settle();
+    assert.ok(asked > 1, "an analysis in progress is waited for");
+    pointer.cancel();
+    await resolved;
+    const before = asked;
+    await panel.settle();
+    assert.strictEqual(asked, before);
+    panel.tree.dispose();
+  });
+
+  it("finds elements of a project the tree has still to read", async () => {
+    const server = {
+      top: [project("kettle", [row("P")])],
+      delay: undefined as Promise<void> | undefined,
+      rows: () => [],
+      search: () => ({ matches: [{ projectUri: "file:///w/car", isLibrary: false, rows: [row("wheel")] }], total: 1 }),
+    };
+    const panel = openTree(server);
+    await panel.settle();
+    await panel.setVisible(false);
+    await panel.analysisEnds();
+    server.top = [...server.top, project("car", [row("wheel")])];
+    let read = () => {};
+    server.delay = new Promise((resolve) => (read = resolve));
+    await panel.setVisible(true);
+    const answer = panel.tree.search("wheel", () => true);
+    await panel.settle();
+    read();
+    assert.deepStrictEqual((await answer)?.items.map(({ row: found }) => found.label), ["wheel"]);
     panel.tree.dispose();
   });
 
@@ -447,6 +485,32 @@ describe("Model tree", () => {
       await untouched;
       await wait();
       assert.strictEqual(panel.revealed.length, moves);
+      panel.tree.dispose();
+    });
+
+    it("gives back a row the reader chose away from the cursor", async () => {
+      await place(1, 8);
+      const panel = follower();
+      await panel.settle();
+      await wait();
+      assert.deepStrictEqual(panel.revealed.at(-1), ["kettle#P", "kettle#jug"]);
+      const [top] = await panel.tree.getChildren();
+      const item = (label: string): ModelTreeItem & { kind: "element" } => ({ kind: "element", project: top.project, parent: top, row: row(label), isRoot: false, isLibrary: false });
+      for (const preview of [undefined, "spout", "jug"]) {
+        // The arrow keys select a row and leave the cursor where it is.
+        panel.view.selection = [item("lid")];
+        const search = panel.tree.openSearch();
+        await wait();
+        if (preview) await panel.tree.select(item(preview));
+        await vscode.commands.executeCommand("workbench.action.closeQuickOpen");
+        await search;
+        await wait();
+        const [left] = panel.view.selection;
+        assert.ok(left.kind === "element" && left.row.label === "lid", `after ${preview}`);
+      }
+      await place(2, 3);
+      await place(1, 8);
+      assert.deepStrictEqual(panel.revealed.at(-1), ["kettle#P", "kettle#jug"], "and the cursor still leads");
       panel.tree.dispose();
     });
 
