@@ -303,6 +303,22 @@ impl<'a> TreeQueries<'a> {
         self.model.inner.tree_path(document, position, content)
     }
 
+    /// One element and what owns it, or its innermost owner the tree lists.
+    pub fn path_to(&self, symbol: SymbolId, content: TreeContent) -> Option<TreePath> {
+        self.model.inner.tree_path_to(symbol, content)
+    }
+
+    /// Visits every listed element, each after what owns it and in source order. `visit` receives
+    /// the element last, after its owners from the outermost.
+    pub fn visit(&self, libraries: bool, content: TreeContent, visit: impl FnMut(&[TreeElement])) {
+        self.model.inner.tree_visit(libraries, content, visit);
+    }
+
+    /// The text of an element that is a comment, or of the documentation it owns.
+    pub fn documentation(&self, symbol: SymbolId) -> Box<[&'a str]> {
+        self.model.inner.tree_documentation(symbol)
+    }
+
     /// Reads how elements are declared, for those without a name.
     pub fn statements(&self) -> TreeStatements<'a> {
         TreeStatements {

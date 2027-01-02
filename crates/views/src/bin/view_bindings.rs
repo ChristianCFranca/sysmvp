@@ -7,8 +7,9 @@ use std::path::{Path, PathBuf};
 
 use ts_rs::TS;
 use views::model_tree_wire::{
-    ModelTreeParams, ModelTreePathParams, ModelTreePathResult, ModelTreeResult,
-    ModelTreeRowsParams, ModelTreeRowsResult,
+    ModelTreeDocumentationParams, ModelTreeDocumentationResult, ModelTreeParams,
+    ModelTreePathParams, ModelTreePathResult, ModelTreeResult, ModelTreeRowsParams,
+    ModelTreeRowsResult, ModelTreeSearchParams, ModelTreeSearchResult,
 };
 use views::table_columns_wire::{
     TableColumnsEditParams, TableColumnsEditResult, TableColumnsParams, TableColumnsResult,
@@ -159,12 +160,18 @@ fn run() -> Result<(), String> {
             ModelTreeRowsResult::export_all,
             ModelTreePathParams::export_all,
             ModelTreePathResult::export_all,
+            ModelTreeDocumentationParams::export_all,
+            ModelTreeDocumentationResult::export_all,
+            ModelTreeSearchParams::export_all,
+            ModelTreeSearchResult::export_all,
         ],
         &format!(
-            "export const MODEL_TREE_METHOD = {:?} as const;\nexport const MODEL_TREE_ROWS_METHOD = {:?} as const;\nexport const MODEL_TREE_PATH_METHOD = {:?} as const;\n",
+            "export const MODEL_TREE_METHOD = {:?} as const;\nexport const MODEL_TREE_ROWS_METHOD = {:?} as const;\nexport const MODEL_TREE_PATH_METHOD = {:?} as const;\nexport const MODEL_TREE_DOCUMENTATION_METHOD = {:?} as const;\nexport const MODEL_TREE_SEARCH_METHOD = {:?} as const;\n",
             views::model_tree::MODEL_TREE_METHOD,
             views::model_tree::MODEL_TREE_ROWS_METHOD,
-            views::model_tree::MODEL_TREE_PATH_METHOD
+            views::model_tree::MODEL_TREE_PATH_METHOD,
+            views::model_tree::MODEL_TREE_DOCUMENTATION_METHOD,
+            views::model_tree_search::MODEL_TREE_SEARCH_METHOD
         ),
         check,
     )?;

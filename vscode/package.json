@@ -300,6 +300,12 @@
         "category": "SysMVP"
       },
       {
+        "command": "sysmvp.modelTree.search",
+        "title": "Search the Model...",
+        "icon": "$(search)",
+        "category": "SysMVP"
+      },
+      {
         "command": "sysmvp.modelTree.sortAlphabetically",
         "title": "Sort Alphabetically",
         "icon": "$(sort-precedence)",
@@ -447,6 +453,14 @@
         "category": "SysML"
       }
     ],
+    "keybindings": [
+      {
+        "command": "sysmvp.modelTree.search",
+        "key": "ctrl+f",
+        "mac": "cmd+f",
+        "when": "focusedView == sysmvpModelTree && !inputFocus"
+      }
+    ],
     "menus": {
       "editor/context": [
         {
@@ -463,6 +477,11 @@
         }
       ],
       "view/title": [
+        {
+          "command": "sysmvp.modelTree.search",
+          "when": "view == sysmvpModelTree",
+          "group": "navigation@0"
+        },
         {
           "command": "sysmvp.modelTree.sortAlphabetically",
           "when": "view == sysmvpModelTree && !sysmvp.modelTree.alphabetical",

@@ -2,7 +2,7 @@
 
 use sysml_query::resolved_slice::{
     ElementKind, PublishedModel, SymbolToken, SyntaxPhrase, TextPosition, TreeContent, TreeElement,
-    TreeStatements,
+    TreePath, TreeStatements,
 };
 
 use crate::model_tree_wire::{
@@ -20,6 +20,9 @@ pub const MODEL_TREE_METHOD: &str = "sysmvp/modelTree";
 pub const MODEL_TREE_ROWS_METHOD: &str = "sysmvp/modelTreeRows";
 /// The language-server request that answers [`crate::model_tree_wire::ModelTreePathParams`].
 pub const MODEL_TREE_PATH_METHOD: &str = "sysmvp/modelTreePath";
+/// The language-server request that answers
+/// [`crate::model_tree_wire::ModelTreeDocumentationParams`].
+pub const MODEL_TREE_DOCUMENTATION_METHOD: &str = "sysmvp/modelTreeDocumentation";
 
 /// The top of the tree of one project.
 pub fn model_tree(
@@ -69,14 +72,36 @@ pub fn model_tree_path(
     let path = model
         .tree()
         .path(document, position, content(params.everything))?;
-    Some(ModelTreePath {
+    Some(path_rows(model, project_uri, &path))
+}
+
+/// What the author wrote about the element that `token` names, or in it when it is a comment.
+pub fn model_tree_documentation(model: &PublishedModel, token: &str) -> Option<String> {
+    let symbol = model.resolve_token(&SymbolToken::from_encoded(token))?;
+    let texts: Vec<_> = model
+        .tree()
+        .documentation(symbol)
+        .iter()
+        // A list may start with an indented item.
+        .map(|text| text.trim_end().trim_start_matches(['\r', '\n']))
+        .filter(|text| !text.is_empty())
+        .collect();
+    (!texts.is_empty()).then(|| texts.join("\n\n"))
+}
+
+pub(crate) fn path_rows(
+    model: &PublishedModel,
+    project_uri: String,
+    path: &TreePath,
+) -> ModelTreePath {
+    ModelTreePath {
         project_uri,
         is_library: path.is_library,
         rows: rows(model, &path.elements),
-    })
+    }
 }
 
-fn content(everything: bool) -> TreeContent {
+pub(crate) fn content(everything: bool) -> TreeContent {
     if everything {
         TreeContent::Everything
     } else {
@@ -92,11 +117,14 @@ fn rows(model: &PublishedModel, elements: &[TreeElement]) -> Vec<ModelTreeRow> {
         .collect()
 }
 
-fn row(
-    model: &PublishedModel,
-    element: &TreeElement,
-    statements: &mut TreeStatements<'_>,
-) -> Option<ModelTreeRow> {
+/// The text of a row.
+pub(crate) struct Reading {
+    pub label: String,
+    pub detail: Option<String>,
+    pub short_name: Option<String>,
+}
+
+pub(crate) fn reading(element: &TreeElement, statements: &mut TreeStatements<'_>) -> Reading {
     // `satisfy r by p` has the effective name of `r`, and says more than that.
     let takes_name = element.is_named || element.kind != ElementKind::SatisfyRequirementUsage;
     let name = element.name.as_deref().filter(|_| takes_name);
@@ -110,11 +138,7 @@ fn row(
             )
         }
     };
-    let conjugation = if element.is_conjugated { "~" } else { "" };
-    Some(ModelTreeRow {
-        token: model.symbol_token(element.identity)?.into_string(),
-        kind: element.kind.as_str().to_owned(),
-        role: element.role.map(|role| role.as_str().to_owned()),
+    Reading {
         label,
         detail,
         short_name: element
@@ -122,6 +146,27 @@ fn row(
             .as_deref()
             .filter(|_| takes_name)
             .map(str::to_owned),
+    }
+}
+
+fn row(
+    model: &PublishedModel,
+    element: &TreeElement,
+    statements: &mut TreeStatements<'_>,
+) -> Option<ModelTreeRow> {
+    let Reading {
+        label,
+        detail,
+        short_name,
+    } = reading(element, statements);
+    let conjugation = if element.is_conjugated { "~" } else { "" };
+    Some(ModelTreeRow {
+        token: model.symbol_token(element.identity)?.into_string(),
+        kind: element.kind.as_str().to_owned(),
+        role: element.role.map(|role| role.as_str().to_owned()),
+        label,
+        detail,
+        short_name,
         types: element
             .types
             .iter()

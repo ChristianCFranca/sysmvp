@@ -13,6 +13,7 @@
 //! outcome is the answer of one facade query; this crate labels and counts those answers.
 
 pub mod model_tree;
+pub mod model_tree_search;
 pub mod model_tree_wire;
 pub mod table_columns_wire;
 pub mod trace;

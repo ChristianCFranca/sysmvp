@@ -179,13 +179,14 @@ let the panel follow the cursor.
 Click the **V** in the activity bar and read the project by its packages, not by its files. Every
 element has the icon and the colour of its kind, also the `connect`, `flow` and `satisfy` that have no
 name. Click one and the editor goes to its declaration. Move the cursor and the tree goes to the
-element under it.
+element under it. Rest the pointer on a requirement to read its text, and press `Ctrl+F` to find any
+element by its name, ID, kind or owner.
 
 <p align="center">
   <img src="vscode/media/marketplace/model-tree-light.png" alt="The Model tree of a kettle beside its source. The package Design is open and lists the bindings, connections and flows of the part kettle. The connection clicked is at the cursor in the editor" width="880">
 </p>
 
-[The guide](docs/user/MODEL-TREE.md) explains the icons, the order and the filter.
+[The guide](docs/user/MODEL-TREE.md) explains the icons, the order, the filter and the search.
 
 ## Traceability Tree
 

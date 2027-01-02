@@ -3,7 +3,7 @@
 use source_identity::SourceRole;
 use sysml_contract::ElementKind;
 
-use crate::lower::facts::ParameterDirection;
+use crate::lower::facts::{AnnotationForm, ParameterDirection};
 use crate::model::element_kind::element_kind;
 use crate::model::resolver::SemanticModel;
 use crate::model::span::document_range;
@@ -70,6 +70,65 @@ impl<D> SemanticModel<D> {
             .positions(document)?
             .spans
             .innermost_containing(position)?;
+        self.path_to(innermost, content)
+    }
+
+    /// One element and what owns it, or its innermost owner the tree lists.
+    pub(crate) fn tree_path_to(&self, symbol: SymbolId, content: TreeContent) -> Option<TreePath> {
+        self.path_to(self.declaration_of(symbol)?, content)
+    }
+
+    /// Visits every element the tree lists, each after what owns it and in source order. `visit`
+    /// receives the element last, after its owners from the outermost.
+    pub(crate) fn tree_visit(
+        &self,
+        libraries: bool,
+        content: TreeContent,
+        mut visit: impl FnMut(&[TreeElement]),
+    ) {
+        let mut path: Vec<TreeElement> = Vec::new();
+        for root in self.tree_roots(libraries, content) {
+            let Some(id) = self.declaration_of(root.identity) else {
+                continue;
+            };
+            path.push(root);
+            visit(&path);
+            // What is still to visit below each element of the path.
+            let mut levels = vec![self.child_declarations(id).iter()];
+            while let Some(level) = levels.last_mut() {
+                let Some(member) = level.next() else {
+                    levels.pop();
+                    path.pop();
+                    continue;
+                };
+                if let Some(element) = self.tree_element(*member, content) {
+                    path.push(element);
+                    visit(&path);
+                    levels.push(self.child_declarations(*member).iter());
+                }
+            }
+        }
+    }
+
+    /// The text of an element that is a comment, or of the documentation it owns.
+    pub(crate) fn tree_documentation(&self, symbol: SymbolId) -> Box<[&str]> {
+        let Some(id) = self.declaration_of(symbol) else {
+            return Box::default();
+        };
+        let owner = self.storage.declaration(id).and_then(|it| it.owner);
+        let own = owner
+            .into_iter()
+            .flat_map(|owner| self.documentation_records(owner))
+            .filter(|record| record.element == id);
+        let owned = self
+            .documentation_records(id)
+            .filter(|record| record.form == AnnotationForm::Documentation);
+        own.chain(owned)
+            .filter_map(|record| self.storage.symbol(record.text))
+            .collect()
+    }
+
+    fn path_to(&self, innermost: DeclarationId, content: TreeContent) -> Option<TreePath> {
         let owner = |id: &DeclarationId| self.storage.declaration(*id)?.owner;
         let mut owners: Vec<_> = std::iter::successors(Some(innermost), owner).collect();
         owners.reverse();

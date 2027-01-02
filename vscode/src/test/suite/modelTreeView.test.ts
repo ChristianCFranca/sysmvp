@@ -8,7 +8,9 @@ import type { ModelTreePathParams } from "../../generated/model-tree/ModelTreePa
 import type { ModelTreeProject } from "../../generated/model-tree/ModelTreeProject";
 import type { ModelTreeRow } from "../../generated/model-tree/ModelTreeRow";
 import type { ModelTreeRowsParams } from "../../generated/model-tree/ModelTreeRowsParams";
-import { MODEL_TREE_METHOD, MODEL_TREE_PATH_METHOD } from "../../generated/model-tree/schemaVersion";
+import type { ModelTreeSearchParams } from "../../generated/model-tree/ModelTreeSearchParams";
+import type { ModelTreeSearchResult } from "../../generated/model-tree/ModelTreeSearchResult";
+import { MODEL_TREE_DOCUMENTATION_METHOD, MODEL_TREE_METHOD, MODEL_TREE_PATH_METHOD, MODEL_TREE_SEARCH_METHOD } from "../../generated/model-tree/schemaVersion";
 import { FOLLOW_DELAY_MS, ModelTreeView, REFRESH_DELAY_MS, type ModelTreeItem } from "../../modelTree/modelTreeView";
 
 const PENDING = new ResponseError(LSPErrorCodes.ContentModified, "content modified");
@@ -35,6 +37,9 @@ function openTree(
     path?: (params: ModelTreePathParams) => ModelTreePath | null;
     /** What the next answer about a path waits for. */
     pathDelay?: Promise<void>;
+    search?: (params: ModelTreeSearchParams) => ModelTreeSearchResult;
+    /** The `doc` of the element a token names. */
+    doc?: (token: string) => string | null;
   },
   visible = true,
 ) {
@@ -61,6 +66,8 @@ function openTree(
           await server.pathDelay;
           return { path };
         }
+        if (method === MODEL_TREE_SEARCH_METHOD) return server.search!(params as ModelTreeSearchParams);
+        if (method === MODEL_TREE_DOCUMENTATION_METHOD) return { text: server.doc!((params as { token: string }).token) };
         return { modelDigest: "1", rows: server.rows(params as ModelTreeRowsParams) };
       },
     },
@@ -71,6 +78,7 @@ function openTree(
   const revealed: string[][] = [];
   const view = {
     visible,
+    selection: [] as ModelTreeItem[],
     message: undefined as string | undefined,
     onDidChangeVisibility: visibility.event,
     reveal: async (item: ModelTreeItem, options: { select?: boolean; focus?: boolean; expand?: boolean | number }) => {
@@ -78,6 +86,7 @@ function openTree(
       const ids: string[] = [];
       for (let at: ModelTreeItem | undefined = item; at; at = tree.getParent(at)) ids.unshift(tree.getTreeItem(at).id!.replace("file:///w/", ""));
       revealed.push(ids);
+      view.selection = [item];
     },
   };
   tree.attach(view as unknown as vscode.TreeView<ModelTreeItem>);
@@ -220,6 +229,107 @@ describe("Model tree", () => {
     panel.tree.dispose();
   });
 
+  it("says in the tooltip what the element is and what its doc reads, once the pointer rests on it", async () => {
+    const docs: Record<string, string | null | Error> = { quick: "It shall be\nquick.\n\nReally.", plain: null, lost: new Error("No") };
+    const asked: string[] = [];
+    const panel = openTree({
+      top: [project("kettle", [row("quick", { kind: "RequirementUsage", shortName: "R-1" }), row("plain"), row("lost")], true)],
+      rows: () => [],
+      doc: (token) => {
+        asked.push(token);
+        const doc = docs[token];
+        if (doc instanceof Error) throw doc;
+        return doc;
+      },
+    });
+    const items = await panel.tree.getChildren();
+    const shown = items.map((item) => panel.tree.getTreeItem(item));
+    // VS Code asks for the rest of an item only while it has no tooltip.
+    assert.ok(shown.every(({ tooltip }) => tooltip === undefined));
+    assert.deepStrictEqual(asked, []);
+    const tooltips: unknown[] = [];
+    for (const [index, item] of items.entries()) tooltips.push((await panel.tree.resolveTreeItem(shown[index], item, new vscode.CancellationTokenSource().token)).tooltip);
+    assert.deepStrictEqual(tooltips, [
+      "R-1  quick\nrequirement usage, m.sysml:4\n\nIt shall be quick.\n\nReally.",
+      "plain\npart usage, m.sysml:4",
+      "lost\npart usage, m.sysml:4",
+      undefined,
+    ]);
+    panel.tree.dispose();
+  });
+
+  it("stops asking for the doc of a row the pointer left", async () => {
+    let asked = 0;
+    const panel = openTree({ top: [project("kettle", [row("jug")])], rows: () => [], doc: () => { asked += 1; throw PENDING; } });
+    const [item] = await panel.tree.getChildren();
+    const pointer = new vscode.CancellationTokenSource();
+    const resolved = panel.tree.resolveTreeItem(panel.tree.getTreeItem(item), item, pointer.token);
+    await panel.settle();
+    assert.ok(asked > 1, "an analysis in progress is waited for");
+    pointer.cancel();
+    await resolved;
+    const before = asked;
+    await panel.settle();
+    assert.strictEqual(asked, before);
+    panel.tree.dispose();
+  });
+
+  it("finds elements of a project the tree has still to read", async () => {
+    const server = {
+      top: [project("kettle", [row("P")])],
+      delay: undefined as Promise<void> | undefined,
+      rows: () => [],
+      search: () => ({ matches: [{ projectUri: "file:///w/car", isLibrary: false, rows: [row("wheel")] }], total: 1 }),
+    };
+    const panel = openTree(server);
+    await panel.settle();
+    await panel.setVisible(false);
+    await panel.analysisEnds();
+    server.top = [...server.top, project("car", [row("wheel")])];
+    let read = () => {};
+    server.delay = new Promise((resolve) => (read = resolve));
+    await panel.setVisible(true);
+    const answer = panel.tree.search("wheel", () => true);
+    await panel.settle();
+    read();
+    assert.deepStrictEqual((await answer)?.items.map(({ row: found }) => found.label), ["wheel"]);
+    panel.tree.dispose();
+  });
+
+  it("finds elements with what they are below, in the project that declares them", async () => {
+    let isPending = true;
+    const queries: ModelTreeSearchParams[] = [];
+    const panel = openTree({
+      top: [project("kettle", [row("P")]), project("car", [row("P")], true)],
+      rows: () => [],
+      search: (params) => {
+        queries.push(params);
+        if (isPending) throw PENDING;
+        return {
+          matches: [
+            { projectUri: "file:///w/car", isLibrary: false, rows: [row("P"), row("jug")] },
+            { projectUri: "file:///w/car", isLibrary: true, rows: [row("SI")] },
+            { projectUri: "file:///w/closed", isLibrary: false, rows: [row("jug")] },
+          ],
+          total: 7,
+        };
+      },
+    });
+    const answer = panel.tree.search("jug", () => true);
+    await panel.settle();
+    isPending = false;
+    const found = await answer;
+    assert.ok(queries.length > 1, "an analysis in progress is waited for");
+    assert.deepStrictEqual(queries.at(-1), { query: "jug", everything: false });
+    assert.strictEqual(found?.total, 7);
+    assert.strictEqual(found.items.length, 2);
+    for (const item of found.items) await panel.tree.select(item);
+    assert.deepStrictEqual(panel.revealed, [["car", "car#P", "car#jug"], ["car", "car#libraries", "car#SI"]]);
+    isPending = true;
+    assert.strictEqual(await panel.tree.search("lid", () => queries.at(-1)?.query !== "lid"), undefined, "nobody waits for it any more");
+    panel.tree.dispose();
+  });
+
   it("opens the declaration of any row, in a file no editor shows", async () => {
     const folder = vscode.workspace.workspaceFolders![0].uri;
     const file = vscode.Uri.joinPath(folder, "model-tree-test.sysml");
@@ -350,6 +460,58 @@ describe("Model tree", () => {
       await wait();
       assert.deepStrictEqual(library.revealed, [["kettle#libraries", "kettle#SI", "kettle#kg"]]);
       library.tree.dispose();
+    });
+
+    it("is led by a search while it is open, and goes back to where it was after it", async () => {
+      await place(1, 8);
+      const panel = follower();
+      await panel.settle();
+      await wait();
+      const search = panel.tree.openSearch();
+      await wait();
+      const [top] = await panel.tree.getChildren();
+      await panel.tree.select({ kind: "element", project: top.project, parent: top, row: row("lid"), isRoot: false, isLibrary: false });
+      await panel.analysisEnds();
+      await wait();
+      assert.deepStrictEqual(panel.revealed.at(-1), ["kettle#P", "kettle#lid"]);
+      await vscode.commands.executeCommand("workbench.action.closeQuickOpen");
+      await search;
+      await wait();
+      assert.deepStrictEqual(panel.revealed.at(-1), ["kettle#P", "kettle#jug"]);
+      const moves = panel.revealed.length;
+      const untouched = panel.tree.openSearch();
+      await wait();
+      await vscode.commands.executeCommand("workbench.action.closeQuickOpen");
+      await untouched;
+      await wait();
+      assert.strictEqual(panel.revealed.length, moves);
+      panel.tree.dispose();
+    });
+
+    it("gives back a row the reader chose away from the cursor", async () => {
+      await place(1, 8);
+      const panel = follower();
+      await panel.settle();
+      await wait();
+      assert.deepStrictEqual(panel.revealed.at(-1), ["kettle#P", "kettle#jug"]);
+      const [top] = await panel.tree.getChildren();
+      const item = (label: string): ModelTreeItem & { kind: "element" } => ({ kind: "element", project: top.project, parent: top, row: row(label), isRoot: false, isLibrary: false });
+      for (const preview of [undefined, "spout", "jug"]) {
+        // The arrow keys select a row and leave the cursor where it is.
+        panel.view.selection = [item("lid")];
+        const search = panel.tree.openSearch();
+        await wait();
+        if (preview) await panel.tree.select(item(preview));
+        await vscode.commands.executeCommand("workbench.action.closeQuickOpen");
+        await search;
+        await wait();
+        const [left] = panel.view.selection;
+        assert.ok(left.kind === "element" && left.row.label === "lid", `after ${preview}`);
+      }
+      await place(2, 3);
+      await place(1, 8);
+      assert.deepStrictEqual(panel.revealed.at(-1), ["kettle#P", "kettle#jug"], "and the cursor still leads");
+      panel.tree.dispose();
     });
 
     it("stays while it is hidden or told not to follow", async () => {

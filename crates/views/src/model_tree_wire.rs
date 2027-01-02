@@ -99,6 +99,43 @@ pub struct ModelTreePath {
     pub rows: Vec<ModelTreeRow>,
 }
 
+/// `sysmvp/modelTreeDocumentation` parameters: the documentation of one element of a project.
+#[derive(Debug, Clone, PartialEq, Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct ModelTreeDocumentationParams {
+    pub project_uri: String,
+    pub token: String,
+}
+
+/// `sysmvp/modelTreeDocumentation` result.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct ModelTreeDocumentationResult {
+    /// What the author wrote in the `doc` of the element, or in the element when it is a comment
+    /// itself. `null` when there is none.
+    pub text: Option<String>,
+}
+
+/// `sysmvp/modelTreeSearch` parameters: the elements of every open project that `query` describes.
+#[derive(Debug, Clone, PartialEq, Deserialize, TS)]
+#[serde(rename_all = "camelCase", deny_unknown_fields)]
+pub struct ModelTreeSearchParams {
+    /// Words in any order and letter case, with `::` or spaces between them. An element matches
+    /// when its name, its kind or what owns it has each word, and its name or kind has one.
+    pub query: String,
+    pub everything: bool,
+}
+
+/// `sysmvp/modelTreeSearch` result.
+#[derive(Debug, Clone, PartialEq, Serialize, TS)]
+#[serde(rename_all = "camelCase")]
+pub struct ModelTreeSearchResult {
+    /// The best matches first, each as the last row of its path.
+    pub matches: Vec<ModelTreePath>,
+    /// How many elements match, those left out of `matches` included.
+    pub total: u32,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, TS)]
 #[serde(rename_all = "camelCase")]
 pub struct ModelTreeRow {

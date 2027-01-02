@@ -31,8 +31,9 @@ use crate::session::state::ServerState;
 use crate::session::{RuntimeConfig, WorkspaceHandle};
 use crate::views::dto;
 use ::views::model_tree_wire::{
-    ModelTreeParams, ModelTreePathParams, ModelTreePathResult, ModelTreeResult,
-    ModelTreeRowsParams, ModelTreeRowsResult,
+    ModelTreeDocumentationParams, ModelTreeDocumentationResult, ModelTreeParams,
+    ModelTreePathParams, ModelTreePathResult, ModelTreeResult, ModelTreeRowsParams,
+    ModelTreeRowsResult, ModelTreeSearchParams, ModelTreeSearchResult,
 };
 use ::views::trace_wire::{
     TraceFocusParams, TraceFocusResult, TraceLevelsParams, TraceLevelsResult,
@@ -1112,21 +1113,38 @@ impl Backend {
         &self,
         params: ModelTreeRowsParams,
     ) -> Result<ModelTreeRowsResult> {
-        let (_, handle) = self
-            .projects
-            .projects()
-            .into_iter()
-            .find(|(root, _)| root.as_str() == params.project_uri)
-            .ok_or_else(|| {
-                tower_lsp::jsonrpc::Error::invalid_params("the project is no longer open")
-            })?;
-        let state = handle.snapshot();
-        require_current_analysis(&state)?;
+        let state = self.model_tree_project(&params.project_uri)?;
         Ok(::views::model_tree::model_tree_rows(
             state.session.current(),
             &params.below,
             params.everything,
         ))
+    }
+
+    /// The project a model tree names by its root.
+    fn model_tree_project(&self, uri: &str) -> Result<Arc<ServerState>> {
+        let (_, handle) = self
+            .projects
+            .projects()
+            .into_iter()
+            .find(|(root, _)| root.as_str() == uri)
+            .ok_or_else(|| {
+                tower_lsp::jsonrpc::Error::invalid_params("the project is no longer open")
+            })?;
+        let state = handle.snapshot();
+        require_current_analysis(&state)?;
+        Ok(state)
+    }
+
+    async fn sysmvp_model_tree_documentation(
+        &self,
+        params: ModelTreeDocumentationParams,
+    ) -> Result<ModelTreeDocumentationResult> {
+        let state = self.model_tree_project(&params.project_uri)?;
+        let model = state.session.current();
+        Ok(ModelTreeDocumentationResult {
+            text: ::views::model_tree::model_tree_documentation(model, &params.token),
+        })
     }
 
     async fn sysmvp_model_tree_path(
@@ -1159,6 +1177,26 @@ impl Backend {
             }
         }
         Ok(ModelTreePathResult { path: library })
+    }
+
+    async fn sysmvp_model_tree_search(
+        &self,
+        params: ModelTreeSearchParams,
+    ) -> Result<ModelTreeSearchResult> {
+        let mut open = Vec::new();
+        for (root, handle) in self.projects.projects() {
+            let state = handle.snapshot();
+            require_current_analysis(&state)?;
+            open.push((root, state));
+        }
+        let projects: Vec<_> = open
+            .iter()
+            .map(|(root, state)| (root.as_str(), &**state.session.current()))
+            .filter(|(_, model)| model.tree().has_sources())
+            .collect();
+        Ok(::views::model_tree_search::model_tree_search(
+            &projects, &params,
+        ))
     }
 
     async fn sysmvp_layout(&self, params: LayoutParams) -> Result<LayoutResult> {
@@ -1367,6 +1405,14 @@ pub async fn run(config: Arc<SysmvpConfig>, server_name: &str) {
     .custom_method(
         ::views::model_tree::MODEL_TREE_PATH_METHOD,
         Backend::sysmvp_model_tree_path,
+    )
+    .custom_method(
+        ::views::model_tree::MODEL_TREE_DOCUMENTATION_METHOD,
+        Backend::sysmvp_model_tree_documentation,
+    )
+    .custom_method(
+        ::views::model_tree_search::MODEL_TREE_SEARCH_METHOD,
+        Backend::sysmvp_model_tree_search,
     )
     .custom_method("sysmvp/modelEdit", Backend::sysmvp_model_edit)
     .custom_method(
