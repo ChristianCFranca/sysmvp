@@ -226,9 +226,9 @@ export class ForkViewHost implements vscode.Disposable {
     return this.address && this.views.find((view) => view.handle === this.address?.viewHandle);
   }
 
-  /** Says on the drawing that `element` can be dropped there. */
-  expectDrop(element: ViewedElement): void {
-    if (this.drawn) this.post({ type: "drag", name: element.label });
+  /** Says on the drawing that `element` can be dropped there, or that nothing can. */
+  expectDrop(element: ViewedElement | undefined): void {
+    this.post({ type: "drag", name: (this.drawn && element?.label) ?? null });
   }
 
   /** Writes an `expose` of `element` in the view on screen, which then shows where it is. */
@@ -268,7 +268,10 @@ export class ForkViewHost implements vscode.Disposable {
     const { pendingFocus: pending, address, drawn } = this;
     if (!pending || !address || !drawn || pending.after === address.modelDigest) return;
     const { element, after } = pending;
-    const { modelDigest, views } = await viewsOf(this.handles.client, element, address.viewHandle);
+    const { modelDigest, views } = await viewsOf(this.handles.client, element, address.viewHandle).catch((error: unknown) => {
+      if (this.pendingFocus === pending) this.pendingFocus = undefined;
+      throw error;
+    });
     // A newer model is drawn next, and its nodes are the ones to find.
     if (this.pendingFocus !== pending || this.address !== address || modelDigest !== address.modelDigest) return;
     this.pendingFocus = undefined;
@@ -491,6 +494,7 @@ export class ForkViewHost implements vscode.Disposable {
             this.product = undefined;
             this.links = [];
             this.address = undefined;
+            this.pendingFocus = undefined;
             this.surface.setViewName(selected?.name);
             this.follower.update(projectUri, result.modelDigest, result.views);
             return this.post({
@@ -525,7 +529,9 @@ export class ForkViewHost implements vscode.Disposable {
             input: { product, specification: specification.specification, specificationError: specification.error },
             orientation: this.state.get<Record<string, ForkViewOrientation>>(ORIENTATION_STATE, {})[viewKey(selected)] ?? null,
           });
-          return this.focusPending();
+          // Awaited, so that the `catch` below says what goes wrong.
+          await this.focusPending();
+          return;
         }
       }
     } catch (error) {
@@ -540,6 +546,7 @@ export class ForkViewHost implements vscode.Disposable {
     this.product = undefined;
     this.links = [];
     this.address = undefined;
+    this.pendingFocus = undefined;
     this.surface.setViewName(undefined);
     this.follower.clear();
     this.post({ type: "empty", text });

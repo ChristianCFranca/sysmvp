@@ -155,6 +155,7 @@ const MODEL: &str = "package Vehicle {
     view types : StandardViewDefinitions::GeneralView { expose Car; expose Wheel; }
     view inside : StandardViewDefinitions::InterconnectionView { expose car; }
     view parts : StandardViewDefinitions::GeneralView { expose Parts::*; }
+    view oneMember : StandardViewDefinitions::GeneralView { expose Parts::Bolt; }
     view onlyParts : StandardViewDefinitions::GeneralView { expose car; filter @SysML::PartUsage; }
     view table : StandardViewDefinitions::GridView { expose Car; }
     view matrix : StandardViewDefinitions::GridView { expose Car; expose Wheel; }
@@ -180,6 +181,17 @@ fn an_element_names_the_views_that_draw_it() {
     let parts = model.token(5, 14);
     let members = vec!["Bolt".to_string(), "Nut".to_string()];
     assert_eq!(model.shown(&parts, None), [("parts".into(), members)]);
+
+    // `oneMember` exposes one member of it, and no view exposes what `Vehicle` has: neither
+    // view shows the package.
+    let bolt = model.token(5, 29);
+    assert_eq!(
+        names(model.shown(&bolt, None)),
+        ["oneMember", "parts"],
+        "a member is in both"
+    );
+    let vehicle = model.token(0, 9);
+    assert_eq!(model.shown(&vehicle, None), []);
 
     // One view asked about, which does not draw it.
     assert_eq!(model.shown(&wheel, Some("parts")), []);

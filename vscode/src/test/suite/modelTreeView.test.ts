@@ -294,7 +294,8 @@ describe("Model tree", () => {
       drag.handleDrag([item], data);
       files.push(await data.get("text/uri-list")?.asString());
     }
-    assert.deepStrictEqual(dragged, [{ projectUri: "file:///w/kettle", token: "jug", label: "jug" }]);
+    // What no view can show takes the place of the element that was dragged before it.
+    assert.deepStrictEqual(dragged, [{ projectUri: "file:///w/kettle", token: "jug", label: "jug" }, undefined, undefined]);
     assert.deepStrictEqual(files, ["file:///w/kettle/m.sysml", "file:///w/kettle/m.sysml", undefined]);
     panel.tree.dispose();
   });

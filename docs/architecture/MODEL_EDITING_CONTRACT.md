@@ -239,7 +239,7 @@ it, or a default view does not show it. **Show in Source** opens the `created` l
 
 The Model tree addresses an element by its symbol token: `{ "kind": "exposeToken", "token" }` is the same
 target. `sysmvp/elementViews` answers, for a token, the catalog views that draw the element, each with the
-presentation keys of its nodes (those of its members, for a package with no node of its own). The client
+presentation keys of its nodes (those of its members, for a package the view exposes as `P::*`). The client
 uses it for **Show in View**, and after **Add to Current View** to highlight the element or to say that the
 view exposes it without drawing it.
 

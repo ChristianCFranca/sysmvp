@@ -388,6 +388,38 @@ describe("ForkViewHost", () => {
     }
   });
 
+  it("forgets the element to point out when its view cannot be read or drawn", async () => {
+    const [drawn, broken] = [view("drawn"), view("broken")];
+    const shows = { kind: drawn.kind, reference: drawn.reference };
+    const failed: DiagramPresentationResult = {
+      state: "view-failed", semanticStateVersion: "one", modelDigest: "one", views: [drawn, broken], nonstandardViews: [],
+      selectedHandle: broken.handle, selection: { kind: broken.kind, reference: broken.reference }, message: "the reason",
+    };
+    const empty: DiagramPresentationResult = { state: "empty", semanticStateVersion: "one", modelDigest: "one", nonstandardViews: [] };
+    for (const first of [new Error("no answer"), failed, empty]) {
+      let result = first instanceof Error ? ready("one", drawn) : first;
+      let asked = 0;
+      const panel = openPanel(() => result, () => {
+        asked += 1;
+        if (first instanceof Error) throw first;
+        return { modelDigest: "one", views: [{ view: drawn, nodes: ["k"] }] };
+      });
+      try {
+        panel.host.show(shows, element);
+        await panel.open();
+        if (first instanceof Error) await settled(() => panel.messages.find((message) => message.type === "status" && message.text === "no answer"), "the error");
+        const before = asked;
+        result = ready("two", drawn);
+        await panel.analysed();
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        assert.strictEqual(asked, before);
+        assert.ok(!panel.messages.some((message) => message.type === "focus"));
+      } finally {
+        panel.host.dispose();
+      }
+    }
+  });
+
   it("says why an element was not added, or that the view does not draw it", async () => {
     let digest = "one";
     let refusal: object | undefined = { code: -32602, message: "The view's filters exclude the element.", data: { code: "filtered" } };
@@ -480,6 +512,12 @@ describe("ForkViewHost", () => {
       await settled(() => edits[1], "drop");
       assert.strictEqual(edits[1].viewHandle, first.handle);
       // Nothing is left of the drag.
+      await elements.drop(left.host);
+      assert.strictEqual(edits.length, 2);
+      // A drag that was let go elsewhere is over once another starts, also of what no view can show.
+      elements.drag(element);
+      elements.drag(undefined);
+      assert.deepStrictEqual([left, right].map((panel) => panel.messages.at(-1)), [{ type: "drag", name: null }, { type: "drag", name: null }]);
       await elements.drop(left.host);
       assert.strictEqual(edits.length, 2);
     } finally {

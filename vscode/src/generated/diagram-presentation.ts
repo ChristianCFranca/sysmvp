@@ -48,8 +48,8 @@ views: Array<ElementViewChoice>, };
 export type ElementViewChoice = { view: DiagramViewChoice,
 /**
  * The `presentationKey` of each node of its product that stands for the element: one for
- * each place it has in the view. For a package with no node of its own, as `expose P::*`
- * leaves it, those of its members.
+ * each place it has in the view. For a package that the view exposes as `P::*`, and so
+ * does not draw, those of its members.
  */
 nodes: Array<string>, };
 export const DIAGRAM_PRESENTATION_METHOD = "sysmvp/diagramPresentation" as const;

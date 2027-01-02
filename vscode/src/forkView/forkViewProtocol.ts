@@ -62,8 +62,9 @@ export type ForkViewHostMessage =
   | { type: "catalog"; catalog: ForkViewCatalog }
   | { type: "follow"; follow: ForkViewFollow }
   | { type: "focus"; focus: ForkViewFocus }
-  /** The reader took this element from the Model tree and can drop it on the view. */
-  | { type: "drag"; name: string }
+  /** The reader took this element from the Model tree and can drop it on the view; `null`: what was
+   * taken cannot be dropped. */
+  | { type: "drag"; name: string | null }
   | { type: "status"; text: string; busy: boolean }
   | { type: "theme"; theme: ForkViewThemePreference }
   /** `sysmvp.views.backgroundGrid`: whether the dots behind a drawing show. */

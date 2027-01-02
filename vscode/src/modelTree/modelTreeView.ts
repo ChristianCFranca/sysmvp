@@ -583,14 +583,17 @@ export class ModelTreeDrag implements vscode.TreeDragAndDropController<ModelTree
   readonly dropMimeTypes: readonly string[] = [];
   readonly dragMimeTypes: readonly string[] = [URI_LIST];
 
-  constructor(private readonly drag: (element: ViewedElement) => void) {}
+  /** @param drag receives the element that a view can take, or none, at the start of every drag. */
+  constructor(private readonly drag: (element: ViewedElement | undefined) => void) {}
 
   handleDrag([item]: readonly ModelTreeItem[], data: vscode.DataTransfer): void {
-    if (item?.kind !== "element") return;
+    const isElement = item?.kind === "element";
+    // VS Code does not say when a drag ended without a drop, so each one replaces the last.
+    this.drag(isElement && isViewable(item) ? viewed(item) : undefined);
+    if (!isElement) return;
     // An editor the row is dropped on opens the file. Without this it would look for the address
     // that the row has for its marks.
     data.set(URI_LIST, new vscode.DataTransferItem(item.row.source.uri));
-    if (isViewable(item)) this.drag(viewed(item));
   }
 }
 

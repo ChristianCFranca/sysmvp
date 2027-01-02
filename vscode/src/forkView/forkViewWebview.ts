@@ -617,6 +617,8 @@ function focusOn(next: ForkViewFocus): void {
 const DROP_HINT_MS = 8000;
 const dropHint = document.getElementById("fv-drop") as HTMLElement;
 let dropTimer: ReturnType<typeof setTimeout> | undefined;
+/** Whether what the reader took from the tree last can be dropped here. */
+let canDrop = false;
 
 function hideDropHint(): void {
   if (dropTimer) clearTimeout(dropTimer);
@@ -625,8 +627,10 @@ function hideDropHint(): void {
   dropHint.classList.remove("fv-over");
 }
 
-function showDropHint(name: string): void {
+function showDropHint(name: string | null): void {
   hideDropHint();
+  canDrop = name !== null;
+  if (name === null) return;
   const part = (tag: string, ...content: Array<string | Node>) => {
     const made = document.createElement(tag);
     made.append(...content);
@@ -642,10 +646,10 @@ function showDropHint(name: string): void {
   dropTimer = setTimeout(hideDropHint, DROP_HINT_MS);
 }
 
-const fromTree = (event: DragEvent) => event.dataTransfer?.types.includes(TREE_DRAG_TYPE) === true;
+const isDroppable = (event: DragEvent) => canDrop && drawnHandle !== undefined && event.dataTransfer?.types.includes(TREE_DRAG_TYPE) === true;
 for (const type of ["dragenter", "dragover"] as const) {
   document.addEventListener(type, (event) => {
-    if (!fromTree(event) || !drawnHandle) return;
+    if (!isDroppable(event)) return;
     event.preventDefault();
     event.dataTransfer!.dropEffect = "copy";
     if (dropTimer) clearTimeout(dropTimer);
@@ -658,7 +662,8 @@ document.addEventListener("dragleave", (event) => {
 });
 document.addEventListener("drop", (event) => {
   hideDropHint();
-  if (!fromTree(event) || !drawnHandle) return;
+  if (!isDroppable(event)) return;
+  canDrop = false;
   event.preventDefault();
   vscode.postMessage({ type: "drop" });
 });

@@ -12,7 +12,8 @@ use generator_host::{
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use sysml_query::resolved_slice::{
-    ElementKind, PublicationModelDigest, PublishedModel, SymbolId, SymbolToken, TreeContent,
+    ElementKind, PublicationModelDigest, PublishedModel, QueryAnswer, SymbolId, SymbolToken,
+    TreeContent,
 };
 
 pub(crate) const DIAGRAM_PRESENTATION_METHOD: &str = "sysmvp/diagramPresentation";
@@ -328,8 +329,8 @@ pub(crate) struct ElementViewsResult {
 pub(crate) struct ElementViewChoice {
     pub view: DiagramViewChoice,
     /// The `presentationKey` of each node of its product that stands for the element: one for
-    /// each place it has in the view. For a package with no node of its own, as `expose P::*`
-    /// leaves it, those of its members.
+    /// each place it has in the view. For a package that the view exposes as `P::*`, and so
+    /// does not draw, those of its members.
     pub nodes: Vec<String>,
 }
 
@@ -503,6 +504,23 @@ pub(crate) struct GeneratorService {
     /// the same dependency-complete publication identity lets a catalog handle be consumed by a
     /// subsequent generator request without turning handles into a second semantic identity.
     models: Mutex<HashMap<PublicationModelDigest, Arc<GeneratorModelView>>>,
+}
+
+/// Whether an `expose` of `view` names the members of `package`, as `expose P::*` does. An edit
+/// that exposes the package asks the same of the view.
+fn exposes_members(
+    publication: &PublishedModel,
+    model: &GeneratorModelView,
+    view: &DiagramViewChoice,
+    package: SymbolId,
+) -> bool {
+    let Ok(Some(view)) = model.diagram_view_identity(&view.handle) else {
+        return false;
+    };
+    matches!(
+        publication.inspection().exposed_elements(view).answer,
+        QueryAnswer::Resolved(exposed) if exposed.namespaces.contains(&package)
+    )
 }
 
 /// The members of `element` when it is a package, and none otherwise.
@@ -900,7 +918,7 @@ impl GeneratorService {
         let members = element.map_or_else(BTreeSet::new, |element| {
             members_of_package(&publication, element)
         });
-        let model = self.model_for(publication)?;
+        let model = self.model_for(Arc::clone(&publication))?;
         let catalog = Self::diagram_views_for(&model)?;
         let wanted = |view: &DiagramViewChoice| {
             params
@@ -923,7 +941,7 @@ impl GeneratorService {
                             .collect()
                     };
                     let mut nodes = keys(&|path| path.last() == Some(&element));
-                    if nodes.is_empty() {
+                    if nodes.is_empty() && exposes_members(&publication, &model, &view, element) {
                         nodes = keys(&|path| matches!(path, [member] if members.contains(member)));
                     }
                     (!nodes.is_empty()).then_some(ElementViewChoice { view, nodes })

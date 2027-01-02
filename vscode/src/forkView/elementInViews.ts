@@ -96,8 +96,9 @@ export class ElementInViews {
     if (choice === open) await vscode.commands.executeCommand("sysmvp.forkView.open");
   }
 
-  /** The reader took `element` from the tree: the panels say how to drop it there. */
-  drag(element: ViewedElement): void {
+  /** The reader took `element` from the tree, or a row that no view can show: the panels say how to
+   * drop it there, or take nothing. */
+  drag(element: ViewedElement | undefined): void {
     this.dragged = element;
     for (const panel of this.panels.all()) panel.expectDrop(element);
   }
