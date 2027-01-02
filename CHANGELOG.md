@@ -9,6 +9,50 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.16.2] - 2027-01-02
+
+The Model tree opens the views that show an element and adds elements to them, and a usage can have several
+types wherever the specification allows it. A model that had no error before can get new ones: see "New
+errors and warnings".
+
+### Model tree and views
+
+- Right-click an element of the Model tree and choose **Show in View** to open a view that shows it, with
+  the element highlighted.
+- **Add to Current View**, in the same menu, writes the `expose` that shows the element in the view on
+  screen. Dragging the element to the view with `Shift` held does the same. The
+  [guide](docs/user/MODEL-TREE.md) explains both.
+- The list of views shows every view inside its package, with nested packages on one line.
+
+### Several types
+
+- An actor, a parameter, the payload of an `accept`, a `succession` and a `binding` can have several types,
+  as in `actor x : A, B;`.
+- A flow or message reads every type of its item, such as
+  `flow of x : Fuel, Inspectable from a.out to b.in;`, and shows them in the diagrams.
+
+### New errors and warnings
+
+These passed without a word before.
+
+- A value written after `:>` is checked: `part x :> engine = ghost;` is an error when `ghost` does not
+  exist.
+- A name that nothing declares is an error in the type of a `binding` and in the body of a parameter, as in
+  `in x : T { ... }`.
+- `allocation x :> w = y;` is a syntax error, as `allocation x = y;` was: an allocation has no value.
+- An actor bound to a value of an unrelated type gives a warning, such as
+  `actor :>> vehicle = chargeVehicle::driver;` when the driver is not a vehicle. An actor bound to an
+  attribute is an error, and `actor x = 3;` reports `reference_value_type_mismatch` instead of
+  `attribute_value_type_mismatch`.
+
+### Breaking: for programs that use the parser as a library
+
+- `PARSE_AST_VERSION` goes from 323 to 324. `subsets` is the relationship alone on every usage, and
+  `FeatureSpecialization::Subsetting` holds one relationship: read the value from the `value` of the usage.
+  `PayloadFeature.typing` replaces `type_name` and `type_is_conjugated`. `ActorUsage.declaration` holds the
+  whole `UsageDeclaration`. `InOutDecl`, `PayloadClause`, `TransitionEffect`, `FirstStmt`, `SuccessionUsage`
+  and `Bind` hold a `TypingRelationship` with every type in place of one type name.
+
 ## [0.16.1] - 2027-01-02
 
 The Model tree gets a search, a filter by kind, error marks and a menu. The former name `spec42` is no
