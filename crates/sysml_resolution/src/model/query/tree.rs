@@ -70,6 +70,47 @@ impl<D> SemanticModel<D> {
             .positions(document)?
             .spans
             .innermost_containing(position)?;
+        self.path_to(innermost, content)
+    }
+
+    /// One element and what owns it, or its innermost owner the tree lists.
+    pub(crate) fn tree_path_to(&self, symbol: SymbolId, content: TreeContent) -> Option<TreePath> {
+        self.path_to(self.declaration_of(symbol)?, content)
+    }
+
+    /// Visits every element the tree lists, each after what owns it and in source order. `visit`
+    /// receives the element last, after its owners from the outermost.
+    pub(crate) fn tree_visit(
+        &self,
+        libraries: bool,
+        content: TreeContent,
+        mut visit: impl FnMut(&[TreeElement]),
+    ) {
+        let mut path: Vec<TreeElement> = Vec::new();
+        for root in self.tree_roots(libraries, content) {
+            let Some(id) = self.declaration_of(root.identity) else {
+                continue;
+            };
+            path.push(root);
+            visit(&path);
+            // What is still to visit below each element of the path.
+            let mut levels = vec![self.child_declarations(id).iter()];
+            while let Some(level) = levels.last_mut() {
+                let Some(member) = level.next() else {
+                    levels.pop();
+                    path.pop();
+                    continue;
+                };
+                if let Some(element) = self.tree_element(*member, content) {
+                    path.push(element);
+                    visit(&path);
+                    levels.push(self.child_declarations(*member).iter());
+                }
+            }
+        }
+    }
+
+    fn path_to(&self, innermost: DeclarationId, content: TreeContent) -> Option<TreePath> {
         let owner = |id: &DeclarationId| self.storage.declaration(*id)?.owner;
         let mut owners: Vec<_> = std::iter::successors(Some(innermost), owner).collect();
         owners.reverse();

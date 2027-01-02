@@ -2,3 +2,5 @@
 export const MODEL_TREE_METHOD = "sysmvp/modelTree" as const;
 export const MODEL_TREE_ROWS_METHOD = "sysmvp/modelTreeRows" as const;
 export const MODEL_TREE_PATH_METHOD = "sysmvp/modelTreePath" as const;
+export const MODEL_TREE_DOCUMENTATION_METHOD = "sysmvp/modelTreeDocumentation" as const;
+export const MODEL_TREE_SEARCH_METHOD = "sysmvp/modelTreeSearch" as const;

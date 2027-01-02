@@ -16,6 +16,8 @@ which file declares it.
 - An element without a name shows what its author wrote: the ends of a `connect`, or those in the
   body of a `#derivation connection`, the payload and the ends of a `flow`, the requirement and the
   element of a `satisfy`.
+- Rest the pointer on an item to read its `doc`, such as the text of a requirement, with its kind, its
+  file and its line.
 - Two packages at the top with one name are two packages (KerML 8.2.3.5.4), so the tree shows both,
   each with its file. SysMVP warns about them too.
 - A folder with several projects shows one tree for each. When the settings file of one is not valid, a
@@ -29,10 +31,29 @@ which file declares it.
 | Click an item | The editor goes to its declaration, and opens the file if it is closed. The keyboard stays in the tree. |
 | Click the arrow of an item | It opens or closes. |
 | **Open View**, on the row of a view | The [Views panel](DIAGRAM-VIEW.md) draws it. |
+| **Search the Model...**, or `Ctrl+F` (`Cmd+F` on a Mac) in the tree | It finds elements [anywhere in the model](#searching). |
 | **Sort Alphabetically** | Packages come first, then the other elements by name. Click again for the order of the file. |
 | **Show Imports, Comments and Successions** | The tree also lists `import`, `expose`, `doc`, comments, `first ... then`, annotations such as `@Safety`, and the `entry;` of a state. |
 | **Follow the Cursor** | The button is blue while it is on, which it is at first. Click it to turn it off. |
 | **Collapse All** | Every item closes. |
+
+### Searching
+
+Click the magnifier and write. The results change as you write, the closest names first and those of
+the libraries last. Move through them with the arrows and the tree shows where each one is. Press
+`Enter` to go to its declaration, or `Esc` to stay where you were.
+
+| Write | To find |
+| --- | --- |
+| `mass` | What has `mass` in its name, in capitals or not |
+| `R-1` | What has that ID |
+| `port def`, `satisfy`, `actor` | Elements by kind or role, after those with the word in their name |
+| `requirement heat` | The requirements with `heat` in their name |
+| `Jug::mass` or `mass jug` | Each `mass` inside something with `jug` in its name |
+| `jug.spout` | A `connect`, `flow` or `satisfy` without a name, by what it says |
+
+The search covers what the tree shows, closed items and **Libraries** included. To find an `import` or
+the text of a comment, turn on **Show Imports, Comments and Successions** first.
 
 ### Following the cursor
 

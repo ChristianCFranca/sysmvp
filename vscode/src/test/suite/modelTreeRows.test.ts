@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { ModelTreeRow } from "../../generated/model-tree/ModelTreeRow";
 import { GLYPHS, iconSvg, type Form } from "../../modelTree/modelTreeIcons";
-import { alphabetically, descriptionOf, iconOf, kindInWords, labelOf } from "../../modelTree/modelTreeRows";
+import { alphabetically, descriptionOf, iconOf, kindInWords, labelOf, unwrapped } from "../../modelTree/modelTreeRows";
 
 function row(kind: string, label: string, more: Partial<ModelTreeRow> = {}): ModelTreeRow {
   return {
@@ -56,6 +56,13 @@ describe("model tree rows", () => {
     assert.equal(descriptionOf(row("ActionUsage", "heat", { role: "do" })), "do");
     assert.equal(descriptionOf(row("ReferenceUsage", "x", { role: "parameter" })), "");
     assert.equal(kindInWords("SatisfyRequirementUsage"), "satisfy requirement usage");
+  });
+
+  it("joins the lines an author broke to fit the file, and keeps paragraphs and lists", () => {
+    assert.equal(unwrapped("The jug shall\n  hold water.\n\nIt shall:\n- pour;\n- not\n  drip.\n1. Last"), "The jug shall hold water.\n\nIt shall:\n- pour;\n- not drip.\n1. Last");
+    assert.equal(unwrapped("-5 C is\n-cold"), "-5 C is -cold");
+    const long = unwrapped("word ".repeat(1000));
+    assert.ok(long.length <= 1501 && long.endsWith("word…"), long.slice(-20));
   });
 
   it("sorts packages first, then by what the reader sees", () => {

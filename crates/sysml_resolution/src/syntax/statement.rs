@@ -316,17 +316,47 @@ fn quoted_length(text: &str, quote: char) -> usize {
     text.len()
 }
 
+/// What the comment reads that the statement at the start of `source` ends with.
+pub fn comment_at(source: &str) -> Option<String> {
+    comment_in(source).map(comment_text)
+}
+
+/// The body of a comment as the modeller reads it: without its line margins.
+pub fn comment_text(body: &str) -> String {
+    let lines = body.split('\n').collect::<Vec<_>>();
+    if lines.len() == 1 {
+        return body.trim().to_owned();
+    }
+    lines
+        .iter()
+        .map(|line| {
+            let line = line.trim_start();
+            let line = line.strip_prefix('*').unwrap_or(line);
+            line.strip_prefix(' ').unwrap_or(line).trim_end()
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+        .trim_matches('\n')
+        .to_owned()
+}
+
+/// The body of the comment a statement ends with.
+fn comment_in(source: &str) -> Option<&str> {
+    let mut rest = source;
+    loop {
+        match token(rest)? {
+            (Token::Comment(body), _) => return Some(body),
+            (Token::Word(";" | "{" | "}"), _) => return None,
+            (_, after) => rest = after,
+        }
+    }
+}
+
 /// The words of the comment a statement ends with.
 fn comment_body(source: &str) -> Vec<Word<'_>> {
-    let mut rest = source;
-    let body = loop {
-        match token(rest) {
-            Some((Token::Comment(body), _)) => break body,
-            None | Some((Token::Word(";" | "{" | "}"), _)) => return Vec::new(),
-            Some((_, after)) => rest = after,
-        }
-    };
-    body.lines()
+    comment_in(source)
+        .unwrap_or_default()
+        .lines()
         .flat_map(|line| {
             let line = line.trim();
             line.strip_prefix('*').unwrap_or(line).split_whitespace()
@@ -338,6 +368,21 @@ fn comment_body(source: &str) -> Vec<Word<'_>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_comment_reads_without_its_margins() {
+        assert_eq!(comment_text(" One line. "), "One line.");
+        assert_eq!(
+            comment_text("\n     * First.\n     *\n     * Third.\n     "),
+            "First.\n\nThird."
+        );
+        assert_eq!(comment_at("doc /* a; b */ x").as_deref(), Some("a; b"));
+        assert_eq!(
+            comment_at("doc <d> 'the /* name' //* note */ locale \"en\" /* text */").as_deref(),
+            Some("text")
+        );
+        assert_eq!(comment_at("part a; /* text */"), None);
+    }
 
     #[test]
     fn a_statement_says_what_its_icon_does_not() {

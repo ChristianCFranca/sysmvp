@@ -499,6 +499,26 @@ fn each_project_has_its_own_tree_and_libraries() {
         assert_eq!(found["isLibrary"], true);
         assert_eq!(found["rows"][1]["label"], "Real");
     }
+    // A search finds it once, after what the projects declare.
+    let found = result(session.request(
+        "sysmvp/modelTreeSearch",
+        json!({ "query": "a", "everything": false }),
+    ));
+    let labels = found["matches"].as_array().unwrap().iter().map(|found| {
+        let rows = found["rows"].as_array().unwrap();
+        (&rows[rows.len() - 1]["label"], &found["isLibrary"])
+    });
+    assert_eq!(
+        labels.collect::<Vec<_>>(),
+        [
+            (&json!("A"), &json!(false)),
+            (&json!("Same"), &json!(false)),
+            (&json!("Same"), &json!(false)),
+            (&json!("Scalars"), &json!(true)),
+            (&json!("Real"), &json!(true)),
+        ]
+    );
+    assert_eq!(found["total"], 5);
     // Without one it is a project the tree shows, and not the folder of both.
     session.did_open(uri, scalars, 1);
     session.barrier();
@@ -565,4 +585,156 @@ fn a_project_that_cannot_be_read_says_why() {
     let answer = session.request_once("sysmvp/modelTree", json!({ "everything": false }));
     let message = answer["error"]["message"].as_str().expect("an error");
     assert!(message.contains("sysmvp.toml"), "{message}");
+}
+
+/// The matches of a search: the path of each with its owners, and how many there are.
+fn search(session: &mut TestSession, query: &str, everything: bool) -> (Vec<String>, u64) {
+    let params = json!({ "query": query, "everything": everything });
+    let answer = result(session.request("sysmvp/modelTreeSearch", params));
+    let matches = answer["matches"].as_array().unwrap().iter().map(|found| {
+        let rows = found["rows"].as_array().unwrap().iter();
+        let labels: Vec<_> = rows.map(|row| row["label"].as_str().unwrap()).collect();
+        labels.join("/")
+    });
+    (matches.collect(), answer["total"].as_u64().unwrap())
+}
+
+#[test]
+fn a_search_finds_an_element_by_its_name_its_kind_and_its_owners() {
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/sysmvp-lsp-tests/kettle.sysml";
+    session.did_open(uri, MODEL, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    for (query, expected) in [
+        // The whole name, then its start, then its inside, whatever the letter case.
+        (
+            "MASS",
+            &["Kettle/Mass", "Kettle/Jug/mass", "Kettle/kettle/light/mass"][..],
+        ),
+        ("loo", &["loose"]),
+        ("ight", &["Kettle/kettle/light"]),
+        // A name with spaces, as a reader says it and as the source writes it.
+        (
+            "base plate",
+            &[
+                "Kettle/kettle/base plate",
+                "Kettle/kettle/jug.spout to 'base plate'.inlet",
+                "Kettle/kettle/Water",
+            ],
+        ),
+        ("'base plate' part", &["Kettle/kettle/base plate"]),
+        ("<'R-1'>", &["Kettle/quick"]),
+        ("k-1 kettle", &["Kettle/kettle"]),
+        // The owners narrow a name, with the separator of the language or without.
+        ("Jug::mass", &["Kettle/Jug/mass"]),
+        ("mass light", &["Kettle/kettle/light/mass"]),
+        // The kind, as the notation or the metaclass says it, and the role.
+        ("port def", &["Kettle/Spout"]),
+        ("satisfy", &["Kettle/satisfy quick"]),
+        ("message", &["Kettle/kettle/pouring"]),
+        ("actor", &["Kettle/serve/person"]),
+        (
+            "requirement quick",
+            &["Kettle/quick", "Kettle/satisfy quick"],
+        ),
+        // What a statement without a name reads.
+        (
+            "plate'.inlet",
+            &[
+                "Kettle/kettle/jug.spout to 'base plate'.inlet",
+                "Kettle/kettle/Water",
+            ],
+        ),
+        // Nothing of its own, no element, no word.
+        ("nowhere", &[]),
+        ("kettle nowhere", &[]),
+        ("  :: '' ", &[]),
+        ("", &[]),
+    ] {
+        let (matches, total) = search(&mut session, query, false);
+        assert_eq!(matches, expected, "{query}");
+        assert_eq!(total, expected.len() as u64, "{query}");
+    }
+    // What the tree hides is not found, and is found once the tree shows it.
+    assert_eq!(search(&mut session, "Another", false).1, 0);
+    assert_eq!(
+        search(&mut session, "Another", true).0,
+        ["Kettle/Another comment."]
+    );
+}
+
+#[test]
+fn a_search_says_how_many_it_leaves_out_and_puts_the_best_first() {
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/sysmvp-lsp-tests/many.sysml";
+    let parts: String = (0..150).map(|n| format!("part aValve{n};\n")).collect();
+    let text = format!("package P {{\n{parts}part valves;\npart valve;\n}}");
+    session.did_open(uri, &text, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    let (matches, total) = search(&mut session, "valve", false);
+    assert_eq!(total, 152);
+    assert_eq!(matches.len(), 100);
+    assert_eq!(matches[..3], ["P/valve", "P/valves", "P/aValve0"]);
+}
+
+fn documentation(session: &mut TestSession, project: &Value, token: &Value) -> Value {
+    let params = json!({ "projectUri": project["projectUri"], "token": token });
+    result(session.request("sysmvp/modelTreeDocumentation", params))["text"].clone()
+}
+
+#[test]
+fn the_documentation_of_an_element_is_its_own_and_reads_without_margins() {
+    let mut session = TestSession::new_with_env(&[("SYSMVP_LSP_TEST_NO_STDLIB", Path::new("1"))]);
+    session.initialize_default("model_tree");
+    let uri = "file:///c:/sysmvp-lsp-tests/doc.sysml";
+    let text = "package P {
+    requirement def Plain { doc /* One line. */ }
+    requirement typed : Plain;
+    requirement def Long {
+        doc //* not this */
+        /*
+         * The jug shall:
+         *   - hold 1 l;
+         *
+         * and \"pour\" it.
+         */
+        /* A comment. */
+        doc named /* Second. */
+        part inner { doc /* Inner. */ }
+    }
+    part def Empty { doc /* */ }
+    comment about Plain /* Elsewhere. */
+}";
+    session.did_open(uri, text, 1);
+    session.wait_for_diagnostics_version(uri, 1);
+    let project = tree(&mut session, true)["projects"][0].clone();
+    let package = project["rows"][0].clone();
+    let rows = members(&mut session, &project, &package, true);
+    let long = "The jug shall:\n  - hold 1 l;\n\nand \"pour\" it.\n\nSecond.";
+    for (row, expected) in rows.iter().zip([
+        json!("One line."),
+        Value::Null,
+        json!(long),
+        Value::Null,
+        json!("Elsewhere."),
+    ]) {
+        let found = documentation(&mut session, &project, &row["token"]);
+        assert_eq!(found, expected, "{row}");
+    }
+    assert_eq!(
+        documentation(&mut session, &project, &package["token"]),
+        Value::Null
+    );
+    // A row of the comment itself reads it whole.
+    let long = members(&mut session, &project, &rows[2], true);
+    assert_eq!(
+        documentation(&mut session, &project, &long[1]["token"]),
+        "A comment."
+    );
+    assert_eq!(
+        documentation(&mut session, &project, &json!("gone")),
+        Value::Null
+    );
 }

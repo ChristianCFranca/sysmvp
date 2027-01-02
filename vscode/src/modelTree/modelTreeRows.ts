@@ -106,6 +106,23 @@ export function kindInWords(kind: string): string {
   return kind.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase();
 }
 
+/** The characters of a text a tooltip has room for. */
+const MAX_TEXT = 1500;
+
+/** A text whose lines its author broke to fit the file, with one line for each paragraph and each
+ * item of a list. */
+export function unwrapped(text: string): string {
+  const isItem = (line: string) => /^\s*([-*+•]|\d+[.)])\s/.test(line);
+  const lines: string[] = [];
+  for (const line of text.split("\n")) {
+    const above = lines.at(-1);
+    if (above && line.trim() && !isItem(line)) lines[lines.length - 1] = `${above} ${line.trim()}`;
+    else lines.push(line.trimEnd());
+  }
+  const whole = lines.join("\n");
+  return whole.length > MAX_TEXT ? `${whole.slice(0, MAX_TEXT).trimEnd()}…` : whole;
+}
+
 /** Packages first, then the rest, each by what the reader sees. */
 export function alphabetically(rows: readonly ModelTreeRow[]): ModelTreeRow[] {
   const isPackage = ({ kind }: ModelTreeRow) => kind === "Package" || kind === "LibraryPackage";

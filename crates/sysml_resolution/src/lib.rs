@@ -1459,6 +1459,22 @@ impl PublishedResolution {
         self.model.tree_path(document, position, content)
     }
 
+    /// One element and what owns it, or its innermost owner a tree lists.
+    pub fn tree_path_to(&self, symbol: SymbolId, content: TreeContent) -> Option<TreePath> {
+        self.model.tree_path_to(symbol, content)
+    }
+
+    /// Visits every element a tree lists, each after what owns it and in source order. `visit`
+    /// receives the element last, after its owners from the outermost.
+    pub fn tree_visit(
+        &self,
+        libraries: bool,
+        content: TreeContent,
+        visit: impl FnMut(&[TreeElement]),
+    ) {
+        self.model.tree_visit(libraries, content, visit);
+    }
+
     /// Workspace requirement derivation connections in canonical declaration order.
     pub fn derivation_relationships(&self) -> QueryOutcome<Box<[DerivationRelationship]>> {
         self.model.derivation_relationships()
